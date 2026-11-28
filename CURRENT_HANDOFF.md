@@ -1,5 +1,9 @@
 # Salus Solutions — Current Handoff
 
+## 28 November 2026 task learning and 24 hour quality amendment
+
+Owner directed incorporating SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in the Charter and verifying its applicability across every Salus chat and project. The amendment requires lessons after every task, retrieval/application before related work, and a 24 elapsed hour deadline for research and paper production, including white papers and speaker proposals, at the required quality. It preserves the original clock, actual review evidence, source qualification, Protected Member isolation and human/protected-action gates; an incomplete return is not completed quality. Charter, decision, startup, agent, lessons and delivery crosswalks are aligned, with exact local verification recorded separately. This member-neutral policy candidate is based on governed b2330a4c20a332b7403d5a9932a883dc21abd527; merge and any deployed enforcement remain separate. No completed proposal regenerated, Protected Member assessment resumed, reader enabled or external message sent. See `docs/task-learning-and-24-hour-quality-20261128.md`.
+
 ## Local bounded source release candidate — 28 November 2026
 
 Prepared SALUS-LEVEL1A-BOUNDED-SOURCE-001 and crosswalks under owner direction to resolve source coverage without low-value refinement. Base tree equals governed merge de9ac2497fb2efade77dc5e0e5bd1c84dbdfb4c1 (tree 1d130a8b3d858f117625d25d02f4bcf40d39c165); local parent is its authorized exact-head ancestor 831d20c5749294b55bdf5c75c043922f7d9ec910 with that same tree. This member-neutral policy candidate awaits separate exact-revision publication and promotion. Private engagement source dispositions and unchanged report remain separate. No corpus completion, operational acceptance, qualified new use, reader activation or sending claimed.

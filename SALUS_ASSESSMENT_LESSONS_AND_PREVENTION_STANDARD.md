@@ -1,5 +1,9 @@
 # Salus Assessment Lessons and Prevention Standard
 
+## Every chat and project task learning and 24 hour research quality
+
+Apply SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in `SALUS_PROGRAM_CHARTER.md` across every Salus chat, project and workstream. At entry retrieve relevant qualified lessons and record their application; at closeout record supported lessons or a reasoned no-new-lesson disposition in the existing task record. Every authorized research or paper-production task, including white papers and speaker proposals, must return the exact deliverable at required quality within 24 elapsed hours of acceptance. Retain the original clock and separate time, quality and release evidence. Report foreseeable overruns promptly; an incomplete return does not satisfy completed quality. Preserve all substantive/editorial, source qualification, privacy, exact-file and human/protected-action gates. No platform, account, operator or model exception, routine owner-attestation requirement or universal-enforcement claim follows.
+
 **Authority:** Marc's direction of 19 November 2026, SAL-D147. The requirement is authorized; this implementation becomes authoritative through governed promotion.
 
 ## Purpose and scope

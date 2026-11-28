@@ -1,5 +1,9 @@
 # Salus 24 Hour Assessment Standard
 
+## Every chat and project task learning and 24 hour research quality
+
+Apply SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in `SALUS_PROGRAM_CHARTER.md` across every Salus chat, project and workstream. At entry retrieve relevant qualified lessons and record their application; at closeout record supported lessons or a reasoned no-new-lesson disposition in the existing task record. Every authorized research or paper-production task, including white papers and speaker proposals, must return the exact deliverable at required quality within 24 elapsed hours of acceptance. Retain the original clock and separate time, quality and release evidence. Report foreseeable overruns promptly; an incomplete return does not satisfy completed quality. Preserve all substantive/editorial, source qualification, privacy, exact-file and human/protected-action gates. No platform, account, operator or model exception, routine owner-attestation requirement or universal-enforcement claim follows.
+
 ## Single integrated assessment report requirement [SAL-D154]
 
 Owner direction received 27 November 2026. SALUS-ASSESSMENT-SINGLE-REPORT-001 amends SALUS-ASSESSMENT-STRUCTURE-001. Every new assessment and material reassessment shall deliver one integrated SalCAPA™ assessment report as the normal Protected Member report. SalINTEL™, SalTHIRA™ and SalOPS™ remain mandatory, distinct analytical functions within the assessment and its controlled evidence record. They are not three additional compulsory client files. Preserve the approved six-step SalTHIRA method, five mission areas, all required capability and professional-lens screens, same-level qualification and the evidence-to-decision chain. An expressly commissioned separate component report remains possible within its approved scope; it is not the default delivery requirement.

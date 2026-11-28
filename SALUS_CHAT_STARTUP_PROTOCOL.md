@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Every chat and project task learning and 24 hour research quality
+
+Apply SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in `SALUS_PROGRAM_CHARTER.md` across every Salus chat, project and workstream. At entry retrieve relevant qualified lessons and record their application; at closeout record supported lessons or a reasoned no-new-lesson disposition in the existing task record. Every authorized research or paper-production task, including white papers and speaker proposals, must return the exact deliverable at required quality within 24 elapsed hours of acceptance. Retain the original clock and separate time, quality and release evidence. Report foreseeable overruns promptly; an incomplete return does not satisfy completed quality. Preserve all substantive/editorial, source qualification, privacy, exact-file and human/protected-action gates. No platform, account, operator or model exception, routine owner-attestation requirement or universal-enforcement claim follows.
+
 ## Bounded Level 1A source basis crosswalk
 
 Apply SALUS-LEVEL1A-BOUNDED-SOURCE-001 in the Charter only after its governed promotion. It permits an explicitly recorded bounded Level 1A source basis instead of complete-corpus coverage as a release prerequisite; it does not declare full coverage complete or waive consequential source qualification, known material-source disposition, exact-edition acceptance or owner issue approval. Record missing-source effects and narrow unsupported conclusions. Retain all unrelated gates and current holds.
