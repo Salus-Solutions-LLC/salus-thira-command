@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+## Every-task lessons and 24-hour delivery [SAL-D155]
+
+Apply the Charter and startup protocol across all Salus chats and projects. Consult and apply relevant approved lessons at startup, preserve the original 24-elapsed-hour deadline from authorized task acceptance, and record evidence, lessons and next actions in the existing task record at closeout or deadline. Escalate blocked delivery by that deadline, with verified progress and a recorded breach. Follow governed review for transferable improvements, preserve access boundaries and check effectiveness in later work.
+
 ## Bounded Level 1A source basis crosswalk
 
 Apply SALUS-LEVEL1A-BOUNDED-SOURCE-001 in the Charter only after its governed promotion. It permits an explicitly recorded bounded Level 1A source basis instead of complete-corpus coverage as a release prerequisite; it does not declare full coverage complete or waive consequential source qualification, known material-source disposition, exact-edition acceptance or owner issue approval. Record missing-source effects and narrow unsupported conclusions. Retain all unrelated gates and current holds.

@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## SAL-D155 — Lessons learned and 24-hour quality delivery for all Salus work
+
+Marc directed on 28 November 2026 that lessons from each Salus task be recorded and used to improve work across every Salus chat and project, including research and papers, with delivery within 24 elapsed hours. The Charter requires startup reuse of applicable approved lessons, evidence-based capture and closeout, governed transfer and verification of improvements. The 24-hour clock starts at acceptance of the authorized instruction and continues through interruptions. At the deadline, an incomplete task requires a verified interim handoff and recorded breach. All applicable assurance and human authorities continue to apply. Owner direction is recorded. This exact implementation is a local candidate awaiting authorized publication and promotion.
+
 ## Proposed bounded Level 1A source basis
 
 Owner direction received 28 November 2026 to resolve the source-coverage requirement through the shortest responsible path without low-value refinement. SALUS-LEVEL1A-BOUNDED-SOURCE-001 proposes a controlled Level 1A alternative to complete-corpus coverage as a release prerequisite. Consequential source qualification, known material original/contrary dispositions, narrowing unsupported conclusions, exact-edition acceptance and owner issue approval remain mandatory. This local candidate changes no engagement status before promotion; it grants no external issue, reader activation or protected execution.

@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Every-task lessons and 24-hour delivery [SAL-D155]
+
+At entry in every Salus chat and project, check for applicable approved lessons, record what will be reused, and record the task's actual acceptance time, 24-elapsed-hour deadline and required quality checks. Carry the original clock through handoffs and interruptions. At closeout, including when work is stopped or handed off, record the evidence-based lessons and dispositions in the existing task or engagement record. Route transferable lessons through the governed queue and verify approved improvements in the next relevant task. If unfinished at the deadline, return verified progress and the blocker, owner, next action and any supported estimate, and record the breach and related lessons. Keep timeliness, assurance, completeness and acceptance distinct.
+
 ## Bounded Level 1A source basis crosswalk
 
 Apply SALUS-LEVEL1A-BOUNDED-SOURCE-001 in the Charter only after its governed promotion. It permits an explicitly recorded bounded Level 1A source basis instead of complete-corpus coverage as a release prerequisite; it does not declare full coverage complete or waive consequential source qualification, known material-source disposition, exact-edition acceptance or owner issue approval. Record missing-source effects and narrow unsupported conclusions. Retain all unrelated gates and current holds.

@@ -1,5 +1,11 @@
 # Salus Solutions — Current Handoff
 
+## Local candidate — every-task lessons and 24-hour delivery, 28 November 2026
+
+Marc directed recording and applying lessons from each Salus task across chats and projects, with high-quality delivery within 24 hours. Prepared SAL-D155 in the Charter, aligned the decision, artifact, startup and agent records, and regenerated the authority index. The exact candidate awaits authorization for public publication and protected promotion. Existing task and learning records support use of the requirement. Operational enforcement across chats has not been verified.
+
+Lesson from this task. GitHub returned empty text for the oversized handoff, so the task used a local Git object verified against the repository's blob identity. At startup on future Charter work, resolve missing authority content by checking its exact object identity against a governed checkout before relying on a copy. The model reminder followed the first read-only lookup. Put the reminder in the opening startup message on later governance tasks.
+
 ## Local bounded source release candidate — 28 November 2026
 
 Prepared SALUS-LEVEL1A-BOUNDED-SOURCE-001 and crosswalks under owner direction to resolve source coverage without low-value refinement. Base tree equals governed merge de9ac2497fb2efade77dc5e0e5bd1c84dbdfb4c1 (tree 1d130a8b3d858f117625d25d02f4bcf40d39c165); local parent is its authorized exact-head ancestor 831d20c5749294b55bdf5c75c043922f7d9ec910 with that same tree. This member-neutral policy candidate awaits separate exact-revision publication and promotion. Private engagement source dispositions and unchanged report remain separate. No corpus completion, operational acceptance, qualified new use, reader activation or sending claimed.
