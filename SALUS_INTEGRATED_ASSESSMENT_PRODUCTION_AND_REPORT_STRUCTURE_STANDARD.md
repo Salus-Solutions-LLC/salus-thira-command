@@ -1,5 +1,9 @@
 # Salus integrated assessment production and report structure standard
 
+## All-task cost and value crosswalk [SAL-D153 extension]
+
+The Charter's "Cost and value of effort for every task" requirement governs this production process. The review-stop checkpoint also applies when optional internal work offers insufficient incremental benefit, even when Protected Member feedback is not the next input. Preserve the original clock, required reviews, source qualification, acceptance and release gates; document unresolved requirements honestly rather than extending optional work indefinitely or claiming completion.
+
 ## Single integrated assessment report requirement [SAL-D154]
 
 Owner direction received 27 November 2026. SALUS-ASSESSMENT-SINGLE-REPORT-001 amends SALUS-ASSESSMENT-STRUCTURE-001. Every new assessment and material reassessment shall deliver one integrated SalCAPA™ assessment report as the normal Protected Member report. SalINTEL™, SalTHIRA™ and SalOPS™ remain mandatory, distinct analytical functions within the assessment and its controlled evidence record. They are not three additional compulsory client files. Preserve the approved six-step SalTHIRA method, five mission areas, all required capability and professional-lens screens, same-level qualification and the evidence-to-decision chain. An expressly commissioned separate component report remains possible within its approved scope; it is not the default delivery requirement.

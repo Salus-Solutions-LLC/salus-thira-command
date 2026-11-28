@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+## All-task cost and value control [SAL-D153 extension]
+
+Apply the Charter's "Cost and value of effort for every task" requirement at entry, material additional work cycles and handoff. Identify the next concrete benefit and smallest sufficient action, bound effort, reuse unchanged verified results, and stop optional low-return work. Record the rationale and remaining gates in the existing task account; do not require owner attestation of routine compliance. Mandatory quality and human/protected-action gates remain. A policy amendment alone does not establish execution or authorize new spending, resumption, reader activation or sending.
+
 These instructions apply to every task and every type of work in this program, including brief replies, status checks, administration, research, writing, code and document edits. No size, materiality or repeat-task exemption.
 
 1. Read `SALUS_PROGRAM_CHARTER.md`, `SALUS_DECISION_REGISTER.md`, `CURRENT_HANDOFF.md`, `APPROVED_ARTIFACTS.md` and `SALUS_CHAT_STARTUP_PROTOCOL.md`; inspect the actual applicable authorities/artifacts. Current governed records control memory.
