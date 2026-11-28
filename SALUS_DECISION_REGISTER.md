@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+
+## SAL-D155 — Lessons learned and 24-hour quality delivery for all Salus work
+
+Marc directed on 28 November 2026 that lessons from each Salus task be recorded and used to improve work across every Salus chat and project, including research and papers, with delivery within 24 elapsed hours. The Charter requires startup reuse of applicable approved lessons, evidence-based capture and closeout, governed transfer and verification of improvements. The 24-hour clock starts at acceptance of the authorized instruction and continues through interruptions. At the deadline, an incomplete task requires a verified interim handoff and recorded breach. All applicable assurance and human authorities continue to apply. Owner direction is recorded. This exact implementation is a local candidate awaiting authorized publication and promotion.
 ## SAL-D141 extension — White paper learning and 24 hour production
 
 Marc approved adding and merging SALUS-WHITE-PAPER-24H-001 on 28 November 2026. Use `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` for one tracked 24-hour production target per assignment for a new or materially revised white paper. Capture and reuse lessons from every paper across Salus chats and projects under SAL-D025. Record actual elapsed time, scope and quality state, misses and blockers. The target does not change research, qualifications, source, rights, protected-information, Library, editorial, Word QA or publication requirements.

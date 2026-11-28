@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+
+## 28 November 2026 — Every-task lessons and 24-hour delivery candidate
+
+SAL-D155 identifies the Charter's every-task lessons and 24-hour delivery section and its startup and agent cross-references as a local governance candidate. Marc authorized the policy direction. The exact repository text awaits authorized publication and promotion. Existing governed task, engagement and lesson records support the process. Cross-chat execution and compliance require evidence from the relevant work.
 ## White paper learning and 24 hour production standard
 
 Marc approved adding the workflow to the Charter and completing a checked merge on 28 November 2026. `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` governs cross-chat and cross-project practice under SAL-D025 and SAL-D141 once incorporated on the governed branch. Actual deadlines, lesson reuse, evidence quality and independent release decisions remain task-correlated.
