@@ -1,5 +1,10 @@
 # Salus integrated assessment production and report structure standard
 
+## Bounded Level 1A source basis crosswalk
+
+Apply SALUS-LEVEL1A-BOUNDED-SOURCE-001 in the Charter only after its governed promotion. It permits an explicitly recorded bounded Level 1A source basis instead of complete-corpus coverage as a release prerequisite; it does not declare full coverage complete or waive consequential source qualification, known material-source disposition, exact-edition acceptance or owner issue approval. Record missing-source effects and narrow unsupported conclusions. Retain all unrelated gates and current holds.
+
+
 ## All-task cost and value crosswalk [SAL-D153 extension]
 
 The Charter's "Cost and value of effort for every task" requirement governs this production process. The review-stop checkpoint also applies when optional internal work offers insufficient incremental benefit, even when Protected Member feedback is not the next input. Preserve the original clock, required reviews, source qualification, acceptance and release gates; document unresolved requirements honestly rather than extending optional work indefinitely or claiming completion.

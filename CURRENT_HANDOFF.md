@@ -1,5 +1,10 @@
 # Salus Solutions — Current Handoff
 
+## Local bounded source release candidate — 28 November 2026
+
+Prepared SALUS-LEVEL1A-BOUNDED-SOURCE-001 and crosswalks under owner direction to resolve source coverage without low-value refinement. Base tree equals governed merge de9ac2497fb2efade77dc5e0e5bd1c84dbdfb4c1 (tree 1d130a8b3d858f117625d25d02f4bcf40d39c165); local parent is its authorized exact-head ancestor 831d20c5749294b55bdf5c75c043922f7d9ec910 with that same tree. This member-neutral policy candidate awaits separate exact-revision publication and promotion. Private engagement source dispositions and unchanged report remain separate. No corpus completion, operational acceptance, qualified new use, reader activation or sending claimed.
+
+
 ## Local candidate — all-task cost and value requirement, 28 November 2026
 
 Owner authorized extending SAL-D153 to prohibit spending money on effort with insufficient incremental value across every Salus task. Charter, decision, production, startup and agent instructions are aligned; approved-artifact and authority coverage records accompany the candidate. The change is policy only, based on governed head 970d9e8ee557b05091c8a49acef175ada069b665. Local validation is recorded separately. Publication and promotion remain unapproved. No deployment, report regeneration, new source review, protected execution, spending commitment, reader activation or external sending follows. Existing holds and unresolved assurance gates remain unchanged.
