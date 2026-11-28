@@ -1,5 +1,10 @@
 # Salus Assessment Lessons and Prevention Standard
 
+## Required feed-forward application [SALUS-ASSESSMENT-24H-LESSONS-001]
+
+Apply the entry, batch, baseline, review, delivery and measurement controls in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md`. These consolidate the existing L01–L26 prevention controls into a time-bounded operating sequence rather than adding another report, register or approval ritual. Keep private case lessons and evidence in the restricted engagement; transfer only member-neutral controls. Use actual source/access failures, rework, artifact delivery and release distinctions to prevent recurrence. Prospective speed and quality improvement remain to be demonstrated; do not claim the historical assessment met its deadline or that policy text proves enforcement.
+
+
 **Authority:** Marc's direction of 19 November 2026, SAL-D147. The requirement is authorized; this implementation becomes authoritative through governed promotion.
 
 ## Purpose and scope
