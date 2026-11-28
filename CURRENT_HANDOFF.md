@@ -1,5 +1,11 @@
 # Salus Solutions — Current Handoff
 
+
+## Local candidate — every-task lessons and 24-hour delivery, 28 November 2026
+
+Marc directed recording and applying lessons from each Salus task across chats and projects, with high-quality delivery within 24 hours. Prepared SAL-D155 in the Charter, aligned the decision, artifact, startup and agent records, and regenerated the authority index. The exact candidate awaits authorization for public publication and protected promotion. Existing task and learning records support use of the requirement. Operational enforcement across chats has not been verified.
+
+Lesson from this task. GitHub returned empty text for the oversized handoff, so the task used a local Git object verified against the repository's blob identity. At startup on future Charter work, resolve missing authority content by checking its exact object identity against a governed checkout before relying on a copy. The model reminder followed the first read-only lookup. Put the reminder in the opening startup message on later governance tasks.
 ## Local process-improvement candidate — 28 November 2026
 
 Owner directed recording engagement-wide lessons and improving future quality within 24 elapsed hours. Prepared member-neutral SALUS-ASSESSMENT-24H-LESSONS-001 across existing Charter, clock, lessons, production, startup and agent records; corrected obsolete four-file clock wording. Private case lessons and evidence are excluded from repository content. Local base is approved b79602e9bd4a8c7a3148ec0533b8dc57052712f2, whose tree equals governed merge b2330a4c20a332b7403d5a9932a883dc21abd527. Separate exact-revision publication and promotion remain required. No closed report change, retrospective deadline reset, new source approval, operational deployment or reader activation. Validation records and case closeout remain private. Future performance must be measured rather than assumed.

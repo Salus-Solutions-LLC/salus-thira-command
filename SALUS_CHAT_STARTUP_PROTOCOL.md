@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+
+## Every-task lessons and 24-hour delivery [SAL-D155]
+
+At entry in every Salus chat and project, check for applicable approved lessons, record what will be reused, and record the task's actual acceptance time, 24-elapsed-hour deadline and required quality checks. Carry the original clock through handoffs and interruptions. At closeout, including when work is stopped or handed off, record the evidence-based lessons and dispositions in the existing task or engagement record. Route transferable lessons through the governed queue and verify approved improvements in the next relevant task. If unfinished at the deadline, return verified progress and the blocker, owner, next action and any supported estimate, and record the breach and related lessons. Keep timeliness, assurance, completeness and acceptance distinct.
 ## Assessment delivery lesson controls
 
 At assessment entry apply SALUS-ASSESSMENT-24H-LESSONS-001 in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md`: verify prerequisites and source basis, retain the original clock, plan material batches and eight distinct substantive reviews, produce one integrated report, perform terminal editorial/format acceptance and verify a working attachment/download. Stop optional low-return repair/refinement; disclose remaining mandatory gates. Preserve qualification, human-release and access restrictions. Record actual timing and quality; no guarantee or enforcement claim from policy adoption alone.

@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+
+## SAL-D155 — Lessons learned and 24-hour quality delivery for all Salus work
+
+Marc directed on 28 November 2026 that lessons from each Salus task be recorded and used to improve work across every Salus chat and project, including research and papers, with delivery within 24 elapsed hours. The Charter requires startup reuse of applicable approved lessons, evidence-based capture and closeout, governed transfer and verification of improvements. The 24-hour clock starts at acceptance of the authorized instruction and continues through interruptions. At the deadline, an incomplete task requires a verified interim handoff and recorded breach. All applicable assurance and human authorities continue to apply. Owner direction is recorded. This exact implementation is a local candidate awaiting authorized publication and promotion.
 ## Proposed consolidated assessment delivery lesson controls
 
 Owner direction received 28 November 2026 to record whole-engagement lessons and improve future delivery to the required quality within 24 hours. SALUS-ASSESSMENT-24H-LESSONS-001 operationalizes existing requirements through early prerequisites/source-basis decisions, material batches, stable analysis, eight focused substantive reviews, single-report production, terminal editorial/format acceptance, verified download and measured outcomes. No reduced source qualification, fabricated review, changed historical time, protected action, reader activation or sending is authorized. Local implementation candidate pending governed publication and promotion; prospective effectiveness remains unproven.

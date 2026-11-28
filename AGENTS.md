@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+
+## Every-task lessons and 24-hour delivery [SAL-D155]
+
+Apply the Charter and startup protocol across all Salus chats and projects. Consult and apply relevant approved lessons at startup, preserve the original 24-elapsed-hour deadline from authorized task acceptance, and record evidence, lessons and next actions in the existing task record at closeout or deadline. Escalate blocked delivery by that deadline, with verified progress and a recorded breach. Follow governed review for transferable improvements, preserve access boundaries and check effectiveness in later work.
 ## Assessment delivery lesson controls
 
 At assessment entry apply SALUS-ASSESSMENT-24H-LESSONS-001 in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md`: verify prerequisites and source basis, retain the original clock, plan material batches and eight distinct substantive reviews, produce one integrated report, perform terminal editorial/format acceptance and verify a working attachment/download. Stop optional low-return repair/refinement; disclose remaining mandatory gates. Preserve qualification, human-release and access restrictions. Record actual timing and quality; no guarantee or enforcement claim from policy adoption alone.

@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+
+## 28 November 2026 — Every-task lessons and 24-hour delivery candidate
+
+SAL-D155 identifies the Charter's every-task lessons and 24-hour delivery section and its startup and agent cross-references as a local governance candidate. Marc authorized the policy direction. The exact repository text awaits authorized publication and promotion. Existing governed task, engagement and lesson records support the process. Cross-chat execution and compliance require evidence from the relevant work.
 ## 27 November 2026 — Single integrated assessment report candidate
 
 The owner authorized one integrated SalCAPA assessment report and the corresponding Charter standard. SAL-D154 / SALUS-ASSESSMENT-SINGLE-REPORT-001 supersedes four-file packaging only; all four analytical functions, six SalTHIRA steps, five mission areas, required screens, evidence/qualification, review and issue gates remain. The implementation is a local candidate based on governed revision d132bfac54918a3c2d50bd013291f53fec74a257. It contains no Member records. Public publication, exact-head promotion, template/generator migration, production and acceptance are separate. The private report restructuring does not resume paused research, enable a reader or permit sending. No enterprise implementation or deployment is claimed.
