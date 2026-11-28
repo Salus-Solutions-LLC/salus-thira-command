@@ -1,5 +1,10 @@
 # Salus integrated assessment production and report structure standard
 
+## Time-bounded execution crosswalk
+
+Apply SALUS-ASSESSMENT-24H-LESSONS-001 in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md`: prerequisites and source basis at entry, coherent material batches, stable analytical baseline, eight distinct focused substantive reviews, one integrated report, one terminal editorial/format pass, affected-work checks and verified delivery. Keep source-access engineering outside assumed assessment scope, disclose blocked gates promptly and stop optional low-return refinement. Preserve all unrelated method and human-release requirements.
+
+
 ## Bounded Level 1A source basis crosswalk
 
 Apply SALUS-LEVEL1A-BOUNDED-SOURCE-001 in the Charter only after its governed promotion. It permits an explicitly recorded bounded Level 1A source basis instead of complete-corpus coverage as a release prerequisite; it does not declare full coverage complete or waive consequential source qualification, known material-source disposition, exact-edition acceptance or owner issue approval. Record missing-source effects and narrow unsupported conclusions. Retain all unrelated gates and current holds.

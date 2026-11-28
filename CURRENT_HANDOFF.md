@@ -1,5 +1,10 @@
 # Salus Solutions — Current Handoff
 
+## Local process-improvement candidate — 28 November 2026
+
+Owner directed recording engagement-wide lessons and improving future quality within 24 elapsed hours. Prepared member-neutral SALUS-ASSESSMENT-24H-LESSONS-001 across existing Charter, clock, lessons, production, startup and agent records; corrected obsolete four-file clock wording. Private case lessons and evidence are excluded from repository content. Local base is approved b79602e9bd4a8c7a3148ec0533b8dc57052712f2, whose tree equals governed merge b2330a4c20a332b7403d5a9932a883dc21abd527. Separate exact-revision publication and promotion remain required. No closed report change, retrospective deadline reset, new source approval, operational deployment or reader activation. Validation records and case closeout remain private. Future performance must be measured rather than assumed.
+
+
 ## Local bounded source release candidate — 28 November 2026
 
 Prepared SALUS-LEVEL1A-BOUNDED-SOURCE-001 and crosswalks under owner direction to resolve source coverage without low-value refinement. Base tree equals governed merge de9ac2497fb2efade77dc5e0e5bd1c84dbdfb4c1 (tree 1d130a8b3d858f117625d25d02f4bcf40d39c165); local parent is its authorized exact-head ancestor 831d20c5749294b55bdf5c75c043922f7d9ec910 with that same tree. This member-neutral policy candidate awaits separate exact-revision publication and promotion. Private engagement source dispositions and unchanged report remain separate. No corpus completion, operational acceptance, qualified new use, reader activation or sending claimed.
