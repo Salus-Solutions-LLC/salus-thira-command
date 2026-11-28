@@ -1,5 +1,10 @@
 # Salus Solutions — Current Handoff
 
+## 28 November 2026 Central — White paper learning and 24 hour workflow
+
+Owner approved the shared Charter update and checked merge. `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` defines the original 24-hour production target for a new or materially revised white paper. Capture lessons from every paper and reuse applicable, qualified lessons across Salus chats and projects. The next white paper is the first measured use. Existing research, source, rights, Library, release and operational holds remain in force.
+
+
 ## Local process-improvement candidate — 28 November 2026
 
 Owner directed recording engagement-wide lessons and improving future quality within 24 elapsed hours. Prepared member-neutral SALUS-ASSESSMENT-24H-LESSONS-001 across existing Charter, clock, lessons, production, startup and agent records; corrected obsolete four-file clock wording. Private case lessons and evidence are excluded from repository content. Local base is approved b79602e9bd4a8c7a3148ec0533b8dc57052712f2, whose tree equals governed merge b2330a4c20a332b7403d5a9932a883dc21abd527. Separate exact-revision publication and promotion remain required. No closed report change, retrospective deadline reset, new source approval, operational deployment or reader activation. Validation records and case closeout remain private. Future performance must be measured rather than assumed.

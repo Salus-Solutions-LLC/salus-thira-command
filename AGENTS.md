@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+## White paper learning and production [SAL-D141 extension]
+
+Use `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` at entry, handoff and closeout. Track the original clock for a verified owner-review Word copy of a new or materially revised paper. Record and reuse lessons from every paper under SAL-D025 across Salus chats and projects. Preserve both research passes and all applicable quality and release gates.
+
 ## Assessment delivery lesson controls
 
 At assessment entry apply SALUS-ASSESSMENT-24H-LESSONS-001 in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md`: verify prerequisites and source basis, retain the original clock, plan material batches and eight distinct substantive reviews, produce one integrated report, perform terminal editorial/format acceptance and verify a working attachment/download. Stop optional low-return repair/refinement; disclose remaining mandatory gates. Preserve qualification, human-release and access restrictions. Record actual timing and quality; no guarantee or enforcement claim from policy adoption alone.
