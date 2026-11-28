@@ -1,0 +1,15 @@
+# Private manifest historical marker-read proposal
+
+28 November 2026. This local candidate reads existing telemetry for failed run 46173355465, attempt 1, in its fixed 17:59:00–18:16:30 UTC interval. It does not retry or rerun that export.
+
+Use the existing protected workflow identity and its existing roles. No staff device-code sign-in, registration, new consent or permission grant is added. Existing access may be insufficient; stop on denial rather than expanding it. The existing historical-recovery helpers establish the schema and safe-read pattern, but their immutable references concern another historical operation and are not repurposed or replayed.
+
+Verify the Azure CLI context remains the expected tenant, subscription and service principal selected by the existing protected environment before requesting tokens. This does not verify or grant additional data roles. The workspace is explicitly prebound from the governed infrastructure and historical recovery records; absence of markers there does not prove absence from all possible destinations.
+
+The proposed action is limited to three resource GET requests: exact workspace metadata, known log-table metadata, and one projected marker query. The read budget is 120 seconds, each HTTP read at most 30 seconds, with no automatic retry. Credential commands are independently bounded to 30 seconds; the workflow has a five-minute ceiling. Reject redirects, oversized or partial responses, unknown markers, unexpected fields and out-of-window records. A query reaching 81 rows fails the 80-row acceptance bound. Zero markers means no diagnostic markers found; it does not prove the export succeeded.
+
+Only fixed approved steps, stages, exception types, guard codes and boolean control markers may appear in the workflow output. Do not publish raw messages, source IDs, source bodies, workspace identities, tokens or arbitrary error text. No artifact upload, database access, audit-receipt write, Azure job creation/start/deletion, deployment, runtime change, reader activation or source export is included.
+
+The new dated activation binds the controller, workflow, tests and unchanged imported helpers. Pull requests validate fixtures and source bindings only. A separately authorized merge changing this activation can reach the protected environment gate for one attempt. No manual dispatch or rerun is permitted. Exact publication, promotion and the single protected read retain their separate approval gates. A successful diagnostic does not establish source coverage, qualification, report acceptance or permission to send.
+
+API contracts were checked against Microsoft's [workspace GET reference](https://learn.microsoft.com/en-us/rest/api/loganalytics/workspaces/get?view=rest-loganalytics-2023-09-01) and [Log Analytics response format](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/api/response-format). Workspace resource IDs are resource-relative; query HTTP 200 responses can still carry partial errors. The implementation validates both distinctions and rejects partial output.
