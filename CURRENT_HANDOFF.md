@@ -1,5 +1,9 @@
 # Salus Solutions — Current Handoff
 
+## Local candidate — all-task cost and value requirement, 28 November 2026
+
+Owner authorized extending SAL-D153 to prohibit spending money on effort with insufficient incremental value across every Salus task. Charter, decision, production, startup and agent instructions are aligned; approved-artifact and authority coverage records accompany the candidate. The change is policy only, based on governed head 970d9e8ee557b05091c8a49acef175ada069b665. Local validation is recorded separately. Publication and promotion remain unapproved. No deployment, report regeneration, new source review, protected execution, spending commitment, reader activation or external sending follows. Existing holds and unresolved assurance gates remain unchanged.
+
 ## 28 November 2026 — Fresh private manifest proposal after merged retry repair
 
 PR #1321 merged exact authorized head 4df63a33ebe0c5b8e8688a9b334bc51736d2398d as 632db571762efbab3cef4c52d1de5170e48296c7 after ten triggered workflows passed. No protected execution followed. A subsequent local review found the completion verifier rejects repeated fixed progress-step markers. The candidate separates diagnostic markers from completion assertions and preserves strict completion checks, with regression coverage. It also prepares a separately dated, source/controller-bound one-use activation and protected workflow. The consumed activation is unchanged; no replay, source content export, access grant, reader activation or production change. Publication, promotion and execution remain separate owner decisions. See docs/private-manifest-fresh-execution-proposal-20261128.md. The prior historical failure's exact root cause remains unestablished; an approved future run may still stop at another guard. No Library coverage, qualification or report release follows from code validation or metadata export alone.

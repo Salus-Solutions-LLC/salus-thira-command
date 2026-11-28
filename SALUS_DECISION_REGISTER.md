@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## SAL-D153 extension — Cost and value for all work
+
+Owner direction received 28 November 2026. Extend the existing assessment review-stop requirement to every task through the Charter section "Cost and value of effort for every task". Require a concrete incremental benefit, proportionate bounded effort, reuse of verified work, and stopping optional work at diminishing returns. Preserve mandatory gates, honest open-item reporting and protected-action authorization. The assistant verifies ordinary conformance without a new owner attestation. This exact implementation is a local candidate pending governed publication and promotion; it does not establish operational execution or authorize sending, reader activation or spending.
+
 ## Single integrated assessment report requirement [SAL-D154]
 
 Owner direction received 27 November 2026. SALUS-ASSESSMENT-SINGLE-REPORT-001 amends SALUS-ASSESSMENT-STRUCTURE-001. Every new assessment and material reassessment shall deliver one integrated SalCAPA™ assessment report as the normal Protected Member report. SalINTEL™, SalTHIRA™ and SalOPS™ remain mandatory, distinct analytical functions within the assessment and its controlled evidence record. They are not three additional compulsory client files. Preserve the approved six-step SalTHIRA method, five mission areas, all required capability and professional-lens screens, same-level qualification and the evidence-to-decision chain. An expressly commissioned separate component report remains possible within its approved scope; it is not the default delivery requirement.
