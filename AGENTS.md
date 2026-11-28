@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+
+## Every-task lessons and 24-hour delivery [SAL-D155]
+
+Apply the Charter and startup protocol across all Salus chats and projects. Consult and apply relevant approved lessons at startup, preserve the original 24-elapsed-hour deadline from authorized task acceptance, and record evidence, lessons and next actions in the existing task record at closeout or deadline. Escalate blocked delivery by that deadline, with verified progress and a recorded breach. Follow governed review for transferable improvements, preserve access boundaries and check effectiveness in later work.
 ## White paper learning and production [SAL-D141 extension]
 
 Use `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` at entry, handoff and closeout. Track the original clock for a verified owner-review Word copy of a new or materially revised paper. Record and reuse lessons from every paper under SAL-D025 across Salus chats and projects. Preserve both research passes and all applicable quality and release gates.

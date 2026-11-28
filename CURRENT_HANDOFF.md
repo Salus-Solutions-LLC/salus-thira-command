@@ -1,5 +1,11 @@
 # Salus Solutions — Current Handoff
 
+
+## Local candidate — every-task lessons and 24-hour delivery, 28 November 2026
+
+Marc directed recording and applying lessons from each Salus task across chats and projects, with high-quality delivery within 24 hours. Prepared SAL-D155 in the Charter, aligned the decision, artifact, startup and agent records, and regenerated the authority index. The exact candidate awaits authorization for public publication and protected promotion. Existing task and learning records support use of the requirement. Operational enforcement across chats has not been verified.
+
+Lesson from this task. GitHub returned empty text for the oversized handoff, so the task used a local Git object verified against the repository's blob identity. At startup on future Charter work, resolve missing authority content by checking its exact object identity against a governed checkout before relying on a copy. The model reminder followed the first read-only lookup. Put the reminder in the opening startup message on later governance tasks.
 ## 28 November 2026 Central — White paper learning and 24 hour workflow
 
 Owner approved the shared Charter update and checked merge. `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` defines the original 24-hour production target for a new or materially revised white paper. Capture lessons from every paper and reuse applicable, qualified lessons across Salus chats and projects. The next white paper is the first measured use. Existing research, source, rights, Library, release and operational holds remain in force.
