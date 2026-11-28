@@ -1,5 +1,10 @@
 # Salus agent execution requirements
 
+## Assessment template and startup implementation route
+
+Apply the startup checklist at `templates/ASSESSMENT_STARTUP_CHECKLIST.md` and its unpopulated task-record template. The integrated Word and three internal analytical authoring candidates are produced by `proposals/assessment_delivery_templates/build_candidates.py` under its pinned-reference `proposals/assessment_delivery_templates/artifact.md` contract. Do not generate four compulsory client reports or fill review/approval fields without evidence. Keep the original clock and use current level/band, source qualification, formatting and human release gates. Candidate source and binary adoption are separate from runtime deployment; preserve all existing holds and issued reports.
+
+
 
 ## Every-task lessons and 24-hour delivery [SAL-D155]
 

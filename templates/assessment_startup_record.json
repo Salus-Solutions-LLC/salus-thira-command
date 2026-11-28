@@ -1,0 +1,345 @@
+{
+  "schema": "salus-assessment-startup-1",
+  "template_status": "Unpopulated; not evidence of performed work or permission to start/release",
+  "task_id": "",
+  "instruction_reference": "",
+  "objective": "",
+  "decision_unit": "",
+  "included_units": [],
+  "excluded_units": [],
+  "affected_people": [],
+  "assessment_level": "",
+  "assessment_band": "",
+  "prerequisite_status": {
+    "state": "unverified",
+    "evidence_reference": ""
+  },
+  "model_reminder": {
+    "assessments": "GPT-6.2 Astra at highest available reasoning setting",
+    "other_tasks": "GPT-6.1 Sol Medium",
+    "shown_at": null
+  },
+  "clock": {
+    "timezone": "America/Chicago",
+    "accepted_at": null,
+    "original_deadline_at": null,
+    "actual_return_at": null,
+    "elapsed_hours": null,
+    "breach": null,
+    "rule": "24 elapsed hours from acceptance; no reset for versions, waits or failures"
+  },
+  "authorities": {
+    "charter_revision": "",
+    "decision_register_reference": "",
+    "handoff_reference": "",
+    "approved_artifact_reference": "",
+    "startup_protocol_reference": ""
+  },
+  "entry_checks": [
+    {
+      "check": "Scope decision and authorized level/band",
+      "state": "pending",
+      "evidence_reference": "",
+      "owner_role": "",
+      "decision_effect_if_missing": ""
+    },
+    {
+      "check": "Lawful access to readable material originals",
+      "state": "pending",
+      "evidence_reference": "",
+      "owner_role": "",
+      "decision_effect_if_missing": ""
+    },
+    {
+      "check": "Qualified-review availability",
+      "state": "pending",
+      "evidence_reference": "",
+      "owner_role": "",
+      "decision_effect_if_missing": ""
+    },
+    {
+      "check": "Source basis and unknown-source effects",
+      "state": "pending",
+      "evidence_reference": "",
+      "owner_role": "",
+      "decision_effect_if_missing": ""
+    },
+    {
+      "check": "Real artifact delivery route",
+      "state": "pending",
+      "evidence_reference": "",
+      "owner_role": "",
+      "decision_effect_if_missing": ""
+    },
+    {
+      "check": "Capacity and original 24-hour deadline",
+      "state": "pending",
+      "evidence_reference": "",
+      "owner_role": "",
+      "decision_effect_if_missing": ""
+    }
+  ],
+  "source_basis": {
+    "mode": "undecided",
+    "cutoff": null,
+    "bounded_level1a_authority_reference": "",
+    "limits_in_report_reference": "",
+    "named_material_originals_reference": "",
+    "known_material_contrary_dispositions_reference": "",
+    "qualification_ledger_reference": "",
+    "unreviewed_locations": [],
+    "unknown_source_effect": ""
+  },
+  "streams": [
+    {
+      "name": "Member documents and intake",
+      "state": "pending",
+      "actual_portions_reference": "",
+      "rights_currency_limits_reference": "",
+      "material_gap_dispositions_reference": ""
+    },
+    {
+      "name": "Knowledge Library",
+      "state": "pending",
+      "actual_portions_reference": "",
+      "rights_currency_limits_reference": "",
+      "material_gap_dispositions_reference": ""
+    },
+    {
+      "name": "Public and OSINT sources",
+      "state": "pending",
+      "actual_portions_reference": "",
+      "rights_currency_limits_reference": "",
+      "material_gap_dispositions_reference": ""
+    },
+    {
+      "name": "Thought-leader and expert methods",
+      "state": "pending",
+      "actual_portions_reference": "",
+      "rights_currency_limits_reference": "",
+      "material_gap_dispositions_reference": ""
+    }
+  ],
+  "checkpoints": [
+    {
+      "elapsed_hour": 2,
+      "state": "pending",
+      "decision": "",
+      "evidence_reference": "",
+      "blocker_owner_role": "",
+      "next_proof": "",
+      "predicted_deadline_breach": null
+    },
+    {
+      "elapsed_hour": 8,
+      "state": "pending",
+      "decision": "",
+      "evidence_reference": "",
+      "blocker_owner_role": "",
+      "next_proof": "",
+      "predicted_deadline_breach": null
+    },
+    {
+      "elapsed_hour": 14,
+      "state": "pending",
+      "decision": "",
+      "evidence_reference": "",
+      "blocker_owner_role": "",
+      "next_proof": "",
+      "predicted_deadline_breach": null
+    },
+    {
+      "elapsed_hour": 18,
+      "state": "pending",
+      "decision": "",
+      "evidence_reference": "",
+      "blocker_owner_role": "",
+      "next_proof": "",
+      "predicted_deadline_breach": null
+    },
+    {
+      "elapsed_hour": 22,
+      "state": "pending",
+      "decision": "",
+      "evidence_reference": "",
+      "blocker_owner_role": "",
+      "next_proof": "",
+      "predicted_deadline_breach": null
+    },
+    {
+      "elapsed_hour": 24,
+      "state": "pending",
+      "decision": "",
+      "evidence_reference": "",
+      "blocker_owner_role": "",
+      "next_proof": "",
+      "predicted_deadline_breach": null
+    }
+  ],
+  "substantive_reviews": [
+    {
+      "number": 1,
+      "purpose": "Source coverage",
+      "state": "not_performed",
+      "examined_record_reference": "",
+      "evidence_reference": "",
+      "result": "",
+      "correction_or_reason_to_retain": "",
+      "performed_by_role": "",
+      "review_time": null
+    },
+    {
+      "number": 2,
+      "purpose": "Qualification and provenance",
+      "state": "not_performed",
+      "examined_record_reference": "",
+      "evidence_reference": "",
+      "result": "",
+      "correction_or_reason_to_retain": "",
+      "performed_by_role": "",
+      "review_time": null
+    },
+    {
+      "number": 3,
+      "purpose": "Methodology and assumptions",
+      "state": "not_performed",
+      "examined_record_reference": "",
+      "evidence_reference": "",
+      "result": "",
+      "correction_or_reason_to_retain": "",
+      "performed_by_role": "",
+      "review_time": null
+    },
+    {
+      "number": 4,
+      "purpose": "Scenario and capability logic",
+      "state": "not_performed",
+      "examined_record_reference": "",
+      "evidence_reference": "",
+      "result": "",
+      "correction_or_reason_to_retain": "",
+      "performed_by_role": "",
+      "review_time": null
+    },
+    {
+      "number": 5,
+      "purpose": "Coordination and affected people",
+      "state": "not_performed",
+      "examined_record_reference": "",
+      "evidence_reference": "",
+      "result": "",
+      "correction_or_reason_to_retain": "",
+      "performed_by_role": "",
+      "review_time": null
+    },
+    {
+      "number": 6,
+      "purpose": "Alternatives and unintended consequences",
+      "state": "not_performed",
+      "examined_record_reference": "",
+      "evidence_reference": "",
+      "result": "",
+      "correction_or_reason_to_retain": "",
+      "performed_by_role": "",
+      "review_time": null
+    },
+    {
+      "number": 7,
+      "purpose": "Operational legal and financial reasoning",
+      "state": "not_performed",
+      "examined_record_reference": "",
+      "evidence_reference": "",
+      "result": "",
+      "correction_or_reason_to_retain": "",
+      "performed_by_role": "",
+      "review_time": null
+    },
+    {
+      "number": 8,
+      "purpose": "Evidence to decision and report consistency",
+      "state": "not_performed",
+      "examined_record_reference": "",
+      "evidence_reference": "",
+      "result": "",
+      "correction_or_reason_to_retain": "",
+      "performed_by_role": "",
+      "review_time": null
+    }
+  ],
+  "editorial_format_review": {
+    "state": "not_performed",
+    "exact_artifact_sha256": "",
+    "evidence_reference": "",
+    "heading_wording_hierarchy_spacing": "pending",
+    "prose_clarity_consistency": "pending",
+    "every_page_review": "pending",
+    "renderer_and_limits": "",
+    "links_accessibility_tables_controls": "pending"
+  },
+  "source_use_decisions": {
+    "new_or_expanded_uses": [],
+    "qualification_state": "unverified",
+    "human_events_reference": "",
+    "ordinary_assistant_checks": "Assistant-owned; no owner compliance attestation"
+  },
+  "outputs": {
+    "client_report": "One integrated SalCAPA assessment",
+    "internal_records": [
+      "SalINTEL evidence",
+      "SalTHIRA risk and capability",
+      "SalOPS options and proof"
+    ],
+    "candidate_paths": [],
+    "approved_template_revision": "",
+    "financial_worksheet_reference": "",
+    "actual_delivery_route": "",
+    "delivery_verification_reference": ""
+  },
+  "holds": {
+    "reader": "disabled",
+    "sending": "not_authorized",
+    "operations": "not_authorized",
+    "protected_actions": "not_authorized"
+  },
+  "release": {
+    "source_basis_acceptance": "pending",
+    "technical_artifact_acceptance": "pending",
+    "owner_exact_edition_approval": "pending",
+    "permission_to_send": "not_granted",
+    "actual_issue_receipt": "",
+    "member_approval": "not_obtained",
+    "approval_basis": "",
+    "implementation": "not_verified"
+  },
+  "value_checkpoint": {
+    "next_material_benefit": "",
+    "smallest_sufficient_action": "",
+    "effort_bound": "",
+    "stop_condition": "",
+    "open_mandatory_gates": []
+  },
+  "performance": {
+    "decision_changing_late_sources": null,
+    "report_builds": null,
+    "render_cycles": null,
+    "human_decision_wait_hours": null,
+    "material_defects_before_return": null,
+    "material_defects_after_return": null,
+    "cost_status": "unknown unless evidenced"
+  },
+  "startup_disposition": {
+    "state": "not_started",
+    "authority_and_scope": "",
+    "remaining_blockers": [],
+    "owner_role": "",
+    "next_action": ""
+  },
+  "lessons_reuse": {
+    "state": "pending",
+    "retrieved_qualified_lesson_references": [],
+    "applicability_and_reuse_or_exclusion_reference": "",
+    "closeout_lesson_record_reference": "",
+    "governed_transfer_disposition_reference": "",
+    "effectiveness_measurement_reference": ""
+  }
+}
