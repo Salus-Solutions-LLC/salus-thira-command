@@ -1,5 +1,10 @@
 # Salus Solutions — Decision Register
 
+## Proposed bounded Level 1A source basis
+
+Owner direction received 28 November 2026 to resolve the source-coverage requirement through the shortest responsible path without low-value refinement. SALUS-LEVEL1A-BOUNDED-SOURCE-001 proposes a controlled Level 1A alternative to complete-corpus coverage as a release prerequisite. Consequential source qualification, known material original/contrary dispositions, narrowing unsupported conclusions, exact-edition acceptance and owner issue approval remain mandatory. This local candidate changes no engagement status before promotion; it grants no external issue, reader activation or protected execution.
+
+
 ## SAL-D153 extension — Cost and value for all work
 
 Owner direction received 28 November 2026. Extend the existing assessment review-stop requirement to every task through the Charter section "Cost and value of effort for every task". Require a concrete incremental benefit, proportionate bounded effort, reuse of verified work, and stopping optional work at diminishing returns. Preserve mandatory gates, honest open-item reporting and protected-action authorization. The assistant verifies ordinary conformance without a new owner attestation. This exact implementation is a local candidate pending governed publication and promotion; it does not establish operational execution or authorize sending, reader activation or spending.

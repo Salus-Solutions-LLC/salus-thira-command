@@ -1,5 +1,10 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Bounded Level 1A source basis crosswalk
+
+Apply SALUS-LEVEL1A-BOUNDED-SOURCE-001 in the Charter only after its governed promotion. It permits an explicitly recorded bounded Level 1A source basis instead of complete-corpus coverage as a release prerequisite; it does not declare full coverage complete or waive consequential source qualification, known material-source disposition, exact-edition acceptance or owner issue approval. Record missing-source effects and narrow unsupported conclusions. Retain all unrelated gates and current holds.
+
+
 ## All-task cost and value control [SAL-D153 extension]
 
 Apply the Charter's "Cost and value of effort for every task" requirement at entry, material additional work cycles and handoff. Identify the next concrete benefit and smallest sufficient action, bound effort, reuse unchanged verified results, and stop optional low-return work. Record the rationale and remaining gates in the existing task account; do not require owner attestation of routine compliance. Mandatory quality and human/protected-action gates remain. A policy amendment alone does not establish execution or authorize new spending, resumption, reader activation or sending.

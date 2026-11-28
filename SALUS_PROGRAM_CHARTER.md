@@ -1,5 +1,16 @@
 # Salus Solutions — Master Program Charter
 
+## Bounded source coverage for Level 1A [SALUS-LEVEL1A-BOUNDED-SOURCE-001]
+
+A Level 1A document assessment may use an explicitly bounded source basis when complete Library or OSINT corpus consideration is unavailable or disproportionate to the decision. This is a narrow alternative to the complete-corpus release prerequisite, not completion of that prerequisite. Broader consideration remains the default research objective. It does not authorize omission of a known material source or unresolved contradiction merely to save time. It does not permit a comprehensive-corpus, current-capability, legal-compliance or operational-readiness claim.
+
+Before issue, the existing engagement record shall identify the decision unit and source cutoff, supplied originals and editions actually reviewed, relied-on source uses and qualification limits, public/contrary searches actually completed, unavailable or unreviewed locations, and the effect of each material uncertainty. Every consequential source use must retain qualified human approval, rights and applicability. Named material originals and known material contrary evidence must receive a disposition. An unresolved gap that defeats a conclusion requires narrowing or withholding that conclusion; disclosure alone cannot validate it. Unknown corpus contents remain an explicit residual uncertainty, not a finding that no contrary evidence exists.
+
+The assistant prepares a finding-by-finding impact disposition using retained evidence and identifies any conclusion requiring additional review. A qualified Salus source reviewer decides any new or expanded consequential source use. No new approval of unchanged uses or attestation of routine assistant compliance is required. Reuse existing verified review and exact-file evidence within its recorded limits. Preserve findings, worksheet and formatting unless a material disposition requires a change.
+
+State in the report that the assessment is bounded and complete-corpus coverage was not established. An unresolved implementation or authority question may remain a finding; do not endorse the affected procedure as approved or demonstrated. Exact-edition acceptance, owner approval of external issue, privacy, handling, competent-authority and other human gates remain. This alternative supersedes conflicting complete-corpus-before-release wording only for an explicitly recorded Level 1A bounded assessment after this amendment is promoted. It grants no reader activation, access expansion, sending or protected execution.
+
+
 ## Cost and value of effort for every task [SAL-D153 extension]
 
 Owner direction received 28 November 2026. Salus shall not spend the owner's money on effort whose expected incremental benefit does not justify its cost, delay and burden. This requirement applies to every work task, including assessments, research, planning, writing, administration, software and assurance. It extends the assessment review-stop rule to all work; it does not depend on waiting for Protected Member feedback.
