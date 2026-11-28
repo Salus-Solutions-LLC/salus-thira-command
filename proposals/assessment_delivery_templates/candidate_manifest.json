@@ -1,0 +1,96 @@
+[
+  {
+    "product": "SalCAPA",
+    "file": "SalCAPA_Integrated_Assessment_Template.docx",
+    "sha256": "bea48a7782c1952dcae953cf027cdc91b62b7e7822039787818799e64d9d3d4f",
+    "purpose": "integrated client report",
+    "changed_parts": [
+      "docProps/core.xml",
+      "word/document.xml",
+      "word/styles.xml",
+      "word/settings.xml"
+    ],
+    "reference_sha256": "a1fae0f2187c0b7de74246de70203b6f40f172434bc197127ef30e907153d3a1",
+    "capability_source_sha256": "29b896804c44b56d5a32ba377fe557b676649fac88c83d674be77ea088b81ff8",
+    "status": "Unpopulated candidate; no release or operational acceptance",
+    "pages": 10,
+    "blank_second_page": true,
+    "editable_financial_controls": 23,
+    "native_anchor_links": 8,
+    "reference_package_preservation": "All noneditable parts byte-identical; all section geometry canonical-equal",
+    "preview": "Headless LibreOffice using bundled renderer; native Word fields/layout and populated release acceptance remain separate",
+    "adoption_state": "Local unpopulated successor candidate; not globally deployed or released"
+  },
+  {
+    "product": "SalINTEL",
+    "file": "SalINTEL_Internal_Evidence_Template.docx",
+    "sha256": "2964e7c0ef0b7c0b105e2ddb7a5cb5e62544c6b769e7ce1be733c713f661bccc",
+    "purpose": "restricted internal authoring record",
+    "changed_parts": [
+      "docProps/core.xml",
+      "word/document.xml",
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/header1.xml",
+      "word/header3.xml"
+    ],
+    "reference_sha256": "a1fae0f2187c0b7de74246de70203b6f40f172434bc197127ef30e907153d3a1",
+    "capability_source_sha256": "29b896804c44b56d5a32ba377fe557b676649fac88c83d674be77ea088b81ff8",
+    "status": "Unpopulated candidate; no release or operational acceptance",
+    "pages": 4,
+    "blank_second_page": true,
+    "editable_financial_controls": 0,
+    "native_anchor_links": 0,
+    "reference_package_preservation": "All noneditable parts byte-identical; all section geometry canonical-equal",
+    "preview": "Headless LibreOffice using bundled renderer; native Word fields/layout and populated release acceptance remain separate",
+    "adoption_state": "Local unpopulated successor candidate; not globally deployed or released"
+  },
+  {
+    "product": "SalTHIRA",
+    "file": "SalTHIRA_Internal_Risk_Template.docx",
+    "sha256": "83971d5df6c7a79a4a332892c4eea3fbf3e2f73a28d97c0d7a3157d1948af97c",
+    "purpose": "restricted internal authoring record",
+    "changed_parts": [
+      "docProps/core.xml",
+      "word/document.xml",
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/header1.xml",
+      "word/header3.xml"
+    ],
+    "reference_sha256": "a1fae0f2187c0b7de74246de70203b6f40f172434bc197127ef30e907153d3a1",
+    "capability_source_sha256": "29b896804c44b56d5a32ba377fe557b676649fac88c83d674be77ea088b81ff8",
+    "status": "Unpopulated candidate; no release or operational acceptance",
+    "pages": 7,
+    "blank_second_page": true,
+    "editable_financial_controls": 0,
+    "native_anchor_links": 0,
+    "reference_package_preservation": "All noneditable parts byte-identical; all section geometry canonical-equal",
+    "preview": "Headless LibreOffice using bundled renderer; native Word fields/layout and populated release acceptance remain separate",
+    "adoption_state": "Local unpopulated successor candidate; not globally deployed or released"
+  },
+  {
+    "product": "SalOPS",
+    "file": "SalOPS_Internal_Options_Template.docx",
+    "sha256": "9509d260b43fcd7252512adda05834aad6162acf152e357248a278f79a17ddf0",
+    "purpose": "restricted internal authoring record",
+    "changed_parts": [
+      "docProps/core.xml",
+      "word/document.xml",
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/header1.xml",
+      "word/header3.xml"
+    ],
+    "reference_sha256": "a1fae0f2187c0b7de74246de70203b6f40f172434bc197127ef30e907153d3a1",
+    "capability_source_sha256": "29b896804c44b56d5a32ba377fe557b676649fac88c83d674be77ea088b81ff8",
+    "status": "Unpopulated candidate; no release or operational acceptance",
+    "pages": 5,
+    "blank_second_page": true,
+    "editable_financial_controls": 0,
+    "native_anchor_links": 0,
+    "reference_package_preservation": "All noneditable parts byte-identical; all section geometry canonical-equal",
+    "preview": "Headless LibreOffice using bundled renderer; native Word fields/layout and populated release acceptance remain separate",
+    "adoption_state": "Local unpopulated successor candidate; not globally deployed or released"
+  }
+]

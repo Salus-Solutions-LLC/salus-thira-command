@@ -1,5 +1,12 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Assessment startup checklist and template route
+
+For an assessment or material reassessment, use `templates/ASSESSMENT_STARTUP_CHECKLIST.md` after reading the five controlling records. Copy `templates/assessment_startup_record.json` into the existing restricted task account; populate actual evidence and leave unperformed reviews/approvals unverified. Do not write Member task records into this repository. Record original acceptance/deadline, source basis, access/capacity/reviewer gaps, eight substantive review purposes, terminal editorial/format proof, hours2/8/14 dispositions, working Word delivery, cost/value stop conditions and separate issue gates.
+
+Use `proposals/assessment_delivery_templates/build_candidates.py` and its `proposals/assessment_delivery_templates/artifact.md` contract for the integrated client template plus internal SalINTEL/SalTHIRA/SalOPS working templates. Preserve authorized level/band and sequential prerequisites, five mission areas, six steps, 32 capability dispositions, qualified uses, one financial worksheet and current formatting. The previous level-band builder is historical-reference-only. This rollout remains a candidate until exact-revision promotion and binary adoption; it does not change application generators, issued reports, reader state or deployment. Existing startup obligations remain; packaging contradictions defer to SAL-D154.
+
+
 
 ## Every-task lessons and 24-hour delivery [SAL-D155]
 

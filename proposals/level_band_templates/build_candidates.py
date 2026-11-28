@@ -161,4 +161,11 @@ def build() -> None:
 
 
 if __name__ == "__main__":
-    build()
+    # Preserve historical reconstruction on explicit request; new delivery is integrated.
+    import sys
+    if sys.argv[1:] == ['--historical-reference-only']:
+        build()
+    else:
+        raise SystemExit('Historical four-report candidate builder is retired for new delivery. '
+                         'Use proposals/assessment_delivery_templates/build_candidates.py. '
+                         'Historical reconstruction requires --historical-reference-only.')

@@ -9,17 +9,17 @@
     "AGENTS.md"
   ],
   "sources": {
-    "AGENTS.md": "b62c3a22f2aa5dbf17ad4f9fef2c70191c22846c62e2aa0e9ab0b19e047a846a",
-    "APPROVED_ARTIFACTS.md": "ec1b780e78ae64d067a374d0876b6a47298a032a0743d60ab3f4484339035ad9",
+    "AGENTS.md": "c398ccdb75ec2ee733eab8436e7b69e8e22cddc772c176b3d84b5bf1d02fcd12",
+    "APPROVED_ARTIFACTS.md": "80af02b6c8ef71c2bfcee1837c424691101f31f5afbc2aaaffeea11f66283987",
     "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "effddde922de4cd396373e0462197c05fc60301529bfac39b3e0ed9946826fa2",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
     "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md": "8e49250c535ee790e37b977e9fd242effe471da9e6e99fdcd5e01899e92b1f47",
     "SALUS_ASSESSMENT_REPORT_PURPOSE_AND_EDITORIAL_STANDARD.md": "918967ad5bf2a7c3657631ec175ace57f7ad28f7c1dc84ed37a17387acd997aa",
     "SALUS_ASSESSMENT_REVIEW_HISTORY_STANDARD.md": "647b6dbf3bf03242c3dcad648989bd4bf9627d1acea282557f8ce87773b55961",
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
-    "SALUS_CHAT_STARTUP_PROTOCOL.md": "9880b032fee750530ab27eb4910e4b0178949e42c4a4303abac9af0421249490",
+    "SALUS_CHAT_STARTUP_PROTOCOL.md": "c796925ce724b74b21268f19cac737205bba5c276fbbbb2aebe6ded56fd2964f",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "8752a8a1f1dc5a13514d0da8992fb8241bb964e40c98f3a34ff0eca1d4078b85",
-    "SALUS_DECISION_REGISTER.md": "107b8fadab51a3ab4dd0b44f874231b9ae6d3dc9d6accae9323ce453e50e2b71",
+    "SALUS_DECISION_REGISTER.md": "d639df2bd4908de3e8897cdd0bff261abacbace314884a23d0c8ccef491f3d88",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "93c306729dffe3d18d19157be16c8dfb82b4963caa1c84b1012e1da07f04a917",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -58,7 +58,9 @@
     "proposals/SALUS_LEVEL_PACKAGE_BUSINESS_MODEL_CANDIDATE_20260929.md": "8ba9e5fb4c83317668e2c20c95b82f85f2c02bb7962332bed1a6184c12d38ca0",
     "proposals/SALUS_MULTIDISCIPLINARY_ASSURANCE_REVIEW_20260928.md": "3971653f82eb5fb894240e7a7b0454067b3ec1ccc104a0d703512c11272bd718",
     "proposals/SALUS_ORGANIZATIONAL_HEALTH_ASSESSMENT_METHOD_20260928.md": "dee03aaf20503eed817769182cb4223252408e9ac7d382cdbea36804b0cec89f",
-    "proposals/level_band_templates/artifact.md": "4555ee49306dafffe4d4a8422fdfb362804cc22335dbc189dd00d0615aa9bae9"
+    "proposals/assessment_delivery_templates/artifact.md": "ae6596bb6b8c922d52c0ad507af036dc4407802ce94ef4ee564680df7536562c",
+    "proposals/level_band_templates/artifact.md": "4555ee49306dafffe4d4a8422fdfb362804cc22335dbc189dd00d0615aa9bae9",
+    "templates/ASSESSMENT_STARTUP_CHECKLIST.md": "f8bd05a7504060dd1e40ca83bf8c8e520bc2d262a65fc286a085423e4145c091"
   },
   "units": [
     {
@@ -70,9 +72,25 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-3db17839d48511f06385116f",
+      "source": "AGENTS.md",
+      "line": 3,
+      "section": "Salus agent execution requirements / Assessment template and startup implementation route",
+      "text_sha256": "49d3c3c4bded8b9bd1e7ff04e492c2aac4b9928f3a5d6a0a99d8fd59cd7bd8e4",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-ccd7cd09f82407853ce66498",
+      "source": "AGENTS.md",
+      "line": 5,
+      "section": "Salus agent execution requirements / Assessment template and startup implementation route",
+      "text_sha256": "56a5532cc12c6345d7fa0e0bba20c4f74305f0d7d4b7c6db9c63b08acd1e6be7",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-ec37393f7331321982d9f8ac",
       "source": "AGENTS.md",
-      "line": 4,
+      "line": 9,
       "section": "Salus agent execution requirements / Every-task lessons and 24-hour delivery [SAL-D155]",
       "text_sha256": "3d1ce3d862342cc3d2c0934a02d91423a08346ad14a988dba440f1a6bdc972a2",
       "decision_ids": [
@@ -82,7 +100,7 @@
     {
       "id": "REQ-333e42bc2ab329fa6f25ae3d",
       "source": "AGENTS.md",
-      "line": 6,
+      "line": 11,
       "section": "Salus agent execution requirements / Every-task lessons and 24-hour delivery [SAL-D155]",
       "text_sha256": "4942a4d68e1e7339a108e976128b418b6fb1a00a7da5e476c7681983f41787b7",
       "decision_ids": []
@@ -90,7 +108,7 @@
     {
       "id": "REQ-03fe02c09954cc2522b2078f",
       "source": "AGENTS.md",
-      "line": 7,
+      "line": 12,
       "section": "Salus agent execution requirements / White paper learning and production [SAL-D141 extension]",
       "text_sha256": "3c94a691b5701ec07ececbf718f2d644752404efc3fba3e2439895a77504f7f4",
       "decision_ids": [
@@ -100,7 +118,7 @@
     {
       "id": "REQ-53deb0c391ff0cda37221f20",
       "source": "AGENTS.md",
-      "line": 9,
+      "line": 14,
       "section": "Salus agent execution requirements / White paper learning and production [SAL-D141 extension]",
       "text_sha256": "c170f9f2784d34e1ff6252e9d030155387a66b490f12024f2bb9b079928c63f3",
       "decision_ids": [
@@ -110,7 +128,7 @@
     {
       "id": "REQ-99a68ff5cd08ba295055e8a6",
       "source": "AGENTS.md",
-      "line": 11,
+      "line": 16,
       "section": "Salus agent execution requirements / Assessment delivery lesson controls",
       "text_sha256": "68e69abe9ab7a0f2539f221bfbdf600382f0ebd06e0b7425c67d9224b7ab7a77",
       "decision_ids": []
@@ -118,7 +136,7 @@
     {
       "id": "REQ-4111149dcd1025191b96be17",
       "source": "AGENTS.md",
-      "line": 13,
+      "line": 18,
       "section": "Salus agent execution requirements / Assessment delivery lesson controls",
       "text_sha256": "61677cc325cb7a7573c09d7aa55ca73baefbf9bf00452db00527b4f16dd62ea9",
       "decision_ids": []
@@ -126,7 +144,7 @@
     {
       "id": "REQ-5b17016314ff50af6e70276f",
       "source": "AGENTS.md",
-      "line": 16,
+      "line": 21,
       "section": "Salus agent execution requirements / Bounded Level 1A source basis crosswalk",
       "text_sha256": "14ca14f6828d25b00fc74a67ecaf73e60c6b57d0a6f61b80b5af7103f8e63e30",
       "decision_ids": []
@@ -134,7 +152,7 @@
     {
       "id": "REQ-3003bc686f65ab6c8d0d0ec8",
       "source": "AGENTS.md",
-      "line": 18,
+      "line": 23,
       "section": "Salus agent execution requirements / Bounded Level 1A source basis crosswalk",
       "text_sha256": "b28a084a1897ffedc47bc2202b096eacc2256b9f6c66ae794e4e4c49018630af",
       "decision_ids": []
@@ -142,7 +160,7 @@
     {
       "id": "REQ-f4290ce924e94a3c100555df",
       "source": "AGENTS.md",
-      "line": 21,
+      "line": 26,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "52c3f2850acd4dc01784c4c779b0526731a2f1222334ce7cfa6cce2b6522d974",
       "decision_ids": [
@@ -152,7 +170,7 @@
     {
       "id": "REQ-c9e9fc135b944404700f060b",
       "source": "AGENTS.md",
-      "line": 23,
+      "line": 28,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "09ef5ce667177145b4b3e9ce36670622a5aaf31961f6bb4e48a5ab0550ea1fdb",
       "decision_ids": []
@@ -160,7 +178,7 @@
     {
       "id": "REQ-65e96f71fe6eac5a5480cdac",
       "source": "AGENTS.md",
-      "line": 25,
+      "line": 30,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "de0a0f60c07203f8b058bc92ec4132b15b8f8846f5c2b80d55d03aa297dcab9d",
       "decision_ids": []
@@ -168,7 +186,7 @@
     {
       "id": "REQ-8fd475c207bf2eaa89402c00",
       "source": "AGENTS.md",
-      "line": 27,
+      "line": 32,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "535bf842fd259b91d10a73308880ce2d3453c7c2492962d5db16e678db65e6ab",
       "decision_ids": []
@@ -176,7 +194,7 @@
     {
       "id": "REQ-9d283c76e83df5787599a904",
       "source": "AGENTS.md",
-      "line": 28,
+      "line": 33,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "70db915cab5c96fa0ffa133276aedc60137050d438d055a3e18da2e89bc85646",
       "decision_ids": []
@@ -184,7 +202,7 @@
     {
       "id": "REQ-a70ff087952ff86a37792072",
       "source": "AGENTS.md",
-      "line": 29,
+      "line": 34,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "95f524385183b148f7b50c50a0588e532f554737525f7a1cbda1b991899c87b4",
       "decision_ids": []
@@ -192,7 +210,7 @@
     {
       "id": "REQ-b4e2b0a7cd88ec8852803028",
       "source": "AGENTS.md",
-      "line": 30,
+      "line": 35,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "6a298a8e5c6b3e2b40526d6c891b45df7fd378ed1e7da31c3117b5dab9f98363",
       "decision_ids": []
@@ -200,7 +218,7 @@
     {
       "id": "REQ-757160168eeed5bbe1f68748",
       "source": "AGENTS.md",
-      "line": 31,
+      "line": 36,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "197a3fafece27e074bbbd1b54fed80b5e7defc09c224e62ed440216476041a7a",
       "decision_ids": []
@@ -208,7 +226,7 @@
     {
       "id": "REQ-c17222d4fadf1cbd48359539",
       "source": "AGENTS.md",
-      "line": 32,
+      "line": 37,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "a449139154350fc995935f5ea78b8a80894e87c573679ca77c4fe3270ea24111",
       "decision_ids": []
@@ -216,7 +234,7 @@
     {
       "id": "REQ-01e989adf6b5b22d9e05dd29",
       "source": "AGENTS.md",
-      "line": 33,
+      "line": 38,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "fec4d9f5da85953079e089817bc8c1866ded03407d652c62f4f5c25eddbfbedb",
       "decision_ids": []
@@ -224,7 +242,7 @@
     {
       "id": "REQ-3ded25e811c67dd281192888",
       "source": "AGENTS.md",
-      "line": 34,
+      "line": 39,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "d72005fa47820ee569d6d5b9ea85abb8e0fee061b508887c77cb3724b7daedae",
       "decision_ids": []
@@ -232,7 +250,7 @@
     {
       "id": "REQ-4d83def577d230c5d1f18c24",
       "source": "AGENTS.md",
-      "line": 35,
+      "line": 40,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "686941c19c4517bacfe4562283e604806360d113d88dc6985bcbf84f4e49fb6e",
       "decision_ids": []
@@ -240,7 +258,7 @@
     {
       "id": "REQ-b0d2b09792df7e372cb4694f",
       "source": "AGENTS.md",
-      "line": 37,
+      "line": 42,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "5f25f5c9734f4b46d4263e74272746f3fe2a0f2ef026cd03104f29fe9a7eab10",
       "decision_ids": [
@@ -250,7 +268,7 @@
     {
       "id": "REQ-dc34b4bba9878a178a76a251",
       "source": "AGENTS.md",
-      "line": 39,
+      "line": 44,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "cafb7d768d08f28245abf37de22d187515e7763001afb87555ce55209a554b90",
       "decision_ids": [
@@ -261,7 +279,7 @@
     {
       "id": "REQ-8a4b77caf41c7a26d47acbba",
       "source": "AGENTS.md",
-      "line": 41,
+      "line": 46,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "a495a7e968bfdb68a2bfe5a2d1c66a516024b08929a22352baabff72ef3b2efe",
       "decision_ids": [
@@ -271,7 +289,7 @@
     {
       "id": "REQ-e8b4b94aaa714e2c1076e458",
       "source": "AGENTS.md",
-      "line": 43,
+      "line": 48,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "69f0f9e28ff1d8581e2072dab7c0f782093630503a7932d1c39a20c28bf69e62",
       "decision_ids": [
@@ -281,7 +299,7 @@
     {
       "id": "REQ-abf0654d33a90e850e5ed7ba",
       "source": "AGENTS.md",
-      "line": 45,
+      "line": 50,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "61b1fe49f7301bf23e1123bb43c9b7af48512d505171ac1184acc1b7a3720aa5",
       "decision_ids": [
@@ -291,7 +309,7 @@
     {
       "id": "REQ-c0569fd2ab71811006abb169",
       "source": "AGENTS.md",
-      "line": 47,
+      "line": 52,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "6acb582453a06fb881be7f77ccffdc026ff39bd634404554c26008438e5d0c7e",
       "decision_ids": [
@@ -301,7 +319,7 @@
     {
       "id": "REQ-74f258ee7fcc308702f75430",
       "source": "AGENTS.md",
-      "line": 49,
+      "line": 54,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "7f4eee0455dff3552bb70e7c855871f97b7a12777389a172833a32736aa34e5d",
       "decision_ids": [
@@ -390,9 +408,17 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-1a50f06df3b9bd0b670ae8a7",
+      "id": "REQ-79e89fe8b8b6cec184d4cd56",
       "source": "APPROVED_ARTIFACTS.md",
       "line": 19,
+      "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
+      "text_sha256": "022ea1a5185887c284be33f2f007b51a7c3034f168af48a438a02734f303fef5",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1a50f06df3b9bd0b670ae8a7",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 20,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "e0c3280a494b6a0d9a826f56ee702a26a3c030ee3af57cdf87ac6474f7e3353d",
       "decision_ids": []
@@ -400,7 +426,7 @@
     {
       "id": "REQ-04a53404241effa084d8dee3",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 20,
+      "line": 21,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "8d3989e4a8fcdd227bf00bc2979b2ec8085d6e00a7fa2061e2d2ee174ad08a09",
       "decision_ids": []
@@ -408,7 +434,7 @@
     {
       "id": "REQ-6d7a105a5df5b755a54a7886",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 21,
+      "line": 22,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "2d14cda6dc2ddc1c57a4cab7d131b7c86635df9e5c28575b8f6d3cc0f83d06b0",
       "decision_ids": [
@@ -418,7 +444,7 @@
     {
       "id": "REQ-9e5ecaef5fa93ea648e862cd",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 22,
+      "line": 23,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "22ea858693d145678fdd871874d37a13bd33ca131a9e757c9ffdb3f7f27b6dfc",
       "decision_ids": [
@@ -428,7 +454,7 @@
     {
       "id": "REQ-df0989fd56b56a75fa63626d",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 23,
+      "line": 24,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "1ea3dfa685527688089e4d361db1f389b150bc666552d4312bfada394ec11197",
       "decision_ids": []
@@ -436,7 +462,7 @@
     {
       "id": "REQ-1fd34257444d44111e61a809",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 24,
+      "line": 25,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "34eb7fbec1d758a821bb883368f23c823b36ef6347771db34261bbcde0b4f236",
       "decision_ids": []
@@ -444,7 +470,7 @@
     {
       "id": "REQ-1da90ccf79486c761a3bc87c",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 25,
+      "line": 26,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "6eb60dbe93b2a1e4e069ccbfa5d9d7702175c9b42fe2ab64611290ae79472627",
       "decision_ids": []
@@ -452,7 +478,7 @@
     {
       "id": "REQ-8fd68140c20b15c3fdd24a14",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 26,
+      "line": 27,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "6b2a352579c06e6f771f38a4f19f2b4969e5bc1a626f9588cf869f2b11b3a4b3",
       "decision_ids": []
@@ -460,7 +486,7 @@
     {
       "id": "REQ-e86e1df58d33a10c21bf53d6",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 27,
+      "line": 28,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "775df5377c3df3d1c568f758c03069e4803b2a68516aea54912e1c8758efc950",
       "decision_ids": [
@@ -470,7 +496,7 @@
     {
       "id": "REQ-113925a68e2a08f9a5379d97",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 28,
+      "line": 29,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "13586122242b8a1d28a3ba68a849c563c932b7c015960c5d9936926b0ecafdd5",
       "decision_ids": [
@@ -480,7 +506,7 @@
     {
       "id": "REQ-154bdd219319a29b7b70609b",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 29,
+      "line": 30,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "39d6aa22ac1b2eb9b97a67356ec9d15428572f8f29546223373da3222a575af1",
       "decision_ids": [
@@ -490,7 +516,7 @@
     {
       "id": "REQ-889c04a83a2d29e6e59c3141",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 30,
+      "line": 31,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "3e0936d69ad85264640d8a840a0b1181d7ca44ba62bbc5dabed4c9edce7c6aa2",
       "decision_ids": [
@@ -500,7 +526,7 @@
     {
       "id": "REQ-e4d0f549d3745d238e8d90f2",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 31,
+      "line": 32,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "2f3639efae38005256d14af529ef89f00f8003469fa01c800898a0a4e0f919d9",
       "decision_ids": [
@@ -510,7 +536,7 @@
     {
       "id": "REQ-093094b9be69b8e8f7abcc0c",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 32,
+      "line": 33,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "aca9842ea5d72465489513e2adfc703d7fad58d284276dc27cae32804a75fca6",
       "decision_ids": [
@@ -520,7 +546,7 @@
     {
       "id": "REQ-5f7eb11be5bda033b76198b0",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 33,
+      "line": 34,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "e6c137527c0b906818b1716588a1357a79d8c34a88b79576ac24f45bb2608f2e",
       "decision_ids": [
@@ -530,7 +556,7 @@
     {
       "id": "REQ-7696e8c08ec6cb24ebbdac01",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 34,
+      "line": 35,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "f13d63d2cc3c6b196100198270e4b9e604f5736319d746cb0545ef7fb5abdbcf",
       "decision_ids": [
@@ -540,7 +566,7 @@
     {
       "id": "REQ-0c5de55c092712370b574a0b",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 35,
+      "line": 36,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "adab651b20ae057b17a25ad63abcad985bc94dea109459d1a49fb3e34dc4f8c0",
       "decision_ids": [
@@ -550,7 +576,7 @@
     {
       "id": "REQ-14543d4c59a6a7bd451ab22d",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 36,
+      "line": 37,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "f0d390be4c6c17d6c36dbbf2588111a524c0e131a38134a8217854e1b713ea4a",
       "decision_ids": [
@@ -560,7 +586,7 @@
     {
       "id": "REQ-6d4d780604533f5d7cc8addd",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 37,
+      "line": 38,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "37973307afeadf890c6cc370cf4f07958e892dddad5dbe585b3af4dbe80ebe2e",
       "decision_ids": [
@@ -570,7 +596,7 @@
     {
       "id": "REQ-94d4083b0e3b37e50dd04ce4",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 38,
+      "line": 39,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "de86bd89b2e427bd6c46070973ab72b15e3a40dc6df162e254a1eb7abfe1f198",
       "decision_ids": [
@@ -581,7 +607,7 @@
     {
       "id": "REQ-ca48df79ccb40d1cb8bde1da",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 39,
+      "line": 40,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "46a3be3e9835ff0b1bd5458d45c327482b675553964c52e821c299b3a2b05349",
       "decision_ids": [
@@ -592,7 +618,7 @@
     {
       "id": "REQ-b663cddbae089a6fb567edc0",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 40,
+      "line": 41,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "3d40b39e041c963b668edc50609b1c97fac218568792fe33dc5045210d78b206",
       "decision_ids": [
@@ -603,7 +629,7 @@
     {
       "id": "REQ-8407597b44c818f9eaf6351b",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 41,
+      "line": 42,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "3acd6b15dd8d9b72c2d413a3735808ac245ec8703dc719bb8017dd42975abbc8",
       "decision_ids": [
@@ -613,7 +639,7 @@
     {
       "id": "REQ-730804d8b9ff726997057f5b",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 42,
+      "line": 43,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "e46e8d5a957e3b4043961dd5cdbf5080c93e032373014b6700bca434c79d904c",
       "decision_ids": [
@@ -624,7 +650,7 @@
     {
       "id": "REQ-62f92e63a15c432d6f86d315",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 43,
+      "line": 44,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "ba78994bcb5fb3263298279413906e2a6603c1e35cb05b94903e75bdf04ee421",
       "decision_ids": [
@@ -635,7 +661,7 @@
     {
       "id": "REQ-985c1aac0a4e86a51f592c5e",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 44,
+      "line": 45,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "044619bf6ed98fcb49eb78a8fa1116d9a668439798443774f6ad6b6c84734e5f",
       "decision_ids": [
@@ -646,7 +672,7 @@
     {
       "id": "REQ-05e1b05eb66b7081b58bfc85",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 45,
+      "line": 46,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "cdfe703f98490413559f9af0176c93c718655b8f366b45c81b2e49b93492d26c",
       "decision_ids": [
@@ -658,7 +684,7 @@
     {
       "id": "REQ-79058450c737405714491cc0",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 46,
+      "line": 47,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "ae646225e3fc01f222a5800803186419fb337272588bb4e0a10ad41f850610d1",
       "decision_ids": [
@@ -670,7 +696,7 @@
     {
       "id": "REQ-c32a791c976330181537c8d7",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 47,
+      "line": 48,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "664d7316c0af3e5fd172d931496b717560658331b1830b88f8cf1863218467ae",
       "decision_ids": []
@@ -678,7 +704,7 @@
     {
       "id": "REQ-881fd732f954d76e86f6cc0f",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 48,
+      "line": 49,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "3e354262153b2c89b318abe48c2e010e4aa81cb1da3dad1cb6e95575773b3b9b",
       "decision_ids": []
@@ -686,7 +712,7 @@
     {
       "id": "REQ-514c13a38709f32e3b6cbbc1",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 49,
+      "line": 50,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "b56c3027eb85b5349dc29e66f34c271820306bc61a8c5f7563cc63a438d4a7d7",
       "decision_ids": []
@@ -694,7 +720,7 @@
     {
       "id": "REQ-90db2868fa8702c6d7e90ec0",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 50,
+      "line": 51,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "4182c671012f4ecbdc8ebe4f4a4aeaff74e8d6e743f45c611070396a7fc2b394",
       "decision_ids": []
@@ -702,7 +728,7 @@
     {
       "id": "REQ-1eb910859f131ac34d2550e4",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 51,
+      "line": 52,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "ced02b6af209c4ae29b23d9d9d51bda9dc4d88c918a44ebac2f9e78c2125cc15",
       "decision_ids": [
@@ -715,7 +741,7 @@
     {
       "id": "REQ-695468ef0a9f4b292e7d14ad",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 52,
+      "line": 53,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "5a9b20ee9fcd80876bb8f71548cababd160fb6333159aa02175bd4048aea6283",
       "decision_ids": [
@@ -728,7 +754,7 @@
     {
       "id": "REQ-6c244d7a72d3c6b6d645f9ed",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 53,
+      "line": 54,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "32a719b5646712409ad764dc83bc33fd3e66eb525046d7bf6010b598ab9cfc28",
       "decision_ids": [
@@ -739,7 +765,7 @@
     {
       "id": "REQ-33e9b949c14d75a94f4bc781",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 54,
+      "line": 55,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "45c1fbd47a13d4b26c87c89db69b9d46e542b4b8c30bb05749442b521bfcedf8",
       "decision_ids": [
@@ -750,7 +776,7 @@
     {
       "id": "REQ-35895396efb20aa0ace971cd",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 55,
+      "line": 56,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "a5188d6ef65f3e9876e2927f1cfeae78c65c83d37ceeb44a5c32fc7d56b7799c",
       "decision_ids": [
@@ -760,7 +786,7 @@
     {
       "id": "REQ-45d899e8236c0d2e0952c10e",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 56,
+      "line": 57,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "eb8e1e27da166918de8fa29a68c71526f9fd4c3bc26aea69280dc6334dac1b95",
       "decision_ids": [
@@ -770,7 +796,7 @@
     {
       "id": "REQ-ca0f961afc6823c8609519d1",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 57,
+      "line": 58,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "05399f4c893e7fec63b2c3d7a4710b2cd7a4dfd312b3196deccb7387dc0d4df0",
       "decision_ids": [
@@ -780,7 +806,7 @@
     {
       "id": "REQ-29078059d6f376dc79973181",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 58,
+      "line": 59,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "c754e880311ba4c1efaca1135f6689344d942a4d4ed34d756a8f8e77f0586e94",
       "decision_ids": [
@@ -790,7 +816,7 @@
     {
       "id": "REQ-722c98862c053e03a915ac48",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 59,
+      "line": 60,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "473399c0ddb3f672a1bcdeb44be8823163170881599fdc36e960b1e3ba5fdddc",
       "decision_ids": [
@@ -800,7 +826,7 @@
     {
       "id": "REQ-cb8f71d09f2619e63b64b84c",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 60,
+      "line": 61,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "f36444fb0c0145b4c32dda010ca51d26a983268fa64ddd91772c491976efa68d",
       "decision_ids": [
@@ -810,7 +836,7 @@
     {
       "id": "REQ-c1898bfe821e641ec1a75939",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 61,
+      "line": 62,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "3a459a217080f3b71eb381cfce4dd54b9642373f5d2850793b621a42be691934",
       "decision_ids": [
@@ -820,7 +846,7 @@
     {
       "id": "REQ-49460addbd35349ffd943bad",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 62,
+      "line": 63,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "53b23ed37bae16d48f1d0070495acedad40f92963e3ee01d149279a9667c17da",
       "decision_ids": [
@@ -830,7 +856,7 @@
     {
       "id": "REQ-844da1c74abedbedb964f694",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 63,
+      "line": 64,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "ba9608689ba53dfc3f850f0765de999d195b039cec17cad8dae42f0f7173b540",
       "decision_ids": [
@@ -840,7 +866,7 @@
     {
       "id": "REQ-43e175a8cc78aa173fdbb690",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 64,
+      "line": 65,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "9ec8fb6a69578c95c30e5aca290dda843e54306360e3ce5bf5aa6c1217c9624d",
       "decision_ids": [
@@ -850,7 +876,7 @@
     {
       "id": "REQ-d3378431729f575964ac368c",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 65,
+      "line": 66,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "c17ac9dd76c4b729c4d90be8bbc1fdbcf72890fd717732f3ec85c6f95e7461b4",
       "decision_ids": [
@@ -860,7 +886,7 @@
     {
       "id": "REQ-7dd34672531f7eecb2f237fa",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 66,
+      "line": 67,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "79b7326559dccee32fd608589f99031380f716eb677dee057245929b8285eb94",
       "decision_ids": [
@@ -870,7 +896,7 @@
     {
       "id": "REQ-9c26e052d4d6e95bb4748bfe",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 67,
+      "line": 68,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "cd6a80385b47c9a74d26e7205c19d49a38d0d15b050daeabc07eb8bc5d46c13d",
       "decision_ids": [
@@ -880,7 +906,7 @@
     {
       "id": "REQ-a4307b427a5fe4b4aaa39fac",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 68,
+      "line": 69,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "947c9b76e7fc59465453853cd13af93c42d7b3013bee413dfa02462a05799fc9",
       "decision_ids": [
@@ -890,7 +916,7 @@
     {
       "id": "REQ-41b19949f70bd15b198e593d",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 69,
+      "line": 70,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "98bd9983ab96c862aaf52c64a39c228b2ac9d99afe440634ba001c649f9de2e7",
       "decision_ids": [
@@ -900,7 +926,7 @@
     {
       "id": "REQ-f2619014b798076550cc8e83",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 70,
+      "line": 71,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "90d37ceebb23eb52e578024db4b01427032cd48a124beab23b36f7f4d3f94686",
       "decision_ids": [
@@ -910,7 +936,7 @@
     {
       "id": "REQ-36af04e1f126f5b0a84e2e50",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 71,
+      "line": 72,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "210225f7b256adcf8ca63112e9c92f0f71a03340d5d60df4aabe5ce5a54a356a",
       "decision_ids": [
@@ -923,7 +949,7 @@
     {
       "id": "REQ-adb7027c85fb4ff06bdc5896",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 72,
+      "line": 73,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "cde0fb57743d798b9c5a9b1e4cdf39b7e7908ca3f9c80d02489053aaedb4f164",
       "decision_ids": []
@@ -931,7 +957,7 @@
     {
       "id": "REQ-e0a48b3e8251cb24d66f3d26",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 73,
+      "line": 74,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "9403a19d6c9920c1fe273c7406132360573b4e8d38e15be0b157a33f6bd1c3b0",
       "decision_ids": []
@@ -939,7 +965,7 @@
     {
       "id": "REQ-da2d68a7ec9abf3dcd97ace5",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 74,
+      "line": 75,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "1e0de7dc383429ea1f83b59fd02ff5fa6a12347b1936859a0c8c3b1c12bb5057",
       "decision_ids": []
@@ -947,7 +973,7 @@
     {
       "id": "REQ-6d23202562254958c0198daf",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 75,
+      "line": 76,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "6aa4183c40781153a5faefbbbae175e28bdd42fe7c9c76d2083dda20a5825ec4",
       "decision_ids": [
@@ -957,7 +983,7 @@
     {
       "id": "REQ-602eda5af8f879872210cab2",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 76,
+      "line": 77,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "446cf0b2497e98ac156a18daa9fadcc05836b11d83ad75a7b57f7f2dbcec3818",
       "decision_ids": []
@@ -965,7 +991,7 @@
     {
       "id": "REQ-4771669f9b3109e874ddf7b5",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 77,
+      "line": 78,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "9c48ea21d003d8a3d629d8efff489f755b4de53bfe5901c08fd45104c32391c6",
       "decision_ids": []
@@ -973,7 +999,7 @@
     {
       "id": "REQ-db30727e48edba4fae6889bf",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 78,
+      "line": 79,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "2aa0e719625be4bf5711e067ed64598e4bec15df2902625a9016b39831523e85",
       "decision_ids": []
@@ -981,7 +1007,7 @@
     {
       "id": "REQ-3a2ad3863a995c8060bc841b",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 79,
+      "line": 80,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "23cd14ccab2b799280f71c0cf5d172639b74b7587abdbaa6ed2e7b906d2afbc7",
       "decision_ids": []
@@ -989,7 +1015,7 @@
     {
       "id": "REQ-44930a041a991f7c4ce638bc",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 80,
+      "line": 81,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "eced1b9d8366afd0b3cac459413fcfd3def3a828575da149a53ad3d4e9909723",
       "decision_ids": [
@@ -999,7 +1025,7 @@
     {
       "id": "REQ-1a14b6f49588bc7c5ee6b4da",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 82,
+      "line": 83,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "df586a026555854c7866323708c380bf26609b5d0552fc3bf8669edcb3956a2f",
       "decision_ids": [
@@ -1009,7 +1035,7 @@
     {
       "id": "REQ-a253c2eb89e761af27a3d884",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 84,
+      "line": 85,
       "section": "Salus Solutions — Approved Artifact Register / 27 November 2026 — Single integrated assessment report candidate",
       "text_sha256": "8d38d8a3728f6b5f8c2e9698c50e5c255f38983148179ea93a0547b09a19b790",
       "decision_ids": [
@@ -1019,7 +1045,7 @@
     {
       "id": "REQ-5f8868a87f2d19806cf1e581",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 86,
+      "line": 87,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D055 candidate Word templates",
       "text_sha256": "3fd7dec16fb7a79594a75ba2cb1e81746b025f9e17f2f64a83efb685d124b985",
       "decision_ids": [
@@ -1029,7 +1055,7 @@
     {
       "id": "REQ-6a83fb5078403decba63468d",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 88,
+      "line": 89,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D055 candidate Word templates",
       "text_sha256": "24712ead6c6a8e804964fccffe0bc055dd7ef90c7a7b4e9890c071c9db9e0ee2",
       "decision_ids": [
@@ -1041,7 +1067,7 @@
     {
       "id": "REQ-61846235141eff9ef00f17d8",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 90,
+      "line": 91,
       "section": "Salus Solutions — Approved Artifact Register / Protection Advisor report authority",
       "text_sha256": "770afca45597d8f675894608adee9b5b370894330b62a4b7c4b8c20c6529825f",
       "decision_ids": []
@@ -1049,7 +1075,7 @@
     {
       "id": "REQ-77dda5acf5574634f06bb0ad",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 92,
+      "line": 93,
       "section": "Salus Solutions — Approved Artifact Register / Protection Advisor report authority",
       "text_sha256": "0be69ce7c81b5d3ca03cdecdf44506091367b15bba1652c92ad43583d10e6cd0",
       "decision_ids": []
@@ -1057,7 +1083,7 @@
     {
       "id": "REQ-2d68da3c70ede6c040d69bbc",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 94,
+      "line": 95,
       "section": "Salus Solutions — Approved Artifact Register / Protection Advisor report authority",
       "text_sha256": "2f062737341446ad4e4ead389a66251258071f198993f9f7d522013f7f0286a5",
       "decision_ids": []
@@ -1065,7 +1091,7 @@
     {
       "id": "REQ-6639ccdc0abbb54b7202be5d",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 96,
+      "line": 97,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D057–SAL-D058 method authorities",
       "text_sha256": "51288660e3a125947ec2280a86f54be7eb380177d7d1663197118a46c09f0376",
       "decision_ids": [
@@ -1076,7 +1102,7 @@
     {
       "id": "REQ-e2b1146857ceee30de8ed4db",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 98,
+      "line": 99,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D057–SAL-D058 method authorities",
       "text_sha256": "de909a818f77b614fc778d1021d6629dc17cc631083e1f0f87e5056db28bb3c2",
       "decision_ids": [
@@ -1086,7 +1112,7 @@
     {
       "id": "REQ-cddd96e8a4244d178c72b55e",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 100,
+      "line": 101,
       "section": "Salus Solutions — Approved Artifact Register / Artifact-control rule",
       "text_sha256": "988a26ed91a9e082a1355e9599c681259123e5a7daa6ae113e6359cf9ee8f14c",
       "decision_ids": []
@@ -1094,7 +1120,7 @@
     {
       "id": "REQ-cdc8eab52f3ca25ea6883067",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 102,
+      "line": 103,
       "section": "Salus Solutions — Approved Artifact Register / Artifact-control rule",
       "text_sha256": "0e90baa0b12fef054731c092135702a80d55c59718460458097b73b0a3827a0e",
       "decision_ids": []
@@ -1102,7 +1128,7 @@
     {
       "id": "REQ-f50b7c7a138b7cc6a4851a28",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 104,
+      "line": 105,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D044 member report boundary",
       "text_sha256": "74b73df181c960912f729fd8829b1ad809539bdf69cd18c13aefb2fb77d75961",
       "decision_ids": [
@@ -1112,7 +1138,7 @@
     {
       "id": "REQ-0feefd452f2974cf46da7d9e",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 106,
+      "line": 107,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D044 member report boundary",
       "text_sha256": "23dcb72ce15cc23a884a07cdf3164921d02041a61025d78128dc61853a0a321f",
       "decision_ids": []
@@ -1120,7 +1146,7 @@
     {
       "id": "REQ-c1df557f79ce1191398a85da",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 108,
+      "line": 109,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D045 and SAL-D046 report artifact boundary",
       "text_sha256": "c3955efd26a4ebbd81c358856a1f74a882af7908755054c61d03cf3433bb8f6c",
       "decision_ids": [
@@ -1131,7 +1157,7 @@
     {
       "id": "REQ-ae274c158f1e85e634b4133a",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 110,
+      "line": 111,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D045 and SAL-D046 report artifact boundary",
       "text_sha256": "ad4921e8d0504dac51376afa1207fb8e3f02268130b31616e6c9e34e1e288e9c",
       "decision_ids": [
@@ -1142,7 +1168,7 @@
     {
       "id": "REQ-6bd069ed1126cefa636d2ebf",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 112,
+      "line": 113,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D047 service-discovery impact",
       "text_sha256": "0c36d186055f24a650351fbfef983dec8faf9c6f0417d34a36b63d71bc9d4364",
       "decision_ids": [
@@ -1152,7 +1178,7 @@
     {
       "id": "REQ-c62a70faf07f7519e71e4c37",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 114,
+      "line": 115,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D047 service-discovery impact",
       "text_sha256": "89e4939625429ec0035e90d2d6409994b1696c8a207afe8ffc7aecda740e0c81",
       "decision_ids": [
@@ -1164,7 +1190,7 @@
     {
       "id": "REQ-44edb7740425331581d35e13",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 116,
+      "line": 117,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D050 multidisciplinary assurance impact",
       "text_sha256": "d3d4d1b3960d736c1fd5a22057601a9fd4da5666bce3c4ae9217ebb4fd38575a",
       "decision_ids": [
@@ -1174,7 +1200,7 @@
     {
       "id": "REQ-e148c46d1b6647a3e58e52d2",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 118,
+      "line": 119,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D050 multidisciplinary assurance impact",
       "text_sha256": "233d48f9a68d64002054692a5429c7ffad6e7ea5c8dee0f8cffef358f8da6bcf",
       "decision_ids": [
@@ -1187,7 +1213,7 @@
     {
       "id": "REQ-2e37d30d15e9ed62a4be2966",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 120,
+      "line": 121,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D096 module authority and candidate-artifact boundary",
       "text_sha256": "3465039fed326b8253193734f66670e161954f5551060bfcfad0a9181e90573e",
       "decision_ids": [
@@ -1197,7 +1223,7 @@
     {
       "id": "REQ-7e4216c0f283e0c3d6dc37be",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 122,
+      "line": 123,
       "section": "Salus Solutions — Approved Artifact Register / SAL-D096 module authority and candidate-artifact boundary",
       "text_sha256": "0194f9f6a31250ae02644ff2269941c604de13fa8ff9616cd2e6728f6af3927b",
       "decision_ids": []
@@ -1205,7 +1231,7 @@
     {
       "id": "REQ-beeb6037290b6c50e3b765a5",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 126,
+      "line": 127,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "f7835af311dead277f5482b6404f44a7ab9d48f3cb9a509b915ecdff0d25b202",
       "decision_ids": [
@@ -1215,7 +1241,7 @@
     {
       "id": "REQ-bf9bff6118f44e0e452529c7",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 128,
+      "line": 129,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "79b216264f9b7f52b7094b3bba994ba9010d6fd5c59a6621430b22a0e614853f",
       "decision_ids": []
@@ -1223,7 +1249,7 @@
     {
       "id": "REQ-5538b9fc4e432ca983e451d2",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 129,
+      "line": 130,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43",
       "decision_ids": []
@@ -1231,7 +1257,7 @@
     {
       "id": "REQ-d10d9699b4710a95d7c4f084",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 130,
+      "line": 131,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "8011c1bfe1032da55af8b13aab6f4ca346cdf58c70cbdcda31510fa76647c404",
       "decision_ids": [
@@ -1241,7 +1267,7 @@
     {
       "id": "REQ-558009fc23ba8cf1269826e1",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 131,
+      "line": 132,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "fd66a42f1b67859a994f5ca5f7cc0aad54151125226e526cb859ae3e36cfba45",
       "decision_ids": [
@@ -1251,7 +1277,7 @@
     {
       "id": "REQ-f2de3ed85dcadeee3726da99",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 132,
+      "line": 133,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "2e543ea74e7ec9e8ceeb3dbb35129f80af3f70b881ea63f17c7a20af3b32be27",
       "decision_ids": [
@@ -1262,7 +1288,7 @@
     {
       "id": "REQ-e0ad47a2d88f05bb97e9cc52",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 133,
+      "line": 134,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "6f1cfbe370b231d514f11451df85b30a8f900a05cad4f64ea03fc6136dc15c9b",
       "decision_ids": [
@@ -1272,7 +1298,7 @@
     {
       "id": "REQ-6080ed9731c8ce81699287f9",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 134,
+      "line": 135,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "b30b11c4718b9234292c5e34eee6111fa85fcdc14dcda12084420dac1f3c6602",
       "decision_ids": [
@@ -1282,7 +1308,7 @@
     {
       "id": "REQ-179452ab89ee2deb460acfdb",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 135,
+      "line": 136,
       "section": "Salus Solutions — Approved Artifact Register / Assessment report editorial authority [SAL-D136]",
       "text_sha256": "1fd4824773f495b547bf9abf742fea392a6217840f21a89a970d3f8d4126f991",
       "decision_ids": []
@@ -1290,7 +1316,7 @@
     {
       "id": "REQ-2d50494ba41f1d6e7046d631",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 138,
+      "line": 139,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "0c17e1658aca25a07818ab6cd809d28d4bdc3fd864eaa47d4f7dfb310e602fc3",
       "decision_ids": [
@@ -1300,7 +1326,7 @@
     {
       "id": "REQ-007acd52883a8dcfc7848840",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 140,
+      "line": 141,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "79b216264f9b7f52b7094b3bba994ba9010d6fd5c59a6621430b22a0e614853f",
       "decision_ids": []
@@ -1308,7 +1334,7 @@
     {
       "id": "REQ-b6a50de32b4ae35d137a2e4b",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 141,
+      "line": 142,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43",
       "decision_ids": []
@@ -1316,7 +1342,7 @@
     {
       "id": "REQ-de6055fe595dce96accf4c9c",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 142,
+      "line": 143,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "bf7b7348e59e2b9cd0edb5976fed5590f425923523b6bae83542da41f6fc0f14",
       "decision_ids": [
@@ -1326,7 +1352,7 @@
     {
       "id": "REQ-476c46b8c6509959020420b2",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 143,
+      "line": 144,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "e355c5e5bd4ebed4810bf717023890580f480df38dc2b97c6922bc0ffa396689",
       "decision_ids": [
@@ -1336,7 +1362,7 @@
     {
       "id": "REQ-ca2c798bbfe155641195c84e",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 144,
+      "line": 145,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "54e0bcb2af569eb0cb6486ff640e6790f23b59551e3196f44cfe5d40ec884058",
       "decision_ids": []
@@ -1344,7 +1370,7 @@
     {
       "id": "REQ-ba6a849afec8944477cfdcd9",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 145,
+      "line": 146,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "b92faf8563462a330224325732de8af8a11efb4acedb63650128676c8e3d378b",
       "decision_ids": []
@@ -1352,7 +1378,7 @@
     {
       "id": "REQ-02cce4c6ee06222c6347fad4",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 148,
+      "line": 149,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "92cbcd701a0868eb3139851496dd6659c57fae9c814f8362d395c0774e85f674",
       "decision_ids": [
@@ -1362,7 +1388,7 @@
     {
       "id": "REQ-94416aa459fa2723b47a21f8",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 151,
+      "line": 152,
       "section": "Salus Solutions — Approved Artifact Register / Current Knowledge Library recovery-planning baseline [SAL-D137]",
       "text_sha256": "568774b612ac479fe5206fd333b1b30f50576a5fec1ff6bd0d749fcee3d5f75c",
       "decision_ids": [
@@ -1372,7 +1398,7 @@
     {
       "id": "REQ-e8e512bce3acc2db2f3a4dba",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 153,
+      "line": 154,
       "section": "Salus Solutions — Approved Artifact Register / Integrated assessment review requirement",
       "text_sha256": "987a34baf12efc3254c0d05b19349df86e7b155c312739b17880f73db690741b",
       "decision_ids": []
@@ -1380,7 +1406,7 @@
     {
       "id": "REQ-95c145a44c28d72d16906849",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 155,
+      "line": 156,
       "section": "Salus Solutions — Approved Artifact Register / Integrated assessment review requirement",
       "text_sha256": "3f8edeeab449821283caf67970d8f637e611f860cbb44251f6d5f19722f52323",
       "decision_ids": [
@@ -1390,7 +1416,7 @@
     {
       "id": "REQ-c9e0da0e7c2bb98db1317994",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 157,
+      "line": 158,
       "section": "Salus Solutions — Approved Artifact Register / 24 hour assessment delivery requirement",
       "text_sha256": "204869b6a2a86dd49fed5242efd02c08c028c32bc9cda088f07715c5fb6cfb70",
       "decision_ids": []
@@ -1398,7 +1424,7 @@
     {
       "id": "REQ-96b49b308ce01aa3cbf3ba2f",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 159,
+      "line": 160,
       "section": "Salus Solutions — Approved Artifact Register / 24 hour assessment delivery requirement",
       "text_sha256": "33560ed7e8dfc1b1928ba759896080742bad2290d4ab40de2b22955d3aa5d307",
       "decision_ids": [
@@ -1408,7 +1434,7 @@
     {
       "id": "REQ-faa10a07c977fcce85d9a6f6",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 161,
+      "line": 162,
       "section": "Salus Solutions — Approved Artifact Register / Controlled assessment redesign candidate 23 November 2026",
       "text_sha256": "f2eb32d90f31f2e591b51decbeaaf9a6be1d5ff82a1b732a4d395c816a2691d1",
       "decision_ids": []
@@ -1416,7 +1442,7 @@
     {
       "id": "REQ-8119de4c4ebad5f6c51ffc7f",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 163,
+      "line": 164,
       "section": "Salus Solutions — Approved Artifact Register / Controlled assessment redesign candidate 23 November 2026",
       "text_sha256": "688c3bf0804ba6c72067b874285f91632ef4dc7da26960db849180eec7c77554",
       "decision_ids": []
@@ -1424,7 +1450,7 @@
     {
       "id": "REQ-0f1d10fd82cf47136c6af79e",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 166,
+      "line": 167,
       "section": "Salus Solutions — Approved Artifact Register / Local candidate — private source manifest review — 23 November 2026",
       "text_sha256": "15e85d4dd1241703710a8666b43db4cb8e612450b3f2dbe4ae51165b3c2c20ab",
       "decision_ids": []
@@ -1432,7 +1458,7 @@
     {
       "id": "REQ-7e975a83d233d2f2f96e66dc",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 168,
+      "line": 169,
       "section": "Salus Solutions — Approved Artifact Register / Local candidate — private source manifest review — 23 November 2026",
       "text_sha256": "6e34ff654ba2f720325514e45a9f628ccbe6d924a53e7579892732600a479686",
       "decision_ids": []
@@ -3555,9 +3581,35 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-b9d5b2fa92346b2153ce9225",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 3,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment startup checklist and template route",
+      "text_sha256": "3d16bfe8173ea84af1912b6b9f3d5b34cc714e5d00b6d2fd75cc22215f2ebd0c",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-f669bceea1b2ae136344f685",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 5,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment startup checklist and template route",
+      "text_sha256": "ba2ba38061dd3fc8d3b806006a6008d750899ef136b09ac5dfe24d27a04fe3ff",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0001ebf670d89fadd0323651",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 7,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment startup checklist and template route",
+      "text_sha256": "474411d4fa62a7841fcfd4b8e85681f9d3b46c0899adb77d7fee169f0a9944af",
+      "decision_ids": [
+        "SAL-D154"
+      ]
+    },
+    {
       "id": "REQ-cffa2351e08218c066bbe97e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 4,
+      "line": 11,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task lessons and 24-hour delivery [SAL-D155]",
       "text_sha256": "3d1ce3d862342cc3d2c0934a02d91423a08346ad14a988dba440f1a6bdc972a2",
       "decision_ids": [
@@ -3567,7 +3619,7 @@
     {
       "id": "REQ-85612ac43a1fa5fb37041475",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 6,
+      "line": 13,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task lessons and 24-hour delivery [SAL-D155]",
       "text_sha256": "f39ca4154d7a1d3f018fb557272359b6a5eb277a7f9a91bf08dc29cd38226926",
       "decision_ids": []
@@ -3575,7 +3627,7 @@
     {
       "id": "REQ-3a71f54d9817515b2ac54cb8",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 7,
+      "line": 14,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment delivery lesson controls",
       "text_sha256": "68e69abe9ab7a0f2539f221bfbdf600382f0ebd06e0b7425c67d9224b7ab7a77",
       "decision_ids": []
@@ -3583,7 +3635,7 @@
     {
       "id": "REQ-38eb76411a8433e6db5b1e8c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 9,
+      "line": 16,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment delivery lesson controls",
       "text_sha256": "61677cc325cb7a7573c09d7aa55ca73baefbf9bf00452db00527b4f16dd62ea9",
       "decision_ids": []
@@ -3591,7 +3643,7 @@
     {
       "id": "REQ-34bab06811e6a1a12ff9bde9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 12,
+      "line": 19,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Bounded Level 1A source basis crosswalk",
       "text_sha256": "14ca14f6828d25b00fc74a67ecaf73e60c6b57d0a6f61b80b5af7103f8e63e30",
       "decision_ids": []
@@ -3599,7 +3651,7 @@
     {
       "id": "REQ-fe0a181e7cbc9ac81023de49",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 14,
+      "line": 21,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Bounded Level 1A source basis crosswalk",
       "text_sha256": "b28a084a1897ffedc47bc2202b096eacc2256b9f6c66ae794e4e4c49018630af",
       "decision_ids": []
@@ -3607,7 +3659,7 @@
     {
       "id": "REQ-3fb765b9984608f58a0afa40",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 17,
+      "line": 24,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "52c3f2850acd4dc01784c4c779b0526731a2f1222334ce7cfa6cce2b6522d974",
       "decision_ids": [
@@ -3617,7 +3669,7 @@
     {
       "id": "REQ-d370f7aec1979b75a7ba0a32",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 19,
+      "line": 26,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "09ef5ce667177145b4b3e9ce36670622a5aaf31961f6bb4e48a5ab0550ea1fdb",
       "decision_ids": []
@@ -3625,7 +3677,7 @@
     {
       "id": "REQ-95dd9f932f439842d76189f5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 21,
+      "line": 28,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "477ae5edec81c6e6ac1452687d096c1e81f1c8c8a2cdef7445ad7158bacc983e",
       "decision_ids": [
@@ -3635,7 +3687,7 @@
     {
       "id": "REQ-6db9d5e35ec983c99cc67560",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 23,
+      "line": 30,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "20ae26630ef4a5bd39df1ac9d12689f002edec07f17b4a58b1365ed77962922e",
       "decision_ids": []
@@ -3643,7 +3695,7 @@
     {
       "id": "REQ-24b2647664256f5a0eca4799",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 25,
+      "line": 32,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "2ab0d797ad5a3773f832fc903987d12f59d50a913e99b2374a6ddc933462bd90",
       "decision_ids": []
@@ -3651,7 +3703,7 @@
     {
       "id": "REQ-5b3330102116c7af4011e630",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 27,
+      "line": 34,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "ab75951de4f25e1210514e5c81fb77c6ea562359ba2defdd665f61ba0c76253b",
       "decision_ids": []
@@ -3659,7 +3711,7 @@
     {
       "id": "REQ-ab62d74da463d2693e826beb",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 29,
+      "line": 36,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "d20474f580c6db3dfedc7cbb2da74da932399b3800a991b3084594b0637279b9",
       "decision_ids": []
@@ -3667,7 +3719,7 @@
     {
       "id": "REQ-fb595252958293381bdbeee2",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 31,
+      "line": 38,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "7ddc3b77089eb5d1b4fd1fc1f36faf1eb6505225b09af3ff2a9d8766d22f3c38",
       "decision_ids": [
@@ -3683,7 +3735,7 @@
     {
       "id": "REQ-f8605f78bcc7f699d06fcecf",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 33,
+      "line": 40,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "e47e37ffb19e2c52d308a99b87f05ed11b0fbc04ca2d6fff76a733554d850b62",
       "decision_ids": []
@@ -3691,7 +3743,7 @@
     {
       "id": "REQ-e2f6caa301f7d18af0491f1c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 36,
+      "line": 43,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment review stopping and feedback [SAL-D153]",
       "text_sha256": "3e892f1027b000a2a41e6ed496dc087f75493b562d643dec1bc51e3e98ef7b40",
       "decision_ids": [
@@ -3701,7 +3753,7 @@
     {
       "id": "REQ-bb618825a990334807d3784a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 38,
+      "line": 45,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment review stopping and feedback [SAL-D153]",
       "text_sha256": "49473cbcdbc79894416fb1d064b9f87273a99716c8ac0bcbb557deca128d658b",
       "decision_ids": []
@@ -3709,7 +3761,7 @@
     {
       "id": "REQ-ac0bebc194dd014b6417b1ec",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 40,
+      "line": 47,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Integrated assessment production and report structure [proposed SAL-D152]",
       "text_sha256": "839f83d3139a3ea1b0a5924fd02dedbfb654fce5cc044a6f3d91f7efcc8fa14c",
       "decision_ids": [
@@ -3719,7 +3771,7 @@
     {
       "id": "REQ-40c4f3ae203f1eb2a2618207",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 42,
+      "line": 49,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Integrated assessment production and report structure [proposed SAL-D152]",
       "text_sha256": "3d9c801852462831e1015179a8d9a9968266676247d8bcb6d3bcfa26af6ad990",
       "decision_ids": []
@@ -3727,7 +3779,7 @@
     {
       "id": "REQ-5a1f424f79069a2d08651c52",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 45,
+      "line": 52,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment review history preflight",
       "text_sha256": "9ff697259fa198fcb04a04da52e3ec05995e05b82e127a127d091968d954b33e",
       "decision_ids": []
@@ -3735,7 +3787,7 @@
     {
       "id": "REQ-a2b1ad5ec73883530bdd9c9b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 47,
+      "line": 54,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment review history preflight",
       "text_sha256": "e43d21153782d13418903cb713e25a9e388e354aa33f71384bf3a891e216d91b",
       "decision_ids": [
@@ -3745,7 +3797,7 @@
     {
       "id": "REQ-064ab6f06339c8cad862a219",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 49,
+      "line": 56,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / 24 hour assessment preflight and closeout",
       "text_sha256": "070aa2acfdb2779dbd7ab4828fddc2cef95347e24fd40e493ec9ba3e5ea35ff3",
       "decision_ids": []
@@ -3753,7 +3805,7 @@
     {
       "id": "REQ-992e5be1bacf834401752c03",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 51,
+      "line": 58,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / 24 hour assessment preflight and closeout",
       "text_sha256": "72fa27fc7cb0a523b72fafece7cadacf33e248fb3ca4e31dda1522dda053a53a",
       "decision_ids": [
@@ -3763,7 +3815,7 @@
     {
       "id": "REQ-ee22ffae635f186a334e8fb1",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 54,
+      "line": 61,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Integrated assessment review",
       "text_sha256": "a255496fb24de664c8dad0b93972f8e8d4d68683a4435a2fc338224cd20c811b",
       "decision_ids": []
@@ -3771,7 +3823,7 @@
     {
       "id": "REQ-6c2b8eb1ba77932f9cd1fcca",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 56,
+      "line": 63,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Integrated assessment review",
       "text_sha256": "a8db70a77b037a4b3703f7c8c57c0b90265deb0e6d404be859b3cc7865d1e1c4",
       "decision_ids": [
@@ -3781,7 +3833,7 @@
     {
       "id": "REQ-ab1d06c8039089c7c620a5de",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 58,
+      "line": 65,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / New-chat startup prompt",
       "text_sha256": "c8d3932f43af17d58bcf8db7a87d266243d476224837b3b2a0d58c1ee8e2852b",
       "decision_ids": []
@@ -3789,7 +3841,7 @@
     {
       "id": "REQ-c9596009c7bc866adc344a71",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 60,
+      "line": 67,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / New-chat startup prompt",
       "text_sha256": "4635c7cee045ebfd7f3ab4426c6ad540cfa2d7e363b7570832708cdea88d852c",
       "decision_ids": []
@@ -3797,7 +3849,7 @@
     {
       "id": "REQ-a81143f9ef6d63bafb60faa4",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 62,
+      "line": 69,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / New-chat startup prompt",
       "text_sha256": "add9ed20bee1c40931c423147adeb3301beee947621f5c3e67777c7782334bc3",
       "decision_ids": []
@@ -3805,7 +3857,7 @@
     {
       "id": "REQ-71a7731da3bb3cf381ea8506",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 64,
+      "line": 71,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Editorial and format edit for document work",
       "text_sha256": "c0ccf1893a8e8988e0197535b4a5ad92dbd4945a22f712480e49a998547f7c38",
       "decision_ids": []
@@ -3813,7 +3865,7 @@
     {
       "id": "REQ-72de09346f774f35e0a2fe13",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 66,
+      "line": 73,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Editorial and format edit for document work",
       "text_sha256": "af51cb96f6705bbed4332e58f73de6c5eaa19729a35a233862551e172d6f61c2",
       "decision_ids": [
@@ -3823,7 +3875,7 @@
     {
       "id": "REQ-5c077781805d002f1c825f3c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 68,
+      "line": 75,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory heading-spacing check",
       "text_sha256": "cef64d296c6aa566becd9dc8b391aada8b0b724e1f0c6ddfbe3ea95d406a474d",
       "decision_ids": []
@@ -3831,7 +3883,7 @@
     {
       "id": "REQ-182a63ee0733cd9d4f71642d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 70,
+      "line": 77,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory heading-spacing check",
       "text_sha256": "8305a68e98effafeec6184f9c070a1280f30e28478006a0a3fed4fbb6550392d",
       "decision_ids": []
@@ -3839,7 +3891,7 @@
     {
       "id": "REQ-a31acedfa1cdc7f1e408fc91",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 72,
+      "line": 79,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "660374ea5d8943a63bd13b4ccee1656e4f110cc6adcf63d38e100b96fdce136e",
       "decision_ids": []
@@ -3847,7 +3899,7 @@
     {
       "id": "REQ-2bcf6a98831e024ffc59447e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 74,
+      "line": 81,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "29d54c1203f3b4eac235ee44932f1f4f7c8ca7cc08166ad20c88ef969c71b073",
       "decision_ids": []
@@ -3855,7 +3907,7 @@
     {
       "id": "REQ-98cca14367e2308ba3d91469",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 76,
+      "line": 83,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "60d7792467a0df3c5ce9613adb1be0c83a0598a237247d9edd738c9b9188dd2f",
       "decision_ids": [
@@ -3865,7 +3917,7 @@
     {
       "id": "REQ-08d832487bf454587482f2e5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 77,
+      "line": 84,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "a79f08168420918a49e04b06f6f43f6f787e7745741ec18dd3de23f27e61d66b",
       "decision_ids": []
@@ -3873,7 +3925,7 @@
     {
       "id": "REQ-7725362ba5d79746ab3281b4",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 78,
+      "line": 85,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "f6b2aa146839d5e87055524000e51585f4e8133fe878cc9a40c5245674280373",
       "decision_ids": []
@@ -3881,7 +3933,7 @@
     {
       "id": "REQ-d89445911cc82307b87ee0d9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 79,
+      "line": 86,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "4ed66df296ce86b8de40da2577353b427102dda53a4a78e2c9e372ce37832b14",
       "decision_ids": []
@@ -3889,7 +3941,7 @@
     {
       "id": "REQ-65b47db1973eb1f6a7584117",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 80,
+      "line": 87,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "6fd3855a4850d2f7d4d0708653ce5d40a36d0f1e981c44e95114c09888ec974b",
       "decision_ids": [
@@ -3899,7 +3951,7 @@
     {
       "id": "REQ-287200ccdb877d765e141bb3",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 81,
+      "line": 88,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "26c003d2380439d42d20ce7c62e862db6d73ff2ce7215b67f6b39cc52785f322",
       "decision_ids": [
@@ -3911,7 +3963,7 @@
     {
       "id": "REQ-34b4b52d2a5d0f03f0715832",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 82,
+      "line": 89,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "e715b7952ed110f82cdd6b89d7228b38f1844f1fa22aa28841838f90d2a2c28a",
       "decision_ids": [
@@ -3921,7 +3973,7 @@
     {
       "id": "REQ-332a82e3188c601e5c2d40b3",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 83,
+      "line": 90,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "02c5f950d9c1bf090a692dcd27f79c48c11c8cb8e3a04e8714c80d3c9e4b4e35",
       "decision_ids": [
@@ -3933,7 +3985,7 @@
     {
       "id": "REQ-e03ea39b726800b352ce4b75",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 84,
+      "line": 91,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "7ca0dc547cacf69f44ed2d951e3eb217ab866499140e385920dd2135e1cfde43",
       "decision_ids": [
@@ -3945,7 +3997,7 @@
     {
       "id": "REQ-6389363613ca79360b405b86",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 85,
+      "line": 92,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "378ed47b82fa9cf03289213480d16af13ef862d29d6dd2735dd3864badafb5c0",
       "decision_ids": [
@@ -3955,7 +4007,7 @@
     {
       "id": "REQ-ada76bc32cb24358a0ac2a4c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 86,
+      "line": 93,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "545a64493ee8f5bcf85a8743795138ab9343f15c792f6c777d9e944e0f78d04c",
       "decision_ids": [
@@ -3965,7 +4017,7 @@
     {
       "id": "REQ-c91f64991215acf891f8118d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 87,
+      "line": 94,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "5582e4bf8d56ada67551df8bf8634e553589e143765c62a0c606ab3f231d1fbd",
       "decision_ids": []
@@ -3973,7 +4025,7 @@
     {
       "id": "REQ-f9b51a5b0a0cd2ea7302b089",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 88,
+      "line": 95,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "b7b5afffb9209fc4442dc561f1c4cba1c526475b9b6c48fefa518fc224ee9316",
       "decision_ids": []
@@ -3981,7 +4033,7 @@
     {
       "id": "REQ-81932397f8e51d80d6807a67",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 90,
+      "line": 97,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Protection Advisor redesign trigger",
       "text_sha256": "a50df2f398ec3f039815fe3ffad64ab341e6c09b8a85385220fa773c99e07849",
       "decision_ids": []
@@ -3989,7 +4041,7 @@
     {
       "id": "REQ-2e20a4596c0287e64c0d51e5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 92,
+      "line": 99,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Protection Advisor redesign trigger",
       "text_sha256": "2c35e3626f6059cb9817019dc9dce72555a84efeff71c39b2331f0688859521b",
       "decision_ids": [
@@ -4002,7 +4054,7 @@
     {
       "id": "REQ-388d90f5865b09fcdd19047f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 94,
+      "line": 101,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Protection Advisor redesign trigger",
       "text_sha256": "6be3f2b129c79f71071902448060f12ae815fca7cf9c09b9f90e0287fd75b0df",
       "decision_ids": [
@@ -4015,7 +4067,7 @@
     {
       "id": "REQ-5cd945125aa139e7395a551a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 96,
+      "line": 103,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Chat-record reconciliation and report update check",
       "text_sha256": "48f2ba69b7ec771d063692ac3c06b881987774c1635e89536513647b39be670f",
       "decision_ids": []
@@ -4023,7 +4075,7 @@
     {
       "id": "REQ-07452dad5ae5e1579c49979c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 98,
+      "line": 105,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Chat-record reconciliation and report update check",
       "text_sha256": "5f94044638f3428c371dce98c1a26baf769eb4bb08c638f6d242664c61298996",
       "decision_ids": []
@@ -4031,7 +4083,7 @@
     {
       "id": "REQ-76b7b474682f133bd86985bc",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 100,
+      "line": 107,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Chat-record reconciliation and report update check",
       "text_sha256": "ef5d15e5abcf99f34a2fb36f31861a50dd10cfd3a7f45acc517efea15a1d1687",
       "decision_ids": [
@@ -4041,7 +4093,7 @@
     {
       "id": "REQ-68cbab0b3c44c72e97d5ffe5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 102,
+      "line": 109,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Chat-record reconciliation and report update check",
       "text_sha256": "ea61b751df91e5906c09180ff5f5674d7ebabeb9746980eef241a87265670584",
       "decision_ids": [
@@ -4051,7 +4103,7 @@
     {
       "id": "REQ-59e96e81c065770dc21f6950",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 104,
+      "line": 111,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "df62332b7da687048582c1ea0637e7a74190c29224e0c999b8a20bc9b16f6c07",
       "decision_ids": []
@@ -4059,7 +4111,7 @@
     {
       "id": "REQ-2fa28e25fb432f7e50861a15",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 106,
+      "line": 113,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "7cc70af1b557165ec80e9100a39d98c116faa09ccec38cfe3966f547593b9acc",
       "decision_ids": [
@@ -4069,7 +4121,7 @@
     {
       "id": "REQ-83a5c00c12866dc5e2302922",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 108,
+      "line": 115,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "b8b6222d9430f11f082613f6aeaa8c42299495c3ed1ac920b688ab57dde31818",
       "decision_ids": [
@@ -4079,7 +4131,7 @@
     {
       "id": "REQ-2c7e1b48bbd05424ee5248a6",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 110,
+      "line": 117,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "8e4548aa3ea96970d1d2aa477825fa7f29f0938d06e24c17833dd44f0f734762",
       "decision_ids": [
@@ -4090,7 +4142,7 @@
     {
       "id": "REQ-44f93bef084ec5de264c95bc",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 112,
+      "line": 119,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "ecc086e8912a5a0fbfada34f5033481951ca388ff3b4081ce88b2be51b0d4573",
       "decision_ids": [
@@ -4101,7 +4153,7 @@
     {
       "id": "REQ-c16383fb935cefacb7f3f50e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 114,
+      "line": 121,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "00daa3b82777f50e783006dccb189991d60e97bc15de40ca31ef5692b0bdfef3",
       "decision_ids": [
@@ -4111,7 +4163,7 @@
     {
       "id": "REQ-f8b632ea1cf206e642a5d302",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 116,
+      "line": 123,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "b5945ec64b535279c57a2bca6025bdb8853f2075a7f724cf7d083c84838d6705",
       "decision_ids": [
@@ -4121,7 +4173,7 @@
     {
       "id": "REQ-3f8023a6dc04ba3dbd68f3aa",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 118,
+      "line": 125,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "4b5a63583309bc9e608c40bf5c8c03fb7e07646acfd736a10e91035e6f4db614",
       "decision_ids": [
@@ -4131,7 +4183,7 @@
     {
       "id": "REQ-50f204997811e81ac177570f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 120,
+      "line": 127,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "a0cec99357cc7bf712f91005d09a860d8c2fe5ccd01ce01554ff79469920087e",
       "decision_ids": [
@@ -4141,7 +4193,7 @@
     {
       "id": "REQ-94101b76713dbd1dd9930e15",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 122,
+      "line": 129,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "7ce28026c81cec72dd71485afce85402cc26beb70ae866b7724fd35d16a7cdbc",
       "decision_ids": []
@@ -4149,7 +4201,7 @@
     {
       "id": "REQ-d6702b3394234d6324fc0d52",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 124,
+      "line": 131,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "c5630ae559af3f92544302f58b3528253cd27990a19ab74da480bbdb96738c03",
       "decision_ids": []
@@ -4157,7 +4209,7 @@
     {
       "id": "REQ-05f9030fddd9b3d0a29df7d8",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 126,
+      "line": 133,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "82c69e2f278ee4ba633acda557855d6ac6b6c1713f11dd4257513d3c72b9b1ac",
       "decision_ids": []
@@ -4165,7 +4217,7 @@
     {
       "id": "REQ-9ba80e97d0ea7c6d7177514b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 127,
+      "line": 134,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "de543e327eb96f0c02631d50a5839d8222dceb1c51c2d90dcce3cf3943a35a2f",
       "decision_ids": []
@@ -4173,7 +4225,7 @@
     {
       "id": "REQ-4056b4a1a245948793580fe5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 128,
+      "line": 135,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "ef72b479a08f0ec667eb49a715165a9c6add13ea5579e4247cbc710172d3b678",
       "decision_ids": []
@@ -4181,7 +4233,7 @@
     {
       "id": "REQ-491db698fa5f8b02edf9df97",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 129,
+      "line": 136,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "e3279f460ad5f282dc97231d8a4cad5227e2c3c23af1b1bac82a6b73358736f3",
       "decision_ids": []
@@ -4189,7 +4241,7 @@
     {
       "id": "REQ-d3ed7835e6fb343005a2c43e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 130,
+      "line": 137,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "9ca9b4df8d9f05ec0d76d363c6d902a605ba5a20a36bb8f009a613d8a08221c3",
       "decision_ids": []
@@ -4197,7 +4249,7 @@
     {
       "id": "REQ-9cf0e7fe9e575f9af062ada7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 131,
+      "line": 138,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "faccc16af542fdfbb156c49664d0aeacc01cb48817eb15513abdb4b75dedacc7",
       "decision_ids": []
@@ -4205,7 +4257,7 @@
     {
       "id": "REQ-3819a19173d15fb2b0769725",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 133,
+      "line": 140,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "c69f8d8eab9510bd4938b10e46c8c943dcfb7556abd517996a40fd73f40ef985",
       "decision_ids": []
@@ -4213,7 +4265,7 @@
     {
       "id": "REQ-cb37a6e99c74a334171c677a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 135,
+      "line": 142,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "b819b5165bbb148bb4135280355c5446c471139165133ccd9e31614d21399d50",
       "decision_ids": []
@@ -4221,7 +4273,7 @@
     {
       "id": "REQ-5c8bc2191736dc1598a18bf1",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 136,
+      "line": 143,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "8103fa838e26f4f26e0b1c14c84d38cbc44397a447aae7c11aaf75aad8dda358",
       "decision_ids": []
@@ -4229,7 +4281,7 @@
     {
       "id": "REQ-109b171cf5ec0da993db2ab7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 137,
+      "line": 144,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "35830de62daeda02b8815661ab52d5fef7c564e88a836556c8e4b88470c7147e",
       "decision_ids": []
@@ -4237,7 +4289,7 @@
     {
       "id": "REQ-d4423edb74c5bf4cee8c5c34",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 138,
+      "line": 145,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "4b213ad39100eb611bc6cc07ffb209d6ade404a59878bcf72c6c7b0f12c224e7",
       "decision_ids": []
@@ -4245,7 +4297,7 @@
     {
       "id": "REQ-da84df5a472d090920a02e37",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 139,
+      "line": 146,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "af42ea60c6b8ee529dbe4645cdfcceae916c86b42ea1edfe2ec88c2ad17ac458",
       "decision_ids": []
@@ -4253,7 +4305,7 @@
     {
       "id": "REQ-2d6fabbe6caf14f2073710e2",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 140,
+      "line": 147,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "e673732b7e544dbaa2a1f3c86962f1d6d59b0bc8eb3a2eb9973d360a66c96e22",
       "decision_ids": []
@@ -4261,7 +4313,7 @@
     {
       "id": "REQ-8585096edaafe2e119680115",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 141,
+      "line": 148,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "256246cf20de9122ad6f1474c393b12a64f41206c3bd0667639fe10c62ef351a",
       "decision_ids": []
@@ -4269,7 +4321,7 @@
     {
       "id": "REQ-d168cff1fcd24a0be7a7f769",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 143,
+      "line": 150,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Recovery rule",
       "text_sha256": "74d1a761a3ad35acd26c375b185fae8b779cd0049543f8f22f287fff1d12fdd3",
       "decision_ids": []
@@ -4277,7 +4329,7 @@
     {
       "id": "REQ-a1dbf05d05cfc74af1a3476d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 145,
+      "line": 152,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Recovery rule",
       "text_sha256": "b5af4a9d1f6dc9bc33dc4dfcaac3ec439a771394e4dd5e39c01d92ce12bc206a",
       "decision_ids": []
@@ -4285,7 +4337,7 @@
     {
       "id": "REQ-bde87c9a8e318ba7f181b311",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 147,
+      "line": 154,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / SAL-D057 supply-chain continuity",
       "text_sha256": "a686de7d6146b4961476e907d455a603c5bd76aa956789b556efa55207a03b1a",
       "decision_ids": [
@@ -4295,7 +4347,7 @@
     {
       "id": "REQ-da921312350ab28916a4f288",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 149,
+      "line": 156,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / SAL-D057 supply-chain continuity",
       "text_sha256": "c89b7bf4174be65e81bae66c2ccfba7eeae09002e10743e886c9d67cf255777e",
       "decision_ids": []
@@ -4303,7 +4355,7 @@
     {
       "id": "REQ-3ef34cbf9a54ea5803d43f04",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 151,
+      "line": 158,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / SAL-D055 analytical recommendation continuity",
       "text_sha256": "2c2b304249c9bc74076aae9ad969dda6a5a924ae277c43e184cf01f05a416524",
       "decision_ids": [
@@ -4313,7 +4365,7 @@
     {
       "id": "REQ-d3682dd4c44843593dedc806",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 153,
+      "line": 160,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / SAL-D055 analytical recommendation continuity",
       "text_sha256": "3e58ceb46ad31bb3a3b34a7444d6c26b658614d91a52144b1d9e88abbc6922fc",
       "decision_ids": [
@@ -4323,7 +4375,7 @@
     {
       "id": "REQ-5ffd95e49b9c782692009353",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 154,
+      "line": 161,
       "section": "SAL-D056 spatial-source startup check",
       "text_sha256": "0d4a2934602ebc8ae474448ba7ba0a3cfa47e405211ac6db6c3f9e8948745e59",
       "decision_ids": [
@@ -4333,7 +4385,7 @@
     {
       "id": "REQ-ee5933bbf59dba33ac61d30c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 156,
+      "line": 163,
       "section": "SAL-D056 spatial-source startup check",
       "text_sha256": "90f5d4d2d9892583b0392ccccc0d7cb91f1c81929545de275b0ff62b37df914d",
       "decision_ids": []
@@ -4341,7 +4393,7 @@
     {
       "id": "REQ-5972c14afe9074bb8d0d9ae7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 158,
+      "line": 165,
       "section": "SAL-D056 spatial-source startup check / SAL-D069 source-index continuity",
       "text_sha256": "a6722d0c80e41ed71ae897b74e8f450173e386d8ebd9b960fc667af3f9d052b1",
       "decision_ids": [
@@ -4351,7 +4403,7 @@
     {
       "id": "REQ-64df614f3b6c1d69eded394a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 160,
+      "line": 167,
       "section": "SAL-D056 spatial-source startup check / SAL-D069 source-index continuity",
       "text_sha256": "5cb3116d1ea942d84c230a781da8452919ed5706f630e060246b86b46801c771",
       "decision_ids": []
@@ -4359,7 +4411,7 @@
     {
       "id": "REQ-76ce4fe8af06d20ea06a3cd7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 162,
+      "line": 169,
       "section": "SAL-D056 spatial-source startup check / SAL-D120 OSINT library startup check",
       "text_sha256": "709c0c56e9e2d1f540173dd9b441934f7cd9783cba6d24df27ce810817b436d7",
       "decision_ids": [
@@ -4369,7 +4421,7 @@
     {
       "id": "REQ-e1444cc734fa88db5518e43f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 164,
+      "line": 171,
       "section": "SAL-D056 spatial-source startup check / SAL-D120 OSINT library startup check",
       "text_sha256": "110cc69209e9a00a6e004d460b5686a221887ebe67252c47b613814203343ec7",
       "decision_ids": [
@@ -4381,7 +4433,7 @@
     {
       "id": "REQ-c7507893634f5ccc03fe6e25",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 166,
+      "line": 173,
       "section": "SAL-D056 spatial-source startup check / SAL-D121 pre-review Internet collection check",
       "text_sha256": "27ab986baf494fa99e1787ec7400c566a48279cf96202fc25895b9c0593dcc96",
       "decision_ids": [
@@ -4391,7 +4443,7 @@
     {
       "id": "REQ-69c38b34265bb10109a5fe8f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 168,
+      "line": 175,
       "section": "SAL-D056 spatial-source startup check / SAL-D121 pre-review Internet collection check",
       "text_sha256": "d5f7c1f90ed3308f1157fd0625efe33e626aa6ef5166d1febd19afb8e2be9050",
       "decision_ids": []
@@ -4399,7 +4451,7 @@
     {
       "id": "REQ-4e1c429b9f87f7adf93ca9df",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 170,
+      "line": 177,
       "section": "SAL-D056 spatial-source startup check / SAL-D122 worldwide endpoint and linked-artifact check",
       "text_sha256": "61624f2d563757ce9a0d23c74de6284f884dadfd508f0417e66a68c9edaf365c",
       "decision_ids": [
@@ -4409,7 +4461,7 @@
     {
       "id": "REQ-b08a3fbda4f247ccb1c840da",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 172,
+      "line": 179,
       "section": "SAL-D056 spatial-source startup check / SAL-D122 worldwide endpoint and linked-artifact check",
       "text_sha256": "98939dc0fdb8de72a350bd71f7fbc66491ffdaa5d63d5918339807a2e71c1177",
       "decision_ids": []
@@ -4417,7 +4469,7 @@
     {
       "id": "REQ-d1dc8d885296d64d255bb570",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 173,
+      "line": 180,
       "section": "SAL-D056 spatial-source startup check / SAL-D123 weekly discovery and address-inventory check",
       "text_sha256": "1e21c22351fd7468140d4d97751de83dcc117ac9fd266865c5dcbdb8fd8eae36",
       "decision_ids": [
@@ -4427,7 +4479,7 @@
     {
       "id": "REQ-703ff2c1c6faeeb4efabaa2b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 175,
+      "line": 182,
       "section": "SAL-D056 spatial-source startup check / SAL-D123 weekly discovery and address-inventory check",
       "text_sha256": "e24e6ad88de22dc0515904fd8a851cdb96c238250c427b0a7bb9af40d62b4ba5",
       "decision_ids": [
@@ -4437,7 +4489,7 @@
     {
       "id": "REQ-b4c7e0ed9cd916903a3a4ed9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 177,
+      "line": 184,
       "section": "SAL-D056 spatial-source startup check / SAL-D124 work-triggered and inferred-topic expansion check",
       "text_sha256": "9aa7d8a7a7ec2204e64627e31e923eeba5b80a405e3a291cfbc91c2f64b14b6b",
       "decision_ids": [
@@ -4447,7 +4499,7 @@
     {
       "id": "REQ-f5a6d69cc16212f3b276b660",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 179,
+      "line": 186,
       "section": "SAL-D056 spatial-source startup check / SAL-D124 work-triggered and inferred-topic expansion check",
       "text_sha256": "a64ea9e98b2a4f039c6995e19545dbe71240befab68ca2c94da3e48fd0e2a21a",
       "decision_ids": []
@@ -4455,7 +4507,7 @@
     {
       "id": "REQ-51cf12e6bdb3319e4b13c6ea",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 181,
+      "line": 188,
       "section": "SAL-D056 spatial-source startup check / SAL-D125 Knowledge Library consideration check",
       "text_sha256": "96bb6d80557df8fa6316503fa1943e58cf2a40e80ca8625984a1dae6700f8b93",
       "decision_ids": [
@@ -4465,7 +4517,7 @@
     {
       "id": "REQ-3fd04a19358725f9ceef53c5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 183,
+      "line": 190,
       "section": "SAL-D056 spatial-source startup check / SAL-D125 Knowledge Library consideration check",
       "text_sha256": "dedc52269aed9b74d5d1229fa0fd493c97b4478f6e5c2e03fb9b7aabf6f34096",
       "decision_ids": []
@@ -4473,7 +4525,7 @@
     {
       "id": "REQ-6220967d3661018b1f864b0d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 185,
+      "line": 192,
       "section": "SAL-D056 spatial-source startup check / SAL-D127 document research-capture check",
       "text_sha256": "dd7f6e8f9aef6bdc402aeb06362b2a7b56c0cdf333aec81cbb25464808da468e",
       "decision_ids": [
@@ -4483,7 +4535,7 @@
     {
       "id": "REQ-b4caa4ef1bd94694df6d351a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 187,
+      "line": 194,
       "section": "SAL-D056 spatial-source startup check / SAL-D127 document research-capture check",
       "text_sha256": "4b5fcd3c12377342489d72d6d92938faecabceb760e4d84595c66e27ce9b2396",
       "decision_ids": []
@@ -4491,7 +4543,7 @@
     {
       "id": "REQ-04cf5c7c480ba6b21f9bb492",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 189,
+      "line": 196,
       "section": "SAL-D056 spatial-source startup check / SAL-D128 print-legibility and cover-spacing check",
       "text_sha256": "4c79d933775dcd650931e246e3a539a6d765c165d72eecf7d2f9331d32983f18",
       "decision_ids": [
@@ -4501,7 +4553,7 @@
     {
       "id": "REQ-54106af6aa32c7cc94699ec7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 191,
+      "line": 198,
       "section": "SAL-D056 spatial-source startup check / SAL-D128 print-legibility and cover-spacing check",
       "text_sha256": "54a24e670881b77175ebd6fbe208050d5e213acdeaaa49769df50605a7caaead",
       "decision_ids": []
@@ -4509,7 +4561,7 @@
     {
       "id": "REQ-7ec21c8361fb9a3bbfcd5d6b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 193,
+      "line": 200,
       "section": "SAL-D056 spatial-source startup check / SAL-D129 neutral attribution and stakeholder impact check",
       "text_sha256": "4b45ce3c0ae35443293dbc39f719f4767f92631c337aed3274b9c35d1c3f18bb",
       "decision_ids": [
@@ -4519,7 +4571,7 @@
     {
       "id": "REQ-6a71ef516288f3925be3a046",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 195,
+      "line": 202,
       "section": "SAL-D056 spatial-source startup check / SAL-D129 neutral attribution and stakeholder impact check",
       "text_sha256": "f5f5bc4417dc6fa5f2079072b847ca9e7c98ff70ad670b1dca7934a3c4813012",
       "decision_ids": [
@@ -4529,7 +4581,7 @@
     {
       "id": "REQ-2f2dfcd802be07aa8e341951",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 197,
+      "line": 204,
       "section": "SAL-D056 spatial-source startup check / SAL-D130 Salus Services portfolio check for white papers",
       "text_sha256": "97ff2f89956a640c6038c19e0d13d2182dcbc88cb9db5819e7f3a9fbeb7bff20",
       "decision_ids": [
@@ -4539,7 +4591,7 @@
     {
       "id": "REQ-723ce82106ccc3c198028268",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 199,
+      "line": 206,
       "section": "SAL-D056 spatial-source startup check / SAL-D130 Salus Services portfolio check for white papers",
       "text_sha256": "e03807ede99fa895a616161c8ab6736350b7674de510622c303426a377f0fbcb",
       "decision_ids": [
@@ -4550,7 +4602,7 @@
     {
       "id": "REQ-3da23a13e5a54e7fdeb6c9c7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 201,
+      "line": 208,
       "section": "SAL-D056 spatial-source startup check / SAL-D071 completion and continuation check",
       "text_sha256": "32e5400b39ed4505b332e8692265b26bf1300904210661009632c0bf308549a4",
       "decision_ids": [
@@ -4560,7 +4612,7 @@
     {
       "id": "REQ-c7e366afe7a554f4cf4f77d2",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 203,
+      "line": 210,
       "section": "SAL-D056 spatial-source startup check / SAL-D071 completion and continuation check",
       "text_sha256": "2298c3ff29932bba9a6d5088d2cb09a55645158fed52f7b6280a0fda0b98c3c5",
       "decision_ids": [
@@ -4570,7 +4622,7 @@
     {
       "id": "REQ-55917e307529b067be8b2e0d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 205,
+      "line": 212,
       "section": "SAL-D056 spatial-source startup check / SAL-D072 enterprise applicability check",
       "text_sha256": "337d8cd6d830557e0d0d033915301b3a1c89f0c59803563dbd58a7e2ce5c3c60",
       "decision_ids": [
@@ -4580,7 +4632,7 @@
     {
       "id": "REQ-448f3054ead1b67db6bf1707",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 207,
+      "line": 214,
       "section": "SAL-D056 spatial-source startup check / SAL-D072 enterprise applicability check",
       "text_sha256": "74ecd0e249bcaf3c15e2ce0012e59d1be9e2dd10829048ccc07dff3775c5d71c",
       "decision_ids": [
@@ -4592,7 +4644,7 @@
     {
       "id": "REQ-02a1683cb331851c1de60e68",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 209,
+      "line": 216,
       "section": "SAL-D056 spatial-source startup check / SAL-D073 individual report baseline and exception check",
       "text_sha256": "2ec287199c08dcb233c08dc5128631db69e724517ccab6c5d973e65b9014efa5",
       "decision_ids": [
@@ -4602,7 +4654,7 @@
     {
       "id": "REQ-ee2969a57328661051a698c1",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 211,
+      "line": 218,
       "section": "SAL-D056 spatial-source startup check / SAL-D073 individual report baseline and exception check",
       "text_sha256": "ea0e5773616d605374714d7c9270b8c919c6e780f93187aa727e3750c196dac2",
       "decision_ids": [
@@ -4612,7 +4664,7 @@
     {
       "id": "REQ-0304c05b411ada630f5b120f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 213,
+      "line": 220,
       "section": "SAL-D056 spatial-source startup check / SAL-D074 premature-stop prevention",
       "text_sha256": "d1ef08beabdbc48371e9abc6d14df6c32c92148f607cf45663b5a72752e5ae32",
       "decision_ids": [
@@ -4622,7 +4674,7 @@
     {
       "id": "REQ-bb792724468a032f1020e281",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 215,
+      "line": 222,
       "section": "SAL-D056 spatial-source startup check / SAL-D074 premature-stop prevention",
       "text_sha256": "d3e77d187d5eb1e1dacd6d271d6b1ea80877d21f6deecaacce274cf08ba5ee70",
       "decision_ids": [
@@ -4632,7 +4684,7 @@
     {
       "id": "REQ-2535b71ab3daaf0e5f68d3bc",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 216,
+      "line": 223,
       "section": "SAL-D056 spatial-source startup check / SAL-D075 four-stream source status at startup and handoff",
       "text_sha256": "1806ce730f04d70524af25c6f2081a86285fb77764e1e96fd9242c8c4df63559",
       "decision_ids": [
@@ -4642,7 +4694,7 @@
     {
       "id": "REQ-8289ff778d1442b86e35e4d6",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 218,
+      "line": 225,
       "section": "SAL-D056 spatial-source startup check / SAL-D075 four-stream source status at startup and handoff",
       "text_sha256": "5b23c2a5d42e5666a3ffe5bc019cfb2a3804181e990561144520a9ee63f8c3b9",
       "decision_ids": [
@@ -4652,7 +4704,7 @@
     {
       "id": "REQ-d743eb8312566b36fecd0139",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 220,
+      "line": 227,
       "section": "SAL-D056 spatial-source startup check / SAL-D076 completed-research report handoff check",
       "text_sha256": "d7eed9368319bf3033d89406a39097d7c8bfe321be585eef59a3fbb5216a1985",
       "decision_ids": [
@@ -4662,7 +4714,7 @@
     {
       "id": "REQ-5e933fae81d7cab4e6be3a17",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 222,
+      "line": 229,
       "section": "SAL-D056 spatial-source startup check / SAL-D076 completed-research report handoff check",
       "text_sha256": "5f032629761cae702b48c62ad5f5bb00f632173413da3ea5172c3a9ac9914047",
       "decision_ids": [
@@ -4672,7 +4724,7 @@
     {
       "id": "REQ-e329646a492be8e73578ee0f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 224,
+      "line": 231,
       "section": "SAL-D056 spatial-source startup check / SAL-D077 automatic continuation check",
       "text_sha256": "0efa6a5e28d28942955a4443d76bf2c908746c9c9aabbbf55ead315148de178e",
       "decision_ids": [
@@ -4682,7 +4734,7 @@
     {
       "id": "REQ-faef0a62cebe969105def63e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 226,
+      "line": 233,
       "section": "SAL-D056 spatial-source startup check / SAL-D077 automatic continuation check",
       "text_sha256": "93ea389fed0e384c5c1828c53c8162e57d362d7b6f502cc684b53ad7869e82e5",
       "decision_ids": [
@@ -4692,7 +4744,7 @@
     {
       "id": "REQ-fed2216a76ff3c042e17cddd",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 228,
+      "line": 235,
       "section": "SAL-D056 spatial-source startup check / SAL-D078 uninterrupted-processing acceptance check",
       "text_sha256": "37a3afaed4a43357fad791a2755e11abc2c1ed51a8103eaf5532f6344a4878fd",
       "decision_ids": [
@@ -4702,7 +4754,7 @@
     {
       "id": "REQ-edcd75cd1b53b7094a283c3c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 230,
+      "line": 237,
       "section": "SAL-D056 spatial-source startup check / SAL-D078 uninterrupted-processing acceptance check",
       "text_sha256": "e58a5e87be99e94036a437960e45070e06e782d05b10aa6a1a917f899fe40ed8",
       "decision_ids": [
@@ -4712,7 +4764,7 @@
     {
       "id": "REQ-e18d4da473b78aca694f6014",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 232,
+      "line": 239,
       "section": "SAL-D056 spatial-source startup check / SAL-D079 enterprise continuation default",
       "text_sha256": "8f2d7abbe666bc4947f24bbcc49195ec3f56f556c623ceda65e9bced9d6c1a8a",
       "decision_ids": [
@@ -4722,7 +4774,7 @@
     {
       "id": "REQ-6a6d3a50f2eb0a478bfe2bfd",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 234,
+      "line": 241,
       "section": "SAL-D056 spatial-source startup check / SAL-D079 enterprise continuation default",
       "text_sha256": "a3a4b288590b2c13155d93ec1114354c68b656b87f9e7a701a784f4e25aa30bb",
       "decision_ids": [
@@ -4733,7 +4785,7 @@
     {
       "id": "REQ-10dfe689158a607774c2a733",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 236,
+      "line": 243,
       "section": "SAL-D056 spatial-source startup check / SAL-D141 white-paper deep-dive check",
       "text_sha256": "5e9f351a5ce2d0e2c28a13e3f2207765ae40b594983101a542143b0b0b202dea",
       "decision_ids": [
@@ -4743,7 +4795,7 @@
     {
       "id": "REQ-65108c19cddad70a032b1467",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 238,
+      "line": 245,
       "section": "SAL-D056 spatial-source startup check / SAL-D141 white-paper deep-dive check",
       "text_sha256": "e07681aaafde8fed75b36bcec4d68656a57bad4749825d2215ee20491e5a61a8",
       "decision_ids": []
@@ -4751,7 +4803,7 @@
     {
       "id": "REQ-67ca552bd03484bb7198019e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 240,
+      "line": 247,
       "section": "SAL-D056 spatial-source startup check / SAL-D141 white-paper deep-dive check",
       "text_sha256": "8c655a520e692d7f698caba739c71c43b7e62579d483061e9b602a403dcf88e3",
       "decision_ids": []
@@ -4759,7 +4811,7 @@
     {
       "id": "REQ-54b0a423daf0497e9749b8a3",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 242,
+      "line": 249,
       "section": "SAL-D056 spatial-source startup check / SAL-D141 white-paper deep-dive check",
       "text_sha256": "50246c54d49c7bcc4db160f397019300293beafc2614849292de5ed95ab26a12",
       "decision_ids": []
@@ -4767,7 +4819,7 @@
     {
       "id": "REQ-8a193b339eb0ebcdb05577f0",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 244,
+      "line": 251,
       "section": "SAL-D056 spatial-source startup check / SAL-D131 and SAL-D132 whole-system and PAI check",
       "text_sha256": "030b8de8f930f6bfd3daebb2f8d4ae40bce632a5c7551346880ed227da3ad4bd",
       "decision_ids": [
@@ -4778,7 +4830,7 @@
     {
       "id": "REQ-98c1bda907ad99e750de43d9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 246,
+      "line": 253,
       "section": "SAL-D056 spatial-source startup check / SAL-D131 and SAL-D132 whole-system and PAI check",
       "text_sha256": "be7dacd6c7539352d3ad7570c182a7ee0d1db869f0e51dff9efe10eb47d2d39c",
       "decision_ids": [
@@ -4788,7 +4840,7 @@
     {
       "id": "REQ-a3b09907b8923fdc165b7ba3",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 248,
+      "line": 255,
       "section": "SAL-D056 spatial-source startup check / SAL-D133 mandatory search for every task",
       "text_sha256": "9329cfa1eddccdafdef53583987284e7473315a2dcae77ef59665ab290c0362f",
       "decision_ids": [
@@ -4798,7 +4850,7 @@
     {
       "id": "REQ-c7883a0752788ab81dd8e038",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 250,
+      "line": 257,
       "section": "SAL-D056 spatial-source startup check / SAL-D133 mandatory search for every task",
       "text_sha256": "80633010ca872b5411186e0227d16f85317cc11c6dc55d704128845d6e3284b9",
       "decision_ids": [
@@ -4810,7 +4862,7 @@
     {
       "id": "REQ-a80d5f6f3fbdca012b3aa8a0",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 252,
+      "line": 259,
       "section": "SAL-D056 spatial-source startup check / SAL-D134 capture every chat and Work chat",
       "text_sha256": "2f8a9672700a7e8b21d8f020b24b3bfc339f05bbfc41824c2b8a617abe1ba939",
       "decision_ids": [
@@ -4820,7 +4872,7 @@
     {
       "id": "REQ-01b1b5663ac62a7e7f815544",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 254,
+      "line": 261,
       "section": "SAL-D056 spatial-source startup check / SAL-D134 capture every chat and Work chat",
       "text_sha256": "1037bd9536a9e85adf1e9b29c3c0dd0d06820cdc1999dae4d93e7d0f931f0270",
       "decision_ids": [
@@ -4832,7 +4884,7 @@
     {
       "id": "REQ-bc94ad7c7087dc09084d0d44",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 256,
+      "line": 263,
       "section": "SAL-D056 spatial-source startup check / Common visual conformance for every document [SAL-D135]",
       "text_sha256": "c6c4f2c9ac01ddfb2e16cdefc09a9df6bb7078fa568f6ba81ca67a1ba3ecae74",
       "decision_ids": [
@@ -4842,7 +4894,7 @@
     {
       "id": "REQ-339269c8542d2b892d305e07",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 258,
+      "line": 265,
       "section": "SAL-D056 spatial-source startup check / Common visual conformance for every document [SAL-D135]",
       "text_sha256": "618ed6e7d41bc7d481cee2c46b0054f45bb74065bf7abdf93e9b24077ee28e69",
       "decision_ids": []
@@ -4850,7 +4902,7 @@
     {
       "id": "REQ-3867d956a2717787e20509d5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 261,
+      "line": 268,
       "section": "SAL-D056 spatial-source startup check / Required assessment editorial check [SAL-D136]",
       "text_sha256": "7bf4dec4265b20d99993d4971511df950a43f47dd024c9335b2e017316f0394e",
       "decision_ids": [
@@ -4860,7 +4912,7 @@
     {
       "id": "REQ-b9720efd43722f574b295baf",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 263,
+      "line": 270,
       "section": "SAL-D056 spatial-source startup check / Required assessment editorial check [SAL-D136]",
       "text_sha256": "b6dcefd70df99079a7ce5bd901f575682493e709ea029f1e60363a1b026a09a3",
       "decision_ids": [
@@ -4871,7 +4923,7 @@
     {
       "id": "REQ-3103eeaead7d79a47f415a9e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 266,
+      "line": 273,
       "section": "SAL-D056 spatial-source startup check / Approved recovery baseline and authority boundary [SAL-D137]",
       "text_sha256": "4448e9d71cb98432f22b06aa1b6a7113d1c408e3901bf4fc684ada53170fdf8e",
       "decision_ids": [
@@ -4881,7 +4933,7 @@
     {
       "id": "REQ-1633df6bbc8aace2aab31cfa",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 268,
+      "line": 275,
       "section": "SAL-D056 spatial-source startup check / Approved recovery baseline and authority boundary [SAL-D137]",
       "text_sha256": "13242200f97b07655e788bdada76a272c92d79512c7dcdca7225f6d66a4f5ba6",
       "decision_ids": []
@@ -4889,7 +4941,7 @@
     {
       "id": "REQ-4c3a6001ced9a14e2d384fb9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 270,
+      "line": 277,
       "section": "SAL-D056 spatial-source startup check / Approved recovery baseline and authority boundary [SAL-D137]",
       "text_sha256": "d1059bf527884293426650146b5897db729616b6b1507665986c0b16e624bfe2",
       "decision_ids": [
@@ -4899,7 +4951,7 @@
     {
       "id": "REQ-9b1f785b9fe88dc24e572af7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 273,
+      "line": 280,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "f466ccc82c8436b1f178f09ed47e27ba974479a06cf17ed2a5f733947986d223",
       "decision_ids": [
@@ -4909,7 +4961,7 @@
     {
       "id": "REQ-942409f496cff1b4d17de779",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 275,
+      "line": 282,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "fc37f757548a9533cb600c6f0532164d5469849da477fe9b6947f6919d79baec",
       "decision_ids": []
@@ -4917,7 +4969,7 @@
     {
       "id": "REQ-c97d6db7b1cdde622e929320",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 277,
+      "line": 284,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "0831937ff7256d53e8af0c11aed07cf7594a5852c725b531dcd6ef8fb0703e61",
       "decision_ids": []
@@ -4925,7 +4977,7 @@
     {
       "id": "REQ-d8decf7323d5f46513911251",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 279,
+      "line": 286,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "c082d5fc72cd8bb60457b62516e811d1c87989009add4ccad0229b1c946c6b71",
       "decision_ids": []
@@ -4933,7 +4985,7 @@
     {
       "id": "REQ-c9ff24e322e97622f44a7ad4",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 281,
+      "line": 288,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "30676a85cddf169647f4942e59dad8c19356762cc6d0b35afa3075bd1e4e6205",
       "decision_ids": []
@@ -4941,7 +4993,7 @@
     {
       "id": "REQ-56a363e5527c45b921b54bf8",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 286,
+      "line": 293,
       "section": "SAL-D056 spatial-source startup check / Required model-switch reminder on every task [SAL-D139]",
       "text_sha256": "b23d6ff933a40b56477b61499471c4fddec2074d6b4c3ed138fe1d86c48f36a1",
       "decision_ids": [
@@ -4951,7 +5003,7 @@
     {
       "id": "REQ-59bba29b7fa78acfe12b5b62",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 288,
+      "line": 295,
       "section": "SAL-D056 spatial-source startup check / Required model-switch reminder on every task [SAL-D139]",
       "text_sha256": "6d97eab72a6ea9870eae79e539c671f5cf92d6da16589f75b73c67004bb0a841",
       "decision_ids": []
@@ -4959,7 +5011,7 @@
     {
       "id": "REQ-cb71aca87d209a2e9b668476",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 291,
+      "line": 298,
       "section": "SAL-D056 spatial-source startup check / Universal analytical preflight and closeout [SAL-D142–SAL-D143]",
       "text_sha256": "13117487394a87cddd9fcd438eba173483eb541564f9fcc8d4e43e414f3d619c",
       "decision_ids": [
@@ -4970,7 +5022,7 @@
     {
       "id": "REQ-84f2f8b40d3a341af91dbb8e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 293,
+      "line": 300,
       "section": "SAL-D056 spatial-source startup check / Universal analytical preflight and closeout [SAL-D142–SAL-D143]",
       "text_sha256": "33f0dd1381862cc247157b2345b0b3d2ea26dca36bb47e5c8836909b521a768f",
       "decision_ids": []
@@ -4978,7 +5030,7 @@
     {
       "id": "REQ-6c153d6c89727cc5d79a3aea",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 295,
+      "line": 302,
       "section": "SAL-D056 spatial-source startup check / Every-task review sequence [SAL-D144]",
       "text_sha256": "5c67ae44eb41d35b843fa1e7c87c492858a7cae6eb78d918aeb2c61f93e2f25f",
       "decision_ids": [
@@ -4988,7 +5040,7 @@
     {
       "id": "REQ-f2aaf9474282a36884a1bdb4",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 297,
+      "line": 304,
       "section": "SAL-D056 spatial-source startup check / Every-task review sequence [SAL-D144]",
       "text_sha256": "8c6001b1cd48b16ccbe73bd0405b8107bfe434876d0a97e140294c69d61778a8",
       "decision_ids": []
@@ -4996,7 +5048,7 @@
     {
       "id": "REQ-3c99fea2f2acaf66e5121eab",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 299,
+      "line": 306,
       "section": "SAL-D056 spatial-source startup check / Start a Protected Member assessment [SAL-D145]",
       "text_sha256": "93669b855f968ef2c1f70e61710f08110391bdc586daa7c37648e7d8f195e9d2",
       "decision_ids": [
@@ -5006,7 +5058,7 @@
     {
       "id": "REQ-6ef4921195fd05ebaa722e4e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 301,
+      "line": 308,
       "section": "SAL-D056 spatial-source startup check / Start a Protected Member assessment [SAL-D145]",
       "text_sha256": "665048429cbc927d25f23cfc9a73575a75a442a07056d0d5736a32cbedeee11e",
       "decision_ids": []
@@ -5014,7 +5066,7 @@
     {
       "id": "REQ-da8291680634f3328ff36add",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 304,
+      "line": 311,
       "section": "SAL-D056 spatial-source startup check / Required report comprehension and presentation [SAL-D146]",
       "text_sha256": "2860ffaf7e1698da8248ef2c5cab63e82e828ada817bb18168dc789fa2712a93",
       "decision_ids": [
@@ -5024,7 +5076,7 @@
     {
       "id": "REQ-440f93e7d27573176276907b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 306,
+      "line": 313,
       "section": "SAL-D056 spatial-source startup check / Required report comprehension and presentation [SAL-D146]",
       "text_sha256": "ec736b1d23f0d5ecc3724e3e40f6ea12c8cc95dfc5e2445efc683e105537d1b1",
       "decision_ids": []
@@ -5032,7 +5084,7 @@
     {
       "id": "REQ-0bd7538ac18c1bfdd7d98c50",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 309,
+      "line": 316,
       "section": "SAL-D056 spatial-source startup check / Assessment lessons preflight and closeout [SAL-D147]",
       "text_sha256": "47ecc973f0a476f2bf43d7c8cd7f3aaeda821509e22aa7897de9ce36e080f393",
       "decision_ids": [
@@ -5042,7 +5094,7 @@
     {
       "id": "REQ-f50eadf8b459070b6c5fc98f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 311,
+      "line": 318,
       "section": "SAL-D056 spatial-source startup check / Assessment lessons preflight and closeout [SAL-D147]",
       "text_sha256": "839a3c8968e3e89724d619b1c40f1789dcdf6332ad81711d571a96ccebf996ac",
       "decision_ids": []
@@ -7512,6 +7564,24 @@
       "section": "Salus Solutions — Decision Register / SAL-D150 — 24 hour assessment delivery with preserved quality",
       "text_sha256": "57085b4c36ecaff24c0eb79a06946cb47a89b362931d8492da953d4f75d0ccf1",
       "decision_ids": []
+    },
+    {
+      "id": "REQ-aca051994f4052ddb54a62de",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 354,
+      "section": "Salus Solutions — Decision Register / Candidate assessment template and startup migration",
+      "text_sha256": "f2395f444a693363a1618c68f080751ad25df8d9241d1558242ea0ab5051ed02",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b48785c03ccae2e161410953",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 356,
+      "section": "Salus Solutions — Decision Register / Candidate assessment template and startup migration",
+      "text_sha256": "2d6902ee6aa2c1a58dee7bbdb1013151a2b7a914b868e4ae808d7c53917a0458",
+      "decision_ids": [
+        "SAL-D154"
+      ]
     },
     {
       "id": "REQ-8e1812c5f668edcd3db28d5a",
@@ -36962,6 +37032,194 @@
       ]
     },
     {
+      "id": "REQ-72c100d62312289411b33a27",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 1,
+      "section": "Assessment delivery template execution contract",
+      "text_sha256": "746fb525c2d5c213ab94e2d3f7180458a1697a5489419da78b0b8ddb618be7ef",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c0d13860dadc34011ce5696c",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 3,
+      "section": "Assessment delivery template execution contract / Retained references and change authority",
+      "text_sha256": "0cad9402dc9075a07b9895e8147cc3798e2eec4012f7b46c72817c7617220d5f",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6bec9e5d94dcf5006312ada6",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 5,
+      "section": "Assessment delivery template execution contract / Retained references and change authority",
+      "text_sha256": "68de7c427ae953efeaf23c511fd200f1430f8bafdedda4343e2477ca14d2176a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-d21ca1f616863c817f9e3e62",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 7,
+      "section": "Assessment delivery template execution contract / Retained references and change authority",
+      "text_sha256": "826d6c994ea260558fd135067892d9c99d3ed1bf65d14ce67f978d2e9b1cf0f1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b5ac3f457e6909a6273cfff1",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 9,
+      "section": "Assessment delivery template execution contract / Retained references and change authority",
+      "text_sha256": "5ed75fd0c0ce07db855d3b195a3738b62b7c195637ace5cbb2877d7dbe03b949",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-17482dcb3e922d26d284d674",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 11,
+      "section": "Assessment delivery template execution contract / Page and package system",
+      "text_sha256": "f3ef52f2efb0ef34f5e9c51b72dc484cc9cd05c2861da31d602d12d9bccb694c",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e356090ac88501f4ea9b51fe",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 13,
+      "section": "Assessment delivery template execution contract / Page and package system",
+      "text_sha256": "856fddd472921fb1730e3c4624f70f77a2e2590f34d52e855b48c1fa7a727186",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9c8df2d46d23de38fd0d1dbe",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 15,
+      "section": "Assessment delivery template execution contract / Page and package system",
+      "text_sha256": "75636c5d6afd0eb4cb96caa9d23e931f0480a85fafe6d594a1cc91ed3403e98a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-04cf283862ba3cbc194f353a",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 17,
+      "section": "Assessment delivery template execution contract / Page and package system",
+      "text_sha256": "74300d48174dacbcd70c7c7a8ef803962539012b42f34b4a84afa2df495d7395",
+      "decision_ids": [
+        "SAL-D154"
+      ]
+    },
+    {
+      "id": "REQ-de2277409f7913b7e6666631",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 19,
+      "section": "Assessment delivery template execution contract / Output and slot contract",
+      "text_sha256": "923329775b35b6be439d1c1f483053eada00f08c8def574a3fad17397083ce17",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e4b7a99c19fc0dd90d33d9d8",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 21,
+      "section": "Assessment delivery template execution contract / Output and slot contract",
+      "text_sha256": "600c70c6a06db2d37895aafb64dd886045372de4d1623c895c32592308288cf9",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-bd829ecccda24b05013fe28b",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 23,
+      "section": "Assessment delivery template execution contract / Output and slot contract",
+      "text_sha256": "00cbdc7e8978e7f81b5092935e202a445458a2bd4f335ff0673cdbe2ba0eefb1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-f57eced579a3a3f85947808a",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 25,
+      "section": "Assessment delivery template execution contract / Output and slot contract",
+      "text_sha256": "576e203f1f2abf0c68d2bc124e6cef6fc0c30c16910a85a3d816b680d8709d96",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-34bcdd22766dd0c820c2aeb5",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 27,
+      "section": "Assessment delivery template execution contract / Startup integration and migration",
+      "text_sha256": "2d552b47f1a5fc85a8bf92bee25c81272297d40212ed18730ac2a5ab68a17cd2",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6ef7eb935a642a1bb9275bd4",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 29,
+      "section": "Assessment delivery template execution contract / Startup integration and migration",
+      "text_sha256": "f3bcaafc7ad937d116ee09aed006e5fce0bc2da5403968708554e4011aa2b41c",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-d71bd3326443de828289dd57",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 31,
+      "section": "Assessment delivery template execution contract / Startup integration and migration",
+      "text_sha256": "f3ae759bb74c9c178389c7fbc1e6f8ffacb98d073a0b0fb7d0e9cfffacf92396",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8e91466a849c756d90245297",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 33,
+      "section": "Assessment delivery template execution contract / Fidelity and acceptance gates",
+      "text_sha256": "d8cc11f2834f423db66022aa10c2abf4947befbed5736144e8c2ff201dadacab",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b67df87408b1f3eef6eebc66",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 35,
+      "section": "Assessment delivery template execution contract / Fidelity and acceptance gates",
+      "text_sha256": "62329c0f96a9a259a0be325390791e7ac1492e7dde4fc801d3732ffb750723a0",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9cb1c2c59d6c6a7ffc1b7df3",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 37,
+      "section": "Assessment delivery template execution contract / Fidelity and acceptance gates",
+      "text_sha256": "124cbc6e8c2b52e6c6594bd96dd080c148f06131714b3ec8a7c51f192fc5a940",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-3430f951aecdf2bad3f8fd16",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 39,
+      "section": "Assessment delivery template execution contract / Exact local candidates for review",
+      "text_sha256": "24bf7c95d2bf773c137ae4081447af1d428d1bbde1933d9a8368b4067b52763b",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-fec167355fc713ff93ae349f",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 41,
+      "section": "Assessment delivery template execution contract / Exact local candidates for review",
+      "text_sha256": "da3f4f66e5b04272fae459fd7879ff6b28945a43d48d04695b8ba3d237c1fa02",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-7b8816fe575524392fae802b",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 43,
+      "section": "Assessment delivery template execution contract / Concurrent governance reconciliation",
+      "text_sha256": "891d9596d7015ea1b2cf5d5e2638a8ed8614783b3b6057a495cef0f153dcf2b5",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-2d0fd09ed2e8ec892969c51e",
+      "source": "proposals/assessment_delivery_templates/artifact.md",
+      "line": 45,
+      "section": "Assessment delivery template execution contract / Concurrent governance reconciliation",
+      "text_sha256": "66103d969c4cc3266a03ebdafdaef7a6c57a53305705da13f879c2e8f607541c",
+      "decision_ids": [
+        "SAL-D155"
+      ]
+    },
+    {
       "id": "REQ-eb1d9b83cd255a320dc96c3a",
       "source": "proposals/level_band_templates/artifact.md",
       "line": 1,
@@ -37381,6 +37639,288 @@
       "line": 78,
       "section": "Level and band report template candidate contract / Fictional populated page-flow challenge",
       "text_sha256": "3cbf46ed391d82bc228e96ea30cd0e6fd8ee35d751c2a8d4acaabdc695cca0e4",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1a38660152b4b6235492679c",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 1,
+      "section": "Assessment startup and delivery checklist",
+      "text_sha256": "ee58e8b8ecc2eb858d2a5c0d68d89413ca61ae643417032113600e7d1150c905",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-845ffecf6baf04354579663b",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 3,
+      "section": "Assessment startup and delivery checklist",
+      "text_sha256": "142a6db4940290c5b5bf6868734822e3f083c6f0fc06430d2c2cb25acec2e56a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b7a5ced657265468f1f4cb6f",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 5,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "abff827626ff99b54be3e6f76046ee65eea736a52939a2e6c52c67e633474e73",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-ee7517baa5c651699af1fa00",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 7,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "bfe84c4e15cf7c09734dfb78b706325e9a23cb4c9575d15e4081613e33a12800",
+      "decision_ids": [
+        "SAL-D155"
+      ]
+    },
+    {
+      "id": "REQ-a6b4b5c9bd88fc2552f3a880",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 9,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "74b79045dca904fa02dfa12552594ef2a94ad270197182a1a768170390dee886",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b1a848824eda4d1bd0b97961",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 10,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "2ddbcf57fa8920af1c17bd4ef4c10f82e849243909f710284f0c761153106d8e",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-4269c4a7107c199b5e058a8b",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 11,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "5b3d43bf21ecb5801c1ac5109533e5965fd1c65e66d1a117bb3676123d586d9d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-01273df068c9e19a60342fe0",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 12,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "0fe60033b0ad8673ac90bff3f2f1cc69b14dec3907cdde9ae4143fea175067d3",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-7298de0aa4927052c1b991da",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 13,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "09483307c12cb89a6c7bb373b3b557440b6408c433fe43aa62e84d47a946fc6e",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-79a9ea39bd646fc3bf96ab47",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 14,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "23764b9212242b6fa531e52d35e5377c51a3657ae90857a1235b020c9e9548bc",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-942c74839a758498e0c9ed0d",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 15,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "988bb4dd3142cf7bdc64642c777b6376ce95760d073e4e5cb43612b1744635e1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-d94c977ee03c5e52cd82899a",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 16,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "44d954091cedd7ca8216221a850126e438b5fbf5e3f933cf5bb44303a187ddcf",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b813ba0f558c5983b8fd93f1",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 18,
+      "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
+      "text_sha256": "8677d677fccf5f49569b8f9e8014a3df459e883d18c624aa0bb7659c972007a5",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-733783d8774d69ab3b3d552b",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 20,
+      "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
+      "text_sha256": "6405a13cfb422458a4e3dbd91e7a28b846d4a6cbf11942f01ac1d09b77396a21",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c467efd5fdbb576571172caf",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 21,
+      "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
+      "text_sha256": "5546f834fb05ff97817a7d3f921c278f82866f03b89c882b0d67adf85496d2c8",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-aefdb05026768ce5b3150ac4",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 22,
+      "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
+      "text_sha256": "3b9c6e6cc93304d8ac3d178fa45ea9beb367fdd68e8313342bbc048b30fadcc0",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-712dbb4f70d14ad80431a884",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 23,
+      "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
+      "text_sha256": "875b5880e56c6bee441e1846979f04db151e2100914eb96426030046266f1928",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-09be28675e2a9fab38b46918",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 24,
+      "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
+      "text_sha256": "100788dfd2417b066ba192ea34fa0b60c5a1fa1a57d15366993c8af40ae3af32",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-11250bdddf59827cc8d863d1",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 25,
+      "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
+      "text_sha256": "621d4da54413291d34bf5397219ee2a78b30aa9fc7be720d83bc5c7f8227cbb0",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e75038ae71d52ff5d07edeaf",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 26,
+      "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
+      "text_sha256": "a38b3fc5d132ea82f6a2f8d7b3f0f0833d7a12f1868e60f29ce0cc6dd0e20351",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-73fabd3de2a3ed74989abdf3",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 28,
+      "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
+      "text_sha256": "498474090106f0856ac8c90621bb84bc31a746188a69df77ca509d45ab15be73",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-f77d58191f0b95eddc178876",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 30,
+      "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
+      "text_sha256": "81bb84daaa290ff25b8c7295242a35a4cd3de91ef23c4378061e79b9f9503626",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e8f4eeff4a303c91d34d14e5",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 31,
+      "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
+      "text_sha256": "98181b25248bd08e9dd19738b37e87899c1978231c34b201f47b9517ed634a9b",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-5c1171d7eee0cfb58b9d90ea",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 32,
+      "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
+      "text_sha256": "9934151e23a1952cf257f6d392dfea6285438289ca5392223ee45039fa379be9",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-571d39f91a71dcc32e6754ce",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 33,
+      "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
+      "text_sha256": "1d64f90dcd0ec9f3b83ad039e921b28bd0626b65f4802255b2976e8c16b120b2",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-433c02a06732b2f3f0887dd2",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 34,
+      "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
+      "text_sha256": "28ddc75fa67a5ee82ceae96ed62d92568bc34e3e2190d847b4bed841dd96b740",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-52d41374dd43298dc81fa003",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 35,
+      "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
+      "text_sha256": "93187ba0ddaa51cb636e200757f36a98809add535f48937364ecc3cf5a9475a7",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-a98180775df1d302e534a090",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 37,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "aae51a8b1211f96affe84dd41a1b1d394897906676e41487f7e56a149bb37e55",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-4bc0c1ee8821caed020982b9",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 39,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "26d8b9cc7c4089d3f5dacfd34309fb2ab323be2f8fb31887a2bff2d7e3975918",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6d3d9d2c591171902e383d06",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 40,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "05ee416dc7dbce8990a7a2c1b53dca8b45c642ad3c7f64b049d313cd2897fff5",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-989e47b88abec94db40d4d29",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 41,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "00e9a971a33cc4f27364f92fca37d9f2f54245d03fbff84633879df6732401e2",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8b8ebbf8f0877db8283746f6",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 42,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "70c7f2db2e8724e937dc5fef556689107678da4a6259aec1b1083d8e0b36ce34",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8eae5a089f9337b72e2e3049",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 43,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "c2890879b82ba2b0ba70efb1059f746c6ec29424268322fb580683235711f320",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-fe6518eb4670c03919aadf55",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 44,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "3891b96068ad00c659f96d7a83c7f69c06b2e3377521e930ab920f3e2b12f2c3",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-71f697c0bf8ebce359d12d50",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 45,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "c3e06a5d1c6816d14e3b18047f1e70731a7a31220762913105c0335bb6417ee0",
       "decision_ids": []
     }
   ],
@@ -37941,14 +38481,33 @@
       "state": "indexed"
     },
     {
+      "reference": "proposals/assessment_delivery_templates/artifact.md",
+      "cited_by": [
+        "APPROVED_ARTIFACTS.md",
+        "SALUS_CHAT_STARTUP_PROTOCOL.md",
+        "AGENTS.md"
+      ],
+      "state": "indexed"
+    },
+    {
       "reference": "proposals/level_band_templates/artifact.md",
       "cited_by": [
         "SALUS_LEVEL_BAND_IMPLEMENTATION_CROSSWALK_20260929.md"
+      ],
+      "state": "indexed"
+    },
+    {
+      "reference": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "cited_by": [
+        "APPROVED_ARTIFACTS.md",
+        "SALUS_CHAT_STARTUP_PROTOCOL.md",
+        "AGENTS.md",
+        "proposals/assessment_delivery_templates/artifact.md"
       ],
       "state": "indexed"
     }
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "8317150cb384bc7480bbdd7dacfec81c02c522ff4528f34fdc1729c9a1218735"
+  "register_sha256": "c9df0f9ccce7f66e751c14d8320e9edddf92c28f76156839928745421bdc337a"
 }
