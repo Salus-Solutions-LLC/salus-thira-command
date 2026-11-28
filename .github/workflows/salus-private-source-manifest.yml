@@ -43,7 +43,15 @@ jobs:
           assert a['public_artifacts'] is False and a['production_deployment_authorized'] is False
           assert a['source_content_exported'] is False and a['source_permission_changes'] is False
           assert a['cpu']==0.25 and a['memory_gib']==0.5 and a['max_execution_seconds']==900 and a['replica_retry_limit']==0
-          payload=base64.b64decode(bundle(root,a,'12345','1','0'*40));compile(payload,'<proposed-bootstrap>','exec')
+          # The consumed activation remains immutable and cannot authorize changed
+          # controller/source bytes. Compile a local validation fixture only.
+          try:bundle(root,a,'12345','1','0'*40)
+          except ValueError as exc:assert str(exc) in {'CONTROLLER_SOURCE_BINDING','SOURCE_BINDING'}
+          else:raise AssertionError('Consumed activation accepted changed source')
+          fixture=json.loads(json.dumps(a))
+          for key in ('source_sha256','guarded_source_sha256'):
+              fixture[key]={path:hashlib.sha256((root/path).read_bytes()).hexdigest() for path in fixture[key]}
+          payload=base64.b64decode(bundle(root,fixture,'12345','1','0'*40));compile(payload,'<validation-fixture-bootstrap>','exec')
           assert len(payload)<100000 and b'PRIVATE KEY' not in payload
           w=yaml.load((root/'.github/workflows/salus-private-source-manifest.yml').read_text(),Loader=yaml.BaseLoader)
           assert 'workflow_dispatch' not in w['on'] and w['jobs']['authorize_scoped']['environment']=='salcapa-dev-approval'
@@ -51,7 +59,8 @@ jobs:
               for step in job.get('steps',[]):
                   assert 'upload-artifact' not in step.get('uses','')
                   if 'run' in step:subprocess.run(['bash','-n'],input=step['run'],text=True,check=True)
-          print('Private-only proposed source manifest and workflow checks passed')
+          assert b'PRIVATE_MANIFEST_FAILURE_CODE' in payload
+          print('Private-only validation fixture passed; consumed activation remains invalid for changed source')
           PY
       - run: az bicep build --file infra/azure/private-knowledge-source-manifest-job.bicep --stdout > /tmp/private-manifest-template.json
 

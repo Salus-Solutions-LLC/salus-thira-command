@@ -1,5 +1,11 @@
 # Salus Solutions — Current Handoff
 
+## 28 November 2026 — Private manifest retry repair candidate
+
+Prepared a member-neutral candidate to honor provider Retry-After delays within the existing read deadline and four-attempt limit, with waits capped at 60 seconds per slice, and to emit only allowlisted ValueError guard codes alongside existing stage/type failure markers. Unknown exception text remains excluded. The historical stage/type result does not prove the retry defect caused that run.
+
+The consumed private-manifest activation is unchanged; PR validation must prove it rejects changed source/controller bytes before compiling an ephemeral validation fixture. No new activation, workflow dispatch, source/permission change, runtime deployment, protected execution, reader activation, source qualification or external release is authorized or claimed. See docs/private-manifest-retry-repair-20261128.md. Local candidate validation and exact-head publication/promotion remain separate; a future protected run requires a fresh governed activation and authorization.
+
 ## 27 November 2026 — Single integrated assessment report candidate
 
 The owner authorized one integrated SalCAPA assessment report and the corresponding Charter standard. SAL-D154 / SALUS-ASSESSMENT-SINGLE-REPORT-001 supersedes four-file packaging only; all four analytical functions, six SalTHIRA steps, five mission areas, required screens, evidence/qualification, review and issue gates remain. The implementation is a local candidate based on governed revision d132bfac54918a3c2d50bd013291f53fec74a257. It contains no Member records. Public publication, exact-head promotion, template/generator migration, production and acceptance are separate. The private report restructuring does not resume paused research, enable a reader or permit sending. No enterprise implementation or deployment is claimed.

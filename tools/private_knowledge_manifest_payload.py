@@ -42,11 +42,14 @@ try:
  m.require(m.digest((config.drive_id+':'+config.folder_item_id).encode())==a['source_root_sha256'],'SOURCE_ROOT_SCOPE')
  intake=GovernedM365Intake(config);intake.client=m.ReadRetryClient(intake.client)
  destination=m.private_destination(intake,a['destination_sha256'],a['owner_sha256'])
- stage='source_consideration';conn=connect_database()
+ stage='source_consideration'
+ print('PRIVATE_MANIFEST_STEP=database_connection',flush=True)
+ conn=connect_database()
  public=base64.b64decode(a['recipient_public_pem_base64'],validate=True)
  m.require(m.digest(public)==a['public_key_sha256'],'RECIPIENT_BINDING')
  envelope=m.run_export(conn,intake,helper,public,payload['binding'])
  stage='private_retention'
+ print('PRIVATE_MANIFEST_STEP=private_retention',flush=True)
  result=m.retain_private(intake,destination,envelope,payload['binding'],a['owner_sha256'])
  print('PRIVATE_MANIFEST_RETAINED=1',flush=True)
  print('PRIVATE_MANIFEST_ENCRYPTED_BYTES='+str(result['encrypted_bytes']),flush=True)
@@ -58,6 +61,7 @@ try:
 except Exception as exc:
  print('PRIVATE_MANIFEST_FAILURE_STAGE='+stage,flush=True)
  print('PRIVATE_MANIFEST_FAILURE_TYPE='+type(exc).__name__,flush=True)
+ print('PRIVATE_MANIFEST_FAILURE_CODE='+m.diagnostic_failure_code(exc),flush=True)
  raise SystemExit(1) from None
 finally:
  if conn is not None:conn.close()
