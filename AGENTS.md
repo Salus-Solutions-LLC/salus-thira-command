@@ -4,6 +4,10 @@
 
 Apply SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in `SALUS_PROGRAM_CHARTER.md` across every Salus chat, project and workstream. At entry retrieve relevant qualified lessons and record their application; at closeout record supported lessons or a reasoned no-new-lesson disposition in the existing task record. Every authorized research or paper-production task, including white papers and speaker proposals, must return the exact deliverable at required quality within 24 elapsed hours of acceptance. Retain the original clock and separate time, quality and release evidence. Report foreseeable overruns promptly; an incomplete return does not satisfy completed quality. Preserve all substantive/editorial, source qualification, privacy, exact-file and human/protected-action gates. No platform, account, operator or model exception, routine owner-attestation requirement or universal-enforcement claim follows.
 
+## White paper learning and production [SAL-D141 extension]
+
+Use `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` at entry, handoff and closeout. Track the original clock for a verified owner-review Word copy of a new or materially revised paper. Record and reuse lessons from every paper under SAL-D025 across Salus chats and projects. Preserve both research passes and all applicable quality and release gates.
+
 ## Assessment delivery lesson controls
 
 At assessment entry apply SALUS-ASSESSMENT-24H-LESSONS-001 in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md`: verify prerequisites and source basis, retain the original clock, plan material batches and eight distinct substantive reviews, produce one integrated report, perform terminal editorial/format acceptance and verify a working attachment/download. Stop optional low-return repair/refinement; disclose remaining mandatory gates. Preserve qualification, human-release and access restrictions. Record actual timing and quality; no guarantee or enforcement claim from policy adoption alone.

@@ -2,7 +2,12 @@
 
 ## 28 November 2026 task learning and 24 hour quality amendment
 
-Owner directed incorporating SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in the Charter and verifying its applicability across every Salus chat and project. The amendment requires lessons after every task, retrieval/application before related work, and a 24 elapsed hour deadline for research and paper production, including white papers and speaker proposals, at the required quality. It preserves the original clock, actual review evidence, source qualification, Protected Member isolation and human/protected-action gates; an incomplete return is not completed quality. Charter, decision, startup, agent, lessons and delivery crosswalks are aligned, with exact local verification recorded separately. This member-neutral policy candidate is based on governed baea3a8abef0d9e440d4780258fb210602b24f80; merge and any deployed enforcement remain separate. No completed proposal regenerated, Protected Member assessment resumed, reader enabled or external message sent. See `docs/task-learning-and-24-hour-quality-20261128.md`.
+Owner directed incorporating SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in the Charter and verifying its applicability across every Salus chat and project. The amendment requires lessons after every task, retrieval/application before related work, and a 24 elapsed hour deadline for research and paper production, including white papers and speaker proposals, at the required quality. It preserves the original clock, actual review evidence, source qualification, Protected Member isolation and human/protected-action gates; an incomplete return is not completed quality. Charter, decision, startup, agent, lessons and delivery crosswalks are aligned, with exact local verification recorded separately. This member-neutral policy candidate is based on governed 374fd2c8b620791b0d6e2b63963e3ea18a906586; merge and any deployed enforcement remain separate. No completed proposal regenerated, Protected Member assessment resumed, reader enabled or external message sent. See `docs/task-learning-and-24-hour-quality-20261128.md`.
+
+## 28 November 2026 Central — White paper learning and 24 hour workflow
+
+Owner approved the shared Charter update and checked merge. `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` defines the original 24-hour production target for a new or materially revised white paper. Capture lessons from every paper and reuse applicable, qualified lessons across Salus chats and projects. The next white paper is the first measured use. Existing research, source, rights, Library, release and operational holds remain in force.
+
 
 ## Local process-improvement candidate — 28 November 2026
 

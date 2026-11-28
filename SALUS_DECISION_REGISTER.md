@@ -14,6 +14,10 @@ Plan and work efficiently: reuse unchanged verified evidence within its limits, 
 
 Verify this cross-project scope at task entry and closeout through the startup, agent, lessons/prevention and delivery instructions, and retain task-correlated evidence. A Charter amendment establishes a requirement; it does not prove that every historical or future chat has executed it, deploy automatic enforcement or guarantee continuous unattended work. Record policy adoption, candidate implementation, checked merge, any deployed enforcement and actual task compliance separately. Preserve all explicit stops, disabled readers and no-send restrictions.
 
+## SAL-D141 extension — White paper learning and 24 hour production
+
+Marc approved adding and merging SALUS-WHITE-PAPER-24H-001 on 28 November 2026. Use `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` for one tracked 24-hour production target per assignment for a new or materially revised white paper. Capture and reuse lessons from every paper across Salus chats and projects under SAL-D025. Record actual elapsed time, scope and quality state, misses and blockers. The target does not change research, qualifications, source, rights, protected-information, Library, editorial, Word QA or publication requirements.
+
 ## Proposed consolidated assessment delivery lesson controls
 
 Owner direction received 28 November 2026 to record whole-engagement lessons and improve future delivery to the required quality within 24 hours. SALUS-ASSESSMENT-24H-LESSONS-001 operationalizes existing requirements through early prerequisites/source-basis decisions, material batches, stable analysis, eight focused substantive reviews, single-report production, terminal editorial/format acceptance, verified download and measured outcomes. No reduced source qualification, fabricated review, changed historical time, protected action, reader activation or sending is authorized. Local implementation candidate pending governed publication and promotion; prospective effectiveness remains unproven.

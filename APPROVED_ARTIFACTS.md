@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## White paper learning and 24 hour production standard
+
+Marc approved adding the workflow to the Charter and completing a checked merge on 28 November 2026. `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` governs cross-chat and cross-project practice under SAL-D025 and SAL-D141 once incorporated on the governed branch. Actual deadlines, lesson reuse, evidence quality and independent release decisions remain task-correlated.
+
 ## 27 November 2026 — Single integrated assessment report candidate
 
 The owner authorized one integrated SalCAPA assessment report and the corresponding Charter standard. SAL-D154 / SALUS-ASSESSMENT-SINGLE-REPORT-001 supersedes four-file packaging only; all four analytical functions, six SalTHIRA steps, five mission areas, required screens, evidence/qualification, review and issue gates remain. The implementation is a local candidate based on governed revision d132bfac54918a3c2d50bd013291f53fec74a257. It contains no Member records. Public publication, exact-head promotion, template/generator migration, production and acceptance are separate. The private report restructuring does not resume paused research, enable a reader or permit sending. No enterprise implementation or deployment is claimed.
