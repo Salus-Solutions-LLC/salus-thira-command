@@ -1,5 +1,10 @@
 # Salus agent execution requirements
 
+## Controlled assessment master use
+
+Use the exact promoted Word master registry at `templates/assessment_word_templates_manifest.json` under `templates/ASSESSMENT_TEMPLATE_ADOPTION.md`; verify activation/hash before copying into a restricted task. Do not overwrite masters or substitute historical candidate binaries. `tools/assessment_startup_clock.py` checks the current form through the existing delivery checker; a valid record does not establish completed research or permission to proceed/issue. Refresh fields and verify each populated working report separately. Preserve the disabled reader and all explicit holds.
+
+
 ## Assessment template and startup implementation route
 
 Apply the startup checklist at `templates/ASSESSMENT_STARTUP_CHECKLIST.md` and its unpopulated task-record template. The integrated Word and three internal analytical authoring candidates are produced by `proposals/assessment_delivery_templates/build_candidates.py` under its pinned-reference `proposals/assessment_delivery_templates/artifact.md` contract. Do not generate four compulsory client reports or fill review/approval fields without evidence. Keep the original clock and use current level/band, source qualification, formatting and human release gates. Candidate source and binary adoption are separate from runtime deployment; preserve all existing holds and issued reports.

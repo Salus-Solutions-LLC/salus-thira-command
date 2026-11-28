@@ -4,6 +4,8 @@ Use this checklist with the five controlling records and SALUS-ASSESSMENT-24H-LE
 
 ## Entry and original deadline
 
+- [ ] Select the exact controlled Word masters from `templates/assessment_word_templates_manifest.json` under `templates/ASSESSMENT_TEMPLATE_ADOPTION.md`. Verify hashes; copy masters to the restricted task and edit the working copies only. Retain one integrated client report and three internal records.
+
 - [ ] Retrieve applicable qualified lessons under SAL-D155; record applicability, actual reuse or reasoned exclusion in the existing task account.
 
 - [ ] Record the authorized decision, level/band, decision unit, people, included/excluded operations, prerequisite scope and expected client outcome.
@@ -36,6 +38,8 @@ Use this checklist with the five controlling records and SALUS-ASSESSMENT-24H-LE
 
 ## Return, release and closeout
 
+- [ ] Refresh Word page fields in the final working file before saving/exporting; verify PAGE/NUMPAGES against the actual result. Keep fields live and retain native render evidence.
+- [ ] Run `tools/assessment_startup_clock.py` against the actual startup record with the actual current timestamp; a consistent clock is not completed research, quality acceptance or permission to proceed/send.
 - [ ] At hours 18 and 22, disposition material defects and remaining gates; stop optional low-value refinement. Preserve the best safe package and original clock.
 - [ ] By hour 24, return the exact Word artifact through a working attachment/download with honest readiness. Record actual return, elapsed time and breach separately from quality acceptance. A bounded internal return is not false completion of blocked mandatory work.
 - [ ] Reconcile source qualification, source-basis acceptance, technical artifact acceptance, owner exact-edition approval, permission to send, actual issue and Member approval as separate states. Reported approval is not an independently held approval or new source review.

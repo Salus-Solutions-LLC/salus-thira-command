@@ -26,7 +26,9 @@
     "actual_return_at": null,
     "elapsed_hours": null,
     "breach": null,
-    "rule": "24 elapsed hours from acceptance; no reset for versions, waits or failures"
+    "rule": "24 elapsed hours from acceptance; no reset for versions, waits or failures",
+    "original_acceptance_at": null,
+    "acceptance_evidence_reference": ""
   },
   "authorities": {
     "charter_revision": "",
@@ -274,7 +276,8 @@
     "prose_clarity_consistency": "pending",
     "every_page_review": "pending",
     "renderer_and_limits": "",
-    "links_accessibility_tables_controls": "pending"
+    "links_accessibility_tables_controls": "pending",
+    "native_page_fields_updated": "pending"
   },
   "source_use_decisions": {
     "new_or_expanded_uses": [],
@@ -293,7 +296,9 @@
     "approved_template_revision": "",
     "financial_worksheet_reference": "",
     "actual_delivery_route": "",
-    "delivery_verification_reference": ""
+    "delivery_verification_reference": "",
+    "controlled_template_manifest_reference": "templates/assessment_word_templates_manifest.json",
+    "controlled_master_identity_check": "pending"
   },
   "holds": {
     "reader": "disabled",
@@ -309,7 +314,8 @@
     "actual_issue_receipt": "",
     "member_approval": "not_obtained",
     "approval_basis": "",
-    "implementation": "not_verified"
+    "implementation": "not_verified",
+    "issue_authority_reference": ""
   },
   "value_checkpoint": {
     "next_material_benefit": "",
@@ -341,5 +347,13 @@
     "closeout_lesson_record_reference": "",
     "governed_transfer_disposition_reference": "",
     "effectiveness_measurement_reference": ""
-  }
+  },
+  "analyst_role": "",
+  "capacity_evidence_reference": "",
+  "source_inventory_reference": "",
+  "quality_record_reference": "",
+  "quality_state": "open",
+  "material_gaps": [],
+  "qualification_pending": true,
+  "qualification_evidence_reference": ""
 }

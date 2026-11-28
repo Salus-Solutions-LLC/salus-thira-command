@@ -43,3 +43,7 @@ See `proposals/assessment_delivery_templates/candidate_manifest.json` for exact 
 ## Concurrent governance reconciliation
 
 Preserve the newly merged SAL-D155 every-task lesson capture/reuse and 24-hour controls and white-paper standard. The startup record/checklist explicitly records qualified lesson reuse, exclusion, closeout capture, governed transfer and future effectiveness. The pinned Word generator and four candidate binary identities are unchanged; no rerender or Member report change is implied by this governance reconciliation.
+
+## Controlled Word successor version1.0
+
+The predecessor candidate manifest remains historical. Use `templates/assessment_word_templates_manifest.json` and `templates/ASSESSMENT_TEMPLATE_ADOPTION.md` for the exact controlled-label successor, native Word verification and activation gate. The only binary content change is cover version/status labeling; substantive blocks, styles, tables, controls, section geometry and media are unchanged. The generator emits the controlled authoring label but cannot confer adoption; its output must match an adopted manifest. Native Word and 26-page layout/field/control verification are recorded for these blank masters. Every populated assessment still requires its own acceptance.

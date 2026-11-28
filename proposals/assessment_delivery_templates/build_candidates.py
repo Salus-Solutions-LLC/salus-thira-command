@@ -193,7 +193,7 @@ def build(reference: Path, thira_reference: Path, output: Path):
         front = [paragraph(title,'Title'),
                  prompt('State the assessment purpose, decision unit and intended reader.'),
                  prompt('Give the principal conclusion, immediate decision and material uncertainty in plain language.'),
-                 paragraph('Member-neutral authoring template  |  Candidate 1.0  |  28 November 2026'),
+                 paragraph('Controlled authoring template  |  Version 1.0  |  28 November 2026'),
                  paragraph('Unpopulated template; no completed assessment or approval implied.'),
                  paragraph('Prepared for [authorized review audience]  |  Prepared by the Salus Investigator  |  Salus Confidential')]
         for node in [*front,cover,*section_paragraphs]:body.append(node)
@@ -240,7 +240,7 @@ def build(reference: Path, thira_reference: Path, output: Path):
         with ZipFile(target,'w') as z:
             for info in infos:z.writestr(info,parts[info.filename])
         changed=[name for name in parts if parts[name]!=original[name]]
-        manifest.append({'product':product,'file':filename,'sha256':sha256(target.read_bytes()).hexdigest(),'purpose':'integrated client report' if product=='SalCAPA' else 'restricted internal authoring record','changed_parts':changed,'reference_sha256':REFERENCE_HASH,'capability_source_sha256':THIRA_HASH,'status':'Unpopulated candidate; no release or operational acceptance'})
+        manifest.append({'product':product,'file':filename,'sha256':sha256(target.read_bytes()).hexdigest(),'purpose':'integrated client report' if product=='SalCAPA' else 'restricted internal authoring record','changed_parts':changed,'reference_sha256':REFERENCE_HASH,'capability_source_sha256':THIRA_HASH,'status':'Unpopulated authoring asset; adoption requires a matching controlled manifest and acceptance evidence'})
     (output/'template-manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     return manifest
 
