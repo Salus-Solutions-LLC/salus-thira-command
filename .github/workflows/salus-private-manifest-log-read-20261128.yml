@@ -1,0 +1,79 @@
+name: Salus private manifest historical marker read
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/salus-private-manifest-log-read-20261128.yml'
+      - 'tools/read_private_manifest_logs.py'
+      - 'tests/test_private_manifest_log_read.py'
+      - 'tools/private_knowledge_manifest.py'
+      - 'tools/recover_knowledge_outside_cohort_schema.py'
+      - 'tools/recover_knowledge_outside_cohort_log.py'
+      - 'tools/validate_knowledge_outside_cohort_drift.py'
+      - 'deploy/azure/activations/private-manifest-historical-log-read-20261128.json'
+  push:
+    branches: [development/salcapa-platform]
+    paths:
+      - 'deploy/azure/activations/private-manifest-historical-log-read-20261128.json'
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('manifest-log-read-pr-{0}', github.event.pull_request.number) || 'salcapa-knowledge-diagnostic' }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python -m pip install PyYAML==6.0.2
+      - run: python -m unittest discover -s tests -p test_private_manifest_log_read.py -v
+      - name: Verify exact activation without live reads
+        run: |
+          python - <<'PY'
+          import json,pathlib,subprocess,yaml
+          from tools.read_private_manifest_logs import ACTIVATION,verify_activation
+          root=pathlib.Path('.');verify_activation(root,json.loads((root/ACTIVATION).read_text()))
+          workflow=yaml.load((root/'.github/workflows/salus-private-manifest-log-read-20261128.yml').read_text(),Loader=yaml.BaseLoader)
+          assert 'workflow_dispatch' not in workflow['on']
+          assert workflow['on']['push']['branches']==['development/salcapa-platform']
+          assert workflow['on']['push']['paths']==[ACTIVATION]
+          assert workflow['jobs']['historical_read']['environment']=='salcapa-dev-approval'
+          for job in workflow['jobs'].values():
+              for step in job.get('steps',[]):
+                  assert 'upload-artifact' not in step.get('uses','')
+                  if 'run' in step:subprocess.run(['bash','-n'],input=step['run'],text=True,check=True)
+          print('MANIFEST_LOG_READ_BINDINGS_VALID=1')
+          PY
+  historical_read:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify one attempt and exact source before login
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python - <<'PY'
+          import json,pathlib
+          from tools.read_private_manifest_logs import ACTIVATION,verify_activation
+          root=pathlib.Path('.');verify_activation(root,json.loads((root/ACTIVATION).read_text()))
+          PY
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Read fixed historical markers using existing roles only
+        env:
+          SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          EXPECTED_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+        run: python tools/read_private_manifest_logs.py
