@@ -6,6 +6,8 @@ on:
       - '.github/workflows/salus-private-source-manifest.yml'
       - 'infra/azure/private-knowledge-source-manifest-job.bicep'
       - 'tools/private_knowledge_manifest.py'
+      - 'tools/private_manifest_console.py'
+      - 'tests/test_private_manifest_console.py'
       - 'tools/private_knowledge_manifest_payload.py'
       - 'tests/test_private_knowledge_manifest.py'
       - 'deploy/azure/activations/private-knowledge-source-manifest-20261123.json'
@@ -31,6 +33,7 @@ jobs:
           persist-credentials: false
       - run: python -m pip install PyYAML==6.0.2 -r requirements.txt
       - run: python -m unittest discover -s tests -p test_private_knowledge_manifest.py -v
+      - run: python -m unittest discover -s tests -p test_private_manifest_console.py -v
       - name: Verify activation, bootstrap, shell and private-only output
         run: |
           python - <<'PY'
@@ -133,22 +136,7 @@ jobs:
           WAIT_OK=1
           python tools/knowledge_inventory_azure_transport.py wait-execution --url "$BASE/jobs/$JOB/executions/$EXECUTION_NAME?api-version=2025-07-01" --seconds 930 --output /tmp/private-manifest-terminal.json || WAIT_OK=0
           az containerapp job logs show --resource-group "$RESOURCE_GROUP" --name "$JOB" --execution "$EXECUTION_NAME" --container salcapa-private-manifest --tail 300 --format text --only-show-errors > /tmp/private-manifest-console.log 2>/tmp/private-manifest-console-error.txt
-          python - <<'PY'
-          import pathlib,re
-          rows={}
-          for line in pathlib.Path('/tmp/private-manifest-console.log').read_text().splitlines():
-              m=re.search(r'(PRIVATE_MANIFEST_[A-Z0-9_]+)=([a-zA-Z0-9_-]+)\s*$',line)
-              if m:
-                  key,value=m.groups()
-                  assert key not in rows or rows[key]==value,'Conflicting completion markers'
-                  rows[key]=value
-          expected={'RETAINED':'1','OWNER_ONLY_VERIFIED':'1','SOURCE_CONTENT_EXPORTED':'0','PUBLIC_ARTIFACT_CREATED':'0','PROTECTED_CONTROLS_UNCHANGED':'1','COMPLETE':'1'}
-          for key,value in expected.items():assert rows.get('PRIVATE_MANIFEST_'+key)==value,'Private manifest not verified'
-          assert re.fullmatch('[a-f0-9]{64}',rows.get('PRIVATE_MANIFEST_ENCRYPTED_SHA256',''))
-          assert 0<int(rows['PRIVATE_MANIFEST_ENCRYPTED_BYTES'])<=3200000
-          for key in sorted(rows):
-              if key in {'PRIVATE_MANIFEST_'+k for k in expected}|{'PRIVATE_MANIFEST_ENCRYPTED_SHA256','PRIVATE_MANIFEST_ENCRYPTED_BYTES'}:print(key+'='+rows[key])
-          PY
+          python tools/private_manifest_console.py --log /tmp/private-manifest-console.log
           test "$WAIT_OK" = 1
       - name: Verify unchanged application and worker; remove only the owned isolated job
         if: always()
