@@ -1,0 +1,13 @@
+# Private manifest retry and failure-code repair candidate
+
+28 November 2026. This candidate changes no activation, source record, access permission, running service, recipient binding or execution authorization.
+
+The existing GET retry adapter rejects any provider delay over 60 seconds, even when it fits the existing 800-second read budget. A controlled fixture reproduces refusal of a 62-second Retry-After response. The repair honors the full provider delay in waits of at most 60 seconds while retaining the original total deadline, four-attempt limit and no automatic write/job-start retry. Delays outside the remaining budget still stop.
+
+The bootstrap currently reports only the failure stage and exception type. The repair adds fixed progress steps that distinguish database connection, initial controls, initial metadata, consideration search, final metadata, final controls, source/version reconciliation and private retention. It also adds one allowlisted guard code for a plain ValueError; arbitrary exception messages, source titles, source bodies, identifiers and tokens are never emitted. Unknown errors return UNCLASSIFIED. A stage/type-only historical failure does not establish that the retry defect caused it. No historical diagnosis or successful export is inferred from local tests.
+
+The consumed activation remains byte-identical and is rejected against these changed controller/source bytes. Pull-request validation explicitly checks that rejection, then compiles an ephemeral in-memory hash fixture. That fixture is not persisted, promoted or executed. Push execution still validates the original recorded activation and fails its source/controller binding if someone attempts to reuse it. This candidate has no new activation file or workflow-dispatch mechanism and cannot authorize another protected run.
+
+Local tests cover the full 62-second delay, deadline exhaustion and oversleep, four attempts, fixed-code privacy, the existing consideration/receipt pipeline, source-write denial, private destination binding, encryption, tampering, create-only transport and unchanged write retry restrictions. CI workflow, infrastructure and current-source checks remain separate. Publication, merge and any future protected run need their applicable exact-revision authorization. A future run requires a separately reviewed fresh activation, current runtime/destination bindings and one-use controls; do not alter or replay the consumed record.
+
+An inventory export, if subsequently successful, supplies source identity/version and consideration metadata. It does not establish original-content review, source qualification, report acceptance or permission to release an assessment.

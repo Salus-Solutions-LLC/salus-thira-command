@@ -116,10 +116,39 @@ class ManifestTests(unittest.TestCase):
    put=post
   waits=[];inner=Inner();client=m.ReadRetryClient(inner,clock=lambda:0,sleep=waits.append)
   self.assertEqual(client.get('fixture').status_code,200);self.assertEqual(waits,[12]);client.post('fixture');self.assertEqual(inner.writes,1)
- def test_get_retry_does_not_retry_before_long_retry_after(self):
-  inner=types.SimpleNamespace(get=lambda *a,**kw:Response(429,headers={'Retry-After':'62'}));waits=[];client=m.ReadRetryClient(inner,clock=lambda:0,sleep=waits.append)
-  with self.assertRaises(ValueError):client.get('fixture')
-  self.assertFalse(waits)
+ def test_get_retry_waits_full_62_seconds_in_bounded_slices(self):
+  now=[0.0];waits=[];calls=[]
+  def get(*a,**kw):
+   calls.append(now[0]);return Response(429 if len(calls)==1 else 200,headers={'Retry-After':'62'})
+  def sleep(seconds):waits.append(seconds);now[0]+=seconds
+  client=m.ReadRetryClient(types.SimpleNamespace(get=get),clock=lambda:now[0],sleep=sleep)
+  self.assertEqual(client.get('fixture').status_code,200)
+  self.assertEqual(calls,[0.0,62.0]);self.assertEqual(waits,[60,2])
+ def test_get_retry_rejects_delay_beyond_remaining_budget(self):
+  waits=[];calls=[]
+  def get(*a,**kw):calls.append(1);return Response(429,headers={'Retry-After':'800'})
+  client=m.ReadRetryClient(types.SimpleNamespace(get=get),clock=lambda:0,sleep=waits.append)
+  with self.assertRaisesRegex(ValueError,'READ_RETRY_DEFERRED'):client.get('fixture')
+  self.assertEqual(calls,[1]);self.assertFalse(waits)
+ def test_get_retry_stops_when_wait_overshoots_budget(self):
+  now=[0.0];calls=[]
+  def get(*a,**kw):calls.append(1);return Response(429,headers={'Retry-After':'62'})
+  def sleep(seconds):now[0]+=900
+  client=m.ReadRetryClient(types.SimpleNamespace(get=get),clock=lambda:now[0],sleep=sleep)
+  with self.assertRaisesRegex(ValueError,'READ_RETRY_DEFERRED'):client.get('fixture')
+  self.assertEqual(calls,[1])
+ def test_get_retry_attempt_limit_remains_four(self):
+  now=[0.0];calls=[]
+  def get(*a,**kw):calls.append(now[0]);return Response(429,headers={'Retry-After':'62'})
+  def sleep(seconds):now[0]+=seconds
+  client=m.ReadRetryClient(types.SimpleNamespace(get=get),clock=lambda:now[0],sleep=sleep)
+  self.assertEqual(client.get('fixture').status_code,429)
+  self.assertEqual(calls,[0,62,124,186])
+ def test_failure_code_never_emits_arbitrary_exception_text(self):
+  self.assertEqual(m.diagnostic_failure_code(ValueError('SOURCE_ID_INVALID')),'SOURCE_ID_INVALID')
+  self.assertEqual(m.diagnostic_failure_code(ValueError('private fictional source title')),'UNCLASSIFIED')
+  self.assertEqual(m.diagnostic_failure_code(RuntimeError('SOURCE_ID_INVALID')),'UNCLASSIFIED')
+  self.assertEqual(m.diagnostic_failure_code(ValueError('SOURCE_ID_INVALID','private')),'UNCLASSIFIED')
  def test_actual_existing_consideration_pipeline_and_four_audit_inserts(self):
   fastapi=types.ModuleType('fastapi');fastapi.Query=lambda *a,**kw:None
   def source_path(name):
@@ -140,7 +169,16 @@ class ManifestTests(unittest.TestCase):
    helper.source_census=lambda _intake:{'SOURCE-0001':('v1','date'),'SOURCE-0002':('v1','date')}
    run=helper.run_search;helper.run_search=lambda *a,**kw:run(*a,minimum_represented=1,**kw)
    binding={**self.binding,'task':'salus-private-source-reconciliation-20261123'}
-   envelope=m.run_export(c,object(),helper,self.public,binding)
+   progress=io.StringIO()
+   with patch('sys.stdout',progress):envelope=m.run_export(c,object(),helper,self.public,binding)
+   self.assertEqual(progress.getvalue().splitlines(),[
+    'PRIVATE_MANIFEST_STEP=initial_controls',
+    'PRIVATE_MANIFEST_STEP=initial_metadata',
+    'PRIVATE_MANIFEST_STEP=consideration_search',
+    'PRIVATE_MANIFEST_STEP=final_metadata',
+    'PRIVATE_MANIFEST_STEP=final_controls',
+    'PRIVATE_MANIFEST_PROTECTED_CONTROLS_UNCHANGED=1',
+    'PRIVATE_MANIFEST_STEP=source_version_reconciliation'])
    payload=m.open_envelope(envelope,self.private,binding)
    self.assertEqual(len(payload['source_rows']),3);self.assertEqual(len(payload['consideration_receipts']),4);self.assertFalse(payload['source_content_exported']);self.assertEqual(payload['physical_files'],2)
    self.assertEqual(c.execute('SELECT count(*) FROM m365_knowledge_consideration_receipts').fetchone()[0],4)

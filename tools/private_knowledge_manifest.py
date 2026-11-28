@@ -44,8 +44,14 @@ class ReadRetryClient:
                 except ValueError:
                     try:delay=max(delay,(parsedate_to_datetime(value)-datetime.now(timezone.utc)).total_seconds())
                     except (TypeError,ValueError,OverflowError):raise ValueError('READ_RETRY_AFTER_INVALID')from None
-            require(0<=delay<=60 and delay<self.deadline-self.clock(),'READ_RETRY_DEFERRED')
-            self.sleep(delay)
+            require(0<=delay<self.deadline-self.clock(),'READ_RETRY_DEFERRED')
+            # Honor the provider's full delay within the existing total budget.
+            # Each wait stays bounded; no write or job start is retried.
+            while delay>0:
+                require(delay<self.deadline-self.clock(),'READ_RETRY_DEFERRED')
+                interval=min(delay,60)
+                self.sleep(interval)
+                delay-=interval
         raise ValueError('READ_RETRY_BOUND')
     def post(self,*args,**kwargs):return self.inner.post(*args,**kwargs)
     def put(self,*args,**kwargs):return self.inner.put(*args,**kwargs)
@@ -60,6 +66,34 @@ def canonical(value):
 def require(condition, code):
     if not condition:
         raise ValueError(code)
+
+
+SAFE_FAILURE_CODES = frozenset({
+    'AUDIT_INSERT_SCOPE','DDL_DENIED','DECOMPRESSION_BOUND',
+    'DESTINATION_ALREADY_EXISTS_OR_UNKNOWN','DESTINATION_AMBIGUOUS',
+    'DESTINATION_BINDING','DESTINATION_BYTE_READBACK',
+    'DESTINATION_CREATED_IDENTITY','DESTINATION_CREATE_UNCONFIRMED',
+    'DESTINATION_LIST_BOUND','DESTINATION_LIST_SCOPE','DESTINATION_LIST_SHAPE',
+    'DESTINATION_LIST_UNAVAILABLE','DESTINATION_NAME','DESTINATION_NOT_OWNER_ONLY',
+    'DESTINATION_NOT_ROOT_PRIVATE_FOLDER','DESTINATION_OWNER_MISMATCH',
+    'DESTINATION_PERMISSION_UNAVAILABLE','DESTINATION_READBACK_REDIRECT',
+    'DESTINATION_ROOT','DESTINATION_SESSION_SCOPE','DESTINATION_SESSION_UNAVAILABLE',
+    'ENCRYPTED_TRANSPORT_BOUND','ENVELOPE_BOUND','ENVELOPE_SCOPE',
+    'KEY_MISMATCH','KEY_TYPE','MANIFEST_MEMBERSHIP','MATCH_MEMBERSHIP_DRIFT',
+    'MATCH_RECEIPT_MISMATCH','METADATA_FIELD_BOUND','PLAINTEXT_BOUND',
+    'PROTECTED_SOURCE_CONTROLS_DRIFT','QUERY_SCOPE','READ_BUDGET',
+    'READ_RETRY_AFTER_INVALID','READ_RETRY_DEFERRED','REPRESENTED_RECEIPT_MISMATCH',
+    'RUN_SCOPE','SOURCE_BOUND','SOURCE_ID_INVALID','SOURCE_OR_VERSION_DRIFT',
+    'SQL_SCOPE','SQL_TABLE_SCOPE','SQL_WRITE_DENIED','TASK_SCOPE',
+    'BACKEND_SCOPE','SOURCE_ROOT_SCOPE','RECIPIENT_BINDING',
+})
+
+
+def diagnostic_failure_code(exc):
+    """Emit a fixed guard code only, never arbitrary exception/source text."""
+    if type(exc) is ValueError and len(exc.args)==1 and type(exc.args[0]) is str:
+        if exc.args[0] in SAFE_FAILURE_CODES:return exc.args[0]
+    return 'UNCLASSIFIED'
 
 def safe_identity(value):
     require(isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_!.-]{8,256}', value), 'SOURCE_ID_INVALID')
@@ -108,7 +142,9 @@ def run_export(inner, intake, helper, public_pem, binding):
     helper.TASK_KEY = task
     helper.ACTOR = 'System Administrator - task consideration '+task
     conn = AuditLimitedConnection(inner, helper.ACTOR, [digest(q.strip().encode())for _label,q in COORDINATION_QUERIES])
+    print('PRIVATE_MANIFEST_STEP=initial_controls',flush=True)
     controls_before=helper.protected_source_controls(conn)
+    print('PRIVATE_MANIFEST_STEP=initial_metadata',flush=True)
     before = collect_metadata(conn, COORDINATION_QUERIES)
     censuses = []
     def census():
@@ -117,13 +153,17 @@ def run_export(inner, intake, helper, public_pem, binding):
         return value
     aggregate_trace = io.StringIO()
     try:
+        print('PRIVATE_MANIFEST_STEP=consideration_search',flush=True)
         with contextlib.redirect_stdout(aggregate_trace):
             receipts = helper.run_search(conn, source_census_fn=census,queries=COORDINATION_QUERIES)
+        print('PRIVATE_MANIFEST_STEP=final_metadata',flush=True)
         after = collect_metadata(conn, COORDINATION_QUERIES)
     finally:
+        print('PRIVATE_MANIFEST_STEP=final_controls',flush=True)
         controls_after=helper.protected_source_controls(conn)
         require(controls_before==controls_after,'PROTECTED_SOURCE_CONTROLS_DRIFT')
         print('PRIVATE_MANIFEST_PROTECTED_CONTROLS_UNCHANGED=1',flush=True)
+    print('PRIVATE_MANIFEST_STEP=source_version_reconciliation',flush=True)
     require(before == after and len(censuses) == 2 and censuses[0] == censuses[1], 'SOURCE_OR_VERSION_DRIFT')
     require(len(conn.inserted) == len(receipts) == 4 and set(censuses[0]) <= set(after), 'MANIFEST_MEMBERSHIP')
     for i, receipt in enumerate(receipts):
