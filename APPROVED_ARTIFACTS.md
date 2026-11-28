@@ -1,9 +1,10 @@
 # Salus Solutions — Approved Artifact Register
 
 
-## 28 November 2026 — Every-task lessons and 24-hour delivery candidate
+## 28 November 2026 — Approved SAL-D155 Charter requirement
 
-SAL-D155 identifies the Charter's every-task lessons and 24-hour delivery section and its startup and agent cross-references as a local governance candidate. Marc authorized the policy direction. The exact repository text awaits authorized publication and promotion. Existing governed task, engagement and lesson records support the process. Cross-chat execution and compliance require evidence from the relevant work.
+**Effective 28 November 2026.** The [SAL-D155 Charter section](https://github.com/Salus-Solutions-LLC/salus-thira-command/blob/8b2fc6cd3e456ade0f899a44af16b41965ea14de/SALUS_PROGRAM_CHARTER.md#L340) is the policy authority. `SALUS_CHAT_STARTUP_PROTOCOL.md` and `AGENTS.md` contain the associated startup and execution instructions. [PR #1328](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1328) promoted exact revision `915b74308ab868f05b2726c463a3b7a7d52440fd` as `8b2fc6cd3e456ade0f899a44af16b41965ea14de`. For every Salus task across chats and projects, including research, assessments, reports and white papers, apply relevant approved lessons at startup and record evidence, lessons and actions in the existing task or engagement record. Transfer eligible lessons through the governed queue, protect restricted information and verify approved improvements in the next relevant task. Delivery is due 24 elapsed hours from acceptance of the authorized instruction. If blocked, notify the owner when the risk is known and return verified progress, the blocker, next authorized action and owner by the deadline, with a supported estimate when available. Record any miss, retain the original clock across interruptions and handoffs, and preserve required quality and human approvals. Demonstrated execution requires evidence from the relevant work.
+
 ## White paper learning and 24 hour production standard
 
 Marc approved adding the workflow to the Charter and completing a checked merge on 28 November 2026. `SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md` governs cross-chat and cross-project practice under SAL-D025 and SAL-D141 once incorporated on the governed branch. Actual deadlines, lesson reuse, evidence quality and independent release decisions remain task-correlated.
