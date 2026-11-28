@@ -1,5 +1,9 @@
 # Salus Solutions — Current Handoff
 
+## 28 November 2026 — Fresh private manifest proposal after merged retry repair
+
+PR #1321 merged exact authorized head 4df63a33ebe0c5b8e8688a9b334bc51736d2398d as 632db571762efbab3cef4c52d1de5170e48296c7 after ten triggered workflows passed. No protected execution followed. A subsequent local review found the completion verifier rejects repeated fixed progress-step markers. The candidate separates diagnostic markers from completion assertions and preserves strict completion checks, with regression coverage. It also prepares a separately dated, source/controller-bound one-use activation and protected workflow. The consumed activation is unchanged; no replay, source content export, access grant, reader activation or production change. Publication, promotion and execution remain separate owner decisions. See docs/private-manifest-fresh-execution-proposal-20261128.md. The prior historical failure's exact root cause remains unestablished; an approved future run may still stop at another guard. No Library coverage, qualification or report release follows from code validation or metadata export alone.
+
 ## 28 November 2026 — Private manifest retry repair candidate
 
 Prepared a member-neutral candidate to honor provider Retry-After delays within the existing read deadline and four-attempt limit, with waits capped at 60 seconds per slice, and to emit only allowlisted ValueError guard codes alongside existing stage/type failure markers. Unknown exception text remains excluded. The historical stage/type result does not prove the retry defect caused that run.
