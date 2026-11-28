@@ -4,6 +4,11 @@
 
 Apply SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in `SALUS_PROGRAM_CHARTER.md` across every Salus chat, project and workstream. At entry retrieve relevant qualified lessons and record their application; at closeout record supported lessons or a reasoned no-new-lesson disposition in the existing task record. Every authorized research or paper-production task, including white papers and speaker proposals, must return the exact deliverable at required quality within 24 elapsed hours of acceptance. Retain the original clock and separate time, quality and release evidence. Report foreseeable overruns promptly; an incomplete return does not satisfy completed quality. Preserve all substantive/editorial, source qualification, privacy, exact-file and human/protected-action gates. No platform, account, operator or model exception, routine owner-attestation requirement or universal-enforcement claim follows.
 
+## Required feed-forward application [SALUS-ASSESSMENT-24H-LESSONS-001]
+
+Apply the entry, batch, baseline, review, delivery and measurement controls in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md`. These consolidate the existing L01–L26 prevention controls into a time-bounded operating sequence rather than adding another report, register or approval ritual. Keep private case lessons and evidence in the restricted engagement; transfer only member-neutral controls. Use actual source/access failures, rework, artifact delivery and release distinctions to prevent recurrence. Prospective speed and quality improvement remain to be demonstrated; do not claim the historical assessment met its deadline or that policy text proves enforcement.
+
+
 **Authority:** Marc's direction of 19 November 2026, SAL-D147. The requirement is authorized; this implementation becomes authoritative through governed promotion.
 
 ## Purpose and scope

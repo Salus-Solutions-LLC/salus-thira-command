@@ -4,6 +4,11 @@
 
 Apply SALUS-ALL-TASK-LEARNING-24H-QUALITY-001 in `SALUS_PROGRAM_CHARTER.md` across every Salus chat, project and workstream. At entry retrieve relevant qualified lessons and record their application; at closeout record supported lessons or a reasoned no-new-lesson disposition in the existing task record. Every authorized research or paper-production task, including white papers and speaker proposals, must return the exact deliverable at required quality within 24 elapsed hours of acceptance. Retain the original clock and separate time, quality and release evidence. Report foreseeable overruns promptly; an incomplete return does not satisfy completed quality. Preserve all substantive/editorial, source qualification, privacy, exact-file and human/protected-action gates. No platform, account, operator or model exception, routine owner-attestation requirement or universal-enforcement claim follows.
 
+## Assessment delivery lesson controls
+
+At assessment entry apply SALUS-ASSESSMENT-24H-LESSONS-001 in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md`: verify prerequisites and source basis, retain the original clock, plan material batches and eight distinct substantive reviews, produce one integrated report, perform terminal editorial/format acceptance and verify a working attachment/download. Stop optional low-return repair/refinement; disclose remaining mandatory gates. Preserve qualification, human-release and access restrictions. Record actual timing and quality; no guarantee or enforcement claim from policy adoption alone.
+
+
 ## Bounded Level 1A source basis crosswalk
 
 Apply SALUS-LEVEL1A-BOUNDED-SOURCE-001 in the Charter only after its governed promotion. It permits an explicitly recorded bounded Level 1A source basis instead of complete-corpus coverage as a release prerequisite; it does not declare full coverage complete or waive consequential source qualification, known material-source disposition, exact-edition acceptance or owner issue approval. Record missing-source effects and narrow unsupported conclusions. Retain all unrelated gates and current holds.

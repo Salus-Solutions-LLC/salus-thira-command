@@ -14,6 +14,11 @@ Plan and work efficiently: reuse unchanged verified evidence within its limits, 
 
 Verify this cross-project scope at task entry and closeout through the startup, agent, lessons/prevention and delivery instructions, and retain task-correlated evidence. A Charter amendment establishes a requirement; it does not prove that every historical or future chat has executed it, deploy automatic enforcement or guarantee continuous unattended work. Record policy adoption, candidate implementation, checked merge, any deployed enforcement and actual task compliance separately. Preserve all explicit stops, disabled readers and no-send restrictions.
 
+## Assessment lessons applied to 24-hour delivery [SALUS-ASSESSMENT-24H-LESSONS-001]
+
+Adopt the consolidated delivery controls in `SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md` and their lessons/production crosswalks. Require early source-access and scope readiness, explicit complete or permitted bounded source basis, material-source batches, one stable analytical record and integrated report, eight actual substantive re-passes plus terminal editorial/format review, working artifact delivery and honest release states. Separate platform repair from assessment production, reuse qualified unchanged work, and stop optional low-value cycles. Preserve the original elapsed clock, required methodology, source qualification, professional/financial limits and reader/sending restrictions. Measure actual future performance; no historical deadline compliance, universal 24-hour guarantee, software enforcement or enterprise template migration follows from this amendment. This exact implementation is a candidate until governed promotion.
+
+
 ## Bounded source coverage for Level 1A [SALUS-LEVEL1A-BOUNDED-SOURCE-001]
 
 A Level 1A document assessment may use an explicitly bounded source basis when complete Library or OSINT corpus consideration is unavailable or disproportionate to the decision. This is a narrow alternative to the complete-corpus release prerequisite, not completion of that prerequisite. Broader consideration remains the default research objective. It does not authorize omission of a known material source or unresolved contradiction merely to save time. It does not permit a comprehensive-corpus, current-capability, legal-compliance or operational-readiness claim.

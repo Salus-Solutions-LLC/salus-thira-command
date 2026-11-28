@@ -14,6 +14,11 @@ Plan and work efficiently: reuse unchanged verified evidence within its limits, 
 
 Verify this cross-project scope at task entry and closeout through the startup, agent, lessons/prevention and delivery instructions, and retain task-correlated evidence. A Charter amendment establishes a requirement; it does not prove that every historical or future chat has executed it, deploy automatic enforcement or guarantee continuous unattended work. Record policy adoption, candidate implementation, checked merge, any deployed enforcement and actual task compliance separately. Preserve all explicit stops, disabled readers and no-send restrictions.
 
+## Proposed consolidated assessment delivery lesson controls
+
+Owner direction received 28 November 2026 to record whole-engagement lessons and improve future delivery to the required quality within 24 hours. SALUS-ASSESSMENT-24H-LESSONS-001 operationalizes existing requirements through early prerequisites/source-basis decisions, material batches, stable analysis, eight focused substantive reviews, single-report production, terminal editorial/format acceptance, verified download and measured outcomes. No reduced source qualification, fabricated review, changed historical time, protected action, reader activation or sending is authorized. Local implementation candidate pending governed publication and promotion; prospective effectiveness remains unproven.
+
+
 ## Proposed bounded Level 1A source basis
 
 Owner direction received 28 November 2026 to resolve the source-coverage requirement through the shortest responsible path without low-value refinement. SALUS-LEVEL1A-BOUNDED-SOURCE-001 proposes a controlled Level 1A alternative to complete-corpus coverage as a release prerequisite. Consequential source qualification, known material original/contrary dispositions, narrowing unsupported conclusions, exact-edition acceptance and owner issue approval remain mandatory. This local candidate changes no engagement status before promotion; it grants no external issue, reader activation or protected execution.
