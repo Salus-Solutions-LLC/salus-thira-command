@@ -1,0 +1,13 @@
+# Exact execution-source hashes must survive Windows and Linux checkouts.
+.gitattributes text eol=lf
+salcapa_knowledge_consideration.py text eol=lf
+tools/live_planning_evidence_search.py text eol=lf
+tools/private_knowledge_manifest.py text eol=lf
+tools/private_source_hold_snapshot.py text eol=lf
+tools/private_source_hold_snapshot_payload.py text eol=lf
+tools/private_source_hold_snapshot_console.py text eol=lf
+tools/knowledge_inventory_azure_transport.py text eol=lf
+tests/test_private_source_hold_snapshot.py text eol=lf
+.github/workflows/salus-source-hold-snapshot-20261128.yml text eol=lf
+infra/azure/source-hold-snapshot-job.bicep text eol=lf
+deploy/azure/activations/source-hold-snapshot-20261128.json text eol=lf

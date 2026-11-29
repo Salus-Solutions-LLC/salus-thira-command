@@ -1,3 +1,11 @@
+## Proposed one-use read-only source and hold snapshot - 28 November 2026
+
+Prepared a distinct local candidate on governed base 8629f7d46d93655e5c229395abfda764e6fdce64 to recover current source identity/version metadata and actual protected-control observations. See docs/source-hold-snapshot-proposal-20261128.md. Two independent server-verified read-only DB transactions, fixed SELECTs, bounded Graph censuses, scoped existing receipt readback, no DB writes or new consideration receipts. Differences are retained explicitly, never treated as a passing source or hold gate. At most one encrypted metadata file in the existing prebound owner-only destination with byte readback; existing public key only. No document bodies exported or private key installed.
+
+One proposed temporary development job, existing identity/roles/network, 0.25 CPU, 0.5 GiB, 900-second cap, no replica retry and one start call. Separate fresh activation and protected environment gate; no consumed activation rearm, manual dispatch, permission changes, runtime/worker deployment, source processing, reader activation or sending. Cleanup checks exact task, image and workflow-run ownership; post-run configuration/readback and removal proof remain mandatory. Successful metadata collection does not close content relevance, rights, qualification, capture, other source locations or individual policy obligations.
+
+Owner direction authorizes preparing a concrete next step. Public publication, exact-revision promotion and one protected execution remain pending explicit authority. The draft historical-marker read in PR #1323 remains separate and unexecuted. Existing historical control proof does not establish current state; the current private export folder is empty. Compass-specific plan population stays on hold until the rewritten assessment is complete AND accepted. The original task clock and all seven assurance gates remain recorded in the existing restricted task account.
+
 # Salus Solutions — Current Handoff
 
 
