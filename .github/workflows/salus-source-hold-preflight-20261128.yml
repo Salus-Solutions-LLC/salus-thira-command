@@ -1,0 +1,47 @@
+name: Salus proposed one-use source hold prerequisite read
+on:
+  pull_request:
+    paths:
+      - 'tools/source_hold_preflight.py'
+      - 'tests/test_source_hold_preflight.py'
+      - '.github/workflows/salus-source-hold-preflight-20261128.yml'
+      - 'deploy/azure/activations/source-hold-preflight-20261128.json'
+  push:
+    branches: [development/salcapa-platform]
+    paths: ['deploy/azure/activations/source-hold-preflight-20261128.json']
+permissions:
+  contents: read
+concurrency:
+  group: salcapa-knowledge-diagnostic
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -p test_source_hold_preflight.py -v
+  prerequisite_read:
+    if: github.event_name == 'push'
+    environment: salcapa-dev-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Read six fixed prerequisite responses with safe stage codes
+        env:
+          EXPECTED_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+        run: python tools/source_hold_preflight.py
