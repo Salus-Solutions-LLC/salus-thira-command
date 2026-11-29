@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "operation": "private_source_hold_snapshot_name",
+  "activation_id": "source-hold-snapshot-name-20261128",
+  "allowed_attempts": 1,
+  "database_writes": 0,
+  "audit_receipt_insert_limit": 0,
+  "private_encrypted_file_create_limit": 1,
+  "max_execution_seconds": 900,
+  "replica_retry_limit": 0,
+  "cpu": 0.25,
+  "memory_gib": 0.5,
+  "guarded_sha256": {
+    "infra/azure/source-hold-snapshot-name-job.bicep": "4d3cb9ca4160196eb10292dd189f5ca837b01e0835ece68d930c101c2bfdcd68",
+    "deploy/azure/activations/source-hold-snapshot-20261128.json": "123a9d3c663f3c435e25e4e8639075a46991b6a71fba4df08f9684efaa86239e",
+    "tools/private_source_hold_snapshot_name.py": "44b71ccafc874fcc0d774c941304d3719eb246aa0b837c66dd5976244d62a1e7",
+    "tests/test_private_source_hold_snapshot_name.py": "6d7da8abc119f077a20ad3c9c0b97606f2e67bf8ef3fc4c77ace9dc59da6ba5b",
+    ".github/workflows/salus-source-hold-snapshot-name-20261128.yml": "1ac52fda04b390203cff8f171f2a43a9e82874ff625772cf1b10b1d8d0fc8215"
+  }
+}

@@ -1,3 +1,9 @@
+## Exact Azure name defect; fresh bounded correction candidate - 28 November 2026
+
+PR1337 approveda1efpassed30checks,merged65c59e8a. One protected run46226469177 stopped at DEPLOYMENT:InvalidTemplateDeployment. Exact Azure event gives ContainerAppInvalidName for the over32character temporary job name. No start,DB/Graph observation or encrypted file. Both runtime configurations matched and namespace absence verified. Attempt consumed.
+
+New local candidate:docs/source-hold-snapshot-name-proposal-20261128.md. Fresh workflow/template/activation use salcapa-src-hold-b48224 with provider-name and cross-file predeployment checks;all consumed files remain unchanged. Same zeroDBwrite/no-body/one-encrypted-file reader and resource caps. Separate exact publication/checked merge/one new workload approval required;no retry. Charter conditional,all7gates open,plan draft;reader disabled,no sending.
+
 ## Successful prerequisites; new bounded snapshot candidate - 28 November 2026
 
 PR1336 exact approved6904d332c134d666c01ccebc8730fda2340ff733 passed27checks and merged as309269a8305720b42e1c34906e66946e1b63a827. Protected diagnostic46224544534 attempt1 succeeded:ACCOUNT,APPLICATION,WORKER,REGISTRY,IDENTITY,ENVIRONMENT,COMPLETE. Current prerequisites are proved; no source/hold data,private retention or original snapshot cause is established. One read-only diagnostic authority consumed.
