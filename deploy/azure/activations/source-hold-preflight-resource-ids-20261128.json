@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "operation": "source_hold_preflight_resource_ids",
+  "allowed_attempts": 1,
+  "maximum_commands": 6,
+  "maximum_seconds": 240,
+  "resource_writes": 0,
+  "database_reads": 0,
+  "database_writes": 0,
+  "snapshot_retry": false,
+  "guarded_sha256": {
+    "tools/source_hold_preflight_resource_ids.py": "c26641e8cd31c4566ba81d4189568d234c8e4d3a001e555db470f6a8029731bf",
+    "tests/test_source_hold_preflight_resource_ids.py": "7bb3f937b686b12e34db631292f4838d7144ef6249b02ce1b342be0f0465f23e",
+    ".github/workflows/salus-source-hold-preflight-resource-ids-20261128.yml": "ae98cbf46678094309197b31b752e106528ecd03770caa4e4da57f7875adf56f",
+    "deploy/azure/activations/source-hold-snapshot-20261128.json": "123a9d3c663f3c435e25e4e8639075a46991b6a71fba4df08f9684efaa86239e"
+  }
+}
