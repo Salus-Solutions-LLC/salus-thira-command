@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "operation": "source_hold_preflight_next",
+  "allowed_attempts": 1,
+  "maximum_commands": 6,
+  "maximum_seconds": 240,
+  "resource_writes": 0,
+  "database_reads": 0,
+  "database_writes": 0,
+  "snapshot_retry": false,
+  "guarded_sha256": {
+    "tools/source_hold_preflight_next.py": "16366d2f8498376d984ac5dea0687ada2c98e812911fd4f8da1bb526b485b803",
+    "tests/test_source_hold_preflight_next.py": "4f8da52fb0cd03023e6bec12f6f7ce9509adfd78c3b7136d6d251172500fb296",
+    ".github/workflows/salus-source-hold-preflight-next-20261128.yml": "8661cfc952048081190d2d59a9e7f9fcaf14a3736b347f00d2c10f73b82b6f24",
+    "tools/source_hold_preflight.py": "746c73df2c3a44367fa4f0f82a25448b6769a0d06fee297bca604594b21d65d5",
+    "deploy/azure/activations/source-hold-preflight-20261128.json": "728eac4b99d29f19455becaa97b2fcc79c6e3e36c2ec8cf5340dd061cffae66c",
+    "deploy/azure/activations/source-hold-snapshot-20261128.json": "123a9d3c663f3c435e25e4e8639075a46991b6a71fba4df08f9684efaa86239e"
+  }
+}

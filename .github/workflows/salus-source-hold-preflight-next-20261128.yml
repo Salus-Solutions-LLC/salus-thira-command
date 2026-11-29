@@ -1,0 +1,54 @@
+name: Salus proposed prerequisite read through existing branch identity
+on:
+  pull_request:
+    paths:
+      - 'tools/source_hold_preflight_next.py'
+      - 'tests/test_source_hold_preflight_next.py'
+      - '.github/workflows/salus-source-hold-preflight-next-20261128.yml'
+      - 'deploy/azure/activations/source-hold-preflight-next-20261128.json'
+  push:
+    branches: [development/salcapa-platform]
+    paths: ['deploy/azure/activations/source-hold-preflight-next-20261128.json']
+permissions:
+  contents: read
+concurrency:
+  group: salcapa-knowledge-diagnostic
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -p 'test_source_hold_preflight*.py' -v
+  authorize_scoped:
+    if: github.event_name == 'push'
+    environment: salcapa-dev-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - run: echo "Protected one-use prerequisite read approved; no Azure sign-in in this job."
+  prerequisite_read:
+    needs: authorize_scoped
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Read six fixed prerequisites through existing branch trust
+        env:
+          EXPECTED_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+        run: python tools/source_hold_preflight_next.py
