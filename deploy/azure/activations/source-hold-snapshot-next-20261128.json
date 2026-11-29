@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "operation": "private_source_hold_snapshot_next",
+  "activation_id": "source-hold-snapshot-next-20261128",
+  "allowed_attempts": 1,
+  "database_writes": 0,
+  "audit_receipt_insert_limit": 0,
+  "private_encrypted_file_create_limit": 1,
+  "max_execution_seconds": 900,
+  "replica_retry_limit": 0,
+  "cpu": 0.25,
+  "memory_gib": 0.5,
+  "guarded_sha256": {
+    "deploy/azure/activations/source-hold-snapshot-20261128.json": "123a9d3c663f3c435e25e4e8639075a46991b6a71fba4df08f9684efaa86239e",
+    "tools/private_source_hold_snapshot_next.py": "632eb3d53055f6a8e79757b327023eddafd02927fb88f56270d462821d4f6c09",
+    "tests/test_private_source_hold_snapshot_next.py": "9952beb656847a5beb8ced5e60a940a23a76f440d64d804366c77a43a6fa8d6e",
+    ".github/workflows/salus-source-hold-snapshot-next-20261128.yml": "1aa4b3c3ff439e03e47a9f71e9238074e62ead5272072410fe902c14426b5f33"
+  }
+}

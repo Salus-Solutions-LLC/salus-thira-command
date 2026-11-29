@@ -1,3 +1,11 @@
+## Successful prerequisites; new bounded snapshot candidate - 28 November 2026
+
+PR1336 exact approved6904d332c134d666c01ccebc8730fda2340ff733 passed27checks and merged as309269a8305720b42e1c34906e66946e1b63a827. Protected diagnostic46224544534 attempt1 succeeded:ACCOUNT,APPLICATION,WORKER,REGISTRY,IDENTITY,ENVIRONMENT,COMPLETE. Current prerequisites are proved; no source/hold data,private retention or original snapshot cause is established. One read-only diagnostic authority consumed.
+
+New unexecuted proposal:docs/source-hold-snapshot-next-proposal-20261128.md. Fresh activation/workflow bind the unchanged zero-write reader and actual new execution. At most one encrypted metadata file in existing prebound owner-only folder;require byte/owner readback,local protected-recipient recovery,control comparison and exact owned-job cleanup. Resource limits unchanged:0.25CPU,0.5GiB,900seconds,one start,zero replica retries;workflow30minutes for setup/readback/cleanup;actual cost unknown. No DB writes/new receipts,source bodies,access/network change,source processing,reader or sending.
+
+Safe phase/failure evidence survives failures;worker field/source binding checks stop before deployment. Strict app-and-worker comparator rejects either mismatch,missing observations and JSON type drift;prior shell-conditional cleanup marker now has an explicit false-pass limitation,no actual drift inferred. All33local snapshot tests pass;YAML parsed. Linux shell parsing and Azure template compilation remain exact public CI gates. Separate exact publication/merge and one new snapshot approval required;all consumed activations/controllers unchanged. All7broader assurance gates and draft plan hold remain.
+
 ## Prerequisite diagnostic resource-ID correction candidate - 28 November 2026
 
 PR1335 approved39ea7d0ba9f61ff65b605e0a40699d8ffe91b7df passed all27checks and merged as8f88500e03da32fc925fcaf430f7e11b05bde021. Protected run46223302404 attempt1 passed approval,Azure login and account check; application validation stopped with RESOURCE_SCOPE. The validator incorrectly compared ARM response IDs to full HTTPS request URLs. Synthetic fixtures mirrored this error. Worker,registry,identity and environment checks did not run; no database/Graph,export,deployment or job start. Do not replay the consumed attempt.
