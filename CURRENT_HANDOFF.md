@@ -1,3 +1,9 @@
+## Source and hold prerequisite diagnostic candidate - 28 November 2026
+
+PR #1333 exact approved head 63ea838cd644193861d22f56be3881b50f01e002 passed all required checks and merged as 532b29071658c03a72f3b63d4585d78776f846b0. Protected first-attempt workflow 46217049911 failed without complete retention evidence. Runtime configuration comparison and isolated-job absence passed. No automatic retry is authorized. Exact error details were redirected to ephemeral files; a failed attempt is not a source or hold acceptance receipt.
+
+New unexecuted proposal: docs/source-hold-preflight-proposal-20261128.md. Six fixed same-principal prerequisite reads, no resource writes, database/Graph access, deployment or job start; fixed safe stage/error output, 240-second observation budget and five-minute workflow, attempt one only. New activation; consumed snapshot and all earlier controllers unchanged. Requires separate exact owner approval, required checks and protected gate. Actual cost unknown. Keep policy promotion subject to all seven assurance gates and engagement plan as a draft pending local approvals and field checks; no reader or sending.
+
 ## Proposed one-use read-only source and hold snapshot - 28 November 2026
 
 Prepared a distinct local candidate on governed base 8629f7d46d93655e5c229395abfda764e6fdce64 to recover current source identity/version metadata and actual protected-control observations. See docs/source-hold-snapshot-proposal-20261128.md. Two independent server-verified read-only DB transactions, fixed SELECTs, bounded Graph censuses, scoped existing receipt readback, no DB writes or new consideration receipts. Differences are retained explicitly, never treated as a passing source or hold gate. At most one encrypted metadata file in the existing prebound owner-only destination with byte readback; existing public key only. No document bodies exported or private key installed.
