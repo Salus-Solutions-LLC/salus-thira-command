@@ -1,3 +1,9 @@
+## Query cancellation evidence and local tracing proposal - 29 November 2026
+
+PR #1339 passed all 31 checks and merged as `3cce9b88001269a882b92a7d468383b0569dc0a6`. Its one approved run, `46320053911`, created and started the job but failed before verified retention. Both existing component configurations matched, and owned-job removal was verified. The approved existing-log review found `QueryCanceled` 15.309 seconds after the second database observation began. This is consistent with the 15-second statement limit; the exact SQL and cancellation reason remain unproved. The attempt is consumed.
+
+Local proposal: `docs/source-hold-snapshot-trace-proposal-20261129.md`. Add fixed query labels and safe SQLSTATE/cancellation evidence around the unchanged reader. Preserve the same SQL, parameters, server-enforced read-only transactions, rollback, 15-second limit and resource/export caps. This is diagnostic instrumentation, not a proved performance fix. All consumed sources remain unchanged. Separate exact approval is required for publication, checked merge and one new attempt. All seven gates remain open; Charter promotion stays conditional, the plan stays draft, the reader stays disabled and sending remains excluded.
+
 ## Exact Azure name defect; fresh bounded correction candidate - 28 November 2026
 
 PR1337 approveda1efpassed30checks,merged65c59e8a. One protected run46226469177 stopped at DEPLOYMENT:InvalidTemplateDeployment. Exact Azure event gives ContainerAppInvalidName for the over32character temporary job name. No start,DB/Graph observation or encrypted file. Both runtime configurations matched and namespace absence verified. Attempt consumed.
