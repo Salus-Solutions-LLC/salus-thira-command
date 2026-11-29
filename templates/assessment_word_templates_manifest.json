@@ -1,0 +1,89 @@
+{
+  "schema": "salus-controlled-assessment-templates-1",
+  "version": "1.0",
+  "authority": "Owner-directed controlled adoption; effective after checked promotion of this exact registry record",
+  "source_base": "8629f7d46d93655e5c229395abfda764e6fdce64",
+  "activation": "Require governed promotion receipt and matching local manifest before use as the default baseline; do not infer activation from this file alone",
+  "assets": [
+    {
+      "id": "SAL-TPL-SALCAPA-001",
+      "product": "SalCAPA",
+      "version": "1.0",
+      "file": "SalCAPA_Integrated_Assessment_Template.docx",
+      "sha256": "21f251b024bda62a86439f66e39684dda08f7ef4f1cdccc13ce7a3f6dd227dae",
+      "role": "integrated client report",
+      "pages": 10,
+      "sections": 3,
+      "native_content_controls": 23,
+      "native_hyperlinks": 8,
+      "native_pdf_sha256": "a9696ce684b6e36bf13c4ee75f6a7dab37bce8a90206bd1216d0b79c9405514e",
+      "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+    },
+    {
+      "id": "SAL-TPL-SALINTEL-001",
+      "product": "SalINTEL",
+      "version": "1.0",
+      "file": "SalINTEL_Internal_Evidence_Template.docx",
+      "sha256": "a493972df89c3a2ce77ff12af6f830f1ff828c250a848c30d8d84159e41f3be8",
+      "role": "restricted internal authoring record",
+      "pages": 4,
+      "sections": 3,
+      "native_content_controls": 0,
+      "native_hyperlinks": 0,
+      "native_pdf_sha256": "da4c1afecf0c5c33158c5855f734eb5e4ca617e4362c148d4c97cc353851f238",
+      "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+    },
+    {
+      "id": "SAL-TPL-SALTHIRA-001",
+      "product": "SalTHIRA",
+      "version": "1.0",
+      "file": "SalTHIRA_Internal_Risk_Template.docx",
+      "sha256": "a99f5a71654e956361dffe1ae649b93d7275e16686909f9930993c0042f6f13a",
+      "role": "restricted internal authoring record",
+      "pages": 7,
+      "sections": 3,
+      "native_content_controls": 0,
+      "native_hyperlinks": 0,
+      "native_pdf_sha256": "5a93847c969e1ec3f8c027b91c75a41df76c49238a79e18b330a29795dba8c44",
+      "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+    },
+    {
+      "id": "SAL-TPL-SALOPS-001",
+      "product": "SalOPS",
+      "version": "1.0",
+      "file": "SalOPS_Internal_Options_Template.docx",
+      "sha256": "7753b724f82d003f91b384f0a0c3a5a1f6785ff33224e9eede8f2c5428f9b774",
+      "role": "restricted internal authoring record",
+      "pages": 5,
+      "sections": 3,
+      "native_content_controls": 0,
+      "native_hyperlinks": 0,
+      "native_pdf_sha256": "b760087c626ac3f2c2435934e699bab479a743ca821cb166f54201d7360eec4e",
+      "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+    }
+  ],
+  "startup_assets": [
+    {
+      "file": "ASSESSMENT_STARTUP_CHECKLIST.md",
+      "sha256": "ab4b5535ddbef4d1aaff935dcbc7b90953741d343f09f422f68eb3d9200b180b"
+    },
+    {
+      "file": "assessment_startup_record.json",
+      "sha256": "4582b183f71d9e254bc9f79767cb9f95a2cae3f24cf2abbcec8da9c6d5767c88"
+    }
+  ],
+  "quality_controls": [
+    "One integrated client report; three internal analytical records",
+    "Six steps, five mission areas and all 32 capability screens",
+    "Eight actual substantive reviews and separate terminal editorial/format pass",
+    "Source-basis and human qualification/issue gates",
+    "One financial worksheet; no prefilled approvals or invented client values"
+  ],
+  "native_verification": "Exact source hashes unchanged by native Word open, field refresh, editable-input check and PDF export; all 26 native-rendered pages visually inspected at reading resolution; sequence and blank page2 verified",
+  "field_handling": "Live PAGE/NUMPAGES fields and update-on-open retained; final populated working report needs its own refresh/save/export verification",
+  "scope_limit": "Controlled authoring readiness only, not completed research, qualified assessment, enterprise runtime deployment or proven 24-hour performance"
+}

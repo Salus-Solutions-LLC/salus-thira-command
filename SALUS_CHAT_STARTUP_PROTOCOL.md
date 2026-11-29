@@ -1,5 +1,10 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Controlled Word template selection
+
+For future assessments, follow `templates/ASSESSMENT_TEMPLATE_ADOPTION.md` and the exact version/hash registry `templates/assessment_word_templates_manifest.json` after its checked promotion. Confirm the local activation receipt, copy the read-only masters into the restricted task, and edit working copies only. Use the current checklist/startup record, retain original acceptance/deadline, and check the clock through `tools/assessment_startup_clock.py`. Template adoption does not prefill completed reviews or approve a populated report. Preserve all source, level/band, eight-pass, editorial/format, issue and reader controls.
+
+
 ## Assessment startup checklist and template route
 
 For an assessment or material reassessment, use `templates/ASSESSMENT_STARTUP_CHECKLIST.md` after reading the five controlling records. Copy `templates/assessment_startup_record.json` into the existing restricted task account; populate actual evidence and leave unperformed reviews/approvals unverified. Do not write Member task records into this repository. Record original acceptance/deadline, source basis, access/capacity/reviewer gaps, eight substantive review purposes, terminal editorial/format proof, hours2/8/14 dispositions, working Word delivery, cost/value stop conditions and separate issue gates.
