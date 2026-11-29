@@ -1,3 +1,9 @@
+## Prerequisite diagnostic resource-ID correction candidate - 28 November 2026
+
+PR1335 approved39ea7d0ba9f61ff65b605e0a40699d8ffe91b7df passed all27checks and merged as8f88500e03da32fc925fcaf430f7e11b05bde021. Protected run46223302404 attempt1 passed approval,Azure login and account check; application validation stopped with RESOURCE_SCOPE. The validator incorrectly compared ARM response IDs to full HTTPS request URLs. Synthetic fixtures mirrored this error. Worker,registry,identity and environment checks did not run; no database/Graph,export,deployment or job start. Do not replay the consumed attempt.
+
+New local proposal:docs/source-hold-preflight-resource-ids-proposal-20261128.md. Separate resource-ID path from request URL for application,worker,environment; literal provider-contract fixtures independent of BASE prove old validator fails and correction passes. All17new diagnostic tests pass. Preserve exact six CLI reads,proven split approval/branch login,240second observation,35seconds per command,5minutes per job,one attempt,no application retry. All earlier controllers/activations unchanged. Exact publication/checked merge and one new read require owner approval; actual cost unknown. Seven broader gates and conditional Charter remain; engagement plan stays draft,reader disabled,no sending.
+
 ## Read-only prerequisite diagnostic identity correction candidate - 28 November 2026
 
 PR1334 passed all required checks and merged as0e603bb1303ea775047824a554bc3cf35e0d2d3c. Protected run46219053975 attempt1 failed at Azure login with AADSTS700213 because the environment-specific identity claim is not trusted. No prerequisite read started. Do not replay this activation or add access.
