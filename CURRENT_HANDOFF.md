@@ -1,3 +1,9 @@
+## Read-only prerequisite diagnostic identity correction candidate - 28 November 2026
+
+PR1334 passed all required checks and merged as0e603bb1303ea775047824a554bc3cf35e0d2d3c. Protected run46219053975 attempt1 failed at Azure login with AADSTS700213 because the environment-specific identity claim is not trusted. No prerequisite read started. Do not replay this activation or add access.
+
+New candidate docs/source-hold-preflight-next-proposal-20261128.md restores the established separate protected approval job followed by dependent existing branch-identity login. New activation/wrapper; prior controllers and consumed activations unchanged. Six fixed prerequisite CLI reads,240second observation budget,35seconds per command,5minutes per job,one attempt,no application retries. No resource writes,database/Graph access,deployment,job start,permission changes or snapshot retry. Exact publication/merge and one new read require separate owner approval. Actual cost unknown. Conditional Charter and draft-plan release gates remain.
+
 ## Source and hold prerequisite diagnostic candidate - 28 November 2026
 
 PR #1333 exact approved head 63ea838cd644193861d22f56be3881b50f01e002 passed all required checks and merged as 532b29071658c03a72f3b63d4585d78776f846b0. Protected first-attempt workflow 46217049911 failed without complete retention evidence. Runtime configuration comparison and isolated-job absence passed. No automatic retry is authorized. Exact error details were redirected to ephemeral files; a failed attempt is not a source or hold acceptance receipt.
