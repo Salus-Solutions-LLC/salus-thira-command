@@ -1,3 +1,9 @@
+## Encrypted output bound reached; local lossless packing proposal - 30 November 2026
+
+PR #1343 exact approved 821be81a passed all 30 checks and merged as edf1b699. Run 46520508609 attempt 1 passed both database observations, then stopped at ENCRYPTED_TRANSPORT_BOUND before retention. Both existing runtime configurations matched and owned-job removal passed; destination empty. Attempt consumed, no key opened.
+
+New local proposal: docs/source-hold-packed-proposal-20261130.md. Reversible string/container pooling preserves all observations and values with original byte-count/hash verification. Keep the existing 48 MiB plaintext and 3,200,000-byte encrypted bounds, original crypto, SQL, access, resource/time/one-attempt and cleanup controls. Live fit and memory use are unproved; incompressible data must fail without truncation. Exact publication/checked-merge/one-attempt approval pending. All seven gates remain open; Charter unpromoted, Compass draft, reader disabled, no sending.
+
 ## Timed-out control query identified; local single-parse proposal - 30 November 2026
 
 PR #1341 passed all 30 exact-head checks and merged as `7c3fb05210849aa9cbdaa64785112b49662e664e`. Concurrent OSINT PR #1340 changed only endpoint/discovery records, handoff and the generated register; approved recovery and guarded source bytes matched. Register reconciliation now covers 4,482 units, with changed/new units pending. The conditional Charter candidate has a generated-register merge conflict; no policy promotion occurred.

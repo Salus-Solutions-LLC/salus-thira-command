@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "operation": "private_source_hold_snapshot_packed",
+  "activation_id": "source-hold-packed-20261130",
+  "allowed_attempts": 1,
+  "database_writes": 0,
+  "audit_receipt_insert_limit": 0,
+  "private_encrypted_file_create_limit": 1,
+  "max_execution_seconds": 900,
+  "replica_retry_limit": 0,
+  "cpu": 0.25,
+  "memory_gib": 0.5,
+  "guarded_sha256": {
+    ".github/workflows/salus-source-hold-packed-20261130.yml": "71a4b1d505202e302b36501b4426d2060692d435e9580c85945207577a34bc5b",
+    "deploy/azure/activations/source-hold-snapshot-20261128.json": "123a9d3c663f3c435e25e4e8639075a46991b6a71fba4df08f9684efaa86239e",
+    "infra/azure/source-hold-snapshot-name-job.bicep": "4d3cb9ca4160196eb10292dd189f5ca837b01e0835ece68d930c101c2bfdcd68",
+    "tests/test_private_source_hold_snapshot_packed.py": "8d57596b9d2e4dcb66ed7d70d3c75666f79dcfd09a089d780d029d7be6cb684b",
+    "tests/test_source_hold_control_once.py": "ea7c941c016e22f4ecb00452083a88459d48d8e57696b2ac81be72db3b354b79",
+    "tests/test_source_hold_lossless_pack.py": "f015115968df80a61a742193ba1f52de4f33993d4812084088f6c89802b86737",
+    "tests/test_source_hold_query_trace.py": "b393f1a14fc75f6f1e958345b467fc81fa8ff4ba12b203d3b1236b26f91804a7",
+    "tools/private_source_hold_snapshot_packed.py": "c66cedefc8cace118bbc11d130f526455e8a1a475d80d20d5c12f4fa6eb26d01",
+    "tools/source_hold_control_once.py": "32d3dd5c4ee19f2faaf8db83687739390c57d8bb04c9639047149828170782f6",
+    "tools/source_hold_lossless_pack.py": "026f4567da2393182e628348347377064e857dddc1660848d71026f58c2d35d8",
+    "tools/source_hold_query_trace.py": "7b74ae437c20f7945dbb014ec7d25bb0afe64ecd04232ff4d1ed3506a974e390"
+  }
+}
