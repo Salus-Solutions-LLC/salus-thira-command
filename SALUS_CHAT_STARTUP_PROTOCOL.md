@@ -321,3 +321,8 @@ For every report or professional deliverable, read `SALUS_REPORT_COMPREHENSION_A
 ## Assessment lessons preflight and closeout [SAL-D147]
 
 For each assessment-related task inspect `SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md` and the restricted applicable engagement lessons. Apply its 25 controls to the exact work, especially source-before-assessment evidence, truthful scope and completeness, separate instructions and performance, five mission areas, Member document-version history, real paragraph-role typography, exact-output validation and the review-wait/feedback checkpoint. Record defects, correction, evidence, prior acceptance affected, remaining limits and next proof. Keep ordinary assurance assistant-owned and actual human source/issue decisions separate. Verify corrections before returning the exact artifacts. No duplicate recommendation register or new unfamiliar-reader test is introduced.
+
+
+## Word attachment delivery fallback
+
+At delivery planning, apply SAL-LESSON-WORD-DELIVERY-001 in `SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md`. If chat downloads fail, stop ineffective repeats; obtain explicit owner authorization before emailing the approved Word attachment; verify the received attachment against the approved source SHA-256 and retain evidence or disclose the remaining verification gap. Do not treat local paths or expiring links as proof that a required native chat attachment was delivered. Preserve all reader, handling, assessment and sending restrictions.

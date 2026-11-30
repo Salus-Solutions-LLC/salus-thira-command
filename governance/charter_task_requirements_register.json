@@ -11,15 +11,15 @@
   "sources": {
     "AGENTS.md": "566db6a3c8ca2f80b2bbcf012285737e49bd6f0cfeffac2ef06de626b10a60dc",
     "APPROVED_ARTIFACTS.md": "e6eaaab7989352879809f56c4dda595666de8faff41b099bc9a75341d5d373db",
-    "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "effddde922de4cd396373e0462197c05fc60301529bfac39b3e0ed9946826fa2",
+    "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "c68d4f5b36b675431574332cdf519d8025188945cd4f778c1a12d79c7aca8641",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
-    "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md": "8e49250c535ee790e37b977e9fd242effe471da9e6e99fdcd5e01899e92b1f47",
+    "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md": "a79c7eee5c871516d8c255430256d6db1fa95927be23953589d820386df88879",
     "SALUS_ASSESSMENT_REPORT_PURPOSE_AND_EDITORIAL_STANDARD.md": "918967ad5bf2a7c3657631ec175ace57f7ad28f7c1dc84ed37a17387acd997aa",
     "SALUS_ASSESSMENT_REVIEW_HISTORY_STANDARD.md": "647b6dbf3bf03242c3dcad648989bd4bf9627d1acea282557f8ce87773b55961",
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
-    "SALUS_CHAT_STARTUP_PROTOCOL.md": "48fc6fbb2fe43ea05302fb073f202ecea82d4701bc92cacfb7894de6f9c3e6cf",
+    "SALUS_CHAT_STARTUP_PROTOCOL.md": "4fa1257db19d0e966574dcc4134c80a0a7acc7be6a8e28029f74aad4c5c268e8",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "8752a8a1f1dc5a13514d0da8992fb8241bb964e40c98f3a34ff0eca1d4078b85",
-    "SALUS_DECISION_REGISTER.md": "d136156307d24c7eb1dc1aec845c80c5918c1440f14b7b14bbdd56080ddcbc80",
+    "SALUS_DECISION_REGISTER.md": "eb21db30670612456bf08e9dcbee220a7044e2c91bdae0e3cfbe2a701313d998",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "93c306729dffe3d18d19157be16c8dfb82b4963caa1c84b1012e1da07f04a917",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -1903,6 +1903,22 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-a4465d8f55621b86b9188d4d",
+      "source": "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md",
+      "line": 96,
+      "section": "Salus 24 Hour Assessment Standard / Failed chat delivery fallback",
+      "text_sha256": "e4ed2411984c136790da6abdfa7f8d6fee32f09b3b3405b492c092fbc55fef71",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-79e80dfa8179108908304d71",
+      "source": "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md",
+      "line": 98,
+      "section": "Salus 24 Hour Assessment Standard / Failed chat delivery fallback",
+      "text_sha256": "0926ccf78f257250831a41c4c8429650c9a32a1d19567b456b56d58883afa8b9",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-fbc824578bd28e0bb38e0a9b",
       "source": "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md",
       "line": 1,
@@ -2719,6 +2735,46 @@
       "decision_ids": [
         "SAL-D154"
       ]
+    },
+    {
+      "id": "REQ-a4ae1da3b1bf44788c4e8040",
+      "source": "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md",
+      "line": 70,
+      "section": "Salus Assessment Lessons and Prevention Standard / Approved Word email fallback [SAL-LESSON-WORD-DELIVERY-001]",
+      "text_sha256": "19a5734147d34a6a34b5b5d12f0cb7abe0669590688d9a5ce2ccfcb63fec1f15",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-5243785edd07608fc82410c9",
+      "source": "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md",
+      "line": 72,
+      "section": "Salus Assessment Lessons and Prevention Standard / Approved Word email fallback [SAL-LESSON-WORD-DELIVERY-001]",
+      "text_sha256": "cb678728ca18b653177097b3f10f8b6b0b39682fb1d73c6f4cea615a0d85bcb0",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e3f9f6121a021da313360585",
+      "source": "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md",
+      "line": 74,
+      "section": "Salus Assessment Lessons and Prevention Standard / Approved Word email fallback [SAL-LESSON-WORD-DELIVERY-001]",
+      "text_sha256": "c53f00587ae59478b0bab754ece8095d3b5f1f22762200c6dba976e069e01b21",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-eb99580a64851bfa897b62cc",
+      "source": "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md",
+      "line": 76,
+      "section": "Salus Assessment Lessons and Prevention Standard / Approved Word email fallback [SAL-LESSON-WORD-DELIVERY-001]",
+      "text_sha256": "d1d0e51eda9c6ecbfe9cb0551ed7e5c87de52ba8feb390bf2486406a3a05d191",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-fed53a04be6b7662cd3d1aa0",
+      "source": "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md",
+      "line": 78,
+      "section": "Salus Assessment Lessons and Prevention Standard / Approved Word email fallback [SAL-LESSON-WORD-DELIVERY-001]",
+      "text_sha256": "5e16b3de68582911c208239221ec8f5a2ec2015bfae116f0e119184cd86cf582",
+      "decision_ids": []
     },
     {
       "id": "REQ-ca6d06006742084638b6891c",
@@ -5138,6 +5194,22 @@
       "line": 323,
       "section": "SAL-D056 spatial-source startup check / Assessment lessons preflight and closeout [SAL-D147]",
       "text_sha256": "839a3c8968e3e89724d619b1c40f1789dcdf6332ad81711d571a96ccebf996ac",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6373bc246d4e41d22918a199",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 326,
+      "section": "SAL-D056 spatial-source startup check / Word attachment delivery fallback",
+      "text_sha256": "d7e2dd2dd7efbf880d3a69bde156ff9df0e2e19c412a826ca342781caf2d6bfd",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-14a8f1587a783f46de740daf",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 328,
+      "section": "SAL-D056 spatial-source startup check / Word attachment delivery fallback",
+      "text_sha256": "5307392caea690692e8b79cad95b0a067aadfc34b84683b6c4e810e2cf519558",
       "decision_ids": []
     },
     {
@@ -7638,6 +7710,22 @@
       "line": 360,
       "section": "Salus Solutions — Decision Register / Controlled assessment Word adoption record",
       "text_sha256": "d4223ca69bc8e9c1478a8f210befd88dd4dd47191ad8164778296095523455d7",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-264a3e2ef220a65f83080c6d",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 363,
+      "section": "Salus Solutions — Decision Register / Owner-directed Word delivery fallback lesson — 30 November 2026",
+      "text_sha256": "41093937bb1ee9f64f16ecde5b11fdab5aa25d229f36a2c10215fa7af0e077c4",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9f1799656e07f8eb68c57ed1",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 365,
+      "section": "Salus Solutions — Decision Register / Owner-directed Word delivery fallback lesson — 30 November 2026",
+      "text_sha256": "1aea6b35dd3cddf8c454c8ae66b898733de92b14a20957964444e8352ced1ac7",
       "decision_ids": []
     },
     {
@@ -38440,7 +38528,8 @@
         "SALUS_PROGRAM_CHARTER.md",
         "SALUS_DECISION_REGISTER.md",
         "APPROVED_ARTIFACTS.md",
-        "SALUS_CHAT_STARTUP_PROTOCOL.md"
+        "SALUS_CHAT_STARTUP_PROTOCOL.md",
+        "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md"
       ],
       "state": "indexed"
     },
@@ -38963,5 +39052,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "6ec46820a541193bdcac1b0c2c557d6e702b8031d1f47c7dc21aec1d39d56a5f"
+  "register_sha256": "ef8075aa33e2a96663172d600072380c4e395f4c3da45dcfee77426c63688fe4"
 }

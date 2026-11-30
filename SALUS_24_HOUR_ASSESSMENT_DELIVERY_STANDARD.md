@@ -91,3 +91,8 @@ Use `tools/assessment_delivery_window.py` as a local record checker for timestam
 ## Implementation and limits
 
 Apply the directed workflow immediately to the authorized private closeout; promote the enterprise Charter amendment only through existing exact-revision change control. Record active-template/generator impact and legacy migration rather than claiming universal remediation. Keep source details, Member findings, worksheets and report binaries in the restricted engagement. Preserve disabled readers and all no-send instructions. No access expansion, operational adoption, spending, deployment, source promotion or external sending is authorized by this standard.
+
+
+## Failed chat delivery fallback
+
+Apply SAL-LESSON-WORD-DELIVERY-001 in `SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md` when chat downloads or attachments fail. Stop ineffective link retries, obtain explicit owner authority for the exact email recipients and approved Word edition, send once, and verify received raw-byte identity against the approved source when accessible. Record any unresolved verification limit. Preserve the original clock and keep report approval, sending authority, send success, receipt, byte identity and opening distinct. Email fallback does not authorize report changes, reader activation or forwarding.
