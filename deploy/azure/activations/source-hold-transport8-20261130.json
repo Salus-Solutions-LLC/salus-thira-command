@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "operation": "private_source_hold_snapshot_transport8",
+  "activation_id": "source-hold-transport8-20261130",
+  "allowed_attempts": 1,
+  "database_writes": 0,
+  "audit_receipt_insert_limit": 0,
+  "private_encrypted_file_create_limit": 1,
+  "max_execution_seconds": 900,
+  "replica_retry_limit": 0,
+  "cpu": 0.25,
+  "memory_gib": 0.5,
+  "guarded_sha256": {
+    ".github/workflows/salus-source-hold-transport8-20261130.yml": "a522727808a37ab3971526bf25ad94d50911192663f9537fb26b5adc6ce78182",
+    "deploy/azure/activations/source-hold-snapshot-20261128.json": "123a9d3c663f3c435e25e4e8639075a46991b6a71fba4df08f9684efaa86239e",
+    "infra/azure/source-hold-snapshot-name-job.bicep": "4d3cb9ca4160196eb10292dd189f5ca837b01e0835ece68d930c101c2bfdcd68",
+    "tests/test_private_source_hold_snapshot_transport8.py": "24f552485bdc6ac98298b27ab31b448dfb9a8ed7e8e3bfe63aa51b071f612065",
+    "tests/test_source_hold_control_once.py": "ea7c941c016e22f4ecb00452083a88459d48d8e57696b2ac81be72db3b354b79",
+    "tests/test_source_hold_lossless_pack.py": "f015115968df80a61a742193ba1f52de4f33993d4812084088f6c89802b86737",
+    "tests/test_source_hold_query_trace.py": "b393f1a14fc75f6f1e958345b467fc81fa8ff4ba12b203d3b1236b26f91804a7",
+    "tests/test_source_hold_transport8.py": "6f3cb549260486b575c797026fe16516ff63e1f41dca84df92080827a003bd84",
+    "tools/private_source_hold_snapshot_transport8.py": "1fb5e700e0fa48f2c6f5a960c1b335f696689c6cfa59d4e99e682821861d5b04",
+    "tools/private_source_hold_snapshot_transport8_console.py": "6b072e8d93921f59d9e84a909cc1ed66d12bba7850fd2b6576ad879004d1a7ae",
+    "tools/source_hold_control_once.py": "32d3dd5c4ee19f2faaf8db83687739390c57d8bb04c9639047149828170782f6",
+    "tools/source_hold_lossless_pack.py": "026f4567da2393182e628348347377064e857dddc1660848d71026f58c2d35d8",
+    "tools/source_hold_query_trace.py": "7b74ae437c20f7945dbb014ec7d25bb0afe64ecd04232ff4d1ed3506a974e390",
+    "tools/source_hold_transport8.py": "55a15c71e8d3faeb3d7b284677dfc460724d730202a0beaf9971847d43bf23da"
+  },
+  "max_encrypted_bytes": 8000000
+}
