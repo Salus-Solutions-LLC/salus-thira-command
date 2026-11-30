@@ -1,0 +1,234 @@
+name: Salus proposed single-parse control projection and bounded snapshot
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/salus-source-hold-control-once-20261130.yml'
+      - 'tools/private_source_hold_snapshot_once.py'
+      - 'tests/test_private_source_hold_snapshot_once.py'
+      - 'tools/source_hold_control_once.py'
+      - 'tests/test_source_hold_control_once.py'
+      - 'tools/source_hold_query_trace.py'
+      - 'tests/test_source_hold_query_trace.py'
+      - 'infra/azure/source-hold-snapshot-name-job.bicep'
+      - 'deploy/azure/activations/source-hold-control-once-20261130.json'
+  push:
+    branches: [development/salcapa-platform]
+    paths: ['deploy/azure/activations/source-hold-control-once-20261130.json']
+
+concurrency:
+  group: salcapa-knowledge-diagnostic
+  cancel-in-progress: false
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: docker.io/library/postgres:16-alpine
+        env:
+          POSTGRES_DB: control_projection_test
+          POSTGRES_USER: salus
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U salus -d control_projection_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python -m pip install PyYAML==6.0.2 -r requirements.txt
+      - run: python -m unittest discover -s tests -p test_private_source_hold_snapshot_once.py -v
+      - run: python -m unittest discover -s tests -p test_source_hold_query_trace.py -v
+      - name: Verify original and optimized control projection on disposable PostgreSQL 16
+        env:
+          SALUS_CONTROL_EQUIVALENCE_DSN: postgresql://salus@localhost:5432/control_projection_test
+        run: |
+          test -n "$SALUS_CONTROL_EQUIVALENCE_DSN"
+          python -m unittest discover -s tests -p test_source_hold_control_once.py -v
+      - name: Parse every proposed shell step without executing it
+        run: |
+          python - <<'PY'
+          import pathlib,subprocess,yaml
+          p=pathlib.Path('.github/workflows/salus-source-hold-control-once-20261130.yml')
+          workflow=yaml.load(p.read_text(),Loader=yaml.BaseLoader)
+          for job in workflow['jobs'].values():
+              for step in job.get('steps',[]):
+                  if 'run' in step:subprocess.run(['bash','-n'],input=step['run'],text=True,check=True)
+          print('All proposed shell steps parsed; none executed')
+          PY
+      - run: az bicep build --file infra/azure/source-hold-snapshot-name-job.bicep --stdout > /tmp/source-hold-snapshot-template.json
+
+  authorize_scoped:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo "Protected one-execution private metadata manifest gate passed."
+
+  source_hold_snapshot:
+    needs: authorize_scoped
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate one execution and exact proposed source
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = "1"
+          python tools/private_source_hold_snapshot_once.py payload --root . --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --commit "$GITHUB_SHA" > /tmp/source-hold-snapshot-bootstrap.b64
+          test "$(jq -r .operation deploy/azure/activations/source-hold-control-once-20261130.json)" = private_source_hold_snapshot_once
+          test "$(jq -r .task_key deploy/azure/activations/source-hold-snapshot-20261128.json)" = salus-source-hold-snapshot-20261128
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Execute one read-only source and hold snapshot with private encrypted retention
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+        run: |
+          set -euo pipefail
+          PHASE=NAMESPACE
+          ERROR_FILE=/tmp/source-hold-next-no-error.txt
+          on_error() {
+            CODE=$?
+            trap - ERR
+            python tools/private_source_hold_snapshot_once.py failure --phase "$PHASE" --error-file "$ERROR_FILE" || true
+            echo "SOURCE_HOLD_NEXT_EXIT_CODE=$CODE"
+            exit "$CODE"
+          }
+          trap on_error ERR
+          test "$RESOURCE_GROUP" = rg-salcapa-dev
+          ACT=deploy/azure/activations/source-hold-snapshot-20261128.json
+          BASE="https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.App"
+          JOB=salcapa-src-hold-b48224
+          PHASE=NAMESPACE
+          echo SOURCE_HOLD_NEXT_PHASE=NAMESPACE
+          ERROR_FILE=/tmp/source-hold-next-no-error.txt
+          python tools/knowledge_inventory_azure_transport.py absent --url "$BASE/jobs?api-version=2025-07-01" --name "$JOB"
+          echo "SOURCE_HOLD_SNAPSHOT_NAMESPACE_CLEAR=1" >> "$GITHUB_ENV"
+          PHASE=RUNTIME_READ
+          echo SOURCE_HOLD_NEXT_PHASE=RUNTIME_READ
+          ERROR_FILE=/tmp/source-hold-next-no-error.txt
+          python tools/knowledge_inventory_azure_transport.py get --url "$BASE/containerApps/salcapa-dev-b48224?api-version=2025-07-01" --output /tmp/source-hold-snapshot-app-before.json
+          python tools/knowledge_inventory_azure_transport.py get --url "$BASE/jobs/salcapa-dev-b48224-kb-scan?api-version=2025-07-01" --output /tmp/source-hold-snapshot-worker-before.json
+          EXPECTED_RUNTIME="$(jq -r .expected_runtime_image_digest "$ACT")"
+          EXPECTED_IMAGE="$(jq -r .execution_image_digest "$ACT")"
+          PHASE=RUNTIME_IMAGE
+          echo SOURCE_HOLD_NEXT_PHASE=RUNTIME_IMAGE
+          ERROR_FILE=/tmp/source-hold-next-no-error.txt
+          test "$(jq -r .properties.template.containers[0].image /tmp/source-hold-snapshot-app-before.json)" = "$EXPECTED_RUNTIME"
+          test "$(jq -r .properties.template.containers[0].image /tmp/source-hold-snapshot-worker-before.json)" = "$EXPECTED_RUNTIME"
+          PHASE=REGISTRY
+          echo SOURCE_HOLD_NEXT_PHASE=REGISTRY
+          ERROR_FILE=/tmp/source-hold-snapshot-registry-error.txt
+          test "$(az acr repository show --name salcapadevb48224acr --image "salcapa@${EXPECTED_IMAGE##*@}" --query digest --output tsv --only-show-errors 2>/tmp/source-hold-snapshot-registry-error.txt)" = "${EXPECTED_IMAGE##*@}"
+          env_value() { jq -er --arg name "$1" 'first(.properties.template.containers[0].env[] | select(.name == $name) | .value)' /tmp/source-hold-snapshot-worker-before.json; }
+          PHASE=DATABASE_AUTH
+          echo SOURCE_HOLD_NEXT_PHASE=DATABASE_AUTH
+          ERROR_FILE=/tmp/source-hold-next-no-error.txt
+          test "$(env_value SALUS_DB_BACKEND)" = postgres
+          test "$(env_value SALUS_POSTGRES_AUTH)" = entra
+          python tools/private_source_hold_snapshot_once.py worker-inputs --root . --before-worker /tmp/source-hold-snapshot-worker-before.json
+          PHASE=IDENTITY
+          echo SOURCE_HOLD_NEXT_PHASE=IDENTITY
+          ERROR_FILE=/tmp/source-hold-snapshot-identity-error.txt
+          IDENTITY_ID="$(az identity show --resource-group "$RESOURCE_GROUP" --name salcapa-dev-b48224-identity --query id --output tsv --only-show-errors 2>/tmp/source-hold-snapshot-identity-error.txt)"
+          IDENTITY_CLIENT_ID="$(az identity show --resource-group "$RESOURCE_GROUP" --name salcapa-dev-b48224-identity --query clientId --output tsv --only-show-errors 2>/tmp/source-hold-snapshot-identity-error.txt)"
+          PHASE=ENVIRONMENT
+          echo SOURCE_HOLD_NEXT_PHASE=ENVIRONMENT
+          ERROR_FILE=/tmp/source-hold-snapshot-environment-error.txt
+          ENVIRONMENT_ID="$(az containerapp env show --resource-group "$RESOURCE_GROUP" --name salcapa-dev-b48224-aca-env --query id --output tsv --only-show-errors 2>/tmp/source-hold-snapshot-environment-error.txt)"
+          SCRIPT_B64="$(cat /tmp/source-hold-snapshot-bootstrap.b64)"
+          PHASE=DEPLOYMENT
+          echo SOURCE_HOLD_NEXT_PHASE=DEPLOYMENT
+          ERROR_FILE=/tmp/source-hold-snapshot-deployment-error.txt
+          az deployment group create --name "salus-source-hold-snapshot-$GITHUB_RUN_ID" --resource-group "$RESOURCE_GROUP" --template-file infra/azure/source-hold-snapshot-name-job.bicep --parameters environmentId="$ENVIRONMENT_ID" identityId="$IDENTITY_ID" registryServer=salcapadevb48224acr.azurecr.io imageDigest="$EXPECTED_IMAGE" managedIdentityClientId="$IDENTITY_CLIENT_ID" tenantId="$(env_value SALUS_OIDC_TENANT_ID)" applicationClientId="$(env_value SALUS_OIDC_CLIENT_ID)" driveId="$(env_value SALUS_M365_INTAKE_DRIVE_ID)" folderItemId="$(env_value SALUS_M365_INTAKE_FOLDER_ITEM_ID)" postgresHost="$(env_value SALUS_POSTGRES_HOST)" postgresDatabase="$(env_value SALUS_POSTGRES_DATABASE)" postgresUser="$(env_value SALUS_POSTGRES_USER)" postgresSslMode="$(env_value SALUS_POSTGRES_SSLMODE)" acceptanceScriptBase64="$SCRIPT_B64" runId="$GITHUB_RUN_ID" --output none --only-show-errors 2>/tmp/source-hold-snapshot-deployment-error.txt
+          PHASE=START_ONCE
+          echo SOURCE_HOLD_NEXT_PHASE=START_ONCE
+          ERROR_FILE=/tmp/source-hold-snapshot-start-error.txt
+          EXECUTION_NAME="$(az containerapp job start --resource-group "$RESOURCE_GROUP" --name "$JOB" --query name --output tsv --only-show-errors 2>/tmp/source-hold-snapshot-start-error.txt || true)"
+          if [ -z "$EXECUTION_NAME" ]; then
+            python tools/knowledge_inventory_azure_transport.py discover --url "$BASE/jobs/$JOB/executions?api-version=2025-07-01" --output /tmp/source-hold-snapshot-execution-name.txt
+            EXECUTION_NAME="$(cat /tmp/source-hold-snapshot-execution-name.txt)"
+          fi
+          PHASE=EXECUTION_ID
+          echo SOURCE_HOLD_NEXT_PHASE=EXECUTION_ID
+          ERROR_FILE=/tmp/source-hold-snapshot-start-error.txt
+          test -n "$EXECUTION_NAME"
+          echo "$EXECUTION_NAME" > /tmp/source-hold-snapshot-execution-name.txt
+          PHASE=TERMINAL
+          echo SOURCE_HOLD_NEXT_PHASE=TERMINAL
+          ERROR_FILE=/tmp/source-hold-next-no-error.txt
+          WAIT_OK=1
+          python tools/knowledge_inventory_azure_transport.py wait-execution --url "$BASE/jobs/$JOB/executions/$EXECUTION_NAME?api-version=2025-07-01" --seconds 930 --output /tmp/source-hold-snapshot-terminal.json || WAIT_OK=0
+          PHASE=CONSOLE
+          echo SOURCE_HOLD_NEXT_PHASE=CONSOLE
+          ERROR_FILE=/tmp/source-hold-snapshot-console-error.txt
+          az containerapp job logs show --resource-group "$RESOURCE_GROUP" --name "$JOB" --execution "$EXECUTION_NAME" --container salcapa-source-hold-snapshot --tail 300 --format text --only-show-errors > /tmp/source-hold-snapshot-console.log 2>/tmp/source-hold-snapshot-console-error.txt
+          PHASE=RETENTION
+          echo SOURCE_HOLD_NEXT_PHASE=RETENTION
+          ERROR_FILE=/tmp/source-hold-snapshot-console.log
+          python tools/private_source_hold_snapshot_console.py --log /tmp/source-hold-snapshot-console.log
+          PHASE=TERMINAL
+          echo SOURCE_HOLD_NEXT_PHASE=TERMINAL
+          ERROR_FILE=/tmp/source-hold-next-no-error.txt
+          test "$WAIT_OK" = 1
+      - name: Verify unchanged application and worker; remove only the owned isolated job
+        if: always()
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+        run: |
+          set -euo pipefail
+          PHASE=NAMESPACE
+          ERROR_FILE=/tmp/source-hold-next-no-error.txt
+          on_error() {
+            CODE=$?
+            trap - ERR
+            python tools/private_source_hold_snapshot_once.py failure --phase "$PHASE" --error-file "$ERROR_FILE" || true
+            echo "SOURCE_HOLD_NEXT_EXIT_CODE=$CODE"
+            exit "$CODE"
+          }
+          trap on_error ERR
+          if [ "${SOURCE_HOLD_SNAPSHOT_NAMESPACE_CLEAR:-0}" != 1 ]; then exit 0; fi
+          test "$RESOURCE_GROUP" = rg-salcapa-dev
+          BASE="https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.App"
+          JOB=salcapa-src-hold-b48224
+          RUNTIME_OK=1
+          PHASE=RUNTIME_COMPARE
+          echo SOURCE_HOLD_NEXT_PHASE=RUNTIME_COMPARE
+          python tools/knowledge_inventory_azure_transport.py get --url "$BASE/containerApps/salcapa-dev-b48224?api-version=2025-07-01" --output /tmp/source-hold-snapshot-app-after.json || true
+          python tools/knowledge_inventory_azure_transport.py get --url "$BASE/jobs/salcapa-dev-b48224-kb-scan?api-version=2025-07-01" --output /tmp/source-hold-snapshot-worker-after.json || true
+          if python tools/private_source_hold_snapshot_once.py configs --before-app /tmp/source-hold-snapshot-app-before.json --after-app /tmp/source-hold-snapshot-app-after.json --before-worker /tmp/source-hold-snapshot-worker-before.json --after-worker /tmp/source-hold-snapshot-worker-after.json; then :; else RUNTIME_OK=0; fi
+          PHASE=OWNED_JOB_CLEANUP
+          echo SOURCE_HOLD_NEXT_PHASE=OWNED_JOB_CLEANUP
+          python tools/knowledge_inventory_azure_transport.py get --url "$BASE/jobs/$JOB?api-version=2025-07-01" --allow-missing --output /tmp/source-hold-snapshot-job-cleanup.json
+          if [ "$(cat /tmp/source-hold-snapshot-job-cleanup.json)" != null ]; then
+            test "$(jq -r .tags.salusOperation /tmp/source-hold-snapshot-job-cleanup.json)" = source-hold-snapshot
+            test "$(jq -r .tags.salusTaskKey /tmp/source-hold-snapshot-job-cleanup.json)" = salus-source-hold-snapshot-20261128
+            test "$(jq -r .tags.salusRunId /tmp/source-hold-snapshot-job-cleanup.json)" = "$GITHUB_RUN_ID"
+            test "$(jq -r .properties.template.containers[0].image /tmp/source-hold-snapshot-job-cleanup.json)" = "$(jq -r .execution_image_digest deploy/azure/activations/source-hold-snapshot-20261128.json)"
+            ERROR_FILE=/tmp/source-hold-snapshot-delete-error.txt
+            az containerapp job delete --resource-group "$RESOURCE_GROUP" --name "$JOB" --yes --only-show-errors > /tmp/source-hold-snapshot-delete.txt 2>/tmp/source-hold-snapshot-delete-error.txt
+          fi
+          python tools/knowledge_inventory_azure_transport.py absent --url "$BASE/jobs?api-version=2025-07-01" --name "$JOB"
+          echo SOURCE_HOLD_SNAPSHOT_ISOLATED_JOB_REMOVED=1
+          PHASE=RUNTIME_COMPARE
+          test "$RUNTIME_OK" = 1
