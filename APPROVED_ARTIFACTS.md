@@ -173,3 +173,8 @@ The Program Charter and Decision Register now govern the distinct SalINTEL™ Fa
 ## Checklist-only bundle 1.1 candidate — 30 November 2026
 
 Owner directed the startup checklist successor under promoted SAL-LESSON-WORD-DELIVERY-001. Exact identities are in `templates/assessment_word_templates_manifest.json`; follow `templates/ASSESSMENT_TEMPLATE_ADOPTION.md`. Only checklist content/hash changes; all four Word masters remain version 1.0. Local staged candidate pending exact-revision promotion and matching activation, not an active replacement or report/reader change.
+
+
+## Required assessment startup guide candidate — 30 November 2026
+
+Owner approved requiring Salus 24 Hour Assessment Guide v1.0 at startup. Its exact identity, six-page scope and handling are registered in `templates/assessment_word_templates_manifest.json` under required_startup_references for bundle 1.2. Existing guide content/native acceptance and all four Word masters are unchanged. The required-reading checklist/form and startup routes await checked source promotion and matching local activation; no completed assessment, human qualification or enterprise runtime deployment is implied.

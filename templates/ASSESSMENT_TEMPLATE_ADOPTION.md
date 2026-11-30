@@ -2,7 +2,7 @@
 
 ## Baseline and authority
 
-The owner directed completion of controlled Word-template adoption on 28 November 2026. Bundle version 1.1 is the exact asset set identified in `templates/assessment_word_templates_manifest.json`. Source implementation was promoted by PR #1330 at `8629f7d46d93655e5c229395abfda764e6fdce64`. This registry and the controlled-label generator update become the governing default after checked promotion of this exact record. Until then the verified files remain staged; do not infer active status from a filename or an unmerged registry.
+The owner directed completion of controlled Word-template adoption on 28 November 2026. Bundle version 1.2 is the exact asset set identified in `templates/assessment_word_templates_manifest.json`. Source implementation was promoted by PR #1330 at `8629f7d46d93655e5c229395abfda764e6fdce64`. This registry and the controlled-label generator update become the governing default after checked promotion of this exact record. Until then the verified files remain staged; do not infer active status from a filename or an unmerged registry.
 
 The set contains one integrated SalCAPA client authoring template and three internal SalINTEL evidence, SalTHIRA risk/capability and SalOPS options/proof templates. Internal records are not three extra compulsory client reports. Each is an unpopulated authoring asset; its adoption is not a completed assessment, qualified source use, Member approval or permission to send.
 
@@ -40,3 +40,8 @@ This adoption covers controlled local authoring masters and the startup route. I
 ## Checklist-only successor 1.1
 
 Owner direction received 30 November 2026. Bundle 1.1 adds the promoted authorized email fallback and received-byte SHA-256 checks to the startup checklist. The four Word masters remain version 1.0 and their native acceptance is unchanged; no Word regeneration or rendering is required for this checklist-only revision. Preserve active historical bundle 1.0. The successor remains staged until checked promotion and a matching activation receipt; do not replace active masters or infer activation from a new manifest.
+
+
+## Required startup guide successor 1.2
+
+Owner direction received 30 November 2026. Bundle 1.2 adds the exact verified Salus 24 Hour Assessment Guide v1.0 as a mandatory startup reference for every future Salus assessment. Verify the guide against required_startup_references in the manifest, read it before substantive assessment work and record actual role/time/applicability in the blank startup form. Current governing records/checklist control any conflict. Do not treat reading as source qualification, a substantive review or a clock reset. The guide explains the workflow introduced in bundle 1.1 and remains unchanged. The four Word masters remain version 1.0. Preserve historical bundles and their activation receipts. New bundle stays staged until checked promotion and matching activation.

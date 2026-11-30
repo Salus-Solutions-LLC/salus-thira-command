@@ -355,5 +355,17 @@
   "quality_state": "open",
   "material_gaps": [],
   "qualification_pending": true,
-  "qualification_evidence_reference": ""
+  "qualification_evidence_reference": "",
+  "required_startup_guide": {
+    "state": "pending",
+    "reference_id": "SAL-GUIDE-ASSESSMENT-24H-001",
+    "file": "Salus_24_Hour_Assessment_Guide_v1_0_20261130.docx",
+    "version": "1.0",
+    "sha256": "fce1757e103747480f493264bfbbe1bb75de5d6b4c1a6120cb9d1c0237141da2",
+    "actual_reader_role": "",
+    "actual_read_at": null,
+    "read_and_applicability_evidence_reference": "",
+    "current_authority_conflict_disposition_reference": "",
+    "rule": "Required before substantive assessment work; no prefilled readback, completed review, source qualification or permission to start/issue; retain original clock"
+  }
 }
