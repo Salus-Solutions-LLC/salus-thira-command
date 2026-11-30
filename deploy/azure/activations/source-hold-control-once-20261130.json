@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "operation": "private_source_hold_snapshot_once",
+  "activation_id": "source-hold-control-once-20261130",
+  "allowed_attempts": 1,
+  "database_writes": 0,
+  "audit_receipt_insert_limit": 0,
+  "private_encrypted_file_create_limit": 1,
+  "max_execution_seconds": 900,
+  "replica_retry_limit": 0,
+  "cpu": 0.25,
+  "memory_gib": 0.5,
+  "guarded_sha256": {
+    "infra/azure/source-hold-snapshot-name-job.bicep": "4d3cb9ca4160196eb10292dd189f5ca837b01e0835ece68d930c101c2bfdcd68",
+    "deploy/azure/activations/source-hold-snapshot-20261128.json": "123a9d3c663f3c435e25e4e8639075a46991b6a71fba4df08f9684efaa86239e",
+    "tools/source_hold_query_trace.py": "7b74ae437c20f7945dbb014ec7d25bb0afe64ecd04232ff4d1ed3506a974e390",
+    "tests/test_source_hold_query_trace.py": "b393f1a14fc75f6f1e958345b467fc81fa8ff4ba12b203d3b1236b26f91804a7",
+    "tools/source_hold_control_once.py": "32d3dd5c4ee19f2faaf8db83687739390c57d8bb04c9639047149828170782f6",
+    "tests/test_source_hold_control_once.py": "ea7c941c016e22f4ecb00452083a88459d48d8e57696b2ac81be72db3b354b79",
+    "tools/private_source_hold_snapshot_once.py": "2d6986806bc425890f45d0abbc57bfe93da088fc43a0a08fc86bac1b2b17f51c",
+    "tests/test_private_source_hold_snapshot_once.py": "bad1e6c69902dd067f2baee08a40440da4887569e3fa678dfaf09c9831f9c988",
+    ".github/workflows/salus-source-hold-control-once-20261130.yml": "6f7aed5ee540f02699985c765c85b17d92ee1edd80cff6ef205297551e379d2f"
+  }
+}

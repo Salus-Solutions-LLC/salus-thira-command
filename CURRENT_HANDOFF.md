@@ -1,3 +1,11 @@
+## Timed-out control query identified; local single-parse proposal - 30 November 2026
+
+PR #1341 passed all 30 exact-head checks and merged as `7c3fb05210849aa9cbdaa64785112b49662e664e`. Concurrent OSINT PR #1340 changed only endpoint/discovery records, handoff and the generated register; approved recovery and guarded source bytes matched. Register reconciliation now covers 4,482 units, with changed/new units pending. The conditional Charter candidate has a generated-register merge conflict; no policy promotion occurred.
+
+Approved run `46512843295` failed at the second database observation with fixed label `CONTROL_00`, reason `STATEMENT_TIMEOUT`, SQLSTATE `57014`. Both existing runtime configurations matched and owned-job removal was verified. No encrypted file was retained; the attempt is consumed.
+
+Local proposal: `docs/source-hold-control-once-proposal-20261130.md`. Rewrite only that exact SELECT to parse extraction JSON once per row using a materialized projection. Preserve returned fields/order, all other fixed SQL, row bounds, read-only/rollback, 15-second timeout, existing resource/export caps and tracing. Require synthetic PostgreSQL equivalence and all public checks before any new attempt. Live performance is unproved; no blind retry or larger limit. Separate exact publication, checked-merge and one-attempt approval remains required. All seven gates remain open, Charter promotion conditional, plan draft, reader disabled and no sending.
+
 ## Query cancellation evidence and local tracing proposal - 29 November 2026
 
 PR #1339 passed all 31 checks and merged as `3cce9b88001269a882b92a7d468383b0569dc0a6`. Its one approved run, `46320053911`, created and started the job but failed before verified retention. Both existing component configurations matched, and owned-job removal was verified. The approved existing-log review found `QueryCanceled` 15.309 seconds after the second database observation began. This is consistent with the 15-second statement limit; the exact SQL and cancellation reason remain unproved. The attempt is consumed.
