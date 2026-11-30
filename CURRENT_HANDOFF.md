@@ -1,3 +1,9 @@
+## Live snapshot still exceeds encrypted bound; explicit transport-cap proposal - 30 November 2026
+
+PR #1345 exact3ea passed all30checks and merged df001c19. One approved run46525377741 failed ENCRYPTED_TRANSPORT_BOUND after both database observations. Both existing runtime configurations matched,owned job removal verified,destination empty and no key opened. Attempt consumed; no hold/source retention acceptance.
+
+Local proposal:docs/source-hold-transport8-proposal-20261130.md. Explicitly increase only the encrypted file cap from3,200,000 to8,000,000bytes,within the unchanged complete metadata and48MiB plaintext scope. Preserve all seven predecessor modules,crypto,SQL/access/resources/one-start/cleanup. Emit safe candidate-byte/limit metrics before the final guard;never omit data or silently increase a limit. Actual live fit,memory and cost unknown. Separate exact publication,checked-merge,changed-cap and one-attempt approval required. All seven gates remain open,Charter unpromoted,Compass draft,reader disabled,no sending.
+
 ## Encrypted output bound reached; local lossless packing proposal - 30 November 2026
 
 PR #1343 exact approved 821be81a passed all 30 checks and merged as edf1b699. Run 46520508609 attempt 1 passed both database observations, then stopped at ENCRYPTED_TRANSPORT_BOUND before retention. Both existing runtime configurations matched and owned-job removal passed; destination empty. Attempt consumed, no key opened.
