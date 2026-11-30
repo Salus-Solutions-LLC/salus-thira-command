@@ -368,3 +368,8 @@ Record SAL-LESSON-WORD-DELIVERY-001 in the existing lessons/prevention, delivery
 ## Startup checklist delivery fallback successor — 30 November 2026
 
 Owner directed adding promoted SAL-LESSON-WORD-DELIVERY-001 to the assessment startup checklist. Bundle 1.1 changes checklist instructions and its controlled hash only; the four version 1.0 Word masters and startup record retain their hashes. Require explicit recipient/edition authorization, one-send discipline, received raw-byte SHA-256 comparison or disclosed verification limit, and independent reader/sending holds. Publication/promotion and matching successor activation remain separate. No report, reader or application change follows.
+
+
+## Required assessment startup guide — 30 November 2026
+
+Owner directed the reusable Salus 24 Hour Assessment Guide v1.0 to be a required startup reference for all future Salus assessments and part of controlled assessment materials. Bundle 1.2 registers its exact unchanged file and adds guide-reading evidence to checklist/form and startup/agent routes. It preserves four Word masters, prior bundles, original clock, quality/qualification/release controls and all holds. The guide is an explanatory reference; current governing records and checklist remain controlling. Repository implementation and matching bundle activation await governed promotion.

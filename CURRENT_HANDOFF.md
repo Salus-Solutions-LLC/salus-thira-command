@@ -6139,3 +6139,8 @@ Owner directed recording and reuse of an authorized email fallback after failed 
 ## Checklist-only controlled bundle 1.1 candidate — 30 November 2026
 
 Prepared the owner-directed checklist update for the promoted Word email fallback: plan permission at entry, verify approved source identity before one authorized send, compare received raw bytes and retain evidence or disclose a gap. The manifest and adoption contract identify a checklist-only bundle 1.1 successor; Word master binaries remain version 1.0 with exact hashes/native acceptance reused. Restricted successor files are staged; active bundle 1.0 is preserved pending checked promotion and successor activation. No issued assessment, reader configuration, template Word binary, email or application deployment changed.
+
+
+## Required startup guide controlled bundle 1.2 candidate — 30 November 2026
+
+Prepared owner-directed registration of the exact verified reusable assessment guide as a required reference for all future assessment startups. Bundle 1.2 adds required_startup_references and guide-reading role/time/applicability evidence to the blank form/checklist and governing startup/agent routes. Current authority/checklist takes precedence over the guide; no read event is prefilled. Guide v1.0 and four Word masters are byte-identical to accepted files and require no rerender. Staged bundle awaits checked promotion and activation; active bundle 1.1 and historical receipts are preserved. No issued report, reader, email or application deployment change. Private guide/evidence files remain outside the public repository.

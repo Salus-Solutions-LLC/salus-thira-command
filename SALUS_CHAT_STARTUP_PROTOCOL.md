@@ -326,3 +326,8 @@ For each assessment-related task inspect `SALUS_ASSESSMENT_LESSONS_AND_PREVENTIO
 ## Word attachment delivery fallback
 
 At delivery planning, apply SAL-LESSON-WORD-DELIVERY-001 in `SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md`. If chat downloads fail, stop ineffective repeats; obtain explicit owner authorization before emailing the approved Word attachment; verify the received attachment against the approved source SHA-256 and retain evidence or disclose the remaining verification gap. Do not treat local paths or expiring links as proof that a required native chat attachment was delivered. Preserve all reader, handling, assessment and sending restrictions.
+
+
+## Required assessment walkthrough guide
+
+For every future Salus assessment, read the current registered Salus 24 Hour Assessment Guide under `required_startup_references` in `templates/assessment_word_templates_manifest.json` before substantive work. Verify its hash/version and record actual reader role/time/applicability in `required_startup_guide` in the restricted startup record. Reconcile conflicts with current governing records/checklist; record a missing or unreadable guide as a startup gap. Reading does not reset the original 24-hour clock, complete assessment reviews, qualify sources or grant release authority. Preserve all holds. This guide registration takes effect with checked promotion and matching bundle activation.

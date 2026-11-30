@@ -1,8 +1,8 @@
 {
   "schema": "salus-controlled-assessment-templates-1",
-  "version": "1.1",
-  "authority": "Owner-directed checklist successor; effective after checked promotion of this exact registry and matching local activation",
-  "source_base": "edf1b69994f9071a7dcbadf6992786ca2b225b20",
+  "version": "1.2",
+  "authority": "Owner-directed required guide startup reference; effective after checked promotion and matching controlled bundle activation",
+  "source_base": "df001c19b1ce47fa4796d1ce9d3159343f592671",
   "activation": "Require governed promotion receipt and matching local manifest before use as the default baseline; do not infer activation from this file alone",
   "assets": [
     {
@@ -69,11 +69,11 @@
   "startup_assets": [
     {
       "file": "ASSESSMENT_STARTUP_CHECKLIST.md",
-      "sha256": "6a88b63a443f48c3223110db42b5c0b559547dec2fe902c0ce5da8298835d5ab"
+      "sha256": "27006e17631a25937bdddf220296ceb7b6b9c37420c4b3d3bcc3ee7434a56ff0"
     },
     {
       "file": "assessment_startup_record.json",
-      "sha256": "4582b183f71d9e254bc9f79767cb9f95a2cae3f24cf2abbcec8da9c6d5767c88"
+      "sha256": "e68009e12e31a144406e96502e22dd49a6b656f637b0895d9df721e9abc6c922"
     }
   ],
   "quality_controls": [
@@ -86,5 +86,20 @@
   "native_verification": "Exact source hashes unchanged by native Word open, field refresh, editable-input check and PDF export; all 26 native-rendered pages visually inspected at reading resolution; sequence and blank page2 verified",
   "field_handling": "Live PAGE/NUMPAGES fields and update-on-open retained; final populated working report needs its own refresh/save/export verification",
   "scope_limit": "Controlled authoring readiness only, not completed research, qualified assessment, enterprise runtime deployment or proven 24-hour performance",
-  "change_scope": "Bundle 1.1 updates only the startup checklist for promoted SAL-LESSON-WORD-DELIVERY-001 (PR #1342). All four Word masters remain version 1.0 with unchanged exact hashes and reusable native acceptance."
+  "change_scope": "Bundle 1.2 adds the unchanged verified guide as a required startup reference and records actual guide reading in checklist/form. Four version 1.0 Word masters remain unchanged; prior bundle 1.1 and guide v1.0 are preserved.",
+  "required_startup_references": [
+    {
+      "id": "SAL-GUIDE-ASSESSMENT-24H-001",
+      "title": "Salus 24 Hour Assessment Guide",
+      "file": "Salus_24_Hour_Assessment_Guide_v1_0_20261130.docx",
+      "version": "1.0",
+      "sha256": "fce1757e103747480f493264bfbbe1bb75de5d6b4c1a6120cb9d1c0237141da2",
+      "bytes": 174712,
+      "pages": 6,
+      "classification": "Salus Confidential",
+      "role": "Required assessment startup reference; read and record actual applicability before substantive work",
+      "precedence": "Current governing records and checklist control; reconcile any conflict and do not silently rewrite the registered guide",
+      "scope_note": "Guide describes the workflow introduced with bundle 1.1. Bundle 1.2 adds its startup-reference obligation without changing that verified guide or granting new authority."
+    }
+  ]
 }

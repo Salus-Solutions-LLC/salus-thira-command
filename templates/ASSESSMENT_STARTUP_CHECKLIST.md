@@ -5,6 +5,7 @@ Use this checklist with the five controlling records and SALUS-ASSESSMENT-24H-LE
 ## Entry and original deadline
 
 - [ ] Select the exact controlled Word masters from `templates/assessment_word_templates_manifest.json` under `templates/ASSESSMENT_TEMPLATE_ADOPTION.md`. Verify hashes; copy masters to the restricted task and edit the working copies only. Retain one integrated client report and three internal records.
+- [ ] Read the required reusable Salus 24 Hour Assessment Guide identified in the current manifest before substantive assessment work. Verify its version/hash, record the actual reader role, read time and task evidence in `required_startup_guide`, and reconcile it with current governing records/checklist. Reading the guide neither completes a review nor resets the original clock. If it is missing, unreadable or conflicts with current authority, record and resolve the startup gap rather than checking it complete.
 
 - [ ] Retrieve applicable qualified lessons under SAL-D155; record applicability, actual reuse or reasoned exclusion in the existing task account.
 
