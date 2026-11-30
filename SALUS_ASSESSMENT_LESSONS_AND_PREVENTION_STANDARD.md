@@ -65,3 +65,14 @@ Research gaps, absent originals, unavailable independent readers and historical 
 ## L26 Integrated delivery without analytical duplication
 
 Apply SAL-D154: one integrated SalCAPA report, distinct SalINTEL/SalTHIRA/SalOPS functions, one home for each finding and one source/financial account. Retain detailed internal history and a relocation account; no concatenation, deletion of unique substance or waiver of qualification. Preserve the review-stop resource boundary and separately authorized publication/issue.
+
+
+## Approved Word email fallback [SAL-LESSON-WORD-DELIVERY-001]
+
+Owner direction received 30 November 2026. When a chat download or native attachment route fails, stop repeating ineffective links and state the channel limitation. Offer email delivery of the exact approved Word document. Obtain explicit owner authorization for the recipients and approved edition before sending; a request for a chat attachment alone does not authorize email. Reuse an authorization only within its actual scope.
+
+Verify the source against the approved SHA-256, attach that exact Word file, send once through the authorized mailbox and retain the provider result. Verify the sent record, recipients and attachment, and where accessible retrieve the actual received attachment bytes and compare their SHA-256 with the approved source. Record each verification level separately. Provider attachment-size metadata is not raw byte length; a metadata difference alone neither proves nor disproves a changed document. If received bytes cannot be checked, disclose the remaining identity-verification limit rather than claiming it passed.
+
+Keep authorization, edition/hash, exact recipient/message/attachment identities, provider result and received-byte verification in the restricted engagement record. A send acknowledgment is not proof of receipt or opening. Check existing send evidence before retrying an ambiguous result to avoid duplicates. Successful authorized email delivery satisfies that agreed delivery route; it does not establish native chat attachment capability. Preserve the assessment, source/format acceptance, original clock, handling and reader restrictions. This lesson grants no standing permission to email anyone or forward a Protected Member report.
+
+At the next applicable delivery, verify authorization, one-send discipline and received-byte identity, and record whether repeated failed-link work was avoided. Apply the directed lesson to authorized work immediately; this member-neutral repository amendment takes effect after governed promotion.

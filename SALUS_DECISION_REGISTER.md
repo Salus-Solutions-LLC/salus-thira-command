@@ -358,3 +358,8 @@ Owner direction received 28 November 2026 to implement SALUS-ASSESSMENT-24H-LESS
 ## Controlled assessment Word adoption record
 
 Owner direction received 28 November 2026. Register the exact version 1.0 masters in `templates/assessment_word_templates_manifest.json` under `templates/ASSESSMENT_TEMPLATE_ADOPTION.md`. The four native-Word-verified assets preserve the approved substantive patterns; only cover candidate/version labeling changes. The default startup form gains original-clock and controlled-master identity fields and a thin adapter to the existing clock checker. Effectiveness as the governing baseline follows checked promotion of this exact registry plus matching local activation receipt. Existing candidate identities remain historical. This is authoring readiness, not populated-report acceptance, source qualification, operational capability, enterprise application deployment or permission to issue.
+
+
+## Owner-directed Word delivery fallback lesson — 30 November 2026
+
+Record SAL-LESSON-WORD-DELIVERY-001 in the existing lessons/prevention, delivery and startup standards: explicit recipient/edition authorization, exact approved Word attachment, one-send discipline and received-byte SHA-256 verification after chat delivery failure. Retain private execution evidence separately; provider size metadata and send acknowledgment are not raw-byte identity or proof of opening. This repository process update awaits governed exact-revision promotion. It grants no standing email authority, report change or reader activation.
