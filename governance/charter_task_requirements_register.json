@@ -10,7 +10,7 @@
   ],
   "sources": {
     "AGENTS.md": "566db6a3c8ca2f80b2bbcf012285737e49bd6f0cfeffac2ef06de626b10a60dc",
-    "APPROVED_ARTIFACTS.md": "e6eaaab7989352879809f56c4dda595666de8faff41b099bc9a75341d5d373db",
+    "APPROVED_ARTIFACTS.md": "b44787e3774b5162d6432ec60a7ab2c4f6e73087bdbc7043ae78b234eec7f4f5",
     "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "c68d4f5b36b675431574332cdf519d8025188945cd4f778c1a12d79c7aca8641",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
     "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md": "a79c7eee5c871516d8c255430256d6db1fa95927be23953589d820386df88879",
@@ -19,7 +19,7 @@
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
     "SALUS_CHAT_STARTUP_PROTOCOL.md": "4fa1257db19d0e966574dcc4134c80a0a7acc7be6a8e28029f74aad4c5c268e8",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "8752a8a1f1dc5a13514d0da8992fb8241bb964e40c98f3a34ff0eca1d4078b85",
-    "SALUS_DECISION_REGISTER.md": "eb21db30670612456bf08e9dcbee220a7044e2c91bdae0e3cfbe2a701313d998",
+    "SALUS_DECISION_REGISTER.md": "8750b077497ba3be5ba64afec4a6d1cba620c25e308e7a318f33e4e73a91ee21",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "93c306729dffe3d18d19157be16c8dfb82b4963caa1c84b1012e1da07f04a917",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -60,8 +60,8 @@
     "proposals/SALUS_ORGANIZATIONAL_HEALTH_ASSESSMENT_METHOD_20260928.md": "dee03aaf20503eed817769182cb4223252408e9ac7d382cdbea36804b0cec89f",
     "proposals/assessment_delivery_templates/artifact.md": "0a51802e51c12874c257998c1d671a8c711f5cb92b8e3d28fe8aa26736357406",
     "proposals/level_band_templates/artifact.md": "4555ee49306dafffe4d4a8422fdfb362804cc22335dbc189dd00d0615aa9bae9",
-    "templates/ASSESSMENT_STARTUP_CHECKLIST.md": "4cf6379e4f0c2ba79ab72e01f3160e98e83f0cee921b3316e0b9ed9342449d25",
-    "templates/ASSESSMENT_TEMPLATE_ADOPTION.md": "45338290fe6812faf9f8cbc72082176bfd6767372d1fed4a6a0e3e691fd220ff"
+    "templates/ASSESSMENT_STARTUP_CHECKLIST.md": "951ae311d074c1dc148c4dff56789a9ea29c5b50f98178eb5cd831b9228f2de5",
+    "templates/ASSESSMENT_TEMPLATE_ADOPTION.md": "c9966550de3cfd9bc7980d7c400bdf37925f1eee3f7630cc476696a59c0449f6"
   },
   "units": [
     {
@@ -1486,6 +1486,22 @@
       "line": 170,
       "section": "Salus Solutions — Approved Artifact Register / Local candidate — private source manifest review — 23 November 2026",
       "text_sha256": "6e34ff654ba2f720325514e45a9f628ccbe6d924a53e7579892732600a479686",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6cfe095c8defc87368dd3e92",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 173,
+      "section": "Salus Solutions — Approved Artifact Register / Checklist-only bundle 1.1 candidate — 30 November 2026",
+      "text_sha256": "bbd4e9e17e51a910054b52424b2fba1a940440bc0ad17100b8f0de598aef1b13",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1a7aa4d806e5e3b94f67cae9",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 175,
+      "section": "Salus Solutions — Approved Artifact Register / Checklist-only bundle 1.1 candidate — 30 November 2026",
+      "text_sha256": "1279765d721ab3b4ad1641d2c41ef9a3e316c5dcc9adc6aeba9430108fd13421",
       "decision_ids": []
     },
     {
@@ -7726,6 +7742,22 @@
       "line": 365,
       "section": "Salus Solutions — Decision Register / Owner-directed Word delivery fallback lesson — 30 November 2026",
       "text_sha256": "1aea6b35dd3cddf8c454c8ae66b898733de92b14a20957964444e8352ced1ac7",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1e1dc98c53963aac0fdf8613",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 368,
+      "section": "Salus Solutions — Decision Register / Startup checklist delivery fallback successor — 30 November 2026",
+      "text_sha256": "f549de36e16d00f37d51b5be13c815c5aec5e060938834fb907f20db890d4194",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-4358711051cc1f488f0444ce",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 370,
+      "section": "Salus Solutions — Decision Register / Startup checklist delivery fallback successor — 30 November 2026",
+      "text_sha256": "bfb269f02ca698511c8f0c479f24d8987e2b7718dbb3c6a911bdb88fbc8c88d2",
       "decision_ids": []
     },
     {
@@ -38055,9 +38087,17 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-d94c977ee03c5e52cd82899a",
+      "id": "REQ-9c7a54023f539ad6951c09b0",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
       "line": 18,
+      "section": "Assessment startup and delivery checklist / Entry and original deadline",
+      "text_sha256": "98e6c62853c1f5c4802374226716703d4d1d7345ca5e52f029f4b14551cf4812",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-d94c977ee03c5e52cd82899a",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 19,
       "section": "Assessment startup and delivery checklist / Entry and original deadline",
       "text_sha256": "44d954091cedd7ca8216221a850126e438b5fbf5e3f933cf5bb44303a187ddcf",
       "decision_ids": []
@@ -38065,7 +38105,7 @@
     {
       "id": "REQ-b813ba0f558c5983b8fd93f1",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 20,
+      "line": 21,
       "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
       "text_sha256": "8677d677fccf5f49569b8f9e8014a3df459e883d18c624aa0bb7659c972007a5",
       "decision_ids": []
@@ -38073,7 +38113,7 @@
     {
       "id": "REQ-733783d8774d69ab3b3d552b",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 22,
+      "line": 23,
       "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
       "text_sha256": "6405a13cfb422458a4e3dbd91e7a28b846d4a6cbf11942f01ac1d09b77396a21",
       "decision_ids": []
@@ -38081,7 +38121,7 @@
     {
       "id": "REQ-c467efd5fdbb576571172caf",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 23,
+      "line": 24,
       "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
       "text_sha256": "5546f834fb05ff97817a7d3f921c278f82866f03b89c882b0d67adf85496d2c8",
       "decision_ids": []
@@ -38089,7 +38129,7 @@
     {
       "id": "REQ-aefdb05026768ce5b3150ac4",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 24,
+      "line": 25,
       "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
       "text_sha256": "3b9c6e6cc93304d8ac3d178fa45ea9beb367fdd68e8313342bbc048b30fadcc0",
       "decision_ids": []
@@ -38097,7 +38137,7 @@
     {
       "id": "REQ-712dbb4f70d14ad80431a884",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 25,
+      "line": 26,
       "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
       "text_sha256": "875b5880e56c6bee441e1846979f04db151e2100914eb96426030046266f1928",
       "decision_ids": []
@@ -38105,7 +38145,7 @@
     {
       "id": "REQ-09be28675e2a9fab38b46918",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 26,
+      "line": 27,
       "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
       "text_sha256": "100788dfd2417b066ba192ea34fa0b60c5a1fa1a57d15366993c8af40ae3af32",
       "decision_ids": []
@@ -38113,7 +38153,7 @@
     {
       "id": "REQ-11250bdddf59827cc8d863d1",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 27,
+      "line": 28,
       "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
       "text_sha256": "621d4da54413291d34bf5397219ee2a78b30aa9fc7be720d83bc5c7f8227cbb0",
       "decision_ids": []
@@ -38121,7 +38161,7 @@
     {
       "id": "REQ-e75038ae71d52ff5d07edeaf",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 28,
+      "line": 29,
       "section": "Assessment startup and delivery checklist / Source batches and analytical baseline",
       "text_sha256": "a38b3fc5d132ea82f6a2f8d7b3f0f0833d7a12f1868e60f29ce0cc6dd0e20351",
       "decision_ids": []
@@ -38129,7 +38169,7 @@
     {
       "id": "REQ-73fabd3de2a3ed74989abdf3",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 30,
+      "line": 31,
       "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
       "text_sha256": "498474090106f0856ac8c90621bb84bc31a746188a69df77ca509d45ab15be73",
       "decision_ids": []
@@ -38137,7 +38177,7 @@
     {
       "id": "REQ-f77d58191f0b95eddc178876",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 32,
+      "line": 33,
       "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
       "text_sha256": "81bb84daaa290ff25b8c7295242a35a4cd3de91ef23c4378061e79b9f9503626",
       "decision_ids": []
@@ -38145,7 +38185,7 @@
     {
       "id": "REQ-e8f4eeff4a303c91d34d14e5",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 33,
+      "line": 34,
       "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
       "text_sha256": "98181b25248bd08e9dd19738b37e87899c1978231c34b201f47b9517ed634a9b",
       "decision_ids": []
@@ -38153,7 +38193,7 @@
     {
       "id": "REQ-5c1171d7eee0cfb58b9d90ea",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 34,
+      "line": 35,
       "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
       "text_sha256": "9934151e23a1952cf257f6d392dfea6285438289ca5392223ee45039fa379be9",
       "decision_ids": []
@@ -38161,7 +38201,7 @@
     {
       "id": "REQ-571d39f91a71dcc32e6754ce",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 35,
+      "line": 36,
       "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
       "text_sha256": "1d64f90dcd0ec9f3b83ad039e921b28bd0626b65f4802255b2976e8c16b120b2",
       "decision_ids": []
@@ -38169,7 +38209,7 @@
     {
       "id": "REQ-433c02a06732b2f3f0887dd2",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 36,
+      "line": 37,
       "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
       "text_sha256": "28ddc75fa67a5ee82ceae96ed62d92568bc34e3e2190d847b4bed841dd96b740",
       "decision_ids": []
@@ -38177,7 +38217,7 @@
     {
       "id": "REQ-52d41374dd43298dc81fa003",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 37,
+      "line": 38,
       "section": "Assessment startup and delivery checklist / Production and actual quality reviews",
       "text_sha256": "93187ba0ddaa51cb636e200757f36a98809add535f48937364ecc3cf5a9475a7",
       "decision_ids": []
@@ -38185,7 +38225,7 @@
     {
       "id": "REQ-a98180775df1d302e534a090",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 39,
+      "line": 40,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "aae51a8b1211f96affe84dd41a1b1d394897906676e41487f7e56a149bb37e55",
       "decision_ids": []
@@ -38193,7 +38233,7 @@
     {
       "id": "REQ-db3f7bb514f8d1de33499cab",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 41,
+      "line": 42,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "1b34919ffdc8c86d77540d56f906655e2fa754e12bab87c5e7ec950dba39ec8c",
       "decision_ids": []
@@ -38201,7 +38241,7 @@
     {
       "id": "REQ-48ed9b0ae01a7597ef1c5c39",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 42,
+      "line": 43,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "54109ac8c4dac3fc187a5ded6098af09a3f546fbaaf13f7955c2a31a82470342",
       "decision_ids": []
@@ -38209,7 +38249,7 @@
     {
       "id": "REQ-4bc0c1ee8821caed020982b9",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 43,
+      "line": 44,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "26d8b9cc7c4089d3f5dacfd34309fb2ab323be2f8fb31887a2bff2d7e3975918",
       "decision_ids": []
@@ -38217,7 +38257,7 @@
     {
       "id": "REQ-6d3d9d2c591171902e383d06",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 44,
+      "line": 45,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "05ee416dc7dbce8990a7a2c1b53dca8b45c642ad3c7f64b049d313cd2897fff5",
       "decision_ids": []
@@ -38225,7 +38265,7 @@
     {
       "id": "REQ-989e47b88abec94db40d4d29",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 45,
+      "line": 46,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "00e9a971a33cc4f27364f92fca37d9f2f54245d03fbff84633879df6732401e2",
       "decision_ids": []
@@ -38233,15 +38273,39 @@
     {
       "id": "REQ-8b8ebbf8f0877db8283746f6",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 46,
+      "line": 47,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "70c7f2db2e8724e937dc5fef556689107678da4a6259aec1b1083d8e0b36ce34",
       "decision_ids": []
     },
     {
+      "id": "REQ-8396c696fa62319b68e384e7",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 48,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "38e8f97a57a4731bb114828c960c499b80658ec20fc1df44b3fb1b1e3740a231",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-bb0efc2dafcb6f2c0414e763",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 49,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "22972a843d55bbe1f9dfbc146f6e2d424d1897c6684bd04e72b8b9013f9d571f",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-351dfdc177afaf1cd52e1db7",
+      "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
+      "line": 50,
+      "section": "Assessment startup and delivery checklist / Return, release and closeout",
+      "text_sha256": "159dbed63c21376142acfc3a584b268a5d04aa233ea64f6c38d419822eed01d7",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-8eae5a089f9337b72e2e3049",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 47,
+      "line": 51,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "c2890879b82ba2b0ba70efb1059f746c6ec29424268322fb580683235711f320",
       "decision_ids": []
@@ -38249,7 +38313,7 @@
     {
       "id": "REQ-fe6518eb4670c03919aadf55",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 48,
+      "line": 52,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "3891b96068ad00c659f96d7a83c7f69c06b2e3377521e930ab920f3e2b12f2c3",
       "decision_ids": []
@@ -38257,7 +38321,7 @@
     {
       "id": "REQ-71f697c0bf8ebce359d12d50",
       "source": "templates/ASSESSMENT_STARTUP_CHECKLIST.md",
-      "line": 49,
+      "line": 53,
       "section": "Assessment startup and delivery checklist / Return, release and closeout",
       "text_sha256": "c3e06a5d1c6816d14e3b18047f1e70731a7a31220762913105c0335bb6417ee0",
       "decision_ids": []
@@ -38279,11 +38343,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-e8bb87faaa66995b5e0d963e",
+      "id": "REQ-31883adcc422213797f935cc",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
       "line": 5,
       "section": "Controlled assessment Word template adoption / Baseline and authority",
-      "text_sha256": "7a4888fa21318cc79f2b0aa89c83ebb329ef7d4a67093420e27c587d5e585834",
+      "text_sha256": "aa15f8bbebf16d203ca42df91e5cba6ca20b6d7699bede1cf976eff7dc51158a",
       "decision_ids": []
     },
     {
@@ -38452,6 +38516,22 @@
       "line": 37,
       "section": "Controlled assessment Word template adoption / Rehearsal and boundaries",
       "text_sha256": "b2285534472c6c733b00f2d7e653726525adad5e0015389a13bf5886949e066a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-00f6bba1bd139cfc803fd208",
+      "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
+      "line": 40,
+      "section": "Controlled assessment Word template adoption / Checklist-only successor 1.1",
+      "text_sha256": "b840d38737a0f73a5207e9016be074cf2f0ddafbed93473056de02d46db6f9f6",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-7379bb6c871d5a2a73cb5728",
+      "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
+      "line": 42,
+      "section": "Controlled assessment Word template adoption / Checklist-only successor 1.1",
+      "text_sha256": "f00564e65f9ad51ca54416fb1b17b68ff392955f1450e3d52410e8ce7bad93ce",
       "decision_ids": []
     }
   ],
@@ -39042,6 +39122,7 @@
       "reference": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
       "cited_by": [
         "SALUS_DECISION_REGISTER.md",
+        "APPROVED_ARTIFACTS.md",
         "SALUS_CHAT_STARTUP_PROTOCOL.md",
         "AGENTS.md",
         "proposals/assessment_delivery_templates/artifact.md",
@@ -39052,5 +39133,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "ef8075aa33e2a96663172d600072380c4e395f4c3da45dcfee77426c63688fe4"
+  "register_sha256": "c1d8da534696c1c3eb8933f3a7dda500c8be19b58c23a7ec04d897502f86571f"
 }

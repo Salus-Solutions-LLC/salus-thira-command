@@ -6128,3 +6128,8 @@ Owner authorized completion of controlled Word adoption and readiness verificati
 ## Word delivery fallback process candidate — 30 November 2026
 
 Owner directed recording and reuse of an authorized email fallback after failed chat downloads. Prepared member-neutral SAL-LESSON-WORD-DELIVERY-001 in the existing lessons/prevention, 24-hour delivery and startup standards, preserving human authority, unchanged approved files, one-send discipline, received raw-byte identity evidence and all holds. Private execution and qualification limits remain in the restricted task; no recipient address, Member record or report content is added here. This local process amendment awaits exact-revision publication/promotion; no blanket email authorization, native attachment capability or application deployment is claimed. Existing masters and issued assessments are unchanged.
+
+
+## Checklist-only controlled bundle 1.1 candidate — 30 November 2026
+
+Prepared the owner-directed checklist update for the promoted Word email fallback: plan permission at entry, verify approved source identity before one authorized send, compare received raw bytes and retain evidence or disclose a gap. The manifest and adoption contract identify a checklist-only bundle 1.1 successor; Word master binaries remain version 1.0 with exact hashes/native acceptance reused. Restricted successor files are staged; active bundle 1.0 is preserved pending checked promotion and successor activation. No issued assessment, reader configuration, template Word binary, email or application deployment changed.

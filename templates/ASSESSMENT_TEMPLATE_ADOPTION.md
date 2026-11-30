@@ -2,7 +2,7 @@
 
 ## Baseline and authority
 
-The owner directed completion of controlled Word-template adoption on 28 November 2026. Version 1.0 is the exact asset set identified in `templates/assessment_word_templates_manifest.json`. Source implementation was promoted by PR #1330 at `8629f7d46d93655e5c229395abfda764e6fdce64`. This registry and the controlled-label generator update become the governing default after checked promotion of this exact record. Until then the verified files remain staged; do not infer active status from a filename or an unmerged registry.
+The owner directed completion of controlled Word-template adoption on 28 November 2026. Bundle version 1.1 is the exact asset set identified in `templates/assessment_word_templates_manifest.json`. Source implementation was promoted by PR #1330 at `8629f7d46d93655e5c229395abfda764e6fdce64`. This registry and the controlled-label generator update become the governing default after checked promotion of this exact record. Until then the verified files remain staged; do not infer active status from a filename or an unmerged registry.
 
 The set contains one integrated SalCAPA client authoring template and three internal SalINTEL evidence, SalTHIRA risk/capability and SalOPS options/proof templates. Internal records are not three extra compulsory client reports. Each is an unpopulated authoring asset; its adoption is not a completed assessment, qualified source use, Member approval or permission to send.
 
@@ -35,3 +35,8 @@ The pinned generator remains the reproducible regeneration route for a proposed 
 Synthetic startup checks cover an incomplete form, open 24-hour clock, immutable original acceptance, a missed deadline, pending source qualification and missing issue authority. They neither simulate a human review nor start a real Member assessment. The default form keeps the reader disabled, sending unauthorized, all eight substantive reviews unperformed, editorial review unperformed and approval states pending.
 
 This adoption covers controlled local authoring masters and the startup route. It does not deploy Protection Advisor application generators, grant Library access, enable a reader, alter an issued report or demonstrate that a future assessment will meet 24 hours regardless of scope and available inputs. Measure future time, quality and rework under the existing standard. These limits do not permit silent scope reduction or waiver of required quality.
+
+
+## Checklist-only successor 1.1
+
+Owner direction received 30 November 2026. Bundle 1.1 adds the promoted authorized email fallback and received-byte SHA-256 checks to the startup checklist. The four Word masters remain version 1.0 and their native acceptance is unchanged; no Word regeneration or rendering is required for this checklist-only revision. Preserve active historical bundle 1.0. The successor remains staged until checked promotion and a matching activation receipt; do not replace active masters or infer activation from a new manifest.
