@@ -1,8 +1,8 @@
 {
   "schema": "salus-controlled-assessment-templates-1",
-  "version": "1.0",
-  "authority": "Owner-directed controlled adoption; effective after checked promotion of this exact registry record",
-  "source_base": "8629f7d46d93655e5c229395abfda764e6fdce64",
+  "version": "1.1",
+  "authority": "Owner-directed checklist successor; effective after checked promotion of this exact registry and matching local activation",
+  "source_base": "edf1b69994f9071a7dcbadf6992786ca2b225b20",
   "activation": "Require governed promotion receipt and matching local manifest before use as the default baseline; do not infer activation from this file alone",
   "assets": [
     {
@@ -69,7 +69,7 @@
   "startup_assets": [
     {
       "file": "ASSESSMENT_STARTUP_CHECKLIST.md",
-      "sha256": "ab4b5535ddbef4d1aaff935dcbc7b90953741d343f09f422f68eb3d9200b180b"
+      "sha256": "6a88b63a443f48c3223110db42b5c0b559547dec2fe902c0ce5da8298835d5ab"
     },
     {
       "file": "assessment_startup_record.json",
@@ -85,5 +85,6 @@
   ],
   "native_verification": "Exact source hashes unchanged by native Word open, field refresh, editable-input check and PDF export; all 26 native-rendered pages visually inspected at reading resolution; sequence and blank page2 verified",
   "field_handling": "Live PAGE/NUMPAGES fields and update-on-open retained; final populated working report needs its own refresh/save/export verification",
-  "scope_limit": "Controlled authoring readiness only, not completed research, qualified assessment, enterprise runtime deployment or proven 24-hour performance"
+  "scope_limit": "Controlled authoring readiness only, not completed research, qualified assessment, enterprise runtime deployment or proven 24-hour performance",
+  "change_scope": "Bundle 1.1 updates only the startup checklist for promoted SAL-LESSON-WORD-DELIVERY-001 (PR #1342). All four Word masters remain version 1.0 with unchanged exact hashes and reusable native acceptance."
 }

@@ -168,3 +168,8 @@ The Program Charter and Decision Register now govern the distinct SalINTEL™ Fa
 ## Local candidate — private source manifest review — 23 November 2026
 
 `docs/private-knowledge-source-manifest-20261123.md`, the associated proposed one-run workflow, isolated-job template, activation and private-manifest helpers/tests are candidate artifacts only. Current base: 113da541d238fb27a77f164c8644d4ff22e06c4e. No public publication, merge, protected run, full-corpus review, source qualification, reader enablement or runtime deployment is accepted. Publication requires specific authorization for this public destination; execution and source use retain their separate gates.
+
+
+## Checklist-only bundle 1.1 candidate — 30 November 2026
+
+Owner directed the startup checklist successor under promoted SAL-LESSON-WORD-DELIVERY-001. Exact identities are in `templates/assessment_word_templates_manifest.json`; follow `templates/ASSESSMENT_TEMPLATE_ADOPTION.md`. Only checklist content/hash changes; all four Word masters remain version 1.0. Local staged candidate pending exact-revision promotion and matching activation, not an active replacement or report/reader change.

@@ -363,3 +363,8 @@ Owner direction received 28 November 2026. Register the exact version 1.0 master
 ## Owner-directed Word delivery fallback lesson — 30 November 2026
 
 Record SAL-LESSON-WORD-DELIVERY-001 in the existing lessons/prevention, delivery and startup standards: explicit recipient/edition authorization, exact approved Word attachment, one-send discipline and received-byte SHA-256 verification after chat delivery failure. Retain private execution evidence separately; provider size metadata and send acknowledgment are not raw-byte identity or proof of opening. This repository process update awaits governed exact-revision promotion. It grants no standing email authority, report change or reader activation.
+
+
+## Startup checklist delivery fallback successor — 30 November 2026
+
+Owner directed adding promoted SAL-LESSON-WORD-DELIVERY-001 to the assessment startup checklist. Bundle 1.1 changes checklist instructions and its controlled hash only; the four version 1.0 Word masters and startup record retain their hashes. Require explicit recipient/edition authorization, one-send discipline, received raw-byte SHA-256 comparison or disclosed verification limit, and independent reader/sending holds. Publication/promotion and matching successor activation remain separate. No report, reader or application change follows.
