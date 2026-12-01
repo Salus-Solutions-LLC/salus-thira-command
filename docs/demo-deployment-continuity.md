@@ -1,31 +1,35 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 14 November 2026 23:38 CST
+last_verified_at: 01 December 2026 09:54 CST
 environment: azure_development_demonstration
-deployed_release: v3.223
-deployed_commit: 5dff59b381a0c455f99c6f15d0e2a37c273f4056
-image_digest: sha256:8f5823ef53d08eaa319f8073b00b6d817ab3db5e07b8f55c0dffb72868cd580c
-deployed_at: 14 November 2026 23:17 CST
-deployment_workflow_run: 43679803060
+deployed_release: v3.278
+deployed_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
+image_digest: sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
+deployed_at: 01 December 2026 09:54 CST
+deployment_workflow_run: 46682668808
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.223
-current_stable_commit: 5dff59b381a0c455f99c6f15d0e2a37c273f4056
+current_stable_release: v3.278
+current_stable_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
 promotion_candidate: v3.278
 promotion_candidate_image_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
 promotion_candidate_image_digest: sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
 promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
 promotion_candidate_image_published_at: 30 November 2026 22:55 CST
 promotion_candidate_image_workflow_run: 46578965551
-promotion_candidate_image_acceptance: immutable_image_published_not_deployed
-promotion_readiness: not_ready
-fictional_member_seed_state: not_verified
+promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
+promotion_readiness: deployed_awaiting_live_acceptance
+fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.223
-genuine_blocker: v3276_attempt_consumed_M365_listing_consistency_failure_specific_predicate_unproven_reader_disabled
+genuine_blocker: v3278_scanner_worker_and_buyer_staff_report_public_release_gates_open_reader_disabled
 ---
 
 # SalCAPA development demonstration continuity
+
+## 01 December 2026 09:54 CST - v3.278 app and scheduled knowledge worker deployed
+
+Marc approved [PR #1359](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1359) exact head `f55a4cd4ba02c95687cb0360c599381d4d810956` conditional on its final check. All required checks passed; squash merge `34ff12387f626fa85eee9972a98ffc1a4323650f` triggered protected [run 46682668808](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46682668808). The run verified the previous v3.223 app and scheduled knowledge worker, immutable v3.278 and rollback digests, then deployed v3.278 image `sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0`. Live runtime, identity, ingress and Microsoft sign-in checks passed. The isolated Microsoft 365 intake acceptance job passed and was removed. The exact-release fictional Protection Advisor exercise passed. Scheduled knowledge-worker promotion and readback passed; rollback was skipped. This establishes protected deployment, not paid-buyer, staff-report, client-report or public-release acceptance. Buyer controls and the reader remain closed. The five-minute scanner-result worker is a separate job and requires its own exact-image promotion from the last verified v3.272 image, guarded Azure readback and rollback. Do not replay payment, uploads or historical scanner actions.
 
 ## 30 November 2026 Central - v3.278 immutable image published, deployment not attempted
 
