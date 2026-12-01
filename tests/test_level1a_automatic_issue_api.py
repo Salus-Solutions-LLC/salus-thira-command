@@ -22,6 +22,7 @@ def test_signed_in_issue_retry_and_download(tmp_path,review_mode):
         from fastapi.testclient import TestClient
         from hashlib import sha256
         from io import BytesIO
+        import json
         import os
         import app
         import salus_level1a_agreement_ledger as ledger
@@ -533,27 +534,68 @@ def test_signed_in_issue_retry_and_download(tmp_path,review_mode):
         assert issued_workspace.json()['issue']['id']==issue_id
         issued_list=buyer.get(f'/api/level1a/orders/{oid}/reports')
         assert issued_list.status_code==200 and issued_list.json()['issues'][0]['id']==issue_id,issued_list.text
+        assert issued_list.json()['issues'][0]['products']==['SalCAPA']
         assert other_buyer.get(f'/api/level1a/orders/{oid}/reports').status_code==409
         assert outsider.get(f'/api/level1a-report-issues/{issue_id}').status_code in (401,403)
         assert other_buyer.get(f'/api/level1a-report-issues/{issue_id}').status_code==403
         assert other_buyer.get(f'/api/level1a-report-issues/{issue_id}/reports/SalINTEL.pdf').status_code==403
         assert reviewer.get(f'/api/level1a-report-issues/{issue_id}').status_code==403
-        assert buyer.get(f'/api/level1a-report-issues/{issue_id}').status_code==200
+        issue_detail=buyer.get(f'/api/level1a-report-issues/{issue_id}')
+        assert issue_detail.status_code==200 and set(issue_detail.json()['reports'])=={'SalCAPA'}
         ack_url=f'/api/level1a-report-issues/{issue_id}/acknowledgment'
         ack=dict(issue_sha256=issued.json()['record_sha256'],confirm_received=True,
             confirm_reviewed_limitations=True,
-            acknowledgment_note='I received and reviewed the fictional four-report packet.',
+            acknowledgment_note='I received and reviewed the fictional integrated report.',
             idempotency_key='fictional-report-ack-0001')
         assert buyer.post(ack_url,json=ack).status_code==409
-        for product in ('SalINTEL','SalTHIRA','SalOPS','SalCAPA'):
-            downloaded=buyer.get(f'/api/level1a-report-issues/{issue_id}/reports/{product}.docx')
-            assert downloaded.status_code==200 and downloaded.content==template,downloaded.text
-            if product=='SalINTEL':
-                pdf_download=buyer.get(f'/api/level1a-report-issues/{issue_id}/reports/{product}.pdf')
-                assert pdf_download.status_code==200 and pdf_download.content==pdf,pdf_download.text
+        for product in ('SalINTEL','SalTHIRA','SalOPS'):
+            assert buyer.get(f'/api/level1a-report-issues/{issue_id}/reports/{product}.docx').status_code==404
+            assert buyer.get(f'/api/level1a-report-issues/{issue_id}/reports/{product}.pdf').status_code==404
+        downloaded=buyer.get(f'/api/level1a-report-issues/{issue_id}/reports/SalCAPA.docx')
+        assert downloaded.status_code==200 and downloaded.content==template,downloaded.text
+        pdf_download=buyer.get(f'/api/level1a-report-issues/{issue_id}/reports/SalCAPA.pdf')
+        assert pdf_download.status_code==200 and pdf_download.content==pdf,pdf_download.text
         acknowledged=buyer.post(ack_url,json=ack)
         assert acknowledged.status_code==200 and not acknowledged.json()['idempotent'],acknowledged.text
         assert buyer.post(ack_url,json=ack).json()['idempotent']
+        conn=app.db()
+        try:
+            statuses={row['product']:row['status'] for row in conn.execute(
+                'SELECT product,status FROM level1a_product_report_versions WHERE order_id=?',
+                (oid,))}
+            assert statuses=={'SalINTEL':'Draft','SalTHIRA':'Draft',
+                'SalOPS':'Draft','SalCAPA':'Issued'}
+            issue_row=conn.execute('SELECT * FROM level1a_report_issue_packets WHERE id=?',
+                (issue_id,)).fetchone()
+            legacy_record={key:issue_row[key] for key in ('order_id','assessment_id',
+                'source_record_sha256','recipient_user_id','reconciliation_id',
+                'issue_basis','issued_by_user_id')}
+            legacy_record['reports']=json.loads(issue_row['reports_json'])
+            legacy_digest=sha256(json.dumps(legacy_record,sort_keys=True,
+                separators=(',',':')).encode()).hexdigest()
+            conn.execute("UPDATE level1a_report_issue_packets SET "
+                "delivery_mode='Legacy-four-report',record_sha256=? WHERE id=?",
+                (legacy_digest,issue_id))
+            conn.execute("UPDATE level1a_product_report_versions SET status='Issued' "
+                "WHERE order_id=? AND product IN ('SalINTEL','SalTHIRA','SalOPS')",
+                (oid,))
+            conn.commit()
+        finally: conn.close()
+        legacy_list=buyer.get(f'/api/level1a/orders/{oid}/reports')
+        assert legacy_list.status_code==200,legacy_list.text
+        assert set(legacy_list.json()['issues'][0]['products'])==set(report_ids)
+        legacy_detail=buyer.get(f'/api/level1a-report-issues/{issue_id}')
+        assert legacy_detail.status_code==200 and set(legacy_detail.json()['reports'])==set(report_ids)
+        for product in ('SalINTEL','SalTHIRA','SalOPS'):
+            assert buyer.get(f'/api/level1a-report-issues/{issue_id}/reports/{product}.docx').status_code==200
+        conn=app.db()
+        conn.execute("UPDATE level1a_report_issue_packets SET "
+            "delivery_mode='Integrated',record_sha256=? WHERE id=?",
+            (issued.json()['record_sha256'],issue_id))
+        conn.execute("UPDATE level1a_product_report_versions SET status='Draft' "
+            "WHERE order_id=? AND product IN ('SalINTEL','SalTHIRA','SalOPS')",
+            (oid,))
+        conn.commit();conn.close()
         conn=app.db()
         original_source_sha=conn.execute('SELECT record_sha256 FROM level1a_report_sources WHERE order_id=?',
             (oid,)).fetchone()['record_sha256']

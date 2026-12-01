@@ -145,6 +145,7 @@ CREATE TABLE IF NOT EXISTS level1a_report_issue_packets (
   source_record_sha256 TEXT NOT NULL,
   recipient_user_id INTEGER NOT NULL,
   reports_json TEXT NOT NULL,
+  delivery_mode TEXT NOT NULL DEFAULT 'Legacy-four-report',
   reconciliation_id INTEGER NOT NULL,
   issue_basis TEXT NOT NULL,
   record_sha256 TEXT NOT NULL,
