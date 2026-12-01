@@ -1905,6 +1905,8 @@ def init_db():
     conn.executescript(INTAKE_SQL)
     conn.executescript(REPORT_SOURCE_SQL)
     conn.executescript(STAFF_SCAN_SQL)
+    ensure_column('level1a_report_issue_packets','delivery_mode',
+                  "TEXT NOT NULL DEFAULT 'Legacy-four-report'")
     ensure_column('level1a_report_qa_reviews','review_mode',"TEXT NOT NULL DEFAULT 'Independent'")
     ensure_column('evidence_attachments','scan_status','TEXT NOT NULL DEFAULT "Legacy/Unscanned"')
     ensure_column('evidence_attachments','scan_detail','TEXT NOT NULL DEFAULT ""')
@@ -8597,6 +8599,15 @@ def extend_package_intake_file_retention(file_id:int,p:PackageReportRetentionIn,
     finally: conn.close()
 
 PACKAGE_REPORT_PRODUCTS={'SalINTEL','SalTHIRA','SalOPS','SalCAPA'}
+LEVEL1A_INTEGRATED_CLIENT_PRODUCTS={'SalCAPA'}
+
+def _level1a_client_products(delivery_mode:str):
+    """Keep historical four-file issues readable; new issues deliver one report."""
+    if delivery_mode=='Integrated':
+        return LEVEL1A_INTEGRATED_CLIENT_PRODUCTS
+    if delivery_mode=='Legacy-four-report':
+        return PACKAGE_REPORT_PRODUCTS
+    raise HTTPException(409,'Issued report delivery mode is invalid.')
 PACKAGE_REPORT_DRAFT_ROLES={'System Administrator','Assessment Director','Lead Assessor'}
 PACKAGE_REPORT_QA_KEYS=(
     'level_status_and_handoffs','evidence_and_provenance','uncertainty_and_contradictions',
@@ -9644,7 +9655,7 @@ def level1a_report_readiness(assessment_id:int,request:Request):
 
 @app.post('/api/assessments/{assessment_id}/level1a-report-issues')
 def issue_level1a_reports(assessment_id:int,p:PackageReportIssueIn,request:Request):
-    """One named decision issues four qualified versions to the paid buyer."""
+    """One named decision issues SalCAPA; the other three remain internal records."""
     if (set(p.report_ids)!=PACKAGE_REPORT_PRODUCTS or any(
             type(value) is not int or value<1 for value in p.report_ids.values())):
         raise HTTPException(422,'Name all four exact product report IDs.')
@@ -9672,34 +9683,36 @@ def issue_level1a_reports(assessment_id:int,p:PackageReportIssueIn,request:Reque
             raise HTTPException(409,'Exact report release checks remain open: '+'; '.join(blockers))
         if {product:reports[product]['id'] for product in PACKAGE_REPORT_PRODUCTS}!=p.report_ids:
             raise HTTPException(409,'The exact four report versions changed.')
+        delivery_mode='Integrated'
         record={'order_id':source['order_id'],'assessment_id':assessment_id,
             'source_record_sha256':source['record_sha256'],
             'recipient_user_id':p.recipient_user_id,'reports':snapshots,
             'reconciliation_id':comparison['id'],
-            'issue_basis':p.issue_basis.strip(),'issued_by_user_id':ctx['user_id']}
+            'issue_basis':p.issue_basis.strip(),'issued_by_user_id':ctx['user_id'],
+            'delivery_mode':delivery_mode}
         digest=hashlib.sha256(json.dumps(record,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         previous=conn.execute('''SELECT id FROM level1a_report_issue_packets WHERE
             tenant_id=? AND order_id=? ORDER BY id DESC LIMIT 1''',
             (tid,source['order_id'])).fetchone()
         cur=conn.execute('''INSERT INTO level1a_report_issue_packets
             (tenant_id,order_id,assessment_id,source_record_sha256,recipient_user_id,
-             reports_json,reconciliation_id,issue_basis,record_sha256,
+             reports_json,delivery_mode,reconciliation_id,issue_basis,record_sha256,
              issued_by_user_id,issued_at,supersedes_id)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?)''',
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)''',
             (tid,source['order_id'],assessment_id,source['record_sha256'],
              p.recipient_user_id,json.dumps(snapshots,sort_keys=True,separators=(',',':')),
-             comparison['id'],record['issue_basis'],digest,ctx['user_id'],now(),
+             delivery_mode,comparison['id'],record['issue_basis'],digest,ctx['user_id'],now(),
              previous['id'] if previous else None))
-        for row in reports.values():
-            updated=conn.execute('''UPDATE level1a_product_report_versions
-                SET status='Issued' WHERE id=? AND status='Draft' ''',(row['id'],))
-            if updated.rowcount!=1:
-                raise HTTPException(409,'A report changed during issue.')
+        updated=conn.execute('''UPDATE level1a_product_report_versions
+            SET status='Issued' WHERE id=? AND status='Draft' ''',
+            (reports['SalCAPA']['id'],))
+        if updated.rowcount!=1:
+            raise HTTPException(409,'The integrated report changed during issue.')
         audit(conn,'LEVEL1A_REPORT_ISSUE','assessment',assessment_id,
             f'issue_id={cur.lastrowid}; order_id={source["order_id"]}; sha256={digest}',actor(request))
         conn.commit()
         return {'id':cur.lastrowid,'status':'Issued','record_sha256':digest,
-            'notice':'The exact four reports are issued only to the named paid buyer.'}
+            'notice':'Only the integrated SalCAPA report is issued to the named paid buyer.'}
     finally:
         conn.rollback();conn.close()
 
@@ -9726,6 +9739,9 @@ def _verified_level1a_issue(conn,issue_id:int,request:Request):
             'recipient_user_id':issue['recipient_user_id'],'reports':reports,
             'reconciliation_id':issue['reconciliation_id'],
             'issue_basis':issue['issue_basis'],'issued_by_user_id':issue['issued_by_user_id']}
+        _level1a_client_products(issue['delivery_mode'])
+        if issue['delivery_mode']=='Integrated':
+            record['delivery_mode']='Integrated'
         digest=hashlib.sha256(json.dumps(record,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         if digest!=issue['record_sha256'] or set(reports)!=PACKAGE_REPORT_PRODUCTS:
             raise ValueError('report issue digest')
@@ -9738,9 +9754,10 @@ def get_level1a_report_issue(issue_id:int,request:Request):
     conn=db()
     try:
         issue,reports=_verified_level1a_issue(conn,issue_id,request)
+        client_products=_level1a_client_products(issue['delivery_mode'])
         return {'id':issue_id,'issued_at':issue['issued_at'],
             'reports':{product:{'report_id':item['report_id'],'version_no':item['version_no']}
-                       for product,item in reports.items()},
+                       for product,item in reports.items() if product in client_products},
             'record_sha256':issue['record_sha256']}
     finally: conn.close()
 
@@ -9773,7 +9790,7 @@ def list_buyer_level1a_reports(order_id:int,request:Request):
             issues.append({'id':issue['id'],'issued_at':issue['issued_at'],
                 'record_sha256':issue['record_sha256'],
                 'acknowledged_at':acknowledged['acknowledged_at'] if acknowledged else None,
-                'products':list(reports)})
+                'products':sorted(_level1a_client_products(issue['delivery_mode']))})
         return {'order_id':order_id,'issues':issues,
             'notice':'Reports appear only after named qualified Salus issue review.'}
     finally: conn.close()
@@ -9785,6 +9802,8 @@ def download_level1a_report_issue(issue_id:int,product:str,format:str,request:Re
     conn=db()
     try:
         issue,reports=_verified_level1a_issue(conn,issue_id,request)
+        if product not in _level1a_client_products(issue['delivery_mode']):
+            raise HTTPException(404,'This product is an internal analytical record.')
         item=reports[product]
         row=conn.execute('''SELECT * FROM level1a_product_report_versions WHERE
             tenant_id=? AND id=? AND order_id=? AND assessment_id=?''',
@@ -9837,7 +9856,7 @@ def download_level1a_report_issue(issue_id:int,product:str,format:str,request:Re
 @app.post('/api/level1a-report-issues/{issue_id}/acknowledgment')
 def acknowledge_level1a_report_issue(issue_id:int,p:PackageReportAcknowledgmentIn,
         request:Request):
-    """Record named buyer receipt only after four exact product downloads."""
+    """Record named buyer receipt only after its exact client report download."""
     conn=db()
     try:
         issue,reports=_verified_level1a_issue(conn,issue_id,request)
@@ -9863,9 +9882,9 @@ def acknowledge_level1a_report_issue(issue_id:int,p:PackageReportAcknowledgmentI
             AND recipient_user_id=?''',(tid,issue_id,issue['recipient_user_id']))
             if row['product'] in reports and row['report_id']==reports[row['product']]['report_id']
             and row['content_sha256']==reports[row['product']]['content_sha256']}
-        missing=PACKAGE_REPORT_PRODUCTS-downloaded
+        missing=_level1a_client_products(issue['delivery_mode'])-downloaded
         if missing:
-            raise HTTPException(409,'Download each of the four exact issued reports before acknowledgment: '
+            raise HTTPException(409,'Download the exact issued client report before acknowledgment: '
                 +', '.join(sorted(missing)))
         cur=conn.execute('''INSERT INTO level1a_report_issue_acknowledgments
             (tenant_id,issue_id,issue_sha256,recipient_user_id,

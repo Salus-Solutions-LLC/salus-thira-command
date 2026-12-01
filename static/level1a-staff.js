@@ -133,7 +133,7 @@ async function level1aStaffView(){
       const reviewDone=current.review?.decision==='Reviewed';
       const reviewStatus=charterDone&&reviewDone?'Recorded':
         current.conformance||current.review?'In progress':'Waiting';
-      const issueStatus=workspace.issue&&report?.status==='Issued'?'Done':'Waiting for four reports';
+      const issueStatus=workspace.issue?'Done':'Waiting for integrated report';
       const step=(number,title,status,body)=>`<li class="level1a-report-step">
         <div class="level1a-report-step-heading"><strong>${number}. ${title}</strong><span class="level1a-step-status">${status}</span></div>${body}</li>`;
       return `<section class="card"><h3>${label}</h3><p class="subtle">Controlled template: ${esc(template)}</p>
@@ -143,7 +143,7 @@ async function level1aStaffView(){
           ${step(2,'Register cleared Word draft',registerStatus,finalButton)}
           ${step(3,'Add page-review evidence',evidenceStatus,`${qaHeld}${qaFinalize}${qaForm}`)}
           ${step(4,'Record Charter and human review',reviewStatus,`${matrixForm}${humanReview}`)}
-          ${step(5,'Separate issue decision',issueStatus,'<p class="subtle">The four-report release checks and Marc’s issue decision appear below all four cards.</p>')}
+          ${step(5,'Separate issue decision',issueStatus,'<p class="subtle">The analytical-record checks and Marc’s integrated-report issue decision appear below the four cards.</p>')}
         </ol>
         <details class="level1a-report-details"><summary>Version, screening, and review details</summary>
           ${reportText}${scanText}${qaText}${conformanceText}${reviewText}</details>
@@ -165,20 +165,20 @@ async function level1aStaffView(){
         <button class="btn" type="submit">Record source comparison</button>
       </form></details>`:'';
     const comparisonText=workspace.reconciliation
-      ? `Latest four-report comparison: ${esc(workspace.reconciliation.status)} · record SHA-256 <code>${esc(workspace.reconciliation.record_sha256)}</code>`
-      : 'No four-report source comparison has been recorded.';
+      ? `Latest analytical-source comparison: ${esc(workspace.reconciliation.status)} · record SHA-256 <code>${esc(workspace.reconciliation.record_sha256)}</code>`
+      : 'No analytical-source comparison has been recorded.';
     const issueForm=canDecide&&readiness.blockers?.length===0
       ? `<details><summary>Marc's separate report issue decision</summary>
         <form id="level1a-staff-issue">
-          <p>The exact four Word versions below passed the automated checks. Marc must still confirm substantive qualification and personally authorize release to the named paid buyer. This action issues all four reports.</p>
+          <p>The exact four Word versions below passed the automated checks. Marc must still confirm substantive qualification and personally authorize release to the named paid buyer. Only the integrated SalCAPA report is delivered; the other three are internal analytical records.</p>
           <ul>${LEVEL1A_STAFF_PRODUCTS.map(([key,label])=>{
             const report=workspace.products[key].report;
             return `<li>${label}: version ${Number(report.version_no)} · SHA-256 <code>${esc(report.content_sha256)}</code></li>`;
           }).join('')}</ul>
           <p>Recipient is the paid buyer account on order L1A-${Number(workspace.order_id)}.</p>
           <label>Human issue basis<textarea name="issue_basis" required minlength="40" maxlength="4000"></textarea></label>
-          <label><input type="checkbox" name="confirm" required> I have reviewed these exact reports and authorize issue to the named buyer.</label>
-          <button class="btn" type="submit">Issue these four exact reports</button>
+          <label><input type="checkbox" name="confirm" required> I have reviewed these exact records and authorize the integrated SalCAPA report for the named buyer.</label>
+          <button class="btn" type="submit">Issue integrated SalCAPA report</button>
         </form></details>`:'';
     const issuedText=workspace.issue
       ? `<p><strong>Latest issued packet:</strong> ${Number(workspace.issue.id)} · SHA-256 <code>${esc(workspace.issue.record_sha256)}</code>. A qualified successor requires four new exact draft versions and a separate issue decision. Named buyer delivery and acknowledgment still require verification.</p>`:'';
@@ -316,7 +316,7 @@ async function level1aStaffView(){
           issue_basis:issue.querySelector('[name="issue_basis"]').value.trim(),
           confirm_qualified_release:true})});
       await level1aStaffView();
-      $('#level1a-staff-message').textContent=`Four-report packet ${result.id} issued to the named buyer. Delivery and acknowledgment remain to verify.`;
+      $('#level1a-staff-message').textContent=`Integrated SalCAPA report ${result.id} issued to the named buyer. Delivery and acknowledgment remain to verify.`;
     }catch(exc){message.textContent=`Reports were not issued: ${exc.message}`;button.disabled=false;}
   };
 }
