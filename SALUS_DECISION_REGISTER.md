@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## SAL-D156 — End-to-end project completion
+
+Marc directed on 1 December 2026 that every authorized Salus project remain active until its full agreed outcome is verified. Record the objective, acceptance evidence, deadline, dependencies and next accountable action in the existing task record; continue independent authorized work across turns and handoffs. Claim 100% completion only after all in-scope deliverables and applicable quality, source, security, human, deployment, publication, receipt and rollback gates have evidence. When a mandatory gate requires Marc or an external party, record the exact blocker, effect, owner, next proof and resumption action; keep the project open and resume upon that input. A missed deadline or partial artifact is not completion. Explicit owner stop/pause, cost limits, least privilege, exact-source approval and separate release authority still control. This repository amendment is a candidate until its checked, owner-approved promotion; it does not itself deploy, publish a service, issue a report or alter an existing hold.
+
 
 ## SAL-D155 — Lessons learned and 24-hour quality delivery for all Salus work
 

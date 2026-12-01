@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Project completion continuity [SAL-D156]
+
+At startup and every handoff, carry forward the agreed outcome, exact acceptance evidence, original deadline, completed work, open gates, accountable next action and any required external input. Continue authorized work that does not depend on that input. Never mark a project complete from a draft, merge, check or partial deployment; verify every in-scope release and receipt gate. Keep a blocked project open with its exact owner and resumption action, and resume when the input arrives. Honor Marc's explicit stop or pause and all protected-action, human-review and cost controls.
+
 ## Controlled Word template selection
 
 For future assessments, follow `templates/ASSESSMENT_TEMPLATE_ADOPTION.md` and the exact version/hash registry `templates/assessment_word_templates_manifest.json` after its checked promotion. Confirm the local activation receipt, copy the read-only masters into the restricted task, and edit working copies only. Use the current checklist/startup record, retain original acceptance/deadline, and check the clock through `tools/assessment_startup_clock.py`. Template adoption does not prefill completed reviews or approve a populated report. Preserve all source, level/band, eight-pass, editorial/format, issue and reader controls.

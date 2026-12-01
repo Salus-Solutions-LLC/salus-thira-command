@@ -1,5 +1,11 @@
 # Salus Solutions — Master Program Charter
 
+## End-to-end project completion [SAL-D156]
+
+Owner direction received 1 December 2026. For every authorized Salus project, retain responsibility for the complete agreed outcome through verified acceptance. At startup, record the objective, its acceptance evidence, deadline, dependencies and accountable next action in the existing task record. Continue authorized independent work across turns and handoffs; resolve routine implementation choices without repeatedly returning them to Marc. Do not describe a project as finished, published or accepted because a draft, source merge, successful check or partial deployment exists.
+
+Close a project as 100% complete only when every in-scope deliverable and applicable quality, security, source, human, deployment, publication, receipt and rollback gate has evidence. If a required decision, access, external action or failed gate prevents the next step, record the exact blocker, its effect, owner, next proof and resumption action; keep the project open and resume when that input arrives. A deadline miss or handoff does not reset the original clock or turn partial work into completion. Stop promptly on Marc's explicit stop or pause instruction. Preserve least privilege, cost-to-value limits, approved holds, exact-source approval and separate human release authority; persistence does not waive a mandatory gate or authorize new spending.
+
 ## Controlled assessment startup bundle and required guide [SALUS-ASSESSMENT-STARTUP-BUNDLE-001]
 
 Owner direction received 30 November 2026. Every future Salus assessment shall use controlled assessment bundle 1.3 and its registered required Salus 24 Hour Assessment Guide v1.0. Bundle 1.3 contains the version 1.1 Word masters, the unchanged required guide and matching startup checklist and record. A replacement requires a separately approved, promoted and activated controlled successor; an unmerged candidate or newly generated file is not a substitute. This requirement applies across Salus assessment workstreams and levels without changing their prerequisite, fieldwork or specialist scopes.
