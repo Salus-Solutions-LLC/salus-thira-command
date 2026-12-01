@@ -6,7 +6,7 @@
   "location": "southcentralus",
   "unique_suffix": "b48224",
   "approval_record": "MD-APPROVAL-AZURE-LEAN-20260904",
-  "source_release": "release/v3.276",
-  "source_commit": "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3",
-  "activation_key": "salcapa-v3.276-image-7b79b284"
+  "source_release": "release/v3.277",
+  "source_commit": "10ba814538dd4d4cf2221035a2c0a219426d2164",
+  "activation_key": "salcapa-v3.277-image-10ba8145"
 }

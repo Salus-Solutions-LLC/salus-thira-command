@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 30 November 2026 21:50 CST
-current_frozen_release: v3.276
-current_frozen_commit: 7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3
+last_verified_at: 30 November 2026 22:09 CST
+current_frozen_release: v3.277
+current_frozen_commit: 10ba814538dd4d4cf2221035a2c0a219426d2164
 active_development_branch: development/salcapa-platform
-current_development_head: 49bb5838e385a1fc86247536972e5daffb95f283
+current_development_head: 10ba814538dd4d4cf2221035a2c0a219426d2164
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3277_source_candidate_with_fixed_intake_mismatch_evidence
-last_completed_increment: v3276_source_frozen_image_published_deployment_failed_then_v3223_rollback_and_pr1351_integrated_delivery_merged
+active_increment: level1a_v3277_immutable_image_publication
+last_completed_increment: v3277_source_merged_and_frozen_guard_passed_v3276_image_held
 candidate_release: v3.277
-validation_pr: pending
-validation_branch: work/level1a-v3277-source-20261201
+validation_pr: 1354
+validation_branch: work/level1a-v3277-image-20261201
 validation_base: development/salcapa-platform
 validation_head: pending_exact_candidate_head
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3276_deploy_run43679803060_M365_listing_guard_historical_cause_unproven_source_checks_green_at_pr1242_merge
+failed_workflows: v3276_deploy_run43679803060_M365_listing_guard_historical_cause_unproven
 first_root_failing_gate: isolated_M365_intake_read_listed_document_consistency_guard
 root_cause: specific_ID_name_etag_size_parent_or_snapshot_mismatch_unrecorded_underlying_cause_unproven
-repair_head: 49bb5838e385a1fc86247536972e5daffb95f283
-repair_summary: preserve_fail_closed_guard_and_expose_only_fixed_mismatch_field_names_on_next_new_attempt
-genuine_blockers: v3276_held_consumed_historical_failure_unproven_v3277_exact_source_checks_approval_image_deployment_M365_acceptance_Wix_live_checkout_and_report_issue_open
-next_authorized_step: validate_v3277_candidate_then_seek_exact_head_source_review_before_freeze_and_separate_protected_promotion
+repair_head: 10ba814538dd4d4cf2221035a2c0a219426d2164
+repair_summary: source_frozen_with_fixed_mismatch_field_evidence_without_waiving_consistency_guard
+genuine_blockers: v3276_held_consumed_historical_failure_unproven_v3277_image_deployment_M365_acceptance_Wix_live_checkout_and_report_issue_open
+next_authorized_step: verify_frozen_checks_and_exact_image_pr_then_seek_exact_head_publication_review
 deployed_demo_release: v3.223
 deployed_demo_state: v3276_intake_failure_rolled_back_to_verified_v3223_app_worker_hostname_reader_disabled
 ---
 
 # SalCAPA build continuity
+
+## 30 November 2026 Central - v3.277 source frozen; first image request candidate
+
+Marc approved PR #1352 exact head `d89b6b2c5937fb2e552b3f75f6f352bcafc877db` after eleven passing check groups. It merged as `10ba814538dd4d4cf2221035a2c0a219426d2164`; approved head and merge share file-tree hash `deadb404d2d193c2dc2f3f9d53aa2cbc32390dea`. Marc separately approved freezing that exact merge. Previously absent `release/v3.277` was created at and independently read back as the merge commit; Release Branch Guard passed. Frozen CI and contextual intake checks remain in progress. This PR requests one immutable image only after those checks and exact-head owner review. It does not deploy or authorize a new Microsoft 365 acceptance attempt. The v3.276 image stays published and held; its failed application activation was consumed. Accepted protected v3.223 remains closed.
 
 ## 15 November 2026 10:56 CST - PR #1242 merged; standalone metadata diagnostic candidate validated with fictional data
 

@@ -11,6 +11,7 @@ SOURCE = "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
 STABLE = "5dff59b381a0c455f99c6f15d0e2a37c273f4056"
 BASE_DIGEST = "sha256:8f5823ef53d08eaa319f8073b00b6d817ab3db5e07b8f55c0dffb72868cd580c"
 IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:550cd447b280c83594a70d541d757c91ee3b3ff4833ce9a1713279e6cdc6d944"
+SUCCESSOR = "10ba814538dd4d4cf2221035a2c0a219426d2164"
 
 
 def amend_frontmatter(path, updates):
@@ -66,6 +67,47 @@ def test_held_image_after_rollback_remains_unaccepted(pending_promotion):
     amend_frontmatter(checks.RECORD, {"promotion_readiness": "not_ready"})
     checks.main()
     amend_frontmatter(checks.RECORD, {"critical_journey_acceptance": "verified"})
+    with pytest.raises(AssertionError):
+        checks.main()
+
+
+def stage_successor_image(pending_promotion):
+    amend_frontmatter(checks.RECORD, {"promotion_readiness": "not_ready"})
+    amend_frontmatter(checks.BUILD_RECORD, {
+        "current_frozen_release": "v3.277",
+        "current_frozen_commit": SUCCESSOR,
+        "candidate_release": "v3.277",
+        "active_increment": "level1a_v3277_immutable_image_publication",
+        "validation_pr": "1353",
+    })
+    path = pending_promotion / "image-dev.json"
+    publication = json.loads(path.read_text(encoding="utf-8"))
+    publication.update(source_release="release/v3.277", source_commit=SUCCESSOR)
+    path.write_text(json.dumps(publication), encoding="utf-8")
+
+
+def test_new_frozen_image_request_retains_prior_held_image(pending_promotion):
+    stage_successor_image(pending_promotion)
+    checks.main()
+
+
+@pytest.mark.parametrize("document,field,value", [
+    ("demo", "promotion_candidate_image_commit", "a" * 40),
+    ("demo", "promotion_candidate_image_digest", "sha256:" + "a" * 64),
+    ("demo", "promotion_readiness", "preflight_ready"),
+    ("build", "current_frozen_commit", "a" * 40),
+    ("image-dev.json", "source_commit", "a" * 40),
+    ("application-dev.json", "source_release", "release/v3.277"),
+])
+def test_new_frozen_image_request_rejects_lineage_drift(pending_promotion, document, field, value):
+    stage_successor_image(pending_promotion)
+    if document in {"demo", "build"}:
+        amend_frontmatter(checks.RECORD if document == "demo" else checks.BUILD_RECORD, {field: value})
+    else:
+        path = pending_promotion / document
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data[field] = value
+        path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(AssertionError):
         checks.main()
 

@@ -203,15 +203,10 @@ def main() -> None:
                 assert build["genuine_blockers"] != "none"
     if version(values["promotion_candidate"]) > version(values["current_stable_release"]):
         # A published successor awaiting approval must remain distinct from
-        # the accepted runtime. Bind that pending state to both exact image
-        # and application records instead of relabelling it as accepted.
+        # the accepted runtime. A newly frozen successor can request its first
+        # image while the prior failed image stays recorded and held.
         assert values["promotion_readiness"] in {"preflight_ready", "not_ready"}
         assert values["critical_journey_acceptance"] == "not_verified"
-        assert values["promotion_candidate"] == build["current_frozen_release"]
-        if build["candidate_release"] != values["promotion_candidate"]:
-            assert build["validation_pr"] == "pending"
-            assert build["validation_gate_state"] == "controlled_validation_in_progress"
-        assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
         assert values["promotion_candidate_image_acceptance"] == "immutable_image_published_not_deployed"
         assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
         assert values["deployed_commit"] == values["current_stable_commit"]
@@ -220,9 +215,31 @@ def main() -> None:
         assert publication["operation"] == "publish_image"
         assert application["operation"] == "deploy_application"
         assert publication["target_environment"] == application["target_environment"] == "dev"
-        assert publication["source_release"] == application["source_release"] == "release/" + values["promotion_candidate"]
-        assert publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
-        assert application["image_digest"] == values["promotion_candidate_image_reference"]
+        held_prior_image = (
+            values["promotion_candidate"] == "v3.276"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.277"
+            and build["current_frozen_commit"] == "10ba814538dd4d4cf2221035a2c0a219426d2164"
+            and build["active_increment"] == "level1a_v3277_immutable_image_publication"
+            and build["validation_pr"].isdigit()
+            and values["promotion_readiness"] == "not_ready"
+        )
+        if held_prior_image:
+            assert values["promotion_candidate_image_commit"] == "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
+            assert values["promotion_candidate_image_digest"] == "sha256:550cd447b280c83594a70d541d757c91ee3b3ff4833ce9a1713279e6cdc6d944"
+            assert publication["source_release"] == "release/v3.277"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert application["source_release"] == "release/v3.276"
+            assert application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["image_digest"] == values["promotion_candidate_image_reference"]
+        else:
+            assert values["promotion_candidate"] == build["current_frozen_release"]
+            if build["candidate_release"] != values["promotion_candidate"]:
+                assert build["validation_pr"] == "pending"
+                assert build["validation_gate_state"] == "controlled_validation_in_progress"
+            assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
+            assert publication["source_release"] == application["source_release"] == "release/" + values["promotion_candidate"]
+            assert publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["image_digest"] == values["promotion_candidate_image_reference"]
         assert application["rollback_release"] == "release/" + values["current_stable_release"]
         assert application["rollback_commit"] == values["current_stable_commit"]
         rollback = "salcapadevb48224acr.azurecr.io/salcapa@" + values["image_digest"]

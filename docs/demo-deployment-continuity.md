@@ -27,6 +27,10 @@ genuine_blocker: v3276_attempt_consumed_M365_listing_consistency_failure_specifi
 
 # SalCAPA development demonstration continuity
 
+## 30 November 2026 Central - v3.277 source frozen; v3.276 held image retained
+
+The v3.277 image request is a new source and activation, not a retry of consumed v3.276. The current protected application and worker were last verified at v3.223 after rollback. The v3.276 digest and failed application activation remain recorded above as held historical evidence. No v3.277 digest exists yet, so this record does not relabel the old image or claim promotion readiness. Frozen CI, exact image-source approval, protected publication and digest readback precede a separate application deployment decision. Buyer purchase, live payment, intake and report issue remain closed.
+
 ## 15 November 2026 Central - PR #1236 merged; bounded metadata observations retained
 
 Marc authorized exact PR #1236 head `b7eb5e34aa96ccfa9013bc7fc960e0dd15d84782`, ready/merge and continued read-only intake diagnosis, explicitly retaining the disabled reader and assessment hold. All eight applicable PR jobs passed and two protected-operation jobs were correctly skipped before squash merge `8d1086f784f88e31c68e7b969a6415b621c637fc`. Key approved blobs matched after merge and all five governing records were re-read. No deployment, image publication, workflow replay, access grant or assessment action occurred.
