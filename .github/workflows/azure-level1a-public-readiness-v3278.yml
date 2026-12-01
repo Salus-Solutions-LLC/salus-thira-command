@@ -42,33 +42,38 @@ jobs:
         env:
           EXPECTED_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           EXPECTED_TENANT: ${{ vars.AZURE_TENANT_ID }}
+          EXPECTED_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
         run: |
           set -euo pipefail
           test "$EXPECTED_SUBSCRIPTION" = '076f90cd-cc6a-4547-a4ff-de3fc1825472'
           test "$EXPECTED_TENANT" = 'e06fd260-a201-44da-b03b-9cde7e119d04'
           test "$(az account show --query id -o tsv)" = "$EXPECTED_SUBSCRIPTION"
           test "$(az account show --query tenantId -o tsv)" = "$EXPECTED_TENANT"
-          python - <<'PY'
+          DEPLOYMENT_OBJECT_ID="$(python - <<'PY'
           import base64
           import json
+          import os
           import subprocess
+          import uuid
 
           token = subprocess.run(
               ['az', 'account', 'get-access-token', '--resource', 'https://vault.azure.net', '--query', 'accessToken', '-o', 'tsv'],
               capture_output=True, text=True, check=True,
           ).stdout.strip()
           claims = json.loads(base64.urlsafe_b64decode(token.split('.')[1] + '==='))
-          if claims.get('oid') != '25a99d08-62bf-4a6f-9210-8b7ee177b45c':
-              raise SystemExit('Pinned GitHub deployment identity mismatch')
-          print('Pinned GitHub deployment identity verified.')
+          if (claims.get('appid') or claims.get('azp', '')).lower() != os.environ['EXPECTED_CLIENT_ID'].lower():
+              raise SystemExit('GitHub deployment application mismatch')
+          print(str(uuid.UUID(claims['oid'])))
           PY
+          )"
+          echo 'GitHub deployment token identity verified.'
           VAULT_SCOPE="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/rg-salcapa-dev/providers/Microsoft.KeyVault/vaults/salcapa-dev-b48224-kv"
           GRANT_UUID="$(python -c 'import os, uuid; print(uuid.uuid5(uuid.NAMESPACE_URL, "salus-level1a-readiness:" + os.environ["GITHUB_RUN_ID"] + ":" + os.environ["GITHUB_RUN_ATTEMPT"]))')"
           printf 'VAULT_GRANT_UUID=%s\nVAULT_GRANT_SCOPE=%s\n' "$GRANT_UUID" "$VAULT_SCOPE" >> "$GITHUB_ENV"
           test "$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)" = '0'
           az role assignment create \
             --name "$GRANT_UUID" \
-            --assignee-object-id '25a99d08-62bf-4a6f-9210-8b7ee177b45c' \
+            --assignee-object-id "$DEPLOYMENT_OBJECT_ID" \
             --assignee-principal-type ServicePrincipal \
             --role 'Key Vault Secrets User' \
             --scope "$VAULT_SCOPE" \
