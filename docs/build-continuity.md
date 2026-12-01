@@ -11,7 +11,7 @@ active_build_system_issue: 368
 active_increment: level1a_v3278_staff_report_pilot
 last_completed_increment: v3278_named_buyer_test_pilot_ready_no_payment_or_upload
 candidate_release: v3.278
-validation_pr: 0
+validation_pr: 1362
 validation_branch: work/level1a-v3278-staff-pilot-20261201
 validation_base: development/salcapa-platform
 validation_head: pending_exact_candidate_head
