@@ -207,13 +207,18 @@ jobs:
             echo 'No temporary grant was attempted.'
             exit 0
           fi
-          COUNT="$(az role assignment list --scope "$VAULT_GRANT_SCOPE" --query "[?name=='$VAULT_GRANT_UUID'] | length(@)" -o tsv)"
-          test "$COUNT" = '0' -o "$COUNT" = '1'
-          if [ "$COUNT" = '1' ]; then
-            az role assignment delete --ids "$VAULT_GRANT_SCOPE/providers/Microsoft.Authorization/roleAssignments/$VAULT_GRANT_UUID" --only-show-errors
-          fi
-          test "$(az role assignment list --scope "$VAULT_GRANT_SCOPE" --query "[?name=='$VAULT_GRANT_UUID'] | length(@)" -o tsv)" = '0'
-          echo 'Temporary vault access removed and verified.'
+          ASSIGNMENT_ID="$VAULT_GRANT_SCOPE/providers/Microsoft.Authorization/roleAssignments/$VAULT_GRANT_UUID"
+          for ATTEMPT in {1..12}; do
+            if az role assignment delete --ids "$ASSIGNMENT_ID" --only-show-errors >/dev/null 2>&1; then
+              sleep 10
+              test "$(az role assignment list --scope "$VAULT_GRANT_SCOPE" --query "[?name=='$VAULT_GRANT_UUID'] | length(@)" -o tsv)" = '0'
+              echo 'Temporary vault access removed and verified.'
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Temporary vault access removal could not be verified.' >&2
+          exit 1
 
   cleanup:
     if: ${{ always() && needs.authorize.result == 'success' }}
@@ -241,11 +246,14 @@ jobs:
           test "$(az account show --query tenantId -o tsv)" = "$EXPECTED_TENANT"
           VAULT_SCOPE="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/rg-salcapa-dev/providers/Microsoft.KeyVault/vaults/salcapa-dev-b48224-kv"
           GRANT_UUID="$(python -c 'import os, uuid; print(uuid.uuid5(uuid.NAMESPACE_URL, "salus-level1a-readiness:" + os.environ["GITHUB_RUN_ID"] + ":" + os.environ["GITHUB_RUN_ATTEMPT"]))')"
+          ASSIGNMENT_ID="$VAULT_SCOPE/providers/Microsoft.Authorization/roleAssignments/$GRANT_UUID"
           COUNT="$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)"
           test "$COUNT" = '0' -o "$COUNT" = '1'
           if [ "$COUNT" = '1' ]; then
-            az role assignment delete --ids "$VAULT_SCOPE/providers/Microsoft.Authorization/roleAssignments/$GRANT_UUID" --only-show-errors
+            az role assignment delete --ids "$ASSIGNMENT_ID" --only-show-errors
           fi
+          sleep 10
           test "$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)" = '0'
           echo 'Vault-only temporary access is absent.'
+
 
