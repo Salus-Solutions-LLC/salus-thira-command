@@ -38,6 +38,29 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
+      - name: Grant temporary vault-only secret read access
+        env:
+          EXPECTED_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          EXPECTED_TENANT: ${{ vars.AZURE_TENANT_ID }}
+        run: |
+          set -euo pipefail
+          test "$EXPECTED_SUBSCRIPTION" = '076f90cd-cc6a-4547-a4ff-de3fc1825472'
+          test "$EXPECTED_TENANT" = 'e06fd260-a201-44da-b03b-9cde7e119d04'
+          test "$(az account show --query id -o tsv)" = "$EXPECTED_SUBSCRIPTION"
+          test "$(az account show --query tenantId -o tsv)" = "$EXPECTED_TENANT"
+          VAULT_SCOPE="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/rg-salcapa-dev/providers/Microsoft.KeyVault/vaults/salcapa-dev-b48224-kv"
+          GRANT_UUID="$(python -c 'import os, uuid; print(uuid.uuid5(uuid.NAMESPACE_URL, "salus-level1a-readiness:" + os.environ["GITHUB_RUN_ID"] + ":" + os.environ["GITHUB_RUN_ATTEMPT"]))')"
+          printf 'VAULT_GRANT_UUID=%s\nVAULT_GRANT_SCOPE=%s\n' "$GRANT_UUID" "$VAULT_SCOPE" >> "$GITHUB_ENV"
+          test "$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)" = '0'
+          az role assignment create \
+            --name "$GRANT_UUID" \
+            --assignee-object-id '25a99d08-62bf-4a6f-9210-8b7ee177b45c' \
+            --assignee-principal-type ServicePrincipal \
+            --role 'Key Vault Secrets User' \
+            --scope "$VAULT_SCOPE" \
+            --only-show-errors -o none
+          test "$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)" = '1'
+
       - name: Read current Level 1A launch controls without changing them
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -73,6 +96,7 @@ jobs:
           import os
           import re
           import subprocess
+          import time
           from pathlib import Path
           from urllib.parse import urlparse
 
@@ -124,10 +148,15 @@ jobs:
               secret_name = app_env.get(name + '_KEYVAULT_NAME') or name.lower().replace('_', '-')
               if not re.fullmatch(r'[A-Za-z0-9-]{1,127}', secret_name):
                   return None, 'invalid_secret_mapping'
-              result = subprocess.run(
-                  ['az', 'keyvault', 'secret', 'show', '--vault-name', 'salcapa-dev-b48224-kv', '--name', secret_name, '--query', 'value', '-o', 'tsv'],
-                  capture_output=True, text=True, check=False,
-              )
+              for attempt in range(6):
+                  result = subprocess.run(
+                      ['az', 'keyvault', 'secret', 'show', '--vault-name', 'salcapa-dev-b48224-kv', '--name', secret_name, '--query', 'value', '-o', 'tsv'],
+                      capture_output=True, text=True, check=False,
+                  )
+                  if result.returncode == 0 or not any(term in result.stderr.lower() for term in ('forbidden', 'permission', 'not authorized')):
+                      break
+                  if attempt < 5:
+                      time.sleep(15)
               if result.returncode == 0:
                   return result.stdout.strip(), 'vault_read'
               error = result.stderr.lower()
@@ -169,4 +198,54 @@ jobs:
           Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(lines) + '\n', encoding='utf-8')
           print('\n'.join(lines), flush=True)
           PY
+
+      - name: Remove temporary vault access
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VAULT_GRANT_UUID:-}" ]; then
+            echo 'No temporary grant was attempted.'
+            exit 0
+          fi
+          COUNT="$(az role assignment list --scope "$VAULT_GRANT_SCOPE" --query "[?name=='$VAULT_GRANT_UUID'] | length(@)" -o tsv)"
+          test "$COUNT" = '0' -o "$COUNT" = '1'
+          if [ "$COUNT" = '1' ]; then
+            az role assignment delete --ids "$VAULT_GRANT_SCOPE/providers/Microsoft.Authorization/roleAssignments/$VAULT_GRANT_UUID" --only-show-errors
+          fi
+          test "$(az role assignment list --scope "$VAULT_GRANT_SCOPE" --query "[?name=='$VAULT_GRANT_UUID'] | length(@)" -o tsv)" = '0'
+          echo 'Temporary vault access removed and verified.'
+
+  cleanup:
+    if: ${{ always() && needs.authorize.result == 'success' }}
+    needs: [authorize, inspect]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Sign in to the pinned Azure tenant
+        uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify temporary vault access is absent
+        env:
+          EXPECTED_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          EXPECTED_TENANT: ${{ vars.AZURE_TENANT_ID }}
+        run: |
+          set -euo pipefail
+          test "$EXPECTED_SUBSCRIPTION" = '076f90cd-cc6a-4547-a4ff-de3fc1825472'
+          test "$EXPECTED_TENANT" = 'e06fd260-a201-44da-b03b-9cde7e119d04'
+          test "$(az account show --query id -o tsv)" = "$EXPECTED_SUBSCRIPTION"
+          test "$(az account show --query tenantId -o tsv)" = "$EXPECTED_TENANT"
+          VAULT_SCOPE="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/rg-salcapa-dev/providers/Microsoft.KeyVault/vaults/salcapa-dev-b48224-kv"
+          GRANT_UUID="$(python -c 'import os, uuid; print(uuid.uuid5(uuid.NAMESPACE_URL, "salus-level1a-readiness:" + os.environ["GITHUB_RUN_ID"] + ":" + os.environ["GITHUB_RUN_ATTEMPT"]))')"
+          COUNT="$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)"
+          test "$COUNT" = '0' -o "$COUNT" = '1'
+          if [ "$COUNT" = '1' ]; then
+            az role assignment delete --ids "$VAULT_SCOPE/providers/Microsoft.Authorization/roleAssignments/$GRANT_UUID" --only-show-errors
+          fi
+          test "$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)" = '0'
+          echo 'Vault-only temporary access is absent.'
 
