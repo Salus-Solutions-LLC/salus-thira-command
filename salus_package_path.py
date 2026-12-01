@@ -39,11 +39,11 @@ def suggest_provisional_level_1_path(profile: dict) -> dict[str, str]:
     else:
         band, reason = '', 'The covered units, comparisons and group priorities need a short scoping conversation before Salus suggests a band.'
     if band == 'A':
-        next_step = ('Start with the fixed $1,500 prepaid Level 1A Access assessment for one named unit. Save other needs for a later human discussion and separate quote after qualified reports.')
+        next_step = ('Start with the fixed $1,500 prepaid Level 1A Access assessment for one named unit. Save other needs for a later human discussion and separate quote after the qualified integrated report.')
     elif band:
         next_step = (f'Start with the fixed $1,500 prepaid Level 1A Access assessment for one named unit; the possible Level 1{band} need is considered and priced separately after qualified Level 1A completion.')
     else:
-        next_step = 'Choose the first named Level 1A Access unit at the fixed $1,500 prepaid price; save wider or deeper needs for discussion and separate pricing after qualified reports.'
+        next_step = 'Choose the first named Level 1A Access unit at the fixed $1,500 prepaid price; save wider or deeper needs for discussion and separate pricing after the qualified integrated report.'
     return {
         'label': f'Possible Level 1{band}' if band else 'Level 1 band to confirm',
         'band': band,
@@ -58,7 +58,7 @@ def suggest_provisional_level_1_path(profile: dict) -> dict[str, str]:
 def draft_level_1_scope_receipt(profile: dict, path: dict[str, str]) -> dict:
     """Give the prospect a short preparation record, not a quote or contract."""
     boundary = str(profile.get('covered_operation') or 'the operation to confirm')
-    price = ('$1,500 prepaid for the first named Level 1A Access unit. Wider or deeper work is not added to that price; Salus discusses and quotes it after the qualified Level 1A reports')
+    price = ('$1,500 prepaid for the first named Level 1A Access unit. Wider or deeper work is not added to that price; Salus discusses and quotes it after the qualified Level 1A integrated report')
     return {
         'version': 'SPA-SCOPE-RECEIPT-0.6.0',
         'receipt_id': '',  # Bound to the single submission identity at save time.
@@ -67,28 +67,28 @@ def draft_level_1_scope_receipt(profile: dict, path: dict[str, str]) -> dict:
         'requested_boundary': str(profile.get('covered_operation') or 'Operation or function to confirm'),
         'requested_location': str(profile.get('facility_locations') or 'Location to confirm'),
         'possible_path': path['label'],
-        'outside_boundary': 'Other sites and functions are outside the first $1,500 Level 1A Access assessment. Any added coverage requires a later discussion, separate written scope, price and authorization after the qualified first reports.',
+        'outside_boundary': 'Other sites and functions are outside the first $1,500 Level 1A Access assessment. Any added coverage requires a later discussion, separate written scope, price and authorization after the qualified first integrated report.',
         'member_prepares': [
             'A simple organization chart showing reporting lines, decision authority and role responsibilities.',
             'If available: a site or floor map, emergency or continuity plan and recent incident summary.',
             'If available: a list of critical utilities and suppliers, without passwords or sensitive access details.',
         ],
-        'salus_deliverable': 'A qualified Level 1 package contains separate SalINTEL, SalTHIRA, SalOPS and SalCAPA reports for the agreed boundary.',
-        'price_state': 'The first Level 1A Access unit is $1,500 prepaid, with applicable tax shown before checkout. Other Part 2 selections are not priced add-ons; additional work is discussed and separately quoted after qualified Level 1A reports.',
+        'salus_deliverable': 'One qualified integrated SalCAPA™ client report for the agreed boundary, supported by distinct internal SalINTEL™, SalTHIRA™ and SalOPS™ analytical records.',
+        'price_state': 'The first Level 1A Access unit is $1,500 prepaid, with applicable tax shown before checkout. Other Part 2 selections are not priced add-ons; additional work is discussed and separately quoted after the qualified Level 1A integrated report.',
         'schedule_state': 'Start and delivery dates are set in the written scope after Salus confirms capacity and receives authorization.',
         'decision_owner': str(profile.get('decision_authority') or 'Assign a decision role before agreeing to Level 1.'),
         'records_coordinator': str(profile.get('records_coordinator_role') or 'Assign a records coordinator before authorized file transfer.'),
-        'next_step': 'Choose one named Level 1A Access unit and its exclusions, then review the exact $1,500 prepaid agreement and applicable tax. Revisit wider needs with Salus after qualified Level 1A reports.',
+        'next_step': 'Choose one named Level 1A Access unit and its exclusions, then review the exact $1,500 prepaid agreement and applicable tax. Revisit wider needs with Salus after the qualified Level 1A integrated report.',
         'milestones': [
             {'step': 'Confirm scope', 'owner': 'Protected Member decision owner', 'complete_when': 'The exact first Level 1A Access unit, exclusions and fixed $1,500 price are recorded.'},
             {'step': 'Provide records', 'owner': 'Authorized records coordinator', 'complete_when': 'The agreed minimum packet or a missing-record explanation is received securely.'},
-            {'step': 'Complete assessment', 'owner': 'Qualified Salus team', 'complete_when': 'The four scoped reports pass evidence, analyst and quality review.'},
+            {'step': 'Complete assessment', 'owner': 'Qualified Salus team', 'complete_when': 'The integrated report and its distinct internal analytical records pass evidence, analyst and quality review.'},
             {'step': 'Review results', 'owner': 'Salus and decision owner', 'complete_when': 'Findings, limits and options are explained to the Member.'},
             {'step': 'Decide actions', 'owner': 'Protected Member decision owner', 'complete_when': 'Selected, deferred or declined actions and owners are recorded.'},
         ],
         'choices': [
             {'choice': 'Correct the scope', 'effect': 'Revise the first one-unit boundary before agreement or payment; wider needs remain separate.'},
-            {'choice': 'Discuss later work', 'effect': 'The first Access unit stays fixed at $1,500; Salus discusses and quotes any additional scope after qualified Level 1A reports.'},
+            {'choice': 'Discuss later work', 'effect': 'The first Access unit stays fixed at $1,500; Salus discusses and quotes any additional scope after the qualified Level 1A integrated report.'},
             {'choice': 'Discuss a separate service', 'effect': 'Salus checks suitability and sends a separate proposal if appropriate.'},
             {'choice': 'Decline for now', 'effect': 'No assessment or separate service begins.'},
         ],

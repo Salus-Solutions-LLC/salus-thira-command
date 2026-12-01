@@ -370,7 +370,7 @@ with tempfile.TemporaryDirectory() as td:
     assert "written scope" in package["scope_receipt"]["schedule_state"]
     assert len(package["scope_receipt"]["milestones"]) == 5
     assert len(package["scope_receipt"]["choices"]) == 4
-    assert package["sequence"][0]=="Level 1A first — four coordinated reports for one named unit"
+    assert package["sequence"][0]=="Level 1A first — one integrated client report for one named unit"
     assert result["preliminary_hypothesis"]["working_assumption"]
     assert any(value is not None for value in result["mission_area_scores"].values())
     assert 1<=len(package["services"])<=4

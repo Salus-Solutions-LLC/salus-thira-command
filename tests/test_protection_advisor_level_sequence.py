@@ -9,7 +9,7 @@ def test_high_need_still_begins_with_integrated_level_one_a():
 
     assert package["primary_service"]["title"] == "Level 1A SalCAPA™ Package"
     assert package["primary_service"]["level"] == 1
-    assert package["sequence"][0] == "Level 1A first — four coordinated reports for one named unit"
+    assert package["sequence"][0] == "Level 1A first — one integrated client report for one named unit"
     assert "Level 1B/C only after qualified Level 1A" in package["sequence"][1]
     assert "Level 1A first" in package["notice"]
     assert all(service["level"] >= 1 for service in package["services"])

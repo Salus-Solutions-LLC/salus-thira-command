@@ -30,7 +30,7 @@ RESULT = {
 
 PACKAGE = {
     "primary_service": {"title": "Level 1 SalCAPA™ Package", "level": 1, "level_name": "Level 1", "summary": "A Level 1 assessment across the four Salus products.", "why": "Every new Protected Member begins with Level 1."},
-    "sequence": ["Level 1 SalCAPA™ package — four coordinated reports", "Level 2 package — after qualified Level 1 work"],
+    "sequence": ["Level 1 SalCAPA™ package — one integrated client report", "Level 2 package — after qualified Level 1 work"],
     "later_phase_services": [],
     "services": [{"title": "Emergency Planning and Crisis Communications", "level": 3, "why": "Connected gaps require comprehensive validation."}],
     "rationale": "The proposed sequence addresses connected capability needs.",
@@ -204,11 +204,13 @@ def test_board_decision_paper_has_all_reports_levels_paths_and_readable_spacing(
     )
     pdf_text = "\n".join(page.extract_text() or "" for page in PdfReader(pdf_path).pages)
     for text in (docx_text, pdf_text):
-        for label in ("Board Decision Brief", "Four Reports for the Board", "Nine Assessment Paths",
+        for label in ("Board Decision Brief", "Four Functions, One Client Report", "Nine Assessment Paths",
                       "Board Investment Gate", "SalINTEL", "SalTHIRA", "SalOPS", "SalCAPA",
                       "Level 1A", "Level 1B", "Level 1C", "Level 2A", "Level 2B",
                       "Level 2C", "Level 3A", "Level 3B", "Level 3C"):
             assert label in text
+        assert "one integrated SalCAPA" in text
+        assert "four coordinated reports" not in text.lower()
         assert "fixed $1,500 prepaid Level 1A Access" in text
         assert "separately scoped" in text
         normalized = " ".join(text.split())
