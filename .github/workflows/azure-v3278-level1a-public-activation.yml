@@ -89,6 +89,12 @@ jobs:
             val("SALUS_LEVEL1A_UPLOAD_ENABLED")=="1" and
             val("SALUS_PACKAGE_SCAN_MODE")=="defender" and
             val("SALUS_PACKAGE_SCANNER_ACCEPTED")=="1" and
+            (val("SALUS_SECRET_BACKEND")=="azure" or val("SALUS_SECRET_BACKEND")=="azure_keyvault" or val("SALUS_SECRET_BACKEND")=="keyvault") and
+            (val("SALUS_KEY_VAULT_URL")|rtrimstr("/"))=="https://salcapa-dev-b48224-kv.vault.azure.net" and
+            val("SALUS_STRIPE_LIVE_SECRET_KEY")=="" and
+            val("SALUS_STRIPE_LIVE_WEBHOOK_SECRET")=="" and
+            (val("SALUS_STRIPE_LIVE_SECRET_KEY_KEYVAULT_NAME")=="" or val("SALUS_STRIPE_LIVE_SECRET_KEY_KEYVAULT_NAME")=="salus-stripe-live-secret-key") and
+            (val("SALUS_STRIPE_LIVE_WEBHOOK_SECRET_KEYVAULT_NAME")=="" or val("SALUS_STRIPE_LIVE_WEBHOOK_SECRET_KEYVAULT_NAME")=="salus-stripe-live-webhook-secret") and
             (val("SALUS_LEVEL1A_SOLO_REVIEWER_EMAIL")|ascii_downcase)=="mduncan@salus.solutions" and
             (val("SALUS_LEVEL1A_SOLO_REVIEWER_OBJECT_ID")|ascii_downcase)=="4ece14da-ada7-401d-91d0-36d27f77aaf5" and
             val("SALUS_LEVEL1A_SOLO_REVIEW_ORDER_ID")=="10" and
