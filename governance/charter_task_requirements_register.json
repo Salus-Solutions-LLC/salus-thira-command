@@ -29,9 +29,9 @@
     "SALUS_INTEGRATED_OPERATIONAL_LEGAL_FINANCIAL_REVIEW_STANDARD.md": "9b83cf6177e1c54a530aa005a0da0dbddb1fc1fd17ed99c9f24ee1ab3ae35f56",
     "SALUS_LEVEL_BAND_IMPLEMENTATION_CROSSWALK_20260929.md": "bb828e2ad5ce9c9d6aefbb0498660da1f22f3ae5703bc114d0c2274f4a28c914",
     "SALUS_ORGANIZATIONAL_HEALTH_PRODUCT_INTEGRATION.md": "b11d27e9885f0490f8ea4e21a049d46ab874daab5f77ee2d2334332199b3dab5",
-    "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md": "1b0ecf7fa2f141fbc910c9b2126b66ed30f092c223c3f9c26cabf8d42582ee68",
+    "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md": "acb162d379065030bbd6db7e39d035d6b8fd881eb3443d4ce1fe30d66a3c79bb",
     "SALUS_OSINT_SOURCES_LIBRARY.md": "e7e35750fc6cd20197fd42cb2e7a69026b1106a8956d1b2f968ea818c02dcf34",
-    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "e4a3fba736511339668011b4e273529d10ba201626a370acea008a3bc68c3116",
+    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "841ca3f66f1858283dc2c6d84d6c35d261818ecc96187fb7cb1086474d81f7a5",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "d023c665eb2d59b15ac6200983989358e5fe7e16fc0e7f0e30e4e0096c2bf12a",
     "SALUS_PROGRAM_CHARTER.md": "81d6b37661287678c0ad1c56f16bc894a8c8d883b8bbaec4952b9188bf92afeb",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
@@ -11649,11 +11649,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-5993cd58d3cd8b260a36c99b",
+      "id": "REQ-beb4ffc80d535acb17765141",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
       "line": 3,
       "section": "Salus OSINT Global Endpoint Register",
-      "text_sha256": "987fc2d4a3fd3bd1981d2ee1f57f68c79283043b802627b561622f48d8a9eb93",
+      "text_sha256": "8012594e2543e460a524f66b141c74592a97ca55f2b2ca3d427f9e63b1648812",
       "decision_ids": [
         "SAL-D120",
         "SAL-D121",
@@ -14721,6 +14721,130 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-8cd143cc2db62fd46bee5f78",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 447,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "063ecc2f36a825de95d42afeeb8310c04bb4957905904279362846550a10dd6b",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-014b063411c6db7327775285",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 449,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "46636b3aa7aeb7b9deb60329903647bbbf354cbdade78b8cfb6c7f931b49e53f",
+      "decision_ids": [
+        "SAL-D124",
+        "SAL-D127",
+        "SAL-D140"
+      ]
+    },
+    {
+      "id": "REQ-4202dc3be092430ceab517ca",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 451,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "c322fe4fbcf1ef2221754f15c577d0fbd0e065826661265c33d19517b74739e2",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-621e088697602d38aa10d53e",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 452,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-53d57884a4b7ac6f9998d0d3",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 453,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "ff57816161c7d852cfab31eac21e3441ddcae986f9b6464ae1c033852a11d854",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-7537a88aa1bead46bdc4f1d0",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 454,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "e16d93c0256ce74c0d054bf57cb43517053147114d3c7b4639d7bc0010278232",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-02b428b52574a2c0a7dc4da6",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 455,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "fe5ca6472bda22392773d6064872f83525c67828e264722d4e158851ece34808",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-950e5cfa708dcffacd2c42a1",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 456,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "b394db473ceda24be6c5c3a7f07ddf9938e62712fd7d748bcf339edc8596cc22",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-d17cf6435fd94cc7e6721c16",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 457,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "a8760ce1150cb4894e142a8a7cbeb62f0de1e5dff4b682a5cb5ef3b49a3f9084",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-5eee812d58f9eb00dbfdc49c",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 458,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "dd4280b46645e7a9e8596b998db922334c29f89acf8704d5711e9921ff994b20",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-16c693cd3d5828d92e0777b9",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 459,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "a4ae048d6d06a5cc5fe3ae77e7a247760ebd6e19839087670c37ad7cffe760cf",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-5b945229a39f83666400ff66",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 460,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "4e3f1336a0bebdfc65a6034633cecfec9ce35866abcf3312722b1468773c5a5f",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-da0595c39d87f61347c6fe84",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 461,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "31ba7c07e2d6cfa9beb376f8998672c5400d644bcf38969fa32e3e0daba3b857",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-cc47611475aedac583602178",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 462,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "0cc12285c6af8e71491844d4cff915362827c4ee8de178b8248619e30bf8049a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b4066538bb4688b7effc03bf",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 463,
+      "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
+      "text_sha256": "1e0162460c44da45c02c85b7a0c7fdcb139fc38083d1e42a2a0197002a0b282d",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-b9d3a1caf2f3961ecad861e2",
       "source": "SALUS_OSINT_SOURCES_LIBRARY.md",
       "line": 1,
@@ -16031,6 +16155,40 @@
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 family caregiving source readback and later discoveries",
       "text_sha256": "83658706d6fe82aaa1bb8340e273ed6f32ed4acc0b44b42d297e570949557255",
       "decision_ids": []
+    },
+    {
+      "id": "REQ-c4b0f1b940710d3102fab528",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 123,
+      "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
+      "text_sha256": "6eed6e141e92899f4275b3f371a8460ca60ab080d67770f5b5dedeccb20c2d73",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-268c4bd829b6a0962d386282",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 125,
+      "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
+      "text_sha256": "32c9af1f9feb43caab06b9e4dcf5868fc192a21bed0ea3cff3dc194ada313d5b",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-3ffdca1b7c8a8caa4cde039a",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 127,
+      "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
+      "text_sha256": "5637b32c6ebbf922a88639d828e4533a8c532f8df3ffd9d1537b7345cc5877e1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-fcd1552a4625cebf34117cf6",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 129,
+      "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
+      "text_sha256": "fcdc937d7207baa0894f6bf0fc31c2b661ebd433dce30ab6d51ce7530127d0dc",
+      "decision_ids": [
+        "SAL-D140"
+      ]
     },
     {
       "id": "REQ-20437102cecee7c7e772f4b2",
@@ -39438,5 +39596,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "a3c9cf72363bd3155244d60544f83569de4f81cdb794ee7bcf4e5a541ceea2fb"
+  "register_sha256": "7d7f433935b0fc7109a867e3deef59e89c752786cdcde8309ed5f5c55f90ad98"
 }
