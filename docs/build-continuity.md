@@ -11,7 +11,7 @@ active_build_system_issue: 368
 active_increment: level1a_v3278_paid_buyer_pilot
 last_completed_increment: v3278_app_knowledge_scanner_workers_aligned_closed_buyer_controls
 candidate_release: v3.278
-validation_pr: 0
+validation_pr: 1361
 validation_branch: work/level1a-v3278-buyer-pilot-20261201
 validation_base: development/salcapa-platform
 validation_head: pending_exact_candidate_head
