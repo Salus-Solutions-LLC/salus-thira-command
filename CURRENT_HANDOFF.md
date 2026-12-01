@@ -1,3 +1,9 @@
+## Controlled Word formatting successor — 30 November 2026
+
+Owner authorized correction of all four Word masters and preparation of a controlled successor to bundle 1.2. Proposed bundle 1.3 registers version 1.1 masters, correcting 8-point footer text, black title/heading styles and insufficient cover clearance. Related 8-point header and absent branded-footer defects are corrected under the same current Charter requirements. Page 2 is body/header blank with the required branded footer. All 26 native Word pages have been individually inspected; exact preservation, effective-font and four binary regeneration checks passed. SalCAPA retains 23 editable financial controls and eight native navigation links. Guide v1.0, checklist and startup record remain unchanged. Exact hashes and scoped acceptance are in `templates/assessment_word_templates_manifest.json` and `templates/assessment_word_format_verification.json`.
+
+This is a local, unpromoted candidate pending exact-revision approval, publication/checks, governed promotion and matching controlled activation. Bundle 1.2 and its historical activation are preserved; its readiness remains blocked by the identified formatting defects, superseding earlier broad readiness claims. No active-index change, application deployment, Library operation, reader activation, Member assessment change or sending is included.
+
 ## Live snapshot still exceeds encrypted bound; explicit transport-cap proposal - 30 November 2026
 
 PR #1345 exact3ea passed all30checks and merged df001c19. One approved run46525377741 failed ENCRYPTED_TRANSPORT_BOUND after both database observations. Both existing runtime configurations matched,owned job removal verified,destination empty and no key opened. Attempt consumed; no hold/source retention acceptance.

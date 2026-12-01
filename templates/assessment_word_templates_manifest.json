@@ -1,69 +1,73 @@
 {
   "schema": "salus-controlled-assessment-templates-1",
-  "version": "1.2",
-  "authority": "Owner-directed required guide startup reference; effective after checked promotion and matching controlled bundle activation",
-  "source_base": "df001c19b1ce47fa4796d1ce9d3159343f592671",
+  "version": "1.3",
+  "authority": "Owner-directed format-only controlled successor; staged pending exact-revision approval, checked promotion and matching activation",
+  "source_base": "d14bbb3f1dc9a450a44a5eb0b9a16d014a85f36d",
   "activation": "Require governed promotion receipt and matching local manifest before use as the default baseline; do not infer activation from this file alone",
   "assets": [
     {
       "id": "SAL-TPL-SALCAPA-001",
       "product": "SalCAPA",
-      "version": "1.0",
+      "version": "1.1",
       "file": "SalCAPA_Integrated_Assessment_Template.docx",
-      "sha256": "21f251b024bda62a86439f66e39684dda08f7ef4f1cdccc13ce7a3f6dd227dae",
+      "sha256": "bd71bcf67181a5476a91885f9d3359f8e33dc326da764c275420c19bfc36adf8",
       "role": "integrated client report",
       "pages": 10,
       "sections": 3,
       "native_content_controls": 23,
       "native_hyperlinks": 8,
-      "native_pdf_sha256": "a9696ce684b6e36bf13c4ee75f6a7dab37bce8a90206bd1216d0b79c9405514e",
+      "native_pdf_sha256": "a2a0e292c11e7d630882e999b96ebfd04df606046bec77061c77f728450158e2",
       "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
-      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied",
+      "cover_clearance_lower_bound_points": 44.94
     },
     {
       "id": "SAL-TPL-SALINTEL-001",
       "product": "SalINTEL",
-      "version": "1.0",
+      "version": "1.1",
       "file": "SalINTEL_Internal_Evidence_Template.docx",
-      "sha256": "a493972df89c3a2ce77ff12af6f830f1ff828c250a848c30d8d84159e41f3be8",
+      "sha256": "29afbeab9d8c2382b8f75a5a58e568a37ec4a4b147982bae3074af3bf3467b45",
       "role": "restricted internal authoring record",
       "pages": 4,
       "sections": 3,
       "native_content_controls": 0,
       "native_hyperlinks": 0,
-      "native_pdf_sha256": "da4c1afecf0c5c33158c5855f734eb5e4ca617e4362c148d4c97cc353851f238",
+      "native_pdf_sha256": "6a30bfd2a5b0ada12a3654abc1fb85a75dbb70b7cab13cc2e35932b54b8ec7af",
       "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
-      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied",
+      "cover_clearance_lower_bound_points": 44.94
     },
     {
       "id": "SAL-TPL-SALTHIRA-001",
       "product": "SalTHIRA",
-      "version": "1.0",
+      "version": "1.1",
       "file": "SalTHIRA_Internal_Risk_Template.docx",
-      "sha256": "a99f5a71654e956361dffe1ae649b93d7275e16686909f9930993c0042f6f13a",
+      "sha256": "8598154937c68cdebc925c1d11fa50cbb8596e78b0248075a996ff3e17500874",
       "role": "restricted internal authoring record",
       "pages": 7,
       "sections": 3,
       "native_content_controls": 0,
       "native_hyperlinks": 0,
-      "native_pdf_sha256": "5a93847c969e1ec3f8c027b91c75a41df76c49238a79e18b330a29795dba8c44",
+      "native_pdf_sha256": "bc1a08bcc50f1bfdf463fa8497896f8d747e57ca16856f1ed5aa0ae21671db87",
       "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
-      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied",
+      "cover_clearance_lower_bound_points": 44.94
     },
     {
       "id": "SAL-TPL-SALOPS-001",
       "product": "SalOPS",
-      "version": "1.0",
+      "version": "1.1",
       "file": "SalOPS_Internal_Options_Template.docx",
-      "sha256": "7753b724f82d003f91b384f0a0c3a5a1f6785ff33224e9eede8f2c5428f9b774",
+      "sha256": "e0ee01631a6b4d24dad7770b679386ab73a8da5fac06f24cd8601e4902701bcb",
       "role": "restricted internal authoring record",
       "pages": 5,
       "sections": 3,
       "native_content_controls": 0,
       "native_hyperlinks": 0,
-      "native_pdf_sha256": "b760087c626ac3f2c2435934e699bab479a743ca821cb166f54201d7360eec4e",
+      "native_pdf_sha256": "17001d75ed40747940deac02b046f0424bb866d33b7df949888cd11514867b75",
       "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
-      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied",
+      "cover_clearance_lower_bound_points": 45.06
     }
   ],
   "startup_assets": [
@@ -83,10 +87,10 @@
     "Source-basis and human qualification/issue gates",
     "One financial worksheet; no prefilled approvals or invented client values"
   ],
-  "native_verification": "Exact source hashes unchanged by native Word open, field refresh, editable-input check and PDF export; all 26 native-rendered pages visually inspected at reading resolution; sequence and blank page2 verified",
+  "native_verification": "One isolated native Word batch: fields refreshed and financial input edited/restored in memory; source files not saved. All 26 revised native-rendered pages individually inspected at reading resolution. Page sequence, branded footers, blank second-page body/header, typography and cover clearance verified. Exact preservation and deterministic regeneration independently passed.",
   "field_handling": "Live PAGE/NUMPAGES fields and update-on-open retained; final populated working report needs its own refresh/save/export verification",
   "scope_limit": "Controlled authoring readiness only, not completed research, qualified assessment, enterprise runtime deployment or proven 24-hour performance",
-  "change_scope": "Bundle 1.2 adds the unchanged verified guide as a required startup reference and records actual guide reading in checklist/form. Four version 1.0 Word masters remain unchanged; prior bundle 1.1 and guide v1.0 are preserved.",
+  "change_scope": "Bundle 1.3 corrects typography, heading colors and cover clearance in all four version 1.1 Word masters. Related header font and missing footer-brand defects are also corrected. Page 2 is body/header blank with the required branded footer. Substantive paragraphs, analytical tables, 23 financial controls, section geometry, navigation, startup guide v1.0, checklist and form are preserved. Historical bundles remain immutable.",
   "required_startup_references": [
     {
       "id": "SAL-GUIDE-ASSESSMENT-24H-001",
@@ -101,5 +105,24 @@
       "precedence": "Current governing records and checklist control; reconcile any conflict and do not silently rewrite the registered guide",
       "scope_note": "Guide describes the workflow introduced with bundle 1.1. Bundle 1.2 adds its startup-reference obligation without changing that verified guide or granting new authority."
     }
-  ]
+  ],
+  "predecessor": {
+    "version": "1.2",
+    "manifest_sha256": "a8e988eb14635a377c5ee0a5fe9123603b3ea0fa679b063cb256a841e710e81d",
+    "readiness": "Historical activation preserved; current readiness blocked by confirmed formatting defects. Superseded readiness claims are not acceptance evidence."
+  },
+  "format_verification": {
+    "record": "templates/assessment_word_format_verification.json",
+    "nominal_text_floor_points": 10,
+    "header_footer": "Arial 10",
+    "title_headings": "Arial Salus blue 17365D",
+    "cover_clearance_required_points": 36,
+    "second_page": "Body/header blank; aligned approved branded footer and live page fields retained",
+    "pdf_quantization": "Word exports nominal 10 pt at 9.96 PDF units; separate exact-DOCX nominal font audit passed. No font shrinking applied."
+  },
+  "brand_asset": {
+    "file": "proposals/assessment_delivery_templates/assets/salus-footer-lockup.png",
+    "sha256": "e88ccb801bb941e04aa14c1dfe61b406dfca73b4b674cc1e932e1d5e5aa18651",
+    "rights": "Salus company reticle/name artwork reused byte-for-byte; no Protected Member content"
+  }
 }

@@ -9,12 +9,16 @@ import argparse
 from copy import deepcopy
 from hashlib import sha256
 import json
+import importlib.util
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from lxml import etree as E
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 NS = {'w': W}
+_format_spec=importlib.util.spec_from_file_location('salus_template_format_controls',Path(__file__).with_name('format_controls.py'))
+FORMAT=importlib.util.module_from_spec(_format_spec)
+_format_spec.loader.exec_module(FORMAT)
 REFERENCE_HASH = 'a1fae0f2187c0b7de74246de70203b6f40f172434bc197127ef30e907153d3a1'
 THIRA_HASH = '29b896804c44b56d5a32ba377fe557b676649fac88c83d674be77ea088b81ff8'
 OUTPUTS = {'SalCAPA': 'SalCAPA_Integrated_Assessment_Template.docx',
@@ -171,6 +175,8 @@ def build(reference: Path, thira_reference: Path, output: Path):
     if output in (reference.parent, thira_reference.parent): raise ValueError('Use a separate candidate output directory')
     if any((output/name).exists() for name in OUTPUTS.values()):
         raise FileExistsError('Do not overwrite an accepted or earlier candidate artifact')
+    if sha256(FORMAT.LOCKUP.read_bytes()).hexdigest()!=FORMAT.LOCKUP_SHA:
+        raise ValueError('Approved footer lockup identity drift')
     with ZipFile(thira_reference) as z:
         r=E.fromstring(z.read('word/document.xml'))
         rows=r.findall('.//w:tbl',NS)[3].findall('w:tr',NS)[1:]
@@ -235,11 +241,15 @@ def build(reference: Path, thira_reference: Path, output: Path):
             if E.QName(child).localname in ['creator','lastModifiedBy']:child.text='Salus Investigator'
             if E.QName(child).localname=='title':child.text=title
         parts['docProps/core.xml']=E.tostring(core,encoding='UTF-8',xml_declaration=True,standalone=True)
+        parts=FORMAT.apply(parts)
         target=output/filename
         if target.exists():raise FileExistsError('Do not overwrite an accepted or earlier candidate artifact')
         with ZipFile(target,'w') as z:
             for info in infos:z.writestr(info,parts[info.filename])
-        changed=[name for name in parts if parts[name]!=original[name]]
+            for name in sorted(set(parts)-set(original)):
+                info=ZipInfo(name,date_time=(2026,11,30,0,0,0));info.compress_type=ZIP_DEFLATED
+                z.writestr(info,parts[name])
+        changed=[name for name in parts if parts[name]!=original.get(name)]
         manifest.append({'product':product,'file':filename,'sha256':sha256(target.read_bytes()).hexdigest(),'purpose':'integrated client report' if product=='SalCAPA' else 'restricted internal authoring record','changed_parts':changed,'reference_sha256':REFERENCE_HASH,'capability_source_sha256':THIRA_HASH,'status':'Unpopulated authoring asset; adoption requires a matching controlled manifest and acceptance evidence'})
     (output/'template-manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     return manifest
