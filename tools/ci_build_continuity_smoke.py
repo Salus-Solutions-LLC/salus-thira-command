@@ -106,7 +106,7 @@ def main() -> None:
             release_marker = f"v{candidate_version[0]}{candidate_version[1]}"
             assert release_marker in values["active_increment"]
             assert values["active_increment"].endswith(
-                ("_azure_demo_promotion", "_immutable_image_publication", "_application_promotion", "_scanner_worker_promotion", "_live_evaluator_acceptance")
+                ("_azure_demo_promotion", "_immutable_image_publication", "_application_promotion", "_scanner_worker_promotion", "_paid_buyer_pilot", "_live_evaluator_acceptance")
             )
             assert values["validation_pr"].isdigit()
             assert values["validation_gate_state"] in {
