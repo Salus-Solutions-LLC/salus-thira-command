@@ -70,6 +70,24 @@ def test_held_image_after_rollback_remains_unaccepted(pending_promotion):
         checks.main()
 
 
+def test_held_prior_image_and_new_source_candidate_keep_exact_lineage(pending_promotion):
+    amend_frontmatter(checks.RECORD, {"promotion_readiness": "not_ready"})
+    amend_frontmatter(checks.BUILD_RECORD, {
+        "current_frozen_release": "v3.277",
+        "current_frozen_commit": "10ba814538dd4d4cf2221035a2c0a219426d2164",
+        "candidate_release": "v3.278",
+        "active_increment": "level1a_v3278_source_copy_candidate",
+        "last_completed_increment": "v3277_source_frozen_publication_withheld_four_report_copy_defect",
+        "genuine_blockers": "v3276_held_v3277_held_image_withheld_v3278_source_checks_pending",
+        "validation_pr": "pending",
+        "validation_gate_state": "controlled_validation_in_progress",
+    })
+    checks.main()
+    amend_frontmatter(checks.BUILD_RECORD, {"current_frozen_commit": "a" * 40})
+    with pytest.raises(AssertionError):
+        checks.main()
+
+
 @pytest.mark.parametrize("document,field,value", [
     ("demo", "promotion_readiness", "accepted"),
     ("demo", "promotion_candidate_image_acceptance", "immutable_image_deployed_and_accepted"),

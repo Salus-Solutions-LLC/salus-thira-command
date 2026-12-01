@@ -29,24 +29,24 @@ _BOARD_REPORTS = (
     ("SalINTEL™", "Evidence and context", "Documents the agreed boundary, available sources, relevant operating context, corroborated facts, contradictions, and material unknowns. The Board can see what is known and what still needs verification."),
     ("SalTHIRA™", "Threats, hazards, and capability", "Uses the Salus six-step method to frame credible scenarios, consequences, capability targets, current evidence, and priority gaps. It distinguishes screening from a validated risk conclusion."),
     ("SalOPS™", "Operational choices", "Shows practical response and improvement options, accountable owners, dependencies, sequencing, and measures for execution. Specialist or implementation work is separately scoped and authorized."),
-    ("SalCAPA™", "Integrated decision", "Connects the other three reports into one traceable leadership decision: priorities, alternatives, resource questions, milestones, and the evidence needed to prove improvement."),
+    ("SalCAPA™", "Integrated client report", "Connects the three internal analytical records into one traceable leadership report: priorities, alternatives, resource questions, milestones, and the evidence needed to prove improvement."),
 )
 
 _ASSESSMENT_LEVELS = (
     ("Level 1 — establish the baseline", "Review the agreed existing records and questionnaire responses; identify supported facts, assumptions, gaps, priority scenarios, and a practical action sequence. No site performance or control effectiveness is certified from this desk-based baseline."),
-    ("Level 2 — validate the baseline", "After a qualified Level 1, use agreed visits, interviews, selected records, observations, or targeted checks to test material assumptions and revise all four reports. The exact validation methods depend on the approved scope."),
-    ("Level 3 — test and assure", "After a qualified Level 2, use separately approved specialist work, exercises, technical tests, or retests on named high-consequence decisions. Record performance evidence, residual uncertainty, and corrective actions in the four updated reports."),
+    ("Level 2 — validate the baseline", "After a qualified Level 1, use agreed visits, interviews, selected records, observations, or targeted checks to test material assumptions and revise the integrated report and internal analytical records. The exact validation methods depend on the approved scope."),
+    ("Level 3 — test and assure", "After a qualified Level 2, use separately approved specialist work, exercises, technical tests, or retests on named high-consequence decisions. Record performance evidence, residual uncertainty, and corrective actions in the updated integrated report."),
 )
 
 _ASSESSMENT_PATHS = (
-    ("Level 1A", "One integrated site or function. The first Level 1A Access assessment is the bounded $1,500 prepaid source baseline with two priority scenarios, a capability screen, four concise reports, and an action checklist. Additional work is discussed and priced after the qualified first reports."),
+    ("Level 1A", "One integrated site or function. The first Level 1A Access assessment is the bounded $1,500 prepaid source baseline with two priority scenarios, a capability screen, one integrated client report, and an action checklist. Additional work is discussed and priced after the qualified first report."),
     ("Level 1B", "Two named sites or materially different operating profiles. Provide distinct findings and a comparison of shared versus local risks, dependencies, and priorities."),
     ("Level 1C", "A defined multi-site or cross-functional slice. Map common resources, concentration points, and site or function priorities without treating the whole enterprise as assessed."),
-    ("Level 2A", "Targeted validation of the qualified Level 1A unit. Test selected assumptions through approved interviews, observations, records, or demonstrations and revise the four reports."),
+    ("Level 2A", "Targeted validation of the qualified Level 1A unit. Test selected assumptions through approved interviews, observations, records, or demonstrations and revise the integrated report."),
     ("Level 2B", "Validation across the qualified Level 1B sites or complex unit, including shared interfaces; revise local and common findings, capability targets, and choices."),
     ("Level 2C", "Scoped validation of portfolio decision questions at sampled or named units within the qualified Level 1C boundary; revise governance and sequence."),
-    ("Level 3A", "Approved specialist, technical, or exercise module for the qualified Level 2A unit, with test or retest evidence and four updated reports."),
-    ("Level 3B", "Approved multidisciplinary or cross-unit modules for the qualified Level 2B boundary; test dependencies and coordination, then update the four reports."),
+    ("Level 3A", "Approved specialist, technical, or exercise module for the qualified Level 2A unit, with test or retest evidence and an updated integrated report."),
+    ("Level 3B", "Approved multidisciplinary or cross-unit modules for the qualified Level 2B boundary; test dependencies and coordination, then update the integrated report."),
     ("Level 3C", "Approved compound-scenario and specialist assurance across the named Level 2C slice; support strategy, residual-risk, and resource decisions with traceable evidence."),
 )
 
@@ -330,7 +330,7 @@ def _professional_body(document, fields, result, package) -> None:
             f"{primary.get('summary', '')}"
         )
         document.add_paragraph(f"Why start here: {primary.get('why', '')}")
-    document.add_paragraph("Every new Protected Member first completes a qualified Level 1A integrated assessment for one named site or function. Part 2 may signal later Level 1B/C or Level 2/3 work, but those needs do not enlarge the first scope or permit direct entry. The first one-unit Level 1A Access assessment is fixed at $1,500 prepaid. Other Part 2 selections do not change its price; Salus discusses and quotes additional work with the Protected Member after the qualified four reports.")
+    document.add_paragraph("Every new Protected Member first completes a qualified Level 1A integrated assessment for one named site or function. Part 2 may signal later Level 1B/C or Level 2/3 work, but those needs do not enlarge the first scope or permit direct entry. The first one-unit Level 1A Access assessment is fixed at $1,500 prepaid. Other Part 2 selections do not change its price; Salus discusses and quotes additional work with the Protected Member after the qualified integrated report.")
     sequence = package.get("sequence") or []
     document.add_heading("Recommended Sequence", level=1)
     sequence_rows = _sequence_rows(package)
@@ -357,13 +357,13 @@ def _professional_body(document, fields, result, package) -> None:
         "Define training, exercise, assurance, reassessment, and continuing-improvement requirements.",
     ))
     document.add_page_break()
-    document.add_heading("Four Reports for the Board", level=1)
+    document.add_heading("Four Functions, One Client Report", level=1)
     document.add_paragraph(
-        "Each approved assessment produces four coordinated reports for the same named boundary. "
-        "They separate evidence, scenario analysis, operational choices, and the integrated decision. "
-        "At Level 1 these are source-based conclusions with explicit unknowns; deeper work revises them."
+        "Each approved assessment produces one integrated SalCAPA™ client report for the same named boundary. "
+        "Distinct SalINTEL™, SalTHIRA™, and SalOPS™ internal analytical records support its evidence, scenario analysis, operational choices, and decision. "
+        "At Level 1 the conclusions are source-based with explicit unknowns; deeper work revises the integrated report."
     )
-    _add_table(document, ("Report and role", "What the Board receives"), (
+    _add_table(document, ("Function and role", "Contribution to the integrated report"), (
         (f"{name} — {role}", description) for name, role, description in _BOARD_REPORTS
     ), widths=(1.8, 4.6))
     document.add_heading("Assessment Depth: Levels 1, 2, and 3", level=1)
@@ -384,12 +384,12 @@ def _professional_body(document, fields, result, package) -> None:
     document.add_paragraph(
         "Every new Protected Member starts with the fixed $1,500 prepaid Level 1A Access offer for one named unit. "
         "It does not require per-order Salus approval when the order fits its stated boundary. "
-        "Wider bands, deeper levels, and other services are considered with the Protected Member after the qualified Level 1A reports and require separate later scope, quote, and authorization."
+        "Wider bands, deeper levels, and other services are considered with the Protected Member after the qualified Level 1A integrated report and require separate later scope, quote, and authorization."
     )
     document.add_heading("Board Investment Gate", level=1)
     _add_bullets(document, (
         "Authorize the first named Level 1A unit, decision owner, evidence access, exclusions, and spending limit.",
-        "Require the four reports to distinguish verified evidence, reported conditions, assumptions, and unknowns.",
+        "Require the integrated report to distinguish verified evidence, reported conditions, assumptions, and unknowns.",
         "Review the qualified Level 1A priorities and alternatives before authorizing Level 1B/C, Level 2 validation or Level 3 specialist work.",
         "Track approved actions, accountable owners, due dates, and proof of improvement.",
     ))
@@ -407,14 +407,14 @@ def _professional_body(document, fields, result, package) -> None:
         ("Before purchase", "Confirm one covered site or function, exclusions, and the $1,500 price with applicable tax before checkout.", "Decision owner"),
         ("Before paid work", "Accept the applicable written agreement and prepay the approved fee.", "Protected Member"),
         ("After agreement", "Request only the records needed for the agreed Level 1 boundary.", "Salus"),
-        ("After assessment", "Review the four reports, options and any separately proposed service.", "Salus and decision owner"),
+        ("After assessment", "Review the integrated report, options and any separately proposed service.", "Salus and decision owner"),
     ), widths=(1.45, 3.35, 1.6))
 
     document.add_heading("Decision Required", level=1)
     document.add_paragraph(
         "The next decision is whether to authorize the first named Level 1A unit, exclusions and spending limit. "
         "The first one-unit Level 1A Access order can proceed automatically after agreement acceptance and prepayment; "
-        "additional work is discussed and separately quoted after the qualified Level 1A reports. Level 1B/C and deeper investment await qualified prerequisite reports."
+        "additional work is discussed and separately quoted after the qualified Level 1A integrated report. Level 1B/C and deeper investment await qualified prerequisite reports."
     )
 
     document.add_heading("Important Notice", level=1)
@@ -1009,9 +1009,9 @@ def render_protection_advisor_pdf(
         P("Board Decision Brief", h1),
         P("Leadership is deciding whether to fund a defined first assessment that turns reported concerns into an evidence-based safety, security, and wellbeing investment plan. The questionnaire is a screen, not proof that controls have failed."),
         P(_BOARD_DECISION_NOTICE),
-        P("Four Reports for the Board", h1),
-        P("Each approved assessment produces four coordinated reports for the same named boundary. The required first Level 1A is source-based and identifies unknowns; later bands and levels require qualified prerequisites and separate scope."),
-        T(("Report and role", "What the Board receives"),
+        P("Four Functions, One Client Report", h1),
+        P("Each approved assessment produces one integrated SalCAPA™ client report for the named boundary. Distinct SalINTEL™, SalTHIRA™, and SalOPS™ internal analytical records support it. The required first Level 1A is source-based and identifies unknowns; later bands and levels require qualified prerequisites and separate scope."),
+        T(("Function and role", "Contribution to the integrated report"),
           tuple((f"{name} — {role}", description) for name, role, description in _BOARD_REPORTS),
           (1.75 * inch, 4.35 * inch)),
         P("Assessment Depth: Levels 1, 2, and 3", h1),
@@ -1023,16 +1023,16 @@ def render_protection_advisor_pdf(
         P("Nine Assessment Paths", h1),
         T(("Path", "Boundary and work included"), _ASSESSMENT_PATHS,
           (1.0 * inch, 5.1 * inch)),
-        P("Every new Protected Member starts with the fixed $1,500 prepaid Level 1A Access offer for one named unit, without per-order Salus approval. Other Part 2 selections do not add charges; Salus discusses and quotes additional work with the Protected Member after the qualified four reports."),
+        P("Every new Protected Member starts with the fixed $1,500 prepaid Level 1A Access offer for one named unit, without per-order Salus approval. Other Part 2 selections do not add charges; Salus discusses and quotes additional work with the Protected Member after the qualified integrated report."),
         P("Board Investment Gate", h1),
         *bullets((
             "Authorize the first named Level 1A unit, decision owner, evidence access, exclusions, and spending limit.",
-            "Require four reports that distinguish verified evidence, reported conditions, assumptions, and unknowns.",
+            "Require the integrated report to distinguish verified evidence, reported conditions, assumptions, and unknowns.",
             "Review qualified Level 1A priorities before authorizing Level 1B/C, Level 2 or Level 3.",
             "Track approved actions, accountable owners, due dates, and proof of improvement.",
         )),
     ]
-    story += [P("Preliminary Scope for Salus Review", h1), P("A Salus professional should validate the Protected Member's objectives, operating environment, authorities, evidence, facilities, dependencies, handling requirements, desired outcomes, schedule, and resources before finalizing an engagement."), P("Human Review and Decision Points", h1), P("The bounded first Level 1A Access assessment may be purchased automatically at its fixed $1,500 prepaid price for one named unit. Automated screening does not establish a final risk finding or authorize expanded work. A qualified Salus reviewer confirms findings, other scopes, specialists, pricing, handling, and protective decisions."), P("Recommended Immediate Actions", h1), T(("Timing", "Action", "Responsible party"), (("Now", "Assign an authorized Salus reviewer and confirm secure handling.", "Salus"), ("Before purchase", "Confirm one named site or function, exclusions, and the $1,500 price with applicable tax before checkout.", "Decision owner"), ("Before paid work", "Accept the applicable agreement and prepay the approved fee.", "Protected Member"), ("After agreement", "Request only records needed for the agreed Level 1 boundary.", "Salus"), ("After assessment", "Review the four reports, options and any separately proposed service.", "Salus and decision owner")), (1.3 * inch, 3.35 * inch, 1.45 * inch)), P("Decision Required", h1), P("The next decision is whether to authorize the first Level 1A unit, exclusions and spending limit. The first one-unit Level 1A Access assessment can proceed automatically after agreement acceptance and prepayment. Other selections do not change that price; wider or deeper work is discussed and separately quoted after qualified prerequisite reports."), P("Important Notice", h1), P("This preliminary report is based on self-reported information and automated screening. It is not a certification or a legal, insurance, regulatory, engineering, medical, cybersecurity, or safety determination. Final conclusions require qualified Salus review."), PageBreak(), P("Appendix A Assessment Method", h1), P("Protection Advisor maps its questions to a 32-capability framework across Prevention, Protection, Mitigation, Response, and Recovery. A short screen leaves unasked capabilities unknown. Any scores only organize professional review; they do not establish risk, compliance, or readiness."), P("Interpretation Rules", h2), T(("Element", "How it should be interpreted"), (("Mission area score", "Reported-need indicator; higher means more need, not measured readiness"), ("Need score", "Relative priority; not probability or consequence"), ("Reported need", "Condition that may require improvement or validation"), ("Information gap", "Unknown that could alter findings, priorities, or scope"), ("Separate service", "Optional proposal with its own scope and authority; not a package-level label")), (1.6 * inch, 4.5 * inch)), PageBreak(), P("Appendix B Preliminary Service Rationale", h1), P(package.get("rationale") or "Service recommendations require Salus professional validation."), T(("Possible separate service", "Offer status", "Preliminary rationale"), _service_rows(package), (2.05 * inch, .8 * inch, 3.25 * inch), centered_columns=(1,)), P("Limitations", h2), P("This report does not contain enough validated evidence to support final findings about specific facilities, personnel, threats, controls, compliance, costs, schedules, or operational effectiveness.")]
+    story += [P("Preliminary Scope for Salus Review", h1), P("A Salus professional should validate the Protected Member's objectives, operating environment, authorities, evidence, facilities, dependencies, handling requirements, desired outcomes, schedule, and resources before finalizing an engagement."), P("Human Review and Decision Points", h1), P("The bounded first Level 1A Access assessment may be purchased automatically at its fixed $1,500 prepaid price for one named unit. Automated screening does not establish a final risk finding or authorize expanded work. A qualified Salus reviewer confirms findings, other scopes, specialists, pricing, handling, and protective decisions."), P("Recommended Immediate Actions", h1), T(("Timing", "Action", "Responsible party"), (("Now", "Assign an authorized Salus reviewer and confirm secure handling.", "Salus"), ("Before purchase", "Confirm one named site or function, exclusions, and the $1,500 price with applicable tax before checkout.", "Decision owner"), ("Before paid work", "Accept the applicable agreement and prepay the approved fee.", "Protected Member"), ("After agreement", "Request only records needed for the agreed Level 1 boundary.", "Salus"), ("After assessment", "Review the integrated report, options and any separately proposed service.", "Salus and decision owner")), (1.3 * inch, 3.35 * inch, 1.45 * inch)), P("Decision Required", h1), P("The next decision is whether to authorize the first Level 1A unit, exclusions and spending limit. The first one-unit Level 1A Access assessment can proceed automatically after agreement acceptance and prepayment. Other selections do not change that price; wider or deeper work is discussed and separately quoted after qualified prerequisite reports."), P("Important Notice", h1), P("This preliminary report is based on self-reported information and automated screening. It is not a certification or a legal, insurance, regulatory, engineering, medical, cybersecurity, or safety determination. Final conclusions require qualified Salus review."), PageBreak(), P("Appendix A Assessment Method", h1), P("Protection Advisor maps its questions to a 32-capability framework across Prevention, Protection, Mitigation, Response, and Recovery. A short screen leaves unasked capabilities unknown. Any scores only organize professional review; they do not establish risk, compliance, or readiness."), P("Interpretation Rules", h2), T(("Element", "How it should be interpreted"), (("Mission area score", "Reported-need indicator; higher means more need, not measured readiness"), ("Need score", "Relative priority; not probability or consequence"), ("Reported need", "Condition that may require improvement or validation"), ("Information gap", "Unknown that could alter findings, priorities, or scope"), ("Separate service", "Optional proposal with its own scope and authority; not a package-level label")), (1.6 * inch, 4.5 * inch)), PageBreak(), P("Appendix B Preliminary Service Rationale", h1), P(package.get("rationale") or "Service recommendations require Salus professional validation."), T(("Possible separate service", "Offer status", "Preliminary rationale"), _service_rows(package), (2.05 * inch, .8 * inch, 3.25 * inch), centered_columns=(1,)), P("Limitations", h2), P("This report does not contain enough validated evidence to support final findings about specific facilities, personnel, threats, controls, compliance, costs, schedules, or operational effectiveness.")]
     # Appendices can follow the decision on the same page. Reserving a new
     # page for each one left large, unhelpful blank areas in short reports.
     for index in reversed(range(len(story) - 1)):

@@ -207,11 +207,22 @@ def main() -> None:
         # and application records instead of relabelling it as accepted.
         assert values["promotion_readiness"] in {"preflight_ready", "not_ready"}
         assert values["critical_journey_acceptance"] == "not_verified"
-        assert values["promotion_candidate"] == build["current_frozen_release"]
-        if build["candidate_release"] != values["promotion_candidate"]:
+        held_prior_image = (
+            values["promotion_candidate"] == "v3.276"
+            and values["promotion_candidate_image_commit"] == "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
+            and build["current_frozen_release"] == "v3.277"
+            and build["current_frozen_commit"] == "10ba814538dd4d4cf2221035a2c0a219426d2164"
+            and build["candidate_release"] == "v3.278"
+            and build["active_increment"] == "level1a_v3278_source_copy_candidate"
+            and values["promotion_readiness"] == "not_ready"
+            and "v3277_held_image_withheld" in build["genuine_blockers"]
+        )
+        assert values["promotion_candidate"] == build["current_frozen_release"] or held_prior_image
+        if build["candidate_release"] != values["promotion_candidate"] and not held_prior_image:
             assert build["validation_pr"] == "pending"
             assert build["validation_gate_state"] == "controlled_validation_in_progress"
-        assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
+        if not held_prior_image:
+            assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
         assert values["promotion_candidate_image_acceptance"] == "immutable_image_published_not_deployed"
         assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
         assert values["deployed_commit"] == values["current_stable_commit"]

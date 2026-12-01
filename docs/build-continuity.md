@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 30 November 2026 21:50 CST
-current_frozen_release: v3.276
-current_frozen_commit: 7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3
+last_verified_at: 30 November 2026 22:19 CST
+current_frozen_release: v3.277
+current_frozen_commit: 10ba814538dd4d4cf2221035a2c0a219426d2164
 active_development_branch: development/salcapa-platform
-current_development_head: 49bb5838e385a1fc86247536972e5daffb95f283
+current_development_head: 10ba814538dd4d4cf2221035a2c0a219426d2164
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3277_source_candidate_with_fixed_intake_mismatch_evidence
-last_completed_increment: v3276_source_frozen_image_published_deployment_failed_then_v3223_rollback_and_pr1351_integrated_delivery_merged
-candidate_release: v3.277
+active_increment: level1a_v3278_source_copy_candidate
+last_completed_increment: v3277_source_frozen_publication_withheld_four_report_copy_defect
+candidate_release: v3.278
 validation_pr: pending
-validation_branch: work/level1a-v3277-source-20261201
+validation_branch: work/level1a-v3278-source-20261201
 validation_base: development/salcapa-platform
 validation_head: pending_exact_candidate_head
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3276_deploy_run43679803060_M365_listing_guard_historical_cause_unproven_source_checks_green_at_pr1242_merge
-first_root_failing_gate: isolated_M365_intake_read_listed_document_consistency_guard
-root_cause: specific_ID_name_etag_size_parent_or_snapshot_mismatch_unrecorded_underlying_cause_unproven
-repair_head: 49bb5838e385a1fc86247536972e5daffb95f283
-repair_summary: preserve_fail_closed_guard_and_expose_only_fixed_mismatch_field_names_on_next_new_attempt
-genuine_blockers: v3276_held_consumed_historical_failure_unproven_v3277_exact_source_checks_approval_image_deployment_M365_acceptance_Wix_live_checkout_and_report_issue_open
-next_authorized_step: validate_v3277_candidate_then_seek_exact_head_source_review_before_freeze_and_separate_protected_promotion
+failed_workflows: v3276_deploy_run43679803060_M365_listing_guard_historical_cause_unproven
+first_root_failing_gate: v3277_member_facing_four_report_promise_conflicts_with_integrated_delivery
+root_cause: scope_receipt_protection_advisor_word_pdf_and_public_copy_retained_pre_SAL_D154_four_report_language
+repair_head: 10ba814538dd4d4cf2221035a2c0a219426d2164
+repair_summary: correct_one_integrated_client_report_copy_preserve_four_internal_analytical_records
+genuine_blockers: v3276_held_v3277_held_image_withheld_v3278_source_checks_approval_image_deployment_M365_acceptance_Wix_live_checkout_and_report_issue_open
+next_authorized_step: validate_v3278_customer_copy_and_continuity_then_seek_exact_head_source_review
 deployed_demo_release: v3.223
 deployed_demo_state: v3276_intake_failure_rolled_back_to_verified_v3223_app_worker_hostname_reader_disabled
 ---
 
 # SalCAPA build continuity
+
+## 30 November 2026 Central - v3.278 customer copy candidate after v3.277 image withheld
+
+PR #1352 merged as `10ba814538dd4d4cf2221035a2c0a219426d2164`; Marc separately authorized `release/v3.277` at that exact commit. The release guard and frozen checks passed. Draft image PR #1354 was closed unmerged before image publication because the scope receipt and Protection Advisor still promised four client reports. The approved delivery is one integrated SalCAPA™ report supported by three distinct internal analytical records. Frozen v3.277 is retained as a source snapshot and has no published image. The last accepted protected app and worker are v3.223; the older published v3.276 image and consumed failed deployment remain held. This v3.278 candidate corrects the customer-facing copy, retains historical four-report records and guarded lineage, and awaits its own review, checks and release. No payment, upload, public Wix change or report issue is implied.
 
 ## 15 November 2026 10:56 CST - PR #1242 merged; standalone metadata diagnostic candidate validated with fictional data
 
