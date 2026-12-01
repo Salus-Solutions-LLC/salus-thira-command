@@ -26,6 +26,7 @@ def fixture(path, thira=False):
     parts={'word/document.xml':f'<w:document xmlns:w="{w}"><w:body>{body}</w:body></w:document>',
            'word/styles.xml':f'<w:styles xmlns:w="{w}">{styles}</w:styles>',
            'word/settings.xml':f'<w:settings xmlns:w="{w}"/>',
+           'word/header1.xml':f'<w:hdr xmlns:w="{w}"><w:p><w:r><w:rPr><w:rFonts w:ascii="Arial"/><w:sz w:val="16"/></w:rPr><w:t>Header fixture</w:t></w:r></w:p></w:hdr>',
            'docProps/core.xml':'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator>Fixture</dc:creator></cp:coreProperties>',
            'word/media/fixture.bin':'preserve this opaque part',
            'word/_rels/document.xml.rels':'preserve this relationship part'}
@@ -112,6 +113,45 @@ class AssessmentTemplateTests(unittest.TestCase):
         self.assertTrue(all(p['state']=='not_performed' and not p['evidence_reference'] for p in r['substantive_reviews']))
         self.assertEqual(r['editorial_format_review']['state'],'not_performed')
         self.assertEqual(r['release']['owner_exact_edition_approval'],'pending')
+
+    def test_charter_typography_cover_and_branded_blank_page_footer(self):
+        self.build()
+        for product,filename in m.OUTPUTS.items():
+            with ZipFile(self.root/'out'/filename) as z:
+                styles=E.fromstring(z.read('word/styles.xml'))
+                for sid in ['Title','Heading1','Heading2']:
+                    rp=styles.find(f"w:style[@w:styleId='{sid}']/w:rPr",m.NS)
+                    self.assertEqual(rp.find('w:color',m.NS).get(f'{{{m.W}}}val'),'17365D')
+                    self.assertEqual(rp.find('w:rFonts',m.NS).get(f'{{{m.W}}}ascii'),'Arial')
+                doc=E.fromstring(z.read('word/document.xml'))
+                self.assertGreaterEqual(int(doc.find('w:body/w:p/w:pPr/w:spacing',m.NS).get(f'{{{m.W}}}after')),720)
+                header=E.fromstring(z.read('word/header1.xml'))
+                self.assertEqual(header.find('.//w:rPr/w:sz',m.NS).get(f'{{{m.W}}}val'),'20')
+                for n in [1,2,3]:
+                    f=E.fromstring(z.read(f'word/footer{n}.xml'))
+                    self.assertEqual(len(f.findall('.//w:drawing',m.NS)),1)
+                    self.assertEqual([x.get(f'{{{m.W}}}instr') for x in f.findall('.//w:fldSimple',m.NS)],['PAGE','NUMPAGES'])
+                    for run in f.findall('.//w:r',m.NS):
+                        self.assertEqual(run.find('w:rPr/w:rFonts',m.NS).get(f'{{{m.W}}}ascii'),'Arial')
+                        self.assertEqual(run.find('w:rPr/w:sz',m.NS).get(f'{{{m.W}}}val'),'20')
+                self.assertEqual(sha256(z.read('word/media/salus-footer-lockup.png')).hexdigest(),m.FORMAT.LOCKUP_SHA)
+
+    def test_footer_asset_identity_drift_stops_before_any_output(self):
+        with patch.object(m.FORMAT,'LOCKUP_SHA','0'*64):
+            with self.assertRaises(ValueError):self.build()
+        self.assertFalse((self.root/'out').exists())
+
+    def test_format_successor_preserves_all_analytical_tables_and_control_ids(self):
+        with patch.object(m.FORMAT,'apply',side_effect=lambda parts:parts):
+            m.build(self.reference,self.thira,self.root/'prior')
+        self.build()
+        for filename in m.OUTPUTS.values():
+            with ZipFile(self.root/'prior'/filename)as a,ZipFile(self.root/'out'/filename)as b:
+                old=E.fromstring(a.read('word/document.xml'));new=E.fromstring(b.read('word/document.xml'))
+                self.assertEqual([E.tostring(x,method='c14n')for x in old.findall('w:body/w:tbl',m.NS)],
+                                 [E.tostring(x,method='c14n')for x in new.findall('w:body/w:tbl',m.NS)])
+                self.assertEqual(old.xpath('.//w:sdtPr/w:tag/@w:val',namespaces=m.NS),new.xpath('.//w:sdtPr/w:tag/@w:val',namespaces=m.NS))
+                self.assertEqual(old.xpath('.//w:hyperlink/@w:anchor',namespaces=m.NS),new.xpath('.//w:hyperlink/@w:anchor',namespaces=m.NS))
 
 
 if __name__=='__main__':unittest.main()
