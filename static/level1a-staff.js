@@ -183,8 +183,8 @@ async function level1aStaffView(){
     const issuedText=workspace.issue
       ? `<p><strong>Latest issued packet:</strong> ${Number(workspace.issue.id)} · SHA-256 <code>${esc(workspace.issue.record_sha256)}</code>. A qualified successor requires new exact versions for changed records and a separate issue decision. Named buyer delivery and acknowledgment still require verification.</p>`:'';
     $('#content').innerHTML=`
-      <div class="card cop-hero"><span>Salus staff · Level 1A Assessment</span><h2>Prepare the four controlled reports</h2>
-        <p>Use the existing paid order. Stage each exact Word file for private screening, then register only a cleared version. Drafts remain staff-only; a separate human issue decision is required.</p></div>
+      <div class="card cop-hero"><span>Salus staff · Level 1A Assessment</span><h2>Prepare the integrated report and analytical records</h2>
+        <p>Use the existing paid order. Stage each exact Word file for private screening, then register only a cleared version. The SalINTEL, SalTHIRA and SalOPS records remain internal. Drafts remain staff-only; a separate human decision is required to issue the integrated SalCAPA report.</p></div>
       ${selector}
       <div class="notice"><strong>Paid source verified:</strong> order L1A-${Number(workspace.order_id)} · assessment ${Number(workspace.assessment_id)} · source SHA-256 <code>${esc(workspace.source_record_sha256)}</code></div>
       <p id="level1a-staff-message" role="status" aria-live="polite"></p>
