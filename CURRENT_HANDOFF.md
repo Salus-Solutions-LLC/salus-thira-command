@@ -1,4 +1,10 @@
-## Live snapshot still exceeds encrypted bound; explicit transport-cap proposal - 30 November 2026
+## Current planning assurance and next proposed search - 30 November 2026
+
+PR #1347 passed its exact-head checks and merged as2db8de6acfbfa39d4ef7e3a9199473ba9aac0fe6. Its one approved recovery run46529435417 succeeded,retained one encrypted snapshot and verified unchanged runtime/owned-job cleanup. Local recipient recovery authenticated the exact bytes. Current protected hold/pause/checkpoint projection matches the independent original hash;bounded preservation gate closed. Six capture/location/individual-assurance gates remain open. No further recovery run is authorized.
+
+The approved revision6 internal capture replaced the existing record and its downloaded85906bytes matched SHAbba489bcfac0873f03597baa329e82ef579f7e02c16b6da4f5860bbb4e454336. It remains an unqualified candidate;prior version retained. Current source membership and older search receipts differ by one source,so a new current consideration is proposed below. This note authorizes no search,publication,merge,Charter promotion or client release.
+
+## Historical checkpoint — encrypted bound proposal
 
 PR #1345 exact3ea passed all30checks and merged df001c19. One approved run46525377741 failed ENCRYPTED_TRANSPORT_BOUND after both database observations. Both existing runtime configurations matched,owned job removal verified,destination empty and no key opened. Attempt consumed; no hold/source retention acceptance.
 
@@ -6150,6 +6156,9 @@ Prepared the owner-directed checklist update for the promoted Word email fallbac
 ## Required startup guide controlled bundle 1.2 candidate — 30 November 2026
 
 Prepared owner-directed registration of the exact verified reusable assessment guide as a required reference for all future assessment startups. Bundle 1.2 adds required_startup_references and guide-reading role/time/applicability evidence to the blank form/checklist and governing startup/agent routes. Current authority/checklist takes precedence over the guide; no read event is prefilled. Guide v1.0 and four Word masters are byte-identical to accepted files and require no rerender. Staged bundle awaits checked promotion and activation; active bundle 1.1 and historical receipts are preserved. No issued report, reader, email or application deployment change. Private guide/evidence files remain outside the public repository.
+# Proposed current planning consideration checkpoint
+
+30 November 2026: a local successor proposes one separately authorized development search with four fixed generic planning queries, at most four audit-only receipt INSERTs, no DDL/source/control writes and no private-file export. Existing source membership, original protected-control projection, runtime preservation, owned-job cleanup and exact-source checks remain mandatory. Earlier successful metadata recovery authority is consumed. No publication, merge, new job start, policy promotion or client release is authorized by this note. See `docs/planning-current-consideration-proposal-20261130.md`. Current-source search and qualification remain unfinished;the client plan stays draft.
 
 
 ## Charter bundle 1.2 startup requirement prepared — 30 November 2026
