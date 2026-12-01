@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## December 1, 2026 — Project completion Charter amendment candidate
+
+Owner-directed extension to SAL-D071 and SAL-D079 in the Charter, Decision Register, Chat Startup Protocol and agent instructions. Status is candidate pending checked promotion. The policy requires completion of all authorized deliverables and applicable gates, durable tracking of blocked work and resumption when authorized. Actual implementation and project completion remain evidence-based.
+
 
 ## 28 November 2026 — Approved SAL-D155 Charter requirement
 

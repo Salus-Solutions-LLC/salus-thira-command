@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## SAL-D071 and SAL-D079 extension — Complete every accepted project before closeout
+
+Marc directed on December 1, 2026 that Salus carry every accepted project to 100% completion without repeated prompting. Continue actionable authorized work, keep blocked work open with an owner and resumption trigger, and verify all applicable acceptance and release gates before closing. Preserve SAL-D155 timing and lessons, recorded holds, approved funding and separate human authority. The owner-directed policy is a candidate pending checked promotion. Implementation and project-specific completion require operational evidence.
+
 
 ## SAL-D155 — Lessons learned and 24-hour quality delivery for all Salus work
 

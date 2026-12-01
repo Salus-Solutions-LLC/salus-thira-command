@@ -1,5 +1,13 @@
 # Salus Solutions — Master Program Charter
 
+## Complete every accepted project before closeout [SAL-D071 and SAL-D079]
+
+Owner direction, December 1, 2026. Carry every accepted Salus project to 100% completion across chats, projects, handoffs and workstreams without repeated prompting. Define the authorized scope, deliverables, dependencies and acceptance criteria at entry. Maintain a durable queue and an accountable owner. Continue the next authorized action whenever required work remains actionable, including testing, corrections, follow-up and independent work that can proceed while a dependency is blocked.
+
+A project is 100% complete when all authorized deliverables are finished, every material in-scope item has an evidence-backed disposition, and every applicable verification, acceptance and release gate is satisfied. Record the exact evidence, unresolved exceptions and approved scope changes. A deadline, progress report, draft, handoff or closed chat is a checkpoint. If access, safety, rights, expertise, funding, system availability or a required human decision prevents progress, record the blocker, attempted alternatives, owner, next authorized action and resumption trigger. Keep the work open and resume when the blocker clears. A recorded direction from Marc to pause, stop or change scope governs that specific work.
+
+Preserve the original SAL-D155 clock and any shorter applicable deadline. Escalate a threatened miss promptly and provide verified progress and remaining work by the deadline. Apply SAL-D153 to optional refinement and related costs while pursuing actionable mandatory work. Preserve Protected Member isolation, operational holds, separate approval and release authority, and documented cost limits. Record actual execution intervals and verify resumption. Claim uninterrupted operation only when evidence shows it occurred.
+
 ## Controlled assessment startup bundle and required guide [SALUS-ASSESSMENT-STARTUP-BUNDLE-001]
 
 Owner direction received 30 November 2026. Every future Salus assessment shall use controlled assessment bundle 1.3 and its registered required Salus 24 Hour Assessment Guide v1.0. Bundle 1.3 contains the version 1.1 Word masters, the unchanged required guide and matching startup checklist and record. A replacement requires a separately approved, promoted and activated controlled successor; an unmerged candidate or newly generated file is not a substitute. This requirement applies across Salus assessment workstreams and levels without changing their prerequisite, fieldwork or specialist scopes.

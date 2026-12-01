@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+## Finish every accepted project [SAL-D071 and SAL-D079]
+
+Carry actionable authorized work through acceptance without repeated prompting. Keep the original clock, durable queue and owner across interruptions. Record blocked work and its resumption trigger, continue independent work and preserve explicit holds and human gates. Verify the exact evidence before calling a project 100% complete.
+
 ## Controlled assessment master use
 
 Use the exact promoted Word master registry at `templates/assessment_word_templates_manifest.json` under `templates/ASSESSMENT_TEMPLATE_ADOPTION.md`; verify activation/hash before copying into a restricted task. Do not overwrite masters or substitute historical candidate binaries. `tools/assessment_startup_clock.py` checks the current form through the existing delivery checker; a valid record does not establish completed research or permission to proceed/issue. Refresh fields and verify each populated working report separately. Preserve the disabled reader and all explicit holds.
