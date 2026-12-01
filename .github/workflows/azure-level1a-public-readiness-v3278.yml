@@ -26,7 +26,7 @@ jobs:
   inspect:
     needs: authorize
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     permissions:
       contents: read
       id-token: write
@@ -48,6 +48,20 @@ jobs:
           test "$EXPECTED_TENANT" = 'e06fd260-a201-44da-b03b-9cde7e119d04'
           test "$(az account show --query id -o tsv)" = "$EXPECTED_SUBSCRIPTION"
           test "$(az account show --query tenantId -o tsv)" = "$EXPECTED_TENANT"
+          python - <<'PY'
+          import base64
+          import json
+          import subprocess
+
+          token = subprocess.run(
+              ['az', 'account', 'get-access-token', '--resource', 'https://vault.azure.net', '--query', 'accessToken', '-o', 'tsv'],
+              capture_output=True, text=True, check=True,
+          ).stdout.strip()
+          claims = json.loads(base64.urlsafe_b64decode(token.split('.')[1] + '==='))
+          if claims.get('oid') != '25a99d08-62bf-4a6f-9210-8b7ee177b45c':
+              raise SystemExit('Pinned GitHub deployment identity mismatch')
+          print('Pinned GitHub deployment identity verified.')
+          PY
           VAULT_SCOPE="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/rg-salcapa-dev/providers/Microsoft.KeyVault/vaults/salcapa-dev-b48224-kv"
           GRANT_UUID="$(python -c 'import os, uuid; print(uuid.uuid5(uuid.NAMESPACE_URL, "salus-level1a-readiness:" + os.environ["GITHUB_RUN_ID"] + ":" + os.environ["GITHUB_RUN_ATTEMPT"]))')"
           printf 'VAULT_GRANT_UUID=%s\nVAULT_GRANT_SCOPE=%s\n' "$GRANT_UUID" "$VAULT_SCOPE" >> "$GITHUB_ENV"
@@ -138,6 +152,7 @@ jobs:
           receivers = alert_group['properties'].get('emailReceivers', [])
           alerts_ok = alert_group['properties'].get('enabled') is True and len(receivers) == 1 and metric_ok and query_ok
 
+          vault_read_deadline = time.monotonic() + 600
           def managed_secret(name):
               direct = app_env.get(name, '')
               if direct:
@@ -148,15 +163,16 @@ jobs:
               secret_name = app_env.get(name + '_KEYVAULT_NAME') or name.lower().replace('_', '-')
               if not re.fullmatch(r'[A-Za-z0-9-]{1,127}', secret_name):
                   return None, 'invalid_secret_mapping'
-              for attempt in range(6):
+              while True:
                   result = subprocess.run(
                       ['az', 'keyvault', 'secret', 'show', '--vault-name', 'salcapa-dev-b48224-kv', '--name', secret_name, '--query', 'value', '-o', 'tsv'],
                       capture_output=True, text=True, check=False,
                   )
                   if result.returncode == 0 or not any(term in result.stderr.lower() for term in ('forbidden', 'permission', 'not authorized')):
                       break
-                  if attempt < 5:
-                      time.sleep(15)
+                  if time.monotonic() + 30 >= vault_read_deadline:
+                      break
+                  time.sleep(30)
               if result.returncode == 0:
                   return result.stdout.strip(), 'vault_read'
               error = result.stderr.lower()
