@@ -167,6 +167,6 @@ jobs:
           lines.extend(f'| {label} | {value} |' for label, value in settings.items())
           lines.extend(['', 'No setting, payment, queue message, Blob, or report was changed. This check does not authorize public opening.'])
           Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(lines) + '\n', encoding='utf-8')
-          print('Read-only readiness classifications written to the protected run summary.')
+          print('\n'.join(lines), flush=True)
           PY
 
