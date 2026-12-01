@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 01 December 2026 09:54 CST
+last_verified_at: 01 December 2026 10:11 CST
 environment: azure_development_demonstration
 deployed_release: v3.278
 deployed_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
@@ -22,10 +22,14 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.223
-genuine_blocker: v3278_scanner_worker_and_buyer_staff_report_public_release_gates_open_reader_disabled
+genuine_blocker: v3278_buyer_staff_report_public_release_gates_open_reader_disabled
 ---
 
 # SalCAPA development demonstration continuity
+
+## 01 December 2026 10:07 CST - v3.278 five-minute scanner worker aligned
+
+Marc approved PR #1360 exact head `2fc0e186ab5b8911dce87eab0cd53af88644359a` after required checks. Squash merge `3387197a9fdc3bb2accb73a01febac77ca5b57ae` triggered protected [run 46687201518](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46687201518), which succeeded. It verified the prior v3.272 worker and closed v3.278 app/knowledge worker, then changed only the scanner-result worker image to exact v3.278 digest `sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0`. Schedule, command, resources, identity, environment and registry readback passed; rollback was skipped. Buyer controls and reader remain closed. Named-buyer test pilot, staff workspace, report issue and public live purchase are separate gates. No payment or upload was repeated.
 
 ## 01 December 2026 09:54 CST - v3.278 app and scheduled knowledge worker deployed
 
