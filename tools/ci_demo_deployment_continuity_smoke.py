@@ -151,7 +151,10 @@ def main() -> None:
             )
             assert candidate in {frozen, (frozen[0], frozen[1] + 1)} or abandoned_gap or failed_job_rollout or failed_release_identity
             if candidate != frozen and not abandoned_gap and not failed_job_rollout and not failed_release_identity:
-                assert "superseded" in build["genuine_blockers"]
+                # A new source candidate does not supersede a held frozen image
+                # until its own freeze, publication and acceptance are proved.
+                assert ("superseded" in build["genuine_blockers"]
+                        or f"v{frozen[0]}{frozen[1]}_held" in build["genuine_blockers"])
                 assert f"v{frozen[0]}{frozen[1]}" in build["last_completed_increment"]
             failed_worker_auth = (
                 frozen == (3, 184)
@@ -191,7 +194,11 @@ def main() -> None:
             if abandoned_gap or failed_job_rollout or failed_worker_auth or failed_worker_timeout or failed_release_identity or failed_pending_traversal or failed_recording_timeout or failed_reconstructed_audio:
                 assert build["validation_pr"] in {"pending", "none"} or build["validation_pr"].isdigit()
             else:
-                assert build["validation_pr"].isdigit()
+                assert build["validation_pr"].isdigit() or (
+                    candidate != frozen
+                    and build["validation_pr"] == "pending"
+                    and build["validation_gate_state"] == "controlled_validation_in_progress"
+                )
             if not failed_job_rollout:
                 assert build["genuine_blockers"] != "none"
     if version(values["promotion_candidate"]) > version(values["current_stable_release"]):
@@ -200,7 +207,10 @@ def main() -> None:
         # and application records instead of relabelling it as accepted.
         assert values["promotion_readiness"] in {"preflight_ready", "not_ready"}
         assert values["critical_journey_acceptance"] == "not_verified"
-        assert values["promotion_candidate"] == build["current_frozen_release"] == build["candidate_release"]
+        assert values["promotion_candidate"] == build["current_frozen_release"]
+        if build["candidate_release"] != values["promotion_candidate"]:
+            assert build["validation_pr"] == "pending"
+            assert build["validation_gate_state"] == "controlled_validation_in_progress"
         assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
         assert values["promotion_candidate_image_acceptance"] == "immutable_image_published_not_deployed"
         assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]

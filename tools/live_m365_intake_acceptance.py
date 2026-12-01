@@ -15,7 +15,10 @@ from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from salcapa_image_ocr_processing import _decode_image
 from salcapa_material_processing import ProcessingFailure
-from salcapa_m365_intake import GovernedM365Config, GovernedM365Intake, GRAPH_ROOT
+from salcapa_m365_intake import (
+    GovernedM365Config, GovernedM365Intake, GRAPH_ROOT,
+    M365IntakeConsistencyError,
+)
 
 
 _REQUIRED_FAMILIES = {"word", "excel", "powerpoint", "pdf", "image"}
@@ -107,6 +110,17 @@ def _family(name: str) -> str | None:
     return None
 
 
+def _read_for_acceptance(intake, item):
+    """Retain a fixed failure reason without logging a source identity or value."""
+    try:
+        return intake.read_listed_document(
+            item, access_classification="Salus Internal"
+        )
+    except M365IntakeConsistencyError as exc:
+        print("M365_INTAKE_CONSISTENCY_MISMATCH fields=" + ",".join(exc.failed_fields))
+        raise RuntimeError("M365_INTAKE_CONSISTENCY_MISMATCH") from None
+
+
 def main() -> None:
     config = GovernedM365Config.from_environment()
     config.validate()
@@ -166,9 +180,7 @@ def main() -> None:
     accepted_live = []
     for family in sorted(samples):
         sample = samples[family]
-        document = intake.read_listed_document(
-            sample, access_classification="Salus Internal"
-        )
+        document = _read_for_acceptance(intake, sample)
         if document.relative_path != sample["relative_path"]:
             raise RuntimeError("M365_INTAKE_RELATIVE_PATH_MISMATCH")
         if document.sha256 != hashlib.sha256(document.content).hexdigest():
@@ -201,9 +213,7 @@ def main() -> None:
         else min(files, key=lambda item: (item["size"] == 0, item["size"], item["id"]))
     )
     # Exercise the same bounded, current-parent read used by the backlog scanner.
-    bound = intake.read_listed_document(
-        sample, access_classification="Salus Internal"
-    )
+    bound = _read_for_acceptance(intake, sample)
     if bound.sha256 != hashlib.sha256(bound.content).hexdigest():
         raise RuntimeError("M365_INTAKE_BOUND_READ_HASH_MISMATCH")
     # The unbounded helper walks the entire root, including the processed
