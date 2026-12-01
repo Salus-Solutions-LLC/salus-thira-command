@@ -86,6 +86,10 @@ def main() -> None:
         assert values["promotion_candidate_image_commit"] == "4a0d3aafb3f387cac43585a4cfafb66df871a713"
         assert values["promotion_candidate_image_digest"] == "sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0"
         assert values["promotion_candidate_image_workflow_run"] == "46578965551"
+        if values["deployed_release"] == "v3.278":
+            assert values["deployed_commit"] == values["current_stable_commit"] == values["promotion_candidate_image_commit"]
+            assert values["image_digest"] == values["promotion_candidate_image_digest"]
+            assert values["deployment_workflow_run"] == "46682668808"
     assert values["deployment_workflow_run"].isdigit()
     assert values["promotion_candidate_image_workflow_run"].isdigit()
     assert DATE_TIME.fullmatch(values["promotion_candidate_image_published_at"])
@@ -113,6 +117,7 @@ def main() -> None:
         "v313_image_published_not_deployed",
         "v313_deployed_awaiting_live_acceptance",
         "v312_deployed_awaiting_live_acceptance",
+        "v3278_deployed_awaiting_live_acceptance",
         "v311_live_copy_migration_accepted_not_deployed",
         "verified",
     }
@@ -287,6 +292,7 @@ def main() -> None:
         assert values["fictional_member_seed_state"] in {
             "v312_deployed_awaiting_live_acceptance",
             "v313_deployed_awaiting_live_acceptance",
+            "v3278_deployed_awaiting_live_acceptance",
         }
         assert values["critical_journey_acceptance"] == "not_verified"
         assert values["genuine_blocker"] != "none"
