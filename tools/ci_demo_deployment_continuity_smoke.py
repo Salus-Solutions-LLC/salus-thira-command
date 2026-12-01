@@ -82,6 +82,10 @@ def main() -> None:
     assert values["promotion_candidate_image_reference"].endswith(
         "@" + values["promotion_candidate_image_digest"]
     )
+    if values["promotion_candidate"] == "v3.278":
+        assert values["promotion_candidate_image_commit"] == "4a0d3aafb3f387cac43585a4cfafb66df871a713"
+        assert values["promotion_candidate_image_digest"] == "sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0"
+        assert values["promotion_candidate_image_workflow_run"] == "46578965551"
     assert values["deployment_workflow_run"].isdigit()
     assert values["promotion_candidate_image_workflow_run"].isdigit()
     assert DATE_TIME.fullmatch(values["promotion_candidate_image_published_at"])
@@ -207,11 +211,34 @@ def main() -> None:
         # and application records instead of relabelling it as accepted.
         assert values["promotion_readiness"] in {"preflight_ready", "not_ready"}
         assert values["critical_journey_acceptance"] == "not_verified"
-        assert values["promotion_candidate"] == build["current_frozen_release"]
-        if build["candidate_release"] != values["promotion_candidate"]:
+        held_source_candidate = (
+            values["promotion_candidate"] == "v3.276"
+            and values["promotion_candidate_image_commit"] == "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
+            and values["promotion_candidate_image_digest"] == "sha256:550cd447b280c83594a70d541d757c91ee3b3ff4833ce9a1713279e6cdc6d944"
+            and build["current_frozen_release"] == "v3.277"
+            and build["current_frozen_commit"] == "10ba814538dd4d4cf2221035a2c0a219426d2164"
+            and build["candidate_release"] == "v3.278"
+            and build["active_increment"] == "level1a_v3278_source_copy_candidate"
+            and values["promotion_readiness"] == "not_ready"
+            and "v3277_held_image_withheld" in build["genuine_blockers"]
+        )
+        held_image_request = (
+            values["promotion_candidate"] == "v3.276"
+            and values["promotion_candidate_image_commit"] == "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
+            and values["promotion_candidate_image_digest"] == "sha256:550cd447b280c83594a70d541d757c91ee3b3ff4833ce9a1713279e6cdc6d944"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.278"
+            and build["current_frozen_commit"] == "4a0d3aafb3f387cac43585a4cfafb66df871a713"
+            and build["active_increment"] == "level1a_v3278_immutable_image_publication"
+            and build["validation_pr"].isdigit()
+            and values["promotion_readiness"] == "not_ready"
+            and "v3277_held" in build["genuine_blockers"]
+        )
+        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request
+        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request:
             assert build["validation_pr"] == "pending"
             assert build["validation_gate_state"] == "controlled_validation_in_progress"
-        assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
+        if not held_source_candidate and not held_image_request:
+            assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
         assert values["promotion_candidate_image_acceptance"] == "immutable_image_published_not_deployed"
         assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
         assert values["deployed_commit"] == values["current_stable_commit"]
@@ -220,8 +247,14 @@ def main() -> None:
         assert publication["operation"] == "publish_image"
         assert application["operation"] == "deploy_application"
         assert publication["target_environment"] == application["target_environment"] == "dev"
-        assert publication["source_release"] == application["source_release"] == "release/" + values["promotion_candidate"]
-        assert publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+        if held_image_request:
+            assert publication["source_release"] == "release/v3.278"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert application["source_release"] == "release/v3.276"
+            assert application["source_commit"] == values["promotion_candidate_image_commit"]
+        else:
+            assert publication["source_release"] == application["source_release"] == "release/" + values["promotion_candidate"]
+            assert publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
         assert application["image_digest"] == values["promotion_candidate_image_reference"]
         assert application["rollback_release"] == "release/" + values["current_stable_release"]
         assert application["rollback_commit"] == values["current_stable_commit"]
@@ -229,6 +262,10 @@ def main() -> None:
         assert application["rollback_image_digest"] == rollback
         assert application["previous_application_image_digest"] == rollback
         assert application["previous_worker_image_digest"] == rollback
+        if values["promotion_candidate"] == "v3.278":
+            assert application["activation_key"] == "salcapa-v3.278-application-4a0d3aaf"
+            assert application["previous_application_image_digest"] == rollback
+            assert application["previous_worker_image_digest"] == rollback
     if values["promotion_candidate"] == values["current_stable_release"]:
         assert values["promotion_candidate_image_commit"] == values["current_stable_commit"]
     assert version(values["current_stable_release"]) >= version(values["deployed_release"])

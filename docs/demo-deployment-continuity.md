@@ -11,12 +11,12 @@ deployment_workflow_run: 43679803060
 deployment_acceptance: live_runtime_readiness_accepted
 current_stable_release: v3.223
 current_stable_commit: 5dff59b381a0c455f99c6f15d0e2a37c273f4056
-promotion_candidate: v3.276
-promotion_candidate_image_commit: 7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3
-promotion_candidate_image_digest: sha256:550cd447b280c83594a70d541d757c91ee3b3ff4833ce9a1713279e6cdc6d944
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:550cd447b280c83594a70d541d757c91ee3b3ff4833ce9a1713279e6cdc6d944
-promotion_candidate_image_published_at: 14 November 2026 22:50 CST
-promotion_candidate_image_workflow_run: 43678397809
+promotion_candidate: v3.278
+promotion_candidate_image_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
+promotion_candidate_image_digest: sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
+promotion_candidate_image_published_at: 30 November 2026 22:55 CST
+promotion_candidate_image_workflow_run: 46578965551
 promotion_candidate_image_acceptance: immutable_image_published_not_deployed
 promotion_readiness: not_ready
 fictional_member_seed_state: not_verified
@@ -26,6 +26,14 @@ genuine_blocker: v3276_attempt_consumed_M365_listing_consistency_failure_specifi
 ---
 
 # SalCAPA development demonstration continuity
+
+## 30 November 2026 Central - v3.278 immutable image published, deployment not attempted
+
+Marc approved exact PR #1358 head `6472057dcbca2b71f357f80341de06fdf8c5ac3b` conditional on checks; every required check passed, and squash merge `8f85b810ebf1733a0f0db7d9021b9c62a97da545` triggered protected [run 46578965551](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46578965551). The run succeeded and Azure Container Registry readback returned `sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0` for frozen v3.278 source `4a0d3aafb3f387cac43585a4cfafb66df871a713`. The application and worker have not been changed by this publication. The last accepted protected runtime is v3.223; the new activation pins that image as expected prior and rollback, and must independently verify current Azure state before any write. The v3.276 deployment activation is consumed and remains held. The M365 listing-consistency failure is historical and its exact failed predicate is unproven. Buyer controls, reader and report issue remain closed.
+
+## 30 November 2026 Central - v3.278 image request prepared; accepted runtime unchanged
+
+The one-report source correction passed PR #1357 and merged as `4a0d3aafb3f387cac43585a4cfafb66df871a713`. Marc separately approved `release/v3.278` at that exact commit, and independent branch readback matched. The new image activation requests only that frozen source. This continuity record deliberately keeps its promotion candidate at the prior published v3.276 image, held after the consumed failed deployment, until a new protected publication and digest readback actually succeed. Its application activation remains on v3.276, and the accepted app/worker rollback remains v3.223. Frozen checks, image PR checks, exact-head owner approval, protected publication and new deployment acceptance remain separate. No public purchase, live payment, intake, reader, report issue or Wix edit is authorized by this request.
 
 ## 15 November 2026 Central - PR #1236 merged; bounded metadata observations retained
 

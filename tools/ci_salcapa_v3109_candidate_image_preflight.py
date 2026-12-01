@@ -138,7 +138,25 @@ else:
     # no generic version skip can qualify an image for publication.
     immediate_successor = (accepted_version[0], accepted_version[1] + 1)
     superseding_successor = (accepted_version[0], accepted_version[1] + 2)
-    if (accepted_version, published_version) == ((3, 273), (3, 276)):
+    if (accepted_version, published_version) == ((3, 276), (3, 278)):
+        # v3.276 publication was followed by a consumed failed deployment.
+        # v3.277 froze but its image request closed before publication after
+        # customer copy still promised four reports. Bind this successor to
+        # the exact reviewed one-report source and unchanged rollback.
+        build = front_matter(BUILD_CONTINUITY)
+        continuity = BUILD_CONTINUITY.read_text(encoding="utf-8")
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.278"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "4a0d3aafb3f387cac43585a4cfafb66df871a713"
+        assert "v3277_image_withheld" in continuity
+        assert accepted_application["source_commit"] == "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
+        assert accepted_application["rollback_release"] == "release/v3.223"
+        assert accepted_application["rollback_commit"] == "5dff59b381a0c455f99c6f15d0e2a37c273f4056"
+        rollback = "salcapadevb48224acr.azurecr.io/salcapa@sha256:8f5823ef53d08eaa319f8073b00b6d817ab3db5e07b8f55c0dffb72868cd580c"
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
+        assert build["deployed_demo_release"] == "v3.223"
+    elif (accepted_version, published_version) == ((3, 273), (3, 276)):
         # The v3.273 activation is consumed and rolled back to v3.223.
         # v3.274 failed dependency audit; v3.275 failed CodeQL. Neither
         # withheld source was published. Admit only this exact repair source
