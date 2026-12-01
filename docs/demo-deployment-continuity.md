@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 01 December 2026 10:32 CST
+last_verified_at: 01 December 2026 10:44 CST
 environment: azure_development_demonstration
 deployed_release: v3.278
 deployed_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
@@ -22,10 +22,14 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.223
-genuine_blocker: v3278_staff_report_public_release_gates_open_reader_disabled
+genuine_blocker: v3278_report_public_release_gates_open_reader_disabled
 ---
 
 # SalCAPA development demonstration continuity
+
+## 01 December 2026 10:42 CST - v3.278 named staff workspace accepted
+
+Marc approved PR #1362 exact head `204ba049fa9391140c6e2baba698e886cf961e4e` after every required check. Squash merge `4981c9ffb1b2b7cee90f1fbd1571b54b59835760` triggered protected [run 46694263723](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46694263723), which succeeded. Azure verified the ready v3.278 app, named-buyer test-only controls, distinct staff object ID, existing fictional paid order L1A-10 and scanner worker image, then changed only the three staff workspace settings. New-revision and buyer-boundary readback passed; rollback was skipped. No payment, upload or report issue occurred. Public live purchase and reader remain closed. Exact report qualification, human issue, buyer acknowledgment and public readiness remain separate.
 
 ## 01 December 2026 10:31 CST - v3.278 named-buyer sandbox pilot accepted
 
