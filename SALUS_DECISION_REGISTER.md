@@ -373,3 +373,8 @@ Owner directed adding promoted SAL-LESSON-WORD-DELIVERY-001 to the assessment st
 ## Required assessment startup guide — 30 November 2026
 
 Owner directed the reusable Salus 24 Hour Assessment Guide v1.0 to be a required startup reference for all future Salus assessments and part of controlled assessment materials. Bundle 1.2 registers its exact unchanged file and adds guide-reading evidence to checklist/form and startup/agent routes. It preserves four Word masters, prior bundles, original clock, quality/qualification/release controls and all holds. The guide is an explanatory reference; current governing records and checklist remain controlling. Repository implementation and matching bundle activation await governed promotion.
+
+
+## Charter requirement for bundle 1.2 and the startup guide — 30 November 2026
+
+Owner directed making active controlled bundle 1.2 and the required assessment guide a Charter requirement for all future assessments. Prepared SALUS-ASSESSMENT-STARTUP-BUNDLE-001, preserving the original 24-hour process, all quality/source/issue controls and reader holds. Existing guide/bundle promotion is PR #1346 at 903a98ea8cf7dcb18ab0980ecbe304d78d40f36d with separately verified local activation; older candidate descriptions are historical. This Charter source amendment awaits its own exact-revision publication/promotion. No controlled asset or issued report change follows.

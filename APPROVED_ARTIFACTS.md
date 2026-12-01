@@ -178,3 +178,8 @@ Owner directed the startup checklist successor under promoted SAL-LESSON-WORD-DE
 ## Required assessment startup guide candidate — 30 November 2026
 
 Owner approved requiring Salus 24 Hour Assessment Guide v1.0 at startup. Its exact identity, six-page scope and handling are registered in `templates/assessment_word_templates_manifest.json` under required_startup_references for bundle 1.2. Existing guide content/native acceptance and all four Word masters are unchanged. The required-reading checklist/form and startup routes await checked source promotion and matching local activation; no completed assessment, human qualification or enterprise runtime deployment is implied.
+
+
+## Controlled bundle and guide authority status — 30 November 2026
+
+Bundle 1.2 and its exact required guide registration were promoted by PR #1346 at 903a98ea8cf7dcb18ab0980ecbe304d78d40f36d; matching local activation was separately verified. The guide v1.0 and four version 1.0 Word masters remain unchanged; earlier candidate descriptions above are historical. Owner-directed Charter crosswalk SALUS-ASSESSMENT-STARTUP-BUNDLE-001 is a separate prepared source amendment pending checked promotion. It requires the active bundle/guide at future assessment startup without granting issue, reader or application-deployment authority.

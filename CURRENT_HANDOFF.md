@@ -6159,3 +6159,8 @@ Prepared owner-directed registration of the exact verified reusable assessment g
 # Proposed current planning consideration checkpoint
 
 30 November 2026: a local successor proposes one separately authorized development search with four fixed generic planning queries, at most four audit-only receipt INSERTs, no DDL/source/control writes and no private-file export. Existing source membership, original protected-control projection, runtime preservation, owned-job cleanup and exact-source checks remain mandatory. Earlier successful metadata recovery authority is consumed. No publication, merge, new job start, policy promotion or client release is authorized by this note. See `docs/planning-current-consideration-proposal-20261130.md`. Current-source search and qualification remain unfinished;the client plan stays draft.
+
+
+## Charter bundle 1.2 startup requirement prepared — 30 November 2026
+
+Owner requested adding active bundle 1.2 and its required guide to the Charter for all future assessments. Prepared SALUS-ASSESSMENT-STARTUP-BUNDLE-001 and startup/agent/decision/artifact crosswalks, preserving original 24-hour timing, source qualification, eight substantive reviews, terminal editorial/format and exact-file acceptance, one integrated report/worksheet, human release gates and verified authorized email fallback. Bundle/guide source promotion (PR #1346, 903a98ea8cf7dcb18ab0980ecbe304d78d40f36d) and local activation are already complete; prior candidate descriptions remain historical. This Charter amendment is local pending exact publication/promotion. All controlled binaries, manifest, checklist/form, issued reports and reader configuration are unchanged; no new activation is required.
