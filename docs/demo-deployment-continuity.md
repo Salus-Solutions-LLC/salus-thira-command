@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 01 December 2026 10:11 CST
+last_verified_at: 01 December 2026 10:32 CST
 environment: azure_development_demonstration
 deployed_release: v3.278
 deployed_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
@@ -22,10 +22,14 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.223
-genuine_blocker: v3278_buyer_staff_report_public_release_gates_open_reader_disabled
+genuine_blocker: v3278_staff_report_public_release_gates_open_reader_disabled
 ---
 
 # SalCAPA development demonstration continuity
+
+## 01 December 2026 10:31 CST - v3.278 named-buyer sandbox pilot accepted
+
+Marc approved PR #1361 exact head `97fdf7f85068e294342a96825c18c467cf84ec62` after all required checks. Squash merge `a9c208f55be45dc1ca5c339607e01cd2ca2d9d6c` triggered protected [run 46691928260](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46691928260), which succeeded. Azure preflight verified closed controls, exact v3.278 app/scanner images, versioned quarantine, Defender scanning and a single monitored alert route. It enabled test-only checkout, intake and screened uploads only for the existing pinned buyer identity, then verified the ready revision. It did not charge or upload. Staff report workspace, public Wix purchase, live payment, report issue and reader remain closed. The next protected staff step is separate and must verify the exact current buyer boundary.
 
 ## 01 December 2026 10:07 CST - v3.278 five-minute scanner worker aligned
 
