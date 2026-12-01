@@ -67,3 +67,7 @@ Apply the required assessment walkthrough guide route in `SALUS_CHAT_STARTUP_PRO
 ## Charter assessment startup crosswalk
 
 Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in the Charter and its startup protocol crosswalk after governed promotion. Require the activated bundle and exact required guide, real read/applicability evidence, original clock and unchanged quality/qualification/release gates. Reuse verified unchanged assets; do not count reading as review or silently substitute an unpromoted successor.
+
+## Complete the whole authorized project [SAL-D071 clarification]
+
+Apply the Charter's full-scope completion rule and startup crosswalk. Continue useful authorized work until the defined acceptance criteria are met; do not end at a draft, status reply or finished subtask, and do not ask for renewed continuation or routine compliance approval. Keep one task completion account, prepare concrete decisions, continue independent work while gated, and verify all mandatory outcomes before claiming 100%. Existing stop/pause instructions, source/reader restrictions, original 24-hour clock, quality controls, cost/value limits and exact protected-action authority remain controlling. Do not infer new access, spending, sending, merges, deployment or background services from a general completion instruction.
