@@ -88,6 +88,48 @@ def test_held_prior_image_and_new_source_candidate_keep_exact_lineage(pending_pr
         checks.main()
 
 
+def stage_v3278_image_request(pending_promotion):
+    amend_frontmatter(checks.RECORD, {"promotion_readiness": "not_ready"})
+    amend_frontmatter(checks.BUILD_RECORD, {
+        "current_frozen_release": "v3.278",
+        "current_frozen_commit": "4a0d3aafb3f387cac43585a4cfafb66df871a713",
+        "candidate_release": "v3.278",
+        "active_increment": "level1a_v3278_immutable_image_publication",
+        "last_completed_increment": "v3278_source_merged_frozen_v3277_image_withheld_v3276_held",
+        "genuine_blockers": "v3276_held_v3277_held_v3278_image_checks_pending",
+        "validation_pr": "1358",
+    })
+    path = pending_promotion / "image-dev.json"
+    publication = json.loads(path.read_text(encoding="utf-8"))
+    publication.update(source_release="release/v3.278", source_commit="4a0d3aafb3f387cac43585a4cfafb66df871a713")
+    path.write_text(json.dumps(publication), encoding="utf-8")
+
+
+def test_v3278_image_request_preserves_prior_held_image(pending_promotion):
+    stage_v3278_image_request(pending_promotion)
+    checks.main()
+
+
+@pytest.mark.parametrize("document,field,value", [
+    ("demo", "promotion_candidate_image_digest", "sha256:" + "a" * 64),
+    ("demo", "promotion_readiness", "preflight_ready"),
+    ("build", "current_frozen_commit", "a" * 40),
+    ("image-dev.json", "source_commit", "a" * 40),
+    ("application-dev.json", "source_release", "release/v3.278"),
+])
+def test_v3278_image_request_rejects_lineage_drift(pending_promotion, document, field, value):
+    stage_v3278_image_request(pending_promotion)
+    if document in {"demo", "build"}:
+        amend_frontmatter(checks.RECORD if document == "demo" else checks.BUILD_RECORD, {field: value})
+    else:
+        path = pending_promotion / document
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data[field] = value
+        path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        checks.main()
+
+
 @pytest.mark.parametrize("document,field,value", [
     ("demo", "promotion_readiness", "accepted"),
     ("demo", "promotion_candidate_image_acceptance", "immutable_image_deployed_and_accepted"),

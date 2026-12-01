@@ -27,6 +27,10 @@ genuine_blocker: v3276_attempt_consumed_M365_listing_consistency_failure_specifi
 
 # SalCAPA development demonstration continuity
 
+## 30 November 2026 Central - v3.278 image request prepared; accepted runtime unchanged
+
+The one-report source correction passed PR #1357 and merged as `4a0d3aafb3f387cac43585a4cfafb66df871a713`. Marc separately approved `release/v3.278` at that exact commit, and independent branch readback matched. The new image activation requests only that frozen source. This continuity record deliberately keeps its promotion candidate at the prior published v3.276 image, held after the consumed failed deployment, until a new protected publication and digest readback actually succeed. Its application activation remains on v3.276, and the accepted app/worker rollback remains v3.223. Frozen checks, image PR checks, exact-head owner approval, protected publication and new deployment acceptance remain separate. No public purchase, live payment, intake, reader, report issue or Wix edit is authorized by this request.
+
 ## 15 November 2026 Central - PR #1236 merged; bounded metadata observations retained
 
 Marc authorized exact PR #1236 head `b7eb5e34aa96ccfa9013bc7fc960e0dd15d84782`, ready/merge and continued read-only intake diagnosis, explicitly retaining the disabled reader and assessment hold. All eight applicable PR jobs passed and two protected-operation jobs were correctly skipped before squash merge `8d1086f784f88e31c68e7b969a6415b621c637fc`. Key approved blobs matched after merge and all five governing records were re-read. No deployment, image publication, workflow replay, access grant or assessment action occurred.
