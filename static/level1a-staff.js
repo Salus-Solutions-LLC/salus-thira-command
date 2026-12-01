@@ -133,7 +133,16 @@ async function level1aStaffView(){
       const reviewDone=current.review?.decision==='Reviewed';
       const reviewStatus=charterDone&&reviewDone?'Recorded':
         current.conformance||current.review?'In progress':'Waiting';
-      const issueStatus=workspace.issue?'Done':'Waiting for integrated report';
+      const issueStatus=workspace.issue
+        ? report?.status==='Issued'?'Done':'Retained internally'
+        : key==='SalCAPA'?'Waiting':'Waiting for reconciliation';
+      const issueTitle=key==='SalCAPA'||report?.status==='Issued'
+        ? 'Separate issue decision':'Internal source reconciliation';
+      const issueNote=report?.status==='Issued'&&key!=='SalCAPA'
+        ? 'This historical report was issued under the earlier delivery model.'
+        : key==='SalCAPA'
+        ? 'Marc’s integrated-report issue decision appears below the four cards.'
+        : 'This analytical record supports the integrated report and is not a client download.';
       const step=(number,title,status,body)=>`<li class="level1a-report-step">
         <div class="level1a-report-step-heading"><strong>${number}. ${title}</strong><span class="level1a-step-status">${status}</span></div>${body}</li>`;
       return `<section class="card"><h3>${label}</h3><p class="subtle">Controlled template: ${esc(template)}</p>
@@ -143,7 +152,7 @@ async function level1aStaffView(){
           ${step(2,'Register cleared Word draft',registerStatus,finalButton)}
           ${step(3,'Add page-review evidence',evidenceStatus,`${qaHeld}${qaFinalize}${qaForm}`)}
           ${step(4,'Record Charter and human review',reviewStatus,`${matrixForm}${humanReview}`)}
-          ${step(5,'Separate issue decision',issueStatus,'<p class="subtle">The analytical-record checks and Marc’s integrated-report issue decision appear below the four cards.</p>')}
+          ${step(5,issueTitle,issueStatus,`<p class="subtle">${issueNote}</p>`)}
         </ol>
         <details class="level1a-report-details"><summary>Version, screening, and review details</summary>
           ${reportText}${scanText}${qaText}${conformanceText}${reviewText}</details>
