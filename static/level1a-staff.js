@@ -181,7 +181,7 @@ async function level1aStaffView(){
           <button class="btn" type="submit">Issue integrated SalCAPA report</button>
         </form></details>`:'';
     const issuedText=workspace.issue
-      ? `<p><strong>Latest issued packet:</strong> ${Number(workspace.issue.id)} · SHA-256 <code>${esc(workspace.issue.record_sha256)}</code>. A qualified successor requires four new exact draft versions and a separate issue decision. Named buyer delivery and acknowledgment still require verification.</p>`:'';
+      ? `<p><strong>Latest issued packet:</strong> ${Number(workspace.issue.id)} · SHA-256 <code>${esc(workspace.issue.record_sha256)}</code>. A qualified successor requires new exact versions for changed records and a separate issue decision. Named buyer delivery and acknowledgment still require verification.</p>`:'';
     $('#content').innerHTML=`
       <div class="card cop-hero"><span>Salus staff · Level 1A Assessment</span><h2>Prepare the four controlled reports</h2>
         <p>Use the existing paid order. Stage each exact Word file for private screening, then register only a cleared version. Drafts remain staff-only; a separate human issue decision is required.</p></div>
