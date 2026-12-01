@@ -36,6 +36,14 @@ class M365IntakeError(RuntimeError):
     """A fail-closed Microsoft 365 intake error safe for internal handling."""
 
 
+class M365IntakeConsistencyError(M365IntakeError):
+    """Fixed mismatch fields; never retain source metadata in the exception."""
+
+    def __init__(self, failed_fields: tuple[str, ...]):
+        super().__init__("Governed Microsoft 365 item changed after listing")
+        self.failed_fields = failed_fields
+
+
 class M365RouteError(M365IntakeError):
     """Source has no approved enterprise route within the pending subtree."""
 
@@ -357,15 +365,17 @@ class GovernedM365Intake:
             raise M365IntakeError("Governed Microsoft 365 item could not be read")
         current = response.json()
         parent = current.get("parentReference") or {}
-        if (
-            current.get("id") != item_id
-            or current.get("name") != item["name"]
-            or current.get("eTag") != item["etag"]
-            or current.get("size") != item["size"]
-            or parent.get("id") not in self._listed_folder_ids
-            or self._listed_items.get(item_id) != item
-        ):
-            raise M365IntakeError("Governed Microsoft 365 item changed after listing")
+        mismatches = (
+            ("id", current.get("id") != item_id),
+            ("name", current.get("name") != item["name"]),
+            ("etag", current.get("eTag") != item["etag"]),
+            ("size", current.get("size") != item["size"]),
+            ("parent_boundary", parent.get("id") not in self._listed_folder_ids),
+            ("listed_snapshot", self._listed_items.get(item_id) != item),
+        )
+        failed_fields = tuple(name for name, failed in mismatches if failed)
+        if failed_fields:
+            raise M365IntakeConsistencyError(failed_fields)
         content = self._read_allowed_item(item)
         return GovernedM365Document(
             item_id=item_id, name=item["name"], relative_path=item["relative_path"],

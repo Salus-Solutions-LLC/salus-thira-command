@@ -15,6 +15,7 @@ from tools import m365_intake_metadata_diagnostic as diagnostic
 
 SOURCE = "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
 OLD = "5dff59b381a0c455f99c6f15d0e2a37c273f4056"
+CURRENT_SOURCE_SHA256 = "8e4adbaca604f94e1796bc0619dc17ab2afd8e3999fdbdee38d4c227a15ee8ca"
 PRIVATE = "FICTIONAL_PRIVATE_SENTINEL"
 
 
@@ -61,11 +62,15 @@ class MetadataDiagnosticTests(unittest.TestCase):
         self.assertFalse({n.func.attr for n in ast.walk(tree)
                           if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)} & forbidden)
 
-    def test_source_and_listing_pins_match_governed_candidate(self):
+    def test_frozen_diagnostic_pin_and_current_listing_contract(self):
         source = (diagnostic.ROOT / "salcapa_m365_intake.py").read_bytes().replace(b"\r\n", b"\n")
         method = next(n for n in ast.walk(ast.parse(source)) if isinstance(n, ast.FunctionDef) and n.name == "list_files")
         module = ast.Module(body=[method], type_ignores=[])
-        self.assertEqual(hashlib.sha256(source).hexdigest(), diagnostic.PINS[SOURCE][0])
+        # The frozen diagnostic remains pinned to v3.276. The current source
+        # changes only the rejection reason and gets its own exact hash.
+        self.assertEqual(diagnostic.PINS[SOURCE][0],
+                         "6eb7e3232274929e6f45d3fe45ef60bc253696404cb8a1a428f4560f96023c63")
+        self.assertEqual(hashlib.sha256(source).hexdigest(), CURRENT_SOURCE_SHA256)
         self.assertEqual(hashlib.sha256(ast.dump(module, include_attributes=False).encode()).hexdigest(), diagnostic.PINS[SOURCE][1])
 
     def run_probe(self, intake=None, source=SOURCE, retain=None, **kwargs):
