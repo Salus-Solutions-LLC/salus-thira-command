@@ -1,0 +1,278 @@
+name: SalCAPA v3.278 guarded Level 1A public activation
+
+# Publishing this workflow alone changes nothing. A separately reviewed,
+# evidence-filled activation receipt is the only push trigger.
+on:
+  push:
+    branches:
+      - development/salcapa-platform
+    paths:
+      - deploy/azure/activations/level1a-public-v3278.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected public activation review gate passed.'
+
+  activate:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RESOURCE_GROUP: rg-salcapa-dev
+      APP_NAME: salcapa-dev-b48224
+      WORKER_NAME: salcapa-dev-b48224-scan-worker
+      EXPECTED_IMAGE: salcapadevb48224acr.azurecr.io/salcapa@sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
+      EXPECTED_SUBSCRIPTION: 076f90cd-cc6a-4547-a4ff-de3fc1825472
+      EXPECTED_TENANT: e06fd260-a201-44da-b03b-9cde7e119d04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify separately approved launch receipt
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          jq -e --arg image "$EXPECTED_IMAGE" '
+            .schema==1 and .release=="v3.278" and .image==$image and
+            .source_cutoff_verified==true and
+            .integrated_report_issued==true and
+            .buyer_acknowledged==true and
+            .wix_one_report_page_verified==true and
+            .stripe_live_webhook_verified==true and
+            ([.evidence.source_cutoff,.evidence.report_issue,
+              .evidence.buyer_acknowledgment,.evidence.wix_page,
+              .evidence.stripe_webhook] | all(type=="string" and length>12))
+          ' deploy/azure/activations/level1a-public-v3278.json >/dev/null
+          echo 'Approved activation receipt contains all five evidence references.'
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify pinned Azure and protected pilot prestate
+        id: preflight
+        run: |
+          set -euo pipefail
+          test "${{ vars.AZURE_RESOURCE_GROUP }}" = "$RESOURCE_GROUP"
+          test "${{ vars.AZURE_SUBSCRIPTION_ID }}" = "$EXPECTED_SUBSCRIPTION"
+          test "${{ vars.AZURE_TENANT_ID }}" = "$EXPECTED_TENANT"
+          test "$(az account show --query id -o tsv)" = "$EXPECTED_SUBSCRIPTION"
+          test "$(az account show --query tenantId -o tsv)" = "$EXPECTED_TENANT"
+          az containerapp show -g "$RESOURCE_GROUP" -n "$APP_NAME" -o json > "$RUNNER_TEMP/app-before.json"
+          az containerapp job show -g "$RESOURCE_GROUP" -n "$WORKER_NAME" -o json > "$RUNNER_TEMP/worker-before.json"
+          jq -e --arg image "$EXPECTED_IMAGE" '
+            def val($n): ([.properties.template.containers[0].env[] | select(.name==$n) | .value] | last) // "";
+            .properties.template.containers[0].image==$image and
+            .properties.latestRevisionName!="" and
+            val("SALUS_CUSTOMER_OIDC_ENABLED")=="1" and
+            (val("SALUS_LEVEL1A_PILOT_EMAIL")|ascii_downcase)=="mduncan@salus.solutions" and
+            (val("SALUS_LEVEL1A_PILOT_OBJECT_ID")|ascii_downcase)=="69ef2327-049a-4886-b18f-cada64b0d120" and
+            val("SALUS_LEVEL1A_ORDER_DRAFT_ENABLED")=="1" and
+            val("SALUS_LEVEL1A_CHECKOUT_ENABLED")=="1" and
+            val("SALUS_LEVEL1A_TEST_CHECKOUT_ONLY")=="1" and
+            val("SALUS_LEVEL1A_INTAKE_ENABLED")=="1" and
+            val("SALUS_LEVEL1A_UPLOAD_ENABLED")=="1" and
+            val("SALUS_PACKAGE_SCAN_MODE")=="defender" and
+            val("SALUS_PACKAGE_SCANNER_ACCEPTED")=="1" and
+            (val("SALUS_LEVEL1A_SOLO_REVIEWER_EMAIL")|ascii_downcase)=="mduncan@salus.solutions" and
+            (val("SALUS_LEVEL1A_SOLO_REVIEWER_OBJECT_ID")|ascii_downcase)=="4ece14da-ada7-401d-91d0-36d27f77aaf5" and
+            val("SALUS_LEVEL1A_SOLO_REVIEW_ORDER_ID")=="10" and
+            (val("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED")=="" or val("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED")=="0")
+          ' "$RUNNER_TEMP/app-before.json" >/dev/null
+          jq -e --arg image "$EXPECTED_IMAGE" '
+            .properties.template.containers[0].image==$image and
+            .properties.configuration.triggerType=="Schedule" and
+            .properties.configuration.scheduleTriggerConfig.cronExpression=="*/5 * * * *"
+          ' "$RUNNER_TEMP/worker-before.json" >/dev/null
+          ACCOUNT_ID="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.Storage/storageAccounts/salcapadevb48224scan"
+          az rest --method GET --url "https://management.azure.com$ACCOUNT_ID/blobServices/default?api-version=2023-05-01" -o json > "$RUNNER_TEMP/blob-service.json"
+          jq -e '.properties.isVersioningEnabled==true and .properties.deleteRetentionPolicy.enabled==true' "$RUNNER_TEMP/blob-service.json" >/dev/null
+          az rest --method GET --url "https://management.azure.com$ACCOUNT_ID/providers/Microsoft.Security/defenderForStorageSettings/current?api-version=2025-06-01" -o json > "$RUNNER_TEMP/defender.json"
+          jq -e '.properties.isEnabled==true and .properties.malwareScanning.onUpload.isEnabled==true and .properties.malwareScanning.scanResultsEventGridTopicResourceId!=""' "$RUNNER_TEMP/defender.json" >/dev/null
+          ALERT_ROOT="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.Insights"
+          ACTION_ID="$ALERT_ROOT/actionGroups/salcapa-dev-b48224-scan-alerts-v2"
+          az rest --method GET --url "https://management.azure.com$ACTION_ID?api-version=2023-01-01" -o json > "$RUNNER_TEMP/scan-alert-group.json"
+          jq -e '.properties.enabled==true and (.properties.emailReceivers|length)==1 and ((.properties.emailReceivers[0].emailAddress|ascii_downcase)=="mduncan@salus.solutions")' "$RUNNER_TEMP/scan-alert-group.json" >/dev/null
+          for NAME in salcapa-dev-b48224-scan-result-worker-failed salcapa-dev-b48224-scan-inventory-failed; do
+            az rest --method GET --url "https://management.azure.com$ALERT_ROOT/metricAlerts/$NAME?api-version=2018-03-01" -o json > "$RUNNER_TEMP/$NAME.json"
+            jq -e --arg action "$ACTION_ID" '.properties.enabled==true and .properties.severity==2 and (.properties.actions|length)==1 and ((.properties.actions[0].actionGroupId|ascii_downcase)==($action|ascii_downcase))' "$RUNNER_TEMP/$NAME.json" >/dev/null
+          done
+          for NAME in salcapa-dev-b48224-scan-result-worker-missed salcapa-dev-b48224-scan-inventory-missed; do
+            az rest --method GET --url "https://management.azure.com$ALERT_ROOT/scheduledQueryRules/$NAME?api-version=2023-12-01" -o json > "$RUNNER_TEMP/$NAME.json"
+            jq -e --arg action "$ACTION_ID" '.properties.enabled==true and .properties.severity==2 and (.properties.actions.actionGroups|length)==1 and ((.properties.actions.actionGroups[0]|ascii_downcase)==($action|ascii_downcase))' "$RUNNER_TEMP/$NAME.json" >/dev/null
+          done
+          echo "before_revision=$(jq -r '.properties.latestRevisionName' "$RUNNER_TEMP/app-before.json")" >> "$GITHUB_OUTPUT"
+          echo 'Pinned app, worker, protected pilot, quarantine, Defender and single alert route verified.'
+      - name: Grant vault-only secret read for live-mode check
+        env:
+          EXPECTED_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+        run: |
+          set -euo pipefail
+          VAULT_SCOPE="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/$RESOURCE_GROUP/providers/Microsoft.KeyVault/vaults/salcapa-dev-b48224-kv"
+          DEPLOYMENT_OBJECT_ID="$(python - <<'PY'
+          import base64,json,os,subprocess,uuid
+          token=subprocess.run(['az','account','get-access-token','--resource','https://vault.azure.net','--query','accessToken','-o','tsv'],capture_output=True,text=True,check=True).stdout.strip()
+          claims=json.loads(base64.urlsafe_b64decode(token.split('.')[1]+'==='))
+          if (claims.get('appid') or claims.get('azp','')).lower()!=os.environ['EXPECTED_CLIENT_ID'].lower():
+              raise SystemExit('Azure deployment identity mismatch')
+          print(str(uuid.UUID(claims['oid'])))
+          PY
+          )"
+          GRANT_UUID="$(python -c 'import os,uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,"salus-level1a-public:"+os.environ["GITHUB_RUN_ID"]+":"+os.environ["GITHUB_RUN_ATTEMPT"]))')"
+          printf 'VAULT_GRANT_UUID=%s\nVAULT_GRANT_SCOPE=%s\n' "$GRANT_UUID" "$VAULT_SCOPE" >> "$GITHUB_ENV"
+          test "$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)" = 0
+          az role assignment create --name "$GRANT_UUID" --assignee-object-id "$DEPLOYMENT_OBJECT_ID" --assignee-principal-type ServicePrincipal --role 'Key Vault Secrets User' --scope "$VAULT_SCOPE" --only-show-errors -o none
+      - name: Check live Stripe modes without displaying secrets
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import subprocess,time
+          deadline=time.monotonic()+600
+          for name,prefixes in [('salus-stripe-live-secret-key',('sk_live_','rk_live_')),('salus-stripe-live-webhook-secret',('whsec_',))]:
+              while True:
+                  result=subprocess.run(['az','keyvault','secret','show','--vault-name','salcapa-dev-b48224-kv','--name',name,'--query','value','-o','tsv'],capture_output=True,text=True)
+                  if result.returncode==0 or time.monotonic()+30>=deadline:
+                      break
+                  time.sleep(30)
+              if result.returncode or not result.stdout.strip().startswith(prefixes):
+                  raise SystemExit('Live Stripe secret check failed for '+name)
+          print('Live Stripe key and webhook signing-secret modes verified; values withheld.')
+          PY
+      - name: Remove temporary vault access
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VAULT_GRANT_UUID:-}" ]; then exit 0; fi
+          ASSIGNMENT_ID="$VAULT_GRANT_SCOPE/providers/Microsoft.Authorization/roleAssignments/$VAULT_GRANT_UUID"
+          for ATTEMPT in {1..12}; do
+            az role assignment delete --ids "$ASSIGNMENT_ID" --only-show-errors >/dev/null 2>&1 || true
+            sleep 10
+            if test "$(az role assignment list --scope "$VAULT_GRANT_SCOPE" --query "[?name=='$VAULT_GRANT_UUID'] | length(@)" -o tsv)" = 0; then
+              echo 'Temporary vault access removed and verified.'
+              exit 0
+            fi
+          done
+          echo 'Temporary vault access removal could not be verified.' >&2
+          exit 1
+      - name: Open only public live Level 1A access
+        id: change
+        run: |
+          set -euo pipefail
+          az containerapp update -g "$RESOURCE_GROUP" -n "$APP_NAME" --set-env-vars \
+            SALUS_LEVEL1A_PILOT_EMAIL= \
+            SALUS_LEVEL1A_PILOT_OBJECT_ID= \
+            SALUS_LEVEL1A_TEST_CHECKOUT_ONLY=0 \
+            SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED=1 \
+            --only-show-errors -o none
+      - name: Verify public revision and purchase mode
+        env:
+          BEFORE_REVISION: ${{ steps.preflight.outputs.before_revision }}
+        run: |
+          set -euo pipefail
+          for ATTEMPT in {1..30}; do
+            az containerapp show -g "$RESOURCE_GROUP" -n "$APP_NAME" -o json > "$RUNNER_TEMP/app-after.json"
+            if jq -e --arg image "$EXPECTED_IMAGE" --arg before "$BEFORE_REVISION" '
+              def val($n): ([.properties.template.containers[0].env[] | select(.name==$n) | .value] | last) // "";
+              .properties.template.containers[0].image==$image and
+              .properties.latestRevisionName!=$before and
+              val("SALUS_LEVEL1A_PILOT_EMAIL")=="" and
+              val("SALUS_LEVEL1A_PILOT_OBJECT_ID")=="" and
+              val("SALUS_LEVEL1A_TEST_CHECKOUT_ONLY")=="0" and
+              val("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED")=="1" and
+              val("SALUS_LEVEL1A_SOLO_REVIEW_ORDER_ID")=="10"
+            ' "$RUNNER_TEMP/app-after.json" >/dev/null; then
+              fqdn="$(jq -r '.properties.configuration.ingress.fqdn' "$RUNNER_TEMP/app-after.json")"
+              code="$(curl --connect-timeout 5 --max-time 15 -sS -o "$RUNNER_TEMP/ready.json" -w '%{http_code}' "https://$fqdn/health/ready" || true)"
+              if test "$code" = 200; then
+                mode_code="$(curl --connect-timeout 5 --max-time 15 -sS -o "$RUNNER_TEMP/mode.json" -w '%{http_code}' "https://$fqdn/api/system/mode" || true)"
+                if test "$mode_code" = 200 && jq -e '.level1a_purchase_available==true' "$RUNNER_TEMP/mode.json" >/dev/null; then
+                  echo 'New live-checkout revision and purchase mode are ready; staff order remains pinned.'
+                  exit 0
+                fi
+              fi
+            fi
+            sleep 10
+          done
+          echo 'Public revision did not reach verified ready state.' >&2
+          exit 1
+      - name: Restore named-buyer test boundary after failed activation
+        if: ${{ failure() && steps.preflight.outcome == 'success' && steps.change.outcome != 'skipped' }}
+        run: |
+          set -euo pipefail
+          az containerapp update -g "$RESOURCE_GROUP" -n "$APP_NAME" --set-env-vars \
+            SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED=0 \
+            SALUS_LEVEL1A_TEST_CHECKOUT_ONLY=1 \
+            SALUS_LEVEL1A_PILOT_EMAIL=MDuncan@Salus.Solutions \
+            SALUS_LEVEL1A_PILOT_OBJECT_ID=69ef2327-049a-4886-b18f-cada64b0d120 \
+            --only-show-errors -o none
+          az containerapp show -g "$RESOURCE_GROUP" -n "$APP_NAME" -o json > "$RUNNER_TEMP/app-restored.json"
+          jq -e '
+            def val($n): ([.properties.template.containers[0].env[] | select(.name==$n) | .value] | last) // "";
+            val("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED")=="0" and
+            val("SALUS_LEVEL1A_TEST_CHECKOUT_ONLY")=="1" and
+            (val("SALUS_LEVEL1A_PILOT_EMAIL")|ascii_downcase)=="mduncan@salus.solutions" and
+            (val("SALUS_LEVEL1A_PILOT_OBJECT_ID")|ascii_downcase)=="69ef2327-049a-4886-b18f-cada64b0d120"
+          ' "$RUNNER_TEMP/app-restored.json" >/dev/null
+          echo 'Named-buyer test boundary restored.'
+
+  cleanup:
+    if: ${{ always() && needs.authorize.result == 'success' }}
+    needs: [authorize, activate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify temporary vault access is absent
+        run: |
+          set -euo pipefail
+          test "${{ vars.AZURE_SUBSCRIPTION_ID }}" = '076f90cd-cc6a-4547-a4ff-de3fc1825472'
+          test "${{ vars.AZURE_TENANT_ID }}" = 'e06fd260-a201-44da-b03b-9cde7e119d04'
+          test "$(az account show --query id -o tsv)" = '076f90cd-cc6a-4547-a4ff-de3fc1825472'
+          VAULT_SCOPE="/subscriptions/076f90cd-cc6a-4547-a4ff-de3fc1825472/resourceGroups/rg-salcapa-dev/providers/Microsoft.KeyVault/vaults/salcapa-dev-b48224-kv"
+          GRANT_UUID="$(python -c 'import os,uuid; print(uuid.uuid5(uuid.NAMESPACE_URL,"salus-level1a-public:"+os.environ["GITHUB_RUN_ID"]+":"+os.environ["GITHUB_RUN_ATTEMPT"]))')"
+          ASSIGNMENT_ID="$VAULT_SCOPE/providers/Microsoft.Authorization/roleAssignments/$GRANT_UUID"
+          for ATTEMPT in {1..12}; do
+            if test "$(az role assignment list --scope "$VAULT_SCOPE" --query "[?name=='$GRANT_UUID'] | length(@)" -o tsv)" = 0; then
+              echo 'Temporary vault access is absent.'
+              exit 0
+            fi
+            az role assignment delete --ids "$ASSIGNMENT_ID" --only-show-errors >/dev/null 2>&1 || true
+            sleep 10
+          done
+          echo 'Temporary vault access remains; manual cleanup required.' >&2
+          az containerapp update -g rg-salcapa-dev -n salcapa-dev-b48224 --set-env-vars \
+            SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED=0 \
+            SALUS_LEVEL1A_TEST_CHECKOUT_ONLY=1 \
+            SALUS_LEVEL1A_PILOT_EMAIL=MDuncan@Salus.Solutions \
+            SALUS_LEVEL1A_PILOT_OBJECT_ID=69ef2327-049a-4886-b18f-cada64b0d120 \
+            --only-show-errors -o none
+          az containerapp show -g rg-salcapa-dev -n salcapa-dev-b48224 -o json > "$RUNNER_TEMP/app-reclosed.json"
+          jq -e '
+            def val($n): ([.properties.template.containers[0].env[] | select(.name==$n) | .value] | last) // "";
+            val("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED")=="0" and
+            val("SALUS_LEVEL1A_TEST_CHECKOUT_ONLY")=="1" and
+            (val("SALUS_LEVEL1A_PILOT_EMAIL")|ascii_downcase)=="mduncan@salus.solutions"
+          ' "$RUNNER_TEMP/app-reclosed.json" >/dev/null
+          echo 'Public access reclosed after vault cleanup failure.' >&2
+          exit 1
