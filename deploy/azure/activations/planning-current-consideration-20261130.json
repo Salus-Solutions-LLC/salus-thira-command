@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "operation": "planning_current_consideration",
+  "activation_id": "planning-current-consideration-20261130",
+  "task_key": "salus-planning-current-20261130",
+  "allowed_attempts": 1,
+  "max_execution_seconds": 900,
+  "cpu": 0.25,
+  "memory_gib": 0.5,
+  "replica_retry_limit": 0,
+  "audit_receipt_insert_limit": 4,
+  "source_write_limit": 0,
+  "private_file_create_limit": 0,
+  "ddl_allowed": false,
+  "source_content_exported": false,
+  "reader_activation": false,
+  "processing_or_retry_resume": false,
+  "qualification_or_release_authority": false,
+  "production_deployment_authorized": false,
+  "source_root_sha256": "141efd153a289deedb8f8d94fe72ac83877087d03c197a859cf3b2312c937598",
+  "expected_protected_controls": {
+    "sha256": "c1c71d6adaecf3955608d106145efa68f927a414f8d65d5d30dfeec07c581be8",
+    "counts": {
+      "holds": 93,
+      "paused_candidates": 733,
+      "protected_candidates": 733,
+      "bulk_controls": 752,
+      "extraction_controls": 733
+    }
+  },
+  "guarded_sha256": {
+    ".github/workflows/salus-planning-current-20261130.yml": "c4ab61439ea896a8cbc9cb9b1863dd603c91d78b1e1a064c36c14ccbe5f24747",
+    "deploy/azure/activations/source-hold-snapshot-20261128.json": "123a9d3c663f3c435e25e4e8639075a46991b6a71fba4df08f9684efaa86239e",
+    "infra/azure/planning-current-consideration-job.bicep": "92db69be990aecef848b104df6a4cd9f9705ae6de6794f9378f50df334686589",
+    "salcapa_knowledge_consideration.py": "96acb49aef9b3a630ab7e16c52d5af855163508d775bfb38fd331056d0d82714",
+    "tests/test_planning_current_consideration.py": "953c54cb6196a757d16d22b2b36c3c412da886592ce9ca367d1c9444866dfef2",
+    "tests/test_planning_current_payload.py": "3138ce30c6447a614d914d7b7f44b063675074347ef65db35c9c46436a87be4c",
+    "tests/test_planning_current_postgres.py": "c9f3470f897f81eba4b84add3347f291525d6032302d18c929dbeca2b5dc300d",
+    "tests/test_source_hold_control_once.py": "ea7c941c016e22f4ecb00452083a88459d48d8e57696b2ac81be72db3b354b79",
+    "tools/knowledge_inventory_azure_transport.py": "2e6925ee37c7b5e7b4c61f8fc68dcb3c305b8890afbe1c2d56a9485b7a7062d3",
+    "tools/live_planning_evidence_search.py": "ddea8702a8ab114e9ad6b16f10f1f59efc57687cabd9bb7caac1c51bd1bc10e2",
+    "tools/planning_current_consideration.py": "8137d88ac93a8f9df1b65bf2e47fb20e5774ff351b2c438222b7a0f532c984eb",
+    "tools/planning_current_payload.py": "9952fa7e09af041034dc6a558e08d75a708ab90fcc8b3d61bdab64ac9407c3fc",
+    "tools/private_knowledge_manifest.py": "92a74ab4e8ec71a5249a7250e405d03248ec238aaa761ac656476001702e2303",
+    "tools/private_source_hold_snapshot.py": "6bd96b6f8e5d5b8159723dc8a79132ce8bcb8d726f6808f9639a2f053125daa0",
+    "tools/private_source_hold_snapshot_transport8.py": "1fb5e700e0fa48f2c6f5a960c1b335f696689c6cfa59d4e99e682821861d5b04",
+    "tools/source_hold_control_once.py": "32d3dd5c4ee19f2faaf8db83687739390c57d8bb04c9639047149828170782f6"
+  }
+}
