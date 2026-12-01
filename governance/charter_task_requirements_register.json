@@ -10,16 +10,16 @@
   ],
   "sources": {
     "AGENTS.md": "a9c87c093b445928e1d1798417b44a3ef24f9a0649505ae3ed2768f67e0e18b8",
-    "APPROVED_ARTIFACTS.md": "95938087d99ed622e86b1220bec3d9be1d6991350860462acd7c6c8a1022dd4f",
+    "APPROVED_ARTIFACTS.md": "a6aee23b4f47a43fb9a4b7278ad3bf1a24a5dca86bac662be1f655cc9eff4bd0",
     "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "c68d4f5b36b675431574332cdf519d8025188945cd4f778c1a12d79c7aca8641",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
     "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md": "a79c7eee5c871516d8c255430256d6db1fa95927be23953589d820386df88879",
     "SALUS_ASSESSMENT_REPORT_PURPOSE_AND_EDITORIAL_STANDARD.md": "918967ad5bf2a7c3657631ec175ace57f7ad28f7c1dc84ed37a17387acd997aa",
     "SALUS_ASSESSMENT_REVIEW_HISTORY_STANDARD.md": "647b6dbf3bf03242c3dcad648989bd4bf9627d1acea282557f8ce87773b55961",
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
-    "SALUS_CHAT_STARTUP_PROTOCOL.md": "87f5d64a003248cd0766b9c0f47d3e8c7e38fc5e094a264757a618dd86d8a984",
+    "SALUS_CHAT_STARTUP_PROTOCOL.md": "655b50d915804baf37d0fd2a31b2c8c9af52db2dcf7eb205701e454b37a52abd",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "8752a8a1f1dc5a13514d0da8992fb8241bb964e40c98f3a34ff0eca1d4078b85",
-    "SALUS_DECISION_REGISTER.md": "59966c64ecf7d943c4deffa3d6538c046de00d06ffc235dd5edad0d8c5c1388d",
+    "SALUS_DECISION_REGISTER.md": "dddc888cd72e67bfc88a74192626797dab95ca5846dc9be8c0de01058a334a2b",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "93c306729dffe3d18d19157be16c8dfb82b4963caa1c84b1012e1da07f04a917",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -33,7 +33,7 @@
     "SALUS_OSINT_SOURCES_LIBRARY.md": "e7e35750fc6cd20197fd42cb2e7a69026b1106a8956d1b2f968ea818c02dcf34",
     "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "e4a3fba736511339668011b4e273529d10ba201626a370acea008a3bc68c3116",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "d023c665eb2d59b15ac6200983989358e5fe7e16fc0e7f0e30e4e0096c2bf12a",
-    "SALUS_PROGRAM_CHARTER.md": "81d6b37661287678c0ad1c56f16bc894a8c8d883b8bbaec4952b9188bf92afeb",
+    "SALUS_PROGRAM_CHARTER.md": "5a6e7238f7d77a5aa6546e8878fc8a79594b1e1349e6a4fa489814c190807a0f",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
     "SALUS_REQUIRED_INFORMATION_AND_LENS_CROSSWALK.md": "e2a6c9f76dd33e291305fec43548ad0021a1cf44d0acaaa87f075bea57eb9409",
     "SALUS_RESEARCH_CAPTURE_AND_KNOWLEDGE_TRANSFER_STANDARD.md": "aa0ae006af695af39c14a5194e3a0568dcc3481eab4ffbf1b2d487c12ef9df19",
@@ -1590,6 +1590,30 @@
       "line": 191,
       "section": "Salus Solutions — Approved Artifact Register / Controlled Word formatting successor — 30 November 2026",
       "text_sha256": "10e34e9e544ef17f234a32a51d8c928da104e0c51745f6f24f402609b0284166",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8fe5222586fe12feebc857e8",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 193,
+      "section": "Salus Solutions — Approved Artifact Register / Explicit Charter requirement for bundle 1.3 — 30 November 2026",
+      "text_sha256": "5fa763096ed1dfffab3911ae163e55a6a8ebb1d51e0ef7587f1e36d3247aabec",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-199aa86d59a79146861c0863",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 195,
+      "section": "Salus Solutions — Approved Artifact Register / Explicit Charter requirement for bundle 1.3 — 30 November 2026",
+      "text_sha256": "f2bee20ce7444065dc519435faf0be026a5ac70dee1c5194838ed7654cbed8f1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6180b8911d8da0398eeb4ba5",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 197,
+      "section": "Salus Solutions — Approved Artifact Register / Explicit Charter requirement for bundle 1.3 — 30 November 2026",
+      "text_sha256": "e3ef5ed27a17231a0a9f317c3d474ae26d24466f2403d0d0e84fdd171b00730a",
       "decision_ids": []
     },
     {
@@ -5341,11 +5365,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-12abc203cc236759cfe632e2",
+      "id": "REQ-0c919e984e7d22846dd4e149",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
       "line": 338,
       "section": "SAL-D056 spatial-source startup check / Charter requirement for controlled assessment startup",
-      "text_sha256": "7103590f7b241b7cac0639a0c196c1a06594f1afb2efe24dc220a37ea7d828e7",
+      "text_sha256": "44658b7220c137333cc3e074af54c68b5b6667abf3ae752ebdefb8b66cc59485",
       "decision_ids": []
     },
     {
@@ -7934,6 +7958,30 @@
       "line": 386,
       "section": "Salus Solutions — Decision Register / Controlled Word formatting successor — 30 November 2026",
       "text_sha256": "10e34e9e544ef17f234a32a51d8c928da104e0c51745f6f24f402609b0284166",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-be9d6b095c25d96fc1dd3294",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 388,
+      "section": "Salus Solutions — Decision Register / Explicit Charter requirement for bundle 1.3 — 30 November 2026",
+      "text_sha256": "5fa763096ed1dfffab3911ae163e55a6a8ebb1d51e0ef7587f1e36d3247aabec",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-87773b7b076b614a4dea10d8",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 390,
+      "section": "Salus Solutions — Decision Register / Explicit Charter requirement for bundle 1.3 — 30 November 2026",
+      "text_sha256": "f2bee20ce7444065dc519435faf0be026a5ac70dee1c5194838ed7654cbed8f1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-5d8c4988f690c0703e43babf",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 392,
+      "section": "Salus Solutions — Decision Register / Explicit Charter requirement for bundle 1.3 — 30 November 2026",
+      "text_sha256": "e3ef5ed27a17231a0a9f317c3d474ae26d24466f2403d0d0e84fdd171b00730a",
       "decision_ids": []
     },
     {
@@ -16371,11 +16419,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-94f0770a5c08bf5c01c30c39",
+      "id": "REQ-f5a43ab98435771532044c61",
       "source": "SALUS_PROGRAM_CHARTER.md",
       "line": 5,
       "section": "Salus Solutions — Master Program Charter / Controlled assessment startup bundle and required guide [SALUS-ASSESSMENT-STARTUP-BUNDLE-001]",
-      "text_sha256": "56435b2fcb274abd3110ed775b6fec4e0c4654148399b1591b3de9306bc59694",
+      "text_sha256": "fc788228a41e90702a9fbb1878b7ca5637f9ceb52049e88ec11f4b1e68e8886d",
       "decision_ids": []
     },
     {
@@ -16419,11 +16467,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-a60b38549aa8149da501c986",
+      "id": "REQ-f70d6f86762ffa046322afef",
       "source": "SALUS_PROGRAM_CHARTER.md",
       "line": 17,
       "section": "Salus Solutions — Master Program Charter / Controlled assessment startup bundle and required guide [SALUS-ASSESSMENT-STARTUP-BUNDLE-001]",
-      "text_sha256": "23a3710d428d60f489eaa9e5c6ca77925417cf3b70697cd515dafad2932bac20",
+      "text_sha256": "2f2911e45f3d234bab1820fe16d5b0ff68c7d943700f7b270c1d2cf7e6bea449",
       "decision_ids": []
     },
     {
@@ -39438,5 +39486,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "a3c9cf72363bd3155244d60544f83569de4f81cdb794ee7bcf4e5a541ceea2fb"
+  "register_sha256": "917e9d7dcc52aa9466472e09889223a24962842097a2fff85651325edfa8dfa8"
 }
