@@ -82,6 +82,10 @@ def main() -> None:
     assert values["promotion_candidate_image_reference"].endswith(
         "@" + values["promotion_candidate_image_digest"]
     )
+    if values["promotion_candidate"] == "v3.278":
+        assert values["promotion_candidate_image_commit"] == "4a0d3aafb3f387cac43585a4cfafb66df871a713"
+        assert values["promotion_candidate_image_digest"] == "sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0"
+        assert values["promotion_candidate_image_workflow_run"] == "46578965551"
     assert values["deployment_workflow_run"].isdigit()
     assert values["promotion_candidate_image_workflow_run"].isdigit()
     assert DATE_TIME.fullmatch(values["promotion_candidate_image_published_at"])
@@ -258,6 +262,10 @@ def main() -> None:
         assert application["rollback_image_digest"] == rollback
         assert application["previous_application_image_digest"] == rollback
         assert application["previous_worker_image_digest"] == rollback
+        if values["promotion_candidate"] == "v3.278":
+            assert application["activation_key"] == "salcapa-v3.278-application-4a0d3aaf"
+            assert application["previous_application_image_digest"] == rollback
+            assert application["previous_worker_image_digest"] == rollback
     if values["promotion_candidate"] == values["current_stable_release"]:
         assert values["promotion_candidate_image_commit"] == values["current_stable_commit"]
     assert version(values["current_stable_release"]) >= version(values["deployed_release"])
