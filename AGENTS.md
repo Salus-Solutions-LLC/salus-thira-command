@@ -62,3 +62,8 @@ These instructions apply to every task and every type of work in this program, i
 ## Required guide at assessment startup
 
 Apply the required assessment walkthrough guide route in `SALUS_CHAT_STARTUP_PROTOCOL.md`. Verify/read the exact registered guide and retain real role/time/applicability evidence in the existing startup record before substantive assessment work. Keep blank readback pending until performed; current authority controls conflicts. No clock reset, review-count increment, source qualification, sending or reader authority follows from reading.
+
+
+## Charter assessment startup crosswalk
+
+Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in the Charter and its startup protocol crosswalk after governed promotion. Require the activated bundle and exact required guide, real read/applicability evidence, original clock and unchanged quality/qualification/release gates. Reuse verified unchanged assets; do not count reading as review or silently substitute an unpromoted successor.

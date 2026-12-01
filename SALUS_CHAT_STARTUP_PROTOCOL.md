@@ -331,3 +331,8 @@ At delivery planning, apply SAL-LESSON-WORD-DELIVERY-001 in `SALUS_ASSESSMENT_LE
 ## Required assessment walkthrough guide
 
 For every future Salus assessment, read the current registered Salus 24 Hour Assessment Guide under `required_startup_references` in `templates/assessment_word_templates_manifest.json` before substantive work. Verify its hash/version and record actual reader role/time/applicability in `required_startup_guide` in the restricted startup record. Reconcile conflicts with current governing records/checklist; record a missing or unreadable guide as a startup gap. Reading does not reset the original 24-hour clock, complete assessment reviews, qualify sources or grant release authority. Preserve all holds. This guide registration takes effect with checked promotion and matching bundle activation.
+
+
+## Charter requirement for controlled assessment startup
+
+Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in `SALUS_PROGRAM_CHARTER.md` for every future Salus assessment after its governed promotion. Use activated bundle 1.2 and its required registered guide unless a controlled successor has separately completed approval/promotion/activation. Preserve actual guide-reading evidence, the original 24-hour clock, prerequisite/source/quality controls and all human release and reader holds. Bundle 1.2 is already promoted and locally active; this Charter amendment does not require regeneration or reactivation.
