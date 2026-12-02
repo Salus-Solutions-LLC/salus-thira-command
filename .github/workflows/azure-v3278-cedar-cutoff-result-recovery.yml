@@ -1,0 +1,121 @@
+name: SalCAPA v3.278 Cedar cutoff result recovery
+
+on:
+  push:
+    branches:
+      - development/salcapa-platform
+    paths:
+      - '.github/workflows/azure-v3278-cedar-cutoff-result-recovery.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-v3278-cedar-cutoff-result-recovery
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected read-only Cedar cutoff result recovery approved.'
+
+  recover:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact historical scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git show e957db1cb6ee93d8d168f8947ff9108944da6bc8:.github/workflows/azure-v3278-cedar-source-cutoff.yml | grep -c 'cedar_source_cutoff_')" -ge 2
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Read only the original execution result
+        env:
+          EXPECTED_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          EXPECTED_TENANT: ${{ vars.AZURE_TENANT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$EXPECTED_SUBSCRIPTION" = '076f90cd-cc6a-4547-a4ff-de3fc1825472'
+          test "$EXPECTED_TENANT" = 'e06fd260-a201-44da-b03b-9cde7e119d04'
+          test "$(az account show --query id -o tsv)" = "$EXPECTED_SUBSCRIPTION"
+          test "$(az account show --query tenantId -o tsv)" = "$EXPECTED_TENANT"
+          execution='salcapa-dev-b48224-scan-inv-o6vfqk0'
+          marker='cedar_source_cutoff_46727828761='
+          az containerapp job execution list -g rg-salcapa-dev -n salcapa-dev-b48224-scan-inv -o json > "$RUNNER_TEMP/executions.json"
+          status="$(jq -r --arg n "$execution" '[.[] | select(.name==$n) | .properties.status] | first // empty' "$RUNNER_TEMP/executions.json")"
+          test "$status" = Succeeded
+          echo 'original_private_execution_succeeded=true'
+          az containerapp job show -g rg-salcapa-dev -n salcapa-dev-b48224-scan-inv -o json > "$RUNNER_TEMP/job.json"
+          container="$(jq -r '.properties.template.containers[0].name' "$RUNNER_TEMP/job.json")"
+          test -n "$container" && test "$container" != null
+          # Never print raw job logs. Only the fixed Boolean record is permitted to reach the run log.
+          az containerapp job logs show -g rg-salcapa-dev -n salcapa-dev-b48224-scan-inv \
+            --execution "$execution" --container "$container" --tail 200 --format text \
+            --only-show-errors > "$RUNNER_TEMP/private-logs.txt" 2> "$RUNNER_TEMP/log-error.txt" || true
+          workspace="$(az monitor log-analytics workspace show -g rg-salcapa-dev -n salcapa-dev-b48224-logs --query customerId -o tsv)"
+          test -n "$workspace"
+          for table in ContainerAppConsoleLogs ContainerAppConsoleLogs_CL; do
+            query="$table | where TimeGenerated between(datetime(2026-12-01T19:34:00Z)..datetime(2026-12-01T19:42:00Z)) | extend SafeLog=tostring(column_ifexists('Log','')) | extend LegacyLog=tostring(column_ifexists('Log_s','')) | where SafeLog contains '$marker' or LegacyLog contains '$marker' | project SafeLog,LegacyLog | take 10"
+            az monitor log-analytics query --workspace "$workspace" --analytics-query "$query" -o json > "$RUNNER_TEMP/$table.json" 2> "$RUNNER_TEMP/$table.err" || true
+          done
+          python - "$RUNNER_TEMP" "$marker" <<'PY'
+          import json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1]); marker=sys.argv[2]
+          expected={'cedar_source_identity_verified','ledger_rows_bounded',
+                    'later_level1a_upload_present','later_level1a_pending_present',
+                    'later_package_upload_present','later_package_pending_present',
+                    'later_assessment_evidence_present','later_evidence_attachment_present'}
+          matches=[]
+          def consider(line):
+              if marker not in line: return
+              try: value=json.loads(line.split(marker,1)[1].strip())
+              except ValueError: return
+              if isinstance(value,dict) and set(value)==expected and all(type(v) is bool for v in value.values()):
+                  matches.append(value)
+          for line in (root/'private-logs.txt').read_text(encoding='utf-8',errors='replace').splitlines():
+              consider(line)
+          for table in ('ContainerAppConsoleLogs','ContainerAppConsoleLogs_CL'):
+              path=root/(table+'.json')
+              if not path.exists(): continue
+              value=json.loads(path.read_text(encoding='utf-8'))
+              if isinstance(value,dict) and 'tables' in value:
+                  for tab in value.get('tables',[]):
+                      cols=[c.get('name') for c in tab.get('columns',[])]
+                      rows=[dict(zip(cols,r)) for r in tab.get('rows',[])]
+                      for row in rows: consider(str(row.get('SafeLog') or row.get('LegacyLog') or ''))
+              else:
+                  rows=value if isinstance(value,list) else value.get('value',[])
+                  for row in rows: consider(str(row.get('SafeLog') or row.get('LegacyLog') or ''))
+          distinct={json.dumps(m,sort_keys=True) for m in matches}
+          if len(distinct)!=1:
+              print('historical_cutoff_result_verified=false')
+              print('direct_execution_log_present='+str(bool((root/'private-logs.txt').stat().st_size)).lower())
+              print('analytics_modern_query_succeeded='+str((root/'ContainerAppConsoleLogs.err').stat().st_size==0).lower())
+              print('analytics_legacy_query_succeeded='+str((root/'ContainerAppConsoleLogs_CL.err').stat().st_size==0).lower())
+              raise SystemExit(1)
+          result=matches[0]
+          if not result['cedar_source_identity_verified'] or not result['ledger_rows_bounded']:
+              print('historical_cutoff_identity_or_bound_failed=true')
+              raise SystemExit(1)
+          print('historical_cutoff_result_verified=true')
+          print('cedar_source_cutoff_result='+json.dumps(result,sort_keys=True))
+          PY
