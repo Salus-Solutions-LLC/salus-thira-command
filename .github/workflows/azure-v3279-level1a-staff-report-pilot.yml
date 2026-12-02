@@ -2,6 +2,7 @@
 name: SalCAPA v3.279 single-operator Level 1A staff report pilot
 
 on:
+  workflow_dispatch: # Recovery if GitHub drops the merge push; guarded preflight still applies.
   push:
     branches:
       - development/salcapa-platform
