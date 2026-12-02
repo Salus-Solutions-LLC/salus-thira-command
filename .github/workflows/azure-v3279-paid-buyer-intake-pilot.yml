@@ -1,4 +1,4 @@
-# Guarded named-buyer pilot; no payment or upload is initiated by this workflow.
+# Guarded named-buyer test-only pilot; no payment or upload is initiated by this workflow.
 name: SalCAPA v3.279 protected paid-buyer intake and scanner pilot
 
 on:
