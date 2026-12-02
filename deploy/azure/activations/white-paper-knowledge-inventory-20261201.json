@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "task": "SALUS-WHITE-PAPER-24H-MERGE-20261128",
+  "activation": "white-paper-knowledge-inventory-20261201",
+  "limits": {
+    "attempts": 1,
+    "database_writes": 0,
+    "new_consideration_receipts": 0,
+    "private_encrypted_files": 1,
+    "execution_seconds": 900,
+    "observation_seconds": 780,
+    "replica_retries": 0,
+    "encrypted_bytes": 8000000
+  },
+  "bindings": {
+    "source_root_sha256": "141efd153a289deedb8f8d94fe72ac83877087d03c197a859cf3b2312c937598",
+    "destination_sha256": "5a9dc95b416ecc87bb4fda81de576357e1093bf25353633fd7622f0db4ec098b",
+    "owner_sha256": "a9b81862805bffc6453c8c59f786ba13ada6a4006cc00a95d2855382c46ec1db",
+    "public_key_sha256": "a18f402eecfb26eea18a97f8adad6b9f9650f9381cfd1f7ddf9dd4a8b2165e43",
+    "receipt_sha256": "de8c8165668f156487e6226db1471eba7804e7d4bb4420fd2faab02dd25f94b3",
+    "runtime_image": "salcapadevb48224acr.azurecr.io/salcapa@sha256:a73dfa6e44c6bd4b1aa21f0884e0f18a8ab8b228c3fb3b98b6aaa13094c196a9",
+    "app": {
+      "resourceFp": "29c9ae51a88d0f94bb72e9860fdc65e21965542767d137bf24a19b93d302763a",
+      "identityFp": "31147d29ee362e2ad084c02c86a4c4013f18bfe5bdbaa8a33676e763de1ccde5",
+      "configurationFp": "d91fca073ef0ef8b5470d767bd31c46dd6d0ec7c9b3d8b288bce41dc9e0ae1c1"
+    },
+    "worker": {
+      "resourceFp": "daa3749d2e8ed53ca96cec6f1f17da15dcc16c4ff4dce15a59b9f77b5bd660ee",
+      "identityFp": "31147d29ee362e2ad084c02c86a4c4013f18bfe5bdbaa8a33676e763de1ccde5",
+      "configurationFp": "3f96b04632c9943e65f5c6e51db44015f643021bab70fba59fa2fe9b47d2a728"
+    }
+  },
+  "guarded_sha256": {
+    ".github/workflows/salus-white-paper-knowledge-inventory-20261201.yml": "7f2d648c13eb5a5b14a88b50318313e8638055e6ba26324917b751a9138bf5c4",
+    "infra/azure/white-paper-knowledge-inventory-job.bicep": "46814e25e6d0626aa10b5e0b8b1ad27a278bb1ffc7a61403aefc088dd669d214",
+    "tests/test_private_task_metadata_inventory.py": "74cc3e4f535425a85f37aea1cad54239c1722a3edc6066a44c1345d78a55cdcd",
+    "tests/test_private_task_metadata_inventory_payload.py": "2e67d607c83308caca26a28dbb96b9dba91087bcc3ecf89ed840c8571e97e4a4",
+    "tools/private_task_metadata_inventory.py": "58e1969fdcfbfa3ecd0c0dc16086dd8204467321fff23325d56aaa0c879c3f8f",
+    "tools/private_task_metadata_inventory_payload.py": "f02cac5bbfb1b868fca2797784dd22242401054007e3872596746dfbecfb8f32"
+  },
+  "base_commit": "a15c027fed5e639402fce9291b87bfc1224dcdc4"
+}
