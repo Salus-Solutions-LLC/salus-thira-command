@@ -96,7 +96,12 @@ jobs:
           for table in ('ContainerAppConsoleLogs','ContainerAppConsoleLogs_CL'):
               path=root/(table+'.json')
               if not path.exists(): continue
-              value=json.loads(path.read_text(encoding='utf-8'))
+              try:
+                  value=json.loads(path.read_text(encoding='utf-8'))
+              except (OSError, UnicodeError, json.JSONDecodeError):
+                  # A failed optional Analytics query may leave an empty response.
+                  # Continue checking the original execution's other log sources.
+                  continue
               if isinstance(value,dict) and 'tables' in value:
                   for tab in value.get('tables',[]):
                       cols=[c.get('name') for c in tab.get('columns',[])]
