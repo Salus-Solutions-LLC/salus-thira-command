@@ -1,3 +1,9 @@
+## Every-task startup checklist implements PR #1373 — 1 December 2026
+
+Owner directed applying the promoted PR #1373 completion requirement to the startup checklist for every Salus task. Add one common checklist to the existing Chat Startup Protocol, with agent and assurance-runbook references. Require full-objective/acceptance recovery, the original 24-hour clock, continued useful authorized work without repeated prompts, concrete preparation before necessary decisions, independent work during blockers, precise owner/next proof/resumption records and evidence-backed completion. Preserve eight actual substantive reviews and terminal editorial/format acceptance, all task-specific quality/source/qualification/issue controls, explicit stops and cost limits. Record actual events in the existing task account; no extra approval form, task queue or execution service is created.
+
+The assessment-specific checklist, startup form, required guide and all seven bundle 1.3 files remain unchanged; assessments use the common startup route in addition to their controlled materials. No new bundle or reactivation is needed. This member-neutral checklist implementation is local pending exact publication and checked promotion; PR #1373 remains the already-authoritative completion policy. No reader, issued-report, runtime, access, sending or other workstream change follows.
+
 ## Level 1A integrated PDF reading-order finding - 01 December 2026
 
 ## December 1, 2026 — Project completion Charter amendment candidate

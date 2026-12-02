@@ -4,6 +4,10 @@
 
 Carry actionable authorized work through acceptance without repeated prompting. Keep the original clock, durable queue and owner across interruptions. Record blocked work and its resumption trigger, continue independent work and preserve explicit holds and human gates. Verify the exact evidence before calling a project 100% complete.
 
+## Required every-task startup checklist
+
+Use the every-task startup, continuation and completion checklist in `SALUS_CHAT_STARTUP_PROTOCOL.md` for every task and project, at entry/resumption, material blockers and closeout. Apply the PR #1373 SAL-D071/SAL-D079 completion requirement through the existing task record: whole scope and acceptance gates, original clock, next actionable authorized work, concrete required decisions, independent progress during blockers, honest status and evidence-backed closure. Keep the 24-hour process, quality, cost/value limits, explicit holds and human authority intact. Assessment work additionally uses its current controlled checklist and required guide; this does not change registered bundle files or create a new approval, automation or runtime service.
+
 ## Controlled assessment master use
 
 Use the exact promoted Word master registry at `templates/assessment_word_templates_manifest.json` under `templates/ASSESSMENT_TEMPLATE_ADOPTION.md`; verify activation/hash before copying into a restricted task. Do not overwrite masters or substitute historical candidate binaries. `tools/assessment_startup_clock.py` checks the current form through the existing delivery checker; a valid record does not establish completed research or permission to proceed/issue. Refresh fields and verify each populated working report separately. Preserve the disabled reader and all explicit holds.
