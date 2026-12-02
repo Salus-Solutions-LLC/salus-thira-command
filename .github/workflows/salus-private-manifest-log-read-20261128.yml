@@ -9,11 +9,11 @@ on:
       - 'tools/recover_knowledge_outside_cohort_schema.py'
       - 'tools/recover_knowledge_outside_cohort_log.py'
       - 'tools/validate_knowledge_outside_cohort_drift.py'
-      - 'deploy/azure/activations/private-manifest-historical-log-read-20261128.json'
+      - 'deploy/azure/activations/private-manifest-historical-log-read-20261201.json'
   push:
     branches: [development/salcapa-platform]
     paths:
-      - 'deploy/azure/activations/private-manifest-historical-log-read-20261128.json'
+      - 'deploy/azure/activations/private-manifest-historical-log-read-20261201.json'
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('manifest-log-read-pr-{0}', github.event.pull_request.number) || 'salcapa-knowledge-diagnostic' }}
   cancel-in-progress: false
@@ -40,18 +40,32 @@ jobs:
           assert 'workflow_dispatch' not in workflow['on']
           assert workflow['on']['push']['branches']==['development/salcapa-platform']
           assert workflow['on']['push']['paths']==[ACTIVATION]
-          assert workflow['jobs']['historical_read']['environment']=='salcapa-dev-approval'
+          gate=workflow['jobs']['authorize_scoped']
+          reader=workflow['jobs']['historical_read']
+          assert gate['environment']=='salcapa-dev-approval' and gate['permissions']=={}
+          assert gate['if']==reader['if']=="github.event_name == 'push'"
+          assert reader['needs']=='authorize_scoped' and 'environment' not in reader
+          assert reader['permissions']=={'contents':'read','id-token':'write'}
           for job in workflow['jobs'].values():
               for step in job.get('steps',[]):
                   assert 'upload-artifact' not in step.get('uses','')
                   if 'run' in step:subprocess.run(['bash','-n'],input=step['run'],text=True,check=True)
           print('MANIFEST_LOG_READ_BINDINGS_VALID=1')
           PY
-  historical_read:
+  authorize_scoped:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo "Protected one-use historical diagnostic gate passed."
+
+  historical_read:
+    if: github.event_name == 'push'
+    needs: authorize_scoped
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
       id-token: write
@@ -62,6 +76,7 @@ jobs:
       - name: Verify one attempt and exact source before login
         run: |
           test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF" = refs/heads/development/salcapa-platform
           python - <<'PY'
           import json,pathlib
           from tools.read_private_manifest_logs import ACTIVATION,verify_activation
