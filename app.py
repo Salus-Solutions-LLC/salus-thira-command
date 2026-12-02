@@ -9957,7 +9957,7 @@ def inspect_package_qa_archive(content:bytes,report_sha256:str):
                 # the controlled Salus footer, including its page number.
                 footer_text=' '.join(text_content.split())
                 if not re.fullmatch(
-                        rf'\|\s*(?:Salus Confidential|Approved personnel only\s*\|\s*Controlled report)'
+                        rf'(?:\|\s*)?(?:Salus Confidential|Approved personnel only\s*\|\s*Controlled report)'
                         rf'\s*\|\s*page\s+2\s+of\s+{count}',footer_text,re.IGNORECASE):
                     raise ValueError('second page contains more than the approved footer')
             elif not re.search(rf'page\s+{number}\s+of\s+{count}',text_content,re.IGNORECASE):
