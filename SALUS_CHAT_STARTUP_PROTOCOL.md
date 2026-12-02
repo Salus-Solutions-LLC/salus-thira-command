@@ -4,6 +4,36 @@
 
 At startup and each handoff, read the open queue, original clock, acceptance criteria and last verified action. Work the next authorized item whenever it is actionable. When an item is blocked, continue independent work and retain its owner, precise dependency and resumption trigger. Resume as soon as authorized work becomes possible. Keep gated, paused and stopped items visible with their actual status. Close a project only when every in-scope deliverable and applicable gate has an evidence-backed disposition that meets its acceptance criteria.
 
+## Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079]
+
+Required for every Salus task and project, including brief replies, status checks, administration, research, writing, planning, assessments, document edits and software work. This checklist implements the completion requirement promoted by PR #1373 at `1662a2efb8e9ceb13d8c0e25015c503673aa85ab`; it does not create a second completion policy. Use it at acceptance, resumption, a material blocker and closeout. Record actual evidence in the existing restricted task account; do not create a duplicate queue, invent completed events or ask the owner to certify routine compliance.
+
+### Startup and resumption
+
+- [ ] Recover the whole authorized objective, original instruction, existing task identity, open queue and last verified action. Identify whether the current step is a stage or the whole project; a supporting task does not replace the requested deliverable.
+- [ ] Confirm included and excluded scope, exact outputs, applicable acceptance criteria, dependencies and accountable roles. Retain prior versions and authorized scope changes; do not reduce the objective silently to make it appear complete.
+- [ ] Retain the original acceptance time and deadline, 24 elapsed hours later or any shorter applicable deadline. Count waits, technical failures, interruptions and handoffs; do not reset the clock on resumption. Record capacity, elapsed state and any existing or foreseeable breach.
+- [ ] Read the five controlling records and inspect applicable approved artifacts. Reconcile current authority, source/rights/access boundaries, qualification and professional-review needs. Apply the standing model reminder and record its actual evidence; no automatic-switch claim or acknowledgement gate.
+- [ ] Preserve explicit stop/pause instructions and actual access, reader, sending, operations, spending and protected-action limits. Reuse approvals only within their exact scope; a general completion direction does not grant a missing permission or resume paused work.
+- [ ] Plan the required quality evidence, including eight actual substantive reviews, a separate terminal editorial/format pass and task-specific acceptance. Keep source consideration, consequential qualification, exact-artifact validation and human release separate. Unperformed reviews and approvals stay pending.
+- [ ] Identify the next useful authorized action, expected material benefit, proportionate effort and stop condition. Reuse unchanged verified evidence, batch related work and apply the existing cost/value controls.
+
+### Continue through actionable work and blockers
+
+- [ ] Perform the next available authorized action without another routine prompt to continue. A draft, progress reply, successful check, finished subtask or chat boundary is a checkpoint, not whole-project completion.
+- [ ] Before a required human decision, complete the authorized preparation and present a concrete reviewable result. Continue independent authorized work while the decision or dependency is pending; do not re-request an approval that already covers the action.
+- [ ] For blocked work retain the precise dependency, attempted lawful alternatives, affected deliverable, decision effect, responsible role, next proof and resumption trigger. Keep it open with its actual status and resume when authorized work becomes possible. Report execution intervals honestly; unavailable hosts/sessions are not continuous background work.
+- [ ] Escalate a threatened deadline miss promptly. By the original deadline return verified work and honest readiness, or a bounded internal package identifying blocked mandatory items, their owner and next action. Record any breach separately from quality and completion; a timely partial return is not 100% completion.
+- [ ] Stop optional low-value refinement under SAL-D153 without hiding unresolved mandatory work. Honor explicit owner stops immediately; neither persistence nor a cost checkpoint overrides required quality, source, privacy or approval controls.
+
+### Completion and handoff
+
+- [ ] Compare the whole current authorized objective with actual evidence for every in-scope deliverable and applicable verification, acceptance and release gate. Verify exact artifacts and applicable delivery proof. Declare 100% project completion only when those criteria are satisfied; identify a finished stage and remaining gates separately.
+- [ ] Keep source qualification, artifact acceptance, deployment, owner approval, permission to send, actual issue and recipient acknowledgement distinct. State the actual scope and limits of tests, rendered review and other proof; no blanket enforcement or capability claim from this checklist.
+- [ ] Retain the exact completed/open dispositions, versions, evidence, accountable roles and next authorized action in the same task record and handoff. Capture applicable lessons with provenance and measure reuse. A blocked mandatory item remains open, not erased by a handoff or checklist tick.
+
+For assessment work, also follow the activated controlled bundle 1.3, registered required guide and `templates/ASSESSMENT_STARTUP_CHECKLIST.md` under the current Charter. Preserve the six-step method, five mission areas, capability screens, source/qualification gates, one integrated SalCAPA client report, internal analytical records and single financial worksheet. This common checklist supplements that assessment route without changing its registered files or relaxing its quality controls. Other tasks retain their own applicable methods and deliverables; they do not acquire an assessment scope merely by using this checklist.
+
 ## Controlled Word template selection
 
 For future assessments, follow `templates/ASSESSMENT_TEMPLATE_ADOPTION.md` and the exact version/hash registry `templates/assessment_word_templates_manifest.json` after its checked promotion. Confirm the local activation receipt, copy the read-only masters into the restricted task, and edit working copies only. Use the current checklist/startup record, retain original acceptance/deadline, and check the clock through `tools/assessment_startup_clock.py`. Template adoption does not prefill completed reviews or approve a populated report. Preserve all source, level/band, eight-pass, editorial/format, issue and reader controls.

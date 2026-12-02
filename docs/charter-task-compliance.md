@@ -12,6 +12,8 @@ boundary, output claim and current holds. Do not reset an existing task to erase
 failures. The bootstrap implementation must identify any work that preceded its
 creation; never manufacture a preflight timestamp.
 
+Before the commands below, follow the required every-task startup, continuation and completion checklist in `SALUS_CHAT_STARTUP_PROTOCOL.md`. It applies PR #1373's SAL-D071/SAL-D079 rule to the whole authorized objective. Retain the original clock, scope/acceptance evidence, next authorized action, blockers/owner/resumption and independent human gates in the same restricted task account. A passing tool receipt is not a 100% project completion claim. Assessments also retain their activated bundle, required guide and specific checklist; do not rewrite controlled masters to apply this common route.
+
 Run with Python 3.12 or later from the governed checkout. Substitute an authorized
 restricted record directory outside the checkout for PRIVATE. Do not commit task
 evidence, Protected Member information, credentials or private error receipts.

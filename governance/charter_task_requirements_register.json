@@ -9,17 +9,17 @@
     "AGENTS.md"
   ],
   "sources": {
-    "AGENTS.md": "79cf7f3dc06be06af3d27423bc14ee63782b22c87116a2d2c7ce351b9db2d82c",
-    "APPROVED_ARTIFACTS.md": "0437ea3d4d423f73ec23b9cdb1e54aeb464c9e98a3ec62a7e2e7bf9289c70c95",
+    "AGENTS.md": "ac28d5aaeeec6a87795172c69a1bdd7ffa9579845e7c7a6421ece6429c4ce6b1",
+    "APPROVED_ARTIFACTS.md": "e14983f7baed0018cc7683934e50af5ab127984c2a39212d088c7fb8e9b42867",
     "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "c68d4f5b36b675431574332cdf519d8025188945cd4f778c1a12d79c7aca8641",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
     "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md": "a79c7eee5c871516d8c255430256d6db1fa95927be23953589d820386df88879",
     "SALUS_ASSESSMENT_REPORT_PURPOSE_AND_EDITORIAL_STANDARD.md": "918967ad5bf2a7c3657631ec175ace57f7ad28f7c1dc84ed37a17387acd997aa",
     "SALUS_ASSESSMENT_REVIEW_HISTORY_STANDARD.md": "647b6dbf3bf03242c3dcad648989bd4bf9627d1acea282557f8ce87773b55961",
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
-    "SALUS_CHAT_STARTUP_PROTOCOL.md": "d1ff1d4eb6aa1398563a750eb36e162fd8f792eac98fea8655846ba4c6c7b51c",
+    "SALUS_CHAT_STARTUP_PROTOCOL.md": "eed4e902e00bb27acedaa1f15105ca713a735875c3e88ee89ecbb13980ff1d70",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "8752a8a1f1dc5a13514d0da8992fb8241bb964e40c98f3a34ff0eca1d4078b85",
-    "SALUS_DECISION_REGISTER.md": "49463bcec6b0aa2ba4318a581b4879496076179d3f9deb62e095dd628d23313d",
+    "SALUS_DECISION_REGISTER.md": "ebd9255b462b234cf300f16bcc3eb82e09b2cb963eea3b74f1d1c2ed29a06e40",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "93c306729dffe3d18d19157be16c8dfb82b4963caa1c84b1012e1da07f04a917",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -49,7 +49,7 @@
     "SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md": "cc122d131e377f22dafa87f8801937058bf0483f4e9df70f84b0abe39b3dc6b9",
     "Salus_Knowledge_and_Records_Architecture.md": "f8a73392a0183fdb823681b00b37e170b7eae0e9bbe01591d4ecd1c4008133a1",
     "docs/AZURE_DEFENDER_STORAGE_SCANNER.md": "ad38b2ad10f49d5b2d1d51c5dbb5ccfba309bc5b714c80ef83274b5ab1ac8f32",
-    "docs/charter-task-compliance.md": "cb294002f1262cb48a2a8d3b5e6d0dc012ffd29debdffc545141262709fef9a2",
+    "docs/charter-task-compliance.md": "142f303e8a16cdfa82bb9121e0b757d200c4aa1656f491954d1d5708b696ffeb",
     "docs/package_quote_authorization_contract.md": "fc9e9d11e3f07afb2857793608aeceae2e13316db9416c9797b3a48242d24410",
     "docs/persistent-assessment-worker.md": "601dc1a7e598b20b417fcaeeccd88776fee7ccca7b537738cf7ae020eecbe87f",
     "docs/private-knowledge-source-manifest-20261123.md": "720ff79ab4a5ed07722deed17b041dc6173fb9bea252cd1bd3a4c84bf0223d15",
@@ -92,9 +92,28 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-99a0f3742650ac471aca9480",
+      "id": "REQ-98d47646a591bff38d66a853",
       "source": "AGENTS.md",
       "line": 7,
+      "section": "Salus agent execution requirements / Required every-task startup checklist",
+      "text_sha256": "159fff107015715dc8de4d9a5fa6c56fc85572b47c45a4758a1671bd291c181f",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-5ac9dc704d5f391d74aedc54",
+      "source": "AGENTS.md",
+      "line": 9,
+      "section": "Salus agent execution requirements / Required every-task startup checklist",
+      "text_sha256": "c5e6c27404223eb809314e2fa22f3545a229a17d0bad7509441e10b2a4ecdc23",
+      "decision_ids": [
+        "SAL-D071",
+        "SAL-D079"
+      ]
+    },
+    {
+      "id": "REQ-99a0f3742650ac471aca9480",
+      "source": "AGENTS.md",
+      "line": 11,
       "section": "Salus agent execution requirements / Controlled assessment master use",
       "text_sha256": "7656daef985d68476cc02d3c7454a0c4c48b5d106c0237d6715a102cfdffa247",
       "decision_ids": []
@@ -102,7 +121,7 @@
     {
       "id": "REQ-8550b8135546f84fc3803382",
       "source": "AGENTS.md",
-      "line": 9,
+      "line": 13,
       "section": "Salus agent execution requirements / Controlled assessment master use",
       "text_sha256": "421912821e23d83148db570a18df81cb7529eac15350681b76d5757d60b5b987",
       "decision_ids": []
@@ -110,7 +129,7 @@
     {
       "id": "REQ-3db17839d48511f06385116f",
       "source": "AGENTS.md",
-      "line": 12,
+      "line": 16,
       "section": "Salus agent execution requirements / Assessment template and startup implementation route",
       "text_sha256": "49d3c3c4bded8b9bd1e7ff04e492c2aac4b9928f3a5d6a0a99d8fd59cd7bd8e4",
       "decision_ids": []
@@ -118,7 +137,7 @@
     {
       "id": "REQ-ccd7cd09f82407853ce66498",
       "source": "AGENTS.md",
-      "line": 14,
+      "line": 18,
       "section": "Salus agent execution requirements / Assessment template and startup implementation route",
       "text_sha256": "56a5532cc12c6345d7fa0e0bba20c4f74305f0d7d4b7c6db9c63b08acd1e6be7",
       "decision_ids": []
@@ -126,7 +145,7 @@
     {
       "id": "REQ-ec37393f7331321982d9f8ac",
       "source": "AGENTS.md",
-      "line": 18,
+      "line": 22,
       "section": "Salus agent execution requirements / Every-task lessons and 24-hour delivery [SAL-D155]",
       "text_sha256": "3d1ce3d862342cc3d2c0934a02d91423a08346ad14a988dba440f1a6bdc972a2",
       "decision_ids": [
@@ -136,7 +155,7 @@
     {
       "id": "REQ-333e42bc2ab329fa6f25ae3d",
       "source": "AGENTS.md",
-      "line": 20,
+      "line": 24,
       "section": "Salus agent execution requirements / Every-task lessons and 24-hour delivery [SAL-D155]",
       "text_sha256": "4942a4d68e1e7339a108e976128b418b6fb1a00a7da5e476c7681983f41787b7",
       "decision_ids": []
@@ -144,7 +163,7 @@
     {
       "id": "REQ-03fe02c09954cc2522b2078f",
       "source": "AGENTS.md",
-      "line": 21,
+      "line": 25,
       "section": "Salus agent execution requirements / White paper learning and production [SAL-D141 extension]",
       "text_sha256": "3c94a691b5701ec07ececbf718f2d644752404efc3fba3e2439895a77504f7f4",
       "decision_ids": [
@@ -154,7 +173,7 @@
     {
       "id": "REQ-53deb0c391ff0cda37221f20",
       "source": "AGENTS.md",
-      "line": 23,
+      "line": 27,
       "section": "Salus agent execution requirements / White paper learning and production [SAL-D141 extension]",
       "text_sha256": "c170f9f2784d34e1ff6252e9d030155387a66b490f12024f2bb9b079928c63f3",
       "decision_ids": [
@@ -164,7 +183,7 @@
     {
       "id": "REQ-99a68ff5cd08ba295055e8a6",
       "source": "AGENTS.md",
-      "line": 25,
+      "line": 29,
       "section": "Salus agent execution requirements / Assessment delivery lesson controls",
       "text_sha256": "68e69abe9ab7a0f2539f221bfbdf600382f0ebd06e0b7425c67d9224b7ab7a77",
       "decision_ids": []
@@ -172,7 +191,7 @@
     {
       "id": "REQ-4111149dcd1025191b96be17",
       "source": "AGENTS.md",
-      "line": 27,
+      "line": 31,
       "section": "Salus agent execution requirements / Assessment delivery lesson controls",
       "text_sha256": "61677cc325cb7a7573c09d7aa55ca73baefbf9bf00452db00527b4f16dd62ea9",
       "decision_ids": []
@@ -180,7 +199,7 @@
     {
       "id": "REQ-5b17016314ff50af6e70276f",
       "source": "AGENTS.md",
-      "line": 30,
+      "line": 34,
       "section": "Salus agent execution requirements / Bounded Level 1A source basis crosswalk",
       "text_sha256": "14ca14f6828d25b00fc74a67ecaf73e60c6b57d0a6f61b80b5af7103f8e63e30",
       "decision_ids": []
@@ -188,7 +207,7 @@
     {
       "id": "REQ-3003bc686f65ab6c8d0d0ec8",
       "source": "AGENTS.md",
-      "line": 32,
+      "line": 36,
       "section": "Salus agent execution requirements / Bounded Level 1A source basis crosswalk",
       "text_sha256": "b28a084a1897ffedc47bc2202b096eacc2256b9f6c66ae794e4e4c49018630af",
       "decision_ids": []
@@ -196,7 +215,7 @@
     {
       "id": "REQ-f4290ce924e94a3c100555df",
       "source": "AGENTS.md",
-      "line": 35,
+      "line": 39,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "52c3f2850acd4dc01784c4c779b0526731a2f1222334ce7cfa6cce2b6522d974",
       "decision_ids": [
@@ -206,7 +225,7 @@
     {
       "id": "REQ-c9e9fc135b944404700f060b",
       "source": "AGENTS.md",
-      "line": 37,
+      "line": 41,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "09ef5ce667177145b4b3e9ce36670622a5aaf31961f6bb4e48a5ab0550ea1fdb",
       "decision_ids": []
@@ -214,7 +233,7 @@
     {
       "id": "REQ-65e96f71fe6eac5a5480cdac",
       "source": "AGENTS.md",
-      "line": 39,
+      "line": 43,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "de0a0f60c07203f8b058bc92ec4132b15b8f8846f5c2b80d55d03aa297dcab9d",
       "decision_ids": []
@@ -222,7 +241,7 @@
     {
       "id": "REQ-8fd475c207bf2eaa89402c00",
       "source": "AGENTS.md",
-      "line": 41,
+      "line": 45,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "535bf842fd259b91d10a73308880ce2d3453c7c2492962d5db16e678db65e6ab",
       "decision_ids": []
@@ -230,7 +249,7 @@
     {
       "id": "REQ-9d283c76e83df5787599a904",
       "source": "AGENTS.md",
-      "line": 42,
+      "line": 46,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "70db915cab5c96fa0ffa133276aedc60137050d438d055a3e18da2e89bc85646",
       "decision_ids": []
@@ -238,7 +257,7 @@
     {
       "id": "REQ-a70ff087952ff86a37792072",
       "source": "AGENTS.md",
-      "line": 43,
+      "line": 47,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "95f524385183b148f7b50c50a0588e532f554737525f7a1cbda1b991899c87b4",
       "decision_ids": []
@@ -246,7 +265,7 @@
     {
       "id": "REQ-b4e2b0a7cd88ec8852803028",
       "source": "AGENTS.md",
-      "line": 44,
+      "line": 48,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "6a298a8e5c6b3e2b40526d6c891b45df7fd378ed1e7da31c3117b5dab9f98363",
       "decision_ids": []
@@ -254,7 +273,7 @@
     {
       "id": "REQ-757160168eeed5bbe1f68748",
       "source": "AGENTS.md",
-      "line": 45,
+      "line": 49,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "197a3fafece27e074bbbd1b54fed80b5e7defc09c224e62ed440216476041a7a",
       "decision_ids": []
@@ -262,7 +281,7 @@
     {
       "id": "REQ-c17222d4fadf1cbd48359539",
       "source": "AGENTS.md",
-      "line": 46,
+      "line": 50,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "a449139154350fc995935f5ea78b8a80894e87c573679ca77c4fe3270ea24111",
       "decision_ids": []
@@ -270,7 +289,7 @@
     {
       "id": "REQ-01e989adf6b5b22d9e05dd29",
       "source": "AGENTS.md",
-      "line": 47,
+      "line": 51,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "fec4d9f5da85953079e089817bc8c1866ded03407d652c62f4f5c25eddbfbedb",
       "decision_ids": []
@@ -278,7 +297,7 @@
     {
       "id": "REQ-3ded25e811c67dd281192888",
       "source": "AGENTS.md",
-      "line": 48,
+      "line": 52,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "d72005fa47820ee569d6d5b9ea85abb8e0fee061b508887c77cb3724b7daedae",
       "decision_ids": []
@@ -286,7 +305,7 @@
     {
       "id": "REQ-4d83def577d230c5d1f18c24",
       "source": "AGENTS.md",
-      "line": 49,
+      "line": 53,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "686941c19c4517bacfe4562283e604806360d113d88dc6985bcbf84f4e49fb6e",
       "decision_ids": []
@@ -294,7 +313,7 @@
     {
       "id": "REQ-b0d2b09792df7e372cb4694f",
       "source": "AGENTS.md",
-      "line": 51,
+      "line": 55,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "5f25f5c9734f4b46d4263e74272746f3fe2a0f2ef026cd03104f29fe9a7eab10",
       "decision_ids": [
@@ -304,7 +323,7 @@
     {
       "id": "REQ-dc34b4bba9878a178a76a251",
       "source": "AGENTS.md",
-      "line": 53,
+      "line": 57,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "cafb7d768d08f28245abf37de22d187515e7763001afb87555ce55209a554b90",
       "decision_ids": [
@@ -315,7 +334,7 @@
     {
       "id": "REQ-8a4b77caf41c7a26d47acbba",
       "source": "AGENTS.md",
-      "line": 55,
+      "line": 59,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "a495a7e968bfdb68a2bfe5a2d1c66a516024b08929a22352baabff72ef3b2efe",
       "decision_ids": [
@@ -325,7 +344,7 @@
     {
       "id": "REQ-e8b4b94aaa714e2c1076e458",
       "source": "AGENTS.md",
-      "line": 57,
+      "line": 61,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "69f0f9e28ff1d8581e2072dab7c0f782093630503a7932d1c39a20c28bf69e62",
       "decision_ids": [
@@ -335,7 +354,7 @@
     {
       "id": "REQ-abf0654d33a90e850e5ed7ba",
       "source": "AGENTS.md",
-      "line": 59,
+      "line": 63,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "61b1fe49f7301bf23e1123bb43c9b7af48512d505171ac1184acc1b7a3720aa5",
       "decision_ids": [
@@ -345,7 +364,7 @@
     {
       "id": "REQ-c0569fd2ab71811006abb169",
       "source": "AGENTS.md",
-      "line": 61,
+      "line": 65,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "6acb582453a06fb881be7f77ccffdc026ff39bd634404554c26008438e5d0c7e",
       "decision_ids": [
@@ -355,7 +374,7 @@
     {
       "id": "REQ-74f258ee7fcc308702f75430",
       "source": "AGENTS.md",
-      "line": 63,
+      "line": 67,
       "section": "Salus agent execution requirements / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "7f4eee0455dff3552bb70e7c855871f97b7a12777389a172833a32736aa34e5d",
       "decision_ids": [
@@ -365,7 +384,7 @@
     {
       "id": "REQ-62c473a5db302c08e2524ff7",
       "source": "AGENTS.md",
-      "line": 66,
+      "line": 70,
       "section": "Salus agent execution requirements / Required guide at assessment startup",
       "text_sha256": "af631f90eb00f2fd7b7bb1136418d67ec34838df4a633442734a129ceab70c61",
       "decision_ids": []
@@ -373,7 +392,7 @@
     {
       "id": "REQ-2bffd1fefd791352cd41f18f",
       "source": "AGENTS.md",
-      "line": 68,
+      "line": 72,
       "section": "Salus agent execution requirements / Required guide at assessment startup",
       "text_sha256": "9fb795c44926138f3645ff301c395d6ec13fa922cdaf24207f94473ad0bfcd7b",
       "decision_ids": []
@@ -381,7 +400,7 @@
     {
       "id": "REQ-bd32bc872b3a7bfd0126a7b3",
       "source": "AGENTS.md",
-      "line": 71,
+      "line": 75,
       "section": "Salus agent execution requirements / Charter assessment startup crosswalk",
       "text_sha256": "b0bd94bdd332711d57827d27c3f8f6a18b0e487807a5ca66dd49c827b68f9bd1",
       "decision_ids": []
@@ -389,7 +408,7 @@
     {
       "id": "REQ-42754841a49192ea867a2424",
       "source": "AGENTS.md",
-      "line": 73,
+      "line": 77,
       "section": "Salus agent execution requirements / Charter assessment startup crosswalk",
       "text_sha256": "3d5a8f757e386f67dbc9ebd514a5faa55d3e76b059fa0fbc1e692fab31c5d213",
       "decision_ids": []
@@ -1652,6 +1671,30 @@
       "line": 201,
       "section": "Salus Solutions — Approved Artifact Register / Explicit Charter requirement for bundle 1.3 — 30 November 2026",
       "text_sha256": "e3ef5ed27a17231a0a9f317c3d474ae26d24466f2403d0d0e84fdd171b00730a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1bd589d654695d5a4e509a57",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 203,
+      "section": "Salus Solutions — Approved Artifact Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
+      "text_sha256": "9b57d4616e41eb5696d211aa74c92b3162208b5bb21afca044a30eb4bd57ca2b",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e0a84221713c28658118074d",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 205,
+      "section": "Salus Solutions — Approved Artifact Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
+      "text_sha256": "589754556259036e1c58581303dd9123c057e50f78706e3bd0e206d21ca8bc50",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-3fa13695aaf5ca3381b76bdb",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 207,
+      "section": "Salus Solutions — Approved Artifact Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
+      "text_sha256": "61233cadfd054e0a89c8c24833667ed1eb1a0ac7c6578ef321a7424f32db81ee",
       "decision_ids": []
     },
     {
@@ -3847,9 +3890,182 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-63af557d71847a93f7827373",
+      "id": "REQ-17c201f222fa8909e14ce4c1",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
       "line": 7,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079]",
+      "text_sha256": "c341bfdcbc711f5581d9e8be9f2819abaf73b6f6b5c082c3c5baacec3b507208",
+      "decision_ids": [
+        "SAL-D071",
+        "SAL-D079"
+      ]
+    },
+    {
+      "id": "REQ-cdbbf742da8b59db8b24daff",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 9,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079]",
+      "text_sha256": "8058e1a646af45fe36c6492489a038783e2409049f6f56203741d5244b21b82e",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c60fa5f6aa785370e50da3e8",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 11,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
+      "text_sha256": "d227739e305c5bf7f1ad31a4aee6901bbff23560e9e0d68b55e7c581d379e1df",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1a99af1a23416172386786d5",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 13,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
+      "text_sha256": "7aa9a0d455c3f8e4f1d8a26de46842e2c0282fb387fbc6086cd702b1388f3c40",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8569ff9f9f2d418235e863e0",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 14,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
+      "text_sha256": "09f4839286f66d6d4e391e0caf47f725c7ca3063124d78ab0d401f4ea5054724",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8f976c050d6d0b70aabd17fd",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 15,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
+      "text_sha256": "8c5b19c815f46e080fe6c8fe004b88420e7457e9f5c8da97bbb712ed27b42edf",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b88dc508ce86a0165f978090",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 16,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
+      "text_sha256": "a735838953615f46220117f6b43f59830c909d75ad9fe8ed28ddd38a65e07ea9",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-f11be9f51c6c5f1a0c12a28b",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 17,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
+      "text_sha256": "3fb43774a16b49509903f25ae5b1e81d866799eec0ae2af16716c4ec4625b931",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-18837cf8bf144c137bd455ec",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 18,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
+      "text_sha256": "06f5a50ce67bc75b8ee4de728ac58df48915caab419b74834cd0edd76a56c624",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1821d4aaa0daefdfe48459ea",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 19,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
+      "text_sha256": "fa392348108edc9fec7f4971509d779f2d32a92dfb3670e2b5fd62cd5e7db2da",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-4a49ae73ed79b4ea4dbeaf0b",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 21,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Continue through actionable work and blockers",
+      "text_sha256": "d8ae2c2dcda260491353149a812e2a28e2aa59e9b873b5013c1e086e95eecb5f",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-501159a36d75d2f13d23349c",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 23,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Continue through actionable work and blockers",
+      "text_sha256": "2028dc2434718fe0f7a04edc77ddd8041f9ec1bcadde49901ee710336330003c",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-cd4b92848ffb5156afa02ff6",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 24,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Continue through actionable work and blockers",
+      "text_sha256": "e02efcb4963263f0eada0c68afa8a327408d0f10a86c27c760b8af43ccc94cd0",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-134cb9d539374def1f78cab4",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 25,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Continue through actionable work and blockers",
+      "text_sha256": "6f3ca5fb70d7af231730412475abcf367ec093caf5fa59eea464e26c29fb09cb",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-3c37220e4f620806b7fda850",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 26,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Continue through actionable work and blockers",
+      "text_sha256": "f8407263867c68c977d830cc5167a739412b0109cce309c1488b47506866e061",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-00040594a7a2912006b95932",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 27,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Continue through actionable work and blockers",
+      "text_sha256": "d28bfe88c1b8277b12977156e31864d266da3d2daaaa512dcd2b5413d91a873e",
+      "decision_ids": [
+        "SAL-D153"
+      ]
+    },
+    {
+      "id": "REQ-4dc3b7078e254a76f1ded39c",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 29,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Completion and handoff",
+      "text_sha256": "754bcf093205d669f9f76de79fb8fd31c1077ad8a799134fb05dc5f4bb89b4b7",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b20bfd11e7a0033ff05baaad",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 31,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Completion and handoff",
+      "text_sha256": "7ab9b4b183347cf7ec355f443fb3022045cca5882581ece572c70e68b54196ac",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-54d831a28508ca22b776e545",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 32,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Completion and handoff",
+      "text_sha256": "7950928c5fcafe8adb24c098939b5fda382ae5ddcdc3e9266aa9f7a4e9fa116d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-51f255eddde342d6c2ac40b7",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 33,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Completion and handoff",
+      "text_sha256": "1495121b99d356cc8ea82804a0bedc0212909664cf3cc8f269ac7ffe35e98211",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-f56e7fb9dec8fb60907402fd",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 35,
+      "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Completion and handoff",
+      "text_sha256": "ca8da59a2f5d885b00244ddb76d150effac7c9b77b70df27ff43789917a1d48e",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-63af557d71847a93f7827373",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 37,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Controlled Word template selection",
       "text_sha256": "2ef5ab1e2f96cad366effd4769c83c3f00784d98e91d039e769834b2a1173355",
       "decision_ids": []
@@ -3857,7 +4073,7 @@
     {
       "id": "REQ-97e9af73afacbe4c90f9c6cf",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 9,
+      "line": 39,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Controlled Word template selection",
       "text_sha256": "1c62b01470d299afb5c5c0bdd987d38622ed44331399c6165debb540d330199f",
       "decision_ids": []
@@ -3865,7 +4081,7 @@
     {
       "id": "REQ-b9d5b2fa92346b2153ce9225",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 12,
+      "line": 42,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment startup checklist and template route",
       "text_sha256": "3d16bfe8173ea84af1912b6b9f3d5b34cc714e5d00b6d2fd75cc22215f2ebd0c",
       "decision_ids": []
@@ -3873,7 +4089,7 @@
     {
       "id": "REQ-f669bceea1b2ae136344f685",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 14,
+      "line": 44,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment startup checklist and template route",
       "text_sha256": "ba2ba38061dd3fc8d3b806006a6008d750899ef136b09ac5dfe24d27a04fe3ff",
       "decision_ids": []
@@ -3881,7 +4097,7 @@
     {
       "id": "REQ-0001ebf670d89fadd0323651",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 16,
+      "line": 46,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment startup checklist and template route",
       "text_sha256": "474411d4fa62a7841fcfd4b8e85681f9d3b46c0899adb77d7fee169f0a9944af",
       "decision_ids": [
@@ -3891,7 +4107,7 @@
     {
       "id": "REQ-cffa2351e08218c066bbe97e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 20,
+      "line": 50,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task lessons and 24-hour delivery [SAL-D155]",
       "text_sha256": "3d1ce3d862342cc3d2c0934a02d91423a08346ad14a988dba440f1a6bdc972a2",
       "decision_ids": [
@@ -3901,7 +4117,7 @@
     {
       "id": "REQ-85612ac43a1fa5fb37041475",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 22,
+      "line": 52,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task lessons and 24-hour delivery [SAL-D155]",
       "text_sha256": "f39ca4154d7a1d3f018fb557272359b6a5eb277a7f9a91bf08dc29cd38226926",
       "decision_ids": []
@@ -3909,7 +4125,7 @@
     {
       "id": "REQ-3a71f54d9817515b2ac54cb8",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 23,
+      "line": 53,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment delivery lesson controls",
       "text_sha256": "68e69abe9ab7a0f2539f221bfbdf600382f0ebd06e0b7425c67d9224b7ab7a77",
       "decision_ids": []
@@ -3917,7 +4133,7 @@
     {
       "id": "REQ-38eb76411a8433e6db5b1e8c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 25,
+      "line": 55,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment delivery lesson controls",
       "text_sha256": "61677cc325cb7a7573c09d7aa55ca73baefbf9bf00452db00527b4f16dd62ea9",
       "decision_ids": []
@@ -3925,7 +4141,7 @@
     {
       "id": "REQ-34bab06811e6a1a12ff9bde9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 28,
+      "line": 58,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Bounded Level 1A source basis crosswalk",
       "text_sha256": "14ca14f6828d25b00fc74a67ecaf73e60c6b57d0a6f61b80b5af7103f8e63e30",
       "decision_ids": []
@@ -3933,7 +4149,7 @@
     {
       "id": "REQ-fe0a181e7cbc9ac81023de49",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 30,
+      "line": 60,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Bounded Level 1A source basis crosswalk",
       "text_sha256": "b28a084a1897ffedc47bc2202b096eacc2256b9f6c66ae794e4e4c49018630af",
       "decision_ids": []
@@ -3941,7 +4157,7 @@
     {
       "id": "REQ-3fb765b9984608f58a0afa40",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 33,
+      "line": 63,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "52c3f2850acd4dc01784c4c779b0526731a2f1222334ce7cfa6cce2b6522d974",
       "decision_ids": [
@@ -3951,7 +4167,7 @@
     {
       "id": "REQ-d370f7aec1979b75a7ba0a32",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 35,
+      "line": 65,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / All-task cost and value control [SAL-D153 extension]",
       "text_sha256": "09ef5ce667177145b4b3e9ce36670622a5aaf31961f6bb4e48a5ab0550ea1fdb",
       "decision_ids": []
@@ -3959,7 +4175,7 @@
     {
       "id": "REQ-95dd9f932f439842d76189f5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 37,
+      "line": 67,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "477ae5edec81c6e6ac1452687d096c1e81f1c8c8a2cdef7445ad7158bacc983e",
       "decision_ids": [
@@ -3969,7 +4185,7 @@
     {
       "id": "REQ-6db9d5e35ec983c99cc67560",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 39,
+      "line": 69,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "20ae26630ef4a5bd39df1ac9d12689f002edec07f17b4a58b1365ed77962922e",
       "decision_ids": []
@@ -3977,7 +4193,7 @@
     {
       "id": "REQ-24b2647664256f5a0eca4799",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 41,
+      "line": 71,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "2ab0d797ad5a3773f832fc903987d12f59d50a913e99b2374a6ddc933462bd90",
       "decision_ids": []
@@ -3985,7 +4201,7 @@
     {
       "id": "REQ-5b3330102116c7af4011e630",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 43,
+      "line": 73,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "ab75951de4f25e1210514e5c81fb77c6ea562359ba2defdd665f61ba0c76253b",
       "decision_ids": []
@@ -3993,7 +4209,7 @@
     {
       "id": "REQ-ab62d74da463d2693e826beb",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 45,
+      "line": 75,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "d20474f580c6db3dfedc7cbb2da74da932399b3800a991b3084594b0637279b9",
       "decision_ids": []
@@ -4001,7 +4217,7 @@
     {
       "id": "REQ-fb595252958293381bdbeee2",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 47,
+      "line": 77,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "7ddc3b77089eb5d1b4fd1fc1f36faf1eb6505225b09af3ff2a9d8766d22f3c38",
       "decision_ids": [
@@ -4017,7 +4233,7 @@
     {
       "id": "REQ-f8605f78bcc7f699d06fcecf",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 49,
+      "line": 79,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Single integrated assessment report requirement [SAL-D154]",
       "text_sha256": "e47e37ffb19e2c52d308a99b87f05ed11b0fbc04ca2d6fff76a733554d850b62",
       "decision_ids": []
@@ -4025,7 +4241,7 @@
     {
       "id": "REQ-e2f6caa301f7d18af0491f1c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 52,
+      "line": 82,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment review stopping and feedback [SAL-D153]",
       "text_sha256": "3e892f1027b000a2a41e6ed496dc087f75493b562d643dec1bc51e3e98ef7b40",
       "decision_ids": [
@@ -4035,7 +4251,7 @@
     {
       "id": "REQ-bb618825a990334807d3784a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 54,
+      "line": 84,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment review stopping and feedback [SAL-D153]",
       "text_sha256": "49473cbcdbc79894416fb1d064b9f87273a99716c8ac0bcbb557deca128d658b",
       "decision_ids": []
@@ -4043,7 +4259,7 @@
     {
       "id": "REQ-ac0bebc194dd014b6417b1ec",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 56,
+      "line": 86,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Integrated assessment production and report structure [proposed SAL-D152]",
       "text_sha256": "839f83d3139a3ea1b0a5924fd02dedbfb654fce5cc044a6f3d91f7efcc8fa14c",
       "decision_ids": [
@@ -4053,7 +4269,7 @@
     {
       "id": "REQ-40c4f3ae203f1eb2a2618207",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 58,
+      "line": 88,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Integrated assessment production and report structure [proposed SAL-D152]",
       "text_sha256": "3d9c801852462831e1015179a8d9a9968266676247d8bcb6d3bcfa26af6ad990",
       "decision_ids": []
@@ -4061,7 +4277,7 @@
     {
       "id": "REQ-5a1f424f79069a2d08651c52",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 61,
+      "line": 91,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment review history preflight",
       "text_sha256": "9ff697259fa198fcb04a04da52e3ec05995e05b82e127a127d091968d954b33e",
       "decision_ids": []
@@ -4069,7 +4285,7 @@
     {
       "id": "REQ-a2b1ad5ec73883530bdd9c9b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 63,
+      "line": 93,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Assessment review history preflight",
       "text_sha256": "e43d21153782d13418903cb713e25a9e388e354aa33f71384bf3a891e216d91b",
       "decision_ids": [
@@ -4079,7 +4295,7 @@
     {
       "id": "REQ-064ab6f06339c8cad862a219",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 65,
+      "line": 95,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / 24 hour assessment preflight and closeout",
       "text_sha256": "070aa2acfdb2779dbd7ab4828fddc2cef95347e24fd40e493ec9ba3e5ea35ff3",
       "decision_ids": []
@@ -4087,7 +4303,7 @@
     {
       "id": "REQ-992e5be1bacf834401752c03",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 67,
+      "line": 97,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / 24 hour assessment preflight and closeout",
       "text_sha256": "72fa27fc7cb0a523b72fafece7cadacf33e248fb3ca4e31dda1522dda053a53a",
       "decision_ids": [
@@ -4097,7 +4313,7 @@
     {
       "id": "REQ-ee22ffae635f186a334e8fb1",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 70,
+      "line": 100,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Integrated assessment review",
       "text_sha256": "a255496fb24de664c8dad0b93972f8e8d4d68683a4435a2fc338224cd20c811b",
       "decision_ids": []
@@ -4105,7 +4321,7 @@
     {
       "id": "REQ-6c2b8eb1ba77932f9cd1fcca",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 72,
+      "line": 102,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Integrated assessment review",
       "text_sha256": "a8db70a77b037a4b3703f7c8c57c0b90265deb0e6d404be859b3cc7865d1e1c4",
       "decision_ids": [
@@ -4115,7 +4331,7 @@
     {
       "id": "REQ-ab1d06c8039089c7c620a5de",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 74,
+      "line": 104,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / New-chat startup prompt",
       "text_sha256": "c8d3932f43af17d58bcf8db7a87d266243d476224837b3b2a0d58c1ee8e2852b",
       "decision_ids": []
@@ -4123,7 +4339,7 @@
     {
       "id": "REQ-c9596009c7bc866adc344a71",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 76,
+      "line": 106,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / New-chat startup prompt",
       "text_sha256": "4635c7cee045ebfd7f3ab4426c6ad540cfa2d7e363b7570832708cdea88d852c",
       "decision_ids": []
@@ -4131,7 +4347,7 @@
     {
       "id": "REQ-a81143f9ef6d63bafb60faa4",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 78,
+      "line": 108,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / New-chat startup prompt",
       "text_sha256": "add9ed20bee1c40931c423147adeb3301beee947621f5c3e67777c7782334bc3",
       "decision_ids": []
@@ -4139,7 +4355,7 @@
     {
       "id": "REQ-71a7731da3bb3cf381ea8506",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 80,
+      "line": 110,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Editorial and format edit for document work",
       "text_sha256": "c0ccf1893a8e8988e0197535b4a5ad92dbd4945a22f712480e49a998547f7c38",
       "decision_ids": []
@@ -4147,7 +4363,7 @@
     {
       "id": "REQ-72de09346f774f35e0a2fe13",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 82,
+      "line": 112,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Editorial and format edit for document work",
       "text_sha256": "af51cb96f6705bbed4332e58f73de6c5eaa19729a35a233862551e172d6f61c2",
       "decision_ids": [
@@ -4157,7 +4373,7 @@
     {
       "id": "REQ-5c077781805d002f1c825f3c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 84,
+      "line": 114,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory heading-spacing check",
       "text_sha256": "cef64d296c6aa566becd9dc8b391aada8b0b724e1f0c6ddfbe3ea95d406a474d",
       "decision_ids": []
@@ -4165,7 +4381,7 @@
     {
       "id": "REQ-182a63ee0733cd9d4f71642d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 86,
+      "line": 116,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory heading-spacing check",
       "text_sha256": "8305a68e98effafeec6184f9c070a1280f30e28478006a0a3fed4fbb6550392d",
       "decision_ids": []
@@ -4173,7 +4389,7 @@
     {
       "id": "REQ-a31acedfa1cdc7f1e408fc91",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 88,
+      "line": 118,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "660374ea5d8943a63bd13b4ccee1656e4f110cc6adcf63d38e100b96fdce136e",
       "decision_ids": []
@@ -4181,7 +4397,7 @@
     {
       "id": "REQ-2bcf6a98831e024ffc59447e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 90,
+      "line": 120,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "29d54c1203f3b4eac235ee44932f1f4f7c8ca7cc08166ad20c88ef969c71b073",
       "decision_ids": []
@@ -4189,7 +4405,7 @@
     {
       "id": "REQ-98cca14367e2308ba3d91469",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 92,
+      "line": 122,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "60d7792467a0df3c5ce9613adb1be0c83a0598a237247d9edd738c9b9188dd2f",
       "decision_ids": [
@@ -4199,7 +4415,7 @@
     {
       "id": "REQ-08d832487bf454587482f2e5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 93,
+      "line": 123,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "a79f08168420918a49e04b06f6f43f6f787e7745741ec18dd3de23f27e61d66b",
       "decision_ids": []
@@ -4207,7 +4423,7 @@
     {
       "id": "REQ-7725362ba5d79746ab3281b4",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 94,
+      "line": 124,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "f6b2aa146839d5e87055524000e51585f4e8133fe878cc9a40c5245674280373",
       "decision_ids": []
@@ -4215,7 +4431,7 @@
     {
       "id": "REQ-d89445911cc82307b87ee0d9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 95,
+      "line": 125,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "4ed66df296ce86b8de40da2577353b427102dda53a4a78e2c9e372ce37832b14",
       "decision_ids": []
@@ -4223,7 +4439,7 @@
     {
       "id": "REQ-65b47db1973eb1f6a7584117",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 96,
+      "line": 126,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "6fd3855a4850d2f7d4d0708653ce5d40a36d0f1e981c44e95114c09888ec974b",
       "decision_ids": [
@@ -4233,7 +4449,7 @@
     {
       "id": "REQ-287200ccdb877d765e141bb3",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 97,
+      "line": 127,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "26c003d2380439d42d20ce7c62e862db6d73ff2ce7215b67f6b39cc52785f322",
       "decision_ids": [
@@ -4245,7 +4461,7 @@
     {
       "id": "REQ-34b4b52d2a5d0f03f0715832",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 98,
+      "line": 128,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "e715b7952ed110f82cdd6b89d7228b38f1844f1fa22aa28841838f90d2a2c28a",
       "decision_ids": [
@@ -4255,7 +4471,7 @@
     {
       "id": "REQ-332a82e3188c601e5c2d40b3",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 99,
+      "line": 129,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "02c5f950d9c1bf090a692dcd27f79c48c11c8cb8e3a04e8714c80d3c9e4b4e35",
       "decision_ids": [
@@ -4267,7 +4483,7 @@
     {
       "id": "REQ-e03ea39b726800b352ce4b75",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 100,
+      "line": 130,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "7ca0dc547cacf69f44ed2d951e3eb217ab866499140e385920dd2135e1cfde43",
       "decision_ids": [
@@ -4279,7 +4495,7 @@
     {
       "id": "REQ-6389363613ca79360b405b86",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 101,
+      "line": 131,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "378ed47b82fa9cf03289213480d16af13ef862d29d6dd2735dd3864badafb5c0",
       "decision_ids": [
@@ -4289,7 +4505,7 @@
     {
       "id": "REQ-ada76bc32cb24358a0ac2a4c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 102,
+      "line": 132,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "545a64493ee8f5bcf85a8743795138ab9343f15c792f6c777d9e944e0f78d04c",
       "decision_ids": [
@@ -4299,7 +4515,7 @@
     {
       "id": "REQ-c91f64991215acf891f8118d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 103,
+      "line": 133,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "5582e4bf8d56ada67551df8bf8634e553589e143765c62a0c606ab3f231d1fbd",
       "decision_ids": []
@@ -4307,7 +4523,7 @@
     {
       "id": "REQ-f9b51a5b0a0cd2ea7302b089",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 104,
+      "line": 134,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory startup checklist",
       "text_sha256": "b7b5afffb9209fc4442dc561f1c4cba1c526475b9b6c48fefa518fc224ee9316",
       "decision_ids": []
@@ -4315,7 +4531,7 @@
     {
       "id": "REQ-81932397f8e51d80d6807a67",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 106,
+      "line": 136,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Protection Advisor redesign trigger",
       "text_sha256": "a50df2f398ec3f039815fe3ffad64ab341e6c09b8a85385220fa773c99e07849",
       "decision_ids": []
@@ -4323,7 +4539,7 @@
     {
       "id": "REQ-2e20a4596c0287e64c0d51e5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 108,
+      "line": 138,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Protection Advisor redesign trigger",
       "text_sha256": "2c35e3626f6059cb9817019dc9dce72555a84efeff71c39b2331f0688859521b",
       "decision_ids": [
@@ -4336,7 +4552,7 @@
     {
       "id": "REQ-388d90f5865b09fcdd19047f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 110,
+      "line": 140,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Protection Advisor redesign trigger",
       "text_sha256": "6be3f2b129c79f71071902448060f12ae815fca7cf9c09b9f90e0287fd75b0df",
       "decision_ids": [
@@ -4349,7 +4565,7 @@
     {
       "id": "REQ-5cd945125aa139e7395a551a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 112,
+      "line": 142,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Chat-record reconciliation and report update check",
       "text_sha256": "48f2ba69b7ec771d063692ac3c06b881987774c1635e89536513647b39be670f",
       "decision_ids": []
@@ -4357,7 +4573,7 @@
     {
       "id": "REQ-07452dad5ae5e1579c49979c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 114,
+      "line": 144,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Chat-record reconciliation and report update check",
       "text_sha256": "5f94044638f3428c371dce98c1a26baf769eb4bb08c638f6d242664c61298996",
       "decision_ids": []
@@ -4365,7 +4581,7 @@
     {
       "id": "REQ-76b7b474682f133bd86985bc",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 116,
+      "line": 146,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Chat-record reconciliation and report update check",
       "text_sha256": "ef5d15e5abcf99f34a2fb36f31861a50dd10cfd3a7f45acc517efea15a1d1687",
       "decision_ids": [
@@ -4375,7 +4591,7 @@
     {
       "id": "REQ-68cbab0b3c44c72e97d5ffe5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 118,
+      "line": 148,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Chat-record reconciliation and report update check",
       "text_sha256": "ea61b751df91e5906c09180ff5f5674d7ebabeb9746980eef241a87265670584",
       "decision_ids": [
@@ -4385,7 +4601,7 @@
     {
       "id": "REQ-59e96e81c065770dc21f6950",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 120,
+      "line": 150,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "df62332b7da687048582c1ea0637e7a74190c29224e0c999b8a20bc9b16f6c07",
       "decision_ids": []
@@ -4393,7 +4609,7 @@
     {
       "id": "REQ-2fa28e25fb432f7e50861a15",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 122,
+      "line": 152,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "7cc70af1b557165ec80e9100a39d98c116faa09ccec38cfe3966f547593b9acc",
       "decision_ids": [
@@ -4403,7 +4619,7 @@
     {
       "id": "REQ-83a5c00c12866dc5e2302922",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 124,
+      "line": 154,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "b8b6222d9430f11f082613f6aeaa8c42299495c3ed1ac920b688ab57dde31818",
       "decision_ids": [
@@ -4413,7 +4629,7 @@
     {
       "id": "REQ-2c7e1b48bbd05424ee5248a6",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 126,
+      "line": 156,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "8e4548aa3ea96970d1d2aa477825fa7f29f0938d06e24c17833dd44f0f734762",
       "decision_ids": [
@@ -4424,7 +4640,7 @@
     {
       "id": "REQ-44f93bef084ec5de264c95bc",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 128,
+      "line": 158,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "ecc086e8912a5a0fbfada34f5033481951ca388ff3b4081ce88b2be51b0d4573",
       "decision_ids": [
@@ -4435,7 +4651,7 @@
     {
       "id": "REQ-c16383fb935cefacb7f3f50e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 130,
+      "line": 160,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "00daa3b82777f50e783006dccb189991d60e97bc15de40ca31ef5692b0bdfef3",
       "decision_ids": [
@@ -4445,7 +4661,7 @@
     {
       "id": "REQ-f8b632ea1cf206e642a5d302",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 132,
+      "line": 162,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "b5945ec64b535279c57a2bca6025bdb8853f2075a7f724cf7d083c84838d6705",
       "decision_ids": [
@@ -4455,7 +4671,7 @@
     {
       "id": "REQ-3f8023a6dc04ba3dbd68f3aa",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 134,
+      "line": 164,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "4b5a63583309bc9e608c40bf5c8c03fb7e07646acfd736a10e91035e6f4db614",
       "decision_ids": [
@@ -4465,7 +4681,7 @@
     {
       "id": "REQ-50f204997811e81ac177570f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 136,
+      "line": 166,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Required learning check",
       "text_sha256": "a0cec99357cc7bf712f91005d09a860d8c2fe5ccd01ce01554ff79469920087e",
       "decision_ids": [
@@ -4475,7 +4691,7 @@
     {
       "id": "REQ-94101b76713dbd1dd9930e15",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 138,
+      "line": 168,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "7ce28026c81cec72dd71485afce85402cc26beb70ae866b7724fd35d16a7cdbc",
       "decision_ids": []
@@ -4483,7 +4699,7 @@
     {
       "id": "REQ-d6702b3394234d6324fc0d52",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 140,
+      "line": 170,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "c5630ae559af3f92544302f58b3528253cd27990a19ab74da480bbdb96738c03",
       "decision_ids": []
@@ -4491,7 +4707,7 @@
     {
       "id": "REQ-05f9030fddd9b3d0a29df7d8",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 142,
+      "line": 172,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "82c69e2f278ee4ba633acda557855d6ac6b6c1713f11dd4257513d3c72b9b1ac",
       "decision_ids": []
@@ -4499,7 +4715,7 @@
     {
       "id": "REQ-9ba80e97d0ea7c6d7177514b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 143,
+      "line": 173,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "de543e327eb96f0c02631d50a5839d8222dceb1c51c2d90dcce3cf3943a35a2f",
       "decision_ids": []
@@ -4507,7 +4723,7 @@
     {
       "id": "REQ-4056b4a1a245948793580fe5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 144,
+      "line": 174,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "ef72b479a08f0ec667eb49a715165a9c6add13ea5579e4247cbc710172d3b678",
       "decision_ids": []
@@ -4515,7 +4731,7 @@
     {
       "id": "REQ-491db698fa5f8b02edf9df97",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 145,
+      "line": 175,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "e3279f460ad5f282dc97231d8a4cad5227e2c3c23af1b1bac82a6b73358736f3",
       "decision_ids": []
@@ -4523,7 +4739,7 @@
     {
       "id": "REQ-d3ed7835e6fb343005a2c43e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 146,
+      "line": 176,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "9ca9b4df8d9f05ec0d76d363c6d902a605ba5a20a36bb8f009a613d8a08221c3",
       "decision_ids": []
@@ -4531,7 +4747,7 @@
     {
       "id": "REQ-9cf0e7fe9e575f9af062ada7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 147,
+      "line": 177,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "faccc16af542fdfbb156c49664d0aeacc01cb48817eb15513abdb4b75dedacc7",
       "decision_ids": []
@@ -4539,7 +4755,7 @@
     {
       "id": "REQ-3819a19173d15fb2b0769725",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 149,
+      "line": 179,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "c69f8d8eab9510bd4938b10e46c8c943dcfb7556abd517996a40fd73f40ef985",
       "decision_ids": []
@@ -4547,7 +4763,7 @@
     {
       "id": "REQ-cb37a6e99c74a334171c677a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 151,
+      "line": 181,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "b819b5165bbb148bb4135280355c5446c471139165133ccd9e31614d21399d50",
       "decision_ids": []
@@ -4555,7 +4771,7 @@
     {
       "id": "REQ-5c8bc2191736dc1598a18bf1",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 152,
+      "line": 182,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "8103fa838e26f4f26e0b1c14c84d38cbc44397a447aae7c11aaf75aad8dda358",
       "decision_ids": []
@@ -4563,7 +4779,7 @@
     {
       "id": "REQ-109b171cf5ec0da993db2ab7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 153,
+      "line": 183,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "35830de62daeda02b8815661ab52d5fef7c564e88a836556c8e4b88470c7147e",
       "decision_ids": []
@@ -4571,7 +4787,7 @@
     {
       "id": "REQ-d4423edb74c5bf4cee8c5c34",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 154,
+      "line": 184,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "4b213ad39100eb611bc6cc07ffb209d6ade404a59878bcf72c6c7b0f12c224e7",
       "decision_ids": []
@@ -4579,7 +4795,7 @@
     {
       "id": "REQ-da84df5a472d090920a02e37",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 155,
+      "line": 185,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "af42ea60c6b8ee529dbe4645cdfcceae916c86b42ea1edfe2ec88c2ad17ac458",
       "decision_ids": []
@@ -4587,7 +4803,7 @@
     {
       "id": "REQ-2d6fabbe6caf14f2073710e2",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 156,
+      "line": 186,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "e673732b7e544dbaa2a1f3c86962f1d6d59b0bc8eb3a2eb9973d360a66c96e22",
       "decision_ids": []
@@ -4595,7 +4811,7 @@
     {
       "id": "REQ-8585096edaafe2e119680115",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 157,
+      "line": 187,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Mandatory closeout checklist",
       "text_sha256": "256246cf20de9122ad6f1474c393b12a64f41206c3bd0667639fe10c62ef351a",
       "decision_ids": []
@@ -4603,7 +4819,7 @@
     {
       "id": "REQ-d168cff1fcd24a0be7a7f769",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 159,
+      "line": 189,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Recovery rule",
       "text_sha256": "74d1a761a3ad35acd26c375b185fae8b779cd0049543f8f22f287fff1d12fdd3",
       "decision_ids": []
@@ -4611,7 +4827,7 @@
     {
       "id": "REQ-a1dbf05d05cfc74af1a3476d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 161,
+      "line": 191,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Recovery rule",
       "text_sha256": "b5af4a9d1f6dc9bc33dc4dfcaac3ec439a771394e4dd5e39c01d92ce12bc206a",
       "decision_ids": []
@@ -4619,7 +4835,7 @@
     {
       "id": "REQ-bde87c9a8e318ba7f181b311",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 163,
+      "line": 193,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / SAL-D057 supply-chain continuity",
       "text_sha256": "a686de7d6146b4961476e907d455a603c5bd76aa956789b556efa55207a03b1a",
       "decision_ids": [
@@ -4629,7 +4845,7 @@
     {
       "id": "REQ-da921312350ab28916a4f288",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 165,
+      "line": 195,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / SAL-D057 supply-chain continuity",
       "text_sha256": "c89b7bf4174be65e81bae66c2ccfba7eeae09002e10743e886c9d67cf255777e",
       "decision_ids": []
@@ -4637,7 +4853,7 @@
     {
       "id": "REQ-3ef34cbf9a54ea5803d43f04",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 167,
+      "line": 197,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / SAL-D055 analytical recommendation continuity",
       "text_sha256": "2c2b304249c9bc74076aae9ad969dda6a5a924ae277c43e184cf01f05a416524",
       "decision_ids": [
@@ -4647,7 +4863,7 @@
     {
       "id": "REQ-d3682dd4c44843593dedc806",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 169,
+      "line": 199,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / SAL-D055 analytical recommendation continuity",
       "text_sha256": "3e58ceb46ad31bb3a3b34a7444d6c26b658614d91a52144b1d9e88abbc6922fc",
       "decision_ids": [
@@ -4657,7 +4873,7 @@
     {
       "id": "REQ-5ffd95e49b9c782692009353",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 170,
+      "line": 200,
       "section": "SAL-D056 spatial-source startup check",
       "text_sha256": "0d4a2934602ebc8ae474448ba7ba0a3cfa47e405211ac6db6c3f9e8948745e59",
       "decision_ids": [
@@ -4667,7 +4883,7 @@
     {
       "id": "REQ-ee5933bbf59dba33ac61d30c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 172,
+      "line": 202,
       "section": "SAL-D056 spatial-source startup check",
       "text_sha256": "90f5d4d2d9892583b0392ccccc0d7cb91f1c81929545de275b0ff62b37df914d",
       "decision_ids": []
@@ -4675,7 +4891,7 @@
     {
       "id": "REQ-5972c14afe9074bb8d0d9ae7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 174,
+      "line": 204,
       "section": "SAL-D056 spatial-source startup check / SAL-D069 source-index continuity",
       "text_sha256": "a6722d0c80e41ed71ae897b74e8f450173e386d8ebd9b960fc667af3f9d052b1",
       "decision_ids": [
@@ -4685,7 +4901,7 @@
     {
       "id": "REQ-64df614f3b6c1d69eded394a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 176,
+      "line": 206,
       "section": "SAL-D056 spatial-source startup check / SAL-D069 source-index continuity",
       "text_sha256": "5cb3116d1ea942d84c230a781da8452919ed5706f630e060246b86b46801c771",
       "decision_ids": []
@@ -4693,7 +4909,7 @@
     {
       "id": "REQ-76ce4fe8af06d20ea06a3cd7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 178,
+      "line": 208,
       "section": "SAL-D056 spatial-source startup check / SAL-D120 OSINT library startup check",
       "text_sha256": "709c0c56e9e2d1f540173dd9b441934f7cd9783cba6d24df27ce810817b436d7",
       "decision_ids": [
@@ -4703,7 +4919,7 @@
     {
       "id": "REQ-e1444cc734fa88db5518e43f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 180,
+      "line": 210,
       "section": "SAL-D056 spatial-source startup check / SAL-D120 OSINT library startup check",
       "text_sha256": "110cc69209e9a00a6e004d460b5686a221887ebe67252c47b613814203343ec7",
       "decision_ids": [
@@ -4715,7 +4931,7 @@
     {
       "id": "REQ-c7507893634f5ccc03fe6e25",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 182,
+      "line": 212,
       "section": "SAL-D056 spatial-source startup check / SAL-D121 pre-review Internet collection check",
       "text_sha256": "27ab986baf494fa99e1787ec7400c566a48279cf96202fc25895b9c0593dcc96",
       "decision_ids": [
@@ -4725,7 +4941,7 @@
     {
       "id": "REQ-69c38b34265bb10109a5fe8f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 184,
+      "line": 214,
       "section": "SAL-D056 spatial-source startup check / SAL-D121 pre-review Internet collection check",
       "text_sha256": "d5f7c1f90ed3308f1157fd0625efe33e626aa6ef5166d1febd19afb8e2be9050",
       "decision_ids": []
@@ -4733,7 +4949,7 @@
     {
       "id": "REQ-4e1c429b9f87f7adf93ca9df",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 186,
+      "line": 216,
       "section": "SAL-D056 spatial-source startup check / SAL-D122 worldwide endpoint and linked-artifact check",
       "text_sha256": "61624f2d563757ce9a0d23c74de6284f884dadfd508f0417e66a68c9edaf365c",
       "decision_ids": [
@@ -4743,7 +4959,7 @@
     {
       "id": "REQ-b08a3fbda4f247ccb1c840da",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 188,
+      "line": 218,
       "section": "SAL-D056 spatial-source startup check / SAL-D122 worldwide endpoint and linked-artifact check",
       "text_sha256": "98939dc0fdb8de72a350bd71f7fbc66491ffdaa5d63d5918339807a2e71c1177",
       "decision_ids": []
@@ -4751,7 +4967,7 @@
     {
       "id": "REQ-d1dc8d885296d64d255bb570",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 189,
+      "line": 219,
       "section": "SAL-D056 spatial-source startup check / SAL-D123 weekly discovery and address-inventory check",
       "text_sha256": "1e21c22351fd7468140d4d97751de83dcc117ac9fd266865c5dcbdb8fd8eae36",
       "decision_ids": [
@@ -4761,7 +4977,7 @@
     {
       "id": "REQ-703ff2c1c6faeeb4efabaa2b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 191,
+      "line": 221,
       "section": "SAL-D056 spatial-source startup check / SAL-D123 weekly discovery and address-inventory check",
       "text_sha256": "e24e6ad88de22dc0515904fd8a851cdb96c238250c427b0a7bb9af40d62b4ba5",
       "decision_ids": [
@@ -4771,7 +4987,7 @@
     {
       "id": "REQ-b4c7e0ed9cd916903a3a4ed9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 193,
+      "line": 223,
       "section": "SAL-D056 spatial-source startup check / SAL-D124 work-triggered and inferred-topic expansion check",
       "text_sha256": "9aa7d8a7a7ec2204e64627e31e923eeba5b80a405e3a291cfbc91c2f64b14b6b",
       "decision_ids": [
@@ -4781,7 +4997,7 @@
     {
       "id": "REQ-f5a6d69cc16212f3b276b660",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 195,
+      "line": 225,
       "section": "SAL-D056 spatial-source startup check / SAL-D124 work-triggered and inferred-topic expansion check",
       "text_sha256": "a64ea9e98b2a4f039c6995e19545dbe71240befab68ca2c94da3e48fd0e2a21a",
       "decision_ids": []
@@ -4789,7 +5005,7 @@
     {
       "id": "REQ-51cf12e6bdb3319e4b13c6ea",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 197,
+      "line": 227,
       "section": "SAL-D056 spatial-source startup check / SAL-D125 Knowledge Library consideration check",
       "text_sha256": "96bb6d80557df8fa6316503fa1943e58cf2a40e80ca8625984a1dae6700f8b93",
       "decision_ids": [
@@ -4799,7 +5015,7 @@
     {
       "id": "REQ-3fd04a19358725f9ceef53c5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 199,
+      "line": 229,
       "section": "SAL-D056 spatial-source startup check / SAL-D125 Knowledge Library consideration check",
       "text_sha256": "dedc52269aed9b74d5d1229fa0fd493c97b4478f6e5c2e03fb9b7aabf6f34096",
       "decision_ids": []
@@ -4807,7 +5023,7 @@
     {
       "id": "REQ-6220967d3661018b1f864b0d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 201,
+      "line": 231,
       "section": "SAL-D056 spatial-source startup check / SAL-D127 document research-capture check",
       "text_sha256": "dd7f6e8f9aef6bdc402aeb06362b2a7b56c0cdf333aec81cbb25464808da468e",
       "decision_ids": [
@@ -4817,7 +5033,7 @@
     {
       "id": "REQ-b4caa4ef1bd94694df6d351a",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 203,
+      "line": 233,
       "section": "SAL-D056 spatial-source startup check / SAL-D127 document research-capture check",
       "text_sha256": "4b5fcd3c12377342489d72d6d92938faecabceb760e4d84595c66e27ce9b2396",
       "decision_ids": []
@@ -4825,7 +5041,7 @@
     {
       "id": "REQ-04cf5c7c480ba6b21f9bb492",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 205,
+      "line": 235,
       "section": "SAL-D056 spatial-source startup check / SAL-D128 print-legibility and cover-spacing check",
       "text_sha256": "4c79d933775dcd650931e246e3a539a6d765c165d72eecf7d2f9331d32983f18",
       "decision_ids": [
@@ -4835,7 +5051,7 @@
     {
       "id": "REQ-54106af6aa32c7cc94699ec7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 207,
+      "line": 237,
       "section": "SAL-D056 spatial-source startup check / SAL-D128 print-legibility and cover-spacing check",
       "text_sha256": "54a24e670881b77175ebd6fbe208050d5e213acdeaaa49769df50605a7caaead",
       "decision_ids": []
@@ -4843,7 +5059,7 @@
     {
       "id": "REQ-7ec21c8361fb9a3bbfcd5d6b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 209,
+      "line": 239,
       "section": "SAL-D056 spatial-source startup check / SAL-D129 neutral attribution and stakeholder impact check",
       "text_sha256": "4b45ce3c0ae35443293dbc39f719f4767f92631c337aed3274b9c35d1c3f18bb",
       "decision_ids": [
@@ -4853,7 +5069,7 @@
     {
       "id": "REQ-6a71ef516288f3925be3a046",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 211,
+      "line": 241,
       "section": "SAL-D056 spatial-source startup check / SAL-D129 neutral attribution and stakeholder impact check",
       "text_sha256": "f5f5bc4417dc6fa5f2079072b847ca9e7c98ff70ad670b1dca7934a3c4813012",
       "decision_ids": [
@@ -4863,7 +5079,7 @@
     {
       "id": "REQ-2f2dfcd802be07aa8e341951",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 213,
+      "line": 243,
       "section": "SAL-D056 spatial-source startup check / SAL-D130 Salus Services portfolio check for white papers",
       "text_sha256": "97ff2f89956a640c6038c19e0d13d2182dcbc88cb9db5819e7f3a9fbeb7bff20",
       "decision_ids": [
@@ -4873,7 +5089,7 @@
     {
       "id": "REQ-723ce82106ccc3c198028268",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 215,
+      "line": 245,
       "section": "SAL-D056 spatial-source startup check / SAL-D130 Salus Services portfolio check for white papers",
       "text_sha256": "e03807ede99fa895a616161c8ab6736350b7674de510622c303426a377f0fbcb",
       "decision_ids": [
@@ -4884,7 +5100,7 @@
     {
       "id": "REQ-3da23a13e5a54e7fdeb6c9c7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 217,
+      "line": 247,
       "section": "SAL-D056 spatial-source startup check / SAL-D071 completion and continuation check",
       "text_sha256": "32e5400b39ed4505b332e8692265b26bf1300904210661009632c0bf308549a4",
       "decision_ids": [
@@ -4894,7 +5110,7 @@
     {
       "id": "REQ-c7e366afe7a554f4cf4f77d2",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 219,
+      "line": 249,
       "section": "SAL-D056 spatial-source startup check / SAL-D071 completion and continuation check",
       "text_sha256": "2298c3ff29932bba9a6d5088d2cb09a55645158fed52f7b6280a0fda0b98c3c5",
       "decision_ids": [
@@ -4904,7 +5120,7 @@
     {
       "id": "REQ-55917e307529b067be8b2e0d",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 221,
+      "line": 251,
       "section": "SAL-D056 spatial-source startup check / SAL-D072 enterprise applicability check",
       "text_sha256": "337d8cd6d830557e0d0d033915301b3a1c89f0c59803563dbd58a7e2ce5c3c60",
       "decision_ids": [
@@ -4914,7 +5130,7 @@
     {
       "id": "REQ-448f3054ead1b67db6bf1707",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 223,
+      "line": 253,
       "section": "SAL-D056 spatial-source startup check / SAL-D072 enterprise applicability check",
       "text_sha256": "74ecd0e249bcaf3c15e2ce0012e59d1be9e2dd10829048ccc07dff3775c5d71c",
       "decision_ids": [
@@ -4926,7 +5142,7 @@
     {
       "id": "REQ-02a1683cb331851c1de60e68",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 225,
+      "line": 255,
       "section": "SAL-D056 spatial-source startup check / SAL-D073 individual report baseline and exception check",
       "text_sha256": "2ec287199c08dcb233c08dc5128631db69e724517ccab6c5d973e65b9014efa5",
       "decision_ids": [
@@ -4936,7 +5152,7 @@
     {
       "id": "REQ-ee2969a57328661051a698c1",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 227,
+      "line": 257,
       "section": "SAL-D056 spatial-source startup check / SAL-D073 individual report baseline and exception check",
       "text_sha256": "ea0e5773616d605374714d7c9270b8c919c6e780f93187aa727e3750c196dac2",
       "decision_ids": [
@@ -4946,7 +5162,7 @@
     {
       "id": "REQ-0304c05b411ada630f5b120f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 229,
+      "line": 259,
       "section": "SAL-D056 spatial-source startup check / SAL-D074 premature-stop prevention",
       "text_sha256": "d1ef08beabdbc48371e9abc6d14df6c32c92148f607cf45663b5a72752e5ae32",
       "decision_ids": [
@@ -4956,7 +5172,7 @@
     {
       "id": "REQ-bb792724468a032f1020e281",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 231,
+      "line": 261,
       "section": "SAL-D056 spatial-source startup check / SAL-D074 premature-stop prevention",
       "text_sha256": "d3e77d187d5eb1e1dacd6d271d6b1ea80877d21f6deecaacce274cf08ba5ee70",
       "decision_ids": [
@@ -4966,7 +5182,7 @@
     {
       "id": "REQ-2535b71ab3daaf0e5f68d3bc",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 232,
+      "line": 262,
       "section": "SAL-D056 spatial-source startup check / SAL-D075 four-stream source status at startup and handoff",
       "text_sha256": "1806ce730f04d70524af25c6f2081a86285fb77764e1e96fd9242c8c4df63559",
       "decision_ids": [
@@ -4976,7 +5192,7 @@
     {
       "id": "REQ-8289ff778d1442b86e35e4d6",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 234,
+      "line": 264,
       "section": "SAL-D056 spatial-source startup check / SAL-D075 four-stream source status at startup and handoff",
       "text_sha256": "5b23c2a5d42e5666a3ffe5bc019cfb2a3804181e990561144520a9ee63f8c3b9",
       "decision_ids": [
@@ -4986,7 +5202,7 @@
     {
       "id": "REQ-d743eb8312566b36fecd0139",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 236,
+      "line": 266,
       "section": "SAL-D056 spatial-source startup check / SAL-D076 completed-research report handoff check",
       "text_sha256": "d7eed9368319bf3033d89406a39097d7c8bfe321be585eef59a3fbb5216a1985",
       "decision_ids": [
@@ -4996,7 +5212,7 @@
     {
       "id": "REQ-5e933fae81d7cab4e6be3a17",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 238,
+      "line": 268,
       "section": "SAL-D056 spatial-source startup check / SAL-D076 completed-research report handoff check",
       "text_sha256": "5f032629761cae702b48c62ad5f5bb00f632173413da3ea5172c3a9ac9914047",
       "decision_ids": [
@@ -5006,7 +5222,7 @@
     {
       "id": "REQ-e329646a492be8e73578ee0f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 240,
+      "line": 270,
       "section": "SAL-D056 spatial-source startup check / SAL-D077 automatic continuation check",
       "text_sha256": "0efa6a5e28d28942955a4443d76bf2c908746c9c9aabbbf55ead315148de178e",
       "decision_ids": [
@@ -5016,7 +5232,7 @@
     {
       "id": "REQ-faef0a62cebe969105def63e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 242,
+      "line": 272,
       "section": "SAL-D056 spatial-source startup check / SAL-D077 automatic continuation check",
       "text_sha256": "93ea389fed0e384c5c1828c53c8162e57d362d7b6f502cc684b53ad7869e82e5",
       "decision_ids": [
@@ -5026,7 +5242,7 @@
     {
       "id": "REQ-fed2216a76ff3c042e17cddd",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 244,
+      "line": 274,
       "section": "SAL-D056 spatial-source startup check / SAL-D078 uninterrupted-processing acceptance check",
       "text_sha256": "37a3afaed4a43357fad791a2755e11abc2c1ed51a8103eaf5532f6344a4878fd",
       "decision_ids": [
@@ -5036,7 +5252,7 @@
     {
       "id": "REQ-edcd75cd1b53b7094a283c3c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 246,
+      "line": 276,
       "section": "SAL-D056 spatial-source startup check / SAL-D078 uninterrupted-processing acceptance check",
       "text_sha256": "e58a5e87be99e94036a437960e45070e06e782d05b10aa6a1a917f899fe40ed8",
       "decision_ids": [
@@ -5046,7 +5262,7 @@
     {
       "id": "REQ-e18d4da473b78aca694f6014",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 248,
+      "line": 278,
       "section": "SAL-D056 spatial-source startup check / SAL-D079 enterprise continuation default",
       "text_sha256": "8f2d7abbe666bc4947f24bbcc49195ec3f56f556c623ceda65e9bced9d6c1a8a",
       "decision_ids": [
@@ -5056,7 +5272,7 @@
     {
       "id": "REQ-6a6d3a50f2eb0a478bfe2bfd",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 250,
+      "line": 280,
       "section": "SAL-D056 spatial-source startup check / SAL-D079 enterprise continuation default",
       "text_sha256": "a3a4b288590b2c13155d93ec1114354c68b656b87f9e7a701a784f4e25aa30bb",
       "decision_ids": [
@@ -5067,7 +5283,7 @@
     {
       "id": "REQ-10dfe689158a607774c2a733",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 252,
+      "line": 282,
       "section": "SAL-D056 spatial-source startup check / SAL-D141 white-paper deep-dive check",
       "text_sha256": "5e9f351a5ce2d0e2c28a13e3f2207765ae40b594983101a542143b0b0b202dea",
       "decision_ids": [
@@ -5077,7 +5293,7 @@
     {
       "id": "REQ-65108c19cddad70a032b1467",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 254,
+      "line": 284,
       "section": "SAL-D056 spatial-source startup check / SAL-D141 white-paper deep-dive check",
       "text_sha256": "e07681aaafde8fed75b36bcec4d68656a57bad4749825d2215ee20491e5a61a8",
       "decision_ids": []
@@ -5085,7 +5301,7 @@
     {
       "id": "REQ-67ca552bd03484bb7198019e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 256,
+      "line": 286,
       "section": "SAL-D056 spatial-source startup check / SAL-D141 white-paper deep-dive check",
       "text_sha256": "8c655a520e692d7f698caba739c71c43b7e62579d483061e9b602a403dcf88e3",
       "decision_ids": []
@@ -5093,7 +5309,7 @@
     {
       "id": "REQ-54b0a423daf0497e9749b8a3",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 258,
+      "line": 288,
       "section": "SAL-D056 spatial-source startup check / SAL-D141 white-paper deep-dive check",
       "text_sha256": "50246c54d49c7bcc4db160f397019300293beafc2614849292de5ed95ab26a12",
       "decision_ids": []
@@ -5101,7 +5317,7 @@
     {
       "id": "REQ-8a193b339eb0ebcdb05577f0",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 260,
+      "line": 290,
       "section": "SAL-D056 spatial-source startup check / SAL-D131 and SAL-D132 whole-system and PAI check",
       "text_sha256": "030b8de8f930f6bfd3daebb2f8d4ae40bce632a5c7551346880ed227da3ad4bd",
       "decision_ids": [
@@ -5112,7 +5328,7 @@
     {
       "id": "REQ-98c1bda907ad99e750de43d9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 262,
+      "line": 292,
       "section": "SAL-D056 spatial-source startup check / SAL-D131 and SAL-D132 whole-system and PAI check",
       "text_sha256": "be7dacd6c7539352d3ad7570c182a7ee0d1db869f0e51dff9efe10eb47d2d39c",
       "decision_ids": [
@@ -5122,7 +5338,7 @@
     {
       "id": "REQ-a3b09907b8923fdc165b7ba3",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 264,
+      "line": 294,
       "section": "SAL-D056 spatial-source startup check / SAL-D133 mandatory search for every task",
       "text_sha256": "9329cfa1eddccdafdef53583987284e7473315a2dcae77ef59665ab290c0362f",
       "decision_ids": [
@@ -5132,7 +5348,7 @@
     {
       "id": "REQ-c7883a0752788ab81dd8e038",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 266,
+      "line": 296,
       "section": "SAL-D056 spatial-source startup check / SAL-D133 mandatory search for every task",
       "text_sha256": "80633010ca872b5411186e0227d16f85317cc11c6dc55d704128845d6e3284b9",
       "decision_ids": [
@@ -5144,7 +5360,7 @@
     {
       "id": "REQ-a80d5f6f3fbdca012b3aa8a0",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 268,
+      "line": 298,
       "section": "SAL-D056 spatial-source startup check / SAL-D134 capture every chat and Work chat",
       "text_sha256": "2f8a9672700a7e8b21d8f020b24b3bfc339f05bbfc41824c2b8a617abe1ba939",
       "decision_ids": [
@@ -5154,7 +5370,7 @@
     {
       "id": "REQ-01b1b5663ac62a7e7f815544",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 270,
+      "line": 300,
       "section": "SAL-D056 spatial-source startup check / SAL-D134 capture every chat and Work chat",
       "text_sha256": "1037bd9536a9e85adf1e9b29c3c0dd0d06820cdc1999dae4d93e7d0f931f0270",
       "decision_ids": [
@@ -5166,7 +5382,7 @@
     {
       "id": "REQ-bc94ad7c7087dc09084d0d44",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 272,
+      "line": 302,
       "section": "SAL-D056 spatial-source startup check / Common visual conformance for every document [SAL-D135]",
       "text_sha256": "c6c4f2c9ac01ddfb2e16cdefc09a9df6bb7078fa568f6ba81ca67a1ba3ecae74",
       "decision_ids": [
@@ -5176,7 +5392,7 @@
     {
       "id": "REQ-339269c8542d2b892d305e07",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 274,
+      "line": 304,
       "section": "SAL-D056 spatial-source startup check / Common visual conformance for every document [SAL-D135]",
       "text_sha256": "618ed6e7d41bc7d481cee2c46b0054f45bb74065bf7abdf93e9b24077ee28e69",
       "decision_ids": []
@@ -5184,7 +5400,7 @@
     {
       "id": "REQ-3867d956a2717787e20509d5",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 277,
+      "line": 307,
       "section": "SAL-D056 spatial-source startup check / Required assessment editorial check [SAL-D136]",
       "text_sha256": "7bf4dec4265b20d99993d4971511df950a43f47dd024c9335b2e017316f0394e",
       "decision_ids": [
@@ -5194,7 +5410,7 @@
     {
       "id": "REQ-b9720efd43722f574b295baf",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 279,
+      "line": 309,
       "section": "SAL-D056 spatial-source startup check / Required assessment editorial check [SAL-D136]",
       "text_sha256": "b6dcefd70df99079a7ce5bd901f575682493e709ea029f1e60363a1b026a09a3",
       "decision_ids": [
@@ -5205,7 +5421,7 @@
     {
       "id": "REQ-3103eeaead7d79a47f415a9e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 282,
+      "line": 312,
       "section": "SAL-D056 spatial-source startup check / Approved recovery baseline and authority boundary [SAL-D137]",
       "text_sha256": "4448e9d71cb98432f22b06aa1b6a7113d1c408e3901bf4fc684ada53170fdf8e",
       "decision_ids": [
@@ -5215,7 +5431,7 @@
     {
       "id": "REQ-1633df6bbc8aace2aab31cfa",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 284,
+      "line": 314,
       "section": "SAL-D056 spatial-source startup check / Approved recovery baseline and authority boundary [SAL-D137]",
       "text_sha256": "13242200f97b07655e788bdada76a272c92d79512c7dcdca7225f6d66a4f5ba6",
       "decision_ids": []
@@ -5223,7 +5439,7 @@
     {
       "id": "REQ-4c3a6001ced9a14e2d384fb9",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 286,
+      "line": 316,
       "section": "SAL-D056 spatial-source startup check / Approved recovery baseline and authority boundary [SAL-D137]",
       "text_sha256": "d1059bf527884293426650146b5897db729616b6b1507665986c0b16e624bfe2",
       "decision_ids": [
@@ -5233,7 +5449,7 @@
     {
       "id": "REQ-9b1f785b9fe88dc24e572af7",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 289,
+      "line": 319,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "f466ccc82c8436b1f178f09ed47e27ba974479a06cf17ed2a5f733947986d223",
       "decision_ids": [
@@ -5243,7 +5459,7 @@
     {
       "id": "REQ-942409f496cff1b4d17de779",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 291,
+      "line": 321,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "fc37f757548a9533cb600c6f0532164d5469849da477fe9b6947f6919d79baec",
       "decision_ids": []
@@ -5251,7 +5467,7 @@
     {
       "id": "REQ-c97d6db7b1cdde622e929320",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 293,
+      "line": 323,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "0831937ff7256d53e8af0c11aed07cf7594a5852c725b531dcd6ef8fb0703e61",
       "decision_ids": []
@@ -5259,7 +5475,7 @@
     {
       "id": "REQ-d8decf7323d5f46513911251",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 295,
+      "line": 325,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "c082d5fc72cd8bb60457b62516e811d1c87989009add4ccad0229b1c946c6b71",
       "decision_ids": []
@@ -5267,7 +5483,7 @@
     {
       "id": "REQ-c9ff24e322e97622f44a7ad4",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 297,
+      "line": 327,
       "section": "SAL-D056 spatial-source startup check / Universal task compliance and assistant-owned assurance [SAL-D138]",
       "text_sha256": "30676a85cddf169647f4942e59dad8c19356762cc6d0b35afa3075bd1e4e6205",
       "decision_ids": []
@@ -5275,7 +5491,7 @@
     {
       "id": "REQ-56a363e5527c45b921b54bf8",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 302,
+      "line": 332,
       "section": "SAL-D056 spatial-source startup check / Required model-switch reminder on every task [SAL-D139]",
       "text_sha256": "b23d6ff933a40b56477b61499471c4fddec2074d6b4c3ed138fe1d86c48f36a1",
       "decision_ids": [
@@ -5285,7 +5501,7 @@
     {
       "id": "REQ-59bba29b7fa78acfe12b5b62",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 304,
+      "line": 334,
       "section": "SAL-D056 spatial-source startup check / Required model-switch reminder on every task [SAL-D139]",
       "text_sha256": "6d97eab72a6ea9870eae79e539c671f5cf92d6da16589f75b73c67004bb0a841",
       "decision_ids": []
@@ -5293,7 +5509,7 @@
     {
       "id": "REQ-cb71aca87d209a2e9b668476",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 307,
+      "line": 337,
       "section": "SAL-D056 spatial-source startup check / Universal analytical preflight and closeout [SAL-D142–SAL-D143]",
       "text_sha256": "13117487394a87cddd9fcd438eba173483eb541564f9fcc8d4e43e414f3d619c",
       "decision_ids": [
@@ -5304,7 +5520,7 @@
     {
       "id": "REQ-84f2f8b40d3a341af91dbb8e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 309,
+      "line": 339,
       "section": "SAL-D056 spatial-source startup check / Universal analytical preflight and closeout [SAL-D142–SAL-D143]",
       "text_sha256": "33f0dd1381862cc247157b2345b0b3d2ea26dca36bb47e5c8836909b521a768f",
       "decision_ids": []
@@ -5312,7 +5528,7 @@
     {
       "id": "REQ-6c153d6c89727cc5d79a3aea",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 311,
+      "line": 341,
       "section": "SAL-D056 spatial-source startup check / Every-task review sequence [SAL-D144]",
       "text_sha256": "5c67ae44eb41d35b843fa1e7c87c492858a7cae6eb78d918aeb2c61f93e2f25f",
       "decision_ids": [
@@ -5322,7 +5538,7 @@
     {
       "id": "REQ-f2aaf9474282a36884a1bdb4",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 313,
+      "line": 343,
       "section": "SAL-D056 spatial-source startup check / Every-task review sequence [SAL-D144]",
       "text_sha256": "8c6001b1cd48b16ccbe73bd0405b8107bfe434876d0a97e140294c69d61778a8",
       "decision_ids": []
@@ -5330,7 +5546,7 @@
     {
       "id": "REQ-3c99fea2f2acaf66e5121eab",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 315,
+      "line": 345,
       "section": "SAL-D056 spatial-source startup check / Start a Protected Member assessment [SAL-D145]",
       "text_sha256": "93669b855f968ef2c1f70e61710f08110391bdc586daa7c37648e7d8f195e9d2",
       "decision_ids": [
@@ -5340,7 +5556,7 @@
     {
       "id": "REQ-6ef4921195fd05ebaa722e4e",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 317,
+      "line": 347,
       "section": "SAL-D056 spatial-source startup check / Start a Protected Member assessment [SAL-D145]",
       "text_sha256": "665048429cbc927d25f23cfc9a73575a75a442a07056d0d5736a32cbedeee11e",
       "decision_ids": []
@@ -5348,7 +5564,7 @@
     {
       "id": "REQ-da8291680634f3328ff36add",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 320,
+      "line": 350,
       "section": "SAL-D056 spatial-source startup check / Required report comprehension and presentation [SAL-D146]",
       "text_sha256": "2860ffaf7e1698da8248ef2c5cab63e82e828ada817bb18168dc789fa2712a93",
       "decision_ids": [
@@ -5358,7 +5574,7 @@
     {
       "id": "REQ-440f93e7d27573176276907b",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 322,
+      "line": 352,
       "section": "SAL-D056 spatial-source startup check / Required report comprehension and presentation [SAL-D146]",
       "text_sha256": "ec736b1d23f0d5ecc3724e3e40f6ea12c8cc95dfc5e2445efc683e105537d1b1",
       "decision_ids": []
@@ -5366,7 +5582,7 @@
     {
       "id": "REQ-0bd7538ac18c1bfdd7d98c50",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 325,
+      "line": 355,
       "section": "SAL-D056 spatial-source startup check / Assessment lessons preflight and closeout [SAL-D147]",
       "text_sha256": "47ecc973f0a476f2bf43d7c8cd7f3aaeda821509e22aa7897de9ce36e080f393",
       "decision_ids": [
@@ -5376,7 +5592,7 @@
     {
       "id": "REQ-f50eadf8b459070b6c5fc98f",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 327,
+      "line": 357,
       "section": "SAL-D056 spatial-source startup check / Assessment lessons preflight and closeout [SAL-D147]",
       "text_sha256": "839a3c8968e3e89724d619b1c40f1789dcdf6332ad81711d571a96ccebf996ac",
       "decision_ids": []
@@ -5384,7 +5600,7 @@
     {
       "id": "REQ-6373bc246d4e41d22918a199",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 330,
+      "line": 360,
       "section": "SAL-D056 spatial-source startup check / Word attachment delivery fallback",
       "text_sha256": "d7e2dd2dd7efbf880d3a69bde156ff9df0e2e19c412a826ca342781caf2d6bfd",
       "decision_ids": []
@@ -5392,7 +5608,7 @@
     {
       "id": "REQ-14a8f1587a783f46de740daf",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 332,
+      "line": 362,
       "section": "SAL-D056 spatial-source startup check / Word attachment delivery fallback",
       "text_sha256": "5307392caea690692e8b79cad95b0a067aadfc34b84683b6c4e810e2cf519558",
       "decision_ids": []
@@ -5400,7 +5616,7 @@
     {
       "id": "REQ-930750e76839fc4d5517caef",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 335,
+      "line": 365,
       "section": "SAL-D056 spatial-source startup check / Required assessment walkthrough guide",
       "text_sha256": "f2ad8522a16147f6f5a9629585d785d64619c212bfa7a77a6800e28a1b8beb55",
       "decision_ids": []
@@ -5408,7 +5624,7 @@
     {
       "id": "REQ-4986d2c640eeb631174f67be",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 337,
+      "line": 367,
       "section": "SAL-D056 spatial-source startup check / Required assessment walkthrough guide",
       "text_sha256": "965ab3169745df33d5030adaba2420fecbd7fcb662ef4b6988cd3c768c02e973",
       "decision_ids": []
@@ -5416,7 +5632,7 @@
     {
       "id": "REQ-7c7c79306fb929e04127ae53",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 340,
+      "line": 370,
       "section": "SAL-D056 spatial-source startup check / Charter requirement for controlled assessment startup",
       "text_sha256": "0686a748783b222bc4215b9c3f9714ee9bf33f0883d26598aa8e3ca840530c50",
       "decision_ids": []
@@ -5424,7 +5640,7 @@
     {
       "id": "REQ-0c919e984e7d22846dd4e149",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 342,
+      "line": 372,
       "section": "SAL-D056 spatial-source startup check / Charter requirement for controlled assessment startup",
       "text_sha256": "44658b7220c137333cc3e074af54c68b5b6667abf3ae752ebdefb8b66cc59485",
       "decision_ids": []
@@ -8060,6 +8276,30 @@
       "line": 396,
       "section": "Salus Solutions — Decision Register / Explicit Charter requirement for bundle 1.3 — 30 November 2026",
       "text_sha256": "e3ef5ed27a17231a0a9f317c3d474ae26d24466f2403d0d0e84fdd171b00730a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-540aa82f527337963054adaf",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 398,
+      "section": "Salus Solutions — Decision Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
+      "text_sha256": "9b57d4616e41eb5696d211aa74c92b3162208b5bb21afca044a30eb4bd57ca2b",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-7c3703eff384cdd023812dbf",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 400,
+      "section": "Salus Solutions — Decision Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
+      "text_sha256": "589754556259036e1c58581303dd9123c057e50f78706e3bd0e206d21ca8bc50",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-2525e9dc790adfb03d794e5f",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 402,
+      "section": "Salus Solutions — Decision Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
+      "text_sha256": "61233cadfd054e0a89c8c24833667ed1eb1a0ac7c6578ef321a7424f32db81ee",
       "decision_ids": []
     },
     {
@@ -31277,9 +31517,20 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-c361a92d5a312046224e4029",
+      "id": "REQ-a3364368bf82ff97486d16dc",
       "source": "docs/charter-task-compliance.md",
       "line": 15,
+      "section": "Every-task compliance assurance runbook / Start and resume",
+      "text_sha256": "f67f48a77239d28c6a11e2264d1f46ec1654d98967e76aa12e5bb3e0eee02f4d",
+      "decision_ids": [
+        "SAL-D071",
+        "SAL-D079"
+      ]
+    },
+    {
+      "id": "REQ-c361a92d5a312046224e4029",
+      "source": "docs/charter-task-compliance.md",
+      "line": 17,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "83fa1ca680588bdb43945b03383179ab844cde2b7d4f2769249841efe33588c6",
       "decision_ids": []
@@ -31287,7 +31538,7 @@
     {
       "id": "REQ-4735e91c0225edd5ba0649ba",
       "source": "docs/charter-task-compliance.md",
-      "line": 16,
+      "line": 18,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "98def74991456d2f1867dc32a89d9569c28e850f9748f275ba1ac32976293f1c",
       "decision_ids": []
@@ -31295,7 +31546,7 @@
     {
       "id": "REQ-777dccbbc690bb6f93f3672f",
       "source": "docs/charter-task-compliance.md",
-      "line": 17,
+      "line": 19,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "67c6d5236c3f86c4ab204d237feafd6ae71bb64b1b2e56106c0f65a4766884f5",
       "decision_ids": []
@@ -31303,7 +31554,7 @@
     {
       "id": "REQ-4900109e59b501bf8ef0c6e2",
       "source": "docs/charter-task-compliance.md",
-      "line": 19,
+      "line": 21,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "b4a313791c1fbca2c1410d1d5b1190af4087723ec1b6c1c4ba776298d6dd6228",
       "decision_ids": []
@@ -31311,7 +31562,7 @@
     {
       "id": "REQ-38e5b991c65d5bb5030fd74d",
       "source": "docs/charter-task-compliance.md",
-      "line": 20,
+      "line": 22,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "c89c0ab6fdf91d87826eafed11f9b79a8e10afbbe77c5c523885ac9c9da69e47",
       "decision_ids": []
@@ -31319,7 +31570,7 @@
     {
       "id": "REQ-fa8846d8973845bcf3350f2e",
       "source": "docs/charter-task-compliance.md",
-      "line": 21,
+      "line": 23,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "fdf9587433b11dde52f39b8e30c9a016b6e44bfcb0bb914e0722fc5f85993f73",
       "decision_ids": []
@@ -31327,7 +31578,7 @@
     {
       "id": "REQ-e2608b49984d418379307efe",
       "source": "docs/charter-task-compliance.md",
-      "line": 22,
+      "line": 24,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "2a9f73390e360e2acdec0849792e7b7dd8ad0938f7e019ff1de134b852e12d21",
       "decision_ids": []
@@ -31335,7 +31586,7 @@
     {
       "id": "REQ-cb42502d918a8d1cd8429ba6",
       "source": "docs/charter-task-compliance.md",
-      "line": 23,
+      "line": 25,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "e43504a7a824c4cfa30b40ae156d68bcc2c7860a69926694caf90d97fb16a6d5",
       "decision_ids": []
@@ -31343,7 +31594,7 @@
     {
       "id": "REQ-fe755fb505d5d83881ff9017",
       "source": "docs/charter-task-compliance.md",
-      "line": 24,
+      "line": 26,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "3133ba0e5c9a639ad2884d43cb1e388c16d74c87d2dae345b6c23970599d30a7",
       "decision_ids": []
@@ -31351,7 +31602,7 @@
     {
       "id": "REQ-f7a61dd80dd4fa83d747a51e",
       "source": "docs/charter-task-compliance.md",
-      "line": 25,
+      "line": 27,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "b0f692dd17206895f943f238aebcdf2772596e18dadc04706bb2dcbe321038db",
       "decision_ids": []
@@ -31359,7 +31610,7 @@
     {
       "id": "REQ-2bb55f703132f4202d13b235",
       "source": "docs/charter-task-compliance.md",
-      "line": 26,
+      "line": 28,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "f1b901847390b0ed7e374e7c1e464ec17b46a427c487a5ad6cbd2906405083d5",
       "decision_ids": []
@@ -31367,7 +31618,7 @@
     {
       "id": "REQ-aecd604a5b9a2730756f3b3e",
       "source": "docs/charter-task-compliance.md",
-      "line": 28,
+      "line": 30,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "312b80ecc50a3734f3dcd77d7d88f52764a54caeeb062f9bc1362c271a8e7b16",
       "decision_ids": []
@@ -31375,7 +31626,7 @@
     {
       "id": "REQ-8bdbaaae667292d65145b988",
       "source": "docs/charter-task-compliance.md",
-      "line": 29,
+      "line": 31,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "b1e318070cc49fa8af96ce173914611981e3e6f859bfb697afb2125de2ba45c0",
       "decision_ids": []
@@ -31383,7 +31634,7 @@
     {
       "id": "REQ-dcfbcf7c01a1bc364e48449c",
       "source": "docs/charter-task-compliance.md",
-      "line": 30,
+      "line": 32,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "553a1f3397edbbb2d0544355951f4db5106dfd9cb6040d7f06bee8af2aa9592d",
       "decision_ids": []
@@ -31391,7 +31642,7 @@
     {
       "id": "REQ-84ed13fc890a87409a0caaba",
       "source": "docs/charter-task-compliance.md",
-      "line": 31,
+      "line": 33,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "9ce77dec7da0add5d7c338f1645b2efd4d6b5baf138ba7bc1f9e6a501660936f",
       "decision_ids": []
@@ -31399,7 +31650,7 @@
     {
       "id": "REQ-3b851601c0a7f79a7b1d951e",
       "source": "docs/charter-task-compliance.md",
-      "line": 32,
+      "line": 34,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "3cdc5eafc96066d6e4458a0705ea45b69a48472e6c484a39d0a6605b1476947c",
       "decision_ids": []
@@ -31407,7 +31658,7 @@
     {
       "id": "REQ-f30b5e99cb93723f69cbaa62",
       "source": "docs/charter-task-compliance.md",
-      "line": 33,
+      "line": 35,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "fb1ab3825f0a4bf2fdd4a7c84ad274c1358a73454b894dd81732e9c2f9bb1a56",
       "decision_ids": []
@@ -31415,7 +31666,7 @@
     {
       "id": "REQ-f9bb2bbd197dc72bfbd18cfd",
       "source": "docs/charter-task-compliance.md",
-      "line": 34,
+      "line": 36,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "fbb008f49a27f75efb723ea9f2c095adc0437f600b52ee7ea362ca1a4c3ff432",
       "decision_ids": []
@@ -31423,7 +31674,7 @@
     {
       "id": "REQ-4b46f06372c385b4d795da30",
       "source": "docs/charter-task-compliance.md",
-      "line": 35,
+      "line": 37,
       "section": "Every-task compliance assurance runbook / Start and resume",
       "text_sha256": "0ecd58b99ddf2ea1ef5abff17ef222b9c82436d33e87117936105d3a215f8e4c",
       "decision_ids": []
@@ -31431,7 +31682,7 @@
     {
       "id": "REQ-140e0d7dfb4a5cbeadda4a95",
       "source": "docs/charter-task-compliance.md",
-      "line": 37,
+      "line": 39,
       "section": "Every-task compliance assurance runbook / Task and evidence fields",
       "text_sha256": "b988ca6d4f35e0f8547d6647100b4c85d1ef07c1ac9e33fc8f5b0ac158007e8d",
       "decision_ids": []
@@ -31439,7 +31690,7 @@
     {
       "id": "REQ-21d06d3db2983ec7c30af6f6",
       "source": "docs/charter-task-compliance.md",
-      "line": 39,
+      "line": 41,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Assessment review wait and feedback",
       "text_sha256": "eeda6bbb56b4bc6162c3e013091cd8032024219763728361609682c26d32056a",
       "decision_ids": []
@@ -31447,7 +31698,7 @@
     {
       "id": "REQ-7c25a9b13e59c8e03b3d6fbb",
       "source": "docs/charter-task-compliance.md",
-      "line": 41,
+      "line": 43,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Assessment review wait and feedback",
       "text_sha256": "cb065a153250596a7a486f3088b1fbe2e606d3ad443e59f4c32a7abb11410ac6",
       "decision_ids": [
@@ -31457,7 +31708,7 @@
     {
       "id": "REQ-83d231ee0613a25ce54ae299",
       "source": "docs/charter-task-compliance.md",
-      "line": 43,
+      "line": 45,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "df4d50e41dd0865ed09d88d893b4bc4b0decdd094d43f392379c65b5babd15dc",
       "decision_ids": []
@@ -31465,7 +31716,7 @@
     {
       "id": "REQ-7ea906dfe52e8e1e72935577",
       "source": "docs/charter-task-compliance.md",
-      "line": 45,
+      "line": 47,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "42d919a9a2cd22ed760bcc00c6719396c2767455094d1e3aac29a523de1e3546",
       "decision_ids": []
@@ -31473,7 +31724,7 @@
     {
       "id": "REQ-f60b4cbe98c7863ac42dc2dc",
       "source": "docs/charter-task-compliance.md",
-      "line": 46,
+      "line": 48,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "0b329019da4bd2a247bf551843f737b0f921082492708e823ab6db3cf06d0860",
       "decision_ids": []
@@ -31481,7 +31732,7 @@
     {
       "id": "REQ-c5a5a5cc9c9594294cd61b01",
       "source": "docs/charter-task-compliance.md",
-      "line": 47,
+      "line": 49,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "490747d94b108fac1b39123d4373cd07c4b4b0d10ad4e273c84ee06fc6e8666e",
       "decision_ids": []
@@ -31489,7 +31740,7 @@
     {
       "id": "REQ-9847777c02b6a91c3b04bd30",
       "source": "docs/charter-task-compliance.md",
-      "line": 48,
+      "line": 50,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ea01fdb4015e5d0616aafb11b953ac7532bb1cecf528f5429cc2be76cf3d760e",
       "decision_ids": []
@@ -31497,7 +31748,7 @@
     {
       "id": "REQ-ff13c5f85901f2b8202ada39",
       "source": "docs/charter-task-compliance.md",
-      "line": 49,
+      "line": 51,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "7f47ba67be25056ce88e1b7b470a9e4f550f08d48f5dfc84f71bd0d8f77d08eb",
       "decision_ids": []
@@ -31505,7 +31756,7 @@
     {
       "id": "REQ-b908804b625ab607e97d27af",
       "source": "docs/charter-task-compliance.md",
-      "line": 50,
+      "line": 52,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "442fa7691eb8903db9d3e30ada6aeb27102e2b79421b6f0cf7603b284d37e087",
       "decision_ids": []
@@ -31513,7 +31764,7 @@
     {
       "id": "REQ-ff81c838622244eb2e1215e5",
       "source": "docs/charter-task-compliance.md",
-      "line": 51,
+      "line": 53,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "43cf0a8768c3230b4a800c9c6fa1619a27b585f221d733e06847d92687030b04",
       "decision_ids": []
@@ -31521,7 +31772,7 @@
     {
       "id": "REQ-bf097893533cf8897e80a1cc",
       "source": "docs/charter-task-compliance.md",
-      "line": 53,
+      "line": 55,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "348dd88a9249e1894a4d04ce2ea11fb888a68cde1ce8e6fe4438a360700d19a5",
       "decision_ids": []
@@ -31529,7 +31780,7 @@
     {
       "id": "REQ-85ca2e6ab1a791cb688e6cc9",
       "source": "docs/charter-task-compliance.md",
-      "line": 54,
+      "line": 56,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "e2dff5996db91afd1a151562400dd85e2b8e0e0e11d2157e1666cd99b3cf1a9e",
       "decision_ids": []
@@ -31537,7 +31788,7 @@
     {
       "id": "REQ-27ba6f3501d3ace4cde2acc5",
       "source": "docs/charter-task-compliance.md",
-      "line": 55,
+      "line": 57,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "f78e9f7fdb71728f09c84189e8647a1441d717d8764873b470756304b931e668",
       "decision_ids": []
@@ -31545,7 +31796,7 @@
     {
       "id": "REQ-43d5f514ee60ce84dd49f535",
       "source": "docs/charter-task-compliance.md",
-      "line": 56,
+      "line": 58,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "61dc1de26891b75affe747e21ddf277aa69b97ca8a55c8364362677f4d6b3bb6",
       "decision_ids": []
@@ -31553,7 +31804,7 @@
     {
       "id": "REQ-11af2154f42e5d3d1dc6104d",
       "source": "docs/charter-task-compliance.md",
-      "line": 57,
+      "line": 59,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "03ff00c741cd104535b7a3476c5f24d3c55a19d8b18c8422d9dda1bef856674d",
       "decision_ids": [
@@ -31563,7 +31814,7 @@
     {
       "id": "REQ-b1f383ab8058148755580a8e",
       "source": "docs/charter-task-compliance.md",
-      "line": 58,
+      "line": 60,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "7d3c285e7c00d50e3f0a126c1aee697a71c544e1b6c947b4b717725e21be6e50",
       "decision_ids": []
@@ -31571,7 +31822,7 @@
     {
       "id": "REQ-8c11f8ee515c4ed20acc438c",
       "source": "docs/charter-task-compliance.md",
-      "line": 59,
+      "line": 61,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "e5f268be4f9567b89f8e525c017ed9eda98e3340716e57667e3e74df925e657e",
       "decision_ids": []
@@ -31579,7 +31830,7 @@
     {
       "id": "REQ-81e863ba85b2a1eaee3e2831",
       "source": "docs/charter-task-compliance.md",
-      "line": 60,
+      "line": 62,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "4208657fc842f4f3f7166ed8821e2557e07d557ff819ddf6260a613b681fa632",
       "decision_ids": []
@@ -31587,7 +31838,7 @@
     {
       "id": "REQ-dc2daf81c4538c22312d1cd8",
       "source": "docs/charter-task-compliance.md",
-      "line": 61,
+      "line": 63,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "3ccb042a678bbf82b2efe2616d1ee3bf181cf15f1a5cac575bcd133eb455617b",
       "decision_ids": []
@@ -31595,7 +31846,7 @@
     {
       "id": "REQ-90b9e803b05b37a45706c1a8",
       "source": "docs/charter-task-compliance.md",
-      "line": 63,
+      "line": 65,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "7e5e52be85cd56eb14248312c37077eea50621ad7d61286e3a62ad91f00fe42f",
       "decision_ids": []
@@ -31603,7 +31854,7 @@
     {
       "id": "REQ-3f207e88ca8c8c074bb8d846",
       "source": "docs/charter-task-compliance.md",
-      "line": 64,
+      "line": 66,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "abd821afd8e4195b322ee828f5b79f322824ff366362993b8bd250141d01376e",
       "decision_ids": []
@@ -31611,7 +31862,7 @@
     {
       "id": "REQ-9dabede85200f4b61ddfbbf2",
       "source": "docs/charter-task-compliance.md",
-      "line": 65,
+      "line": 67,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "d53996fdc9cb04c1e275d708ea93555da2d73a885b19d0e72be4e9e06bf5ea2e",
       "decision_ids": []
@@ -31619,7 +31870,7 @@
     {
       "id": "REQ-df60123272993a92ad5bd9b0",
       "source": "docs/charter-task-compliance.md",
-      "line": 66,
+      "line": 68,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "dc8c16ad2304b9e6cf4f2ac6304d79b5394e418e60f0fd9aa5dbac7f310c4648",
       "decision_ids": []
@@ -31627,7 +31878,7 @@
     {
       "id": "REQ-b2fef7cade9b92a5f7dc528e",
       "source": "docs/charter-task-compliance.md",
-      "line": 67,
+      "line": 69,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "d9b422f9a400aaca562149d5d634acd000e38ef7454d5d275710cd0e1a13be45",
       "decision_ids": []
@@ -31635,7 +31886,7 @@
     {
       "id": "REQ-9f108910d3d13cdc32bd26ba",
       "source": "docs/charter-task-compliance.md",
-      "line": 68,
+      "line": 70,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "878cf4b74c8af5cafa70c96b7273d6869cb1758d2f1e378ee2e81e0a8de42670",
       "decision_ids": []
@@ -31643,7 +31894,7 @@
     {
       "id": "REQ-8b717447e77b965aa65f5525",
       "source": "docs/charter-task-compliance.md",
-      "line": 70,
+      "line": 72,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "78f7c086367f274808c4bd3fcbdc3834f12f956c02fecec192ddba68addc71dd",
       "decision_ids": []
@@ -31651,7 +31902,7 @@
     {
       "id": "REQ-9b9df0deb18bc7c308e852a9",
       "source": "docs/charter-task-compliance.md",
-      "line": 71,
+      "line": 73,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "e60d4a4504fa0598465f47b79500fec028e26a3f677610f8e585a1ab6cbe45a7",
       "decision_ids": []
@@ -31659,7 +31910,7 @@
     {
       "id": "REQ-8e01a6cf089346e385cb9f60",
       "source": "docs/charter-task-compliance.md",
-      "line": 72,
+      "line": 74,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "45f675dab2ec0bc6117db496ce7a3e021bdfc122e25bdd21e8e287fcd0132f1e",
       "decision_ids": []
@@ -31667,7 +31918,7 @@
     {
       "id": "REQ-ea87c444f4ba26702c704863",
       "source": "docs/charter-task-compliance.md",
-      "line": 74,
+      "line": 76,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "b4a313791c1fbca2c1410d1d5b1190af4087723ec1b6c1c4ba776298d6dd6228",
       "decision_ids": []
@@ -31675,7 +31926,7 @@
     {
       "id": "REQ-2bd38f829aedc0f966a04951",
       "source": "docs/charter-task-compliance.md",
-      "line": 75,
+      "line": 77,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "1031173b2925a4d732449bbe8bb76de78b1fb20f2b3a39daf3cba1908ee6426b",
       "decision_ids": []
@@ -31683,7 +31934,7 @@
     {
       "id": "REQ-9b867e08456eb15723a996b8",
       "source": "docs/charter-task-compliance.md",
-      "line": 76,
+      "line": 78,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "f1b901847390b0ed7e374e7c1e464ec17b46a427c487a5ad6cbd2906405083d5",
       "decision_ids": []
@@ -31691,7 +31942,7 @@
     {
       "id": "REQ-30a5bf8e6bec2c77499554f0",
       "source": "docs/charter-task-compliance.md",
-      "line": 78,
+      "line": 80,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "4f7cdc856c5c9a8f84e18e9c9a6887c705c765113c7c988b9a62a667c91e3be9",
       "decision_ids": []
@@ -31699,7 +31950,7 @@
     {
       "id": "REQ-f91127ab9ef66fb8c96e2434",
       "source": "docs/charter-task-compliance.md",
-      "line": 79,
+      "line": 81,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "0243d3cc0d96f62f90538d6443323d02878f84c3a5ea4792843c9918c82a20c4",
       "decision_ids": []
@@ -31707,7 +31958,7 @@
     {
       "id": "REQ-7efd7beb55554d8057a35c8c",
       "source": "docs/charter-task-compliance.md",
-      "line": 80,
+      "line": 82,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "b0b024b0147d9ec9e3ace4de244d3bc1fdb5f0b1cc83555e18faae542b6d0550",
       "decision_ids": []
@@ -31715,7 +31966,7 @@
     {
       "id": "REQ-2fa63b0dd66c6013c23376be",
       "source": "docs/charter-task-compliance.md",
-      "line": 81,
+      "line": 83,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "f1cbb299c4a65bb0c9d3cc750ec12508f6f8e50c850710107c1b90c46240b9ab",
       "decision_ids": []
@@ -31723,7 +31974,7 @@
     {
       "id": "REQ-d65425bb9920aca7c987e235",
       "source": "docs/charter-task-compliance.md",
-      "line": 82,
+      "line": 84,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ff988ca847a7a633ada392a55b9ce2ab18c43840ab198b5a7e290f1a9951f80c",
       "decision_ids": []
@@ -31731,7 +31982,7 @@
     {
       "id": "REQ-e1dded3a143008259d385662",
       "source": "docs/charter-task-compliance.md",
-      "line": 83,
+      "line": 85,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "7b9652a0257dfc97ee9eb77078faa7d6d5ae1c3cf22758cd904e012599207ef5",
       "decision_ids": []
@@ -31739,7 +31990,7 @@
     {
       "id": "REQ-1f981627926decd4f7ce2fc2",
       "source": "docs/charter-task-compliance.md",
-      "line": 84,
+      "line": 86,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "38b7bab0728a601e2efdc3d71ba79f7787ae223eadc905d9ef21254a9327ebe3",
       "decision_ids": []
@@ -31747,7 +31998,7 @@
     {
       "id": "REQ-8e0a5fdccc3b4ba1c8b99770",
       "source": "docs/charter-task-compliance.md",
-      "line": 85,
+      "line": 87,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ae97554bd70396b624dec6be623852538a0e73038e8c3d3100e1651412289019",
       "decision_ids": []
@@ -31755,7 +32006,7 @@
     {
       "id": "REQ-aa5d882bd03f21fb0e6ab839",
       "source": "docs/charter-task-compliance.md",
-      "line": 86,
+      "line": 88,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "c47c58c28747c20167168e74ae90f2b888ccfc9a61b5bd63e06dc067b85abd9a",
       "decision_ids": []
@@ -31763,7 +32014,7 @@
     {
       "id": "REQ-8a8b4320de706359b623aab8",
       "source": "docs/charter-task-compliance.md",
-      "line": 87,
+      "line": 89,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "c2e897d1ba990db5efd991690e562d4b6909f89a87f3a818ec69a1f270a5c471",
       "decision_ids": []
@@ -31771,7 +32022,7 @@
     {
       "id": "REQ-d1931839b0b840565e2b0be8",
       "source": "docs/charter-task-compliance.md",
-      "line": 88,
+      "line": 90,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ce0a667655bef39ca1dec994ad51a9b2bc799216cf8ce5953abdf00a7a725439",
       "decision_ids": []
@@ -31779,7 +32030,7 @@
     {
       "id": "REQ-7aa2deb7899882b1cf70450a",
       "source": "docs/charter-task-compliance.md",
-      "line": 90,
+      "line": 92,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "44551f640c04226a654f0a07a92841206fdb38567b0054bc1c106aac25681447",
       "decision_ids": []
@@ -31787,7 +32038,7 @@
     {
       "id": "REQ-1f56d28d11fac2affd7253c6",
       "source": "docs/charter-task-compliance.md",
-      "line": 91,
+      "line": 93,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "75a446a3c041e03aa25871af168a5984c0abd1fd60cee72b1fb1941b9f7a53f8",
       "decision_ids": []
@@ -31795,7 +32046,7 @@
     {
       "id": "REQ-9b74d4d00322b53bd77fcbfd",
       "source": "docs/charter-task-compliance.md",
-      "line": 92,
+      "line": 94,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "e9bf7ff600d92c53b45b4b188cf11d01472e49ad08e52856be0de59939b8bebc",
       "decision_ids": []
@@ -31803,7 +32054,7 @@
     {
       "id": "REQ-6ed785b172f03884fab150b3",
       "source": "docs/charter-task-compliance.md",
-      "line": 93,
+      "line": 95,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ae0969c9cc92d67e309f53e7258d91c79571fcd8e3b1278b9bb2ee393f011da6",
       "decision_ids": []
@@ -31811,7 +32062,7 @@
     {
       "id": "REQ-2bde7ca52290072a9c2d4ded",
       "source": "docs/charter-task-compliance.md",
-      "line": 94,
+      "line": 96,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "942f4f39d992190399dbcbc83497fa1404f599054165b031aa5859f3162a2393",
       "decision_ids": []
@@ -31819,7 +32070,7 @@
     {
       "id": "REQ-c04d5d2a92e749d91a847dd2",
       "source": "docs/charter-task-compliance.md",
-      "line": 95,
+      "line": 97,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "3187b252b9136ab5eb920000e0089d4c02487d5841396ce68521b11a3d670437",
       "decision_ids": []
@@ -31827,7 +32078,7 @@
     {
       "id": "REQ-14ade1a860ac83cee05af16d",
       "source": "docs/charter-task-compliance.md",
-      "line": 96,
+      "line": 98,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "61afde51a04e283b915232e8b6f99156d4195eb303db4c677de740358c2e517a",
       "decision_ids": []
@@ -31835,7 +32086,7 @@
     {
       "id": "REQ-fbc54d65ecfc1468c0b76dac",
       "source": "docs/charter-task-compliance.md",
-      "line": 97,
+      "line": 99,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "3e9a3bad470c6cccffe04d3c1a9573115a4b42e9e5a59cffa91259821578d949",
       "decision_ids": []
@@ -31843,7 +32094,7 @@
     {
       "id": "REQ-46e660749a26686615ecf974",
       "source": "docs/charter-task-compliance.md",
-      "line": 99,
+      "line": 101,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "793af6eeedaca79961e1f3a2a96358af954969c43ecee83ad75f08ae2aa38157",
       "decision_ids": []
@@ -31851,7 +32102,7 @@
     {
       "id": "REQ-767f6a772f2b881a5e1a0718",
       "source": "docs/charter-task-compliance.md",
-      "line": 100,
+      "line": 102,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "474a371649055a9306c5ba09bc88181518929328da25e5205684c252088d575d",
       "decision_ids": []
@@ -31859,7 +32110,7 @@
     {
       "id": "REQ-75cd9f94dbc667578258b8de",
       "source": "docs/charter-task-compliance.md",
-      "line": 101,
+      "line": 103,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ba31456be312ebc3f1db2a39103303235ff51afc9fc8777deeada2a32ab60053",
       "decision_ids": []
@@ -31867,7 +32118,7 @@
     {
       "id": "REQ-a3db17e5b507f050bdd681d1",
       "source": "docs/charter-task-compliance.md",
-      "line": 102,
+      "line": 104,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ee2117fe87efb10a10f475044694e4ba3e5b5272096e813437c9874b20d34f59",
       "decision_ids": []
@@ -31875,7 +32126,7 @@
     {
       "id": "REQ-f1eeaee06e767f83dc5552f7",
       "source": "docs/charter-task-compliance.md",
-      "line": 103,
+      "line": 105,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "93e0ca24fa84bf4f912822a7583e7cfd173c1cfc25bbe2f27370016a771978b4",
       "decision_ids": []
@@ -31883,7 +32134,7 @@
     {
       "id": "REQ-137ced595f2a72efb032991d",
       "source": "docs/charter-task-compliance.md",
-      "line": 105,
+      "line": 107,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "49e5555f7b401dadb771faf1b1ffefe9f9d92482c607a42bdd2375c25c0afeea",
       "decision_ids": []
@@ -31891,7 +32142,7 @@
     {
       "id": "REQ-20ad36c24349d1bb2aa56a31",
       "source": "docs/charter-task-compliance.md",
-      "line": 106,
+      "line": 108,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "27d625c56c981dbe04c379dc3290df74fcbdd9d784322d61e9d697c6067c450e",
       "decision_ids": []
@@ -31899,7 +32150,7 @@
     {
       "id": "REQ-137108390b4342a6eabd85ec",
       "source": "docs/charter-task-compliance.md",
-      "line": 107,
+      "line": 109,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "10de9f1070001eaf1177b6590d41f4af0f779ec8856867f7b6e737dd1477a30a",
       "decision_ids": []
@@ -31907,7 +32158,7 @@
     {
       "id": "REQ-2cae532266b5e848f6b09f2e",
       "source": "docs/charter-task-compliance.md",
-      "line": 108,
+      "line": 110,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "160400163a754b67d83d7816f6dda60a154f9313a27b09f7ab2476fab2965c81",
       "decision_ids": []
@@ -31915,7 +32166,7 @@
     {
       "id": "REQ-05b09d948e57609ad1e2aed5",
       "source": "docs/charter-task-compliance.md",
-      "line": 109,
+      "line": 111,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "dc477919253c8ed1c0c75b279702c1d739676eefd13738b3b568346e078c3251",
       "decision_ids": []
@@ -31923,7 +32174,7 @@
     {
       "id": "REQ-048f45027343c3ba7c4b70ee",
       "source": "docs/charter-task-compliance.md",
-      "line": 111,
+      "line": 113,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "680b74b384fb26283b12085a08b7daeae79983f0bd9118f8f9ca6617924f62b1",
       "decision_ids": []
@@ -31931,7 +32182,7 @@
     {
       "id": "REQ-5af2281b720877cb23f2d08c",
       "source": "docs/charter-task-compliance.md",
-      "line": 112,
+      "line": 114,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "9879f42504f8314d5f892606b86d64c41ff2122aaebdf0771199ec2ec067b79b",
       "decision_ids": []
@@ -31939,7 +32190,7 @@
     {
       "id": "REQ-aa4baa550979d6a5e41c98d2",
       "source": "docs/charter-task-compliance.md",
-      "line": 113,
+      "line": 115,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "034321649176bd0f3c043dfa75e421b409c7c475d2f838defd66dc5e89f388c7",
       "decision_ids": []
@@ -31947,7 +32198,7 @@
     {
       "id": "REQ-15728ec5f81e01bc1da70186",
       "source": "docs/charter-task-compliance.md",
-      "line": 114,
+      "line": 116,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "3c87e50b64ab59e8be9dc680058054fb4ce467716ceb9f2932d417695089af76",
       "decision_ids": []
@@ -31955,7 +32206,7 @@
     {
       "id": "REQ-459664753b2e3282c29e8d5a",
       "source": "docs/charter-task-compliance.md",
-      "line": 115,
+      "line": 117,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ea242ebb6ff16cf112237da647daba78c21a9c8908a288a332241c5f9afe63b1",
       "decision_ids": []
@@ -31963,7 +32214,7 @@
     {
       "id": "REQ-d712982cf8c160352229bbab",
       "source": "docs/charter-task-compliance.md",
-      "line": 116,
+      "line": 118,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "b464eed3ad029b9287865931bf161b6f5fefcefe9a681098103694c1df22bd38",
       "decision_ids": []
@@ -31971,7 +32222,7 @@
     {
       "id": "REQ-1a61ecda2d5a254a25ee3d5c",
       "source": "docs/charter-task-compliance.md",
-      "line": 117,
+      "line": 119,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "e363b77ac57eab9333f0f63f022092c1829ab0230604de2e93e1cb12c4087df4",
       "decision_ids": []
@@ -31979,7 +32230,7 @@
     {
       "id": "REQ-6264be02bcdb0c5392d7c682",
       "source": "docs/charter-task-compliance.md",
-      "line": 118,
+      "line": 120,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "f57f6cff722ff7551b4673a2e25be79c83fdd2f32ec9d21c0b7d14e1a2ebd691",
       "decision_ids": []
@@ -31987,7 +32238,7 @@
     {
       "id": "REQ-279a12b740d8fcacad69598c",
       "source": "docs/charter-task-compliance.md",
-      "line": 119,
+      "line": 121,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "079c9205f457c21f1e9a76ae8d7763c89ceefa8a31a10bc5b34b29f266cf6e64",
       "decision_ids": []
@@ -31995,7 +32246,7 @@
     {
       "id": "REQ-cf91aff57eacdb95962b593c",
       "source": "docs/charter-task-compliance.md",
-      "line": 120,
+      "line": 122,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "ee98439d9511c983d6d4e2d2fce038e39b9eb9c2b2538a7953fba19ca5abfb9e",
       "decision_ids": []
@@ -32003,7 +32254,7 @@
     {
       "id": "REQ-7f9f9e3c3fc827cb6737c33f",
       "source": "docs/charter-task-compliance.md",
-      "line": 121,
+      "line": 123,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "48766acce222ae648609897c3fdfa05f6546cfae80e49a5b6fb2086d5d1834ee",
       "decision_ids": []
@@ -32011,7 +32262,7 @@
     {
       "id": "REQ-a482f090a4e8224461b2dcf5",
       "source": "docs/charter-task-compliance.md",
-      "line": 122,
+      "line": 124,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "9c67bab60c543b84a482f8161c411dffbc7b5d942a74a5721bdfa067837d9d62",
       "decision_ids": []
@@ -32019,7 +32270,7 @@
     {
       "id": "REQ-7111f9aa54155f41f1a0bc57",
       "source": "docs/charter-task-compliance.md",
-      "line": 123,
+      "line": 125,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "5e3266031077b4683374c45361f26ece2ceb0bdc30efe76e6257137da09596ab",
       "decision_ids": []
@@ -32027,7 +32278,7 @@
     {
       "id": "REQ-fc1c5508a4ce03b09fac5630",
       "source": "docs/charter-task-compliance.md",
-      "line": 125,
+      "line": 127,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "5121971175e09ada53cee379cb6cb472c75d753ab8f54e316c58362c4a7e7c3b",
       "decision_ids": []
@@ -32035,7 +32286,7 @@
     {
       "id": "REQ-e9395e6f8814c6b30dcf3c96",
       "source": "docs/charter-task-compliance.md",
-      "line": 126,
+      "line": 128,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "d0c414b162fe99ac4aa4103bbe2bb098a50cbe56da40bc469d7eb94b93e53496",
       "decision_ids": []
@@ -32043,7 +32294,7 @@
     {
       "id": "REQ-f551a82680db8f5d288dae49",
       "source": "docs/charter-task-compliance.md",
-      "line": 127,
+      "line": 129,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "cc2834bcb63f9ee794f8b0c499b6ec69bd4b32b7da7c18496aa458dd5996464c",
       "decision_ids": []
@@ -32051,7 +32302,7 @@
     {
       "id": "REQ-a8fd8937b0f957ac7629971c",
       "source": "docs/charter-task-compliance.md",
-      "line": 129,
+      "line": 131,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "64a3f2b9db150913f9cf8b23b31e643388bf1564670cf90915b2bedea99ebe23",
       "decision_ids": []
@@ -32059,7 +32310,7 @@
     {
       "id": "REQ-405ea6fae29d141c61218604",
       "source": "docs/charter-task-compliance.md",
-      "line": 130,
+      "line": 132,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "fbe6d6bd8f9d35829d1b5090d977ec5fb29fa2d7babb271d7a4f58ca6489243c",
       "decision_ids": []
@@ -32067,7 +32318,7 @@
     {
       "id": "REQ-0b426676632dd190a06be418",
       "source": "docs/charter-task-compliance.md",
-      "line": 131,
+      "line": 133,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "44cfd508f3020bf85d8773a4e29b38df471e1301412977eded5bea995d61eb46",
       "decision_ids": []
@@ -32075,7 +32326,7 @@
     {
       "id": "REQ-d70b54c4542972bacc954281",
       "source": "docs/charter-task-compliance.md",
-      "line": 132,
+      "line": 134,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "a0570e136aab31eb2198494aa019680434b8ec7470e53e9661101eacbb2ca80f",
       "decision_ids": []
@@ -32083,7 +32334,7 @@
     {
       "id": "REQ-ae351314ff102a0ec2faa55e",
       "source": "docs/charter-task-compliance.md",
-      "line": 134,
+      "line": 136,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "af05f14b86908788d26407a5095348d4ee7d64bb0b5cb32b4596874e38768de5",
       "decision_ids": []
@@ -32091,7 +32342,7 @@
     {
       "id": "REQ-24c3c0a9f50c6f81f50ccf4a",
       "source": "docs/charter-task-compliance.md",
-      "line": 135,
+      "line": 137,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "99639866011233ee3e3202695188b87158857ee991fa51e66988d86b8c0f195f",
       "decision_ids": []
@@ -32099,7 +32350,7 @@
     {
       "id": "REQ-11ce85598edafd2fd13e8733",
       "source": "docs/charter-task-compliance.md",
-      "line": 136,
+      "line": 138,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "af3bcde0a5184b94357a57ef91a659a079db65422c055cf4734ee22fa67a0d09",
       "decision_ids": []
@@ -32107,7 +32358,7 @@
     {
       "id": "REQ-462227460b53bfd2cdb9f369",
       "source": "docs/charter-task-compliance.md",
-      "line": 137,
+      "line": 139,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "91f5bbc5e41313bf1f1bf311234f6f77b4eccffcf32e445a7e403266c4b7896c",
       "decision_ids": []
@@ -32115,7 +32366,7 @@
     {
       "id": "REQ-aafc7972cc7b535a4438c88e",
       "source": "docs/charter-task-compliance.md",
-      "line": 138,
+      "line": 140,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "17eecada9a0666e16626cda639ec098b6ca26745f9bb043c7148d3a0fdc02044",
       "decision_ids": []
@@ -32123,7 +32374,7 @@
     {
       "id": "REQ-2390634965ba0ea8b4fa8702",
       "source": "docs/charter-task-compliance.md",
-      "line": 140,
+      "line": 142,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "8cc4abad803d6003024c6f9fd9978bc1cc8721a96a74c37d17948bc99d4528ba",
       "decision_ids": []
@@ -32131,7 +32382,7 @@
     {
       "id": "REQ-699c0bd1533388ebc913a347",
       "source": "docs/charter-task-compliance.md",
-      "line": 141,
+      "line": 143,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "c32a91402551e9ad4e1ea2e0ec2deabe3ec838e29dbdc82d3609ca988b4b46b0",
       "decision_ids": []
@@ -32139,7 +32390,7 @@
     {
       "id": "REQ-41bcb48faf165840b04cda9b",
       "source": "docs/charter-task-compliance.md",
-      "line": 142,
+      "line": 144,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "3e2690ec7f4f3d54a1c2b0bc4009d675cdac7019bd6d61e5f7535cadc7255fe2",
       "decision_ids": []
@@ -32147,7 +32398,7 @@
     {
       "id": "REQ-8bef6108d40a2e281d164047",
       "source": "docs/charter-task-compliance.md",
-      "line": 143,
+      "line": 145,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "78c76ab10f6bc2103b04fdab84066f6572e5e6c37521c9a604b109ebf7393186",
       "decision_ids": []
@@ -32155,7 +32406,7 @@
     {
       "id": "REQ-c441220434d197a78db2de24",
       "source": "docs/charter-task-compliance.md",
-      "line": 144,
+      "line": 146,
       "section": "Every-task compliance assurance runbook / Task and evidence fields / Research entry for an assessment",
       "text_sha256": "3309bc462db1909d5ae78ed838cade8fbdf68ae27698a3906bb37ac8205b3a42",
       "decision_ids": []
@@ -32163,7 +32414,7 @@
     {
       "id": "REQ-fb609283bcfa1e80231f3256",
       "source": "docs/charter-task-compliance.md",
-      "line": 146,
+      "line": 148,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "eafc5eade1892cdf07af7622f5b837463570db2aac76332927d756d73e2b2a0d",
       "decision_ids": []
@@ -32171,7 +32422,7 @@
     {
       "id": "REQ-1b23066b4da218615af86970",
       "source": "docs/charter-task-compliance.md",
-      "line": 148,
+      "line": 150,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "8c1786432fc18cc1631e46cb07398827a9a927adf3e0105c93ba530abcd67de3",
       "decision_ids": []
@@ -32179,7 +32430,7 @@
     {
       "id": "REQ-aa589e44d614d7f3520937a9",
       "source": "docs/charter-task-compliance.md",
-      "line": 149,
+      "line": 151,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "ff7ad4c3a8d9a3042a7ab0a85dd6ce232da01c4a22b8f0e3715560dc8c9963ac",
       "decision_ids": []
@@ -32187,7 +32438,7 @@
     {
       "id": "REQ-e303f3103a8808fe15bf3b4a",
       "source": "docs/charter-task-compliance.md",
-      "line": 150,
+      "line": 152,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "1771850d656763ca7f3274283c06865f6f243820864699803bd2beefda3cfe61",
       "decision_ids": []
@@ -32195,7 +32446,7 @@
     {
       "id": "REQ-1d6a37529738cc1770b477ef",
       "source": "docs/charter-task-compliance.md",
-      "line": 151,
+      "line": 153,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "4521f51cf62da394fcbb2c119b37b2e6ef3b3b312c7d4635b092a235f8d9f583",
       "decision_ids": []
@@ -32203,7 +32454,7 @@
     {
       "id": "REQ-505d68b52474bc54ba87ac46",
       "source": "docs/charter-task-compliance.md",
-      "line": 153,
+      "line": 155,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "a7ff7ec2f4a633d7bbbc7d7e57c3289dc38cbe229731d973e5ca0665008676eb",
       "decision_ids": []
@@ -32211,7 +32462,7 @@
     {
       "id": "REQ-e7c4a2e0d1370f45fe11e34d",
       "source": "docs/charter-task-compliance.md",
-      "line": 154,
+      "line": 156,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "0f8a89b79a912689fc91d1c28814dc70854d23d14ab07f2465b3ab79e98deae8",
       "decision_ids": []
@@ -32219,7 +32470,7 @@
     {
       "id": "REQ-aa12a435bed07d269c369275",
       "source": "docs/charter-task-compliance.md",
-      "line": 155,
+      "line": 157,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "b7c03bc7e76eae38a10b27ebaa5c3256320aec4e0502cf90f13b7791b9e172da",
       "decision_ids": []
@@ -32227,7 +32478,7 @@
     {
       "id": "REQ-d1ea8bd0d47cfbe12a6184aa",
       "source": "docs/charter-task-compliance.md",
-      "line": 156,
+      "line": 158,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "d88e50054abbf7155e105f30d96909533bc77446bea58054a972c911c2d8107d",
       "decision_ids": []
@@ -32235,7 +32486,7 @@
     {
       "id": "REQ-6c41d71eefa603724045972c",
       "source": "docs/charter-task-compliance.md",
-      "line": 157,
+      "line": 159,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "687d3f226d27340160389f80b04d673b62d2ee5b7d8381c9a7f6c24d58a5451c",
       "decision_ids": []
@@ -32243,7 +32494,7 @@
     {
       "id": "REQ-2e8909edfe0e682f1465fa0a",
       "source": "docs/charter-task-compliance.md",
-      "line": 158,
+      "line": 160,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "eafadc9908bddc5522403a1830a08ff8821bcf2d2f9bfaeef4f0893ce95e12b4",
       "decision_ids": []
@@ -32251,7 +32502,7 @@
     {
       "id": "REQ-5897ce37e37a97f29655c189",
       "source": "docs/charter-task-compliance.md",
-      "line": 159,
+      "line": 161,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "2168b5d649d3cced3ae6749c1d5863a537a8e2104f8b91d457d1d3072a9434fe",
       "decision_ids": []
@@ -32259,7 +32510,7 @@
     {
       "id": "REQ-881f55b27baa9b70b24d25e0",
       "source": "docs/charter-task-compliance.md",
-      "line": 160,
+      "line": 162,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "78d74e4e8c60bdf975c792388c57021c914ea63e51a4d894794c9d9af9c656c3",
       "decision_ids": []
@@ -32267,7 +32518,7 @@
     {
       "id": "REQ-f96ea78b011d54559ab826b5",
       "source": "docs/charter-task-compliance.md",
-      "line": 162,
+      "line": 164,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "9c13c438c50091a2b1581fdd2821ff8357fb7023d95f7ccf7f197702c559115b",
       "decision_ids": []
@@ -32275,7 +32526,7 @@
     {
       "id": "REQ-21f8663b9f4589226bd3d116",
       "source": "docs/charter-task-compliance.md",
-      "line": 163,
+      "line": 165,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "022965ebf03f6813ac18f27b79068901c91c9b9e6951daa8ede90422778544e0",
       "decision_ids": []
@@ -32283,7 +32534,7 @@
     {
       "id": "REQ-733496e05318522c7fbf6e0e",
       "source": "docs/charter-task-compliance.md",
-      "line": 164,
+      "line": 166,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "803d96d7c6625c528390289c7df694501b7f987b37f578cab88f3d83ab246ec5",
       "decision_ids": []
@@ -32291,7 +32542,7 @@
     {
       "id": "REQ-0610fbe9e1bf4210f5a28049",
       "source": "docs/charter-task-compliance.md",
-      "line": 165,
+      "line": 167,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "fcafc71e5858c12679b63c792bebc87dca9406f6e0623df132ac54c0b7f97cb4",
       "decision_ids": []
@@ -32299,7 +32550,7 @@
     {
       "id": "REQ-8267c8768f310d679651e810",
       "source": "docs/charter-task-compliance.md",
-      "line": 166,
+      "line": 168,
       "section": "Every-task compliance assurance runbook / Failure, correction and closeout",
       "text_sha256": "70825d4c9c3badb305d76fb887e78b650fe16e45f719a7b4a65b469e72233125",
       "decision_ids": []
@@ -32307,7 +32558,7 @@
     {
       "id": "REQ-dcc02d9527bacaa7b9433b43",
       "source": "docs/charter-task-compliance.md",
-      "line": 168,
+      "line": 170,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "b7eba998bd358694e440f1735d94b41f80a4f321d3adcb1c38f7cc058175f3e2",
       "decision_ids": []
@@ -32315,7 +32566,7 @@
     {
       "id": "REQ-d947ec3b229957798da61b75",
       "source": "docs/charter-task-compliance.md",
-      "line": 170,
+      "line": 172,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "54e18ed7c8939f194f156a2c7b254dc8e6ddc6fbd9764053959bb0238d1a5bc1",
       "decision_ids": []
@@ -32323,7 +32574,7 @@
     {
       "id": "REQ-11c75e4246ff3d258e7a3322",
       "source": "docs/charter-task-compliance.md",
-      "line": 171,
+      "line": 173,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "c80322a2260769a90613382228ecd4ff60a13863677fb47cf118c5f92e4dd450",
       "decision_ids": []
@@ -32331,7 +32582,7 @@
     {
       "id": "REQ-d50878c8ec97e1180ce9ee91",
       "source": "docs/charter-task-compliance.md",
-      "line": 172,
+      "line": 174,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "2df22c2e1a67d536a9db351102c9677d254d9c1084fb3fe83f4593cc07dabead",
       "decision_ids": []
@@ -32339,7 +32590,7 @@
     {
       "id": "REQ-e9772b8164efe62acdfe0a0c",
       "source": "docs/charter-task-compliance.md",
-      "line": 173,
+      "line": 175,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "888febe26023b0c1cbc514f03b4f83a84825130c894189d57ba2fef05bd08108",
       "decision_ids": []
@@ -32347,7 +32598,7 @@
     {
       "id": "REQ-79b271c506444c67f1cc2124",
       "source": "docs/charter-task-compliance.md",
-      "line": 174,
+      "line": 176,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "b47c24b4e19ff7ec7208462c9e54ecb22d98434ac862598212bf52dbcd36803a",
       "decision_ids": []
@@ -32355,7 +32606,7 @@
     {
       "id": "REQ-df3ba1eee6d7f8376ed5ef71",
       "source": "docs/charter-task-compliance.md",
-      "line": 175,
+      "line": 177,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "20b99da38cec6ba9932516edb4b8f5d8c9b50b48b781e988cf4d587d0d419f5e",
       "decision_ids": []
@@ -32363,7 +32614,7 @@
     {
       "id": "REQ-ee129dce436ef6b2153c3db5",
       "source": "docs/charter-task-compliance.md",
-      "line": 176,
+      "line": 178,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "a3b023495e3aa8f18baabd042da37273701549c5744453221a0acb97baee89a8",
       "decision_ids": []
@@ -32371,7 +32622,7 @@
     {
       "id": "REQ-6517254b65ca578e80d5de1f",
       "source": "docs/charter-task-compliance.md",
-      "line": 178,
+      "line": 180,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "bc73f056548c0d0036ce538e3f18af653e63ff8f286f40894914d4470bc2f6a0",
       "decision_ids": []
@@ -32379,7 +32630,7 @@
     {
       "id": "REQ-6e836f9e29c469a8c509dfac",
       "source": "docs/charter-task-compliance.md",
-      "line": 179,
+      "line": 181,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "9985eb22603e3f823de5bbaaafe5b5e64339d29af85dfce96af4a314731fc91f",
       "decision_ids": []
@@ -32387,7 +32638,7 @@
     {
       "id": "REQ-962523ee3d1d932661f1af59",
       "source": "docs/charter-task-compliance.md",
-      "line": 180,
+      "line": 182,
       "section": "Every-task compliance assurance runbook / Integration and acceptance limits",
       "text_sha256": "174080efb4ba22f876b0467eb07830d0d22768926de9ef8d1f73fc8a11cb9418",
       "decision_ids": []
@@ -32395,7 +32646,7 @@
     {
       "id": "REQ-6bb501d2999f40652ad73897",
       "source": "docs/charter-task-compliance.md",
-      "line": 184,
+      "line": 186,
       "section": "Every-task compliance assurance runbook / Model reminders on every task [SAL-D139]",
       "text_sha256": "a4cc68d341c886e136d57b14fc5f217f418cb3437551fedda289ebf98c1e7899",
       "decision_ids": [
@@ -32405,7 +32656,7 @@
     {
       "id": "REQ-61493c63adb2e6d45455839d",
       "source": "docs/charter-task-compliance.md",
-      "line": 186,
+      "line": 188,
       "section": "Every-task compliance assurance runbook / Model reminders on every task [SAL-D139]",
       "text_sha256": "f9d6aafeb1c6aa0fade3e9d0d4ccc15872e30664808d82124a4a0787dff46cbd",
       "decision_ids": []
@@ -32413,7 +32664,7 @@
     {
       "id": "REQ-da0a4cb343f3711d8af12489",
       "source": "docs/charter-task-compliance.md",
-      "line": 188,
+      "line": 190,
       "section": "Every-task compliance assurance runbook / Model reminders on every task [SAL-D139]",
       "text_sha256": "df24a4863a12da43ed10c6ba2fc8f0e83e31e2ec6e7bc5b111e43ef15de2fcef",
       "decision_ids": []
@@ -32421,7 +32672,7 @@
     {
       "id": "REQ-3033a688fe10a5a668681ab7",
       "source": "docs/charter-task-compliance.md",
-      "line": 190,
+      "line": 192,
       "section": "Every-task compliance assurance runbook / Model reminders on every task [SAL-D139]",
       "text_sha256": "0ef1df46e8fe2b094c7d8164b82e7fe11f472753a0f75c274bf6078e62f65fb6",
       "decision_ids": []
@@ -32429,7 +32680,7 @@
     {
       "id": "REQ-e2d6902706b181eaaf78af72",
       "source": "docs/charter-task-compliance.md",
-      "line": 193,
+      "line": 195,
       "section": "Every-task compliance assurance runbook / Every-task analytical assurance [SAL-D143]",
       "text_sha256": "bd4de40cc29464671e2c883a6282f37ede16e206da66658badda5436c35bebee",
       "decision_ids": [
@@ -32439,7 +32690,7 @@
     {
       "id": "REQ-1e424719052b8486b9221f4b",
       "source": "docs/charter-task-compliance.md",
-      "line": 195,
+      "line": 197,
       "section": "Every-task compliance assurance runbook / Every-task analytical assurance [SAL-D143]",
       "text_sha256": "3183da78e02ed0c829ea0f4e679c65a1be0a47fc864f70365b31db9d13639afd",
       "decision_ids": []
@@ -32447,7 +32698,7 @@
     {
       "id": "REQ-58915b69ae40f615ae14b9c7",
       "source": "docs/charter-task-compliance.md",
-      "line": 197,
+      "line": 199,
       "section": "Every-task compliance assurance runbook / Every-task analytical assurance [SAL-D143]",
       "text_sha256": "9b3fe637cc6944035712b93cdf7f0c021100e8f3ede18709831615dcc0211f65",
       "decision_ids": [
@@ -32457,7 +32708,7 @@
     {
       "id": "REQ-411c34ecd4c30dacc2d1004b",
       "source": "docs/charter-task-compliance.md",
-      "line": 199,
+      "line": 201,
       "section": "Every-task compliance assurance runbook / Recording re-passes and the final editorial pass [SAL-D144]",
       "text_sha256": "3fb99cad3e56d2f1b167cab3a2563f0109d1458bb0799a2a26cc1621f3db655b",
       "decision_ids": [
@@ -32467,7 +32718,7 @@
     {
       "id": "REQ-231999796604be79358db598",
       "source": "docs/charter-task-compliance.md",
-      "line": 201,
+      "line": 203,
       "section": "Every-task compliance assurance runbook / Recording re-passes and the final editorial pass [SAL-D144]",
       "text_sha256": "b81cae79f65d8127688b189671e16dfe50cb81be227d6798459adeaf698e3fc4",
       "decision_ids": []
@@ -32475,7 +32726,7 @@
     {
       "id": "REQ-58453057209c1c6b47bd5034",
       "source": "docs/charter-task-compliance.md",
-      "line": 203,
+      "line": 205,
       "section": "Every-task compliance assurance runbook / Recording re-passes and the final editorial pass [SAL-D144]",
       "text_sha256": "ac50103b0bae896999b320e6a1be3da2827c469e2c76f64c0bccfbf2ac6d8ee1",
       "decision_ids": []
@@ -32483,7 +32734,7 @@
     {
       "id": "REQ-4b63032e67593899a14323a2",
       "source": "docs/charter-task-compliance.md",
-      "line": 205,
+      "line": 207,
       "section": "Every-task compliance assurance runbook / Recording re-passes and the final editorial pass [SAL-D144]",
       "text_sha256": "6bdc2e3b46ff9e70d892d6825d6c5e22943bc4a97ba172861762d458f4bb2577",
       "decision_ids": []
@@ -39337,7 +39588,8 @@
       "reference": "SALUS_CHAT_STARTUP_PROTOCOL.md",
       "cited_by": [
         "APPROVED_ARTIFACTS.md",
-        "AGENTS.md"
+        "AGENTS.md",
+        "docs/charter-task-compliance.md"
       ],
       "state": "indexed"
     },
@@ -39822,5 +40074,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "9fb49691e4b3e1300d7f28f7e9900e202c6a171e6afb439eb993172343dbd057"
+  "register_sha256": "8162a02c417383a0fa7e71304f9b1ba819d441dfdc74c354c8dcdeafbffe311a"
 }
