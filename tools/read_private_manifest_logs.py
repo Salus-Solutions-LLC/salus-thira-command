@@ -8,7 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from tools.private_knowledge_manifest import SAFE_FAILURE_CODES
 from tools.recover_knowledge_outside_cohort_schema import select_schemas,RecoveryFailure
 
-ACTIVATION='deploy/azure/activations/private-manifest-historical-log-read-20261128.json'
+ACTIVATION='deploy/azure/activations/private-manifest-historical-log-read-20261201.json'
 EXPECTED={
  'schema_version':1,'operation':'private_manifest_historical_log_read',
  'source_run_id':46173355465,'source_job_id':141066543202,
