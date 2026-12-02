@@ -31,7 +31,7 @@
     "SALUS_ORGANIZATIONAL_HEALTH_PRODUCT_INTEGRATION.md": "b11d27e9885f0490f8ea4e21a049d46ab874daab5f77ee2d2334332199b3dab5",
     "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md": "813b11ecb9dce80a17e4edffefe9466bd2287bea4d4eda86d3e21a34540da4c1",
     "SALUS_OSINT_SOURCES_LIBRARY.md": "e7e35750fc6cd20197fd42cb2e7a69026b1106a8956d1b2f968ea818c02dcf34",
-    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "1551b660f3a0d5dc4f35226322cb449928aaaeb24e166d3146c784f734831edc",
+    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "bce868bc3b3c37ecb999fb78286190565e5c4b95d7d91da7480e8bda83509342",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "d023c665eb2d59b15ac6200983989358e5fe7e16fc0e7f0e30e4e0096c2bf12a",
     "SALUS_PROGRAM_CHARTER.md": "7dd606752e647d3445dff649574c006a56d751919ab03b45f5991d4fd4329154",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
@@ -15787,14 +15787,12 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-cb3da761a3145ee00efdd6d3",
+      "id": "REQ-ad4b27d3a073cdf318f558f4",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
       "line": 33,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries",
-      "text_sha256": "d868b623eb813f4e1967287cf2bb7306b598d5949d8cf5e39a20bfe004c71957",
-      "decision_ids": [
-        "SAL-D140"
-      ]
+      "text_sha256": "aa76a53548eedd2410fa230c598e0ebaf8957f5901f813c0c555a80c322dd78e",
+      "decision_ids": []
     },
     {
       "id": "REQ-b81d2aec293a64ec23180329",
@@ -15865,17 +15863,25 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-57b170e4877cf75ed43b0752",
+      "id": "REQ-cfa414708d85e3647e21fc58",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
       "line": 44,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
-      "text_sha256": "6d54e7fb1db49d77ed384770f74a175cffe2ff1a6388864f6ffdba605498ceea",
+      "text_sha256": "afa72e66879340fc7b846ccc77378d848676bf6fc6f89585e5816851ebf00193",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-78876066e938580dcbe4726c",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 45,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
+      "text_sha256": "3be663c46e1c009ca5682df0e00a8c5cae655bbae967f69b772ecdbed6f15b91",
       "decision_ids": []
     },
     {
       "id": "REQ-02a3988231d755738e0a3b10",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 45,
+      "line": 46,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "8e0bbfd2415c1c878c16e6d53ae91ebf33110a41bdb2dc0dcecfd0980e02a416",
       "decision_ids": []
@@ -15883,7 +15889,7 @@
     {
       "id": "REQ-ca4af958e1320a1b61162d8d",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 47,
+      "line": 48,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "243602011ac887a42c97f8dd9b5b93220085201ad653db2a2982170f7d7b0a69",
       "decision_ids": []
@@ -15891,7 +15897,7 @@
     {
       "id": "REQ-8f29951a480bc715f4a48ab2",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 49,
+      "line": 50,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "29a251ca9546aa72c2396bfaddcdee4a8ec338ada2701416b00428577ae2e5c7",
       "decision_ids": []
@@ -15899,7 +15905,7 @@
     {
       "id": "REQ-9711386067ee2fd63182b548",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 50,
+      "line": 51,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "f2b67763a559c766453d4ade679d8feb9e3ef4bf5a1f5003ce630627c7ac0f5b",
       "decision_ids": []
@@ -15907,7 +15913,7 @@
     {
       "id": "REQ-0a3b42d39d9d1268797ef57a",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 51,
+      "line": 52,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "a3ff54e4ff3f9418b5c6f953aeb11778cf27e3ef908dd6f2d55531a144d362d1",
       "decision_ids": []
@@ -15915,7 +15921,7 @@
     {
       "id": "REQ-688f4f25de57bc40f6abe77f",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 52,
+      "line": 53,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "55e699033102e410663e07badd449226c8201cfc6cec540fe92c0630842f3f59",
       "decision_ids": []
@@ -15923,7 +15929,7 @@
     {
       "id": "REQ-61e6a192e846dd24f0c06757",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 53,
+      "line": 54,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "ac78d3f39bc41d2f01612d34402066b69cc877e1218fbbe40492b77a0d2eff93",
       "decision_ids": [
@@ -15933,7 +15939,7 @@
     {
       "id": "REQ-4f7fc564026595f292d53d0a",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 54,
+      "line": 55,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "081fedea60fc85f985b645d25aec25feabec428114432d5dc1a1a91622e05086",
       "decision_ids": []
@@ -15941,7 +15947,7 @@
     {
       "id": "REQ-9ec41091c5cf6c7c90fe5927",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 55,
+      "line": 56,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "636cd48cda75f836b42a2d7e545ffd9695b7aa8b76860302b5aa95a3772ee461",
       "decision_ids": []
@@ -15949,7 +15955,7 @@
     {
       "id": "REQ-14f9ee8f60bd1822bb506a80",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 56,
+      "line": 57,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "7f7bbc2eb23498d48ea0dc70057d1832ddded5e5b7f104ff07cde2f23f8d498f",
       "decision_ids": []
@@ -15957,7 +15963,7 @@
     {
       "id": "REQ-333b12f8111ef2a6ed35adef",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 58,
+      "line": 59,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "0f29765a49b3cbed51bdc4401503b716c4457a2a4c59c3af076d8b9fd1a5ea09",
       "decision_ids": []
@@ -15965,7 +15971,7 @@
     {
       "id": "REQ-3c0ab90ff446920ed6ce3931",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 60,
+      "line": 61,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "ee5bcac70c94b8cb530ad2ecd328b2654a88d533558dcbcccf9416fc9e0cdcf4",
       "decision_ids": []
@@ -15973,7 +15979,7 @@
     {
       "id": "REQ-e063204a90c22deb9c3e1ec5",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 61,
+      "line": 62,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "8debc6509800b72197530832d0839cf76587146cfcafe160d35270c7386e0fb7",
       "decision_ids": []
@@ -15981,7 +15987,7 @@
     {
       "id": "REQ-0459ad1115c44f2ba436bad8",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 62,
+      "line": 63,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "d528210e7c11155f7135109caa4f8c912dc9ab28235dca7be729c6a626336edf",
       "decision_ids": []
@@ -15989,7 +15995,7 @@
     {
       "id": "REQ-c85afa8794735edccf7a869f",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 63,
+      "line": 64,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "5a11023f29dc8f689f035853658b93ece8ea119ba51d46cee33f786b89bfa440",
       "decision_ids": []
@@ -15997,7 +16003,7 @@
     {
       "id": "REQ-aaaeba61797106bbf77847d4",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 64,
+      "line": 65,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "1ecb9afb5e9816127bf587c021e0dc87fc115950ef5f1c08c3cc89b16dd3cb38",
       "decision_ids": [
@@ -16007,7 +16013,7 @@
     {
       "id": "REQ-a97510d2556dbb9345eaf6f6",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 65,
+      "line": 66,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "85a27d298e57a24bf141181e8fb8810ec13f582bfcc9f8f46da59095f3f5d222",
       "decision_ids": []
@@ -16015,7 +16021,7 @@
     {
       "id": "REQ-cfbb8a73dc5f38c2d2bd3aef",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 66,
+      "line": 67,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "8408dc25c38bdfdb3965328f0f9e6ccf3074148a181598016ac2c1c72413d791",
       "decision_ids": []
@@ -16023,7 +16029,7 @@
     {
       "id": "REQ-9648a1a1a5870676d84ed6b4",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 67,
+      "line": 68,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "7bdc7836a9457b769296bb8b7ada03f0af13eb81d4a965141ef3f2fdaf09ff77",
       "decision_ids": []
@@ -16031,7 +16037,7 @@
     {
       "id": "REQ-3ccb5573ccaee1cde3bbbe58",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 69,
+      "line": 70,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "78a1bf34f09677d30548757c4ce00a6ff87572415ab62a4fba400f11c5305364",
       "decision_ids": []
@@ -16039,7 +16045,7 @@
     {
       "id": "REQ-6333b04f51f43838efd20769",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 71,
+      "line": 72,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "2eef0b1d2d00ba79529a612b2dca01d85633a47b449c9d0d7e2505c9d5789bf3",
       "decision_ids": []
@@ -16047,7 +16053,7 @@
     {
       "id": "REQ-59d5b7134a0ce2808702b831",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 72,
+      "line": 73,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "102cb40524a075de761344eacdbe290082ea6c60c9705a79f170ed2fc9077af0",
       "decision_ids": []
@@ -16055,7 +16061,7 @@
     {
       "id": "REQ-290de786811ed47b66d0a446",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 73,
+      "line": 74,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "d3673a8795e87a5b9a645c184b5b75820c3239441f1f6bf584ac47d1ba2a0e48",
       "decision_ids": []
@@ -16063,7 +16069,7 @@
     {
       "id": "REQ-866c4a401d29806218f3f184",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 74,
+      "line": 75,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "e2c1fce2e1425ec0dfa47cafe794100d378a3f6872f15142888dd1f76fda269d",
       "decision_ids": []
@@ -16071,7 +16077,7 @@
     {
       "id": "REQ-4a1fb3cd9764f0fa6371c652",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 75,
+      "line": 76,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "ade9b55634a489c4582afedec5a3570ed243cbeb5653c5cb37d6d904e8a2e6c9",
       "decision_ids": []
@@ -16079,7 +16085,7 @@
     {
       "id": "REQ-c4f02e3d98359b17a90274cc",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 76,
+      "line": 77,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "6b08322596cb9a2e42406a5b058bda49a1e1ac4da751198d2cd66494f12dbb7e",
       "decision_ids": []
@@ -16087,7 +16093,7 @@
     {
       "id": "REQ-b5c26eae15eaa9579b55277b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 77,
+      "line": 78,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "b4a952a8b5e4a3060de35ece281570db2ca5b595664b7799ad7cd486bcc9490e",
       "decision_ids": []
@@ -16095,7 +16101,7 @@
     {
       "id": "REQ-d12c2d687f31dc0b793498ba",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 79,
+      "line": 80,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "86144366cc054a3231b9200f7ef2f56c7d5ace932958ac86db5a093759cc5484",
       "decision_ids": []
@@ -16103,7 +16109,7 @@
     {
       "id": "REQ-7e37503864be385454d5f014",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 81,
+      "line": 82,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "40a84666b3502909837d093cabbe81efd5453e1ea407feb0e8e6d4663e98a0d7",
       "decision_ids": []
@@ -16111,7 +16117,7 @@
     {
       "id": "REQ-2e9523194c0f37bc5e311426",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 83,
+      "line": 84,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "3e3e73108b6dff6edfbb2ee0c1340ee895a2878ffbce6a4e1e0c252ff6a1ca15",
       "decision_ids": []
@@ -16119,7 +16125,7 @@
     {
       "id": "REQ-a4c56f4b8604d663176e86bf",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 84,
+      "line": 85,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "66f1eb8c19fc7fb20882ef6cc0fd106fd6fe92f56f53fc61997df8152662e990",
       "decision_ids": []
@@ -16127,7 +16133,7 @@
     {
       "id": "REQ-f19edc031b54295975c848c6",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 85,
+      "line": 86,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "6a80b28331db6df42cbc8762a631fe9773f8c474bc3a4235fc53022e4a81eb76",
       "decision_ids": []
@@ -16135,7 +16141,7 @@
     {
       "id": "REQ-a262a00a70bfc58e19b3c41f",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 87,
+      "line": 88,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "5622a070e127c82fe803e80646b5cca85efc00a15439fb792af9b3692da320af",
       "decision_ids": [
@@ -16145,7 +16151,7 @@
     {
       "id": "REQ-cae6624fefaf3b4a32d2e666",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 89,
+      "line": 90,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "889198f5c3435c17037cd1fb096b81cdcb71649703ee0799cc46812ddf2c3006",
       "decision_ids": []
@@ -16153,7 +16159,7 @@
     {
       "id": "REQ-10a4f7e5c5c78f6601bbd425",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 91,
+      "line": 92,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "11060b80e3cafc0c8c5a4698d2a1c6aedb674e519e3879da80aa7a991cc365ba",
       "decision_ids": []
@@ -16161,7 +16167,7 @@
     {
       "id": "REQ-f1fca637a8100869114dd1de",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 93,
+      "line": 94,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "fe8e4c549ab5bfbf5f3b9f411ed03f09f208fb42888e8f312fc40b2ef0d785dd",
       "decision_ids": []
@@ -16169,7 +16175,7 @@
     {
       "id": "REQ-cdb51dd3eebade3eaaffa055",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 95,
+      "line": 96,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "6e1287e27dc807250f07e41ed298c1c04e8be90073c4d044a65215198c6f7b63",
       "decision_ids": []
@@ -16177,7 +16183,7 @@
     {
       "id": "REQ-257437864e4191c0cfc495d8",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 97,
+      "line": 98,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "8b0aed17dafa1bec976906568e3eb3ece15fd8b87dc363b0a05e4b588b685756",
       "decision_ids": []
@@ -16185,7 +16191,7 @@
     {
       "id": "REQ-958c75b432445c2f6035fbb3",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 99,
+      "line": 100,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered crisis communications source indexing - 23 November 2026",
       "text_sha256": "117fcbfefba90cee05bda3682b0aee8421ed1886424fafdc5ff1a0ae5d3b8554",
       "decision_ids": []
@@ -16193,7 +16199,7 @@
     {
       "id": "REQ-850a84d59a310b4bebd8567b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 101,
+      "line": 102,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered crisis communications source indexing - 23 November 2026",
       "text_sha256": "db7c943d5472c6aa955ca05d8793e85605ef78fd3a6ba895756f622e0f042359",
       "decision_ids": []
@@ -16201,7 +16207,7 @@
     {
       "id": "REQ-74e756605f53b4c7a23ca99d",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 103,
+      "line": 104,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered crisis communications source indexing - 23 November 2026",
       "text_sha256": "3661195032aaba18993ee72839c57e55b6cacbda20973867d588cc64359f4ca3",
       "decision_ids": [
@@ -16211,7 +16217,7 @@
     {
       "id": "REQ-8d40d1f9ed9e6a51fa3aca94",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 105,
+      "line": 106,
       "section": "Salus OSINT Weekly Discovery Log / Verified closeout of planning source indexing - 23 November 2026",
       "text_sha256": "cd90201cada33802fcb2eb0e386ea3e3a9f07e17ffbc43d337b32749a8be8047",
       "decision_ids": []
@@ -16219,7 +16225,7 @@
     {
       "id": "REQ-2a0980a9722a112d441f74cf",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 107,
+      "line": 108,
       "section": "Salus OSINT Weekly Discovery Log / Verified closeout of planning source indexing - 23 November 2026",
       "text_sha256": "2940bef479d602364a837a64da2fcf496a2721e83d26cb6b658682d65a5552e2",
       "decision_ids": [
@@ -16229,7 +16235,7 @@
     {
       "id": "REQ-f2902e6585864537f74b7b6f",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 109,
+      "line": 110,
       "section": "Salus OSINT Weekly Discovery Log / Verified closeout of planning source indexing - 23 November 2026",
       "text_sha256": "2b8e9c9a4f93bfbecc40a943f071332b58d3c71a6a4c322f488c5a8a0829ea26",
       "decision_ids": []
@@ -16237,7 +16243,7 @@
     {
       "id": "REQ-a312414ea2dad76a99f11c5c",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 111,
+      "line": 112,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 work-triggered family caregiving source maintenance",
       "text_sha256": "6ad6b9850dbdc84405d8c83ac8f12da0e5d1ad98247b7c9740b2479c73e6d874",
       "decision_ids": []
@@ -16245,7 +16251,7 @@
     {
       "id": "REQ-9ec6c94902d7edf038180136",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 113,
+      "line": 114,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 work-triggered family caregiving source maintenance",
       "text_sha256": "cb23b7c2bfccc72e4f15b460eb34d6ae3819cd2c3c659a00c13a67ee1f2c8d4e",
       "decision_ids": []
@@ -16253,7 +16259,7 @@
     {
       "id": "REQ-c983295fb7c2bc95f8d154a7",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 115,
+      "line": 116,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 work-triggered family caregiving source maintenance",
       "text_sha256": "73a781ff260c494dd0d4244bd902a571783a0819d2628c3e7e6cc09501350dea",
       "decision_ids": []
@@ -16261,7 +16267,7 @@
     {
       "id": "REQ-1bf593b9779e24697c1c672b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 117,
+      "line": 118,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 family caregiving source readback and later discoveries",
       "text_sha256": "64bc87115d6977d120ab875e1ecab20b92187153d13a390cbbdf517f471c0698",
       "decision_ids": []
@@ -16269,7 +16275,7 @@
     {
       "id": "REQ-761fd8051ef270c7e589c48b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 119,
+      "line": 120,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 family caregiving source readback and later discoveries",
       "text_sha256": "5e593dce314b95f1cf0ef9ec9e524e61b51236ee48204d7a63481868b1eaa6cd",
       "decision_ids": []
@@ -16277,7 +16283,7 @@
     {
       "id": "REQ-7097b297be1a5bdb509fb144",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 121,
+      "line": 122,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 family caregiving source readback and later discoveries",
       "text_sha256": "83658706d6fe82aaa1bb8340e273ed6f32ed4acc0b44b42d297e570949557255",
       "decision_ids": []
@@ -16285,7 +16291,7 @@
     {
       "id": "REQ-c4b0f1b940710d3102fab528",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 123,
+      "line": 124,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
       "text_sha256": "6eed6e141e92899f4275b3f371a8460ca60ab080d67770f5b5dedeccb20c2d73",
       "decision_ids": []
@@ -16293,7 +16299,7 @@
     {
       "id": "REQ-268c4bd829b6a0962d386282",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 125,
+      "line": 126,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
       "text_sha256": "32c9af1f9feb43caab06b9e4dcf5868fc192a21bed0ea3cff3dc194ada313d5b",
       "decision_ids": []
@@ -16301,7 +16307,7 @@
     {
       "id": "REQ-3ffdca1b7c8a8caa4cde039a",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 127,
+      "line": 128,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
       "text_sha256": "5637b32c6ebbf922a88639d828e4533a8c532f8df3ffd9d1537b7345cc5877e1",
       "decision_ids": []
@@ -16309,7 +16315,7 @@
     {
       "id": "REQ-fcd1552a4625cebf34117cf6",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 129,
+      "line": 130,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
       "text_sha256": "fcdc937d7207baa0894f6bf0fc31c2b661ebd433dce30ab6d51ce7530127d0dc",
       "decision_ids": [
@@ -16319,7 +16325,7 @@
     {
       "id": "REQ-fa2b57ab4203cd85e62f9545",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 131,
+      "line": 132,
       "section": "Salus OSINT Weekly Discovery Log / Verified communications source-intake readback — 30 November 2026",
       "text_sha256": "46aa60a2e604e2057f034944a5457475854ffab1e581d4c69b8abfbf92b8d01e",
       "decision_ids": []
@@ -16327,7 +16333,7 @@
     {
       "id": "REQ-998ca18e5d7a70b93397a95b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 133,
+      "line": 134,
       "section": "Salus OSINT Weekly Discovery Log / Verified communications source-intake readback — 30 November 2026",
       "text_sha256": "c135ccca0d1c8ad5a5e4f1474e4536e6e024ea436f947d643fdfa65002595dfd",
       "decision_ids": []
@@ -16335,7 +16341,7 @@
     {
       "id": "REQ-288392221a0fa1671064a967",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 135,
+      "line": 136,
       "section": "Salus OSINT Weekly Discovery Log / Verified communications source-intake readback — 30 November 2026",
       "text_sha256": "9b50597a9fd01a2df44cde18ba1ce0b7ec6e24d470a124e04682399b768437a2",
       "decision_ids": []
@@ -16343,7 +16349,7 @@
     {
       "id": "REQ-9cdc377f16a506eab766efe5",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 137,
+      "line": 138,
       "section": "Salus OSINT Weekly Discovery Log / Verified communications source-intake readback — 30 November 2026",
       "text_sha256": "42a5ac906fff21ec3afa81f26af9172c660d26560a1bd20592d0062d8ab07245",
       "decision_ids": []
@@ -16351,7 +16357,7 @@
     {
       "id": "REQ-6378afd440068c4adba0a75a",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 139,
+      "line": 140,
       "section": "Salus OSINT Weekly Discovery Log / Checkout-evidence correction — 1 December 2026",
       "text_sha256": "2171e75ac3c70ddb84a51490b49268c396d5c0a127fb48b940b52ab2b37f1a70",
       "decision_ids": []
@@ -16359,7 +16365,7 @@
     {
       "id": "REQ-8144e923a7e232982ea58686",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 141,
+      "line": 142,
       "section": "Salus OSINT Weekly Discovery Log / Checkout-evidence correction — 1 December 2026",
       "text_sha256": "6ce619c3364985886ec54d64a0dc26efd54cad1db6c5381737a5bba594befbaf",
       "decision_ids": []
@@ -16367,7 +16373,7 @@
     {
       "id": "REQ-990a72241b8dcefab73c6d79",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 143,
+      "line": 144,
       "section": "Salus OSINT Weekly Discovery Log / Checkout-evidence correction — 1 December 2026",
       "text_sha256": "d185dbde265af08474291d5d00dc8be8f8a6722e505a76bdea45ffab0384b0a3",
       "decision_ids": []
@@ -39816,5 +39822,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "615b4387ca6ca59a24f10d5538962b420f68c37dc5f86a719e4f416e79803618"
+  "register_sha256": "9fb49691e4b3e1300d7f28f7e9900e202c6a171e6afb439eb993172343dbd057"
 }

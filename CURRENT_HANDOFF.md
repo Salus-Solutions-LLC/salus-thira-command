@@ -152,7 +152,7 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 ## 30 November 2026 — Weekly OSINT discovery
 
-Seven public-source candidate pointers were identified from governed base `3cce9b88001269a882b92a7d468383b0569dc0a6`. The full opening register includes 312 unique addresses. This update adds seven distinct addresses for an expected governed total of 319 once merged, with zero address changes, supersessions or unavailable classifications. The weekly log records the bounded search and access limitations. The pull request carries the check and merge record. All additions remain Unvetted Candidate pending human source qualification.
+[PR #1340](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1340) merged on 30 November 2026 at 15:03 CST as `f0e4605b2d5dac87e9f681020f7a704dc800bfd9`. Exact merge readback verified 319 unique addresses across 291 stable endpoint IDs, up from 312 at the start of the weekly run. Seven addresses were added, with zero changed, superseded, classified unavailable or pending list merge. The weekly log retains the bounded discovery and access limits. Subsequent work-triggered intake in [PR #1353](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1353) brought the verified register to 330 unique addresses across 302 stable endpoint IDs. The checkout-evidence and interview rights-note correction in [PR #1356](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1356) changed zero addresses. All additions remain Unvetted Candidate.
 
 ## SAL-D155 effective — every-task lessons and 24-hour delivery, 28 November 2026
 
