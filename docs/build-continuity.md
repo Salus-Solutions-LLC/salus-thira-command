@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 01 December 2026 10:44 CST
+last_verified_at: 01 December 2026 20:56 CST
 current_frozen_release: v3.278
 current_frozen_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
 active_development_branch: development/salcapa-platform
-current_development_head: 4981c9ffb1b2b7cee90f1fbd1571b54b59835760
+current_development_head: 4f5e3cc78ed3d2e4a08b40ae78ba04860bb828c2
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3278_public_readiness
-last_completed_increment: v3278_named_buyer_and_staff_pilots_ready_no_payment_or_upload
-candidate_release: v3.278
-validation_pr: 1363
-validation_branch: work/level1a-v3278-public-readiness-20261201
+active_increment: level1a_v3279_page2_qa_source_candidate
+last_completed_increment: v3278_deployed_named_buyer_staff_pilots_and_page2_qa_fix_merged
+candidate_release: v3.279
+validation_pr: pending
+validation_branch: work/level1a-v3279-source-20261201
 validation_base: development/salcapa-platform
 validation_head: pending_exact_candidate_head
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3276_deploy_run43679803060_M365_listing_guard_historical_cause_unproven
-first_root_failing_gate: v3278_public_live_purchase_readiness_unverified
-root_cause: v3277_image_withheld_after_four_report_copy_defect_v3276_historical_M365_failure_unproven
-repair_head: 4a0d3aafb3f387cac43585a4cfafb66df871a713
-repair_summary: v3278_named_buyer_and_staff_pilots_accepted_prepare_read_only_public_readiness
-genuine_blockers: v3278_Wix_live_checkout_and_report_issue_open
-next_authorized_step: validate_exact_v3278_read_only_public_readiness_then_seek_exact_head_approval
+failed_workflows: v3278_cutoff_first_readback_failed_parser_corrected_and_original_result_verified
+first_root_failing_gate: v3278_report_page2_qa_validator_rejected_approved_footer
+root_cause: page2_validator_required_legacy_leading_separator_before_approved_footer
+repair_head: ab2fb3e3d1842d3b3834b57cf97ea04a907285fe
+repair_summary: label_merged_page2_qa_fix_as_v3279_for_immutable_promotion
+genuine_blockers: v3279_source_checks_freeze_image_deploy_and_report_qualification_open_Wix_live_webhook_public_release_open
+next_authorized_step: validate_v3279_source_candidate_then_separately_freeze_and_promote
 deployed_demo_release: v3.278
-deployed_demo_state: v3278_named_buyer_and_staff_pilots_ready_public_closed_reader_disabled
+deployed_demo_state: v3278_named_buyer_and_staff_test_pilots_ready_public_closed_reader_disabled
 ---
 
 # SalCAPA build continuity
+
+## 01 December 2026 20:56 CST - v3.279 report QA source candidate
+
+The approved page-2 footer validator fix passed five required check groups and merged as `ab2fb3e3d1842d3b3834b57cf97ea04a907285fe`. It accepts only the approved Salus footer on body-blank page 2, with or without the legacy leading separator, and rejects added body text. The exact integrated Word/PDF and QA archive remain unsubmitted and unissued. This candidate labels that source correction v3.279 for separate freeze, image publication, protected deployment and readback; the running protected app and five-minute scanner worker remain v3.278 with public live purchase closed. The original Cedar cutoff result was recovered from the same private execution in protected [run 46798735134](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46798735134), with no later records in its eight scoped checks. That result does not itself qualify findings or authorize report issue. Live webhook correction and Wix one-report copy remain unverified.
 
 ## 30 November 2026 Central - v3.278 customer copy candidate after v3.277 image withheld
 
