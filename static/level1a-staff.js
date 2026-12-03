@@ -42,7 +42,11 @@ async function level1aStaffView(){
   }
   const assessments=await api('/api/level1a/staff/assessments');
   if(!assessments.length){
-    $('#content').innerHTML='<div class="notice">No paid Level 1A report assignment is active for this staff account.</div>';
+    const signedIn=(typeof accessState!=='undefined'&&accessState?.username)
+      ? `<p>Signed in as ${esc(accessState.username)}.</p>`:'';
+    $('#content').innerHTML=`<div class="notice">No paid Level 1A report assignment is active for this staff account.
+      ${signedIn}<p>Choose the Salus staff account assigned to the existing paid order.</p>
+      <a class="btn" href="/api/auth/oidc/start?choose=1">Choose staff account</a></div>`;
     return;
   }
   let selected=assessments.find(item=>item.id===activeAssessmentId);
@@ -157,7 +161,39 @@ async function level1aStaffView(){
         <details class="level1a-report-details"><summary>Version, screening, and review details</summary>
           ${reportText}${scanText}${qaText}${conformanceText}${reviewText}</details>
       </section>`;
-    }).join('');
+    });
+    const integrated=workspace.products.SalCAPA||{};
+    const integratedReport=integrated.report;
+    const draftScan=integrated.draft_scan;
+    const archive=integrated.qa_archive_scan;
+    const pdf=integrated.qa_pdf_scan;
+    const newerDraft=draftScan&&draftScan.content_sha256!==integratedReport?.content_sha256;
+    const nextAction=draftScan?.status==='Pending'&&newerDraft
+      ? 'Wait for Word screening to finish.'
+      : draftScan?.status==='Cleared'&&newerDraft
+      ? 'Register the cleared integrated Word draft.'
+      : newerDraft&&['Malicious','Held','Error','Mismatch'].includes(draftScan?.status)
+      ? 'Investigate the held Word draft before staging another file.'
+      : !integratedReport
+      ? 'Stage the integrated Word draft for screening.'
+      : integrated.qa_evidence?'Record Charter and qualified page review.'
+      : ['Malicious','Held','Error','Mismatch'].includes(archive?.status)||
+          ['Malicious','Held','Error','Mismatch'].includes(pdf?.status)
+      ? 'Investigate the held page evidence before resubmitting.'
+      : archive?.status==='Cleared'&&pdf?.status==='Cleared'?'Register the cleared page evidence.'
+      : archive?.status==='Pending'||pdf?.status==='Pending'?'Wait for both archive and PDF screening results.'
+      : 'Stage the exact page-review archive for this Word version.';
+    const integratedStatus=`<div class="notice" aria-label="Integrated report status">
+      <strong>Next:</strong> ${esc(nextAction)}
+      <p><strong>Current integrated Word:</strong> ${integratedReport
+        ? `version ${Number(integratedReport.version_no)} · SHA-256 <code>${esc(integratedReport.content_sha256)}</code>`
+        : 'not registered'}</p>
+      ${newerDraft?`<p><strong>Newer Word screening:</strong> ${esc(draftScan.status)} · SHA-256 <code>${esc(draftScan.content_sha256)}</code></p>`:''}
+      <p><strong>Page-review archive:</strong> ${integrated.qa_evidence
+        ? `registered · SHA-256 <code>${esc(integrated.qa_evidence.archive_sha256)}</code>`
+        : archive
+          ? `${esc(archive.status)} · SHA-256 <code>${esc(archive.group_sha256)}</code> · rendered PDF ${esc(pdf?.status||'not received')}`
+          : 'not staged'}</p></div>`;
     const blockers=(readiness.blockers||[]).map(item=>`<li>${esc(item)}</li>`).join('');
     const canReconcile=canDecide&&LEVEL1A_STAFF_PRODUCTS.every(([key])=>
       workspace.products[key]?.report?.status==='Draft');
@@ -196,8 +232,11 @@ async function level1aStaffView(){
         <p>Use the existing paid order. Stage each exact Word file for private screening, then register only a cleared version. The SalINTEL, SalTHIRA and SalOPS records remain internal. Drafts remain staff-only; a separate human decision is required to issue the integrated SalCAPA report.</p></div>
       ${selector}
       <div class="notice"><strong>Paid source verified:</strong> order L1A-${Number(workspace.order_id)} · assessment ${Number(workspace.assessment_id)} · source SHA-256 <code>${esc(workspace.source_record_sha256)}</code></div>
+      ${integratedStatus}
       <p id="level1a-staff-message" role="status" aria-live="polite"></p>
-      <div class="grid two-col">${cards}</div>
+      <div class="grid two-col">${cards[3]}</div>
+      <details><summary>Internal analytical records: SalINTEL™, SalTHIRA™ and SalOPS™</summary>
+        <div class="grid two-col">${cards.slice(0,3).join('')}</div></details>
       <section class="card"><h2>Release checks</h2>
         <p>${esc(readiness.status)}. A source, draft, scan result, or completed checklist alone does not issue a report.</p>
         ${blockers?`<ul>${blockers}</ul>`:'<p>No automated blockers are listed. Marc must still inspect exact rendered pages and make the separate human issue decision.</p>'}
