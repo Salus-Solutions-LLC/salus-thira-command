@@ -3919,7 +3919,7 @@ def staff_oidc_return_path(value:str)->str:
     return '/'
 
 @app.get('/api/auth/oidc/start')
-def oidc_start(request:Request, next:str=''):
+def oidc_start(request:Request, next:str='', choose:bool=False):
     if AUTH_MODE!='oidc': raise HTTPException(409,'OIDC authentication is not enabled.')
     cfg=oidc_discovery(); state=secrets.token_urlsafe(32); nonce=secrets.token_urlsafe(24)
     expires=(_iso_now_dt()+timedelta(minutes=OIDC_STATE_MINUTES)).replace(microsecond=0).isoformat().replace('+00:00','Z')
@@ -3929,6 +3929,10 @@ def oidc_start(request:Request, next:str=''):
         conn.execute('INSERT INTO oidc_review_continuations(state_hash,review_path,expires_at) VALUES(?,?,?)',(state_hash,return_path,expires))
     conn.commit(); conn.close()
     params={'client_id':OIDC_CLIENT_ID,'response_type':'code','redirect_uri':oidc_redirect_uri(request),'scope':OIDC_SCOPES,'state':state,'nonce':nonce}
+    if choose:
+        # A second Salus identity may share this browser. Keep normal SSO intact,
+        # but let staff explicitly choose the identity pinned to a paid order.
+        params['prompt']='select_account'
     url=cfg['authorization_endpoint']+'?'+urllib.parse.urlencode(params)
     response=RedirectResponse(url,status_code=302); response.set_cookie('salus_oidc_state',state,httponly=True,secure=COOKIE_SECURE,samesite='lax',max_age=OIDC_STATE_MINUTES*60,path='/')
     return response

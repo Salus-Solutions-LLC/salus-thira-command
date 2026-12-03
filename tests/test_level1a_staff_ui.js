@@ -11,7 +11,7 @@ const products=Object.fromEntries(['SalINTEL','SalTHIRA','SalOPS','SalCAPA'].map
 const workspace={order_id:10,assessment_id:7,buyer_user_id:44,
   source_record_sha256:'b'.repeat(64),products,reconciliation:null,issue:null};
 
-async function render({member=false,blockers=[],withQa=false,qaCleared=false,conformanceStatus=null,priorIssue=false,issuedReports=false,scanStatus=null,newerScan=false}={}){
+async function render({member=false,noAssignment=false,blockers=[],withQa=false,qaCleared=false,conformanceStatus=null,priorIssue=false,issuedReports=false,scanStatus=null,newerScan=false,integratedScanStatus=null}={}){
   const content={innerHTML:''},picker={value:'7',onchange:null};
   const selectedWorkspace=structuredClone(workspace);
   if(withQa) selectedWorkspace.products.SalINTEL.qa_evidence={id:19,archive_sha256:'c'.repeat(64)};
@@ -22,17 +22,20 @@ async function render({member=false,blockers=[],withQa=false,qaCleared=false,con
   if(conformanceStatus) selectedWorkspace.products.SalINTEL.conformance={status:conformanceStatus};
   if(scanStatus) selectedWorkspace.products.SalOPS.draft_scan={id:31,status:scanStatus,
     content_sha256:newerScan?'e'.repeat(64):'a'.repeat(64)};
+  if(integratedScanStatus) selectedWorkspace.products.SalCAPA.draft_scan={id:32,status:integratedScanStatus,
+    content_sha256:'e'.repeat(64)};
   if(priorIssue) selectedWorkspace.issue={id:3,record_sha256:'d'.repeat(64)};
   if(issuedReports) Object.values(selectedWorkspace.products).forEach(item=>item.report.status='Issued');
   const context={
     currentRole:member?'Client Executive':'System Administrator',
+    accessState:{username:'old-staff@example.test'},
     activeAssessmentId:7,
     isProtectedMember:()=>member,
     $:selector=>selector==='#content'?content:picker,
     document:{querySelectorAll:()=>[]},
     localStorage:{setItem:()=>{}},
     esc:value=>String(value??''),
-    api:async url=>url==='/api/level1a/staff/assessments'?[{id:7,name:'Fictional Cedar Site'}]:
+    api:async url=>url==='/api/level1a/staff/assessments'?(noAssignment?[]:[{id:7,name:'Fictional Cedar Site'}]):
       url.endsWith('/level1a-report-workspace')?selectedWorkspace:
       {status:blockers.length?'Blocked':'Technically ready for named human issue',blockers}
   };
@@ -47,6 +50,9 @@ async function main(){
   assert.match(blocked,/1\. Stage Word draft for screening/);
   assert.match(blocked,/5\. Separate issue decision/);
   assert.match(blocked,/Version, screening, and review details/);
+  assert.match(blocked,/Current integrated Word:<\/strong> version 1 · SHA-256/);
+  assert.match(blocked,/Page-review archive:<\/strong> not staged/);
+  assert.ok(blocked.indexOf('SalCAPA™ report progress')<blocked.indexOf('SalINTEL™ report progress'));
   assert.doesNotMatch(blocked,/id="level1a-staff-issue"/);
   const ready=await render();
   assert.match(ready,/id="level1a-staff-issue"/);
@@ -62,6 +68,12 @@ async function main(){
   assert.match(pending,/Waiting for newer file/);
   assert.match(pending,/In progress/);
   assert.doesNotMatch(pending,/data-finalize-scan="31"/);
+  const pendingIntegrated=await render({integratedScanStatus:'Pending'});
+  assert.match(pendingIntegrated,/Next:<\/strong> Wait for Word screening to finish/);
+  const clearedIntegrated=await render({integratedScanStatus:'Cleared'});
+  assert.match(clearedIntegrated,/Next:<\/strong> Register the cleared integrated Word draft/);
+  const heldIntegrated=await render({integratedScanStatus:'Held'});
+  assert.match(heldIntegrated,/Next:<\/strong> Investigate the held Word draft/);
   const cleared=await render({scanStatus:'Cleared',newerScan:true});
   assert.match(cleared,/data-finalize-scan="31"/);
   assert.match(cleared,/Register cleared Word draft/);
@@ -74,6 +86,9 @@ async function main(){
   const buyer=await render({member:true});
   assert.match(buyer,/limited to assigned Salus staff/);
   assert.doesNotMatch(buyer,/id="level1a-staff-issue"/);
+  const wrongAccount=await render({noAssignment:true});
+  assert.match(wrongAccount,/Signed in as old-staff@example\.test/);
+  assert.match(wrongAccount,/\/api\/auth\/oidc\/start\?choose=1/);
   process.stdout.write('Level 1A staff UI gates passed.\n');
 }
 main().catch(error=>{console.error(error);process.exitCode=1});
