@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 01 December 2026 20:56 CST
-current_frozen_release: v3.278
-current_frozen_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
+last_verified_at: 03 December 2026 17:54 CST
+current_frozen_release: v3.279
+current_frozen_commit: 527b414ea36110f51639a40ac5747dc23dbb97b4
 active_development_branch: development/salcapa-platform
-current_development_head: 4f5e3cc78ed3d2e4a08b40ae78ba04860bb828c2
+current_development_head: 2e9e2f6167959c133a37e9e092f49b142461f0ca
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3279_page2_qa_source_candidate
-last_completed_increment: v3278_deployed_named_buyer_staff_pilots_and_page2_qa_fix_merged
-candidate_release: v3.279
+active_increment: level1a_v3280_integrated_staff_recovery_source_candidate
+last_completed_increment: v3279_deployed_named_buyer_staff_pilots_and_staff_recovery_source_merged
+candidate_release: v3.280
 validation_pr: pending
-validation_branch: work/level1a-v3279-source-20261201
+validation_branch: codex/level1a-v3280-source-20261203
 validation_base: development/salcapa-platform
 validation_head: pending_exact_candidate_head
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3278_cutoff_first_readback_failed_parser_corrected_and_original_result_verified
-first_root_failing_gate: v3278_report_page2_qa_validator_rejected_approved_footer
-root_cause: page2_validator_required_legacy_leading_separator_before_approved_footer
-repair_head: ab2fb3e3d1842d3b3834b57cf97ea04a907285fe
-repair_summary: label_merged_page2_qa_fix_as_v3279_for_immutable_promotion
-genuine_blockers: v3279_source_checks_freeze_image_deploy_and_report_qualification_open_Wix_live_webhook_public_release_open
-next_authorized_step: validate_v3279_source_candidate_then_separately_freeze_and_promote
-deployed_demo_release: v3.278
-deployed_demo_state: v3278_named_buyer_and_staff_test_pilots_ready_public_closed_reader_disabled
+failed_workflows: none_in_staff_recovery_source_candidate
+first_root_failing_gate: wrong_staff_account_silent_sign_in_and_integrated_status_hidden
+root_cause: account_picker_absent_and_integrated_report_hidden_among_four_cards
+repair_head: 2e9e2f6167959c133a37e9e092f49b142461f0ca
+repair_summary: label_checked_staff_identity_and_one_report_status_fix_as_v3280
+genuine_blockers: v3279_deployed_but_public_report_issue_live_stripe_and_buyer_acknowledgment_open
+next_authorized_step: validate_exact_v3280_source_candidate_then_separately_freeze_and_promote
+deployed_demo_release: v3.279
+deployed_demo_state: v3279_named_buyer_and_staff_test_pilots_verified_public_closed_reader_disabled
 ---
 
 # SalCAPA build continuity
+
+## 03 December 2026 17:54 CST - v3.280 integrated staff recovery source candidate
+
+Marc approved [PR #1390](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1390) at exact head `a0451dfbf887c83c300d9341090bdf4fb7624afd` after five passing workflow groups. It merged as `2e9e2f6167959c133a37e9e092f49b142461f0ca`. The change adds explicit Microsoft account selection for a staff browser that chose the wrong identity and shows the one integrated SalCAPA report, registered Word hash, newer scan and QA archive/PDF status before the three internal analytical records. It does not register a file or alter any payment, report issue or public gate. The protected v3.279 app, scanner worker and named buyer/staff pilots were last verified by successful protected runs 46821344041, 46932392042, 46954920970 and 46958060936. This source candidate labels the staff recovery v3.280 for separately authorized freeze, image publication, guarded deployment and readback. The exact Cedar Word registration, matching QA archive scan, qualified issue, buyer acknowledgment and new signed live Stripe delivery remain unverified; public purchase stays closed.
 
 ## 01 December 2026 20:56 CST - v3.279 report QA source candidate
 

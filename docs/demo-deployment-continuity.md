@@ -1,31 +1,35 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 01 December 2026 10:44 CST
+last_verified_at: 03 December 2026 17:54 CST
 environment: azure_development_demonstration
-deployed_release: v3.278
-deployed_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
-image_digest: sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
-deployed_at: 01 December 2026 09:54 CST
-deployment_workflow_run: 46682668808
+deployed_release: v3.279
+deployed_commit: 527b414ea36110f51639a40ac5747dc23dbb97b4
+image_digest: sha256:a73dfa6e44c6bd4b1aa21f0884e0f18a8ab8b228c3fb3b98b6aaa13094c196a9
+deployed_at: 02 December 2026 00:10 CST
+deployment_workflow_run: 46821344041
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.278
-current_stable_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
-promotion_candidate: v3.278
-promotion_candidate_image_commit: 4a0d3aafb3f387cac43585a4cfafb66df871a713
-promotion_candidate_image_digest: sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0
-promotion_candidate_image_published_at: 30 November 2026 22:55 CST
-promotion_candidate_image_workflow_run: 46578965551
+current_stable_release: v3.279
+current_stable_commit: 527b414ea36110f51639a40ac5747dc23dbb97b4
+promotion_candidate: v3.279
+promotion_candidate_image_commit: 527b414ea36110f51639a40ac5747dc23dbb97b4
+promotion_candidate_image_digest: sha256:a73dfa6e44c6bd4b1aa21f0884e0f18a8ab8b228c3fb3b98b6aaa13094c196a9
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:a73dfa6e44c6bd4b1aa21f0884e0f18a8ab8b228c3fb3b98b6aaa13094c196a9
+promotion_candidate_image_published_at: 01 December 2026 22:00 CST
+promotion_candidate_image_workflow_run: 46806466074
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.223
-genuine_blocker: v3278_report_public_release_gates_open_reader_disabled
+genuine_blocker: v3279_report_public_release_gates_open_reader_disabled
 ---
 
 # SalCAPA development demonstration continuity
+
+## 03 December 2026 17:54 CST - v3.279 protected pilot baseline for v3.280 source
+
+The frozen v3.279 source is `527b414ea36110f51639a40ac5747dc23dbb97b4`. Protected image publication [run 46806466074](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46806466074) returned immutable digest `sha256:a73dfa6e44c6bd4b1aa21f0884e0f18a8ab8b228c3fb3b98b6aaa13094c196a9`. Application and scheduled worker [run 46821344041](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46821344041), scanner worker [run 46932392042](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46932392042), named-buyer test pilot [run 46954920970](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46954920970) and pinned staff pilot [run 46958060936](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/46958060936) completed successfully. The protected run records, not this source edit, establish their last verified state. The integrated report remains unissued; public purchase, live payment and reader remain closed. No payment or upload was repeated. The v3.280 staff recovery is a source candidate only and has no published image or deployed state.
 
 ## 01 December 2026 10:42 CST - v3.278 named staff workspace accepted
 
