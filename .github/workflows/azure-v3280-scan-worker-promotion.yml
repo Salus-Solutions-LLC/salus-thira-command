@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
           test "$(git -C frozen-release rev-parse HEAD)" = 'ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd'
           git merge-base --is-ancestor ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd "$GITHUB_SHA"
-          grep -Fq 'SALCAPA_RELEASE_VERSION = "3.279"' frozen-release/salcapa_runtime.py
+          grep -Fq 'SALCAPA_RELEASE_VERSION = "3.280"' frozen-release/salcapa_runtime.py
           grep -Fq 'from app import process_trusted_scan_result' frozen-release/salus_scan_worker.py
           grep -Fq "getattr(exc, 'sqlstate', None) != '40P01' or attempt == 2" frozen-release/salus_scan_worker.py
           grep -Fq 'def process_level1a_scan_result(' frozen-release/app.py
