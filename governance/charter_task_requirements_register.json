@@ -29,9 +29,9 @@
     "SALUS_INTEGRATED_OPERATIONAL_LEGAL_FINANCIAL_REVIEW_STANDARD.md": "9b83cf6177e1c54a530aa005a0da0dbddb1fc1fd17ed99c9f24ee1ab3ae35f56",
     "SALUS_LEVEL_BAND_IMPLEMENTATION_CROSSWALK_20260929.md": "bb828e2ad5ce9c9d6aefbb0498660da1f22f3ae5703bc114d0c2274f4a28c914",
     "SALUS_ORGANIZATIONAL_HEALTH_PRODUCT_INTEGRATION.md": "b11d27e9885f0490f8ea4e21a049d46ab874daab5f77ee2d2334332199b3dab5",
-    "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md": "813b11ecb9dce80a17e4edffefe9466bd2287bea4d4eda86d3e21a34540da4c1",
+    "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md": "a173794e433ee19010b724f242ec4705a65dc4e4cc222f59b95c88442adc36f0",
     "SALUS_OSINT_SOURCES_LIBRARY.md": "e7e35750fc6cd20197fd42cb2e7a69026b1106a8956d1b2f968ea818c02dcf34",
-    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "bce868bc3b3c37ecb999fb78286190565e5c4b95d7d91da7480e8bda83509342",
+    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "b8041d267bb96f55224abbf391731e25e101bcec7d9e44e05482647598defd4c",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "d023c665eb2d59b15ac6200983989358e5fe7e16fc0e7f0e30e4e0096c2bf12a",
     "SALUS_PROGRAM_CHARTER.md": "7dd606752e647d3445dff649574c006a56d751919ab03b45f5991d4fd4329154",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
@@ -12015,11 +12015,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-beb4ffc80d535acb17765141",
+      "id": "REQ-453874c488bb9f8e116e0e15",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
       "line": 3,
       "section": "Salus OSINT Global Endpoint Register",
-      "text_sha256": "8012594e2543e460a524f66b141c74592a97ca55f2b2ca3d427f9e63b1648812",
+      "text_sha256": "bd45427dcd956b09a7782f74d3e5bbb62f51049fe86200c55a91f02f22b8f7a2",
       "decision_ids": [
         "SAL-D120",
         "SAL-D121",
@@ -13291,9 +13291,129 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-e9290678c54733372cd7ef00",
+      "id": "REQ-7a9cb51e9b8da7f0f547dd64",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
       "line": 192,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "610a44f8cc6359e439222a364d0f9b8a217f30b5fc6673e85bdddf8c3d595903",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c0ed2730cd921dfc94d70d4f",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 194,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "52dc235aa1da698bf425d6af461fc96d0a84ce5237786b166648012f669df253",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8ec0c79860ce654b153219d0",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 196,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "91c26ae8f0f98fc20584e71faa66d2e1d4b473fb00b5955bcedbf75f93c6d62e",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-fdff0e6e68f4a88abac4dc4d",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 197,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-57fed848b08714c21a624964",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 198,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "417e5bb66b248f0eb23c9e8bbd5dbecc5a83c3712c6a6fb049be0f27c52b23fc",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-652311f49c083c61ada891e5",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 199,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "e52ba32fabf02c7c296a80dd0fdcca99b1ed420a3327b1685c80d6b17b688eab",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9dcf4cefbf9520266f1584b9",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 200,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "f9ff94b3022467512c3ff76aa77c60510c67d35ee56bc010aa36472fef3d0c20",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0ba58cf68a8e541a3f9b5fd8",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 201,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "3e8870d6d75b7140fed08561b72d7e6ba8f6b4d5b6743b7a04a0a5ad5e157feb",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-ec4dcadb65113560bcc760ab",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 202,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "7f1e8776bf7fe14bd22df08d0d780b1d6c6f59ee83c84d17319c8197efd929eb",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6369020db9127a482ee1e7b7",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 203,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "83223d874e0de937b4e211c23ec3be58f62eecd285a38495c07adc7f287993bd",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-acd0cb3c1faf40bc3d049555",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 204,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "8cd44d4661902588324e259f02da4a2ba8c498da50f1a99a49a7bbeb299b6922",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-59e53a0ba2e64821c3fbd274",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 205,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "6516b78041cd1a8dea4d2b9e160f1d7068e8e5e99e751760c8815b2ad5939a33",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0e2e5744594c74904c22ea7e",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 206,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "13d87bc2933f5c29f54d15141ba8d091f84133313ce5b2e6acc1da31b0fb5e90",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-2305d142ac43ad864487de18",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 207,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "3e90739b090022d911b8c911068772d45653ad7d789c3c1baa7d2a8401e69fbe",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6db36e83078a62ce796ca10f",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 208,
+      "section": "Salus OSINT Global Endpoint Register / 7 December 2026 weekly source candidates",
+      "text_sha256": "3ff3327fbde3597ba8ea35af9ee9f117ad7fe73a92b385dcbe5bee5ba62da601",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e9290678c54733372cd7ef00",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 210,
       "section": "Salus OSINT Global Endpoint Register / 23 November 2026 weekly candidate provenance records",
       "text_sha256": "0236f0e84a11144aec0c63c38226fceed47b3c9a9892345b91134644544e7352",
       "decision_ids": []
@@ -13301,7 +13421,7 @@
     {
       "id": "REQ-f6c31738e2ae0361dc280cde",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 194,
+      "line": 212,
       "section": "Salus OSINT Global Endpoint Register / 23 November 2026 weekly candidate provenance records",
       "text_sha256": "d80e21ea8c0e8ff56d414939a536998ebf3cfcebbbebdd4680579ec5dbe2e796",
       "decision_ids": []
@@ -13309,7 +13429,7 @@
     {
       "id": "REQ-4ec2aa144ee89720195e3b59",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 196,
+      "line": 214,
       "section": "Salus OSINT Global Endpoint Register / 23 November 2026 weekly candidate provenance records",
       "text_sha256": "a9ebb2390cf448ee97b78ee164f404e66529584dc88c2fdc0b14425b0b6247b0",
       "decision_ids": []
@@ -13317,7 +13437,7 @@
     {
       "id": "REQ-1d8ee095407e3102fed441fd",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 197,
+      "line": 215,
       "section": "Salus OSINT Global Endpoint Register / 23 November 2026 weekly candidate provenance records",
       "text_sha256": "cd31b763209ef79f63ab39ccdc601265d22519db897e71eea6f9e6462df141e0",
       "decision_ids": []
@@ -13325,7 +13445,7 @@
     {
       "id": "REQ-b16d4dba1d6c123b683e826e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 198,
+      "line": 216,
       "section": "Salus OSINT Global Endpoint Register / 23 November 2026 weekly candidate provenance records",
       "text_sha256": "18329720900084c09648ee04cf435985c087d253c3e0449e60b90ba0f2fbe310",
       "decision_ids": []
@@ -13333,7 +13453,7 @@
     {
       "id": "REQ-59ea68d9568e132c91154670",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 199,
+      "line": 217,
       "section": "Salus OSINT Global Endpoint Register / 23 November 2026 weekly candidate provenance records",
       "text_sha256": "ea759e52b023a97948de93b4852f2fec8a8e2f1fc97dcf8c0a2a927d5f2ac1c2",
       "decision_ids": []
@@ -13341,7 +13461,7 @@
     {
       "id": "REQ-21a1875ebf9d6bc8c289b5f7",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 200,
+      "line": 218,
       "section": "Salus OSINT Global Endpoint Register / 23 November 2026 weekly candidate provenance records",
       "text_sha256": "e3011159ebc045fbe0b63dc06e27b52cc486cc60115760c5095bcf61703987a8",
       "decision_ids": []
@@ -13349,7 +13469,7 @@
     {
       "id": "REQ-523a0984a93f3cb172eb6f19",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 201,
+      "line": 219,
       "section": "Salus OSINT Global Endpoint Register / 23 November 2026 weekly candidate provenance records",
       "text_sha256": "e70f9b8421c35ad2c7d1da5014ef4eb0e4d32be0a80730e72c684027fd372508",
       "decision_ids": []
@@ -13357,7 +13477,7 @@
     {
       "id": "REQ-c4acf203b0e0ffe4307655c8",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 203,
+      "line": 221,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "8e5509f9d56206e5a3b2f5ef60d21adde739c74c260a88299ef02fddac2b5d80",
       "decision_ids": []
@@ -13365,7 +13485,7 @@
     {
       "id": "REQ-69f8bb31262a8768bf00ef1b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 205,
+      "line": 223,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "97f89f05723036091f4af9046bc92a0d2772b69d51dfedbb35451584c90fd603",
       "decision_ids": []
@@ -13373,7 +13493,7 @@
     {
       "id": "REQ-dcc1d9350ad746b1b57c6b3c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 207,
+      "line": 225,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "a9ebb2390cf448ee97b78ee164f404e66529584dc88c2fdc0b14425b0b6247b0",
       "decision_ids": []
@@ -13381,7 +13501,7 @@
     {
       "id": "REQ-d7e8fb089a3ff14d1108545e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 208,
+      "line": 226,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "cd31b763209ef79f63ab39ccdc601265d22519db897e71eea6f9e6462df141e0",
       "decision_ids": []
@@ -13389,7 +13509,7 @@
     {
       "id": "REQ-0ddefe119964ba8b6587d34c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 209,
+      "line": 227,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "e4025dfdf896487686ba3aaeff3e8b21cbb5e156e0a71873ddfd7de3a0c9e1c0",
       "decision_ids": []
@@ -13397,7 +13517,7 @@
     {
       "id": "REQ-929d8aab66f7e6dba2a19168",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 210,
+      "line": 228,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "577a6f6a7b2efc376e167e729670bcab2f18fd9e3f791a623db20516eff49629",
       "decision_ids": []
@@ -13405,7 +13525,7 @@
     {
       "id": "REQ-1a421ef078e2a5115aad1943",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 211,
+      "line": 229,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "5b6ace3f9c7e4a8d21f1f29ac6b359c0307ba034892ccc7743cd09d33922dd16",
       "decision_ids": []
@@ -13413,7 +13533,7 @@
     {
       "id": "REQ-0a155879b798dd23adda2f3d",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 212,
+      "line": 230,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "d985c446a686fc3891f70753a3e6459e6ff97cbeaa546ae0a0da47d00cef55da",
       "decision_ids": []
@@ -13421,7 +13541,7 @@
     {
       "id": "REQ-888af05ee8559f47fa32a5b4",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 213,
+      "line": 231,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "bf3236a405b26be6d42522242091019ead682e62232bad42673ed8e9b6013ea2",
       "decision_ids": []
@@ -13429,7 +13549,7 @@
     {
       "id": "REQ-bc2ac58802b242bc1265e764",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 214,
+      "line": 232,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "d62b8697119ee7d147d1dcd29b302fb52c9ee9c8e7b338193831871672d926e6",
       "decision_ids": []
@@ -13437,7 +13557,7 @@
     {
       "id": "REQ-15e38d8765b9e303d58386f1",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 215,
+      "line": 233,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "44279ccfb26c22645f67077230c442130b901cd775072d167ba4d7b2fad520ba",
       "decision_ids": []
@@ -13445,7 +13565,7 @@
     {
       "id": "REQ-5be2780d90fbdab284542ea6",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 216,
+      "line": 234,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "9f4a5adb304c044e8e2a216005ed9138c04bef03aac18e28cfaff627fb79a814",
       "decision_ids": []
@@ -13453,7 +13573,7 @@
     {
       "id": "REQ-f603d7e832fdbe44a8d108ea",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 217,
+      "line": 235,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "3a83dee78d474cfe38527582f04b399d246fc5fbc474fdee598e505ffca21888",
       "decision_ids": []
@@ -13461,7 +13581,7 @@
     {
       "id": "REQ-6146ec50bfa762fc822adbb6",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 218,
+      "line": 236,
       "section": "Salus OSINT Global Endpoint Register / 9 November 2026 weekly candidate provenance records",
       "text_sha256": "5683d675247c4e0cd55600b45175e36a788336ec74edeae4b2da62ca1448b857",
       "decision_ids": []
@@ -13469,7 +13589,7 @@
     {
       "id": "REQ-9ae4e37bf6f3649273391265",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 220,
+      "line": 238,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "82955f121bd7f3dc3e3483379db0121633e782497cc96441cd8194850206db3f",
       "decision_ids": []
@@ -13477,7 +13597,7 @@
     {
       "id": "REQ-30c649735f33c4c92d244f6e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 222,
+      "line": 240,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "6883a0ced44434a7630deb1747ecf56ba5bf709a1fb3fab0892af9fab08d324f",
       "decision_ids": []
@@ -13485,7 +13605,7 @@
     {
       "id": "REQ-d718c0d33980f835c63addc9",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 224,
+      "line": 242,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "a9ebb2390cf448ee97b78ee164f404e66529584dc88c2fdc0b14425b0b6247b0",
       "decision_ids": []
@@ -13493,7 +13613,7 @@
     {
       "id": "REQ-f802756c66c24b2427bf3b1f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 225,
+      "line": 243,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "cd31b763209ef79f63ab39ccdc601265d22519db897e71eea6f9e6462df141e0",
       "decision_ids": []
@@ -13501,7 +13621,7 @@
     {
       "id": "REQ-2c17e9d4718926e6f3449a79",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 226,
+      "line": 244,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "0f401fe027fd0bf88cc600ca321b4fee1067216198968d3d1d3a47b6a3ec18ea",
       "decision_ids": []
@@ -13509,7 +13629,7 @@
     {
       "id": "REQ-17db7777459afb6d7efe981a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 227,
+      "line": 245,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "a78b9dbc958020bc3b83ad1f5bb718c44a207e898b867f049a633ddce2ab13af",
       "decision_ids": []
@@ -13517,7 +13637,7 @@
     {
       "id": "REQ-2056748d294ed35564b7ef18",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 228,
+      "line": 246,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "ec406c30fa7cf74bff913f7ae6c5452091496aeea751de6ad85ba29bca4c37ca",
       "decision_ids": []
@@ -13525,7 +13645,7 @@
     {
       "id": "REQ-c93b8762cefffcd1e9f05ead",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 229,
+      "line": 247,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "2f8daa9adc45097e971d5d4cf932ec33e71381dfa001458239f8b994d244a148",
       "decision_ids": []
@@ -13533,7 +13653,7 @@
     {
       "id": "REQ-bf73ca8ad2cfe8db1fe7f3b2",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 230,
+      "line": 248,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "42ea00d5f9714fd66edadfd0abe2d3c237b618dd1f73c909ab1c38d8579e30e6",
       "decision_ids": []
@@ -13541,7 +13661,7 @@
     {
       "id": "REQ-02a908bc986d3304e02fede4",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 231,
+      "line": 249,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "851ccdbe35b5f4ffaf161acefb4cee7a52eb1fa036e5a432b1d3e5cace8f0918",
       "decision_ids": []
@@ -13549,7 +13669,7 @@
     {
       "id": "REQ-2a67589e6b3daa95d7f6883f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 232,
+      "line": 250,
       "section": "Salus OSINT Global Endpoint Register / 16 November 2026 weekly candidate provenance records",
       "text_sha256": "dca3f6a92476ad309e6143156ece55ea9c557098f4dfd167f56399d97efd3d75",
       "decision_ids": []
@@ -13557,7 +13677,7 @@
     {
       "id": "REQ-f9599d9d68232c9fdda54fc3",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 234,
+      "line": 252,
       "section": "Salus OSINT Global Endpoint Register / Expansion queue and stopping rule",
       "text_sha256": "4e0255dfc1358dbce0562190cb6cd46a3361d6805e9b08d6fd7f302811668f4b",
       "decision_ids": []
@@ -13565,7 +13685,7 @@
     {
       "id": "REQ-5ce2c374d06e25566e5679d5",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 236,
+      "line": 254,
       "section": "Salus OSINT Global Endpoint Register / Expansion queue and stopping rule",
       "text_sha256": "bdfee4248fe853689c4bb707755f97ecd3ed02b6bad52c4b4d8757edfdb109a6",
       "decision_ids": []
@@ -13573,7 +13693,7 @@
     {
       "id": "REQ-dc2dffb9d03523c235195fb0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 238,
+      "line": 256,
       "section": "Salus OSINT Global Endpoint Register / Expansion queue and stopping rule",
       "text_sha256": "8c9d2e1e078417813daf4bc016e3049f94dab2bfde96528e497ce1edfd493cb7",
       "decision_ids": []
@@ -13581,7 +13701,7 @@
     {
       "id": "REQ-3b07f948a066f1398ca7bfa5",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 240,
+      "line": 258,
       "section": "Salus OSINT Global Endpoint Register / Required weekly discovery and address count",
       "text_sha256": "70354194c9b6fa922a1709bb5ff6a3c85a5e4be0b582b70bbaf6f614c4b48f39",
       "decision_ids": []
@@ -13589,7 +13709,7 @@
     {
       "id": "REQ-461ea3df8ac4e8766aeaa036",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 242,
+      "line": 260,
       "section": "Salus OSINT Global Endpoint Register / Required weekly discovery and address count",
       "text_sha256": "7ffc010984dc09b925929b069e75690e25b4b59eba2569d176628c55676b44c8",
       "decision_ids": [
@@ -13599,7 +13719,7 @@
     {
       "id": "REQ-69037f98556219b5cb805645",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 244,
+      "line": 262,
       "section": "Salus OSINT Global Endpoint Register / Required weekly discovery and address count",
       "text_sha256": "021e9924b0d376ee56225fea7c6d6eec49ee74f0f971baed30acef7fcbfeb782",
       "decision_ids": []
@@ -13607,7 +13727,7 @@
     {
       "id": "REQ-c2b807a951508177299fa558",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 246,
+      "line": 264,
       "section": "Salus OSINT Global Endpoint Register / Required work-triggered topic expansion",
       "text_sha256": "5e83b56887727a4ebd1d05c5e38a8dc76ca39b6ed022d5e7f0fc7a9e07187594",
       "decision_ids": []
@@ -13615,7 +13735,7 @@
     {
       "id": "REQ-e82b1727eed6ea0ab96339ad",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 248,
+      "line": 266,
       "section": "Salus OSINT Global Endpoint Register / Required work-triggered topic expansion",
       "text_sha256": "58728da9645b25382b2c920f9ac382ac5461926f804721f8e4d39431888fbd2b",
       "decision_ids": [
@@ -13625,7 +13745,7 @@
     {
       "id": "REQ-dd38ae67b48ec45fdc436212",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 250,
+      "line": 268,
       "section": "Salus OSINT Global Endpoint Register / Required work-triggered topic expansion",
       "text_sha256": "27c96339ca48afe232ebc2f3c17102918552cccb553623fc4c51bb83021a33f4",
       "decision_ids": []
@@ -13633,7 +13753,7 @@
     {
       "id": "REQ-81230369e29b9a90f2584519",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 252,
+      "line": 270,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "1ec422abeef16a69ac225b0fb9e010fccf84add13f5ce91627bd71031ad89e0c",
       "decision_ids": []
@@ -13641,7 +13761,7 @@
     {
       "id": "REQ-c3653a64bf160d64c6412577",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 254,
+      "line": 272,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "39dd3c3a7e51379d5b0c9d7c9fc55fb4b09a14f0786b0829fd34534c03c518d3",
       "decision_ids": []
@@ -13649,7 +13769,7 @@
     {
       "id": "REQ-d4eb70b81e47da3ca5819805",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 256,
+      "line": 274,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "34e9f20a97f60ad70ccfdfaa0d411449530561a5d8877fe3002e194b48a2ed69",
       "decision_ids": []
@@ -13657,15 +13777,15 @@
     {
       "id": "REQ-fc2899716e4f960bc9621b86",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 258,
+      "line": 276,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "9bc759f32c584d8d179e522359eafe739aeaa8ecac88515bd99cc14cc895761d",
       "decision_ids": []
     },
     {
-      "id": "REQ-fdff0e6e68f4a88abac4dc4d",
+      "id": "REQ-ef1fd645b32bc8ac051ade14",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 259,
+      "line": 277,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d",
       "decision_ids": []
@@ -13673,7 +13793,7 @@
     {
       "id": "REQ-7ac6b356e6ae530e2e0f9989",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 260,
+      "line": 278,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "ee63df84a51b751206bfae7a942ac8dcf309053c368c50c013b39c23e98b3b16",
       "decision_ids": []
@@ -13681,7 +13801,7 @@
     {
       "id": "REQ-f947b83619ac142d8e263b75",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 261,
+      "line": 279,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "8f53f787911bcc4021817405ceff4aabb69931a519b9d33fcf5dd009ef94c8a6",
       "decision_ids": []
@@ -13689,7 +13809,7 @@
     {
       "id": "REQ-a0f6f0cf1c7eeb67c828483e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 262,
+      "line": 280,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "5f6e47f639070dc1713ebe59ce37686f5232b98ce223a9be4b60d19b533e5790",
       "decision_ids": []
@@ -13697,7 +13817,7 @@
     {
       "id": "REQ-eae896a122c104c22f67ec9b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 263,
+      "line": 281,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "7a33d94922f3ff5bfd4e218a44fa9b60ba64bc68360a5add9e44b1c05ed24f14",
       "decision_ids": []
@@ -13705,7 +13825,7 @@
     {
       "id": "REQ-3e91907c2a06ff09a6bb8ec3",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 264,
+      "line": 282,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "4e6df1d49c26d09330e82941033a5ed82fd405375a43aa7afc5e9c943ae4e8b3",
       "decision_ids": []
@@ -13713,7 +13833,7 @@
     {
       "id": "REQ-7ee8b9e92299dd0c32537803",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 265,
+      "line": 283,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "1a505b4056675ae25ddbcf768159f9a12017cc3144691465aca2bc35ddc873ea",
       "decision_ids": []
@@ -13721,7 +13841,7 @@
     {
       "id": "REQ-399b1f142014187f99b25a02",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 266,
+      "line": 284,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "64063654689b76f77d2fa738ccf886315e87ce92a07887eb08ca1e0e4ef22b1a",
       "decision_ids": []
@@ -13729,7 +13849,7 @@
     {
       "id": "REQ-a0046d202da6a4130e16724f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 267,
+      "line": 285,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "b94a2792f0f80be3a9e5cc70891d777128e59dea68e1c040f2bb7d59a4f50d66",
       "decision_ids": []
@@ -13737,7 +13857,7 @@
     {
       "id": "REQ-a4500441b3ab9ba062febc1f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 268,
+      "line": 286,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "b4eb26c8ba065f75245e936299e5a4e7e618b188eb86ca1719fa3bcad4326ea4",
       "decision_ids": []
@@ -13745,7 +13865,7 @@
     {
       "id": "REQ-865ad9379ea9f77252edc2ce",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 269,
+      "line": 287,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "ba2c5007c7b3fba0a6081140edd3b7dccf1c5b50cc3755295d4b7d052135b894",
       "decision_ids": []
@@ -13753,7 +13873,7 @@
     {
       "id": "REQ-b3df1f5874b1123d43906786",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 270,
+      "line": 288,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "f34ea16c165d4cb915eefd02a3a05843830356b2ba3ef6c54aa50fc7a7f36ec7",
       "decision_ids": []
@@ -13761,7 +13881,7 @@
     {
       "id": "REQ-030c7dc36e6d48b48c5bac14",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 271,
+      "line": 289,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "4f5da95a28ebf77f19e06ca405305e73974c129b89270f685d936d84a7aed443",
       "decision_ids": []
@@ -13769,7 +13889,7 @@
     {
       "id": "REQ-f29e8fac68d04d757ad9202a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 272,
+      "line": 290,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "e479e3d0a16f4418b3c1597c8874062f9e1ab980ada17cfd0aa94e60a0b0a587",
       "decision_ids": []
@@ -13777,7 +13897,7 @@
     {
       "id": "REQ-0c7b740d9db9b38ed4663258",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 273,
+      "line": 291,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "b9bf662ef806d5091290d310d0a284ac0cf66670526ead3cce6790e3e2f64cb2",
       "decision_ids": []
@@ -13785,7 +13905,7 @@
     {
       "id": "REQ-4f319a953bbf8c81711bd0d8",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 274,
+      "line": 292,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "c13b221071fa614fe122c9aed8347b8255fec2a39018c3643ff83e969ee5906e",
       "decision_ids": []
@@ -13793,7 +13913,7 @@
     {
       "id": "REQ-8a9739fd7cca110cee8e5dc0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 275,
+      "line": 293,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "5e7189d6e515ef4a1ecb806c609b093d1acb7cfc24ed037818f9517cd1e407f0",
       "decision_ids": []
@@ -13801,7 +13921,7 @@
     {
       "id": "REQ-7a199f3410a2ef7cd5afd545",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 276,
+      "line": 294,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "c3a799dabf0151d5961bed3aed6df52919b0812983a59047ecbe7e18d9f7d52e",
       "decision_ids": []
@@ -13809,7 +13929,7 @@
     {
       "id": "REQ-27044d2e3abddc394fd3d1b9",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 277,
+      "line": 295,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "4a8023b24467a62df56f39d05e5cb2bc5ca8883aa26f75845c258ebb26269932",
       "decision_ids": []
@@ -13817,7 +13937,7 @@
     {
       "id": "REQ-9e9e5a5cac95daa5b7027f34",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 278,
+      "line": 296,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "4311e313ae42ccc5cd734aa087686da3e0d6fda63dd2b52315e6fbe8e1e24842",
       "decision_ids": []
@@ -13825,7 +13945,7 @@
     {
       "id": "REQ-5ea52bbfb6296e3ed847f43d",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 279,
+      "line": 297,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "454a1433064f56b52e6366b589ddbcb47215bee8f45e54296440197db0d06b60",
       "decision_ids": []
@@ -13833,7 +13953,7 @@
     {
       "id": "REQ-dc8ae39309f16f7ccb817841",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 280,
+      "line": 298,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "eab18b062037b483eceb3c961d3d020e7c533f69fc2cd9619dcc94e98053ade5",
       "decision_ids": []
@@ -13841,7 +13961,7 @@
     {
       "id": "REQ-998a6aaa6d7143f0b293b6ba",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 281,
+      "line": 299,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "c9a610f42591e3c17912fdac83eb2cce49f9b02ae3d6e16fab404ff833605ceb",
       "decision_ids": []
@@ -13849,7 +13969,7 @@
     {
       "id": "REQ-295f03fc2fca5c5a283d119f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 282,
+      "line": 300,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "62b9be7b3399554633a6700398cdf638082b9c4cd0768dd44a79293d9557d8ce",
       "decision_ids": []
@@ -13857,7 +13977,7 @@
     {
       "id": "REQ-10a8ecddfe866568309afe8a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 283,
+      "line": 301,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "322d9ee86bedc5b37d9ab7e578c8b573a26a9c81b54a84e3686a0bd8056b18cb",
       "decision_ids": []
@@ -13865,7 +13985,7 @@
     {
       "id": "REQ-03c33520b5d46d15b0dfc8bd",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 284,
+      "line": 302,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "336900d612b499658f0d10f0a229dc5dfff399a313f1cb8abfc8c87f170d7b81",
       "decision_ids": []
@@ -13873,7 +13993,7 @@
     {
       "id": "REQ-545e5a1aa318e9f4ef4d90b7",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 285,
+      "line": 303,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "c29d2bac1e3219ef1f4f7ec7afe3e501afc1c029b637e49cf0152e33d8f769e7",
       "decision_ids": []
@@ -13881,7 +14001,7 @@
     {
       "id": "REQ-20a201c965e59d670b75284a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 286,
+      "line": 304,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "575b1646abd7835e03ad8897265450bfbd4248f1e4af2c3d46453ce614a1ec63",
       "decision_ids": []
@@ -13889,7 +14009,7 @@
     {
       "id": "REQ-35f965f95028ba0a5d6d439a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 287,
+      "line": 305,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "ed09d231b4126b96e99c167e6dd5f360902cfcd3e6fefffb8b3370491822d965",
       "decision_ids": []
@@ -13897,7 +14017,7 @@
     {
       "id": "REQ-b0888ff32aa5c13581ec139c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 288,
+      "line": 306,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "337e3a1458fad54c7242ecacefb36effe358f005f050ac0650b7f5739a6d9eca",
       "decision_ids": []
@@ -13905,7 +14025,7 @@
     {
       "id": "REQ-d3c6ed9f068aeff2916bb41b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 289,
+      "line": 307,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "c58539272f0b0f8e5ff3fdbef7c19c8a70812084dfc91c9646407b6f1ac807e6",
       "decision_ids": []
@@ -13913,7 +14033,7 @@
     {
       "id": "REQ-4ecc3055b76ef07f697329c4",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 290,
+      "line": 308,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "d43b22d65ff2a4cf11566da6ac84b73ecad3f1c0ec9f4e5612689a2304b97e9b",
       "decision_ids": []
@@ -13921,7 +14041,7 @@
     {
       "id": "REQ-0f3d95e252989b89c658af43",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 291,
+      "line": 309,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "5f9250d4bc484f690b6c9c877cbaf797b38ba4cb4ff01f75a182257d8de265dd",
       "decision_ids": []
@@ -13929,7 +14049,7 @@
     {
       "id": "REQ-7b8e3b4423d1cbe745e907e1",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 292,
+      "line": 310,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "c0648cbb97ed8a980f0a6fdb822730234471b330f24f9cd3133cad52b0e42bd3",
       "decision_ids": []
@@ -13937,7 +14057,7 @@
     {
       "id": "REQ-5e2da684f8e2715e3c88f85a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 293,
+      "line": 311,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "443fca8774884e2f765d430fd4bb599f82c9fbf42fd76c7eff0ec1c793e4dd2e",
       "decision_ids": []
@@ -13945,7 +14065,7 @@
     {
       "id": "REQ-d6f5bc7e154b3786887b1abe",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 294,
+      "line": 312,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "817a6c2aa46c2450f251bb38b4ab3fbb456fc44144c6c32fec5bd494641219e4",
       "decision_ids": []
@@ -13953,7 +14073,7 @@
     {
       "id": "REQ-7e174eb823c56647e8d2f9dd",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 295,
+      "line": 313,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "67e538cf6962827424b757aa0b2352b0bc1b800008961f5e4e5c34b5db236c03",
       "decision_ids": []
@@ -13961,7 +14081,7 @@
     {
       "id": "REQ-0ab331883c9c4b21f90c0e2a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 296,
+      "line": 314,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "3d2fb5528bf45753375dc448c84670022b96a003e719fcdc97ec3e6b785b028f",
       "decision_ids": []
@@ -13969,7 +14089,7 @@
     {
       "id": "REQ-bc16610ae90a163410d6de5b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 297,
+      "line": 315,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "f2bdba97b4bb9ccd6ecdf6458b4422d1ab9fbf834e1cdbd53138e631dc1a2a54",
       "decision_ids": []
@@ -13977,7 +14097,7 @@
     {
       "id": "REQ-f2c9427c20ad5a640110c1c0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 298,
+      "line": 316,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "36c43e1bc04ad863e8baf8329f481eac016e03bd70f453680cb31384bbe52e58",
       "decision_ids": []
@@ -13985,7 +14105,7 @@
     {
       "id": "REQ-f6c4ba4416d99a5b61952ace",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 299,
+      "line": 317,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "58c4ff45a96fc63d41c9622cfe971da6c6975e1181c842d2c8115dc8b112cfa7",
       "decision_ids": []
@@ -13993,7 +14113,7 @@
     {
       "id": "REQ-7f52910c8195aab562560811",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 300,
+      "line": 318,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "a549b46fa4ec5866133b0636e0bc580c90756000178fbf3110cca1b48f6ce680",
       "decision_ids": []
@@ -14001,7 +14121,7 @@
     {
       "id": "REQ-6a568e050d456f7926a50c41",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 301,
+      "line": 319,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "f97d7ee5e63be287baf3c2e5e15be6d7b2ee172fe84d0883466975a7d8528d3f",
       "decision_ids": []
@@ -14009,7 +14129,7 @@
     {
       "id": "REQ-22e6c96b282f4db8d9f3d82f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 302,
+      "line": 320,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "1aacc49badacf21096a39b3632902c96dbba69a1c9227b5d9786b682b9f7122a",
       "decision_ids": []
@@ -14017,7 +14137,7 @@
     {
       "id": "REQ-bf6a1e1882d08346d3266103",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 303,
+      "line": 321,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "35c75e84fa89edf2698cd0ccb2a8cd7ac58ff600d87c4e56c84932b3f7a6f29e",
       "decision_ids": []
@@ -14025,7 +14145,7 @@
     {
       "id": "REQ-39c3188bf2359203d74a3d62",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 304,
+      "line": 322,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "c861b354baf7b37ea9710b8d4abcd6c787dbe0fe6070031a0bf219b0c8bf4667",
       "decision_ids": []
@@ -14033,7 +14153,7 @@
     {
       "id": "REQ-e3323b64e33b71e1e495530f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 305,
+      "line": 323,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "cd072838c8a7405adc5122ee0eb6904f7a48a35f7ccca57796b2729723aea3fd",
       "decision_ids": []
@@ -14041,7 +14161,7 @@
     {
       "id": "REQ-b7c910beaef6987b8cea75cd",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 306,
+      "line": 324,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "9600864e83a8f236d12c5fe973d299e0570d2f5a1c66ed1b724c0f1deb91b2ef",
       "decision_ids": []
@@ -14049,7 +14169,7 @@
     {
       "id": "REQ-b9495f8348892034ccc76d70",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 307,
+      "line": 325,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "7e438f172f18e3c5edafdd16a61ae9b65f7b1e967a792a85763a9f91908e9958",
       "decision_ids": []
@@ -14057,7 +14177,7 @@
     {
       "id": "REQ-cacd19560f9c095a610448db",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 308,
+      "line": 326,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "01b7bcad270b635ab2e385efc6fbdfc57a30b3fef2b9478279b383d9f668e737",
       "decision_ids": []
@@ -14065,7 +14185,7 @@
     {
       "id": "REQ-c756170c52780081c9389cba",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 309,
+      "line": 327,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "6c37825921c94637c1f0f281a0ab87a0ef7ad65738e29b9978f0c1b8e180913e",
       "decision_ids": []
@@ -14073,7 +14193,7 @@
     {
       "id": "REQ-a4a9abd0b0e50131d02a45c7",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 310,
+      "line": 328,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "89df5704a87b9ed44c6ec471061a3929cfb4ed92de503564050c3ed0d83bd3c1",
       "decision_ids": []
@@ -14081,7 +14201,7 @@
     {
       "id": "REQ-3050cf8e827f51424bdab467",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 311,
+      "line": 329,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "b66c07e49dab065bbfdc3d7b42a84543cf2c8a5187c8c6e238f50e99ec404f19",
       "decision_ids": []
@@ -14089,7 +14209,7 @@
     {
       "id": "REQ-10189839e93f3abe8307e125",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 312,
+      "line": 330,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "0898056d415f23c907b3d4121329ba6917b973fa3ac51c4f77d550f156d2d361",
       "decision_ids": []
@@ -14097,7 +14217,7 @@
     {
       "id": "REQ-339773bf5025642af2a62041",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 313,
+      "line": 331,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "b542cc22e557f2f5b44d4d641c68b482fd6c0cf64c18bbb8448e724da2584d4e",
       "decision_ids": []
@@ -14105,7 +14225,7 @@
     {
       "id": "REQ-6148f66e0c408733a6ec4152",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 314,
+      "line": 332,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "9b7a6bdc6632f10048c69c8f1e94b6f3ba7792e3076930daa494b04c3e3836ed",
       "decision_ids": []
@@ -14113,7 +14233,7 @@
     {
       "id": "REQ-d82834f0e8bb9a22ebb006d6",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 315,
+      "line": 333,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "b0f88aa47e1540aec05e3044e15bc0999592f3c34ce7296c59872b77bd7698b4",
       "decision_ids": []
@@ -14121,7 +14241,7 @@
     {
       "id": "REQ-5fc27a8bcf573d8e1df88137",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 316,
+      "line": 334,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "84b65bcd8a3bb5eff35fe286f346776061a5d0de002c53ea7a5079a8f633c2de",
       "decision_ids": []
@@ -14129,7 +14249,7 @@
     {
       "id": "REQ-3ef6a1b99eb88cf03f86feb0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 317,
+      "line": 335,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "cb6dee1a034c5d670e88bc4a9d8a0a21c4c1ad2b3f355108ed31113a044ca285",
       "decision_ids": []
@@ -14137,7 +14257,7 @@
     {
       "id": "REQ-acec86e226d8896d2e4a8a21",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 318,
+      "line": 336,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "1b6064ab741ec62d1a44b1b036e1744ad3e5bcc5df11a3921af05647f2629ba3",
       "decision_ids": []
@@ -14145,7 +14265,7 @@
     {
       "id": "REQ-87c0da0b210d39b36417445f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 319,
+      "line": 337,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "ac0816d9111ec8f1ab6aeddc809bc7accc193e245bb45678488a791907d3b1d8",
       "decision_ids": []
@@ -14153,7 +14273,7 @@
     {
       "id": "REQ-af9677d6dda04f07af90334f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 320,
+      "line": 338,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "fd31dcbb2ebe1ea0b45e58dd87c120343e27eec8fc1e866a33f4c966e8c796a2",
       "decision_ids": []
@@ -14161,7 +14281,7 @@
     {
       "id": "REQ-73046d12726c1b84dc4ae307",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 321,
+      "line": 339,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "12237a4a82a6261a2ceda114392422ef53b31d32ff2f108333db31f8f0db9a18",
       "decision_ids": []
@@ -14169,7 +14289,7 @@
     {
       "id": "REQ-4070f0e785399dc1a6b9b836",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 322,
+      "line": 340,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "da59aa97b009b69765161870cf3949116338418dbe7867a7f8b2bde84507f5f1",
       "decision_ids": []
@@ -14177,7 +14297,7 @@
     {
       "id": "REQ-17ba59fd54e09616c4f172ce",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 323,
+      "line": 341,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "dfcebfcd5498426089135c7cc24fbd8b0c7d7cdd44e9a5430ef4476c2e60279b",
       "decision_ids": []
@@ -14185,7 +14305,7 @@
     {
       "id": "REQ-d326ae31724a547e3ff62e8f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 324,
+      "line": 342,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "5ea5635639dfcd8f0d81808ea1496886d6973f1edfa3fa88c0eedf8a7cd1cf5d",
       "decision_ids": []
@@ -14193,7 +14313,7 @@
     {
       "id": "REQ-4ebc6c8e24cc8a2915cc8d6e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 325,
+      "line": 343,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "596a1e14cf3d0ffa5f313ca319814e139ed0b47f353ce8f8b859b4eea4dcc566",
       "decision_ids": []
@@ -14201,7 +14321,7 @@
     {
       "id": "REQ-d520f0f3e5031029b6351c90",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 326,
+      "line": 344,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "4e20b9fed4c7cb2969a6870fab2f31cbed27ad0ea32a4c7f40712c80726bb458",
       "decision_ids": []
@@ -14209,7 +14329,7 @@
     {
       "id": "REQ-253c836e6f9f933f374fcc5c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 327,
+      "line": 345,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "8723017a78ca8bf490eaf2cb45d73ac173a67562d646a188d2a929a06d083ba2",
       "decision_ids": []
@@ -14217,7 +14337,7 @@
     {
       "id": "REQ-ed02447c398fe18579b01dc2",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 328,
+      "line": 346,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "2f9323e3c75320e70a040237aaa1142e13b42def9245ac6c3865a3b2737e7ed5",
       "decision_ids": []
@@ -14225,7 +14345,7 @@
     {
       "id": "REQ-9a26a5be9987f2b7084cd266",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 329,
+      "line": 347,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "22d68368b612de16541653d572df46997bf8aa2163410750657fca1559f7e7df",
       "decision_ids": []
@@ -14233,7 +14353,7 @@
     {
       "id": "REQ-3c2ad7fb0bb482e1e5f03f5b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 330,
+      "line": 348,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "90684771b7b8b5f97302d02f0d8f573139882e3250a6764eec5f40375639a332",
       "decision_ids": []
@@ -14241,7 +14361,7 @@
     {
       "id": "REQ-b9eb57cb193e4edf6e36f904",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 331,
+      "line": 349,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "226c4c1ff853adc154ce5d086d47dd106d12917df22945192915eb559e00de21",
       "decision_ids": []
@@ -14249,7 +14369,7 @@
     {
       "id": "REQ-e2627039cf5019e202b309d1",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 332,
+      "line": 350,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "8bdd37437581c2241a70a4c048e852a868a4b7d7236201b9669f9f4515e9120e",
       "decision_ids": []
@@ -14257,7 +14377,7 @@
     {
       "id": "REQ-0c1026b8cc7c46dd4b2ac904",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 333,
+      "line": 351,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "593cf1b7f274b5cafb0a322299790db06f5f27a1f466f82dc386df305d9c01a9",
       "decision_ids": []
@@ -14265,7 +14385,7 @@
     {
       "id": "REQ-22a86813715286d46158d1c7",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 334,
+      "line": 352,
       "section": "Salus OSINT Global Endpoint Register / Clinic and outpatient practice topic expansion 16 November 2026",
       "text_sha256": "962183c8608392363883519c3a0904f213778642adfa85266e978c89fc1f37a7",
       "decision_ids": []
@@ -14273,7 +14393,7 @@
     {
       "id": "REQ-dd268fb155347ae61685a868",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 336,
+      "line": 354,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "65d143cf32bf7e693d2d6e2c245534ea61fa4ee21dec65bae5c4c70c06f1a3c7",
       "decision_ids": []
@@ -14281,7 +14401,7 @@
     {
       "id": "REQ-8361b17003912581e2d46b92",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 338,
+      "line": 356,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "6e12f36ff140ad1331d22a5510cc738e07d58a01b47ca062387bf3358b4ba77c",
       "decision_ids": []
@@ -14289,15 +14409,15 @@
     {
       "id": "REQ-751a0f6d156f3c7eb58c3460",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 340,
+      "line": 358,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "1d20dc4ce6d845c733b4b1fca4ded3a4fe83adfadcad05ed4b574e69e7178e7a",
       "decision_ids": []
     },
     {
-      "id": "REQ-ef1fd645b32bc8ac051ade14",
+      "id": "REQ-e9ab43baa9c6f408eadf103d",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 341,
+      "line": 359,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d",
       "decision_ids": []
@@ -14305,7 +14425,7 @@
     {
       "id": "REQ-38210a3e25bab6f34e39e24e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 342,
+      "line": 360,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "c571ef2bf6d375ab0f87f0a2b307770b9a9bed7389eda5c90f4fb0074f4d9cca",
       "decision_ids": []
@@ -14313,7 +14433,7 @@
     {
       "id": "REQ-06055ebbdc650cf4b02e5bb6",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 343,
+      "line": 361,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "ca7dc9a6b41404bc33c28df6c898aa940233c2d171e7338b6b3e10c862000931",
       "decision_ids": []
@@ -14321,7 +14441,7 @@
     {
       "id": "REQ-48bad23743f0f5505d97b424",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 344,
+      "line": 362,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "a58ebd0143650c6eae130141534f7273b0c2c3097a9164757c3fde3c3aad6df4",
       "decision_ids": []
@@ -14329,7 +14449,7 @@
     {
       "id": "REQ-830da5a552ac4114977c4be0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 345,
+      "line": 363,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "62ad37061d2ddff98b51a110d8516e3072acae6848387e80e551e92b8afa0735",
       "decision_ids": []
@@ -14337,7 +14457,7 @@
     {
       "id": "REQ-4c5419af1419dd670c766a8c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 346,
+      "line": 364,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "0250a1c5aec6c26717f7c772113a955acdccb9dd26b2ac934f10f42f2554739c",
       "decision_ids": []
@@ -14345,7 +14465,7 @@
     {
       "id": "REQ-eb0fb0d28cbd8e1ecf407d49",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 347,
+      "line": 365,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "3166eafb0801c591278ecc33eaadab43d07e9699dcf0314a7257dd7080410d90",
       "decision_ids": []
@@ -14353,7 +14473,7 @@
     {
       "id": "REQ-ddeaf343903a01205747eeed",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 348,
+      "line": 366,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "3dc177be538e01695a1859c605aa1edb862876f0ad1aa7fa77568ed050627cb8",
       "decision_ids": []
@@ -14361,7 +14481,7 @@
     {
       "id": "REQ-4e6e1dc7d337d9ddbdf38b48",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 349,
+      "line": 367,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "7f21881caa5759e53dc5dc69bf037179262a2f9f8e0164d672c8be01ec1efef3",
       "decision_ids": []
@@ -14369,7 +14489,7 @@
     {
       "id": "REQ-68e5fd1e457e29c2dfc06933",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 350,
+      "line": 368,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "72d4372ea5b7f13f27f645fb9a8dad66ceb1e617dc958978541a40d62a53b1d7",
       "decision_ids": []
@@ -14377,7 +14497,7 @@
     {
       "id": "REQ-15766e1d5bb7682213ec2188",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 351,
+      "line": 369,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "76cd5b7c3798c8d6f97ae79d875e6e3546eb18a5d85cd460d8c396cb1e907b68",
       "decision_ids": []
@@ -14385,7 +14505,7 @@
     {
       "id": "REQ-446ed1e92a04277b18b8fd2c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 352,
+      "line": 370,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "1f88256abce3a149c5ea3ad977321207aafff5ec0504905929fd7cccbfc004c8",
       "decision_ids": []
@@ -14393,7 +14513,7 @@
     {
       "id": "REQ-ee8e0d55d5d7e51e5e08abfd",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 353,
+      "line": 371,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "799bedda2f03ad3c533254dfd62279c84db4d9ee08b9ff7a4842a336e481a6f4",
       "decision_ids": []
@@ -14401,7 +14521,7 @@
     {
       "id": "REQ-6080030b5a9157afd341125a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 354,
+      "line": 372,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "6cc81a7e7657c64f8c255d26c60d22488730600b5592110bb8d91b431d113986",
       "decision_ids": []
@@ -14409,7 +14529,7 @@
     {
       "id": "REQ-8852bd47b0c085a8090755d2",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 355,
+      "line": 373,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "0b10af28644a34e6c29c0bb5522896bc183b8b672d3e58c78eb11857256dacb0",
       "decision_ids": []
@@ -14417,7 +14537,7 @@
     {
       "id": "REQ-ad1c6045588f9f67a63374b3",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 356,
+      "line": 374,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "15dc4b134d5d354d6ee51d2abb6ff603b713c5b6e1ae6148d6b8ff5ce994cdca",
       "decision_ids": []
@@ -14425,7 +14545,7 @@
     {
       "id": "REQ-02675354413d4db39894bb2d",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 357,
+      "line": 375,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "9580fa0a30727a76f4820bb173b1d0fb4cbac3270c30c9e84f0dfec052dd4f21",
       "decision_ids": []
@@ -14433,7 +14553,7 @@
     {
       "id": "REQ-309373b65ab167feaeb590fb",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 358,
+      "line": 376,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "400f661602f285ef8f914529ae045012eda44b511a3ec7f30789e193b4bd702d",
       "decision_ids": []
@@ -14441,7 +14561,7 @@
     {
       "id": "REQ-6f7ece7d01199e5adaa0a143",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 359,
+      "line": 377,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "99b53de1228e0788ed6415d2d94405def80dc8156b04232edab47c1864cc91a6",
       "decision_ids": []
@@ -14449,7 +14569,7 @@
     {
       "id": "REQ-4c21a17578555caa66f759b4",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 360,
+      "line": 378,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "0f2bc1d95012f31d1f909b0dbf057a61cb3a5aad2abec530c53abf28fcb58a9b",
       "decision_ids": []
@@ -14457,7 +14577,7 @@
     {
       "id": "REQ-bd50ec976d6868abdc3f6662",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 361,
+      "line": 379,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "6df74ac9ba0e2f2f3c9a56cb08a8d011bb162a569fdfe7b810bc6cc240dcc8d2",
       "decision_ids": []
@@ -14465,7 +14585,7 @@
     {
       "id": "REQ-a971b56c51321fb1b6a6271c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 362,
+      "line": 380,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "3a65a9ff8ec84c561c9aa7122a0f5e0c234815bb7a8cecaafec49ec587ac0db3",
       "decision_ids": []
@@ -14473,7 +14593,7 @@
     {
       "id": "REQ-d1ed239b04087a654e9efb0c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 363,
+      "line": 381,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "0ddd4bfce79678f1fd13ba842a0cfb208d928b1accb3e1e987dcbcba4972bd41",
       "decision_ids": []
@@ -14481,7 +14601,7 @@
     {
       "id": "REQ-ae159c8556edd90fbf9c1e31",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 364,
+      "line": 382,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "747100cdd861cc86d67f0dd97409b41cf407eb99fc263b976daa019461e763cc",
       "decision_ids": []
@@ -14489,7 +14609,7 @@
     {
       "id": "REQ-58dafbcaf399ece28ead1663",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 365,
+      "line": 383,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "190aaabf82e85efc8119a96618ea370a76156e7d2b16e2f3d559304e6bab32d1",
       "decision_ids": []
@@ -14497,7 +14617,7 @@
     {
       "id": "REQ-3b09d6d8c3033b8140d75aa8",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 366,
+      "line": 384,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "a7d6a651c5e00c19fa7431013e0eb3c71857178ef7b64917edfa5fe7e7c9e7b4",
       "decision_ids": []
@@ -14505,7 +14625,7 @@
     {
       "id": "REQ-ee3e9d28222d441f24fe011c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 367,
+      "line": 385,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "4d1cf7ecfd6d16422f61f9aff6fa5792eab636782270b7ec3b7fd6f8fe4e958e",
       "decision_ids": []
@@ -14513,7 +14633,7 @@
     {
       "id": "REQ-6917bf30bcef26bf0452dc98",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 368,
+      "line": 386,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "e01b7969446b4d8988566b696266b70db13496e2c7ede21d81592f55d03b6ff0",
       "decision_ids": []
@@ -14521,7 +14641,7 @@
     {
       "id": "REQ-ae2c405dac37fd8ecc929f88",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 369,
+      "line": 387,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "92d2a0f4624f143d0e846cc3d994be441afd9c4a5e0e7d46292d921e45ec7913",
       "decision_ids": []
@@ -14529,7 +14649,7 @@
     {
       "id": "REQ-6f5661365f0a7cb23e9aba7e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 370,
+      "line": 388,
       "section": "Salus OSINT Global Endpoint Register / Crisis communications planning source pointers - 23 November 2026",
       "text_sha256": "bd893bd7a82c6c465ad954ad840ddd75ea8095186302c63eb29d5b4e2192c65b",
       "decision_ids": []
@@ -14537,7 +14657,7 @@
     {
       "id": "REQ-99aff079c614e62f286b312f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 372,
+      "line": 390,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "cfbeeaf09665b2356dfd097e097aac12b6496ce70cf6c3e436c5d253d9b625fa",
       "decision_ids": []
@@ -14545,7 +14665,7 @@
     {
       "id": "REQ-94ecbc11fe9d6ea870b80ce7",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 374,
+      "line": 392,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "72a73d2e3d052c549e2e12b598a83a8e0001e1f22613eaa66c1c3d1412cab0c9",
       "decision_ids": []
@@ -14553,15 +14673,15 @@
     {
       "id": "REQ-5fdc6c885d1f523530fe7c3d",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 376,
+      "line": 394,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "a2f43abd59a76337d2e2f8c13b5f4a9e3e8110055b4989e68159771e5eb5f4c6",
       "decision_ids": []
     },
     {
-      "id": "REQ-e9ab43baa9c6f408eadf103d",
+      "id": "REQ-b4286a9ccbf481a0ddbe5436",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 377,
+      "line": 395,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d",
       "decision_ids": []
@@ -14569,7 +14689,7 @@
     {
       "id": "REQ-a9a72b21debf8b78c9ce7764",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 378,
+      "line": 396,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "b4dbc6e0b9b4bb0fb643b647916eff4cd0e183dfe01572c1fee02f37f90c3ae8",
       "decision_ids": []
@@ -14577,7 +14697,7 @@
     {
       "id": "REQ-48ad373315a39f357e6ad9e3",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 379,
+      "line": 397,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "f7509751d35edf4083efeff0e894fed071ad2d677d17eab1f5f1491eef0bfbf8",
       "decision_ids": []
@@ -14585,7 +14705,7 @@
     {
       "id": "REQ-a3aa38bfe0b3430ced49a48d",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 380,
+      "line": 398,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "03fe673549593dc7e97b62f5a3f4c6ff35c741f48e35e75817060b00d04f1632",
       "decision_ids": []
@@ -14593,7 +14713,7 @@
     {
       "id": "REQ-a622606c0c6b67dff36f116e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 381,
+      "line": 399,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "f3ffb65351abd885e7a31086e133b8d143a8ec114409d8a8f569329ce863a00d",
       "decision_ids": []
@@ -14601,7 +14721,7 @@
     {
       "id": "REQ-01ef2c70a737e754c36efffc",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 382,
+      "line": 400,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "727fab7e111d3f90b977431e12050de2f7a9d604f05ea406d83198b069c90968",
       "decision_ids": []
@@ -14609,7 +14729,7 @@
     {
       "id": "REQ-58d42c686ee56a7cfab87c83",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 383,
+      "line": 401,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "6f313f8987568ff4df429c2620bea878c98297c13c4828378eff6b1082bad24c",
       "decision_ids": []
@@ -14617,7 +14737,7 @@
     {
       "id": "REQ-cafcd5ffcb22953776100d8c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 384,
+      "line": 402,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "5332cf58bae095a25a0a281a4632e57ead9d8e7eb5f6f0d40b6a5c58a8c39480",
       "decision_ids": []
@@ -14625,7 +14745,7 @@
     {
       "id": "REQ-39e3ce7b683881f3939bfaf3",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 385,
+      "line": 403,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "f29f5762ab3c3e32ef255d8509e1f218c77d808f5161d28afb32735cb0f0829c",
       "decision_ids": []
@@ -14633,7 +14753,7 @@
     {
       "id": "REQ-86052de39ad65dfeb971e154",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 386,
+      "line": 404,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "ead99d7223462243d4f18229ddf1d31e36a5cb34a4d05bdb85796b4622a9a3c1",
       "decision_ids": []
@@ -14641,7 +14761,7 @@
     {
       "id": "REQ-458d0b1531b76e82802ecb7e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 387,
+      "line": 405,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "2d45ef0f104064d86146f79f0fea74e75960c3ae93f1f05fffc11cf8529e41de",
       "decision_ids": []
@@ -14649,7 +14769,7 @@
     {
       "id": "REQ-57614ed7a2b187318da982cb",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 388,
+      "line": 406,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "33bea633f3b6ec7f025e6ce6e52cf3ab167d888fbbb58af52f808b8956f17279",
       "decision_ids": []
@@ -14657,7 +14777,7 @@
     {
       "id": "REQ-9664da657582c79479970cd6",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 389,
+      "line": 407,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "a9b4af20da16cc5bef1864826edf72ce68ec6a48ee310cdf93e027733dc7e0d6",
       "decision_ids": []
@@ -14665,7 +14785,7 @@
     {
       "id": "REQ-c738afb9f3ad198e9e424c9f",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 390,
+      "line": 408,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "8e410cb115ad8a1b8ba7256e0978c59ed9b6a995187002b32665820261c1c68a",
       "decision_ids": []
@@ -14673,7 +14793,7 @@
     {
       "id": "REQ-6da178859815891c259446e8",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 391,
+      "line": 409,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "2b3cc6afb8477e94438957c977773b0c6d873eb4dc684500cac7dc54eb4976ff",
       "decision_ids": []
@@ -14681,7 +14801,7 @@
     {
       "id": "REQ-15dfc8442d33302df66c5741",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 392,
+      "line": 410,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "c223463177db56a3a66e703d179c81408637af494a2765a35f12a7513795ae12",
       "decision_ids": []
@@ -14689,7 +14809,7 @@
     {
       "id": "REQ-ac00f4090d7fad12e13bc297",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 393,
+      "line": 411,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "242248a9f477fee19827db58ff59d35209ccea8d730e298aeb919f9ae7223111",
       "decision_ids": []
@@ -14697,7 +14817,7 @@
     {
       "id": "REQ-924eeb5b33d0b4abc83ca406",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 394,
+      "line": 412,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "66995837b70505d32650919f9b51d5b2bd703ced1563cd034687b8560b08fffd",
       "decision_ids": []
@@ -14705,7 +14825,7 @@
     {
       "id": "REQ-3b1bc29fdff9d1a46e5ebaca",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 395,
+      "line": 413,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "970a65dbd955f6bd26319192502ebd847686df36d0291d88265fbe0c6fea54ae",
       "decision_ids": []
@@ -14713,7 +14833,7 @@
     {
       "id": "REQ-f7312c69479b3e8a69db3650",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 396,
+      "line": 414,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "6e8f22eff417bf592793fc48b9c405894ff5981608c8fd2e56bedaffcf631cc7",
       "decision_ids": []
@@ -14721,7 +14841,7 @@
     {
       "id": "REQ-c623d152a403aaf5428802bc",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 397,
+      "line": 415,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "753b3153be559e0bb058669aa3fd724b901a93693ac39b7d16ebe3175e1f299a",
       "decision_ids": []
@@ -14729,7 +14849,7 @@
     {
       "id": "REQ-e83dfe8b7cbe575e3c6219e5",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 398,
+      "line": 416,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "9f6c327595a07bfc3bea403f3ab2f1b0b575b56cf05435b0e95c8fcdbc4601f5",
       "decision_ids": []
@@ -14737,7 +14857,7 @@
     {
       "id": "REQ-23603a1150cf1b9b127f271b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 399,
+      "line": 417,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "8df0777e8a0b3e881b2c0610c7e0bc489e89a37f9c5bbfc668d66e0761b1b9b3",
       "decision_ids": []
@@ -14745,7 +14865,7 @@
     {
       "id": "REQ-b04161b63d137eabf5e248f9",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 400,
+      "line": 418,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "cd58c224f2e2a3edb8bd1389f37240c268aeb5fcee39b25ce064fa87bebff920",
       "decision_ids": []
@@ -14753,7 +14873,7 @@
     {
       "id": "REQ-e19f1fca317cc71eadc69aaa",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 401,
+      "line": 419,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "7e3cbbe7010cb0f2118271094af3e2a9ea906f46b74bf220018f9ff34e2abc6d",
       "decision_ids": []
@@ -14761,7 +14881,7 @@
     {
       "id": "REQ-df6aaa53b90789753ae0a9b3",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 402,
+      "line": 420,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "9a5729d483d5cdb8838c7c1c9d575f5ad64ee6da076d18a3809f17dc1c8de62c",
       "decision_ids": []
@@ -14769,7 +14889,7 @@
     {
       "id": "REQ-c352ffc72816ce4f45b5aad1",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 403,
+      "line": 421,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "04a23088667502c238aae08594c664399fd74a366c37aec5e6cb064f85ea7aee",
       "decision_ids": []
@@ -14777,7 +14897,7 @@
     {
       "id": "REQ-df065c6a943a30dd3ffe0824",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 404,
+      "line": 422,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "84a409dc0906925dc80b740a7ea30a03f64c25a7b100d44b6182abb15ff89186",
       "decision_ids": []
@@ -14785,7 +14905,7 @@
     {
       "id": "REQ-df05bd5dcc0f27cc025bdd30",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 405,
+      "line": 423,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "f3da856d87df7ca28bd357040a11acd5a9eb27b3793d2d7118e54c93f9f7226e",
       "decision_ids": []
@@ -14793,7 +14913,7 @@
     {
       "id": "REQ-72f5167a2a2787252e0997cc",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 406,
+      "line": 424,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "638328d6eb0c2c0973593c316d905b5cdd1290be07df5fda824ce66b43200f75",
       "decision_ids": []
@@ -14801,7 +14921,7 @@
     {
       "id": "REQ-d2e2c5aaa1a5f16d4786dd83",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 407,
+      "line": 425,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "3b278cce2a4bbc73f275c898e4ddf160a567db129916a05219492ac0f43d0e51",
       "decision_ids": []
@@ -14809,7 +14929,7 @@
     {
       "id": "REQ-89f81e28e77e6bd0a880a440",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 408,
+      "line": 426,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "70c097619ee18ba4a3eb1f56330b701c85d85ba9953eb7f23aeed2150867731c",
       "decision_ids": []
@@ -14817,7 +14937,7 @@
     {
       "id": "REQ-5ab7c97828d6a32235424922",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 409,
+      "line": 427,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "042a0fb2607be841f3ca2e13eebb4661ac9512e50cac72c78c4a11b23adb3e41",
       "decision_ids": []
@@ -14825,7 +14945,7 @@
     {
       "id": "REQ-4a1c92999abfe0239144741e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 410,
+      "line": 428,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "a2bd8097cfee3a68b1409ea0a0fd79ba99138699bc6e60b479a92aac7386df40",
       "decision_ids": []
@@ -14833,7 +14953,7 @@
     {
       "id": "REQ-483f0a260866176532c3c9ce",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 411,
+      "line": 429,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "abd81652962afcc425f8679ba7cbd17540e615171b7b7a9bb4dd22516549f436",
       "decision_ids": []
@@ -14841,7 +14961,7 @@
     {
       "id": "REQ-87addf541b2486f39fb4658b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 412,
+      "line": 430,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving public-source expansion 23 November 2026",
       "text_sha256": "959a4ff72419f17976fbf49972c29cd533bbad27b4ca4ec2e2f4167b74a0e5f8",
       "decision_ids": []
@@ -14849,7 +14969,7 @@
     {
       "id": "REQ-18d55620ed4eac13b625c1ab",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 414,
+      "line": 432,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "c374d07fd9f1fcd8239858c93fbdf8bdd6ccd77d7f7d7c05b77ccd94e442048c",
       "decision_ids": []
@@ -14857,7 +14977,7 @@
     {
       "id": "REQ-5027bb2eb8d717451903a98d",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 416,
+      "line": 434,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "ee316a5d75fcf3b1a8b8c7dc22e443dba292f7325d04dd1993ab5566738b21a0",
       "decision_ids": []
@@ -14865,15 +14985,15 @@
     {
       "id": "REQ-27aa6f40b5efa3f97ffe4665",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 418,
+      "line": 436,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "841101da47b71a39f57e4c2b098f945988759498c7eab510f02c9e02b30cf2a5",
       "decision_ids": []
     },
     {
-      "id": "REQ-b4286a9ccbf481a0ddbe5436",
+      "id": "REQ-621e088697602d38aa10d53e",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 419,
+      "line": 437,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d",
       "decision_ids": []
@@ -14881,7 +15001,7 @@
     {
       "id": "REQ-6ebaf8427230a058eeb25e35",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 420,
+      "line": 438,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "dee00604b1e177f95a79b534ef5a057dab602791b5c9aa5d1f1204a6184da2ea",
       "decision_ids": []
@@ -14889,7 +15009,7 @@
     {
       "id": "REQ-b906a3534878d6286b7878b0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 421,
+      "line": 439,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "a017eec39e46cf14109835fdd0e736a5851cc5953d3eee1733b505ed83fbc47f",
       "decision_ids": []
@@ -14897,7 +15017,7 @@
     {
       "id": "REQ-af7058aec92e87bdd2df1f26",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 422,
+      "line": 440,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "20fc02813a198cb347be087495b1f99d6b6e5a8c6c8e98819f76190c4c16d595",
       "decision_ids": []
@@ -14905,7 +15025,7 @@
     {
       "id": "REQ-56d9bbb5dc10f70214621758",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 423,
+      "line": 441,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "fc0f4bb51aea1c6622231bd56dddfde4db7d64e83d1d498898863ee2d8630a9a",
       "decision_ids": []
@@ -14913,7 +15033,7 @@
     {
       "id": "REQ-5f401e5b02ab29368c16b9b4",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 424,
+      "line": 442,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "c8efa810c6c665a3068fdfbc48c99e35fca63610cfa1e1c2ba8606f176f16034",
       "decision_ids": []
@@ -14921,7 +15041,7 @@
     {
       "id": "REQ-17e6bb97d5031a8da6a7c045",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 425,
+      "line": 443,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "ac9ed06a853d0f5cb07fbd0b1a0b2655e41a3f424875ae3f22204e495e9049b1",
       "decision_ids": []
@@ -14929,7 +15049,7 @@
     {
       "id": "REQ-e84001283859013b8696e3a4",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 426,
+      "line": 444,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "5b9d359c142f0b5dd1e228dfbfa9c817dd1db4847abdb70d318a6c8d75023d5b",
       "decision_ids": []
@@ -14937,7 +15057,7 @@
     {
       "id": "REQ-b37ad29cb2d2d1ddaae683a0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 427,
+      "line": 445,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "5b4929477bf143495a7ba42f713faf7fbc8fb31c26877e05ec19423de1664181",
       "decision_ids": []
@@ -14945,7 +15065,7 @@
     {
       "id": "REQ-77066222032be008cc58bf4d",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 428,
+      "line": 446,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "ea99a2735b218648df0105d7461e9cbac91763f4be4b95fb29d99e9fb1804c0d",
       "decision_ids": []
@@ -14953,7 +15073,7 @@
     {
       "id": "REQ-fa8033cb79324e736e4026ce",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 429,
+      "line": 447,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "0d62d77a0089ebfd55b56aa11a761955f219a27241339ca3cdd3a9e7f6fc3389",
       "decision_ids": []
@@ -14961,7 +15081,7 @@
     {
       "id": "REQ-3a873c8e93fc1a12ab9f7f4a",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 430,
+      "line": 448,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "b2525e73931ce24aab5943537b07f1f72296bda638b45c87428085260b760bb8",
       "decision_ids": []
@@ -14969,7 +15089,7 @@
     {
       "id": "REQ-ec5ebe8ea6ca36ec5fb24701",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 431,
+      "line": 449,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "42c8c6758a9e1e8b4aec63863bb1f28f251b6b2a513f199d3238b47d4f062fe1",
       "decision_ids": []
@@ -14977,7 +15097,7 @@
     {
       "id": "REQ-a8bb6154541863b24fe24f1b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 432,
+      "line": 450,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "c162cb2bfa1e2b90a8bca5b29dc503c225bdf876d7b654e4d839b5e50739377c",
       "decision_ids": []
@@ -14985,7 +15105,7 @@
     {
       "id": "REQ-657cda241196d01fa8064c73",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 433,
+      "line": 451,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "b4fae1dcaf0ae57c68381adcb60b8352fe59a3d6f021abc9f2b0cf99bd609f0f",
       "decision_ids": []
@@ -14993,7 +15113,7 @@
     {
       "id": "REQ-61a6be68c4df0e4329f0e381",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 434,
+      "line": 452,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "d4919953b2b0f0b7dbabe7eaccb856a44ee81718b681fb6298adc98da2cd2b55",
       "decision_ids": []
@@ -15001,7 +15121,7 @@
     {
       "id": "REQ-78ea0f020c0c3924f50d7e96",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 435,
+      "line": 453,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "d6cbe938431e7c63102299b7630dad5a048dc5aad8a95e13f1f3b1f195ed8c9e",
       "decision_ids": []
@@ -15009,7 +15129,7 @@
     {
       "id": "REQ-1da0cc3e89e23082d171943c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 436,
+      "line": 454,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "85feb72ac12a0a4b2a0b7b7824aeeb999ac5327cc0a80a8209c9e8dffd419f65",
       "decision_ids": []
@@ -15017,7 +15137,7 @@
     {
       "id": "REQ-e8af1026cd8f2d318d5612ff",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 437,
+      "line": 455,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "25ad76a9ab115966936323179bb6ecf1e3efef65f3c8eef50ae5bb490887f66c",
       "decision_ids": []
@@ -15025,7 +15145,7 @@
     {
       "id": "REQ-78072a4ed60abc28e118ba67",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 438,
+      "line": 456,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "73ec3d87382778b6ef35f91dc9182507d772dadb20fb88e07cb59c6b454a5881",
       "decision_ids": []
@@ -15033,7 +15153,7 @@
     {
       "id": "REQ-d4c8c60e0b51c118dc57a9f9",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 439,
+      "line": 457,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "0df2335334e677ebf99c929716912184216dc6ca5a7b65e4731ca0c7fe02ab19",
       "decision_ids": []
@@ -15041,7 +15161,7 @@
     {
       "id": "REQ-3613ef7f4864629071a22a8c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 440,
+      "line": 458,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "b8f7727c9892d57f66966b3e6df7b6a6c611cca630eec663962a305b58670dcd",
       "decision_ids": []
@@ -15049,7 +15169,7 @@
     {
       "id": "REQ-1694c44935db7f05e328261b",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 441,
+      "line": 459,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "f6befb17952c873cb460ec5c1a2a3981d485b42e705b8d2546b2ab61ab04a481",
       "decision_ids": []
@@ -15057,7 +15177,7 @@
     {
       "id": "REQ-5b9b0eb72d8c6cad91040c67",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 442,
+      "line": 460,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "7b85908794fe91b4257fa4ce11b5507c63747513569798bc768c6166fdc0db6c",
       "decision_ids": []
@@ -15065,7 +15185,7 @@
     {
       "id": "REQ-d54ef1ea7a4f1ee064de2602",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 443,
+      "line": 461,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "fe28ee15988dff601c34d47f7094f222040e62ee75aa954bd5fa05f8cad86fbd",
       "decision_ids": []
@@ -15073,7 +15193,7 @@
     {
       "id": "REQ-ce3fe6ab2c8e1288511146d0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 444,
+      "line": 462,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "e2821d1b9d5d736e497c8204612f544d1ce2a921c457e04cb080eb765565b55f",
       "decision_ids": []
@@ -15081,7 +15201,7 @@
     {
       "id": "REQ-1505b24f627bb61f0179ffcf",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 445,
+      "line": 463,
       "section": "Salus OSINT Global Endpoint Register / Family caregiving later research and coordination source closeout 23 November 2026",
       "text_sha256": "1237f75f562ab918b87aff35b615b24dba6008eaf3714c8049a6234e5001aaf1",
       "decision_ids": []
@@ -15089,7 +15209,7 @@
     {
       "id": "REQ-8cd143cc2db62fd46bee5f78",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 447,
+      "line": 465,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "063ecc2f36a825de95d42afeeb8310c04bb4957905904279362846550a10dd6b",
       "decision_ids": []
@@ -15097,7 +15217,7 @@
     {
       "id": "REQ-014b063411c6db7327775285",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 449,
+      "line": 467,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "46636b3aa7aeb7b9deb60329903647bbbf354cbdade78b8cfb6c7f931b49e53f",
       "decision_ids": [
@@ -15109,15 +15229,15 @@
     {
       "id": "REQ-4202dc3be092430ceab517ca",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 451,
+      "line": 469,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "c322fe4fbcf1ef2221754f15c577d0fbd0e065826661265c33d19517b74739e2",
       "decision_ids": []
     },
     {
-      "id": "REQ-621e088697602d38aa10d53e",
+      "id": "REQ-ddc3c8cd2b6cc1d7caaa96af",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 452,
+      "line": 470,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d",
       "decision_ids": []
@@ -15125,7 +15245,7 @@
     {
       "id": "REQ-53d57884a4b7ac6f9998d0d3",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 453,
+      "line": 471,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "ff57816161c7d852cfab31eac21e3441ddcae986f9b6464ae1c033852a11d854",
       "decision_ids": []
@@ -15133,7 +15253,7 @@
     {
       "id": "REQ-7537a88aa1bead46bdc4f1d0",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 454,
+      "line": 472,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "e16d93c0256ce74c0d054bf57cb43517053147114d3c7b4639d7bc0010278232",
       "decision_ids": []
@@ -15141,7 +15261,7 @@
     {
       "id": "REQ-02b428b52574a2c0a7dc4da6",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 455,
+      "line": 473,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "fe5ca6472bda22392773d6064872f83525c67828e264722d4e158851ece34808",
       "decision_ids": []
@@ -15149,7 +15269,7 @@
     {
       "id": "REQ-8c184d1ee6bf4b24ed669aeb",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 456,
+      "line": 474,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "4f8c85b749f02f99a484856eaf5c1a64c429e6d2bbdea06850c2f34efdd75d93",
       "decision_ids": []
@@ -15157,7 +15277,7 @@
     {
       "id": "REQ-d17cf6435fd94cc7e6721c16",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 457,
+      "line": 475,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "a8760ce1150cb4894e142a8a7cbeb62f0de1e5dff4b682a5cb5ef3b49a3f9084",
       "decision_ids": []
@@ -15165,7 +15285,7 @@
     {
       "id": "REQ-5eee812d58f9eb00dbfdc49c",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 458,
+      "line": 476,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "dd4280b46645e7a9e8596b998db922334c29f89acf8704d5711e9921ff994b20",
       "decision_ids": []
@@ -15173,7 +15293,7 @@
     {
       "id": "REQ-16c693cd3d5828d92e0777b9",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 459,
+      "line": 477,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "a4ae048d6d06a5cc5fe3ae77e7a247760ebd6e19839087670c37ad7cffe760cf",
       "decision_ids": []
@@ -15181,7 +15301,7 @@
     {
       "id": "REQ-5b945229a39f83666400ff66",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 460,
+      "line": 478,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "4e3f1336a0bebdfc65a6034633cecfec9ce35866abcf3312722b1468773c5a5f",
       "decision_ids": []
@@ -15189,7 +15309,7 @@
     {
       "id": "REQ-da0595c39d87f61347c6fe84",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 461,
+      "line": 479,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "31ba7c07e2d6cfa9beb376f8998672c5400d644bcf38969fa32e3e0daba3b857",
       "decision_ids": []
@@ -15197,7 +15317,7 @@
     {
       "id": "REQ-cc47611475aedac583602178",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 462,
+      "line": 480,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "0cc12285c6af8e71491844d4cff915362827c4ee8de178b8248619e30bf8049a",
       "decision_ids": []
@@ -15205,7 +15325,7 @@
     {
       "id": "REQ-b4066538bb4688b7effc03bf",
       "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
-      "line": 463,
+      "line": 481,
       "section": "Salus OSINT Global Endpoint Register / Communications and reporting original-source pointers — 30 November 2026",
       "text_sha256": "1e0162460c44da45c02c85b7a0c7fdcb139fc38083d1e42a2a0197002a0b282d",
       "decision_ids": []
@@ -16027,9 +16147,17 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-ad4b27d3a073cdf318f558f4",
+      "id": "REQ-7ef0d85fa3efa8fad9ecc8cf",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
       "line": 33,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries",
+      "text_sha256": "aa044b9bda7845e7054da405050b4890fab20fbaab56c76bfcb3c7584184909d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-ad4b27d3a073cdf318f558f4",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 34,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries",
       "text_sha256": "aa76a53548eedd2410fa230c598e0ebaf8957f5901f813c0c555a80c322dd78e",
       "decision_ids": []
@@ -16037,7 +16165,7 @@
     {
       "id": "REQ-b81d2aec293a64ec23180329",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 34,
+      "line": 35,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries",
       "text_sha256": "f9e8dc03cb1d0fad37c1731bc1975f9e23a69d18f450227c7dbef202b3a2b5e9",
       "decision_ids": [
@@ -16047,7 +16175,7 @@
     {
       "id": "REQ-8f540e42c0cef21005ed5409",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 35,
+      "line": 36,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries",
       "text_sha256": "ceecf590bde86d7d09fd10b4fa83a4ac2ef873a2f39453080390f299480ff05c",
       "decision_ids": [
@@ -16057,15 +16185,71 @@
     {
       "id": "REQ-e5002111989ee7263aefc6ce",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 36,
+      "line": 37,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries",
       "text_sha256": "e2c1fb48f17f612e8e99421c06bbfe0fb189be7b8474b9fd19b1846b3b81ad3f",
       "decision_ids": []
     },
     {
+      "id": "REQ-4be7cb8d933107b7c2bf8622",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 39,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-12-07-W01 supporting evidence",
+      "text_sha256": "7ca6a76655577c998f2c93f3964f927d2e100c45c6bd6c93e94abf713015aa69",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0a6656293b99cfe99a72f2e0",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 41,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-12-07-W01 supporting evidence",
+      "text_sha256": "8dec5dead8abf9bbfe5784e3ec621555f9c713077055ec1557b2d5580e35ddc9",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-cfe71355c00b4e2b29c4983f",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 42,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-12-07-W01 supporting evidence",
+      "text_sha256": "e9a0687a317f022185a4350b51c35072dcd05e899e4a83db4d0e48dd3f94e7c5",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0048cb14fc6c160502a29dc3",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 43,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-12-07-W01 supporting evidence",
+      "text_sha256": "cdf1ca8bd9d1fa79d33200105852b297bd4789f865ff6af3d7fc2b2bf1269900",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8791b66a6175867b2c7adb45",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 44,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-12-07-W01 supporting evidence",
+      "text_sha256": "b22d59acebbcf5c9236202f9847f55a0a3ccb84c3ad320ec8d36df9d6045080f",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1561fc0475ae8dcb328a8671",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 45,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-12-07-W01 supporting evidence",
+      "text_sha256": "867d9abe9079cee0373ce5e6fde101b4387a174e8400c88a4ab5930a60b4b426",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-144d3546acf569f2d905dc3b",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 46,
+      "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-12-07-W01 supporting evidence",
+      "text_sha256": "3d4fc3342d82154a3e9af4269ab5931611bd5cfda5babdde1752bab576ba484a",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-1a8297187ed07b4a3f4727a1",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 38,
+      "line": 48,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "8df3e3aa587f454cde95c9f6ab094701045982116378ab32709e5227d46542c5",
       "decision_ids": []
@@ -16073,7 +16257,7 @@
     {
       "id": "REQ-177e5a53248c1340e0f0ef19",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 40,
+      "line": 50,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "b888afd79b69bb0ceec695604a8c540b7893f9c45fa2715c33f5b35ba89abbc5",
       "decision_ids": []
@@ -16081,7 +16265,7 @@
     {
       "id": "REQ-7fee3783e4988d63d613fefc",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 41,
+      "line": 51,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "07ba1751b90367965b3a7c9dad28f6bf1a5a1f03bca43ee3dfdb383fc96b093e",
       "decision_ids": []
@@ -16089,7 +16273,7 @@
     {
       "id": "REQ-d78eb760df7d22698918b760",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 42,
+      "line": 52,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "5bf7dfd7da5e73bb7261ced6a602a754243221694aa6fb61f229062f64df2490",
       "decision_ids": []
@@ -16097,7 +16281,7 @@
     {
       "id": "REQ-94040b7d4449caa8b6373c03",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 43,
+      "line": 53,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "4890d6218a466c644127a9c303eb652530a5bc49999d5a51d0952e0644b97690",
       "decision_ids": []
@@ -16105,7 +16289,7 @@
     {
       "id": "REQ-cfa414708d85e3647e21fc58",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 44,
+      "line": 54,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "afa72e66879340fc7b846ccc77378d848676bf6fc6f89585e5816851ebf00193",
       "decision_ids": []
@@ -16113,7 +16297,7 @@
     {
       "id": "REQ-78876066e938580dcbe4726c",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 45,
+      "line": 55,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "3be663c46e1c009ca5682df0e00a8c5cae655bbae967f69b772ecdbed6f15b91",
       "decision_ids": []
@@ -16121,7 +16305,7 @@
     {
       "id": "REQ-02a3988231d755738e0a3b10",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 46,
+      "line": 56,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-30-W01 supporting evidence",
       "text_sha256": "8e0bbfd2415c1c878c16e6d53ae91ebf33110a41bdb2dc0dcecfd0980e02a416",
       "decision_ids": []
@@ -16129,7 +16313,7 @@
     {
       "id": "REQ-ca4af958e1320a1b61162d8d",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 48,
+      "line": 58,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "243602011ac887a42c97f8dd9b5b93220085201ad653db2a2982170f7d7b0a69",
       "decision_ids": []
@@ -16137,7 +16321,7 @@
     {
       "id": "REQ-8f29951a480bc715f4a48ab2",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 50,
+      "line": 60,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "29a251ca9546aa72c2396bfaddcdee4a8ec338ada2701416b00428577ae2e5c7",
       "decision_ids": []
@@ -16145,7 +16329,7 @@
     {
       "id": "REQ-9711386067ee2fd63182b548",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 51,
+      "line": 61,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "f2b67763a559c766453d4ade679d8feb9e3ef4bf5a1f5003ce630627c7ac0f5b",
       "decision_ids": []
@@ -16153,7 +16337,7 @@
     {
       "id": "REQ-0a3b42d39d9d1268797ef57a",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 52,
+      "line": 62,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "a3ff54e4ff3f9418b5c6f953aeb11778cf27e3ef908dd6f2d55531a144d362d1",
       "decision_ids": []
@@ -16161,7 +16345,7 @@
     {
       "id": "REQ-688f4f25de57bc40f6abe77f",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 53,
+      "line": 63,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "55e699033102e410663e07badd449226c8201cfc6cec540fe92c0630842f3f59",
       "decision_ids": []
@@ -16169,7 +16353,7 @@
     {
       "id": "REQ-61e6a192e846dd24f0c06757",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 54,
+      "line": 64,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "ac78d3f39bc41d2f01612d34402066b69cc877e1218fbbe40492b77a0d2eff93",
       "decision_ids": [
@@ -16179,7 +16363,7 @@
     {
       "id": "REQ-4f7fc564026595f292d53d0a",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 55,
+      "line": 65,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "081fedea60fc85f985b645d25aec25feabec428114432d5dc1a1a91622e05086",
       "decision_ids": []
@@ -16187,7 +16371,7 @@
     {
       "id": "REQ-9ec41091c5cf6c7c90fe5927",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 56,
+      "line": 66,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "636cd48cda75f836b42a2d7e545ffd9695b7aa8b76860302b5aa95a3772ee461",
       "decision_ids": []
@@ -16195,7 +16379,7 @@
     {
       "id": "REQ-14f9ee8f60bd1822bb506a80",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 57,
+      "line": 67,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-23-W01 supporting evidence",
       "text_sha256": "7f7bbc2eb23498d48ea0dc70057d1832ddded5e5b7f104ff07cde2f23f8d498f",
       "decision_ids": []
@@ -16203,7 +16387,7 @@
     {
       "id": "REQ-333b12f8111ef2a6ed35adef",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 59,
+      "line": 69,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "0f29765a49b3cbed51bdc4401503b716c4457a2a4c59c3af076d8b9fd1a5ea09",
       "decision_ids": []
@@ -16211,7 +16395,7 @@
     {
       "id": "REQ-3c0ab90ff446920ed6ce3931",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 61,
+      "line": 71,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "ee5bcac70c94b8cb530ad2ecd328b2654a88d533558dcbcccf9416fc9e0cdcf4",
       "decision_ids": []
@@ -16219,7 +16403,7 @@
     {
       "id": "REQ-e063204a90c22deb9c3e1ec5",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 62,
+      "line": 72,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "8debc6509800b72197530832d0839cf76587146cfcafe160d35270c7386e0fb7",
       "decision_ids": []
@@ -16227,7 +16411,7 @@
     {
       "id": "REQ-0459ad1115c44f2ba436bad8",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 63,
+      "line": 73,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "d528210e7c11155f7135109caa4f8c912dc9ab28235dca7be729c6a626336edf",
       "decision_ids": []
@@ -16235,7 +16419,7 @@
     {
       "id": "REQ-c85afa8794735edccf7a869f",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 64,
+      "line": 74,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "5a11023f29dc8f689f035853658b93ece8ea119ba51d46cee33f786b89bfa440",
       "decision_ids": []
@@ -16243,7 +16427,7 @@
     {
       "id": "REQ-aaaeba61797106bbf77847d4",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 65,
+      "line": 75,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "1ecb9afb5e9816127bf587c021e0dc87fc115950ef5f1c08c3cc89b16dd3cb38",
       "decision_ids": [
@@ -16253,7 +16437,7 @@
     {
       "id": "REQ-a97510d2556dbb9345eaf6f6",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 66,
+      "line": 76,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "85a27d298e57a24bf141181e8fb8810ec13f582bfcc9f8f46da59095f3f5d222",
       "decision_ids": []
@@ -16261,7 +16445,7 @@
     {
       "id": "REQ-cfbb8a73dc5f38c2d2bd3aef",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 67,
+      "line": 77,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "8408dc25c38bdfdb3965328f0f9e6ccf3074148a181598016ac2c1c72413d791",
       "decision_ids": []
@@ -16269,7 +16453,7 @@
     {
       "id": "REQ-9648a1a1a5870676d84ed6b4",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 68,
+      "line": 78,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-16-W01 supporting evidence",
       "text_sha256": "7bdc7836a9457b769296bb8b7ada03f0af13eb81d4a965141ef3f2fdaf09ff77",
       "decision_ids": []
@@ -16277,7 +16461,7 @@
     {
       "id": "REQ-3ccb5573ccaee1cde3bbbe58",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 70,
+      "line": 80,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "78a1bf34f09677d30548757c4ce00a6ff87572415ab62a4fba400f11c5305364",
       "decision_ids": []
@@ -16285,7 +16469,7 @@
     {
       "id": "REQ-6333b04f51f43838efd20769",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 72,
+      "line": 82,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "2eef0b1d2d00ba79529a612b2dca01d85633a47b449c9d0d7e2505c9d5789bf3",
       "decision_ids": []
@@ -16293,7 +16477,7 @@
     {
       "id": "REQ-59d5b7134a0ce2808702b831",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 73,
+      "line": 83,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "102cb40524a075de761344eacdbe290082ea6c60c9705a79f170ed2fc9077af0",
       "decision_ids": []
@@ -16301,7 +16485,7 @@
     {
       "id": "REQ-290de786811ed47b66d0a446",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 74,
+      "line": 84,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "d3673a8795e87a5b9a645c184b5b75820c3239441f1f6bf584ac47d1ba2a0e48",
       "decision_ids": []
@@ -16309,7 +16493,7 @@
     {
       "id": "REQ-866c4a401d29806218f3f184",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 75,
+      "line": 85,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "e2c1fce2e1425ec0dfa47cafe794100d378a3f6872f15142888dd1f76fda269d",
       "decision_ids": []
@@ -16317,7 +16501,7 @@
     {
       "id": "REQ-4a1fb3cd9764f0fa6371c652",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 76,
+      "line": 86,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "ade9b55634a489c4582afedec5a3570ed243cbeb5653c5cb37d6d904e8a2e6c9",
       "decision_ids": []
@@ -16325,7 +16509,7 @@
     {
       "id": "REQ-c4f02e3d98359b17a90274cc",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 77,
+      "line": 87,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "6b08322596cb9a2e42406a5b058bda49a1e1ac4da751198d2cd66494f12dbb7e",
       "decision_ids": []
@@ -16333,7 +16517,7 @@
     {
       "id": "REQ-b5c26eae15eaa9579b55277b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 78,
+      "line": 88,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries / 2026-11-09-W01 supporting evidence",
       "text_sha256": "b4a952a8b5e4a3060de35ece281570db2ca5b595664b7799ad7cd486bcc9490e",
       "decision_ids": []
@@ -16341,7 +16525,7 @@
     {
       "id": "REQ-d12c2d687f31dc0b793498ba",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 80,
+      "line": 90,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "86144366cc054a3231b9200f7ef2f56c7d5ace932958ac86db5a093759cc5484",
       "decision_ids": []
@@ -16349,7 +16533,7 @@
     {
       "id": "REQ-7e37503864be385454d5f014",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 82,
+      "line": 92,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "40a84666b3502909837d093cabbe81efd5453e1ea407feb0e8e6d4663e98a0d7",
       "decision_ids": []
@@ -16357,7 +16541,7 @@
     {
       "id": "REQ-2e9523194c0f37bc5e311426",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 84,
+      "line": 94,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "3e3e73108b6dff6edfbb2ee0c1340ee895a2878ffbce6a4e1e0c252ff6a1ca15",
       "decision_ids": []
@@ -16365,7 +16549,7 @@
     {
       "id": "REQ-a4c56f4b8604d663176e86bf",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 85,
+      "line": 95,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "66f1eb8c19fc7fb20882ef6cc0fd106fd6fe92f56f53fc61997df8152662e990",
       "decision_ids": []
@@ -16373,7 +16557,7 @@
     {
       "id": "REQ-f19edc031b54295975c848c6",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 86,
+      "line": 96,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "6a80b28331db6df42cbc8762a631fe9773f8c474bc3a4235fc53022e4a81eb76",
       "decision_ids": []
@@ -16381,7 +16565,7 @@
     {
       "id": "REQ-a262a00a70bfc58e19b3c41f",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 88,
+      "line": 98,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered topic-expansion queue",
       "text_sha256": "5622a070e127c82fe803e80646b5cca85efc00a15439fb792af9b3692da320af",
       "decision_ids": [
@@ -16391,7 +16575,7 @@
     {
       "id": "REQ-cae6624fefaf3b4a32d2e666",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 90,
+      "line": 100,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "889198f5c3435c17037cd1fb096b81cdcb71649703ee0799cc46812ddf2c3006",
       "decision_ids": []
@@ -16399,7 +16583,7 @@
     {
       "id": "REQ-10a4f7e5c5c78f6601bbd425",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 92,
+      "line": 102,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "11060b80e3cafc0c8c5a4698d2a1c6aedb674e519e3879da80aa7a991cc365ba",
       "decision_ids": []
@@ -16407,7 +16591,7 @@
     {
       "id": "REQ-f1fca637a8100869114dd1de",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 94,
+      "line": 104,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "fe8e4c549ab5bfbf5f3b9f411ed03f09f208fb42888e8f312fc40b2ef0d785dd",
       "decision_ids": []
@@ -16415,7 +16599,7 @@
     {
       "id": "REQ-cdb51dd3eebade3eaaffa055",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 96,
+      "line": 106,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "6e1287e27dc807250f07e41ed298c1c04e8be90073c4d044a65215198c6f7b63",
       "decision_ids": []
@@ -16423,7 +16607,7 @@
     {
       "id": "REQ-257437864e4191c0cfc495d8",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 98,
+      "line": 108,
       "section": "Salus OSINT Weekly Discovery Log / Clinic topic expansion 16 November 2026",
       "text_sha256": "8b0aed17dafa1bec976906568e3eb3ece15fd8b87dc363b0a05e4b588b685756",
       "decision_ids": []
@@ -16431,7 +16615,7 @@
     {
       "id": "REQ-958c75b432445c2f6035fbb3",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 100,
+      "line": 110,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered crisis communications source indexing - 23 November 2026",
       "text_sha256": "117fcbfefba90cee05bda3682b0aee8421ed1886424fafdc5ff1a0ae5d3b8554",
       "decision_ids": []
@@ -16439,7 +16623,7 @@
     {
       "id": "REQ-850a84d59a310b4bebd8567b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 102,
+      "line": 112,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered crisis communications source indexing - 23 November 2026",
       "text_sha256": "db7c943d5472c6aa955ca05d8793e85605ef78fd3a6ba895756f622e0f042359",
       "decision_ids": []
@@ -16447,7 +16631,7 @@
     {
       "id": "REQ-74e756605f53b4c7a23ca99d",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 104,
+      "line": 114,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered crisis communications source indexing - 23 November 2026",
       "text_sha256": "3661195032aaba18993ee72839c57e55b6cacbda20973867d588cc64359f4ca3",
       "decision_ids": [
@@ -16457,7 +16641,7 @@
     {
       "id": "REQ-8d40d1f9ed9e6a51fa3aca94",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 106,
+      "line": 116,
       "section": "Salus OSINT Weekly Discovery Log / Verified closeout of planning source indexing - 23 November 2026",
       "text_sha256": "cd90201cada33802fcb2eb0e386ea3e3a9f07e17ffbc43d337b32749a8be8047",
       "decision_ids": []
@@ -16465,7 +16649,7 @@
     {
       "id": "REQ-2a0980a9722a112d441f74cf",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 108,
+      "line": 118,
       "section": "Salus OSINT Weekly Discovery Log / Verified closeout of planning source indexing - 23 November 2026",
       "text_sha256": "2940bef479d602364a837a64da2fcf496a2721e83d26cb6b658682d65a5552e2",
       "decision_ids": [
@@ -16475,7 +16659,7 @@
     {
       "id": "REQ-f2902e6585864537f74b7b6f",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 110,
+      "line": 120,
       "section": "Salus OSINT Weekly Discovery Log / Verified closeout of planning source indexing - 23 November 2026",
       "text_sha256": "2b8e9c9a4f93bfbecc40a943f071332b58d3c71a6a4c322f488c5a8a0829ea26",
       "decision_ids": []
@@ -16483,7 +16667,7 @@
     {
       "id": "REQ-a312414ea2dad76a99f11c5c",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 112,
+      "line": 122,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 work-triggered family caregiving source maintenance",
       "text_sha256": "6ad6b9850dbdc84405d8c83ac8f12da0e5d1ad98247b7c9740b2479c73e6d874",
       "decision_ids": []
@@ -16491,7 +16675,7 @@
     {
       "id": "REQ-9ec6c94902d7edf038180136",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 114,
+      "line": 124,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 work-triggered family caregiving source maintenance",
       "text_sha256": "cb23b7c2bfccc72e4f15b460eb34d6ae3819cd2c3c659a00c13a67ee1f2c8d4e",
       "decision_ids": []
@@ -16499,7 +16683,7 @@
     {
       "id": "REQ-c983295fb7c2bc95f8d154a7",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 116,
+      "line": 126,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 work-triggered family caregiving source maintenance",
       "text_sha256": "73a781ff260c494dd0d4244bd902a571783a0819d2628c3e7e6cc09501350dea",
       "decision_ids": []
@@ -16507,7 +16691,7 @@
     {
       "id": "REQ-1bf593b9779e24697c1c672b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 118,
+      "line": 128,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 family caregiving source readback and later discoveries",
       "text_sha256": "64bc87115d6977d120ab875e1ecab20b92187153d13a390cbbdf517f471c0698",
       "decision_ids": []
@@ -16515,7 +16699,7 @@
     {
       "id": "REQ-761fd8051ef270c7e589c48b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 120,
+      "line": 130,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 family caregiving source readback and later discoveries",
       "text_sha256": "5e593dce314b95f1cf0ef9ec9e524e61b51236ee48204d7a63481868b1eaa6cd",
       "decision_ids": []
@@ -16523,7 +16707,7 @@
     {
       "id": "REQ-7097b297be1a5bdb509fb144",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 122,
+      "line": 132,
       "section": "Salus OSINT Weekly Discovery Log / 23 November 2026 family caregiving source readback and later discoveries",
       "text_sha256": "83658706d6fe82aaa1bb8340e273ed6f32ed4acc0b44b42d297e570949557255",
       "decision_ids": []
@@ -16531,7 +16715,7 @@
     {
       "id": "REQ-c4b0f1b940710d3102fab528",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 124,
+      "line": 134,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
       "text_sha256": "6eed6e141e92899f4275b3f371a8460ca60ab080d67770f5b5dedeccb20c2d73",
       "decision_ids": []
@@ -16539,7 +16723,7 @@
     {
       "id": "REQ-268c4bd829b6a0962d386282",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 126,
+      "line": 136,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
       "text_sha256": "32c9af1f9feb43caab06b9e4dcf5868fc192a21bed0ea3cff3dc194ada313d5b",
       "decision_ids": []
@@ -16547,7 +16731,7 @@
     {
       "id": "REQ-3ffdca1b7c8a8caa4cde039a",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 128,
+      "line": 138,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
       "text_sha256": "5637b32c6ebbf922a88639d828e4533a8c532f8df3ffd9d1537b7345cc5877e1",
       "decision_ids": []
@@ -16555,7 +16739,7 @@
     {
       "id": "REQ-fcd1552a4625cebf34117cf6",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 130,
+      "line": 140,
       "section": "Salus OSINT Weekly Discovery Log / Work-triggered communications original-source intake — 30 November 2026",
       "text_sha256": "fcdc937d7207baa0894f6bf0fc31c2b661ebd433dce30ab6d51ce7530127d0dc",
       "decision_ids": [
@@ -16565,7 +16749,7 @@
     {
       "id": "REQ-fa2b57ab4203cd85e62f9545",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 132,
+      "line": 142,
       "section": "Salus OSINT Weekly Discovery Log / Verified communications source-intake readback — 30 November 2026",
       "text_sha256": "46aa60a2e604e2057f034944a5457475854ffab1e581d4c69b8abfbf92b8d01e",
       "decision_ids": []
@@ -16573,7 +16757,7 @@
     {
       "id": "REQ-998ca18e5d7a70b93397a95b",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 134,
+      "line": 144,
       "section": "Salus OSINT Weekly Discovery Log / Verified communications source-intake readback — 30 November 2026",
       "text_sha256": "c135ccca0d1c8ad5a5e4f1474e4536e6e024ea436f947d643fdfa65002595dfd",
       "decision_ids": []
@@ -16581,7 +16765,7 @@
     {
       "id": "REQ-288392221a0fa1671064a967",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 136,
+      "line": 146,
       "section": "Salus OSINT Weekly Discovery Log / Verified communications source-intake readback — 30 November 2026",
       "text_sha256": "9b50597a9fd01a2df44cde18ba1ce0b7ec6e24d470a124e04682399b768437a2",
       "decision_ids": []
@@ -16589,7 +16773,7 @@
     {
       "id": "REQ-9cdc377f16a506eab766efe5",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 138,
+      "line": 148,
       "section": "Salus OSINT Weekly Discovery Log / Verified communications source-intake readback — 30 November 2026",
       "text_sha256": "42a5ac906fff21ec3afa81f26af9172c660d26560a1bd20592d0062d8ab07245",
       "decision_ids": []
@@ -16597,7 +16781,7 @@
     {
       "id": "REQ-6378afd440068c4adba0a75a",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 140,
+      "line": 150,
       "section": "Salus OSINT Weekly Discovery Log / Checkout-evidence correction — 1 December 2026",
       "text_sha256": "2171e75ac3c70ddb84a51490b49268c396d5c0a127fb48b940b52ab2b37f1a70",
       "decision_ids": []
@@ -16605,7 +16789,7 @@
     {
       "id": "REQ-8144e923a7e232982ea58686",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 142,
+      "line": 152,
       "section": "Salus OSINT Weekly Discovery Log / Checkout-evidence correction — 1 December 2026",
       "text_sha256": "6ce619c3364985886ec54d64a0dc26efd54cad1db6c5381737a5bba594befbaf",
       "decision_ids": []
@@ -16613,7 +16797,7 @@
     {
       "id": "REQ-990a72241b8dcefab73c6d79",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
-      "line": 144,
+      "line": 154,
       "section": "Salus OSINT Weekly Discovery Log / Checkout-evidence correction — 1 December 2026",
       "text_sha256": "d185dbde265af08474291d5d00dc8be8f8a6722e505a76bdea45ffab0384b0a3",
       "decision_ids": []
@@ -40074,5 +40258,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "8162a02c417383a0fa7e71304f9b1ba819d441dfdc74c354c8dcdeafbffe311a"
+  "register_sha256": "101d330fb00be3d90d6f534c2baa1d46d5cb3c0ae595b2b86794397f9cf792fa"
 }
