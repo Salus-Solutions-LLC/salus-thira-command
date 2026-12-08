@@ -1,4 +1,4 @@
-## Level 1A webhook source classification and launch gate readback - 07 December 2026 CST
+## Level 1A webhook source classification and launch gate readback - 07 December 2026 19:42 CST
 
 Marc renewed direction to continue the authorized rollout. [PR #1398](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1398) at exact checked head `eca05cc39626642e5fdd9c3fd67465730811619e` passed all five workflow groups and merged as `e1c83213c512e75721991e9d3be8d860329cecce`. Its two-file source change distinguishes a validly signed Stripe event with an unavailable/invalid mode-specific API key (retryable HTTP 503) from an invalid signature or mode (HTTP 400). It has not been frozen, published as a protected image or deployed. It does not determine the actual cause of earlier failed live deliveries or repair a credential.
 
