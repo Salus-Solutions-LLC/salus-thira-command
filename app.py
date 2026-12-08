@@ -7685,7 +7685,6 @@ async def package_checkout_stripe_webhook(request:Request):
             (True,'SALUS_STRIPE_LIVE_SECRET_KEY','SALUS_STRIPE_LIVE_WEBHOOK_SECRET')):
         try:
             signing_secret=secret(webhook_name,'').strip()
-            candidate_key=secret(key_name,'').strip()
             if not signing_secret.startswith('whsec_'):
                 continue
             candidate=verify_webhook_signature(payload,
@@ -7694,12 +7693,18 @@ async def package_checkout_stripe_webhook(request:Request):
                 continue
             if not live_mode and candidate.get('livemode') is True:
                 continue
-            validate_level1a_checkout_key(candidate_key,
-                test_only=not live_mode,live_only=live_mode)
-            event=candidate;stripe_key=candidate_key;live_event=live_mode
-            break
         except Exception:
             continue
+        # A verified Stripe signature must not be reported as invalid merely
+        # because the separate API key is unavailable. Stripe may retry 503.
+        try:
+            candidate_key=secret(key_name,'').strip()
+            validate_level1a_checkout_key(candidate_key,
+                test_only=not live_mode,live_only=live_mode)
+        except Exception as exc:
+            raise HTTPException(503,'Stripe webhook processing is temporarily unavailable.') from exc
+        event=candidate;stripe_key=candidate_key;live_event=live_mode
+        break
     if event is None:
         raise HTTPException(400,'Stripe event signature could not be verified.')
     if event['type'] in ('charge.refunded','charge.dispute.created',
