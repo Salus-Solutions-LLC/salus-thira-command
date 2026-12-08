@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Protected Member specificity and authorized product use [SALUS-MEMBER-SPECIFIC-USE-001]
+
+At startup for an assessment, plan or training program, record the named Protected Member, purchased scope, evidence needed to tailor the product and material gaps. At the applicable review, trace how verified Member circumstances shape findings, procedures or training objectives. Before release of any customer-specific product, verify the exact edition in every released format carries the approved customer-use notice and that its recipient scope agrees with the governing terms. Record both results in the existing task or release record and retain the original clock and release authorities.
+
 ## Project completion and resumption [SAL-D071 and SAL-D079]
 
 At startup and each handoff, read the open queue, original clock, acceptance criteria and last verified action. Work the next authorized item whenever it is actionable. When an item is blocked, continue independent work and retain its owner, precise dependency and resumption trigger. Resume as soon as authorized work becomes possible. Keep gated, paused and stopped items visible with their actual status. Close a project only when every in-scope deliverable and applicable gate has an evidence-backed disposition that meets its acceptance criteria.
