@@ -1,3 +1,9 @@
+## 8 December 2026 — isolated M365 acceptance reporting candidate
+
+This CI-only candidate requires a validated success marker before reporting isolated Microsoft 365 intake acceptance. A safe summary is buffered until both the log read and parser succeed; a fixed failure code replaces raw failure-log output. Missing, duplicate or malformed receipts fail closed. Existing approval, source/image, resource and cleanup controls remain.
+
+Local validation passed 21 parser and actual-shell tests, workflow syntax and Actionlint. The existing CI job now runs those tests on the candidate branch. Hosted checks are pending at proposal time; no application activation, Azure run, release, access change or policy promotion is included. Historical missing receipts remain unproved and are not recreated by this change.
+
 ## 8 December 2026 — Protected Member specificity and authorized product use
 
 Marc directed member-specific assessments, plans and training programs, and customer-use language on Salus products created for a customer. The Charter amendment `SALUS-MEMBER-SPECIFIC-USE-001` and its Decision Register, Approved Artifacts and startup entries make authorized member evidence and approved recipient-use language exact-edition release checks. The amendment takes effect upon governed promotion. Confirm product-by-product adoption through existing release records, preserving issued originals, legal review under SAL-D037, and all active holds. Lesson applied from prior Charter work: regenerate the requirements register against the current governed base and verify the exact amendment before promotion.

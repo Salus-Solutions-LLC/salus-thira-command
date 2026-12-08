@@ -517,20 +517,30 @@ jobs:
               break
             fi
             if [ "$STATUS" = "Failed" ]; then
-              echo "Microsoft 365 acceptance execution failed; bounded container logs follow." >&2
-              az containerapp job logs show \
-                --resource-group "$RESOURCE_GROUP" \
-                --name "$JOB_NAME" \
-                --execution "$EXECUTION_NAME" \
-                --container salcapa-m365-acceptance \
-                --tail 200 --format text --only-show-errors 2>&1 \
-                | sed -E 's/((password|secret|token|connection[_ -]?string)[^:=]*[:=][[:space:]]*)[^[:space:]]+/\1[REDACTED]/Ig' >&2 \
-                || true
+              echo "M365_ACCEPTANCE_EXECUTION_FAILED; inspect restricted execution logs." >&2
               break
             fi
             sleep 10
           done
           test "$SUCCEEDED" = "true"
+          # A successful execution must also supply one validated safe result.
+          # Emit nothing until both the read and parser succeed under pipefail.
+          # Raw logs and source fingerprints are never printed here.
+          ACCEPTANCE_SUMMARY="$(
+            timeout 45s az containerapp job logs show \
+              --resource-group "$RESOURCE_GROUP" \
+              --name "$JOB_NAME" \
+              --execution "$EXECUTION_NAME" \
+              --container salcapa-m365-acceptance \
+              --tail 200 --format text --only-show-errors 2>/dev/null \
+              | python -B tools/summarize_m365_acceptance.py \
+                  --execution "$EXECUTION_NAME" \
+                  --image "$EXPECTED_IMAGE" \
+                  --source-commit "${{ steps.activation.outputs.source_commit }}" \
+                  --run-id "$GITHUB_RUN_ID" \
+                  --run-attempt "$GITHUB_RUN_ATTEMPT"
+          )"
+          printf '%s\n' "$ACCEPTANCE_SUMMARY"
           {
             echo "SALUS_M365_ACCEPTANCE_JOB=$JOB_NAME"
             echo "SALUS_M365_ACCEPTANCE_EXECUTION=$EXECUTION_NAME"
