@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 8 December 2026 — Protected Member specificity and authorized product use
+
+`SALUS-MEMBER-SPECIFIC-USE-001` in [the Program Charter](SALUS_PROGRAM_CHARTER.md#protected-member-specificity-and-authorized-product-use-salus-member-specific-use-001) is the controlling policy upon governed promotion. Apply its exact-edition checks to member-specific content and approved customer-use notices, with SAL-D037 governing rights and legal review. Verify adoption in each controlled product before claiming implementation.
+
 ## December 1, 2026 — Project completion Charter amendment candidate
 
 Owner-directed extension to SAL-D071 and SAL-D079 in the Charter, Decision Register, Chat Startup Protocol and agent instructions. Status is candidate pending checked promotion. The policy requires completion of all authorized deliverables and applicable gates, durable tracking of blocked work and resumption when authorized. Actual implementation and project completion remain evidence-based.
