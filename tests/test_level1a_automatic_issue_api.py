@@ -192,6 +192,17 @@ def test_signed_in_issue_retry_and_download(tmp_path,review_mode):
         assert signed_event(live_ping).status_code==400
         assert signed_event({**live_ping,'livemode':False},
             b'whsec_live_fictional').status_code==400
+        original_secret=app.secret
+        app.secret=lambda key,default='': (
+            '' if key=='SALUS_STRIPE_LIVE_SECRET_KEY'
+            else original_secret(key,default))
+        unavailable=signed_event({
+            'id':'evt_fictional_live_key_unavailable',
+            'type':'checkout.session.completed','livemode':True,
+            'data':{'object':{'id':'cs_live_example12345678'}}},
+            b'whsec_live_fictional')
+        assert unavailable.status_code==503,unavailable.text
+        app.secret=original_secret
         payment=signed_event({'id':'evt_fictional_paid',
             'type':'checkout.session.completed',
             'data':{'object':{'id':'cs_test_example12345678'}}})
