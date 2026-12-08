@@ -135,7 +135,7 @@ jobs:
           worker_container = worker['properties']['template']['containers'][0]
           worker_env = {e['name']: e.get('value') or '' for e in worker_container.get('env', [])}
           app_image = app_container['image']
-          expected_image = 'salcapadevb48224acr.azurecr.io/salcapa@sha256:442a334c274d6ca945039d224ec26a3abec1bc98688f87f008569fdc0c03fce0'
+          expected_image = 'salcapadevb48224acr.azurecr.io/salcapa@sha256:7940b2e167cb560792df1915ed48a360dc74739ab310021cd0eeb44e80fa0831'
           worker_config = worker['properties']['configuration']
           storage_props = storage['properties']
           defender_props = defender['properties']
