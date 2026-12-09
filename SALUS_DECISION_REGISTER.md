@@ -1,5 +1,10 @@
 # Salus Solutions — Decision Register
 
+## SALUS-LEVEL1A-WIX-1495-20261208 — Current paid assessment route
+
+**Owner direction, 8 December 2026; governed promotion pending.** Marc set the public Level 1A Assessment offer at $1,495, connected Wix and Stripe, and directed a buyer journey of payment followed by information and authorized-file submission for a full assessment. This supersedes the historical $1,500 Access price and four-customer-report promise for the current Wix offer only; old orders and issued records are unchanged. One integrated SalCAPA™ client report follows qualified review and separate issue; the other three functions remain internal records. Wix native Pricing Plans and its purchaser-restricted intake are the current public route. The protected SalCAPA Stripe receipt and report workspace are separate and are not automatically unlocked by Wix payment. Do not claim a live successful payment or accepted paid-buyer handoff until the exact new order, entitlement, intake and staff process are verified. The governing implementation text is [SALUS-LEVEL1A-WIX-1495-20261208](SALUS_PROGRAM_CHARTER.md#current-level-1a-assessment-wix-offer-salus-level1a-wix-1495-20261208).
+
+
 ## SALUS-MEMBER-SPECIFIC-USE-001 — Protected Member specificity and authorized product use
 
 **Owner direction, 8 December 2026. Effective upon governed promotion.** Make verified engagement-specific content mandatory for every assessment, plan and training program. Require every customer-specific Salus product and each released format to carry the approved notice limiting use and sharing to the intended customer and authorized recipients for the permitted engagement purpose. Record exact-edition checks before issue. The controlling text is the [Charter requirement](SALUS_PROGRAM_CHARTER.md#protected-member-specificity-and-authorized-product-use-salus-member-specific-use-001). Apply SAL-D037 for approved terms, lawful sharing and existing legal review.
