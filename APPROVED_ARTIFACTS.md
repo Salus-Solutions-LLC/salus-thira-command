@@ -1,5 +1,10 @@
 # Salus Solutions — Approved Artifact Register
 
+## 8 December 2026 — Published Wix Level 1A offer; acceptance pending
+
+The current $1,495 Wix offer is governed by [SALUS-LEVEL1A-WIX-1495-20261208](SALUS_PROGRAM_CHARTER.md#current-level-1a-assessment-wix-offer-salus-level1a-wix-1495-20261208) upon checked promotion. Published operational artifacts are the [Level 1A Assessment page](https://www.salus.solutions/level-1a-assessment), Wix Pricing Plan `4553d0b0-1e87-43dd-95b5-b02bbe079e94`, purchaser-restricted [Level 1A Paid Intake page](https://www.salus.solutions/level-1a-paid-intake), and embedded Wix Form `8449e1a7-c393-4093-864e-127c1e0aaaab`. The plan and form were read back on 8 December; no paid order or submission existed then. These artifacts are published and scoped, **not yet accepted as an end-to-end paid-buyer process**. Exact first paid order, entitlement, authorized-file handling, qualified report issue and buyer delivery are pending.
+
+
 ## 8 December 2026 — Protected Member specificity and authorized product use
 
 `SALUS-MEMBER-SPECIFIC-USE-001` in [the Program Charter](SALUS_PROGRAM_CHARTER.md#protected-member-specificity-and-authorized-product-use-salus-member-specific-use-001) is the controlling policy upon governed promotion. Apply its exact-edition checks to member-specific content and approved customer-use notices, with SAL-D037 governing rights and legal review. Verify adoption in each controlled product before claiming implementation.

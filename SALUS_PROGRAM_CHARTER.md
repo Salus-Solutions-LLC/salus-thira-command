@@ -1,5 +1,14 @@
 # Salus Solutions — Master Program Charter
 
+## Current Level 1A Assessment Wix offer [SALUS-LEVEL1A-WIX-1495-20261208]
+
+Marc's 8 December 2026 direction sets the current public Wix Level 1A Assessment price at **$1,495 for one bounded assessment**. This supersedes older $1,500 Level 1A Access price and four-report customer-delivery wording for this current offer; it does not rewrite historical orders or authorize a second charge. The buyer receives one integrated SalCAPA™ client report only after the existing qualified assessment, evidence, accessibility, human issue and delivery decisions. SalINTEL™, SalTHIRA™ and SalOPS™ remain distinct internal analytical records. Level 1A is an assessment, not a preliminary screening or instant automated report.
+
+The public Wix purchase route may use one exact $1,495 Wix Pricing Plan with native checkout and a purchaser-restricted Wix intake page. Require a confirmed paid order and buyer entitlement before acting on the intake. Match submissions and authorized files to the paid order, screen files before analytical use, retain provenance and scope, and keep assessment preparation, qualified review, issue and buyer acknowledgement separate. A Wix receipt does not unlock the protected SalCAPA application, which uses a separate Stripe-specific receipt. Do not assert that a connected payment provider, public plan, checkout preview or unscreened submission proves end-to-end acceptance. Preserve the existing fictional test order, its files and scanner dispositions without repetition.
+
+This Wix offer is published but the first successful new paid order, confirmation-to-intake handoff, restricted member submission and staff handling have not been verified. Treat these as open release acceptance gates and reconcile the exact public copy, price, tax treatment and controlled buyer terms before claiming complete rollout. Keep the older protected SalCAPA live-purchase flag closed unless separately reviewed and released.
+
+
 ## Protected Member specificity and authorized product use [SALUS-MEMBER-SPECIFIC-USE-001]
 
 Every Salus assessment, plan and training program shall be built for the named Protected Member and the agreed engagement scope. Establish specificity from verified Member evidence about the people and roles, sites or operations, assets, dependencies, hazards and threats, capabilities and constraints material to that engagement. Use the authorized sources and identify material gaps, assumptions and decisions that require Member confirmation. A template supplies structure. The deliverable shall show how the Member's actual circumstances change the analysis, priorities, recommendations, procedures, scenarios or training objectives.
