@@ -28,6 +28,7 @@ async function render({member=false,noAssignment=false,blockers=[],withQa=false,
   if(issuedReports) Object.values(selectedWorkspace.products).forEach(item=>item.report.status='Issued');
   const context={
     currentRole:member?'Client Executive':'System Administrator',
+    systemMode:{auth_mode:'oidc'},
     accessState:{username:'old-staff@example.test'},
     activeAssessmentId:7,
     isProtectedMember:()=>member,
@@ -47,6 +48,9 @@ async function render({member=false,noAssignment=false,blockers=[],withQa=false,
 async function main(){
   const blocked=await render({blockers:['SalOPS: qualified human review missing']});
   assert.match(blocked,/qualified human review missing/);
+  assert.match(blocked,/Wix paid-order file transfer/);
+  assert.match(blocked,/Verify paid order and create one-file link/);
+  assert.match(blocked,/Check screening/);
   assert.match(blocked,/1\. Stage Word draft for screening/);
   assert.match(blocked,/5\. Separate issue decision/);
   assert.match(blocked,/Version, screening, and review details/);
@@ -86,8 +90,10 @@ async function main(){
   const buyer=await render({member:true});
   assert.match(buyer,/limited to assigned Salus staff/);
   assert.doesNotMatch(buyer,/id="level1a-staff-issue"/);
+  assert.doesNotMatch(buyer,/id="level1a-wix-transfer"/);
   const wrongAccount=await render({noAssignment:true});
   assert.match(wrongAccount,/Signed in as old-staff@example\.test/);
+  assert.match(wrongAccount,/id="level1a-wix-transfer"/);
   assert.match(wrongAccount,/\/api\/auth\/oidc\/start\?choose=1/);
   process.stdout.write('Level 1A staff UI gates passed.\n');
 }
