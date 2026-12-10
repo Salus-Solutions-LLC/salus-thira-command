@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 03 December 2026 17:54 CST
-current_frozen_release: v3.279
-current_frozen_commit: 527b414ea36110f51639a40ac5747dc23dbb97b4
+last_verified_at: 09 December 2026 21:42 CST
+current_frozen_release: v3.280
+current_frozen_commit: ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd
 active_development_branch: development/salcapa-platform
-current_development_head: 2e9e2f6167959c133a37e9e092f49b142461f0ca
+current_development_head: 22ba40f9c2b11431556a0ec08229d292a811d0d9
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3280_integrated_staff_recovery_source_candidate
-last_completed_increment: v3279_deployed_named_buyer_staff_pilots_and_staff_recovery_source_merged
-candidate_release: v3.280
+active_increment: level1a_v3281_wix_paid_file_transfer_source_candidate
+last_completed_increment: v3280_deployed_named_buyer_staff_pilots_and_wix_transfer_source_merged
+candidate_release: v3.281
 validation_pr: pending
-validation_branch: codex/level1a-v3280-source-20261203
+validation_branch: codex/wix-transfer-v3281-source-20261209
 validation_base: development/salcapa-platform
 validation_head: pending_exact_candidate_head
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: none_in_staff_recovery_source_candidate
-first_root_failing_gate: wrong_staff_account_silent_sign_in_and_integrated_status_hidden
-root_cause: account_picker_absent_and_integrated_report_hidden_among_four_cards
-repair_head: 2e9e2f6167959c133a37e9e092f49b142461f0ca
-repair_summary: label_checked_staff_identity_and_one_report_status_fix_as_v3280
-genuine_blockers: v3279_deployed_but_public_report_issue_live_stripe_and_buyer_acknowledgment_open
-next_authorized_step: validate_exact_v3280_source_candidate_then_separately_freeze_and_promote
-deployed_demo_release: v3.279
-deployed_demo_state: v3279_named_buyer_and_staff_test_pilots_verified_public_closed_reader_disabled
+failed_workflows: none_in_wix_transfer_source_candidate
+first_root_failing_gate: wix_paid_order_files_lack_defender_scanned_handoff
+root_cause: wix_form_uploads_and_protected_salcapa_quarantine_are_separate
+repair_head: 22ba40f9c2b11431556a0ec08229d292a811d0d9
+repair_summary: label_checked_one_use_wix_order_quarantine_bridge_as_v3281
+genuine_blockers: v3280_deployed_but_wix_transfer_flag_key_and_buyer_acceptance_open_report_issue_separate
+next_authorized_step: validate_exact_v3281_source_candidate_then_separately_freeze_and_promote
+deployed_demo_release: v3.280
+deployed_demo_state: v3280_named_buyer_and_staff_test_pilots_verified_wix_transfer_disabled
 ---
 
 # SalCAPA build continuity
+
+## 09 December 2026 21:42 CST - v3.281 Wix paid-order screened transfer source candidate
+
+The exact Wix paid-order, verified-member and one-use quarantine transfer source passed five required workflow groups in [PR #1406](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1406) at head `c56d2abeaf0c7928d10d1b92ce5d269c4887d40c`, including 1,060 Linux tests and the Windows suite. Squash merge `22ba40f9c2b11431556a0ec08229d292a811d0d9` changes source only; the transfer flag defaults off. This candidate labels that source v3.281 for separate freeze, immutable image, guarded deployment and readback. A site-scoped Wix read-only key, protected transfer activation, first genuine Wix paid order, qualified one-report issue and buyer delivery are still open. The historical Stripe-paid L1A-10 order and its files remain separate and unchanged.
 
 ## 03 December 2026 17:54 CST - v3.280 integrated staff recovery source candidate
 
