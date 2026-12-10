@@ -35,18 +35,84 @@ async function level1aStaffMultipart(url,body){
   return response.json();
 }
 
+function level1aWixTransferCard(){
+  if(!['System Administrator','Assessment Director'].includes(currentRole)||
+      typeof systemMode==='undefined'||systemMode.auth_mode!=='oidc') return '';
+  return `<section class="card" aria-label="Wix paid-order file transfer">
+    <h2>Wix paid-order file transfer</h2>
+    <p>Use this only for a new, verified $1,495 Wix Level 1A order. SalCAPA checks the current paid order and buyer account before creating a 24-hour, one-file link. The file remains unavailable to assessment staff until Defender marks the exact original Clean.</p>
+    <form id="level1a-wix-transfer">
+      <label>Wix order ID<input name="order_id" required minlength="36" maxlength="36" autocomplete="off"></label>
+      <label>Wix member ID<input name="member_id" required minlength="36" maxlength="36" autocomplete="off"></label>
+      <label>Verified buyer email<input name="buyer_email" type="email" required maxlength="254" autocomplete="off"></label>
+      <button class="btn" type="submit">Verify paid order and create one-file link</button>
+      <button class="btn secondary" type="button" data-wix-check>Check screening</button>
+      <p data-wix-status role="status" aria-live="polite"></p>
+      <div data-wix-link></div><div data-wix-files></div>
+    </form>
+  </section>`;
+}
+
+function bindLevel1aWixTransfer(){
+  document.querySelectorAll('#level1a-wix-transfer').forEach(form=>{
+    const status=form.querySelector('[data-wix-status]');
+    const link=form.querySelector('[data-wix-link]');
+    const files=form.querySelector('[data-wix-files]');
+    const order=()=>form.querySelector('[name="order_id"]').value.trim();
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      const button=form.querySelector('button[type="submit"]');
+      button.disabled=true;link.replaceChildren();status.textContent='Verifying the paid order and buyer…';
+      try{
+        const result=await api('/api/staff/wix-level1a/file-requests',{
+          method:'POST',body:JSON.stringify({order_id:order(),
+            member_id:form.querySelector('[name="member_id"]').value.trim(),
+            buyer_email:form.querySelector('[name="buyer_email"]').value.trim()})});
+        const field=document.createElement('input');
+        field.type='url';field.readOnly=true;field.value=result.upload_url;
+        field.setAttribute('aria-label','One-use secure file transfer link');
+        link.replaceChildren(field);
+        status.textContent='Verified link created. Send it only to the named buyer through an approved private channel. It expires in 24 hours and accepts one file.';
+      }catch(exc){status.textContent=`No link was created: ${exc.message}`;}
+      finally{button.disabled=false;}
+    };
+    form.querySelector('[data-wix-check]').onclick=async()=>{
+      files.replaceChildren();status.textContent='Checking exact file screening status…';
+      try{
+        const result=await api(`/api/staff/wix-level1a/orders/${encodeURIComponent(order())}/files`);
+        if(!result.files.length){status.textContent='No file requests are recorded for this Wix order.';return;}
+        const list=document.createElement('ul');
+        result.files.forEach(item=>{
+          const row=document.createElement('li');
+          row.textContent=`${item.original_name||'Link not used'}: ${item.scan_status||item.request_status}`;
+          if(item.scan_status==='Clean'){
+            const download=document.createElement('a');
+            download.href=`/api/staff/wix-level1a/orders/${encodeURIComponent(order())}/files/${encodeURIComponent(item.request_id)}/download`;
+            download.textContent=' Download cleared file';row.appendChild(download);
+          }
+          list.appendChild(row);
+        });
+        files.replaceChildren(list);
+        status.textContent='Only files marked Clean can be downloaded.';
+      }catch(exc){status.textContent=`Screening status is unavailable: ${exc.message}`;}
+    };
+  });
+}
+
 async function level1aStaffView(){
   if(isProtectedMember()||!['System Administrator','Assessment Director','Lead Assessor'].includes(currentRole)){
     $('#content').innerHTML='<div class="notice">This report workspace is limited to assigned Salus staff.</div>';
     return;
   }
   const assessments=await api('/api/level1a/staff/assessments');
+  const wixTransfer=level1aWixTransferCard();
   if(!assessments.length){
     const signedIn=(typeof accessState!=='undefined'&&accessState?.username)
       ? `<p>Signed in as ${esc(accessState.username)}.</p>`:'';
-    $('#content').innerHTML=`<div class="notice">No paid Level 1A report assignment is active for this staff account.
+    $('#content').innerHTML=`${wixTransfer}<div class="notice">No paid Level 1A report assignment is active for this staff account.
       ${signedIn}<p>Choose the Salus staff account assigned to the existing paid order.</p>
       <a class="btn" href="/api/auth/oidc/start?choose=1">Choose staff account</a></div>`;
+    bindLevel1aWixTransfer();
     return;
   }
   let selected=assessments.find(item=>item.id===activeAssessmentId);
@@ -66,7 +132,7 @@ async function level1aStaffView(){
     <p class="subtle">Select the assessment linked to the already paid Level 1A order. A source check runs before any report file can be staged.</p>
   </div>`;
   if(error){
-    $('#content').innerHTML=`${selector}<div class="notice" role="status">The selected assessment does not have a verified paid Level 1A report source available to this staff account. ${esc(error.message)}</div>`;
+    $('#content').innerHTML=`${wixTransfer}${selector}<div class="notice" role="status">The selected assessment does not have a verified paid Level 1A report source available to this staff account. ${esc(error.message)}</div>`;
   }else{
     const canDecide=['System Administrator','Assessment Director'].includes(currentRole);
     const cards=LEVEL1A_STAFF_PRODUCTS.map(([key,label,template])=>{
@@ -227,7 +293,7 @@ async function level1aStaffView(){
         </form></details>`:'';
     const issuedText=workspace.issue
       ? `<p><strong>Latest issued packet:</strong> ${Number(workspace.issue.id)} · SHA-256 <code>${esc(workspace.issue.record_sha256)}</code>. A qualified successor requires new exact versions for changed records and a separate issue decision. Named buyer delivery and acknowledgment still require verification.</p>`:'';
-    $('#content').innerHTML=`
+    $('#content').innerHTML=`${wixTransfer}
       <div class="card cop-hero"><span>Salus staff · Level 1A Assessment</span><h2>Prepare the integrated report and analytical records</h2>
         <p>Use the existing paid order. Stage each exact Word file for private screening, then register only a cleared version. The SalINTEL, SalTHIRA and SalOPS records remain internal. Drafts remain staff-only; a separate human decision is required to issue the integrated SalCAPA report.</p></div>
       ${selector}
@@ -243,6 +309,7 @@ async function level1aStaffView(){
         <p>${comparisonText}</p>${reconcileForm}${issuedText}${issueForm}
       </section>`;
   }
+  bindLevel1aWixTransfer();
   const picker=$('#level1a-staff-assessment');
   picker.onchange=()=>{
     activeAssessmentId=Number(picker.value);
