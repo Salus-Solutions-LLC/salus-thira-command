@@ -7,10 +7,15 @@ and intake before issuing a secure file-transfer invitation.
 
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
+import re
+
+import httpx
 
 
 LEVEL1A_WIX_PLAN_ID = '4553d0b0-1e87-43dd-95b5-b02bbe079e94'
 LEVEL1A_WIX_PRICE = Decimal('1495.00')
+LEVEL1A_WIX_SITE_ID = '7cbbad7e-e0ae-43e1-8266-0140cff3e74e'
+_ORDER_ID = re.compile(r'[0-9a-fA-F-]{36}\Z')
 
 
 class WixOrderVerificationError(ValueError):
@@ -76,4 +81,41 @@ def verify_wix_level1a_paid_order(order: dict, *, order_id: str,
         raise WixOrderVerificationError('The paid amount differs from the current offer.')
     return WixPaidOrderProof(order_id, member_id, payment_order_id,
                              LEVEL1A_WIX_PLAN_ID, amount, 'USD')
+
+
+def read_wix_level1a_paid_order(*, order_id: str, member_id: str,
+                                api_key: str, client=None) -> WixPaidOrderProof:
+    """Re-read the current Wix order through the authenticated site Orders API.
+
+    The API key belongs in the protected secret store. Never accept an order
+    URL from a buyer, and never use a cached webhook payload as payment proof.
+    """
+    if not isinstance(order_id, str) or not _ORDER_ID.fullmatch(order_id):
+        raise WixOrderVerificationError('The Wix order reference is invalid.')
+    if not isinstance(api_key, str) or not api_key.strip():
+        raise WixOrderVerificationError('Wix order verification is unavailable.')
+    url = f'https://www.wixapis.com/pricing-plans/v2/orders/{order_id}'
+    headers = {
+        'Authorization': api_key,
+        'wix-site-id': LEVEL1A_WIX_SITE_ID,
+    }
+    try:
+        if client is None:
+            with httpx.Client(timeout=8, follow_redirects=False) as caller:
+                response = caller.get(url, headers=headers)
+        else:
+            response = client.get(url, headers=headers)
+    except httpx.HTTPError as exc:
+        raise WixOrderVerificationError('The current Wix order could not be verified.') from exc
+    if response.status_code != 200:
+        raise WixOrderVerificationError('The current Wix order could not be verified.')
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        raise WixOrderVerificationError('The Wix order response is invalid.') from exc
+    if not isinstance(payload, dict):
+        raise WixOrderVerificationError('The Wix order response is invalid.')
+    return verify_wix_level1a_paid_order(payload.get('order'),
+                                          order_id=order_id,
+                                          member_id=member_id)
 
