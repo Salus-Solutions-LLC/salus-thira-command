@@ -1,7 +1,8 @@
 from copy import deepcopy
 from types import SimpleNamespace
 
-from salus_scan_quarantine import AzureScanQuarantine, QuarantineError
+from salus_scan_quarantine import (AzureScanQuarantine,
+                                   AzureWixLevel1AQuarantine, QuarantineError)
 
 
 class FakeBlob:
@@ -106,3 +107,29 @@ def test_manifest_name_digest_is_bound_to_original():
     changed = deepcopy(pending)
     changed['sha256'] = 'a' * 64
     _raises(lambda: quarantine.read_version(changed))
+
+
+def test_wix_order_quarantine_uses_distinct_exact_scope():
+    service = FakeService()
+    quarantine = AzureWixLevel1AQuarantine(
+        'https://salusquarantine.blob.core.windows.net', service=service)
+    order_id = '3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b'
+    request_id = '2e61d6fa-2e39-4523-88e5-b97a46e850ac'
+    pending = quarantine.stage_wix_bytes(order_id=order_id,
+                                         request_id=request_id,
+                                         data=b'fictional buyer file')
+    assert pending['blob_name'].startswith(
+        f'wix-level1a/order-{order_id}/request-{request_id}/')
+    assert service.container.uploaded.upload_overwrite is False
+    assert quarantine.read_wix_version(pending)['bytes'] == b'fictional buyer file'
+    for field, value in (('order_id', '0' * 36),
+                         ('request_id', '1' * 36),
+                         ('blob_version_id', 'v2'), ('etag', '0xOLD'),
+                         ('sha256', 'b' * 64), ('size_bytes', 1),
+                         ('status', 'Clean')):
+        changed = deepcopy(pending)
+        changed[field] = value
+        _raises(lambda: quarantine.read_wix_version(changed))
+    _raises(lambda: quarantine.stage_wix_bytes(order_id='bad',
+                                               request_id=request_id,
+                                               data=b'file'))

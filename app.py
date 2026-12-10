@@ -47,7 +47,15 @@ from telemetry import emit as telemetry_emit, readiness as telemetry_readiness
 from managed_database import runtime_database_status, managed_target_status
 from database import connect_database, backend_name, is_sqlite, is_postgres
 from portable_backup import collect_tenant_records, validate_records, replace_tenant_records
-from salus_scan_quarantine import AzureScanQuarantine, QuarantineError
+from salus_scan_quarantine import (AzureScanQuarantine, AzureWixLevel1AQuarantine,
+                                   QuarantineError)
+from salus_wix_level1a_order import (WixOrderVerificationError,
+                                     read_wix_level1a_paid_order,
+                                     read_wix_member_binding)
+from salus_wix_level1a_transfer import (WIX_TRANSFER_SQL, WixFileRequestError,
+                                         issue_wix_file_request,
+                                         claim_wix_file_request,
+                                         record_wix_pending_scan)
 from salus_staff_report_scan import (STAFF_SCAN_SQL, AzureStaffReportQuarantine,
     qualified_staff_scan_result)
 from salus_scan_results import defender_event_matches_pending, defender_result_for_pending, qualified_clean_quarantine_object, same_blob_etag
@@ -89,6 +97,7 @@ LEVEL1A_SOLO_REVIEWER_OBJECT_ID = os.getenv('SALUS_LEVEL1A_SOLO_REVIEWER_OBJECT_
 LEVEL1A_SOLO_REVIEW_ORDER_ID = os.getenv('SALUS_LEVEL1A_SOLO_REVIEW_ORDER_ID','').strip()
 PACKAGE_SCAN_MODE = os.getenv('SALUS_PACKAGE_SCAN_MODE','inline').strip().lower()
 PACKAGE_SCANNER_ACCEPTED = os.getenv('SALUS_PACKAGE_SCANNER_ACCEPTED','0').lower() in ('1','true','yes')
+WIX_LEVEL1A_TRANSFER_ENABLED = os.getenv('SALUS_WIX_LEVEL1A_TRANSFER_ENABLED','0').lower() in ('1','true','yes')
 
 def package_quarantine(*, for_worker=False):
     # The web route may create originals but must not read quarantine bytes.
@@ -99,6 +108,16 @@ def package_quarantine(*, for_worker=False):
     if not client_id:
         raise QuarantineError('The governed quarantine identity is not configured.')
     return AzureScanQuarantine(
+        os.getenv('SALUS_SCAN_QUARANTINE_URL','').strip(),
+        managed_identity_client_id=client_id)
+
+
+def wix_level1a_quarantine(*, for_worker=False):
+    client_id = os.getenv('SALUS_SCAN_MANAGED_IDENTITY_CLIENT_ID' if for_worker
+                        else 'AZURE_CLIENT_ID','').strip()
+    if not client_id:
+        raise QuarantineError('The governed Wix quarantine identity is not configured.')
+    return AzureWixLevel1AQuarantine(
         os.getenv('SALUS_SCAN_QUARANTINE_URL','').strip(),
         managed_identity_client_id=client_id)
 
@@ -1905,6 +1924,7 @@ def init_db():
     conn.executescript(INTAKE_SQL)
     conn.executescript(REPORT_SOURCE_SQL)
     conn.executescript(STAFF_SCAN_SQL)
+    conn.executescript(WIX_TRANSFER_SQL)
     ensure_column('level1a_report_issue_packets','delivery_mode',
                   "TEXT NOT NULL DEFAULT 'Legacy-four-report'")
     ensure_column('level1a_report_qa_reviews','review_mode',"TEXT NOT NULL DEFAULT 'Independent'")
@@ -6767,6 +6787,221 @@ LEVEL1A_SMALL_FILE_EXTENSIONS={'.pdf','.docx','.xlsx','.pptx','.csv','.txt',
     '.mp4','.mov'}
 
 
+class WixLevel1AFileRequestInput(BaseModel):
+    order_id: str = Field(min_length=36, max_length=36)
+    member_id: str = Field(min_length=36, max_length=36)
+    buyer_email: str = Field(min_length=3, max_length=254)
+
+
+def _wix_transfer_ready():
+    if not (WIX_LEVEL1A_TRANSFER_ENABLED and PACKAGE_SCANNER_ACCEPTED and
+            PACKAGE_SCAN_MODE=='defender'):
+        raise HTTPException(503,'The Wix Level 1A secure transfer is not released.')
+
+
+def _wix_read_key():
+    try:
+        key=secret('SALUS_WIX_READ_API_KEY','').strip()
+    except Exception as exc:
+        raise HTTPException(503,'Wix paid-order verification is unavailable.') from exc
+    if not key:
+        raise HTTPException(503,'Wix paid-order verification is unavailable.')
+    return key
+
+
+@app.post('/api/staff/wix-level1a/file-requests')
+def create_wix_level1a_file_request(payload:WixLevel1AFileRequestInput,
+                                     request:Request):
+    """Issue one short-lived upload bearer only after current Wix readback."""
+    _wix_transfer_ready()
+    ctx=auth_context(request)
+    if (ctx['auth_mode']!='oidc' or not ctx.get('user_id') or
+            ctx['role'] not in ('System Administrator','Assessment Director')):
+        raise HTTPException(403,'A verified Salus assessment staff sign-in is required.')
+    key=_wix_read_key()
+    try:
+        proof=read_wix_level1a_paid_order(order_id=payload.order_id,
+                                           member_id=payload.member_id,
+                                           api_key=key)
+        email=read_wix_member_binding(member_id=payload.member_id,
+                                       signed_in_email=payload.buyer_email,
+                                       api_key=key)
+    except WixOrderVerificationError as exc:
+        raise HTTPException(409,str(exc)) from exc
+    conn=db()
+    try:
+        request_id,token=issue_wix_file_request(
+            conn,paid_proof=proof,buyer_email=email,
+            staff_user_id=ctx['user_id'],at=_iso_now_dt())
+        audit(conn,'WIX_LEVEL1A_FILE_REQUEST_ISSUED','user',ctx['user_id'],
+              f'wix_order_id={proof.order_id}; request_id={request_id}',
+              ctx['user'],tenant_override=ctx['tenant_id'])
+        conn.commit()
+        response=JSONResponse({'request_id':request_id,
+            'expires_in_hours':24,'buyer_email':email,
+            'upload_url':f'https://salcapa.salus.solutions/wix-level1a/upload/{request_id}#token={token}'})
+        response.headers['Cache-Control']='no-store'
+        return response
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+@app.get('/wix-level1a/upload/{request_id}')
+def wix_level1a_upload_page(request_id:str):
+    """The bearer stays in the fragment and never enters the GET URL or logs."""
+    _wix_transfer_ready()
+    try: request_id=str(uuid.UUID(request_id))
+    except ValueError: raise HTTPException(404,'This file request is unavailable.')
+    nonce=secrets.token_urlsafe(18)
+    page="""<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Salus Level 1A secure file transfer</title>
+<style nonce='__NONCE__'>body{font-family:Arial,sans-serif;margin:0;color:#153247;background:#f7f9fa}
+main{max-width:680px;margin:4rem auto;padding:2rem;background:white;border:1px solid #d5e0e5}
+h1{color:#427799;font-size:1.7rem}p{font-family:'Times New Roman',serif;line-height:1.5}
+label{display:block;font-weight:bold;margin:1.5rem 0 .5rem}input{max-width:100%}
+button{background:#cf5626;color:white;border:0;padding:.8rem 1.2rem;margin-top:1.5rem;font-size:1rem}
+button:disabled{opacity:.6}#result{font-weight:bold}</style></head><body><main>
+<h1>Salus Solutions — Level 1A file transfer</h1>
+<p>Send one file of up to 25 MB. Salus will hold it for security screening before using it in your assessment.</p>
+<form id='upload'><label for='file'>Choose your file</label><input id='file' name='file' type='file' required>
+<button id='send' type='submit'>Send file for screening</button></form>
+<p id='result' role='status' aria-live='polite'></p></main>
+<script nonce='__NONCE__'>(function(){
+const token=new URLSearchParams(location.hash.slice(1)).get('token');
+history.replaceState(null,'',location.pathname);
+const form=document.getElementById('upload'),send=document.getElementById('send');
+const result=document.getElementById('result'),file=document.getElementById('file');
+if(!token){send.disabled=true;result.textContent='This transfer link is incomplete. Contact Salus.';return;}
+form.addEventListener('submit',async function(event){event.preventDefault();
+if(!file.files.length)return;
+if(file.files[0].size>25*1024*1024){result.textContent='Choose a file no larger than 25 MB.';return;}
+send.disabled=true;result.textContent='Sending your file…';
+try{const body=new FormData();body.append('file',file.files[0]);
+const response=await fetch('/api/wix-level1a/file-requests/__REQUEST__/files',{
+method:'POST',headers:{'X-Salus-Upload-Token':token},body:body,credentials:'omit'});
+if(!response.ok){result.textContent='The transfer could not be completed. Contact Salus for a new link.';return;}
+result.textContent='File received and held for security screening.';form.reset();}
+catch(error){result.textContent='The transfer could not be completed. Contact Salus for a new link.';}
+});})();</script></body></html>"""
+    page=page.replace('__NONCE__',nonce).replace('__REQUEST__',request_id)
+    response=HTMLResponse(page)
+    response.headers['Cache-Control']='no-store'
+    response.headers['Referrer-Policy']='no-referrer'
+    response.headers['X-Frame-Options']='DENY'
+    response.headers['Content-Security-Policy']=(
+        f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; "
+        "connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+    return response
+
+
+@app.post('/api/wix-level1a/file-requests/{request_id}/files')
+async def upload_wix_level1a_file(request_id:str,request:Request,
+                                  file:UploadFile=File(...)):
+    """A bearer can stage one original; no pending file can be downloaded."""
+    _wix_transfer_ready()
+    token=request.headers.get('X-Salus-Upload-Token','')
+    original=safe_filename(file.filename or '')
+    if Path(original).suffix.lower() not in LEVEL1A_SMALL_FILE_EXTENSIONS:
+        raise HTTPException(422,'Use a PDF, Office file, CSV, text, image, audio or video file.')
+    content=await file.read(MAX_ATTACHMENT_BYTES+1)
+    if not content or len(content)>MAX_ATTACHMENT_BYTES:
+        raise HTTPException(413,'Use a nonempty file no larger than 25 MB.')
+    digest=hashlib.sha256(content).hexdigest()
+    conn=db();manifest=None
+    try:
+        if is_sqlite(): conn.execute('BEGIN IMMEDIATE')
+        try:
+            issued=claim_wix_file_request(conn,request_id=request_id,
+                                          token=token,at=_iso_now_dt())
+        except WixFileRequestError as exc:
+            raise HTTPException(403,str(exc)) from exc
+        try:
+            read_wix_level1a_paid_order(order_id=issued['wix_order_id'],
+                                         member_id=issued['wix_member_id'],
+                                         api_key=_wix_read_key())
+        except WixOrderVerificationError as exc:
+            raise HTTPException(409,'The Wix payment needs review before upload.') from exc
+        manifest=wix_level1a_quarantine().stage_wix_bytes(
+            order_id=issued['wix_order_id'],request_id=request_id,data=content)
+        if (manifest['sha256']!=digest or manifest['size_bytes']!=len(content)):
+            raise QuarantineError('The Wix quarantined original differs from the received file.')
+        retention_until=(_iso_now_dt()+timedelta(days=max(1,RETENTION_DEFAULT_DAYS))).replace(
+            microsecond=0).isoformat().replace('+00:00','Z')
+        record_wix_pending_scan(conn,request=issued,original_name=original,
+                                manifest=manifest,at=_iso_now_dt(),
+                                retention_until=retention_until)
+        conn.commit()
+        return {'request_id':request_id,'scan_status':'Pending',
+                'message':'File received and held for security screening.'}
+    except Exception as exc:
+        conn.rollback()
+        if manifest:
+            try:
+                security_event(request,'WIX_LEVEL1A_QUARANTINE_RECONCILE','High',
+                               f'blob_uri={manifest["blob_uri"]}; '
+                               f'version={manifest["blob_version_id"]}')
+            except Exception: pass
+        if isinstance(exc,HTTPException): raise
+        error_id=secrets.token_hex(8)
+        record_internal_failure('Wix Level 1A quarantine staging',error_id,exc)
+        raise HTTPException(503,f'Secure transfer is unavailable. Reference: {error_id}') from exc
+    finally:
+        conn.close()
+
+
+def _wix_staff_authority(request:Request):
+    ctx=auth_context(request)
+    if (ctx['auth_mode']!='oidc' or not ctx.get('user_id') or
+            ctx['role'] not in ('System Administrator','Assessment Director')):
+        raise HTTPException(403,'A verified Salus assessment staff sign-in is required.')
+    return ctx
+
+
+@app.get('/api/staff/wix-level1a/orders/{order_id}/files')
+def list_wix_level1a_files(order_id:str,request:Request):
+    _wix_staff_authority(request)
+    try: order_id=str(uuid.UUID(order_id))
+    except ValueError: raise HTTPException(404,'The Wix order reference is invalid.')
+    conn=db()
+    try:
+        rows=conn.execute('''SELECT r.request_id,r.wix_order_id,r.wix_member_id,
+            r.buyer_email,r.status AS request_status,r.created_at,p.original_name,
+            p.content_sha256,p.size_bytes,p.status AS scan_status,p.scan_result,
+            p.received_at,p.scanned_at FROM wix_level1a_file_requests r
+            LEFT JOIN wix_level1a_pending_scans p ON p.request_id=r.request_id
+            WHERE r.wix_order_id=? ORDER BY r.created_at,r.request_id''',
+            (order_id,)).fetchall()
+        return {'order_id':order_id,'files':[dict(row) for row in rows]}
+    finally: conn.close()
+
+
+@app.get('/api/staff/wix-level1a/orders/{order_id}/files/{request_id}/download')
+def download_wix_level1a_file(order_id:str,request_id:str,request:Request):
+    _wix_staff_authority(request)
+    try:
+        order_id=str(uuid.UUID(order_id));request_id=str(uuid.UUID(request_id))
+    except ValueError: raise HTTPException(404,'The Wix file reference is invalid.')
+    conn=db()
+    try:
+        row=conn.execute('''SELECT * FROM wix_level1a_pending_scans
+            WHERE wix_order_id=? AND request_id=?''',(order_id,request_id)).fetchone()
+        if not row: raise HTTPException(404,'This Wix file was not found.')
+        if row['status']!='Clean' or not row['clean_stored_name']:
+            raise HTTPException(423,'This Wix file is unavailable until screening clears.')
+        data=storage.get_bytes(row['clean_stored_name'])
+        if hashlib.sha256(data).hexdigest()!=row['content_sha256']:
+            raise HTTPException(503,'The cleared file failed integrity readback.')
+        name=urllib.parse.quote(safe_filename(row['original_name']),safe='')
+        return Response(data,media_type='application/octet-stream',headers={
+            'Content-Disposition':f"attachment; filename*=UTF-8''{name}",
+            'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
+    finally: conn.close()
+
+
 def _level1a_upload_ready():
     if not (LEVEL1A_UPLOAD_ENABLED and LEVEL1A_INTAKE_ENABLED and
             PACKAGE_SCANNER_ACCEPTED and PACKAGE_SCAN_MODE=='defender'):
@@ -8357,12 +8592,97 @@ def process_staff_report_scan_result(event:dict, *, quarantine=None,
         conn.close()
 
 
+def process_wix_level1a_scan_result(event:dict, *, expected_topic:str):
+    """Promote only an exact, authenticated clean Wix-order Blob version."""
+    if PACKAGE_SCAN_MODE!='defender' or not expected_topic:
+        raise QuarantineError('The governed result worker is not configured.')
+    if not isinstance(event,dict) or not isinstance(event.get('data'),dict):
+        return 'Unmatched'
+    event_id=event.get('id');uri=event['data'].get('blobUri')
+    etag=event['data'].get('eTag')
+    if not all(isinstance(value,str) and value for value in (event_id,uri,etag)):
+        return 'Unmatched'
+    conn=db()
+    try:
+        matches=[row for row in conn.execute('''SELECT * FROM wix_level1a_pending_scans
+            WHERE blob_uri=?''',(uri,)).fetchall() if same_blob_etag(row['etag'],etag)]
+        if len(matches)!=1: return 'Unmatched'
+        row=matches[0]
+        request_row=conn.execute('''SELECT wix_order_id,wix_member_id,status
+            FROM wix_level1a_file_requests WHERE request_id=?''',
+            (row['request_id'],)).fetchone()
+        if (not request_row or request_row['wix_order_id']!=row['wix_order_id']
+                or request_row['wix_member_id']!=row['wix_member_id']):
+            return 'Unmatched'
+        if not defender_event_matches_pending(event,topic=expected_topic,
+                blob_uri=uri,etag=row['etag'],sha256=row['content_sha256']):
+            return 'Unmatched'
+        result=defender_result_for_pending(event,topic=expected_topic,
+            blob_uri=uri,etag=row['etag'],sha256=row['content_sha256'])
+        if row['status']=='Clean':
+            if result=='Clean': return 'Clean'
+            conn.execute('''UPDATE wix_level1a_pending_scans SET status='Reconcile',
+                scan_result=?,scan_event_id=?,scanned_at=? WHERE request_id=?''',
+                (result,event_id,now(),row['request_id']))
+            conn.execute('''UPDATE wix_level1a_file_requests SET status='Reconcile'
+                WHERE request_id=?''',(row['request_id'],))
+            conn.commit();return 'Reconcile'
+        if row['status']!='Pending': return 'Reconcile'
+        if request_row['status']!='Staged': return 'Reconcile'
+        if result!='Clean':
+            held='Malicious' if result=='Malicious' else 'Unscanned'
+            conn.execute('''UPDATE wix_level1a_pending_scans SET status=?,
+                scan_result=?,scan_event_id=?,scanned_at=? WHERE request_id=?''',
+                (held,result,event_id,now(),row['request_id']))
+            conn.execute('''UPDATE wix_level1a_file_requests SET status='Held'
+                WHERE request_id=?''',(row['request_id'],))
+            conn.commit();return held
+        pending={
+            'order_id':row['wix_order_id'],'request_id':row['request_id'],
+            'status':'Pending','blob_name':row['blob_name'],
+            'blob_uri':row['blob_uri'],'blob_version_id':row['blob_version_id'],
+            'etag':row['etag'],'sha256':row['content_sha256'],
+            'size_bytes':row['size_bytes'],
+        }
+        snapshot=wix_level1a_quarantine(for_worker=True).read_wix_version(pending)
+        data=snapshot['bytes']
+        if (snapshot['blob_uri']!=uri or
+                snapshot['blob_version_id']!=row['blob_version_id'] or
+                not same_blob_etag(snapshot['etag'],row['etag']) or
+                hashlib.sha256(data).hexdigest()!=row['content_sha256']):
+            raise QuarantineError('Wix clean candidate failed exact-version readback.')
+        key=(f'wix-level1a/order-{row["wix_order_id"]}/'
+             f'request-{row["request_id"]}/{row["content_sha256"]}')
+        if storage.exists(key):
+            if storage.get_bytes(key)!=data:
+                raise QuarantineError('The Wix clean copy has different bytes.')
+        else:
+            storage.put_bytes(key,data)
+        if hashlib.sha256(storage.get_bytes(key)).hexdigest()!=row['content_sha256']:
+            raise QuarantineError('The Wix clean copy failed readback verification.')
+        changed=conn.execute('''UPDATE wix_level1a_pending_scans SET status='Clean',
+            scan_result='Clean',scan_event_id=?,clean_stored_name=?,scanned_at=?
+            WHERE request_id=? AND status='Pending' ''',
+            (event_id,key,now(),row['request_id']))
+        request_changed=conn.execute('''UPDATE wix_level1a_file_requests SET status='Clean'
+            WHERE request_id=? AND status='Staged' ''',(row['request_id'],))
+        if changed.rowcount!=1 or request_changed.rowcount!=1:
+            raise QuarantineError('The Wix scan state changed before clean promotion.')
+        conn.commit();return 'Clean'
+    except Exception:
+        conn.rollback();raise
+    finally:
+        conn.close()
+
+
 def process_trusted_scan_result(event:dict, *, expected_topic:str):
     """Share one governed queue without treating either product as the other."""
     legacy=process_package_scan_result(event,expected_topic=expected_topic)
     if legacy!='Unmatched': return legacy
     buyer=process_level1a_scan_result(event,expected_topic=expected_topic)
     if buyer!='Unmatched': return buyer
+    wix=process_wix_level1a_scan_result(event,expected_topic=expected_topic)
+    if wix!='Unmatched': return wix
     return process_staff_report_scan_result(event,expected_topic=expected_topic)
 
 
