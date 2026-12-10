@@ -20,8 +20,14 @@ def paid_order():
         'type': 'ONLINE',
         'status': 'ACTIVE',
         'lastPaymentStatus': 'PAID',
-        'priceDetails': {
-            'currency': 'USD', 'planPrice': '1495.00', 'total': '1495.00'
+        'planPrice': '1495.00',
+        'pricing': {
+            'singlePaymentForDuration': {'count': 1, 'unit': 'MONTH'},
+            'prices': [{
+                'duration': {'cycleFrom': 1, 'numberOfCycles': 1},
+                'price': {'currency': 'USD', 'subtotal': '1495.00',
+                          'total': '1495.00'},
+            }],
         },
     }
 
@@ -47,12 +53,39 @@ def test_wrong_or_unpaid_order_is_rejected(change):
 
 
 @pytest.mark.parametrize('field,value', [
-    ('total', '0.00'), ('planPrice', '1500.00'),
+    ('total', '0.00'), ('subtotal', '1500.00'),
     ('currency', 'EUR'), ('discount', '1.00'), ('coupon', {'code': 'FREE'}),
+    ('proration', '1.00'),
 ])
 def test_wrong_price_or_currency_is_rejected(field, value):
     order = paid_order()
-    order['priceDetails'][field] = value
+    order['pricing']['prices'][0]['price'][field] = value
+    with pytest.raises(WixOrderVerificationError):
+        verify_wix_level1a_paid_order(order, order_id='order-1',
+                                      member_id='member-1')
+
+
+def test_deprecated_price_details_cannot_replace_current_price():
+    order = paid_order()
+    order['priceDetails'] = {'currency': 'USD', 'total': '1495.00'}
+    del order['pricing']
+    with pytest.raises(WixOrderVerificationError):
+        verify_wix_level1a_paid_order(order, order_id='order-1',
+                                      member_id='member-1')
+
+
+@pytest.mark.parametrize('mutation', ['subscription', 'extra_price', 'extra_cycle',
+                                     'wrong_plan_price'])
+def test_one_payment_and_exact_plan_price_are_required(mutation):
+    order = paid_order()
+    if mutation == 'subscription':
+        order['pricing']['subscription'] = {'cycleCount': 2}
+    elif mutation == 'extra_price':
+        order['pricing']['prices'].append(copy.deepcopy(order['pricing']['prices'][0]))
+    elif mutation == 'extra_cycle':
+        order['pricing']['prices'][0]['duration']['numberOfCycles'] = 2
+    else:
+        order['planPrice'] = '1500.00'
     with pytest.raises(WixOrderVerificationError):
         verify_wix_level1a_paid_order(order, order_id='order-1',
                                       member_id='member-1')
