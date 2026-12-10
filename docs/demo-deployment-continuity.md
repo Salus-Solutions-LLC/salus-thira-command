@@ -1,31 +1,35 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 03 December 2026 17:54 CST
+last_verified_at: 07 December 2026 19:54 CST
 environment: azure_development_demonstration
-deployed_release: v3.279
-deployed_commit: 527b414ea36110f51639a40ac5747dc23dbb97b4
-image_digest: sha256:a73dfa6e44c6bd4b1aa21f0884e0f18a8ab8b228c3fb3b98b6aaa13094c196a9
-deployed_at: 02 December 2026 00:10 CST
-deployment_workflow_run: 46821344041
+deployed_release: v3.280
+deployed_commit: ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd
+image_digest: sha256:7940b2e167cb560792df1915ed48a360dc74739ab310021cd0eeb44e80fa0831
+deployed_at: 04 December 2026 14:07 CST
+deployment_workflow_run: 47413724409
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.279
-current_stable_commit: 527b414ea36110f51639a40ac5747dc23dbb97b4
-promotion_candidate: v3.279
-promotion_candidate_image_commit: 527b414ea36110f51639a40ac5747dc23dbb97b4
-promotion_candidate_image_digest: sha256:a73dfa6e44c6bd4b1aa21f0884e0f18a8ab8b228c3fb3b98b6aaa13094c196a9
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:a73dfa6e44c6bd4b1aa21f0884e0f18a8ab8b228c3fb3b98b6aaa13094c196a9
-promotion_candidate_image_published_at: 01 December 2026 22:00 CST
-promotion_candidate_image_workflow_run: 46806466074
+current_stable_release: v3.280
+current_stable_commit: ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd
+promotion_candidate: v3.280
+promotion_candidate_image_commit: ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd
+promotion_candidate_image_digest: sha256:7940b2e167cb560792df1915ed48a360dc74739ab310021cd0eeb44e80fa0831
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:7940b2e167cb560792df1915ed48a360dc74739ab310021cd0eeb44e80fa0831
+promotion_candidate_image_published_at: 04 December 2026 13:52 CST
+promotion_candidate_image_workflow_run: 47412449987
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.223
-genuine_blocker: v3279_report_public_release_gates_open_reader_disabled
+genuine_blocker: v3280_wix_transfer_and_first_paid_buyer_acceptance_open_report_issue_separate
 ---
 
 # SalCAPA development demonstration continuity
+
+## 09 December 2026 - v3.280 baseline for v3.281 screened transfer source
+
+Frozen v3.280 source `ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd` was published as immutable image `sha256:7940b2e167cb560792df1915ed48a360dc74739ab310021cd0eeb44e80fa0831` in protected run 47412449987. Application and scheduled worker run 47413724409, scanner worker run 47416059989, and named-buyer test pilot run 47417066159 succeeded. A later protected current-image check, run 47966343975, confirmed app/scanner images, Defender quarantine and the single alert route. Those runs support this baseline; this source candidate has not deployed the Wix transfer flag or a Wix read-only key. The older fictional order and reports remain governed separately and unissued. No new Wix paid order or file transfer has occurred.
 
 ## 03 December 2026 17:54 CST - v3.279 protected pilot baseline for v3.280 source
 
