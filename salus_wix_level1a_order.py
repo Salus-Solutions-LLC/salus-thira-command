@@ -135,3 +135,51 @@ def read_wix_level1a_paid_order(*, order_id: str, member_id: str,
                                           order_id=order_id,
                                           member_id=member_id)
 
+
+def verify_wix_member_binding(member: dict, *, member_id: str,
+                              signed_in_email: str) -> str:
+    """Bind an approved Wix buyer to the separate verified sign-in email."""
+    if not isinstance(member, dict) or member.get('id') != member_id:
+        raise WixOrderVerificationError('The Wix buyer identity could not be verified.')
+    email = member.get('loginEmail')
+    if (member.get('status') != 'APPROVED' or
+            member.get('loginEmailVerified') is not True or
+            not isinstance(email, str) or not email.strip() or
+            not isinstance(signed_in_email, str) or
+            email.strip().casefold() != signed_in_email.strip().casefold()):
+        raise WixOrderVerificationError('The verified buyer sign-in does not match Wix.')
+    return email.strip().casefold()
+
+
+def read_wix_member_binding(*, member_id: str, signed_in_email: str,
+                            api_key: str, client=None) -> str:
+    """Read the exact Wix member; contact email cannot replace login email."""
+    if not isinstance(member_id, str) or not _ORDER_ID.fullmatch(member_id):
+        raise WixOrderVerificationError('The Wix buyer reference is invalid.')
+    if not isinstance(api_key, str) or not api_key.strip():
+        raise WixOrderVerificationError('Wix buyer verification is unavailable.')
+    url = f'https://www.wixapis.com/members/v1/members/{member_id}'
+    headers = {
+        'Authorization': api_key,
+        'wix-site-id': LEVEL1A_WIX_SITE_ID,
+    }
+    try:
+        if client is None:
+            with httpx.Client(timeout=8, follow_redirects=False) as caller:
+                response = caller.get(url, headers=headers)
+        else:
+            response = client.get(url, headers=headers)
+    except httpx.HTTPError as exc:
+        raise WixOrderVerificationError('The Wix buyer could not be verified.') from exc
+    if response.status_code != 200:
+        raise WixOrderVerificationError('The Wix buyer could not be verified.')
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        raise WixOrderVerificationError('The Wix buyer response is invalid.') from exc
+    if not isinstance(payload, dict):
+        raise WixOrderVerificationError('The Wix buyer response is invalid.')
+    return verify_wix_member_binding(payload.get('member'),
+                                     member_id=member_id,
+                                     signed_in_email=signed_in_email)
+
