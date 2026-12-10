@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 09 December 2026 22:45 CST
-current_frozen_release: v3.281
-current_frozen_commit: 9f7ebb47db54959164fde180836a513cdd8c0159
+last_verified_at: 09 December 2026 22:55 CST
+current_frozen_release: v3.282
+current_frozen_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
 active_development_branch: development/salcapa-platform
-current_development_head: 842cd43cf997eabddb573c884f81ae2678327482
+current_development_head: 0d2f387e3733747fa540e1ed192f263f6d22cd92
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3282_wix_transfer_staff_ui_source_candidate
-last_completed_increment: v3281_app_and_scanner_deployed_staff_ui_source_merged
+active_increment: level1a_v3282_immutable_image_candidate
+last_completed_increment: v3282_source_frozen_at_checked_merge
 candidate_release: v3.282
 validation_pr: pending
-validation_branch: codex/level1a-v3282-source-20261209
+validation_branch: codex/level1a-v3282-image-20261209
 validation_base: development/salcapa-platform
-validation_head: pending_exact_source_candidate_head
+validation_head: pending_exact_image_candidate_head
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_v3281_deployment_or_staff_ui_source
 first_root_failing_gate: wix_paid_order_files_lack_defender_scanned_handoff
 root_cause: wix_form_uploads_and_protected_salcapa_quarantine_are_separate
-repair_head: 842cd43cf997eabddb573c884f81ae2678327482
-repair_summary: label_checked_staff_wix_transfer_form_as_v3282
+repair_head: 0d2f387e3733747fa540e1ed192f263f6d22cd92
+repair_summary: publish_one_image_from_exact_frozen_v3282_staff_source
 genuine_blockers: wix_key_transfer_activation_first_paid_buyer_acceptance_and_report_issue_open
-next_authorized_step: validate_exact_v3282_source_then_separately_freeze_and_promote
+next_authorized_step: finish_frozen_checks_then_validate_image_candidate_and_publish
 deployed_demo_release: v3.281
 deployed_demo_state: v3281_app_and_scanner_verified_wix_transfer_disabled
 ---
 
 # SalCAPA build continuity
+
+## 09 December 2026 22:55 CST - v3.282 source frozen; one-image candidate
+
+[PR #1414](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1414) passed all five check groups at exact head `289b80a8e9affe39094616cfca89d223ec7d8c4e` and merged as `0d2f387e3733747fa540e1ed192f263f6d22cd92`; both file trees hash to `77d465f27a87d5619f8a86afe53ef85b82379a80`. The new `release/v3.282` branch was read back at that exact merge. The release guard passed; broader frozen checks are running. This candidate pins that source for one protected immutable image build and registry readback. Wix key creation awaits owner account verification. No transfer activation, new paid order, upload or report issue has occurred.
 
 ## 09 December 2026 22:45 CST - v3.282 staff transfer screen source candidate
 
