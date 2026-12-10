@@ -74,7 +74,7 @@ def test_authenticated_readback_uses_pinned_site_and_order():
     order['id'] = order_id
 
     def respond(request):
-        assert request.url == f'https://www.wixapis.com/pricing-plans/v2/orders/{order_id}'
+        assert str(request.url) == f'https://www.wixapis.com/pricing-plans/v2/orders/{order_id}'
         assert request.headers['wix-site-id'] == '7cbbad7e-e0ae-43e1-8266-0140cff3e74e'
         assert request.headers['authorization'] == 'protected-key'
         return httpx.Response(200, json={'order': order})
