@@ -57,8 +57,8 @@ def verify_wix_level1a_paid_order(order: dict, *, order_id: str,
     if not isinstance(member_id, str) or not member_id:
         raise WixOrderVerificationError('The Wix buyer identity is missing.')
     buyer = order.get('buyer')
-    price = order.get('priceDetails')
-    if not isinstance(buyer, dict) or not isinstance(price, dict):
+    pricing = order.get('pricing')
+    if not isinstance(buyer, dict) or not isinstance(pricing, dict):
         raise WixOrderVerificationError('The Wix buyer or payment detail is missing.')
     if (order.get('id') != order_id or
             buyer.get('memberId') != member_id or
@@ -70,14 +70,30 @@ def verify_wix_level1a_paid_order(order: dict, *, order_id: str,
     payment_order_id = order.get('wixPayOrderId')
     if not isinstance(payment_order_id, str) or not payment_order_id:
         raise WixOrderVerificationError('The Wix payment order is missing.')
+    prices = pricing.get('prices')
+    if (not isinstance(prices, list) or len(prices) != 1 or
+            not isinstance(prices[0], dict) or
+            not isinstance(prices[0].get('price'), dict)):
+        raise WixOrderVerificationError('The Wix one-payment price is missing.')
+    if pricing.get('subscription') or not (
+            pricing.get('singlePaymentForDuration') or
+            pricing.get('singlePaymentUnlimited') is True):
+        raise WixOrderVerificationError('The Wix order is not a single payment.')
+    duration = prices[0].get('duration')
+    if not isinstance(duration, dict) or duration.get('cycleFrom') != 1 or duration.get('numberOfCycles') != 1:
+        raise WixOrderVerificationError('The Wix order has an unexpected payment cycle.')
+    price = prices[0]['price']
     if price.get('currency') != 'USD':
         raise WixOrderVerificationError('The Wix order currency differs from the offer.')
     if (order.get('freeTrialDays') not in (None, 0) or
-            price.get('freeTrialDays') not in (None, 0) or
-            price.get('coupon') or _money(price.get('discount', '0')) != 0):
+            price.get('coupon') or
+            _money(price.get('discount', '0')) != 0 or
+            _money(price.get('proration', '0')) != 0):
         raise WixOrderVerificationError('The Wix order uses an unapproved trial or discount.')
     amount = _money(price.get('total'))
-    if amount != LEVEL1A_WIX_PRICE or _money(price.get('planPrice')) != LEVEL1A_WIX_PRICE:
+    if (amount != LEVEL1A_WIX_PRICE or
+            _money(price.get('subtotal')) != LEVEL1A_WIX_PRICE or
+            _money(order.get('planPrice')) != LEVEL1A_WIX_PRICE):
         raise WixOrderVerificationError('The paid amount differs from the current offer.')
     return WixPaidOrderProof(order_id, member_id, payment_order_id,
                              LEVEL1A_WIX_PLAN_ID, amount, 'USD')
