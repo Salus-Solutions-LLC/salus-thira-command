@@ -11,7 +11,7 @@ active_build_system_issue: 368
 active_increment: level1a_v3281_immutable_image_publication
 last_completed_increment: v3280_deployed_named_buyer_staff_pilots_and_v3281_source_frozen
 candidate_release: v3.281
-validation_pr: 1408
+validation_pr: 1409
 validation_branch: codex/wix-transfer-v3281-image-20261209
 validation_base: development/salcapa-platform
 validation_head: pending_exact_image_candidate_head
