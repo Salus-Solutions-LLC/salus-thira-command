@@ -1,31 +1,35 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 07 December 2026 19:54 CST
+last_verified_at: 09 December 2026 22:45 CST
 environment: azure_development_demonstration
-deployed_release: v3.280
-deployed_commit: ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd
-image_digest: sha256:7940b2e167cb560792df1915ed48a360dc74739ab310021cd0eeb44e80fa0831
-deployed_at: 04 December 2026 14:07 CST
-deployment_workflow_run: 47413724409
+deployed_release: v3.281
+deployed_commit: 9f7ebb47db54959164fde180836a513cdd8c0159
+image_digest: sha256:266a1ff126c06109d6604461283e1708782b6daa7ad1c19662e33f78bde3caae
+deployed_at: 09 December 2026 22:17 CST
+deployment_workflow_run: 48470422088
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.280
-current_stable_commit: ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd
-promotion_candidate: v3.280
-promotion_candidate_image_commit: ce1d19fbb6fb1eb0717a42ca81872b3b5ce08cfd
-promotion_candidate_image_digest: sha256:7940b2e167cb560792df1915ed48a360dc74739ab310021cd0eeb44e80fa0831
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:7940b2e167cb560792df1915ed48a360dc74739ab310021cd0eeb44e80fa0831
-promotion_candidate_image_published_at: 04 December 2026 13:52 CST
-promotion_candidate_image_workflow_run: 47412449987
+current_stable_release: v3.281
+current_stable_commit: 9f7ebb47db54959164fde180836a513cdd8c0159
+promotion_candidate: v3.281
+promotion_candidate_image_commit: 9f7ebb47db54959164fde180836a513cdd8c0159
+promotion_candidate_image_digest: sha256:266a1ff126c06109d6604461283e1708782b6daa7ad1c19662e33f78bde3caae
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:266a1ff126c06109d6604461283e1708782b6daa7ad1c19662e33f78bde3caae
+promotion_candidate_image_published_at: 09 December 2026 22:08 CST
+promotion_candidate_image_workflow_run: 48468982724
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.223
-genuine_blocker: v3280_wix_transfer_and_first_paid_buyer_acceptance_open_report_issue_separate
+genuine_blocker: v3281_wix_key_transfer_activation_and_first_paid_buyer_acceptance_open_report_issue_separate
 ---
 
 # SalCAPA development demonstration continuity
+
+## 09 December 2026 22:45 CST - v3.281 app and scanner protected readback
+
+Frozen v3.281 source `9f7ebb47db54959164fde180836a513cdd8c0159` was published in protected image run 48468982724 at immutable digest `sha256:266a1ff126c06109d6604461283e1708782b6daa7ad1c19662e33f78bde3caae`. App and scheduled knowledge worker run 48470422088 and five-minute scanner worker run 48471798792 succeeded with exact image and closed buyer-control readback. The separate Wix transfer activation has not run: its site-scoped API key is not yet available in the app vault. This v3.282 staff-screen source candidate has not been frozen, imaged or deployed. No genuine paid Wix order or screened transfer has been verified; the integrated Cedar report remains unissued.
 
 ## 09 December 2026 - v3.280 baseline for v3.281 screened transfer source
 
