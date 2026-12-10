@@ -2,10 +2,12 @@
 
 import copy
 
+import httpx
 import pytest
 
 from salus_wix_level1a_order import (LEVEL1A_WIX_PLAN_ID,
                                      WixOrderVerificationError,
+                                     read_wix_level1a_paid_order,
                                      verify_wix_level1a_paid_order)
 
 
@@ -64,4 +66,38 @@ def test_order_and_buyer_binding_are_required():
             verify_wix_level1a_paid_order(copy.deepcopy(order),
                                           order_id=requested_order,
                                           member_id=requested_member)
+
+
+def test_authenticated_readback_uses_pinned_site_and_order():
+    order_id = '3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b'
+    order = paid_order()
+    order['id'] = order_id
+
+    def respond(request):
+        assert request.url == f'https://www.wixapis.com/pricing-plans/v2/orders/{order_id}'
+        assert request.headers['wix-site-id'] == '7cbbad7e-e0ae-43e1-8266-0140cff3e74e'
+        assert request.headers['authorization'] == 'protected-key'
+        return httpx.Response(200, json={'order': order})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        proof = read_wix_level1a_paid_order(order_id=order_id,
+                                            member_id='member-1',
+                                            api_key='protected-key',
+                                            client=client)
+    assert proof.order_id == order_id
+
+
+def test_wix_readback_rejects_failed_lookup_and_unpaid_payload():
+    order_id = '3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b'
+    for response in [httpx.Response(403),
+                     httpx.Response(200, json={'order': None}),
+                     httpx.Response(200, json={'order': {**paid_order(),
+                                                        'id': order_id,
+                                                        'lastPaymentStatus': 'UNPAID'}})]:
+        with httpx.Client(transport=httpx.MockTransport(lambda request: response)) as client:
+            with pytest.raises(WixOrderVerificationError):
+                read_wix_level1a_paid_order(order_id=order_id,
+                                            member_id='member-1',
+                                            api_key='protected-key',
+                                            client=client)
 
