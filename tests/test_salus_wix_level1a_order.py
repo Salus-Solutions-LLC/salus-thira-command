@@ -7,7 +7,9 @@ import pytest
 
 from salus_wix_level1a_order import (LEVEL1A_WIX_PLAN_ID,
                                      WixOrderVerificationError,
+                                     read_wix_member_binding,
                                      read_wix_level1a_paid_order,
+                                     verify_wix_member_binding,
                                      verify_wix_level1a_paid_order)
 
 
@@ -133,4 +135,47 @@ def test_wix_readback_rejects_failed_lookup_and_unpaid_payload():
                                             member_id='member-1',
                                             api_key='protected-key',
                                             client=client)
+
+
+def test_approved_verified_wix_member_matches_separate_sign_in():
+    member_id = '2e61d6fa-2e39-4523-88e5-b97a46e850ac'
+    member = {'id': member_id, 'status': 'APPROVED',
+              'loginEmailVerified': True,
+              'loginEmail': ' Buyer@Example.com '}
+    assert verify_wix_member_binding(member, member_id=member_id,
+                                     signed_in_email='buyer@example.com') == 'buyer@example.com'
+
+
+@pytest.mark.parametrize('change', [
+    {'status': 'BLOCKED'}, {'status': 'PENDING'},
+    {'loginEmailVerified': False}, {'loginEmail': ''},
+    {'id': 'another-member'},
+])
+def test_wix_member_mismatch_is_rejected(change):
+    member_id = '2e61d6fa-2e39-4523-88e5-b97a46e850ac'
+    member = {'id': member_id, 'status': 'APPROVED',
+              'loginEmailVerified': True,
+              'loginEmail': 'buyer@example.com'}
+    member.update(change)
+    with pytest.raises(WixOrderVerificationError):
+        verify_wix_member_binding(member, member_id=member_id,
+                                  signed_in_email='buyer@example.com')
+
+
+def test_wix_member_readback_uses_pinned_site_and_email():
+    member_id = '2e61d6fa-2e39-4523-88e5-b97a46e850ac'
+
+    def respond(request):
+        assert str(request.url) == f'https://www.wixapis.com/members/v1/members/{member_id}'
+        assert request.headers['wix-site-id'] == '7cbbad7e-e0ae-43e1-8266-0140cff3e74e'
+        assert request.headers['authorization'] == 'protected-key'
+        return httpx.Response(200, json={'member': {
+            'id': member_id, 'status': 'APPROVED',
+            'loginEmailVerified': True, 'loginEmail': 'buyer@example.com'}})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        assert read_wix_member_binding(member_id=member_id,
+                                       signed_in_email='Buyer@Example.com',
+                                       api_key='protected-key',
+                                       client=client) == 'buyer@example.com'
 
