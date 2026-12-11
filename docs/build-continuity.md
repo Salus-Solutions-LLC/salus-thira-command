@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 10 December 2026 20:17 CST
+last_verified_at: 10 December 2026 20:27 CST
 current_frozen_release: v3.282
 current_frozen_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
 active_development_branch: development/salcapa-platform
-current_development_head: cabada42c80db823cacba554463bf19fa06663df
+current_development_head: 752cb17c460f0cac2644bf00f90844609576aad1
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3282_scanner_worker_promotion
-last_completed_increment: v3282_app_and_scheduled_worker_protected_deployment
+active_increment: level1a_v3282_public_readiness
+last_completed_increment: v3282_app_and_both_workers_protected_readback
 candidate_release: v3.282
-validation_pr: 1417
-validation_branch: codex/level1a-v3282-scanner-20261210
+validation_pr: 1418
+validation_branch: codex/level1a-v3282-readback-20261210
 validation_base: development/salcapa-platform
-validation_head: 1b91778dfca9c77c4d3c375b0f391cd4d2d1c74a
+validation_head: 2adf3ddac189ba57675fadf728d35ead868a3ab9
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_v3281_deployment_or_staff_ui_source
 first_root_failing_gate: wix_paid_order_files_lack_defender_scanned_handoff
 root_cause: wix_form_uploads_and_protected_salcapa_quarantine_are_separate
 repair_head: 0d2f387e3733747fa540e1ed192f263f6d22cd92
-repair_summary: align_five_minute_scanner_worker_to_verified_v3282_image_with_v3281_rollback
+repair_summary: record_exact_v3282_app_and_worker_readback_and_wix_transfer_blocker
 genuine_blockers: wix_key_transfer_activation_first_paid_buyer_acceptance_and_report_issue_open
-next_authorized_step: validate_exact_scanner_candidate_then_run_protected_worker_promotion
+next_authorized_step: secure_site_scoped_wix_key_then_validate_screened_transfer_activation
 deployed_demo_release: v3.282
-deployed_demo_state: v3282_app_and_knowledge_worker_verified_scanner_v3281_wix_transfer_disabled
+deployed_demo_state: v3282_app_and_both_workers_verified_wix_transfer_disabled
 ---
 
 # SalCAPA build continuity
+
+## 10 December 2026 20:27 CST - v3.282 app and both workers verified; Wix transfer held
+
+The guarded app and scheduled knowledge-worker run 48695802113 passed. PR #1417 passed nine check groups at exact head `d40b62b501f515d5fb83a4e8e8d2865c2e92ba07`, merged as `752cb17c460f0cac2644bf00f90844609576aad1`, and protected [scanner run 48698183923](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/48698183923) succeeded. Its log verified v3.281 as the prior scanner image, closed buyer controls, v3.282 app and knowledge worker, then v3.282 scanner image and unchanged job definition. All three protected components now use `sha256:9d73c16db4fcdf7648387e196e7a2ac357163d2e40890921dac62b317fb5cbd1`. The public Wix $1,495 plan and restricted intake are published; their exact connected readback showed no genuine paid order or submission. The one-time Wix site-scoped API token was never stored in the app vault, so the screened-transfer flag stays off. Qualified integrated-report issue and buyer acknowledgment remain separate.
 
 ## 10 December 2026 20:17 CST - v3.282 protected app and scheduled worker; scanner candidate
 
