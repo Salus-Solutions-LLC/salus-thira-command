@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 10 December 2026 20:17 CST
+last_verified_at: 10 December 2026 20:27 CST
 environment: azure_development_demonstration
 deployed_release: v3.282
 deployed_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
@@ -22,10 +22,14 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.281
-genuine_blocker: v3282_scanner_worker_wix_key_transfer_activation_and_first_paid_buyer_acceptance_open_report_issue_separate
+genuine_blocker: v3282_wix_key_transfer_activation_and_first_paid_buyer_acceptance_open_report_issue_separate
 ---
 
 # SalCAPA development demonstration continuity
+
+## 10 December 2026 20:27 CST - v3.282 five-minute scanner worker aligned
+
+PR #1417 passed nine check groups at exact head `d40b62b501f515d5fb83a4e8e8d2865c2e92ba07` and merged as `752cb17c460f0cac2644bf00f90844609576aad1`. Protected [scanner run 48698183923](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/48698183923) succeeded. Its log verified the prior v3.281 scanner image, closed buyer boundary, v3.282 app and knowledge worker, then read back the v3.282 scanner image and unchanged job definition. The app and both workers now use the exact immutable v3.282 image. Wix screened transfer remains off because the site-scoped key is not in the app vault; no genuine Wix paid order or intake submission has been observed. The integrated Cedar report remains unissued.
 
 ## 10 December 2026 20:17 CST - v3.282 app and knowledge worker protected deployment
 
