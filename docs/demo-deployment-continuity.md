@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 09 December 2026 22:45 CST
+last_verified_at: 10 December 2026 19:56 CST
 environment: azure_development_demonstration
 deployed_release: v3.281
 deployed_commit: 9f7ebb47db54959164fde180836a513cdd8c0159
@@ -11,21 +11,25 @@ deployment_workflow_run: 48470422088
 deployment_acceptance: live_runtime_readiness_accepted
 current_stable_release: v3.281
 current_stable_commit: 9f7ebb47db54959164fde180836a513cdd8c0159
-promotion_candidate: v3.281
-promotion_candidate_image_commit: 9f7ebb47db54959164fde180836a513cdd8c0159
-promotion_candidate_image_digest: sha256:266a1ff126c06109d6604461283e1708782b6daa7ad1c19662e33f78bde3caae
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:266a1ff126c06109d6604461283e1708782b6daa7ad1c19662e33f78bde3caae
-promotion_candidate_image_published_at: 09 December 2026 22:08 CST
-promotion_candidate_image_workflow_run: 48468982724
-promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
-promotion_readiness: deployed_awaiting_live_acceptance
+promotion_candidate: v3.282
+promotion_candidate_image_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
+promotion_candidate_image_digest: sha256:9d73c16db4fcdf7648387e196e7a2ac357163d2e40890921dac62b317fb5cbd1
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:9d73c16db4fcdf7648387e196e7a2ac357163d2e40890921dac62b317fb5cbd1
+promotion_candidate_image_published_at: 10 December 2026 19:54 CST
+promotion_candidate_image_workflow_run: 48693672015
+promotion_candidate_image_acceptance: immutable_image_published_not_deployed
+promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.223
-genuine_blocker: v3281_wix_key_transfer_activation_and_first_paid_buyer_acceptance_open_report_issue_separate
+rollback_baseline: v3.281
+genuine_blocker: v3282_deployment_wix_key_transfer_activation_and_first_paid_buyer_acceptance_open_report_issue_separate
 ---
 
 # SalCAPA development demonstration continuity
+
+## 10 December 2026 19:56 CST - v3.282 immutable image published; deployment candidate
+
+Protected [image run 48693672015](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/48693672015) passed and read back immutable registry digest `sha256:9d73c16db4fcdf7648387e196e7a2ac357163d2e40890921dac62b317fb5cbd1` from frozen v3.282 source `0d2f387e3733747fa540e1ed192f263f6d22cd92`. The guarded application activation pins that exact image, checks the v3.281 app and scheduled knowledge worker as current, and retains their exact image for rollback. This is a deployment candidate only; the running app and both workers remain last verified v3.281. The Wix API key and screened-transfer activation, first genuine paid buyer, qualified integrated-report issue, and buyer acknowledgment remain open. No payment, upload, or report issue was repeated.
 
 ## 09 December 2026 22:45 CST - v3.281 app and scanner protected readback
 
