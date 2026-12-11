@@ -11,10 +11,10 @@ active_build_system_issue: 368
 active_increment: level1a_v3282_scanner_worker_promotion
 last_completed_increment: v3282_app_and_scheduled_worker_protected_deployment
 candidate_release: v3.282
-validation_pr: 1416
+validation_pr: 1417
 validation_branch: codex/level1a-v3282-scanner-20261210
 validation_base: development/salcapa-platform
-validation_head: cabada42c80db823cacba554463bf19fa06663df
+validation_head: 1b91778dfca9c77c4d3c375b0f391cd4d2d1c74a
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_v3281_deployment_or_staff_ui_source
 first_root_failing_gate: wix_paid_order_files_lack_defender_scanned_handoff
