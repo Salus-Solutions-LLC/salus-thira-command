@@ -11,10 +11,10 @@ active_build_system_issue: 368
 active_increment: level1a_v3282_application_promotion
 last_completed_increment: v3282_immutable_image_published_and_read_back
 candidate_release: v3.282
-validation_pr: 1415
+validation_pr: 1416
 validation_branch: codex/level1a-v3282-deploy-20261210
 validation_base: development/salcapa-platform
-validation_head: cb9b6956e1ee871e0ff3751e594e828c80f511ca
+validation_head: a127d41606f83f823ee5433645029edb3eb3df07
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_v3281_deployment_or_staff_ui_source
 first_root_failing_gate: wix_paid_order_files_lack_defender_scanned_handoff
