@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 10 December 2026 18:52 CST
+last_verified_at: 10 December 2026 19:56 CST
 current_frozen_release: v3.282
 current_frozen_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
 active_development_branch: development/salcapa-platform
-current_development_head: 0d2f387e3733747fa540e1ed192f263f6d22cd92
+current_development_head: cb9b6956e1ee871e0ff3751e594e828c80f511ca
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3282_immutable_image_publication
-last_completed_increment: v3282_source_frozen_at_checked_merge
+active_increment: level1a_v3282_application_promotion
+last_completed_increment: v3282_immutable_image_published_and_read_back
 candidate_release: v3.282
-validation_pr: 1415
-validation_branch: codex/level1a-v3282-image-20261209
+validation_pr: 1416
+validation_branch: codex/level1a-v3282-deploy-20261210
 validation_base: development/salcapa-platform
-validation_head: 9ae5190f05bd642b832a0a4e3088b11f86959465
+validation_head: a127d41606f83f823ee5433645029edb3eb3df07
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_v3281_deployment_or_staff_ui_source
 first_root_failing_gate: wix_paid_order_files_lack_defender_scanned_handoff
 root_cause: wix_form_uploads_and_protected_salcapa_quarantine_are_separate
 repair_head: 0d2f387e3733747fa540e1ed192f263f6d22cd92
-repair_summary: publish_one_image_from_exact_frozen_v3282_staff_source
+repair_summary: deploy_registry_verified_v3282_app_and_scheduled_worker_with_v3281_rollback
 genuine_blockers: wix_key_transfer_activation_first_paid_buyer_acceptance_and_report_issue_open
-next_authorized_step: validate_exact_image_candidate_then_publish_immutable_image
+next_authorized_step: validate_exact_deployment_candidate_then_run_protected_app_promotion
 deployed_demo_release: v3.281
 deployed_demo_state: v3281_app_and_scanner_verified_wix_transfer_disabled
 ---
 
 # SalCAPA build continuity
+
+## 10 December 2026 19:56 CST - v3.282 image read back; guarded application candidate
+
+PR #1415 merged as `cb9b6956e1ee871e0ff3751e594e828c80f511ca`; protected [run 48693672015](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/48693672015) succeeded and read back immutable registry image `salcapadevb48224acr.azurecr.io/salcapa@sha256:9d73c16db4fcdf7648387e196e7a2ac357163d2e40890921dac62b317fb5cbd1` from frozen v3.282 source `0d2f387e3733747fa540e1ed192f263f6d22cd92`. The app and scheduled knowledge worker remain last verified v3.281; the separate five-minute scanner worker also remains v3.281. This guarded candidate checks those prior images and retains v3.281 rollback. No public Wix key is in the app vault, so the screened-transfer activation stays off. The first genuine paid Wix order, qualified integrated-report issue, and buyer acknowledgment remain open. No charge, file upload, or report issue occurred.
 
 ## 09 December 2026 22:55 CST - v3.282 source frozen; one-image candidate
 
