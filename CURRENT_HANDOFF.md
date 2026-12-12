@@ -200,6 +200,10 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 # Salus Solutions — Current Handoff
 
 
+## 12 December 2026 — Research navigation across 30 disciplines
+
+PR #1425 merged at c3f73ebf63a28c0e21b4ef8478556c13f98fa4ec with 385 unique addresses. The weekly log reconciles the ID count. This list candidate adds 35 addresses across 30 topics for 420 unique destinations. Preserve existing IDs and check the PR for final counts and readback. All remain Unvetted Candidate. Separate Charter and naming review remains open. No runtime or protected action.
+
 ## 12 December 2026 — Local disruption and assistance source links
 
 The work-triggered update adds ten public navigation links for road closures, transit disruptions, local emergency alerts, shelters and cooling centers, and boil-water advisories. Four existing Library entries were extended. Candidate total 385 unique addresses. The weekly log records the access and jurisdiction limits, and the governed PR carries check and merge evidence.
