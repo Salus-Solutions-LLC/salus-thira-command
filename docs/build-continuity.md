@@ -29,6 +29,10 @@ deployed_demo_state: v3283_app_and_both_workers_verified_wix_transfer_enabled
 
 # SalCAPA build continuity
 
+## 12 December 2026 12:19 CST — Combined dashboard image request
+
+v3284_superseded_before_publication: Frozen release/v3.284 at 3a91024709b25f7c28bccf1215500a48dd89bf0d remains immutable. PR #1439 was not merged. Marc requested a single deployment of #1440 and #1442. PR #1444 merged at a62880c99c88af3f4685ab441932f57db91019e6 with no file changes from the approved revision. Verified release/v3.285 at that merge and release guard 49009074862 passed. Publish only this successor and verify its registry digest before application promotion. Keep v3.283 as the live rollback baseline.
+
 ## 12 December 2026 12:00 CST — Combined staff dashboard v3.285 source candidate
 
 PR #1440 merged at 4370c3d0d8c2ee0911484e29da80b269a20e7ec5 from approved head f40cbce059245113788e159edccf7887d4948220. The updated OSINT register and prior handoff were retained. PR #1442 merged at 6f6400102d760d077b77d168bca184d479ce8fae from approved head 239278a732c434ce178bce92848ea8cdca090701. The combined search module matches the tested result. Twelve local checks passed with the four routes and 3,380 projected row shapes. My work, Public research and Knowledge Library use Codex. ADVON planning uses ChatGPT. Leave Review queue unlinked. No private conversation identifiers or assignment data belong in shared source.
