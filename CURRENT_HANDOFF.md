@@ -200,6 +200,10 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 # Salus Solutions — Current Handoff
 
 
+## 11 December 2026 — Official notices and protective research sources
+
+Work-triggered navigation update for public verification, mission and travel advisories, treaty context, hazards and community exposure, and documented facility and transportation incidents. Nine new addresses yield a candidate total of 354. The weekly log records scope and access limits. The PR holds exact merge evidence.
+
 ## 11 December 2026 — Direct satellite imagery viewers
 
 The work-triggered update indexes four direct public viewer links. It adds browser routes to the existing Copernicus Data Space and NASA FIRMS entries and separately identifies NASA Worldview and NOAA GOES. All four viewer pointers remain Unvetted Candidates. The weekly log retains the scope, access limitations and source-count reconciliation.
