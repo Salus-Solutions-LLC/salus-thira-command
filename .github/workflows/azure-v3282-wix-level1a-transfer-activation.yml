@@ -75,6 +75,10 @@ jobs:
             val("SALUS_PACKAGE_SCANNER_ACCEPTED")=="0" and
             val("SALUS_SCAN_QUARANTINE_URL")=="" and
             (val("SALUS_WIX_LEVEL1A_TRANSFER_ENABLED")=="" or val("SALUS_WIX_LEVEL1A_TRANSFER_ENABLED")=="0") and
+            (val("SALUS_SECRET_BACKEND")=="azure" or val("SALUS_SECRET_BACKEND")=="azure_keyvault" or val("SALUS_SECRET_BACKEND")=="keyvault") and
+            (val("SALUS_KEY_VAULT_URL")=="https://salcapa-dev-b48224-kv.vault.azure.net/" or val("SALUS_KEY_VAULT_URL")=="https://salcapa-dev-b48224-kv.vault.azure.net") and
+            val("SALUS_WIX_READ_API_KEY")=="" and
+            (val("SALUS_WIX_READ_API_KEY_KEYVAULT_NAME")=="" or val("SALUS_WIX_READ_API_KEY_KEYVAULT_NAME")=="salus-wix-read-api-key") and
             val("SALUS_LEVEL1A_PILOT_EMAIL")=="" and
             val("SALUS_LEVEL1A_PILOT_OBJECT_ID")=="" and
             val("SALUS_LEVEL1A_SOLO_REVIEWER_EMAIL")=="" and
