@@ -11,11 +11,12 @@ REGISTER = Path(__file__).with_name('SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md')
 def chat_links(ctx):
     # Resolve only after the active user and assignment have been checked.
     result = {}
-    for area in ('ROLLOUT', 'OSINT', 'LIBRARY'):
+    for area in ('ROLLOUT', 'OSINT', 'LIBRARY', 'ADVON'):
         key = f"SALUS_STAFF_CHAT_{ctx['tenant_id']}_{ctx['user_id']}_{area}"
         token = os.environ.get(key, '')
         if re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', token):
-            result[area] = 'codex://threads/' + token
+            prefix = 'https://chatgpt.com/c/' if area == 'ADVON' else 'codex://threads/'
+            result[area] = prefix + token
     return result
 
 
