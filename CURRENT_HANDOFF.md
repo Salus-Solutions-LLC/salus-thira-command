@@ -1,3 +1,7 @@
+## 12 December 2026 10:26 CST - Level 1A Wix tax reconciliation source candidate
+
+PR #1428 merged at `4a272775fdcdc3d5becf7ee7b2fe7a98f5e87b1e` after all four workflow groups passed. Both merged files match the reviewed correction. The fixed $1,495 order check holds inconsistent tax details for review. No Wix rate, price or payment setting changed. Protected run 48931321810 verified screened Wix transfer on v3.282. The latest Wix check returned zero orders and zero intake submissions. First paid journey, screened buyer files, integrated report issue and buyer acknowledgment remain unverified. Freeze and verify v3.283 before promotion. Retain v3.282 for rollback and verify screened transfer after deployment. Keep direct SalCAPA checkout closed.
+
 ## 8 December 2026 — Separate Wix $1,495 paid Level 1A intake route published; end-to-end payment unverified
 
 Marc directed a $1,495 Level 1A Assessment sold through Wix with information and file submission after payment. This is an assessment with one integrated SalCAPA™ client report after qualified issue, not an instant or preliminary screening. This owner direction supersedes the older $1,500 public-price wording for this Wix offer; align the controlled decision and release records before claiming whole-program acceptance.
@@ -201,7 +205,7 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 ## 12 December 2026 — On-demand 30-discipline source search
 
-2026-12-12-W01 screened 30 of 30 disciplines. Candidate increases 420 to 463 addresses across 422 linked IDs. See the weekly log for 43 additions, coverage boundaries and unresolved work. Check the associated PR for tested merge identity, successful checks and readback before treating totals as authoritative. No deployment, source qualification, connector or protected access. Next scheduled run remains 14 December 2026.
+PR #1430 automatic merge paused after the base advanced via #1429. The refreshed candidate requires current checks and approval from Marc. 2026-12-12-W01 screened 30 of 30 disciplines. Candidate increases 420 to 463 addresses across 422 linked IDs. See the weekly log for 43 additions, coverage boundaries and unresolved work. Check the associated PR for tested merge identity, successful checks and readback before treating totals as authoritative. No deployment, source qualification, connector or protected access. Next scheduled run remains 14 December 2026.
 
 ## 12 December 2026 — Intelligence and research coverage
 
