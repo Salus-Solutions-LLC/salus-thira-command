@@ -1,3 +1,7 @@
+## 12 December 2026 10:38 CST — v3.283 tax correction frozen
+
+PR #1429 merged at `89f1961441347bbc9a68bb3786779815b930d9d9` with identical checked files. The release branch matches that commit. This candidate requests one protected image and registry readback. The last verified deployed version remains v3.282. Preserve the price, screened Wix transfer, rollback and separate buyer acceptance.
+
 ## 12 December 2026 10:26 CST - Level 1A Wix tax reconciliation source candidate
 
 PR #1428 merged at `4a272775fdcdc3d5becf7ee7b2fe7a98f5e87b1e` after all four workflow groups passed. Both merged files match the reviewed correction. The fixed $1,495 order check holds inconsistent tax details for review. No Wix rate, price or payment setting changed. Protected run 48931321810 verified screened Wix transfer on v3.282. The latest Wix check returned zero orders and zero intake submissions. First paid journey, screened buyer files, integrated report issue and buyer acknowledgment remain unverified. Freeze and verify v3.283 before promotion. Retain v3.282 for rollback and verify screened transfer after deployment. Keep direct SalCAPA checkout closed.
