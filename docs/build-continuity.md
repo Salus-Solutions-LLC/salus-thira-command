@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 10:53 CST
+last_verified_at: 12 December 2026 11:14 CST
 current_frozen_release: v3.283
 current_frozen_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
 active_development_branch: development/salcapa-platform
-current_development_head: dbf9e806c5f4fb3c4e726f6df831b7f456233db6
+current_development_head: ea0dafec9aa5f8a612524ba08979e34d4398772a
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3283_application_promotion
-last_completed_increment: v3283_immutable_image_published_and_read_back
-candidate_release: v3.283
-validation_pr: 1434
-validation_branch: codex/level1a-v3283-deploy-20261212
+active_increment: research_planning_v3284_staff_source_candidate
+last_completed_increment: v3283_app_both_workers_and_screened_wix_transfer_verified
+candidate_release: v3.284
+validation_pr: pending
+validation_branch: codex/research-planning-v3284-source-20261212
 validation_base: development/salcapa-platform
-validation_head: f32b0ad45f5a04f53c22234e49f2488e3b0ad607
+validation_head: pending_exact_source_candidate_head
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: none_in_tax_reconciliation
-first_root_failing_gate: wix_tax_detail_validation
-root_cause: inconsistent_tax_detail_not_checked
-repair_head: 89f1961441347bbc9a68bb3786779815b930d9d9
-repair_summary: deploy_verified_v3283_tax_correction_with_v3282_rollback
-genuine_blockers: first_paid_journey_and_report_issue_pending
-next_authorized_step: validate_exact_deployment_candidate_then_run_protected_app_promotion
-deployed_demo_release: v3.282
-deployed_demo_state: v3282_app_and_both_workers_verified_wix_transfer_enabled
+failed_workflows: none_in_v3283_protected_deployment
+first_root_failing_gate: dashboard_not_in_v3283_frozen_source
+root_cause: staff_workspace_merged_after_freeze
+repair_head: ea0dafec9aa5f8a612524ba08979e34d4398772a
+repair_summary: label_merged_research_planning_workspace_v3284
+genuine_blockers: staff_routing_live_verification_and_first_paid_journey_open
+next_authorized_step: validate_exact_v3284_source_before_freeze
+deployed_demo_release: v3.283
+deployed_demo_state: v3283_app_and_both_workers_verified_wix_transfer_enabled
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 11:14 CST — v3.283 deployed and Wix transfer restored
+
+The approved tax correction holds inconsistent orders for review at the fixed $1,495 price. No payment should be repeated. Frozen source 89f1961441347bbc9a68bb3786779815b930d9d9 was registry verified at sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2 in run 49000172488. PR #1434 merged at 0dea3b03dd6b4ebccfc5ab2409514bb8460b754b. Run 49001076163 verified the app, sign-in, temporary job cleanup and scheduled worker. PR #1435 merged at cf44598b20fb2c505a79efad71208d15ed7cfc56. Run 49002137993 verified the scanner image with unchanged protected definition. PR #1436 merged at ea0dafec9aa5f8a612524ba08979e34d4398772a. Run 49002305919 verified Defender, quarantine, alert route and managed key access before restoring screened Wix paid-order transfer. Direct readback returned v3.283, OIDC and closed direct purchase. Anonymous Web Links returned 401. Retain v3.282 rollback. A genuine paid journey, staff Web Links readback and qualified report issue remain separate.
+
+Dashboard source #1432 merged at dbf9e806c5f4fb3c4e726f6df831b7f456233db6 after the freeze. The v3.284 candidate labels that source. A synthetic session test verified assignment scope, three private chat mappings, audit exclusion of the IDs and Protected Member denial. My work points to Roll-out, Public research to OSINT Links and Connectors, and Knowledge Library to Knowledge Library Build. No case data is sent. Desktop launch was blocked by browser policy. Live per-user configuration and signed-in checks remain open. ADVON and review have no verified chat. Preserve the restricted operational records, Knowledge Documents hold and independent issue decision. The release must retain screened Wix transfer after guarded worker verification.
 
 ## 12 December 2026 10:53 CST — v3.283 registry readback and deployment candidate
 
