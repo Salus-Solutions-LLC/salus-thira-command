@@ -1,4 +1,6 @@
-# Salus OSINT Sources or Library
+<a id="salus-osint-sources-or-library"></a>
+
+# Salus Intelligence & Research Library
 
 **Authority:** SAL-D120–SAL-D124 and SAL-D127, Marc's 2–3 November 2026 directions. **Handling:** Salus Internal Confidential. **Scope:** source discovery, weekly and work-triggered expansion, worldwide endpoint registration, pre-review candidate collection and research support across authorized Salus strategy, methods, assessments, services, Protection Advisor, SalINTEL™, SalTHIRA™, SalOPS™, SalCAPA™, reports, operations and governed learning. This library is a member-neutral navigation, applicability and candidate-handling standard. It is not proof that a source was searched, a linked page was read, a finding was verified, a monitor was deployed or a Protected Member report was released.
 
@@ -34,7 +36,15 @@ The active weekly automation conducts a fresh worldwide source-discovery and reg
 
 For every new white paper, customer inquiry, Protection Advisor Part 1, consented Part 2, assessment, research question, project, service, method, strategy or materially inferred topic, identify related source families and competent original sources, search using member-neutral topic abstractions, and add every materially useful new address to a governed candidate register update. Record the work type, topic label, boundary, duplicates, barriers and unresolved queue. Inferred topics are discovery leads, not Member facts or findings; do not expose Member or Salus-confidential detail in public queries without separate authority. [SAL-D124]
 
-## Required public-source families and entry points
+## OSINT Sources & Connectors
+
+The table lists public discovery routes and tools. A link, feed, viewer or documented API carries no connector status. Record actual connector authorization, scope, configuration, last successful run and failures separately in the authorized service record. Absent that evidence, mark status unverified. Apply the tool controls below.
+
+Use the Knowledge Library in parallel for internal work under its own permissions. Keep original evidence, restricted task comparisons and qualified reusable learning separate. The [Charter](SALUS_PROGRAM_CHARTER.md#salus-intelligence--research-library-salus-research-30-001) defines the discipline checklist and six requirements.
+
+<a id="required-public-source-families-and-entry-points"></a>
+
+### Public-source families and entry points
 
 | ID | Source family and authoritative entry point | Primary use and required qualification |
 |---|---|---|
@@ -83,6 +93,13 @@ For every new white paper, customer inquiry, Protection Advisor Part 1, consente
 | OSINT-043 | [USAGov state and local government directory](https://www.usa.gov/state-local-governments), [NYPD Find Your Precinct and Sector](https://www.nyc.gov/site/nypd/bureaus/patrol/find-your-precinct.page), [National 911 Program guidance](https://www.911.gov/calling-911/frequently-asked-questions/), Community intelligence — [United Way 211](https://211.org/) | Resolve the serving agency and verify public station and dispatch contacts from its official website. Station proximity does not establish jurisdiction. |
 | OSINT-044 | Infrastructure resilience — [ASCE infrastructure report card](https://infrastructurereportcard.org/), Business continuity — [Ready.gov continuity plan](https://www.ready.gov/sites/default/files/2020-03/business-continuity-plan.pdf) | Compare condition trends with current public operator reliability reports. Test recovery assumptions against exercises and current standards. Template completion cannot demonstrate readiness. |
 | OSINT-045 | Insurance and loss intelligence — [US Treasury homeowners insurance analysis](https://home.treasury.gov/news/press-releases/jy2791) | Check underlying study period and exclusions against current state insurance data. |
+
+## Location, incident and planning coverage
+
+- **Location profile.** Resolve government, public safety, health and emergency care, transport, communications, utilities, environment, language and cultural context, accessibility, law, emergency management, events, economy, historical disruptions and recovery. Check jurisdiction, timestamp and present availability directly with the competent issuer. Include accommodation, food inspections, pharmacies, medical transport, interpretation, veterinary support, construction and community assistance where applicable.
+- **Incident comparison.** Search official reviews of government and diplomatic protection, public gatherings, corporate crises, schools, workplaces, hospitals, disasters, transport, industrial incidents, public services, telecommunications, emergency management, communications, evacuation, sheltering, continuity, humanitarian response, pandemics and organizational decisions. Preserve conflicting conclusions and limitations in the authorized record.
+- **Planning calendar.** Screen elections, transitions, summits, conferences, sport, religious observances, holidays, school terms, transport changes, strikes, construction, effective dates, weather seasons, utility work, anniversaries and economic announcements. Confirm changes with organizers and issuers. Public events alone imply no adverse intent. Keep private schedules out of this index.
+- **Local expansion.** Seek competent licensing bodies, courts, enforcement and charity registers, corporate authorities, official tourism and convention calendars and destination-specific guidance from multiple governments. Retain only lawful, necessary information. Check jurisdiction and current status before drawing conclusions.
 
 ## Additional standing source families
 

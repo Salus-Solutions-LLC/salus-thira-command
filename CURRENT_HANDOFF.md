@@ -199,6 +199,10 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 # Salus Solutions — Current Handoff
 
+## 12 December 2026 — Intelligence and research coverage
+
+PR #1426 merged at 112202075d0137c0b7813430677d949473099d19 after nine workflows passed. All 14 successful jobs checked out the tested merge and ten guarded jobs skipped. Readback matched the tested tree, 420 unique addresses across 382 endpoint IDs, 35 new and none changed, superseded or classified unavailable. All additions remain Unvetted Candidate. SALUS-RESEARCH-30-001 records Marc’s approved scope, six research requirements, 30 disciplines, location and incident coverage, calendar horizons and the distinct Knowledge Library role. Existing filenames and IDs remain stable. Verify the separate policy PR head, required checks, owner approval and merge readback before claiming adoption. No source qualification, protected execution, deployment, scheduling change or connector activation.
+
 
 ## 12 December 2026 — Research navigation across 30 disciplines
 
