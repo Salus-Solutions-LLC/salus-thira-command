@@ -73,6 +73,18 @@ class ResearchTest(unittest.TestCase):
             self.assertEqual({'OSINT':'codex://threads/'+token},self.read(1)['chats'])
             self.assertRaises(PermissionError,self.read,4)
 
+    def test_advon_chat_scope(self):
+        token='22222222-3333-4444-5555-666666666666'
+        key='SALUS_STAFF_CHAT_1_5_ADVON'
+        with patch.dict('os.environ',{key:token},clear=True):
+            self.assertNotIn('chats',self.read())
+            self.assertEqual({'ADVON':'https://chatgpt.com/c/'+token},self.read(1)['chats'])
+            self.assertRaises(PermissionError,self.read,4)
+        for env in ({key:token+'?case=41'}, {key:'https://example.invalid/'},
+                    {'SALUS_STAFF_CHAT_1_6_ADVON':token}, {'SALUS_STAFF_CHAT_2_5_ADVON':token}):
+            with patch.dict('os.environ',env,clear=True):
+                self.assertEqual({},self.read(1)['chats'])
+
     def test_page(self):
         self.assertEqual(1,search_register('| CLINIC-F94DD22E0DCB | Example | Asia | Weather |','')['total'])
         md='\n'.join('| GEO-%03d | Example | Asia | Weather |'%i for i in range(27))
