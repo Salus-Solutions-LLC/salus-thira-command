@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 10 December 2026 20:27 CST
+last_verified_at: 12 December 2026 10:26 CST
 current_frozen_release: v3.282
 current_frozen_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
 active_development_branch: development/salcapa-platform
-current_development_head: 752cb17c460f0cac2644bf00f90844609576aad1
+current_development_head: 4a272775fdcdc3d5becf7ee7b2fe7a98f5e87b1e
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3282_public_readiness
-last_completed_increment: v3282_app_and_both_workers_protected_readback
-candidate_release: v3.282
-validation_pr: 1418
-validation_branch: codex/level1a-v3282-readback-20261210
+active_increment: level1a_v3283_wix_tax_reconciliation
+last_completed_increment: v3282_wix_screened_transfer_verified_tax_hold_source_merged
+candidate_release: v3.283
+validation_pr: pending
+validation_branch: codex/level1a-v3283-source-20261212
 validation_base: development/salcapa-platform
-validation_head: 2adf3ddac189ba57675fadf728d35ead868a3ab9
+validation_head: pending_exact_source_candidate_head
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: none_in_v3281_deployment_or_staff_ui_source
-first_root_failing_gate: wix_paid_order_files_lack_defender_scanned_handoff
-root_cause: wix_form_uploads_and_protected_salcapa_quarantine_are_separate
-repair_head: 0d2f387e3733747fa540e1ed192f263f6d22cd92
-repair_summary: record_exact_v3282_app_and_worker_readback_and_wix_transfer_blocker
-genuine_blockers: wix_key_transfer_activation_first_paid_buyer_acceptance_and_report_issue_open
-next_authorized_step: secure_site_scoped_wix_key_then_validate_screened_transfer_activation
+failed_workflows: none_in_tax_reconciliation
+first_root_failing_gate: wix_tax_detail_validation
+root_cause: inconsistent_tax_detail_not_checked
+repair_head: 4a272775fdcdc3d5becf7ee7b2fe7a98f5e87b1e
+repair_summary: hold_inconsistent_wix_tax_details_for_review
+genuine_blockers: first_paid_journey_and_report_issue_pending
+next_authorized_step: validate_v3283_source_then_freeze_and_promote
 deployed_demo_release: v3.282
-deployed_demo_state: v3282_app_and_both_workers_verified_wix_transfer_disabled
+deployed_demo_state: v3282_app_and_both_workers_verified_wix_transfer_enabled
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 10:26 CST - Level 1A Wix tax reconciliation source candidate
+
+PR #1428 merged at `4a272775fdcdc3d5becf7ee7b2fe7a98f5e87b1e` after all four workflow groups passed. Both merged files match the reviewed correction. The fixed $1,495 order check holds inconsistent tax details for review. No Wix rate, price or payment setting changed. Protected run 48931321810 verified screened Wix transfer on v3.282. The latest Wix check returned zero orders and zero intake submissions. First paid journey, screened buyer files, integrated report issue and buyer acknowledgment remain unverified. Freeze and verify v3.283 before promotion. Retain v3.282 for rollback and verify screened transfer after deployment. Keep direct SalCAPA checkout closed.
 
 ## 10 December 2026 20:27 CST - v3.282 app and both workers verified; Wix transfer held
 
