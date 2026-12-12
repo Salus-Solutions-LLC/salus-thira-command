@@ -91,6 +91,10 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 Four direct viewer addresses identified from a member-neutral public request for free, current satellite imagery. Recorded against governed base `75666c417293b984bbe2926a535056a0d2a6a2ec`. Copernicus MET-003 and NASA FIRMS HAZ-010 retain their existing IDs and routes. NASA Worldview MET-026 and NOAA GOES HAZ-019 are distinct viewer records. The scope is public navigation for environmental and hazard context. No place-specific URL, account, API execution, download or image qualification was used. The proposed register count is 345 unique addresses across 315 IDs, up from 341 across 313. Four newly indexed addresses, zero changed, superseded or classified unavailable. The governed PR carries exact checks and merge readback.
 
+## 11 December 2026 — Work-triggered official notices and protective research links
+
+Member-neutral follow-up on public post verification, official mission and travel notices, treaty context, flood and community exposure, facility records and documented incident lessons. Governed base `065bbff6f9d1a2b3deb2279213c0ad8b4a73834a`. Reviewed publisher entry points, verified the CAROL address through NTSB guidance when interactive content did not extract, and used the State Department finder after an alternate embassy directory returned a retrieval error. The existing CDC CERC pointer and Treaty Collection record were extended in scope; related Library entries were updated. Nine new addresses yield a candidate total of 354 across 323 IDs, with zero prior addresses changed, superseded or classified unavailable. All additions remain Unvetted Candidate. The governed PR holds checks and merge evidence.
+
 ## Work-triggered topic-expansion queue
 
 For every new white paper, customer inquiry, Protection Advisor Part 1, consented Part 2, assessment and other material explicit or inferred topic, record candidate addresses here until they are reconciled into a governed register update. Use member-neutral topic labels and never place Protected Member or Salus-confidential detail in this shared ledger.
