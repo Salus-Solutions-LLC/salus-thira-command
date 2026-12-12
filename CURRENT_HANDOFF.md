@@ -200,6 +200,10 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 # Salus Solutions — Current Handoff
 
 
+## 11 December 2026 — Operational source navigation expansion
+
+The work-triggered update adds public navigation for airport and airspace status, power and energy reliability, carrier coverage, emergency care and public agency jurisdiction. Related FAA, EIA and IEA records were extended. The candidate register has 375 unique addresses. The discovery log records access and scope limits, and the governed PR records exact check and merge evidence.
+
 ## 11 December 2026 — Official notices and protective research sources
 
 Work-triggered navigation update for public verification, mission and travel advisories, treaty context, hazards and community exposure, and documented facility and transportation incidents. Nine new addresses yield a candidate total of 354. The weekly log records scope and access limits. The PR holds exact merge evidence.
