@@ -203,6 +203,10 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 # Salus Solutions — Current Handoff
 
+## 12 December 2026 — On-demand 30-discipline source search
+
+PR #1430 automatic merge paused after the base advanced via #1429. The refreshed candidate requires current checks and approval from Marc. 2026-12-12-W01 screened 30 of 30 disciplines. Candidate increases 420 to 463 addresses across 422 linked IDs. See the weekly log for 43 additions, coverage boundaries and unresolved work. Check the associated PR for tested merge identity, successful checks and readback before treating totals as authoritative. No deployment, source qualification, connector or protected access. Next scheduled run remains 14 December 2026.
+
 ## 12 December 2026 — Intelligence and research coverage
 
 PR #1426 merged at 112202075d0137c0b7813430677d949473099d19 after nine workflows passed. All 14 successful jobs checked out the tested merge and ten guarded jobs skipped. Readback matched the tested tree, 420 unique addresses across 382 endpoint IDs, 35 new and none changed, superseded or classified unavailable. All additions remain Unvetted Candidate. SALUS-RESEARCH-30-001 records Marc’s approved scope, six research requirements, 30 disciplines, location and incident coverage, calendar horizons and the distinct Knowledge Library role. Existing filenames and IDs remain stable. Verify the separate policy PR head, required checks, owner approval and merge readback before claiming adoption. No source qualification, protected execution, deployment, scheduling change or connector activation.
