@@ -1,3 +1,11 @@
+## 12 December 2026 — Assessment master approval and controlled succession
+
+Marc approved all four version 1.2 Word masters for controlled bundle 1.4. The exact registry is `templates/assessment_word_templates_manifest.json` (SHA-256 `7469b3dd9a0356f4b562a81ed8d14e80cf554b33c8a429fd36ed438cabf24a1a`). The verification record in `templates/assessment_word_format_verification.json` covers 34 linked Heading 1 entries across 29 pages. The guide v1.0, checklist and blank startup form retain their registered hashes. SalCAPA™ remains the single integrated client report. SalINTEL™, SalTHIRA™ and SalOPS™ remain internal.
+
+Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revision approval, successful checks, governed merge and verified activation of 1.4. Once the active index and receipt match this promoted registry and all seven hashes pass, use 1.4 for future assessments. Preserve previous bundles for rollback, issued reports, the original clock and all existing holds.
+
+Record the merge and activation readback before declaring the switch complete. SAL-D155 lesson learned and reused here — verify the final saved update setting and refresh contents read-only in Word. Repeat after populating each report.
+
 ## 12 December 2026 11:14 CST — v3.283 deployed and Wix transfer restored
 
 The approved tax correction holds inconsistent orders for review at the fixed $1,495 price. No payment should be repeated. Frozen source 89f1961441347bbc9a68bb3786779815b930d9d9 was registry verified at sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2 in run 49000172488. PR #1434 merged at 0dea3b03dd6b4ebccfc5ab2409514bb8460b754b. Run 49001076163 verified the app, sign-in, temporary job cleanup and scheduled worker. PR #1435 merged at cf44598b20fb2c505a79efad71208d15ed7cfc56. Run 49002137993 verified the scanner image with unchanged protected definition. PR #1436 merged at ea0dafec9aa5f8a612524ba08979e34d4398772a. Run 49002305919 verified Defender, quarantine, alert route and managed key access before restoring screened Wix paid-order transfer. Direct readback returned v3.283, OIDC and closed direct purchase. Anonymous Web Links returned 401. Retain v3.282 rollback. A genuine paid journey, staff Web Links readback and qualified report issue remain separate.

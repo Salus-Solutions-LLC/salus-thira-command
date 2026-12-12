@@ -1,73 +1,69 @@
 {
   "schema": "salus-controlled-assessment-templates-1",
-  "version": "1.3",
-  "authority": "Owner-directed format-only controlled successor; staged pending exact-revision approval, checked promotion and matching activation",
-  "source_base": "d14bbb3f1dc9a450a44a5eb0b9a16d014a85f36d",
+  "version": "1.4",
+  "authority": "Marc approved all four exact version 1.2 Word files on 12 December 2026. Require checked revision promotion and matching local activation.",
+  "source_base": "8348dcf5e3ce00e9b350fd905219693cfd015fe5",
   "activation": "Require governed promotion receipt and matching local manifest before use as the default baseline; do not infer activation from this file alone",
   "assets": [
     {
       "id": "SAL-TPL-SALCAPA-001",
       "product": "SalCAPA",
-      "version": "1.1",
+      "version": "1.2",
       "file": "SalCAPA_Integrated_Assessment_Template.docx",
-      "sha256": "bd71bcf67181a5476a91885f9d3359f8e33dc326da764c275420c19bfc36adf8",
+      "sha256": "4e25440b9bc6124b95ba157e79979c38cf082103ce56dd4366c6d390ad4a0a1b",
       "role": "integrated client report",
       "pages": 10,
       "sections": 3,
       "native_content_controls": 23,
-      "native_hyperlinks": 8,
-      "native_pdf_sha256": "a2a0e292c11e7d630882e999b96ebfd04df606046bec77061c77f728450158e2",
+      "native_hyperlinks": 9,
+      "native_pdf_sha256": "0a1a2af30173cc4112aa6509a03467a4bdc40cd40289e18571be981be087ea35",
       "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
-      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied",
-      "cover_clearance_lower_bound_points": 44.94
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
     },
     {
       "id": "SAL-TPL-SALINTEL-001",
       "product": "SalINTEL",
-      "version": "1.1",
+      "version": "1.2",
       "file": "SalINTEL_Internal_Evidence_Template.docx",
-      "sha256": "29afbeab9d8c2382b8f75a5a58e568a37ec4a4b147982bae3074af3bf3467b45",
-      "role": "restricted internal authoring record",
-      "pages": 4,
-      "sections": 3,
-      "native_content_controls": 0,
-      "native_hyperlinks": 0,
-      "native_pdf_sha256": "6a30bfd2a5b0ada12a3654abc1fb85a75dbb70b7cab13cc2e35932b54b8ec7af",
-      "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
-      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied",
-      "cover_clearance_lower_bound_points": 44.94
-    },
-    {
-      "id": "SAL-TPL-SALTHIRA-001",
-      "product": "SalTHIRA",
-      "version": "1.1",
-      "file": "SalTHIRA_Internal_Risk_Template.docx",
-      "sha256": "8598154937c68cdebc925c1d11fa50cbb8596e78b0248075a996ff3e17500874",
-      "role": "restricted internal authoring record",
-      "pages": 7,
-      "sections": 3,
-      "native_content_controls": 0,
-      "native_hyperlinks": 0,
-      "native_pdf_sha256": "bc1a08bcc50f1bfdf463fa8497896f8d747e57ca16856f1ed5aa0ae21671db87",
-      "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
-      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied",
-      "cover_clearance_lower_bound_points": 44.94
-    },
-    {
-      "id": "SAL-TPL-SALOPS-001",
-      "product": "SalOPS",
-      "version": "1.1",
-      "file": "SalOPS_Internal_Options_Template.docx",
-      "sha256": "e0ee01631a6b4d24dad7770b679386ab73a8da5fac06f24cd8601e4902701bcb",
+      "sha256": "391e323d494295187557b20458ada5c9f164819eb336e958f09968f4a03e4fd0",
       "role": "restricted internal authoring record",
       "pages": 5,
       "sections": 3,
       "native_content_controls": 0,
-      "native_hyperlinks": 0,
-      "native_pdf_sha256": "17001d75ed40747940deac02b046f0424bb866d33b7df949888cd11514867b75",
+      "native_hyperlinks": 6,
+      "native_pdf_sha256": "a158685bedad61991f05d49d13d32bf9ba4f009b120dba20dc49e25380255507",
       "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
-      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied",
-      "cover_clearance_lower_bound_points": 45.06
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+    },
+    {
+      "id": "SAL-TPL-SALTHIRA-001",
+      "product": "SalTHIRA",
+      "version": "1.2",
+      "file": "SalTHIRA_Internal_Risk_Template.docx",
+      "sha256": "944a52ee586863d086172ebb48a4a1a4d6d19507141f6e202dda674c6629b056",
+      "role": "restricted internal authoring record",
+      "pages": 8,
+      "sections": 3,
+      "native_content_controls": 0,
+      "native_hyperlinks": 11,
+      "native_pdf_sha256": "0f70ebb86052a44d395c18a4e74bdb7d94198f361944cb236619bcb1b611db7a",
+      "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
+    },
+    {
+      "id": "SAL-TPL-SALOPS-001",
+      "product": "SalOPS",
+      "version": "1.2",
+      "file": "SalOPS_Internal_Options_Template.docx",
+      "sha256": "5882549d24f41d044efdc1d62517b78dd2a57ef55264fbdea0eb6e18a4c25845",
+      "role": "restricted internal authoring record",
+      "pages": 6,
+      "sections": 3,
+      "native_content_controls": 0,
+      "native_hyperlinks": 8,
+      "native_pdf_sha256": "0d1c97fb318fb9847da48f60fb0c201fde03fbae7c8809fe0be1fc6929c0d706",
+      "master_handling": "Hash-verified and read-only; copy into restricted task before editing",
+      "assessment_acceptance": "Unpopulated authoring asset only; no case qualification or release implied"
     }
   ],
   "startup_assets": [
@@ -87,10 +83,10 @@
     "Source-basis and human qualification/issue gates",
     "One financial worksheet; no prefilled approvals or invented client values"
   ],
-  "native_verification": "One isolated native Word batch: fields refreshed and financial input edited/restored in memory; source files not saved. All 26 revised native-rendered pages individually inspected at reading resolution. Page sequence, branded footers, blank second-page body/header, typography and cover clearance verified. Exact preservation and deterministic regeneration independently passed.",
+  "native_verification": "Reopened and refreshed all four in Word. Verified all 34 Heading 1 entries, bookmarks and page numbers against Word and rendered destinations. Reviewed 29 pages.",
   "field_handling": "Live PAGE/NUMPAGES fields and update-on-open retained; final populated working report needs its own refresh/save/export verification",
   "scope_limit": "Controlled authoring readiness only, not completed research, qualified assessment, enterprise runtime deployment or proven 24-hour performance",
-  "change_scope": "Bundle 1.3 corrects typography, heading colors and cover clearance in all four version 1.1 Word masters. Related header font and missing footer-brand defects are also corrected. Page 2 is body/header blank with the required branded footer. Substantive paragraphs, analytical tables, 23 financial controls, section geometry, navigation, startup guide v1.0, checklist and form are preserved. Historical bundles remain immutable.",
+  "change_scope": "Native Word contents on page 3 covering every Heading 1. Replaces the integrated reading route. Heading 1 through 3 use Arial #17365D. Startup assets unchanged.",
   "required_startup_references": [
     {
       "id": "SAL-GUIDE-ASSESSMENT-24H-001",
@@ -107,9 +103,9 @@
     }
   ],
   "predecessor": {
-    "version": "1.2",
-    "manifest_sha256": "a8e988eb14635a377c5ee0a5fe9123603b3ea0fa679b063cb256a841e710e81d",
-    "readiness": "Historical activation preserved; current readiness blocked by confirmed formatting defects. Superseded readiness claims are not acceptance evidence."
+    "version": "1.3",
+    "manifest_sha256": "bd2430684bd3f66422e69e041eb973bdb050d671c8fc96af2e0c714b8fd4588b",
+    "readiness": "Remains active until verified successor activation. Retain for rollback."
   },
   "format_verification": {
     "record": "templates/assessment_word_format_verification.json",
@@ -117,8 +113,7 @@
     "header_footer": "Arial 10",
     "title_headings": "Arial Salus blue 17365D",
     "cover_clearance_required_points": 36,
-    "second_page": "Body/header blank; aligned approved branded footer and live page fields retained",
-    "pdf_quantization": "Word exports nominal 10 pt at 9.96 PDF units; separate exact-DOCX nominal font audit passed. No font shrinking applied."
+    "second_page": "Body/header blank; aligned approved branded footer and live page fields retained"
   },
   "brand_asset": {
     "file": "proposals/assessment_delivery_templates/assets/salus-footer-lockup.png",
