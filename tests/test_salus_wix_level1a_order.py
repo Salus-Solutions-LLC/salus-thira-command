@@ -179,3 +179,31 @@ def test_wix_member_readback_uses_pinned_site_and_email():
                                        api_key='protected-key',
                                        client=client) == 'buyer@example.com'
 
+
+
+@pytest.mark.parametrize('subtotal,total,tax,accept', [
+    ('1495.00', '1599.65', {'amount': '104.65', 'includedInPrice': False}, False),
+    ('1400.00', '1495.00', {'amount': '95.00', 'includedInPrice': True}, False),
+    ('1495.00', '1495.00', {'amount': '0.00'}, True),
+    ('1495.00', '1496.00', None, False),
+    ('1495.00', '1496.00', {'amount': '1.00'}, False),
+    ('1495.00', '1496.00', {'amount': '1.00', 'includedInPrice': True}, False),
+    ('1495.00', '1496.00', {'amount': '1.01', 'includedInPrice': False}, False),
+    ('1495.00', '1494.00', {'amount': '-1.00', 'includedInPrice': False}, False),
+    ('1495.00', '1495.00', {'amount': '1.00', 'includedInPrice': False}, False),
+    ('1495.00', '1495.00', {'amount': '0.001', 'includedInPrice': False}, False),
+    ('1495.00', '1495.00', {'amount': 'NaN'}, False),
+])
+def test_hold_wix_tax_discrepancies(subtotal, total, tax, accept):
+    order = paid_order()
+    order['pricing']['singlePaymentForDuration']['unit'] = 'YEAR'
+    price = order['pricing']['prices'][0]['price']
+    price.update(subtotal=subtotal, total=total, tax=tax)
+    def verify():
+        return verify_wix_level1a_paid_order(order, order_id='order-1',
+                                             member_id='member-1')
+    if accept:
+        assert str(verify().amount) == total
+    else:
+        with pytest.raises(WixOrderVerificationError):
+            verify()
