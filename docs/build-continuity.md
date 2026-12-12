@@ -11,7 +11,7 @@ active_build_system_issue: 368
 active_increment: level1a_v3283_application_promotion
 last_completed_increment: v3283_immutable_image_published_and_read_back
 candidate_release: v3.283
-validation_pr: 1433
+validation_pr: 1434
 validation_branch: codex/level1a-v3283-deploy-20261212
 validation_base: development/salcapa-platform
 validation_head: f32b0ad45f5a04f53c22234e49f2488e3b0ad607
