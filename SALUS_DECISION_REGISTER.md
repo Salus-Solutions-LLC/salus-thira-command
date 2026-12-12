@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## SALUS-RESEARCH-30-001 — Intelligence and research coverage
+
+Marc approved the direction on 12 December 2026. Effective on governed promotion, use Salus Intelligence & Research Library as the display title and OSINT Sources & Connectors as its public-source section. Require worldwide development, assignment-driven expansion, historical learning, contrary research, forward planning and source lifecycle controls across the Charter's 30 disciplines. Preserve separate Knowledge Library rights and task-specific consideration, human qualification and issue controls. SAL-D140 remains confined to routine list changes. No runtime activation, new cost or deployment.
+
 ## SALUS-LEVEL1A-WIX-1495-20261208 — Current paid assessment route
 
 **Owner direction, 8 December 2026; governed promotion pending.** Marc set the public Level 1A Assessment offer at $1,495, connected Wix and Stripe, and directed a buyer journey of payment followed by information and authorized-file submission for a full assessment. This supersedes the historical $1,500 Access price and four-customer-report promise for the current Wix offer only; old orders and issued records are unchanged. One integrated SalCAPA™ client report follows qualified review and separate issue; the other three functions remain internal records. Wix native Pricing Plans and its purchaser-restricted intake are the current public route. The protected SalCAPA Stripe receipt and report workspace are separate and are not automatically unlocked by Wix payment. Do not claim a live successful payment or accepted paid-buyer handoff until the exact new order, entitlement, intake and staff process are verified. The governing implementation text is [SALUS-LEVEL1A-WIX-1495-20261208](SALUS_PROGRAM_CHARTER.md#current-level-1a-assessment-wix-offer-salus-level1a-wix-1495-20261208).

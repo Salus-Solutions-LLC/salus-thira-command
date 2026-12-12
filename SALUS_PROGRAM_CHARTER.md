@@ -980,6 +980,64 @@ Maintain one governed evidence-to-decision-to-proof chain and existing same-leve
 
 **Review and change gate.** First specify and test the behind-the-scenes red-team review using existing data and approved artifacts. Compare current questionnaire field/branch logic and actual report outputs against the approved Protection Advisor example and controlled Level 1 requirements before proposing edits. Add, remove or change a question only after a documented, decision-changing gap, Member burden/privacy assessment, source-to-report impact review, qualified human approval, exact-version QA, accessibility and governed release authorization. Do not silently alter historical answers, approved findings, stored engagement identities, offers or agreements. Preserve the distinction between anonymous Protection Advisor Part 1, consented Part 2 and the paid Level 1 assessment intake. **No live questionnaire, software, price, package or Member record change is authorized by this decision alone.**
 
+## Salus Intelligence & Research Library [SALUS-RESEARCH-30-001]
+
+Use the [Salus Intelligence & Research Library](SALUS_OSINT_SOURCES_LIBRARY.md) for external discovery and the Knowledge Library for authorized internal evidence. OSINT Sources & Connectors is the public-source section. Existing OSINT Library names, file paths, endpoint IDs, scheduled task and historical records retain their meaning. Apply SAL-D120 through SAL-D124, SAL-D127, SAL-D133 and SAL-D140. No change to the six-step method, source qualification, costs, access or release gates.
+
+### Six research requirements
+
+1. **Global source development.** Maintain the UN and M49 baseline and resolve national, territorial, tribal, subnational, local and operator authorities as applicable. Start with the five priorities of historical investigations, after-action reports, international intelligence, behavioral research and forward-looking intelligence. Screen all 30 disciplines below. Record the SAL-D120 disposition for each, search applicable families and preserve unresolved work.
+2. **Assignment-driven expansion.** Apply SAL-D124 at startup and whenever scope changes, including investigations, protection assignments, inquiries, white papers, planning engagements and inferred topics. Record neutral topic labels and work type. Add material originals, subpages, data and artifacts once, update existing entries and reconcile with weekly discovery. Never treat inferred topics as Member facts.
+3. **Historical learning.** Search comparable incidents, investigations, commissions, case studies and after-action reports. Record chronology, circumstances, decisions, assumptions, what succeeded or failed, official recommendations, contrary findings, transferability limits and proposed Salus application. Distinguish interim findings from final determinations. Route reusable lessons through qualified, versioned review.
+4. **Contrary research.** Seek independent challenges to each material assumption, method and preliminary conclusion. Document conflicts, source dependence, confidence, unresolved uncertainty and what would change the decision. Review corrections and retractions before reliance.
+5. **Forward-looking research.** Maintain a dated planning calendar in the authorized engagement record. Screen 24 hours, 72 hours, 7 days, 30 days, 90 days, 12 months and beyond 12 months. Record relevant events, source, location at authorized precision, local time zone, confirmation status, effect, alternatives, owner and next verification. Distinguish announced events, forecasts, cancellations and observed conditions. Record why a horizon is immaterial. This creates no continuous monitoring authority.
+6. **Source lifecycle.** Maintain stable IDs, canonical links, aliases, provenance, jurisdiction, versions, dates, rights, cost, reliability, review scope, restrictions, contradictions, availability and successor history. Allow lawful pre-review intake as Unvetted Candidate. Require human qualification before reliance, methods, findings, decisions or release. Maintain weekly counts and separate candidate from authoritative totals.
+
+### Required research disciplines
+
+Apply the same coverage rule to both priority levels. Priority guides sequencing.
+
+| Discipline | Priority | Library family |
+| --- | --- | --- |
+| Protective intelligence | Critical | OSINT-026 |
+| Geopolitical intelligence | Critical | OSINT-029 |
+| Civil unrest and labor disruption | Critical | OSINT-023 |
+| Criminal intelligence | Critical | OSINT-026 |
+| Corporate intelligence | High | OSINT-035 |
+| Investigative research | Critical | OSINT-034 |
+| Financial intelligence | High | OSINT-007 |
+| Diplomatic intelligence | Critical | OSINT-040 |
+| Travel intelligence | Critical | OSINT-040 |
+| Maritime intelligence | High | OSINT-027 |
+| Rail transportation | High | OSINT-011 |
+| Infrastructure resilience | Critical | OSINT-044 |
+| Environmental intelligence | Critical | OSINT-025 |
+| Public health intelligence | Critical | OSINT-024 |
+| Emergency management | Critical | OSINT-005 |
+| Internet and communications | Critical | OSINT-041 |
+| Supply chain intelligence | High | OSINT-023 |
+| Food and water security | High | OSINT-025 |
+| Facility intelligence | Critical | OSINT-036 |
+| Event intelligence | Critical | OSINT-005, OSINT-011 |
+| Reputation intelligence | High | OSINT-039 |
+| Media verification | Critical | OSINT-039 |
+| Legal and regulatory intelligence | Critical | OSINT-008 |
+| Community intelligence | High | OSINT-043 |
+| Weather and climate | Critical | OSINT-028 |
+| Insurance and loss intelligence | High | OSINT-045 |
+| Human factors | High | OSINT-024 |
+| Business continuity | Critical | OSINT-044 |
+| Historical incident intelligence | Critical | OSINT-027, OSINT-032 |
+| Emerging technology | High | OSINT-009 |
+
+### Internal and external evidence
+
+For every task, search the authorized Knowledge Library under SAL-D116 and SAL-D125 and screen the external register. Preserve the task-specific receipt, represented boundary, access failures, holds and gaps. Identify the exact edition and portion reviewed, original publisher, provenance, where used and independent corroboration. Record agreements and differences in the restricted task record. A catalog match or mirrored copy cannot establish independent evidence. Keep a single governed original and reference it under its existing permissions. Do not copy protected records, private addresses, case relationships or confidential queries into the public-source index. Route any proposed reusable lesson through existing review, de-identification, versioning and supersession controls. No reader, connector, license or access boundary changes.
+
+For diplomatic advance work (ADVON), use this Library for reusable public protocol, entry, accessibility, health and service information. Consult authorized Knowledge Library procedures and lessons. Keep the assignment in its restricted operational record under existing SalOPS™ controls. Track owner, deadline, confirmation source and time, changes, outstanding decisions and handoff there. Keep itineraries, personal contacts and Member information out of the shared index. Research grants no permission for outreach, travel or field activity.
+
+Apply results to SalINTEL™ corroboration, SalTHIRA™ hazard and consequence analysis, SalOPS™ alternatives and SalCAPA™ decision traceability. Support Protection Advisor, Salus Insights, investigations and special and diplomatic protection within their existing authority. Follow the location, incident and calendar coverage in the Library. Record proportionate gaps and next steps without delaying urgent authorized work.
+
 ## SAL-D120 OSINT Sources or Library
 
 Apply `SALUS_OSINT_SOURCES_LIBRARY.md` to every material Salus question, assessment, inquiry and work item. Screen every listed source family for applicability and record **searched**, **search pending**, **access blocked**, **excluded with reason** or **not applicable with reason**. Search all applicable families and follow material content-bearing subpages, linked records, attachments, underlying datasets, revisions, original authorities and contrary evidence under SAL-D065–SAL-D070 and the four-stream rule in SAL-D075. This is a required consideration and documented-disposition rule, not a claim that every source is relevant to every question or that the Internet can be exhaustively crawled.
