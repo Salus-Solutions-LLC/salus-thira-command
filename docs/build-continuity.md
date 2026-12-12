@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 11:14 CST
-current_frozen_release: v3.283
-current_frozen_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
+last_verified_at: 12 December 2026 12:00 CST
+current_frozen_release: v3.284
+current_frozen_commit: 3a91024709b25f7c28bccf1215500a48dd89bf0d
 active_development_branch: development/salcapa-platform
-current_development_head: ea0dafec9aa5f8a612524ba08979e34d4398772a
+current_development_head: 6f6400102d760d077b77d168bca184d479ce8fae
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: research_planning_v3284_staff_source_candidate
-last_completed_increment: v3283_app_both_workers_and_screened_wix_transfer_verified
-candidate_release: v3.284
+active_increment: combined_staff_dashboard_v3285_source_candidate
+last_completed_increment: v3284_frozen_then_advon_and_public_source_lookup_merged
+candidate_release: v3.285
 validation_pr: pending
-validation_branch: codex/research-planning-v3284-source-20261212
+validation_branch: codex/combined-dashboard-v3285-20261212
 validation_base: development/salcapa-platform
 validation_head: pending_exact_source_candidate_head
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_v3283_protected_deployment
-first_root_failing_gate: dashboard_not_in_v3283_frozen_source
-root_cause: staff_workspace_merged_after_freeze
-repair_head: ea0dafec9aa5f8a612524ba08979e34d4398772a
-repair_summary: label_merged_research_planning_workspace_v3284
-genuine_blockers: staff_routing_live_verification_and_first_paid_journey_open
-next_authorized_step: validate_exact_v3284_source_before_freeze
+first_root_failing_gate: v3284_excludes_advon_and_source_lookup
+root_cause: both_changes_merged_after_v3284_freeze
+repair_head: 6f6400102d760d077b77d168bca184d479ce8fae
+repair_summary: combine_dashboard_chat_routes_and_source_lookup_v3285
+genuine_blockers: v3284_held_image_withheld_staff_routing_live_verification_and_first_paid_journey_open
+next_authorized_step: validate_exact_v3285_source_before_freeze
 deployed_demo_release: v3.283
 deployed_demo_state: v3283_app_and_both_workers_verified_wix_transfer_enabled
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 12:00 CST — Combined staff dashboard v3.285 source candidate
+
+PR #1440 merged at 4370c3d0d8c2ee0911484e29da80b269a20e7ec5 from approved head f40cbce059245113788e159edccf7887d4948220. The updated OSINT register and prior handoff were retained. PR #1442 merged at 6f6400102d760d077b77d168bca184d479ce8fae from approved head 239278a732c434ce178bce92848ea8cdca090701. The combined search module matches the tested result. Twelve local checks passed with the four routes and 3,380 projected row shapes. My work, Public research and Knowledge Library use Codex. ADVON planning uses ChatGPT. Leave Review queue unlinked. No private conversation identifiers or assignment data belong in shared source.
+
+Keep release/v3.284 at 3a91024709b25f7c28bccf1215500a48dd89bf0d. Skip its image PR #1439 for this combined release. Live v3.283 remains the recovery baseline. Verify the successor freeze, immutable digest, guarded app and worker deployment, scanner promotion and screened Wix transfer. Verify the authenticated tenant, active staff user and assignment before configuring private destinations. Check each link and Web Links as staff and confirm anonymous denial. First genuine paid buyer acceptance, qualified review and issue remain open. No new charges, submissions or report releases.
 
 ## 12 December 2026 11:14 CST — v3.283 deployed and Wix transfer restored
 
