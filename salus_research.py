@@ -11,11 +11,12 @@ REGISTER = Path(__file__).with_name('SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md')
 def chat_links(ctx):
     # Resolve only after the active user and assignment have been checked.
     result = {}
-    for area in ('ROLLOUT', 'OSINT', 'LIBRARY'):
+    for area in ('ROLLOUT', 'OSINT', 'LIBRARY', 'ADVON'):
         key = f"SALUS_STAFF_CHAT_{ctx['tenant_id']}_{ctx['user_id']}_{area}"
         token = os.environ.get(key, '')
         if re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', token):
-            result[area] = 'codex://threads/' + token
+            prefix = 'https://chatgpt.com/c/' if area == 'ADVON' else 'codex://threads/'
+            result[area] = prefix + token
     return result
 
 
@@ -53,13 +54,32 @@ def search_register(markdown, term, offset=0):
     return {'total': len(hits), 'items': hits[offset:offset+20]}
 
 
+def source_families(library):
+    """Normalize public source-family rows only. Exclude notes and provenance tables."""
+    for line in library.splitlines():
+        cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
+        if len(cells) == 4 and cells[0] == 'OSINT-010':
+            # The energy row carries an extra site-level qualification.
+            cells[2:] = [' '.join(cells[2:])]
+        if len(cells) == 3 and re.fullmatch(r'OSINT-[0-9]{3}', cells[0]):
+            yield '| ' + ' | '.join((cells[0], cells[1], 'OSINT Sources & Connectors', cells[2])) + ' |'
+
+
+def search_public_sources(register, term, offset):
+    endpoints = register.read_text(encoding='utf-8-sig')
+    if register == REGISTER:
+        library = REGISTER.with_name('SALUS_OSINT_SOURCES_LIBRARY.md').read_text(encoding='utf-8-sig')
+        endpoints = '\n'.join(source_families(library)) + '\n' + endpoints
+    return search_register(endpoints, term, offset)
+
+
 def workspace(db, ctx, assessment_id, term, offset, log, register=REGISTER, *, search=False):
     items = assigned(db, ctx, assessment_id)
     payload = {'assignments': items}
     if assessment_id is not None:
         payload['chats'] = chat_links(ctx)
     if assessment_id is not None and search:
-        payload['research'] = search_register(register.read_text(encoding='utf-8-sig'), term, offset)
+        payload['research'] = search_public_sources(register, term, offset)
     log(db, 'RESEARCH_VIEW', 'assessment', assessment_id,
         'register' if search and assessment_id is not None else 'assignments',
         ctx['username'], tenant_override=ctx['tenant_id'])

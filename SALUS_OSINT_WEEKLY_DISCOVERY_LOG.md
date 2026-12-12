@@ -41,6 +41,8 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 ### Country follow-up 2026-12-12-W03
 
+PR #1443 was synchronized with 6f6400102d760d077b77d168bca184d479ce8fae after PRs #1440 and #1442 advanced development during validation. Source rows and counts are unchanged. Automatic merge paused under SAL-D140. Verify owner approval and refreshed checks in the PR history.
+
 W03 screened the 5,817 gaps from W02 across 248 countries and areas and all 30 disciplines. 2,055 combinations returned a specific lead, 1,495 more returned only statistical context and 2,267 returned neither. 3,762 still need a specific lead. With W02, 3,678 of 7,440 combinations have mapped leads. All require human verification.
 
 3,789 distinct candidate addresses (3,651 indexed links, 107 catalog documents, 9 travel pages and 22 shared series). The register moves from 3,377 to 7,166 distinct addresses and from 3,335 to 7,124 IDs on merge. No existing entry changed, superseded or newly classified unavailable. PR #1437 merged at 8348dcf5e3ce00e9b350fd905219693cfd015fe5. W03 continues that search with the weekly clock unchanged. Scope covers all 193 UN members and 55 additional areas. No private work or protected files queried.
