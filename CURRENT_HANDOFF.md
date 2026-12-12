@@ -217,6 +217,10 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 # Salus Solutions — Current Handoff
 
+## 12 December 2026 — Country and area discovery
+
+W01 closed at PR #1430, 50dedc380731021afa126636d3c80ab109394216, with 463 addresses verified. W02 follows the expanded country requirement. After PR #1435 advanced development, automatic merge paused. Check PR #1437 for refreshed checks, approval and final disposition. On-demand country search from 463 to 3377 unique addresses on merge. 2914 additions across 30 disciplines. No prior address changed, superseded or classified unavailable. 1623 of 7,440 country and discipline combinations have at least one mapped lead. The other 5817 need follow-up. All 7,440 remain open for full research verification. See the weekly discovery log and associated PR for final disposition. The existing Monday automation was updated and verified. Continue unresolved local searches and qualification separately. No operational or protected changes.
+
 ## 12 December 2026 — On-demand 30-discipline source search
 
 PR #1430 automatic merge paused after the base advanced via #1429. The refreshed candidate requires current checks and approval from Marc. 2026-12-12-W01 screened 30 of 30 disciplines. Candidate increases 420 to 463 addresses across 422 linked IDs. See the weekly log for 43 additions, coverage boundaries and unresolved work. Check the associated PR for tested merge identity, successful checks and readback before treating totals as authoritative. No deployment, source qualification, connector or protected access. Next scheduled run remains 14 December 2026.

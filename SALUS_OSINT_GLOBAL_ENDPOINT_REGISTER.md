@@ -22,7 +22,7 @@ For each in-scope country or area, begin with UN M49 and then screen, as applica
 
 | ID | Authoritative endpoint | Country/area reach and material linked artifacts | Primary Salus use and candidate qualification |
 |---|---|---|---|
-| GEO-001 | [UN Member States](https://www.un.org/about-us/member-states), [UN Library membership reference](https://ask.un.org/faq/14345) | 193 Member States; admission records and links; UN membership PDF available from the site | Jurisdiction baseline; reconcile current names and dates with UN M49. Geopolitical intelligence (Global, current FAQ). Cross-check admission dates and territorial distinctions. |
+| GEO-001 | [UN Member States](https://www.un.org/about-us/member-states), [UN Library membership reference](https://ask.un.org/faq/14345), [UN Library membership and admission records](https://research.un.org/en/unmembers/currentmembers) | 193 Member States; admission records and links; UN membership PDF available from the site | W02, 12 December 2026. Public UN Library directory, HTML, updated by publisher. Unvetted Candidate. Verify admission history and rights before reuse. Jurisdiction baseline; reconcile current names and dates with UN M49. Geopolitical intelligence (Global, current FAQ). Cross-check admission dates and territorial distinctions. |
 | GEO-002 | [UN M49](https://unstats.un.org/unsd/methodology/m49/), [UNSD M49 area table](https://unstats.un.org/unsd/methodology/m49/overview/) | Countries or areas, region groupings, M49 and ISO-compatible codes; downloadable tables | Stable country/area identifiers and geographic grouping; does not settle disputed status. Geopolitical intelligence (Global, revised HTML table). Check statistical boundaries against competent national sources. |
 | GEO-003 | [WHO countries](https://www.who.int/countries) | WHO Member and Associate Member country pages, offices, publications and health links | Country health authority discovery; confirm current national source and indicator definition. |
 | GEO-004 | [UNSD national statistical offices](https://unstats.un.org/home/nso_sites) | National statistical-office websites and country statistical-system profiles worldwide | Primary demographic, economic and sector statistics; record release/vintage/revision and methodology. |
@@ -190,6 +190,2930 @@ The following seven addresses were observed by passive public HTTPS reading. All
 | WK-20261130-05 | [Ex post review of laws and regulations across the European Union](https://www.oecd.org/en/publications/better-regulation-practices-across-the-european-union_9789264311732-en/full-report/component-9.html) | OECD. EU comparative study. HTML chapter, 2019 edition. Fixed edition. Observed 30 November 2026. | Assessment methodology / review stopping and retrospective evaluation. Use as comparative method evidence. Verify current local obligations and implementation separately. |
 | WK-20261130-06 | [Landsat Collection 2](https://www.usgs.gov/landsat-missions/landsat-collection-2) | USGS. Worldwide. HTML, imagery catalogue and documentation links. Collection revisions. Observed 30 November 2026. | Weekly worldwide discovery / geospatial environmental change. Compare sensor, processing level, cloud cover and acquisition dates before inference. |
 | WK-20261130-07 | [Managed identities in Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/managed-identity) | Microsoft. Azure product documentation. HTML with examples. Vendor revisions. Observed 30 November 2026. | Engineering methodology / cloud identity configuration. Compare vendor guidance with the authorized environment and observed configuration. Read documentation only. |
+
+## Country and area research routes 12 December 2026
+
+Run 2026-12-12-W02. Unvetted Candidate throughout. Member-neutral worldwide research for the 30 Charter disciplines. First and last observed 12 December 2026 Central. CT identifiers use the M49 code and a stable suffix derived from the normalized address. XK and XT are supplemental publisher labels only, outside the UN denominator. Names convey no position on recognition or borders. The Australian Indian Ocean Territories entry also serves Christmas Island.
+
+Use the [country search record](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#country-search-evidence-2026-12-12-w02) for query terms, search languages, dispositions and limitations. D01 through D30 follow Charter order. Canada and UK travel routes and WHO profiles are direct links listed in publisher directories. Public authority entries came from targeted geographic searches. Indexed and sector leads are provisional matches from public search results. Host and search jurisdiction are discovery metadata. Check the actual publisher, local remit, relevance, original language, publication and correction dates, version, aliases, content identity, format and availability before reliance. A search match may concern another place, archived edition or issuing jurisdiction.
+
+Scope codes DIR, IDX, PAGE and LIMIT mean directory link, search result, limited page text and retrieval limitation respectively. They do not establish substantive review. Public web search and directory parsing only. No paid or authenticated collection, subscription, connector activation, retained linked binaries, private locations or person queries. No reuse rights assumed. Cadence is publisher-controlled and unverified. Check terms, rate, price, license, attribution, privacy and security before access or reuse. Compare local competent issuers, independent sources and later corrections. Follow lawful originals and record contrary observations in the authorized task before any qualified use in research, assessment or planning.
+
+| Stable ID | Public address and publisher lead | Search jurisdiction and topic | Review boundary |
+| --- | --- | --- | --- |
+| CT-004-0046C7204A | [afg.gov.af](https://afg.gov.af/systems/business-registry) | Afghanistan · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-004-1F26341045 | [Canada travel advice · Afghanistan](https://travel.gc.ca/destinations/afghanistan) | Afghanistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-004-4AF33017EB | [UK FCDO travel advice · Afghanistan](https://www.gov.uk/foreign-travel-advice/afghanistan) | Afghanistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-004-FAD479BFFB | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/afghanistan) | Afghanistan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-004-7C204A842C | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/004/MaritimeProfile004.pdf) | Afghanistan · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-004-A58EC9AC55 | [moph.gov.af](https://moph.gov.af/en/publications) | Afghanistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-004-E95BDE1021 | [moph.gov.af](https://moph.gov.af/en/weekly-report-ministry-public-health-1405) | Afghanistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-004-CC3702F10B | [moph.gov.af](https://moph.gov.af/index.php/en/training-trainers-workshop-community-digital-engagement-and-misinformation-management-held-0) | Afghanistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-004-2998AB9C2F | [emro.who.int](https://www.emro.who.int/images/stories/health-topics/uhc/documents/afghanistan-phccp.pdf) | Afghanistan · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-004-2F17F914AF | [WHO country portal · Afghanistan](https://www.who.int/countries/afg) | Afghanistan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-004-E56799A8C3 | [who.int](https://www.who.int/publications/m/item/public-health-situation-analysis---afghanistan) | Afghanistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-004-EB17A3D756 | [go.ifrc.org](https://go.ifrc.org/emergencies/5220) | Afghanistan · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-004-7E9F2A9C48 | [aop.gov.af](https://www.aop.gov.af/en/news_details/4830) | Afghanistan · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-004-9D500BF178 | [afda.gov.af](https://afda.gov.af/sites/default/files/2023-11/level3_food_safety.pdf) | Afghanistan · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-004-BE9E6EFEC8 | [fao.org](https://www.fao.org/newsroom/detail/afghanistan-fao-and-asian-development-bank-advance-initiative/en) | Afghanistan · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-004-9D032E9617 | [moj.gov.af](https://www.moj.gov.af/index.php/en/official-gazette) | Afghanistan · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-008-F357B61E57 | [ilo.org](https://www.ilo.org/projects-and-partnerships/projects/access-justice-labour-disputes-through-mediation-and-conciliation-albania) | Albania · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-008-D76D9AA4CC | [imf.org](https://www.imf.org/en/publications/cr/issues/2025/01/24/albania-2024-article-iv-consultation-press-release-staff-report-and-statement-by-the-561199) | Albania · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-008-27F1260A99 | [Canada travel advice · Albania](https://travel.gc.ca/destinations/albania) | Albania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-008-B3C7912509 | [UK FCDO travel advice · Albania](https://www.gov.uk/foreign-travel-advice/albania) | Albania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-008-2CB020FCD7 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/albania) | Albania · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-008-A2F50F69BC | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/) | Albania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-008-BFCE4F31B1 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/albania/) | Albania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-008-3881042EBF | [WHO country portal · Albania](https://www.who.int/countries/alb) | Albania · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-008-FAFB1A5567 | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84147) | Albania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-008-7EA45BC524 | [who.int](https://www.who.int/publications/m/item/environmental-health-alb-2025-country-profile) | Albania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-008-DD85DF8B51 | [itu.int](https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Publications/2022/Digital%20Development/Digital%20Development%20Country%20Profile_Albania_final_02.22.pdf) | Albania · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-008-84EEE4BD4A | [unfpa.org](https://www.unfpa.org/data/world-population/AL) | Albania · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-012-ACC7DB5646 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/DZ.html) | Algeria · D03 Civil unrest and labor disruption | PAGE · web · Unvetted Candidate |
+| CT-012-9265623946 | [commerce.gov.dz](https://www.commerce.gov.dz/fr/les-modalites-dimmatriculation-modification-et-radiation-au-registre-du-commerce) | Algeria · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-012-36259CABD8 | [commerce.gov.dz](https://www.commerce.gov.dz/fr/reglementation/recueil/registre-du-commerce) | Algeria · D05 Corporate intelligence | LIMIT · web · Unvetted Candidate |
+| CT-012-B179F32238 | [mjustice.gov.dz](https://www.mjustice.gov.dz/en/launch-of-a-digital-platform-for-lawyers-enabling-them-to-request-and-retrieve-expeditions-of-judicial-judgments-and-decisions-online/) | Algeria · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-012-6C03F230EC | [bank-of-algeria.dz](https://www.bank-of-algeria.dz/stabilite-financiere-reglement/) | Algeria · D07 Financial intelligence | LIMIT · web · Unvetted Candidate |
+| CT-012-F063E6A5D3 | [Canada travel advice · Algeria](https://travel.gc.ca/destinations/algeria) | Algeria · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-012-44BD9B3139 | [UK FCDO travel advice · Algeria](https://www.gov.uk/foreign-travel-advice/algeria) | Algeria · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-012-34287F2472 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/algeria) | Algeria · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-012-519917C050 | [extranet.who.int](https://extranet.who.int/sph/country/algeria) | Algeria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-012-7487E6B3EB | [WHO country portal · Algeria](https://www.who.int/countries/dza) | Algeria · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-012-EECD81DABD | [who.int](https://www.who.int/publications/m/item/environmental-health-dza-2025-country-profile) | Algeria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-012-7300576DEA | [go.ifrc.org](https://go.ifrc.org/emergencies/7774) | Algeria · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-012-554AB1DCBA | [fao.org](https://www.fao.org/fileadmin/templates/cfs/Docs2025-2026/workstreams/Building_Resilient_Food_Systems/inputs_members/ALGERIA.pdf) | Algeria · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-012-4EF251B00D | [fao.org](https://www.fao.org/sustainable-development-goals-data-portal/SDGevents/events-detail/fao-hosts-national-workshop-on-food-security-assessment-in-algeria/) | Algeria · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-012-B9C4F3A4C5 | [unfpa.org](https://www.unfpa.org/data/world-population/DZ) | Algeria · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-016-F8E1860E43 | [Canada travel advice · American Samoa](https://travel.gc.ca/destinations/american-samoa) | American Samoa · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-016-78CFCDA467 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/016/index.html) | American Samoa · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-016-FBECCAA8F4 | [who.int](https://www.who.int/publications/i/item/who-country-cooperation-strategy-2018-2022---american-samoa) | American Samoa · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-020-7014B3EC55 | [Canada travel advice · Andorra](https://travel.gc.ca/destinations/andorra) | Andorra · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-020-08F6D2B9B1 | [UK FCDO travel advice · Andorra](https://www.gov.uk/foreign-travel-advice/andorra) | Andorra · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-020-DA493FBE1A | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/020/MaritimeProfile020.pdf) | Andorra · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-020-E648D97332 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/andorra) | Andorra · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-020-D6015B6306 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-2025-andorra) | Andorra · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-020-4C453885E6 | [extranet.who.int](https://extranet.who.int/sph/country/andorra) | Andorra · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-020-FAE2051237 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/andorra/) | Andorra · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-020-08BD7DAC08 | [WHO country portal · Andorra](https://www.who.int/countries/and) | Andorra · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-020-6EF1357646 | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84148) | Andorra · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-020-84FCF13E33 | [who.int](https://www.who.int/publications/m/item/environmental-health-and-2025-country-profile) | Andorra · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-020-0A527E150B | [itu.int](https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Events/2026/03.24_RDF/Contributions%20-%20Final/RDF-EUR-2026-009_Andorra%20Digital_Andorra.pdf) | Andorra · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-020-BCAF792AE6 | [aa.unfpa.org](https://aa.unfpa.org/sites/default/files/resource-pdf/FINAL_Andorra.pdf) | Andorra · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-024-1121264813 | [siac.gov.ao](https://siac.gov.ao/servico/registo-comercial/) | Angola · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-024-63A4B06284 | [Canada travel advice · Angola](https://travel.gc.ca/destinations/angola) | Angola · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-024-FB7CFE6755 | [UK FCDO travel advice · Angola](https://www.gov.uk/foreign-travel-advice/angola) | Angola · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-024-914BFAD965 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/angola) | Angola · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-024-29E1282B29 | [inis.gov.ao](https://inis.gov.ao/saude-publica-e-vigilancia-epidemiologica/) | Angola · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-024-6E790F23FD | [WHO country portal · Angola](https://www.who.int/countries/ago) | Angola · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-024-00BEE2A28F | [who.int](https://www.who.int/publications/m/item/environmental-health-ago-2025-country-profile) | Angola · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-024-E9EBFEB210 | [unfpa.org](https://www.unfpa.org/data/world-population/AO) | Angola · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-024-0B6131B289 | [angola.un.org](https://angola.un.org/pt/311791-angola-lan%C3%A7a-avalia%C3%A7%C3%A3o-nacional-sobre-%C3%A9tica-da-intelig%C3%AAncia-artificial-com-apoio-da-unesco) | Angola · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-660-F7CCA1E7A1 | [statistics.gov.ai](https://statistics.gov.ai/StatisticsDept/JusticeCrime1_10) | Anguilla · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-660-DF220B87E4 | [Canada travel advice · Anguilla](https://travel.gc.ca/destinations/anguilla) | Anguilla · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-660-BC6A058314 | [UK FCDO travel advice · Anguilla](https://www.gov.uk/foreign-travel-advice/anguilla) | Anguilla · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-660-FC1242E2DE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/660/MaritimeProfile660.pdf) | Anguilla · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-660-A6E497C80B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/660/index.html) | Anguilla · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-660-2A17EC2C82 | [cdn.who.int](https://cdn.who.int/media/docs/default-source/mental-health/who-aims-country-reports/anguilla_who_aims_report.pdf) | Anguilla · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-660-27E97D0A16 | [extranet.who.int](https://extranet.who.int/ncdccs/Data/AIA_B3_S23_CNCDs%20Action%20Plan%20%202025.pdf) | Anguilla · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-660-AED9199C1C | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/sites/default/files/media/disaster_law/2021-03/COVID-19%20Emergency%20Decree%20Research%20-%20Anguilla_0.pdf) | Anguilla · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-010-770813796D | [Canada travel advice · Antarctica](https://travel.gc.ca/destinations/antarctica) | Antarctica · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-010-5FCF76EF35 | [UK FCDO travel advice · Antarctica/British Antarctic Territory](https://www.gov.uk/foreign-travel-advice/antarctica-british-antarctic-territory) | Antarctica · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-010-4B01570DF7 | [public.wmo.int](https://public.wmo.int/media/news-from-members/chinas-zhongshan-national-atmospheric-background-station-established-antarctica-support-global) | Antarctica · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-010-A2B30CAC77 | [public.wmo.int](https://public.wmo.int/media/news-from-members/two-chinese-meteorological-stations-antarctica-are-put-operation-cma) | Antarctica · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-028-5F0665ABED | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/AG.html) | Antigua and Barbuda · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-028-E4D4DE5614 | [Canada travel advice · Antigua and Barbuda](https://travel.gc.ca/destinations/antigua-and-barbuda) | Antigua and Barbuda · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-028-74A4447E51 | [UK FCDO travel advice · Antigua and Barbuda](https://www.gov.uk/foreign-travel-advice/antigua-and-barbuda) | Antigua and Barbuda · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-028-3F3AD03934 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/028/MaritimeProfile028.pdf) | Antigua and Barbuda · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-028-1D8B8C3C6B | [adoms.gov.ag](https://www.adoms.gov.ag/information-center/marine-notices/) | Antigua and Barbuda · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-028-BC66BECF54 | [extranet.who.int](https://extranet.who.int/sph/country/antigua-and-barbuda) | Antigua and Barbuda · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-028-7E2B1F053B | [WHO country portal · Antigua and Barbuda](https://www.who.int/countries/atg) | Antigua and Barbuda · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-028-5E7CD4D378 | [ab.gov.ag](https://ab.gov.ag/press_release/2026/june/2026_june_08-paho_health_recommendations_for_2026_fifa_world_cup.pdf) | Antigua and Barbuda · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-028-B816264A94 | [legalaffairs.gov.ag](https://legalaffairs.gov.ag/pdf/gazette/February_23rd_Gazette_2017.pdf) | Antigua and Barbuda · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-028-F6784A3188 | [laws.gov.ag](https://laws.gov.ag/wp-content/uploads/2026/01/No.-17-of-2025-National-Bureau-of-Statistics-Census-of-Population-Order-2025.pdf) | Antigua and Barbuda · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-028-4B6F6132B9 | [unfpa.org](https://www.unfpa.org/data/world-population/AG) | Antigua and Barbuda · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-032-2EEC91A6FB | [eleccionesbonaerenses.gba.gob.ar](https://eleccionesbonaerenses.gba.gob.ar/) | Argentina · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-032-3D69A80117 | [jusmendoza.gob.ar](https://jusmendoza.gob.ar/junta-electoral-de-mendoza/) | Argentina · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-032-98B5713670 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/AR.html) | Argentina · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-032-3E9D63356E | [argentina.gob.ar](https://www.argentina.gob.ar/seguridad/estadisticascriminales) | Argentina · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-032-B9C798A2CB | [justiciacordoba.gob.ar](https://www.justiciacordoba.gob.ar/Estatico/justiciaCordoba/files/TSJ/boletin_judicial/Manual%20del%20usuario%20%20-%20Buscador%20Lex%20%20Doctor.pdf) | Argentina · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-032-D71A927A69 | [bcra.gob.ar](https://www.bcra.gob.ar/en/publicaciones/financial-stability-report-first-half-2026/) | Argentina · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-032-C3D30C6EE2 | [Canada travel advice · Argentina](https://travel.gc.ca/destinations/argentina) | Argentina · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-032-FF282F277F | [UK FCDO travel advice · Argentina](https://www.gov.uk/foreign-travel-advice/argentina) | Argentina · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-032-21151BA909 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/argentina) | Argentina · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-032-24C9A1A356 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/032/MaritimeProfile032.pdf) | Argentina · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-032-12EB2C883E | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/382071468002651486) | Argentina · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-032-9E35B024BB | [prensa.jujuy.gob.ar](https://prensa.jujuy.gob.ar/jujuy/la-provincia-presenta-el-programa-infraestructura-resiliente-el-desarrollo-economico-n124967) | Argentina · D12 Infrastructure resilience | PAGE · web · Unvetted Candidate |
+| CT-032-306435815A | [WHO country portal · Argentina](https://www.who.int/countries/arg) | Argentina · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-032-0CA20F5FCC | [who.int](https://www.who.int/publications/m/item/environmental-health-arg-2025-country-profile) | Argentina · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-032-6CB6409993 | [archivos.bcn.gob.ar](https://archivos.bcn.gob.ar/index.php/c-digo-de-edificaci-n) | Argentina · D19 Facility intelligence | LIMIT · web · Unvetted Candidate |
+| CT-032-805AF69F87 | [documentosboletinoficial.buenosaires.gob.ar](https://documentosboletinoficial.buenosaires.gob.ar/publico/PE-RES-MJGGC-SSGU-166-23-ANX-8.pdf) | Argentina · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-032-DD9F553FAC | [cipdh.gob.ar](https://www.cipdh.gob.ar/wp-content/uploads/2024/11/Inteligencia-artificial.pdf) | Argentina · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-032-9BC96279D8 | [unfpa.org](https://www.unfpa.org/data/world-population/AR) | Argentina · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-032-E3CB6320E9 | [argentina.gob.ar](https://www.argentina.gob.ar/jst/covid/lecciones-aprendidas) | Argentina · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-032-C78316CD55 | [argentina.gob.ar](https://www.argentina.gob.ar/node/389759) | Argentina · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-032-DAA444C1D4 | [argentina.gob.ar](https://www.argentina.gob.ar/noticias/red-gircyt-lecciones-aprendidas-10-anos-de-la-erupcion-del-cordon-caulle) | Argentina · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-032-FE67120AA8 | [argentina.gob.ar](https://www.argentina.gob.ar/justicia/convosenlaweb/situaciones/la-inteligencia-artificial-es-una-herramienta-al-servicio-de-la) | Argentina · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-032-9390CCAD96 | [argentina.gob.ar](https://www.argentina.gob.ar/justicia/convosenlaweb/situaciones/que-es-la-inteligencia-artificial) | Argentina · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-032-30A3CACCF0 | [argentina.gob.ar](https://www.argentina.gob.ar/normativa/nacional/norma-389511/actualizacion) | Argentina · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-051-C7DA12C4D8 | [Canada travel advice · Armenia](https://travel.gc.ca/destinations/armenia) | Armenia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-051-27E42FA6EC | [UK FCDO travel advice · Armenia](https://www.gov.uk/foreign-travel-advice/armenia) | Armenia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-051-D3AA7ADB7D | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/armenia) | Armenia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-051-21D78D8591 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/publicationsnew/armenia---hsia-one-pager.pdf) | Armenia · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-051-90EF49DF0F | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-armenia-2024) | Armenia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-051-AE6C5F4102 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/armenia/) | Armenia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-051-1BD5CEE4C3 | [WHO country portal · Armenia](https://www.who.int/countries/arm) | Armenia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-051-8E35A94F04 | [who.int](https://www.who.int/europe/publications/health-impact-2024-arm-country-profile) | Armenia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-051-7F3F3BA7A0 | [who.int](https://www.who.int/europe/publications/i/item/9789289059107) | Armenia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-051-A76EEF2121 | [unfpa.org](https://www.unfpa.org/data/world-population/AM) | Armenia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-533-310E810362 | [Canada travel advice · Aruba](https://travel.gc.ca/destinations/aruba) | Aruba · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-533-9202F9686D | [UK FCDO travel advice · Aruba](https://www.gov.uk/foreign-travel-advice/aruba) | Aruba · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-533-FE1F78AE52 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/533/index.html) | Aruba · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-533-D170519C50 | [meteo.aw](https://meteo.aw/pronostico.php) | Aruba · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-533-CA235D27DA | [meteo.aw](https://www.meteo.aw/climate1.php) | Aruba · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-533-C96DC9975A | [meteo.aw](https://www.meteo.aw/wxabout.php) | Aruba · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-036-40CB13B959 | [qgso.qld.gov.au](https://www.qgso.qld.gov.au/about-qgso/our-services/crime-statistics-research) | Australia · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-036-C68A0AA957 | [register.business.gov.au](https://register.business.gov.au/) | Australia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-036-01DF5AC335 | [courts.sa.gov.au](https://www.courts.sa.gov.au/court-decisions/) | Australia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-036-D8B44AE94D | [hcourt.gov.au](https://www.hcourt.gov.au/cases-and-judgments/judgments) | Australia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-036-EE59D6BA1D | [judcom.nsw.gov.au](https://www.judcom.nsw.gov.au/judicial-information-research-system-jirs) | Australia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-036-EF4F4EFB87 | [legalaid.qld.gov.au](https://www.legalaid.qld.gov.au/files/assets/public/v/2/for-lawyers/library-factsheets/criminal-judgments-database/laq_00155-criminal-judgments-database-tip-sheet-web.pdf) | Australia · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-036-F8D579571E | [Canada travel advice · Australia](https://travel.gc.ca/destinations/australia) | Australia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-036-367740FB91 | [UK FCDO travel advice · Australia](https://www.gov.uk/foreign-travel-advice/australia) | Australia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-036-2CB72958F7 | [WHO country portal · Australia](https://www.who.int/countries/aus) | Australia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-036-F9F32C4072 | [business.gov.au](https://business.gov.au/risk-management/emergency-management/what-to-do-during-and-after-an-emergency) | Australia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-036-346DE113ED | [barcoo.qld.gov.au](https://www.barcoo.qld.gov.au/images/disaster-management/DMSP_12_EVACUATION_CENTRE_MANGEMENT_GUIDELINE.pdf) | Australia · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-036-4F621DB6C9 | [flinders.qld.gov.au](https://www.flinders.qld.gov.au/files/assets/public/v/1/your-council/council-meetings-amp-agendas/documents/2024/agenda___final_12-dec.pdf) | Australia · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-036-B5868E93F8 | [acma.gov.au](https://www.acma.gov.au/sites/default/files/2026-02/Trends%20and%20developments%20in%20telecommunications%202024-25.pdf) | Australia · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-036-0FC82E17F0 | [foodstandards.gov.au](https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/floods-and-food-safety) | Australia · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-036-6E79806F36 | [acma.gov.au](https://www.acma.gov.au/articles/2025-11/majority-australians-encountering-misinformation-online) | Australia · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-036-86C16F1C87 | [acma.gov.au](https://www.acma.gov.au/online-disinformation-and-misinformation) | Australia · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-036-915E8EE4DE | [anao.gov.au](https://www.anao.gov.au/work/performance-audit/business-continuity-management) | Australia · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-036-458CA66AF5 | [apra.gov.au](https://www.apra.gov.au/system/files/CPS-232-Business-Continuity-Management-August-2014.pdf) | Australia · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-036-8E83312D0E | [apra.gov.au](https://www.apra.gov.au/system/files/prudential-practice-guide-spg-232-business-continuity-management-july-2013_0.pdf) | Australia · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-036-EF9120BFFE | [cyber.gov.au](https://www.cyber.gov.au/guidance/business-continuity-in-a-box) | Australia · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-036-A9D0A08684 | [smallbusiness.nsw.gov.au](https://www.smallbusiness.nsw.gov.au/resources/guides/BCP) | Australia · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-036-C11CA03E35 | [nsw.gov.au](https://www.nsw.gov.au/nsw-government/digital-nsw/strategy-policy-assurance/artificial-intelligence/ai-strategy) | Australia · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-036-57752DDC84 | [servicesaustralia.gov.au](https://www.servicesaustralia.gov.au/sites/default/files/2025-05/automation-and-ai-strategy-2025-27.pdf) | Australia · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-040-0E618EF5FC | [innsbruck.gv.at](https://www.innsbruck.gv.at/en/arbeiten/unternehmer-innen/gewerbeanmeldung) | Austria · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-040-153AB3C203 | [Canada travel advice · Austria](https://travel.gc.ca/destinations/austria) | Austria · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-040-F10D207C7C | [UK FCDO travel advice · Austria](https://www.gov.uk/foreign-travel-advice/austria) | Austria · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-040-BA778F5875 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/austria) | Austria · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-040-94FFFED8A5 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/austria) | Austria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-040-6D21EB9369 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/austria-health-system-summary-2024) | Austria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-040-ECFB5321D3 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/austria-health-system-summary-2026) | Austria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-040-99C758E143 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/austria-country-health-profile-2023) | Austria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-040-A857A74153 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/austria/) | Austria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-040-8BE4DD9D5C | [WHO country portal · Austria](https://www.who.int/countries/aut) | Austria · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-040-1992F5768A | [bmi.gv.at](https://www.bmi.gv.at/204_english/disaster_management/start.html) | Austria · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-040-AAD1AAAED9 | [innsbruck.gv.at](https://www.innsbruck.gv.at/en/leben/sicherheit/zivil-katastrophenschutz) | Austria · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-040-169D672F80 | [tirol.gv.at](https://www.tirol.gv.at/fileadmin/themen/gesundheit-vorsorge/lds-sanitaetsdirektion/downloads/Infektionskrankheiten/Coronavirus_SARS_CoV2/WHO-2019-nCoV-POEmassgathering-2020.1-eng.pdf) | Austria · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-040-C43C13EE42 | [unfpa.org](https://www.unfpa.org/data/world-population/AT) | Austria · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-040-F8A1D48C28 | [sicherheitshandbuch.gv.at](https://www.sicherheitshandbuch.gv.at/downloads/sicherheitshandbuch.pdf) | Austria · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-031-1E4B8E10A7 | [imf.org](https://www.imf.org/en/publications/cr/issues/2025/04/22/republic-of-azerbaijan-financial-sector-assessment-program-financial-system-stability-566422) | Azerbaijan · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-031-73AD0C2A35 | [Canada travel advice · Azerbaijan](https://travel.gc.ca/destinations/azerbaijan) | Azerbaijan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-031-837FB19B25 | [UK FCDO travel advice · Azerbaijan](https://www.gov.uk/foreign-travel-advice/azerbaijan) | Azerbaijan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-031-AD8A721B5A | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/azerbaijan) | Azerbaijan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-031-D2648A4142 | [transit.gov.az](https://transit.gov.az/en/transportation-systems/railways) | Azerbaijan · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-031-4F1ECC3669 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-2024-azerbaijan) | Azerbaijan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-031-97C0761587 | [WHO country portal · Azerbaijan](https://www.who.int/countries/aze) | Azerbaijan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-031-3D85F60B45 | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84151) | Azerbaijan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-031-D7BA8CBD52 | [afsa.gov.az](https://afsa.gov.az/storage/pages/6728/law-of-the-republic-of-azerbaijan-on-food-safety.pdf) | Azerbaijan · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-031-0E006503FF | [unfpa.org](https://www.unfpa.org/data/world-population/AZ) | Azerbaijan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-031-BABE9F896E | [mincom.gov.az](https://mincom.gov.az/en/media-en/news/measures-to-promote-responsible-and-ethical-artificial-intelligence-continue-under-azerbaijans-artificial-intelligence-strategy) | Azerbaijan · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-044-6E470691EB | [healthytogether.gov.bs](https://healthytogether.gov.bs/community-health-and-wellbeing/family-sexual-violence-prevention/) | Bahamas · D01 Protective intelligence | PAGE · web · Unvetted Candidate |
+| CT-044-43AF90B58E | [imf.org](https://www.imf.org/en/publications/cr/issues/2019/07/02/the-bahamas-financial-sector-assessment-program-technical-note-on-financial-stability-and-47071) | Bahamas · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-044-3BF72FDE93 | [Canada travel advice · Bahamas](https://travel.gc.ca/destinations/bahamas) | Bahamas · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-044-E809C8EE8B | [UK FCDO travel advice · The Bahamas](https://www.gov.uk/foreign-travel-advice/the-bahamas) | Bahamas · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-044-0756E600F0 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/bahamas) | Bahamas · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-044-E6789DDC47 | [extranet.who.int](https://extranet.who.int/sph/country/bahamas) | Bahamas · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-044-CC2AD3E056 | [WHO country portal · Bahamas](https://www.who.int/countries/bhs) | Bahamas · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-044-988B2BF6B8 | [who.int](https://www.who.int/publications/m/item/environmental-health-bhs-2025-country-profile) | Bahamas · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-044-8D8FB5B0BF | [unfpa.org](https://www.unfpa.org/data/world-population/BS) | Bahamas · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-044-A85F71C019 | [met.gov.bs](https://met.gov.bs/alerts) | Bahamas · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-044-39C2B84515 | [drm.gov.bs](https://drm.gov.bs/wp-content/uploads/2026/09/DRM_BR_Starter_Kit_06_Business_Continuity_Plan_Template_v1.0.pdf) | Bahamas · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-048-CD36348E5C | [imf.org](https://www.imf.org/en/news/articles/2026/01/27/pr-26023-the-kingdom-of-bahrain-imf-executive-board-concludes-2025-article-iv-consultation) | Bahrain · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-048-54C2653979 | [mbma.gov.bh](https://www.mbma.gov.bh/ar/%D9%88%D9%83%D9%8A%D9%84-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%AE%D8%A8%D9%8A%D8%B1-%D8%A7%D9%84%D8%A8%D8%B1%D9%88/) | Bahrain · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-048-7EDD22FF3F | [Canada travel advice · Bahrain](https://travel.gc.ca/destinations/bahrain) | Bahrain · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-048-0B31AFF415 | [UK FCDO travel advice · Bahrain](https://www.gov.uk/foreign-travel-advice/bahrain) | Bahrain · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-048-F47606253E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/bahrain) | Bahrain · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-048-BC06CF64BD | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/048/MaritimeProfile048.pdf) | Bahrain · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-048-9A1512BE33 | [lloc.gov.bh](https://lloc.gov.bh/Legislation/HTM/L4226) | Bahrain · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-048-58FB7B1DDF | [extranet.who.int](https://extranet.who.int/fctcapps/sites/default/files/2024-04/318_Book%20final%29Bahrain%20National%20Health%20Survey%20-%20En%28%20web%20_23_09_2020.pdf) | Bahrain · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-048-530D809CF1 | [extranet.who.int](https://extranet.who.int/sph/country/bahrain) | Bahrain · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-048-03C3A8BD44 | [emro.who.int](https://www.emro.who.int/images/stories/ehealth/documents/bahrain-ehealth-country-profile.pdf) | Bahrain · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-048-552D81C731 | [emro.who.int](https://www.emro.who.int/images/stories/health-topics/uhc/documents/bahrain_phccp.pdf) | Bahrain · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-048-B3957D85C8 | [moh.gov.bh](https://www.moh.gov.bh/Ministry/EmergencyPlan) | Bahrain · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-048-5BBE58AA77 | [WHO country portal · Bahrain](https://www.who.int/countries/bhr) | Bahrain · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-048-45300B3903 | [mia.gov.bh](https://www.mia.gov.bh/wp-content/uploads/2018/11/3278.pdf) | Bahrain · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-050-F21A9C1A21 | [unicef.org](https://www.unicef.org/bangladesh/en/press-releases/bangladesh-pledges-stronger-action-end-violence-against-children-and-ensure) | Bangladesh · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-050-B82FD5A782 | [data.gov.bd](https://www.data.gov.bd/dataset/crime-statistics) | Bangladesh · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-050-D1BAA9AC71 | [police.gov.bd](https://www.police.gov.bd/storage/upload/announcement/nQRu2PeLsj9hTRuYIxiat1PMu3QVaQ3CxTUe92ca.pdf) | Bangladesh · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-050-3B4E716DA9 | [Canada travel advice · Bangladesh](https://travel.gc.ca/destinations/bangladesh) | Bangladesh · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-050-068A778A52 | [UK FCDO travel advice · Bangladesh](https://www.gov.uk/foreign-travel-advice/bangladesh) | Bangladesh · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-050-EB16EC7DAC | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/bangladesh) | Bangladesh · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-050-54F9ECA085 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/050/MaritimeProfile050.pdf) | Bangladesh · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-050-0FF380650C | [doe.gov.bd](https://doe.gov.bd/sites/default/files/files/doe.portal.gov.bd/publications/59b09c3e_119a_4a97_874d_131f897efd00/2025-06-18-04-14-d30c1d943175cb1933ccd565590db160.pdf) | Bangladesh · D13 Environmental intelligence | IDX · PDF · Unvetted Candidate |
+| CT-050-9C17CD9726 | [extranet.who.int](https://extranet.who.int/sph/country/bangladesh) | Bangladesh · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-050-ED78CD77F5 | [WHO country portal · Bangladesh](https://www.who.int/countries/bgd) | Bangladesh · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-050-AB800913FC | [unfpa.org](https://www.unfpa.org/data/world-population/BD) | Bangladesh · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-052-121742F252 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/BB.html) | Barbados · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-052-9BA5E22F70 | [barbadoslawcourts.gov.bb](https://www.barbadoslawcourts.gov.bb/judgments/) | Barbados · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-052-1D5B6F0A43 | [cdn.centralbank.org.bb](https://cdn.centralbank.org.bb/documents/2025-08-08-10-53-53-2024-Financial-Stability-Report.pdf) | Barbados · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-052-4F1397C732 | [centralbank.org.bb](https://www.centralbank.org.bb/financial-stability-and-financial-regulation) | Barbados · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-052-F10D4865AB | [centralbank.org.bb](https://www.centralbank.org.bb/news/financial-stability-report) | Barbados · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-052-3C6FE9D81C | [centralbank.org.bb](https://www.centralbank.org.bb/news/financial-stability-report/the-2025-financial-stability-report) | Barbados · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-052-B25643CD1D | [fsc.gov.bb](https://www.fsc.gov.bb/index.php/viewPDF/documents/2025-07-03-11-58-32-2024-Financial-Stability-Report.pdf) | Barbados · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-052-597C6FFA02 | [Canada travel advice · Barbados](https://travel.gc.ca/destinations/barbados) | Barbados · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-052-5BC7CCFBDC | [UK FCDO travel advice · Barbados](https://www.gov.uk/foreign-travel-advice/barbados) | Barbados · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-052-A1354EA301 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/052/MaritimeProfile052.pdf) | Barbados · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-052-626DB4D774 | [epd.gov.bb](https://www.epd.gov.bb/What-We-Do/Ambient-Air-Quality/) | Barbados · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-052-DDBAD3F68E | [extranet.who.int](https://extranet.who.int/sph/country/barbados) | Barbados · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-052-B83A8A99B0 | [WHO country portal · Barbados](https://www.who.int/countries/brb) | Barbados · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-052-759CF482D0 | [mtw.gov.bb](https://mtw.gov.bb/departments-services/building-standards-authority/) | Barbados · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-052-227DAE00FC | [gov.bb](https://www.gov.bb/Ministries/Departments/building-standards) | Barbados · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-052-F9B10CE767 | [gov.bb](https://www.gov.bb/government-directory/state-bodies/General/Departments/building-standards) | Barbados · D19 Facility intelligence | PAGE · web · Unvetted Candidate |
+| CT-052-F2CFA5937A | [tourism.gov.bb](https://tourism.gov.bb/News/Press-Releases/BTMI-s-Statement-On-Online-Travel) | Barbados · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-052-7BDC86172D | [unfpa.org](https://www.unfpa.org/data/world-population/BB) | Barbados · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-052-C3B4242196 | [agriculture.gov.bb](https://agriculture.gov.bb/Departments/Meteorological-Services) | Barbados · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-052-CFC80E08B3 | [undrr.org](https://www.undrr.org/publication/documents-and-publications/barbados-strengthening-disaster-resilience-msmes-through) | Barbados · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-112-BA241F1ECD | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/by.html) | Belarus · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-112-94A6C87541 | [Canada travel advice · Belarus](https://travel.gc.ca/destinations/belarus) | Belarus · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-112-BFB7BC1F10 | [UK FCDO travel advice · Belarus](https://www.gov.uk/foreign-travel-advice/belarus) | Belarus · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-112-7940414B4A | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/belarus) | Belarus · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-112-69D3A6657B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/112/MaritimeProfile112.pdf) | Belarus · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-112-F27F04C4C4 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/publicationsnew/belarus---hsia-one-pager.pdf) | Belarus · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-112-24BF3B8D56 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-belarus-2024) | Belarus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-112-6A11E1A5A4 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/belarus/) | Belarus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-112-2883405BFE | [who.int](https://www.who.int/belarus/publications/i/item/WHO-EURO-2026-13778-53552-84152) | Belarus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-112-30F9D9E2CF | [WHO country portal · Belarus](https://www.who.int/countries/blr) | Belarus · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-112-BCFBDDDAEC | [who.int](https://www.who.int/publications/m/item/environmental-health-blr-2025-country-profile) | Belarus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-056-3F96CBD1AD | [ccb.belgium.be](https://ccb.belgium.be/sites/default/files/Elections2024/ELECTIONS-2024-DU.pdf) | Belgium · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-056-CA5784AFBA | [resultatselection.belgium.be](https://resultatselection.belgium.be/fr/information) | Belgium · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-056-30A95DB844 | [oecd.org](https://www.oecd.org/en/publications/2023/10/oecd-review-of-the-belgian-federal-planning-bureau_8cd55fd7/full-report/component-6.html) | Belgium · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-056-68A6EEA01B | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/BE.html) | Belgium · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-056-51612697DB | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/belgium/industrial-action-and-disputes) | Belgium · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-056-400B4AB3D6 | [imf.org](https://www.imf.org/en/publications/cr/issues/2023/12/07/belgium-financial-sector-assessment-program-financial-system-stability-assessment-542059) | Belgium · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-056-4F429F8AF8 | [diplomatie.belgium.be](https://diplomatie.belgium.be/fr/conseils-aux-voyageurs/assurances-voyage) | Belgium · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-056-5407700019 | [diplomatie.belgium.be](https://diplomatie.belgium.be/fr/pays/liban/voyager-au-liban-conseils-aux-voyageurs/securite-generale-au-liban) | Belgium · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-056-8493C11B7D | [Canada travel advice · Belgium](https://travel.gc.ca/destinations/belgium) | Belgium · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-056-FB982057F2 | [UK FCDO travel advice · Belgium](https://www.gov.uk/foreign-travel-advice/belgium) | Belgium · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-056-1B8A43C54F | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/belgium) | Belgium · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-056-7353D547C5 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/belgium-country-health-profile-2025) | Belgium · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-056-FA98F64117 | [extranet.who.int](https://extranet.who.int/sph/country/belgium) | Belgium · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-056-96DAABA098 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/belgium/) | Belgium · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-056-4D4F54D906 | [health.belgium.be](https://www.health.belgium.be/fr/contact) | Belgium · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-056-BC44884D29 | [health.belgium.be](https://www.health.belgium.be/fr/themes/environnement/desinformation-environnementale-climatique/reconnaitre-gerer-desinformation) | Belgium · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-056-CAACFA1663 | [health.belgium.be](https://www.health.belgium.be/sites/default/files/media/files/2025-11/va_faq_ar_eau_v1_finale_fr_1.pdf) | Belgium · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-056-35167F4342 | [WHO country portal · Belgium](https://www.who.int/countries/bel) | Belgium · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-056-23E15C99C4 | [who.int](https://www.who.int/europe/publications/health-impact-2024-bel-country-profile) | Belgium · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-056-D6A3F5E99B | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84153) | Belgium · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-056-AD77D3BC84 | [diplomatie.belgium.be](https://diplomatie.belgium.be/fr/politique/themes-politiques/sous-la-loupe/eau-potable-et-installations-sanitaires-de-meilleure) | Belgium · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-056-D5008260DE | [news.belgium.be](https://news.belgium.be/fr/lutte-contre-la-desinformation-la-chancellerie-du-premier-ministre-lance-une-campagne-de) | Belgium · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-056-07103B1917 | [ocam.belgium.be](https://ocam.belgium.be/wp-content/uploads/2026/05/Rapport-annuel-2025-1.pdf) | Belgium · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-056-103FEFE0B2 | [unfpa.org](https://www.unfpa.org/es/data/world-population/BE) | Belgium · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-056-08A22E3C89 | [unfpa.org](https://www.unfpa.org/fr/data/world-population/BE) | Belgium · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-056-CA566FC9B1 | [bdf.belgium.be](https://bdf.belgium.be/fr/politique-europeenne-fr/intelligence-artificielle-ia) | Belgium · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-084-EEB00A036E | [bco.gov.bz](https://bco.gov.bz/crime-statistics/) | Belize · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-084-B2EA8529DA | [judiciary.bz](https://judiciary.bz/) | Belize · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-084-C366446006 | [judiciary.bz](https://judiciary.bz/category/civil-judgments/) | Belize · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-084-AFE6CE5327 | [judiciary.bz](https://judiciary.bz/judgements2/) | Belize · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-084-C2314DADC8 | [Canada travel advice · Belize](https://travel.gc.ca/destinations/belize) | Belize · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-084-82E41A0DA5 | [UK FCDO travel advice · Belize](https://www.gov.uk/foreign-travel-advice/belize) | Belize · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-084-B8005E8857 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/belize) | Belize · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-084-275CBC7706 | [WHO country portal · Belize](https://www.who.int/countries/blz) | Belize · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-084-69EF0533D4 | [agm.gov.bz](https://agm.gov.bz/uploads/laws/686ef7234045c_BELIZE_BUILDING_CODE_2024__schedule_to_SI_No._80_of_2025_.pdf) | Belize · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-084-FA8058A786 | [nationalassembly.gov.bz](https://www.nationalassembly.gov.bz/wp-content/uploads/2025/06/SI-No.-80-of-2025-Belize-Building-Prescription-of-National-Building-Code-Regulations-2025_.pdf) | Belize · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-084-F0987AE14F | [unfpa.org](https://www.unfpa.org/data/world-population/BZ) | Belize · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-084-1D05F8883D | [nms.gov.bz](https://nms.gov.bz/climate-services/climate-summary/) | Belize · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-084-8EC0558B53 | [documents.worldbank.org](https://documents.worldbank.org/curated/en/878221524240247705/Advancing-Disaster-Risk-Finance-in-Belize) | Belize · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-204-3B47BE9C29 | [Canada travel advice · Benin](https://travel.gc.ca/destinations/benin) | Benin · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-204-B0AB057E08 | [UK FCDO travel advice · Benin](https://www.gov.uk/foreign-travel-advice/benin) | Benin · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-204-B22040CDC4 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/benin) | Benin · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-204-E61D2AA89F | [WHO country portal · Benin](https://www.who.int/countries/ben) | Benin · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-204-F047D7E438 | [journalofficiel.gouv.bj](https://www.journalofficiel.gouv.bj/) | Benin · D23 Legal and regulatory intelligence | LIMIT · web · Unvetted Candidate |
+| CT-204-2C88A2AD5F | [unfpa.org](https://www.unfpa.org/data/world-population/bj) | Benin · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-204-FD0CA5B2D1 | [preprodmtfp.gouv.bj](https://preprodmtfp.gouv.bj/pprod-sitewebapi/storage/docs/2411063512-856pdf.pdf) | Benin · D27 Human factors | IDX · PDF · Unvetted Candidate |
+| CT-204-841E0FBD87 | [innovation.gouv.bj](https://innovation.gouv.bj/strategie-ia) | Benin · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-060-226C0EC26A | [bermudapolice.bm](https://www.bermudapolice.bm/news-data/crime-statistics) | Bermuda · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-060-8C695CCD7C | [police.bm](https://www.police.bm/news-data/crime-statistics) | Bermuda · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-060-514B79EFAC | [Canada travel advice · Bermuda](https://travel.gc.ca/destinations/bermuda) | Bermuda · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-060-2236474C1A | [UK FCDO travel advice · Bermuda](https://www.gov.uk/foreign-travel-advice/bermuda) | Bermuda · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-060-03D3B911CE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/060/MaritimeProfile060.pdf) | Bermuda · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-060-790C4E4105 | [extranet.who.int](https://extranet.who.int/countryplanningcycles/sites/default/files/public_file_rep/BMU_Bermuda_National-Digital-Health-Strategy_2023.Pdf) | Bermuda · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-060-F31F4272F5 | [extranet.who.int](https://extranet.who.int/cpcd/sites/default/files/public_file_repository/bmu_bermuda_national-digital-health-strategy_2023.pdf) | Bermuda · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-060-2EC0E72748 | [planning.gov.bm](https://planning.gov.bm/wp-content/uploads/2021/02/GN306-2021-A-Guide-to-Getting-Building-Permits-Permitted-Development-Permits.pdf) | Bermuda · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-060-063B0D1BB5 | [www2.gov.bm](https://www2.gov.bm/news/department-of-statistics-addresses-misinformation-about-census-interviewers) | Bermuda · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-060-A252B3E9F3 | [www3.gov.bm](https://www3.gov.bm/official-gazette) | Bermuda · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-060-67F5D55150 | [www2.gov.bm](https://www2.gov.bm/news/statistics-census-population-and-housing-order-2025) | Bermuda · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-064-17375236B3 | [moice.gov.bt](https://www.moice.gov.bt/wp-content/uploads/2023/01/DTISU-and-Matrix-Combined-Print.pdf) | Bhutan · D05 Corporate intelligence | IDX · PDF · Unvetted Candidate |
+| CT-064-012DAD4A25 | [judiciary.gov.bt](https://www.judiciary.gov.bt/) | Bhutan · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-064-EBD36DA961 | [Canada travel advice · Bhutan](https://travel.gc.ca/destinations/bhutan) | Bhutan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-064-7F5D8C964D | [UK FCDO travel advice · Bhutan](https://www.gov.uk/foreign-travel-advice/bhutan) | Bhutan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-064-B8F60717A0 | [mfa.gov.bt](https://www.mfa.gov.bt/topics/travel-advisory/) | Bhutan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-064-CF79CAF5E4 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/bhutan) | Bhutan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-064-C5090118DA | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/064/index.html) | Bhutan · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-064-C297AF6521 | [undrr.org](https://www.undrr.org/resilient-infrastructure/bhutan) | Bhutan · D12 Infrastructure resilience | IDX · web · Unvetted Candidate |
+| CT-064-7CCB6AF56F | [extranet.who.int](https://extranet.who.int/sph/country/bhutan) | Bhutan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-064-F72DAAFADB | [WHO country portal · Bhutan](https://www.who.int/countries/btn) | Bhutan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-064-D04838BB80 | [fao.org](https://www.fao.org/markets-and-trade/do-not-touch/all-widgets/trade--food-security--and-nutrition-in-bhutan/en) | Bhutan · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-064-8064B423D2 | [bhutan.unfpa.org](https://bhutan.unfpa.org/sites/default/files/pub-pdf/Bhu_Pop_proj.pdf) | Bhutan · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-064-E452B1EAC9 | [unfpa.org](https://www.unfpa.org/data/world-population/BT) | Bhutan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-064-5CFD1F6AC1 | [tech.gov.bt](https://tech.gov.bt/wp-content/uploads/2025/10/National-AI-Strategy-2025.pdf) | Bhutan · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-068-85334E2CA8 | [jurisprudencia.sea.gob.bo](https://jurisprudencia.sea.gob.bo/) | Bolivia (Plurinational State of) · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-068-BB6564D131 | [Canada travel advice · Bolivia](https://travel.gc.ca/destinations/bolivia) | Bolivia (Plurinational State of) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-068-592C9944F6 | [UK FCDO travel advice · Bolivia](https://www.gov.uk/foreign-travel-advice/bolivia) | Bolivia (Plurinational State of) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-068-3872EF3122 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/bolivia) | Bolivia (Plurinational State of) · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-068-7BEC26FD4A | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/068/MaritimeProfile068.pdf) | Bolivia (Plurinational State of) · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-068-FA47C9CEAE | [extranet.who.int](https://extranet.who.int/sph/country/bolivia-plurinational-state) | Bolivia (Plurinational State of) · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-068-670316FA65 | [WHO country portal · Bolivia (Plurinational State of)](https://www.who.int/countries/bol) | Bolivia (Plurinational State of) · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-068-A52FECD018 | [who.int](https://www.who.int/publications/m/item/environmental-health-bolivia-2024-country-profile) | Bolivia (Plurinational State of) · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-068-E081275C78 | [gob.bo](https://www.gob.bo/categorias/telecomunicaciones) | Bolivia (Plurinational State of) · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-068-A17533BD64 | [prueba.senamhi.gob.bo](https://www.prueba.senamhi.gob.bo/meteorologia/pronostico-regiones) | Bolivia (Plurinational State of) · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-068-3C8FD591E6 | [siip.produccion.gob.bo](https://siip.produccion.gob.bo/noticias/files/2021-3b70c-1artiCaf.pdf) | Bolivia (Plurinational State of) · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-535-588B19ABF5 | [Canada travel advice · Bonaire](https://travel.gc.ca/destinations/bonaire) | Bonaire, Sint Eustatius and Saba · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-535-8413D97198 | [UK FCDO travel advice · Bonaire/Sint Eustatius/Saba](https://www.gov.uk/foreign-travel-advice/bonaire-sint-eustatius-saba) | Bonaire, Sint Eustatius and Saba · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-535-44E57DD06B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/fr-FR/535/MaritimeProfile535.pdf) | Bonaire, Sint Eustatius and Saba · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-535-6FA1E456A0 | [cdn.who.int](https://cdn.who.int/media/docs/default-source/urban-health-documents/bonaire-strategic-approach-to-urban-health-case-study.pdf) | Bonaire, Sint Eustatius and Saba · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-070-6D4B1BA5CB | [Canada travel advice · Bosnia and Herzegovina](https://travel.gc.ca/destinations/bosnia-and-herzegovina) | Bosnia and Herzegovina · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-070-8AD0CAC024 | [UK FCDO travel advice · Bosnia and Herzegovina](https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina) | Bosnia and Herzegovina · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-070-535CA77AC5 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/bosnia-and-herzegovina) | Bosnia and Herzegovina · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-070-50EA9EE9A0 | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099031126182081645) | Bosnia and Herzegovina · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-070-979D6AD82F | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/bosnia-and-herzegovina/) | Bosnia and Herzegovina · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-070-C0951DB8FA | [who.int](https://www.who.int/bosnia-and-herzegovina/publications/i/item/WHO-EURO-2026-13778-53552-84154) | Bosnia and Herzegovina · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-070-D857C5E054 | [WHO country portal · Bosnia and Herzegovina](https://www.who.int/countries/bih) | Bosnia and Herzegovina · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-070-5B89724FDA | [who.int](https://www.who.int/europe/publications/i/item/9789289059114) | Bosnia and Herzegovina · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-072-E62BADC072 | [unicef.org](https://www.unicef.org/botswana/stories/botswana-validates-national-action-plan-strengthen-prevention-violence-against-children) | Botswana · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-072-C1D8211A53 | [iec.gov.bw](https://www.iec.gov.bw/images/Principles%20for%20Election%20Management%20Monitoring%20and%20Observation%20in%20the%20SADC%20Region.pdf) | Botswana · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-072-A9984DD459 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/BW.html) | Botswana · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-072-F8105402E8 | [Canada travel advice · Botswana](https://travel.gc.ca/destinations/botswana) | Botswana · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-072-23C85F278A | [UK FCDO travel advice · Botswana](https://www.gov.uk/foreign-travel-advice/botswana) | Botswana · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-072-F3AFD6D950 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/botswana) | Botswana · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-072-73078899DE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/072/index.html) | Botswana · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-072-7397F4A5E2 | [extranet.who.int](https://extranet.who.int/sph/country/botswana) | Botswana · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-072-2B6BFBAF51 | [WHO country portal · Botswana](https://www.who.int/countries/bwa) | Botswana · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-072-47BDAA313E | [botswana.unfpa.org](https://botswana.unfpa.org/en/publications/botswana-population-projections-2entity22%E2%80%932entity38-volume-node) | Botswana · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-072-273DFBD407 | [botswana.unfpa.org](https://botswana.unfpa.org/sites/default/files/pub-pdf/census_project_document_-_2021_population_and_housing_census.pdf) | Botswana · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-072-CEC0782208 | [unfpa.org](https://www.unfpa.org/data/world-population/BW) | Botswana · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-072-F149CCD846 | [ilo.org](https://www.ilo.org/publications/botswana-national-occupational-safety-and-health-policy) | Botswana · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-074-ABC6DA6460 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/074/MaritimeProfile074.pdf) | Bouvet Island · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-074-78BFC9E3A3 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/074/index.html) | Bouvet Island · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-074-6A20758A37 | [Public authority · Norwegian Polar Institute reserve regulations](https://npolar.no/en/regulations-bouvetoya-nature-reserve/) | Bouvet Island · D23 Legal and regulatory intelligence | PAGE · web · Unvetted Candidate |
+| CT-076-5E07FE2AAF | [alesc.sc.gov.br](https://www.alesc.sc.gov.br/agencia/noticia/eleicoes-2026-informacoes-orientacoes-eleitores/) | Brazil · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-076-21189DC11C | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/BR.html) | Brazil · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-076-7A9EC9F675 | [bcb.gov.br](https://www.bcb.gov.br/content/publications/financialstabilityreport/202610/fsrFullRep.pdf) | Brazil · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-076-CCD219F092 | [bcb.gov.br](https://www.bcb.gov.br/en/pressdetail/2697/nota) | Brazil · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-076-1258BFB6E5 | [bcb.gov.br](https://www.bcb.gov.br/en/publications/financialstabilityreport) | Brazil · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-076-5F0EE2A7B4 | [bcb.gov.br](https://www.bcb.gov.br/estabilidadefinanceira) | Brazil · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-076-C97A81D448 | [Canada travel advice · Brazil](https://travel.gc.ca/destinations/brazil) | Brazil · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-076-78C1865FB1 | [UK FCDO travel advice · Brazil](https://www.gov.uk/foreign-travel-advice/brazil) | Brazil · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-076-132E5F76F8 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/brazil) | Brazil · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-076-78A0C07D45 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/076/MaritimeProfile076.pdf) | Brazil · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-076-7BCD22B184 | [gov.br](https://www.gov.br/pt-br/orgaos/ministerio-do-meio-ambiente-e-mudanca-do-clima/%40%40download.pdf) | Brazil · D13 Environmental intelligence | IDX · PDF · Unvetted Candidate |
+| CT-076-CF6345ADF5 | [gov.br](https://www.gov.br/pt-br/servicos/obter-dados-das-estacoes-de-monitoramento-da-qualidade-do-ar-por-meio-do-indice-de-qualidade-do-ar-iqar-por-meio-do-aplicativo-monitorar) | Brazil · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-076-B8179021B6 | [iat.pr.gov.br](https://www.iat.pr.gov.br/Pagina/Monitoramento-da-Qualidade-do-Ar) | Brazil · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-076-29A1D680A1 | [www2.cprh.pe.gov.br](https://www2.cprh.pe.gov.br/monitoramento-ambiental/qualidade-do-ar-2/padroes-e-indices/) | Brazil · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-076-E902C3D3A9 | [WHO country portal · Brazil](https://www.who.int/countries/bra) | Brazil · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-076-572F2CDDB3 | [who.int](https://www.who.int/publications/i/item/WHO-FWC-PHE-EPE-15.03) | Brazil · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-076-E2A0B42E87 | [gov.br](https://www.gov.br/agu/pt-br/comunicacao/noticias/CARTILHAIA.pdf) | Brazil · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-076-6298D82172 | [gov.br](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/desinformacao/combate-a-desinformacao) | Brazil · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-076-2C8C44B48E | [gov.br](https://www.gov.br/gestao/pt-br/assuntos/gestaoeinovacao/inovacao-governamental-carreiras-transversais/inovacao-governamental/cinco/cinconecte/agenda-de-atividades/agenda-2024/CINCONECTE_WEBINAR_24102024_APRESENTACAO_NARA_PAVAO.pdf) | Brazil · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-076-11A4E5BB0C | [gov.br](https://www.gov.br/gestao/pt-br/assuntos/gestaoeinovacao/inovacao-governamental/inovacao-governamental/cinco/cinforme/edicao-5-2024/por-que-a-desinformacao-201ccola201d) | Brazil · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-076-A6F3124986 | [ipea.gov.br](https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias/16448-desinformacao-nas-redes-ataca-politicas-publicas-e-busca-deslegitimar-o-estado-aponta-ipea) | Brazil · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-076-1DA6E95763 | [gov.br](https://www.gov.br/pt-br/apps/diario-oficial-da-uniao-dou) | Brazil · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-076-77B42DA253 | [gov.br](https://www.gov.br/pt-br/servicos/acessar-o-diario-oficial-da-uniao) | Brazil · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-076-200077531F | [gov.br](https://www.gov.br/secretariageral/pt-br/acesso-a-informacao/acoes-e-programas/carta-de-servicos-sg-pr.pdf) | Brazil · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-076-2E23EA7B09 | [unfpa.org](https://www.unfpa.org/data/world-population/BR) | Brazil · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-086-060C8D7604 | [biot.gov.io](https://www.biot.gov.io/governance/court-hearings-and-judgments/) | British Indian Ocean Territory · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-086-5A8369D051 | [UK FCDO travel advice · British Indian Ocean Territory](https://www.gov.uk/foreign-travel-advice/british-indian-ocean-territory) | British Indian Ocean Territory · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-086-269F3ADA64 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/086/MaritimeProfile086.pdf) | British Indian Ocean Territory · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-086-464377170B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/086/index.html) | British Indian Ocean Territory · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-092-605CE19212 | [gov.vg](https://www.gov.vg/judiciary-british-virgin-islands) | British Virgin Islands · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-092-4DC9259F84 | [Canada travel advice · British Virgin Islands](https://travel.gc.ca/destinations/british-virgin-islands) | British Virgin Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-092-1DBB97C9EA | [UK FCDO travel advice · British Virgin Islands](https://www.gov.uk/foreign-travel-advice/british-virgin-islands) | British Virgin Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-092-41B1E4B0F0 | [gov.vg](https://gov.vg/news/relocation-public-health-unit-and-department-waste-management) | British Virgin Islands · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-092-A41FB54B28 | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/media/609) | British Virgin Islands · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-092-6E1FC76F8E | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/sites/default/files/media/disaster_law/2021-03/COVID-19%20Emergency%20Decree%20Research%20-%20Virgin%20British%20Islands.pdf) | British Virgin Islands · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-092-BD64092F64 | [gov.vg](https://gov.vg/national-disaster-management-council) | British Virgin Islands · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-092-FA0FE1BB44 | [eservices.gov.vg](https://eservices.gov.vg/gazette/) | British Virgin Islands · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-092-2E6D8F3BF1 | [eservices.gov.vg](https://eservices.gov.vg/gazette/publication-schedule) | British Virgin Islands · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-096-982C3219A6 | [business.mofe.gov.bn](https://business.mofe.gov.bn/wp-content/uploads/2025/11/Starting-a-Business.pdf) | Brunei Darussalam · D05 Corporate intelligence | IDX · PDF · Unvetted Candidate |
+| CT-096-9370A1FB56 | [meti.gov.bn](https://www.meti.gov.bn/rocbn_corporate-registry-system-ocp/) | Brunei Darussalam · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-096-51BB260244 | [judiciary.gov.bn](https://www.judiciary.gov.bn/Publication%20Document%20Library/Legal%20Year%202023.pdf) | Brunei Darussalam · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-096-94AC4B6863 | [judiciary.gov.bn](https://www.judiciary.gov.bn/judgments/) | Brunei Darussalam · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-096-B39EE5B6B3 | [Canada travel advice · Brunei](https://travel.gc.ca/destinations/brunei) | Brunei Darussalam · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-096-29F2DC19D2 | [UK FCDO travel advice · Brunei](https://www.gov.uk/foreign-travel-advice/brunei) | Brunei Darussalam · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-096-0ADB29F7C0 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/brunei-darussalam) | Brunei Darussalam · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-096-CFCDFED76E | [mpabd.gov.bn](https://mpabd.gov.bn/) | Brunei Darussalam · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-096-5933B1902A | [mpabd.gov.bn](https://mpabd.gov.bn/notices/) | Brunei Darussalam · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-096-4D180DF1D5 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/096/MaritimeProfile096.pdf) | Brunei Darussalam · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-096-33C283C231 | [WHO country portal · Brunei Darussalam](https://www.who.int/countries/brn) | Brunei Darussalam · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-096-97AD7F0B40 | [who.int](https://www.who.int/publications/m/item/environmental-health-brn-2025-country-profile) | Brunei Darussalam · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-096-A31DFA8D9E | [fao.org](https://www.fao.org/fileadmin/templates/ess/documents/food_security_statistics/country_profiles/en/Brunei_e.pdf) | Brunei Darussalam · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-096-14B3F06E15 | [jfhq.mindef.gov.bn](https://jfhq.mindef.gov.bn/joint-force-rbaf-participates-in-the-after-action-review-of-the-national-disaster-exercise-2026/) | Brunei Darussalam · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-100-DBF7030084 | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/bulgaria/industrial-action-and-disputes) | Bulgaria · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-100-D8BA37E8E9 | [sherloc.unodc.org](https://sherloc.unodc.org/cld/uploads/res/uncac/LegalLibrary/Bulgaria/Laws/Bulgaria%20Judicial%20System%20Act%202002.pdf) | Bulgaria · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-100-4C2FDBD08E | [digitallibrary.un.org](https://digitallibrary.un.org/record/4016332/files/NV_2023_42-EN.pdf) | Bulgaria · D08 Diplomatic intelligence | IDX · PDF · Unvetted Candidate |
+| CT-100-A8BDD10B7B | [Canada travel advice · Bulgaria](https://travel.gc.ca/destinations/bulgaria) | Bulgaria · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-100-80FEB5C8AA | [UK FCDO travel advice · Bulgaria](https://www.gov.uk/foreign-travel-advice/bulgaria) | Bulgaria · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-100-5D3FAE81BB | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/bulgaria) | Bulgaria · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-100-7DBED13292 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/pace/countries/pace/pace-bulgaria-2025) | Bulgaria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-100-E674CF1BB1 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/bulgaria-country-health-profile-2025) | Bulgaria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-100-ACE45E09C9 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/bulgaria/) | Bulgaria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-100-E942569398 | [WHO country portal · Bulgaria](https://www.who.int/countries/bgr) | Bulgaria · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-100-7242D8B705 | [who.int](https://www.who.int/europe/publications/health-impact-2024-bul-country-profile) | Bulgaria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-100-42860F5070 | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84155) | Bulgaria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-100-CDE664125A | [op.europa.eu](https://op.europa.eu/en/web/forum/bulgaria-oj) | Bulgaria · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-854-A8750713C9 | [cotonou.diplomatie.gov.bf](https://cotonou.diplomatie.gov.bf/index.php/conseils-aux-voyageurs/) | Burkina Faso · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-854-E22021EA61 | [emirats-unis.diplomatie.gov.bf](https://emirats-unis.diplomatie.gov.bf/index.php/conseils-aux-voyageurs/) | Burkina Faso · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-854-47D3787386 | [Canada travel advice · Burkina Faso](https://travel.gc.ca/destinations/burkina-faso) | Burkina Faso · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-854-CBF546A1EC | [turkiye.diplomatie.gov.bf](https://turkiye.diplomatie.gov.bf/index.php/conseils-aux-voyageurs-souhaitant-se-rendre-au-royaume-darabie-saoudite/) | Burkina Faso · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-854-5E9D4FCA10 | [UK FCDO travel advice · Burkina Faso](https://www.gov.uk/foreign-travel-advice/burkina-faso) | Burkina Faso · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-854-C9919FD3B7 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/burkina-faso) | Burkina Faso · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-854-DE9813082C | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/burkina-faso) | Burkina Faso · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-854-19ACA77D1C | [WHO country portal · Burkina Faso](https://www.who.int/countries/bfa) | Burkina Faso · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-854-AF0A59FFDA | [who.int](https://www.who.int/publications/m/item/environmental-health-bfa-2025-country-profile) | Burkina Faso · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-854-93D5A5C6BC | [environnement.gov.bf](https://www.environnement.gov.bf/liens-utiles-1-1-2-1/approvisionnement-en-eau-potable) | Burkina Faso · D18 Food and water security | PAGE · web · Unvetted Candidate |
+| CT-854-DB827AA35A | [gouvernement.gov.bf](https://gouvernement.gov.bf/actualites/dematerialisation-des-procedures-administratives-le-journal-officiel-se-rapproche-de-la-population-avec-la-plateforme-jobf/) | Burkina Faso · D23 Legal and regulatory intelligence | PAGE · web · Unvetted Candidate |
+| CT-854-1EB794B1A7 | [unfpa.org](https://www.unfpa.org/data/world-population/BF) | Burkina Faso · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-108-54E4A96D71 | [amategeko.gov.bi](https://amategeko.gov.bi/en/jurisprudence-search/) | Burundi · D06 Investigative research | PAGE · web · Unvetted Candidate |
+| CT-108-DACA7AE629 | [Canada travel advice · Burundi](https://travel.gc.ca/destinations/burundi) | Burundi · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-108-1E9BC3AF66 | [consulatbulaayoune.mae.gov.bi](https://www.consulatbulaayoune.mae.gov.bi/conseils-aux-voyageurs/) | Burundi · D09 Travel intelligence | PAGE · web · Unvetted Candidate |
+| CT-108-7769B70B16 | [UK FCDO travel advice · Burundi](https://www.gov.uk/foreign-travel-advice/burundi) | Burundi · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-108-7559AE9E12 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/burundi) | Burundi · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-108-F156796701 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/108/MaritimeProfile108.pdf) | Burundi · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-108-817E600E11 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/108/index.html) | Burundi · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-108-DE0726AB2E | [extranet.who.int](https://extranet.who.int/sph/country/burundi) | Burundi · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-108-D3652ADF5B | [WHO country portal · Burundi](https://www.who.int/countries/bdi) | Burundi · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-108-96D533C5C6 | [mininterinfos.gov.bi](https://mininterinfos.gov.bi/protection-civile/) | Burundi · D15 Emergency management | LIMIT · web · Unvetted Candidate |
+| CT-108-0C8B90237A | [arct.gov.bi](https://arct.gov.bi/wp-content/uploads/2023/07/RAPPORT-DES-INDICATEURS-TIC-AU-BURUNDI-EDITION-2021-PUBLIE-SUR-LE-SITE-2021.pdf) | Burundi · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-132-EEF433365E | [afdb.org](https://www.afdb.org/sites/default/files/documents/projects-and-operations/cabo_verde_e-governance_and_public_financial_management_reform_program_phase_iie-pfmrp_ii.pdf) | Cabo Verde · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-132-D1CAE99D49 | [Canada travel advice · Cabo Verde](https://travel.gc.ca/destinations/cabo-verde) | Cabo Verde · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-132-ED8A41CC7B | [UK FCDO travel advice · Cape Verde](https://www.gov.uk/foreign-travel-advice/cape-verde) | Cabo Verde · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-132-78AFCB3121 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/132/MaritimeProfile132.pdf) | Cabo Verde · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-132-FFEFEC15A1 | [inmg.gov.cv](https://www.inmg.gov.cv/index.php/servicos/qualidade-do-ar) | Cabo Verde · D13 Environmental intelligence | PAGE · web · Unvetted Candidate |
+| CT-132-1F6623AC5D | [aho.afro.who.int](https://aho.afro.who.int/cv) | Cabo Verde · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-132-F9796D3DD7 | [bsp.insp.gov.cv](https://bsp.insp.gov.cv/) | Cabo Verde · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-132-8475363F57 | [extranet.who.int](https://extranet.who.int/sph/country/cabo-verde) | Cabo Verde · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-132-E9288D8CAC | [WHO country portal · Cabo Verde](https://www.who.int/countries/cpv) | Cabo Verde · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-132-27D2CDE4BC | [who.int](https://www.who.int/publications/m/item/environmental-health-cpv-2025-country-profile) | Cabo Verde · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-132-AFF198DFB8 | [fao.org](https://www.fao.org/rural-institutions/projects/detail/cabo-verde-national-strategy-for-food-security-and-nutrition-and-sustainable-agrifood-systems-2035/en) | Cabo Verde · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-116-5F95DF2C25 | [lib.ncdd.gov.kh](https://lib.ncdd.gov.kh/storage/app/public/library_backend/CAT_17015_1/2016-GGGI-Cambodia-Country-Planning-Framework-2016-2020-en.pdf) | Cambodia · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-116-64618AC423 | [businessregistration.moc.gov.kh](https://businessregistration.moc.gov.kh/en/view-instance) | Cambodia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-116-397E5A0FD4 | [akp.gov.kh](https://www.akp.gov.kh/post/detail/375229) | Cambodia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-116-E401111D01 | [eccc.gov.kh](https://www.eccc.gov.kh/en/about/jurisprudence) | Cambodia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-116-D97C394D0C | [elibrary.imf.org](https://www.elibrary.imf.org/downloadpdf/view/journals/002/2026/254/article-A001-en.pdf) | Cambodia · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-116-81F7C18A3C | [Canada travel advice · Cambodia](https://travel.gc.ca/destinations/cambodia) | Cambodia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-116-33D9364710 | [UK FCDO travel advice · Cambodia](https://www.gov.uk/foreign-travel-advice/cambodia) | Cambodia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-116-F133A94025 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/cambodia) | Cambodia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-116-41B69C00F7 | [mpwt.gov.kh](https://www.mpwt.gov.kh/en/public-services/railway-services) | Cambodia · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-116-C8E9371846 | [WHO country portal · Cambodia](https://www.who.int/countries/khm) | Cambodia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-116-AEB9A2036D | [who.int](https://www.who.int/initiatives/who-special-initiative-for-mental-health/cambodia) | Cambodia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-116-7A3A297225 | [who.int](https://www.who.int/publications/m/item/environmental-health-khm-2025-country-profile) | Cambodia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-116-50CD5E8B77 | [siemreap.mptc.gov.kh](https://siemreap.mptc.gov.kh/en) | Cambodia · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-116-D5261513C4 | [cambodiaip.gov.kh](https://www.cambodiaip.gov.kh/en/official-gazette-2026/) | Cambodia · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-116-56B581E769 | [cambodiaip.gov.kh](https://www.cambodiaip.gov.kh/en/official-gazettes/) | Cambodia · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-116-14D4061217 | [cambodia.unfpa.org](https://cambodia.unfpa.org/sites/default/files/pub-pdf/final_general_population_census_2019-english_1.pdf) | Cambodia · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-116-835D91464C | [unfpa.org](https://www.unfpa.org/data/world-population/KH) | Cambodia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-116-D4511C15DA | [unesco.org](https://www.unesco.org/en/articles/cambodia-launches-ai-readiness-assessment-report-guide-ethical-and-inclusive-digital-transformation) | Cambodia · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-120-CA479B250D | [mindef.gov.cm](https://mindef.gov.cm/gendarmerie-nationale/2026/09/01/yaounde-la-premiere-region-de-gendarmerie-intensifie-sa-lutte-contre-la-criminalite/) | Cameroon · D04 Criminal intelligence | LIMIT · web · Unvetted Candidate |
+| CT-120-CF3CF7CF14 | [Canada travel advice · Cameroon](https://travel.gc.ca/destinations/cameroon) | Cameroon · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-120-C0F235D50E | [UK FCDO travel advice · Cameroon](https://www.gov.uk/foreign-travel-advice/cameroon) | Cameroon · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-120-487595FC42 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/cameroon) | Cameroon · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-120-A9BD9063AB | [extranet.who.int](https://extranet.who.int/sph/country/cameroon) | Cameroon · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-120-CF2CC1BD04 | [WHO country portal · Cameroon](https://www.who.int/countries/cmr) | Cameroon · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-120-604CBA082A | [fao.org](https://www.fao.org/sustainable-development-goals-data-portal/SDGevents/events-detail/capacity-building-workshop-on-food-security-statistics---analysis-of-the-fifth-cameroon-household-survey-%28ecam5/en) | Cameroon · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-120-F0C207A479 | [cnc.gov.cm](https://www.cnc.gov.cm/wp-content/uploads/2025/09/GUIDE-du-journaliste-en-periode-electorale-Francais-22-09-2025.pdf) | Cameroon · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-120-D413A13161 | [unfpa.org](https://www.unfpa.org/data/world-population/cm) | Cameroon · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-120-60715B93E0 | [meteocameroon.gov.cm](https://meteocameroon.gov.cm/en/) | Cameroon · D25 Weather and climate | PAGE · web · Unvetted Candidate |
+| CT-124-60C524D31E | [publications.gc.ca](https://publications.gc.ca/collections/collection_2024/statcan/14-28-0001/CS14-28-0001-2024-1-9-eng.pdf) | Canada · D03 Civil unrest and labor disruption | IDX · PDF · Unvetted Candidate |
+| CT-124-0F84B64A52 | [www150.statcan.gc.ca](https://www150.statcan.gc.ca/n1/pub/14-28-0001/2024001/article/00009-eng.htm) | Canada · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-124-E653671226 | [www150.statcan.gc.ca](https://www150.statcan.gc.ca/n1/daily-quotidien/260722/dq260722a-eng.pdf) | Canada · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-124-18BA1A8311 | [UK FCDO travel advice · Canada](https://www.gov.uk/foreign-travel-advice/canada) | Canada · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-124-7C8DD457BE | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/canada) | Canada · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-124-2D225D2EAB | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-2024-canada) | Canada · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-124-559B8D2ADD | [WHO country portal · Canada](https://www.who.int/countries/can) | Canada · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-124-41E5875A7E | [travel.gc.ca](https://travel.gc.ca/travelling/health-safety/mass-gatherings) | Canada · D20 Event intelligence | PAGE · web · Unvetted Candidate |
+| CT-124-519EB9A10E | [publications.gc.ca](https://publications.gc.ca/collections/collection_2024/bcp-pco/CP22-210-2023-eng.pdf) | Canada · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-124-45D5F222D6 | [science.gc.ca](https://science.gc.ca/site/science/en/science-misinformation) | Canada · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-124-D7218A82CF | [csps-efpc.gc.ca](https://www.csps-efpc.gc.ca/tools/articles/fake-news-eng.aspx) | Canada · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-124-223C03AE77 | [www150.statcan.gc.ca](https://www150.statcan.gc.ca/n1/pub/75-006-x/2026001/article/00006-eng.htm) | Canada · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-124-85EE936553 | [www150.statcan.gc.ca](https://www150.statcan.gc.ca/n1/pub/75-006-x/2026001/article/00006-eng.pdf) | Canada · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-124-2138E126B5 | [publications.gc.ca](https://publications.gc.ca/collections/collection_2023/cchst-ccohs/CC273-3-88-2020-eng.pdf) | Canada · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-124-7ACD0002D0 | [cyber.gc.ca](https://www.cyber.gc.ca/sites/default/files/itsm.10.014-improving-cyber%20security-resilience-emergency-preparedness-e.pdf) | Canada · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-124-0146D9671E | [publicsafety.gc.ca](https://www.publicsafety.gc.ca/lbrr/archives/cn24387-eng.pdf) | Canada · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-124-2B16D065F8 | [pm.gc.ca](https://www.pm.gc.ca/en/news/news-releases/2026/06/04/prime-minister-carney-launches-ai-all-canadas-new-national-artificial) | Canada · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-136-54179D776F | [Canada travel advice · Cayman Islands](https://travel.gc.ca/destinations/cayman-islands) | Cayman Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-136-BA607B0EFB | [UK FCDO travel advice · Cayman Islands](https://www.gov.uk/foreign-travel-advice/cayman-islands) | Cayman Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-136-EF24BA7482 | [gov.ky](https://gov.ky/misinformation/facts) | Cayman Islands · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-140-8FC1C8FEC3 | [Canada travel advice · Central African Republic](https://travel.gc.ca/destinations/central-african-republic) | Central African Republic · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-140-74F24BB85F | [UK FCDO travel advice · Central African Republic](https://www.gov.uk/foreign-travel-advice/central-african-republic) | Central African Republic · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-140-A806B95BB1 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/central-african-republic) | Central African Republic · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-140-612BC16846 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/140/index.html) | Central African Republic · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-140-F993FFDE39 | [extranet.who.int](https://extranet.who.int/sph/country/central-african-republic) | Central African Republic · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-140-BFF57214CF | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/central-african-republic) | Central African Republic · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-140-1AEE6A44ED | [WHO country portal · Central African Republic](https://www.who.int/countries/caf) | Central African Republic · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-140-40C043A88D | [who.int](https://www.who.int/publications/m/item/public-health-situation-analysis---the-central-african-republic) | Central African Republic · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-140-734EB6D8C2 | [fao.org](https://www.fao.org/family-farming/detail/en/c/1187183/) | Central African Republic · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-140-B191A9FF98 | [unfpa.org](https://www.unfpa.org/data/world-population/CF) | Central African Republic · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-148-638F8B8A3D | [oecd.org](https://www.oecd.org/content/dam/oecd/en/publications/reports/2018/02/the-unstable-foundations-of-political-stability-in-chad_fb733967/508844d3-en.pdf) | Chad · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-148-E46F104419 | [imf.org](https://www.imf.org/en/publications/cr/issues/2016/12/31/chad-financial-sector-stability-assessment-25277) | Chad · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-148-73A1A45D8B | [Canada travel advice · Chad](https://travel.gc.ca/destinations/chad) | Chad · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-148-A46EFD44FF | [UK FCDO travel advice · Chad](https://www.gov.uk/foreign-travel-advice/chad) | Chad · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-148-30CE417E3B | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/chad) | Chad · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-148-95F728FAF0 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/148/MaritimeProfile148.pdf) | Chad · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-148-5C74D71FBD | [extranet.who.int](https://extranet.who.int/sph/country/chad) | Chad · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-148-B402BEC75F | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/chad) | Chad · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-148-250DE41581 | [WHO country portal · Chad](https://www.who.int/countries/tcd) | Chad · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-148-DE78F92F38 | [who.int](https://www.who.int/publications/m/item/environmental-health-chad-2024-country-profile) | Chad · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-148-350AF3408B | [go.ifrc.org](https://go.ifrc.org/emergencies/7144/details) | Chad · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-148-E88D0D6945 | [primature.gouv.td](https://primature.gouv.td/le-premier-ministre-au-siege-de-linseed-pour-senquerir-de-letat-davancement-des-operations-de-recensement/) | Chad · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-152-2F0E6653D3 | [ine.gob.cl](https://www.ine.gob.cl/estadisticas-por-tema/sociedad-y-condiciones-de-vida/estadisticas-policiales-y-judiciales) | Chile · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-152-D099AC05DB | [Canada travel advice · Chile](https://travel.gc.ca/destinations/chile) | Chile · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-152-BEDCFDA4A1 | [UK FCDO travel advice · Chile](https://www.gov.uk/foreign-travel-advice/chile) | Chile · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-152-C6E1F8F574 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/chile) | Chile · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-152-EF3C340E3B | [undrr.org](https://www.undrr.org/resilient-infrastructure/chile) | Chile · D12 Infrastructure resilience | IDX · web · Unvetted Candidate |
+| CT-152-8E5BFCED53 | [pdao.mma.gob.cl](https://pdao.mma.gob.cl/calidad-del-aire) | Chile · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-152-64CCCAC6FD | [extranet.who.int](https://extranet.who.int/sph/country/chile) | Chile · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-152-7A07ED3484 | [WHO country portal · Chile](https://www.who.int/countries/chl) | Chile · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-152-66AF82AABA | [who.int](https://www.who.int/initiatives/action-on-the-social-determinants-of-health-for-advancing-equity/work-in-who-regions/amro-paho/chile) | Chile · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-152-C761BF8593 | [who.int](https://www.who.int/publications/m/item/environmental-health-chl-2025-country-profile) | Chile · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-152-E1670064FD | [subinterior.gob.cl](https://www.subinterior.gob.cl/tramites-en-regiones/tramites-eventos-masivos/) | Chile · D20 Event intelligence | LIMIT · web · Unvetted Candidate |
+| CT-152-84374C5C8B | [anci.gob.cl](https://anci.gob.cl/ciberconsejos/cibergu%C3%ADa-fake-news-los-peligros-de-la-desinformaci%C3%B3n/) | Chile · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-152-A2DDA15478 | [gob.cl](https://www.gob.cl/noticias/combatir-desinformacion-informacion-falsa-enganosa-tips-recomendaciones-faciles/) | Chile · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-152-DED84D9C84 | [ine.gob.cl](https://www.ine.gob.cl/estadisticas-por-tema/demografia-y-poblacion/censo-de-poblacion-y-vivienda) | Chile · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-152-559CADB8B0 | [unfpa.org](https://www.unfpa.org/data/world-population/CL) | Chile · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-152-1B95D97361 | [gob.cl](https://www.gob.cl/noticias/chile-presenta-la-primera-politica-nacional-de-inteligencia-artificial/) | Chile · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-152-616574C4A4 | [minciencia.gob.cl](https://www.minciencia.gob.cl/areas/inteligencia-artificial/politica-nacional-de-inteligencia-artificial/) | Chile · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-156-0AB7F61431 | [english.www.gov.cn](https://english.www.gov.cn/r/Pub/GOV/ReceivedContent/Other/2016-08-12/GII-2011_Report.pdf) | China · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-156-02EF8DD9EA | [english.court.gov.cn](https://english.court.gov.cn/pdf/ChineseCourtsandInternetJudiciary.pdf) | China · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-156-8C5563A015 | [fmprc.gov.cn](https://www.fmprc.gov.cn/eng/zy/lbcs/Protocol_Guidelines/202405/t20240531_11368068.html) | China · D08 Diplomatic intelligence | PAGE · web · Unvetted Candidate |
+| CT-156-3D364ECBED | [Canada travel advice · China](https://travel.gc.ca/destinations/china) | China · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-156-2709B310D1 | [UK FCDO travel advice · China](https://www.gov.uk/foreign-travel-advice/china) | China · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-156-822A0759A7 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/china) | China · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-156-E27967405C | [extranet.who.int](https://extranet.who.int/sph/country/china) | China · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-156-FF84E34EA3 | [WHO country portal · China](https://www.who.int/countries/chn) | China · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-156-18154F7438 | [who.int](https://www.who.int/publications/m/item/environmental-health-chn-2025-country-profile) | China · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-156-C790645DB0 | [unesco.org](https://www.unesco.org/en/articles/young-people-china-explore-ai-through-media-and-information-literacy-unesco-headquarters) | China · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-156-1B35888D8F | [china.unfpa.org](https://china.unfpa.org/en/publications/23040301) | China · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-156-B3BC8C7D0C | [unfpa.org](https://www.unfpa.org/data/world-population/CN) | China · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-156-33568A9A63 | [ilo.org](https://www.ilo.org/publications/national-profile-report-occupational-safety-and-health-china) | China · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-344-E0E783ED4E | [labour.gov.hk](https://www.labour.gov.hk/eng/public/iprd/2024/figure_en/figure3_6.htm) | China, Hong Kong Special Administrative Region · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-344-456D8D737A | [doj.gov.hk](https://www.doj.gov.hk/en/notable_judgments/review_cases.html) | China, Hong Kong Special Administrative Region · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-344-2167296B43 | [elibrary.imf.org](https://www.elibrary.imf.org/view/journals/002/2026/114/article-A001-en.pdf) | China, Hong Kong Special Administrative Region · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-344-6A77840B60 | [hkma.gov.hk](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/09/20260929-5) | China, Hong Kong Special Administrative Region · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-344-5707FFAED1 | [Canada travel advice · Hong Kong](https://travel.gc.ca/destinations/hong-kong) | China, Hong Kong Special Administrative Region · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-344-E9024E34CD | [UK FCDO travel advice · Hong Kong](https://www.gov.uk/foreign-travel-advice/hong-kong) | China, Hong Kong Special Administrative Region · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-344-097C34B390 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/hong-kong) | China, Hong Kong Special Administrative Region · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-344-A057187F19 | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/sites/default/files/media/disaster_law/2021-02/China-Hong-Kong-Desk-Survey.pdf) | China, Hong Kong Special Administrative Region · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-344-0DBA73D060 | [ofca.gov.hk](https://www.ofca.gov.hk/en/consumer_focus/guide/help_for_consumers/emergency_alert_system/index.html) | China, Hong Kong Special Administrative Region · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-344-523FD96540 | [chp.gov.hk](https://www.chp.gov.hk/en/healthtopics/content/460/3556.html) | China, Hong Kong Special Administrative Region · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-344-21BD727775 | [hkfsd.gov.hk](https://www.hkfsd.gov.hk/eng/education/cep_edu/emergency/travel_emergency/safety_tips_travellers_booklet_mobile_eng.pdf) | China, Hong Kong Special Administrative Region · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-344-7214E1B4AB | [unfpa.org](https://www.unfpa.org/data/world-population/HK) | China, Hong Kong Special Administrative Region · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-344-7CBACE7C70 | [brdr.hkma.gov.hk](https://brdr.hkma.gov.hk/chi/doc-ldg/docId/getPdf/20021202-2-EN/TM-G-2.pdf) | China, Hong Kong Special Administrative Region · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-344-5C56BFD51F | [infosec.gov.hk](https://www.infosec.gov.hk/en/best-practices/business/business-continuity-plan) | China, Hong Kong Special Administrative Region · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-446-1372819438 | [ipim.gov.mo](https://www.ipim.gov.mo/en/investment-promotion/investors-one-stop-service/handle-company-registration-procedures) | China, Macao Special Administrative Region · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-446-FE32A82803 | [Canada travel advice · Macao](https://travel.gc.ca/destinations/macao) | China, Macao Special Administrative Region · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-446-3E29906E08 | [UK FCDO travel advice · Macao](https://www.gov.uk/foreign-travel-advice/macao) | China, Macao Special Administrative Region · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-446-BE8869C6CC | [gov.mo](https://www.gov.mo/en/news/365165/) | China, Macao Special Administrative Region · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-446-EEF4ADAACF | [cdn.amcm.gov.mo](https://cdn.amcm.gov.mo/uploads/files/banking_sector/rules_and_guideline/notices_and_guidelines/guideline_on_business_continuity_management_final_version_eng.pdf) | China, Macao Special Administrative Region · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-166-42DBFF1B37 | [Public authority · Australian Indian Ocean Territories](https://www.infrastructure.gov.au/territories-regions/territories/indian-ocean-territories-christmas-island-and-cocos-keeling-islands) | Cocos (Keeling) Islands · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-170-42B389FD3A | [cmscedae.registraduria.gov.co](https://cmscedae.registraduria.gov.co/uploads/Libro_PVC_Final_2022_79f84e3710.pdf) | Colombia · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-170-43B6F442C2 | [crcom.gov.co](https://www.crcom.gov.co/sites/default/files/webcrc/noticias/documents/guia-integridad-informacion-contextos-electorales.pdf) | Colombia · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-170-8367D15E56 | [eeas.europa.eu](https://www.eeas.europa.eu/sites/default/files/2026/documents/Preliminary%20Statement%20-%20Legislative%20Elections%20EU%20EOM%20Colombia%202029%20EN.pdf) | Colombia · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-170-E48BE11E8A | [idea.int](https://www.idea.int/publications/catalogue/html/desinformacion-electoral-en-colombia) | Colombia · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-170-90FDC4366B | [registraduria.gov.co](https://www.registraduria.gov.co/-Electoral-797-.html) | Colombia · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-170-7271D19A95 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/CO.html) | Colombia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-170-E77E0C5BC4 | [Canada travel advice · Colombia](https://travel.gc.ca/destinations/colombia) | Colombia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-170-54B103092E | [UK FCDO travel advice · Colombia](https://www.gov.uk/foreign-travel-advice/colombia) | Colombia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-170-89E04211F4 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/colombia) | Colombia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-170-657009F415 | [ambientebogota.gov.co](https://www.ambientebogota.gov.co/nosotros/gestion-ambiental/datos-y-conocimiento-producido-en-la-sda/pronostico-calidad-del-aire) | Colombia · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-170-8277C50792 | [cas.gov.co](https://www.cas.gov.co/gestion-corporativa/gestion-de-planeacion/calidad-del-aire) | Colombia · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-170-874E8CF549 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/colombia) | Colombia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-170-4331D14199 | [WHO country portal · Colombia](https://www.who.int/countries/col) | Colombia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-170-1155DB9DCD | [who.int](https://www.who.int/publications/m/item/environmental-health-col-2025-country-profile) | Colombia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-170-0EF0751C14 | [fondoriesgoslaborales.gov.co](https://fondoriesgoslaborales.gov.co/documents/comisionessectoriales/sectorpublico/Modelo-plan-emergencias.pdf) | Colombia · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-170-CA2FD223FF | [svrpubindc.imprenta.gov.co](https://svrpubindc.imprenta.gov.co/diario/view/diarioficial/consultarDiarios.xhtml) | Colombia · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-170-8343A9E972 | [unfpa.org](https://www.unfpa.org/data/world-population/CO) | Colombia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-170-04BFFBCA49 | [ilo.org](https://www.ilo.org/publications/incentivos-y-limitaciones-para-la-seguridad-y-salud-en-el-trabajo-en-la-0) | Colombia · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-170-6E46397876 | [gestiondelconocimiento.mintic.gov.co](https://gestiondelconocimiento.mintic.gov.co/714/w3-article-100753.html) | Colombia · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-170-A53906B6AB | [portal.gestiondelriesgo.gov.co](https://portal.gestiondelriesgo.gov.co/Paginas/Noticias/2024/UNGRD-lanza-publicacion-que-revela-las-lecciones-aprendidas-de--los-desastres-en-Colombia-en-los-%C3%BAltimos-40-a%C3%B1os.aspx) | Colombia · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-170-258B4B46BE | [fondoadaptacion.gov.co](https://www.fondoadaptacion.gov.co/images/2021/Gestion_del_Conocimiento/Reactivacion_Economica/Lecciones_Aprendidas_Qualitas.pdf) | Colombia · D29 Historical incident intelligence | IDX · PDF · Unvetted Candidate |
+| CT-170-4C6F88D15E | [upme.gov.co](https://www.upme.gov.co/participa/gestion-del-conocimiento/cultura-de-compartir-comunicar-y-transformar/lecciones-aprendidas/) | Colombia · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-170-BF0A9E9B13 | [sisconpescp.dnp.gov.co](https://sisconpescp.dnp.gov.co/SisCONPESWeb/new_ctmp/DocumentosPublicos/Boletines/Boletin_2025_1.pdf) | Colombia · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-170-5E149A552D | [unesco.org](https://www.unesco.org/es/articles/colombia-avanza-hacia-una-inteligencia-artificial-etica-con-la-presentacion-del-informe-ram-de-la) | Colombia · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-174-A41CF8C20C | [justice.gouv.km](https://justice.gouv.km/texte/code-electoral/) | Comoros · D02 Geopolitical intelligence | PAGE · web · Unvetted Candidate |
+| CT-174-2E4765742F | [justice.gouv.km](https://justice.gouv.km/texte/decret-n67-237-du-23-mars-1967-relatif-au-registre-du-commerce/) | Comoros · D05 Corporate intelligence | PAGE · web · Unvetted Candidate |
+| CT-174-F527C398D1 | [Canada travel advice · Comoros](https://travel.gc.ca/destinations/comoros) | Comoros · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-174-C0CF04FF27 | [UK FCDO travel advice · Comoros](https://www.gov.uk/foreign-travel-advice/comoros) | Comoros · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-174-D75586CC6F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/174/MaritimeProfile174.pdf) | Comoros · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-174-07721AAD29 | [aho.afro.who.int](https://aho.afro.who.int/km) | Comoros · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-174-BA1AF0D2D9 | [extranet.who.int](https://extranet.who.int/sph/country/comoros) | Comoros · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-174-FACDC9A307 | [WHO country portal · Comoros](https://www.who.int/countries/com) | Comoros · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-174-86E7BA537F | [fao.org](https://www.fao.org/africa/news-stories/news-detail/comoros-builds-resilient-seed-systems-to-strengthen-food-security/en) | Comoros · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-174-4CA415BF8C | [unfpa.org](https://www.unfpa.org/data/world-population/KM) | Comoros · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-178-FDC2EE3BEB | [finances.gouv.cg](https://finances.gouv.cg/fr/download/file/fid/9492) | Congo · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-178-D45F091FF2 | [Canada travel advice · Republic of Congo (Brazzaville)](https://travel.gc.ca/destinations/congo-brazzaville) | Congo · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-178-AC48954447 | [UK FCDO travel advice · Congo](https://www.gov.uk/foreign-travel-advice/congo) | Congo · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-178-43393EEA2D | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/democratic-republic-congo) | Congo · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-178-200680351A | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/178/MaritimeProfile178.pdf) | Congo · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-178-D137EA8F66 | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/473041468246420938) | Congo · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-178-738778A414 | [WHO country portal · Congo](https://www.who.int/countries/cog) | Congo · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-178-7AA953B521 | [webapps.ilo.org](https://webapps.ilo.org/DevelopmentCooperationDashboard/p/project/110354) | Congo · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-178-37C89109EA | [emploi-formation.gouv.cg](https://emploi-formation.gouv.cg/dispositifs/01m2bz2cq9k0tw7ewtsah5yz3v) | Congo · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-184-2F52A7719D | [parliament.gov.ck](https://parliament.gov.ck/by-election/) | Cook Islands · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-184-810D19E5F7 | [btib.gov.ck](https://btib.gov.ck/company-registration/) | Cook Islands · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-184-A4EC3B2AED | [Canada travel advice · Cook Islands](https://travel.gc.ca/destinations/cook-islands) | Cook Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-184-51B571926C | [UK FCDO travel advice · Cook Islands, Tokelau and Niue](https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue) | Cook Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-184-667AF5E9F6 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/cook-islands) | Cook Islands · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-184-8C393F8D4B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/184/MaritimeProfile184.pdf) | Cook Islands · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-184-A11A09C476 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/184/index.html) | Cook Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-184-1006E647D6 | [health.gov.ck](https://www.health.gov.ck/public-health/health-protection/) | Cook Islands · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-184-76721B33A6 | [health.gov.ck](https://www.health.gov.ck/wp-content/uploads/2025/07/Final-National-Health-Bulletin-2024.pdf) | Cook Islands · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-184-DBDFE54265 | [WHO country portal · Cook Islands](https://www.who.int/countries/cok) | Cook Islands · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-184-00A76ED33B | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/dmi/dmi_country/79) | Cook Islands · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-184-438E18EC2F | [ici.gov.ck](https://ici.gov.ck/building-permits/) | Cook Islands · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-184-C376C6FF74 | [ici.gov.ck](https://ici.gov.ck/wp-content/uploads/2024/04/Building-Regulations-1991.pdf) | Cook Islands · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-184-4AB4AF77F8 | [Public authority · Cook Islands Statistics Office](https://stats.gov.ck/) | Cook Islands · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-188-5A91B1D51D | [datosabiertospj.poder-judicial.go.cr](https://datosabiertospj.poder-judicial.go.cr/dataset/estadisticas-policiales) | Costa Rica · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-188-360887D26B | [nexuspj.poder-judicial.go.cr](https://nexuspj.poder-judicial.go.cr/cest) | Costa Rica · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-188-71389BB98A | [observatoriojudicial.poder-judicial.go.cr](https://observatoriojudicial.poder-judicial.go.cr/) | Costa Rica · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-188-1BE8D7E4E1 | [sitiooij.poder-judicial.go.cr](https://sitiooij.poder-judicial.go.cr/index.php/menu-ayuda/servicios-policiales/menu-tools/app-estadisticas-policiales-oij) | Costa Rica · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-188-4CC06DEA86 | [Canada travel advice · Costa Rica](https://travel.gc.ca/destinations/costa-rica) | Costa Rica · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-188-AA6E66EDB1 | [UK FCDO travel advice · Costa Rica](https://www.gov.uk/foreign-travel-advice/costa-rica) | Costa Rica · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-188-682A2776DE | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/costa-rica) | Costa Rica · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-188-AA8F56C22C | [WHO country portal · Costa Rica](https://www.who.int/countries/cri) | Costa Rica · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-188-32D9041D37 | [who.int](https://www.who.int/news-room/feature-stories/detail/towards-a-more-equitable--gender-focused-and-community-led-primary-health-care-in-costa-rica) | Costa Rica · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-188-B4C31D43CF | [go.ifrc.org](https://go.ifrc.org/emergencies/7208/overview) | Costa Rica · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-188-DCAFD0A3AC | [micitt.go.cr](https://micitt.go.cr/el-sector-informa/micitt-presento-estrategia-nacional-de-inteligencia-artificial-enia) | Costa Rica · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-188-09D9226A1D | [micitt.go.cr](https://micitt.go.cr/gobierno_digital/inteligencia_artificial) | Costa Rica · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-188-56338A484F | [unfpa.org](https://www.unfpa.org/data/world-population/cr) | Costa Rica · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-188-91BCA5617B | [micitt.go.cr](https://www.micitt.go.cr/sites/default/files/2025-02/National%20Artificial%20Intelligence%20Strategy%20of%20Costa%20Rica.pdf) | Costa Rica · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-188-A16A5CDC1C | [undp.org](https://www.undp.org/es/costa-rica/comunicados-de-prensa/nueva-evaluacion-del-pnud-identifica-prioridades-para-avanzar-en-el-desarrollo-y-adopcion-de-la-inteligencia) | Costa Rica · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-191-E357CB6722 | [eurofound.europa.eu](https://www.eurofound.europa.eu/file/countries/croatia/industrial-action-and-disputes) | Croatia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-191-C4D8BBC93C | [mvep.gov.hr](https://mvep.gov.hr/UserDocsImages/2022/datoteke/2201281344-protokolarni-vodic-2022-tekst-eng.pdf) | Croatia · D08 Diplomatic intelligence | IDX · PDF · Unvetted Candidate |
+| CT-191-E17A85E7BB | [mvep.gov.hr](https://mvep.gov.hr/the-ministry/diplomatic-protocol/22931) | Croatia · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-191-91D28D220A | [Canada travel advice · Croatia](https://travel.gc.ca/destinations/croatia) | Croatia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-191-DC5C1C9D8C | [UK FCDO travel advice · Croatia](https://www.gov.uk/foreign-travel-advice/croatia) | Croatia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-191-9C6CCE91AB | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/croatia) | Croatia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-191-23162D0DF9 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/croatia-2022/introduction/geography-and-sociodemography) | Croatia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-191-DE7498DCD1 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/croatia-health-system-summary-2026) | Croatia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-191-B39C779D62 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/croatia-country-health-profile-2025) | Croatia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-191-A83AD097E1 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/croatia/) | Croatia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-191-C1EC8D1C61 | [WHO country portal · Croatia](https://www.who.int/countries/hrv) | Croatia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-191-BC286226A5 | [who.int](https://www.who.int/croatia/publications/i/item/WHO-EURO-2026-13778-53552-84156) | Croatia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-191-A88158C0FC | [who.int](https://www.who.int/croatia/publications/m/item/health-impact-2024-cro-country-profile) | Croatia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-191-C6EFF69E2D | [who.int](https://www.who.int/publications/m/item/environmental-health-hrv-2025-country-profile) | Croatia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-191-6D1C900C63 | [unfpa.org](https://www.unfpa.org/data/world-population/HR) | Croatia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-192-8E77967B49 | [un.org](https://www.un.org/en/ga/sixth/75/pdfs/statements/protection_of_diplomats/16mtg_cuba_e.pdf) | Cuba · D08 Diplomatic intelligence | IDX · PDF · Unvetted Candidate |
+| CT-192-EB0120AE5F | [Canada travel advice · Cuba](https://travel.gc.ca/destinations/cuba) | Cuba · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-192-68230428BB | [UK FCDO travel advice · Cuba](https://www.gov.uk/foreign-travel-advice/cuba) | Cuba · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-192-5083B0FFDD | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/cuba) | Cuba · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-192-AA1AB23562 | [WHO country portal · Cuba](https://www.who.int/countries/cub) | Cuba · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-192-B73806169C | [go.ifrc.org](https://go.ifrc.org/emergencies/7687/overview) | Cuba · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-192-7238CBBD71 | [ifrc.org](https://www.ifrc.org/emergency/cuba-hurricane-melissa) | Cuba · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-192-53815C6F06 | [agris.fao.org](https://agris.fao.org/search/fr/records/6751903f7625988a372314a7) | Cuba · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-192-9AEF5DD823 | [unfpa.org](https://www.unfpa.org/data/world-population/CU) | Cuba · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-531-1842BF6C15 | [cdn.centralbank.cw](https://cdn.centralbank.cw/media/financial_stability/20250307_financial_stability_notes_2025_1_reinsurers_navigating_economic_headwinds_in_the_caribbean.pdf) | Curaçao · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-531-A5BB134605 | [centralbank.cw](https://centralbank.cw/publications/financial-stability-reports) | Curaçao · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-531-2789EAC67F | [centralbank.cw](https://centralbank.cw/storage/app/media/financial_stability/20260519_cbcs-fsr-2026-2.pdf) | Curaçao · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-531-F535A9AB1B | [centralbank.cw](https://www.centralbank.cw/functions/financial-stability) | Curaçao · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-531-1AA50C68B3 | [centralbank.cw](https://www.centralbank.cw/index.php/publications/notes-analyses/financial-stability-notes-fact-sheets) | Curaçao · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-531-9899A060B8 | [centralbank.cw](https://www.centralbank.cw/storage/app/media/financial_stability/20250515_2025_financial_stability_report_cbcs.pdf) | Curaçao · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-531-DA6F701BEB | [Canada travel advice · Curaçao](https://travel.gc.ca/destinations/curacao) | Curaçao · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-531-A32C811FFF | [UK FCDO travel advice · Curaçao](https://www.gov.uk/foreign-travel-advice/curacao) | Curaçao · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-531-E0DA344572 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/531/MaritimeProfile531.pdf) | Curaçao · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-531-825BA13C00 | [cdn.centralbank.cw](https://cdn.centralbank.cw/media/imra/20210827_provisions_and_guidelines_business_continuity_management.pdf) | Curaçao · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-531-6976CBF9C7 | [cdn.centralbank.cw](https://cdn.centralbank.cw/media/legislation_guidelines/20190120_provisions_and_guidelines_for_business_continuity_management.pdf) | Curaçao · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-531-6A1048752C | [unesco.org](https://www.unesco.org/en/articles/curacao-hosts-validation-session-artificial-intelligence-readiness-assessment) | Curaçao · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-196-057E49AB70 | [library.cystat.gov.cy](https://library.cystat.gov.cy/NEW/Crime_Statistics-2024-EN-181225.pdf) | Cyprus · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-196-C772657C4F | [gov.cy](https://www.gov.cy/en/economy-and-finance/criminal-statistics-2024/) | Cyprus · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-196-A72C031B0D | [supremecourt.gov.cy](https://www.supremecourt.gov.cy/Judicial/SC.nsf/All/4F4B016078A6DA93C22583BD003D9CDB/%24file/Functional%20Review%20of%20Courts%20System%20of%20Cyprus%20IPA%20Ireland_Final%20Report%20March%202018.pdf) | Cyprus · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-196-1AE1B9E2DD | [centralbank.cy](https://www.centralbank.cy/el/publications/financial-stability-report) | Cyprus · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-196-4B6CCDF7AA | [centralbank.cy](https://www.centralbank.cy/en/announcements/fsr-2025-28-07-2026) | Cyprus · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-196-0DFA277FCB | [centralbank.cy](https://www.centralbank.cy/en/financial-stability/financial-stability-indicators) | Cyprus · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-196-993C3C8E64 | [centralbank.cy](https://www.centralbank.cy/en/publications/financial-stability-report) | Cyprus · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-196-161BAAEC33 | [centralbank.cy](https://www.centralbank.cy/images/media/pdf/CBC-Financial-Stability-Report-2025-EN.pdf) | Cyprus · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-196-02DFD096E1 | [Canada travel advice · Cyprus](https://travel.gc.ca/destinations/cyprus) | Cyprus · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-196-E2C54C5F1E | [UK FCDO travel advice · Cyprus](https://www.gov.uk/foreign-travel-advice/cyprus) | Cyprus · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-196-5FD5B70CC0 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/cyprus) | Cyprus · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-196-6FC55422F1 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/196/MaritimeProfile196.pdf) | Cyprus · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-196-F2CE6879A2 | [airquality.gov.cy](https://airquality.gov.cy/) | Cyprus · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-196-6B9E800E48 | [airquality.gov.cy](https://www.airquality.gov.cy/faq) | Cyprus · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-196-FA305A9BD6 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/cyprus) | Cyprus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-196-0F52BE2F5A | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/cyprus-health-system-summary-2026) | Cyprus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-196-AC71E4DE7D | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/cyprus-country-health-profile-2025) | Cyprus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-196-2BC03E6F33 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/cyprus/) | Cyprus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-196-F488711999 | [gov.cy](https://www.gov.cy/moh-mphs-phs/en/drinking-water-safety/) | Cyprus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-196-3475E058F6 | [WHO country portal · Cyprus](https://www.who.int/countries/cyp) | Cyprus · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-196-B3667C4D17 | [who.int](https://www.who.int/cyprus/publications/i/item/WHO-EURO-2026-13778-53552-84157) | Cyprus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-196-B2DD2A2527 | [who.int](https://www.who.int/publications/m/item/environmental-health-cyp-2025-country-profile) | Cyprus · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-196-AF9878456C | [gov.cy](https://www.gov.cy/moi/en/building-regulations-sector/) | Cyprus · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-196-AA5FEF0A23 | [gov.cy](https://www.gov.cy/en/economy-and-finance/census-of-population-and-housing-2021-final-results/) | Cyprus · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-196-94D8FDE5B2 | [gov.cy](https://www.gov.cy/app/uploads/sites/13/2026/11/%CE%A0%CE%B1%CF%81%CE%AC%CF%81%CF%84%CE%B7%CE%BC%CE%B1-%CE%99%CE%99-Cyprus_AI_Strategy_2032.pdf) | Cyprus · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-203-2428BEEF7E | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/czechia/industrial-action-and-disputes) | Czechia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-203-9317C81D41 | [mzv.gov.cz](https://mzv.gov.cz/jnp/cz/o_ministerstvu/struktura/diplomaticky_protokol/prirucka_diplomatickeho_protokolu_ii.html) | Czechia · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-203-E75F39E4F1 | [mzv.gov.cz](https://mzv.gov.cz/pristina/en/bilateral_and_multilateral_relations/diplomatic_protocol_handbook_i.html) | Czechia · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-203-5AC0FCBAEC | [Canada travel advice · Czechia](https://travel.gc.ca/destinations/czechia) | Czechia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-203-B649CF2087 | [UK FCDO travel advice · Czechia](https://www.gov.uk/foreign-travel-advice/czechia) | Czechia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-203-0DD6CBC275 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/203/index.html) | Czechia · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-203-E5D5D09347 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/czechia-2023/assessment-of-the-health-system/health-care-quality) | Czechia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-203-91D85E31CB | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/czechia-country-health-profile-2023) | Czechia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-203-B29A9BC85B | [WHO country portal · Czechia](https://www.who.int/countries/cze) | Czechia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-203-79DC4A1258 | [who.int](https://www.who.int/europe/publications/m/item/health-impact-2024-czh-country-profile) | Czechia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-384-90648C1A71 | [Canada travel advice · Côte d'Ivoire (Ivory Coast)](https://travel.gc.ca/destinations/cote-d-ivoire-ivory-coast) | Côte d’Ivoire · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-384-1F72F89D12 | [web.diplomatie.gouv.ci](https://web.diplomatie.gouv.ci/informations-utiles/conseils-aux-voyageurs) | Côte d’Ivoire · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-384-45981069A2 | [UK FCDO travel advice · Côte d'Ivoire](https://www.gov.uk/foreign-travel-advice/cote-d-ivoire) | Côte d’Ivoire · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-384-D9EE2FBE32 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/cote-divoire-ivory-coast) | Côte d’Ivoire · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-384-C8C88F6C6D | [WHO country portal · Côte d’Ivoire](https://www.who.int/countries/civ) | Côte d’Ivoire · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-384-C04B5F4CA1 | [who.int](https://www.who.int/publications/m/item/environmental-health-cote-d-ivoire-2024-country-profile) | Côte d’Ivoire · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-384-FDD1393A95 | [unfpa.org](https://www.unfpa.org/fr/data/world-population/CI) | Côte d’Ivoire · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-384-4B95029502 | [anssi.gouv.ci](https://www.anssi.gouv.ci/documents/87/Strat%C3%A9gie_Nationale_de_lIntelligence_Artificielle_250321_041840.pdf) | Côte d’Ivoire · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-408-3AF4AE5D51 | [Canada travel advice · North Korea](https://travel.gc.ca/destinations/north-korea) | Democratic People's Republic of Korea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-408-FF8BF9BEFA | [UK FCDO travel advice · North Korea](https://www.gov.uk/foreign-travel-advice/north-korea) | Democratic People's Republic of Korea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-408-6CAC5D8600 | [cdn.who.int](https://cdn.who.int/media/docs/default-source/health-information-system/mh-profiles/mh_profile_dprkorea.pdf) | Democratic People's Republic of Korea · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-408-97871FC4C7 | [extranet.who.int](https://extranet.who.int/sph/country/democratic-peoples-republic-korea) | Democratic People's Republic of Korea · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-408-B5957F8E0B | [WHO country portal · Democratic People's Republic of Korea](https://www.who.int/countries/prk) | Democratic People's Republic of Korea · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-408-2CC14AA0BD | [who.int](https://www.who.int/southeastasia/internal-publications-detail/human-resources-for-health-%28hrh%29-country-profile-democratic-people-s-republic-of-korea-2024) | Democratic People's Republic of Korea · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-180-930DB5946B | [edu-nc.gouv.cd](https://edu-nc.gouv.cd/prevention-violences) | Democratic Republic of the Congo · D01 Protective intelligence | PAGE · web · Unvetted Candidate |
+| CT-180-8519B5DD34 | [edu-nc.gouv.cd](https://edu-nc.gouv.cd/violence-prevention) | Democratic Republic of the Congo · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-180-6FBD66992C | [Canada travel advice · Democratic Republic of Congo (Kinshasa)](https://travel.gc.ca/destinations/congo-kinshasa) | Democratic Republic of the Congo · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-180-C782F57D03 | [UK FCDO travel advice · Democratic Republic of the Congo](https://www.gov.uk/foreign-travel-advice/democratic-republic-of-the-congo) | Democratic Republic of the Congo · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-180-E9061132E9 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/democratic-republic-of-the-congo) | Democratic Republic of the Congo · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-180-9B272A7B91 | [WHO country portal · Democratic Republic of the Congo](https://www.who.int/countries/cod) | Democratic Republic of the Congo · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-180-77C89ACA49 | [who.int](https://www.who.int/publications/m/item/environmental-health-cod-2025-country-profile) | Democratic Republic of the Congo · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-180-8175873F26 | [primature.gouv.cd](https://www.primature.gouv.cd/wp-content/uploads/2025/09/COMPTE-RENDU-DE-LA-CINQUANTE-SEPTIEME-REUNION-ORDINAIRE-DU-CONSEIL-DES-MINISTRES-DU-05-SEPTEMBRE-2025-3.pdf) | Democratic Republic of the Congo · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-180-B940761FBA | [plan.gouv.cd](https://plan.gouv.cd/wp-content/uploads/2026/03/TABLE-RONDE-SUR-LE-RECENSEMENT-GENERAL-DE-LA-POPULATION-ET-LHABITAT-RGPH-2-MOT-DE-BIENVENUE-DE-SON-EXCELLENCE-MONSIEUR-LE-MINISTRE-DETAT-MINISTRE-DU-PLAN-ET-DE-LA-CAD.pdf) | Democratic Republic of the Congo · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-180-772F1CBC88 | [who.int](https://www.who.int/about/accountability/results/who-results-report-2020-mtr/country-story/2021/democratic-republic-of-congo) | Democratic Republic of the Congo · D29 Historical incident intelligence | PAGE · web · Unvetted Candidate |
+| CT-208-8E1E33E715 | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/denmark/industrial-action-and-disputes) | Denmark · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-208-EB4AAFFA8D | [e-justice.europa.eu](https://e-justice.europa.eu/topics/legislation-and-case-law/national-case-law/dk_en) | Denmark · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-208-7560FFFA56 | [e-justice.europa.eu](https://e-justice.europa.eu/topics/legislation-and-case-law/national-legislation/dk_en) | Denmark · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-208-26B7C32929 | [Canada travel advice · Denmark](https://travel.gc.ca/destinations/denmark) | Denmark · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-208-B25AE5D00D | [UK FCDO travel advice · Denmark](https://www.gov.uk/foreign-travel-advice/denmark) | Denmark · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-208-6841AC7089 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/denmark) | Denmark · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-208-F6AD28DAB6 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/208/MaritimeProfile208.pdf) | Denmark · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-208-273371C970 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/denmark-2024/introduction) | Denmark · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-208-82BC36F5AF | [extranet.who.int](https://extranet.who.int/sph/country/denmark) | Denmark · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-208-6738570ACB | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/denmark/) | Denmark · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-208-4F60F3C6E2 | [WHO country portal · Denmark](https://www.who.int/countries/dnk) | Denmark · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-208-46F5409369 | [who.int](https://www.who.int/denmark/publications/i/item/WHO-EURO-2026-13778-53552-84159) | Denmark · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-208-C2850807B6 | [who.int](https://www.who.int/denmark/publications/m/item/health-impact-2024-den-country-profile) | Denmark · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-208-40CC182DB1 | [unfpa.org](https://www.unfpa.org/data/world-population/DK) | Denmark · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-262-B68A6AC485 | [Canada travel advice · Djibouti](https://travel.gc.ca/destinations/djibouti) | Djibouti · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-262-30D7B08E74 | [UK FCDO travel advice · Djibouti](https://www.gov.uk/foreign-travel-advice/djibouti) | Djibouti · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-262-4FA039E54B | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/djibouti) | Djibouti · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-262-8524668619 | [extranet.who.int](https://extranet.who.int/sph/country/djibouti) | Djibouti · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-262-633DAA0D8A | [WHO country portal · Djibouti](https://www.who.int/countries/dji) | Djibouti · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-262-BA87E21EB5 | [who.int](https://www.who.int/publications/m/item/environmental-health-dji-2025-country-profile) | Djibouti · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-262-CEC0CDF6D4 | [interieur.gouv.dj](https://interieur.gouv.dj/protection-civile/) | Djibouti · D15 Emergency management | LIMIT · web · Unvetted Candidate |
+| CT-262-D98CBD0A8A | [djibouti.un.org](https://djibouti.un.org/fr/308865-djibouti-engage-une-d%C3%A9marche-ambitieuse-pour-une-intelligence-artificielle-%C3%A9thique-inclusive) | Djibouti · D30 Emerging technology | PAGE · web · Unvetted Candidate |
+| CT-262-5C5B4A0D0A | [djibouti.un.org](https://djibouti.un.org/fr/326823-%C3%A0-djibouti-la-ram-de-l%E2%80%99unesco-%C3%A9claire-les-priorit%C3%A9s-pour-une-intelligence-artificielle) | Djibouti · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-212-7FE7FA9ECD | [efiling.cipo.gov.dm](https://efiling.cipo.gov.dm/Manuals/DM_EF_Start_a_Company.pdf) | Dominica · D05 Corporate intelligence | IDX · PDF · Unvetted Candidate |
+| CT-212-695D451037 | [Canada travel advice · Dominica](https://travel.gc.ca/destinations/dominica) | Dominica · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-212-45E231D953 | [UK FCDO travel advice · Dominica](https://www.gov.uk/foreign-travel-advice/dominica) | Dominica · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-212-52FF16545B | [odm.gov.dm](https://odm.gov.dm/wp-content/uploads/2022/02/CRRP-Final-042020.pdf) | Dominica · D12 Infrastructure resilience | IDX · PDF · Unvetted Candidate |
+| CT-212-DA4C3BF889 | [extranet.who.int](https://extranet.who.int/sph/country/dominica) | Dominica · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-212-666854C2A6 | [WHO country portal · Dominica](https://www.who.int/countries/dma) | Dominica · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-212-C8DAA00E60 | [odm.gov.dm](https://odm.gov.dm/) | Dominica · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-212-7E5CB0A39A | [odm.gov.dm](https://odm.gov.dm/emergency-contact-list/) | Dominica · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-212-4FD4AB27AB | [odm.gov.dm](https://odm.gov.dm/odm-conducts-district-disaster-management-committees-after-action-review/) | Dominica · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-212-41BBFF35D4 | [communitydevelopment.gov.dm](https://www.communitydevelopment.gov.dm/services/disaster-management.html) | Dominica · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-212-27490FC999 | [dominica.gov.dm](https://dominica.gov.dm/laws/2022/Physical_Planning_Building_Regulations_2022_SRO_12_of_2022.pdf) | Dominica · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-212-7B60A733AF | [printery.dominica.gov.dm](https://printery.dominica.gov.dm/Uploads/Preview0a0a3a82-4382-44ba-9456-5de71c9c69cd.pdf) | Dominica · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-212-2FEDA024F4 | [unfpa.org](https://www.unfpa.org/data/world-population/DM) | Dominica · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-212-685C287866 | [weather.gov.dm](https://weather.gov.dm/en/climate) | Dominica · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-214-08A107CC8B | [Canada travel advice · Dominican Republic](https://travel.gc.ca/destinations/dominican-republic) | Dominican Republic · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-214-D0879AC254 | [UK FCDO travel advice · Dominican Republic](https://www.gov.uk/foreign-travel-advice/dominican-republic) | Dominican Republic · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-214-AD6FE677CB | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/dominican-republic) | Dominican Republic · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-214-058241B856 | [portuaria.gob.do](https://portuaria.gob.do/nuestros-puertos/) | Dominican Republic · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-214-E5D40967C3 | [WHO country portal · Dominican Republic](https://www.who.int/countries/dom) | Dominican Republic · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-214-8BCA799285 | [go.ifrc.org](https://go.ifrc.org/emergencies/6772/details) | Dominican Republic · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-214-0CC2D8F274 | [itu.int](https://www.itu.int/md/D26-SG01-C-0050) | Dominican Republic · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-214-804D677CCC | [fao.org](https://www.fao.org/newsroom/detail/fao-strengthens-food-security-across-haiti-and-the-dominican-republic-through-emergency-agriculture-and-regional-agrifood-system-protection/) | Dominican Republic · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-214-DE4DB46B75 | [nuevacedula.jce.gob.do](https://nuevacedula.jce.gob.do/desinformacion) | Dominican Republic · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-214-F1CC9AB19E | [agendadigital.gob.do](https://agendadigital.gob.do/wp-content/uploads/2023/10/Final_ENIA-Estrategia-Nacional-de-Inteligencia-Artificial-de-la-Republica-Dominicana-.pdf) | Dominican Republic · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-218-3155118EA7 | [cne.gob.ec](https://www.cne.gob.ec/concluyo-la-jornada-de-votacion-de-las-elecciones-seccionales-y-del-cpccs-2027/) | Ecuador · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-218-4F0D5BE474 | [cne.gob.ec](https://www.cne.gob.ec/elecciones-seccionales-3/) | Ecuador · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-218-61D24114EB | [funcionjudicial.gob.ec](https://www.funcionjudicial.gob.ec/) | Ecuador · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-218-638B2543E0 | [Canada travel advice · Ecuador](https://travel.gc.ca/destinations/ecuador) | Ecuador · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-218-18A3AD335D | [UK FCDO travel advice · Ecuador](https://www.gov.uk/foreign-travel-advice/ecuador) | Ecuador · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-218-1C95E2900A | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/ecuador) | Ecuador · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-218-6B98B7ED4C | [salud.gob.ec](https://www.salud.gob.ec/) | Ecuador · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-218-386799B024 | [WHO country portal · Ecuador](https://www.who.int/countries/ecu) | Ecuador · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-218-2D8E65BE22 | [who.int](https://www.who.int/publications/m/item/environmental-health-ecu-2025-country-profile) | Ecuador · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-218-9911896910 | [telecomunicaciones.gob.ec](https://www.telecomunicaciones.gob.ec/gobierno-de-daniel-noboa-presenta-la-estrategia-para-la-inteligencia-artificial-en-ecuador/) | Ecuador · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-218-C7E6051825 | [institutodemocracia.gob.ec](https://institutodemocracia.gob.ec/wp-content/uploads/2023/09/Revista-Democracias-11.pdf) | Ecuador · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-218-C26445A470 | [repositorio.consejodecomunicacion.gob.ec](https://repositorio.consejodecomunicacion.gob.ec/bitstream/CONSEJO_REP/10787/1/Nuevos%20marcos%20legales%20frente%20a%20la%20desinformaci%C3%B3n%20y%20las%20Fake%20News.pdf) | Ecuador · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-218-B0D5710D99 | [repositorio.consejodecomunicacion.gob.ec](https://repositorio.consejodecomunicacion.gob.ec/bitstream/CONSEJO_REP/2887/1/El%20fact-checking%20como%20estrategia%20global%20para%20contener%20la%20desinformaci%C3%B3n.pdf) | Ecuador · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-218-18BF8C7DB6 | [unfpa.org](https://www.unfpa.org/data/world-population/ec) | Ecuador · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-818-8E40E3642B | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/EG.html) | Egypt · D03 Civil unrest and labor disruption | PAGE · web · Unvetted Candidate |
+| CT-818-3B87206484 | [Canada travel advice · Egypt](https://travel.gc.ca/destinations/egypt) | Egypt · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-818-2274EDEA3D | [UK FCDO travel advice · Egypt](https://www.gov.uk/foreign-travel-advice/egypt) | Egypt · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-818-9ECF525CD8 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/egypt) | Egypt · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-818-9A9D89D5FC | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/818/MaritimeProfile818.pdf) | Egypt · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-818-954C1D4B4F | [obs.enr.gov.eg](https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/home) | Egypt · D11 Rail transportation | LIMIT · web · Unvetted Candidate |
+| CT-818-21254C8AD2 | [chmesr.gov.eg](https://chmesr.gov.eg/air-quality-network) | Egypt · D13 Environmental intelligence | PAGE · web · Unvetted Candidate |
+| CT-818-06C0B820CB | [extranet.who.int](https://extranet.who.int/cpcd/sites/default/files/public_file_repository/EGY_Egypt_National-Health-Strategy_2024-2030.pdf) | Egypt · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-818-ABEE7F2915 | [WHO country portal · Egypt](https://www.who.int/countries/egy) | Egypt · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-818-D21C945484 | [mcit.gov.eg](https://mcit.gov.eg/ar/Artificial_Intelligence) | Egypt · D16 Internet and communications | PAGE · web · Unvetted Candidate |
+| CT-818-0BBEDABE82 | [eha.gov.eg](https://eha.gov.eg/ar/news/supply-chain-forum/) | Egypt · D17 Supply chain intelligence | LIMIT · web · Unvetted Candidate |
+| CT-818-E8F14310AD | [idsc.gov.eg](https://www.idsc.gov.eg/Article/details/10345) | Egypt · D17 Supply chain intelligence | IDX · web · Unvetted Candidate |
+| CT-818-F5B872898E | [idsc.gov.eg](https://www.idsc.gov.eg/Article/details/6805) | Egypt · D17 Supply chain intelligence | IDX · web · Unvetted Candidate |
+| CT-818-E84EAD76C2 | [undp.org](https://www.undp.org/egypt/press-releases/undp-ministry-youth-and-sports-and-institute-national-planning-strengthen-digital-and-media-literacy-counter-misinformation-and) | Egypt · D21 Reputation intelligence | PAGE · web · Unvetted Candidate |
+| CT-818-D3620617DC | [mediadr.sis.gov.eg](https://mediadr.sis.gov.eg/xmlui/handle/123456789/115727) | Egypt · D23 Legal and regulatory intelligence | LIMIT · web · Unvetted Candidate |
+| CT-818-5301A7CF22 | [unfpa.org](https://www.unfpa.org/data/world-population/EG) | Egypt · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-222-17C7E4C8D9 | [lalibertadsur.gob.sv](https://lalibertadsur.gob.sv/prevencion-de-la-violencia/) | El Salvador · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-222-66019E86D4 | [tse.gob.sv](https://tse.gob.sv/) | El Salvador · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-222-07235845E2 | [tse.gob.sv](https://tse.gob.sv/index.php/publico/prensa/388) | El Salvador · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-222-D3CC068A48 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/SV.html) | El Salvador · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-222-03723E4ADA | [csj.gob.sv](https://www.csj.gob.sv/inician-jornadas-de-capacitacion-para-promover-el-acceso-virtual-a-jurisprudencia-legislacion-y-literatura-juridica/) | El Salvador · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-222-A768A849B1 | [Canada travel advice · El Salvador](https://travel.gc.ca/destinations/el-salvador) | El Salvador · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-222-E76F302E20 | [UK FCDO travel advice · El Salvador](https://www.gov.uk/foreign-travel-advice/el-salvador) | El Salvador · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-222-F8B042097D | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/el-salvador) | El Salvador · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-222-210BE255BF | [snet.gob.sv](https://snet.gob.sv/ver/meteorologia/monitoreo/calidad%2Bdel%2Baire/) | El Salvador · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-222-EDCBA1584D | [WHO country portal · El Salvador](https://www.who.int/countries/slv) | El Salvador · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-222-B7339FE2E1 | [who.int](https://www.who.int/publications/m/item/environmental-health-slv-2025-country-profile) | El Salvador · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-222-68F35257C9 | [proteccioncivil.gob.sv](https://www.proteccioncivil.gob.sv/) | El Salvador · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-222-0F25A26809 | [siget.gob.sv](https://www.siget.gob.sv/) | El Salvador · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-222-72B31C66FD | [diariooficial.gob.sv](https://www.diariooficial.gob.sv/seleccion/31855) | El Salvador · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-222-B85B91A376 | [bcr.gob.sv](https://www.bcr.gob.sv/2024/10/31/bcr-presenta-resultados-del-vii-censo-de-poblacion-y-vi-censo-de-vivienda/) | El Salvador · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-222-7626D31B3F | [snet.gob.sv](https://www.snet.gob.sv/informacion/areas/meteorologia/PaginaInicio.php) | El Salvador · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-222-D6D2F43628 | [unesco.org](https://www.unesco.org/en/articles/el-salvador-moving-toward-human-centered-artificial-intelligence) | El Salvador · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-226-F011AF6F54 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/GQ.html) | Equatorial Guinea · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-226-9BC79B79BB | [minexteriores.gob.gq](https://minexteriores.gob.gq/exteriores-inicia-los-estudios-del-reglamento-del-protocolo-diplomatico-y-ceremonial-de-guinea-ecuatorial/) | Equatorial Guinea · D08 Diplomatic intelligence | PAGE · web · Unvetted Candidate |
+| CT-226-15D7538D20 | [Canada travel advice · Equatorial Guinea](https://travel.gc.ca/destinations/equatorial-guinea) | Equatorial Guinea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-226-1C133462A4 | [UK FCDO travel advice · Equatorial Guinea](https://www.gov.uk/foreign-travel-advice/equatorial-guinea) | Equatorial Guinea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-226-EF04D4EA53 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/226/MaritimeProfile226.pdf) | Equatorial Guinea · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-226-30C496BADB | [extranet.who.int](https://extranet.who.int/sph/country/equatorial-guinea) | Equatorial Guinea · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-226-75D7667C23 | [WHO country portal · Equatorial Guinea](https://www.who.int/countries/gnq) | Equatorial Guinea · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-226-079BC206C5 | [unfpa.org](https://www.unfpa.org/data/world-population/GQ) | Equatorial Guinea · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-226-3F21BFD2F4 | [unfpa.org](https://www.unfpa.org/sites/default/files/audit-reports/2024-03-08_Audit_of_the_UNFPA_CO_in_Equatorial_Guinea_-_FINAL.pdf) | Equatorial Guinea · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-232-C715599893 | [Canada travel advice · Eritrea](https://travel.gc.ca/destinations/eritrea) | Eritrea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-232-2F30A2F855 | [UK FCDO travel advice · Eritrea](https://www.gov.uk/foreign-travel-advice/eritrea) | Eritrea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-232-8257A8C7FE | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/eritrea) | Eritrea · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-232-AC0856348D | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/232/MaritimeProfile232.pdf) | Eritrea · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-232-35FC8DABA5 | [extranet.who.int](https://extranet.who.int/sph/country/eritrea) | Eritrea · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-232-A35A519D3C | [WHO country portal · Eritrea](https://www.who.int/countries/eri) | Eritrea · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-232-C130995D44 | [fao.org](https://www.fao.org/fileadmin/templates/ess/documents/food_security_statistics/country_profiles/eng/Eritrea_E.pdf) | Eritrea · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-232-031F3D0B00 | [unfpa.org](https://www.unfpa.org/data/world-population/er) | Eritrea · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-233-3FA4E002FE | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/estonia/industrial-action-and-disputes) | Estonia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-233-EE5D007D22 | [e-justice.europa.eu](https://e-justice.europa.eu/topics/legislation-and-case-law/national-case-law/ee_en) | Estonia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-233-30EFF09365 | [Canada travel advice · Estonia](https://travel.gc.ca/destinations/estonia) | Estonia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-233-B5D9164D98 | [UK FCDO travel advice · Estonia](https://www.gov.uk/foreign-travel-advice/estonia) | Estonia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-233-7E3015FA7D | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/estonia) | Estonia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-233-589F77574E | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/estonia) | Estonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-233-5238AFEEB2 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/estonia-country-health-profile-2025) | Estonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-233-48D69E4680 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/estonia/) | Estonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-233-4ABE0B3C0A | [WHO country portal · Estonia](https://www.who.int/countries/est) | Estonia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-233-E65A7DABAB | [who.int](https://www.who.int/estonia/publications/i/item/WHO-EURO-2026-13778-53552-84160) | Estonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-233-7427265505 | [who.int](https://www.who.int/estonia/publications/m/item/health-impact-2024-est-country-profile) | Estonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-233-0151DE2A2B | [who.int](https://www.who.int/publications/m/item/environmental-health-est-2025-country-profile) | Estonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-233-4F56250C31 | [unfpa.org](https://www.unfpa.org/data/world-population/EE) | Estonia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-233-D382F2B73A | [e-resident.gov.ee](https://www.e-resident.gov.ee/et/blog/posts/estonia-ai-strategy/) | Estonia · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-748-E8A001B15D | [judiciary.org.sz](https://www.judiciary.org.sz/legislation) | Eswatini · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-748-A3945C1A5C | [centralbank.org.sz](https://www.centralbank.org.sz/financial-stability-2/) | Eswatini · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-748-C43BE86591 | [centralbank.org.sz](https://www.centralbank.org.sz/financial-stability-report-2025/) | Eswatini · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-748-7D813F2EAF | [centralbank.org.sz](https://www.centralbank.org.sz/financial-stability/) | Eswatini · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-748-95019210A0 | [centralbank.org.sz](https://www.centralbank.org.sz/wp-content/uploads/2021/04/Governors-Speech-2025-Financial-Stability-Review-December-2025.pdf) | Eswatini · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-748-905195DD87 | [centralbank.org.sz](https://www.centralbank.org.sz/wp-content/uploads/2025/12/Financial-Stability-Report-2025-min.pdf) | Eswatini · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-748-D0848AAB15 | [gov.sz](https://www.gov.sz/images/MOFAICPICS/service-charter-MFAIC.pdf) | Eswatini · D08 Diplomatic intelligence | IDX · PDF · Unvetted Candidate |
+| CT-748-0626D85C64 | [Canada travel advice · Eswatini](https://travel.gc.ca/destinations/eswatini) | Eswatini · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-748-EFAE914238 | [UK FCDO travel advice · Eswatini](https://www.gov.uk/foreign-travel-advice/eswatini) | Eswatini · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-748-DFC446D127 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/eswatini) | Eswatini · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-748-B07DE320E4 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/748/index.html) | Eswatini · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-748-0EC42AEEA8 | [WHO country portal · Eswatini](https://www.who.int/countries/swz) | Eswatini · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-748-A64D360C0F | [who.int](https://www.who.int/publications/m/item/environmental-health-swz-2025-country-profile) | Eswatini · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-748-F0CB966555 | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099227511072324042) | Eswatini · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-748-93EF787460 | [ilo.org](https://www.ilo.org/sites/default/files/2025-08/OSH%20PROFILE%20KINGDOM%20OF%20ESWATINI.pdf) | Eswatini · D27 Human factors | IDX · PDF · Unvetted Candidate |
+| CT-231-CDFF538B8B | [nbe.gov.et](https://nbe.gov.et/wp-content/uploads/2026/03/FInancial-Stability-Report_MARCH_2026.pdf) | Ethiopia · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-231-FD36F0E193 | [Canada travel advice · Ethiopia](https://travel.gc.ca/destinations/ethiopia) | Ethiopia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-231-92177AB091 | [UK FCDO travel advice · Ethiopia](https://www.gov.uk/foreign-travel-advice/ethiopia) | Ethiopia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-231-9D02FB3E77 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/ethiopia) | Ethiopia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-231-7A1535135A | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/231/MaritimeProfile231.pdf) | Ethiopia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-231-1055210942 | [ahop.afro.who.int](https://ahop.afro.who.int/download/ethiopia-health-systems-and-services-profile-context/) | Ethiopia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-231-D1B1219AE4 | [ephi.gov.et](https://ephi.gov.et/publications/latest-downloads/) | Ethiopia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-231-D0B306705F | [eweb.ephi.gov.et](https://eweb.ephi.gov.et/wp-content/uploads/2024/08/PHEM-at-HF-Participant-Manual-for-PHEM-officers_Final.pdf) | Ethiopia · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-231-61AB28EE8E | [extranet.who.int](https://extranet.who.int/cpcd/sites/default/files/public_file_repository/ETH_Ethiopia_Health-Sector-Development-and-Investment-Plan_2023-2026.pdf) | Ethiopia · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-231-32ACDCD7F0 | [extranet.who.int](https://extranet.who.int/cpcd/sites/default/files/public_file_repository/ETH_Ethiopia_Health-Sector-Transformation-Plan_2015.pdf) | Ethiopia · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-231-57E6937171 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/ethiopia) | Ethiopia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-231-07D8BA67E8 | [ethiomet.gov.et](https://www.ethiomet.gov.et/services/health-bulletins/) | Ethiopia · D14 Public health intelligence | PAGE · web · Unvetted Candidate |
+| CT-231-7705333D84 | [WHO country portal · Ethiopia](https://www.who.int/countries/eth) | Ethiopia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-231-08A78B9F03 | [who.int](https://www.who.int/publications/m/item/environmental-health-eth-2025-country-profile) | Ethiopia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-231-5BC6B05636 | [ifrc.org](https://www.ifrc.org/emergency/ethiopia-complex-emergency-2026) | Ethiopia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-231-F57EC01935 | [ess.gov.et](https://ess.gov.et/population-census/) | Ethiopia · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-231-42B42682BC | [unfpa.org](https://www.unfpa.org/data/world-population/et) | Ethiopia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-231-C8D3AAA6EC | [dl.ojocv.gov.et](https://dl.ojocv.gov.et/admin_/ttlm_/Prepare%20Compost%20MDL-6.pdf) | Ethiopia · D27 Human factors | IDX · PDF · Unvetted Candidate |
+| CT-231-A9480ADD30 | [cbs.ifrc.org](https://cbs.ifrc.org/resources/lessons-learned-workshop-report-enhancing-cross-border-surveillance-and-rcce-ethiopia) | Ethiopia · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-238-48013FAECF | [gov.fk](https://www.gov.fk/courts/judgments/) | Falkland Islands (Malvinas) · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-238-B100EAE02C | [gov.fk](https://www.gov.fk/courts/judgments/criminal/) | Falkland Islands (Malvinas) · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-238-E92EA8488D | [Canada travel advice · Falkland Islands](https://travel.gc.ca/destinations/falkland-islands) | Falkland Islands (Malvinas) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-238-7FC3EAEDE7 | [UK FCDO travel advice · Falkland Islands](https://www.gov.uk/foreign-travel-advice/falkland-islands) | Falkland Islands (Malvinas) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-238-28E9C8A845 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/238/MaritimeProfile238.pdf) | Falkland Islands (Malvinas) · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-238-7A6CA59E63 | [gov.fk](https://www.gov.fk/maritimeauthority/wp-content/uploads/sites/23/2026/03/Frio-Chikuma-Report.pdf) | Falkland Islands (Malvinas) · D10 Maritime intelligence | IDX · PDF · Unvetted Candidate |
+| CT-238-30F5DBBBF2 | [assembly.gov.fk](https://assembly.gov.fk/jdownloads/Executive%20Council/Executive%20Council%20Papers/2025/03%2025%20March%202025/51-25P.pdf) | Falkland Islands (Malvinas) · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-234-DF47FF17EF | [Public authority · Faroe Islands Government](https://www.government.fo/en/the-government/) | Faroe Islands · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-242-862AACE0A4 | [judiciary.gov.fj](https://judiciary.gov.fj/) | Fiji · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-242-A06B871742 | [judiciary.gov.fj](https://judiciary.gov.fj/causelists/) | Fiji · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-242-B71CACC745 | [Canada travel advice · Fiji](https://travel.gc.ca/destinations/fiji) | Fiji · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-242-D3F592800A | [foreignaffairs.gov.fj](https://www.foreignaffairs.gov.fj/travel-advisory-israel/) | Fiji · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-242-6C4A14E4F0 | [foreignaffairs.gov.fj](https://www.foreignaffairs.gov.fj/wp-content/uploads/2026/03/TRAVEL-ADVISORY-ISRAEL.pdf) | Fiji · D09 Travel intelligence | IDX · PDF · Unvetted Candidate |
+| CT-242-FAD71BD970 | [UK FCDO travel advice · Fiji](https://www.gov.uk/foreign-travel-advice/fiji) | Fiji · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-242-2071D0DD13 | [WHO country portal · Fiji](https://www.who.int/countries/fji) | Fiji · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-242-DD8BAD1DB1 | [statsfiji.gov.fj](https://www.statsfiji.gov.fj/census-surveys/census-of-population-and-housing/) | Fiji · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-246-E2B3B09DA0 | [Canada travel advice · Finland](https://travel.gc.ca/destinations/finland) | Finland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-246-7DDAE60AE1 | [UK FCDO travel advice · Finland](https://www.gov.uk/foreign-travel-advice/finland) | Finland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-246-E3BFC86544 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/finland) | Finland · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-246-3AD2ED26F6 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/246/MaritimeProfile246.pdf) | Finland · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-246-5E1BBF1D6D | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/finland-country-health-profile-2023) | Finland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-246-8CC413BD44 | [WHO country portal · Finland](https://www.who.int/countries/fin) | Finland · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-246-821118F303 | [who.int](https://www.who.int/europe/publications/health-impact-2024-fin-country-profile) | Finland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-246-6774E7B31C | [who.int](https://www.who.int/finland/publications/i/item/WHO-EURO-2026-13778-53552-84161) | Finland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-250-A32EDA6846 | [elections.interieur.gouv.fr](https://www.elections.interieur.gouv.fr/) | France · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-250-29C4470874 | [elections.interieur.gouv.fr](https://www.elections.interieur.gouv.fr/scrutins) | France · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-250-71B28173D9 | [dares.travail-emploi.gouv.fr](https://dares.travail-emploi.gouv.fr/sites/default/files/2ab74451e7a5d4be0aa991f8580a092f/Dares%20R%C3%A9sultats_Les%20gr%C3%A8ves%20en%202024.pdf) | France · D03 Civil unrest and labor disruption | IDX · PDF · Unvetted Candidate |
+| CT-250-012256CA5E | [data.gouv.fr](https://www.data.gouv.fr/datasets/greves-en-france-series-officielles-reunies-et-verifiees-1975-2026) | France · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-250-1F6B6BD429 | [data.gouv.fr](https://www.data.gouv.fr/datasets/perturbations-des-transports-dues-aux-greves-et-manifestations-tous-reseaux-en-temps-reel) | France · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-250-AEBF6F03E5 | [justice.gouv.fr](https://www.justice.gouv.fr/documentation/open-data-court-decisions) | France · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-250-F2C49C3449 | [Canada travel advice · France](https://travel.gc.ca/destinations/france) | France · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-250-3C8B57805C | [diplomatie.gouv.fr](https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs) | France · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-250-3D9C2EC60F | [diplomatie.gouv.fr](https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/conseils-aux-voyageurs-securite) | France · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-250-722B4223FD | [UK FCDO travel advice · France](https://www.gov.uk/foreign-travel-advice/france) | France · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-250-11DE0DD912 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/france) | France · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-250-88E3B7A355 | [legifrance.gouv.fr](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000047859923) | France · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-250-7C98319B12 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/france) | France · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-250-3375CE976B | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/france-country-health-profile-2025) | France · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-250-AE564B0FDA | [extranet.who.int](https://extranet.who.int/sph/country/france) | France · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-250-1AB2E562BC | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/france/) | France · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-250-E4EFCBADBE | [WHO country portal · France](https://www.who.int/countries/fra) | France · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-250-6A81CD2599 | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84162) | France · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-250-7876E715D1 | [code.travail.gouv.fr](https://code.travail.gouv.fr/contribution/2148-quel-est-le-salaire-minimum) | France · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-250-E2AB7E9CCF | [sante.gouv.fr](https://sante.gouv.fr/grands-dossiers/observatoire-de-la-desinformation-en-sante/article/les-mots-et-les-chiffres-de-la-desinformation) | France · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-250-19A5BE2FEC | [economie.gouv.fr](https://www.economie.gouv.fr/bercy-decode/les-bons-reflexes-avoir-pour-eviter-la-desinformation) | France · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-250-F7860A5BC0 | [journal-officiel.gouv.fr](https://www.journal-officiel.gouv.fr/pages/journal-officiel/) | France · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-250-A2F895DD4B | [recensement.gouv.fr](https://recensement.gouv.fr/) | France · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-250-5902062F87 | [collectivites-locales.gouv.fr](https://www.collectivites-locales.gouv.fr/animer-les-territoires/services-la-population/le-recensement-de-la-population) | France · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-250-96BA946115 | [unfpa.org](https://www.unfpa.org/es/data/world-population/FR) | France · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-250-37BEF960D4 | [economie.gouv.fr](https://www.economie.gouv.fr/actualites/intelligence-artificielle-une-feuille-de-route-pour-linstitut-national-pour-levaluation-et-la-securite-de-lia) | France · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-250-D4C7CF0A31 | [enseignementsup-recherche.gouv.fr](https://www.enseignementsup-recherche.gouv.fr/fr/la-strategie-francaise-en-intelligence-artificielle-49166) | France · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-250-8F2C973F2E | [justice.gouv.fr](https://www.justice.gouv.fr/sites/default/files/2026-12/guide_intelligence_artificielle.pdf) | France · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-254-B7F7685B83 | [Canada travel advice · French Guiana](https://travel.gc.ca/destinations/french-guiana) | French Guiana · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-254-3C2806515E | [UK FCDO travel advice · French Guiana](https://www.gov.uk/foreign-travel-advice/french-guiana) | French Guiana · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-254-B22F4EE3AD | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/254/MaritimeProfile254.pdf) | French Guiana · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-254-D9982AFED5 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/254/index.html) | French Guiana · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-254-DB643F81EB | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/dmi/dmi_country/88) | French Guiana · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-254-590FBAFA9C | [unfpa.org](https://www.unfpa.org/fr/data/world-population/GF) | French Guiana · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-258-A3424EED35 | [Canada travel advice · French Polynesia](https://travel.gc.ca/destinations/french-polynesia) | French Polynesia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-258-22A785173A | [UK FCDO travel advice · French Polynesia](https://www.gov.uk/foreign-travel-advice/french-polynesia) | French Polynesia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-258-6EF53797A3 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/french-polynesia) | French Polynesia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-258-FA1308DBF3 | [fao.org](https://www.fao.org/fileadmin/templates/ess/documents/food_security_statistics/country_profiles/eng/French_Polynesia_E.pdf) | French Polynesia · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-260-FDDB5256B3 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/260/index.html) | French Southern Territories · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-260-79BC8D001E | [Public authority · TAAF jurisdiction overview](https://taaf.fr/collectivites/presentation/) | French Southern Territories · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-266-10E2411D45 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/GA.html) | Gabon · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-266-F569AE6D6E | [Canada travel advice · Gabon](https://travel.gc.ca/destinations/gabon) | Gabon · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-266-ACA3973234 | [UK FCDO travel advice · Gabon](https://www.gov.uk/foreign-travel-advice/gabon) | Gabon · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-266-F00263F5F3 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/gabon) | Gabon · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-266-FC948D3264 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/266/MaritimeProfile266.pdf) | Gabon · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-266-17DBBA3FE3 | [extranet.who.int](https://extranet.who.int/sph/country/gabon) | Gabon · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-266-FE8BC78B4E | [WHO country portal · Gabon](https://www.who.int/countries/gab) | Gabon · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-266-74F1A5F51A | [who.int](https://www.who.int/publications/m/item/environmental-health-gab-2025-country-profile) | Gabon · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-266-1950B7F799 | [economie.gouv.ga](https://economie.gouv.ga/wp-content/uploads/2024/08/Recensement-general-de-la-population-et-des-logements-de-2013-RGPL.pdf) | Gabon · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-266-C6B159D705 | [unfpa.org](https://www.unfpa.org/data/world-population/GA) | Gabon · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-266-450AEB18DF | [economie-numerique.gouv.ga](https://economie-numerique.gouv.ga/intelligence-artificielle-le-gabon-prepare-sa-feuille-de-route-pour-faire-de-lia-un-levier-de-transformation-nationale-a-lhorizon-2030/) | Gabon · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-270-0E768C3412 | [judiciary.gov.gm](https://judiciary.gov.gm/home) | Gambia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-270-197ED09372 | [Canada travel advice · Gambia, The](https://travel.gc.ca/destinations/gambia-the) | Gambia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-270-5B9A5EC69E | [UK FCDO travel advice · The Gambia](https://www.gov.uk/foreign-travel-advice/the-gambia) | Gambia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-270-8A6A19909D | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/gambia) | Gambia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-270-8D559C7ABE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/270/MaritimeProfile270.pdf) | Gambia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-270-6A85DC1EE4 | [WHO country portal · Gambia](https://www.who.int/countries/gmb) | Gambia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-270-44C548D4F4 | [who.int](https://www.who.int/publications/m/item/environmental-health-gmb-2025-country-profile) | Gambia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-270-87A992B8CA | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/node/424) | Gambia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-270-2D29E2CE1D | [factguard.gov.gm](https://factguard.gov.gm/) | Gambia · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-270-7D6C002D1A | [gambia.unfpa.org](https://gambia.unfpa.org/en/publications/preliminary-report-2024-census-gambia) | Gambia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-270-F93C751A2B | [gambia.unfpa.org](https://gambia.unfpa.org/sites/default/files/pub-pdf/NationalPopulationPolicy2007-2011.pdf) | Gambia · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-268-68B16A2050 | [napr.gov.ge](https://napr.gov.ge/EN/page/consultation-cards/business-registration-consultation) | Georgia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-268-0318DB1454 | [registry.gov.ge](https://registry.gov.ge/en/page/frequently-asked-questions/business-registration-faq) | Georgia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-268-616C6C4CF2 | [hcoj.gov.ge](https://hcoj.gov.ge/files/news/Activity%20Report%20of%20the%20Judicial%20System.pdf) | Georgia · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-268-0EFF63A4C9 | [ogpgeorgia.gov.ge](https://ogpgeorgia.gov.ge/en/monitorings/53c80540-81bc-421d-ac96-d00ddff3a83d/) | Georgia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-268-7A6309A3FC | [nbg.gov.ge](https://nbg.gov.ge/en/page/financial-stability-report-1) | Georgia · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-268-522DF64A1D | [nbg.gov.ge](https://nbg.gov.ge/en/publications/financial-stability-reports) | Georgia · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-268-05C1DF4AFD | [Canada travel advice · Georgia](https://travel.gc.ca/destinations/georgia) | Georgia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-268-9E1C180625 | [UK FCDO travel advice · Georgia](https://www.gov.uk/foreign-travel-advice/georgia) | Georgia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-268-21D11EE669 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/georgia) | Georgia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-268-F1B2692B5C | [worldbank.org](https://www.worldbank.org/en/events/2026/10/06/georgia-eme-for-17-7-km-railway-construction-in-anaklia-georgia) | Georgia · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-268-C97970B031 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/georgia/) | Georgia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-268-538AE2377C | [WHO country portal · Georgia](https://www.who.int/countries/geo) | Georgia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-268-4745B693F6 | [who.int](https://www.who.int/europe/publications/health-impact-2024-geo-country-profile) | Georgia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-268-25F3F8D484 | [itu.int](https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Publications/Digital%20Development%20Country%20Profiles/Digital%20Development%20Country%20Profile_Georgia_06.12.21.pdf) | Georgia · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-268-65D401096B | [undp.org](https://www.undp.org/georgia/publications/misinformation-awareness) | Georgia · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-268-0985AB1B0D | [unesco.org](https://www.unesco.org/mil4teachers/en/toolkit-media/indicator-6/content-ideas/case-studies/case-study-2) | Georgia · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-268-F69BC226D9 | [georgia.unfpa.org](https://georgia.unfpa.org/sites/default/files/pub-pdf/sdg_censuseng.pdf) | Georgia · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-276-E5746BB691 | [e-justice.europa.eu](https://e-justice.europa.eu/topics/legislation-and-case-law/national-case-law/de_de) | Germany · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-276-C5DD5E6630 | [Canada travel advice · Germany](https://travel.gc.ca/destinations/germany) | Germany · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-276-34E1789A0E | [UK FCDO travel advice · Germany](https://www.gov.uk/foreign-travel-advice/germany) | Germany · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-276-D5040A8812 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/germany) | Germany · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-276-8DAAD7AEFD | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/276/MaritimeProfile276.pdf) | Germany · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-276-08ECEC1800 | [verwaltung.bund.de](https://verwaltung.bund.de/leistungsverzeichnis/en/leistung/99000000000136/herausgeber/BY-136/region/090000000000) | Germany · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-276-A3212B2CC9 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/germany/) | Germany · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-276-6BA8CC8434 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/germany-country-health-profile-2023) | Germany · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-276-7846C835E9 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/germany/) | Germany · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-276-B2477D4978 | [WHO country portal · Germany](https://www.who.int/countries/deu) | Germany · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-276-210EDA87E9 | [who.int](https://www.who.int/germany/publications/i/item/WHO-EURO-2026-13778-53552-84164) | Germany · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-276-01DF5CE8FA | [bfr.bund.de](https://www.bfr.bund.de/cm/350/eu-almanach-lebensmittelsicherheit-englisch.pdf) | Germany · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-276-D1A4BD2FF0 | [bfr.bund.de](https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/FAQ_englisch/misinformation-and-disinformation-in-consumer-health-protection-how-can-scientific-institutions-deal-with-this.pdf) | Germany · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-276-77D0FE895E | [bfr.bund.de](https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/misinformation-and-disinformation-in-consumer-health-protection-how-can-scientific-institutions-deal-with-this/) | Germany · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-276-12E7B5BD0F | [op.europa.eu](https://op.europa.eu/en/web/forum/germany-oj) | Germany · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-276-8AF87BA7E8 | [unfpa.org](https://www.unfpa.org/data/world-population/DE) | Germany · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-288-0E81EFAB74 | [peacecouncil.gov.gh](https://www.peacecouncil.gov.gh/wp-content/uploads/2019/09/NPC-Election-Report-compressed.pdf) | Ghana · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-288-B479F2E179 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/GH.html) | Ghana · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-288-2CDD227135 | [ejudgment.judicial.gov.gh](https://ejudgment.judicial.gov.gh/) | Ghana · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-288-BFA3225D30 | [judicial.gov.gh](https://www.judicial.gov.gh/e-judgment/index.html) | Ghana · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-288-744ED31403 | [sec.gov.gh](https://sec.gov.gh/32497-2/) | Ghana · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-288-34B743BC03 | [bog.gov.gh](https://www.bog.gov.gh/wp-content/uploads/2026/05/Financial-Stability-Review-2025.pdf) | Ghana · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-288-1B35E3E60B | [Canada travel advice · Ghana](https://travel.gc.ca/destinations/ghana) | Ghana · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-288-5211CB6426 | [UK FCDO travel advice · Ghana](https://www.gov.uk/foreign-travel-advice/ghana) | Ghana · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-288-6A6B6C044E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/ghana) | Ghana · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-288-E238438958 | [mot.gov.gh](https://mot.gov.gh/10/16/1/337/passenger-rail-services-resume-on-takoradi-kojokrom-sekondi-line) | Ghana · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-288-4A994116C5 | [grcl.gov.gh](https://www.grcl.gov.gh/nwNevnt.php) | Ghana · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-288-09275989F1 | [grda.gov.gh](https://www.grda.gov.gh/) | Ghana · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-288-BD7BCAE93C | [aqdatahub.epa.gov.gh](https://aqdatahub.epa.gov.gh/) | Ghana · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-288-B4E94B4309 | [WHO country portal · Ghana](https://www.who.int/countries/gha) | Ghana · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-288-B25AAE977F | [nadmo.gov.gh](https://nadmo.gov.gh/) | Ghana · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-288-D2F0EAFE11 | [fdaghana.gov.gh](https://fdaghana.gov.gh/food-safety-and-consumer-education/) | Ghana · D18 Food and water security | PAGE · web · Unvetted Candidate |
+| CT-288-4DE4E618A8 | [unfpa.org](https://www.unfpa.org/es/data/world-population/GH) | Ghana · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-288-B518BB29B6 | [ilo.org](https://www.ilo.org/resource/article/ghana-launches-its-first-occupational-safety-and-health-osh-profile) | Ghana · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-288-C3059A78C1 | [moc.gov.gh](https://moc.gov.gh/2025/05/02/ghana-to-develop-national-ai-strategy-initiative-amid-digital-transformation-push/) | Ghana · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-292-944FEBA86D | [gibraltarlaws.gov.gi](https://gibraltarlaws.gov.gi/judgments) | Gibraltar · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-292-548CC9A76E | [Canada travel advice · Gibraltar](https://travel.gc.ca/destinations/gibraltar) | Gibraltar · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-292-C24AD21468 | [UK FCDO travel advice · Gibraltar](https://www.gov.uk/foreign-travel-advice/gibraltar) | Gibraltar · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-292-BAE9218F72 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/292/MaritimeProfile292.pdf) | Gibraltar · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-292-783328AE6E | [gibraltar.gov.gi](https://www.gibraltar.gov.gi/environment/air-quality) | Gibraltar · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-292-A3D2BF3E6C | [gibraltar.gov.gi](https://www.gibraltar.gov.gi/press-releases/gibraltar-meets-all-air-quality-limits-in-2025-9022026-12590) | Gibraltar · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-300-DCD7CB5C38 | [enterprisegreece.gov.gr](https://www.enterprisegreece.gov.gr/en/news-en-2/interviews-en-news-en-2/greeces-new-economic-and-political-stability-shows-in-fdi-marinos-giannopoulos-ceo-of-enterprise-greece-talks-to-fdi/) | Greece · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-300-584FDF46AB | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/GR.html) | Greece · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-300-FB27EF7716 | [Canada travel advice · Greece](https://travel.gc.ca/destinations/greece) | Greece · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-300-A469F614F7 | [UK FCDO travel advice · Greece](https://www.gov.uk/foreign-travel-advice/greece) | Greece · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-300-18637269A0 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/greece) | Greece · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-300-AA5EC82CBB | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/300/MaritimeProfile300.pdf) | Greece · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-300-275FBE495F | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/greece) | Greece · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-300-C94A42E8F3 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/greece-2017/introduction/geography-and-sociodemography) | Greece · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-300-DBF51983BC | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/greece-country-health-profile-2023) | Greece · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-300-744703E387 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/greece/) | Greece · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-300-962D6A4587 | [gateway.euro.who.int](https://gateway.euro.who.int/media/1050/cp_gr_22082014.pdf) | Greece · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-300-88DF5DAAC4 | [WHO country portal · Greece](https://www.who.int/countries/grc) | Greece · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-300-068292AAB2 | [who.int](https://www.who.int/greece/publications/i/item/WHO-EURO-2026-13778-53552-84165) | Greece · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-300-F2DF20F50D | [pste.gov.gr](https://www.pste.gov.gr/en/odigies-politikis-prostasias/) | Greece · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-304-DE96F57FD5 | [Canada travel advice · Greenland](https://travel.gc.ca/destinations/greenland) | Greenland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-308-03E090D481 | [Canada travel advice · Grenada](https://travel.gc.ca/destinations/grenada) | Grenada · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-308-5421E76A5A | [UK FCDO travel advice · Grenada](https://www.gov.uk/foreign-travel-advice/grenada) | Grenada · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-308-79652B3CE9 | [climateresilience.gov.gd](https://climateresilience.gov.gd/resilient-infrastructure-and-sustainable-land-management/) | Grenada · D12 Infrastructure resilience | PAGE · web · Unvetted Candidate |
+| CT-308-81CA4D8A61 | [extranet.who.int](https://extranet.who.int/sph/country/grenada) | Grenada · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-308-B181B599F9 | [WHO country portal · Grenada](https://www.who.int/countries/grd) | Grenada · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-308-438D6C4FCA | [unfpa.org](https://www.unfpa.org/data/world-population/GD) | Grenada · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-308-33CDA09A87 | [documents1.worldbank.org](https://documents1.worldbank.org/curated/en/312751524240509587/pdf/Advancing-Disaster-Risk-Finance-in-Grenada.pdf) | Grenada · D26 Insurance and loss intelligence | IDX · PDF · Unvetted Candidate |
+| CT-312-7C695B0B47 | [Canada travel advice · Guadeloupe](https://travel.gc.ca/destinations/guadeloupe) | Guadeloupe · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-312-07F0668C2B | [UK FCDO travel advice · Guadeloupe](https://www.gov.uk/foreign-travel-advice/guadeloupe) | Guadeloupe · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-312-A3DD8B6CF2 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/312/index.html) | Guadeloupe · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-312-F7E5F88544 | [unfpa.org](https://www.unfpa.org/data/world-population/GP) | Guadeloupe · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-316-741EC39494 | [gec.guam.gov](https://gec.guam.gov/reports-studies-publications/) | Guam · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-316-1E40A8B271 | [gpd.guam.gov](https://gpd.guam.gov/wp-gpd-content/uploads/2016/12/2013-UCR.pdf) | Guam · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-316-1DBE20A68F | [Canada travel advice · Guam](https://travel.gc.ca/destinations/guam) | Guam · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-316-31245E453B | [dphss.guam.gov](https://dphss.guam.gov/wp-content/uploads/2022/04/Comprehensive-Food-Safety-Plan-Final.pdf) | Guam · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-320-1B3094267E | [upcv.gob.gt](https://upcv.gob.gt/inicio/wp-content/uploads/2024/03/Guia-de-Prevencion-de-la-Violencia-en-Comunidades.pdf) | Guatemala · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-320-9F65358A1A | [idea.int](https://www.idea.int/publications/catalogue/html/preserving-elections-guatemala) | Guatemala · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-320-F39C9E5983 | [idea.int](https://www.idea.int/sites/default/files/2025-11/preserving-elections-in-guatemala.pdf) | Guatemala · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-320-0C799CA5D3 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/GT.html) | Guatemala · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-320-DC30E69A44 | [sedevirtual.registromercantil.gob.gt](https://sedevirtual.registromercantil.gob.gt/) | Guatemala · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-320-3E7D9EB004 | [mineco.gob.gt](https://www.mineco.gob.gt/institucion/viceministerio-de-asuntos-registrales/registro-mercantil) | Guatemala · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-320-A3D2C74388 | [sicej.oj.gob.gt](https://sicej.oj.gob.gt/) | Guatemala · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-320-2222FCDB86 | [prensa.gob.gt](https://www.prensa.gob.gt/comunicado/sobre-el-informe-de-estabilidad-financiera) | Guatemala · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-320-912F9DDD38 | [Canada travel advice · Guatemala](https://travel.gc.ca/destinations/guatemala) | Guatemala · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-320-9042B892B4 | [UK FCDO travel advice · Guatemala](https://www.gov.uk/foreign-travel-advice/guatemala) | Guatemala · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-320-D2E0000B80 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/guatemala) | Guatemala · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-320-B6CC79B83A | [WHO country portal · Guatemala](https://www.who.int/countries/gtm) | Guatemala · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-320-ECC99FC48A | [prensa.gob.gt](https://www.prensa.gob.gt/comunicado/disfruta-de-eventos-masivos-con-seguridad-y-prevencion-recomendaciones) | Guatemala · D20 Event intelligence | PAGE · web · Unvetted Candidate |
+| CT-320-752B572B0C | [insivumeh.gob.gt](https://insivumeh.gob.gt/seccion-meteorologia/) | Guatemala · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-320-D3C96731F3 | [dca.gob.gt](https://dca.gob.gt/noticias-guatemala-diario-centro-america/presentan-lecciones-aprendidas-del-volcan/) | Guatemala · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-320-8644EB9B66 | [prensa.gob.gt](https://prensa.gob.gt/comunicado/guatemala-inicia-la-co-construccion-de-su-estrategia-nacional-de-inteligencia-artificial) | Guatemala · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-320-F4E769BC16 | [unesco.org](https://www.unesco.org/es/articles/la-unesco-presenta-en-guatemala-el-reporte-del-estado-de-preparacion-para-la-inteligencia-artificial) | Guatemala · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-831-F089A6A37C | [Public authority · Guernsey Economic and Financial Crime Bureau remit](https://efcb.gov.gg/about/about-the-bureau/) | Guernsey · D06 Investigative research | PAGE · web · Unvetted Candidate |
+| CT-831-407E8CDFD6 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/831/MaritimeProfile831.pdf) | Guernsey · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-831-65CF756D27 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/831/index.html) | Guernsey · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-324-632BA33BCE | [dge.gov.gn](https://www.dge.gov.gn/) | Guinea · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-324-9C3C9DC848 | [dge.gov.gn](https://www.dge.gov.gn/elections) | Guinea · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-324-46D78FA7FD | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/GN.html) | Guinea · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-324-F33F2201BC | [imf.org](https://www.imf.org/en/publications/cr/issues/2020/02/11/guinea-financial-sector-stability-review-49041) | Guinea · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-324-5733EDFA2E | [Canada travel advice · Guinea](https://travel.gc.ca/destinations/guinea) | Guinea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-324-5D4F1B8AEF | [UK FCDO travel advice · Guinea](https://www.gov.uk/foreign-travel-advice/guinea) | Guinea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-324-A6B675B063 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/guinea) | Guinea · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-324-15CEC1F2A0 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/324/MaritimeProfile324.pdf) | Guinea · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-324-C6EBC20C98 | [WHO country portal · Guinea](https://www.who.int/countries/gin) | Guinea · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-324-430E6F4145 | [gouvernement.gov.gn](https://gouvernement.gov.gn/modernisation-de-ladministration-publique-le-gouvernement-guineen-met-en-ligne-le-journal-officiel-de-la-republique/) | Guinea · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-324-FD0863E0FB | [ravec.gov.gn](https://ravec.gov.gn/) | Guinea · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-324-D081E5A8A0 | [unfpa.org](https://www.unfpa.org/data/world-population/GN) | Guinea · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-324-EE1C8777B6 | [anmeteo.gov.gn](https://anmeteo.gov.gn/) | Guinea · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-324-7A239A61DE | [mcta.gov.gn](https://mcta.gov.gn/guinee-le-ministere-de-la-culture-lance-un-vaste-chantier-de-sauvegarde-et-de-valorisation-du-patrimoine-national-par-le-numerique-et-lintelligence-artificielle/) | Guinea · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-324-A5F086BFB7 | [mesrs.gov.gn](https://mesrs.gov.gn/mesrs-%F0%9F%87%AC%F0%9F%87%B3-renforcement-des-capacites-les-gestionnaires-des-poles-vie-formes-a-lintelligence-artificielle/) | Guinea · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-324-11FA2D166E | [mesrs.gov.gn](https://mesrs.gov.gn/mesrs-dounia-une-nouvelle-etape-vers-lelaboration-de-la-strategie-nationale/) | Guinea · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-624-BA417DE878 | [unicef.org](https://www.unicef.org/guineabissau/child-protection) | Guinea-Bissau · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-624-0E19A540EF | [Canada travel advice · Guinea-Bissau](https://travel.gc.ca/destinations/guinea-bissau) | Guinea-Bissau · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-624-51CE06A765 | [UK FCDO travel advice · Guinea-Bissau](https://www.gov.uk/foreign-travel-advice/guinea-bissau) | Guinea-Bissau · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-624-0A42B658AC | [WHO country portal · Guinea-Bissau](https://www.who.int/countries/gnb) | Guinea-Bissau · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-624-BF670B4BA5 | [unfpa.org](https://www.unfpa.org/data/world-population/GW) | Guinea-Bissau · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-328-8F0BA7926D | [portal.gov.gy](https://portal.gov.gy/agencies/judiciary-of-guyana) | Guyana · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-328-FAA1242768 | [portal.gov.gy](https://portal.gov.gy/apps/guyana-ejudiciary-e-litigation-portal) | Guyana · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-328-161D6D4A93 | [elibrary.imf.org](https://www.elibrary.imf.org/downloadpdf/view/journals/002/2026/262/article-A001-en.pdf) | Guyana · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-328-97FB4FA8C8 | [Canada travel advice · Guyana](https://travel.gc.ca/destinations/guyana) | Guyana · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-328-D92D6B151E | [UK FCDO travel advice · Guyana](https://www.gov.uk/foreign-travel-advice/guyana) | Guyana · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-328-D147B0A4A2 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/guyana) | Guyana · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-328-AEAB9A4EDE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/328/MaritimeProfile328.pdf) | Guyana · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-328-5BDB04A5CB | [WHO country portal · Guyana](https://www.who.int/countries/guy) | Guyana · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-328-B168294ABA | [agriculture.gov.gy](https://agriculture.gov.gy/guyana-food-safety-authority/) | Guyana · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-328-3E61EE2914 | [parliament.gov.gy](https://parliament.gov.gy/new2/documents/acts/22461-act_no_9_of_2012.pdf) | Guyana · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-328-97F6561889 | [unfpa.org](https://www.unfpa.org/data/world-population/GY) | Guyana · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-328-F48FE6A742 | [hydromet.gov.gy](https://hydromet.gov.gy/) | Guyana · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-332-2718AE0E20 | [Canada travel advice · Haiti](https://travel.gc.ca/destinations/haiti) | Haiti · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-332-3557517CBF | [UK FCDO travel advice · Haiti](https://www.gov.uk/foreign-travel-advice/haiti) | Haiti · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-332-4E355197B9 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/haiti) | Haiti · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-332-5F08F41B45 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/332/MaritimeProfile332.pdf) | Haiti · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-332-F5891E9CEA | [extranet.who.int](https://extranet.who.int/sph/country/haiti) | Haiti · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-332-6C537A4809 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/Haiti) | Haiti · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-332-8F1643381C | [mspp.gouv.ht](https://mspp.gouv.ht/sites/default/files/publications/Rapport%20Statistique%20MSPP%202025_version%20web.pdf) | Haiti · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-332-D9B35F5869 | [WHO country portal · Haiti](https://www.who.int/countries/hti) | Haiti · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-332-B1C2C7E728 | [who.int](https://www.who.int/publications/m/item/haiti--who-health-emergency-appeal-2026) | Haiti · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-332-E937DAF4A5 | [conatel.gouv.ht](https://conatel.gouv.ht/sites/default/files/Documents_procedures.pdf) | Haiti · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-332-62D60D8E71 | [itu.int](https://www.itu.int/dms_pub/itu-d/opb/ldc/D-LDC-ICTLDC-2024-01-PDF-E.pdf) | Haiti · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-332-5640960BF1 | [budget.gouv.ht](https://budget.gouv.ht/web/storage/app/uploads/public/5f5/974/7a1/5f59747a1cb71078332583.pdf) | Haiti · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-332-252D24E1CC | [ihsi.gouv.ht](https://www.ihsi.gouv.ht/recensement) | Haiti · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-332-3B5B0F6C4E | [unfpa.org](https://www.unfpa.org/data/world-population/HT) | Haiti · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-334-623922B5D8 | [Public authority · Australian Antarctic Division reserve management plan](https://www.antarctica.gov.au/antarctic-operations/stations-and-field-locations/heard-island/protection-and-management/management-plan/) | Heard Island and McDonald Islands · D13 Environmental intelligence | PAGE · web · Unvetted Candidate |
+| CT-336-8382194DC5 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/336/MaritimeProfile336.pdf) | Holy See · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-336-F916A2E438 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/336/index.html) | Holy See · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-336-DAD14D9350 | [Public authority · Vatican City State government structure](https://www.vaticanstate.va/en/state-and-government/structure-of-the-government.html) | Holy See · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-340-F1D8389225 | [policianacional.gob.hn](https://policianacional.gob.hn/mujeres-son-capacitadas-sobre-prevencion-de-la-violencia-de-genero-y-la-denuncia-en-sps/) | Honduras · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-340-9EE9E4A8ED | [eeas.europa.eu](https://www.eeas.europa.eu/sites/default/files/2026/documents/EU%20EOM%20HND%202025%20FR%20-%20EN.pdf) | Honduras · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-340-6916C16041 | [idea.int](https://www.idea.int/publications/catalogue/html/protecting-elections-honduras) | Honduras · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-340-AB6E46D7CA | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/HN.html) | Honduras · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-340-77D2E238F0 | [jurisprudencia.poderjudicial.gob.hn](https://jurisprudencia.poderjudicial.gob.hn/) | Honduras · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-340-B945CDD460 | [sij.poderjudicial.gob.hn](https://sij.poderjudicial.gob.hn/) | Honduras · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-340-DFD0442F81 | [poderjudicial.gob.hn](https://www.poderjudicial.gob.hn/Cedij/SitePages/Unidad-de-Jurisprudencia.aspx) | Honduras · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-340-5A3AFEFA28 | [investigacioneinformes.cnbs.gob.hn](https://investigacioneinformes.cnbs.gob.hn/Cliente/Home/EstabilidadFinanciera) | Honduras · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-340-3C89C817DE | [Canada travel advice · Honduras](https://travel.gc.ca/destinations/honduras) | Honduras · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-340-F6EA4789AA | [UK FCDO travel advice · Honduras](https://www.gov.uk/foreign-travel-advice/honduras) | Honduras · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-340-2963D876EF | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/honduras) | Honduras · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-340-200332A081 | [portalunico.iaip.gob.hn](https://portalunico.iaip.gob.hn/425/) | Honduras · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-340-8A73E35A05 | [extranet.who.int](https://extranet.who.int/sph/country/honduras) | Honduras · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-340-FEA5FD31BC | [WHO country portal · Honduras](https://www.who.int/countries/hnd) | Honduras · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-340-D590E96725 | [portalunico.iaip.gob.hn](https://portalunico.iaip.gob.hn/433/23/) | Honduras · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-340-E83E2030BF | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/774621468016848274) | Honduras · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-348-F718A4AA0D | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/hungary/industrial-action-and-disputes) | Hungary · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-348-D4580FAAF0 | [e-justice.europa.eu](https://e-justice.europa.eu/topics/legislation-and-case-law/national-case-law/hu_en) | Hungary · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-348-60B7AB3CD5 | [e-justice.europa.eu](https://e-justice.europa.eu/topics/legislation-and-case-law/national-legislation/hu_en) | Hungary · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-348-F19AF7DD76 | [Canada travel advice · Hungary](https://travel.gc.ca/destinations/hungary) | Hungary · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-348-83F6943DEF | [UK FCDO travel advice · Hungary](https://www.gov.uk/foreign-travel-advice/hungary) | Hungary · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-348-0F54848884 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/hungary) | Hungary · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-348-70A2C68B8F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/348/MaritimeProfile348.pdf) | Hungary · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-348-A77A58B8D7 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/348/index.html) | Hungary · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-348-2F1A74989B | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-hungary-final-web.pdf) | Hungary · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-348-C9F683A3FB | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/hungary-country-health-profile-2025) | Hungary · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-348-88FE84C176 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/hungary/) | Hungary · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-348-D314FED140 | [WHO country portal · Hungary](https://www.who.int/countries/hun) | Hungary · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-348-AC73C6105B | [who.int](https://www.who.int/hungary/publications/i/item/WHO-EURO-2026-13778-53552-84166) | Hungary · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-352-7E4A9B878C | [Canada travel advice · Iceland](https://travel.gc.ca/destinations/iceland) | Iceland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-352-CAFACE7F6A | [UK FCDO travel advice · Iceland](https://www.gov.uk/foreign-travel-advice/iceland) | Iceland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-352-9EDE9C03E5 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/iceland) | Iceland · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-352-1A4240A695 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/iceland-country-health-profile-2025) | Iceland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-352-93ED1A1C83 | [extranet.who.int](https://extranet.who.int/sph/country/iceland) | Iceland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-352-FA9FE66D86 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/iceland/) | Iceland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-352-9A1C4F04D2 | [WHO country portal · Iceland](https://www.who.int/countries/isl) | Iceland · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-352-B6244788FC | [who.int](https://www.who.int/europe/publications/m/item/health-impact-2024-ice-country-profile) | Iceland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-352-344ABF54CB | [who.int](https://www.who.int/iceland/publications/i/item/WHO-EURO-2026-13778-53552-84167) | Iceland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-352-7C233D6BEA | [who.int](https://www.who.int/publications/m/item/environmental-health-isl-2025-country-profile) | Iceland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-352-70198E5615 | [op.europa.eu](https://op.europa.eu/en/web/forum/iceland-oj) | Iceland · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-352-A74F24D560 | [unfpa.org](https://www.unfpa.org/es/data/world-population/IS) | Iceland · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-356-D42053A7D6 | [Canada travel advice · India](https://travel.gc.ca/destinations/india) | India · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-356-B9ACF2FF6A | [UK FCDO travel advice · India](https://www.gov.uk/foreign-travel-advice/india) | India · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-356-92D7394F46 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/india) | India · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-356-099EBEB4ED | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/356/MaritimeProfile356.pdf) | India · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-356-5C97FE7C78 | [indianrailways.gov.in](https://indianrailways.gov.in/offerings/schemes-and-services) | India · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-356-C5F81D1834 | [nair.indianrailways.gov.in](https://nair.indianrailways.gov.in/uploads/files/1388381997736-AFP1-v1-301213.pdf) | India · D11 Rail transportation | IDX · PDF · Unvetted Candidate |
+| CT-356-1FC31064B9 | [megphed.gov.in](https://megphed.gov.in/standards/qualitystd.htm) | India · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-356-8E55263827 | [WHO country portal · India](https://www.who.int/countries/ind) | India · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-356-AE7BD9498C | [who.int](https://www.who.int/publications/m/item/environmental-health-india-2024-country-profile) | India · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-356-D8926C4931 | [sdma.maharashtra.gov.in](https://sdma.maharashtra.gov.in/en/faqs/) | India · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-356-D3B090F6A5 | [tmc.lsgkerala.gov.in](https://tmc.lsgkerala.gov.in/en/node/97) | India · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-356-5216B8F5E6 | [dgfscdhg.gov.in](https://www.dgfscdhg.gov.in/national-building-code-india-fire-and-life-safety) | India · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-356-474C674FE6 | [cdn.s3waas.gov.in](https://cdn.s3waas.gov.in/s3a8c88a0055f636e4a163a5e3d16adab7/uploads/2024/09/2024091015.pdf) | India · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-356-50E6E58569 | [unfpa.org](https://www.unfpa.org/data/world-population/IN) | India · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-356-D62324493F | [public.wmo.int](https://public.wmo.int/media/news-from-members/statement-climate-of-india-during-2025) | India · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-356-31A7E026ED | [sebi.gov.in](https://www.sebi.gov.in/legal/circulars/apr-2012/guidelines-for-business-continuity-plan-bcp-and-disaster-recovery-dr-_22564.html) | India · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-360-B9F1DCF025 | [bi.go.id](https://www.bi.go.id/en/iru/highlight-news/Pages/Financial-Stability-Review-46-Room-for-Credit-Disbursement-Remains-Open-to-Support-Higher-Economic-Growth.aspx) | Indonesia · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-360-00212E1EA5 | [Canada travel advice · Indonesia](https://travel.gc.ca/destinations/indonesia) | Indonesia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-360-FFECD70186 | [UK FCDO travel advice · Indonesia](https://www.gov.uk/foreign-travel-advice/indonesia) | Indonesia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-360-FE9D39B223 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/360/MaritimeProfile360.pdf) | Indonesia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-360-EFCAD2A605 | [ky.simanja.tapinkab.go.id](https://ky.simanja.tapinkab.go.id/category/Bangladesh/adb-approves-24519m-loan-to-modernise-railway-passenger-services/201968) | Indonesia · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-360-D6BC26A851 | [WHO country portal · Indonesia](https://www.who.int/countries/idn) | Indonesia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-360-2B0900980F | [who.int](https://www.who.int/indonesia/news-room/item/11-12-2026-advancing-universal-health-coverage-for-better-health-and-financial-protection) | Indonesia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-360-7B9797EA1D | [who.int](https://www.who.int/indonesia/news-room/item/12-12-2025-indonesia-moves-forward-on-universal-health-coverage-while-addressing-remaining-gaps) | Indonesia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-360-8FF85030BB | [bpbd.madiunkota.go.id](https://bpbd.madiunkota.go.id/) | Indonesia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-360-08FFDCB259 | [bnpb.go.id](https://www.bnpb.go.id/index.php/berita/bnpb-kembangkan-penyusunan-kurikulum-senior-disaster-management-system) | Indonesia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-360-1283AECA54 | [bakom.go.id](https://bakom.go.id/en/government-vows-to-protect-indonesians-amid-unrest-warns-against-misinformation/) | Indonesia · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-360-FB28C0DB68 | [unfpa.org](https://www.unfpa.org/data/world-population/ID) | Indonesia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-360-8CA4316B74 | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/316601611543685552) | Indonesia · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-360-EB3092643C | [jdih.salatiga.go.id](https://jdih.salatiga.go.id/common/dokumen/2023pw3332009.pdf) | Indonesia · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-360-00C9E8E649 | [layanan.diskominfo.kaltaraprov.go.id](https://layanan.diskominfo.kaltaraprov.go.id/arsitektur/entri/2377) | Indonesia · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-360-F27F473C08 | [peraturan.bpk.go.id](https://peraturan.bpk.go.id/Download/259213/PERBUP%20NO%2046%20TH%202018.pdf) | Indonesia · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-360-98E62FA1C6 | [pusdatin.pom.go.id](https://pusdatin.pom.go.id/storage/informasipublik/LAPTAH%20OKE%20FIX.pdf) | Indonesia · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-360-558C2E939E | [sda.pu.go.id](https://sda.pu.go.id/balai/bwssumatera7/assets/PermenPUNo35Tahun2016ttgCetakBiruIT-1507618638.pdf) | Indonesia · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-360-83C6EB7BC4 | [bpbd.jakarta.go.id](https://bpbd.jakarta.go.id/index.php/ppid/berita/1778/focus-group-discussion-fgd-after-action-review-aar) | Indonesia · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-364-CBCE1C548B | [Canada travel advice · Iran](https://travel.gc.ca/destinations/iran) | Iran (Islamic Republic of) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-364-C56A76C1F3 | [UK FCDO travel advice · Iran](https://www.gov.uk/foreign-travel-advice/iran) | Iran (Islamic Republic of) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-364-78729119B4 | [WHO country portal · Iran (Islamic Republic of)](https://www.who.int/countries/irn) | Iran (Islamic Republic of) · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-364-DEAACDAA4C | [unfpa.org](https://www.unfpa.org/data/world-population/IR) | Iran (Islamic Republic of) · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-368-18FDE761AB | [Canada travel advice · Iraq](https://travel.gc.ca/destinations/iraq) | Iraq · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-368-4EF048B1CF | [UK FCDO travel advice · Iraq](https://www.gov.uk/foreign-travel-advice/iraq) | Iraq · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-368-8F0E6593DD | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/iraq) | Iraq · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-368-E175BD77BD | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/368/MaritimeProfile368.pdf) | Iraq · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-368-C9AF8E1764 | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099050325135513914) | Iraq · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-368-693935382E | [WHO country portal · Iraq](https://www.who.int/countries/irq) | Iraq · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-368-39C93E41F2 | [moj.gov.iq](https://www.moj.gov.iq/upload/pdf/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D9%85%D8%AC%D9%84%D8%B4%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9.pdf) | Iraq · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-368-DF0B8DE3EB | [unfpa.org](https://www.unfpa.org/data/world-population/iq) | Iraq · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-368-0F8D3AD189 | [nic.mof.gov.iq](https://nic.mof.gov.iq/) | Iraq · D26 Insurance and loss intelligence | PAGE · web · Unvetted Candidate |
+| CT-372-A933CB237D | [assets.gov.ie](https://assets.gov.ie/static/documents/88c3a734/82._Safe_Ireland.pdf) | Ireland · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-372-0F618633CA | [assets.gov.ie](https://assets.gov.ie/static/documents/cfc99026/An_enabling_framework_for_community_safety_English.pdf) | Ireland · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-372-665C09FBED | [gov.ie](https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/collections/national-strategy-for-the-improving-of-community-safety/) | Ireland · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-372-EB43F360F2 | [gov.ie](https://www.gov.ie/en/department-of-housing-local-government-and-heritage/collections/voting-and-elections-in-ireland/) | Ireland · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-372-500AAA39AB | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/ireland/industrial-action-and-disputes) | Ireland · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-372-55B44C9BDA | [enterprise.gov.ie](https://enterprise.gov.ie/en/who-we-are/offices-agencies/companies-registration-office-cro-.html) | Ireland · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-372-8AB6A80312 | [Canada travel advice · Ireland](https://travel.gc.ca/destinations/ireland) | Ireland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-372-A1CBEFD680 | [UK FCDO travel advice · Ireland](https://www.gov.uk/foreign-travel-advice/ireland) | Ireland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-372-AB7EC71CE2 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/ireland) | Ireland · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-372-693C21C114 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/372/MaritimeProfile372.pdf) | Ireland · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-372-F29B57F345 | [gov.ie](https://www.gov.ie/en/department-of-transport/collections/marine-notices-2023/) | Ireland · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-372-D02095804E | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/ireland) | Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-372-41A9EB5086 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2021pdf/ireland-countryhealthprofile2021.pdf) | Ireland · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-372-76E7316B9C | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/ireland-country-health-profile-2025) | Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-372-283F9B4F48 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/ireland/) | Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-372-CE1E3D687A | [gov.ie](https://www.gov.ie/en/department-of-education/publications/national-emergencies-and-public-health/) | Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-372-907A5F8314 | [WHO country portal · Ireland](https://www.who.int/countries/irl) | Ireland · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-372-0E5603492A | [who.int](https://www.who.int/europe/publications/health-impact-2024-ire-country-profile) | Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-372-BF0AE91330 | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84168) | Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-372-5CF722CB9C | [fao.org](https://www.fao.org/family-farming/detail/en/c/1601345/) | Ireland · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-372-E297516F67 | [gov.ie](https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/collections/misinformation-about-migration/) | Ireland · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-372-A5CB357451 | [unfpa.org](https://www.unfpa.org/data/world-population/IE) | Ireland · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-372-CC80EFE6FC | [enterprise.gov.ie](https://enterprise.gov.ie/en/publications/publication-files/forf%C3%A1s/business-continuity-planning-in-severe-weather.pdf) | Ireland · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-372-9B8E083A25 | [enterprise.gov.ie](https://enterprise.gov.ie/ai/) | Ireland · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-372-8C866FD35D | [enterprise.gov.ie](https://enterprise.gov.ie/en/news-and-events/department-news/2024/november/06112024.html) | Ireland · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-372-3D233D652D | [enterprise.gov.ie](https://enterprise.gov.ie/en/publications/national-ai-strategy-refresh-2024.html) | Ireland · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-372-12880190B2 | [enterprise.gov.ie](https://enterprise.gov.ie/en/publications/national-ai-strategy.html) | Ireland · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-372-E6B8C1F9A2 | [enterprise.gov.ie](https://enterprise.gov.ie/en/publications/publication-files/national-ai-strategy-refresh-2024.pdf) | Ireland · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-833-A9E3698A94 | [consult.gov.im](https://consult.gov.im/cabinet-office/elections-keys-local-authorities-amendment-bill/supporting_documents/finalreportcpabimrelectionobservationmissiontoisleofman2021compr.pdf) | Isle of Man · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-833-64C9247D63 | [consult.gov.im](https://consult.gov.im/cabinet-office/elections-keys-local-authorities-amendment-bill/user_uploads/final-report-cpa-bimr-election-observation-mission-to-isle-of-man-2021-compr.pdf) | Isle of Man · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-833-58A7140A05 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/IM.html) | Isle of Man · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-833-6BFE5833AE | [gov.im](https://www.gov.im/categories/business-and-industries/companies-registry/fees/foreign-companies/) | Isle of Man · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-833-F29AB9A395 | [gov.im](https://www.gov.im/categories/business-and-industries/companies-registry/forms/) | Isle of Man · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-833-AA956426CA | [Public authority · Isle of Man government accounts 2025–26](https://www.gov.im/news/2026/jul/20/government-publishes-2025-26-summary-management-accounts/) | Isle of Man · D07 Financial intelligence | PAGE · web · Unvetted Candidate |
+| CT-833-0565E95B7E | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/833/index.html) | Isle of Man · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-376-47D7121687 | [gov.il](https://www.gov.il/en/departments/national_authority_for_community_safety/) | Israel · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-376-0207FDC5B0 | [gov.il](https://www.gov.il/en/pages/fake-news-guide) | Israel · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-376-3F9241A514 | [gov.il](https://www.gov.il/BlobFolder/news/strikes25/ar/workers-rights_strikes-25.pdf) | Israel · D03 Civil unrest and labor disruption | IDX · PDF · Unvetted Candidate |
+| CT-376-754ED70E62 | [main.knesset.gov.il](https://main.knesset.gov.il/en/news/pressreleases/pages/press10226q.aspx) | Israel · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-376-B65D809C52 | [gov.il](https://www.gov.il/en/departments/the_judicial_authority) | Israel · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-376-679A7DE886 | [gov.il](https://www.gov.il/en/pages/ngcsapp) | Israel · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-376-7BA54B9B8A | [kamakama.gov.il](https://kamakama.gov.il/en/communication-and-publications/regular-publications/financial-stability/) | Israel · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-376-9E90D1E1CE | [Canada travel advice · Israel and Palestine](https://travel.gc.ca/destinations/israel-and-palestine) | Israel · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-376-77FB873707 | [UK FCDO travel advice · Israel](https://www.gov.uk/foreign-travel-advice/israel) | Israel · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-376-75B44A6F5C | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/publicationsnew/israel---hsia-one-pager.pdf) | Israel · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-376-5E5D6607A2 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/israel/) | Israel · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-376-903814FC4C | [gateway.euro.who.int](https://gateway.euro.who.int/media/1101/cp_il_22082014.pdf) | Israel · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-376-FAEE345E42 | [WHO country portal · Israel](https://www.who.int/countries/isr) | Israel · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-376-DE5614EF47 | [who.int](https://www.who.int/europe/publications/i/item/9789289059138) | Israel · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-376-650F086B98 | [gov.il](https://www.gov.il/en/pages/27072025_4) | Israel · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-376-8B45DEDE4E | [agris.fao.org](https://agris.fao.org/search/en/providers/122413/records/687a8e27464818917f332023) | Israel · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-376-542CDC117B | [gov.il](https://www.gov.il/BlobFolder/legalinfo/briut47/en/files_legislation_food_briut47-en.pdf) | Israel · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-376-D6AC0436F3 | [gov.il](https://www.gov.il/en/pages/drinking_water_pages) | Israel · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-376-A59A829C30 | [cbs.gov.il](https://www.cbs.gov.il/en/Surveys/Pages/Population-Census.aspx) | Israel · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-376-3FF6CAB92E | [unfpa.org](https://www.unfpa.org/data/world-population/IL) | Israel · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-376-131F819364 | [ims.gov.il](https://ims.gov.il/en/ClimateReports) | Israel · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-380-7D46D992A6 | [Canada travel advice · Italy](https://travel.gc.ca/destinations/italy) | Italy · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-380-3770AB94F5 | [UK FCDO travel advice · Italy](https://www.gov.uk/foreign-travel-advice/italy) | Italy · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-380-533630BAB8 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/italy) | Italy · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-380-49A3EA0006 | [protezionecivile.gov.it](https://www.protezionecivile.gov.it/static/6425ca939c7a070d8aa5616d60ca8eb7/advisory-mission-sri-lanka-2025-final-report-070126-hr.pdf) | Italy · D12 Infrastructure resilience | IDX · PDF · Unvetted Candidate |
+| CT-380-D64FEB2C8D | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/italy) | Italy · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-380-6DA55A996B | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/italy-health-system-summary-2026) | Italy · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-380-9DB7487F62 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/italy-country-health-profile-2023) | Italy · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-380-D418FF9C40 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/italy/) | Italy · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-380-AFFAF5821F | [WHO country portal · Italy](https://www.who.int/countries/ita) | Italy · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-380-0577102F85 | [who.int](https://www.who.int/italy/publications/m/item/health-impact-2024-ita-country-profile) | Italy · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-380-37CEB53FA8 | [fao.org](https://www.fao.org/fao-italy/areas-of-action/en) | Italy · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-380-E351E04BE9 | [unfpa.org](https://www.unfpa.org/data/world-population/IT) | Italy · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-388-B2C111D1DF | [integrity.gov.jm](https://integrity.gov.jm/sites/default/files/Resource_Guide_on_Strengthening_Judicial%20Integrity_and%20Capacity_E.pdf) | Jamaica · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-388-4FD779659D | [Canada travel advice · Jamaica](https://travel.gc.ca/destinations/jamaica) | Jamaica · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-388-570BFC41D5 | [UK FCDO travel advice · Jamaica](https://www.gov.uk/foreign-travel-advice/jamaica) | Jamaica · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-388-D0425EA7B7 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/jamaica) | Jamaica · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-388-CA92E575A6 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/388/MaritimeProfile388.pdf) | Jamaica · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-388-6686C54C95 | [WHO country portal · Jamaica](https://www.who.int/countries/jam) | Jamaica · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-388-9AEEB19A13 | [ifrc.org](https://www.ifrc.org/emergency/jamaica-hurricane-melissa) | Jamaica · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-388-FF34A30379 | [unesco.org](https://www.unesco.org/en/articles/unesco-and-partners-launch-truth-yard-jamaicas-rapid-fact-checking-platform-post-disaster) | Jamaica · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-388-0436B95147 | [unfpa.org](https://www.unfpa.org/data/world-population/JM) | Jamaica · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-388-B19D4707BA | [documents.worldbank.org](https://documents.worldbank.org/curated/en/693501524240613093/pdf/Advancing-Disaster-Risk-Finance-in-Jamaica.pdf) | Jamaica · D26 Insurance and loss intelligence | IDX · PDF · Unvetted Candidate |
+| CT-388-4D35036829 | [mof.gov.jm](https://www.mof.gov.jm/wp-content/uploads/Government-of-Jamaica-GOJ-Enterprise-Risk-Management-Guidelines-Document.pdf) | Jamaica · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-388-9F426AFE07 | [mot.gov.jm](https://www.mot.gov.jm/node/1287) | Jamaica · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-388-A64322FCF3 | [jis.gov.jm](https://jis.gov.jm/jamaica-launches-health-after-action-review-following-hurricane-melissa/) | Jamaica · D29 Historical incident intelligence | LIMIT · web · Unvetted Candidate |
+| CT-388-3D49569DF2 | [ifrc.org](https://www.ifrc.org/evaluation/final-evaluation-hurricane-sandy-operations-jamaica) | Jamaica · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-392-4845E96A64 | [ide.go.jp](https://www.ide.go.jp/Japanese/Publish/Reports/AjikenPolicyBrief/268.html) | Japan · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-392-B26F72FA8E | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/JP.html) | Japan · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-392-35248B61EB | [ndlsearch.ndl.go.jp](https://ndlsearch.ndl.go.jp/en/rnavi/politics/hanrei) | Japan · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-392-20132739BF | [courts.go.jp](https://www.courts.go.jp/ip/eng/Judgments/search_ip/index.html) | Japan · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-392-9865199AD2 | [Canada travel advice · Japan](https://travel.gc.ca/destinations/japan) | Japan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-392-909252EBBC | [UK FCDO travel advice · Japan](https://www.gov.uk/foreign-travel-advice/japan) | Japan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-392-230312C562 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/japan) | Japan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-392-A9459FCB5E | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/392/MaritimeProfile392.pdf) | Japan · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-392-726F2D87CA | [extranet.who.int](https://extranet.who.int/sph/country/japan) | Japan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-392-631E6BF0A5 | [WHO country portal · Japan](https://www.who.int/countries/jpn) | Japan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-392-EEE6FFAF44 | [who.int](https://www.who.int/publications/i/item/9789240000155) | Japan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-392-DA1018C3CC | [npb.go.jp](https://www.npb.go.jp/en/products/gazette/books/kanpo.html) | Japan · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-392-8E6DAA51B8 | [stat.go.jp](https://www.stat.go.jp/english/data/kokusei/) | Japan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-392-E731CD17A8 | [jma.go.jp](https://www.jma.go.jp/jma/en/Emergency_Warning/ew_index.html) | Japan · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-392-4F1528E627 | [adaptation-platform.nies.go.jp](https://adaptation-platform.nies.go.jp/en/db/measures/report_013.html) | Japan · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-392-AFC5CBF4E9 | [chusho.meti.go.jp](https://www.chusho.meti.go.jp/keiei/antei/download/110728JapanBCP_SME_Eng.pdf) | Japan · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-392-EB095E1AA7 | [meti.go.jp](https://www.meti.go.jp/policy/netsecurity/downloadfiles/CSM_Guideline_v3.0_en.pdf) | Japan · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-832-F9D939AB7D | [imf.org](https://www.imf.org/en/Publications/CR/Issues/2016/12/31/Jersey-Financial-Sector-Assessment-Program-Update-Financial-System-Stability-Assessment-23273) | Jersey · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-832-F714E17052 | [gov.je](https://www.gov.je/Environment/Air/pages/airquality.aspx) | Jersey · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-832-ECBC673909 | [gov.je](https://www.gov.je/Health/PublicHealth/pages/statesreports.aspx) | Jersey · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-832-CAD2BD335D | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/dmi/dmi_country/41) | Jersey · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-832-1CBA826CE1 | [fao.org](https://www.fao.org/faolex/en/documents/LEX-FAOC176022/food-safety-eat-safe-rating-jersey-order-2017-r-o-111-2017-jey-2017) | Jersey · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-832-1AE9EAF98E | [faolex.fao.org](https://faolex.fao.org/docs/pdf/jer140014.pdf) | Jersey · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-832-DBB86CA1B9 | [Public authority · Statistics Jersey](https://www.gov.je/Government/PlanningPerformance/StatisticsPerformance/pages/index.aspx) | Jersey · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-832-8C7399102B | [gov.je](https://www.gov.je/stayingsafe/emergencyplanning/pages/businesscontinuity.aspx) | Jersey · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-400-75CD9AABCE | [cbj.gov.jo](https://www.cbj.gov.jo/en/list/financial_stability_report) | Jordan · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-400-0222456058 | [nccd.gov.jo](https://www.nccd.gov.jo/EBV4.0/Root_Storage/AR/%D9%85%D8%A7%D9%84%D9%8A%D8%A9/G12/1/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9%2012%20%D9%811%20small%20file.pdf) | Jordan · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-400-B740E66991 | [Canada travel advice · Jordan](https://travel.gc.ca/destinations/jordan) | Jordan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-400-4A84CC5C18 | [UK FCDO travel advice · Jordan](https://www.gov.uk/foreign-travel-advice/jordan) | Jordan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-400-FF7FFADAF0 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/jordan) | Jordan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-400-C35CD42B5C | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/400/MaritimeProfile400.pdf) | Jordan · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-400-2298F6EF68 | [WHO country portal · Jordan](https://www.who.int/countries/jor) | Jordan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-400-871E50D96B | [who.int](https://www.who.int/publications/i/item/9789240094970) | Jordan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-400-FD5F0CD4AE | [who.int](https://www.who.int/publications/m/item/public-health-situation-analysis---jordan) | Jordan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-400-7DF859C272 | [who.int](https://www.who.int/publications/m/item/transforming-mental-health-promotion-and-prevention-in-jordan--through-integrated-community-based-approaches) | Jordan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-400-67CEB5600D | [pm.gov.jo](https://pm.gov.jo/Ar/Pages/NewsPaperDetails/6062) | Jordan · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-400-B2144F167B | [pm.gov.jo](https://www.pm.gov.jo/ar/Pages/NewsPaper) | Jordan · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-400-B3459EE2E5 | [petra.gov.jo](https://petra.gov.jo/dotcleen/index.php/en/news/jordan-confirms-2026-population-census-on-schedule-amid-regional-developments) | Jordan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-400-362E46008F | [unfpa.org](https://www.unfpa.org/data/world-population/JO) | Jordan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-400-5DD8FC0154 | [bc.spac.gov.jo](https://bc.spac.gov.jo/) | Jordan · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-400-1D194396A7 | [modee.gov.jo](https://www.modee.gov.jo/ebv4.0/root_storage/ar/eb_list_page/jordanian_immersive_technology_study_2025.pdf) | Jordan · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-398-7FDADAE1CD | [Canada travel advice · Kazakhstan](https://travel.gc.ca/destinations/kazakhstan) | Kazakhstan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-398-E804180E23 | [UK FCDO travel advice · Kazakhstan](https://www.gov.uk/foreign-travel-advice/kazakhstan) | Kazakhstan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-398-AD641E72C3 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/kazakhstan) | Kazakhstan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-398-6621C7013F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/398/MaritimeProfile398.pdf) | Kazakhstan · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-398-0B1807272A | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/398/index.html) | Kazakhstan · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-398-E8CCEAD7A8 | [extranet.who.int](https://extranet.who.int/sph/country/kazakhstan) | Kazakhstan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-398-77457614CB | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/kazakhstan/) | Kazakhstan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-398-420130537F | [WHO country portal · Kazakhstan](https://www.who.int/countries/kaz) | Kazakhstan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-398-AE53DB9822 | [unfpa.org](https://www.unfpa.org/data/world-population/KZ) | Kazakhstan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-398-5A74B3C23B | [documents1.worldbank.org](https://documents1.worldbank.org/curated/en/418831594399210904/pdf/Kazakhstan-Southeast-Europe-and-Central-Asia-Catastrophe-Risk-Insurance-Facility-Project.pdf) | Kazakhstan · D26 Insurance and loss intelligence | IDX · PDF · Unvetted Candidate |
+| CT-398-11E01B940E | [unesco.org](https://www.unesco.org/en/articles/kazakhstan-launches-unescos-ai-readiness-assessment-methodology-ram) | Kazakhstan · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-404-4B2AB13679 | [judiciary.go.ke](https://judiciary.go.ke/court-decisions/) | Kenya · D06 Investigative research | PAGE · web · Unvetted Candidate |
+| CT-404-6AA1016718 | [mfa.go.ke](https://mfa.go.ke/advisories) | Kenya · D09 Travel intelligence | PAGE · web · Unvetted Candidate |
+| CT-404-416FCBDBD9 | [Canada travel advice · Kenya](https://travel.gc.ca/destinations/kenya) | Kenya · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-404-7358EDD302 | [UK FCDO travel advice · Kenya](https://www.gov.uk/foreign-travel-advice/kenya) | Kenya · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-404-0506889204 | [kma.go.ke](https://kma.go.ke/download/public-notice-misinformation-on-social-media/) | Kenya · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-404-9AF36BDFE7 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/404/MaritimeProfile404.pdf) | Kenya · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-404-C312283218 | [afro.who.int](https://afro.who.int/countries/kenya/topic/kenya-country-health-profile) | Kenya · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-404-13DD81640E | [WHO country portal · Kenya](https://www.who.int/countries/ken) | Kenya · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-404-61654CC9E3 | [who.int](https://www.who.int/publications/m/item/environmental-health-kenya-2024-country-profile) | Kenya · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-404-12054D1B88 | [go.ifrc.org](https://go.ifrc.org/emergencies/7658/overview) | Kenya · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-404-EDD6C31096 | [kenyanews.go.ke](https://www.kenyanews.go.ke/communicators-tipped-to-combat-widespread-misinformation-to-public/) | Kenya · D21 Reputation intelligence | LIMIT · web · Unvetted Candidate |
+| CT-404-F383BD3B7C | [unfpa.org](https://www.unfpa.org/data/world-population/KE) | Kenya · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-404-E2EBF0DECF | [centralbank.go.ke](https://centralbank.go.ke/publications/pub_7254/circulars/banking-circular-no-1-of-2008-prudential-guidelines-on-business-continuity-management-bcm/) | Kenya · D28 Business continuity | PAGE · web · Unvetted Candidate |
+| CT-404-903A06A620 | [wrti.go.ke](https://wrti.go.ke/wp-content/uploads/2025/05/ICT-Policy.pdf) | Kenya · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-404-5613CE81FC | [ict.go.ke](https://ict.go.ke/sites/default/files/2025-06/National-AI-Strategy%20Implementation%2019th%20May%2025.pdf) | Kenya · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-404-9E5443DCC3 | [ict.go.ke](https://www.ict.go.ke/index.php/node/897) | Kenya · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-404-18DB6C9B40 | [ict.go.ke](https://www.ict.go.ke/node/897) | Kenya · D30 Emerging technology | LIMIT · web · Unvetted Candidate |
+| CT-404-39F2B7F777 | [ict.go.ke](https://www.ict.go.ke/sites/default/files/2025-12/Kenya%20National%20AI%20Strategy%202025-2030%20Implementation%20Roadmap.pdf) | Kenya · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-404-D7C9F01E04 | [unesco.org](https://www.unesco.org/en/articles/kenyas-ai-readiness-evaluated-multi-stakeholder-forum) | Kenya · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-296-E8ED8E7F09 | [mtcic.gov.ki](https://mtcic.gov.ki/company-registration/) | Kiribati · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-296-D1EFD930AB | [kiribatijudiciary.gov.ki](https://kiribatijudiciary.gov.ki/) | Kiribati · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-296-E24E8B5D3E | [kiribatijudiciary.gov.ki](https://kiribatijudiciary.gov.ki/case-listing/) | Kiribati · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-296-D8E278FD09 | [courts.kiribatijudiciary.gov.ki](https://www.courts.kiribatijudiciary.gov.ki/) | Kiribati · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-296-CCA07725C3 | [Canada travel advice · Kiribati](https://travel.gc.ca/destinations/kiribati) | Kiribati · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-296-E46DE65E5E | [UK FCDO travel advice · Kiribati](https://www.gov.uk/foreign-travel-advice/kiribati) | Kiribati · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-296-70DBF7BB4C | [mfa.gov.ki](https://www.mfa.gov.ki/travel-advisory/) | Kiribati · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-296-353C7FF86E | [klta.gov.ki](https://klta.gov.ki/resources/) | Kiribati · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-296-464E7063BE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/296/MaritimeProfile296.pdf) | Kiribati · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-296-F6597B8DB1 | [extranet.who.int](https://extranet.who.int/sph/country/kiribati) | Kiribati · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-296-6976377F2B | [WHO country portal · Kiribati](https://www.who.int/countries/kir) | Kiribati · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-296-DFB2A9B993 | [who.int](https://www.who.int/publications/m/item/environmental-health-kir-2025-country-profile) | Kiribati · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-296-7534186FE9 | [president.gov.ki](https://www.president.gov.ki/images/Gazettes/2025/Kiribati_National_Building_Code_2024_1_1.pdf) | Kiribati · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-296-CE20BD299D | [unfpa.org](https://www.unfpa.org/data/world-population/KI) | Kiribati · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-296-4A3F913F81 | [met.gov.ki](https://www.met.gov.ki/index.php/climate/agrometeorology) | Kiribati · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-XK-2C46D49EBD | [Canada travel advice · Kosovo](https://travel.gc.ca/destinations/kosovo) | Kosovo · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-XK-69E8CB87CC | [UK FCDO travel advice · Kosovo](https://www.gov.uk/foreign-travel-advice/kosovo) | Kosovo · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-414-8E30408C3A | [cbk.gov.kw](https://www.cbk.gov.kw/ar/statistics-and-publication/annual-publications/financial-stability-report) | Kuwait · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-414-058EAA8A73 | [cbk.gov.kw](https://www.cbk.gov.kw/en/statistics-and-publication/annual-publications/financial-stability-report) | Kuwait · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-414-07A06D8C2E | [Canada travel advice · Kuwait](https://travel.gc.ca/destinations/kuwait) | Kuwait · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-414-80696BD30A | [UK FCDO travel advice · Kuwait](https://www.gov.uk/foreign-travel-advice/kuwait) | Kuwait · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-414-69B7E01B3B | [mofa.gov.kw](https://www.mofa.gov.kw/ar/kuwait-missions/travel-guidance/) | Kuwait · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-414-61C38CB525 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/kuwait) | Kuwait · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-414-E37C663660 | [epa.gov.kw](https://epa.gov.kw/airquality/Air) | Kuwait · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-414-C0DC161C2A | [epa.gov.kw](https://epa.gov.kw/ar-kw/airquality/home) | Kuwait · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-414-1A6E8D3453 | [ahpsr.who.int](https://ahpsr.who.int/publications/i/item/kuwait-a-primary-health-care-case-study-in-the-context-of-the-covid-19-pandemic) | Kuwait · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-414-7FD3B273FB | [WHO country portal · Kuwait](https://www.who.int/countries/kwt) | Kuwait · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-414-D482FAAEFC | [who.int](https://www.who.int/publications/m/item/environmental-health-kwt-2025-country-profile) | Kuwait · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-414-0D976216AD | [itu.int](https://www.itu.int/md/S26-CL-C-0140/_page.print) | Kuwait · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-414-2DD6AC88BA | [fao.org](https://www.fao.org/fileadmin/templates/ess/documents/food_security_statistics/country_profiles/eng/Kuwait_E.pdf) | Kuwait · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-414-BA7305DE85 | [unfpa.org](https://www.unfpa.org/data/world-population/KW) | Kuwait · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-414-B53BAC568F | [aware.iru.gov.kw](https://aware.iru.gov.kw/) | Kuwait · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-414-6C3BDA05B6 | [aware.iru.gov.kw](https://aware.iru.gov.kw/directory/) | Kuwait · D26 Insurance and loss intelligence | PAGE · web · Unvetted Candidate |
+| CT-414-0E4118DA0B | [iru.gov.kw](https://www.iru.gov.kw/) | Kuwait · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-414-86D2EA5A9D | [iru.gov.kw](https://www.iru.gov.kw/CertifiedEntities) | Kuwait · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-414-11588442DB | [iru.gov.kw](https://www.iru.gov.kw/faq) | Kuwait · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-414-7BB72880FF | [moi.gov.kw](https://www.moi.gov.kw/SMD/Magazines/2023/MOI_Magazine_4.pdf) | Kuwait · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-417-DD2622CFCF | [Canada travel advice · Kyrgyzstan](https://travel.gc.ca/destinations/kyrgyzstan) | Kyrgyzstan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-417-FA6A0378A7 | [UK FCDO travel advice · Kyrgyzstan](https://www.gov.uk/foreign-travel-advice/kyrgyzstan) | Kyrgyzstan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-417-A440258CB9 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/417/index.html) | Kyrgyzstan · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-417-5AFE620F4F | [extranet.who.int](https://extranet.who.int/sph/country/kyrgyzstan) | Kyrgyzstan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-417-442903B108 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/kyrgyzstan/) | Kyrgyzstan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-417-6FFB4934AF | [WHO country portal · Kyrgyzstan](https://www.who.int/countries/kgz) | Kyrgyzstan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-417-A16EF6C847 | [who.int](https://www.who.int/kyrgyzstan/publications/i/item/WHO-EURO-2026-13778-53552-84172) | Kyrgyzstan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-417-31CFB177B1 | [unesco.org](https://www.unesco.org/en/articles/youth-kyrgyzstan-are-developing-their-media-and-information-literacy-skills) | Kyrgyzstan · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-418-E6CBC9681B | [Canada travel advice · Laos](https://travel.gc.ca/destinations/laos) | Lao People's Democratic Republic · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-418-A3232E98A4 | [UK FCDO travel advice · Laos](https://www.gov.uk/foreign-travel-advice/laos) | Lao People's Democratic Republic · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-418-6E527790F7 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/laos) | Lao People's Democratic Republic · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-418-0B5F0381ED | [WHO country portal · Lao People's Democratic Republic](https://www.who.int/countries/lao) | Lao People's Democratic Republic · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-418-5CE58D7FFC | [who.int](https://www.who.int/laos//) | Lao People's Democratic Republic · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-418-D1D3D1482E | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/media/2370) | Lao People's Democratic Republic · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-428-CCC4B17D5A | [mk.gov.lv](https://www.mk.gov.lv/en/article/state-institutions-work-jointly-strengthen-electoral-security-ahead-saeima-elections-october) | Latvia · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-428-6C4F8D84FA | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/latvia/industrial-action-and-disputes) | Latvia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-428-F9EF6AE200 | [Canada travel advice · Latvia](https://travel.gc.ca/destinations/latvia) | Latvia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-428-5D3887B153 | [UK FCDO travel advice · Latvia](https://www.gov.uk/foreign-travel-advice/latvia) | Latvia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-428-84F22F7F38 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/latvia) | Latvia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-428-20621470B7 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/latvia-country-health-profile-2023) | Latvia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-428-5EEA7472CF | [WHO country portal · Latvia](https://www.who.int/countries/lva) | Latvia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-428-321DF9EDAF | [who.int](https://www.who.int/europe/publications/health-impact-2024-lva-country-profile) | Latvia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-428-89D0A833CC | [who.int](https://www.who.int/latvia/publications/i/item/WHO-EURO-2026-13778-53552-84173) | Latvia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-422-2299D49AC2 | [cr.justice.gov.lb](https://cr.justice.gov.lb/desc/desc.aspx) | Lebanon · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-422-8FA8072627 | [Canada travel advice · Lebanon](https://travel.gc.ca/destinations/lebanon) | Lebanon · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-422-6D728BF979 | [UK FCDO travel advice · Lebanon](https://www.gov.uk/foreign-travel-advice/lebanon) | Lebanon · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-422-BFE0B9C2E4 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/lebanon) | Lebanon · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-422-8A41D93B53 | [moph.gov.lb](https://www.moph.gov.lb/userfiles/files/News/2-6-2025%20Environmental%20and%20%20Social%20%20Commitment%20Plan/Final%20Updated%20-%20Revised-%20May%2030-%20ESCP%20Arabic%20Version.pdf) | Lebanon · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-422-00E949D157 | [WHO country portal · Lebanon](https://www.who.int/countries/lbn) | Lebanon · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-422-8A3BA88225 | [go.ifrc.org](https://go.ifrc.org/emergencies/7203/overview) | Lebanon · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-422-E81CB9CF70 | [ifrc.org](https://www.ifrc.org/emergency/lebanon-complex-emergency) | Lebanon · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-422-9592A4B055 | [civildefense.gov.lb](https://civildefense.gov.lb/technical-services/) | Lebanon · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-422-640902E2CB | [factchecklebanon.nna-leb.gov.lb](https://factchecklebanon.nna-leb.gov.lb/) | Lebanon · D22 Media verification | PAGE · web · Unvetted Candidate |
+| CT-422-EB652BC00D | [factchecklebanon.nna-leb.gov.lb](https://factchecklebanon.nna-leb.gov.lb/i/about-us) | Lebanon · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-422-5923E98AF8 | [jo.pcm.gov.lb](https://jo.pcm.gov.lb/index.php) | Lebanon · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-422-C7B6AF4E62 | [pcm.gov.lb](https://pcm.gov.lb/wp-content/uploads/2026/11/gz2026-j21-kma26.pdf) | Lebanon · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-422-C645B764C7 | [pcm.gov.lb](https://pcm.gov.lb/wp-content/uploads/2026/11/494-2026.pdf) | Lebanon · D27 Human factors | IDX · PDF · Unvetted Candidate |
+| CT-422-7CB9DD414B | [mitai.gov.lb](https://www.mitai.gov.lb/assets/MITAI_Strategy_Full_Presentation-C6XQD81p.pdf) | Lebanon · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-422-BA4A5D5096 | [mitai.gov.lb](https://www.mitai.gov.lb/strategy) | Lebanon · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-426-46024E0708 | [businessregistrations.gov.ls](https://businessregistrations.gov.ls/) | Lesotho · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-426-686FFA20A4 | [centralbank.org.ls](https://centralbank.org.ls/financial-stability-reports/) | Lesotho · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-426-21FB447D82 | [centralbank.org.ls](https://centralbank.org.ls/wp-content/uploads/2024-CBL-Financial-Stability-Report-Singles-HR-03.06.2025.pdf) | Lesotho · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-426-A5E4B55EEE | [Canada travel advice · Lesotho](https://travel.gc.ca/destinations/lesotho) | Lesotho · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-426-81C435CD6E | [UK FCDO travel advice · Lesotho](https://www.gov.uk/foreign-travel-advice/lesotho) | Lesotho · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-426-6CC852033E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/lesotho) | Lesotho · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-426-74607407F0 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/426/index.html) | Lesotho · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-426-C2295A0688 | [WHO country portal · Lesotho](https://www.who.int/countries/lso) | Lesotho · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-426-28A14CF48F | [lvac.gov.ls](https://www.lvac.gov.ls/index.php) | Lesotho · D15 Emergency management | LIMIT · web · Unvetted Candidate |
+| CT-426-D9477508DB | [fao.org](https://www.fao.org/lesotho/resources/stories/detail/mabitsoane-diholo--championing-food-security-through-potato-farming/en) | Lesotho · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-426-F0B3FEA3C2 | [unfpa.org](https://www.unfpa.org/fr/data/world-population/LS) | Lesotho · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-426-22096C5419 | [lesmet.gov.ls](https://lesmet.gov.ls/) | Lesotho · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-426-92F2EF02A1 | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/555701578344878017) | Lesotho · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-426-E11031AB14 | [documents1.worldbank.org](https://documents1.worldbank.org/curated/en/555701578344878017/pdf/Lesotho-Disaster-Risk-Financing-Diagnostic.pdf) | Lesotho · D26 Insurance and loss intelligence | IDX · PDF · Unvetted Candidate |
+| CT-426-0CA747DCDC | [ilo.org](https://www.ilo.org/sites/default/files/2025-04/National_Occupational_Safety_and_Health_Profile_for_the_Kingdom_of_Lesotho%20%282018%29.pdf) | Lesotho · D27 Human factors | IDX · PDF · Unvetted Candidate |
+| CT-430-F88F79B7CE | [Canada travel advice · Liberia](https://travel.gc.ca/destinations/liberia) | Liberia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-430-264A6383B0 | [UK FCDO travel advice · Liberia](https://www.gov.uk/foreign-travel-advice/liberia) | Liberia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-430-E1D18824A8 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/liberia) | Liberia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-430-930C3BB58A | [npa.gov.lr](https://www.npa.gov.lr/) | Liberia · D10 Maritime intelligence | PAGE · web · Unvetted Candidate |
+| CT-430-531DFA8CD2 | [WHO country portal · Liberia](https://www.who.int/countries/lbr) | Liberia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-430-C97E286D0F | [who.int](https://www.who.int/publications/m/item/environmental-health-lbr-2025-country-profile) | Liberia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-430-43764BAFD9 | [lina.micat.gov.lr](https://lina.micat.gov.lr/food-authority-intensifies-food-safety-enforcement-warns-against-unsafe-products/) | Liberia · D18 Food and water security | PAGE · web · Unvetted Candidate |
+| CT-430-4ED215A4FA | [fao.org](https://www.fao.org/africa/news-stories/news-detail/atoms4food-charts-path-to-food-security-in-liberia/en) | Liberia · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-430-E2AC68FEAD | [fao.org](https://www.fao.org/liberia/our-office/liberia-agriculture-food-security/en) | Liberia · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-430-67DD4DF2B6 | [liberia.unfpa.org](https://liberia.unfpa.org/en/publications/2022-liberia-population-and-housing-census-final-results) | Liberia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-430-6BDA4E0B0E | [liberia.unfpa.org](https://liberia.unfpa.org/sites/default/files/pub-pdf/2025-08/Liberia%202022%20Census%20-Thematic%20Report%20on%20Housing%20Conditions.pdf) | Liberia · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-430-ECFC930DFF | [unfpa.org](https://www.unfpa.org/data/world-population/LR) | Liberia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-430-EFA3E986A2 | [moa.gov.lr](https://moa.gov.lr/document/documents/moapmu-ict-document-ict-business-continuity-plan-policy-reasonable-use-it) | Liberia · D28 Business continuity | PAGE · web · Unvetted Candidate |
+| CT-434-BBBE07BD0D | [cca.gov.ly](https://www.cca.gov.ly/ar) | Libya · D05 Corporate intelligence | PAGE · web · Unvetted Candidate |
+| CT-434-0BAF8B0FFE | [imf.org](https://www.imf.org/en/publications/cr/issues/2024/07/11/libya-2024-article-iv-consultation-press-release-staff-report-and-statement-by-the-551681) | Libya · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-434-E125F13981 | [Canada travel advice · Libya](https://travel.gc.ca/destinations/libya) | Libya · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-434-D600C61A5C | [UK FCDO travel advice · Libya](https://www.gov.uk/foreign-travel-advice/libya) | Libya · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-434-AEF5447A62 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/libya) | Libya · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-434-AB62709ED3 | [ltfu.ltnet.gov.ly](https://ltfu.ltnet.gov.ly/ar/directory/ports) | Libya · D10 Maritime intelligence | PAGE · web · Unvetted Candidate |
+| CT-434-07865AD42D | [extranet.who.int](https://extranet.who.int/sph/country/libya) | Libya · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-434-9D04BA39AD | [WHO country portal · Libya](https://www.who.int/countries/lby) | Libya · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-434-987D7837E5 | [who.int](https://www.who.int/publications/m/item/public-health-situation-analysis---libya) | Libya · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-434-428A796A59 | [npc.gov.ly](https://npc.gov.ly/vocihaf/2020/06/National-strategy-emergency-management.pdf) | Libya · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-434-760C19D251 | [itu.int](https://www.itu.int/net4/ITU-D/CDS/Resolutions/Resolution-83-Rev-Baku-2025.pdf) | Libya · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-434-AB8A4BDA1D | [agris.fao.org](https://agris.fao.org/search/en/providers/122436/records/6943ce9cf2f3b97244079fbb) | Libya · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-434-05F452AF8E | [fao.org](https://www.fao.org/energy/projects/project-details/strengthening-governance-and-institutional-framework-for-integrated-climate-change--water--energy-and-food-security-strategies-in-libya/en) | Libya · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-434-971189C5CE | [libya.un.org](https://libya.un.org/en/316507-un-libya-expresses-concern-over-spread-misinformation-and-inflammatory-rhetoric) | Libya · D21 Reputation intelligence | PAGE · web · Unvetted Candidate |
+| CT-434-FB74A7A692 | [unfpa.org](https://www.unfpa.org/data/world-population/ly) | Libya · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-434-5173B01459 | [ai.gov.ly](https://ai.gov.ly/) | Libya · D30 Emerging technology | PAGE · web · Unvetted Candidate |
+| CT-438-B48742F293 | [estatements.un.org](https://estatements.un.org/estatements/10.0010/20250306100000000/zXdgJzPPo/Kv_qGPCRg-_nyc_en.pdf) | Liechtenstein · D08 Diplomatic intelligence | IDX · PDF · Unvetted Candidate |
+| CT-438-ED2FFA85C5 | [Canada travel advice · Liechtenstein](https://travel.gc.ca/destinations/liechtenstein) | Liechtenstein · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-438-4538FBD657 | [UK FCDO travel advice · Liechtenstein](https://www.gov.uk/foreign-travel-advice/liechtenstein) | Liechtenstein · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-438-89BAE51123 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/438/index.html) | Liechtenstein · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-438-4AB337A321 | [extranet.who.int](https://extranet.who.int/sph/country/liechtenstein) | Liechtenstein · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-440-6C8457637B | [dataportal.gov.lt](https://dataportal.gov.lt/uploads/SIMS_Statistics_on_strikes_and_lockouts_EN_v4_c2d0942f25.pdf) | Lithuania · D03 Civil unrest and labor disruption | IDX · PDF · Unvetted Candidate |
+| CT-440-F7268B29E9 | [osp.stat.gov.lt](https://osp.stat.gov.lt/en/darbo-rinka-lietuvoje-2023/darbo-uzmokestis-darbo-sanaudos-ir-streikai/streikai) | Lithuania · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-440-3D39F4E7F6 | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/lithuania/industrial-action-and-disputes) | Lithuania · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-440-40F9F24A5E | [Canada travel advice · Lithuania](https://travel.gc.ca/destinations/lithuania) | Lithuania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-440-547B85AE39 | [UK FCDO travel advice · Lithuania](https://www.gov.uk/foreign-travel-advice/lithuania) | Lithuania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-440-3F8CED0B49 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/lithuania) | Lithuania · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-440-8B568AFCEA | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-lithuania-final-web.pdf) | Lithuania · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-440-1E02B6BA37 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/lithuania-2013/assessment-of-the-health-system/) | Lithuania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-440-B29C7FE35F | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/lithuania-country-health-profile-2023) | Lithuania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-440-4652E83E96 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/lithuania/) | Lithuania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-440-CA372854F2 | [WHO country portal · Lithuania](https://www.who.int/countries/ltu) | Lithuania · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-440-A8A81B45DC | [who.int](https://www.who.int/lithuania/publications/i/item/WHO-EURO-2026-13778-53552-84174) | Lithuania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-440-A090A2C2AF | [who.int](https://www.who.int/publications/m/item/environmental-health-ltu-2025-country-profile) | Lithuania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-440-DA8B9DA91F | [unfpa.org](https://www.unfpa.org/es/data/world-population/LT) | Lithuania · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-442-A3EDB2E79D | [eurofound.europa.eu](https://www.eurofound.europa.eu/default/countries/luxembourg/industrial-action-and-disputes) | Luxembourg · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-442-CE84392551 | [imf.org](https://www.imf.org/en/publications/cr/issues/2024/06/07/luxembourg-financial-sector-assessment-program-financial-system-stability-assessment-549936) | Luxembourg · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-442-281F989671 | [Canada travel advice · Luxembourg](https://travel.gc.ca/destinations/luxembourg) | Luxembourg · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-442-8E30EDAFDE | [UK FCDO travel advice · Luxembourg](https://www.gov.uk/foreign-travel-advice/luxembourg) | Luxembourg · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-442-803F49A23F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/442/MaritimeProfile442.pdf) | Luxembourg · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-442-520349C5DB | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/442/index.html) | Luxembourg · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-442-4EDC6E4F6A | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/luxembourg-health-system-review-2024) | Luxembourg · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-442-0150853E04 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/luxembourg-country-health-profile-2025) | Luxembourg · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-442-8DC7DFE3B7 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/luxembourg/) | Luxembourg · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-442-694F65A324 | [WHO country portal · Luxembourg](https://www.who.int/countries/lux) | Luxembourg · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-442-F94B2EFF41 | [who.int](https://www.who.int/europe/publications/health-impact-2024-lux-country-profile) | Luxembourg · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-442-27AE52C1D3 | [who.int](https://www.who.int/luxembourg/publications/i/item/WHO-EURO-2026-13778-53552-84175) | Luxembourg · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-442-EE3A185746 | [unfpa.org](https://www.unfpa.org/data/world-population/LU) | Luxembourg · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-450-E41DAB0935 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/MG.html) | Madagascar · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-450-0F5A111D48 | [Canada travel advice · Madagascar](https://travel.gc.ca/destinations/madagascar) | Madagascar · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-450-2CB6641BC9 | [UK FCDO travel advice · Madagascar](https://www.gov.uk/foreign-travel-advice/madagascar) | Madagascar · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-450-9F12FB4025 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/madagascar) | Madagascar · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-450-620941A91E | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/450/MaritimeProfile450.pdf) | Madagascar · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-450-4FA48B022E | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/fr-FR/450/MaritimeProfile450.pdf) | Madagascar · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-450-B3FB3C7382 | [undrr.org](https://www.undrr.org/resilient-infrastructure/madagascar) | Madagascar · D12 Infrastructure resilience | IDX · web · Unvetted Candidate |
+| CT-450-0A4D5F535E | [WHO country portal · Madagascar](https://www.who.int/countries/mdg) | Madagascar · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-450-5CC0DF679C | [unfpa.org](https://www.unfpa.org/fr/data/world-population/MG) | Madagascar · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-450-E9E67F3F9B | [ilo.org](https://www.ilo.org/resource/other/consolidation-regulatory-frameworks-occupational-safety-and-health) | Madagascar · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-454-AD20A303ED | [undp.org](https://www.undp.org/malawi/publications/malawi-2025-cso-led-election-situation-room-esr-report) | Malawi · D02 Geopolitical intelligence | PAGE · web · Unvetted Candidate |
+| CT-454-802CBFC56D | [mbrs.gov.mw](https://mbrs.gov.mw/registries/business-registry/attachments/sign/d52a8e72-c904-41b9-a2a1-c85675054c18) | Malawi · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-454-675F918ED4 | [judiciary.mw](https://judiciary.mw/courts/cause-lists_front) | Malawi · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-454-5BEE615BCE | [judiciary.mw](https://judiciary.mw/index.php/node/755) | Malawi · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-454-B3728E76C6 | [judiciary.mw](https://judiciary.mw/judgements) | Malawi · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-454-314DAEE9E9 | [judiciary.mw](https://www.judiciary.mw/) | Malawi · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-454-41BECE3991 | [judiciary.mw](https://www.judiciary.mw/judgements/supreme-court-judgements) | Malawi · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-454-3D792B0D42 | [Canada travel advice · Malawi](https://travel.gc.ca/destinations/malawi) | Malawi · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-454-BB92EC401F | [UK FCDO travel advice · Malawi](https://www.gov.uk/foreign-travel-advice/malawi) | Malawi · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-454-44478C030C | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/malawi) | Malawi · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-454-61218E142E | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/fr-FR/454/MaritimeProfile454.pdf) | Malawi · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-454-1DADBDDFA5 | [transport.gov.mw](https://transport.gov.mw/index.php/departments/railway) | Malawi · D11 Rail transportation | PAGE · web · Unvetted Candidate |
+| CT-454-256DAC8CB1 | [phim.health.gov.mw](https://phim.health.gov.mw/2025-2026-malawi-cholera-after-action-review-aar/) | Malawi · D14 Public health intelligence | PAGE · web · Unvetted Candidate |
+| CT-454-49AC1858BA | [WHO country portal · Malawi](https://www.who.int/countries/mwi) | Malawi · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-454-5BC78B057B | [who.int](https://www.who.int/publications/i/item/9789290315957) | Malawi · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-454-6BA5B4AE59 | [malawi.unfpa.org](https://malawi.unfpa.org/en/publications/malawi-2018-population-and-housing-census-main-report) | Malawi · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-454-8919D6C1DA | [malawi.unfpa.org](https://malawi.unfpa.org/sites/default/files/resource-pdf/2018%20Census%20Preliminary%20Report.pdf) | Malawi · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-454-FC7E94D626 | [mnr.gov.mw](https://mnr.gov.mw/departments/meteorological-services) | Malawi · D25 Weather and climate | PAGE · web · Unvetted Candidate |
+| CT-454-C62547EA1F | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099721211072324047) | Malawi · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-458-0E9D025CCA | [dosm.gov.my](https://www.dosm.gov.my/portal-main/release-content/crime-statistics-malaysia-2026) | Malaysia · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-458-B2C8A6A5D9 | [malaysiabiz.gov.my](https://malaysiabiz.gov.my/en/portal/business-registration) | Malaysia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-458-E2EEDBDD27 | [investsabah.gov.my](https://www.investsabah.gov.my/setting-up/company-registration/) | Malaysia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-458-187F6201C6 | [malaysia.gov.my](https://www.malaysia.gov.my/en/digital-services/ssm-company-and-business-registration) | Malaysia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-458-77383A2338 | [Canada travel advice · Malaysia](https://travel.gc.ca/destinations/malaysia) | Malaysia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-458-F7ADCAB0D4 | [UK FCDO travel advice · Malaysia](https://www.gov.uk/foreign-travel-advice/malaysia) | Malaysia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-458-C5F31DF304 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/malaysia) | Malaysia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-458-632AA4C7DE | [WHO country portal · Malaysia](https://www.who.int/countries/mys) | Malaysia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-458-581EB72CC2 | [who.int](https://www.who.int/publications/i/item/9789290615842) | Malaysia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-458-5DD39CEFA1 | [go.ifrc.org](https://go.ifrc.org/emergencies/7444/details) | Malaysia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-458-C3E10D8690 | [moh.gov.my](https://www.moh.gov.my/en/corporate-info/division-information/food-safety-and-quality-programme) | Malaysia · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-458-861ACB6C5F | [moh.gov.my](https://www.moh.gov.my/warga/muat-turun-borang/borang-keselamatan-dan-kualiti-makanan) | Malaysia · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-458-C68182C601 | [labuanfsa.gov.my](https://www.labuanfsa.gov.my/clients/asset_120A5FB8-61B6-45E8-93F0-3F79F86455C8/contentms/img/documents/Legislation_and_Guidelines/Guidelines/Capital_market/2021/Guiding%20Principles%20on%20Business%20Continuity%20Management_24022021.pdf) | Malaysia · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-462-E82E8A4053 | [fpa.gov.mv](https://fpa.gov.mv/en/publications/ndv-prevention-strategy-2023-2027) | Maldives · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-462-690EBB6272 | [unicef.org](https://www.unicef.org/maldives/documents/national-action-plan-prevention-and-response-violence-against-children-2024-2028) | Maldives · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-462-5D45CFA92E | [police.gov.mv](https://www.police.gov.mv/crime-statistics) | Maldives · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-462-B9EA27CB32 | [Canada travel advice · Maldives](https://travel.gc.ca/destinations/maldives) | Maldives · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-462-A09DBC3286 | [UK FCDO travel advice · Maldives](https://www.gov.uk/foreign-travel-advice/maldives) | Maldives · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-462-1E9FD77FFB | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/maldives) | Maldives · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-462-9E63D666D2 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/462/MaritimeProfile462.pdf) | Maldives · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-462-85459BDC05 | [cdn.who.int](https://cdn.who.int/media/docs/default-source/health-information-system/sdg-profiles-2024/2024_sear_sdgprofile_maldives_final_1004024.pdf) | Maldives · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-462-9019EE9697 | [pmnch.who.int](https://pmnch.who.int/resources/publications/i/item/the-republic-of-maldives-health-system-review) | Maldives · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-462-F4C16F977B | [WHO country portal · Maldives](https://www.who.int/countries/mdv) | Maldives · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-462-C3A3BEE617 | [ndma.gov.mv](https://ndma.gov.mv/en) | Maldives · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-462-893C28F6C8 | [census.gov.mv](https://census.gov.mv/2022/wp-content/uploads/2024/02/Population-Census-2022-Infographic.pdf) | Maldives · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-462-5DC42620E0 | [v2.meteorology.gov.mv](https://v2.meteorology.gov.mv/content/downloads) | Maldives · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-462-C277C9E4EF | [cmda.gov.mv](https://cmda.gov.mv/storage/uploads/QoQQQ1ov/hqr955hx.pdf) | Maldives · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-462-3C2A4E96A3 | [dmadd.gov.mv](https://dmadd.gov.mv/en/announcements/2024-114) | Maldives · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-462-CF7CBEC287 | [unesco.org](https://www.unesco.org/en/articles/maldives-concludes-south-asias-first-ai-readiness-assessment-report-launched) | Maldives · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-466-A3ED3B3FCD | [police.gouv.ml](https://police.gouv.ml/index.php/article/show/lutte-contre-la-criminalit-et-la-d-linquance-1034) | Mali · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-466-4C645654FA | [Canada travel advice · Mali](https://travel.gc.ca/destinations/mali) | Mali · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-466-F6535B5BCA | [UK FCDO travel advice · Mali](https://www.gov.uk/foreign-travel-advice/mali) | Mali · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-466-3F79B7D63B | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/mali) | Mali · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-466-8631C6E535 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/mali) | Mali · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-466-C4EBC7C4FF | [WHO country portal · Mali](https://www.who.int/countries/mli) | Mali · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-466-7863ACDDD6 | [dgpc.gouv.ml](https://dgpc.gouv.ml/index.php) | Mali · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-466-9083E8EFE4 | [unfpa.org](https://www.unfpa.org/fr/data/world-population/ML) | Mali · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-466-53BC3499A2 | [ilo.org](https://www.ilo.org/resource/article/mali-adopts-its-national-occupational-safety-and-health-policy-and-2025) | Mali · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-470-BC19E86094 | [courts.gov.mt](https://courts.gov.mt/criminal-statistics/) | Malta · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-470-A4D616BBE1 | [govcms.gov.mt](https://govcms.gov.mt/en/Life%20Events/Pages/Services%20and%20Information%20Pages/Justice/Judiciary-in-Malta.aspx) | Malta · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-470-9604C40E86 | [gov.mt](https://www.gov.mt/en/Life%20Events/Pages/Services%20and%20Information%20Pages/Justice/Judiciary-in-Malta.aspx) | Malta · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-470-32A3741CB9 | [foreign.gov.mt](https://foreign.gov.mt/publications/protocol-manual/) | Malta · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-470-A4D6E9EE3A | [Canada travel advice · Malta](https://travel.gc.ca/destinations/malta) | Malta · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-470-0F4182BED0 | [UK FCDO travel advice · Malta](https://www.gov.uk/foreign-travel-advice/malta) | Malta · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-470-F140E83015 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/malta) | Malta · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-470-0028E21D38 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/malta-health-system-summary-2026) | Malta · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-470-38309E2E27 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/malta/) | Malta · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-470-0BCD20B322 | [WHO country portal · Malta](https://www.who.int/countries/mlt) | Malta · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-470-5763FFC19C | [who.int](https://www.who.int/malta/publications/i/item/WHO-EURO-2026-13778-53552-84176) | Malta · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-470-1F130D7410 | [unfpa.org](https://www.unfpa.org/data/world-population/MT) | Malta · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-584-3E82414C27 | [Canada travel advice · Marshall Islands](https://travel.gc.ca/destinations/marshall-islands) | Marshall Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-584-0273549CC3 | [UK FCDO travel advice · Marshall Islands](https://www.gov.uk/foreign-travel-advice/marshall-islands) | Marshall Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-584-2EF331C2CA | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/marshall-islands) | Marshall Islands · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-584-A1057883D0 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/584/MaritimeProfile584.pdf) | Marshall Islands · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-584-A25829589C | [WHO country portal · Marshall Islands](https://www.who.int/countries/mhl) | Marshall Islands · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-584-4231128763 | [who.int](https://www.who.int/publications/m/item/environmental-health-mhl-2025-country-profile) | Marshall Islands · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-584-CDFC6B04D4 | [broadband.itu.int](https://broadband.itu.int/insight/intelsat-connectivity-transforming-lives-and-livelihoods-in-the-marshall-islands/) | Marshall Islands · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-584-7E48B4555C | [fao.org](https://www.fao.org/fileadmin/user_upload/sap/docs/Food%20Security%20Policy%20Options%20the%20Marshall%20Islands%202014.pdf) | Marshall Islands · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-474-E741EE0DB4 | [Canada travel advice · Martinique](https://travel.gc.ca/destinations/martinique) | Martinique · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-474-84A9D0D75F | [UK FCDO travel advice · Martinique](https://www.gov.uk/foreign-travel-advice/martinique) | Martinique · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-474-FA56D8412F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/474/MaritimeProfile474.pdf) | Martinique · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-474-49BD89541E | [unfpa.org](https://www.unfpa.org/data/world-population/MQ) | Martinique · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-478-C436A3DB6F | [Canada travel advice · Mauritania](https://travel.gc.ca/destinations/mauritania) | Mauritania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-478-D129EFC292 | [UK FCDO travel advice · Mauritania](https://www.gov.uk/foreign-travel-advice/mauritania) | Mauritania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-478-426EF363A0 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/mauritania) | Mauritania · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-478-D8CDEA1086 | [extranet.who.int](https://extranet.who.int/sph/country/mauritania) | Mauritania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-478-67DB300407 | [WHO country portal · Mauritania](https://www.who.int/countries/mrt) | Mauritania · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-478-0A3C44A3AE | [who.int](https://www.who.int/publications/m/item/environmental-health-mrt-2025-country-profile) | Mauritania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-478-011648BDED | [amam.gov.mr](https://amam.gov.mr/wp-content/uploads/2026/01/J.O-1297.pdf) | Mauritania · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-478-2A13F7EE65 | [unfpa.org](https://www.unfpa.org/data/world-population/MR) | Mauritania · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-478-90ABC0B315 | [mtnima.gov.mr](https://mtnima.gov.mr/wp-content/uploads/2024/07/THE-NATIONAL-ARTIFICIAL-INTELLIGENCE-STRATEGY-OF-MAURITANIA-26-07-2024.pdf) | Mauritania · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-480-85C57AE1B0 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/MU.html) | Mauritius · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-480-6FED5AEB7E | [Canada travel advice · Mauritius](https://travel.gc.ca/destinations/mauritius) | Mauritius · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-480-4807421DA9 | [UK FCDO travel advice · Mauritius](https://www.gov.uk/foreign-travel-advice/mauritius) | Mauritius · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-480-A94F050373 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/mauritius) | Mauritius · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-480-0E9302FAA8 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/480/MaritimeProfile480.pdf) | Mauritius · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-480-0C9BB41C39 | [extranet.who.int](https://extranet.who.int/sph/country/mauritius) | Mauritius · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-480-EE7553415F | [WHO country portal · Mauritius](https://www.who.int/countries/mus) | Mauritius · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-480-544D9551B2 | [who.int](https://www.who.int/publications/m/item/environmental-health-mus-2025-country-profile) | Mauritius · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-480-B24AC01757 | [eeas.europa.eu](https://www.eeas.europa.eu/delegations/mauritius/mauritius-beyond-disinformation-round-table-media-civil-society-and-national-authorities_en) | Mauritius · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-480-6E7F5F0A50 | [unfpa.org](https://www.unfpa.org/data/world-population/MU) | Mauritius · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-480-DC7C8C40B7 | [ilo.org](https://www.ilo.org/resource/policy/national-occupational-safety-and-health-policy-mauritius-revised-2015) | Mauritius · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-175-8C9B963E96 | [Canada travel advice · Mayotte](https://travel.gc.ca/destinations/mayotte) | Mayotte · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-175-63B2EB6AEF | [UK FCDO travel advice · Mayotte](https://www.gov.uk/foreign-travel-advice/mayotte) | Mayotte · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-175-352BF7A74B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/175/MaritimeProfile175.pdf) | Mayotte · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-175-739252C0C7 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/175/index.html) | Mayotte · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-484-040EAA3CC6 | [desarrolloprofesionaldocente.sems.gob.mx](https://desarrolloprofesionaldocente.sems.gob.mx/documentos/GU%C3%8DA%20DE%20FORMACI%C3%93N%20DOCENTE.pdf) | Mexico · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-484-0AA9693652 | [bienestar.gob.mx](https://www.bienestar.gob.mx/sibien/index.php/proteccion/15-proteccion/13-prevencion-de-la-violencia) | Mexico · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-484-2B95B4F6E7 | [gob.mx](https://www.gob.mx/cms/uploads/attachment/file/48440/Manual_Violencia_de_G_nero_en_Diversos_Contextos2.pdf) | Mexico · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-484-78E3C6CD74 | [te.gob.mx](https://www.te.gob.mx/service_red_mundial/media/pdf/0b49e117f03eeb3.pdf) | Mexico · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-484-8BB37A7D1B | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/MX.html) | Mexico · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-484-B38108D979 | [fgjcdmx.gob.mx](https://fgjcdmx.gob.mx/procuraduria/estadisticas-delictivas) | Mexico · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-484-61DED47091 | [Canada travel advice · Mexico](https://travel.gc.ca/destinations/mexico) | Mexico · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-484-A8243B934D | [UK FCDO travel advice · Mexico](https://www.gov.uk/foreign-travel-advice/mexico) | Mexico · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-484-4A9284BAD3 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/mexico) | Mexico · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-484-E538319B4C | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/484/MaritimeProfile484.pdf) | Mexico · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-484-0A45788B3B | [sinaica.inecc.gob.mx](https://sinaica.inecc.gob.mx/index.php) | Mexico · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-484-CDAB9255DA | [gob.mx](https://www.gob.mx/aire/recomendaciones.html) | Mexico · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-484-974E3DD5EE | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-2024-mexico) | Mexico · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-484-22FE12049E | [extranet.who.int](https://extranet.who.int/sph/country/mexico) | Mexico · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-484-9797F7ED26 | [WHO country portal · Mexico](https://www.who.int/countries/mex) | Mexico · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-484-F6AC2668A8 | [who.int](https://www.who.int/publications/m/item/environmental-health-mex-2025-country-profile) | Mexico · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-484-9E61C94A3E | [yucatan.gob.mx](https://www.yucatan.gob.mx/procivy/) | Mexico · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-484-870C473D2D | [gob.mx](https://www.gob.mx/crt) | Mexico · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-484-95A04A527C | [diariooficial.segob.gob.mx](https://diariooficial.segob.gob.mx/index.php) | Mexico · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-484-2DABF32007 | [unfpa.org](https://www.unfpa.org/data/world-population/MX) | Mexico · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-484-73CC99C6E7 | [meteorologia.semar.gob.mx](https://meteorologia.semar.gob.mx/puertos/) | Mexico · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-484-ECF32F24FC | [veracruz.gob.mx](https://www.veracruz.gob.mx/proteccioncivil/wp-content/uploads/sites/5/2022/11/Continuidad-de-operaciones-hospitales-OMS-OPS.pdf) | Mexico · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-484-CE6C8873BE | [fiscalia.chihuahua.gob.mx](https://fiscalia.chihuahua.gob.mx/alerta-fiscalia-y-proporciona-datos-para-identificar-deepfakes-o-contenidos-falsos-elaborados-con-inteligencia-artificial/) | Mexico · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-484-37CA47D174 | [te.gob.mx](https://www.te.gob.mx/editorial_service/media/pdf/05122025122603292.pdf) | Mexico · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-484-4A54D0E0BE | [unesco.org](https://www.unesco.org/ethics-ai/en/articles/unesco-presents-artificial-intelligence-readiness-assessment-mexico) | Mexico · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-583-3A9CDD41F9 | [gov.fm](https://gov.fm/travel-advisory/) | Micronesia (Federated States of) · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-583-D194A0660A | [Canada travel advice · Micronesia (FSM)](https://travel.gc.ca/destinations/micronesia-fsm) | Micronesia (Federated States of) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-583-B7DB8EA7A8 | [UK FCDO travel advice · Federated States of Micronesia](https://www.gov.uk/foreign-travel-advice/federated-states-of-micronesia) | Micronesia (Federated States of) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-583-C0D38C3FEE | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/federated-states-micronesia) | Micronesia (Federated States of) · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-583-344113A59F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/583/index.html) | Micronesia (Federated States of) · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-583-332E061834 | [extranet.who.int](https://extranet.who.int/sph/country/micronesia-federated-states) | Micronesia (Federated States of) · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-583-3AF7C59814 | [WHO country portal · Micronesia (Federated States of)](https://www.who.int/countries/fsm) | Micronesia (Federated States of) · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-583-46301CF3C0 | [who.int](https://www.who.int/publications/m/item/environmental-health-fsm-2025-country-profile) | Micronesia (Federated States of) · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-583-C69C10D8D1 | [unfpa.org](https://www.unfpa.org/data/world-population/FM) | Micronesia (Federated States of) · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-492-94A947DD57 | [Canada travel advice · Monaco](https://travel.gc.ca/destinations/monaco) | Monaco · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-492-B94495C40A | [UK FCDO travel advice · Monaco](https://www.gov.uk/foreign-travel-advice/monaco) | Monaco · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-492-B286D98D1D | [WHO country portal · Monaco](https://www.who.int/countries/mco) | Monaco · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-492-A6DBA2E1FB | [en.gouv.mc](https://en.gouv.mc/content/download/526542/6040204/file/2023%20Census%20Report.pdf) | Monaco · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-492-B0EDED33EE | [gouv.mc](https://www.gouv.mc/content/download/526542/6039959/file/Rapport%20Recensement%202023.pdf) | Monaco · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-496-DB60900FE1 | [Canada travel advice · Mongolia](https://travel.gc.ca/destinations/mongolia) | Mongolia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-496-D64D0AA84F | [UK FCDO travel advice · Mongolia](https://www.gov.uk/foreign-travel-advice/mongolia) | Mongolia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-496-1EE89768B6 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/mongolia) | Mongolia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-496-9884F2921C | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/496/MaritimeProfile496.pdf) | Mongolia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-496-63148EC149 | [en.railway.gov.mn](https://en.railway.gov.mn/) | Mongolia · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-496-8495201FC5 | [extranet.who.int](https://extranet.who.int/sph/country/mongolia) | Mongolia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-496-21692A233C | [WHO country portal · Mongolia](https://www.who.int/countries/mng) | Mongolia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-496-EDF121632D | [go.ifrc.org](https://go.ifrc.org/emergencies/7818/overview) | Mongolia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-496-A563FEA3FA | [unesco.org](https://www.unesco.org/en/articles/mongolias-sixth-national-media-and-information-literacy-forum-turns-collective-reflection-action) | Mongolia · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-496-52CED685D7 | [unfpa.org](https://www.unfpa.org/data/world-population/MN) | Mongolia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-496-9EBF3A066D | [ilo.org](https://www.ilo.org/resource/policy/national-occupational-safety-and-health-profile-mongolia) | Mongolia · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-496-370D34E693 | [ifrc.org](https://www.ifrc.org/evaluation/mongolia-dzud-lessons-learned-report) | Mongolia · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-499-2092611755 | [unicef.org](https://www.unicef.org/montenegro/en/stories/unicef-urges-montenegro-invest-preventing-violence-against-children-and-act-every-report) | Montenegro · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-499-847ED7E0B7 | [gov.me](https://www.gov.me/en/mvp/diplomatic-protocol) | Montenegro · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-499-4626BE39A9 | [Canada travel advice · Montenegro](https://travel.gc.ca/destinations/montenegro) | Montenegro · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-499-8D16C36050 | [UK FCDO travel advice · Montenegro](https://www.gov.uk/foreign-travel-advice/montenegro) | Montenegro · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-499-B49194D358 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/montenegro) | Montenegro · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-499-D93E8C599A | [cdn.who.int](https://cdn.who.int/media/docs/default-source/country-profiles/oral-health/oral-health-mne-2022-country-profile.pdf) | Montenegro · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-499-7BF1126625 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/montenegro/) | Montenegro · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-499-3ABF03327A | [WHO country portal · Montenegro](https://www.who.int/countries/mne) | Montenegro · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-499-E88E4D3413 | [who.int](https://www.who.int/publications/m/item/environmental-health-mne-2025-country-profile) | Montenegro · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-499-CDE2353E05 | [natlex.ilo.org](https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/108487/MGO-108487%20%28EN%29.pdf) | Montenegro · D27 Human factors | IDX · PDF · Unvetted Candidate |
+| CT-500-9D8F88BF41 | [Canada travel advice · Montserrat](https://travel.gc.ca/destinations/montserrat) | Montserrat · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-500-4BB08FE225 | [UK FCDO travel advice · Montserrat](https://www.gov.uk/foreign-travel-advice/montserrat) | Montserrat · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-500-10428DB8AC | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/500/MaritimeProfile500.pdf) | Montserrat · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-500-18F769B271 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/500/index.html) | Montserrat · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-500-BE0D3E69F9 | [cdn.who.int](https://cdn.who.int/media/docs/default-source/mental-health/who-aims-country-reports/who_aims_report_montserrat.pdf) | Montserrat · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-500-C9EBD94F80 | [gov.ms](https://www.gov.ms/government/non-ministerial-departments/office-of-the-deputy-governor/disaster-management-coordination-agency/) | Montserrat · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-500-E58C6F4F10 | [parliament.ms](https://parliament.ms/wp-content/uploads/2026/05/S.R.O-24-of-2023-Statistics-Population-Census-Order.pdf) | Montserrat · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-500-EEBF07B688 | [audit.gov.ms](https://audit.gov.ms/wp-content/uploads/2018/11/BUSINESS-CONTINUITY-PLANNING-Final-Draft-May-2017.pdf) | Montserrat · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-504-820704CFE6 | [sgg.gov.ma](https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7460-bis%20fr.pdf) | Morocco · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-504-6FE9089A50 | [Canada travel advice · Morocco](https://travel.gc.ca/destinations/morocco) | Morocco · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-504-408811ED25 | [UK FCDO travel advice · Morocco](https://www.gov.uk/foreign-travel-advice/morocco) | Morocco · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-504-434AB29C5D | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/morocco) | Morocco · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-504-E42524F807 | [extranet.who.int](https://extranet.who.int/sph/country/morocco) | Morocco · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-504-B22FDD0FB7 | [WHO country portal · Morocco](https://www.who.int/countries/mar) | Morocco · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-504-1DE9D4879E | [unfpa.org](https://www.unfpa.org/fr/data/world-population/MA) | Morocco · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-504-7CF40A0656 | [marocmeteo.ma](https://www.marocmeteo.ma/fr) | Morocco · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-504-899726A977 | [marocmeteo.ma](https://www.marocmeteo.ma/fr/indice-de-lair) | Morocco · D25 Weather and climate | PAGE · web · Unvetted Candidate |
+| CT-504-26FD4C4537 | [mmsp.gov.ma](https://mmsp.gov.ma/sites/default/files/2025-09/Rapport%20de%20Synthe%CC%80se%20V7%20VF.pdf) | Morocco · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-508-CA3EBAA014 | [tsrm.gov.mz](https://tsrm.gov.mz/jurisprudencia/) | Mozambique · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-508-5F664B9F96 | [Canada travel advice · Mozambique](https://travel.gc.ca/destinations/mozambique) | Mozambique · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-508-C13A9D0D97 | [UK FCDO travel advice · Mozambique](https://www.gov.uk/foreign-travel-advice/mozambique) | Mozambique · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-508-6991782BDC | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/mozambique) | Mozambique · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-508-2FFF8AF7F3 | [afro.who.int](https://afro.who.int/countries/mozambique/topic/health-topics-mozambique) | Mozambique · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-508-85D2C0C9E7 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/mozambique) | Mozambique · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-508-8528D177A2 | [WHO country portal · Mozambique](https://www.who.int/countries/moz) | Mozambique · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-508-EF25B0FEEC | [go.ifrc.org](https://go.ifrc.org/emergencies/7759/overview) | Mozambique · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-508-D00FC75FAA | [mozambique.unfpa.org](https://mozambique.unfpa.org/en/publications/population-situation-analysis-mozambique-psa-2entity26) | Mozambique · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-508-9BDB320724 | [extranet.who.int](https://extranet.who.int/sph/mozambique-determines-priority-actions-wake-cyclones-improve-future-response-using-after-action) | Mozambique · D29 Historical incident intelligence | PAGE · web · Unvetted Candidate |
+| CT-104-D2DF869660 | [mdn.gov.mm](https://mdn.gov.mm/en/why-myanmar-can-hope-bright-future-after-landmark-elections) | Myanmar · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-104-3459121A4A | [moi.gov.mm](https://moi.gov.mm/moi%3Aeng/news/20148) | Myanmar · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-104-41D926EE04 | [moi.gov.mm](https://www.moi.gov.mm/moi%3Aeng/news/18367) | Myanmar · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-104-1E5E42AE26 | [Canada travel advice · Myanmar](https://travel.gc.ca/destinations/myanmar) | Myanmar · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-104-1D2317D5BC | [UK FCDO travel advice · Myanmar (Burma)](https://www.gov.uk/foreign-travel-advice/myanmar) | Myanmar · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-104-599F0B78D6 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/myanmar) | Myanmar · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-104-BD59EB1B34 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/104/MaritimeProfile104.pdf) | Myanmar · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-104-1108AC3D2A | [extranet.who.int](https://extranet.who.int/cpcd/sites/default/files/public_file_repository/MMR_Myanmar_National-Strategic-Plan-for-TB_2021-2025.pdf) | Myanmar · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-104-A8E35FB823 | [healthcluster.who.int](https://healthcluster.who.int/docs/librariesprovider16/meeting-reports/myanmar-health-cluster-strategy-2026-2027.pdf) | Myanmar · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-104-4203077029 | [WHO country portal · Myanmar](https://www.who.int/countries/mmr) | Myanmar · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-104-8CB0D7B83A | [agris.fao.org](https://agris.fao.org/search/es/records/687f95e4cf4175686a38ced1) | Myanmar · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-104-7B25D07636 | [mdn.gov.mm](https://www.mdn.gov.mm/en/avoid-fake-news-misinformation-and-hate-speech) | Myanmar · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-104-CF75076EE5 | [moi.gov.mm](https://www.moi.gov.mm/moi%3Aeng/news/12518) | Myanmar · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-104-80A7559EDA | [dop.gov.mm](https://www.dop.gov.mm/en/population-censuses-myanmar) | Myanmar · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-104-13E8E37CC3 | [tradefordecentwork.ilo.org](https://tradefordecentwork.ilo.org/wp-content/uploads/2024/09/Introduction-to-Laws-on-Occupational-Safety-and-Health-in-Myanmar.pdf) | Myanmar · D27 Human factors | IDX · PDF · Unvetted Candidate |
+| CT-104-EA1CC17F48 | [ilo.org](https://www.ilo.org/publications/introduction-laws-occupational-safety-and-health-myanmar-2020) | Myanmar · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-516-D2F3990A42 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/NA.html) | Namibia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-516-03C7A34B4A | [Canada travel advice · Namibia](https://travel.gc.ca/destinations/namibia) | Namibia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-516-9842EB0080 | [UK FCDO travel advice · Namibia](https://www.gov.uk/foreign-travel-advice/namibia) | Namibia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-516-6FEB64D077 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/namibia) | Namibia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-516-93533E379C | [afro.who.int](https://afro.who.int/sites/default/files/2026-11/WHO%20Namibia%20Biennial%20Report%202024-2025%20%282026%29%20-%20web%20quality%20%28220dpi%29%20signed.pdf) | Namibia · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-516-638DB8CAAC | [WHO country portal · Namibia](https://www.who.int/countries/nam) | Namibia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-516-A50B16A0F3 | [who.int](https://www.who.int/publications/m/item/environmental-health-namibia-2024-country-profile) | Namibia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-516-2C215DCE36 | [unfpa.org](https://www.unfpa.org/data/world-population/NA) | Namibia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-520-F942B1630F | [nauru.gov.nr](https://www.nauru.gov.nr/government-information-office/media-release/hartman%2C-third-female-mp-wins-seat-in-ubenide-by-election.aspx) | Nauru (Naoero) · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-520-781AF0BDD7 | [justice.gov.nr](https://justice.gov.nr/business-registration-business-licensing-security-licensing-import-licensing-and-beneficial-ownership-division/) | Nauru (Naoero) · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-520-52EEDFA21E | [Canada travel advice · Nauru](https://travel.gc.ca/destinations/nauru) | Nauru (Naoero) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-520-B9929A0C67 | [UK FCDO travel advice · Naoero](https://www.gov.uk/foreign-travel-advice/naoero) | Nauru (Naoero) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-520-A0B5720827 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/520/MaritimeProfile520.pdf) | Nauru (Naoero) · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-520-F5119E89BF | [WHO country portal · Naoero](https://www.who.int/countries/nru) | Nauru (Naoero) · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-524-F05A045F57 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/NP.html) | Nepal · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-524-EE3142C727 | [forensic.nepalpolice.gov.np](https://forensic.nepalpolice.gov.np/news/105/) | Nepal · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-524-039A86B3E0 | [ntb.gov.np](https://ntb.gov.np/weather-alert) | Nepal · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-524-D2BE19273B | [Canada travel advice · Nepal](https://travel.gc.ca/destinations/nepal) | Nepal · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-524-B4A5A4304D | [UK FCDO travel advice · Nepal](https://www.gov.uk/foreign-travel-advice/nepal) | Nepal · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-524-1DEA7870B8 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/nepal) | Nepal · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-524-D76D0B2EB7 | [extranet.who.int](https://extranet.who.int/sph/country/nepal) | Nepal · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-524-866F083900 | [WHO country portal · Nepal](https://www.who.int/countries/npl) | Nepal · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-524-00E113D09F | [microdata.nsonepal.gov.np](https://microdata.nsonepal.gov.np/index.php/catalog/124/study-description) | Nepal · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-524-960179F828 | [nepal.unfpa.org](https://nepal.unfpa.org/sites/default/files/pub-pdf/census_national_report_final_2.pdf) | Nepal · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-524-DB6970D420 | [unfpa.org](https://www.unfpa.org/data/world-population/NP) | Nepal · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-524-8C669A983C | [ilo.org](https://www.ilo.org/media/271351/download) | Nepal · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-524-B49028F2A2 | [ilo.org](https://www.ilo.org/publications/national-occupational-safety-and-health-profile-nepal-2022) | Nepal · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-524-EAF0EFDAA1 | [undp.org](https://www.undp.org/nepal/publications/after-action-review-nepal-earthquake-response-final-report) | Nepal · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-528-BBA519E7BC | [Canada travel advice · Netherlands](https://travel.gc.ca/destinations/netherlands) | Netherlands (Kingdom of the) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-528-E188AD4DD3 | [UK FCDO travel advice · Netherlands](https://www.gov.uk/foreign-travel-advice/netherlands) | Netherlands (Kingdom of the) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-528-F1A183EDC4 | [wedocs.unep.org](https://wedocs.unep.org/items/ec9db9ae-c948-454f-903e-ea443c82f3aa/full) | Netherlands (Kingdom of the) · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-528-458D780B5E | [WHO country portal · Netherlands (Kingdom of the)](https://www.who.int/countries/nld) | Netherlands (Kingdom of the) · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-528-C78390DC19 | [government.nl](https://www.government.nl/themes/family-health-and-care/food/food-safety-requirements) | Netherlands (Kingdom of the) · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-528-60F3416694 | [government.nl](https://www.government.nl/binaries/government/documenten/parliamentary-documents/2022/12/23/government-wide-strategy-for-effectively-tackling-disinformation/nl-government-wide-strategy-against-disinformation.pdf) | Netherlands (Kingdom of the) · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-528-9DC661ACE5 | [government.nl](https://www.government.nl/latest/news/2026/07/03/international-strategy-for-safe-and-responsible-ai-transition) | Netherlands (Kingdom of the) · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-540-FC4C151C80 | [decat.gouv.nc](https://decat.gouv.nc/professionnels/le-registre-du-commerce-et-des-societes) | New Caledonia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-540-ECC57FD716 | [decat.gouv.nc](https://decat.gouv.nc/sites/default/files/atoms/files/rcs_info_societes_0.pdf) | New Caledonia · D05 Corporate intelligence | IDX · PDF · Unvetted Candidate |
+| CT-540-8A3737B8E9 | [Canada travel advice · New Caledonia](https://travel.gc.ca/destinations/new-caledonia) | New Caledonia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-540-50558BF966 | [UK FCDO travel advice · New Caledonia](https://www.gov.uk/foreign-travel-advice/new-caledonia) | New Caledonia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-554-BBFE6A2772 | [police.govt.nz](https://www.police.govt.nz/sites/default/files/publications/crime-stats-understanding-crime-statistics-movement.pdf) | New Zealand · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-554-0BADC7E99D | [courtsofnz.govt.nz](https://www.courtsofnz.govt.nz/judgments.gz) | New Zealand · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-554-5683F6A279 | [districtcourts.govt.nz](https://www.districtcourts.govt.nz/all-judgments/index.html) | New Zealand · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-554-602EC1F886 | [rbnz.govt.nz](https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/financial-stability-reports/2026/may/financial-stability-report-may-2026.pdf) | New Zealand · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-554-333DDB11F8 | [rbnz.govt.nz](https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/financial-stability-reports/2026/november/financial-stability-report-november-2026.pdf) | New Zealand · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-554-B9C54C2537 | [rbnz.govt.nz](https://www.rbnz.govt.nz/financial-stability/financial-stability-report) | New Zealand · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-554-C360497DF8 | [rbnz.govt.nz](https://www.rbnz.govt.nz/financial-stability/financial-stability-report/financial-stability-reports/2026/may/financial-stability-report-May-2026/web-version) | New Zealand · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-554-58EEB09801 | [mfat.govt.nz](https://www.mfat.govt.nz/assets/Media-and-resources/Chapter-2-Heads-of-Diplomatic-Missions.pdf) | New Zealand · D08 Diplomatic intelligence | IDX · PDF · Unvetted Candidate |
+| CT-554-F22AFC16F2 | [Canada travel advice · New Zealand](https://travel.gc.ca/destinations/new-zealand) | New Zealand · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-554-E16C395B34 | [UK FCDO travel advice · New Zealand](https://www.gov.uk/foreign-travel-advice/new-zealand) | New Zealand · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-554-BBC4A53D28 | [tewhatuora.govt.nz](https://www.tewhatuora.govt.nz/assets/Uploads/Public-Health-Guidance-for-Festival-and-Event-Organisers_06.03.2025.pdf) | New Zealand · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-554-167F771886 | [WHO country portal · New Zealand](https://www.who.int/countries/nzl) | New Zealand · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-554-E7815A16D6 | [civildefence.govt.nz](https://www.civildefence.govt.nz/emergency-events/previous-emergencies/post-event-reports) | New Zealand · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-554-8270A158D9 | [civildefence.govt.nz](https://www.civildefence.govt.nz/guidance-training/consistent-messages/response) | New Zealand · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-554-05A88D237D | [civildefence.govt.nz](https://www.civildefence.govt.nz/strategy-capability/alerts-warnings) | New Zealand · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-554-842829B3C4 | [crfi.govt.nz](https://www.crfi.govt.nz/safeguard/disinformation) | New Zealand · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-554-F0DFAE20FB | [admin.business.govt.nz](https://admin.business.govt.nz/assets/Downloadable-resources/Business-Continuity-Planning-Guide-final.pdf) | New Zealand · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-554-16C7C6761C | [business.govt.nz](https://www.business.govt.nz/browse-our-resource-library/business-continuity-planning-workshop/business-continuity-planning-guide) | New Zealand · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-554-68CC1255B6 | [beehive.govt.nz](https://www.beehive.govt.nz/release/government-ai-strategy-boost-productivity) | New Zealand · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-554-3ADB792470 | [mbie.govt.nz](https://www.mbie.govt.nz/business-and-employment/economic-growth/digital-policy/new-zealands-ai-strategy-investing-with-confidence) | New Zealand · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-558-DB162C1D8B | [poderjudicial.gob.ni](https://www.poderjudicial.gob.ni/dgcip/pdf/2023_guia_marzo_beneficiario_final_personas_juridicas.pdf) | Nicaragua · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-558-7F0B1C96AF | [bcn.gob.ni](https://bcn.gob.ni/sites/default/files/cursos_econ_finan/2021/Estabilidad_Financiera/Dia_123_Curso_Estabilidad_Financiera.pdf) | Nicaragua · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-558-F33DA7B5F0 | [bcn.gob.ni](https://www.bcn.gob.ni/blog/banco-central-de-nicaragua-y-estabilidad-financiera-con-motivo-de-la-culminacion-del-curso-de) | Nicaragua · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-558-D949485F73 | [bcn.gob.ni](https://www.bcn.gob.ni/informe-de-estabilidad-financiera) | Nicaragua · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-558-0AA90098D0 | [bcn.gob.ni](https://www.bcn.gob.ni/publicaciones/informe-de-estabilidad-financiera-de-octubre-2023) | Nicaragua · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-558-64E8EE0A1E | [Canada travel advice · Nicaragua](https://travel.gc.ca/destinations/nicaragua) | Nicaragua · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-558-D0C24C4228 | [UK FCDO travel advice · Nicaragua](https://www.gov.uk/foreign-travel-advice/nicaragua) | Nicaragua · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-558-E536063296 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/nicaragua) | Nicaragua · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-558-7583B9695C | [WHO country portal · Nicaragua](https://www.who.int/countries/nic) | Nicaragua · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-558-0BF767194C | [who.int](https://www.who.int/publications/m/item/environmental-health-nicaragua-2024-country-profile) | Nicaragua · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-558-E0474541E5 | [enatrel.gob.ni](https://www.enatrel.gob.ni/telecomunicaciones/) | Nicaragua · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-558-7F5200606A | [unfpa.org](https://www.unfpa.org/es/data/world-population/NI) | Nicaragua · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-558-DC22FA9F25 | [servmet.ineter.gob.ni](https://servmet.ineter.gob.ni/Pronostico/) | Nicaragua · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-558-D8B8385BEC | [sinapred.gob.ni](https://www.sinapred.gob.ni/index.php/noticias/socializan-sistematizacion-de-lecciones-aprendidas-en-la-preparacion-y-respuesta-durante-eta-iota) | Nicaragua · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-558-11766D7B0F | [noticias.asamblea.gob.ni](https://noticias.asamblea.gob.ni/aprobamos-la-integracion-de-nicaragua-a-la-organizacion-mundial-para-la-cooperacion-en-inteligencia-artificial/) | Nicaragua · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-562-0757491715 | [gouv.ne](https://www.gouv.ne/index.php/actualite-des-ministeres/1139-face-a-la-montee-de-la-criminalite-les-autorites-mettent-en-place-un-escadron-polyvalent) | Niger · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-562-AC67005A7C | [Canada travel advice · Niger](https://travel.gc.ca/destinations/niger) | Niger · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-562-DD47C2F9E5 | [UK FCDO travel advice · Niger](https://www.gov.uk/foreign-travel-advice/niger) | Niger · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-562-573E65E840 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/niger) | Niger · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-562-8D0A204119 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/562/MaritimeProfile562.pdf) | Niger · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-562-F24660582D | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/562/index.html) | Niger · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-562-51F777BB2C | [extranet.who.int](https://extranet.who.int/sph/country/niger) | Niger · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-562-6FE19AA2D2 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/niger) | Niger · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-562-093D6C188D | [WHO country portal · Niger](https://www.who.int/countries/ner) | Niger · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-562-87052788E3 | [justice.gouv.ne](https://justice.gouv.ne/images/lois/pdfs/Recueil_thematique_des_lois_et_reglements_Edition%202020.pdf) | Niger · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-562-053FBFF6DC | [unfpa.org](https://www.unfpa.org/data/world-population/ne) | Niger · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-566-91F55A635F | [neiti.gov.ng](https://neiti.gov.ng/cms/wp-content/uploads/2023/01/Companies-and-Allied-Matters-Act-2020-CAMA-1.pdf) | Nigeria · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-566-3F448C16C0 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/NG.html) | Nigeria · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-566-14957EE111 | [policeaffairs.gov.ng](https://policeaffairs.gov.ng/crime-reports/) | Nigeria · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-566-CD45F6255E | [fcthighcourt.gov.ng](https://www.fcthighcourt.gov.ng/judicial-research-centre/) | Nigeria · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-566-7945CD3784 | [cbn.gov.ng](https://www.cbn.gov.ng/Out/2026/FPRD/FSR%20DECEMBER%202025%20EDITION%20-%20FINAL%201.07.2026.pdf) | Nigeria · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-566-F0916C585B | [Canada travel advice · Nigeria](https://travel.gc.ca/destinations/nigeria) | Nigeria · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-566-6CA5F0AE96 | [foreignaffairs.gov.ng](https://www.foreignaffairs.gov.ng/travel-advisory/) | Nigeria · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-566-019933C379 | [UK FCDO travel advice · Nigeria](https://www.gov.uk/foreign-travel-advice/nigeria) | Nigeria · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-566-C192825809 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/nigeria) | Nigeria · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-566-162CE9D6C6 | [nrc.gov.ng](https://nrc.gov.ng/) | Nigeria · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-566-0AE8D063EE | [nrc.gov.ng](https://www.nrc.gov.ng/passenger-services/) | Nigeria · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-566-EAAC78C809 | [ahop.afro.who.int](https://ahop.afro.who.int/download/context-nigeria-health-system-and-services-profile/) | Nigeria · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-566-E3F10C1853 | [WHO country portal · Nigeria](https://www.who.int/countries/nga) | Nigeria · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-566-4F4431E8AA | [ncdc.gov.ng](https://ncdc.gov.ng/themes/common/docs/protocols/181_1584284287.pdf.) | Nigeria · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-566-840C48ADB2 | [unfpa.org](https://www.unfpa.org/data/world-population/NG) | Nigeria · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-566-36BA2B775F | [cbn.gov.ng](https://www.cbn.gov.ng/Out/2023/CCD/Operational%20Guidelines%20for%20Open%20Banking%20in%20Nigeria.pdf) | Nigeria · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-566-5F5E24CD03 | [icrc.gov.ng](https://www.icrc.gov.ng/wp-content/uploads/2024/03/Development-of-Contract-Compliance-Framework-for-PPP-Contracts.pdf) | Nigeria · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-566-4192A42A39 | [fmcide.gov.ng](https://fmcide.gov.ng/initiative/nais/) | Nigeria · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-566-9B1B6F4FA3 | [fmcide.gov.ng](https://fmcide.gov.ng/wp-content/uploads/2023/11/blueprint.pdf) | Nigeria · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-566-E41A73408B | [ncair.nitda.gov.ng](https://ncair.nitda.gov.ng/wp-content/uploads/2024/08/National-AI-Strategy_01082024-copy.pdf) | Nigeria · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-566-6E672A10C1 | [ncair.nitda.gov.ng](https://ncair.nitda.gov.ng/wp-content/uploads/2025/09/National-Artificial-Intelligence-Strategy-19092025.pdf) | Nigeria · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-570-A97EBF3FB0 | [gov.nu](https://www.gov.nu/media/pages/media-releases/government-of-niue-releases-2023-2026-progress-report-ahead-of-general-election/23038acd9f-1778533473/media-release-government-releases-2023-2026-progress-report-ahead-of-general-election.pdf) | Niue · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-570-6F303D8582 | [Canada travel advice · Niue](https://travel.gc.ca/destinations/niue) | Niue · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-570-27C809EE7B | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/niue) | Niue · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-570-74319A0A7A | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/570/index.html) | Niue · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-570-458F6A69C8 | [extranet.who.int](https://extranet.who.int/sph/country/niue) | Niue · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-570-E1C33C165F | [WHO country portal · Niue](https://www.who.int/countries/niu) | Niue · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-570-E9953C6871 | [Public authority · Government of Niue](https://gov.nu/) | Niue · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-570-2E8E2A81CB | [gov.nu](https://www.gov.nu/notice-board/niue-meteorological-service) | Niue · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-574-388A38C52E | [Public authority · Australian Government Norfolk Island Administrator](https://www.infrastructure.gov.au/territories-regions/territories/norfolk-island/norfolk-island-governance-administration/norfolk-island-administrator) | Norfolk Island · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-807-2D6A3D1D44 | [idea.int](https://www.idea.int/publications/catalogue/html/enablers-and-incentives-election-related-foreign-information) | North Macedonia · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-807-CD75326C75 | [imf.org](https://www.imf.org/en/news/articles/2026/06/05/pr-26187-republic-of-north-macedonia-imf-executive-board-concludes-2026-article-iv-consultation) | North Macedonia · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-807-A835493E5A | [Canada travel advice · North Macedonia](https://travel.gc.ca/destinations/north-macedonia) | North Macedonia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-807-8B58E5D14B | [UK FCDO travel advice · North Macedonia](https://www.gov.uk/foreign-travel-advice/north-macedonia) | North Macedonia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-807-B02FCD7FE7 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/north-macedonia) | North Macedonia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-807-5705269325 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/807/MaritimeProfile807.pdf) | North Macedonia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-807-4019407B60 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-north-macedonia-2024) | North Macedonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-807-74F4685F82 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/north-macedonia-health-system-review-2024) | North Macedonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-807-76FB900E3B | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/north-macedonia/) | North Macedonia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-807-8CB85EE1A2 | [WHO country portal · North Macedonia](https://www.who.int/countries/mkd) | North Macedonia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-807-87284098A3 | [itu.int](https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Publications/Digital%20Development%20Country%20Profiles/Digital%20Development%20Country%20Profile_North%20Macedonia_%2006.12.21.pdf) | North Macedonia · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-807-8C5EFCC7B4 | [undp.org](https://www.undp.org/north-macedonia/publications/analysis-disinformation-including-gendered-disinformation-north-macedonia) | North Macedonia · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-807-4F1B0383F6 | [unfpa.org](https://www.unfpa.org/data/world-population/MK) | North Macedonia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-580-98B7748CFC | [votecnmi.gov.mp](https://www.votecnmi.gov.mp/about-cec) | Northern Mariana Islands · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-580-8DA0F4A8BD | [Canada travel advice · Northern Marianas](https://travel.gc.ca/destinations/northern-marianas) | Northern Mariana Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-580-7C8B4C471A | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/580/index.html) | Northern Mariana Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-580-1C7727F7F3 | [dcrm.gov.mp](https://dcrm.gov.mp/wp-content/uploads/crm/UOGSG_Homeowners-Handbook-2015.pdf) | Northern Mariana Islands · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-580-BF761F7259 | [deq.gov.mp](https://www.deq.gov.mp/assets/sdw-forms/drinking_water_regulations.pdf) | Northern Mariana Islands · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-578-C7A4E6A8C0 | [Canada travel advice · Norway](https://travel.gc.ca/destinations/norway) | Norway · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-578-E56622025A | [UK FCDO travel advice · Norway](https://www.gov.uk/foreign-travel-advice/norway) | Norway · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-578-DC542A696C | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/norway) | Norway · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-578-642ACC14A4 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/norway) | Norway · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-578-78D51777E3 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/norway-country-health-profile-2025) | Norway · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-578-7A1C3725FA | [extranet.who.int](https://extranet.who.int/sph/country/norway) | Norway · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-578-2B9B72FBC3 | [gateway.euro.who.int](https://gateway.euro.who.int/media/1068/cp_no_22082014.pdf) | Norway · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-578-1855DAC458 | [WHO country portal · Norway](https://www.who.int/countries/nor) | Norway · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-578-D4A5397F32 | [who.int](https://www.who.int/europe/publications/m/item/health-impact-2024-nor-country-profile) | Norway · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-578-3B2410BC9D | [who.int](https://www.who.int/publications/m/item/environmental-health-nor-2025-country-profile) | Norway · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-578-BF28B62A75 | [fao.org](https://www.fao.org/fileadmin/templates/ess/documents/food_security_statistics/country_profiles/en/Norway_e.pdf) | Norway · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-578-22CA1540C0 | [unfpa.org](https://www.unfpa.org/es/data/world-population/NO) | Norway · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-512-A30459CE8A | [cbo.gov.om](https://cbo.gov.om/sites/assets/Documents/CC/FinacialStabilityReport2025.pdf) | Oman · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-512-C67CAAB0EC | [imf.org](https://www.imf.org/en/publications/cr/issues/2025/01/22/oman-2024-article-iv-consultation-press-release-and-staff-report-561155) | Oman · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-512-04A0710A5D | [Canada travel advice · Oman](https://travel.gc.ca/destinations/oman) | Oman · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-512-E9E54C3177 | [fm.gov.om](https://www.fm.gov.om/ar/citizens/travel-advice-for-omani-citizens-and-residents/) | Oman · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-512-BA31C6169A | [fm.gov.om](https://www.fm.gov.om/ar/visitors/travel-advice-for-visitors/) | Oman · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-512-DD110CFB63 | [UK FCDO travel advice · Oman](https://www.gov.uk/foreign-travel-advice/oman) | Oman · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-512-46BE5AECC9 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/oman) | Oman · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-512-FBFCE7BCF1 | [mtcit.gov.om](https://mtcit.gov.om/ar/sectors/ports/ports-harbour) | Oman · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-512-0ED9F51CDC | [WHO country portal · Oman](https://www.who.int/countries/omn) | Oman · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-512-286FE2B3DD | [mohup.gov.om](https://mohup.gov.om/en/open-data/building-code) | Oman · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-512-12E202CC75 | [unfpa.org](https://www.unfpa.org/data/world-population/OM) | Oman · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-512-9CD272D495 | [met.caa.gov.om](https://met.caa.gov.om/en/services/) | Oman · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-512-0D8C6A9377 | [home.moe.gov.om](https://home.moe.gov.om/ar/pages/235/show/1325) | Oman · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-586-E82C75DF09 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/PK.html) | Pakistan · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-586-34CA3AB336 | [punjabpolice.gov.pk](https://punjabpolice.gov.pk/crimestatistics) | Pakistan · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-586-A145D449A6 | [mis.ihc.gov.pk](https://mis.ihc.gov.pk/dcpanel/index.html) | Pakistan · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-586-11DA417C39 | [Canada travel advice · Pakistan](https://travel.gc.ca/destinations/pakistan) | Pakistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-586-48A4210598 | [UK FCDO travel advice · Pakistan](https://www.gov.uk/foreign-travel-advice/pakistan) | Pakistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-586-CB366CFC4E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/pakistan) | Pakistan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-586-08B8C6753D | [extranet.who.int](https://extranet.who.int/sph/country/pakistan) | Pakistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-586-4BDCD97322 | [WHO country portal · Pakistan](https://www.who.int/countries/pak) | Pakistan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-586-1F0B180BD9 | [go.ifrc.org](https://go.ifrc.org/emergencies/6061) | Pakistan · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-586-5D23459B25 | [pdma.gov.pk](https://www.pdma.gov.pk/damage-losses) | Pakistan · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-586-FEAED920EF | [pkcert.gov.pk](https://pkcert.gov.pk/advisory/25/25.pdf) | Pakistan · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-586-1BBAAE5B19 | [unesco.org](https://www.unesco.org/en/articles/digital-awareness-policy-pakistan-participates-regional-media-and-information-literacy-conference) | Pakistan · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-586-463DA60859 | [pakistan.unfpa.org](https://pakistan.unfpa.org/sites/default/files/pub-pdf/2025-12/State%20of%20Pakistan%20Population%20Report%202025.pdf) | Pakistan · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-586-8B7E9B1D14 | [unfpa.org](https://www.unfpa.org/data/world-population/PK) | Pakistan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-585-B5ADBBFC7D | [palaucourts.gov.pw](https://palaucourts.gov.pw/upload-1.cshtml) | Palau · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-585-5047D1BCAE | [palaulaw.gov.pw](https://www.palaulaw.gov.pw/case-law) | Palau · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-585-2AFF09735E | [Canada travel advice · Palau](https://travel.gc.ca/destinations/palau) | Palau · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-585-3C7632B055 | [UK FCDO travel advice · Palau](https://www.gov.uk/foreign-travel-advice/palau) | Palau · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-585-C55722A483 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/palau) | Palau · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-585-1402C03778 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/585/index.html) | Palau · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-585-3E101AEF39 | [WHO country portal · Palau](https://www.who.int/countries/plw) | Palau · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-585-E2E491077D | [who.int](https://www.who.int/publications/m/item/environmental-health-plw-2025-country-profile) | Palau · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-591-FA6FB8BA44 | [ministeriopublico.gob.pa](https://ministeriopublico.gob.pa/seprovit/upavit-colon-desarrolla-taller-de-orientacion-y-prevencion-de-la-violencia-familiar/) | Panama · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-591-14C53555F3 | [fiscalia-electoral.gob.pa](https://fiscalia-electoral.gob.pa/calendario-electoral/) | Panama · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-591-789B59B463 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/PA.html) | Panama · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-591-2231B698C1 | [minseg.gob.pa](https://www.minseg.gob.pa/sistema-integrado-de-estadisticas-criminales/) | Panama · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-591-2C1B41F52D | [consultafallos.organojudicial.gob.pa](https://consultafallos.organojudicial.gob.pa/) | Panama · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-591-D373F95CB8 | [un.org](https://www.un.org/unispal/document/auto-insert-177128/) | Panama · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-591-C0AABE93B3 | [Canada travel advice · Panama](https://travel.gc.ca/destinations/panama) | Panama · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-591-287C2247DF | [UK FCDO travel advice · Panama](https://www.gov.uk/foreign-travel-advice/panama) | Panama · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-591-AAB2EE22E0 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/panama) | Panama · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-591-6D3A15FC14 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/591/MaritimeProfile591.pdf) | Panama · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-591-63CD54DEEF | [WHO country portal · Panama](https://www.who.int/countries/pan) | Panama · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-591-85ADA13F87 | [go.ifrc.org](https://go.ifrc.org/emergencies/8110/overview) | Panama · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-591-0494CAB957 | [mingob.gob.pa](https://www.mingob.gob.pa/sistema-nacional-proteccion-civil-sinaproc/) | Panama · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-591-A2D0158F40 | [prensa.css.gob.pa](https://prensa.css.gob.pa/2026/07/08/la-css-denuncia-campana-de-desinformacion-promovida-por-intereses-que-se-oponen-a-la-transformacion/) | Panama · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-591-78FA31E47D | [unfpa.org](https://www.unfpa.org/data/world-population/PA) | Panama · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-598-ECCFD0DE9C | [rpngc.gov.pg](https://rpngc.gov.pg/wp-content/uploads/2025/10/AMR-2024.pdf) | Papua New Guinea · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-598-FD624673ED | [pngjudiciary.gov.pg](https://www.pngjudiciary.gov.pg/) | Papua New Guinea · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-598-969954C61C | [pngjudiciary.gov.pg](https://www.pngjudiciary.gov.pg/court-library/library-database) | Papua New Guinea · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-598-2D9B3E4F3E | [pngjudiciary.gov.pg](https://www.pngjudiciary.gov.pg/images/pdf/Annual_Judges_Reports/Annual-Judges-Report-2020.pdf) | Papua New Guinea · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-598-33549F45EC | [pngjudiciary.gov.pg](https://www.pngjudiciary.gov.pg/index.php/national-court) | Papua New Guinea · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-598-AAF9577C02 | [pngjudiciary.gov.pg](https://www.pngjudiciary.gov.pg/national-court) | Papua New Guinea · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-598-ABD6C2732E | [Canada travel advice · Papua New Guinea](https://travel.gc.ca/destinations/papua-new-guinea) | Papua New Guinea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-598-AF1A7449DC | [UK FCDO travel advice · Papua New Guinea](https://www.gov.uk/foreign-travel-advice/papua-new-guinea) | Papua New Guinea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-598-CFB692BF9C | [ncsc.gov.pg](https://www.ncsc.gov.pg/incidents/aa20-302a-ransomware-activity-targeting-the-healthcare-and-public-health-sector/) | Papua New Guinea · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-598-3AD9755FE6 | [WHO country portal · Papua New Guinea](https://www.who.int/countries/png) | Papua New Guinea · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-598-677372DB3D | [ict.gov.pg](https://www.ict.gov.pg/dict-wants-agencies-to-work-together-on-misinformation/) | Papua New Guinea · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-598-2508B7C0CD | [ict.gov.pg](https://www.ict.gov.pg/identifying-misinformation-and-disinformation-on-social-media/) | Papua New Guinea · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-598-753A5AC379 | [ict.gov.pg](https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf) | Papua New Guinea · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-600-A40AB8C428 | [csj.gov.py](https://csj.gov.py/jurisprudencia/Home/Criterios) | Paraguay · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-600-80C9208557 | [bcp.gov.py](https://www.bcp.gov.py/es/web/institucional/w/informe-de-estabilidad-financiera-noviembre-2026/-/categories/98380) | Paraguay · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-600-5061B7444F | [Canada travel advice · Paraguay](https://travel.gc.ca/destinations/paraguay) | Paraguay · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-600-427A1259EF | [UK FCDO travel advice · Paraguay](https://www.gov.uk/foreign-travel-advice/paraguay) | Paraguay · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-600-178763C162 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/paraguay) | Paraguay · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-600-47D12BE74A | [calidadaire.mades.gov.py](https://calidadaire.mades.gov.py/) | Paraguay · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-600-A9D7C946D4 | [calidadaire.mades.gov.py](https://calidadaire.mades.gov.py/acceso-api) | Paraguay · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-600-2F53F06F62 | [calidadaire.mades.gov.py](https://calidadaire.mades.gov.py/parametros-calidad-aire) | Paraguay · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-600-D83D2C4E8D | [calidadaire.mades.gov.py](https://calidadaire.mades.gov.py/terminos-y-condiciones) | Paraguay · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-600-EDC62DEB1E | [mspbs.gov.py](https://www.mspbs.gov.py/dependencias/portal/adjunto/919de9-INSTRUCTIVOPARAEVENTOSCORREGIDO.pdf) | Paraguay · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-600-C058E4FE4B | [WHO country portal · Paraguay](https://www.who.int/countries/pry) | Paraguay · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-600-8D0C38813A | [mitic.gov.py](https://mitic.gov.py/mitic-aclara-que-no-tiene-vinculos-con-personas-senaladas-en-publicaciones-sobre-desinformacion/) | Paraguay · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-600-98F311B9D6 | [unfpa.org](https://www.unfpa.org/es/data/world-population/PY) | Paraguay · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-600-9C23FB98E6 | [meteorologia.gov.py](https://www.meteorologia.gov.py/radar/) | Paraguay · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-600-EDE862A9CE | [datos.conacyt.gov.py](https://datos.conacyt.gov.py/proyectos/pdf/2664) | Paraguay · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-600-8916001E54 | [ifrc.org](https://www.ifrc.org/evaluation/lessons-learned-workshop-paraguay-floods-operation-mdrpy020) | Paraguay · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-600-DCC12EA09F | [app.sinafocal.gov.py](https://app.sinafocal.gov.py/es/curso/introduccion-a-la-inteligencia-artificial/6915d7cd5d051) | Paraguay · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-604-E1D3A0D306 | [erm2026.onpe.gob.pe](https://erm2026.onpe.gob.pe/) | Peru · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-604-F3A62297FE | [portal.jne.gob.pe](https://portal.jne.gob.pe/Portal/Pagina/Nota/14807) | Peru · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-604-E28E47FC43 | [portal.jne.gob.pe](https://portal.jne.gob.pe/portal/Pagina/Nota/20401) | Peru · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-604-2B65850041 | [web.jne.gob.pe](https://web.jne.gob.pe/radarelectoral/) | Peru · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-604-A5AD712E62 | [gob.pe](https://www.gob.pe/institucion/jne/noticias/1362385-jne-presento-la-guia-contra-la-desinformacion) | Peru · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-604-9BF95989A6 | [mef.gob.pe](https://www.mef.gob.pe/es/tematica-de-integridad/normativa-de-integridad/neutralidad/35130-resolucion-de-secretaria-de-integridad-publica-n-008-2025-pcm-sip/file) | Peru · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-604-D73FA92E0B | [web.jne.gob.pe](https://web.jne.gob.pe/jurisprudenciahistorico/default.aspx) | Peru · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-604-E01E6D6BB2 | [gob.pe](https://www.gob.pe/es/13973-consultar-jurisprudencia-nacional-sistematizada) | Peru · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-604-ED3A76F8D2 | [mef.gob.pe](https://mef.gob.pe/contenidos/archivos-descarga/anexo_RM411_2016EF41.pdf) | Peru · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-604-FA3CBB4559 | [Canada travel advice · Peru](https://travel.gc.ca/destinations/peru) | Peru · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-604-E3BDB83238 | [UK FCDO travel advice · Peru](https://www.gov.uk/foreign-travel-advice/peru) | Peru · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-604-7006F0766C | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/peru) | Peru · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-604-F5A8D4A965 | [gob.pe](https://www.gob.pe/9120-conocer-el-estado-de-los-puertos-maritimos-y-fluviales-en-peru) | Peru · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-604-607AEE7BF4 | [digesa.minsa.gob.pe](https://www.digesa.minsa.gob.pe/dcovi/mapas/DIGESA_AIR_BD_CalidadAire_MapaCover.html) | Peru · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-604-736205CD75 | [extranet.who.int](https://extranet.who.int/sph/country/peru) | Peru · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-604-38B6F45F0C | [WHO country portal · Peru](https://www.who.int/countries/per) | Peru · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-604-EC58EC6214 | [itu.int](https://www.itu.int/itu-d/sites/projectumc/wp-content/uploads/sites/42/2025/12/rev-SUB-NATIONAL-STATISTICAL-MEASUREMENT-OF-UNIVERSAL-AND-MEANINGFUL-CONNECTIVITY-IN-PERU.pdf) | Peru · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-604-2956C28572 | [observatorio.onpe.gob.pe](https://observatorio.onpe.gob.pe/metodologia/) | Peru · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-604-1811784239 | [unfpa.org](https://www.unfpa.org/data/world-population/PE) | Peru · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-604-240606C60E | [biblioteca.igp.gob.pe](https://biblioteca.igp.gob.pe/bib/13474) | Peru · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-604-A3DB0F3B7B | [sinia.minam.gob.pe](https://sinia.minam.gob.pe/documentos/lecciones-aprendidas-sur-sismo-pisco-15-agosto-2007) | Peru · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-604-614C6BEE6B | [sinia.minam.gob.pe](https://sinia.minam.gob.pe/sites/default/files/sial-sialtrujillo/archivos/public/docs/284.pdf) | Peru · D29 Historical incident intelligence | IDX · PDF · Unvetted Candidate |
+| CT-604-5489DB9D15 | [gob.pe](https://www.gob.pe/herramientasdeia) | Peru · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-604-D02E1AB418 | [gob.pe](https://www.gob.pe/institucion/pcm/noticias/1387571-gobierno-presenta-la-estrategia-nacional-de-inteligencia-artificial-enia-para-fortalecer-la-gestion-segura-inclusiva-y-etica-de-la-ia) | Peru · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-608-E268539F69 | [eeas.europa.eu](https://www.eeas.europa.eu/eom-philippines-2025/PressRelease-FinalReport_en) | Philippines · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-608-492CAECC52 | [eeas.europa.eu](https://www.eeas.europa.eu/sites/default/files/2025/documents/EUEOM%20PHIL25%20Final%20Report_0.pdf) | Philippines · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-608-29117580D8 | [ncmb.gov.ph](https://ncmb.gov.ph/wp-content/uploads/2025/08/Alternative-Dispute-Resolution-Report-as-of-31Jul2025-without-CN.pdf) | Philippines · D03 Civil unrest and labor disruption | IDX · PDF · Unvetted Candidate |
+| CT-608-5F61579EF6 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/PH.html) | Philippines · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-608-E4254496A0 | [elibrary.judiciary.gov.ph](https://elibrary.judiciary.gov.ph/aboutus/faq) | Philippines · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-608-87F926722F | [sc.judiciary.gov.ph](https://sc.judiciary.gov.ph/jurisprudence/decisions/index.php) | Philippines · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-608-516E4C6125 | [bsp.gov.ph](https://www.bsp.gov.ph/Media_And_Research/FSR/FSR2025.pdf) | Philippines · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-608-EB209BB93C | [Canada travel advice · Philippines](https://travel.gc.ca/destinations/philippines) | Philippines · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-608-6D6C6BDC29 | [UK FCDO travel advice · Philippines](https://www.gov.uk/foreign-travel-advice/philippines) | Philippines · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-608-C5E942094D | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/philippines) | Philippines · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-608-50560EA765 | [extranet.who.int](https://extranet.who.int/cpcd/sites/default/files/public_file_repository/PHL_Philippines_National-Human-Resources-for-Health-Master-Plan_20202040.pdf) | Philippines · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-608-A224525C0D | [extranet.who.int](https://extranet.who.int/sph/country/philippines) | Philippines · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-608-4F43C285F3 | [WHO country portal · Philippines](https://www.who.int/countries/phl) | Philippines · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-608-514316A7F0 | [facts.gov.ph](https://facts.gov.ph/facts-check/) | Philippines · D22 Media verification | PAGE · web · Unvetted Candidate |
+| CT-608-0D4376CD75 | [psa.gov.ph](https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president) | Philippines · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-608-2B2874E309 | [documents1.worldbank.org](https://documents1.worldbank.org/curated/en/600081624863743116/pdf/The-Philippines-Parametric-Catastrophe-Risk-Insurance-Program-Pilot-Lessons-Learned.pdf) | Philippines · D26 Insurance and loss intelligence | IDX · PDF · Unvetted Candidate |
+| CT-608-588EB2E73A | [cms-cdn.e.gov.ph](https://cms-cdn.e.gov.ph/DICT/pdf/ANNEX%202%20-%20Sample%20Disaster%20Recovery%20and%20Business%20Continuity%20Plan.pdf) | Philippines · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-608-0D9B8CF4BA | [bsp.gov.ph](https://www.bsp.gov.ph/Regulations/Issuances/2017/c951.pdf) | Philippines · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-608-A2BF948370 | [unesco.org](https://www.unesco.org/en/articles/ai-readiness-assessment-methodology-philippines) | Philippines · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-612-F77212F822 | [UK FCDO travel advice · Pitcairn Island](https://www.gov.uk/foreign-travel-advice/pitcairn-island) | Pitcairn · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-612-0539EF3548 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/612/index.html) | Pitcairn · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-612-92B43AD73C | [who.int](https://www.who.int/pitcairnislands/publications-detail/WPR-2017-DPM-019) | Pitcairn · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-612-524E5818DC | [faolex.fao.org](https://faolex.fao.org/docs/pdf/pit75221.pdf) | Pitcairn · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-616-F3210E2A66 | [bip.brpo.gov.pl](https://bip.brpo.gov.pl/en/content/presidential-election-poland-odihr-special-election-assessment) | Poland · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-616-A967FED07B | [eurofound.europa.eu](https://www.eurofound.europa.eu/default/countries/poland/industrial-action-and-disputes) | Poland · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-616-A7A8270AF0 | [gov.pl](https://www.gov.pl/attachment/755ba41e-27c5-49d6-a20e-575a63bfd6c3) | Poland · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-616-F0A63F16C9 | [gov.pl](https://www.gov.pl/web/diplomacy/diplomatic-protocol) | Poland · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-616-C39D27DC13 | [gov.pl](https://www.gov.pl/web/diplomacy/diplomatic-protocol-department) | Poland · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-616-B96F547C09 | [Canada travel advice · Poland](https://travel.gc.ca/destinations/poland) | Poland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-616-A5FD9519EE | [UK FCDO travel advice · Poland](https://www.gov.uk/foreign-travel-advice/poland) | Poland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-616-890DEFEED3 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/poland) | Poland · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-616-AF4191384B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/616/MaritimeProfile616.pdf) | Poland · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-616-0CEDDB31A9 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/Poland-country-health-profile-2023) | Poland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-616-5733F93C8B | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/poland/) | Poland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-616-606150EC3D | [WHO country portal · Poland](https://www.who.int/countries/pol) | Poland · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-616-F30C124DB5 | [who.int](https://www.who.int/poland/publications/i/item/WHO-EURO-2026-13778-53552-84181) | Poland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-616-0740CF40C5 | [who.int](https://www.who.int/poland/publications/m/item/health-impact-2024-pol-country-profile) | Poland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-616-550F2EA08A | [tpcoe.gov.pl](https://tpcoe.gov.pl/download/11/499/EventSafetyGuidebyMSB.pdf) | Poland · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-616-D45D737A06 | [op.europa.eu](https://op.europa.eu/en/web/forum/polska-oj) | Poland · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-620-83092B7B7F | [gov.pt](https://www.gov.pt/guias/votar) | Portugal · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-620-082AE89ECD | [www2.gov.pt](https://www2.gov.pt/pt/servicos/pedir-registo-comercial) | Portugal · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-620-FF7424C0DD | [e-justice.europa.eu](https://e-justice.europa.eu/topics/legislation-and-case-law/national-case-law/pt_en) | Portugal · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-620-E829B7C29C | [justica.gov.pt](https://justica.gov.pt/en-gb/Jurisprudencia) | Portugal · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-620-82AEF18E09 | [estatistica.dgeconomia.gov.pt](https://estatistica.dgeconomia.gov.pt/relatorio-de-estabilidade-financeira-banco-de-portugal-12/) | Portugal · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-620-8EDCDA1603 | [imf.org](https://www.imf.org/en/publications/selected-issues-papers/issues/2023/07/11/household-vulnerabilities-financial-stability-and-the-role-of-policies-in-portugal-535863) | Portugal · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-620-F7BB692685 | [Canada travel advice · Azores](https://travel.gc.ca/destinations/azores) | Portugal · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-620-393F022354 | [Canada travel advice · Portugal](https://travel.gc.ca/destinations/portugal) | Portugal · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-620-DDCCBF1576 | [UK FCDO travel advice · Portugal](https://www.gov.uk/foreign-travel-advice/portugal) | Portugal · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-620-103183C20F | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/portugal) | Portugal · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-620-6B72E44D18 | [ccdr-a.gov.pt](https://www.ccdr-a.gov.pt/indice-de-qualidade-do-ar/) | Portugal · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-620-93270649B6 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/portugal-country-health-profile-2025) | Portugal · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-620-1FC832169C | [WHO country portal · Portugal](https://www.who.int/countries/prt) | Portugal · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-620-D617552755 | [who.int](https://www.who.int/europe/publications/i/item/9789289062152) | Portugal · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-620-6383C565B6 | [who.int](https://www.who.int/portugal/publications/i/item/WHO-EURO-2026-13778-53552-84182) | Portugal · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-620-7BB55055E5 | [unfpa.org](https://www.unfpa.org/es/data/world-population/PT) | Portugal · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-630-097D8A3EDD | [parelaviolencia.pr.gov](https://parelaviolencia.pr.gov/images/PARE-Informe-OC-Mayo-2024.pdf) | Puerto Rico · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-630-AAD53A875F | [oce.pr.gov](https://oce.pr.gov/comunicaciones-y-prensa/inteligencia-artificial-en-tiempos-electorales/) | Puerto Rico · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-630-26C0D2E938 | [cee.pr.gov](https://www.cee.pr.gov/) | Puerto Rico · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-630-B5EF521507 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/PR.html) | Puerto Rico · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-630-3A7A0F1CA2 | [Canada travel advice · Puerto Rico](https://travel.gc.ca/destinations/puerto-rico) | Puerto Rico · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-630-A0B6286AB1 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/630/MaritimeProfile630.pdf) | Puerto Rico · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-630-4E6580A1BA | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/630/index.html) | Puerto Rico · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-630-2436C078DD | [estadisticas.pr.gov](https://www.estadisticas.pr.gov/en-us/productos/indice-de-calidad-de-aire) | Puerto Rico · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-630-447EC862A1 | [salud.pr.gov](https://www.salud.pr.gov/CMS/245) | Puerto Rico · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-630-F6C6F2EB21 | [salud.pr.gov](https://www.salud.pr.gov/menuInst/download/595) | Puerto Rico · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-630-3EE8D1B70B | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/sites/default/files/media/disaster_law/2020-08/puerto%20rico.pdf) | Puerto Rico · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-630-51D70C12BC | [net.pr.gov](https://www.net.pr.gov/) | Puerto Rico · D16 Internet and communications | PAGE · web · Unvetted Candidate |
+| CT-630-123B3153E1 | [acueductos.pr.gov](https://www.acueductos.pr.gov/comunicaciones/agua-potable) | Puerto Rico · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-630-50BCC06C89 | [unfpa.org](https://www.unfpa.org/data/world-population/PR) | Puerto Rico · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-630-BE6866CA89 | [prits.pr.gov](https://www.prits.pr.gov/propuestas/business-continuity-disaster-recovery-plans-and-template-developments) | Puerto Rico · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-630-0EFCBC5F59 | [docs.pr.gov](https://docs.pr.gov/files/Estado/Informacion/%C3%81reas%20de%20Inter%C3%A9s/Lecciones%20Aprendidas%20Temporada%20Huracanes%202017/LeccionesAprendidas2017.pdf) | Puerto Rico · D29 Historical incident intelligence | IDX · PDF · Unvetted Candidate |
+| CT-634-C3E5A2889C | [ilo.org](https://www.ilo.org/publications/qatar%E2%80%99s-labour-dispute-resolution-explained-%E2%80%93-guide-workers) | Qatar · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-634-9F34753364 | [hukoomi.gov.qa](https://hukoomi.gov.qa/en/Services/national%20legislations%20and%20judicial%20rulings%20qanoni) | Qatar · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-634-8FF46AB028 | [portal.moi.gov.qa](https://portal.moi.gov.qa/policecollege/publications/studies_jan2025.pdf) | Qatar · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-634-352EAE5AC6 | [moj.gov.qa](https://www.moj.gov.qa/ar/news/asthdath-khdmt-aldrws-almstfadt-mn-alahkam-alqdayyt-wadrajha-bmnst-qdaya-aldwlt) | Qatar · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-634-99AB0E8B66 | [imf.org](https://www.imf.org/en/publications/cr/issues/2025/02/24/qatar-2024-article-iv-consultation-press-release-staff-report-and-statement-by-the-562636) | Qatar · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-634-57B3CE5E66 | [Canada travel advice · Qatar](https://travel.gc.ca/destinations/qatar) | Qatar · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-634-D1DD26A11E | [UK FCDO travel advice · Qatar](https://www.gov.uk/foreign-travel-advice/qatar) | Qatar · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-634-2564D30054 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/qatar) | Qatar · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-634-4F5BEB4540 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/634/MaritimeProfile634.pdf) | Qatar · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-634-D7A0FBF0AB | [extranet.who.int](https://extranet.who.int/sph/country/qatar) | Qatar · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-634-6CC5BEB30A | [WHO country portal · Qatar](https://www.who.int/countries/qat) | Qatar · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-634-8345E4295A | [who.int](https://www.who.int/publications/m/item/environmental-health-qat-2025-country-profile) | Qatar · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-634-7F38AD5A16 | [unesco.org](https://www.unesco.org/en/articles/unesco-launches-media-and-information-literacy-dialogue-qatar-through-national-consultation) | Qatar · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-634-F558FBD54E | [files.almeezan.gov.qa](https://files.almeezan.gov.qa/almeezan/31b4b79e-8cad-4208-9ac2-8731cbfea896.pdf) | Qatar · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-634-406C5A543F | [hukoomi.gov.qa](https://hukoomi.gov.qa/en/categories/legal-affairs-and-justice/official-gazette-moj) | Qatar · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-634-EF5C67BCBD | [hukoomi.gov.qa](https://hukoomi.gov.qa/en/services/official-gazette-moj) | Qatar · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-634-6D9B8187B9 | [moj.gov.qa](https://moj.gov.qa/sites/default/files/2026-11/%D9%81%D9%87%D8%B1%D8%B3%D8%A9%20%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D8%A7%D8%AA%202025.pdf) | Qatar · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-634-E8F252B04E | [officialgazette.gov.qa](https://officialgazette.gov.qa/) | Qatar · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-634-7A2DE9DB6C | [officialgazette.gov.qa](https://officialgazette.gov.qa/official-gazette) | Qatar · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-634-16348F0656 | [officialgazette.gov.qa](https://officialgazette.gov.qa/official-gazette-archive) | Qatar · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-634-D64E6C90F2 | [ilo.org](https://www.ilo.org/projects-and-partnerships/projects/labour-inspection-policy-and-occupational-safety-and-health-systems-qatar) | Qatar · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-634-86C4E707FC | [ilo.org](https://www.ilo.org/resource/article/qatar-issues-national-policy-occupational-safety-and-health-promote-right) | Qatar · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-634-79CBCBDC4A | [msdf.gov.qa](https://msdf.gov.qa/ar/media-center/news-list/wzart-altnmyt-alajtmayt-walasrt-twy-mwzfyha-hwl-ttbyq-nzam-astmraryt-alamal) | Qatar · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-634-D319CC3DBA | [qcb.gov.qa](https://www.qcb.gov.qa/PublicationFilesSupervision/8-2026%20Business%20Continuity.pdf) | Qatar · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-634-6E9BFB811B | [tdv.motc.gov.qa](https://tdv.motc.gov.qa/ar/Investment-Catalogue/Artificial-Intelligence) | Qatar · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-634-07595787D4 | [unesco.org](https://www.unesco.org/sdg4education2030/en/knowledge-hub/strengthening-quality-assurance-higher-education-through-artificial-intelligence-qatar) | Qatar · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-410-271C0F67FC | [idea.int](https://www.idea.int/sites/default/files/publications/managing-20th-presidential-election-under-omicron.pdf) | Republic of Korea · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-410-A0B220C2CF | [data.go.kr](https://www.data.go.kr/en/data/3074462/fileData.do) | Republic of Korea · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-410-4178D06FDD | [scourt.go.kr](https://scourt.go.kr/eng/judiciary/eCourt/eTrials.jsp) | Republic of Korea · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-410-D1F285833D | [scourt.go.kr](https://www.scourt.go.kr/eng/judiciary/eCourt/public.jsp) | Republic of Korea · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-410-E2EDA07EEE | [Canada travel advice · South Korea](https://travel.gc.ca/destinations/south-korea) | Republic of Korea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-410-2E661D5C5E | [UK FCDO travel advice · South Korea](https://www.gov.uk/foreign-travel-advice/south-korea) | Republic of Korea · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-410-D80C1F6972 | [extranet.who.int](https://extranet.who.int/sph/country/republic-korea) | Republic of Korea · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-410-F196BEACB4 | [WHO country portal · Republic of Korea](https://www.who.int/countries/kor) | Republic of Korea · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-410-967DE3AC3E | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/dmi/dmi_country/82) | Republic of Korea · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-410-03C0ED1B91 | [aikorea.go.kr](https://www.aikorea.go.kr/eng/about/purpose.html) | Republic of Korea · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-498-D041680575 | [Canada travel advice · Moldova](https://travel.gc.ca/destinations/moldova) | Republic of Moldova · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-498-6E21AA7666 | [UK FCDO travel advice · Moldova](https://www.gov.uk/foreign-travel-advice/moldova) | Republic of Moldova · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-498-084B57489C | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/moldova) | Republic of Moldova · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-498-DFED50CC74 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/498/index.html) | Republic of Moldova · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-498-B3B1D85053 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/republic-of-moldova/) | Republic of Moldova · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-498-A3AFFD6D27 | [WHO country portal · Republic of Moldova](https://www.who.int/countries/mda) | Republic of Moldova · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-498-15D4E92290 | [who.int](https://www.who.int/publications/m/item/environmental-health-mda-2025-country-profile) | Republic of Moldova · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-498-1E54ACADF8 | [who.int](https://www.who.int/republic-of-moldova/publications/i/item/WHO-EURO-2026-13778-53552-84183) | Republic of Moldova · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-498-1A382D305C | [itu.int](https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Publications/2022/Digital%20Development/Digital%20Development%20Country%20Profile_Moldova_final_02.22.pdf) | Republic of Moldova · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-498-EB71AB0874 | [fao.org](https://www.fao.org/faolex/en/documents/LEX-FAOC205186/law-no-306-2018-on-food-safety-mda-2018) | Republic of Moldova · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-498-0236CB49F5 | [op.europa.eu](https://op.europa.eu/en/web/forum/moldova) | Republic of Moldova · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-498-52B2462745 | [moldova.unfpa.org](https://moldova.unfpa.org/sites/default/files/pub-pdf/2025-02/Infographics_Preliminary_Census_En.pdf) | Republic of Moldova · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-642-BB59FD649F | [unicef.org](https://www.unicef.org/romania/press-releases/romania-listens-its-children-first-roadmap-preventing-violence-against-children) | Romania · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-642-0606D659A6 | [vl.prefectura.mai.gov.ro](https://vl.prefectura.mai.gov.ro/wp-content/uploads/sites/16/2025/05/OSCE-Preliminary-Statement-EN.pdf) | Romania · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-642-2493C48A05 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/ro.html) | Romania · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-642-6A8C094563 | [eurofound.europa.eu](https://www.eurofound.europa.eu/default/countries/romania/industrial-action-and-disputes) | Romania · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-642-2E5B78BD20 | [Canada travel advice · Romania](https://travel.gc.ca/destinations/romania) | Romania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-642-B8F3207E20 | [UK FCDO travel advice · Romania](https://www.gov.uk/foreign-travel-advice/romania) | Romania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-642-5F0FB7D7D3 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/romania) | Romania · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-642-376881D57F | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/romania-health-system-review-2026) | Romania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-642-5588646EED | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/romania-country-health-profile-2023) | Romania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-642-79141CB615 | [gateway.euro.who.int](https://gateway.euro.who.int/media/1107/cp_ro_22082014.pdf) | Romania · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-642-65F0D5A256 | [WHO country portal · Romania](https://www.who.int/countries/rou) | Romania · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-642-3FC4004C16 | [who.int](https://www.who.int/romania/publications/i/item/WHO-EURO-2026-13778-53552-84184) | Romania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-642-9E7F9F462D | [who.int](https://www.who.int/romania/publications/m/item/health-impact-2024-rom-country-profile) | Romania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-642-A173B986F8 | [unfpa.org](https://www.unfpa.org/data/world-population/RO) | Romania · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-642-FFD10DED6B | [digital-skills-jobs.europa.eu](https://digital-skills-jobs.europa.eu/en/latest/news/what-national-artificial-intelligence-strategy-romania-should-contain) | Romania · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-643-428918E8E5 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/ru.html) | Russian Federation · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-643-CDB1CCEC51 | [Canada travel advice · Russia](https://travel.gc.ca/destinations/russia) | Russian Federation · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-643-E2A3C73794 | [UK FCDO travel advice · Russia](https://www.gov.uk/foreign-travel-advice/russia) | Russian Federation · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-643-8A8316D1B1 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/russia) | Russian Federation · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-643-462751E4A5 | [WHO country portal · Russian Federation](https://www.who.int/countries/rus) | Russian Federation · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-643-DE6752CCC7 | [en.mchs.gov.ru](https://en.mchs.gov.ru/) | Russian Federation · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-643-1C730A2038 | [meteorf.gov.ru](https://www.meteorf.gov.ru/upload/pdf_download/2026-02-19-from-IGKE-Report-amendments-ZhDV.pdf) | Russian Federation · D25 Weather and climate | IDX · PDF · Unvetted Candidate |
+| CT-646-E55943D431 | [judiciary.gov.rw](https://www.judiciary.gov.rw/fileadmin/user_upload/Judiciary/Publication/Reports/Judicial_Annual_Report/2024_-_2025_Flyers_-_Depliants.pdf) | Rwanda · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-646-2A861041E6 | [Canada travel advice · Rwanda](https://travel.gc.ca/destinations/rwanda) | Rwanda · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-646-9B4D0DFAE7 | [UK FCDO travel advice · Rwanda](https://www.gov.uk/foreign-travel-advice/rwanda) | Rwanda · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-646-09964CE7D4 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/rwanda) | Rwanda · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-646-884A2D3164 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/646/MaritimeProfile646.pdf) | Rwanda · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-646-AB3CC1B704 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/646/index.html) | Rwanda · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-646-AA0110AD85 | [aq.rema.gov.rw](https://aq.rema.gov.rw/) | Rwanda · D13 Environmental intelligence | PAGE · web · Unvetted Candidate |
+| CT-646-E87575314C | [rbc.gov.rw](https://rbc.gov.rw/publichealthbulletin/) | Rwanda · D14 Public health intelligence | PAGE · web · Unvetted Candidate |
+| CT-646-5A5E99115F | [WHO country portal · Rwanda](https://www.who.int/countries/rwa) | Rwanda · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-646-5268D8806A | [who.int](https://www.who.int/publications/m/item/environmental-health-rwa-2025-country-profile) | Rwanda · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-646-55FE012678 | [faolex.fao.org](https://faolex.fao.org/docs/pdf/rwa233660.pdf) | Rwanda · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-646-6112E9C005 | [cyber.gov.rw](https://cyber.gov.rw/updates/article/fighting-misinformation-8-questions-to-ask-before-sharing-information/) | Rwanda · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-646-CB938B6D41 | [minijust.gov.rw](https://www.minijust.gov.rw/fileadmin/user_upload/Minijust/Official_gazettes_2/____2026_Igazeti_ya_Leta/_UGUSHYINGO-November-Novembre/OG_n___Special_Bis_of_20.11.2026__KAMONYI__imikoreshereze_n_imitunganyirize_by_ubutaka.pdf) | Rwanda · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-646-4751FF56B7 | [unfpa.org](https://www.unfpa.org/data/world-population/RW) | Rwanda · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-646-814C67C200 | [guidelines.risa.gov.rw](https://guidelines.risa.gov.rw/books/business-continuity-management-guidelines) | Rwanda · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-646-377B757196 | [guidelines.risa.gov.rw](https://guidelines.risa.gov.rw/books/business-continuity-management-guidelines/page/it-disaster-recovery-for-a-business-continuity) | Rwanda · D28 Business continuity | PAGE · web · Unvetted Candidate |
+| CT-646-684D80AAC6 | [guidelines.risa.gov.rw](https://guidelines.risa.gov.rw/books/digital-adoption-implementation-guidelines/page/business-continuity-bc-and-disaster-recovery-dr) | Rwanda · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-646-991E62E6F2 | [risa.gov.rw](https://www.risa.gov.rw/fileadmin/user_upload/RISA/Publications/1.Guidelines/Business_Continuity_Management_Guidelines_for_GoR.pdf) | Rwanda · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-638-CF3F301537 | [Canada travel advice · Réunion](https://travel.gc.ca/destinations/reunion) | Réunion · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-638-CCCACC3DE8 | [UK FCDO travel advice · Réunion](https://www.gov.uk/foreign-travel-advice/reunion) | Réunion · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-638-DDC14B328D | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/638/index.html) | Réunion · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-638-AF6F0E1EB2 | [unfpa.org](https://www.unfpa.org/data/world-population/RE) | Réunion · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-652-6EA737A202 | [Canada travel advice · Saint-Barthélemy](https://travel.gc.ca/destinations/saint-barthelemy) | Saint Barthélemy · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-652-F1E1CCFCA1 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/652/MaritimeProfile652.pdf) | Saint Barthélemy · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-652-56DC47F37F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/652/index.html) | Saint Barthélemy · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-654-6E58337E86 | [UK FCDO travel advice · St Helena, Ascension and Tristan da Cunha](https://www.gov.uk/foreign-travel-advice/st-helena-ascension-and-tristan-da-cunha) | Saint Helena · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-654-035D474CEB | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/654/MaritimeProfile654.pdf) | Saint Helena · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-654-BAE3B58200 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/654/index.html) | Saint Helena · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-654-14FEB3B0E8 | [sainthelena.gov.sh](https://www.sainthelena.gov.sh/documents/NTM-02-25-Papanui-Wreck-IDM-back-in-service.pdf) | Saint Helena · D10 Maritime intelligence | IDX · PDF · Unvetted Candidate |
+| CT-654-9E40103692 | [sainthelena.gov.sh](https://www.sainthelena.gov.sh/documents/food-safety-ordinance-corrected-2.pdf) | Saint Helena · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-659-492340C67D | [nia.gov.kn](https://nia.gov.kn/cdl_category/companies-registry/) | Saint Kitts and Nevis · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-659-1DA8131204 | [Canada travel advice · Saint Kitts and Nevis](https://travel.gc.ca/destinations/saint-kitts-and-nevis) | Saint Kitts and Nevis · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-659-659E688A33 | [UK FCDO travel advice · St Kitts and Nevis](https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis) | Saint Kitts and Nevis · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-659-608C2FA190 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/659/MaritimeProfile659.pdf) | Saint Kitts and Nevis · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-659-EF9C0CF4E3 | [extranet.who.int](https://extranet.who.int/sph/country/saint-kitts-and-nevis) | Saint Kitts and Nevis · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-659-72AFF1386E | [WHO country portal · Saint Kitts and Nevis](https://www.who.int/countries/kna) | Saint Kitts and Nevis · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-659-3403519284 | [eservices.police.kn](https://eservices.police.kn/Contents/Documents/Mass_Gathering_Guidelines.pdf) | Saint Kitts and Nevis · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-662-4349748EE8 | [commerce.gov.lc](https://www.commerce.gov.lc/resources/download/271) | Saint Lucia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-662-1A2CCDDD8A | [gadebate.un.org](https://gadebate.un.org/sites/default/files/gastatements/68/lc_en_25.pdf) | Saint Lucia · D08 Diplomatic intelligence | IDX · PDF · Unvetted Candidate |
+| CT-662-B38BCB864D | [Canada travel advice · Saint Lucia](https://travel.gc.ca/destinations/saint-lucia) | Saint Lucia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-662-2030B1BC3C | [UK FCDO travel advice · St Lucia](https://www.gov.uk/foreign-travel-advice/st-lucia) | Saint Lucia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-662-B2A32474EE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/662/MaritimeProfile662.pdf) | Saint Lucia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-662-41A0E2DCB4 | [WHO country portal · Saint Lucia](https://www.who.int/countries/lca) | Saint Lucia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-662-3E4C2E8F4F | [nemo.gov.lc](https://nemo.gov.lc/Welcome/default) | Saint Lucia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-662-6DCC0EB6F7 | [nemo.gov.lc](https://www.nemo.gov.lc/) | Saint Lucia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-662-A6C336CCC8 | [unfpa.org](https://www.unfpa.org/data/world-population/LC) | Saint Lucia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-662-C5BAF7C41D | [met.gov.lc](https://met.gov.lc/climatology-of-saint-lucia/) | Saint Lucia · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-662-2E1EF2B0D8 | [govt.lc](https://www.govt.lc/services/obtaining-information-on-the-weather-provision-of-meteorological-services) | Saint Lucia · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-662-1DA3ADD063 | [documents.worldbank.org](https://documents.worldbank.org/curated/en/471681524240729652/pdf/Advancing-Disaster-Risk-Finance-in-Saint-Lucia.pdf) | Saint Lucia · D26 Insurance and loss intelligence | IDX · PDF · Unvetted Candidate |
+| CT-663-15D0F8646C | [Canada travel advice · Saint Martin](https://travel.gc.ca/destinations/saint-martin) | Saint Martin (French Part) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-663-4372FFDCDF | [UK FCDO travel advice · St Martin and St Barthélemy](https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy) | Saint Martin (French Part) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-663-58690B6218 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/663/MaritimeProfile663.pdf) | Saint Martin (French Part) · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-663-CEB6D6DEF8 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/663/index.html) | Saint Martin (French Part) · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-663-BD3B3D1DF9 | [undrr.org](https://www.undrr.org/publication/holistic-approach-assess-systemic-resilience-critical-infrastructures-insights) | Saint Martin (French Part) · D12 Infrastructure resilience | IDX · web · Unvetted Candidate |
+| CT-666-6A75662237 | [Canada travel advice · Saint-Pierre-et-Miquelon](https://travel.gc.ca/destinations/saint-pierre-et-miquelon) | Saint Pierre and Miquelon · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-666-0810C7E284 | [UK FCDO travel advice · St Pierre & Miquelon](https://www.gov.uk/foreign-travel-advice/st-pierre-and-miquelon) | Saint Pierre and Miquelon · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-666-9703B12D9F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/666/index.html) | Saint Pierre and Miquelon · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-670-1AA2086149 | [idea.int](https://www.idea.int/node/161026) | Saint Vincent and the Grenadines · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-670-C5005E2992 | [finance.gov.vc](https://finance.gov.vc/finance/images/PDF/Publications/2024_Article_IV_Consultation_Press_Release_and_Staff_Report.pdf) | Saint Vincent and the Grenadines · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-670-902FFC979A | [Canada travel advice · Saint Vincent & the Grenadines](https://travel.gc.ca/destinations/saint-vincent-the-grenadines) | Saint Vincent and the Grenadines · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-670-DEF862C1AB | [UK FCDO travel advice · St Vincent and the Grenadines](https://www.gov.uk/foreign-travel-advice/st-vincent-and-the-grenadines) | Saint Vincent and the Grenadines · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-670-1904EC078C | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/670/MaritimeProfile670.pdf) | Saint Vincent and the Grenadines · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-670-DA67748898 | [WHO country portal · Saint Vincent and the Grenadines](https://www.who.int/countries/vct) | Saint Vincent and the Grenadines · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-670-AD45B71BD0 | [health.gov.vc](https://health.gov.vc/health/images/PDF/stories/Recommendations_for_the_managed_conduct_of_mass_gatherings_with_or_without_amplified_music_SVG_-_Final_872020.pdf) | Saint Vincent and the Grenadines · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-670-C9C1883631 | [security.gov.vc](https://security.gov.vc/security/images/stories/News_Release_-_After_Action_Review_-Hurricane_Beryl.pdf) | Saint Vincent and the Grenadines · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-882-508A5753BD | [mcil.gov.ws](https://www.mcil.gov.ws/services/business-registration) | Samoa · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-882-1ABFE47399 | [training.mjca.gov.ws](https://www.training.mjca.gov.ws/judiciary/judiciary-home.html) | Samoa · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-882-70C9039BCE | [elibrary.imf.org](https://www.elibrary.imf.org/downloadpdf/view/journals/002/2026/250/002.2026.issue-250-en.pdf) | Samoa · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-882-6A1BF345B0 | [Canada travel advice · Samoa](https://travel.gc.ca/destinations/samoa) | Samoa · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-882-EA257CFC19 | [UK FCDO travel advice · Samoa](https://www.gov.uk/foreign-travel-advice/samoa) | Samoa · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-882-12454BD21E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/samoa) | Samoa · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-882-7598807F1B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/882/index.html) | Samoa · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-882-147228BD48 | [extranet.who.int](https://extranet.who.int/sph/country/samoa) | Samoa · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-882-F78FBD6282 | [WHO country portal · Samoa](https://www.who.int/countries/wsm) | Samoa · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-882-85D8172AE7 | [who.int](https://www.who.int/publications/m/item/environmental-health-wsm-2025-country-profile) | Samoa · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-882-C98705E207 | [who.int](https://www.who.int/samoa/publications-detail/WHO-HEP-ECH-CCH-20.01.09) | Samoa · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-882-CB981FBAE3 | [mnre.gov.ws](https://www.mnre.gov.ws/wp-content/uploads/2024/04/Samoa-national-disaster-management-plan-2017-2020-final-web.pdf) | Samoa · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-882-2C7629CDC2 | [fao.org](https://www.fao.org/family-farming/detail/en/c/1310938/) | Samoa · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-882-E1A2C06BF8 | [mygov.gov.ws](https://mygov.gov.ws/service/meteorology-weather/) | Samoa · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-674-CAF51BBC05 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/SM.html) | San Marino · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-674-3623F02856 | [imf.org](https://www.imf.org/en/publications/cr/issues/2025/11/24/republic-of-san-marino-2025-article-iv-consultation-press-release-staff-report-and-572046) | San Marino · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-674-0CDB0F5377 | [Canada travel advice · San Marino](https://travel.gc.ca/destinations/san-marino) | San Marino · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-674-1CE95D8897 | [UK FCDO travel advice · San Marino](https://www.gov.uk/foreign-travel-advice/san-marino) | San Marino · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-674-4E9BF63F0F | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/674/MaritimeProfile674.pdf) | San Marino · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-674-8389C73DFD | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/674/index.html) | San Marino · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-674-A998DB9CCC | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/san-marino) | San Marino · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-674-9527F3664F | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/san-marino/) | San Marino · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-674-CFA40E7400 | [WHO country portal · San Marino](https://www.who.int/countries/smr) | San Marino · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-674-2AD84619B8 | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84186) | San Marino · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-674-CC37FE6F51 | [meteo.sm](https://meteo.sm/osservazioni/fonti_dati.php) | San Marino · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-678-AE2DCAE6C6 | [Canada travel advice · Sao Tome and Principe](https://travel.gc.ca/destinations/sao-tome-and-principe) | Sao Tome and Principe · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-678-036115E276 | [UK FCDO travel advice · São Tomé and Principe](https://www.gov.uk/foreign-travel-advice/sao-tome-and-principe) | Sao Tome and Principe · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-678-F3E39CD9B3 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/678/index.html) | Sao Tome and Principe · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-678-A560014BD9 | [cdn.who.int](https://cdn.who.int/media/docs/default-source/country-profiles/oral-health/oral-health-stp-2022-country-profile.pdf) | Sao Tome and Principe · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-678-A8C82F8B72 | [extranet.who.int](https://extranet.who.int/sph/country/sao-tome-and-principe) | Sao Tome and Principe · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-678-139DEBC6C4 | [WHO country portal · Sao Tome and Principe](https://www.who.int/countries/stp) | Sao Tome and Principe · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-678-192E3F4C4A | [who.int](https://www.who.int/publications/m/item/health-and-climate-change--country-profile-2021--sao-tome-and-principe) | Sao Tome and Principe · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-678-C33904FC17 | [fao.org](https://www.fao.org/agroecology/in-action/detail/the-minister-of-agriculture-of-sao-tome-and-principe-signs-a-100-organic-protocol-to-guarantee-food-security/en) | Sao Tome and Principe · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-678-A527255CEC | [unfpa.org](https://www.unfpa.org/data/world-population/st) | Sao Tome and Principe · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-678-70C88E968C | [back-inic.gov.st](https://back-inic.gov.st/uploads/Inteligencia_Artificial_em_Sao_Tome_e_Principe_Relatorio_de_Avaliacao_de_Prontidao_7dcec9999f.pdf) | Sao Tome and Principe · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-682-3D7EDE6337 | [ecza.gov.sa](https://ecza.gov.sa/ar/e-services/issue-commercial-registration) | Saudi Arabia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-682-7FCC51BD3C | [my.gov.sa](https://my.gov.sa/ar/services/18443) | Saudi Arabia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-682-A1A8F1574A | [laws.moj.gov.sa](https://laws.moj.gov.sa/ar/JudicialDecisionsList/0/wepaqIohtNggDqNGA1Fxvz0CEp2x4g1Ty9f_IkrGsTtbdsgA2U-z1SSBYCcSPNd8) | Saudi Arabia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-682-F809DC743A | [my.gov.sa](https://my.gov.sa/ar/content/judiciary) | Saudi Arabia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-682-2CF7936044 | [spa.gov.sa](https://spa.gov.sa/447602) | Saudi Arabia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-682-D36B47D191 | [cdn.fa.gov.sa](https://cdn.fa.gov.sa/facdn-container/FAST/production/Docs/ar/Documents/TheBasicsOfIndividualFinancingTheFinalVersion.pdf) | Saudi Arabia · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-682-3A425EB5C3 | [sama.gov.sa](https://sama.gov.sa/en-US/Publications/FinanceReports/Pages/FinancialStability.aspx) | Saudi Arabia · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-682-908AFA717F | [imf.org](https://www.imf.org/en/publications/cr/issues/2024/09/03/saudi-arabia-financial-sector-assessment-program-financial-system-stability-assessment-554533) | Saudi Arabia · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-682-F95C9E7134 | [sama.gov.sa](https://www.sama.gov.sa/en-US/Publications/FinanceReports/Financial%20Stability%20Report/Financial_Stability_Report_2025_En.pdf) | Saudi Arabia · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-682-332C60ED9A | [Canada travel advice · Saudi Arabia](https://travel.gc.ca/destinations/saudi-arabia) | Saudi Arabia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-682-34185685A4 | [UK FCDO travel advice · Saudi Arabia](https://www.gov.uk/foreign-travel-advice/saudi-arabia) | Saudi Arabia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-682-4B2D692E3C | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/saudi-arabia) | Saudi Arabia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-682-528C5514E1 | [smartports.mawani.gov.sa](https://smartports.mawani.gov.sa/) | Saudi Arabia · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-682-C7791E8456 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/682/MaritimeProfile682.pdf) | Saudi Arabia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-682-A68C0CDBF9 | [aq.rcrc.gov.sa](https://aq.rcrc.gov.sa/ar/air-quality) | Saudi Arabia · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-682-53B56F529C | [WHO country portal · Saudi Arabia](https://www.who.int/countries/sau) | Saudi Arabia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-682-D6A248D339 | [who.int](https://www.who.int/publications/m/item/environmental-health-sau-2025-country-profile) | Saudi Arabia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-682-58AF7F8B06 | [ncnp.gov.sa](https://ncnp.gov.sa/ar/node/1261) | Saudi Arabia · D17 Supply chain intelligence | PAGE · web · Unvetted Candidate |
+| CT-682-B7462678DA | [monshaat.gov.sa](https://www.monshaat.gov.sa/ar/node/22362) | Saudi Arabia · D17 Supply chain intelligence | IDX · web · Unvetted Candidate |
+| CT-682-8545B66D0B | [spa.gov.sa](https://www.spa.gov.sa/N2739674) | Saudi Arabia · D17 Supply chain intelligence | IDX · web · Unvetted Candidate |
+| CT-682-A03E70C52A | [sbc.gov.sa](https://sbc.gov.sa/ar/BC/Documents/tableofcontent2024/SBC%20306/SBC306_AR_250601M.pdf) | Saudi Arabia · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-682-FB73E17EAD | [uqn.gov.sa](https://www.uqn.gov.sa/pdf-download/94) | Saudi Arabia · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-682-6301FAE4BB | [unfpa.org](https://www.unfpa.org/data/world-population/SA) | Saudi Arabia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-682-FD40DC949B | [ncm.gov.sa](https://www.ncm.gov.sa/en/climate/climate-of-kingdom) | Saudi Arabia · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-682-1DD224D8B1 | [rulebook.sama.gov.sa](https://www.rulebook.sama.gov.sa/en/business-continuity-management-framework-1) | Saudi Arabia · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-682-175A713F17 | [spa.gov.sa](https://www.spa.gov.sa/N2444322) | Saudi Arabia · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-686-3D061F56EF | [europarl.europa.eu](https://www.europarl.europa.eu/cmsdata/298621/Report%20of%20the%20EP%20Delegation%20for%20the%20Observation%20of%20the%20Elections%20in%20Senegal%2C%2024%20March%202024.pdf) | Senegal · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-686-242B62FAE7 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/SN.html) | Senegal · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-686-03AB5DC07D | [Canada travel advice · Senegal](https://travel.gc.ca/destinations/senegal) | Senegal · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-686-287C7761FA | [UK FCDO travel advice · Senegal](https://www.gov.uk/foreign-travel-advice/senegal) | Senegal · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-686-76181C90AC | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/senegal) | Senegal · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-686-0FB1EFC196 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/686/MaritimeProfile686.pdf) | Senegal · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-686-C37FAEDB79 | [denv.gouv.sn](https://www.denv.gouv.sn/indice-de-la-qualite-de-lair-iqa/) | Senegal · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-686-0232E54689 | [extranet.who.int](https://extranet.who.int/sph/country/senegal) | Senegal · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-686-08EF0BFC75 | [WHO country portal · Senegal](https://www.who.int/countries/sen) | Senegal · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-686-98FAC7D267 | [go.ifrc.org](https://go.ifrc.org/emergencies/8105/overview) | Senegal · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-686-00FCBE3E7E | [fao.org](https://www.fao.org/in-action/saga/countries/senegal/en) | Senegal · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-688-87ED02B03E | [mfa.gov.rs](https://www.mfa.gov.rs/en/ministry/diplomatic-academy/publications/diplomatic-protocol) | Serbia · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-688-F8A2B2B1C8 | [Canada travel advice · Serbia](https://travel.gc.ca/destinations/serbia) | Serbia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-688-6F2AC33969 | [UK FCDO travel advice · Serbia](https://www.gov.uk/foreign-travel-advice/serbia) | Serbia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-688-F276FB2DE2 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/serbia) | Serbia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-688-070A753755 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/688/MaritimeProfile688.pdf) | Serbia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-688-6A835C942A | [worldbank.org](https://www.worldbank.org/en/events/2026/06/16/serbia-early-market-engagement-for-outsourced-railway-maintenance) | Serbia · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-688-0B37987219 | [WHO country portal · Serbia](https://www.who.int/countries/srb) | Serbia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-688-6859784710 | [itu.int](https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Publications/2023/Digital%20Development%20Country%20Profile_Serbia_%20living%20document%20%202023.pdf) | Serbia · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-688-C3D549E090 | [unfpa.org](https://www.unfpa.org/data/world-population/RS) | Serbia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-688-07CC23CB04 | [webapps.ilo.org](https://webapps.ilo.org/DevelopmentCooperationDashboard/p/project/109941) | Serbia · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-688-AA3245B883 | [ilo.org](https://www.ilo.org/publications/occupational-safety-and-health-construction-sector-serbia) | Serbia · D27 Human factors | IDX · web · Unvetted Candidate |
+| CT-690-9C9DCDFC7F | [src.gov.sc](https://src.gov.sc/wp-content/uploads/2023/06/Company-Registration-Form-General.pdf) | Seychelles · D05 Corporate intelligence | IDX · PDF · Unvetted Candidate |
+| CT-690-63D1F1F7A8 | [judiciary.sc](https://www.judiciary.sc/resources/court-decisions/) | Seychelles · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-690-9C6D2BC0E4 | [judiciary.sc](https://www.judiciary.sc/resources/decisions/) | Seychelles · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-690-EB922B174E | [judiciary.sc](https://www.judiciary.sc/resources/faqs/) | Seychelles · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-690-FD5361D13B | [statehouse.gov.sc](https://statehouse.gov.sc/news/7065/financial-stability-report-presented-to-the-president) | Seychelles · D07 Financial intelligence | PAGE · web · Unvetted Candidate |
+| CT-690-D508AE590B | [Canada travel advice · Seychelles](https://travel.gc.ca/destinations/seychelles) | Seychelles · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-690-F3AC6EC996 | [UK FCDO travel advice · Seychelles](https://www.gov.uk/foreign-travel-advice/seychelles) | Seychelles · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-690-DE62E8B3DF | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/seychelles) | Seychelles · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-690-3559B2D0CE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/690/index.html) | Seychelles · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-690-2B6E20E0C6 | [extranet.who.int](https://extranet.who.int/sph/country/seychelles) | Seychelles · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-690-7D63579C9B | [WHO country portal · Seychelles](https://www.who.int/countries/syc) | Seychelles · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-694-1586D7FF55 | [ons.gov.sl](https://ons.gov.sl/wp-content/uploads/2024/03/Election-Security-Threat_Assessment-Report-for_2023_V02.pdf) | Sierra Leone · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-694-F5B5E00052 | [police.gov.sl](https://www.police.gov.sl/wp-content/uploads/2021/05/CRIME-STATISTICS-2020.pdf) | Sierra Leone · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-694-DBD4809C2F | [police.gov.sl](https://www.police.gov.sl/wp-content/uploads/2024/02/Sierra-Leone-Police-Crime-Statistics-Report-2023.pdf) | Sierra Leone · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-694-C319B4B471 | [nib.gov.sl](https://nib.gov.sl/business-registration-2/) | Sierra Leone · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-694-37141F80D2 | [nib.gov.sl](https://nib.gov.sl/business-registration-corporate-affairs/) | Sierra Leone · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-694-23AF1F27CF | [sierralii.gov.sl](https://sierralii.gov.sl/judgments/) | Sierra Leone · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-694-5167F4C1F5 | [judiciary.gov.sl](https://www.judiciary.gov.sl/) | Sierra Leone · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-694-C20F5F04E3 | [Canada travel advice · Sierra Leone](https://travel.gc.ca/destinations/sierra-leone) | Sierra Leone · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-694-A06E9D0A00 | [UK FCDO travel advice · Sierra Leone](https://www.gov.uk/foreign-travel-advice/sierra-leone) | Sierra Leone · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-694-A8696C5C0C | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/sierra-leone) | Sierra Leone · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-694-F1E2D088F6 | [extranet.who.int](https://extranet.who.int/sph/country/sierra-leone) | Sierra Leone · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-694-B6BD17FDC0 | [WHO country portal · Sierra Leone](https://www.who.int/countries/sle) | Sierra Leone · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-694-98256B0FC7 | [who.int](https://www.who.int/publications/m/item/environmental-health-sle-2025-country-profile) | Sierra Leone · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-694-6D8DCCA19C | [website.auditservice.gov.sl](https://website.auditservice.gov.sl/wp-content/uploads/2023/12/Performance-Audit-Report-on-Issuance-of-Building-Permits.pdf) | Sierra Leone · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-694-364DA956EC | [moice.gov.sl](https://moice.gov.sl/sierra-leone-secures-strategic-partnership-with-turkiye-to-combat-misinformation/) | Sierra Leone · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-694-FECBDE5674 | [sierraleone.unfpa.org](https://sierraleone.unfpa.org/en/publications/sierra-leone-population-and-housing-census-thematic-reports-census-atlas-sierra-leone) | Sierra Leone · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-694-A9262EE874 | [ndma.gov.sl](https://ndma.gov.sl/wp-content/uploads/2024/10/Preparedness-Response-and-Recovery-Plan-for-Sierra-Leone.pdf) | Sierra Leone · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-694-FCFE722C5A | [mocti.gov.sl](https://mocti.gov.sl/the-ministry-of-communication-technology-and-innovation-mocti-in-collaboration-with-the-world-bank-group-is-developing-sierra-leones-first-ever-national-ai-strategy/) | Sierra Leone · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-702-A8B7526FB8 | [judiciary.gov.sg](https://www.judiciary.gov.sg/judgments) | Singapore · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-702-FB40A943D0 | [Canada travel advice · Singapore](https://travel.gc.ca/destinations/singapore) | Singapore · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-702-EC7A6A584A | [UK FCDO travel advice · Singapore](https://www.gov.uk/foreign-travel-advice/singapore) | Singapore · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-702-AD6D07ECF0 | [mfa.gov.sg](https://www.mfa.gov.sg/travelling-overseas/travel-advisories-notices-and-visa-information/india/) | Singapore · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-702-67FB5E3B13 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/singapore) | Singapore · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-702-B2A36BE177 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/702/MaritimeProfile702.pdf) | Singapore · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-702-EC39F1337E | [extranet.who.int](https://extranet.who.int/sph/country/singapore) | Singapore · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-702-210B183F21 | [WHO country portal · Singapore](https://www.who.int/countries/sgp) | Singapore · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-702-F173877C2A | [pub.gov.sg](https://www.pub.gov.sg/-/media/PUB/PDF/SG-Drinking-Water-Quality.pdf) | Singapore · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-702-CDFD243A57 | [sfa.gov.sg](https://www.sfa.gov.sg/docs/default-source/legislation/food-safety-and-security-act/guidelines-on-drinking-water-management-plan.pdf) | Singapore · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-702-235F705545 | [sfa.gov.sg](https://www.sfa.gov.sg/legislation/food-safety-and-security-act) | Singapore · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-702-B50E029CB5 | [gov.sg](https://www.gov.sg/explainers/singapore-fight-against-misinformation/) | Singapore · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-702-B4461BCFD8 | [unfpa.org](https://www.unfpa.org/es/data/world-population/SG) | Singapore · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-702-8F355F360D | [ask.gov.sg](https://ask.gov.sg/moh/questions/clu6lx3rt00bs314rjki2suy8) | Singapore · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-702-65F259272F | [enterprisesg.gov.sg](https://www.enterprisesg.gov.sg/-/media/esg/files/blog/be-prepared-for-uncertainty-with-a-business-continuity-plan/bcm-info-sheet.pdf) | Singapore · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-702-01F7004A2A | [mas.gov.sg](https://www.mas.gov.sg/-/media/MAS/News-and-Publications/Consultation-Papers/Consultation-Paper-on-Proposed-Revisions-to-Business-Continuity-Management-Guidelines.pdf) | Singapore · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-702-9B015327B3 | [mas.gov.sg](https://www.mas.gov.sg/-/media/mas/regulations-and-financial-stability/regulatory-and-supervisory-framework/risk-management/bcm-guidelines/bcm-guidelines-june-2022.pdf) | Singapore · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-702-B27CB8B013 | [mom.gov.sg](https://www.mom.gov.sg/-/media/mom/documents/employment-practices/sgsecure/bulletin/2021-bulletins/sgsecurebulletin_business_continuity_amidst_disruption.pdf) | Singapore · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-702-3254DDD205 | [mom.gov.sg](https://www.mom.gov.sg/employment-practices/sgsecure/resources/business-continuity-planning) | Singapore · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-702-4E2AFB189D | [mom.gov.sg](https://www.mom.gov.sg/employment-practices/tripartism-in-singapore/tripartite-guidelines-and-advisories/advisory-on-business-continuity-plan) | Singapore · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-702-527E885C32 | [mddi.gov.sg](https://www.mddi.gov.sg/newsroom/national-artificial-intelligence-strategy-unveiled/) | Singapore · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-702-5E7B1FDDA2 | [mddi.gov.sg](https://www.mddi.gov.sg/newsroom/update-to-singapore-s-national-ai-strategy--refreshed-priorities-to-harness-ai-for-the-public-good-factsheet/) | Singapore · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-534-59AD7ED1FC | [Canada travel advice · Sint Maarten](https://travel.gc.ca/destinations/sint-maarten) | Sint Maarten (Dutch part) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-534-1A69E665A2 | [UK FCDO travel advice · Sint Maarten](https://www.gov.uk/foreign-travel-advice/sint-maarten) | Sint Maarten (Dutch part) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-534-18EB06EBA4 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/534/MaritimeProfile534.pdf) | Sint Maarten (Dutch part) · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-534-A6E3C1F69D | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/534/index.html) | Sint Maarten (Dutch part) · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-534-D888BFE055 | [unfpa.org](https://www.unfpa.org/data/world-population/SX) | Sint Maarten (Dutch part) · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-703-ACEEA5305E | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/slovakia/industrial-action-and-disputes) | Slovakia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-703-C655BE5ADE | [e-justice.europa.eu](https://e-justice.europa.eu/topics/legislation-and-case-law/national-legislation/sk_en) | Slovakia · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-703-B66B1E52EB | [Canada travel advice · Slovakia](https://travel.gc.ca/destinations/slovakia) | Slovakia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-703-BF09B8D6C7 | [UK FCDO travel advice · Slovakia](https://www.gov.uk/foreign-travel-advice/slovakia) | Slovakia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-703-72EF6519B3 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/slovakia) | Slovakia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-703-AD599C5799 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/703/index.html) | Slovakia · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-703-E1991D1C8D | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/slovakia-health-system-review-2025) | Slovakia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-703-CAAF8CBAEE | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/slovakia-country-health-profile-2025) | Slovakia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-703-49E3EAB629 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/slovakia/) | Slovakia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-703-CA9D153591 | [WHO country portal · Slovakia](https://www.who.int/countries/svk) | Slovakia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-703-2294291A9E | [who.int](https://www.who.int/publications/i/item/WHO-HEP-ECH-CCH-21.01.11) | Slovakia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-703-3405390462 | [who.int](https://www.who.int/slovakia/publications/i/item/WHO-EURO-2026-13778-53552-84188) | Slovakia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-703-F25CBCC2AC | [unfpa.org](https://www.unfpa.org/data/world-population/SK) | Slovakia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-705-9AE75C871B | [eurofound.europa.eu](https://www.eurofound.europa.eu/default/countries/slovenia/industrial-action-and-disputes) | Slovenia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-705-506F124684 | [spot.gov.si](https://spot.gov.si/en/info/company-registration/how-to-register-a-company-in-slovenia) | Slovenia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-705-B06F6E2C22 | [gov.si](https://www.gov.si/en/state-administration/ministries/ministry-of-foreign-and-european-affairs/about-the-ministry/directorate-for-international-law-and-multilateral-affairs/diplomatic-protocol/) | Slovenia · D08 Diplomatic intelligence | IDX · web · Unvetted Candidate |
+| CT-705-A0532E1FFD | [Canada travel advice · Slovenia](https://travel.gc.ca/destinations/slovenia) | Slovenia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-705-97BA6C892F | [UK FCDO travel advice · Slovenia](https://www.gov.uk/foreign-travel-advice/slovenia) | Slovenia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-705-8137BABBFE | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/slovenia) | Slovenia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-705-E0C5E85E39 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/705/index.html) | Slovenia · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-705-FD3B5C2B5C | [spot.gov.si](https://spot.gov.si/en/activities-and-professions/activities/railway-passenger-transport) | Slovenia · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-705-7D6C8FABFB | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2023pdf/chp-slovenia.pdf) | Slovenia · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-705-D9E7B340CB | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/Slovenia-country-health-profile-2023) | Slovenia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-705-AD3AF5761A | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/slovenia/) | Slovenia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-705-F646C6B6A3 | [WHO country portal · Slovenia](https://www.who.int/countries/svn) | Slovenia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-705-8F333FA598 | [who.int](https://www.who.int/europe/publications/i/item/9789289062275) | Slovenia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-705-91F8E13D28 | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84189) | Slovenia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-705-EFE02148A2 | [unfpa.org](https://www.unfpa.org/es/data/world-population/SI) | Slovenia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-090-3124C4C7BA | [Canada travel advice · Solomon Islands](https://travel.gc.ca/destinations/solomon-islands) | Solomon Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-090-85F1643C2A | [UK FCDO travel advice · Solomon Islands](https://www.gov.uk/foreign-travel-advice/solomon-islands) | Solomon Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-090-87D7461635 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/solomon-islands) | Solomon Islands · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-090-01FEEDA8AA | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/090/index.html) | Solomon Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-090-9EA91B11E9 | [WHO country portal · Solomon Islands](https://www.who.int/countries/slb) | Solomon Islands · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-090-ACE3008737 | [who.int](https://www.who.int/publications/m/item/environmental-health-slb-2025-country-profile) | Solomon Islands · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-090-BE8B537FED | [who.int](https://www.who.int/publications/m/item/health-and-climate-change-country-profile-2020-solomon-islands) | Solomon Islands · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-090-9484F1AA99 | [rsipf.gov.sb](https://www.rsipf.gov.sb/sites/default/files/20260320-Media%20Release-Police%20urge%20the%20public%20to%20refrain%20from%20circulating%20AI-generated%20false%20images%20and%20misinformation-Final-DR.pdf) | Solomon Islands · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-090-F32A39C3A5 | [labour.gov.sb](https://www.labour.gov.sb/our-work/occupational-health-and-safety/) | Solomon Islands · D27 Human factors | PAGE · web · Unvetted Candidate |
+| CT-706-7B61518420 | [ebusiness.gov.so](https://ebusiness.gov.so/) | Somalia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-706-E967683D33 | [moci.gov.so](https://moci.gov.so/en/departments/licensing-business-registration/) | Somalia · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-706-5DA6C62F36 | [Canada travel advice · Somalia](https://travel.gc.ca/destinations/somalia) | Somalia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-706-25214EAB72 | [UK FCDO travel advice · Somalia](https://www.gov.uk/foreign-travel-advice/somalia) | Somalia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-706-A0B34A7042 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/somalia) | Somalia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-706-43B4324504 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/706/MaritimeProfile706.pdf) | Somalia · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-706-A41E4EDAE6 | [extranet.who.int](https://extranet.who.int/sph/country/somalia) | Somalia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-706-E037738D51 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/somalia) | Somalia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-706-0ADD97AB5E | [emro.who.int](https://www.emro.who.int/images/stories/ehealth/documents/somalia-ehealth-country-profile.pdf) | Somalia · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-706-474FD72EB6 | [WHO country portal · Somalia](https://www.who.int/countries/som) | Somalia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-706-0332DEE27B | [who.int](https://www.who.int/publications/m/item/public-health-situation-analysis---somalia) | Somalia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-706-AA37E8C505 | [go.ifrc.org](https://go.ifrc.org/emergencies/7660) | Somalia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-706-EEC364DCFA | [unfpa.org](https://www.unfpa.org/data/world-population/SO) | Somalia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-706-F2B005EF9C | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099618001282524663) | Somalia · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-710-821E0863B1 | [policesecretariat.gov.za](https://www.policesecretariat.gov.za/sites/default/files/publications/ICVPS%20Pamphlet%208%20pages.pdf) | South Africa · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-710-39B2FC953F | [westerncape.gov.za](https://www.westerncape.gov.za/community-safety/article/western-cape-government-rolls-out-community-level-safety-and-development-programme-0) | South Africa · D01 Protective intelligence | PAGE · web · Unvetted Candidate |
+| CT-710-4A72BA4B52 | [gov.za](https://www.gov.za/news/speeches/acting%C2%A0minister-firoz-cachalia-fourth%C2%A0quarter%C2%A0crime%C2%A0statistics-22-may-2026) | South Africa · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-710-553D32B2C3 | [gov.za](https://www.gov.za/news/speeches/acting-minister-firoz-cachalia-release-second-quarter-crime-statistics-20-nov-2026) | South Africa · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-710-CE3F41A183 | [saps.gov.za](https://www.saps.gov.za/services/downloads/annual_crime_report/SAPS_2023_24_Annual%20Crime%20Report_JG25.pdf) | South Africa · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-710-34B597D45D | [Canada travel advice · South Africa](https://travel.gc.ca/destinations/south-africa) | South Africa · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-710-F39D96D207 | [UK FCDO travel advice · South Africa](https://www.gov.uk/foreign-travel-advice/south-africa) | South Africa · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-710-653244661A | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/south-africa) | South Africa · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-710-A7D496A19C | [extranet.who.int](https://extranet.who.int/sph/country/south-africa) | South Africa · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-710-6CAE2B583E | [WHO country portal · South Africa](https://www.who.int/countries/zaf) | South Africa · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-710-3E9D841CEA | [ndmc.gov.za](https://www.ndmc.gov.za/Home/WhatWeDo) | South Africa · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-710-5FACA2E6F1 | [gov.za](https://www.gov.za/news/media-statements/nyda-warns-against-misinformation-and-fraudulent-online-behaviour-26-aug-2025) | South Africa · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-710-C15EAFAD93 | [sanews.gov.za](https://www.sanews.gov.za/south-africa/government-outlines-measures-combat-fake-news-and-ai-driven-misinformation) | South Africa · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-710-FFDE1070B8 | [unfpa.org](https://www.unfpa.org/data/world-population/ZA) | South Africa · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-710-8F8F8B7308 | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099742311072334460) | South Africa · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-239-56626BC202 | [UK FCDO travel advice · South Georgia and the South Sandwich Islands](https://www.gov.uk/foreign-travel-advice/south-georgia-and-south-sandwich-islands) | South Georgia and the South Sandwich Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-239-C542789426 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/239/MaritimeProfile239.pdf) | South Georgia and the South Sandwich Islands · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-239-195C2874D8 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/239/index.html) | South Georgia and the South Sandwich Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-728-880DC436E9 | [unicef.org](https://www.unicef.org/southsudan/stories/violence-prevention-and-reduction-creating-trust-among-youth-and-adolescent-labelled-gangs) | South Sudan · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-728-E607716A55 | [nec.gov.ss](https://nec.gov.ss/frequently-asked-questions/) | South Sudan · D02 Geopolitical intelligence | LIMIT · web · Unvetted Candidate |
+| CT-728-E74FEC277E | [ppc.gov.ss](https://ppc.gov.ss/election-bodies-warn-funding-shortages-insecurity-threaten-december-polls/) | South Sudan · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-728-99549508F7 | [beta.nbs.gov.ss](https://beta.nbs.gov.ss/Crime_Statistics/) | South Sudan · D04 Criminal intelligence | LIMIT · web · Unvetted Candidate |
+| CT-728-7DCFD36B89 | [Canada travel advice · South Sudan](https://travel.gc.ca/destinations/south-sudan) | South Sudan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-728-F862072016 | [UK FCDO travel advice · South Sudan](https://www.gov.uk/foreign-travel-advice/south-sudan) | South Sudan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-728-07E868C953 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/south-sudan) | South Sudan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-728-44D99F1AAA | [extranet.who.int](https://extranet.who.int/sph/country/south-sudan) | South Sudan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-728-78393A1865 | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/south-sudan) | South Sudan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-728-729E21B079 | [WHO country portal · South Sudan](https://www.who.int/countries/ssd) | South Sudan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-728-43E741AE25 | [fao.org](https://www.fao.org/markets-and-trade/do-not-touch/all-widgets/special-report--2024-fao-wfp-crop-and-food-security-assessment-mission-%28cfsam%29-to-the-republic-of-south-sudan/en) | South Sudan · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-728-F117C5C93B | [jcc.gov.ss](https://jcc.gov.ss/en/services/building-permits) | South Sudan · D19 Facility intelligence | PAGE · web · Unvetted Candidate |
+| CT-728-E3C0A77361 | [undp.org](https://www.undp.org/south-sudan/stories/tackling-misinformation-hatefreesouthsudan-during-covid-19) | South Sudan · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-728-E19B368A87 | [ssma.gov.ss](https://ssma.gov.ss/fact-check/submit) | South Sudan · D22 Media verification | PAGE · web · Unvetted Candidate |
+| CT-728-87388E0B57 | [ssma.gov.ss](https://www.ssma.gov.ss/fact-check) | South Sudan · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-728-58ECC07EA2 | [unesco.org](https://www.unesco.org/en/articles/safeguarding-future-how-media-and-information-literacy-can-curb-online-harm-south-sudan) | South Sudan · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-728-44906C3691 | [nbs.gov.ss](https://nbs.gov.ss/surveys/Population_Census.php) | South Sudan · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-728-44D8DB68EC | [unfpa.org](https://www.unfpa.org/data/world-population/SS) | South Sudan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-724-07316DBF0D | [lamoncloa.gob.es](https://www.lamoncloa.gob.es/presidente/actividades/paginas/2026/051026-sanchez-convocatoria-elecciones.aspx) | Spain · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-724-52D5F00E03 | [digital.gob.es](https://digital.gob.es/funcion-publica/dgfp/relaciones-laborales/dialogo-social/seguimiento-huelgas-personal-age) | Spain · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-724-2CEEFCE401 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/ES.html) | Spain · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-724-601AB06F74 | [eurofound.europa.eu](https://www.eurofound.europa.eu/es/countries/spain/industrial-action-and-disputes) | Spain · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-724-AF6D41E368 | [mjusticia.gob.es](https://www.mjusticia.gob.es/ciudadania/registros/propiedad-mercantiles/registro-mercantil) | Spain · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-724-5E137217B3 | [Canada travel advice · Canary Islands](https://travel.gc.ca/destinations/canary-islands) | Spain · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-724-D64BA03951 | [Canada travel advice · Spain](https://travel.gc.ca/destinations/spain) | Spain · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-724-E3C6711BC4 | [UK FCDO travel advice · Spain](https://www.gov.uk/foreign-travel-advice/spain) | Spain · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-724-3C635BC7B7 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/spain) | Spain · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-724-7795CB3CE7 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/724/MaritimeProfile724.pdf) | Spain · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-724-1413969889 | [miteco.gob.es](https://www.miteco.gob.es/content/dam/miteco/es/calidad-y-evaluacion-ambiental/sgalsi/atm%C3%B3sfera-y-calidad-del-aire/infograf%C3%ADas-calidad-del-aire/Infografia%20VISORES%20WEB.pdf) | Spain · D13 Environmental intelligence | IDX · PDF · Unvetted Candidate |
+| CT-724-8A39915874 | [miteco.gob.es](https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/atmosfera-y-calidad-del-aire/visualizacion-datos-calidad-del-aire.html) | Spain · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-724-61932DE9CA | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/spain-2024/introduction) | Spain · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-724-292D6C6EC1 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/spain-health-system-review-2024) | Spain · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-724-ED12153837 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/spain-country-health-profile-2023) | Spain · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-724-C10B994F4A | [WHO country portal · Spain](https://www.who.int/countries/esp) | Spain · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-724-D42C4C2905 | [who.int](https://www.who.int/europe/publications/health-impact-2024-spa-country-profile) | Spain · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-724-AD309BAD9E | [who.int](https://www.who.int/publications/m/item/environmental-health-esp-2025-country-profile) | Spain · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-724-55442DEF2B | [who.int](https://www.who.int/spain/publications/i/item/WHO-EURO-2026-13778-53552-84190) | Spain · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-144-A321CEE135 | [track.unodc.org](https://track.unodc.org/uploads/documents/corruption/WG-Prevention/Art_11_Judicial_and_prosecutorial_integrity/Sri_Lanka.pdf) | Sri Lanka · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-144-AED52BAC69 | [cbsl.gov.lk](https://www.cbsl.gov.lk/en/publications/Economic-and-Financial-Reports/Financial-System-Stability-Review) | Sri Lanka · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-144-B9ACC75CC0 | [Canada travel advice · Sri Lanka](https://travel.gc.ca/destinations/sri-lanka) | Sri Lanka · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-144-EA553DBFA5 | [UK FCDO travel advice · Sri Lanka](https://www.gov.uk/foreign-travel-advice/sri-lanka) | Sri Lanka · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-144-9703C83B54 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/sri-lanka) | Sri Lanka · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-144-0CE4AA2702 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/144/MaritimeProfile144.pdf) | Sri Lanka · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-144-2A01E3DB90 | [extranet.who.int](https://extranet.who.int/sph/country/sri-lanka) | Sri Lanka · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-144-15E3675557 | [WHO country portal · Sri Lanka](https://www.who.int/countries/lka) | Sri Lanka · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-144-337AAAF940 | [ifrc.org](https://www.ifrc.org/emergency/sri-lanka-tropical-cyclone-ditwah) | Sri Lanka · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-144-A71C2DB913 | [ifrc.org](https://www.ifrc.org/press-release/ifrc-launches-emergency-appeal-sri-lanka-faces-worst-floods-decades) | Sri Lanka · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-144-C592A663DD | [statistics.gov.lk](https://www.statistics.gov.lk/Resource/en/Population/CPH_2024/CPH2024_Exe_Eng.pdf) | Sri Lanka · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-144-2ABF09FA5B | [unfpa.org](https://www.unfpa.org/data/world-population/LK) | Sri Lanka · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-144-96662328B5 | [ilo.org](https://www.ilo.org/publications/business-continuity-plan-disaster-mitigation-and-building-resilience-basic) | Sri Lanka · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-144-FD15C55426 | [mot.gov.lk](https://mot.gov.lk/assets/files/National_AI_strategy_Annexes-a07a4000e1cb01b59a67dcf0dae77f15.pdf) | Sri Lanka · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-144-F45B4BCE48 | [mot.gov.lk](https://mot.gov.lk/assets/files/National_AI_strategy_for_Sri_Lanka-08a88c78d541a0746aeb8c71ed312231.pdf) | Sri Lanka · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-275-3C382E8929 | [nmg.gov.ps](https://nmg.gov.ps/page-2234.html) | State of Palestine · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-275-2DC50CEDDD | [idea.int](https://www.idea.int/blog/qa-ashraf-shuaibi-ceo-central-elections-commission-electoral-resilience-palestine) | State of Palestine · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-275-9ADB85D6E4 | [dftp.gov.ps](https://dftp.gov.ps/uploads/1634454257.pdf) | State of Palestine · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-275-9E16F0AEE5 | [mjr.ogb.gov.ps](https://mjr.ogb.gov.ps/JudicialDecisions) | State of Palestine · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-275-B1118768DA | [UK FCDO travel advice · Palestine](https://www.gov.uk/foreign-travel-advice/palestine) | State of Palestine · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-275-624B3F921E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/palestine) | State of Palestine · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-275-4737628FEB | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/275/MaritimeProfile275.pdf) | State of Palestine · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-275-588DE7E318 | [emro.who.int](https://www.emro.who.int/images/stories/health-topics/uhc/documents/palestine_phccp.pdf) | State of Palestine · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-275-FB84B482C3 | [moh.gov.ps](https://www.moh.gov.ps/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9/) | State of Palestine · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-275-8E2A36415F | [pcbs.gov.ps](https://www.pcbs.gov.ps/Downloads/book2632.pdf) | State of Palestine · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-275-FC3EE131ED | [unfpa.org](https://www.unfpa.org/es/data/world-population/PS) | State of Palestine · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-275-79D4E510AD | [mol.gov.ps](https://mol.gov.ps/uploads/STRATEGIES/16021443240.pdf) | State of Palestine · D29 Historical incident intelligence | IDX · PDF · Unvetted Candidate |
+| CT-729-2A41675627 | [moj.gov.sd](https://moj.gov.sd/sudanlaws/epub/EPUB/xhtml/s5mpqq.html) | Sudan · D06 Investigative research | PAGE · web · Unvetted Candidate |
+| CT-729-6D949E2712 | [sj.gov.sd](https://sj.gov.sd/en/%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA) | Sudan · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-729-E962F2F2E7 | [cbos.gov.sd](https://cbos.gov.sd/sites/default/files/masrafi_58_0.pdf) | Sudan · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-729-412D48F3EE | [Canada travel advice · Sudan](https://travel.gc.ca/destinations/sudan) | Sudan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-729-B0DED590BA | [UK FCDO travel advice · Sudan](https://www.gov.uk/foreign-travel-advice/sudan) | Sudan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-729-542493F2A5 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/sudan) | Sudan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-729-6DB586F2FB | [spcs.gov.sd](https://spcs.gov.sd/web/fn/) | Sudan · D10 Maritime intelligence | PAGE · web · Unvetted Candidate |
+| CT-729-86422F5A33 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/729/MaritimeProfile729.pdf) | Sudan · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-729-4E644A83CE | [sudanrailways.gov.sd](https://sudanrailways.gov.sd/Travel) | Sudan · D11 Rail transportation | PAGE · web · Unvetted Candidate |
+| CT-729-273F97D680 | [sudanrailways.gov.sd](https://www.sudanrailways.gov.sd/About) | Sudan · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-729-412D839AB3 | [extranet.who.int](https://extranet.who.int/sph/country/sudan) | Sudan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-729-38E84B6A4F | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/sudan) | Sudan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-729-26A99F61EA | [emro.who.int](https://www.emro.who.int/images/stories/ehealth/documents/sudan-ehealth-country-profile.pdf) | Sudan · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-729-9093B7F7DA | [WHO country portal · Sudan](https://www.who.int/countries/sdn) | Sudan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-729-730F13F353 | [who.int](https://www.who.int/publications/m/item/public-health-situation-analysis---sudan-conflict-and-complex-emergency) | Sudan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-729-96B68E210C | [who.int](https://www.who.int/publications/m/item/sudan--who-health-emergency-appeal-2025) | Sudan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-729-BEC40E9CC3 | [go.ifrc.org](https://go.ifrc.org/emergencies/6414) | Sudan · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-729-3AAFE9BC89 | [fao.org](https://www.fao.org/fileadmin/user_upload/sifsia/docs/FS%20in%20White%20Nile%20State.pdf) | Sudan · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-729-4600EFB7FE | [unfpa.org](https://www.unfpa.org/data/world-population/SD) | Sudan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-729-AB67455C9C | [cbos.gov.sd](https://cbos.gov.sd/sites/default/files/financial_inst_book_01.pdf) | Sudan · D26 Insurance and loss intelligence | IDX · PDF · Unvetted Candidate |
+| CT-740-58A5786BCC | [Canada travel advice · Suriname](https://travel.gc.ca/destinations/suriname) | Suriname · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-740-78AB4B672B | [UK FCDO travel advice · Suriname](https://www.gov.uk/foreign-travel-advice/suriname) | Suriname · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-740-0721FC1928 | [WHO country portal · Suriname](https://www.who.int/countries/sur) | Suriname · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-740-172EF71AA9 | [unfpa.org](https://www.unfpa.org/data/world-population/SR) | Suriname · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-744-6E3519C2FB | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/744/index.html) | Svalbard and Jan Mayen Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-744-F15BAE2BF8 | [Public authority · Governor of Svalbard](https://www.sysselmesteren.no/en) | Svalbard and Jan Mayen Islands · D24 Community intelligence | PAGE · web · Unvetted Candidate |
+| CT-752-0BDDCE3122 | [eurofound.europa.eu](https://www.eurofound.europa.eu/en/countries/sweden/industrial-action-and-disputes) | Sweden · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-752-5DBFAD9852 | [Canada travel advice · Sweden](https://travel.gc.ca/destinations/sweden) | Sweden · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-752-AB5718D937 | [UK FCDO travel advice · Sweden](https://www.gov.uk/foreign-travel-advice/sweden) | Sweden · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-752-07EC5B7536 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/sweden) | Sweden · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-752-178B6B7F00 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/752/MaritimeProfile752.pdf) | Sweden · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-752-3F49856DA9 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/sweden/) | Sweden · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-752-11A85A1937 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-synthesis-report-final-web-2-fixed.pdf) | Sweden · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-752-88AD635F4C | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/m/Sweden-country-health-profile-2023) | Sweden · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-752-B3B4841EE5 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/sweden/) | Sweden · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-752-B2523E06BD | [WHO country portal · Sweden](https://www.who.int/countries/swe) | Sweden · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-752-F42542F064 | [who.int](https://www.who.int/europe/publications/health-impact-2024-swe-country-profile) | Sweden · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-752-2026322700 | [who.int](https://www.who.int/sweden/publications/i/item/WHO-EURO-2026-13778-53552-84191) | Sweden · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-752-A48A7D276C | [unfpa.org](https://www.unfpa.org/data/world-population/SE) | Sweden · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-756-6A2B1064DD | [kmu.admin.ch](https://www.kmu.admin.ch/en/labor-disputes) | Switzerland · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-756-3287690F18 | [statistik.admin.ch](https://statistik.admin.ch/fr/themes/criminalite-droit-penal) | Switzerland · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-756-B1FC40E00E | [Canada travel advice · Switzerland](https://travel.gc.ca/destinations/switzerland) | Switzerland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-756-D3D53937DC | [UK FCDO travel advice · Switzerland](https://www.gov.uk/foreign-travel-advice/switzerland) | Switzerland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-756-C36E98A557 | [WHO country portal · Switzerland](https://www.who.int/countries/che) | Switzerland · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-756-3031D24874 | [sepos.admin.ch](https://www.sepos.admin.ch/en/influencing-activities-disinformation) | Switzerland · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-756-47268A32D3 | [efk.admin.ch](https://www.efk.admin.ch/en/audit/business-continuity-management-of-skyguide/) | Switzerland · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-760-72524E4EF7 | [Canada travel advice · Syria](https://travel.gc.ca/destinations/syria) | Syrian Arab Republic · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-760-951970D7EA | [UK FCDO travel advice · Syria](https://www.gov.uk/foreign-travel-advice/syria) | Syrian Arab Republic · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-760-8409F18CD2 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/syria) | Syrian Arab Republic · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-760-FE5696C730 | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099062926222084889) | Syrian Arab Republic · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-760-F3F5B6D27A | [cdn.who.int](https://cdn.who.int/media/docs/default-source/2021-dha-docs/phsa-syria-230725.pdf) | Syrian Arab Republic · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-760-E29E3B8EAC | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/syria-whole-of-syria) | Syrian Arab Republic · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-760-DEECD692B9 | [WHO country portal · Syrian Arab Republic](https://www.who.int/countries/syr) | Syrian Arab Republic · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-XT-E3C5EA0CEC | [Canada travel advice · Taiwan](https://travel.gc.ca/destinations/taiwan) | Taiwan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-XT-04BA1270E6 | [UK FCDO travel advice · Taiwan](https://www.gov.uk/foreign-travel-advice/taiwan) | Taiwan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-762-F8F60F41E8 | [Canada travel advice · Tajikistan](https://travel.gc.ca/destinations/tajikistan) | Tajikistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-762-523C350FF5 | [UK FCDO travel advice · Tajikistan](https://www.gov.uk/foreign-travel-advice/tajikistan) | Tajikistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-762-11B1939F9E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/tajikistan) | Tajikistan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-762-4C94FA3214 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/762/index.html) | Tajikistan · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-762-55357922CC | [airquality.meteo.tj](https://airquality.meteo.tj/) | Tajikistan · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-762-A2DAE198B9 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/docs/librariesprovider3/publicationsnew/tajikistan---hsia-one-pager.pdf) | Tajikistan · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-762-1D0DE61E45 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-tajikistan-2024) | Tajikistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-762-6663F61ABE | [WHO country portal · Tajikistan](https://www.who.int/countries/tjk) | Tajikistan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-762-61A4C2A3DC | [who.int](https://www.who.int/tajikistan/publications/i/item/WHO-EURO-2026-13778-53552-84193) | Tajikistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-762-CE6E8431DC | [unfpa.org](https://www.unfpa.org/data/world-population/TJ) | Tajikistan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-762-9FBD462C80 | [documents1.worldbank.org](https://documents1.worldbank.org/curated/en/407701574229572325/pdf/Disaster-Risk-Finance-Country-Note-Tajikistan.pdf) | Tajikistan · D26 Insurance and loss intelligence | IDX · PDF · Unvetted Candidate |
+| CT-762-E6FF402A46 | [ifrc.org](https://www.ifrc.org/evaluation/tajikistan-dref-operations-evaluation) | Tajikistan · D29 Historical incident intelligence | IDX · web · Unvetted Candidate |
+| CT-764-01A4631344 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/TH.html) | Thailand · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-764-F531E0F3F3 | [Canada travel advice · Thailand](https://travel.gc.ca/destinations/thailand) | Thailand · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-764-31845AED91 | [UK FCDO travel advice · Thailand](https://www.gov.uk/foreign-travel-advice/thailand) | Thailand · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-764-6FDC7CADE4 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/thailand) | Thailand · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-764-13BC790F3B | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/764/MaritimeProfile764.pdf) | Thailand · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-764-45016AADC5 | [ddc.moph.go.th](https://ddc.moph.go.th/eng/) | Thailand · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-764-72ACB310BC | [tdr.who.int](https://tdr.who.int/publications/i/item/9789290620457) | Thailand · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-764-3F683D97C1 | [WHO country portal · Thailand](https://www.who.int/countries/tha) | Thailand · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-764-C3A310A656 | [who.int](https://www.who.int/publications/i/item/9789240000179) | Thailand · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-764-2E6400F76E | [fao.org](https://www.fao.org/sustainable-development-goals-data-portal/SDGevents/events-detail/national-training-workshop-on-food-security-sdg-indicators-%282.1.1---2.1.2%29-%28bangkok--thailand%29/en) | Thailand · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-764-404A9A4095 | [qa.thailand.go.th](https://qa.thailand.go.th/issue-focus-detail/-----5----) | Thailand · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-764-D4FBCEECDC | [unfpa.org](https://www.unfpa.org/data/world-population/TH) | Thailand · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-764-253C25D07E | [itcenter.cdd.go.th](https://itcenter.cdd.go.th/th/content/category/detail/id/47/iid/332204) | Thailand · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-764-6FF53C3565 | [unesco.org](https://www.unesco.org/en/articles/ai-readiness-assessment-methodology-thailand) | Thailand · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-626-82BBEA4634 | [unicef.org](https://www.unicef.org/timorleste/stories/enough-waiting-five-actions-timor-leste-must-take-now-end-violence-against-girls-and-women) | Timor-Leste · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-626-BF5773F996 | [Canada travel advice · Timor-Leste (East Timor)](https://travel.gc.ca/destinations/timor-leste-east-timor) | Timor-Leste · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-626-660EC9B4FE | [UK FCDO travel advice · Timor-Leste](https://www.gov.uk/foreign-travel-advice/timor-leste) | Timor-Leste · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-626-BC23F3958E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/timor-leste) | Timor-Leste · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-626-B013163403 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/626/MaritimeProfile626.pdf) | Timor-Leste · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-626-E0C32D16FD | [dnmg.gov.tl](https://dnmg.gov.tl/pt/air-quality/) | Timor-Leste · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-626-3350F39B37 | [extranet.who.int](https://extranet.who.int/sph/country/timor-leste) | Timor-Leste · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-626-D588303289 | [WHO country portal · Timor-Leste](https://www.who.int/countries/tls) | Timor-Leste · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-626-271ABE07D8 | [timor-leste.gov.tl](https://timor-leste.gov.tl/wp-content/uploads/2026/10/Relat%C3%B3rio-final-vers%C3%A3o-portugu%C3%AAs-PED-2011-2030_compressed-12.pdf) | Timor-Leste · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-626-136786CC06 | [timor-leste.unfpa.org](https://timor-leste.unfpa.org/en/publications/timor-leste-population-and-housing-census-2022) | Timor-Leste · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-626-3873235DD5 | [timor-leste.unfpa.org](https://timor-leste.unfpa.org/sites/default/files/pub-pdf/censuspreliminaryresults2022_4.pdf) | Timor-Leste · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-768-009E09A382 | [finances.gouv.tg](https://finances.gouv.tg/unanimite-au-senat-pour-renforcer-la-stabilite-financiere/) | Togo · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-768-55161F5186 | [Canada travel advice · Togo](https://travel.gc.ca/destinations/togo) | Togo · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-768-0D58F04683 | [UK FCDO travel advice · Togo](https://www.gov.uk/foreign-travel-advice/togo) | Togo · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-768-7D89BC4CFE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/768/MaritimeProfile768.pdf) | Togo · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-768-AE58E3B365 | [WHO country portal · Togo](https://www.who.int/countries/tgo) | Togo · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-768-B78FCD57BF | [who.int](https://www.who.int/publications/m/item/environmental-health-tgo-2025-country-profile) | Togo · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-768-8D698E562C | [fao.org](https://www.fao.org/fileadmin/templates/ess/documents/food_security_statistics/country_profiles/en/Togo_e.pdf) | Togo · D18 Food and water security | IDX · PDF · Unvetted Candidate |
+| CT-768-8F6E59CD71 | [jo.gouv.tg](https://jo.gouv.tg/apropos) | Togo · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-768-EB127EE7B1 | [jo.gouv.tg](https://jo.gouv.tg/derniers_textes_publies) | Togo · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-768-D196E42FE1 | [finances.gouv.tg](https://finances.gouv.tg/presentation-des-resultats-globaux-definitifs-du-cinquieme-recensement-general-de-la-population-et-de-lhabitat-rgph-5/) | Togo · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-768-5103B074F0 | [togo.unfpa.org](https://togo.unfpa.org/fr/topics/donn%C3%A9es-populations) | Togo · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-768-9BE0583C86 | [unfpa.org](https://www.unfpa.org/data/world-population/TG) | Togo · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-768-B54A688CC9 | [edusup.gouv.tg](https://edusup.gouv.tg/le-togo-lance-un-programme-national-de-formation-en-programmation-intelligence-artificielle-et-anglais-pour-ses-etudiants/) | Togo · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-772-A4D704CFA3 | [idea.int](https://www.idea.int/node/161691) | Tokelau · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-772-22614D59C4 | [Canada travel advice · Tokelau](https://travel.gc.ca/destinations/tokelau) | Tokelau · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-772-CAA4FF1013 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/772/index.html) | Tokelau · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-772-CDAE04665E | [extranet.who.int](https://extranet.who.int/cpcd/sites/default/files/public_file_repository/TKL_Tokelau_Department-of-Health-Strategic-Plan_2016-2020.pdf) | Tokelau · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-772-26E3BD5DAD | [who.int](https://www.who.int/tokelau/publications-detail/9789290616259) | Tokelau · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-772-A9948C030B | [who.int](https://www.who.int/westernpacific/articles/item/health-support-officer--tokelau) | Tokelau · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-772-12A2191459 | [pacific.unfpa.org](https://pacific.unfpa.org/sites/default/files/pub-pdf/web__140414_UNFPAPopulationandDevelopmentProfiles-PacificSub-RegionExtendedv1LRv2_0.pdf) | Tokelau · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-776-95CF87314A | [Canada travel advice · Tonga](https://travel.gc.ca/destinations/tonga) | Tonga · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-776-03ED8427A1 | [UK FCDO travel advice · Tonga](https://www.gov.uk/foreign-travel-advice/tonga) | Tonga · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-776-1961328A7D | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/pacific/tonga) | Tonga · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-776-C66A82C3CE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/776/MaritimeProfile776.pdf) | Tonga · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-776-DC5E2002DE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/776/index.html) | Tonga · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-776-5CD8864F1E | [undrr.org](https://www.undrr.org/resilient-infrastructure/tonga) | Tonga · D12 Infrastructure resilience | IDX · web · Unvetted Candidate |
+| CT-776-12D0B8283E | [extranet.who.int](https://extranet.who.int/sph/country/tonga) | Tonga · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-776-5B89ACC318 | [WHO country portal · Tonga](https://www.who.int/countries/ton) | Tonga · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-776-1574CD222B | [who.int](https://www.who.int/publications/i/item/9789290620334) | Tonga · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-776-98B2A385D1 | [met.gov.to](https://met.gov.to/index_files/national%20disaster%20plan.pdf) | Tonga · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-776-0A500BDD47 | [met.gov.to](https://met.gov.to/climate/) | Tonga · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-780-52FB0164B2 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/TT.html) | Trinidad and Tobago · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-780-F01D1B1444 | [ag.gov.tt](https://ag.gov.tt/rgd/registrar-general-companies-registry/) | Trinidad and Tobago · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-780-B3EBFCA994 | [legalaffairs.gov.tt](https://legalaffairs.gov.tt/forms.php) | Trinidad and Tobago · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-780-F7A2CAD439 | [legalaffairs.gov.tt](https://legalaffairs.gov.tt/incorpcompany.php) | Trinidad and Tobago · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-780-F8C0A45339 | [rgd.gov.tt](https://www.rgd.gov.tt/electronicreg.php) | Trinidad and Tobago · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-780-A6348A97BC | [rgd.gov.tt](https://www.rgd.gov.tt/faqs.php) | Trinidad and Tobago · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-780-348B3E0784 | [Canada travel advice · Trinidad and Tobago](https://travel.gc.ca/destinations/trinidad-and-tobago) | Trinidad and Tobago · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-780-FF79F8AAA5 | [UK FCDO travel advice · Trinidad and Tobago](https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago) | Trinidad and Tobago · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-780-D1A6DE4B26 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/trinidad-and-tobago) | Trinidad and Tobago · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-780-BB4CCB7AC6 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/780/MaritimeProfile780.pdf) | Trinidad and Tobago · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-780-4E20C84DC1 | [extranet.who.int](https://extranet.who.int/sph/country/trinidad-and-tobago) | Trinidad and Tobago · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-780-5642532BA3 | [WHO country portal · Trinidad and Tobago](https://www.who.int/countries/tto) | Trinidad and Tobago · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-780-0A055CF99E | [go.ifrc.org](https://go.ifrc.org/emergencies/6281/details) | Trinidad and Tobago · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-780-A30B3FB70A | [rdlg.gov.tt](https://rdlg.gov.tt/disaster-management/alerts-2/) | Trinidad and Tobago · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-780-38FFF0BF56 | [unfpa.org](https://www.unfpa.org/data/world-population/TT) | Trinidad and Tobago · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-780-04DAC4DEA5 | [cast.gov.tt](https://cast.gov.tt/meteorological-services-division-tobago/) | Trinidad and Tobago · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-780-6872841AE9 | [metoffice.gov.tt](https://www.metoffice.gov.tt/sites/default/files/learn/weatherandclimate/weather_climate_products.pdf) | Trinidad and Tobago · D25 Weather and climate | IDX · PDF · Unvetted Candidate |
+| CT-780-0BA7F2EDF4 | [mpu.gov.tt](https://www.mpu.gov.tt/meteorological-services-2/) | Trinidad and Tobago · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-788-353C4AE9A6 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/TN.html) | Tunisia · D03 Civil unrest and labor disruption | PAGE · web · Unvetted Candidate |
+| CT-788-7B7CC35A05 | [bct.gov.tn](https://www.bct.gov.tn/bct/siteprod/documents/RA_ang.pdf) | Tunisia · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-788-5342E305C1 | [bct.gov.tn](https://www.bct.gov.tn/bct/siteprod/documents/RA_fr.pdf) | Tunisia · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-788-03B838B8AA | [Canada travel advice · Tunisia](https://travel.gc.ca/destinations/tunisia) | Tunisia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-788-B045D4A6D8 | [UK FCDO travel advice · Tunisia](https://www.gov.uk/foreign-travel-advice/tunisia) | Tunisia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-788-28091C2C9A | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/tunisia) | Tunisia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-788-43185BBCBF | [extranet.who.int](https://extranet.who.int/sph/country/tunisia) | Tunisia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-788-ECFEB4CEDD | [emro.who.int](https://www.emro.who.int/images/stories/ehealth/documents/tunisia-ehealth-country-profile.pdf) | Tunisia · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-788-6B95DADB1B | [WHO country portal · Tunisia](https://www.who.int/countries/tun) | Tunisia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-788-DDBFE91BAF | [go.ifrc.org](https://go.ifrc.org/emergencies/7772/reports) | Tunisia · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-795-E30BE2A7B2 | [Canada travel advice · Turkmenistan](https://travel.gc.ca/destinations/turkmenistan) | Turkmenistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-795-FA8D752E17 | [UK FCDO travel advice · Turkmenistan](https://www.gov.uk/foreign-travel-advice/turkmenistan) | Turkmenistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-795-9F6EB61D4C | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/turkmenistan) | Turkmenistan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-795-B9D03E1820 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/795/MaritimeProfile795.pdf) | Turkmenistan · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-795-0BBB082E0E | [railway.gov.tm](https://railway.gov.tm/en/about) | Turkmenistan · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-795-EBB869B0D8 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/turkmenistan) | Turkmenistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-795-968A056CFC | [extranet.who.int](https://extranet.who.int/sph/country/turkmenistan) | Turkmenistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-795-0C807E28BF | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/turkmenistan/) | Turkmenistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-795-983A1ABC84 | [WHO country portal · Turkmenistan](https://www.who.int/countries/tkm) | Turkmenistan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-795-696991BCBE | [who.int](https://www.who.int/europe/publications/health-impact-2024-tkm-country-profile) | Turkmenistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-795-5A702C7030 | [who.int](https://www.who.int/publications/m/item/environmental-health-tkm-2025-country-profile) | Turkmenistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-795-C98EDB4759 | [who.int](https://www.who.int/turkmenistan/publications/i/item/WHO-EURO-2026-13778-53552-84195) | Turkmenistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-795-E4B2284110 | [stat.gov.tm](https://stat.gov.tm/en/population-census) | Turkmenistan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-795-C0A728D1DF | [turkmenistan.unfpa.org](https://turkmenistan.unfpa.org/en/publications/population-and-housing-census-2022-turkmenistan-frequently-asked-questions) | Turkmenistan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-795-5231678D73 | [stat.gov.tm](https://www.stat.gov.tm/population-census-pdfs/results/en/1.pdf) | Turkmenistan · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-795-3D41AF03F0 | [stat.gov.tm](https://www.stat.gov.tm/population-census-pdfs/results/en/introduction.pdf) | Turkmenistan · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-795-7E0C8D1ABA | [unfpa.org](https://www.unfpa.org/es/data/world-population/TM) | Turkmenistan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-795-1D1112280A | [uk.tmembassy.gov.tm](https://uk.tmembassy.gov.tm/index.php/en/news/168961) | Turkmenistan · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-795-9F32C13134 | [undp.org](https://www.undp.org/turkmenistan/press-releases/undp-supports-turkmenistan-development-national-artificial-intelligence-ai-strategy-sustainable-digital-transformation) | Turkmenistan · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-796-FA4FCF9AD3 | [gov.tc](https://gov.tc/stats/statistics/social/45-crime-statistics) | Turks and Caicos Islands · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-796-6128B56A8E | [imf.org](https://www.imf.org/external/pubs/ft/scr/2015/cr15282.pdf) | Turks and Caicos Islands · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-796-16407BB3EA | [Canada travel advice · Turks and Caicos Islands](https://travel.gc.ca/destinations/turks-and-caicos-islands) | Turks and Caicos Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-796-93E73B1192 | [UK FCDO travel advice · Turks and Caicos Islands](https://www.gov.uk/foreign-travel-advice/turks-and-caicos-islands) | Turks and Caicos Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-796-F2BFBE0EFA | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/796/MaritimeProfile796.pdf) | Turks and Caicos Islands · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-796-050DEAE7D6 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/796/index.html) | Turks and Caicos Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-796-3B465171C5 | [labourtribunal.gov.tc](https://www.labourtribunal.gov.tc/maritime/information-centre/marine-notices) | Turks and Caicos Islands · D10 Maritime intelligence | IDX · web · Unvetted Candidate |
+| CT-796-C81343CA10 | [unfpa.org](https://www.unfpa.org/data/world-population/TC) | Turks and Caicos Islands · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-798-2DE46B364D | [Canada travel advice · Tuvalu](https://travel.gc.ca/destinations/tuvalu) | Tuvalu · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-798-AE206598DD | [UK FCDO travel advice · Tuvalu](https://www.gov.uk/foreign-travel-advice/tuvalu) | Tuvalu · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-798-E72436DCEE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/798/MaritimeProfile798.pdf) | Tuvalu · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-798-691F1982D1 | [WHO country portal · Tuvalu](https://www.who.int/countries/tuv) | Tuvalu · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-798-6F9FF6A0D4 | [who.int](https://www.who.int/publications/m/item/environmental-health-tuv-2025-country-profile) | Tuvalu · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-798-11F102BC93 | [who.int](https://www.who.int/wallisandfutuna/news/detail/29-10-2026-tuvalu-parliament-passes-public-health-act-2026--modernizing-century-old-public-health-legislation) | Tuvalu · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-798-1D23C4C8D5 | [data-api.ifrc.org](https://data-api.ifrc.org/documents/TV/Annual%20Report_Tuvalu_2021.pdf) | Tuvalu · D15 Emergency management | IDX · PDF · Unvetted Candidate |
+| CT-798-6375FC3C21 | [faolex.fao.org](https://faolex.fao.org/docs/pdf/tuv74780.pdf) | Tuvalu · D23 Legal and regulatory intelligence | IDX · PDF · Unvetted Candidate |
+| CT-792-CC1D5FE85E | [tcmb.gov.tr](https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB%2BEN/Main%2BMenu/Core%2BFunctions/Monetary%2BPolicy/FINANCIAL%2BSTABILITY/Financial%2BStability%2BReports) | Türkiye · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-792-DB3C093874 | [Canada travel advice · Türkiye](https://travel.gc.ca/destinations/turkiye) | Türkiye · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-792-6C432AF97C | [UK FCDO travel advice · Turkey](https://www.gov.uk/foreign-travel-advice/turkey) | Türkiye · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-792-17A1405188 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/turkiye) | Türkiye · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-792-A1EA74261A | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/792/MaritimeProfile792.pdf) | Türkiye · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-792-1DD98C86B6 | [WHO country portal · Türkiye](https://www.who.int/countries/tur) | Türkiye · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-792-E7DCA60BC7 | [who.int](https://www.who.int/turkiye/publications/i/item/WHO-EURO-2026-13778-53552-84194) | Türkiye · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-792-0CD7C33E00 | [search.trdizin.gov.tr](https://search.trdizin.gov.tr/tr/yayin/detay/1264137/a-comprehensive-review-of-disaster-management-models-and-approaches-based-on-american-studies) | Türkiye · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-792-427AE9AE60 | [veriportali.tuik.gov.tr](https://veriportali.tuik.gov.tr/en/press/58303) | Türkiye · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-792-D95CDB8C8D | [iletisim.gov.tr](https://www.iletisim.gov.tr/ENGLISH/dis_basinda_turkiye/detay/turkiye-uses-artificial-intelligence-to-make-official-content-more-understandable-and-combat-disinformation-raport.ba) | Türkiye · D21 Reputation intelligence | IDX · web · Unvetted Candidate |
+| CT-792-505ECA7CC9 | [op.europa.eu](https://op.europa.eu/en/web/forum/turkiye-cumhuriyeti-republic-of-turkey) | Türkiye · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-792-EA8B9424FC | [unfpa.org](https://www.unfpa.org/data/world-population/TR) | Türkiye · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-792-6B3AA06A95 | [mke.gov.tr](https://www.mke.gov.tr/about/business_continuity_policy/9) | Türkiye · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-792-71A2D161E2 | [tuba.gov.tr](https://www.tuba.gov.tr/en/publications/non-periodical-publications/science-and-thought-series-1/artificial-intelligence-and-national-technology-reflections/turkiyes-national-artificial-intelligence-strategy) | Türkiye · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-792-9D478B270F | [yegitek.meb.gov.tr](https://yegitek.meb.gov.tr/meb_iys_dosyalar/2025_07/19150909_egitimde_yz_politika_belgesi_18072025_en.pdf) | Türkiye · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-800-9991E841A2 | [upf.go.ug](https://upf.go.ug/download/annual-crime-report-2025/) | Uganda · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-800-47A44AF64B | [doingbusiness.finance.go.ug](https://doingbusiness.finance.go.ug/competitiveness/business-registration) | Uganda · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-800-8C93783593 | [doingbusiness.finance.go.ug](https://doingbusiness.finance.go.ug/licensing/ursb-business-registration) | Uganda · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-800-BD321B91B4 | [ursb.go.ug](https://ursb.go.ug/business-registration-forms/) | Uganda · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-800-6EA45C906C | [ursb.go.ug](https://ursb.go.ug/services/business-registration/) | Uganda · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-800-F4FDF2FE14 | [judiciary.go.ug](https://www.judiciary.go.ug/) | Uganda · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-800-DE88B51B5F | [judiciary.go.ug](https://www.judiciary.go.ug/data/smenu/25/2/Law%20Reporting.html) | Uganda · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-800-BB87BADE6B | [Canada travel advice · Uganda](https://travel.gc.ca/destinations/uganda) | Uganda · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-800-4EF4C98D30 | [UK FCDO travel advice · Uganda](https://www.gov.uk/foreign-travel-advice/uganda) | Uganda · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-800-E4DAE32561 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/uganda) | Uganda · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-800-F05187BCDC | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/800/MaritimeProfile800.pdf) | Uganda · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-800-26654764ED | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/800/index.html) | Uganda · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-800-38A7912CB1 | [uniph.go.ug](https://uniph.go.ug/wp-content/uploads/2026/11/Uganda-Public-Health-Bulletin-UPHB-Volume-11-Issue-3-July-to-September-2026.pdf) | Uganda · D14 Public health intelligence | IDX · PDF · Unvetted Candidate |
+| CT-800-FE02F6FEFF | [WHO country portal · Uganda](https://www.who.int/countries/uga) | Uganda · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-800-FBC4216D23 | [who.int](https://www.who.int/publications/i/item/9789240098824/) | Uganda · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-800-933E355776 | [cdn.who.int](https://cdn.who.int/media/docs/default-source/crs-crr/mg-epiwin-webinar-slides-uganda-2.pdf) | Uganda · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-800-B018F08D83 | [uvri.go.ug](https://www.uvri.go.ug/sites/default/files/project-reports/MOH%20Uganda_COVID-19-GUIDELINES-FOR-MASS-GATHERINGS.pdf) | Uganda · D20 Event intelligence | IDX · PDF · Unvetted Candidate |
+| CT-800-EBA1467FAC | [era.go.ug](https://www.era.go.ug/download/publication-of-the-business-continuity-management-guidelines/) | Uganda · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-804-D7D04E66D7 | [ouci.dntb.gov.ua](https://ouci.dntb.gov.ua/en/works/lxKp0mE4/) | Ukraine · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-804-58498C49DA | [idea.int](https://www.idea.int/sites/default/files/media_resources/Q%26A%20Elections%20in%20Ukraine%20During%20and%20After%20War%20%28PDF%29.pdf) | Ukraine · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-804-1F67511BD8 | [niss.gov.ua](https://www.niss.gov.ua/en/doslidzhennya/mizhnarodni-vidnosini/results-parliamentary-elections-moldova-2025) | Ukraine · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-804-001F1DACB9 | [treasury.gov.ua](https://www.treasury.gov.ua/en/court-decisions) | Ukraine · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-804-889686F5F6 | [wipo.int](https://www.wipo.int/en/web/wipolex/judicial-administration-structure/ua) | Ukraine · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-804-44ED894E4F | [Canada travel advice · Ukraine](https://travel.gc.ca/destinations/ukraine) | Ukraine · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-804-8F71CA2AF8 | [UK FCDO travel advice · Ukraine](https://www.gov.uk/foreign-travel-advice/ukraine) | Ukraine · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-804-53E8F86FE2 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/ukraine) | Ukraine · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-804-04BB5C3696 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-ukraine-2024) | Ukraine · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-804-7E90EBC03D | [WHO country portal · Ukraine](https://www.who.int/countries/ukr) | Ukraine · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-804-9A64BFA12E | [who.int](https://www.who.int/europe/publications/health-impact-2024-ukr-country-profile) | Ukraine · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-804-1282014C4D | [who.int](https://www.who.int/europe/publications/i/item/WHO-EURO-2026-13778-53552-84198) | Ukraine · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-804-E0F69460D5 | [itu.int](https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Publications/2025/Final_Ukraine%20Digital%20Development%20Country%20Profile%20version%203.0.pdf) | Ukraine · D16 Internet and communications | IDX · PDF · Unvetted Candidate |
+| CT-804-43490F5999 | [fao.org](https://www.fao.org/family-farming/detail/en/c/1492322/) | Ukraine · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-804-FDB23DDF3A | [unesco.org](https://www.unesco.org/en/articles/unescos-campaigns-media-and-information-literacy-empower-millions-ukraine-think-critically) | Ukraine · D22 Media verification | IDX · web · Unvetted Candidate |
+| CT-804-5FB8D387EB | [ukraine.unfpa.org](https://ukraine.unfpa.org/sites/default/files/pub-pdf/2024-08/Annual%20Report%20UNFPA%20Ukraine_2023.pdf) | Ukraine · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-804-1AE48A8DB9 | [meteo.gov.ua](https://www.meteo.gov.ua/en/) | Ukraine · D25 Weather and climate | IDX · web · Unvetted Candidate |
+| CT-784-8C516EEA72 | [rdc.gov.ae](https://rdc.gov.ae/ar/open-data/judicial-judgements/search-judicial-judgments/) | United Arab Emirates · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-784-03C373B546 | [adjd.gov.ae](https://www.adjd.gov.ae/sites/eServices/AR/pages/judgments.aspx) | United Arab Emirates · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-784-AF3145C83A | [adjd.gov.ae](https://www.adjd.gov.ae/sites/eservices/en/pages/judgments.aspx) | United Arab Emirates · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-784-E236BE80B8 | [Canada travel advice · United Arab Emirates](https://travel.gc.ca/destinations/united-arab-emirates) | United Arab Emirates · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-784-B531F04F3F | [UK FCDO travel advice · United Arab Emirates](https://www.gov.uk/foreign-travel-advice/united-arab-emirates) | United Arab Emirates · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-784-0B4E02B3E5 | [mofa.gov.ae](https://www.mofa.gov.ae/ar-ae/travel-updates) | United Arab Emirates · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-784-ACE94EA695 | [airquality.ncm.gov.ae](https://airquality.ncm.gov.ae/) | United Arab Emirates · D13 Environmental intelligence | IDX · web · Unvetted Candidate |
+| CT-784-CB7CDCB54D | [extranet.who.int](https://extranet.who.int/sph/country/united-arab-emirates) | United Arab Emirates · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-784-6F21A3B5F0 | [WHO country portal · United Arab Emirates](https://www.who.int/countries/are) | United Arab Emirates · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-784-6662F423E8 | [tdra.gov.ae](https://tdra.gov.ae/FAQs) | United Arab Emirates · D16 Internet and communications | IDX · web · Unvetted Candidate |
+| CT-784-4DE45EECA5 | [legal.dubai.gov.ae](https://legal.dubai.gov.ae/ar/Services/Pages/Official-Gazette.aspx) | United Arab Emirates · D23 Legal and regulatory intelligence | IDX · web · Unvetted Candidate |
+| CT-784-A293BC948A | [unfpa.org](https://www.unfpa.org/data/world-population/AE) | United Arab Emirates · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-784-7F36BF6DFF | [adcmc.gov.ae](https://adcmc.gov.ae/ar-AE/Strategic-Projects/Business-Continuity) | United Arab Emirates · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-784-85C46D3AE5 | [dubailand.gov.ae](https://dubailand.gov.ae/ar/about-dubai-land-department/business-continuity-management-system-policy/) | United Arab Emirates · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-784-4AC67771D9 | [ead.gov.ae](https://ead.gov.ae/-/media/Project/EAD/EAD/Documents/Resources/EMERGENCY_2021.pdf) | United Arab Emirates · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-784-DD64E7B6F1 | [nrc.gov.ae](https://nrc.gov.ae/ar/business-continuity-management-policy/) | United Arab Emirates · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-784-815A205435 | [adcda.gov.ae](https://www.adcda.gov.ae/ar-AE/Policies/Business-continuity-policy) | United Arab Emirates · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-784-FFD0F5119B | [adcda.gov.ae](https://www.adcda.gov.ae/ar-AE/Survey/Business-Continuity-Survey) | United Arab Emirates · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-784-D79AEA05AA | [mbrhe.gov.ae](https://www.mbrhe.gov.ae/aboutus/policies-and-procedures/BusinessContinuityPolicy) | United Arab Emirates · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-784-92CCBED242 | [ncema.gov.ae](https://www.ncema.gov.ae/content/documents/AE-HSC_NCEMA_7000_2012.pdf) | United Arab Emirates · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-784-A69D5B2286 | [ncema.gov.ae](https://www.ncema.gov.ae/content/documents/BCM%20English%20NCEMA_29_8_2013.pdf) | United Arab Emirates · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-784-CAAACD4FD2 | [sharjahcustoms.gov.ae](https://www.sharjahcustoms.gov.ae/ar/BCM) | United Arab Emirates · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-826-BB8F2B995A | [assets.publishing.service.gov.uk](https://assets.publishing.service.gov.uk/media/5e38133d40f0b609169cb532/multi-agency_approach_to_serious_violence_prevention.pdf) | United Kingdom of Great Britain and Northern Ireland · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-826-521A0C704E | [democracy.plymouth.gov.uk](https://democracy.plymouth.gov.uk/documents/s143183/Serious%20Violence%20Response%20Strategy%20for%20Cabinet%2030%2011%2023.pdf) | United Kingdom of Great Britain and Northern Ireland · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-826-3E1D467363 | [birmingham.gov.uk](https://www.birmingham.gov.uk/download/downloads/id/31521/birmingham_community_safety_strategy_for_2025_to_2028.pdf) | United Kingdom of Great Britain and Northern Ireland · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-826-CAD2C3DB05 | [enfield.gov.uk](https://www.enfield.gov.uk/__data/assets/pdf_file/0029/141869/Serious-violence-strategy-2026-2035-community-safety.pdf) | United Kingdom of Great Britain and Northern Ireland · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-826-8F5AC5D787 | [gov.uk](https://www.gov.uk/government/collections/crime-statistics) | United Kingdom of Great Britain and Northern Ireland · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-826-20886E89D5 | [ons.gov.uk](https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/methodologies/userguidetocrimestatisticsforenglandandwales) | United Kingdom of Great Britain and Northern Ireland · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-826-5629869C99 | [caselaw.nationalarchives.gov.uk](https://caselaw.nationalarchives.gov.uk/) | United Kingdom of Great Britain and Northern Ireland · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-826-99F5568257 | [Canada travel advice · United Kingdom](https://travel.gc.ca/destinations/united-kingdom) | United Kingdom of Great Britain and Northern Ireland · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-826-D2E7BA0646 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/europe/united-kingdom) | United Kingdom of Great Britain and Northern Ireland · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-826-2D9093B0D1 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/826/MaritimeProfile826.pdf) | United Kingdom of Great Britain and Northern Ireland · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-826-E87B99055A | [gov.uk](https://www.gov.uk/guidance/great-british-railways) | United Kingdom of Great Britain and Northern Ireland · D11 Rail transportation | IDX · web · Unvetted Candidate |
+| CT-826-6505930E4A | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/countries/united-kingdom-of-great-britain-and-northern-ireland/) | United Kingdom of Great Britain and Northern Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-826-29A4EC8BF8 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/hspm-united-kingdom-2022/assessment-of-the-health-system/health-system-outcomes) | United Kingdom of Great Britain and Northern Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-826-2B0A87D5FF | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/section-detail/hspm-united-kingdom-2022/introduction/) | United Kingdom of Great Britain and Northern Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-826-1F2E6E55F6 | [eurohealthobservatory.who.int](https://eurohealthobservatory.who.int/publications/i/united-kingdom-health-system-summary-2026) | United Kingdom of Great Britain and Northern Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-826-551AAA2D7E | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/united-kingdom/) | United Kingdom of Great Britain and Northern Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-826-3EA9D55B4B | [WHO country portal · United Kingdom of Great Britain and Northern Ireland](https://www.who.int/countries/gbr) | United Kingdom of Great Britain and Northern Ireland · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-826-12BA79B892 | [who.int](https://www.who.int/europe/publications/health-impact-2024-unk-country-profile) | United Kingdom of Great Britain and Northern Ireland · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-826-402240D87B | [unfpa.org](https://www.unfpa.org/es/data/world-population/GB) | United Kingdom of Great Britain and Northern Ireland · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-834-DB32DF86DF | [nbs.go.tz](https://www.nbs.go.tz/statistics/crime-statistics) | United Republic of Tanzania · D04 Criminal intelligence | PAGE · web · Unvetted Candidate |
+| CT-834-5C632EF554 | [nbs.go.tz](https://www.nbs.go.tz/uploads/statistics/documents/en-1719756357-Crime%20and%20Traffic%20Incidents%20Statistics%20Report%20%E2%80%93%20January%20to%20December%20%2C2023.pdf) | United Republic of Tanzania · D04 Criminal intelligence | IDX · PDF · Unvetted Candidate |
+| CT-834-BC96CD9806 | [bpra.go.tz](https://www.bpra.go.tz/services/company-registration/) | United Republic of Tanzania · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-834-A7E62B604C | [tiseza.go.tz](https://www.tiseza.go.tz/pages/company-registration) | United Republic of Tanzania · D05 Corporate intelligence | IDX · web · Unvetted Candidate |
+| CT-834-BFE59949A2 | [cmstraining.judiciary.go.tz](https://cmstraining.judiciary.go.tz/feedback/request) | United Republic of Tanzania · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-834-F6D574C199 | [emaktaba.judiciary.go.tz](https://emaktaba.judiciary.go.tz/) | United Republic of Tanzania · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-834-E61E0D79F6 | [emaktaba.judiciary.go.tz](https://emaktaba.judiciary.go.tz/judgements/advanced-search) | United Republic of Tanzania · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-834-43355000F8 | [emaktaba.judiciary.go.tz](https://emaktaba.judiciary.go.tz/judgements/court-level/2) | United Republic of Tanzania · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-834-D3DB92075C | [judiciary.go.tz](https://www.judiciary.go.tz/main_registry/announcements/ANNUAL_PERFORMANCE_REPORT_OF_2023-24.pdf) | United Republic of Tanzania · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-834-237BA7EDF9 | [judiciary.go.tz](https://www.judiciary.go.tz/main_registry/announcements/COMPREHENSIVE_PERFORMANCE_REPORT_2025.pdf) | United Republic of Tanzania · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-834-F686E615CE | [Canada travel advice · Tanzania](https://travel.gc.ca/destinations/tanzania) | United Republic of Tanzania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-834-AD28C0C738 | [ca.tzembassy.go.tz](https://www.ca.tzembassy.go.tz/resources/view/travel-advisory-document) | United Republic of Tanzania · D09 Travel intelligence | PAGE · web · Unvetted Candidate |
+| CT-834-32018F81E5 | [UK FCDO travel advice · Tanzania](https://www.gov.uk/foreign-travel-advice/tanzania) | United Republic of Tanzania · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-834-53D9E3106F | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/tanzania) | United Republic of Tanzania · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-834-B037CC5859 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/834/MaritimeProfile834.pdf) | United Republic of Tanzania · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-834-9D1D8F3917 | [moh.go.tz](https://moh.go.tz/en/tanzania-public-health-bulletin) | United Republic of Tanzania · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-834-95D08FFA8D | [WHO country portal · United Republic of Tanzania](https://www.who.int/countries/tza) | United Republic of Tanzania · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-834-11FFEC661C | [tcra.go.tz](https://www.tcra.go.tz/news/statements/minister-for-communication-and-information-technology-statement-for-the-africa-telecommunications-and-ict-day-2026) | United Republic of Tanzania · D16 Internet and communications | PAGE · web · Unvetted Candidate |
+| CT-834-0D686A375E | [nao.go.tz](https://www.nao.go.tz/uploads/PERFORMANCE-AUDIT-REPORT-ON-MONITORING-OF-BUILDING-WORKS-IN-URBAN-AREAS.pdf) | United Republic of Tanzania · D19 Facility intelligence | IDX · PDF · Unvetted Candidate |
+| CT-834-ED79F53502 | [tanzania.unfpa.org](https://tanzania.unfpa.org/sites/default/files/pub-pdf/2023_unfpa_follow_the_data.pdf) | United Republic of Tanzania · D24 Community intelligence | IDX · PDF · Unvetted Candidate |
+| CT-834-75F6AC2B4B | [unfpa.org](https://www.unfpa.org/data/world-population/TZ) | United Republic of Tanzania · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-834-8D13C0F25A | [bot.go.tz](https://www.bot.go.tz/Publications/Acts%2C%20Regulations%2C%20Circulars%2C%20Guidelines/Guidelines/en/2020091513050578.pdf) | United Republic of Tanzania · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-581-79EABD8E9D | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/581/MaritimeProfile581.pdf) | United States Minor Outlying Islands · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-581-585882D841 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/581/index.html) | United States Minor Outlying Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-581-DA688BB0A3 | [Public authority · US Fish and Wildlife Service Pacific Islands Heritage Marine National Monument](https://www.fws.gov/locations/pacific-islands-heritage-marine-national-monument) | United States Minor Outlying Islands · D13 Environmental intelligence | PAGE · web · Unvetted Candidate |
+| CT-850-F1F86FD25C | [Canada travel advice · Virgin Islands (U.S.)](https://travel.gc.ca/destinations/virgin-islands-u-s) | United States Virgin Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-850-C76AB16F57 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/850/index.html) | United States Virgin Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-850-697ED45CAE | [dpnr.vi.gov](https://dpnr.vi.gov/wp-content/uploads/2024/10/01_jfl_fcd_project_narrative.pdf) | United States Virgin Islands · D13 Environmental intelligence | IDX · PDF · Unvetted Candidate |
+| CT-850-26B91C9B23 | [doh.vi.gov](https://doh.vi.gov/health-topics/food-safety/) | United States Virgin Islands · D18 Food and water security | IDX · web · Unvetted Candidate |
+| CT-850-4668DB61ED | [unfpa.org](https://www.unfpa.org/data/world-population/VI) | United States Virgin Islands · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-840-74F353F81A | [assets.dps.mn.gov](https://assets.dps.mn.gov/files/bca/Targeted-Violence-Prevention-Strategy-for-the-State-of-Minnesota.pdf) | United States of America · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-840-D289980D26 | [iema.illinois.gov](https://iema.illinois.gov/content/dam/soi/en/web/iemaohs/hs/documents/Targeted-Violence-Prevention-Strategy.pdf) | United States of America · D01 Protective intelligence | IDX · PDF · Unvetted Candidate |
+| CT-840-E3FB6BFD99 | [cdc.gov](https://www.cdc.gov/community-violence/prevention/index.html) | United States of America · D01 Protective intelligence | IDX · web · Unvetted Candidate |
+| CT-840-4FBAC074FB | [bls.gov](https://www.bls.gov/cps/labor-force/strikes.htm) | United States of America · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-840-0A1FBC4C96 | [usa.gov](https://www.usa.gov/crime-statistics) | United States of America · D04 Criminal intelligence | IDX · web · Unvetted Candidate |
+| CT-840-1548BF9E6F | [courts.ri.gov](https://www.courts.ri.gov/Pages/ood.aspx) | United States of America · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-840-CE562A7303 | [eurojust.europa.eu](https://www.eurojust.europa.eu/sites/default/files/assets/eurojust-judicial-libraries-catalogue.pdf) | United States of America · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-840-6D6125905C | [federalreserve.gov](https://www.federalreserve.gov/publications/2026-november-financial-stability-report-overview.htm) | United States of America · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-840-65BA5C5444 | [federalreserve.gov](https://www.federalreserve.gov/publications/2026-november-financial-stability-report-purpose-and-framework.htm) | United States of America · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-840-73A88CC6F5 | [federalreserve.gov](https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf) | United States of America · D07 Financial intelligence | IDX · PDF · Unvetted Candidate |
+| CT-840-10C163D34C | [federalreserve.gov](https://www.federalreserve.gov/publications/financial-stability-report.htm) | United States of America · D07 Financial intelligence | IDX · web · Unvetted Candidate |
+| CT-840-47331DFFC1 | [Canada travel advice · United States](https://travel.gc.ca/destinations/united-states) | United States of America · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-840-2DDCABA87D | [UK FCDO travel advice · USA](https://www.gov.uk/foreign-travel-advice/usa) | United States of America · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-840-FCBFE7F574 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/united-states-america) | United States of America · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-840-A344D1F9AE | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/840/MaritimeProfile840.pdf) | United States of America · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-840-4D954E2E4E | [govinfo.gov](https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap79-subchapI-sec6601.htm) | United States of America · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-840-E0B9012D92 | [ncbi.nlm.nih.gov](https://www.ncbi.nlm.nih.gov/books/NBK564000/) | United States of America · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-840-A42AF5B136 | [WHO country portal · United States of America  ](https://www.who.int/countries/usa) | United States of America · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-840-81A6F59621 | [fdic.gov](https://www.fdic.gov/system/files/2024-07/bcp.pdf) | United States of America · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-840-EC970F699E | [menlopark.gov](https://www.menlopark.gov/Government/Departments/City-Managers-Office/Emergency-Disaster-Preparedness/Business-Continuity-and-Preparedness) | United States of America · D28 Business continuity | IDX · web · Unvetted Candidate |
+| CT-840-C95068C722 | [usfa.fema.gov](https://www.usfa.fema.gov/downloads/pdf/publications/operational_lessons_learned_in_disaster_response.pdf) | United States of America · D29 Historical incident intelligence | IDX · PDF · Unvetted Candidate |
+| CT-858-687607BB1A | [Canada travel advice · Uruguay](https://travel.gc.ca/destinations/uruguay) | Uruguay · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-858-64AE695BD3 | [UK FCDO travel advice · Uruguay](https://www.gov.uk/foreign-travel-advice/uruguay) | Uruguay · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-858-0A32567DF5 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/uruguay) | Uruguay · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-858-26C8B53E04 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/858/MaritimeProfile858.pdf) | Uruguay · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-858-F0FF75C371 | [WHO country portal · Uruguay](https://www.who.int/countries/ury) | Uruguay · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-858-68152F9A22 | [unfpa.org](https://www.unfpa.org/data/world-population/uy) | Uruguay · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-860-C1F1251988 | [gov.uz](https://gov.uz/en/news/view/38210) | Uzbekistan · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-860-2610DF1D70 | [Canada travel advice · Uzbekistan](https://travel.gc.ca/destinations/uzbekistan) | Uzbekistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-860-10B8989FED | [UK FCDO travel advice · Uzbekistan](https://www.gov.uk/foreign-travel-advice/uzbekistan) | Uzbekistan · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-860-92D3D8E91B | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/asia/uzbekistan) | Uzbekistan · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-860-25CE1C7BAA | [extranet.who.int](https://extranet.who.int/sph/country/uzbekistan) | Uzbekistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-860-2624E61A27 | [gateway.euro.who.int](https://gateway.euro.who.int/en/country-profiles/uzbekistan/) | Uzbekistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-860-C0969382A6 | [WHO country portal · Uzbekistan](https://www.who.int/countries/uzb) | Uzbekistan · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-860-421D7026E1 | [who.int](https://www.who.int/europe/publications/health-impact-2024-uzb-country-profile) | Uzbekistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-860-01392D28D4 | [who.int](https://www.who.int/uzbekistan/publications/i/item/WHO-EURO-2026-13778-53552-84200) | Uzbekistan · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-860-3ED564D1CD | [unfpa.org](https://www.unfpa.org/data/world-population/UZ) | Uzbekistan · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-548-423B3E986B | [electoral.gov.vu](https://electoral.gov.vu/about/electoral-systems-and-legal-framework) | Vanuatu · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-548-FCC985E7FF | [nscs.gov.vu](https://nscs.gov.vu/images/strategy/Vanuatu%20National%20Security%20Strategy%202022%20Review.pdf) | Vanuatu · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-548-E31602FBD4 | [courts.gov.vu](https://courts.gov.vu/court-activity/judgments) | Vanuatu · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-548-C7EA13AE55 | [judiciary.gov.vu](https://judiciary.gov.vu/images/downloads/Annual_Reports/2025%20Annual%20Report.pdf) | Vanuatu · D06 Investigative research | IDX · PDF · Unvetted Candidate |
+| CT-548-7DA0F50BFA | [mfaicet.gov.vu](https://mfaicet.gov.vu/index.php/consular-services/travel-advisory) | Vanuatu · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-548-E9E80ABCA4 | [Canada travel advice · Vanuatu](https://travel.gc.ca/destinations/vanuatu) | Vanuatu · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-548-9D015182E1 | [UK FCDO travel advice · Vanuatu](https://www.gov.uk/foreign-travel-advice/vanuatu) | Vanuatu · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-548-CE5D3ED1E1 | [moh.gov.vu](https://moh.gov.vu/index.php/public-health/environment-unit) | Vanuatu · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-548-D54216DDDF | [WHO country portal · Vanuatu](https://www.who.int/countries/vut) | Vanuatu · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-548-5D6970BB77 | [ndmo.gov.vu](https://ndmo.gov.vu/bi/community/cyclone-awareness) | Vanuatu · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-548-9F79F0CD83 | [duap.gov.vu](https://duap.gov.vu/index.php/news-2/167-draft-vanuatu-national-building-code-2025-under-review) | Vanuatu · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-548-D395DE1694 | [duap.gov.vu](https://duap.gov.vu/index.php/projects/building-standards) | Vanuatu · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-548-E646DC40AD | [duap.gov.vu](https://duap.gov.vu/index.php/projects/building-standards/vanuatu-national-building-code-2025) | Vanuatu · D19 Facility intelligence | IDX · web · Unvetted Candidate |
+| CT-548-2990903DC7 | [cert.gov.vu](https://cert.gov.vu/images/publications/Advisory_12_misinformation.pdf) | Vanuatu · D21 Reputation intelligence | IDX · PDF · Unvetted Candidate |
+| CT-862-56AFEB79FE | [idea.int](https://www.idea.int/sites/default/files/media_resources/Pre-election%20factsheet%20for%20Venezuela_0.pdf) | Venezuela (Bolivarian Republic of) · D02 Geopolitical intelligence | IDX · PDF · Unvetted Candidate |
+| CT-862-E63820EDA6 | [Canada travel advice · Venezuela](https://travel.gc.ca/destinations/venezuela) | Venezuela (Bolivarian Republic of) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-862-BCDE6482C8 | [UK FCDO travel advice · Venezuela](https://www.gov.uk/foreign-travel-advice/venezuela) | Venezuela (Bolivarian Republic of) · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-862-2F57E2CF91 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/americas/venezuela) | Venezuela (Bolivarian Republic of) · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-862-92A3BBDE60 | [extranet.who.int](https://extranet.who.int/sph/country/venezuela-bolivarian-republic) | Venezuela (Bolivarian Republic of) · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-862-25E103D326 | [WHO country portal · Venezuela (Bolivarian Republic of)](https://www.who.int/countries/ven) | Venezuela (Bolivarian Republic of) · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-862-EEE39F33EF | [alcaldiabaruta.gob.ve](https://alcaldiabaruta.gob.ve/direcciones/proteccion-civil/) | Venezuela (Bolivarian Republic of) · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-862-5BAB60FD7D | [ifrc.org](https://www.ifrc.org/press-release/venezuela-earthquakes-ifrc-launches-emergency-appeal-assist-300000-people-and) | Venezuela (Bolivarian Republic of) · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-862-EBC6202621 | [incret.gob.ve](https://www.incret.gob.ve/public/documentos/LEY_ORGANICA_DE_PREVENCION_CONDICIONES_Y_MEDIO_AMBIENTE_DE_TRABAJO.pdf) | Venezuela (Bolivarian Republic of) · D27 Human factors | IDX · PDF · Unvetted Candidate |
+| CT-704-AE440DCC4D | [songoaivu.gialai.gov.vn](https://songoaivu.gialai.gov.vn/en/news/diplomatic-protocol-20/) | Viet Nam · D08 Diplomatic intelligence | LIMIT · web · Unvetted Candidate |
+| CT-704-92F45F016A | [Canada travel advice · Vietnam](https://travel.gc.ca/destinations/vietnam) | Viet Nam · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-704-CF4219A11F | [UK FCDO travel advice · Vietnam](https://www.gov.uk/foreign-travel-advice/vietnam) | Viet Nam · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-704-4AE78C93E3 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/704/MaritimeProfile704.pdf) | Viet Nam · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-704-9AD500CCEF | [WHO country portal · Viet Nam](https://www.who.int/countries/vnm) | Viet Nam · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-704-49FD5C97C1 | [who.int](https://www.who.int/vietnam/publications-detail/9789290617716) | Viet Nam · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-704-34E3C26025 | [go.ifrc.org](https://go.ifrc.org/emergencies/7707/details) | Viet Nam · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-704-A423951F73 | [unfpa.org](https://www.unfpa.org/data/world-population/VN) | Viet Nam · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-704-A180756A74 | [articles.unesco.org](https://articles.unesco.org/sites/default/files/medias/fichiers/2025/10/Viet%20Nam%20Artificial%20Intelligence%20Readiness%20Assessment%20Report.pdf) | Viet Nam · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-704-4C2AE91594 | [english.mst.gov.vn](https://english.mst.gov.vn/viet-nam-shapes-a-clear-artificial-intelligence-strategy-197260725142343048.htm) | Viet Nam · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-876-52E88E0583 | [UK FCDO travel advice · Wallis and Futuna](https://www.gov.uk/foreign-travel-advice/wallis-and-futuna) | Wallis and Futuna Islands · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-876-43EFB1299C | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/876/index.html) | Wallis and Futuna Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-732-2E41E881AF | [UK FCDO travel advice · Western Sahara](https://www.gov.uk/foreign-travel-advice/western-sahara) | Western Sahara · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-732-C1F316DF57 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/732/index.html) | Western Sahara · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-732-B20BEFE995 | [unfpa.org](https://www.unfpa.org/data/world-population/EH) | Western Sahara · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-887-E366338D29 | [yemenparliament.gov.ye](https://yemenparliament.gov.ye/uploads/posts/documents/2018/10/10212018124354656.pdf) | Yemen · D05 Corporate intelligence | IDX · PDF · Unvetted Candidate |
+| CT-887-9C240B92F7 | [jia-au.gov.ye](https://jia-au.gov.ye/Detail/BkRwYOaZkk50x4yq) | Yemen · D06 Investigative research | IDX · web · Unvetted Candidate |
+| CT-887-7243486467 | [Canada travel advice · Yemen](https://travel.gc.ca/destinations/yemen) | Yemen · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-887-872B4E8B20 | [UK FCDO travel advice · Yemen](https://www.gov.uk/foreign-travel-advice/yemen) | Yemen · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-887-2B65A99504 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/middle-east/yemen) | Yemen · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-887-B971E15416 | [extranet.who.int](https://extranet.who.int/sph/country/yemen) | Yemen · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-887-87FE5FE37A | [healthcluster.who.int](https://healthcluster.who.int/countries-and-regions/yemen) | Yemen · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-887-0FB765663B | [WHO country portal · Yemen](https://www.who.int/countries/yem) | Yemen · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-887-2AF7EE64A7 | [who.int](https://www.who.int/publications/m/item/environmental-health-yem-2025-country-profile) | Yemen · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-887-FCCA519A2C | [go.ifrc.org](https://go.ifrc.org/emergencies/8083) | Yemen · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-887-E66543CBB4 | [unfpa.org](https://www.unfpa.org/es/data/world-population/YE) | Yemen · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-894-3EDB8EEC70 | [sh.gov.zm](https://www.sh.gov.zm/hh-zambians-prove-democracy-through-peaceful-vote/) | Zambia · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-894-4A1BD89C2F | [sh.gov.zm](https://www.sh.gov.zm/president-hakainde-hichilema-secures-second-term-in-decisive-election-victory/) | Zambia · D02 Geopolitical intelligence | IDX · web · Unvetted Candidate |
+| CT-894-0E8832E10C | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/ZM.html) | Zambia · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-894-B2D17F3494 | [Canada travel advice · Zambia](https://travel.gc.ca/destinations/zambia) | Zambia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-894-B61BF580F3 | [UK FCDO travel advice · Zambia](https://www.gov.uk/foreign-travel-advice/zambia) | Zambia · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-894-B381D7D94E | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/zambia) | Zambia · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-894-6DFDDCFA07 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/894/index.html) | Zambia · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-894-311162B6EA | [extranet.who.int](https://extranet.who.int/sph/country/zambia) | Zambia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-894-9C88BFBC16 | [afro.who.int](https://www.afro.who.int/publications/national-health-accounts-estimates-zambia-2022-2024) | Zambia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-894-6D277D1390 | [WHO country portal · Zambia](https://www.who.int/countries/zmb) | Zambia · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-894-E6E19A6310 | [who.int](https://www.who.int/publications/m/item/environmental-health-zambia-2024-country-profile) | Zambia · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-894-A1FB5A1B08 | [unfpa.org](https://www.unfpa.org/data/world-population/ZM) | Zambia · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-894-2E9D1C67EE | [documents.worldbank.org](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099062526081539095) | Zambia · D26 Insurance and loss intelligence | IDX · web · Unvetted Candidate |
+| CT-894-3CCB7A3F68 | [szi.gov.zm](https://www.szi.gov.zm/wp-content/uploads/2022/01/Business-Continuity-Plan-and-Disaster-Recovery-Guidelines_V2.0.pdf) | Zambia · D28 Business continuity | IDX · PDF · Unvetted Candidate |
+| CT-894-6D2D872A9E | [mots.gov.zm](https://www.mots.gov.zm/wp-content/uploads/2025/02/Zambia-Ai-Strategy-Book-option-2.pdf) | Zambia · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-716-32A0ACA589 | [webapps.ilo.org](https://webapps.ilo.org/ilostat-files/SSM/SSM7/E/ZW.html) | Zimbabwe · D03 Civil unrest and labor disruption | IDX · web · Unvetted Candidate |
+| CT-716-EDA171C783 | [Canada travel advice · Zimbabwe](https://travel.gc.ca/destinations/zimbabwe) | Zimbabwe · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-716-540117F315 | [UK FCDO travel advice · Zimbabwe](https://www.gov.uk/foreign-travel-advice/zimbabwe) | Zimbabwe · D09 Travel intelligence | DIR · web · Unvetted Candidate |
+| CT-716-CAFC18B4F8 | [smartraveller.gov.au](https://www.smartraveller.gov.au/destinations/africa/zimbabwe) | Zimbabwe · D09 Travel intelligence | IDX · web · Unvetted Candidate |
+| CT-716-2E8A43DCA3 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/716/MaritimeProfile716.pdf) | Zimbabwe · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-716-951785CE9D | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/716/index.html) | Zimbabwe · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-716-6682575D8E | [WHO country portal · Zimbabwe](https://www.who.int/countries/zwe) | Zimbabwe · D14 Public health intelligence | DIR · web · Unvetted Candidate |
+| CT-716-1D4A08C7AD | [who.int](https://www.who.int/publications/m/item/environmental-health-zwe-2025-country-profile) | Zimbabwe · D14 Public health intelligence | IDX · web · Unvetted Candidate |
+| CT-716-22FE30946B | [go.ifrc.org](https://go.ifrc.org/emergencies/7760/overview) | Zimbabwe · D15 Emergency management | IDX · web · Unvetted Candidate |
+| CT-716-49DB17F329 | [unfpa.org](https://www.unfpa.org/data/world-population/ZW) | Zimbabwe · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-716-B69F3FB7CD | [zimbabwe.unfpa.org](https://zimbabwe.unfpa.org/en/publications/2022-population-and-housing-census-preliminary-results) | Zimbabwe · D24 Community intelligence | IDX · web · Unvetted Candidate |
+| CT-716-E5EA8301B4 | [testdomain31.gov.zw](https://www.testdomain31.gov.zw/wp-content/uploads/2026/03/AI-Strategy-Launch-March-2026-FINAL-csd.pdf) | Zimbabwe · D30 Emerging technology | IDX · PDF · Unvetted Candidate |
+| CT-716-CE26DFFEBE | [unesco.org](https://www.unesco.org/en/articles/zimbabwe-launches-national-artificial-intelligence-strategy) | Zimbabwe · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-716-8BB967647A | [zimbabwe.un.org](https://zimbabwe.un.org/en/311859-zimbabwe-unveils-2026%E2%80%932030-ai-strategy-advance-inclusive-digital-transformation) | Zimbabwe · D30 Emerging technology | IDX · web · Unvetted Candidate |
+| CT-248-3388BA12E9 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/248/MaritimeProfile248.pdf) | Åland Islands · D10 Maritime intelligence | LIMIT · PDF · Unvetted Candidate |
+| CT-248-1A037E5216 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/248/index.html) | Åland Islands · D10 Maritime intelligence | LIMIT · web · Unvetted Candidate |
+| CT-248-D8E0134A2E | [Public authority · ÅSUB population movement Q3 2026](https://www.asub.ax/sv/statistik/befolkningsrorelsen-tredje-kvartalet-2026) | Åland Islands · D24 Community intelligence | PAGE · web · Unvetted Candidate |
 
 ## 12 December 2026 — On-demand worldwide research expansion
 

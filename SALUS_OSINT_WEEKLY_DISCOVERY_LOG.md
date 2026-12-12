@@ -30,12 +30,525 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-12-W02` | On demand 12 December 2026, 10:49–11:06 CST discovery. | `0dea3b03dd6b4ebccfc5ab2409514bb8460b754b` | 248 areas × 30 disciplines. Grouped queries and publisher directories. | 3377 on merge | 2914 | 0 | 0 | 0 | 2914 at submission, zero upon verified merge | See PR for current checks, head and receipt. | Partial coverage. See matrix below. |
 | `2026-12-12-W01` | On demand 12 December, 10:26–10:30 CST discovery. Monday schedule unchanged. | `4a272775fdcdc3d5becf7ee7b2fe7a98f5e87b1e` | 30 disciplines, UN directories and selected regional and national authorities. | 420 opening, 463 on merge | 43 | 0 | 0 | 0 | 43 at submission, zero upon verified merge | See matching PR for checks and exact readback. | All additions remain Unvetted Candidate. |
 | `2026-12-07-W01` | Scheduled 7 December 2026 09:00 CST. Started 11:32 CST. Discovery snapshot 2026-12-07 17:34:18 UTC. | `601c0d0a221ae248dfd82206b2aa2ba6bfc48b3b` | Global directories, selected national and regional routes, and member-neutral topic searches. | 341 effective on merge | 11 | 0 | 0 | 0 | 0 after merge | Reviewed candidate against 330 opening addresses; exact repository check and merge receipt on governed PR. | Scope and access limits below. All eleven remain Unvetted Candidate. |
 | `2026-11-30-W01` | Scheduled 30 November 2026 09:00 CST. Started 14:52 CST. Discovery snapshot 2026-11-30 20:55:17 UTC. | `3cce9b88001269a882b92a7d468383b0569dc0a6` | Worldwide directory-level and member-neutral topic searches. See evidence below. | 319 at weekly merge | 7 | 0 | 0 | 0 | 0 | [PR #1340](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1340), merged 30 November 2026 at 15:03 CST as `f0e4605b2d5dac87e9f681020f7a704dc800bfd9`. Exact merge readback verified 291 stable endpoint IDs. See the supporting evidence for subsequent intake. | ITU DataHub and an alternate UN route returned HTTP 403. Coverage and qualification remain bounded. |
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Country search evidence 2026-12-12-W02
+
+On-demand country search from 463 to 3377 unique addresses on merge. 2914 additions across 30 disciplines. No prior address changed, superseded or classified unavailable. 1623 of 7,440 country and discipline combinations have at least one mapped lead. The other 5817 need follow-up. All 7,440 remain open for full research verification.
+
+PR #1437 candidate refreshed after development advanced from 0dea3b03dd6b4ebccfc5ab2409514bb8460b754b to cf44598b20fb2c505a79efad71208d15ed7cfc56 through PR #1435 during validation. No address changes in the refresh. Automatic merge paused under SAL-D140. Check PR evidence for owner approval, current tests and final disposition.
+
+The preceding W01 update merged in PR #1430 at 50dedc380731021afa126636d3c80ab109394216. This second on-demand pass preserves those 463 addresses and 422 IDs. Active weekly search updated in place with the country-by-discipline requirement and verified. Next scheduled run 14 December 2026 at 09:00 Central. Public discovery covered local notices, international comparisons, operations, methods, human factors and emerging technologies. Reviewed the standing queue and current records. Private engagements, protected content and the full internal corpus were not inspected. No activation, findings, protected execution or release.
+
+The UN Statistics M49 overview and UN Library current membership directory reconciled to 193 members and 55 other areas. The main UN membership page denied access. Public directories included WHO countries, Canadian travel advisories and UK foreign travel advice. Other routes denied access, including INTERPOL, ILOSTAT, FAOLEX, UNICEF and World Bank country listings. Sampled UNCTAD maritime routes returned 403. That family is flagged LIMIT pending recheck. No bypass. Kosovo and Taiwan are extra travel publisher entries outside the 248, counted only in the global address total.
+
+Exact directory routes used for the baseline and publisher link extraction follow.
+
+- https://unstats.un.org/unsd/methodology/m49/overview/
+- https://research.un.org/en/unmembers/currentmembers
+- https://www.who.int/countries
+- https://travel.gc.ca/travelling/advisories
+- https://www.gov.uk/foreign-travel-advice
+
+For each row, the English query was the quoted M49 name (Nauru for Naoero), space and the discipline term. The local query was site: followed by the domain in the matrix, space and the corresponding language term (EN unless otherwise indicated). The sector query was the sector expression, space and the quoted sector name. Search engines pool and truncate grouped responses. Later disciplines were queried again separately as a group. These are submitted routes, not proof of distinct retrieval for each query. No topic is marked complete solely from a search or directory. Indexed leads used host, relevance and URL filters. Ambiguous releases, individual records, sensitive routes and uncertain aliases need further review. Check for false matches and compare later corrections before reliance. The discovery baseline was refreshed before proposing changes to preserve intervening unrelated work. The authoritative register remained at 463. Of the screened publisher leads, 129 were held out for scope, identity or edition review. Deduplication covered known aliases and URL variants. Full content equivalence and all redirects remain unverified. No automatic adverse inference or source qualification.
+
+| Code | Discipline | English | French | Spanish | Portuguese | Arabic | Sector expression | New |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D01 | Protective intelligence | violence prevention community safety strategy | prévention violence | prevención violencia | prevenção violência | منع العنف | site:unicef.org violence prevention | 33 |
+| D02 | Geopolitical intelligence | political stability election country report | élections | elecciones | eleições | انتخابات | site:idea.int elections | 82 |
+| D03 | Civil unrest and labor disruption | labour disputes strikes statistics | grèves | huelgas | greves | الإضرابات | site:ilo.org labour disputes | 72 |
+| D04 | Criminal intelligence | official crime statistics | criminalité | estadísticas criminales | estatísticas criminais | إحصاءات الجريمة | site:unodc.org crime statistics | 42 |
+| D05 | Corporate intelligence | business registry company registration | registre commerce | registro mercantil | registo comercial | السجل التجاري | site:worldbank.org business registration | 58 |
+| D06 | Investigative research | judiciary court decisions database | jurisprudence | jurisprudencia | jurisprudência | الأحكام القضائية | site:unodc.org justice system | 133 |
+| D07 | Financial intelligence | central bank financial stability report | stabilité financière | estabilidad financiera | estabilidade financeira | الاستقرار المالي | site:imf.org financial stability | 95 |
+| D08 | Diplomatic intelligence | foreign affairs diplomatic protocol | protocole diplomatique | protocolo diplomático | protocolo diplomático | البروتوكول الدبلوماسي | site:un.org permanent mission diplomatic relations | 22 |
+| D09 | Travel intelligence | government travel advisory | conseils voyageurs | avisos de viaje | viagens | إرشادات السفر | site:smartraveller.gov.au travel advice | 638 |
+| D10 | Maritime intelligence | maritime authority ports notices | ports maritimes | puertos | portos | الموانئ | site:unctadstat.unctad.org maritime profile | 189 |
+| D11 | Rail transportation | rail passenger services railway | chemins de fer | ferrocarril | ferrovias | السكك الحديدية | site:worldbank.org railway project | 28 |
+| D12 | Infrastructure resilience | infrastructure resilience report | infrastructures résilience | infraestructura resiliente | infraestrutura resiliente | البنية التحتية | site:undrr.org resilient infrastructure | 9 |
+| D13 | Environmental intelligence | air quality environment agency | qualité air | calidad aire | qualidade ar | جودة الهواء | site:unep.org environment air quality | 42 |
+| D14 | Public health intelligence | ministry public health bulletins | santé publique | salud pública | saúde pública | الصحة العامة | site:who.int health country profile | 635 |
+| D15 | Emergency management | emergency disaster management alerts | protection civile | protección civil | proteção civil | الدفاع المدني | site:ifrc.org disaster response | 84 |
+| D16 | Internet and communications | communications regulator internet statistics | télécommunications | telecomunicaciones | telecomunicações | الاتصالات | site:itu.int digital connectivity country profile | 34 |
+| D17 | Supply chain intelligence | trade supply chain logistics | logistique | logística | logística | سلاسل الإمداد | site:wto.org trade profile | 6 |
+| D18 | Food and water security | drinking water food safety authority | eau potable | agua potable | água potável | مياه الشرب | site:fao.org food security | 61 |
+| D19 | Facility intelligence | building standards permits government | normes bâtiment | código de edificación | construção | كود البناء | site:worldbank.org building regulations | 24 |
+| D20 | Event intelligence | event safety guidelines mass gatherings | sécurité événements | eventos masivos | eventos | سلامة الفعاليات | site:who.int mass gathering event | 13 |
+| D21 | Reputation intelligence | misinformation public communications | désinformation | desinformación | desinformação | التضليل | site:undp.org disinformation | 59 |
+| D22 | Media verification | fact check verification journalism | vérification des faits | verificación de hechos | verificação | التحقق من الأخبار | site:unesco.org media literacy fact checking | 14 |
+| D23 | Legal and regulatory intelligence | official gazette legislation database | journal officiel | diario oficial | diário oficial | الجريدة الرسمية | site:faolex.fao.org country legislation | 52 |
+| D24 | Community intelligence | national statistics census population | recensement | censo población | censo população | التعداد السكاني | site:unfpa.org population census | 198 |
+| D25 | Weather and climate | meteorological service climate | météorologie | meteorología | meteorologia | الأرصاد الجوية | site:wmo.int climate national meteorological service | 40 |
+| D26 | Insurance and loss intelligence | insurance regulator disaster losses | assurances | seguros | seguros | التأمين | site:worldbank.org disaster risk financing insurance | 23 |
+| D27 | Human factors | occupational health fatigue human factors | santé au travail | salud laboral | saúde ocupacional | الصحة المهنية | site:ilo.org occupational safety health | 25 |
+| D28 | Business continuity | business continuity disaster recovery guidance | continuité activité | continuidad operativa | continuidade negócios | استمرارية الأعمال | site:undrr.org business continuity | 80 |
+| D29 | Historical incident intelligence | disaster after action review lessons | retour expérience catastrophe | lecciones aprendidas desastres | lições aprendidas desastres | الكوارث الدروس المستفادة | site:ifrc.org operation evaluation lessons learned | 27 |
+| D30 | Emerging technology | national artificial intelligence strategy | intelligence artificielle | inteligencia artificial | inteligência artificial | الذكاء الاصطناعي | site:unesco.org artificial intelligence readiness | 96 |
+
+Additional geographic searches for dependencies and jurisdictions with incomplete directory listings
+
+- site:gov.je Jersey government statistics
+- site:infrastructure.gov.au Cocos Keeling Islands territory services
+- site:sysselmesteren.no Governor Svalbard
+- site:fws.gov Pacific remote islands monuments
+- site:aland.ax åland government
+- site:heardisland.antarctica.gov.au heard island management
+- site:infrastructure.gov.au Norfolk Island services
+- site:infrastructure.gov.au Christmas Island territory services
+- site:gov.gg official states Guernsey government
+- site:gov.im Isle of Man government statistics
+- site:npolar.no Bouvetøya island
+- site:government.fo Faroe Islands government
+- site:vaticanstate.va governorate Vatican City State
+- site:taaf.fr Terres australes antarctiques françaises
+- site:gov.ck Cook Islands government
+- site:gov.nu Niue government
+- site:gov.tk Tokelau government
+- site:pcbs.gov.ps statistics bureau Palestine
+- Svalbard governor official site sysselmesteren.no
+- Pacific Remote Islands Marine National Monument site:fws.gov Pacific islands
+- Government of Åland official Åland statistics site:asub.ax
+- Heard Island McDonald Islands Australian Antarctic division management plan site:antarctica.gov.au
+- site:taaf.fr territoires districts terres australes françaises presentation
+- Tokelau government population census site:stats.govt.nz tokelau census
+- site:gov.ck ministry finance national statistics Cook islands
+- site:infrastructure.gov.au territories regions norfolk island administration
+
+**Country matrix.** One additional global membership directory extends GEO-001 under D02 and is excluded from the country breakdown. Numbers in D columns are counts of provisional routes needing validation, including cross-references. A dash means unresolved, never evidence of absence. Neither status is a completed deep review. For each positive count, follow CT jurisdiction IDs and the D code in the endpoint table, verify local originals and obtain a contrary source. For gaps, repeat as separate queries in the relevant local language, then check national, subnational, administering and regional sources. Check genuinely non-applicable topics individually. Verify authority, dates, cross-border relevance and latest notices. Hold restricted routes. No exclusions assumed. Added counts use a single primary country per address. Changed, superseded and confirmed unavailable are zero throughout. Pending equals additions until verified merge. All remain unvetted afterwards.
+
+| M49 | Area | Member | Sector name | Site | Lang | Added | D01 | D02 | D03 | D04 | D05 | D06 | D07 | D08 | D09 | D10 | D11 | D12 | D13 | D14 | D15 | D16 | D17 | D18 | D19 | D20 | D21 | D22 | D23 | D24 | D25 | D26 | D27 | D28 | D29 | D30 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 012 | Algeria | Y | Algeria | dz | FR | 15 | – | – | 1 | – | 2 | 1 | 1 | – | 3 | – | – | – | – | 4 | 1 | – | – | 2 | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 818 | Egypt | Y | Egypt | gov.eg | AR | 16 | – | – | 1 | – | – | – | – | – | 3 | 1 | 1 | – | 1 | 3 | – | 1 | 3 | – | – | – | 2 | – | 1 | 1 | – | – | – | – | – | – |
+| 434 | Libya | Y | Libya | ly | AR | 16 | – | – | – | – | 1 | – | 1 | – | 3 | 1 | – | – | – | 4 | 1 | 1 | – | 2 | – | – | 1 | – | – | 1 | – | – | – | – | – | 1 |
+| 504 | Morocco | Y | Morocco | ma | FR | 10 | – | – | – | 1 | – | – | – | – | 3 | – | – | – | – | 3 | – | – | – | – | – | – | – | – | – | 1 | 2 | – | – | – | – | 1 |
+| 729 | Sudan | Y | Sudan | sd | AR | 20 | – | – | – | – | – | 2 | 1 | – | 3 | 2 | 2 | – | – | 7 | 1 | – | – | 1 | – | – | – | – | – | 1 | – | 1 | – | – | – | – |
+| 788 | Tunisia | Y | Tunisia | tn | FR | 10 | – | – | 1 | – | – | – | 2 | – | 3 | – | – | – | – | 4 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 732 | Western Sahara | – | Western Sahara | eh | EN | 3 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 086 | British Indian Ocean Territory | – | British Indian Ocean Territory | io | EN | 4 | – | – | – | – | – | 1 | – | – | 1 | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 108 | Burundi | Y | Burundi | bi | FR | 11 | – | – | – | – | – | 1 | – | – | 4 | 2 | – | – | – | 2 | 1 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 174 | Comoros | Y | Comoros | km | FR | 10 | – | 1 | – | – | 1 | – | – | – | 2 | 1 | – | – | – | 4 | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 262 | Djibouti | Y | Djibouti | dj | FR | 9 | – | – | – | – | – | – | – | – | 3 | – | – | – | – | 4 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 2 |
+| 232 | Eritrea | Y | Eritrea | er | EN | 8 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 3 | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 231 | Ethiopia | Y | Ethiopia | et | EN | 19 | – | – | – | – | – | – | 1 | – | 3 | 1 | – | – | – | 10 | 1 | – | – | – | – | – | – | – | – | 2 | – | – | 1 | – | 1 | – |
+| 260 | French Southern Territories | – | French Southern Territories | tf | FR | 2 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 404 | Kenya | Y | Kenya | go.ke | EN | 19 | – | – | – | – | – | 1 | – | – | 3 | 2 | – | – | – | 4 | 1 | – | – | – | – | – | 1 | – | – | 1 | – | – | – | 2 | – | 5 |
+| 450 | Madagascar | Y | Madagascar | mg | FR | 10 | – | – | 1 | – | – | – | – | – | 3 | 2 | – | 1 | – | 2 | – | – | – | – | – | – | – | – | – | 1 | – | – | 1 | – | – | – |
+| 454 | Malawi | Y | Malawi | mw | EN | 19 | – | 1 | – | – | 1 | 5 | – | – | 3 | 1 | 1 | – | – | 4 | – | – | – | – | – | – | – | – | – | 2 | 1 | 1 | – | – | – | – |
+| 480 | Mauritius | Y | Mauritius | mu | EN | 11 | – | – | 1 | – | – | – | – | – | 3 | 1 | – | – | – | 4 | – | – | – | – | – | – | 1 | – | – | 1 | – | – | 1 | – | – | – |
+| 175 | Mayotte | – | Mayotte | yt | FR | 4 | – | – | – | – | – | – | – | – | 2 | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 508 | Mozambique | Y | Mozambique | mz | PT | 10 | – | – | – | – | – | 1 | – | – | 3 | – | – | – | – | 4 | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | 1 | – |
+| 638 | Réunion | – | Réunion | re | FR | 4 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 646 | Rwanda | Y | Rwanda | rw | EN | 18 | – | – | – | – | – | 1 | – | – | 3 | 2 | – | – | 1 | 4 | – | – | – | 1 | – | – | 1 | – | 1 | 1 | – | – | – | 4 | – | – |
+| 690 | Seychelles | Y | Seychelles | sc | EN | 11 | – | – | – | – | 1 | 3 | 1 | – | 3 | 1 | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 706 | Somalia | Y | Somalia | so | EN | 14 | – | – | – | – | 2 | – | – | – | 3 | 1 | – | – | – | 6 | 1 | – | – | – | – | – | – | – | – | 1 | – | 1 | – | – | – | – |
+| 728 | South Sudan | Y | South Sudan | ss | EN | 18 | 1 | 2 | – | 1 | – | – | – | – | 3 | – | – | – | – | 4 | – | – | – | 1 | 1 | – | 2 | 3 | – | 2 | – | – | – | – | – | – |
+| 800 | Uganda | Y | Uganda | ug | EN | 18 | – | – | – | 1 | 4 | 2 | – | – | 3 | 2 | – | – | – | 3 | – | – | – | – | – | 2 | – | – | – | – | – | – | – | 1 | – | – |
+| 834 | United Republic of Tanzania | Y | Tanzania | tz | EN | 22 | – | – | – | 2 | 2 | 6 | – | – | 4 | 1 | – | – | – | 2 | – | 1 | – | – | 1 | – | – | – | – | 2 | – | – | – | 1 | – | – |
+| 894 | Zambia | Y | Zambia | zm | EN | 15 | – | 2 | 1 | – | – | – | – | – | 3 | 1 | – | – | – | 5 | – | – | – | – | – | – | – | – | – | 1 | – | 1 | – | 1 | – | 1 |
+| 716 | Zimbabwe | Y | Zimbabwe | zw | EN | 14 | – | – | 1 | – | – | – | – | – | 3 | 2 | – | – | – | 3 | 1 | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | 3 |
+| 024 | Angola | Y | Angola | ao | PT | 9 | – | – | – | – | 1 | – | – | – | 3 | – | – | – | – | 4 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | 1 |
+| 120 | Cameroon | Y | Cameroon | cm | FR | 10 | – | – | – | 1 | – | – | – | – | 3 | – | – | – | – | 3 | – | – | – | 1 | – | – | 1 | – | – | 1 | 1 | – | – | – | – | – |
+| 140 | Central African Republic | Y | Central African Republic | cf | FR | 10 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 5 | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 148 | Chad | Y | Chad | td | FR | 12 | – | 1 | – | – | – | – | 1 | – | 3 | 1 | – | – | – | 4 | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 178 | Congo | Y | Congo | cg | FR | 9 | – | – | – | – | – | – | 1 | – | 3 | 1 | 1 | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | 1 |
+| 180 | Democratic Republic of the Congo | Y | Democratic Republic of the Congo | cd | FR | 10 | 2 | – | – | – | – | – | – | – | 2 | – | – | – | – | 4 | – | 1 | – | – | – | – | – | – | – | 1 | – | – | – | – | 1 | – |
+| 226 | Equatorial Guinea | Y | Equatorial Guinea | gq | ES | 9 | – | – | 1 | – | – | – | – | 1 | 2 | 1 | – | – | – | 3 | – | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – |
+| 266 | Gabon | Y | Gabon | ga | FR | 11 | – | – | 1 | – | – | – | – | – | 3 | 1 | – | – | – | 4 | – | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | 1 |
+| 678 | Sao Tome and Principe | Y | Sao Tome and Principe | st | PT | 10 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | 5 | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | 1 |
+| 072 | Botswana | Y | Botswana | bw | EN | 13 | 1 | 1 | 1 | – | – | – | – | – | 3 | 1 | – | – | – | 2 | – | – | – | – | – | – | – | – | – | 3 | – | – | 1 | – | – | – |
+| 748 | Eswatini | Y | Eswatini | sz | EN | 15 | – | – | – | – | – | 1 | 5 | 1 | 3 | 1 | – | – | – | 3 | – | – | – | – | – | – | – | – | – | – | – | 1 | 1 | – | – | – |
+| 426 | Lesotho | Y | Lesotho | ls | EN | 15 | – | – | – | – | 1 | – | 2 | – | 3 | 1 | – | – | – | 2 | 1 | – | – | 1 | – | – | – | – | – | 1 | 1 | 2 | 1 | – | – | – |
+| 516 | Namibia | Y | Namibia | na | EN | 8 | – | – | 1 | – | – | – | – | – | 3 | – | – | – | – | 4 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 710 | South Africa | Y | South Africa | gov.za | EN | 15 | 2 | – | – | 3 | – | – | – | – | 3 | – | – | – | – | 3 | 1 | – | – | – | – | – | 2 | – | – | 1 | – | 1 | – | – | – | – |
+| 204 | Benin | Y | Benin | bj | FR | 8 | – | – | – | – | – | – | – | – | 3 | – | – | – | – | 2 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | 1 | – | – | 1 |
+| 854 | Burkina Faso | Y | Burkina Faso | bf | FR | 12 | – | – | – | – | – | – | – | – | 6 | – | – | – | – | 4 | – | – | – | 1 | – | – | – | – | 1 | 1 | – | – | – | – | – | – |
+| 132 | Cabo Verde | Y | Cabo Verde | cv | PT | 11 | – | 1 | – | – | – | – | – | – | 2 | 1 | – | – | 1 | 6 | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – |
+| 384 | Côte d’Ivoire | Y | Côte d'Ivoire | ci | FR | 8 | – | – | – | – | – | – | – | – | 4 | – | – | – | – | 3 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | 1 |
+| 270 | Gambia | Y | Gambia | gm | EN | 11 | – | – | – | – | – | 1 | – | – | 3 | 1 | – | – | – | 3 | 1 | – | – | – | – | – | 1 | – | – | 2 | – | – | – | – | – | – |
+| 288 | Ghana | Y | Ghana | gh | EN | 19 | – | 1 | 1 | – | – | 2 | 2 | – | 3 | – | 3 | – | 1 | 2 | 1 | – | – | 1 | – | – | – | – | – | 1 | – | – | 1 | – | – | 1 |
+| 324 | Guinea | Y | Guinea | gn | FR | 16 | – | 2 | 1 | – | – | – | 1 | – | 3 | 1 | – | – | – | 1 | – | – | – | – | – | – | – | – | 1 | 2 | 1 | – | – | – | – | 3 |
+| 624 | Guinea-Bissau | Y | Guinea-Bissau | gw | PT | 5 | 1 | – | – | – | – | – | – | – | 2 | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 430 | Liberia | Y | Liberia | lr | EN | 13 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 3 | – | – | – | 3 | – | – | – | – | – | 3 | – | – | – | 1 | – | – |
+| 466 | Mali | Y | Mali | ml | FR | 9 | – | – | – | 1 | – | – | – | – | 3 | – | – | – | – | 3 | 1 | – | – | – | – | – | – | – | – | 1 | – | – | 1 | – | – | – |
+| 478 | Mauritania | Y | Mauritania | mr | EN | 9 | – | – | – | – | – | – | – | – | 3 | – | – | – | – | 4 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | – | – | – | 1 |
+| 562 | Niger | Y | Niger | ne | FR | 11 | – | – | – | 1 | – | – | – | – | 3 | 2 | – | – | – | 4 | – | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – |
+| 566 | Nigeria | Y | Nigeria | gov.ng | EN | 21 | – | 1 | 1 | 1 | – | 1 | 1 | – | 4 | – | 2 | – | – | 3 | – | – | – | – | – | 1 | – | – | – | 1 | – | – | – | 2 | – | 4 |
+| 654 | Saint Helena | – | Saint Helena | sh | EN | 5 | – | – | – | – | – | – | – | – | 1 | 3 | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – |
+| 686 | Senegal | Y | Senegal | sn | FR | 11 | – | 1 | 1 | – | – | – | – | – | 3 | 1 | – | – | 1 | 3 | 1 | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – |
+| 694 | Sierra Leone | Y | Sierra Leone | sl | EN | 18 | – | 1 | – | 2 | 2 | 2 | – | – | 3 | – | – | – | – | 4 | – | – | – | – | 1 | – | 1 | – | – | 1 | – | – | – | 1 | – | 1 |
+| 768 | Togo | Y | Togo | tg | FR | 13 | – | – | – | – | – | – | 1 | – | 2 | 1 | – | – | – | 3 | – | – | – | 1 | – | – | – | – | 2 | 3 | – | – | – | – | – | 1 |
+| 660 | Anguilla | – | Anguilla | ai | EN | 8 | – | – | – | 1 | – | – | – | – | 2 | 2 | – | – | – | 2 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 028 | Antigua and Barbuda | Y | Antigua and Barbuda | ag | EN | 11 | – | – | 1 | – | – | – | – | – | 2 | 2 | – | – | – | 3 | – | – | – | – | – | 1 | – | – | 1 | 2 | – | – | – | – | – | – |
+| 533 | Aruba | – | Aruba | aw | EN | 6 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 3 | – | – | – | – | – |
+| 044 | Bahamas | Y | Bahamas | bs | EN | 11 | 1 | – | – | – | – | – | 1 | – | 3 | – | – | – | – | 4 | – | – | – | – | – | – | – | – | – | 1 | 1 | – | – | 1 | – | – |
+| 052 | Barbados | Y | Barbados | bb | EN | 20 | – | – | 1 | – | – | 1 | 5 | – | 2 | 1 | – | – | 1 | 3 | – | – | – | – | 3 | – | 1 | – | – | 1 | 1 | – | – | 1 | – | – |
+| 535 | Bonaire, Sint Eustatius and Saba | – | Bonaire | bq | EN | 4 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 092 | British Virgin Islands | – | British Virgin Islands | vg | EN | 9 | – | – | – | – | – | 1 | – | – | 2 | – | – | – | – | 1 | 3 | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – | – |
+| 136 | Cayman Islands | – | Cayman Islands | ky | EN | 3 | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – |
+| 192 | Cuba | Y | Cuba | cu | ES | 9 | – | – | – | – | – | – | – | 1 | 3 | – | – | – | – | 2 | 2 | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 531 | Curaçao | – | Curaçao | cw | EN | 12 | – | – | – | – | – | – | 6 | – | 2 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 2 | – | 1 |
+| 212 | Dominica | Y | Dominica | dm | EN | 14 | – | – | – | – | 1 | – | – | – | 2 | – | – | 1 | – | 3 | 4 | – | – | – | 1 | – | – | – | 1 | 1 | 1 | – | – | – | – | – |
+| 214 | Dominican Republic | Y | Dominican Republic | do | ES | 10 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 2 | 1 | 1 | – | 1 | – | – | 1 | – | – | – | – | – | – | – | – | 1 |
+| 308 | Grenada | Y | Grenada | gd | EN | 7 | – | – | – | – | – | – | – | – | 2 | – | – | 1 | – | 3 | – | – | – | – | – | – | – | – | – | 1 | – | 1 | – | – | – | – |
+| 312 | Guadeloupe | – | Guadeloupe | gp | FR | 4 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 332 | Haiti | Y | Haiti | ht | FR | 14 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 6 | – | 2 | – | – | – | – | – | – | 1 | 2 | – | – | – | – | – | – |
+| 388 | Jamaica | Y | Jamaica | jm | EN | 14 | – | – | – | – | – | 1 | – | – | 3 | 1 | – | – | – | 2 | 1 | – | – | – | – | – | – | 1 | – | 1 | – | 1 | – | 2 | 2 | – |
+| 474 | Martinique | – | Martinique | mq | FR | 4 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 500 | Montserrat | – | Montserrat | ms | EN | 8 | – | – | – | – | – | – | – | – | 2 | 2 | – | – | – | 1 | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | 1 | – | – |
+| 630 | Puerto Rico | – | Puerto Rico | pr.gov | ES | 16 | 1 | 2 | 1 | – | – | – | – | – | 1 | 2 | – | – | 1 | 2 | 1 | 1 | – | 1 | – | – | – | – | – | 1 | – | – | – | 1 | 1 | – |
+| 652 | Saint Barthélemy | – | Saint Barthélemy | bl | FR | 3 | – | – | – | – | – | – | – | – | 1 | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 659 | Saint Kitts and Nevis | Y | Saint Kitts and Nevis | kn | EN | 7 | – | – | – | – | 1 | – | – | – | 2 | 1 | – | – | – | 3 | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – |
+| 662 | Saint Lucia | Y | Saint Lucia | lc | EN | 12 | – | – | – | – | 1 | – | – | 1 | 2 | 1 | – | – | – | 2 | 2 | – | – | – | – | – | – | – | – | 1 | 2 | 1 | – | – | – | – |
+| 663 | Saint Martin (French Part) | – | Saint Martin | mf | FR | 5 | – | – | – | – | – | – | – | – | 2 | 2 | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 670 | Saint Vincent and the Grenadines | Y | Saint Vincent and the Grenadines | vc | EN | 8 | – | 1 | – | – | – | – | 1 | – | 2 | 1 | – | – | – | 2 | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 534 | Sint Maarten (Dutch part) | – | Sint Maarten | sx | EN | 5 | – | – | – | – | – | – | – | – | 2 | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 780 | Trinidad and Tobago | Y | Trinidad and Tobago | tt | EN | 18 | – | – | 1 | – | 5 | – | – | – | 3 | 1 | – | – | – | 3 | 2 | – | – | – | – | – | – | – | – | 1 | 3 | – | – | – | – | – |
+| 796 | Turks and Caicos Islands | – | Turks and Caicos Islands | tc | EN | 8 | – | – | – | 1 | – | – | 1 | – | 2 | 3 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 850 | United States Virgin Islands | – | United States Virgin Islands | vi.gov | EN | 5 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | 1 | – | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 084 | Belize | Y | Belize | bz | EN | 13 | – | – | – | 1 | – | 3 | – | – | 3 | – | – | – | – | 2 | – | – | – | – | 2 | – | – | – | – | 1 | 1 | 1 | – | – | – | – |
+| 188 | Costa Rica | Y | Costa Rica | cr | ES | 15 | – | – | – | – | – | 4 | – | – | 3 | – | – | – | – | 3 | 1 | 2 | – | – | – | – | – | – | – | 1 | – | – | – | – | – | 2 |
+| 222 | El Salvador | Y | El Salvador | sv | ES | 17 | 1 | 2 | 1 | – | – | 1 | – | – | 3 | – | – | – | 1 | 3 | 1 | 1 | – | – | – | – | – | – | 1 | 1 | 1 | – | – | – | – | 1 |
+| 320 | Guatemala | Y | Guatemala | gt | ES | 17 | 1 | 3 | 1 | – | 2 | 1 | 1 | – | 3 | – | – | – | – | 2 | – | – | – | – | – | 1 | – | – | – | – | 1 | – | – | – | 1 | 2 |
+| 340 | Honduras | Y | Honduras | hn | ES | 16 | 1 | 3 | 1 | – | – | 3 | 1 | – | 3 | – | 1 | – | – | 2 | – | – | – | – | – | – | – | – | 1 | – | – | 1 | – | – | – | – |
+| 484 | Mexico | Y | Mexico | gob.mx | ES | 25 | 3 | 1 | 1 | 1 | – | – | – | – | 3 | 1 | – | – | 2 | 5 | 1 | 1 | – | – | – | – | – | – | 1 | 1 | 1 | – | – | 1 | – | 3 |
+| 558 | Nicaragua | Y | Nicaragua | ni | ES | 15 | – | – | – | – | – | 1 | 4 | – | 3 | – | – | – | – | 3 | – | 1 | – | – | – | – | – | – | – | 1 | 1 | – | – | – | 1 | 1 |
+| 591 | Panama | Y | Panama | pa | ES | 15 | 1 | 1 | 1 | 1 | – | 1 | – | 1 | 3 | 1 | – | – | – | 2 | 2 | – | – | – | – | – | 1 | – | – | 1 | – | – | – | – | – | – |
+| 032 | Argentina | Y | Argentina | gob.ar | ES | 24 | – | 2 | 1 | 1 | – | 1 | 1 | – | 3 | 1 | 1 | 1 | – | 3 | – | – | – | – | 2 | – | 1 | – | – | 1 | – | – | – | – | 3 | 3 |
+| 068 | Bolivia (Plurinational State of) | Y | Bolivia | bo | ES | 11 | – | – | – | – | – | 1 | – | – | 3 | 1 | – | – | – | 4 | – | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | 1 |
+| 074 | Bouvet Island | – | Bouvet Island | bv | EN | 3 | – | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – |
+| 076 | Brazil | Y | Brazil | gov.br | PT | 25 | – | 1 | 1 | – | – | – | 4 | – | 3 | 1 | – | – | 4 | 3 | – | – | – | – | – | – | 5 | – | 3 | 1 | – | – | – | – | – | – |
+| 152 | Chile | Y | Chile | cl | ES | 17 | – | – | – | – | – | 1 | – | – | 3 | – | – | 1 | 1 | 5 | – | – | – | – | – | 1 | 2 | – | – | 2 | – | – | – | – | – | 2 |
+| 170 | Colombia | Y | Colombia | gov.co | ES | 24 | – | 5 | 1 | – | – | – | – | – | 3 | – | – | – | 2 | 4 | – | – | – | – | – | 1 | – | – | 1 | 1 | – | – | 1 | – | 4 | 2 |
+| 218 | Ecuador | Y | Ecuador | ec | ES | 14 | – | 2 | – | – | – | 1 | – | – | 3 | – | – | – | – | 4 | – | 1 | – | – | – | – | 3 | – | – | 1 | – | – | – | – | – | – |
+| 238 | Falkland Islands (Malvinas) | – | Falkland Islands | fk | EN | 7 | – | – | – | – | – | 2 | – | – | 2 | 2 | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 254 | French Guiana | – | French Guiana | gf | FR | 6 | – | – | – | – | – | – | – | – | 2 | 2 | – | – | – | – | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 328 | Guyana | Y | Guyana | gy | EN | 12 | – | – | – | – | – | 2 | 2 | – | 3 | 1 | – | – | – | 2 | – | – | – | 1 | – | – | – | – | 1 | 1 | 1 | – | – | – | – | – |
+| 600 | Paraguay | Y | Paraguay | py | ES | 17 | – | – | – | – | – | 1 | 1 | – | 3 | – | – | – | 4 | 3 | – | – | – | – | – | – | 1 | – | – | 1 | 1 | – | – | – | 2 | 1 |
+| 604 | Peru | Y | Peru | gob.pe | ES | 24 | – | 6 | – | – | – | 2 | 1 | – | 3 | 1 | – | – | 1 | 3 | – | 1 | – | – | – | – | 1 | – | – | 1 | – | – | – | – | 3 | 2 |
+| 239 | South Georgia and the South Sandwich Islands | – | South Georgia and the South Sandwich Islands | gs | EN | 3 | – | – | – | – | – | – | – | – | 1 | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 740 | Suriname | Y | Suriname | sr | EN | 4 | – | – | – | – | – | – | – | – | 2 | – | – | – | – | 2 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 858 | Uruguay | Y | Uruguay | uy | ES | 6 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 2 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 862 | Venezuela (Bolivarian Republic of) | Y | Venezuela | ve | ES | 9 | – | 1 | – | – | – | – | – | – | 3 | – | – | – | – | 3 | 2 | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – |
+| 060 | Bermuda | – | Bermuda | bm | EN | 11 | – | – | – | 2 | – | – | – | – | 2 | 1 | – | – | – | 2 | – | – | – | – | 1 | – | 1 | – | 1 | 1 | – | – | – | – | – | – |
+| 124 | Canada | Y | Canada | gc.ca | EN | 17 | – | – | 2 | 2 | – | – | – | – | 3 | – | – | – | – | 3 | – | – | – | – | – | 1 | 5 | – | – | – | – | – | – | 3 | – | 1 |
+| 304 | Greenland | – | Greenland | gl | EN | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 666 | Saint Pierre and Miquelon | – | Saint Pierre and Miquelon | pm | FR | 3 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 840 | United States of America | Y | United States | gov | EN | 21 | 3 | – | 1 | 1 | – | 2 | 4 | – | 3 | 1 | – | – | – | 4 | – | – | – | – | – | – | – | – | – | – | – | – | – | 2 | 1 | – |
+| 010 | Antarctica | – | Antarctica | aq | EN | 4 | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – |
+| 398 | Kazakhstan | Y | Kazakhstan | kz | EN | 11 | – | – | – | – | – | – | – | – | 3 | 2 | – | – | – | 4 | – | – | – | – | – | – | – | – | – | 1 | – | 1 | – | – | – | 1 |
+| 417 | Kyrgyzstan | Y | Kyrgyzstan | kg | EN | 8 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | 5 | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – |
+| 762 | Tajikistan | Y | Tajikistan | tj | EN | 12 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | 1 | 5 | – | – | – | – | – | – | – | – | – | 1 | – | 1 | – | – | 1 | – |
+| 795 | Turkmenistan | Y | Turkmenistan | tm | EN | 19 | – | – | – | – | – | – | – | – | 3 | 1 | 1 | – | – | 8 | – | – | – | – | – | – | – | – | – | 5 | – | – | – | – | – | 2 |
+| 860 | Uzbekistan | Y | Uzbekistan | uz | EN | 10 | – | – | – | – | – | 1 | – | – | 3 | – | – | – | – | 6 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 156 | China | Y | China | gov.cn | EN | 13 | – | 1 | – | – | – | 1 | – | 1 | 3 | – | – | – | – | 4 | – | – | – | – | – | – | – | 1 | – | 2 | – | – | 1 | – | – | – |
+| 344 | China, Hong Kong Special Administrative Region | – | Hong Kong | gov.hk | EN | 14 | – | – | 1 | – | – | 1 | 3 | – | 3 | – | – | – | – | – | 2 | – | – | 1 | – | 1 | – | – | – | 1 | – | – | – | 2 | – | – |
+| 446 | China, Macao Special Administrative Region | – | Macao | mo | EN | 5 | – | – | – | – | 1 | – | – | – | 2 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | 1 | – | – |
+| 408 | Democratic People's Republic of Korea | Y | Democratic People's Republic of Korea | kp | EN | 6 | – | – | – | – | – | – | – | – | 2 | – | – | – | – | 5 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 392 | Japan | Y | Japan | go.jp | EN | 17 | – | 1 | 1 | – | – | 2 | – | – | 3 | 1 | – | – | – | 4 | – | – | – | – | – | – | – | – | 1 | 1 | 1 | – | – | 3 | – | – |
+| 496 | Mongolia | Y | Mongolia | mn | EN | 12 | – | – | – | – | – | – | – | – | 3 | 1 | 1 | – | – | 3 | 1 | – | – | – | – | – | – | 1 | – | 1 | – | – | 1 | – | 1 | – |
+| 410 | Republic of Korea | Y | Republic of Korea | go.kr | EN | 10 | – | 1 | – | 1 | – | 2 | – | – | 2 | – | – | – | – | 3 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 |
+| 096 | Brunei Darussalam | Y | Brunei | bn | EN | 14 | – | – | – | – | 2 | 2 | – | – | 3 | 3 | – | – | – | 3 | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | 1 | – |
+| 116 | Cambodia | Y | Cambodia | kh | EN | 18 | – | 1 | – | – | 2 | 1 | 1 | – | 3 | – | 1 | – | – | 4 | – | 1 | – | – | – | – | – | – | 2 | 2 | – | – | – | – | – | 1 |
+| 360 | Indonesia | Y | Indonesia | go.id | EN | 19 | – | – | – | – | – | – | 1 | – | 2 | 1 | 1 | – | – | 4 | 2 | – | – | – | – | – | 1 | – | – | 1 | – | 1 | – | 5 | 1 | – |
+| 418 | Lao People's Democratic Republic | Y | Laos | la | EN | 6 | – | – | – | – | – | – | – | – | 3 | – | – | – | – | 2 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 458 | Malaysia | Y | Malaysia | gov.my | EN | 13 | – | – | – | 1 | 3 | – | – | – | 3 | – | – | – | – | 3 | 1 | – | – | 2 | – | – | – | – | – | – | – | – | – | 1 | – | – |
+| 104 | Myanmar | Y | Myanmar | mm | EN | 16 | – | 3 | – | – | – | – | – | – | 3 | 1 | – | – | – | 4 | – | – | – | 1 | – | – | 2 | – | – | 1 | – | – | 2 | – | – | – |
+| 608 | Philippines | Y | Philippines | gov.ph | EN | 19 | – | 2 | 2 | – | – | 2 | 1 | – | 3 | – | – | – | – | 4 | – | – | – | – | – | – | – | 1 | – | 1 | – | 1 | – | 2 | – | 1 |
+| 702 | Singapore | Y | Singapore | gov.sg | EN | 22 | – | – | – | – | – | 1 | – | – | 4 | 1 | – | – | – | 3 | – | – | – | 3 | – | – | 1 | – | – | 1 | – | – | – | 7 | – | 2 |
+| 764 | Thailand | Y | Thailand | go.th | EN | 14 | – | – | 1 | – | – | – | – | – | 3 | 1 | – | – | – | 5 | – | – | – | 1 | – | – | 1 | – | – | 1 | – | – | – | 1 | – | 1 |
+| 626 | Timor-Leste | Y | Timor-Leste | tl | PT | 11 | 1 | – | – | – | – | – | – | – | 3 | 1 | – | – | 1 | 3 | – | 1 | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – |
+| 704 | Viet Nam | Y | Viet Nam | gov.vn | EN | 10 | – | – | – | – | – | – | – | 1 | 2 | 1 | – | – | – | 3 | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | 2 |
+| 004 | Afghanistan | Y | Afghanistan | af | EN | 16 | – | – | – | – | 1 | – | – | – | 3 | 1 | – | – | – | 7 | 2 | – | – | 2 | – | – | – | – | 1 | – | – | – | – | – | – | – |
+| 050 | Bangladesh | Y | Bangladesh | gov.bd | EN | 11 | 1 | – | – | 2 | – | – | – | – | 3 | 1 | – | – | 1 | 3 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 064 | Bhutan | Y | Bhutan | bt | EN | 14 | – | – | – | – | 1 | 1 | – | – | 4 | 1 | – | 1 | – | 3 | – | – | – | 1 | – | – | – | – | – | 2 | – | – | – | – | – | 1 |
+| 356 | India | Y | India | gov.in | EN | 16 | – | – | – | – | – | – | – | – | 3 | 1 | 2 | – | – | 4 | 2 | – | – | – | 1 | 1 | – | – | – | 1 | 1 | – | – | 1 | – | – |
+| 364 | Iran (Islamic Republic of) | Y | Iran | ir | EN | 4 | – | – | – | – | – | – | – | – | 2 | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 462 | Maldives | Y | Maldives | mv | EN | 16 | 2 | – | – | 1 | – | – | – | – | 3 | 1 | – | – | – | 4 | 1 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | 2 | – | 1 |
+| 524 | Nepal | Y | Nepal | np | EN | 14 | – | – | 1 | 1 | – | – | – | – | 4 | – | – | – | – | 3 | – | – | – | – | – | – | – | – | – | 3 | – | – | 2 | – | 1 | – |
+| 586 | Pakistan | Y | Pakistan | gov.pk | EN | 14 | – | – | 1 | 1 | – | 1 | – | – | 3 | – | – | – | – | 3 | 2 | – | – | – | – | – | 1 | 1 | – | 2 | – | – | – | – | – | – |
+| 144 | Sri Lanka | Y | Sri Lanka | lk | EN | 15 | – | – | – | – | – | 1 | 2 | – | 3 | 1 | – | – | – | 3 | 2 | – | – | – | – | – | – | – | – | 2 | – | – | – | 1 | – | 2 |
+| 051 | Armenia | Y | Armenia | am | EN | 10 | – | – | – | – | – | – | – | – | 3 | – | – | – | – | 7 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 031 | Azerbaijan | Y | Azerbaijan | az | EN | 11 | – | – | – | – | – | – | 1 | – | 3 | – | 1 | – | – | 4 | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | 1 |
+| 048 | Bahrain | Y | Bahrain | bh | AR | 14 | – | – | – | – | – | – | 1 | 1 | 3 | 1 | 1 | – | – | 7 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – |
+| 196 | Cyprus | Y | Cyprus | cy | EN | 25 | – | – | – | 2 | – | 1 | 5 | – | 3 | 1 | – | – | 2 | 9 | – | – | – | – | 1 | – | – | – | – | 1 | – | – | – | – | – | 1 |
+| 268 | Georgia | Y | Georgia | ge | EN | 17 | – | – | – | – | 2 | 2 | 2 | – | 3 | – | 1 | – | – | 4 | – | 1 | – | – | – | – | 1 | 1 | – | 1 | – | – | – | – | – | – |
+| 368 | Iraq | Y | Iraq | iq | AR | 9 | – | – | – | – | – | – | – | – | 3 | 1 | 1 | – | – | 2 | – | – | – | – | – | – | – | – | 1 | 1 | – | 1 | – | – | – | – |
+| 376 | Israel | Y | Israel | gov.il | EN | 21 | 1 | 1 | 1 | 1 | – | 2 | 1 | – | 2 | – | – | – | – | 6 | – | 1 | – | 3 | – | – | – | – | – | 2 | 1 | – | – | – | – | – |
+| 400 | Jordan | Y | Jordan | jo | AR | 16 | – | – | – | – | – | – | 2 | – | 3 | 1 | – | – | – | 5 | – | – | – | – | – | – | – | – | 2 | 2 | – | – | – | 1 | – | 1 |
+| 414 | Kuwait | Y | Kuwait | kw | AR | 20 | – | – | – | – | – | – | 2 | – | 4 | – | – | – | 2 | 4 | – | 1 | – | 1 | – | – | – | – | – | 1 | – | 5 | – | – | – | 1 |
+| 422 | Lebanon | Y | Lebanon | lb | AR | 16 | – | – | – | – | 1 | – | – | – | 3 | – | – | – | – | 3 | 2 | – | – | – | 1 | – | – | 2 | 2 | – | – | – | 1 | – | – | 2 |
+| 512 | Oman | Y | Oman | om | AR | 13 | – | – | – | – | – | – | 2 | – | 5 | 1 | – | – | – | 2 | – | – | – | – | 1 | – | – | – | – | 1 | 1 | – | – | – | – | 1 |
+| 634 | Qatar | Y | Qatar | qa | AR | 26 | – | – | 1 | – | – | 3 | 1 | – | 3 | 1 | – | – | – | 4 | – | – | – | – | – | – | – | 1 | 7 | – | – | – | 2 | 2 | – | 2 |
+| 682 | Saudi Arabia | Y | Saudi Arabia | gov.sa | AR | 26 | – | – | – | – | 2 | 3 | 4 | – | 3 | 2 | – | – | 1 | 2 | – | – | 3 | – | 1 | – | – | – | 1 | 1 | 1 | – | – | 2 | – | – |
+| 275 | State of Palestine | – | Palestine | gov.ps | AR | 12 | – | 2 | – | – | – | 2 | – | – | 2 | 1 | – | – | – | 2 | – | 1 | – | – | – | – | – | – | – | 1 | – | – | – | – | 1 | – |
+| 760 | Syrian Arab Republic | Y | Syria | sy | AR | 7 | – | – | – | – | – | – | – | – | 3 | – | 1 | – | – | 3 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 792 | Türkiye | Y | Türkiye | gov.tr | EN | 15 | – | – | – | – | – | – | 1 | – | 3 | 1 | – | – | – | 3 | 1 | – | – | – | 1 | – | 1 | – | 1 | 1 | – | – | – | 1 | – | 2 |
+| 784 | United Arab Emirates | Y | United Arab Emirates | gov.ae | AR | 22 | – | – | – | – | – | 3 | – | – | 3 | – | – | – | 1 | 3 | – | 1 | – | – | – | – | – | – | 1 | 1 | – | – | – | 10 | – | – |
+| 887 | Yemen | Y | Yemen | ye | AR | 11 | – | – | – | – | 1 | 1 | – | – | 3 | – | – | – | – | 5 | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 112 | Belarus | Y | Belarus | by | EN | 11 | – | – | 1 | – | – | – | – | – | 3 | 1 | – | – | – | 7 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 100 | Bulgaria | Y | Bulgaria | bg | EN | 13 | – | – | 1 | – | – | 1 | – | 1 | 3 | – | – | – | – | 7 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – |
+| 203 | Czechia | Y | Czechia | cz | EN | 10 | – | – | 1 | – | – | – | – | 2 | 2 | 1 | – | – | – | 4 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 348 | Hungary | Y | Hungary | hu | EN | 13 | – | – | 1 | – | – | 2 | – | – | 3 | 2 | – | – | – | 6 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 616 | Poland | Y | Poland | gov.pl | EN | 16 | – | 1 | 1 | – | – | – | – | 3 | 3 | 1 | – | – | – | 6 | – | – | – | – | – | 1 | – | – | 1 | – | – | – | – | – | – | – |
+| 498 | Republic of Moldova | Y | Moldova | md | EN | 12 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 5 | – | 1 | – | 1 | – | – | – | – | 1 | 1 | – | – | – | – | – | – |
+| 642 | Romania | Y | Romania | ro | EN | 15 | 1 | 1 | 2 | – | – | – | – | – | 3 | – | – | – | – | 6 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | 1 |
+| 643 | Russian Federation | Y | Russia | gov.ru | EN | 7 | – | – | 1 | – | – | – | – | – | 3 | – | – | – | – | 1 | 1 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – |
+| 703 | Slovakia | Y | Slovakia | sk | EN | 13 | – | – | 1 | – | – | 1 | – | – | 3 | 1 | – | – | – | 6 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 804 | Ukraine | Y | Ukraine | gov.ua | EN | 17 | – | 3 | – | – | – | 2 | – | – | 3 | – | – | – | – | 5 | – | 1 | – | 1 | – | – | – | 1 | – | 1 | 1 | – | – | – | – | – |
+| 248 | Åland Islands | – | Åland Islands | ax | EN | 3 | – | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 208 | Denmark | Y | Denmark | dk | EN | 14 | – | – | 1 | – | – | 2 | – | – | 3 | 1 | – | – | – | 7 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 233 | Estonia | Y | Estonia | ee | EN | 14 | – | – | 1 | – | – | 1 | – | – | 3 | – | – | – | – | 8 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | 1 |
+| 234 | Faroe Islands | – | Faroe Islands | fo | EN | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 246 | Finland | Y | Finland | fi | EN | 8 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 4 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 831 | Guernsey | – | Guernsey | gg | EN | 3 | – | – | – | – | – | 1 | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 352 | Iceland | Y | Iceland | is | EN | 12 | – | – | – | – | – | – | – | – | 3 | – | – | – | – | 8 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | – | – | – | – |
+| 372 | Ireland | Y | Ireland | gov.ie | EN | 28 | 3 | 1 | 1 | – | 1 | – | – | – | 3 | 2 | – | – | – | 9 | – | – | – | 1 | – | – | 1 | – | – | 1 | – | – | – | 1 | – | 5 |
+| 833 | Isle of Man | – | Isle of Man | im | EN | 7 | – | 2 | 1 | – | 2 | – | 1 | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 832 | Jersey | – | Jersey | je | EN | 8 | – | – | – | – | – | – | 1 | – | – | – | – | – | 1 | 1 | 1 | – | – | 1 | – | – | – | – | 1 | 1 | – | – | – | 2 | – | – |
+| 428 | Latvia | Y | Latvia | lv | EN | 9 | – | 1 | 1 | – | – | – | – | – | 3 | – | – | – | – | 5 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 440 | Lithuania | Y | Lithuania | lt | EN | 14 | – | – | 3 | – | – | – | – | – | 3 | – | – | – | – | 8 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 578 | Norway | Y | Norway | no | EN | 12 | – | – | – | – | – | – | – | – | 3 | – | – | – | – | 8 | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 744 | Svalbard and Jan Mayen Islands | – | Svalbard and Jan Mayen Islands | sj | EN | 2 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 752 | Sweden | Y | Sweden | se | EN | 13 | – | – | 1 | – | – | – | – | – | 3 | 1 | – | – | – | 8 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 826 | United Kingdom of Great Britain and Northern Ireland | Y | United Kingdom | gov.uk | EN | 19 | 4 | – | – | 2 | – | 1 | – | – | 2 | 1 | 1 | – | – | 8 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 008 | Albania | Y | Albania | al | EN | 12 | – | – | 1 | – | – | – | 1 | – | 3 | – | – | – | – | 6 | – | 1 | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 020 | Andorra | Y | Andorra | ad | EN | 12 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | 8 | – | 1 | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 070 | Bosnia and Herzegovina | Y | Bosnia and Herzegovina | ba | EN | 8 | – | – | – | – | – | – | – | – | 3 | – | 1 | – | – | 5 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 191 | Croatia | Y | Croatia | hr | EN | 15 | – | – | 1 | – | – | – | – | 2 | 3 | – | – | – | – | 9 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 292 | Gibraltar | – | Gibraltar | gi | EN | 6 | – | – | – | – | – | 1 | – | – | 2 | 1 | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 300 | Greece | Y | Greece | gov.gr | EN | 14 | – | 1 | 1 | – | – | – | – | – | 3 | 1 | – | – | – | 8 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 336 | Holy See | – | Holy See | va | EN | 3 | – | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 380 | Italy | Y | Italy | gov.it | EN | 12 | – | – | – | – | – | – | – | – | 3 | – | – | 1 | – | 6 | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 470 | Malta | Y | Malta | mt | EN | 12 | – | – | – | 1 | – | 2 | – | 1 | 3 | – | – | – | – | 5 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 499 | Montenegro | Y | Montenegro | me | EN | 10 | 1 | – | – | – | – | – | – | 1 | 3 | – | – | – | – | 5 | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – |
+| 807 | North Macedonia | Y | North Macedonia | mk | EN | 13 | – | 1 | – | – | – | – | 1 | – | 3 | 1 | – | – | – | 5 | – | 1 | – | – | – | – | 1 | – | – | 1 | – | – | – | – | – | – |
+| 620 | Portugal | Y | Portugal | gov.pt | PT | 16 | – | 1 | – | – | 1 | 2 | 2 | – | 4 | – | – | – | 1 | 5 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 674 | San Marino | Y | San Marino | sm | EN | 11 | – | – | 1 | – | – | – | 1 | – | 2 | 2 | – | – | – | 5 | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – |
+| 688 | Serbia | Y | Serbia | rs | EN | 11 | – | – | – | – | – | – | – | 1 | 3 | 1 | 1 | – | – | 2 | – | 1 | – | – | – | – | – | – | – | 1 | – | – | 2 | – | – | – |
+| 705 | Slovenia | Y | Slovenia | si | EN | 15 | – | – | 1 | – | 1 | – | – | 1 | 3 | 1 | 1 | – | – | 7 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 724 | Spain | Y | Spain | gob.es | ES | 19 | – | 1 | 3 | – | 1 | – | – | – | 4 | 1 | – | – | 2 | 8 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 040 | Austria | Y | Austria | gv.at | EN | 15 | – | – | – | – | 1 | – | – | – | 3 | – | – | – | – | 7 | 2 | – | – | – | – | 1 | – | – | – | 1 | – | – | – | 1 | – | – |
+| 056 | Belgium | Y | Belgium | belgium.be | FR | 26 | – | 3 | 2 | – | – | – | 1 | – | 5 | – | – | – | – | 10 | – | – | – | 1 | – | – | 2 | – | – | 2 | – | – | – | – | – | 1 |
+| 250 | France | Y | France | gouv.fr | FR | 28 | – | 2 | 3 | – | – | 1 | – | – | 5 | – | 1 | – | – | 6 | – | 1 | – | – | – | – | 2 | – | 1 | 3 | – | – | – | – | – | 3 |
+| 276 | Germany | Y | Germany | bund.de | EN | 16 | – | – | – | – | – | 1 | – | – | 3 | 1 | – | – | 1 | 6 | – | – | – | 1 | – | – | 2 | – | 1 | 1 | – | – | – | – | – | – |
+| 438 | Liechtenstein | Y | Liechtenstein | li | EN | 5 | – | – | – | – | – | – | – | 1 | 2 | 1 | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 442 | Luxembourg | Y | Luxembourg | lu | FR | 13 | – | – | 1 | – | – | – | 1 | – | 2 | 2 | – | – | – | 7 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 492 | Monaco | Y | Monaco | mc | FR | 5 | – | – | – | – | – | – | – | – | 2 | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – |
+| 528 | Netherlands (Kingdom of the) | Y | Netherlands | government.nl | EN | 7 | – | – | – | – | – | – | – | – | 2 | – | – | – | 1 | 1 | – | – | – | 1 | – | – | 1 | – | – | – | – | – | – | – | – | 1 |
+| 756 | Switzerland | Y | Switzerland | admin.ch | EN | 7 | – | – | 1 | 1 | – | – | – | – | 2 | – | – | – | – | 1 | – | – | – | – | – | – | 1 | – | – | – | – | – | – | 1 | – | – |
+| 036 | Australia | Y | Australia | gov.au | EN | 23 | – | – | – | 1 | 1 | 4 | – | 1 | 2 | – | – | – | – | 1 | 3 | 1 | – | 1 | – | – | 2 | – | – | – | – | – | – | 5 | – | 2 |
+| 162 | Christmas Island | – | Christmas Island | cx | EN | 0 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 166 | Cocos (Keeling) Islands | – | Cocos (Keeling) Islands | cc | EN | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 334 | Heard Island and McDonald Islands | – | Heard Island and McDonald Islands | hm | EN | 1 | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 554 | New Zealand | Y | New Zealand | govt.nz | EN | 20 | – | – | – | 1 | – | 2 | 4 | 1 | 2 | – | – | – | – | 2 | 3 | – | – | – | – | – | 1 | – | – | – | – | – | – | 2 | – | 2 |
+| 574 | Norfolk Island | – | Norfolk Island | nf | EN | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 242 | Fiji | Y | Fiji | fj | EN | 8 | – | – | – | – | – | 2 | – | – | 4 | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 540 | New Caledonia | – | New Caledonia | nc | FR | 4 | – | – | – | – | 2 | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 598 | Papua New Guinea | Y | Papua New Guinea | pg | EN | 13 | – | – | – | 1 | – | 5 | – | – | 2 | – | – | – | – | 2 | – | – | – | – | – | – | 2 | – | – | – | – | – | – | – | – | 1 |
+| 090 | Solomon Islands | Y | Solomon Islands | sb | EN | 9 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 4 | – | – | – | – | – | – | 1 | – | – | – | – | – | 1 | – | – | – |
+| 548 | Vanuatu | Y | Vanuatu | vu | EN | 14 | – | 2 | – | – | – | 2 | – | – | 3 | – | – | – | – | 2 | 1 | – | – | – | 3 | – | 1 | – | – | – | – | – | – | – | – | – |
+| 316 | Guam | – | Guam | guam.gov | EN | 4 | – | 1 | – | 1 | – | – | – | – | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – |
+| 296 | Kiribati | Y | Kiribati | ki | EN | 15 | – | – | – | – | 1 | 3 | – | – | 3 | 2 | – | – | – | 4 | – | – | – | – | 1 | – | – | – | – | 1 | 1 | – | – | – | – | – |
+| 584 | Marshall Islands | Y | Marshall Islands | mh | EN | 8 | – | – | – | – | – | – | – | – | 3 | 1 | – | – | – | 2 | – | 1 | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – |
+| 583 | Micronesia (Federated States of) | Y | Micronesia | fm | EN | 9 | – | – | – | – | – | – | – | – | 4 | 1 | – | – | – | 4 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 520 | Naoero | Y | Nauru | nr | EN | 6 | – | 1 | – | – | 1 | – | – | – | 2 | 1 | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 580 | Northern Mariana Islands | – | Northern Mariana Islands | mp | EN | 5 | – | 1 | – | – | – | – | – | – | 1 | 1 | – | – | – | – | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – |
+| 585 | Palau | Y | Palau | pw | EN | 8 | – | – | – | – | – | 2 | – | – | 3 | 1 | – | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 581 | United States Minor Outlying Islands | – | United States Minor Outlying Islands | um | EN | 3 | – | – | – | – | – | – | – | – | – | 2 | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 016 | American Samoa | – | American Samoa | as | EN | 3 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| 184 | Cook Islands | – | Cook Islands | ck | EN | 14 | – | 1 | – | – | 1 | – | – | – | 3 | 2 | – | – | – | 4 | 1 | – | – | – | 2 | – | – | – | – | 1 | – | – | – | – | – | – |
+| 258 | French Polynesia | – | French Polynesia | pf | FR | 4 | – | – | – | – | – | – | – | – | 3 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – | – | – | – | – | – |
+| 570 | Niue | – | Niue | nu | EN | 8 | – | 1 | – | – | – | – | – | – | 2 | 1 | – | – | – | 3 | – | – | – | – | – | – | – | – | – | 1 | 1 | – | – | – | – | – |
+| 612 | Pitcairn | – | Pitcairn | pn | EN | 4 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | – | 1 | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – |
+| 882 | Samoa | Y | Samoa | ws | EN | 14 | – | – | – | – | 1 | 1 | 1 | – | 3 | 1 | – | – | – | 4 | 1 | – | – | 1 | – | – | – | – | – | – | 1 | – | – | – | – | – |
+| 772 | Tokelau | – | Tokelau | tk | EN | 7 | – | 1 | – | – | – | – | – | – | 1 | 1 | – | – | – | 3 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – |
+| 776 | Tonga | Y | Tonga | to | EN | 11 | – | – | – | – | – | – | – | – | 3 | 2 | – | 1 | – | 4 | 1 | – | – | – | – | – | – | – | – | – | 1 | – | – | – | – | – |
+| 798 | Tuvalu | Y | Tuvalu | tv | EN | 8 | – | – | – | – | – | – | – | – | 2 | 1 | – | – | – | 4 | 1 | – | – | – | – | – | – | – | 1 | – | – | – | – | – | – | – |
+| 876 | Wallis and Futuna Islands | – | Wallis and Futuna Islands | wf | FR | 2 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+
+Shared and duplicate references by search area and discipline
+
+- CX D24 → CT-166-42DBFF1B37
+- CA D04 → WK-20261212-04-1
+- CA D09 → WK-20261212-09-1
+- LK D07 → CT-144-AED52BAC69
+- JE D28 → CT-832-8C7399102B
+- AU D08 → WK-20261212-08-1
+- DZ D14 → CT-012-7487E6B3EB
+- EG D14 → CT-818-ABEE7F2915
+- EG D21 → CT-818-E84EAD76C2
+- LY D14 → CT-434-9D04BA39AD
+- MA D14 → CT-504-B22FDD0FB7
+- SD D14 → CT-729-9093B7F7DA
+- TN D14 → CT-788-6B95DADB1B
+- KM D14 → CT-174-FACDC9A307
+- DJ D14 → CT-262-633DAA0D8A
+- ER D14 → CT-232-A35A519D3C
+- ET D14 → CT-231-7705333D84
+- KE D14 → CT-404-13DD81640E
+- MG D14 → CT-450-0A4D5F535E
+- MW D14 → CT-454-49AC1858BA
+- MU D14 → CT-480-EE7553415F
+- MZ D14 → CT-508-8528D177A2
+- RW D14 → CT-646-5A5E99115F
+- SO D14 → CT-706-474FD72EB6
+- SS D14 → CT-728-729E21B079
+- SS D21 → CT-728-E3C0A77361
+- ZM D14 → CT-894-6D277D1390
+- ZW D14 → CT-716-6682575D8E
+- AO D14 → CT-024-6E790F23FD
+- CM D14 → CT-120-CF2CC1BD04
+- CF D14 → CT-140-1AEE6A44ED
+- CG D14 → CT-178-738778A414
+- CD D14 → CT-180-9B272A7B91
+- GQ D14 → CT-226-75D7667C23
+- GA D14 → CT-266-FE8BC78B4E
+- ST D14 → CT-678-139DEBC6C4
+- SZ D14 → CT-748-0EC42AEEA8
+- LS D14 → CT-426-C2295A0688
+- NA D14 → CT-516-638DB8CAAC
+- ZA D14 → CT-710-6CAE2B583E
+- BJ D14 → CT-204-E61D2AA89F
+- BF D14 → CT-854-19ACA77D1C
+- CV D14 → CT-132-E9288D8CAC
+- CI D14 → CT-384-C8C88F6C6D
+- GM D14 → CT-270-6A85DC1EE4
+- GH D14 → CT-288-B4E94B4309
+- LR D14 → CT-430-531DFA8CD2
+- ML D14 → CT-466-C4EBC7C4FF
+- MR D14 → CT-478-67DB300407
+- NE D14 → CT-562-093D6C188D
+- NG D14 → CT-566-E3F10C1853
+- SN D14 → CT-686-08EF0BFC75
+- SL D14 → CT-694-B6BD17FDC0
+- TG D14 → CT-768-AE58E3B365
+- AG D14 → CT-028-7E2B1F053B
+- BS D14 → CT-044-CC2AD3E056
+- BB D14 → CT-052-B83A8A99B0
+- CU D14 → CT-192-AA1AB23562
+- DM D14 → CT-212-666854C2A6
+- DO D14 → CT-214-E5D40967C3
+- GD D14 → CT-308-B181B599F9
+- HT D14 → CT-332-D9B35F5869
+- JM D14 → CT-388-6686C54C95
+- KN D14 → CT-659-72AFF1386E
+- LC D14 → CT-662-41A0E2DCB4
+- VC D14 → CT-670-DA67748898
+- TT D14 → CT-780-5642532BA3
+- BZ D14 → CT-084-275CBC7706
+- CR D14 → CT-188-AA8F56C22C
+- SV D14 → CT-222-EDCBA1584D
+- GT D02 → CT-320-9F65358A1A
+- GT D14 → CT-320-B6CC79B83A
+- HN D02 → CT-340-6916C16041
+- MX D14 → CT-484-9797F7ED26
+- NI D14 → CT-558-7583B9695C
+- PA D14 → CT-591-63CD54DEEF
+- AR D14 → CT-032-306435815A
+- BO D14 → CT-068-670316FA65
+- BR D14 → CT-076-E902C3D3A9
+- CL D14 → CT-152-7A07ED3484
+- CO D14 → CT-170-4331D14199
+- EC D14 → CT-218-386799B024
+- GY D14 → CT-328-5BDB04A5CB
+- GY D07 → CT-328-161D6D4A93
+- PY D14 → CT-600-C058E4FE4B
+- PE D14 → CT-604-38B6F45F0C
+- SR D14 → CT-740-0721FC1928
+- UY D14 → CT-858-F0FF75C371
+- VE D14 → CT-862-25E103D326
+- CA D14 → CT-124-559B8D2ADD
+- US D14 → CT-840-A42AF5B136
+- KZ D14 → CT-398-420130537F
+- KG D14 → CT-417-6FFB4934AF
+- TJ D14 → CT-762-6663F61ABE
+- TM D14 → CT-795-983A1ABC84
+- UZ D14 → CT-860-C0969382A6
+- CN D14 → CT-156-FF84E34EA3
+- HK D07 → CT-344-2167296B43
+- KP D14 → CT-408-B5957F8E0B
+- JP D14 → CT-392-631E6BF0A5
+- MN D14 → CT-496-21692A233C
+- KR D14 → CT-410-F196BEACB4
+- BN D14 → CT-096-33C283C231
+- KH D14 → CT-116-C8E9371846
+- ID D14 → CT-360-D6BC26A851
+- MY D14 → CT-458-632AA4C7DE
+- MM D14 → CT-104-4203077029
+- PH D14 → CT-608-4F43C285F3
+- SG D14 → CT-702-210B183F21
+- TH D14 → CT-764-3F683D97C1
+- TL D14 → CT-626-D588303289
+- VN D14 → CT-704-9AD500CCEF
+- AF D14 → CT-004-2F17F914AF
+- BD D14 → CT-050-ED78CD77F5
+- BT D14 → CT-064-F72DAAFADB
+- IN D14 → CT-356-8E55263827
+- MV D14 → CT-462-F4C16F977B
+- NP D14 → CT-524-866F083900
+- PK D14 → CT-586-4BDCD97322
+- LK D14 → CT-144-15E3675557
+- AM D14 → CT-051-1BD5CEE4C3
+- AZ D14 → CT-031-97C0761587
+- BH D14 → CT-048-5BBE58AA77
+- CY D14 → CT-196-3475E058F6
+- GE D14 → CT-268-538AE2377C
+- IQ D14 → CT-368-693935382E
+- IL D14 → CT-376-FAEE345E42
+- JO D14 → CT-400-2298F6EF68
+- KW D14 → CT-414-7FD3B273FB
+- LB D14 → CT-422-00E949D157
+- OM D14 → CT-512-0ED9F51CDC
+- QA D14 → CT-634-6CC5BEB30A
+- TR D14 → CT-792-1DD98C86B6
+- AE D14 → CT-784-6F21A3B5F0
+- YE D14 → CT-887-0FB765663B
+- BY D14 → CT-112-30F9D9E2CF
+- BG D14 → CT-100-E942569398
+- HU D14 → CT-348-D314FED140
+- PL D14 → CT-616-606150EC3D
+- MD D14 → CT-498-A3AFFD6D27
+- UA D14 → CT-804-7E90EBC03D
+- DK D14 → CT-208-4F60F3C6E2
+- EE D14 → CT-233-4ABE0B3C0A
+- IS D14 → CT-352-9A1C4F04D2
+- IE D14 → CT-372-907A5F8314
+- LV D14 → CT-428-5EEA7472CF
+- LT D14 → CT-440-CA372854F2
+- NO D14 → CT-578-1855DAC458
+- SE D14 → CT-752-B2523E06BD
+- GB D14 → CT-826-3EA9D55B4B
+- AL D14 → CT-008-3881042EBF
+- AD D14 → CT-020-08BD7DAC08
+- BA D14 → CT-070-D857C5E054
+- HR D14 → CT-191-C1EC8D1C61
+- GR D14 → CT-300-88DF5DAAC4
+- MT D14 → CT-470-0BCD20B322
+- ME D14 → CT-499-3ABF03327A
+- MK D14 → CT-807-8CB85EE1A2
+- PT D14 → CT-620-1FC832169C
+- SM D14 → CT-674-CFA40E7400
+- RS D14 → CT-688-0B37987219
+- SI D14 → CT-705-F646C6B6A3
+- ES D14 → CT-724-C10B994F4A
+- AT D14 → CT-040-8BE4DD9D5C
+- BE D14 → CT-056-35167F4342
+- DE D14 → CT-276-B2477D4978
+- LU D14 → CT-442-694F65A324
+- SB D14 → CT-090-9EA91B11E9
+- KI D14 → CT-296-6976377F2B
+- FM D14 → CT-583-3AF7C59814
+- CK D14 → CT-184-DBDFE54265
+- NU D14 → CT-570-E1C33C165F
+- TO D14 → CT-776-5B89ACC318
+- TV D14 → CT-798-691F1982D1
 
 ### 2026-12-12-W01 supporting evidence
 
