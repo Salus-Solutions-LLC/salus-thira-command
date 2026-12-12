@@ -10,7 +10,7 @@
   ],
   "sources": {
     "AGENTS.md": "ac28d5aaeeec6a87795172c69a1bdd7ffa9579845e7c7a6421ece6429c4ce6b1",
-    "APPROVED_ARTIFACTS.md": "01ccc3e6faf59db1600af1194bb625c1295c540adb58ab1b2c9605fe00b3d065",
+    "APPROVED_ARTIFACTS.md": "1109e3d434cbc638b1c78d2a094ed7ed2d5e82351b731b4b793b5866e9ed1b53",
     "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "c68d4f5b36b675431574332cdf519d8025188945cd4f778c1a12d79c7aca8641",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
     "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md": "a79c7eee5c871516d8c255430256d6db1fa95927be23953589d820386df88879",
@@ -19,7 +19,7 @@
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
     "SALUS_CHAT_STARTUP_PROTOCOL.md": "8f8c9c6377652e8bd802b06943858cc27afb2c0d2057bc89209f402f6e89c4da",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "8752a8a1f1dc5a13514d0da8992fb8241bb964e40c98f3a34ff0eca1d4078b85",
-    "SALUS_DECISION_REGISTER.md": "d55f428dd26b67bc4c200d8db361caf4e86809843b71c5a7d2d1ce290d024ac6",
+    "SALUS_DECISION_REGISTER.md": "07c25b06c227c30278e3883128de315ecf610b88490043fe6c59a246bb968fd9",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "93c306729dffe3d18d19157be16c8dfb82b4963caa1c84b1012e1da07f04a917",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -61,7 +61,7 @@
     "proposals/assessment_delivery_templates/artifact.md": "46e647ee9dbc2c2f0771803c4dc4da625a67f5dcc148fe7b1917010e3598c61c",
     "proposals/level_band_templates/artifact.md": "4555ee49306dafffe4d4a8422fdfb362804cc22335dbc189dd00d0615aa9bae9",
     "templates/ASSESSMENT_STARTUP_CHECKLIST.md": "ee908cc1abba5150a82ebc9291d54d92c41f841f41387a9c2b54a349ca60da40",
-    "templates/ASSESSMENT_TEMPLATE_ADOPTION.md": "0d2fa25cda3d6281840a0c29067367a348cd6c74c7f117b13cefed3455a9a374"
+    "templates/ASSESSMENT_TEMPLATE_ADOPTION.md": "b653558ee3fe94a66c542fce3b2f6f942fcefdcea2a20f05bbf113f9659ced44"
   },
   "units": [
     {
@@ -1729,6 +1729,30 @@
       "line": 216,
       "section": "Salus Solutions — Approved Artifact Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
       "text_sha256": "61233cadfd054e0a89c8c24833667ed1eb1a0ac7c6578ef321a7424f32db81ee",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-17cc948a5d4b728dbabe05cd",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 218,
+      "section": "Salus Solutions — Approved Artifact Register / 12 December 2026 — Assessment master approval and controlled succession",
+      "text_sha256": "5217f428e55c284d98e4524b7a0b907d6ae9d1061739898842a65b7506dfdd85",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-cf1abe6fbc9e12f5666704c1",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 220,
+      "section": "Salus Solutions — Approved Artifact Register / 12 December 2026 — Assessment master approval and controlled succession",
+      "text_sha256": "b6cf7917c61fa586d0da5175456b886409d27c3b4f579f81f7128ad6d0f0b5d9",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-3bcfeb451079d620594913db",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 222,
+      "section": "Salus Solutions — Approved Artifact Register / 12 December 2026 — Assessment master approval and controlled succession",
+      "text_sha256": "cadfcc1566d4ad98e967ca869fd26906de13b0490c3b52e3a0c6f934fb0d2a8d",
       "decision_ids": []
     },
     {
@@ -8421,6 +8445,30 @@
       "line": 415,
       "section": "Salus Solutions — Decision Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
       "text_sha256": "61233cadfd054e0a89c8c24833667ed1eb1a0ac7c6578ef321a7424f32db81ee",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-01d92e764152ee7b5e2f786d",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 417,
+      "section": "Salus Solutions — Decision Register / 12 December 2026 — Assessment master approval and controlled succession",
+      "text_sha256": "5217f428e55c284d98e4524b7a0b907d6ae9d1061739898842a65b7506dfdd85",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8e406ce8d4bc1740f3f63e74",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 419,
+      "section": "Salus Solutions — Decision Register / 12 December 2026 — Assessment master approval and controlled succession",
+      "text_sha256": "b6cf7917c61fa586d0da5175456b886409d27c3b4f579f81f7128ad6d0f0b5d9",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-fdfba41fb8d6cfe7ed5cafe6",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 421,
+      "section": "Salus Solutions — Decision Register / 12 December 2026 — Assessment master approval and controlled succession",
+      "text_sha256": "cadfcc1566d4ad98e967ca869fd26906de13b0490c3b52e3a0c6f934fb0d2a8d",
       "decision_ids": []
     },
     {
@@ -69240,11 +69288,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-e5a3ae5f696b6e74b60e473f",
+      "id": "REQ-674add49479fead87c10a277",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
       "line": 5,
       "section": "Controlled assessment Word template adoption / Baseline and authority",
-      "text_sha256": "e85b1ece7e4329eedef06ca8c1e8ec1b15f642cc0e192bf5a9fd7fea08ba09ef",
+      "text_sha256": "4aa4241e0cfb67e614c49b1ad3de3ccbf4370f7233781c0496f6acbd3e27123a",
       "decision_ids": []
     },
     {
@@ -69280,57 +69328,49 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-032f455aa775b49ae080b503",
+      "id": "REQ-72048d7368acc4a3ad722bb6",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
       "line": 13,
       "section": "Controlled assessment Word template adoption / Completed exact-file verification",
-      "text_sha256": "1e9526cf682413c0b8744ebfee7fcf8f1c445502c8d67f7cf28cb5a07be61b9a",
+      "text_sha256": "3a8fc98ab95c4125d2bf7b8544d49398f8789b9bdf9c18f9ecaf43525940b974",
       "decision_ids": []
     },
     {
-      "id": "REQ-551b0ab605f87d6831575469",
+      "id": "REQ-1d8d831da3fd0a9b46a1d934",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
       "line": 14,
       "section": "Controlled assessment Word template adoption / Completed exact-file verification",
-      "text_sha256": "ad14a697cd47a71acd8adb2c6fd0ba079a48208335dbc2d4f3cee7335a058e7c",
+      "text_sha256": "c4bd87b7fcd7614a2b0410992d50c058ca21b2070622752a38b85f84bc277b26",
       "decision_ids": []
     },
     {
-      "id": "REQ-c5ea2f53cca053fc480bfacb",
+      "id": "REQ-9436e27eddbba09a4bd1b2a8",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
       "line": 15,
       "section": "Controlled assessment Word template adoption / Completed exact-file verification",
-      "text_sha256": "b4031c693498d61a0838870a5812baba035236393e5681589c548f9c9b7e27b5",
+      "text_sha256": "bca732ac14829a6edbcf1867fa531ddd57a78745dfb465959cbde7e288b1ecf3",
       "decision_ids": []
     },
     {
-      "id": "REQ-be9435135f3d738077aa17ea",
+      "id": "REQ-7c8d3afc8794f055e0484145",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
       "line": 16,
       "section": "Controlled assessment Word template adoption / Completed exact-file verification",
-      "text_sha256": "b3e3503de52f7df467e394cba4a6dfe52b3d7866addeea9af79c7dbc23445fde",
+      "text_sha256": "198bcd5359bb54a244909534be37f9203a27effc1ae1e3269441fb578a1cb210",
       "decision_ids": []
     },
     {
-      "id": "REQ-4c0341f27b2d57e4c366de72",
+      "id": "REQ-58d1e068f39b9b34673868ac",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
       "line": 18,
       "section": "Controlled assessment Word template adoption / Completed exact-file verification",
-      "text_sha256": "321f8cd8ed359abb304dab60957fdf2c11d4a902c54d390cd07d90874f5dd07f",
-      "decision_ids": []
-    },
-    {
-      "id": "REQ-d34ee65bd577b5e179a91e14",
-      "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 20,
-      "section": "Controlled assessment Word template adoption / Completed exact-file verification",
-      "text_sha256": "8222f08fd07a769da35ec7c872c96e788a73eb2ed8519fe861598d5575733bd8",
+      "text_sha256": "0803a13c498d71f9ea3779f8d940b550c040e0460a000fdc73fd0708f176ee79",
       "decision_ids": []
     },
     {
       "id": "REQ-9892050520828746b48b1ec8",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 22,
+      "line": 20,
       "section": "Controlled assessment Word template adoption / Completed exact-file verification",
       "text_sha256": "4045784b09c046e55c3c7caff64a32710be0af8174d33fe77e0b863c601d0322",
       "decision_ids": []
@@ -69338,7 +69378,7 @@
     {
       "id": "REQ-d0e868173f9efa914a36964d",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 24,
+      "line": 22,
       "section": "Controlled assessment Word template adoption / Controlled use for a new assessment",
       "text_sha256": "d08ce9d2cba1b56a2a120d7498d3ea0856f3bc5a543ef4e9b39c3492064b52ad",
       "decision_ids": []
@@ -69346,7 +69386,7 @@
     {
       "id": "REQ-c09bb4dc1bf7e6e1c2564241",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 26,
+      "line": 24,
       "section": "Controlled assessment Word template adoption / Controlled use for a new assessment",
       "text_sha256": "a2f19fc9867d8ab1ef1a995499f880afccda6f06f9cde07915372855c9b08946",
       "decision_ids": []
@@ -69354,7 +69394,7 @@
     {
       "id": "REQ-9e665f7721f85424b860e4af",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 27,
+      "line": 25,
       "section": "Controlled assessment Word template adoption / Controlled use for a new assessment",
       "text_sha256": "47b4b600e791b049331f4452d40f67bfb38318f047af55f78e6c3747bce4f5d4",
       "decision_ids": []
@@ -69362,7 +69402,7 @@
     {
       "id": "REQ-50cc003cedc230ea83625bfd",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 28,
+      "line": 26,
       "section": "Controlled assessment Word template adoption / Controlled use for a new assessment",
       "text_sha256": "d40e6fd1665d33a38ebb9e1d40196fdd2d13d36a575dd6519a49b6d3c759ed96",
       "decision_ids": []
@@ -69370,7 +69410,7 @@
     {
       "id": "REQ-082e2baa9727f0d54fe739fd",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 29,
+      "line": 27,
       "section": "Controlled assessment Word template adoption / Controlled use for a new assessment",
       "text_sha256": "9b94c546bf71f6c97c454b5f593490e4f963325499ee6b416650baff2d809d3a",
       "decision_ids": []
@@ -69378,7 +69418,7 @@
     {
       "id": "REQ-3e29b0ca276527c186e5a19a",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 30,
+      "line": 28,
       "section": "Controlled assessment Word template adoption / Controlled use for a new assessment",
       "text_sha256": "b23f0da79c9e66c392f1b7d1146f2d940d8732aaf85590d81910cc6afeb6b5d9",
       "decision_ids": []
@@ -69386,23 +69426,23 @@
     {
       "id": "REQ-7932ac96888cade418b3346f",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 31,
+      "line": 29,
       "section": "Controlled assessment Word template adoption / Controlled use for a new assessment",
       "text_sha256": "b3c25f0f5767234d313e3712411645163b7f2dd12e6eb4b5a870d4e6c1dd7d4d",
       "decision_ids": []
     },
     {
-      "id": "REQ-3d679f5b5a735d44a60f3504",
+      "id": "REQ-ee48c1e3aef4e972f6928f25",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 33,
+      "line": 31,
       "section": "Controlled assessment Word template adoption / Controlled use for a new assessment",
-      "text_sha256": "de7cc7dbfd972f6dec99f067f151676a30d2ceb95efd8ab9aefb0171a275232c",
+      "text_sha256": "b43d7f44be3cd95f5805729c5546fb949d0718bed5e663a3d3ccd2dc07691879",
       "decision_ids": []
     },
     {
       "id": "REQ-964167028ec7082e929d004a",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 35,
+      "line": 33,
       "section": "Controlled assessment Word template adoption / Rehearsal and boundaries",
       "text_sha256": "a47a616cf5e0b6b33b538a9861bab7fc79a21cd14e9dff401d83fd2c8d5b6c1b",
       "decision_ids": []
@@ -69410,7 +69450,7 @@
     {
       "id": "REQ-9a12b778aa6e03233c67ead4",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 37,
+      "line": 35,
       "section": "Controlled assessment Word template adoption / Rehearsal and boundaries",
       "text_sha256": "7e36e06a6117ccb89b17f1c362f52a2d5d3f87d3e0be6ac17d82acb6a8709b97",
       "decision_ids": []
@@ -69418,7 +69458,7 @@
     {
       "id": "REQ-d54d2a5136bd8e437b429171",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 39,
+      "line": 37,
       "section": "Controlled assessment Word template adoption / Rehearsal and boundaries",
       "text_sha256": "b2285534472c6c733b00f2d7e653726525adad5e0015389a13bf5886949e066a",
       "decision_ids": []
@@ -69426,7 +69466,7 @@
     {
       "id": "REQ-00f6bba1bd139cfc803fd208",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 42,
+      "line": 40,
       "section": "Controlled assessment Word template adoption / Checklist-only successor 1.1",
       "text_sha256": "b840d38737a0f73a5207e9016be074cf2f0ddafbed93473056de02d46db6f9f6",
       "decision_ids": []
@@ -69434,7 +69474,7 @@
     {
       "id": "REQ-7379bb6c871d5a2a73cb5728",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 44,
+      "line": 42,
       "section": "Controlled assessment Word template adoption / Checklist-only successor 1.1",
       "text_sha256": "f00564e65f9ad51ca54416fb1b17b68ff392955f1450e3d52410e8ce7bad93ce",
       "decision_ids": []
@@ -69442,7 +69482,7 @@
     {
       "id": "REQ-44f524e8322b54ae1e0b8f1d",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 47,
+      "line": 45,
       "section": "Controlled assessment Word template adoption / Required startup guide successor 1.2",
       "text_sha256": "562d3407d1460a8309c4f6066d8c347a08bfa920b2d1a28b0d18fabcc57984fa",
       "decision_ids": []
@@ -69450,24 +69490,24 @@
     {
       "id": "REQ-2daeecfa1411577a10c8730f",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 49,
+      "line": 47,
       "section": "Controlled assessment Word template adoption / Required startup guide successor 1.2",
       "text_sha256": "ea0901ff9274ed3f3ca1ae92b4933d8e328cbbf2611ef68667827a91e68d1c00",
       "decision_ids": []
     },
     {
-      "id": "REQ-329a0aeaada4d6537a16d9a2",
+      "id": "REQ-27baa4d7addfd21cbbdcea5c",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 51,
-      "section": "Controlled assessment Word template adoption / Formatting-only successor 1.3 — 30 November 2026",
-      "text_sha256": "e7ac081177627c3ace4b4abf98b8d4c180e74a282269b335fd4d62b1fdd002b6",
+      "line": 49,
+      "section": "Controlled assessment Word template adoption / Historical formatting-only successor 1.3 — 30 November 2026",
+      "text_sha256": "350b85dc2471944c85180949dba3053fa6cf57b922f9a7c96265dbb2497d7f4d",
       "decision_ids": []
     },
     {
       "id": "REQ-20e9d10fc2fd6c2a72e70378",
       "source": "templates/ASSESSMENT_TEMPLATE_ADOPTION.md",
-      "line": 53,
-      "section": "Controlled assessment Word template adoption / Formatting-only successor 1.3 — 30 November 2026",
+      "line": 51,
+      "section": "Controlled assessment Word template adoption / Historical formatting-only successor 1.3 — 30 November 2026",
       "text_sha256": "18edf7b7cdba43e91d7257de02c81dbe4bad30665987085d7ff7eed56783db29",
       "decision_ids": []
     }
@@ -70072,5 +70112,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "7c4854a99b8acf691607e9c45683ace74f5e11a25aadf20456ff4b24e80f84ae"
+  "register_sha256": "cbb3dfdc41dc18366412c3b93c77e455fda523a15eeea396987c64f144645e3d"
 }
