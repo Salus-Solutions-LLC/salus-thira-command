@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 12 December 2026 11:14 CST
+last_verified_at: 12 December 2026 12:00 CST
 environment: azure_development_demonstration
 deployed_release: v3.283
 deployed_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
@@ -26,6 +26,12 @@ genuine_blocker: v3283_first_paid_buyer_acceptance_and_report_issue_open
 ---
 
 # SalCAPA development demonstration continuity
+
+## 12 December 2026 12:00 CST — Combined staff dashboard v3.285 source candidate
+
+PR #1440 merged at 4370c3d0d8c2ee0911484e29da80b269a20e7ec5 from approved head f40cbce059245113788e159edccf7887d4948220. The updated OSINT register and prior handoff were retained. PR #1442 merged at 6f6400102d760d077b77d168bca184d479ce8fae from approved head 239278a732c434ce178bce92848ea8cdca090701. The combined search module matches the tested result. Twelve local checks passed with the four routes and 3,380 projected row shapes. My work, Public research and Knowledge Library use Codex. ADVON planning uses ChatGPT. Leave Review queue unlinked. No private conversation identifiers or assignment data belong in shared source.
+
+Keep release/v3.284 at 3a91024709b25f7c28bccf1215500a48dd89bf0d. Skip its image PR #1439 for this combined release. Live v3.283 remains the recovery baseline. Verify the successor freeze, immutable digest, guarded app and worker deployment, scanner promotion and screened Wix transfer. Verify the authenticated tenant, active staff user and assignment before configuring private destinations. Check each link and Web Links as staff and confirm anonymous denial. First genuine paid buyer acceptance, qualified review and issue remain open. No new charges, submissions or report releases.
 
 ## 12 December 2026 11:14 CST — v3.283 deployed and Wix transfer restored
 
