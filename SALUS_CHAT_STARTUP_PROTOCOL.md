@@ -53,6 +53,10 @@ Use `proposals/assessment_delivery_templates/build_candidates.py` and its `propo
 
 ## Every-task lessons and 24-hour delivery [SAL-D155]
 
+At startup, use the SAL-D063 coherence and handoff standard to identify the current shared authorities and the related outputs, workflows and environments this task could affect. Record the versions and the approved product-specific differences in the existing task record. At handoff, delivery and closeout, reconcile those items against the exact output or observed behavior, correct authorized mismatches, verify the fixes, and log open gaps and reusable lessons under SAL-D155. Identify the current approved visual and format standards for every applicable component, including drafts.
+
+At closeout, compare related exact outputs and interfaces side by side where applicable. Check whether an intended user can recognize the Salus presentation, identify the document or screen's purpose and status, find the relevant information or action, and understand what to do next.
+
 At entry in every Salus chat and project, check for applicable approved lessons, record what will be reused, and record the task's actual acceptance time, 24-elapsed-hour deadline and required quality checks. Carry the original clock through handoffs and interruptions. At closeout, including when work is stopped or handed off, record the evidence-based lessons and dispositions in the existing task or engagement record. Route transferable lessons through the governed queue and verify approved improvements in the next relevant task. If unfinished at the deadline, return verified progress and the blocker, owner, next action and any supported estimate, and record the breach and related lessons. Keep timeliness, assurance, completeness and acceptance distinct.
 ## Assessment delivery lesson controls
 
