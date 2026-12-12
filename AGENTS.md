@@ -75,3 +75,7 @@ Apply the required assessment walkthrough guide route in `SALUS_CHAT_STARTUP_PRO
 ## Charter assessment startup crosswalk
 
 Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in the Charter and its startup protocol crosswalk after governed promotion. Require the activated bundle and exact required guide, real read/applicability evidence, original clock and unchanged quality/qualification/release gates. Reuse verified unchanged assets; do not count reading as review or silently substitute an unpromoted successor.
+
+## Native Word delivery and failed-link prevention
+
+For requested Salus Word outputs, apply the native delivery clarification of SAL-LESSON-WORD-DELIVERY-001 in `SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md`. Inspect current document-runtime delivery guidance before claiming a chat attachment is impossible. Use its native output format for a verified final artifact; an approved report may be copied for delivery only after exact approved-hash comparison, without revising its bytes. Stop repeated failed links. Keep output emission, actual receipt and independently checked bytes distinct; email remains a separately authorized fallback. No Word regeneration, new assessment edition, reader activation or public upload is implied.

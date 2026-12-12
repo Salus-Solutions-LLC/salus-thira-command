@@ -1,3 +1,9 @@
+## Native Word delivery standard and lesson — 9 December 2026
+
+Owner directed making the current native document-output presentation the default for Salus Word delivery here and recording the failed-link lesson. Clarify existing SAL-LESSON-WORD-DELIVERY-001 rather than create a second delivery standard. Read current runtime delivery guidance first; expose verified final artifacts through the supported native format. Preserve approved originals and verify any delivery-only copy against the exact approved bytes. Do not repeat reported failed links, infer impossibility solely from generic attachment tools, or claim download acceptance from output emission. Keep approved email fallback behind exact recipient/edition authority.
+
+The member-neutral source clarification is local pending exact-revision publication and checked promotion. The owner's preference applies immediately in this chat. Existing controlled bundle 1.3, guide/checklist/form, issued reports, quality/source acceptance, original 24-hour clock, reader and sending holds remain unchanged. No new application, runtime, public upload, email, assessment revision, template generation or activation is authorized or performed by this policy work.
+
 ## 8 December 2026 — Separate Wix $1,495 paid Level 1A intake route published; end-to-end payment unverified
 
 Marc directed a $1,495 Level 1A Assessment sold through Wix with information and file submission after payment. This is an assessment with one integrated SalCAPA™ client report after qualified issue, not an instant or preliminary screening. This owner direction supersedes the older $1,500 public-price wording for this Wix offer; align the controlled decision and release records before claiming whole-program acceptance.
