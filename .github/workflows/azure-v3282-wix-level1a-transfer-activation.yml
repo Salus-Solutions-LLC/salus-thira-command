@@ -118,9 +118,12 @@ jobs:
         run: |
           set -euo pipefail
           COMMAND="python -c \"from secret_provider import secret; key=secret('SALUS_WIX_READ_API_KEY'); assert key and len(key)>=20; print('managed_wix_key_access=verified')\""
-          az containerapp exec -g "$RESOURCE_GROUP" -n "$APP_NAME" \
-            --container salcapa --command "$COMMAND" --only-show-errors \
-            > "$RUNNER_TEMP/key-check.log"
+          # Azure CLI containerapp exec requires a TTY; GitHub Actions has no
+          # attached terminal. Allocate one only for this non-secret result.
+          command -v script >/dev/null
+          export RESOURCE_GROUP APP_NAME COMMAND
+          script -q -e -c 'az containerapp exec -g "$RESOURCE_GROUP" -n "$APP_NAME" --container salcapa --command "$COMMAND" --only-show-errors' \
+            "$RUNNER_TEMP/key-check.log" >/dev/null
           grep -Fq 'managed_wix_key_access=verified' "$RUNNER_TEMP/key-check.log"
           echo 'managed_wix_key_access=verified'
 
