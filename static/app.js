@@ -13,7 +13,7 @@ let workspaceState=null;
 let copDecisionRequests=[];
 let copDecisionSources=[];
 const PRODUCT_TERMS=window.SalusProductTerms||{salcapa:{name:'SalCAPA™'},salintel:{name:'SalINTEL™'},salthira:{name:'SalTHIRA™'},salops:{name:'SalOPS™'}};
-const viewTitles={overview:`${PRODUCT_TERMS.salcapa.name} Overview`,dashboard:`${PRODUCT_TERMS.salcapa.name} Command Center`,common_operating_picture:`${PRODUCT_TERMS.salcapa.name} Common Operating Picture`,salintel:`${PRODUCT_TERMS.salintel.name} Intelligence Overview`,salintel_domains:`${PRODUCT_TERMS.salintel.name} Type of Investigation`,assessments:`${PRODUCT_TERMS.salthira.name} Risk Assessments`,salthira:`${PRODUCT_TERMS.salthira.name} Risk Assessments`,salops:`${PRODUCT_TERMS.salops.name} Operations & Requests`,reports:`${PRODUCT_TERMS.salcapa.name} Reports`,level1a_staff:'Level 1A report work',shared_web_links:'Shared Web Links'};
+const viewTitles={research_planning:'Research & Planning',overview:`${PRODUCT_TERMS.salcapa.name} Overview`,dashboard:`${PRODUCT_TERMS.salcapa.name} Command Center`,common_operating_picture:`${PRODUCT_TERMS.salcapa.name} Common Operating Picture`,salintel:`${PRODUCT_TERMS.salintel.name} Intelligence Overview`,salintel_domains:`${PRODUCT_TERMS.salintel.name} Type of Investigation`,assessments:`${PRODUCT_TERMS.salthira.name} Risk Assessments`,salthira:`${PRODUCT_TERMS.salthira.name} Risk Assessments`,salops:`${PRODUCT_TERMS.salops.name} Operations & Requests`,reports:`${PRODUCT_TERMS.salcapa.name} Reports`,level1a_staff:'Level 1A report work',shared_web_links:'Shared Web Links'};
 const subtitles={overview:'See the situation, coordinate the work, and know what happens next.',dashboard:'Coordinate decisions, assignments, approvals, and action.',common_operating_picture:'See what is happening, what matters, and what has changed.',risk:'Calculated risk remains intact while accountable professional judgment is recorded separately.',priorities:'Transparent improvement ranking across consequence reduction, mission benefit, feasibility, sustainability, compliance, staffing, cost, and time.',reassessment:'Event-driven reassessment triggers from intelligence, incidents, exercises, changes, and completed improvements.',assessments:'Controlled workspaces for each THIRA engagement.',threats:'Evidence-based threats and hazards, screened and traceable.',scenarios:'Credible operating conditions, consequences, assumptions, and decisions.',capabilities:'Required outcomes measured against demonstrated performance.',evidence:'Controlled evidence with verification, validity, lifecycle review, and stale-evidence reassessment.',gaps:'Required capability versus demonstrated capability.',improvements:'Competing improvement alternatives, costs, and expected benefit.',decisions:'Approve, defer, reject, transfer, monitor, or accept risk.',accepted_risks:'Accepted risk remains active, owned, reviewable, and traceable until formally closed or superseded.',implementation:'Track approved actions through completion, evidence-based validation, and closure.',reports:'Executive reports preserved from authoritative assessment records.',trace:'Trace each finding from mission through decision.',attachments:'Controlled evidence attachments with file integrity hashes.',governance:'Workflow transitions, scope-change approvals, assessment versions, and revision history.',audit:'Governed activity and version history.',backups:'Integrity-verified backup packages, recovery controls, and restore safeguards.',security:'Operational readiness, security events, identity, storage, and protection controls.',shared_web_links:'Shared website addresses and descriptions for Salus personnel.',salintel_domains:'Investigate, qualify, and govern knowledge across SalINTEL domains.',configuration:'Industry profiles, assessment weighting, and role-aware access.'};
 
 function authHeaders(){return ['session','oidc'].includes(systemMode.auth_mode)?{}:{'X-Salus-Role':currentRole,'X-Salus-User':currentUser,'X-Salus-Tenant':'1'}}
@@ -38,6 +38,8 @@ function setView(v){
 [...document.querySelectorAll('#nav button')].forEach(b=>b.onclick=()=>setView(b.dataset.view));
 function isProtectedMember(){return workspaceState?.experience==='Protected Member';}
 function applyWorkspaceNavigation(){
+  const rp=document.querySelector('#nav [data-view="research_planning"]');
+  if(rp)rp.hidden=isProtectedMember()||!['Assessment Director','System Administrator'].includes(currentRole);
   const protectedMember=isProtectedMember();
   document.querySelectorAll('#nav [data-salus-only="true"]').forEach(item=>{ item.hidden=protectedMember; });
   const adminOnly= !protectedMember && currentRole==='System Administrator';
@@ -50,7 +52,7 @@ function applyWorkspaceNavigation(){
   }
 }
 
-async function render(){if(currentView==='level1a')return level1aView();try{if(currentView==='level1a_staff') return level1aStaffView(); if(currentView==='overview') return overview(); if(currentView==='dashboard'||currentView==='common_operating_picture') return dashboard(); if(currentView==='salintel') return salintel(); if(currentView==='salintel_domains') return salintelDomains(); if(currentView==='salops') return salops(); if(currentView==='salthira') return entityView('assessments'); if(currentView==='risk') return riskAnalytics(); if(currentView==='priorities') return prioritization(); if(currentView==='reassessment') return entityView('reassessment_triggers'); if(currentView==='trace') return trace(); if(currentView==='attachments') return attachments(); if(currentView==='governance') return governance(); if(currentView==='audit') return audit(); if(currentView==='backups') return backups(); if(currentView==='security') return securityReadiness(); if(currentView==='shared_web_links') return sharedWebLinks(); if(currentView==='implementation') return implementation(); if(currentView==='reports') return reports(); if(currentView==='configuration') return configuration(); return entityView(currentView);}catch(e){$('#content').innerHTML=`<div class="notice"><strong>Error</strong><br>${esc(e.message)}</div>`}}
+async function render(){if(currentView==='research_planning')return staffResearch();if(currentView==='level1a')return level1aView();try{if(currentView==='level1a_staff') return level1aStaffView(); if(currentView==='overview') return overview(); if(currentView==='dashboard'||currentView==='common_operating_picture') return dashboard(); if(currentView==='salintel') return salintel(); if(currentView==='salintel_domains') return salintelDomains(); if(currentView==='salops') return salops(); if(currentView==='salthira') return entityView('assessments'); if(currentView==='risk') return riskAnalytics(); if(currentView==='priorities') return prioritization(); if(currentView==='reassessment') return entityView('reassessment_triggers'); if(currentView==='trace') return trace(); if(currentView==='attachments') return attachments(); if(currentView==='governance') return governance(); if(currentView==='audit') return audit(); if(currentView==='backups') return backups(); if(currentView==='security') return securityReadiness(); if(currentView==='shared_web_links') return sharedWebLinks(); if(currentView==='implementation') return implementation(); if(currentView==='reports') return reports(); if(currentView==='configuration') return configuration(); return entityView(currentView);}catch(e){$('#content').innerHTML=`<div class="notice"><strong>Error</strong><br>${esc(e.message)}</div>`}}
 
 async function overview(){
   const d=await api('/api/salcapa/common-operating-picture'),m=d.metrics,w=d.workspace,threads=d.coordinate?.threads||[],requests=d.act?.decision_requests||[];
@@ -808,3 +810,87 @@ async function initialize(){
   renderIdentity(); await renderAssessmentSelector(); render();
 }
 initialize();
+
+const researchDisciplines=[["Protective intelligence","Critical","OSINT-026"],["Geopolitical intelligence","Critical","OSINT-029"],["Civil unrest and labor disruption","Critical","OSINT-023"],["Criminal intelligence","Critical","OSINT-026"],["Corporate intelligence","High","OSINT-035"],["Investigative research","Critical","OSINT-034"],["Financial intelligence","High","OSINT-007"],["Diplomatic intelligence","Critical","OSINT-040"],["Travel intelligence","Critical","OSINT-040"],["Maritime intelligence","High","OSINT-027"],["Rail transportation","High","OSINT-011"],["Infrastructure resilience","Critical","OSINT-044"],["Environmental intelligence","Critical","OSINT-025"],["Public health intelligence","Critical","OSINT-024"],["Emergency management","Critical","OSINT-005"],["Internet and communications","Critical","OSINT-041"],["Supply chain intelligence","High","OSINT-023"],["Food and water security","High","OSINT-025"],["Facility intelligence","Critical","OSINT-036"],["Event intelligence","Critical","OSINT-005, OSINT-011"],["Reputation intelligence","High","OSINT-039"],["Media verification","Critical","OSINT-039"],["Legal and regulatory intelligence","Critical","OSINT-008"],["Community intelligence","High","OSINT-043"],["Weather and climate","Critical","OSINT-028"],["Insurance and loss intelligence","High","OSINT-045"],["Human factors","High","OSINT-024"],["Business continuity","Critical","OSINT-044"],["Historical incident intelligence","Critical","OSINT-027, OSINT-032"],["Emerging technology","High","OSINT-009"]];
+
+async function staffResearch(){
+  const host=$('#content');
+  host.replaceChildren();
+  if(isProtectedMember()||!['System Administrator','Assessment Director'].includes(currentRole)) return;
+  const root=document.createElement('section');
+  root.setAttribute('aria-label','Research & Planning');
+  root.style.cssText='max-width:70rem;overflow-wrap:anywhere';
+  host.append(root);
+  let seq=0;
+  const valid=n=>n===seq && root.isConnected && currentView==='research_planning' && !isProtectedMember();
+  const post=data=>api('/api/staff/research-planning',{method:'POST',body:JSON.stringify(data)});
+  const areas=['My work','Public research','Knowledge Library','ADVON planning','Review queue'];
+  const links=[['dashboard','salintel_domains'],['salintel','shared_web_links'],['salintel_domains'],[],['salthira','reports']];
+  const guidance=[
+    'Check the assignment, due date and next action in Command Center. Record the work type, neutral topic and scope changes.',
+    'Search public sources by topic or jurisdiction. Check global through local authorities and comparable investigations. Keep inferred topics separate from member facts.',
+    'Use the authorized internal record. Check original editions, rights, source history, restrictions and approved lessons. Record any gaps in access. No internal documents are returned here.',
+    'Use authorized operations to record events, source, local time zone, status, effect, alternatives, owner and next verification. Explain any immaterial horizon.',
+    'Compare historical decisions, outcomes and limits. Document contrary findings, source dependence, corrections, uncertainty and what would change the decision. Human qualification and report issue are separate.'
+  ];
+  try {
+    const data=await post({});
+    if(!valid(0))return;
+    root.innerHTML='<label>Assigned work <select style="max-width:100%"></select></label><nav aria-label="Research areas" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0"></nav><article></article>';
+    const select=root.querySelector('select'),body=root.querySelector('article'),nav=root.querySelector('nav');
+    data.assignments.forEach(a=>select.add(new Option(a.name,a.id)));
+    if(data.assignments.some(a=>a.id===activeAssessmentId))select.value=String(activeAssessmentId);
+    async function show(i,term='',offset=0){
+      const n=++seq,id=Number(select.value);
+      body.textContent='Checking assignment…';
+      try {
+        const result=await post({assessment_id:id,term,offset,search:i===1});
+        if(!valid(n))return;
+        const a=result.assignments[0];
+        if(a.id!==id)throw Error();
+        Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+        body.innerHTML='<h2 tabindex="-1">'+areas[i]+'</h2><p>'+esc(a.name)+' · '+esc(a.status)+' · Target date '+esc(fmtPackageDate(a.target_completion))+'</p><p>'+guidance[i]+'</p>';
+        const route=['ROLLOUT','OSINT','LIBRARY'][i],url=result.chats?.[route];
+        const title=['SalCAPA Level 1A Roll-out','OSINT Links and Connectors','Knowledge Library Build'][i];
+        if(route && /^codex:\/\/threads\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(url)){
+          const link=document.createElement('a');
+          link.href=url;link.rel='noreferrer';link.textContent='Open '+title+' in Codex';
+          body.append(link);
+          body.insertAdjacentHTML('beforeend','<p>No assignment data is sent.</p>');
+        }else if(route){
+          const fallback=document.createElement('p');
+          fallback.textContent='No private shortcut configured. In Codex, select '+title+'.';
+          body.append(fallback);
+        }
+        if(i===3)body.insertAdjacentHTML('beforeend','<p>Review 24 hours, 72 hours, 7 days, 30 days, 90 days, 12 months and beyond 12 months.</p><p>Restricted SalOPS™ assignments stay in Operations &amp; Requests. No engagement data is shown here.</p>');
+        if(i===1){
+          const r=result.research;
+          body.insertAdjacentHTML('beforeend','<details><summary>Screen all 30 disciplines and record each disposition in the assignment</summary><ol>'+researchDisciplines.map(row=>'<li>'+esc(row.join(' · '))+'</li>').join('')+'</ol></details><form><label>Topic or jurisdiction <input maxlength="100"></label><button>Search register</button></form><p role="status">'+r.total+' results · Unvetted Candidate</p><ol start="'+(offset+1)+'">'+r.items.map(x=>'<li><strong>'+esc(x.id+' · '+x.source)+'</strong><p>'+esc(x.reach)+'</p><p>'+esc(x.use)+'</p></li>').join('')+'</ol>');
+          const input=body.querySelector('input');input.value=term;
+          body.querySelector('form').onsubmit=e=>{e.preventDefault();show(i,input.value)};
+          for(const delta of [-20,20])if(offset+delta>=0&&offset+delta<r.total){
+            const b=document.createElement('button');b.textContent=delta<0?'Previous':'Next';b.onclick=()=>show(i,term,offset+delta);body.append(b);
+          }
+        }
+        for(const view of links[i]){
+          const dest=document.querySelector('#nav [data-view="'+view+'"]');
+          if(!dest||dest.closest('[hidden]'))continue;
+          const b=document.createElement('button');b.textContent=dest.textContent;
+          b.onclick=async()=>{
+            const ticket=++seq;
+            try{
+              const check=await post({assessment_id:id});
+              if(valid(ticket)&&check.assignments[0].id===id&&!dest.closest('[hidden]')){
+                activeAssessmentId=id;setView(view);
+              }
+            }catch{if(valid(ticket))body.textContent='Assignment unavailable.'}
+          };
+          body.append(b);
+        }
+        body.querySelector('h2').focus();
+      }catch{if(valid(n))root.textContent='Assignment or research register unavailable.'}
+    }
+    areas.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b)});
+    select.onchange=()=>show(0);await show(0);
+  }catch{if(valid(0))root.textContent='An active staff assignment is required.'}
+}
