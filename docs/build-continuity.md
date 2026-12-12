@@ -11,10 +11,10 @@ active_build_system_issue: 368
 active_increment: level1a_v3283_immutable_image_publication
 last_completed_increment: v3283_source_frozen_at_checked_merge
 candidate_release: v3.283
-validation_pr: pending
+validation_pr: 1431
 validation_branch: codex/level1a-v3283-image-20261212
 validation_base: development/salcapa-platform
-validation_head: pending_exact_image_candidate_head
+validation_head: 6fccae50cdd5fbaa2be02041cead0b5a073efdef
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_tax_reconciliation
 first_root_failing_gate: wix_tax_detail_validation
