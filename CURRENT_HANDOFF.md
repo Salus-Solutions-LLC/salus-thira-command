@@ -1,3 +1,7 @@
+## 12 December 2026 10:53 CST — v3.283 registry readback and deployment candidate
+
+Protected image run 49000172488 published frozen source 89f1961441347bbc9a68bb3786779815b930d9d9 at sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2. Guard deployment against the v3.282 app and scheduled worker, retaining their image for rollback. The scanner worker and screened Wix transfer require separate guarded verification. Keep direct checkout closed. The staff dashboard merged at dbf9e806c5f4fb3c4e726f6df831b7f456233db6 after the freeze and is excluded from this image. No payment, report issue or buyer acceptance recorded.
+
 ## 12 December 2026 10:38 CST — v3.283 tax correction frozen
 
 PR #1429 merged at `89f1961441347bbc9a68bb3786779815b930d9d9` with identical checked files. The release branch matches that commit. This candidate requests one protected image and registry readback. The last verified deployed version remains v3.282. Preserve the price, screened Wix transfer, rollback and separate buyer acceptance.

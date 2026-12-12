@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 10:38 CST
+last_verified_at: 12 December 2026 10:53 CST
 current_frozen_release: v3.283
 current_frozen_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
 active_development_branch: development/salcapa-platform
-current_development_head: 89f1961441347bbc9a68bb3786779815b930d9d9
+current_development_head: dbf9e806c5f4fb3c4e726f6df831b7f456233db6
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: level1a_v3283_immutable_image_publication
-last_completed_increment: v3283_source_frozen_at_checked_merge
+active_increment: level1a_v3283_application_promotion
+last_completed_increment: v3283_immutable_image_published_and_read_back
 candidate_release: v3.283
-validation_pr: 1431
-validation_branch: codex/level1a-v3283-image-20261212
+validation_pr: 1434
+validation_branch: codex/level1a-v3283-deploy-20261212
 validation_base: development/salcapa-platform
-validation_head: 6fccae50cdd5fbaa2be02041cead0b5a073efdef
+validation_head: f32b0ad45f5a04f53c22234e49f2488e3b0ad607
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_tax_reconciliation
 first_root_failing_gate: wix_tax_detail_validation
 root_cause: inconsistent_tax_detail_not_checked
 repair_head: 89f1961441347bbc9a68bb3786779815b930d9d9
-repair_summary: publish_one_image_from_exact_v3283_tax_correction_source
+repair_summary: deploy_verified_v3283_tax_correction_with_v3282_rollback
 genuine_blockers: first_paid_journey_and_report_issue_pending
-next_authorized_step: validate_exact_image_candidate_then_publish_immutable_image
+next_authorized_step: validate_exact_deployment_candidate_then_run_protected_app_promotion
 deployed_demo_release: v3.282
 deployed_demo_state: v3282_app_and_both_workers_verified_wix_transfer_enabled
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 10:53 CST — v3.283 registry readback and deployment candidate
+
+Protected image run 49000172488 published frozen source 89f1961441347bbc9a68bb3786779815b930d9d9 at sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2. Guard deployment against the v3.282 app and scheduled worker, retaining their image for rollback. The scanner worker and screened Wix transfer require separate guarded verification. Keep direct checkout closed. The staff dashboard merged at dbf9e806c5f4fb3c4e726f6df831b7f456233db6 after the freeze and is excluded from this image. No payment, report issue or buyer acceptance recorded.
 
 ## 12 December 2026 10:26 CST - Level 1A Wix tax reconciliation source candidate
 

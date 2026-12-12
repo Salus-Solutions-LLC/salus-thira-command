@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 10 December 2026 20:27 CST
+last_verified_at: 12 December 2026 10:53 CST
 environment: azure_development_demonstration
 deployed_release: v3.282
 deployed_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
@@ -11,21 +11,25 @@ deployment_workflow_run: 48695802113
 deployment_acceptance: live_runtime_readiness_accepted
 current_stable_release: v3.282
 current_stable_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
-promotion_candidate: v3.282
-promotion_candidate_image_commit: 0d2f387e3733747fa540e1ed192f263f6d22cd92
-promotion_candidate_image_digest: sha256:9d73c16db4fcdf7648387e196e7a2ac357163d2e40890921dac62b317fb5cbd1
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:9d73c16db4fcdf7648387e196e7a2ac357163d2e40890921dac62b317fb5cbd1
-promotion_candidate_image_published_at: 10 December 2026 19:54 CST
-promotion_candidate_image_workflow_run: 48693672015
-promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
-promotion_readiness: deployed_awaiting_live_acceptance
+promotion_candidate: v3.283
+promotion_candidate_image_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
+promotion_candidate_image_digest: sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2
+promotion_candidate_image_published_at: 12 December 2026 10:53 CST
+promotion_candidate_image_workflow_run: 49000172488
+promotion_candidate_image_acceptance: immutable_image_published_not_deployed
+promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.281
-genuine_blocker: v3282_wix_key_transfer_activation_and_first_paid_buyer_acceptance_open_report_issue_separate
+rollback_baseline: v3.282
+genuine_blocker: v3283_deployment_scanner_transfer_and_first_paid_journey_pending
 ---
 
 # SalCAPA development demonstration continuity
+
+## 12 December 2026 10:53 CST — v3.283 registry readback and deployment candidate
+
+Protected image run 49000172488 published frozen source 89f1961441347bbc9a68bb3786779815b930d9d9 at sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2. Guard deployment against the v3.282 app and scheduled worker, retaining their image for rollback. The scanner worker and screened Wix transfer require separate guarded verification. Keep direct checkout closed. The staff dashboard merged at dbf9e806c5f4fb3c4e726f6df831b7f456233db6 after the freeze and is excluded from this image. No payment, report issue or buyer acceptance recorded.
 
 ## 10 December 2026 20:27 CST - v3.282 five-minute scanner worker aligned
 
