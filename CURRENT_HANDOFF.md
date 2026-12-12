@@ -1,3 +1,9 @@
+## 12 December 2026 11:32 CST — ADVON planning destination and v3.284 freeze
+
+PR #1438 merged at 3a91024709b25f7c28bccf1215500a48dd89bf0d with no file differences from the approved revision. The release/v3.284 branch points to that merge. All 27 merge and release workflows passed, including guard 49003394519. Image activation #1439 passed four checks at 69806b2d80fcb058936e1565d99c61e9131c2870. Publication and deployment remain unverified. Live readback was v3.283 with OIDC, direct purchase closed and anonymous Web Links denied. Retain v3.283 rollback and verify the scanner and screened Wix transfer after deployment.
+
+Marc identified the new ADVON Capability Planning conversation for ADVON planning. This successor adds a fourth optional staff-only shortcut after the v3.284 freeze. No thread IDs or assignment data are included in source. Keep the three existing Codex routes, the unlinked Review queue and all operational assignment limits. Ten focused tests and offline session and navigation checks passed. Verify the intended tenant, active user and assignment before configuring private destinations. Verify authenticated navigation, Web Links, anonymous denial and actual opening separately. No access expansion, report issue or payment.
+
 ## 12 December 2026 — Assessment master approval and controlled succession
 
 Marc approved all four version 1.2 Word masters for controlled bundle 1.4. The exact registry is `templates/assessment_word_templates_manifest.json` (SHA-256 `7469b3dd9a0356f4b562a81ed8d14e80cf554b33c8a429fd36ed438cabf24a1a`). The verification record in `templates/assessment_word_format_verification.json` covers 34 linked Heading 1 entries across 29 pages. The guide v1.0, checklist and blank startup form retain their registered hashes. SalCAPA™ remains the single integrated client report. SalINTEL™, SalTHIRA™ and SalOPS™ remain internal.

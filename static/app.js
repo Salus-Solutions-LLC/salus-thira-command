@@ -850,16 +850,21 @@ async function staffResearch(){
         if(a.id!==id)throw Error();
         Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
         body.innerHTML='<h2 tabindex="-1">'+areas[i]+'</h2><p>'+esc(a.name)+' · '+esc(a.status)+' · Target date '+esc(fmtPackageDate(a.target_completion))+'</p><p>'+guidance[i]+'</p>';
-        const route=['ROLLOUT','OSINT','LIBRARY'][i],url=result.chats?.[route];
-        const title=['SalCAPA Level 1A Roll-out','OSINT Links and Connectors','Knowledge Library Build'][i];
-        if(route && /^codex:\/\/threads\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(url)){
+        const route=['ROLLOUT','OSINT','LIBRARY','ADVON'][i],url=result.chats?.[route];
+        const title=['SalCAPA Level 1A Roll-out','OSINT Links and Connectors','Knowledge Library Build','ADVON Capability Planning'][i];
+        const provider=route==='ADVON'?'ChatGPT':'Codex';
+        const prefix=route==='ADVON'?'https://chatgpt.com/c/':'codex://threads/';
+        if(route && typeof url==='string' && url.startsWith(prefix) && url.length===prefix.length+36 &&
+           /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(url.slice(prefix.length))){
           const link=document.createElement('a');
-          link.href=url;link.rel='noreferrer';link.textContent='Open '+title+' in Codex';
+          link.href=url;link.rel='noreferrer noopener';
+          if(route==='ADVON')link.target='_blank';
+          link.textContent='Open '+title+' in '+provider;
           body.append(link);
           body.insertAdjacentHTML('beforeend','<p>No assignment data is sent.</p>');
         }else if(route){
           const fallback=document.createElement('p');
-          fallback.textContent='No private shortcut configured. In Codex, select '+title+'.';
+          fallback.textContent='No private shortcut configured. In '+provider+', select '+title+'.';
           body.append(fallback);
         }
         if(i===3)body.insertAdjacentHTML('beforeend','<p>Review 24 hours, 72 hours, 7 days, 30 days, 90 days, 12 months and beyond 12 months.</p><p>Restricted SalOPS™ assignments stay in Operations &amp; Requests. No engagement data is shown here.</p>');
