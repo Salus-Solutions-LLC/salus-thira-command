@@ -90,6 +90,11 @@ def verify_wix_level1a_paid_order(order: dict, *, order_id: str,
             _money(price.get('discount', '0')) != 0 or
             _money(price.get('proration', '0')) != 0):
         raise WixOrderVerificationError('The Wix order uses an unapproved trial or discount.')
+    tax = price.get('tax')
+    if tax is not None and (not isinstance(tax, dict) or
+                            _money(tax.get('amount')) != 0):
+        raise WixOrderVerificationError(
+            'Hold this order for Salus tax review. Do not request another payment.')
     amount = _money(price.get('total'))
     if (amount != LEVEL1A_WIX_PRICE or
             _money(price.get('subtotal')) != LEVEL1A_WIX_PRICE or
