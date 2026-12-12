@@ -200,6 +200,10 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 # Salus Solutions — Current Handoff
 
 
+## 11 December 2026 — Direct satellite imagery viewers
+
+The work-triggered update indexes four direct public viewer links. It adds browser routes to the existing Copernicus Data Space and NASA FIRMS entries and separately identifies NASA Worldview and NOAA GOES. All four viewer pointers remain Unvetted Candidates. The weekly log retains the scope, access limitations and source-count reconciliation.
+
 ## 7 December 2026 — Weekly OSINT source discovery
 
 The weekly run started from governed revision `601c0d0a221ae248dfd82206b2aa2ba6bfc48b3b` with 330 unique endpoint-table addresses. The bounded worldwide directory and member-neutral topic searches yielded eleven useful new public pointers. The resulting candidate list holds 341 unique addresses across 313 stable IDs. The weekly log records the search boundary, selected national and regional checks, retrieval limits and final disposition counts effective on merge. Exact check and merge evidence is retained on the governed PR. All additions remain Unvetted Candidate.
