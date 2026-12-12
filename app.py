@@ -12031,3 +12031,36 @@ register_m365_reports(app, globals())
 
 from salcapa_knowledge_promotion import register_knowledge_promotion
 register_knowledge_promotion(app, globals())
+
+
+from salus_research import workspace as research_workspace
+from pydantic import ConfigDict
+
+
+class ResearchQuery(BaseModel):
+    assessment_id: int | None = None
+    term: str = ''
+    offset: int = 0
+    search: bool = False
+
+    model_config = ConfigDict(extra='forbid', strict=True)
+
+
+@app.post('/api/staff/research-planning')
+def research_planning(query: ResearchQuery, request: Request):
+    from fastapi.responses import JSONResponse
+    require(request, 'read')
+    if AUTH_MODE not in ('session', 'oidc') or protected_member_request(request) or getattr(request.state, 'level1a_report_tenant_id', None) is not None:
+        raise HTTPException(403, 'Staff assignment required')
+    if len(query.term) > 100 or not 0 <= query.offset <= 10000 or query.offset % 20:
+        raise HTTPException(422, 'Invalid search')
+    ctx = auth_context(request)
+    conn = db()
+    try:
+        data = research_workspace(conn, ctx, query.assessment_id, query.term, query.offset, audit, search=query.search)
+        return JSONResponse(data, headers={'Cache-Control': 'private, no-store'})
+    except PermissionError:
+        security_event(request, 'RESEARCH_DENIED', 'Medium', 'scope')
+        raise HTTPException(403, 'Staff assignment required')
+    finally:
+        conn.close()
