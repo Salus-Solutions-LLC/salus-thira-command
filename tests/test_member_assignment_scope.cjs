@@ -34,6 +34,7 @@ const ctx = {
         ['None assigned','#11, #12','All in organization','Scope unavailable','Scope unavailable']);
       return 'scope readback';
     }
+    if (headers.includes('Request ID')) return 'events readback';
     return '';
   }
 };
@@ -49,5 +50,13 @@ vm.runInNewContext(js.slice(start,end),ctx);
   await ctx.securityReadiness();
   assert.equal(calls.length,4);
   assert.match(content.innerHTML,/scope readback/);
+  for (const [label, text] of [
+    ['Authorized users and assessment assignments', 'scope readback'],
+    ['Security events', 'events readback']
+  ]) {
+    const region = '<div class="table-wrap" role="region" aria-label="' + label + '" tabindex="0">';
+    assert.ok(content.innerHTML.includes(region));
+    assert.equal(content.innerHTML.split(region)[1].split('</div>')[0].trim(), text);
+  }
   console.log('Admin readback, fallback labels, and four non-admin roles passed.');
 })().catch(error=>{console.error(error); process.exitCode=1;});
