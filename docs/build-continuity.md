@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 23:06 CST
-current_frozen_release: v3.287
-current_frozen_commit: 0f43007e88889fd29631f09961b3c40840d2ccb2
+last_verified_at: 12 December 2026 23:19 CST
+current_frozen_release: v3.288
+current_frozen_commit: 6d605eead523b91b183bbf8f4a3409913bfa5e22
 active_development_branch: development/salcapa-platform
-current_development_head: 95815dae59ae7338919aa25c9f9971f0e51c62d8
+current_development_head: 6d605eead523b91b183bbf8f4a3409913bfa5e22
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: salus_internal_staff_work_v3288
-last_completed_increment: v3287_scheduled_scanner_and_wix_transfer_verified_internal_work_source_merged
+active_increment: salus_internal_staff_work_v3288_immutable_image_publication
+last_completed_increment: v3288_frozen_release_guard_passed
 candidate_release: v3.288
-validation_pr: 1464
-validation_branch: codex/salus-internal-staff-work-20261212
+validation_pr: 1465
+validation_branch: codex/internal-work-release-v3288-20261212
 validation_base: development/salcapa-platform
-validation_head: 243620a65662e2d409572e81ac33280990b1b811
+validation_head: aaabc3d3f4d66a68bb9e5649d8143fcca36b771e
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: general_staff_work_blocked_without_customer_assessment
-repair_head: 243620a65662e2d409572e81ac33280990b1b811
+repair_head: aaabc3d3f4d66a68bb9e5649d8143fcca36b771e
 repair_summary: separate_explicit_internal_assignment_and_guide_without_customer_access
-genuine_blockers: v3288_release_image_promotion_personal_routes_and_provider_approval_first_buyer_pending
-next_authorized_step: validate_v3288_candidate_before_exact_freeze
+genuine_blockers: v3288_immutable_image_runtime_readback_staff_binding_managed_routes_provider_configuration_and_first_buyer_pending
+next_authorized_step: validate_v3288_image_request_before_separate_protected_publication
 deployed_demo_release: v3.287
 deployed_demo_state: v3287_app_both_workers_and_wix_screened_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 23:19 CST — Request the v3.288 internal staff workspace image
+
+Marc approved #1465 at aaabc3d3f4d66a68bb9e5649d8143fcca36b771e after all ten check groups passed. Merge 6d605eead523b91b183bbf8f4a3409913bfa5e22 retained the five files from #1466 at e662fcd2a2584aa9d02018bf28c6b9744288ef85. Verification against both parents found exactly the intended changes. The combined handoff preserved the prior record and the Library entry. The release/v3.288 branch resolved to that verified merge and [release guard 49070978744](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49070978744) passed.
+
+Require successful combined and frozen checks and exact authorization before publication. Verify the source tag and immutable registry digest before any app, knowledge worker or scanner change. The live baseline remains v3.287 with paid Wix screened transfer enabled. Keep that digest for the next rollback. Observe a natural scheduled scanner run before restoring screened transfers after deployment. Private staff bindings, managed routes, paid provider configuration and actual buyer acceptance remain separate. No real case assignment is needed for the new internal scope.
 
 ## 12 December 2026 23:06 CST — Wix transfer restored on v3.287 and internal staff workspace in source
 
