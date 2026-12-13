@@ -1,33 +1,51 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 21:23 CST
-current_frozen_release: v3.286
-current_frozen_commit: 5d836ac4fb6ca5b834c340b65fa9181f7917f643
+last_verified_at: 12 December 2026 21:59 CST
+current_frozen_release: v3.287
+current_frozen_commit: 0f43007e88889fd29631f09961b3c40840d2ccb2
 active_development_branch: development/salcapa-platform
-current_development_head: 16324ea0759f281227135bdfcd8d31103234af12
+current_development_head: 0f43007e88889fd29631f09961b3c40840d2ccb2
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: staff_assignment_postgres_v3287_source_candidate
-last_completed_increment: v3286_frozen_guard_passed_image_held
+active_increment: staff_assignment_v3287_immutable_image_publication
+last_completed_increment: v3287_frozen_release_guard_passed
 candidate_release: v3.287
 validation_pr: 1453
 validation_branch: codex/staff-assignment-postgres-v3287-20261212
 validation_base: development/salcapa-platform
-validation_head: pending_exact_source_candidate_head
+validation_head: 09ac89e7c679443dd223089266a38cae9b4e2743
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: initial_v3287_continuity_missing_hold_marker
-first_root_failing_gate: staff_unselected_assignment_query_postgresql_42p18
+failed_workflows: none
+first_root_failing_gate: none
 root_cause: untyped_optional_id_in_null_test
-repair_head: 5d836ac4fb6ca5b834c340b65fa9181f7917f643
+repair_head: 09ac89e7c679443dd223089266a38cae9b4e2743
 repair_summary: type_optional_id_add_postgres_coverage_and_distinguish_access_from_load_failure
-genuine_blockers: v3286_held_source_promotion_assignment_staff_destinations_provider_configuration_and_genuine_buyer_journey
-next_authorized_step: validate_exact_v3287_candidate_before_merge_and_freeze
+genuine_blockers: v3286_superseded_v3287_image_and_runtime_readback_assignment_staff_destinations_provider_configuration_and_genuine_buyer_journey
+next_authorized_step: validate_v3287_image_request_before_separate_protected_publication
 deployed_demo_release: v3.285
 deployed_demo_state: v3285_app_and_both_workers_verified_wix_transfer_enabled
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 21:59 CST — Request the v3.287 image for the staff workspace
+
+PR #1453 passed ten checks at 09ac89e7c679443dd223089266a38cae9b4e2743. The merge at 0f43007e88889fd29631f09961b3c40840d2ccb2 preserved the newer #1454 research records. The frozen release/v3.287 branch points to that merge. Release Branch Guard run 49064065838 passed. The validation fields above identify the reviewed source. The image request still needs its own checks and review.
+
+Frozen v3.286 remains immutable and is superseded before publication. Keep #1452 on hold. Build only v3.287 and verify the registry digest before proposing deployment. The v3.285 app and both workers remain the live baseline. Keep its image for rollback. This request leaves Wix paid transfer, direct checkout, report issuance and staff assistant settings unchanged.
+
+### Previous freeze and successor recorded at [the source merge](https://github.com/Salus-Solutions-LLC/salus-thira-command/blob/0f43007e88889fd29631f09961b3c40840d2ccb2/docs/build-continuity.md)
+
+The image preflight checks which frozen release was skipped between the running application and the publication candidate. These fields preserve the original record at the point of the hold. The current freeze appears at the top of this file.
+
+```text
+last_verified_at: 12 December 2026 21:23 CST
+current_frozen_release: v3.286
+current_frozen_commit: 5d836ac4fb6ca5b834c340b65fa9181f7917f643
+candidate_release: v3.287
+validation_pr: 1453
+```
 
 ## 12 December 2026 21:23 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
 
