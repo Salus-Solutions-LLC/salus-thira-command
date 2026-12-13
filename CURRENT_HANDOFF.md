@@ -229,6 +229,12 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 # Salus Solutions — Current Handoff
 
+## 12 December 2026 — Intelligence and Research Library country follow-up W03
+
+PR #1437 merged at 8348dcf5e3ce00e9b350fd905219693cfd015fe5. On-demand W03 discovery ran 11:37–11:57 CST. W03 screened the 5,817 gaps from W02 across 248 countries and areas and all 30 disciplines. 2,055 combinations returned a specific lead, 1,495 more returned only statistical context and 2,267 returned neither. 3,762 still need a specific lead. With W02, 3,678 of 7,440 combinations have mapped leads. All require human verification.
+
+3,789 distinct candidate addresses (3,651 indexed links, 107 catalog documents, 9 travel pages and 22 shared series). The register moves from 3,377 to 7,166 distinct addresses and from 3,335 to 7,124 IDs on merge. No existing entry changed, superseded or newly classified unavailable. See the [W03 record](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#country-follow-up-2026-12-12-w03). PR checks and merge readback determine promotion under SAL-D140. No deployment, connector activation or source qualification. Keep statistical matches separate from specific leads. Prioritize local-language authority directories for remaining gaps and verify redirects and coverage before reliance.
+
 ## 12 December 2026 — Country and area discovery
 
 W01 closed at PR #1430, 50dedc380731021afa126636d3c80ab109394216, with 463 addresses verified. W02 follows the expanded country requirement. After PR #1435 advanced development, automatic merge paused. Check PR #1437 for refreshed checks, approval and final disposition. On-demand country search from 463 to 3377 unique addresses on merge. 2914 additions across 30 disciplines. No prior address changed, superseded or classified unavailable. 1623 of 7,440 country and discipline combinations have at least one mapped lead. The other 5817 need follow-up. All 7,440 remain open for full research verification. See the weekly discovery log and associated PR for final disposition. The existing Monday automation was updated and verified. Continue unresolved local searches and qualification separately. No operational or protected changes.
