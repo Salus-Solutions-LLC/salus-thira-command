@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-13-W15` | On demand 13 December 2026, 13:14–13:22 CST | 596b65f40d4ea8cf74f3707802e320f78f6d7475 | W14 gaps, local authorities and individual searches | 14938 on merge | 138 | 0 | 0 | 0 | 138 at submission, zero list additions pending on verified merge | See W15 PR checks and merge | 241 remain open. Human qualification outstanding. |
 | `2026-12-13-W14` | On demand 13 December 2026, 12:42–12:50 CST | 2b0839e50a57dce517cb59245a6f75efff9e8a2e | W13 gaps, local authorities and individual searches | 14800 on merge | 135 | 0 | 0 | 0 | 135 at submission, zero list additions pending on verified merge | See W14 PR checks and merge | 307 remain open. Human qualification outstanding. |
 | `2026-12-13-W13` | On demand 13 December 2026, 11:28–11:37 CST | 407faf4d076a6b23d72a328d0bad300100e9149a | W12 gaps, local authorities and individual searches | 14665 on merge | 163 | 0 | 0 | 0 | 163 at submission, zero list additions pending on verified merge | See W13 PR checks and merge | 386 remain open. Human qualification outstanding. |
 | `2026-12-13-W12` | On demand 13 December 2026, 08:34–08:49 CST | 636e9824672baeaa5eaa1901890b5445afb5a3f5 | W11 gaps, local authorities and individual searches | 14502 on merge | 336 | 0 | 0 | 0 | 336 at submission, zero list additions pending on verified merge | See W12 PR checks and merge | 454 remain open. Human qualification outstanding. |
@@ -49,6 +50,725 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Jurisdiction review W15
+
+W15 screened the 307 W14 gaps across 72 countries and areas and 27 disciplines. Three disciplines already had mapped leads throughout (D09, D16 and D25). 66 combinations gained specific leads, including 63 with a new address and 3 using existing entries alone. 33 additional combinations received background only. 241 still need a specific lead. Overall, 7,199 of 7,440 combinations have a mapped lead pending verification.
+
+138 new addresses across 78 hosts, including 48 used only for context. On merge the register grows from 14,800 to 14,938 unique addresses and from 14,758 to 14,896 IDs. No existing address changed, was superseded or was newly classified unavailable. On-demand continuation of PR #1482. No schedule, production, activation, protected execution or release change.
+
+Each AC entry links to its W14 AB row. AC covers 307 individually submitted searches, using alternate sector terms. L uses local terms, alternate place names and subnational jurisdictions and domain restrictions in 175 single-area groups of up to two. S records 48 additional targeted queries. For remote territories, check the administrative authority and the actual geographic scope of service. Results were ranked and can be pooled within a group. The 10,470 parsed appearances include repeats. A query with no useful return does not establish absence. Indexing, local terminology, historic editions and authority coverage can limit discovery. Verify competence for each territory. Secondary accounts remain leads only.
+
+Check territorial scope and dates independently. S48 had no parsed results. The Saint-Pierre-et-Miquelon collections cover separate issues, and the Curaçao labour compilations reflect different editions. Consult the competent authority for current texts. Historical evidence of a railway does not establish current service. Media profiles do not prove verification practice, and infrastructure projects do not establish continuity arrangements. Secondary sources are leads only. Use independent local or contrary sources before relying on an apparent match.
+
+Compared normalized addresses, hosts, paths, parameters, title and edition signals, available redirects and existing IDs. Excluded apparent personal, transaction, recruitment, unrelated and unsafe results. Some duplicates by content or language may remain. Page checks returned 74 readable results from 96 sampled search destinations. Held inconclusive samples without changing existing availability status. Other leads rely on public metadata. No full-site availability test was performed. No binary archiving, credentialed collection, personal dossiers or Protected Member queries. Human qualification, contrary evidence, publisher, rights, version, cost and local authority checks are outstanding.
+
+Follow prior rows for earlier context. A dash means no retained match for that column in this pass. Continue locally with the unresolved combinations.
+
+| D | Discipline | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | 9 | 2 | 7 |
+| 2 | Geopolitical intelligence | 5 | 4 | 1 |
+| 3 | Civil unrest and labor disruption | 10 | 2 | 8 |
+| 4 | Criminal intelligence | 14 | 7 | 7 |
+| 5 | Corporate intelligence | 12 | 4 | 8 |
+| 6 | Investigative research | 5 | 2 | 3 |
+| 7 | Financial intelligence | 15 | 1 | 14 |
+| 8 | Diplomatic intelligence | 10 | 4 | 6 |
+| 9 | Travel intelligence | 0 | 0 | 0 |
+| 10 | Maritime intelligence | 2 | 1 | 1 |
+| 11 | Rail transportation | 29 | 2 | 27 |
+| 12 | Infrastructure resilience | 8 | 1 | 7 |
+| 13 | Environmental intelligence | 2 | 1 | 1 |
+| 14 | Public health intelligence | 4 | 2 | 2 |
+| 15 | Emergency management | 5 | 3 | 2 |
+| 16 | Internet and communications | 0 | 0 | 0 |
+| 17 | Supply chain intelligence | 1 | 0 | 1 |
+| 18 | Food and water security | 6 | 0 | 6 |
+| 19 | Facility intelligence | 13 | 3 | 10 |
+| 20 | Event intelligence | 11 | 4 | 7 |
+| 21 | Reputation intelligence | 28 | 4 | 24 |
+| 22 | Media verification | 40 | 4 | 36 |
+| 23 | Legal and regulatory intelligence | 3 | 1 | 2 |
+| 24 | Community intelligence | 2 | 0 | 2 |
+| 25 | Weather and climate | 0 | 0 | 0 |
+| 26 | Insurance and loss intelligence | 16 | 3 | 13 |
+| 27 | Human factors | 13 | 5 | 8 |
+| 28 | Business continuity | 32 | 2 | 30 |
+| 29 | Historical incident intelligence | 5 | 2 | 3 |
+| 30 | Emerging technology | 7 | 2 | 5 |
+
+#### Additional searches
+
+| Code | Area | D | Origin | Query |
+| --- | --- | --- | --- | --- |
+| S1 | BV | 4 | AC241 | site:lovdata.no Bouvetøya strafferett biland norsk lov |
+| S2 | BV | 19 | AC249 | site:npolar.no Bouvetøya research station buildings Tor field station |
+| S3 | BV | 12 | AC245 | site:npolar.no Bouvetøya forskningsstasjon uvær ny stasjon |
+| S4 | BV | 26 | AC254 | Bouvetøya research station destroyed avalanche damage Norwegian polar |
+| S5 | BV | 30 | AC257 | site:npolar.no Bouvetøya satellitt fjernmåling overvåking sel |
+| S6 | BV | 15 | AC247 | Bouvetøya ekspedisjon beredskap sikkerhet helikopter sysselmannen |
+| S7 | SJ | 14 | AC266 | site:unn.no Longyearbyen sykehus helsetjenester |
+| S8 | SJ | 6 | AC262 | site:domstol.no Svalbard Nord-Troms Senja tingrett |
+| S9 | SJ | 3 | AC260 | site:arbeidstilsynet.no Svalbard arbeidsmiljøloven arbeidsvilkår |
+| S10 | SJ | 27 | AC272 | site:sysselmesteren.no arbeidsmiljø Svalbard arbeidstilsynet |
+| S11 | SJ | 20 | AC268 | site:visitsvalbard.com Longyearbyen festivaler arrangementer |
+| S12 | SJ | 29 | AC274 | site:sysselmesteren.no evaluering skred Longyearbyen desember 2015 |
+| S13 | SJ | 7 | AC263 | site:regjeringen.no banktjenester kontanter Svalbard bank Longyearbyen |
+| S14 | SJ | 8 | AC264 | site:regjeringen.no Svalbardtraktaten utenrikspolitikk Svalbard folkerett |
+| S15 | SJ | 5 | AC261 | site:brreg.no Svalbard registrering virksomhet foretak |
+| S16 | SJ | 2 | AC259 | site:lokalstyre.no lokalstyrevalget Longyearbyen valgresultat 2023 |
+| S17 | SJ | 30 | AC275 | site:unis.no Svalbard technology remote sensing research Arctic |
+| S18 | TF | 14 | AC163 | site:taaf.fr médecine santé hôpital médecin districts austraux |
+| S19 | TF | 19 | AC165 | site:taaf.fr construction bâtiments bases vie districts austraux travaux |
+| S20 | TF | 4 | AC156 | site:legifrance.gouv.fr terres australes antarctiques françaises compétence pénale |
+| S21 | TF | 6 | AC158 | site:justice.fr terres australes antarctiques françaises tribunal juridiction Saint Denis |
+| S22 | TF | 2 | AC154 | site:taaf.fr organisation administrative statut préfet |
+| S23 | TF | 3 | AC155 | site:taaf.fr conditions de travail personnels hivernage statut |
+| S24 | TF | 27 | AC169 | site:taaf.fr prévention risques professionnels hygiène sécurité travail |
+| S25 | TF | 30 | AC171 | site:taaf.fr technologies satellite observation suivi télédétection |
+| S26 | TF | 8 | AC160 | site:taaf.fr coopération internationale convention océan indien |
+| S27 | TF | 21 | AC166 | site:taaf.fr communiqué mise en garde fausses annonces |
+| S28 | TF | 12 | AC162 | site:taaf.fr rénovation énergétique infrastructures bases australes |
+| S29 | TF | 5 | AC157 | site:taaf.fr activités commerciales autorisation armements pêche licences |
+| S30 | AX | 1 | AC282 | site:regeringen.ax våld i nära relationer handlingsplan |
+| S31 | AX | 3 | AC283 | site:regeringen.ax arbetsmarknad kollektivavtal konflikt |
+| S32 | AX | 15 | AC286 | site:regeringen.ax beredskap krisberedskap räddningsväsendet |
+| S33 | AX | 29 | AC292 | site:regeringen.ax stormen Alfrida utvärdering rapport |
+| S34 | AX | 26 | AC289 | Åland stormen Alfrida försäkringar skador ersättning |
+| S35 | AX | 27 | AC290 | site:tyosuojelu.fi Åland arbetarskydd inspektioner |
+| S36 | AX | 12 | AC285 | site:regeringen.ax infrastruktur klimatförändring anpassning |
+| S37 | AX | 22 | AC288 | site:mediatek.fi OR site:aland.ax medieläskunnighet källkritik Åland |
+| S38 | FO | 13 | AC279 | site:us.fo náttúra umhvørvi lívfrøðiligt margfeldi náttúruvernd |
+| S39 | GL | 19 | AC276 | site:naalakkersuisut.gl bygningsreglement byggetilladelse Grønland |
+| S40 | GL | 26 | AC277 | site:naalakkersuisut.gl naturskader forsikring oversvømmelse erstatning |
+| S41 | VA | 13 | AC233 | site:vaticanstate.va giardini vaticani biodiversità tutela ambiente |
+| S42 | VA | 19 | AC234 | site:vaticanstate.va direzione infrastrutture servizi edilizia manutenzione |
+| S43 | VA | 5 | AC232 | site:vaticanstate.va registro persone giuridiche enti normativa |
+| S44 | MO | 22 | AC293 | site:gov.mo 媒體素養 辨別 假新聞 澳門 教育 |
+| S45 | UZ | 10 | AC231 | site:gov.uz сув транспорти кемалар рўйхатга дарё |
+| S46 | AM | 10 | AC306 | site:arlis.am ջրային տրանսպորտ նավերի գրանցման |
+| S47 | EE | 28 | AC307 | site:riigiteataja.ee elutähtsa teenuse toimepidevuse plaan riskianalüüs |
+| S48 | GL | 19 | AC276 | site:kommuneqarfiksermersooq.gl byggetilladelse |
+| L1 | IO | 1 | AC1 | Chagos Islands community violence prevention site:gov.uk OR site:biot.gov.io |
+| L2 | IO | 11 | AC2 | Chagos Islands railway transport plan site:gov.uk OR site:biot.gov.io |
+| L3 | IO | 12 | AC3 | Chagos Islands infrastructure resilience site:gov.uk OR site:biot.gov.io |
+| L4 | IO | 19 | AC4 | Chagos Islands building code construction permits site:gov.uk OR site:biot.gov.io |
+| L5 | IO | 20 | AC5 | Chagos Islands event permit public gatherings site:gov.uk OR site:biot.gov.io |
+| L6 | IO | 21 | AC6 | Chagos Islands disinformation false information site:gov.uk OR site:biot.gov.io |
+| L7 | IO | 22 | AC7 | Chagos Islands media literacy fact checking site:gov.uk OR site:biot.gov.io |
+| L8 | IO | 28 | AC8 | Chagos Islands business continuity plan site:gov.uk OR site:biot.gov.io |
+| L9 | IO | 30 | AC9 | Chagos Islands artificial intelligence strategy site:gov.uk OR site:biot.gov.io |
+| L10 | ER | 7 | AC10 | Eritrea financial stability report site:shabait.com |
+| L11 | ER | 28 | AC11 | Eritrea business continuity plan site:shabait.com |
+| L12 | SH | 8 | AC12 | St Helena island foreign affairs diplomatic protocol site:sainthelena.gov.sh |
+| L13 | SH | 26 | AC13 | St Helena island disaster risk insurance site:sainthelena.gov.sh |
+| L14 | SH | 27 | AC14 | St Helena island occupational health safety site:sainthelena.gov.sh |
+| L15 | AI | 21 | AC15 | Anguilla BWI disinformation false information site:gov.ai |
+| L16 | AI | 22 | AC16 | Anguilla BWI media literacy fact checking site:gov.ai |
+| L17 | AG | 11 | AC17 | Antigua and Barbuda railway transport plan site:gov.ag |
+| L18 | VG | 2 | AC18 | Tortola election results commission site:bvi.gov.vg OR site:bviddm.com |
+| L19 | VG | 11 | AC19 | Tortola railway transport plan site:bvi.gov.vg OR site:bviddm.com |
+| L20 | VG | 22 | AC20 | Tortola media literacy fact checking site:bvi.gov.vg OR site:bviddm.com |
+| L21 | VG | 27 | AC21 | Tortola occupational health safety site:bvi.gov.vg OR site:bviddm.com |
+| L22 | KY | 11 | AC22 | Cayman Islands railway transport plan site:gov.ky |
+| L23 | KY | 22 | AC23 | Cayman Islands media literacy fact checking site:gov.ky |
+| L24 | DM | 11 | AC24 | Dominica railway transport plan site:gov.dm |
+| L25 | DM | 22 | AC25 | Dominica media literacy fact checking site:gov.dm |
+| L26 | GD | 11 | AC26 | Grenada railway transport plan site:gov.gd |
+| L27 | MS | 11 | AC27 | Montserrat Caribbean railway transport plan site:gov.ms |
+| L28 | MS | 21 | AC28 | Montserrat Caribbean disinformation false information site:gov.ms |
+| L29 | MS | 22 | AC29 | Montserrat Caribbean media literacy fact checking site:gov.ms |
+| L30 | VC | 11 | AC30 | St Vincent Grenadines railway transport plan site:gov.vc |
+| L31 | VC | 21 | AC31 | St Vincent Grenadines disinformation false information site:gov.vc |
+| L32 | TC | 22 | AC32 | Turks and Caicos Islands media literacy fact checking site:gov.tc |
+| L33 | TC | 30 | AC33 | Turks and Caicos Islands artificial intelligence strategy site:gov.tc |
+| L34 | VI | 11 | AC34 | St Croix USVI railway transport plan site:vi.gov OR site:usvi.org |
+| L35 | VI | 22 | AC35 | St Croix USVI media literacy fact checking site:vi.gov OR site:usvi.org |
+| L36 | VI | 23 | AC36 | St Croix USVI laws legislation gazette site:vi.gov OR site:usvi.org |
+| L37 | VI | 28 | AC37 | St Croix USVI business continuity plan site:vi.gov OR site:usvi.org |
+| L38 | FK | 22 | AC38 | Falkland Islands media literacy fact checking site:falklands.gov.fk |
+| L39 | FK | 26 | AC39 | Falkland Islands disaster risk insurance site:falklands.gov.fk |
+| L40 | GS | 1 | AC40 | South Georgia Island community violence prevention site:gov.gs OR site:laws.gov.gs |
+| L41 | GS | 3 | AC41 | South Georgia Island labour disputes strikes site:gov.gs OR site:laws.gov.gs |
+| L42 | GS | 5 | AC42 | South Georgia Island company registry site:gov.gs OR site:laws.gov.gs |
+| L43 | GS | 7 | AC43 | South Georgia Island financial stability report site:gov.gs OR site:laws.gov.gs |
+| L44 | GS | 8 | AC44 | South Georgia Island foreign affairs diplomatic protocol site:gov.gs OR site:laws.gov.gs |
+| L45 | GS | 12 | AC45 | South Georgia Island infrastructure resilience site:gov.gs OR site:laws.gov.gs |
+| L46 | GS | 19 | AC46 | South Georgia Island building code construction permits site:gov.gs OR site:laws.gov.gs |
+| L47 | GS | 21 | AC47 | South Georgia Island disinformation false information site:gov.gs OR site:laws.gov.gs |
+| L48 | GS | 22 | AC48 | South Georgia Island media literacy fact checking site:gov.gs OR site:laws.gov.gs |
+| L49 | GS | 28 | AC49 | South Georgia Island business continuity plan site:gov.gs OR site:laws.gov.gs |
+| L50 | BM | 22 | AC50 | Bermuda media literacy fact checking site:gov.bm |
+| L51 | AQ | 1 | AC51 | Antarctic research stations community violence prevention site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L52 | AQ | 3 | AC52 | Antarctic research stations labour disputes strikes site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L53 | AQ | 5 | AC53 | Antarctic research stations company registry site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L54 | AQ | 7 | AC54 | Antarctic research stations financial stability report site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L55 | AQ | 20 | AC55 | Antarctic research stations event permit public gatherings site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L56 | AQ | 28 | AC56 | Antarctic research stations business continuity plan site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L57 | JE | 22 | AC57 | Jersey media literacy fact checking site:gov.je |
+| L58 | CX | 4 | AC58 | Christmas Island Australia crime statistics police site:shire.gov.cx OR site:infrastructure.gov.au |
+| L59 | CX | 7 | AC59 | Christmas Island Australia financial stability report site:shire.gov.cx OR site:infrastructure.gov.au |
+| L60 | CX | 21 | AC60 | Christmas Island Australia disinformation false information site:shire.gov.cx OR site:infrastructure.gov.au |
+| L61 | CX | 22 | AC61 | Christmas Island Australia media literacy fact checking site:shire.gov.cx OR site:infrastructure.gov.au |
+| L62 | CX | 26 | AC62 | Christmas Island Australia disaster risk insurance site:shire.gov.cx OR site:infrastructure.gov.au |
+| L63 | CX | 27 | AC63 | Christmas Island Australia occupational health safety site:shire.gov.cx OR site:infrastructure.gov.au |
+| L64 | CC | 4 | AC64 | Cocos Keeling Islands crime statistics police site:shire.cc OR site:infrastructure.gov.au |
+| L65 | CC | 8 | AC65 | Cocos Keeling Islands foreign affairs diplomatic protocol site:shire.cc OR site:infrastructure.gov.au |
+| L66 | CC | 11 | AC66 | Cocos Keeling Islands railway transport plan site:shire.cc OR site:infrastructure.gov.au |
+| L67 | CC | 21 | AC67 | Cocos Keeling Islands disinformation false information site:shire.cc OR site:infrastructure.gov.au |
+| L68 | CC | 22 | AC68 | Cocos Keeling Islands media literacy fact checking site:shire.cc OR site:infrastructure.gov.au |
+| L69 | HM | 1 | AC69 | Heard Island community violence prevention site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L70 | HM | 2 | AC70 | Heard Island election results commission site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L71 | HM | 3 | AC71 | Heard Island labour disputes strikes site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L72 | HM | 4 | AC72 | Heard Island crime statistics police site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L73 | HM | 5 | AC73 | Heard Island company registry site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L74 | HM | 7 | AC74 | Heard Island financial stability report site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L75 | HM | 11 | AC75 | Heard Island railway transport plan site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L76 | HM | 12 | AC76 | Heard Island infrastructure resilience site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L77 | HM | 15 | AC77 | Heard Island disaster emergency management site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L78 | HM | 18 | AC78 | Heard Island water quality drinking site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L79 | HM | 19 | AC79 | Heard Island building code construction permits site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L80 | HM | 20 | AC80 | Heard Island event permit public gatherings site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L81 | HM | 21 | AC81 | Heard Island disinformation false information site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L82 | HM | 22 | AC82 | Heard Island media literacy fact checking site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L83 | HM | 26 | AC83 | Heard Island disaster risk insurance site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L84 | HM | 27 | AC84 | Heard Island occupational health safety site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L85 | HM | 28 | AC85 | Heard Island business continuity plan site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L86 | HM | 29 | AC86 | Heard Island disaster evaluation lessons learned site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L87 | HM | 30 | AC87 | Heard Island artificial intelligence strategy site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L88 | NF | 8 | AC88 | Norfolk Island Australia foreign affairs diplomatic protocol site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L89 | NF | 11 | AC89 | Norfolk Island Australia railway transport plan site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L90 | NF | 21 | AC90 | Norfolk Island Australia disinformation false information site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L91 | NF | 22 | AC91 | Norfolk Island Australia media literacy fact checking site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L92 | GU | 8 | AC92 | Guam foreign affairs diplomatic protocol site:guam.gov |
+| L93 | GU | 22 | AC93 | Guam media literacy fact checking site:guam.gov |
+| L94 | KI | 20 | AC94 | Kiribati Tarawa event permit public gatherings site:gov.ki OR site:spc.int |
+| L95 | KI | 21 | AC95 | Kiribati Tarawa disinformation false information site:gov.ki OR site:spc.int |
+| L96 | KI | 22 | AC96 | Kiribati Tarawa media literacy fact checking site:gov.ki OR site:spc.int |
+| L97 | MH | 11 | AC97 | Marshall Islands railway transport plan site:rmigovernment.org OR site:spc.int |
+| L98 | FM | 21 | AC98 | Micronesia disinformation false information site:gov.fm |
+| L99 | FM | 22 | AC99 | Micronesia media literacy fact checking site:gov.fm |
+| L100 | NR | 22 | AC100 | Nauru media literacy fact checking site:gov.nr OR site:spc.int |
+| L101 | NR | 28 | AC101 | Nauru business continuity plan site:gov.nr OR site:spc.int |
+| L102 | MP | 8 | AC102 | Saipan CNMI foreign affairs diplomatic protocol site:cnmi.gov OR site:gov.mp |
+| L103 | MP | 21 | AC103 | Saipan CNMI disinformation false information site:cnmi.gov OR site:gov.mp |
+| L104 | MP | 28 | AC104 | Saipan CNMI business continuity plan site:cnmi.gov OR site:gov.mp |
+| L105 | PW | 20 | AC105 | Palau Koror event permit public gatherings site:palaugov.pw OR site:spc.int |
+| L106 | UM | 1 | AC106 | Midway Atoll community violence prevention site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L107 | UM | 3 | AC107 | Midway Atoll labour disputes strikes site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L108 | UM | 4 | AC108 | Midway Atoll crime statistics police site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L109 | UM | 5 | AC109 | Midway Atoll company registry site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L110 | UM | 6 | AC110 | Midway Atoll court judgments database site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L111 | UM | 7 | AC111 | Midway Atoll financial stability report site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L112 | UM | 8 | AC112 | Midway Atoll foreign affairs diplomatic protocol site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L113 | UM | 11 | AC113 | Midway Atoll railway transport plan site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L114 | UM | 12 | AC114 | Midway Atoll infrastructure resilience site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L115 | UM | 14 | AC115 | Midway Atoll public health surveillance site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L116 | UM | 15 | AC116 | Midway Atoll disaster emergency management site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L117 | UM | 18 | AC117 | Midway Atoll water quality drinking site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L118 | UM | 19 | AC118 | Midway Atoll building code construction permits site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L119 | UM | 20 | AC119 | Midway Atoll event permit public gatherings site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L120 | UM | 21 | AC120 | Midway Atoll disinformation false information site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L121 | UM | 22 | AC121 | Midway Atoll media literacy fact checking site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L122 | UM | 23 | AC122 | Midway Atoll laws legislation gazette site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L123 | UM | 24 | AC123 | Midway Atoll population census site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L124 | UM | 26 | AC124 | Midway Atoll disaster risk insurance site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L125 | UM | 27 | AC125 | Midway Atoll occupational health safety site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L126 | UM | 28 | AC126 | Midway Atoll business continuity plan site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L127 | UM | 30 | AC127 | Midway Atoll artificial intelligence strategy site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L128 | AS | 4 | AC128 | American Samoa Pago Pago crime statistics police site:americansamoa.gov OR site:doi.gov |
+| L129 | AS | 20 | AC129 | American Samoa Pago Pago event permit public gatherings site:americansamoa.gov OR site:doi.gov |
+| L130 | AS | 21 | AC130 | American Samoa Pago Pago disinformation false information site:americansamoa.gov OR site:doi.gov |
+| L131 | AS | 22 | AC131 | American Samoa Pago Pago media literacy fact checking site:americansamoa.gov OR site:doi.gov |
+| L132 | NU | 3 | AC132 | Niue labour disputes strikes site:gov.nu OR site:spc.int |
+| L133 | NU | 11 | AC133 | Niue railway transport plan site:gov.nu OR site:spc.int |
+| L134 | NU | 28 | AC134 | Niue business continuity plan site:gov.nu OR site:spc.int |
+| L135 | PN | 4 | AC135 | Pitcairn Islands crime statistics police site:government.pn OR site:gov.uk |
+| L136 | PN | 5 | AC136 | Pitcairn Islands company registry site:government.pn OR site:gov.uk |
+| L137 | PN | 7 | AC137 | Pitcairn Islands financial stability report site:government.pn OR site:gov.uk |
+| L138 | PN | 11 | AC138 | Pitcairn Islands railway transport plan site:government.pn OR site:gov.uk |
+| L139 | PN | 18 | AC139 | Pitcairn Islands water quality drinking site:government.pn OR site:gov.uk |
+| L140 | PN | 21 | AC140 | Pitcairn Islands disinformation false information site:government.pn OR site:gov.uk |
+| L141 | PN | 22 | AC141 | Pitcairn Islands media literacy fact checking site:government.pn OR site:gov.uk |
+| L142 | PN | 26 | AC142 | Pitcairn Islands disaster risk insurance site:government.pn OR site:gov.uk |
+| L143 | PN | 27 | AC143 | Pitcairn Islands occupational health safety site:government.pn OR site:gov.uk |
+| L144 | PN | 28 | AC144 | Pitcairn Islands business continuity plan site:government.pn OR site:gov.uk |
+| L145 | WS | 22 | AC145 | Samoa media literacy fact checking site:gov.ws |
+| L146 | TK | 7 | AC146 | Tokelau financial stability report site:tokelau.org.nz OR site:mfat.govt.nz |
+| L147 | TK | 11 | AC147 | Tokelau railway transport plan site:tokelau.org.nz OR site:mfat.govt.nz |
+| L148 | TK | 20 | AC148 | Tokelau event permit public gatherings site:tokelau.org.nz OR site:mfat.govt.nz |
+| L149 | TK | 21 | AC149 | Tokelau disinformation false information site:tokelau.org.nz OR site:mfat.govt.nz |
+| L150 | TK | 22 | AC150 | Tokelau media literacy fact checking site:tokelau.org.nz OR site:mfat.govt.nz |
+| L151 | TK | 28 | AC151 | Tokelau business continuity plan site:tokelau.org.nz OR site:mfat.govt.nz |
+| L152 | TV | 11 | AC152 | Tuvalu railway transport plan site:gov.tv OR site:spc.int |
+| L153 | TV | 22 | AC153 | Tuvalu media literacy fact checking site:gov.tv OR site:spc.int |
+| L154 | TF | 2 | AC154 | TAAF Kerguelen résultats élections rapport OR PDF OR 2025 OR 2026 |
+| L155 | TF | 3 | AC155 | TAAF Kerguelen conflits collectifs grèves travail rapport OR PDF OR 2025 OR 2026 |
+| L156 | TF | 4 | AC156 | TAAF Kerguelen statistiques criminalité police rapport OR PDF OR 2025 OR 2026 |
+| L157 | TF | 5 | AC157 | TAAF Kerguelen registre commerce sociétés rapport OR PDF OR 2025 OR 2026 |
+| L158 | TF | 6 | AC158 | TAAF Kerguelen jurisprudence décisions justice rapport OR PDF OR 2025 OR 2026 |
+| L159 | TF | 7 | AC159 | TAAF Kerguelen stabilité financière banques rapport OR PDF OR 2025 OR 2026 |
+| L160 | TF | 8 | AC160 | TAAF Kerguelen affaires étrangères protocole diplomatique rapport OR PDF OR 2025 OR 2026 |
+| L161 | TF | 11 | AC161 | TAAF Kerguelen transport ferroviaire chemins de site:taaf.fr OR site:legifrance.gouv.fr |
+| L162 | TF | 12 | AC162 | TAAF Kerguelen résilience infrastructures rapport OR PDF OR 2025 OR 2026 |
+| L163 | TF | 14 | AC163 | TAAF Kerguelen surveillance santé publique rapport OR PDF OR 2025 OR 2026 |
+| L164 | TF | 18 | AC164 | TAAF Kerguelen qualité eau potable rapport OR PDF OR 2025 OR 2026 |
+| L165 | TF | 19 | AC165 | TAAF Kerguelen permis construire réglementation bâtiment rapport OR PDF OR 2025 OR 2026 |
+| L166 | TF | 21 | AC166 | TAAF Kerguelen désinformation fausses nouvelles rapport OR PDF OR 2025 OR 2026 |
+| L167 | TF | 22 | AC167 | TAAF Kerguelen éducation médias vérification information rapport OR PDF OR 2025 OR 2026 |
+| L168 | TF | 26 | AC168 | TAAF Kerguelen assurance risques catastrophes site:taaf.fr OR site:legifrance.gouv.fr |
+| L169 | TF | 27 | AC169 | TAAF Kerguelen santé sécurité travail rapport OR PDF OR 2025 OR 2026 |
+| L170 | TF | 28 | AC170 | TAAF Kerguelen plan continuité activité rapport OR PDF OR 2025 OR 2026 |
+| L171 | TF | 30 | AC171 | TAAF Kerguelen stratégie intelligence artificielle rapport OR PDF OR 2025 OR 2026 |
+| L172 | YT | 28 | AC172 | Mayotte entreprises plan de plan continuité activité rapport OR PDF OR 2025 OR 2026 |
+| L173 | RE | 28 | AC173 | La Réunion entreprises plan plan continuité activité rapport OR PDF OR 2025 OR 2026 |
+| L174 | CG | 28 | AC174 | Congo Brazzaville entreprises plan plan continuité activité rapport OR PDF OR 2025 OR 2026 |
+| L175 | CD | 26 | AC175 | RDC assurance risques naturels assurance risques catastrophes site:gouv.cd |
+| L176 | NE | 5 | AC176 | Niamey Niger registre du registre commerce sociétés rapport OR PDF OR 2025 OR 2026 |
+| L177 | BL | 1 | AC177 | Saint-Barthélemy prévention des violences sécurité rapport OR PDF OR 2025 OR 2026 |
+| L178 | BL | 4 | AC178 | Saint-Barthélemy statistiques criminalité police rapport OR PDF OR 2025 OR 2026 |
+| L179 | BL | 11 | AC179 | Saint-Barthélemy transport ferroviaire chemins de site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L180 | BL | 21 | AC180 | Saint-Barthélemy désinformation fausses nouvelles rapport OR PDF OR 2025 OR 2026 |
+| L181 | BL | 22 | AC181 | Saint-Barthélemy éducation médias vérification information rapport OR PDF OR 2025 OR 2026 |
+| L182 | BL | 28 | AC182 | Saint-Barthélemy plan continuité activité rapport OR PDF OR 2025 OR 2026 |
+| L183 | MF | 11 | AC183 | Saint-Martin Antilles transport ferroviaire chemins de site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L184 | MF | 22 | AC184 | Saint-Martin Antilles éducation médias vérification information rapport OR PDF OR 2025 OR 2026 |
+| L185 | GF | 4 | AC185 | Guyane Cayenne statistiques criminalité police rapport OR PDF OR 2025 OR 2026 |
+| L186 | GF | 6 | AC186 | Guyane Cayenne jurisprudence décisions justice rapport OR PDF OR 2025 OR 2026 |
+| L187 | GF | 7 | AC187 | Guyane Cayenne stabilité financière banques rapport OR PDF OR 2025 OR 2026 |
+| L188 | GF | 19 | AC188 | Guyane Cayenne permis construire réglementation bâtiment rapport OR PDF OR 2025 OR 2026 |
+| L189 | GF | 21 | AC189 | Guyane Cayenne désinformation fausses nouvelles rapport OR PDF OR 2025 OR 2026 |
+| L190 | PM | 8 | AC190 | Saint-Pierre-et-Miquelon affaires étrangères protocole diplomatique rapport OR PDF OR 2025 OR 2026 |
+| L191 | PM | 11 | AC191 | Saint-Pierre-et-Miquelon transport ferroviaire chemins de site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L192 | PM | 21 | AC192 | Saint-Pierre-et-Miquelon désinformation fausses nouvelles rapport OR PDF OR 2025 OR 2026 |
+| L193 | PM | 22 | AC193 | Saint-Pierre-et-Miquelon éducation médias vérification information rapport OR PDF OR 2025 OR 2026 |
+| L194 | PM | 23 | AC194 | Saint-Pierre-et-Miquelon journal officiel lois site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L195 | MC | 28 | AC195 | Monaco entreprises plan de plan continuité activité rapport OR PDF OR 2025 OR 2026 |
+| L196 | NC | 7 | AC196 | Nouvelle-Calédonie IEOM IEDOM banque stabilité financière banques rapport OR PDF OR 2025 OR 2026 |
+| L197 | WF | 4 | AC197 | Wallis et Futuna bilan statistiques criminalité police rapport OR PDF OR 2025 OR 2026 |
+| L198 | WF | 11 | AC198 | Wallis et Futuna histoire transport ferroviaire chemins de site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L199 | WF | 21 | AC199 | Wallis et Futuna démenti désinformation fausses nouvelles rapport OR PDF OR 2025 OR 2026 |
+| L200 | WF | 22 | AC200 | Wallis et Futuna CLEMI éducation médias vérification information rapport OR PDF OR 2025 OR 2026 |
+| L201 | WF | 27 | AC201 | Wallis et Futuna inspection santé sécurité travail rapport OR PDF OR 2025 OR 2026 |
+| L202 | GQ | 21 | AC202 | Guinea Ecuatorial desinformación noticias falsas rapport OR PDF OR 2025 OR 2026 |
+| L203 | GQ | 22 | AC203 | Guinea Ecuatorial alfabetización mediática verificación información rapport OR PDF OR 2025 OR 2026 |
+| L204 | CU | 28 | AC204 | Cuba plan continuidad operativa site:gob.cu |
+| L205 | SV | 4 | AC205 | El Salvador estadísticas delitos policía rapport OR PDF OR 2025 OR 2026 |
+| L206 | ST | 22 | AC206 | São Tomé e Príncipe literacia mediática verificação fatos rapport OR PDF OR 2025 OR 2026 |
+| L207 | ST | 26 | AC207 | São Tomé e Príncipe seguros riscos desastres site:gov.st |
+| L208 | ST | 28 | AC208 | São Tomé e Príncipe plano continuidade negócios rapport OR PDF OR 2025 OR 2026 |
+| L209 | ST | 29 | AC209 | São Tomé e Príncipe lições aprendidas desastres inundações rapport OR PDF OR 2025 OR 2026 |
+| L210 | CV | 19 | AC210 | Cabo Verde licenciamento construção edificações rapport OR PDF OR 2025 OR 2026 |
+| L211 | EH | 2 | AC211 | الصحراء الغربية نتائج الانتخابات rapport OR PDF OR 2025 OR 2026 |
+| L212 | EH | 4 | AC212 | الصحراء الغربية إحصائيات الجرائم الشرطة rapport OR PDF OR 2025 OR 2026 |
+| L213 | EH | 5 | AC213 | الصحراء الغربية السجل التجاري الشركات rapport OR PDF OR 2025 OR 2026 |
+| L214 | EH | 6 | AC214 | الصحراء الغربية الأحكام القضائية rapport OR PDF OR 2025 OR 2026 |
+| L215 | EH | 7 | AC215 | الصحراء الغربية الاستقرار المالي البنوك rapport OR PDF OR 2025 OR 2026 |
+| L216 | EH | 11 | AC216 | الصحراء الغربية النقل السكك الحديدية rapport OR PDF OR 2025 OR 2026 |
+| L217 | EH | 15 | AC217 | الصحراء الغربية الدفاع المدني الكوارث rapport OR PDF OR 2025 OR 2026 |
+| L218 | EH | 18 | AC218 | الصحراء الغربية جودة مياه الشرب rapport OR PDF OR 2025 OR 2026 |
+| L219 | EH | 19 | AC219 | الصحراء الغربية رخص البناء اشتراطات rapport OR PDF OR 2025 OR 2026 |
+| L220 | EH | 22 | AC220 | الصحراء الغربية التربية الإعلامية التحقق من rapport OR PDF OR 2025 OR 2026 |
+| L221 | EH | 26 | AC221 | الصحراء الغربية التأمين مخاطر الكوارث rapport OR PDF OR 2025 OR 2026 |
+| L222 | EH | 27 | AC222 | الصحراء الغربية السلامة والصحة المهنية rapport OR PDF OR 2025 OR 2026 |
+| L223 | EH | 28 | AC223 | الصحراء الغربية خطة استمرارية الأعمال rapport OR PDF OR 2025 OR 2026 |
+| L224 | AW | 22 | AC224 | Aruba mediawijsheid site:gobierno.aw |
+| L225 | AW | 28 | AC225 | Aruba bedrijfscontinuïteit rapport OR PDF OR 2025 OR 2026 |
+| L226 | BQ | 11 | AC226 | Bonaire Caribbean Netherlands spoorwegen site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L227 | BQ | 21 | AC227 | Bonaire Caribbean Netherlands desinformatie site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L228 | BQ | 28 | AC228 | Bonaire Caribbean Netherlands bedrijfscontinuïteit rapport OR PDF OR 2025 OR 2026 |
+| L229 | CW | 27 | AC229 | Curaçao arbeidsveiligheid site:gobiernu.cw OR site:centralbank.cw |
+| L230 | TM | 21 | AC230 | Туркменистан дезинформация rapport OR PDF OR 2025 OR 2026 |
+| L231 | UZ | 10 | AC231 | Узбекистан морской порт rapport OR PDF OR 2025 OR 2026 |
+| L232 | VA | 5 | AC232 | Stato della Città del registro imprese site:va |
+| L233 | VA | 13 | AC233 | Stato della Città del inquinamento site:va |
+| L234 | VA | 19 | AC234 | Stato della Città del permesso costruire site:va |
+| L235 | VA | 28 | AC235 | Stato della Città del continuità operativa rapport OR PDF OR 2025 OR 2026 |
+| L236 | VA | 29 | AC236 | Stato della Città del valutazione alluvioni site:va |
+| L237 | SM | 19 | AC237 | San Marino permesso costruire site:sm |
+| L238 | SM | 28 | AC238 | San Marino continuità operativa rapport OR PDF OR 2025 OR 2026 |
+| L239 | BV | 1 | AC239 | Bouvetøya voldsforebygging site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L240 | BV | 3 | AC240 | Bouvetøya arbeidskonflikter site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L241 | BV | 4 | AC241 | Bouvetøya kriminalstatistikk site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L242 | BV | 5 | AC242 | Bouvetøya foretaksregister site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L243 | BV | 7 | AC243 | Bouvetøya finansiell stabilitet site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L244 | BV | 11 | AC244 | Bouvetøya jernbane site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L245 | BV | 12 | AC245 | Bouvetøya infrastruktur beredskap site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L246 | BV | 14 | AC246 | Bouvetøya folkehelse site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L247 | BV | 15 | AC247 | Bouvetøya samfunnssikkerhet site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L248 | BV | 18 | AC248 | Bouvetøya drikkevann site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L249 | BV | 19 | AC249 | Bouvetøya byggetillatelse site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L250 | BV | 20 | AC250 | Bouvetøya arrangement sikkerhet site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L251 | BV | 21 | AC251 | Bouvetøya desinformasjon site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L252 | BV | 22 | AC252 | Bouvetøya kildekritikk site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L253 | BV | 24 | AC253 | Bouvetøya folketelling site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L254 | BV | 26 | AC254 | Bouvetøya naturskadeforsikring site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L255 | BV | 27 | AC255 | Bouvetøya arbeidsmiljø rapport OR PDF OR 2025 OR 2026 |
+| L256 | BV | 28 | AC256 | Bouvetøya kontinuitetsplanlegging site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L257 | BV | 30 | AC257 | Bouvetøya kunstig intelligens site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L258 | SJ | 1 | AC258 | Longyearbyen voldsforebygging site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L259 | SJ | 2 | AC259 | Longyearbyen valgresultater site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L260 | SJ | 3 | AC260 | Longyearbyen arbeidskonflikter site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L261 | SJ | 5 | AC261 | Longyearbyen foretaksregister site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L262 | SJ | 6 | AC262 | Longyearbyen domstol site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L263 | SJ | 7 | AC263 | Longyearbyen finansiell stabilitet site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L264 | SJ | 8 | AC264 | Longyearbyen diplomatisk protokoll site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L265 | SJ | 11 | AC265 | Longyearbyen jernbane site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L266 | SJ | 14 | AC266 | Longyearbyen folkehelse site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L267 | SJ | 17 | AC267 | Longyearbyen utenrikshandel site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L268 | SJ | 20 | AC268 | Longyearbyen arrangement sikkerhet site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L269 | SJ | 21 | AC269 | Longyearbyen desinformasjon site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L270 | SJ | 22 | AC270 | Longyearbyen kildekritikk site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L271 | SJ | 26 | AC271 | Longyearbyen naturskadeforsikring site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L272 | SJ | 27 | AC272 | Longyearbyen arbeidsmiljø rapport OR PDF OR 2025 OR 2026 |
+| L273 | SJ | 28 | AC273 | Longyearbyen kontinuitetsplanlegging site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L274 | SJ | 29 | AC274 | Longyearbyen evaluering flom site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L275 | SJ | 30 | AC275 | Longyearbyen kunstig intelligens site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L276 | GL | 19 | AC276 | Kalaallit Nunaat Grønland byggetilladelse site:naalakkersuisut.gl OR site:stat.gl |
+| L277 | GL | 26 | AC277 | Kalaallit Nunaat Grønland naturskadeforsikring site:naalakkersuisut.gl OR site:stat.gl |
+| L278 | GL | 28 | AC278 | Kalaallit Nunaat Grønland kontinuitetsplanlægning rapport OR PDF OR 2025 OR 2026 |
+| L279 | FO | 13 | AC279 | Føroyar miljøovervågning rapport OR PDF OR 2025 OR 2026 |
+| L280 | FO | 26 | AC280 | Føroyar naturskadeforsikring site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L281 | FO | 28 | AC281 | Føroyar kontinuitetsplanlægning rapport OR PDF OR 2025 OR 2026 |
+| L282 | AX | 1 | AC282 | Åland våldsprevention rapport OR PDF OR 2025 OR 2026 |
+| L283 | AX | 3 | AC283 | Åland arbetskonflikter site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L284 | AX | 11 | AC284 | Åland järnväg rapport OR PDF OR 2025 OR 2026 |
+| L285 | AX | 12 | AC285 | Åland infrastruktur beredskap site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L286 | AX | 15 | AC286 | Åland krisberedskap site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L287 | AX | 21 | AC287 | Åland desinformation site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L288 | AX | 22 | AC288 | Åland källkritik rapport OR PDF OR 2025 OR 2026 |
+| L289 | AX | 26 | AC289 | Åland naturskador försäkring rapport OR PDF OR 2025 OR 2026 |
+| L290 | AX | 27 | AC290 | Åland arbetsmiljö rapport OR PDF OR 2025 OR 2026 |
+| L291 | AX | 28 | AC291 | Åland kontinuitetshantering site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L292 | AX | 29 | AC292 | Åland utvärdering översvämning rapport OR PDF OR 2025 OR 2026 |
+| L293 | MO | 22 | AC293 | 澳門 媒體素養 rapport OR PDF OR 2025 OR 2026 |
+| L294 | KP | 3 | AC294 | 조선민주주의인민공화국 로동쟁의 rapport OR PDF OR 2025 OR 2026 |
+| L295 | KP | 4 | AC295 | 조선민주주의인민공화국 범죄통계 rapport OR PDF OR 2025 OR 2026 |
+| L296 | KP | 5 | AC296 | 조선민주주의인민공화국 기업등록 rapport OR PDF OR 2025 OR 2026 |
+| L297 | KP | 7 | AC297 | 조선민주주의인민공화국 금융안정 rapport OR PDF OR 2025 OR 2026 |
+| L298 | KP | 11 | AC298 | 조선민주주의인민공화국 철도운수 rapport OR PDF OR 2025 OR 2026 |
+| L299 | KP | 12 | AC299 | 조선민주주의인민공화국 하부구조 rapport OR PDF OR 2025 OR 2026 |
+| L300 | KP | 19 | AC300 | 조선민주주의인민공화국 건설허가 rapport OR PDF OR 2025 OR 2026 |
+| L301 | KP | 20 | AC301 | 조선민주주의인민공화국 대중행사 rapport OR PDF OR 2025 OR 2026 |
+| L302 | KP | 22 | AC302 | 조선민주주의인민공화국 미디어교육 rapport OR PDF OR 2025 OR 2026 |
+| L303 | KP | 26 | AC303 | 조선민주주의인민공화국 재해보험 rapport OR PDF OR 2025 OR 2026 |
+| L304 | KP | 28 | AC304 | 조선민주주의인민공화국 업무연속성 rapport OR PDF OR 2025 OR 2026 |
+| L305 | KR | 21 | AC305 | 대한민국 허위정보 rapport OR PDF OR 2025 OR 2026 |
+| L306 | AM | 10 | AC306 | Հայաստան նավահանգիստ rapport OR PDF OR 2025 OR 2026 |
+| L307 | EE | 28 | AC307 | Eesti toimepidevus site:riik.ee |
+
+#### Primary queries and outcomes
+
+| Query | W14 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| AC1 | AB1 | IO | 1 | "British Indian Ocean Territory" protection policy safeguarding harassment complaints prevention filetype:pdf | – | – |
+| AC2 | AB2 | IO | 11 | "British Indian Ocean Territory" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC3 | AB3 | IO | 12 | "British Indian Ocean Territory" infrastructure adaptation assets management climate change filetype:pdf | DA15-086-4E3A66A08786 | DA15-086-F3DC5655B85A |
+| AC4 | AB4 | IO | 19 | "British Indian Ocean Territory" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC5 | AB5 | IO | 20 | "British Indian Ocean Territory" annual events festivals exhibitions public programme filetype:pdf | – | – |
+| AC6 | AB6 | IO | 21 | "British Indian Ocean Territory" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC7 | AB7 | IO | 22 | "British Indian Ocean Territory" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC8 | AB11 | IO | 28 | "British Indian Ocean Territory" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | DA15-086-1C5DF0D4A571 |
+| AC9 | AB12 | IO | 30 | "British Indian Ocean Territory" scientific research satellite monitoring remote sensing technology filetype:pdf | – | – |
+| AC10 | AB13 | ER | 7 | "Eritrea" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC11 | AB14 | ER | 28 | "Eritrea" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC12 | AB17 | SH | 8 | "Saint Helena" foreign relations treaty cooperation external relations memorandum filetype:pdf | – | – |
+| AC13 | AB18 | SH | 26 | "Saint Helena" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | DA15-654-8A2A80EFD0C5 | – |
+| AC14 | AB19 | SH | 27 | "Saint Helena" safety health at work labour standards occupational injury filetype:pdf | DA15-654-02248399455E | – |
+| AC15 | AB21 | AI | 21 | "Anguilla" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC16 | AB22 | AI | 22 | "Anguilla" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC17 | AB23 | AG | 11 | "Antigua and Barbuda" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC18 | AB24 | VG | 2 | "British Virgin Islands" administration political system territory constitutional status filetype:pdf | DA15-092-7A80B5D41155 | – |
+| AC19 | AB25 | VG | 11 | "British Virgin Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC20 | AB27 | VG | 22 | "British Virgin Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC21 | AB28 | VG | 27 | "British Virgin Islands" safety health at work labour standards occupational injury filetype:pdf | DA15-092-3BB63155A8DF | – |
+| AC22 | AB29 | KY | 11 | "Cayman Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC23 | AB30 | KY | 22 | "Cayman Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | DA15-136-C44D2378A076 | – |
+| AC24 | AB31 | DM | 11 | "Dominica" history light railway tracks industrial tramway transport railways -site:wikipedia.org | DA15-212-F7D67F8309AA | – |
+| AC25 | AB33 | DM | 22 | "Dominica" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC26 | AB34 | GD | 11 | "Grenada" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC27 | AB35 | MS | 11 | "Montserrat" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC28 | AB36 | MS | 21 | "Montserrat" misleading claims controversy public statement rumours fact check -site:wikipedia.org | DA15-500-6FECE06BC389 | – |
+| AC29 | AB37 | MS | 22 | "Montserrat" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC30 | AB38 | VC | 11 | "Saint Vincent and the Grenadines" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC31 | AB39 | VC | 21 | "Saint Vincent and the Grenadines" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | DA15-670-D46DA4C14AC8 |
+| AC32 | AB40 | TC | 22 | "Turks and Caicos Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC33 | AB41 | TC | 30 | "Turks and Caicos Islands" scientific research satellite monitoring remote sensing technology filetype:pdf | – | – |
+| AC34 | AB42 | VI | 11 | "United States Virgin Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC35 | AB44 | VI | 22 | "United States Virgin Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC36 | AB45 | VI | 23 | "United States Virgin Islands" official laws code consolidated legislation statutes filetype:pdf | – | – |
+| AC37 | AB46 | VI | 28 | "United States Virgin Islands" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC38 | AB49 | FK | 22 | "Falkland Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC39 | AB50 | FK | 26 | "Falkland Islands" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC40 | AB51 | GS | 1 | "South Georgia and the South Sandwich Islands" protection policy safeguarding harassment complaints prevention filetype:pdf | – | – |
+| AC41 | AB52 | GS | 3 | "South Georgia and the South Sandwich Islands" workers employment law union industrial relations personnel filetype:pdf | – | – |
+| AC42 | AB53 | GS | 5 | "South Georgia and the South Sandwich Islands" trading commercial activities licence businesses incorporation regulations filetype:pdf | – | – |
+| AC43 | AB54 | GS | 7 | "South Georgia and the South Sandwich Islands" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC44 | AB55 | GS | 8 | "South Georgia and the South Sandwich Islands" foreign relations treaty cooperation external relations memorandum filetype:pdf | – | DA15-239-F45390E00C3A |
+| AC45 | AB56 | GS | 12 | "South Georgia and the South Sandwich Islands" infrastructure adaptation assets management climate change filetype:pdf | – | – |
+| AC46 | AB57 | GS | 19 | "South Georgia and the South Sandwich Islands" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC47 | AB59 | GS | 21 | "South Georgia and the South Sandwich Islands" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC48 | AB60 | GS | 22 | "South Georgia and the South Sandwich Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC49 | AB61 | GS | 28 | "South Georgia and the South Sandwich Islands" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | DA15-239-D8748965D589 DA15-239-FD256886E871 |
+| AC50 | AB63 | BM | 22 | "Bermuda" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | DA15-060-6DA9018BACD9 |
+| AC51 | AB64 | AQ | 1 | "Antarctica" protection policy safeguarding harassment complaints prevention filetype:pdf | – | – |
+| AC52 | AB65 | AQ | 3 | "Antarctica" workers employment law union industrial relations personnel filetype:pdf | – | – |
+| AC53 | AB66 | AQ | 5 | "Antarctica" trading commercial activities licence businesses incorporation regulations filetype:pdf | – | – |
+| AC54 | AB67 | AQ | 7 | "Antarctica" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC55 | AB69 | AQ | 20 | "Antarctica" annual events festivals exhibitions public programme filetype:pdf | – | DA15-010-7A33A1F9BC12 DA15-010-F07E9E711750 |
+| AC56 | AB70 | AQ | 28 | "Antarctica" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | DA14-010-7890F7EE1B87 |
+| AC57 | AB74 | JE | 22 | "Jersey" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC58 | AB76 | CX | 4 | "Christmas Island" criminal jurisdiction penal code policing enforcement offences filetype:pdf | DA15-162-54A558B4B358 | DA15-162-EAD28950AB32 |
+| AC59 | AB78 | CX | 7 | "Christmas Island" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC60 | AB80 | CX | 21 | "Christmas Island" misleading claims controversy public statement rumours fact check -site:wikipedia.org | DA15-162-EF6F4371DDCA | – |
+| AC61 | AB81 | CX | 22 | "Christmas Island" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | DA15-162-521F64EC5C89 |
+| AC62 | AB82 | CX | 26 | "Christmas Island" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC63 | AB83 | CX | 27 | "Christmas Island" safety health at work labour standards occupational injury filetype:pdf | – | – |
+| AC64 | AB84 | CC | 4 | "Cocos (Keeling) Islands" criminal jurisdiction penal code policing enforcement offences filetype:pdf | DA15-166-3E2CE35531A6 DA15-166-C5D675DC6E98 | – |
+| AC65 | AB85 | CC | 8 | "Cocos (Keeling) Islands" foreign relations treaty cooperation external relations memorandum filetype:pdf | DA15-166-3F502F3E5005 | – |
+| AC66 | AB86 | CC | 11 | "Cocos (Keeling) Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | DA15-166-EFACC3B7CDC4 | – |
+| AC67 | AB88 | CC | 21 | "Cocos (Keeling) Islands" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC68 | AB89 | CC | 22 | "Cocos (Keeling) Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC69 | AB90 | HM | 1 | "Heard Island and McDonald Islands" protection policy safeguarding harassment complaints prevention filetype:pdf | – | – |
+| AC70 | AB91 | HM | 2 | "Heard Island and McDonald Islands" administration political system territory constitutional status filetype:pdf | – | – |
+| AC71 | AB92 | HM | 3 | "Heard Island and McDonald Islands" workers employment law union industrial relations personnel filetype:pdf | – | – |
+| AC72 | AB93 | HM | 4 | "Heard Island and McDonald Islands" criminal jurisdiction penal code policing enforcement offences filetype:pdf | DA15-334-6055E9D81179 | – |
+| AC73 | AB94 | HM | 5 | "Heard Island and McDonald Islands" trading commercial activities licence businesses incorporation regulations filetype:pdf | DA15-334-FC959128C01A | – |
+| AC74 | AB96 | HM | 7 | "Heard Island and McDonald Islands" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC75 | AB98 | HM | 11 | "Heard Island and McDonald Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC76 | AB99 | HM | 12 | "Heard Island and McDonald Islands" infrastructure adaptation assets management climate change filetype:pdf | – | – |
+| AC77 | AB100 | HM | 15 | "Heard Island and McDonald Islands" emergency response disaster management rescue civil defence filetype:pdf | DA15-334-3C4A640E75F5 | DA15-334-E48E75A9BB3F |
+| AC78 | AB101 | HM | 18 | "Heard Island and McDonald Islands" potable water drinking water quality management filetype:pdf | – | – |
+| AC79 | AB102 | HM | 19 | "Heard Island and McDonald Islands" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC80 | AB103 | HM | 20 | "Heard Island and McDonald Islands" annual events festivals exhibitions public programme filetype:pdf | – | – |
+| AC81 | AB104 | HM | 21 | "Heard Island and McDonald Islands" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC82 | AB105 | HM | 22 | "Heard Island and McDonald Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC83 | AB107 | HM | 26 | "Heard Island and McDonald Islands" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC84 | AB108 | HM | 27 | "Heard Island and McDonald Islands" safety health at work labour standards occupational injury filetype:pdf | – | DA15-334-6FEA8646AE98 |
+| AC85 | AB109 | HM | 28 | "Heard Island and McDonald Islands" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC86 | AB110 | HM | 29 | "Heard Island and McDonald Islands" history disasters accident investigation chronology storms filetype:pdf | – | – |
+| AC87 | AB111 | HM | 30 | "Heard Island and McDonald Islands" scientific research satellite monitoring remote sensing technology filetype:pdf | – | – |
+| AC88 | AB113 | NF | 8 | "Norfolk Island" foreign relations treaty cooperation external relations memorandum filetype:pdf | DA15-574-A050F053C9A3 | DA15-574-20664CC9C9DF |
+| AC89 | AB114 | NF | 11 | "Norfolk Island" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC90 | AB115 | NF | 21 | "Norfolk Island" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC91 | AB116 | NF | 22 | "Norfolk Island" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | DA15-574-05E9994D244F DA15-574-35168AF286B2 |
+| AC92 | AB119 | GU | 8 | "Guam" foreign relations treaty cooperation external relations memorandum filetype:pdf | – | – |
+| AC93 | AB120 | GU | 22 | "Guam" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC94 | AB122 | KI | 20 | "Kiribati" annual events festivals exhibitions public programme filetype:pdf | DA15-296-C7782EEEACBC | – |
+| AC95 | AB123 | KI | 21 | "Kiribati" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | DA15-296-9071CF809965 |
+| AC96 | AB124 | KI | 22 | "Kiribati" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | DA15-296-2F6251812617 |
+| AC97 | AB125 | MH | 11 | "Marshall Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC98 | AB128 | FM | 21 | "Micronesia" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC99 | AB129 | FM | 22 | "Micronesia" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC100 | AB130 | NR | 22 | "Nauru" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC101 | AB131 | NR | 28 | "Nauru" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC102 | AB133 | MP | 8 | "Northern Mariana Islands" foreign relations treaty cooperation external relations memorandum filetype:pdf | – | – |
+| AC103 | AB135 | MP | 21 | "Northern Mariana Islands" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC104 | AB136 | MP | 28 | "Northern Mariana Islands" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | DA15-580-A0B6B491B443 |
+| AC105 | AB137 | PW | 20 | "Palau" annual events festivals exhibitions public programme filetype:pdf | – | – |
+| AC106 | AB139 | UM | 1 | "United States Minor Outlying Islands" protection policy safeguarding harassment complaints prevention filetype:pdf | – | – |
+| AC107 | AB140 | UM | 3 | "United States Minor Outlying Islands" workers employment law union industrial relations personnel filetype:pdf | – | – |
+| AC108 | AB141 | UM | 4 | "United States Minor Outlying Islands" criminal jurisdiction penal code policing enforcement offences filetype:pdf | – | – |
+| AC109 | AB142 | UM | 5 | "United States Minor Outlying Islands" trading commercial activities licence businesses incorporation regulations filetype:pdf | – | – |
+| AC110 | AB143 | UM | 6 | "United States Minor Outlying Islands" administration of justice jurisdiction appeal courts filetype:pdf | – | – |
+| AC111 | AB144 | UM | 7 | "United States Minor Outlying Islands" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC112 | AB145 | UM | 8 | "United States Minor Outlying Islands" foreign relations treaty cooperation external relations memorandum filetype:pdf | – | – |
+| AC113 | AB146 | UM | 11 | "United States Minor Outlying Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC114 | AB147 | UM | 12 | "United States Minor Outlying Islands" infrastructure adaptation assets management climate change filetype:pdf | – | DA15-581-2558C111632D |
+| AC115 | AB148 | UM | 14 | "United States Minor Outlying Islands" medical services health care evacuation healthcare provision filetype:pdf | – | – |
+| AC116 | AB149 | UM | 15 | "United States Minor Outlying Islands" emergency response disaster management rescue civil defence filetype:pdf | DA15-581-14088E73CC48 | – |
+| AC117 | AB150 | UM | 18 | "United States Minor Outlying Islands" potable water drinking water quality management filetype:pdf | – | DA15-581-769E12955417 |
+| AC118 | AB151 | UM | 19 | "United States Minor Outlying Islands" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC119 | AB152 | UM | 20 | "United States Minor Outlying Islands" annual events festivals exhibitions public programme filetype:pdf | – | – |
+| AC120 | AB153 | UM | 21 | "United States Minor Outlying Islands" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC121 | AB154 | UM | 22 | "United States Minor Outlying Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC122 | AB155 | UM | 23 | "United States Minor Outlying Islands" official laws code consolidated legislation statutes filetype:pdf | – | – |
+| AC123 | AB156 | UM | 24 | "United States Minor Outlying Islands" historical population settlement human occupation census filetype:pdf | – | DA15-581-715B6698C2FD |
+| AC124 | AB158 | UM | 26 | "United States Minor Outlying Islands" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC125 | AB159 | UM | 27 | "United States Minor Outlying Islands" safety health at work labour standards occupational injury filetype:pdf | – | DA15-581-C12E3093442D |
+| AC126 | AB160 | UM | 28 | "United States Minor Outlying Islands" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC127 | AB161 | UM | 30 | "United States Minor Outlying Islands" scientific research satellite monitoring remote sensing technology filetype:pdf | – | – |
+| AC128 | AB162 | AS | 4 | "American Samoa" criminal jurisdiction penal code policing enforcement offences filetype:pdf | DA15-016-840BCAA7010F DA15-016-BFCA4E060924 DA15-016-F831D23AB695 | – |
+| AC129 | AB164 | AS | 20 | "American Samoa" annual events festivals exhibitions public programme filetype:pdf | DA15-016-A6AD8C9D7AC5 | DA15-016-82C57F33DCE1 |
+| AC130 | AB165 | AS | 21 | "American Samoa" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC131 | AB166 | AS | 22 | "American Samoa" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC132 | AB168 | NU | 3 | "Niue" workers employment law union industrial relations personnel filetype:pdf | – | – |
+| AC133 | AB169 | NU | 11 | "Niue" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC134 | AB170 | NU | 28 | "Niue" contingency planning essential services operational continuity disaster preparedness filetype:pdf | DA15-570-F127CF6E2D7C | DA15-570-5BBBD33338E2 DA15-570-8D02BC717CE5 |
+| AC135 | AB171 | PN | 4 | "Pitcairn" criminal jurisdiction penal code policing enforcement offences filetype:pdf | – | – |
+| AC136 | AB172 | PN | 5 | "Pitcairn" trading commercial activities licence businesses incorporation regulations filetype:pdf | – | – |
+| AC137 | AB173 | PN | 7 | "Pitcairn" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC138 | AB175 | PN | 11 | "Pitcairn" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC139 | AB176 | PN | 18 | "Pitcairn" potable water drinking water quality management filetype:pdf | – | – |
+| AC140 | AB177 | PN | 21 | "Pitcairn" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC141 | AB178 | PN | 22 | "Pitcairn" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC142 | AB179 | PN | 26 | "Pitcairn" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | DA15-612-A05F6313D19C |
+| AC143 | AB180 | PN | 27 | "Pitcairn" safety health at work labour standards occupational injury filetype:pdf | – | DA15-612-35BC145CBAC5 |
+| AC144 | AB181 | PN | 28 | "Pitcairn" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC145 | AB182 | WS | 22 | "Samoa" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | DA15-882-A832A7B0AEE6 DA15-882-E015AC04EC76 |
+| AC146 | AB185 | TK | 7 | "Tokelau" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC147 | AB186 | TK | 11 | "Tokelau" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC148 | AB187 | TK | 20 | "Tokelau" annual events festivals exhibitions public programme filetype:pdf | DA15-772-A43A25926E45 | – |
+| AC149 | AB188 | TK | 21 | "Tokelau" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC150 | AB189 | TK | 22 | "Tokelau" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC151 | AB191 | TK | 28 | "Tokelau" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC152 | AB192 | TV | 11 | "Tuvalu" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC153 | AB194 | TV | 22 | "Tuvalu" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | DA15-798-68CD4EF4A0FE |
+| AC154 | AB198 | TF | 2 | "French Southern Territories" administration political system territory constitutional status filetype:pdf | DA15-260-5748061EDF06 DA15-260-93CB1631DC75 | – |
+| AC155 | AB199 | TF | 3 | "French Southern Territories" workers employment law union industrial relations personnel filetype:pdf | DA15-260-4EBDF08729AE | – |
+| AC156 | AB200 | TF | 4 | "French Southern Territories" criminal jurisdiction penal code policing enforcement offences filetype:pdf | – | – |
+| AC157 | AB201 | TF | 5 | "French Southern Territories" trading commercial activities licence businesses incorporation regulations filetype:pdf | DA15-260-2933BF0FF297 | – |
+| AC158 | AB202 | TF | 6 | "French Southern Territories" administration of justice jurisdiction appeal courts filetype:pdf | DA11-260-D123C1BD73B5 | – |
+| AC159 | AB203 | TF | 7 | "French Southern Territories" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC160 | AB204 | TF | 8 | "French Southern Territories" foreign relations treaty cooperation external relations memorandum filetype:pdf | – | – |
+| AC161 | AB205 | TF | 11 | "French Southern Territories" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC162 | AB206 | TF | 12 | "French Southern Territories" infrastructure adaptation assets management climate change filetype:pdf | – | DA15-260-C494F74FC345 |
+| AC163 | AB207 | TF | 14 | "French Southern Territories" medical services health care evacuation healthcare provision filetype:pdf | DA15-260-EA30EC94B111 | – |
+| AC164 | AB208 | TF | 18 | "French Southern Territories" potable water drinking water quality management filetype:pdf | – | – |
+| AC165 | AB209 | TF | 19 | "French Southern Territories" construction works facilities building regulations land use plan filetype:pdf | DA15-260-332370620507 | DA15-260-C4864EF596D4 |
+| AC166 | AB210 | TF | 21 | "French Southern Territories" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC167 | AB211 | TF | 22 | "French Southern Territories" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC168 | AB212 | TF | 26 | "French Southern Territories" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC169 | AB213 | TF | 27 | "French Southern Territories" safety health at work labour standards occupational injury filetype:pdf | DA15-260-6E4812EF89A3 LD-260-DF32BDDEE81B | – |
+| AC170 | AB214 | TF | 28 | "French Southern Territories" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC171 | AB215 | TF | 30 | "French Southern Territories" scientific research satellite monitoring remote sensing technology filetype:pdf | DA15-260-F4D43AADA17C | – |
+| AC172 | AB217 | YT | 28 | "Mayotte" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | DA15-175-B6845F551021 |
+| AC173 | AB218 | RE | 28 | "Réunion" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC174 | AB220 | CG | 28 | "Congo" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | DA15-178-82B0E0D54945 |
+| AC175 | AB221 | CD | 26 | "Democratic Republic of the Congo" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC176 | AB223 | NE | 5 | "Niger" trading commercial activities licence businesses incorporation regulations filetype:pdf | DA15-562-36D632832EE3 | – |
+| AC177 | AB224 | BL | 1 | "Saint Barthélemy" protection policy safeguarding harassment complaints prevention filetype:pdf | – | – |
+| AC178 | AB225 | BL | 4 | "Saint Barthélemy" criminal jurisdiction penal code policing enforcement offences filetype:pdf | DA15-652-C628FE8CC481 | – |
+| AC179 | AB227 | BL | 11 | "Saint Barthélemy" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC180 | AB229 | BL | 21 | "Saint Barthélemy" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC181 | AB230 | BL | 22 | "Saint Barthélemy" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC182 | AB231 | BL | 28 | "Saint Barthélemy" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC183 | AB232 | MF | 11 | "Saint Martin" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC184 | AB234 | MF | 22 | "Saint Martin" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC185 | AB237 | GF | 4 | "French Guiana" criminal jurisdiction penal code policing enforcement offences filetype:pdf | – | – |
+| AC186 | AB238 | GF | 6 | "French Guiana" administration of justice jurisdiction appeal courts filetype:pdf | – | – |
+| AC187 | AB239 | GF | 7 | "French Guiana" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC188 | AB241 | GF | 19 | "French Guiana" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC189 | AB242 | GF | 21 | "French Guiana" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC190 | AB244 | PM | 8 | "Saint Pierre and Miquelon" foreign relations treaty cooperation external relations memorandum filetype:pdf | DA15-666-886167946EFC DA15-666-F82487ACB03B | – |
+| AC191 | AB245 | PM | 11 | "Saint Pierre and Miquelon" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC192 | AB246 | PM | 21 | "Saint Pierre and Miquelon" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC193 | AB247 | PM | 22 | "Saint Pierre and Miquelon" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | DA15-666-2D84FE10C28E | – |
+| AC194 | AB248 | PM | 23 | "Saint Pierre and Miquelon" official laws code consolidated legislation statutes filetype:pdf | DA15-666-0DB65824E7BA DA15-666-6850331E405D DA15-666-6E6B9431FD23 DA15-666-AAF781EFBB50 DA15-666-DCF3C7D60B92 | – |
+| AC195 | AB251 | MC | 28 | "Monaco" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC196 | AB252 | NC | 7 | "New Caledonia" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC197 | AB255 | WF | 4 | "Wallis and Futuna Islands" criminal jurisdiction penal code policing enforcement offences filetype:pdf | – | – |
+| AC198 | AB256 | WF | 11 | "Wallis and Futuna Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC199 | AB257 | WF | 21 | "Wallis and Futuna Islands" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC200 | AB258 | WF | 22 | "Wallis and Futuna Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC201 | AB260 | WF | 27 | "Wallis and Futuna Islands" safety health at work labour standards occupational injury filetype:pdf | – | – |
+| AC202 | AB262 | GQ | 21 | "Equatorial Guinea" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC203 | AB263 | GQ | 22 | "Equatorial Guinea" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC204 | AB267 | CU | 28 | "Cuba" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC205 | AB268 | SV | 4 | "El Salvador" criminal jurisdiction penal code policing enforcement offences filetype:pdf | DA15-222-D343B1804DFA DA15-222-E6AC88BE01F7 DA15-222-FFD0CF1D2DF9 | – |
+| AC206 | AB270 | ST | 22 | "Sao Tome and Principe" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC207 | AB271 | ST | 26 | "Sao Tome and Principe" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | DA8-678-2CD247EC6561 DX-678-FACA03A3C16 | – |
+| AC208 | AB272 | ST | 28 | "Sao Tome and Principe" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC209 | AB273 | ST | 29 | "Sao Tome and Principe" history disasters accident investigation chronology storms filetype:pdf | – | DA15-678-112237F573F7 DA15-678-3593349035CA |
+| AC210 | AB274 | CV | 19 | "Cabo Verde" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC211 | AB277 | EH | 2 | "Western Sahara" administration political system territory constitutional status filetype:pdf | DA15-732-FDA9CA488BA3 | – |
+| AC212 | AB278 | EH | 4 | "Western Sahara" criminal jurisdiction penal code policing enforcement offences filetype:pdf | – | – |
+| AC213 | AB279 | EH | 5 | "Western Sahara" trading commercial activities licence businesses incorporation regulations filetype:pdf | – | – |
+| AC214 | AB280 | EH | 6 | "Western Sahara" administration of justice jurisdiction appeal courts filetype:pdf | DA15-732-46B6128E25A6 | – |
+| AC215 | AB281 | EH | 7 | "Western Sahara" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC216 | AB282 | EH | 11 | "Western Sahara" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC217 | AB283 | EH | 15 | "Western Sahara" emergency response disaster management rescue civil defence filetype:pdf | – | – |
+| AC218 | AB284 | EH | 18 | "Western Sahara" potable water drinking water quality management filetype:pdf | – | DA15-732-F8D2B404B065 |
+| AC219 | AB285 | EH | 19 | "Western Sahara" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC220 | AB288 | EH | 22 | "Western Sahara" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC221 | AB289 | EH | 26 | "Western Sahara" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC222 | AB290 | EH | 27 | "Western Sahara" safety health at work labour standards occupational injury filetype:pdf | DA15-732-D521185F4475 | – |
+| AC223 | AB291 | EH | 28 | "Western Sahara" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC224 | AB292 | AW | 22 | "Aruba" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | DA15-533-C6EB7D6C9BA2 | – |
+| AC225 | AB293 | AW | 28 | "Aruba" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC226 | AB294 | BQ | 11 | "Bonaire" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC227 | AB295 | BQ | 21 | "Bonaire" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC228 | AB296 | BQ | 28 | "Bonaire" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC229 | AB298 | CW | 27 | "Curaçao" safety health at work labour standards occupational injury filetype:pdf | DA15-531-79EDA3C89A03 DA15-531-98F7D88A0CCF DA15-531-EA594B6F6E28 | – |
+| AC230 | AB301 | TM | 21 | "Turkmenistan" misleading claims controversy public statement rumours fact check -site:wikipedia.org | DA15-795-8D1CA9D95628 | – |
+| AC231 | AB302 | UZ | 10 | "Uzbekistan" shipping registration inland waterways merchant fleet vessels laws filetype:pdf | DA15-860-A4ACB4933237 DA15-860-E60873EB85FA | – |
+| AC232 | AB303 | VA | 5 | "Holy See" trading commercial activities licence businesses incorporation regulations filetype:pdf | DA15-336-80B51A61DAF4 DA15-336-E6F8EC438CE3 | – |
+| AC233 | AB304 | VA | 13 | "Holy See" nature conservation environmental protection habitats legislation filetype:pdf | – | DA15-336-1664C3A98107 |
+| AC234 | AB305 | VA | 19 | "Holy See" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC235 | AB306 | VA | 28 | "Holy See" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC236 | AB307 | VA | 29 | "Holy See" history disasters accident investigation chronology storms filetype:pdf | – | – |
+| AC237 | AB309 | SM | 19 | "San Marino" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC238 | AB310 | SM | 28 | "San Marino" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC239 | AB312 | BV | 1 | "Bouvet Island" protection policy safeguarding harassment complaints prevention filetype:pdf | – | – |
+| AC240 | AB313 | BV | 3 | "Bouvet Island" workers employment law union industrial relations personnel filetype:pdf | – | – |
+| AC241 | AB314 | BV | 4 | "Bouvet Island" criminal jurisdiction penal code policing enforcement offences filetype:pdf | – | – |
+| AC242 | AB315 | BV | 5 | "Bouvet Island" trading commercial activities licence businesses incorporation regulations filetype:pdf | – | – |
+| AC243 | AB316 | BV | 7 | "Bouvet Island" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC244 | AB317 | BV | 11 | "Bouvet Island" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC245 | AB318 | BV | 12 | "Bouvet Island" infrastructure adaptation assets management climate change filetype:pdf | – | – |
+| AC246 | AB319 | BV | 14 | "Bouvet Island" medical services health care evacuation healthcare provision filetype:pdf | – | – |
+| AC247 | AB320 | BV | 15 | "Bouvet Island" emergency response disaster management rescue civil defence filetype:pdf | – | DA11-074-579472EFB87D |
+| AC248 | AB321 | BV | 18 | "Bouvet Island" potable water drinking water quality management filetype:pdf | – | – |
+| AC249 | AB322 | BV | 19 | "Bouvet Island" construction works facilities building regulations land use plan filetype:pdf | CT-074-6A20758A37 LA-074-A45B1882932F | – |
+| AC250 | AB323 | BV | 20 | "Bouvet Island" annual events festivals exhibitions public programme filetype:pdf | – | – |
+| AC251 | AB324 | BV | 21 | "Bouvet Island" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC252 | AB325 | BV | 22 | "Bouvet Island" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC253 | AB326 | BV | 24 | "Bouvet Island" historical population settlement human occupation census filetype:pdf | – | – |
+| AC254 | AB327 | BV | 26 | "Bouvet Island" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | DA15-074-429D2D494E6D DA15-074-819861F5FD0D |
+| AC255 | AB328 | BV | 27 | "Bouvet Island" safety health at work labour standards occupational injury filetype:pdf | – | – |
+| AC256 | AB329 | BV | 28 | "Bouvet Island" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC257 | AB330 | BV | 30 | "Bouvet Island" scientific research satellite monitoring remote sensing technology filetype:pdf | – | – |
+| AC258 | AB331 | SJ | 1 | "Svalbard and Jan Mayen Islands" protection policy safeguarding harassment complaints prevention filetype:pdf | DA15-744-966DDD47A4AD | – |
+| AC259 | AB332 | SJ | 2 | "Svalbard and Jan Mayen Islands" administration political system territory constitutional status filetype:pdf | DA15-744-3565FFEB41E2 DA15-744-5DC07BE6FB33 | – |
+| AC260 | AB333 | SJ | 3 | "Svalbard and Jan Mayen Islands" workers employment law union industrial relations personnel filetype:pdf | – | DA11-744-8B3429BC59F1 |
+| AC261 | AB334 | SJ | 5 | "Svalbard and Jan Mayen Islands" trading commercial activities licence businesses incorporation regulations filetype:pdf | – | – |
+| AC262 | AB335 | SJ | 6 | "Svalbard and Jan Mayen Islands" administration of justice jurisdiction appeal courts filetype:pdf | – | – |
+| AC263 | AB336 | SJ | 7 | "Svalbard and Jan Mayen Islands" economic report bank financial services payments currency filetype:pdf | DA15-744-C8E3D93B2972 | – |
+| AC264 | AB337 | SJ | 8 | "Svalbard and Jan Mayen Islands" foreign relations treaty cooperation external relations memorandum filetype:pdf | DA15-744-AC4D1973A3B6 DA15-744-E867FFF1C712 | – |
+| AC265 | AB338 | SJ | 11 | "Svalbard and Jan Mayen Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC266 | AB339 | SJ | 14 | "Svalbard and Jan Mayen Islands" medical services health care evacuation healthcare provision filetype:pdf | DA15-744-9A0EFA970315 DA15-744-EBD189ADD6EB | – |
+| AC267 | AB340 | SJ | 17 | "Svalbard and Jan Mayen Islands" cargo supply shipping freight goods logistics customs filetype:pdf | – | – |
+| AC268 | AB341 | SJ | 20 | "Svalbard and Jan Mayen Islands" annual events festivals exhibitions public programme filetype:pdf | DA15-744-B1DC9FAE903F DA15-744-CE6105EC7D18 | – |
+| AC269 | AB342 | SJ | 21 | "Svalbard and Jan Mayen Islands" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC270 | AB343 | SJ | 22 | "Svalbard and Jan Mayen Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC271 | AB344 | SJ | 26 | "Svalbard and Jan Mayen Islands" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC272 | AB345 | SJ | 27 | "Svalbard and Jan Mayen Islands" safety health at work labour standards occupational injury filetype:pdf | – | DA11-744-913FA5BDE529 |
+| AC273 | AB346 | SJ | 28 | "Svalbard and Jan Mayen Islands" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC274 | AB347 | SJ | 29 | "Svalbard and Jan Mayen Islands" history disasters accident investigation chronology storms filetype:pdf | DA15-744-0B7D218435E5 LA-744-10B97A1BB76B | DA15-744-16C6ECD370C9 |
+| AC275 | AB348 | SJ | 30 | "Svalbard and Jan Mayen Islands" scientific research satellite monitoring remote sensing technology filetype:pdf | DA15-744-0C840787DAEA DA15-744-44449DF48257 DA15-744-61466E7F371D | – |
+| AC276 | AB349 | GL | 19 | "Greenland" construction works facilities building regulations land use plan filetype:pdf | DA15-304-4542A7EB9935 DA15-304-4AE6A0E57CBD | – |
+| AC277 | AB350 | GL | 26 | "Greenland" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC278 | AB351 | GL | 28 | "Greenland" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC279 | AB352 | FO | 13 | "Faroe Islands" nature conservation environmental protection habitats legislation filetype:pdf | DA15-234-687ED1651918 DA15-234-C72897C8B6D9 | – |
+| AC280 | AB354 | FO | 26 | "Faroe Islands" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | DA15-234-16BF26AD7680 | – |
+| AC281 | AB355 | FO | 28 | "Faroe Islands" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC282 | AB356 | AX | 1 | "Åland Islands" protection policy safeguarding harassment complaints prevention filetype:pdf | DA15-248-234617AD36CB | – |
+| AC283 | AB358 | AX | 3 | "Åland Islands" workers employment law union industrial relations personnel filetype:pdf | DA15-248-EA1F50479D8D | DA15-248-AD3C62B5D9EC |
+| AC284 | AB359 | AX | 11 | "Åland Islands" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC285 | AB360 | AX | 12 | "Åland Islands" infrastructure adaptation assets management climate change filetype:pdf | – | DA15-248-A04F1DC9DE1F |
+| AC286 | AB361 | AX | 15 | "Åland Islands" emergency response disaster management rescue civil defence filetype:pdf | DA15-248-B109BFD82276 DA15-248-D3A1A5A12F7D DA15-248-F2A7F5A6363A | DA15-248-71F399EF3E0F |
+| AC287 | AB362 | AX | 21 | "Åland Islands" misleading claims controversy public statement rumours fact check -site:wikipedia.org | DA15-248-8F447BD7FCC2 | – |
+| AC288 | AB363 | AX | 22 | "Åland Islands" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC289 | AB364 | AX | 26 | "Åland Islands" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC290 | AB365 | AX | 27 | "Åland Islands" safety health at work labour standards occupational injury filetype:pdf | – | – |
+| AC291 | AB366 | AX | 28 | "Åland Islands" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC292 | AB367 | AX | 29 | "Åland Islands" history disasters accident investigation chronology storms filetype:pdf | DA15-248-1A9510927351 DA15-248-2EEB2F68C440 | DA15-248-8ACAE9477D55 |
+| AC293 | AB368 | MO | 22 | "Macao" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | DA15-446-C94E2ADAA411 | DA15-446-CC3C34CA53B2 |
+| AC294 | AB369 | KP | 3 | "Democratic People's Republic of Korea" workers employment law union industrial relations personnel filetype:pdf | – | – |
+| AC295 | AB370 | KP | 4 | "Democratic People's Republic of Korea" criminal jurisdiction penal code policing enforcement offences filetype:pdf | DA15-408-372781567571 DA15-408-C1F8FB0E2B50 | – |
+| AC296 | AB371 | KP | 5 | "Democratic People's Republic of Korea" trading commercial activities licence businesses incorporation regulations filetype:pdf | – | – |
+| AC297 | AB372 | KP | 7 | "Democratic People's Republic of Korea" economic report bank financial services payments currency filetype:pdf | – | – |
+| AC298 | AB373 | KP | 11 | "Democratic People's Republic of Korea" history light railway tracks industrial tramway transport railways -site:wikipedia.org | – | – |
+| AC299 | AB374 | KP | 12 | "Democratic People's Republic of Korea" infrastructure adaptation assets management climate change filetype:pdf | – | DA15-408-6CE8EB1371AB |
+| AC300 | AB375 | KP | 19 | "Democratic People's Republic of Korea" construction works facilities building regulations land use plan filetype:pdf | – | – |
+| AC301 | AB376 | KP | 20 | "Democratic People's Republic of Korea" annual events festivals exhibitions public programme filetype:pdf | – | – |
+| AC302 | AB377 | KP | 22 | "Democratic People's Republic of Korea" journalism media education news literacy fact checking UNESCO -site:wikipedia.org | – | – |
+| AC303 | AB378 | KP | 26 | "Democratic People's Republic of Korea" catastrophe risk assessment damage assessment loss estimates insurance filetype:pdf | – | – |
+| AC304 | AB379 | KP | 28 | "Democratic People's Republic of Korea" contingency planning essential services operational continuity disaster preparedness filetype:pdf | – | – |
+| AC305 | AB380 | KR | 21 | "Republic of Korea" misleading claims controversy public statement rumours fact check -site:wikipedia.org | – | – |
+| AC306 | AB382 | AM | 10 | "Armenia" shipping registration inland waterways merchant fleet vessels laws filetype:pdf | – | – |
+| AC307 | AB383 | EE | 28 | "Estonia" contingency planning essential services operational continuity disaster preparedness filetype:pdf | DA15-233-5D3B008E1C68 | – |
 
 ### Local records W14
 
