@@ -1,33 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 21:04 CST
-current_frozen_release: v3.285
-current_frozen_commit: a62880c99c88af3f4685ab441932f57db91019e6
+last_verified_at: 12 December 2026 21:19 CST
+current_frozen_release: v3.286
+current_frozen_commit: 5d836ac4fb6ca5b834c340b65fa9181f7917f643
 active_development_branch: development/salcapa-platform
-current_development_head: 3d2576464290befa3f7bcebc4f3f9d741517a3d6
+current_development_head: 5d836ac4fb6ca5b834c340b65fa9181f7917f643
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: staff_navigation_and_managed_guidance_v3286_source_candidate
-last_completed_increment: v3285_app_both_workers_and_wix_transfer_verified
-candidate_release: v3.286
+active_increment: staff_assignment_postgres_v3287_source_candidate
+last_completed_increment: v3286_frozen_guard_passed_image_held
+candidate_release: v3.287
 validation_pr: pending
-validation_branch: codex/staff-dashboard-v3286-20261212
+validation_branch: codex/staff-assignment-postgres-v3287-20261212
 validation_base: development/salcapa-platform
 validation_head: pending_exact_source_candidate_head
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none_in_v3285_protected_deployment
-first_root_failing_gate: research_navigation_hidden_for_verified_administrator
-root_cause: staff_navigation_missing_after_refresh_cause_unconfirmed
-repair_head: 3d2576464290befa3f7bcebc4f3f9d741517a3d6
-repair_summary: refresh_staff_navigation_and_use_managed_secret_provider
-genuine_blockers: verified_assignment_private_destinations_provider_configuration_and_paid_journey_open
-next_authorized_step: validate_exact_v3286_source_before_freeze
+first_root_failing_gate: staff_unselected_assignment_query_postgresql_42p18
+root_cause: untyped_optional_id_in_null_test
+repair_head: 5d836ac4fb6ca5b834c340b65fa9181f7917f643
+repair_summary: type_optional_id_add_postgres_coverage_and_distinguish_access_from_load_failure
+genuine_blockers: source_promotion_assignment_staff_destinations_provider_configuration_and_genuine_buyer_journey
+next_authorized_step: validate_exact_v3287_candidate_before_merge_and_freeze
 deployed_demo_release: v3.285
 deployed_demo_state: v3285_app_and_both_workers_verified_wix_transfer_enabled
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 21:19 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
+
+PR #1451 merged at 5d836ac4fb6ca5b834c340b65fa9181f7917f643 with the same tree as approved 1123509422b4977378fa5a89305896345936cecc. Verified release/v3.286 at that exact merge. Release guard 49060260097 and the frozen workflows passed. Keep image PR #1452 at fbdda873c85a4b826da8487ecefb7c6d2d31ab4e on hold. No image or deployment of this candidate.
+
+v3286_superseded_before_publication: Frozen release/v3.286 remains immutable. Supersede it only after approval and verification of the v3.287 source freeze. The original unselected staff assignment query reproduced PostgreSQL 42P18 in an isolated database. SQLite accepted the same statement. This identifies a source defect, without establishing any live user's assignment or the cause of the missing navigation. The candidate types the nullable ID, differentiates sign-in, access and service failures, and adds a PostgreSQL 16 regression to package checks. Local synthetic PostgreSQL, SQLite and dashboard checks passed. No permissions expanded.
+
+Keep the v3.285 app, knowledge worker and scanner with Wix paid-order transfer as the live baseline. Verify exact source, freeze, immutable image and rollback before protected promotion. Recheck authenticated staff navigation, assignment scope, Web Links and anonymous denial. Only map the four verified staff destinations for the intended identity with an explicit assignment. Keep Review queue separate. Staff AI remains off pending verified scope, a project credential, model and request budget. No new payment, file, report issue, or evidence of the first genuine buyer journey.
 
 ## 12 December 2026 21:04 CST — v3.285 protected deployment and optional v3.286 staff guidance candidate
 

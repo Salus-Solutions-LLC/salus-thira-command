@@ -21,3 +21,21 @@ ctx.workspaceState=null;ctx.syncStaffResearchNavigation();assert.equal(btn.hidde
 assert.ok(src.includes('async function render(){syncStaffResearchNavigation();'));
 assert.ok(fs.readFileSync('static/index.html','utf8').includes('/static/app.js?v='));
 console.log('Staff navigation, member exclusion, absent workspace and asset version passed');
+
+const apiLine=src.split('\n').find(line=>line.startsWith('async function api('));
+ctx.authHeaders=()=>({});
+vm.runInNewContext(apiLine,ctx);
+(async()=>{
+ for(const [status,message] of [[401,/Sign in again/],[403,/No assigned work/],[500,/could not load/],[503,/could not load/]]){
+  ctx.fetch=async()=>({ok:false,status,text:async()=>'private failure detail'});
+  await assert.rejects(ctx.api('/synthetic'),error=>{
+   assert.equal(error.status,status);
+   assert.match(ctx.researchLoadMessage(error),message);
+   assert.doesNotMatch(ctx.researchLoadMessage(error),/private failure detail/);
+   return true;
+  });
+ }
+ assert.match(ctx.researchLoadMessage(new TypeError('offline')),/could not load/);
+ assert.ok(src.includes('if(valid(0))root.textContent=researchLoadMessage(error)'));
+ console.log('Assignment access, expired session and service failures differentiated');
+})().catch(error=>{console.error(error);process.exitCode=1;});

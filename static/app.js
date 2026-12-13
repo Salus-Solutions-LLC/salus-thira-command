@@ -17,7 +17,7 @@ const viewTitles={research_planning:'Research & Planning',overview:`${PRODUCT_TE
 const subtitles={overview:'See the situation, coordinate the work, and know what happens next.',dashboard:'Coordinate decisions, assignments, approvals, and action.',common_operating_picture:'See what is happening, what matters, and what has changed.',risk:'Calculated risk remains intact while accountable professional judgment is recorded separately.',priorities:'Transparent improvement ranking across consequence reduction, mission benefit, feasibility, sustainability, compliance, staffing, cost, and time.',reassessment:'Event-driven reassessment triggers from intelligence, incidents, exercises, changes, and completed improvements.',assessments:'Controlled workspaces for each THIRA engagement.',threats:'Evidence-based threats and hazards, screened and traceable.',scenarios:'Credible operating conditions, consequences, assumptions, and decisions.',capabilities:'Required outcomes measured against demonstrated performance.',evidence:'Controlled evidence with verification, validity, lifecycle review, and stale-evidence reassessment.',gaps:'Required capability versus demonstrated capability.',improvements:'Competing improvement alternatives, costs, and expected benefit.',decisions:'Approve, defer, reject, transfer, monitor, or accept risk.',accepted_risks:'Accepted risk remains active, owned, reviewable, and traceable until formally closed or superseded.',implementation:'Track approved actions through completion, evidence-based validation, and closure.',reports:'Executive reports preserved from authoritative assessment records.',trace:'Trace each finding from mission through decision.',attachments:'Controlled evidence attachments with file integrity hashes.',governance:'Workflow transitions, scope-change approvals, assessment versions, and revision history.',audit:'Governed activity and version history.',backups:'Integrity-verified backup packages, recovery controls, and restore safeguards.',security:'Operational readiness, security events, identity, storage, and protection controls.',shared_web_links:'Shared website addresses and descriptions for Salus personnel.',salintel_domains:'Investigate, qualify, and govern knowledge across SalINTEL domains.',configuration:'Industry profiles, assessment weighting, and role-aware access.'};
 
 function authHeaders(){return ['session','oidc'].includes(systemMode.auth_mode)?{}:{'X-Salus-Role':currentRole,'X-Salus-User':currentUser,'X-Salus-Tenant':'1'}}
-async function api(url,opts={}){const r=await fetch(url,{headers:{'Content-Type':'application/json',...authHeaders(),...(opts.headers||{})},...opts}); if(!r.ok) throw new Error(await r.text()); return r.json();}
+async function api(url,opts={}){const r=await fetch(url,{headers:{'Content-Type':'application/json',...authHeaders(),...(opts.headers||{})},...opts}); if(!r.ok) throw Object.assign(new Error(await r.text()),{status:r.status}); return r.json();}
 async function getActiveAssessment(){const rows=await api('/api/assessments'); if(!rows.length)return null; let a=rows.find(x=>x.id===activeAssessmentId); if(!a){a=rows[0];activeAssessmentId=a.id;localStorage.setItem('salus_assessment_id',String(a.id));} return a;}
 function scopedUrl(key){return key==='assessments'||!activeAssessmentId?'/api/'+key:`/api/${key}?assessment_id=${activeAssessmentId}`;}
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
@@ -47,6 +47,11 @@ function syncStaffResearchNavigation(){
     && ['oidc','session'].includes(systemMode.auth_mode) && accessState?.role===currentRole);
   rp.hidden=!show;
   rp.style.display=show?'':'none';
+}
+function researchLoadMessage(error){
+  if(error?.status===401)return 'Your session has ended. Sign in again to see assigned work.';
+  if(error?.status===403)return 'No assigned work is available for this sign-in. Private chats and staff guidance require an active assignment and staff access.';
+  return 'SalCAPA could not load assigned work. Reopen Research & Planning to try again.';
 }
 function applyWorkspaceNavigation(){
   syncStaffResearchNavigation();
@@ -908,7 +913,7 @@ async function staffResearch(){
     }
     areas.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b)});
     select.onchange=()=>show(0);await show(0);
-  }catch{if(valid(0))root.textContent='No assigned work is available. Check your staff sign-in and assignment with the assessment director. Private chats and staff guidance require an active assignment.'}
+  }catch(error){if(valid(0))root.textContent=researchLoadMessage(error)}
 }
 
 function staffGuidance(body, catalog, area, id, valid) {
