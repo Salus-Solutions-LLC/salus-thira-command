@@ -1,0 +1,325 @@
+name: SalCAPA v3.290 Protected Member assignment counts
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths: ['.github/workflows/azure-v3290-member-assignment-check.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected read-only assignment check approved.'
+
+  verify:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Check aggregate coverage without returning identities or assessment data
+        shell: python
+        env:
+          DEPLOY_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          DEPLOY_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          DEPLOY_TENANT: ${{ vars.AZURE_TENANT_ID }}
+          PINNED_SUBSCRIPTION: 076f90cd-cc6a-4547-a4ff-de3fc1825472
+        run: |
+          """One read-only query for member assignment coverage. No grants or case content."""
+          import base64
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import time
+          import zlib
+
+          SOURCE = "0f4a69c7ac189a4bbd338aa85548b910086f6f97"
+          IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7"
+          APP = "salcapa-dev-b48224"
+          GROUP = "rg-salcapa-dev"
+          TENANT = "e06fd260-a201-44da-b03b-9cde7e119d04"
+          FIELDS = ("active_members", "assigned_members", "without_assignments",
+                    "unmapped_with_cases", "unmapped_multiple_cases", "invalid_mappings")
+
+
+          def require(condition):
+              if not condition:
+                  raise ValueError("Held")
+
+
+          def run(*args, timeout=45, env=None):
+              result = subprocess.run(args, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+              require(result.returncode == 0)
+              return result.stdout.decode("utf-8", errors="replace").strip()
+
+
+          def azure(*args):
+              return json.loads(run("az", *args, "--only-show-errors", "--output", "json"))
+
+
+          def sha(text):
+              return hashlib.sha256(text.lower().encode("ascii")).hexdigest()
+
+
+          def deployment(app):
+              p = app["properties"]
+              c = p["configuration"]
+              container, = p["template"]["containers"]
+              observed = dict(source=SOURCE, image=container["image"], latest=p["latestRevisionName"],
+                              ready=p["latestReadyRevisionName"], mode=c["activeRevisionsMode"],
+                              provisioning=p["provisioningState"])
+              require(app["name"] == APP and observed["image"] == IMAGE and observed["mode"] == "Single"
+                      and observed["provisioning"] == "Succeeded" and observed["latest"] == observed["ready"]
+                      and re.fullmatch(APP + r"--[a-z0-9][a-z0-9-]*", observed["ready"])
+                      and c["ingress"]["external"] is True)
+              values = container["env"]
+              settings = {v["name"]: v.get("value") for v in values}
+              require(len(settings) == len(values))
+              require(settings["SALUS_WIX_LEVEL1A_TRANSFER_ENABLED"] == "1"
+                      and settings["SALUS_PACKAGE_SCAN_MODE"] == "defender"
+                      and settings["SALUS_PACKAGE_SCANNER_ACCEPTED"] == "1"
+                      and settings["SALUS_LEVEL1A_CHECKOUT_ENABLED"] == "0"
+                      and settings.get("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED", "0") in ("", "0")
+                      and settings["SALUS_CUSTOMER_OIDC_ENABLED"] == "0"
+                      and all(settings.get(k, "0") in ("", "0") for k in
+                              ("SALUS_STAFF_INTERNAL_ENABLED", "SALUS_STAFF_ASSISTANT_ENABLED",
+                               "SALUS_STAFF_CHAT_VAULT_ENABLED")))
+              return observed, container["name"]
+
+
+          def read_app():
+              return deployment(azure("containerapp", "show", "-g", GROUP, "-n", APP))
+
+
+          def ready_replica(revision):
+              # The app can scale to zero. Warm only the public readiness endpoint.
+              # No redirect, no authentication and no retry of the database operation.
+              for attempt in range(4):
+                  if attempt:
+                      time.sleep(10)
+                  try:
+                      status = run("curl", "--disable", "--silent", "--connect-timeout", "5",
+                                   "--max-time", "25", "--output", "/dev/null", "--write-out", "%{http_code}",
+                                   "https://salcapa.salus.solutions/health/ready", timeout=30)
+                  except (ValueError, subprocess.TimeoutExpired):
+                      continue
+                  if status != "200":
+                      continue
+                  replicas = azure("containerapp", "replica", "list", "-g", GROUP, "-n", APP,
+                                   "--revision", revision)
+                  for row in replicas:
+                      name = row.get("name", "")
+                      slots = row.get("properties", {}).get("containers", [])
+                      if (re.fullmatch(re.escape(revision) + r"-[a-z0-9-]+", name)
+                              and len(slots) == 1 and slots[0].get("ready") is True):
+                          return name
+              raise ValueError("No ready replica")
+
+          def parse(result):
+              # Do not forward the console transcript or tolerate duplicate results.
+              prefix = "MEMBER_SCOPE_RESULT="
+              matches = re.findall(r"(?m)^MEMBER_SCOPE_RESULT=([0-9,]{11,55})\r*$", result)
+              require(result.count(prefix) == 1 and len(matches) == 1 and "Traceback (" not in result)
+              tokens = matches[0].split(",")
+              require(len(tokens) == len(FIELDS) and all(re.fullmatch(r"0|[1-9][0-9]{0,7}", t) for t in tokens))
+              values = [int(t) for t in tokens]
+              total, assigned, unmapped, affected, multiple, invalid = values
+              require(total == assigned + unmapped and multiple <= affected <= unmapped)
+              require(not invalid or total > 0)
+              return dict(zip(FIELDS, values))
+
+          def check():
+              require(os.environ["GITHUB_RUN_ATTEMPT"] == "1" and os.environ["DEPLOY_GROUP"] == GROUP)
+              account = azure("account", "show")
+              require(account["id"] == os.environ["DEPLOY_SUBSCRIPTION"]
+                      and account["id"] == os.environ["PINNED_SUBSCRIPTION"]
+                      and account["tenantId"] == os.environ["DEPLOY_TENANT"] == TENANT)
+              pins = dict(directory=sha(TENANT), host=sha(APP + "-pg.postgres.database.azure.com"),
+                          principal=sha(APP + "-identity"))
+              digest = IMAGE.split("@")[1]
+              require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
+                            "--name", "salcapa@" + digest)["digest"] == digest)
+              require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
+                            "--name", "salcapa:source-" + SOURCE)["digest"] == digest)
+              observed, container = read_app()
+              revision = observed["latest"]
+              replica = ready_replica(revision)
+              require(read_app() == (observed, container))
+              source = "pins = %r\nobserved = %r\n" % (pins, observed) + PROBE
+              # Encode the fixed Python text so the console cannot reinterpret quotes or newlines.
+              encoded = base64.b64encode(zlib.compress(source.encode("utf-8"))).decode("ascii")
+              command = "python -c \"import base64,zlib;exec(zlib.decompress(base64.b64decode('" + encoded + "')))\""
+              require(len(command) < 6000)
+              env = dict(os.environ, TARGET=APP, RG=GROUP, REVISION=revision, SLOT=container,
+                         REPLICA=replica, COMMAND=command)
+              # Azure console requires a terminal. Suppress its transcript and accept only one fixed result.
+              result = run("timeout", "-k", "5s", "90s", "script", "-q", "-e", "-c",
+                           'az containerapp exec -g "$RG" -n "$TARGET" --revision "$REVISION" '
+                           '--replica "$REPLICA" --container "$SLOT" --command "$COMMAND"',
+                           "/dev/null", timeout=105, env=env)
+              counts = parse(result)
+              require(read_app() == (observed, container))
+              for key, value in counts.items():
+                  print(key + "=" + str(value))
+              return counts
+
+
+          PROBE = r'''from hashlib import sha256
+          from os import environ
+          from re import fullmatch
+
+
+          _SOURCE = '0f4a69c7ac189a4bbd338aa85548b910086f6f97'
+          _IMAGE = 'salcapadevb48224acr.azurecr.io/salcapa@sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7'
+          _APP = 'salcapa-dev-b48224'
+
+
+          def _deployment_ok(observed):
+              """Reject missing, stale or ambiguous facts before running any SQL."""
+              if (type(observed) is not dict or set(observed) != {
+                      'source', 'image', 'latest', 'ready', 'mode', 'provisioning'}
+                      or any(type(v) is not str for v in observed.values())):
+                  return False
+              revision = observed['latest']
+              return (observed['source'] == _SOURCE and observed['image'] == _IMAGE
+                      and observed['mode'] == 'Single' and observed['provisioning'] == 'Succeeded'
+                      and fullmatch(_APP + r'--[a-z0-9][a-z0-9-]*', revision) is not None
+                      and observed['ready'] == revision == environ.get('CONTAINER_APP_REVISION')
+                      and environ.get('CONTAINER_APP_NAME') == _APP)
+
+
+          _HOST = pins["host"]
+          _DIRECTORY = pins["directory"]
+          _PRINCIPAL = pins["principal"]
+          _FIELDS = ("active_members", "assigned_members", "without_assignments",
+                     "unmapped_with_cases", "unmapped_multiple_cases", "invalid_mappings")
+
+          # Count existing explicit grants and accounts whose access would narrow.
+          # Do not select names, contacts, session records, assessment content or credentials.
+          _SCOPE = """
+          WITH members AS (
+              SELECT u.id, u.tenant_id
+              FROM public.users u
+              WHERE u.status='Active' AND u.role IN ('Client Executive','Contributor')
+          ), organization_counts AS (
+              SELECT a.tenant_id, COUNT(*) AS cases
+              FROM public.assessments a
+              GROUP BY a.tenant_id
+          ), coverage AS (
+              SELECT u.id, COUNT(g.assessment_id) AS mapped, COUNT(a.id) AS valid,
+                     COALESCE(c.cases,0) AS cases
+              FROM members u
+              LEFT JOIN public.assessment_access g ON g.user_id=u.id
+              LEFT JOIN public.assessments a ON a.id=g.assessment_id AND a.tenant_id=u.tenant_id
+              LEFT JOIN organization_counts c ON c.tenant_id=u.tenant_id
+              GROUP BY u.id,c.cases
+          )
+          SELECT COUNT(*) AS active_members,
+                 COUNT(*) FILTER (WHERE valid>0) AS assigned_members,
+                 COUNT(*) FILTER (WHERE valid=0) AS without_assignments,
+                 COUNT(*) FILTER (WHERE mapped=0 AND cases>0) AS unmapped_with_cases,
+                 COUNT(*) FILTER (WHERE mapped=0 AND cases>1) AS unmapped_multiple_cases,
+                 COALESCE(SUM(mapped-valid),0)::bigint AS invalid_mappings
+          FROM coverage
+          """
+
+          _GUARD = """
+          SELECT current_setting('transaction_read_only') = 'on'
+             AND current_database() = 'salcapa'
+             AND encode(sha256(convert_to(current_user::text, 'UTF8')), 'hex') = ?
+             AS verified
+          """
+
+
+          def _digest(value):
+              return sha256(value.lower().encode('utf-8')).hexdigest()
+
+
+          def _environment_ok():
+              required = {
+                  'SALUS_ENV': 'dev', 'SALUS_AUTH_MODE': 'oidc',
+                  'SALUS_OIDC_PROVIDER_NAME': 'entra', 'SALUS_OIDC_AUTO_PROVISION': '0',
+                  'SALUS_OIDC_CLIENT_AUTH_METHOD': 'managed_identity',
+                  'SALUS_DB_BACKEND': 'postgres', 'SALUS_POSTGRES_AUTH': 'entra',
+                  'SALUS_POSTGRES_DATABASE': 'salcapa', 'SALUS_POSTGRES_SSLMODE': 'require',
+              }
+              return (all(environ.get(k) == v for k, v in required.items())
+                      and all(environ.get(k, '') in ('', '0') for k in (
+                          'SALUS_STAFF_INTERNAL_ENABLED', 'SALUS_STAFF_CHAT_VAULT_ENABLED',
+                          'SALUS_STAFF_ASSISTANT_ENABLED'))
+                      and _digest(environ.get('SALUS_OIDC_TENANT_ID', '')) == _DIRECTORY
+                      and _digest(environ.get('SALUS_POSTGRES_HOST', '')) == _HOST
+                      and _digest(environ.get('SALUS_POSTGRES_USER', '')) == _PRINCIPAL)
+
+
+          def _read(conn, observed):
+              if not _deployment_ok(observed) or not _environment_ok() or conn.backend != 'postgres':
+                  raise ValueError
+              raw = conn.raw
+              if (raw.autocommit or raw.info.transaction_status != 0 or raw.info.port != 5432
+                      or _digest(raw.info.host) != _HOST or raw.info.dbname != 'salcapa'
+                      or _digest(raw.info.user) != _PRINCIPAL):
+                  raise ValueError
+              # psycopg sets this default before the first implicit BEGIN. Check the
+              # server's actual transaction mode before allowing any member count.
+              raw.read_only = True
+              conn.execute("SET TRANSACTION READ ONLY")
+              conn.execute("SET LOCAL statement_timeout = '5s'")
+              conn.execute("SET LOCAL lock_timeout = '1s'")
+              conn.execute("SET LOCAL idle_in_transaction_session_timeout = '10s'")
+              if conn.execute(_GUARD, (_PRINCIPAL,)).fetchone()['verified'] is not True:
+                  raise ValueError
+              rows = conn.execute(_SCOPE).fetchall()
+              if len(rows) != 1 or set(rows[0]) != set(_FIELDS):
+                  raise ValueError
+              counts = [rows[0][k] for k in _FIELDS]
+              if any(type(n) is not int or n < 0 or n > 99999999 for n in counts):
+                  raise ValueError
+              return counts
+
+
+          if not _deployment_ok(observed) or not _environment_ok():
+              raise SystemExit(1)
+          from database import connect_database
+          connection = connect_database()
+          try:
+              counts = _read(connection, observed)
+          finally:
+              try:
+                  connection.rollback()
+              finally:
+                  connection.close()
+          print("MEMBER_SCOPE_RESULT=" + ",".join(str(n) for n in counts), flush=True)
+          '''
+
+          if __name__ == "__main__":
+              try:
+                  result = check()
+              except Exception:
+                  print("member_assignment_check_complete=false")
+                  sys.exit(1)
+              print("member_assignment_check_complete=true")
+              if result["invalid_mappings"] or result["unmapped_with_cases"]:
+                  print("member_assignment_review=required")
+              else:
+                  print("member_assignment_review=no_current_impact_detected")
