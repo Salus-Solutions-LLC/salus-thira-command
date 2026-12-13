@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-12-W10` | On demand 12 December 2026, 23:16–23:29 CST | e662fcd2a2584aa9d02018bf28c6b9744288ef85 | W09 gaps, local authorities and specialist searches | 13885 on merge | 213 | 0 | 0 | 0 | 213 at submission, zero list additions pending on verified merge | See W10 PR checks and merge | 712 remain open. Human qualification outstanding. |
 | `2026-12-12-W09` | On demand 12 December 2026, 22:54–23:06 CST | 50ca8cdb413af885dd9a11511959ed9e55fc34ec | W08 gaps, country profiles, local authorities and specialist indexes | 13672 on merge | 545 | 0 | 0 | 0 | 545 at submission, zero list additions pending on verified merge | See W09 PR checks and merge | 824 remain open. Human qualification outstanding. |
 | `2026-12-12-W08` | On demand 12 December 2026, 22:27–22:39 CST | 04fd8a8aab9a9a394ee9a37b154beeecace4dbd8 | W07 gaps, country profiles, local authorities and specialist indexes | 13127 on merge | 844 | 0 | 0 | 0 | 844 at submission, zero list additions pending on verified merge | See W08 PR checks and merge | 1071 remain open. Human qualification outstanding. |
 | `2026-12-12-W07` | On demand 12 December 2026, 22:07–22:19 CST | 4c8743f2b121652289e3f8b85c1454dc674b9d5f | W06 gaps, country profiles, local authorities and specialist indexes | 12283 on merge | 719 | 0 | 0 | 0 | 719 at submission, zero list additions pending on verified merge | See W07 PR checks and merge | 1314 remain open. Human qualification outstanding. |
@@ -44,6 +45,2578 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Local coverage research W10
+
+W10 screened the 824 W09 gaps across 170 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 112 combinations gained specific leads, including 109 with a new address and 3 using existing entries alone. 47 additional combinations received background only. 712 still need a specific lead. Overall, 6,728 of 7,440 combinations have a mapped lead pending verification.
+
+213 new addresses across 166 hosts, including 61 used only for context. On merge the register grows from 13,672 to 13,885 unique addresses and from 13,630 to 13,843 IDs. No existing address changed, was superseded or was newly classified unavailable. On-demand continuation of PR #1466. No schedule, production, activation, protected execution or release change.
+
+The ledger links each primary X search to its W09 V row. X, L and S each cover the same 824 combinations. X uses general topic searches in 342 single-area groups of up to three. L uses local terms and jurisdiction or administering authority domains in 285 groups. S targets specialist and institutional sources in 285 groups. L and S group at most four queries. Rate-limited groups were retried. Two groups lacked parseable titled results. The five searches for Guinea-Bissau and Belarus were also checked individually. N records 35 additional focused searches with local names and terms. Targeted secondary reporting and publisher accounts remain leads only. Search services pool and rank results. The 18,766 parsed appearances include repeats. These counts do not establish that every query returned a result or that every area has an applicable local authority.
+
+G marks global methodological resources only. They have no country assignments and close no gaps. Supplemental discovery searches included the following. Two additional page checks on the information integrity map and the WHO mass gathering activity page were inconclusive and are held outside the register.
+
+- world media literacy country profiles verification mapping countries directory project media education countries UNESCO country profiles
+- country specific fact checker directory countries organizations media literacy interactive country reports fact checking map directory
+- site:who.int mass gathering all hazards risk assessment planning tool public events
+- site:undrr.org business continuity planning small enterprises guide toolkit
+- site:worldbank.org disaster risk financing insurance country diagnostics country profiles financial protection
+
+Check territorial scope and dates independently. A historic rail reference need not indicate an operating railway. Media profiles do not prove verification practice, and infrastructure projects do not establish continuity arrangements. Secondary sources are leads only. Use independent local or contrary sources before relying on an apparent match.
+
+Compared normalized addresses, hosts, paths, parameters, title and edition signals, available redirects and existing IDs. Excluded apparent personal, transaction, recruitment, unrelated and unsafe results. Some duplicates by content or language may remain. Page checks returned 153 readable results from 173 sampled search destinations. Held inconclusive samples without changing existing availability status. Other leads rely on public metadata. No full-site availability test was performed. No binary archiving, credentialed collection, personal dossiers or Protected Member queries. Human qualification, contrary evidence, publisher, rights, version, cost and local authority checks are outstanding.
+
+Follow prior rows for earlier context. A dash means no retained match for that column in this pass. Continue locally with the unresolved combinations.
+
+| D | Discipline | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | 15 | 0 | 15 |
+| 2 | Geopolitical intelligence | 12 | 1 | 11 |
+| 3 | Civil unrest and labor disruption | 20 | 2 | 18 |
+| 4 | Criminal intelligence | 41 | 8 | 33 |
+| 5 | Corporate intelligence | 32 | 1 | 31 |
+| 6 | Investigative research | 21 | 0 | 21 |
+| 7 | Financial intelligence | 26 | 2 | 24 |
+| 8 | Diplomatic intelligence | 34 | 4 | 30 |
+| 9 | Travel intelligence | 0 | 0 | 0 |
+| 10 | Maritime intelligence | 6 | 0 | 6 |
+| 11 | Rail transportation | 44 | 4 | 40 |
+| 12 | Infrastructure resilience | 59 | 6 | 53 |
+| 13 | Environmental intelligence | 6 | 1 | 5 |
+| 14 | Public health intelligence | 15 | 0 | 15 |
+| 15 | Emergency management | 10 | 0 | 10 |
+| 16 | Internet and communications | 2 | 1 | 1 |
+| 17 | Supply chain intelligence | 6 | 1 | 5 |
+| 18 | Food and water security | 10 | 1 | 9 |
+| 19 | Facility intelligence | 33 | 2 | 31 |
+| 20 | Event intelligence | 61 | 1 | 60 |
+| 21 | Reputation intelligence | 73 | 9 | 64 |
+| 22 | Media verification | 112 | 53 | 59 |
+| 23 | Legal and regulatory intelligence | 4 | 0 | 4 |
+| 24 | Community intelligence | 11 | 2 | 9 |
+| 25 | Weather and climate | 3 | 0 | 3 |
+| 26 | Insurance and loss intelligence | 38 | 3 | 35 |
+| 27 | Human factors | 30 | 2 | 28 |
+| 28 | Business continuity | 63 | 4 | 59 |
+| 29 | Historical incident intelligence | 11 | 2 | 9 |
+| 30 | Emerging technology | 26 | 2 | 24 |
+
+#### Additional searches
+
+| Code | Area | D | Origin | Query |
+| --- | --- | --- | --- | --- |
+| S1 | IO | 1 | X1 | "British Indian Ocean Territory" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S2 | IO | 2 | X2 | "British Indian Ocean Territory" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S3 | IO | 4 | X3 | "British Indian Ocean Territory" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S4 | IO | 5 | X4 | "British Indian Ocean Territory" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S5 | IO | 7 | X5 | "British Indian Ocean Territory" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S6 | IO | 8 | X6 | "British Indian Ocean Territory" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S7 | IO | 11 | X7 | "British Indian Ocean Territory" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S8 | IO | 12 | X8 | "British Indian Ocean Territory" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S9 | IO | 14 | X9 | "British Indian Ocean Territory" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S10 | IO | 15 | X10 | "British Indian Ocean Territory" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S11 | IO | 19 | X11 | "British Indian Ocean Territory" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S12 | IO | 20 | X12 | "British Indian Ocean Territory" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S13 | IO | 21 | X13 | "British Indian Ocean Territory" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S14 | IO | 22 | X14 | "British Indian Ocean Territory" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S15 | IO | 24 | X15 | "British Indian Ocean Territory" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S16 | IO | 26 | X16 | "British Indian Ocean Territory" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S17 | IO | 27 | X17 | "British Indian Ocean Territory" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S18 | IO | 28 | X18 | "British Indian Ocean Territory" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S19 | IO | 30 | X19 | "British Indian Ocean Territory" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S20 | ER | 5 | X20 | "Eritrea" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S21 | ER | 7 | X21 | "Eritrea" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S22 | ER | 12 | X22 | "Eritrea" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S23 | ER | 20 | X23 | "Eritrea" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S24 | ER | 22 | X24 | "Eritrea" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S25 | ER | 26 | X25 | "Eritrea" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S26 | ER | 28 | X26 | "Eritrea" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S27 | RW | 22 | X27 | "Rwanda" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S28 | SC | 11 | X28 | "Seychelles" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S29 | SC | 20 | X29 | "Seychelles" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S30 | SC | 22 | X30 | "Seychelles" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S31 | ZM | 12 | X31 | "Zambia" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S32 | ZM | 22 | X32 | "Zambia" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S33 | BW | 12 | X33 | "Botswana" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S34 | SZ | 12 | X34 | "Eswatini" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S35 | SZ | 20 | X35 | "Eswatini" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S36 | SZ | 22 | X36 | "Eswatini" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S37 | NA | 28 | X37 | "Namibia" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S38 | GM | 12 | X38 | "Gambia" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S39 | GM | 20 | X39 | "Gambia" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S40 | LR | 12 | X40 | "Liberia" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S41 | NG | 12 | X41 | "Nigeria" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S42 | SH | 8 | X42 | "Saint Helena" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S43 | SH | 20 | X43 | "Saint Helena" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S44 | SH | 21 | X44 | "Saint Helena" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S45 | SH | 26 | X45 | "Saint Helena" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S46 | SH | 27 | X46 | "Saint Helena" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S47 | AI | 8 | X47 | "Anguilla" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S48 | AI | 11 | X48 | "Anguilla" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S49 | AI | 13 | X49 | "Anguilla" country report environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S50 | AI | 21 | X50 | "Anguilla" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S51 | AI | 22 | X51 | "Anguilla" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S52 | AI | 28 | X52 | "Anguilla" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S53 | AG | 11 | X53 | "Antigua and Barbuda" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S54 | AG | 12 | X54 | "Antigua and Barbuda" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S55 | AG | 21 | X55 | "Antigua and Barbuda" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S56 | AG | 22 | X56 | "Antigua and Barbuda" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S57 | BS | 21 | X57 | "Bahamas" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S58 | BB | 22 | X58 | "Barbados" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S59 | BB | 30 | X59 | "Barbados" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S60 | VG | 2 | X60 | "British Virgin Islands" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S61 | VG | 4 | X61 | "British Virgin Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S62 | VG | 11 | X62 | "British Virgin Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S63 | VG | 20 | X63 | "British Virgin Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S64 | VG | 21 | X64 | "British Virgin Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S65 | VG | 22 | X65 | "British Virgin Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S66 | VG | 27 | X66 | "British Virgin Islands" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S67 | KY | 8 | X67 | "Cayman Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S68 | KY | 11 | X68 | "Cayman Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S69 | KY | 20 | X69 | "Cayman Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S70 | KY | 22 | X70 | "Cayman Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S71 | DM | 11 | X71 | "Dominica" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S72 | DM | 21 | X72 | "Dominica" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S73 | DM | 22 | X73 | "Dominica" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S74 | GD | 11 | X74 | "Grenada" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S75 | GD | 20 | X75 | "Grenada" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S76 | GD | 21 | X76 | "Grenada" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S77 | MS | 11 | X77 | "Montserrat" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S78 | MS | 16 | X78 | "Montserrat" country report telecommunications site:itu.int OR site:internetsociety.org |
+| S79 | MS | 20 | X79 | "Montserrat" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S80 | MS | 21 | X80 | "Montserrat" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S81 | MS | 22 | X81 | "Montserrat" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S82 | KN | 11 | X82 | "Saint Kitts and Nevis" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S83 | LC | 22 | X83 | "Saint Lucia" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S84 | VC | 11 | X84 | "Saint Vincent and the Grenadines" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S85 | VC | 21 | X85 | "Saint Vincent and the Grenadines" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S86 | SX | 4 | X86 | "Sint Maarten" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S87 | SX | 6 | X87 | "Sint Maarten" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S88 | SX | 20 | X88 | "Sint Maarten" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S89 | SX | 21 | X89 | "Sint Maarten" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S90 | SX | 22 | X90 | "Sint Maarten" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S91 | SX | 27 | X91 | "Sint Maarten" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S92 | SX | 28 | X92 | "Sint Maarten" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S93 | TT | 11 | X93 | "Trinidad and Tobago" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S94 | TT | 21 | X94 | "Trinidad and Tobago" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S95 | TT | 26 | X95 | "Trinidad and Tobago" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S96 | TC | 3 | X96 | "Turks and Caicos Islands" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S97 | TC | 12 | X97 | "Turks and Caicos Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S98 | TC | 20 | X98 | "Turks and Caicos Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S99 | TC | 22 | X99 | "Turks and Caicos Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S100 | TC | 26 | X100 | "Turks and Caicos Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S101 | TC | 30 | X101 | "Turks and Caicos Islands" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S102 | VI | 2 | X102 | "United States Virgin Islands" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S103 | VI | 8 | X103 | "United States Virgin Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S104 | VI | 11 | X104 | "United States Virgin Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S105 | VI | 12 | X105 | "United States Virgin Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S106 | VI | 17 | X106 | "United States Virgin Islands" country report trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S107 | VI | 22 | X107 | "United States Virgin Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S108 | VI | 23 | X108 | "United States Virgin Islands" country report legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S109 | VI | 28 | X109 | "United States Virgin Islands" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S110 | BZ | 21 | X110 | "Belize" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S111 | BZ | 22 | X111 | "Belize" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S112 | FK | 4 | X112 | "Falkland Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S113 | FK | 12 | X113 | "Falkland Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S114 | FK | 20 | X114 | "Falkland Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S115 | FK | 21 | X115 | "Falkland Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S116 | FK | 22 | X116 | "Falkland Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S117 | FK | 26 | X117 | "Falkland Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S118 | FK | 30 | X118 | "Falkland Islands" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S119 | GS | 1 | X119 | "South Georgia and the South Sandwich Islands" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S120 | GS | 3 | X120 | "South Georgia and the South Sandwich Islands" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S121 | GS | 5 | X121 | "South Georgia and the South Sandwich Islands" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S122 | GS | 6 | X122 | "South Georgia and the South Sandwich Islands" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S123 | GS | 7 | X123 | "South Georgia and the South Sandwich Islands" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S124 | GS | 8 | X124 | "South Georgia and the South Sandwich Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S125 | GS | 12 | X125 | "South Georgia and the South Sandwich Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S126 | GS | 19 | X126 | "South Georgia and the South Sandwich Islands" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S127 | GS | 20 | X127 | "South Georgia and the South Sandwich Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S128 | GS | 21 | X128 | "South Georgia and the South Sandwich Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S129 | GS | 22 | X129 | "South Georgia and the South Sandwich Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S130 | GS | 26 | X130 | "South Georgia and the South Sandwich Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S131 | GS | 27 | X131 | "South Georgia and the South Sandwich Islands" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S132 | GS | 28 | X132 | "South Georgia and the South Sandwich Islands" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S133 | GS | 30 | X133 | "South Georgia and the South Sandwich Islands" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S134 | BM | 8 | X134 | "Bermuda" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S135 | BM | 12 | X135 | "Bermuda" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S136 | BM | 22 | X136 | "Bermuda" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S137 | US | 11 | X137 | "United States" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S138 | AQ | 1 | X138 | "Antarctica" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S139 | AQ | 3 | X139 | "Antarctica" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S140 | AQ | 4 | X140 | "Antarctica" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S141 | AQ | 5 | X141 | "Antarctica" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S142 | AQ | 7 | X142 | "Antarctica" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S143 | AQ | 12 | X143 | "Antarctica" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S144 | AQ | 14 | X144 | "Antarctica" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S145 | AQ | 19 | X145 | "Antarctica" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S146 | AQ | 20 | X146 | "Antarctica" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S147 | AQ | 21 | X147 | "Antarctica" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S148 | AQ | 22 | X148 | "Antarctica" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S149 | AQ | 24 | X149 | "Antarctica" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S150 | AQ | 26 | X150 | "Antarctica" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S151 | AQ | 28 | X151 | "Antarctica" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S152 | AQ | 30 | X152 | "Antarctica" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S153 | LK | 20 | X153 | "Sri Lanka" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S154 | GG | 4 | X154 | "Guernsey" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S155 | GG | 8 | X155 | "Guernsey" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S156 | GG | 12 | X156 | "Guernsey" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S157 | GG | 14 | X157 | "Guernsey" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S158 | GG | 15 | X158 | "Guernsey" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S159 | GG | 18 | X159 | "Guernsey" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S160 | GG | 20 | X160 | "Guernsey" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S161 | GG | 21 | X161 | "Guernsey" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S162 | GG | 22 | X162 | "Guernsey" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S163 | GG | 29 | X163 | "Guernsey" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S164 | IE | 12 | X164 | "Ireland" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S165 | IE | 19 | X165 | "Ireland" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S166 | IM | 8 | X166 | "Isle of Man" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S167 | IM | 15 | X167 | "Isle of Man" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S168 | IM | 21 | X168 | "Isle of Man" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S169 | IM | 22 | X169 | "Isle of Man" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S170 | IM | 29 | X170 | "Isle of Man" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S171 | JE | 2 | X171 | "Jersey" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S172 | JE | 22 | X172 | "Jersey" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S173 | JE | 26 | X173 | "Jersey" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S174 | GI | 12 | X174 | "Gibraltar" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S175 | GI | 15 | X175 | "Gibraltar" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S176 | GI | 20 | X176 | "Gibraltar" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S177 | GI | 22 | X177 | "Gibraltar" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S178 | GI | 30 | X178 | "Gibraltar" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S179 | MT | 12 | X179 | "Malta" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S180 | CX | 1 | X180 | "Christmas Island" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S181 | CX | 4 | X181 | "Christmas Island" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S182 | CX | 5 | X182 | "Christmas Island" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S183 | CX | 6 | X183 | "Christmas Island" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S184 | CX | 7 | X184 | "Christmas Island" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S185 | CX | 8 | X185 | "Christmas Island" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S186 | CX | 11 | X186 | "Christmas Island" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S187 | CX | 21 | X187 | "Christmas Island" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S188 | CX | 22 | X188 | "Christmas Island" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S189 | CX | 26 | X189 | "Christmas Island" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S190 | CX | 27 | X190 | "Christmas Island" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S191 | CX | 30 | X191 | "Christmas Island" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S192 | CC | 4 | X192 | "Cocos (Keeling) Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S193 | CC | 6 | X193 | "Cocos (Keeling) Islands" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S194 | CC | 8 | X194 | "Cocos (Keeling) Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S195 | CC | 11 | X195 | "Cocos (Keeling) Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S196 | CC | 20 | X196 | "Cocos (Keeling) Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S197 | CC | 21 | X197 | "Cocos (Keeling) Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S198 | CC | 22 | X198 | "Cocos (Keeling) Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S199 | CC | 26 | X199 | "Cocos (Keeling) Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S200 | HM | 1 | X200 | "Heard Island and McDonald Islands" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S201 | HM | 2 | X201 | "Heard Island and McDonald Islands" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S202 | HM | 3 | X202 | "Heard Island and McDonald Islands" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S203 | HM | 4 | X203 | "Heard Island and McDonald Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S204 | HM | 5 | X204 | "Heard Island and McDonald Islands" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S205 | HM | 6 | X205 | "Heard Island and McDonald Islands" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S206 | HM | 7 | X206 | "Heard Island and McDonald Islands" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S207 | HM | 8 | X207 | "Heard Island and McDonald Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S208 | HM | 11 | X208 | "Heard Island and McDonald Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S209 | HM | 12 | X209 | "Heard Island and McDonald Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S210 | HM | 15 | X210 | "Heard Island and McDonald Islands" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S211 | HM | 18 | X211 | "Heard Island and McDonald Islands" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S212 | HM | 19 | X212 | "Heard Island and McDonald Islands" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S213 | HM | 20 | X213 | "Heard Island and McDonald Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S214 | HM | 21 | X214 | "Heard Island and McDonald Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S215 | HM | 22 | X215 | "Heard Island and McDonald Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S216 | HM | 24 | X216 | "Heard Island and McDonald Islands" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S217 | HM | 26 | X217 | "Heard Island and McDonald Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S218 | HM | 27 | X218 | "Heard Island and McDonald Islands" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S219 | HM | 28 | X219 | "Heard Island and McDonald Islands" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S220 | HM | 29 | X220 | "Heard Island and McDonald Islands" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S221 | HM | 30 | X221 | "Heard Island and McDonald Islands" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S222 | NF | 1 | X222 | "Norfolk Island" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S223 | NF | 3 | X223 | "Norfolk Island" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S224 | NF | 4 | X224 | "Norfolk Island" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S225 | NF | 5 | X225 | "Norfolk Island" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S226 | NF | 8 | X226 | "Norfolk Island" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S227 | NF | 11 | X227 | "Norfolk Island" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S228 | NF | 12 | X228 | "Norfolk Island" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S229 | NF | 21 | X229 | "Norfolk Island" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S230 | NF | 22 | X230 | "Norfolk Island" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S231 | NF | 26 | X231 | "Norfolk Island" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S232 | NF | 30 | X232 | "Norfolk Island" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S233 | FJ | 22 | X233 | "Fiji" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S234 | PG | 20 | X234 | "Papua New Guinea" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S235 | VU | 11 | X235 | "Vanuatu" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S236 | VU | 20 | X236 | "Vanuatu" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S237 | VU | 22 | X237 | "Vanuatu" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S238 | GU | 1 | X238 | "Guam" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S239 | GU | 7 | X239 | "Guam" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S240 | GU | 8 | X240 | "Guam" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S241 | GU | 12 | X241 | "Guam" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S242 | GU | 20 | X242 | "Guam" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S243 | GU | 21 | X243 | "Guam" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S244 | GU | 22 | X244 | "Guam" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S245 | GU | 26 | X245 | "Guam" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S246 | KI | 7 | X246 | "Kiribati" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S247 | KI | 20 | X247 | "Kiribati" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S248 | KI | 21 | X248 | "Kiribati" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S249 | KI | 22 | X249 | "Kiribati" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S250 | MH | 11 | X250 | "Marshall Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S251 | MH | 20 | X251 | "Marshall Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S252 | MH | 21 | X252 | "Marshall Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S253 | MH | 22 | X253 | "Marshall Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S254 | FM | 3 | X254 | "Micronesia" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S255 | FM | 12 | X255 | "Micronesia" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S256 | FM | 20 | X256 | "Micronesia" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S257 | FM | 21 | X257 | "Micronesia" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S258 | FM | 22 | X258 | "Micronesia" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S259 | NR | 3 | X259 | "Nauru" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S260 | NR | 12 | X260 | "Nauru" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S261 | NR | 21 | X261 | "Nauru" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S262 | NR | 22 | X262 | "Nauru" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S263 | NR | 28 | X263 | "Nauru" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S264 | NR | 29 | X264 | "Nauru" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S265 | MP | 1 | X265 | "Northern Mariana Islands" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S266 | MP | 3 | X266 | "Northern Mariana Islands" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S267 | MP | 4 | X267 | "Northern Mariana Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S268 | MP | 8 | X268 | "Northern Mariana Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S269 | MP | 12 | X269 | "Northern Mariana Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S270 | MP | 20 | X270 | "Northern Mariana Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S271 | MP | 21 | X271 | "Northern Mariana Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S272 | MP | 22 | X272 | "Northern Mariana Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S273 | MP | 28 | X273 | "Northern Mariana Islands" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S274 | MP | 30 | X274 | "Northern Mariana Islands" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S275 | PW | 5 | X275 | "Palau" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S276 | PW | 20 | X276 | "Palau" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S277 | PW | 21 | X277 | "Palau" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S278 | PW | 22 | X278 | "Palau" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S279 | PW | 28 | X279 | "Palau" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S280 | UM | 1 | X280 | "United States Minor Outlying Islands" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S281 | UM | 2 | X281 | "United States Minor Outlying Islands" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S282 | UM | 3 | X282 | "United States Minor Outlying Islands" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S283 | UM | 4 | X283 | "United States Minor Outlying Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S284 | UM | 5 | X284 | "United States Minor Outlying Islands" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S285 | UM | 6 | X285 | "United States Minor Outlying Islands" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S286 | UM | 7 | X286 | "United States Minor Outlying Islands" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S287 | UM | 8 | X287 | "United States Minor Outlying Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S288 | UM | 11 | X288 | "United States Minor Outlying Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S289 | UM | 12 | X289 | "United States Minor Outlying Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S290 | UM | 14 | X290 | "United States Minor Outlying Islands" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S291 | UM | 15 | X291 | "United States Minor Outlying Islands" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S292 | UM | 18 | X292 | "United States Minor Outlying Islands" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S293 | UM | 19 | X293 | "United States Minor Outlying Islands" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S294 | UM | 20 | X294 | "United States Minor Outlying Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S295 | UM | 21 | X295 | "United States Minor Outlying Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S296 | UM | 22 | X296 | "United States Minor Outlying Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S297 | UM | 23 | X297 | "United States Minor Outlying Islands" country report legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S298 | UM | 24 | X298 | "United States Minor Outlying Islands" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S299 | UM | 25 | X299 | "United States Minor Outlying Islands" country report climate data site:wmo.int OR site:ipcc.ch OR site:metoffice.gov.uk |
+| S300 | UM | 26 | X300 | "United States Minor Outlying Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S301 | UM | 27 | X301 | "United States Minor Outlying Islands" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S302 | UM | 28 | X302 | "United States Minor Outlying Islands" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S303 | UM | 30 | X303 | "United States Minor Outlying Islands" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S304 | AS | 4 | X304 | "American Samoa" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S305 | AS | 5 | X305 | "American Samoa" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S306 | AS | 7 | X306 | "American Samoa" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S307 | AS | 8 | X307 | "American Samoa" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S308 | AS | 12 | X308 | "American Samoa" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S309 | AS | 19 | X309 | "American Samoa" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S310 | AS | 20 | X310 | "American Samoa" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S311 | AS | 21 | X311 | "American Samoa" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S312 | AS | 22 | X312 | "American Samoa" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S313 | AS | 27 | X313 | "American Samoa" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S314 | AS | 28 | X314 | "American Samoa" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S315 | AS | 30 | X315 | "American Samoa" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S316 | CK | 4 | X316 | "Cook Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S317 | CK | 20 | X317 | "Cook Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S318 | CK | 22 | X318 | "Cook Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S319 | NU | 3 | X319 | "Niue" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S320 | NU | 4 | X320 | "Niue" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S321 | NU | 11 | X321 | "Niue" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S322 | NU | 20 | X322 | "Niue" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S323 | NU | 22 | X323 | "Niue" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S324 | NU | 26 | X324 | "Niue" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S325 | NU | 28 | X325 | "Niue" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S326 | PN | 3 | X326 | "Pitcairn" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S327 | PN | 4 | X327 | "Pitcairn" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S328 | PN | 5 | X328 | "Pitcairn" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S329 | PN | 7 | X329 | "Pitcairn" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S330 | PN | 8 | X330 | "Pitcairn" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S331 | PN | 11 | X331 | "Pitcairn" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S332 | PN | 12 | X332 | "Pitcairn" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S333 | PN | 18 | X333 | "Pitcairn" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S334 | PN | 20 | X334 | "Pitcairn" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S335 | PN | 21 | X335 | "Pitcairn" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S336 | PN | 22 | X336 | "Pitcairn" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S337 | PN | 26 | X337 | "Pitcairn" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S338 | PN | 27 | X338 | "Pitcairn" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S339 | PN | 28 | X339 | "Pitcairn" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S340 | WS | 22 | X340 | "Samoa" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S341 | TK | 4 | X341 | "Tokelau" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S342 | TK | 5 | X342 | "Tokelau" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S343 | TK | 7 | X343 | "Tokelau" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S344 | TK | 11 | X344 | "Tokelau" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S345 | TK | 12 | X345 | "Tokelau" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S346 | TK | 20 | X346 | "Tokelau" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S347 | TK | 21 | X347 | "Tokelau" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S348 | TK | 22 | X348 | "Tokelau" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S349 | TK | 26 | X349 | "Tokelau" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S350 | TK | 28 | X350 | "Tokelau" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S351 | TK | 29 | X351 | "Tokelau" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S352 | TK | 30 | X352 | "Tokelau" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S353 | TO | 20 | X353 | "Tonga" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S354 | TO | 22 | X354 | "Tonga" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S355 | TV | 11 | X355 | "Tuvalu" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S356 | TV | 12 | X356 | "Tuvalu" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S357 | TV | 21 | X357 | "Tuvalu" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S358 | TV | 22 | X358 | "Tuvalu" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S359 | TV | 28 | X359 | "Tuvalu" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S360 | DZ | 12 | X360 | "Algeria" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S361 | DZ | 22 | X361 | "Algeria" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S362 | DZ | 28 | X362 | "Algeria" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S363 | TN | 12 | X363 | "Tunisia" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S364 | TN | 28 | X364 | "Tunisia" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S365 | KM | 20 | X365 | "Comoros" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S366 | KM | 22 | X366 | "Comoros" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S367 | KM | 28 | X367 | "Comoros" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S368 | DJ | 22 | X368 | "Djibouti" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S369 | TF | 2 | X369 | "French Southern Territories" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S370 | TF | 3 | X370 | "French Southern Territories" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S371 | TF | 4 | X371 | "French Southern Territories" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S372 | TF | 5 | X372 | "French Southern Territories" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S373 | TF | 6 | X373 | "French Southern Territories" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S374 | TF | 7 | X374 | "French Southern Territories" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S375 | TF | 8 | X375 | "French Southern Territories" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S376 | TF | 11 | X376 | "French Southern Territories" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S377 | TF | 12 | X377 | "French Southern Territories" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S378 | TF | 14 | X378 | "French Southern Territories" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S379 | TF | 18 | X379 | "French Southern Territories" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S380 | TF | 19 | X380 | "French Southern Territories" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S381 | TF | 20 | X381 | "French Southern Territories" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S382 | TF | 21 | X382 | "French Southern Territories" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S383 | TF | 22 | X383 | "French Southern Territories" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S384 | TF | 26 | X384 | "French Southern Territories" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S385 | TF | 27 | X385 | "French Southern Territories" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S386 | TF | 28 | X386 | "French Southern Territories" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S387 | TF | 30 | X387 | "French Southern Territories" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S388 | YT | 4 | X388 | "Mayotte" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S389 | YT | 6 | X389 | "Mayotte" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S390 | YT | 8 | X390 | "Mayotte" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S391 | YT | 11 | X391 | "Mayotte" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S392 | YT | 22 | X392 | "Mayotte" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S393 | YT | 28 | X393 | "Mayotte" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S394 | RE | 3 | X394 | "Réunion" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S395 | RE | 4 | X395 | "Réunion" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S396 | RE | 6 | X396 | "Réunion" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S397 | RE | 8 | X397 | "Réunion" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S398 | RE | 14 | X398 | "Réunion" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S399 | RE | 21 | X399 | "Réunion" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S400 | RE | 22 | X400 | "Réunion" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S401 | RE | 28 | X401 | "Réunion" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S402 | CM | 28 | X402 | "Cameroon" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S403 | CF | 20 | X403 | "Central African Republic" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S404 | CF | 22 | X404 | "Central African Republic" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S405 | CF | 28 | X405 | "Central African Republic" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S406 | TD | 20 | X406 | "Chad" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S407 | TD | 22 | X407 | "Chad" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S408 | TD | 27 | X408 | "Chad" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S409 | CG | 12 | X409 | "Congo" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S410 | CG | 22 | X410 | "Congo" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S411 | CG | 28 | X411 | "Congo" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S412 | CD | 5 | X412 | "Democratic Republic of the Congo" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S413 | CD | 12 | X413 | "Democratic Republic of the Congo" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S414 | CD | 26 | X414 | "Democratic Republic of the Congo" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S415 | BJ | 22 | X415 | "Benin" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S416 | BF | 22 | X416 | "Burkina Faso" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S417 | CI | 4 | X417 | "Côte d'Ivoire" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S418 | CI | 22 | X418 | "Côte d'Ivoire" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S419 | CI | 28 | X419 | "Côte d'Ivoire" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S420 | GN | 5 | X420 | "Guinea" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S421 | GN | 20 | X421 | "Guinea" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S422 | GN | 22 | X422 | "Guinea" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S423 | ML | 5 | X423 | "Mali" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S424 | ML | 22 | X424 | "Mali" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S425 | NE | 5 | X425 | "Niger" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S426 | NE | 20 | X426 | "Niger" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S427 | NE | 22 | X427 | "Niger" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S428 | SN | 20 | X428 | "Senegal" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S429 | SN | 22 | X429 | "Senegal" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S430 | TG | 22 | X430 | "Togo" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S431 | GP | 4 | X431 | "Guadeloupe" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S432 | GP | 6 | X432 | "Guadeloupe" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S433 | GP | 8 | X433 | "Guadeloupe" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S434 | GP | 11 | X434 | "Guadeloupe" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S435 | GP | 22 | X435 | "Guadeloupe" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S436 | GP | 27 | X436 | "Guadeloupe" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S437 | HT | 22 | X437 | "Haiti" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S438 | MQ | 3 | X438 | "Martinique" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S439 | MQ | 4 | X439 | "Martinique" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S440 | MQ | 6 | X440 | "Martinique" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S441 | MQ | 11 | X441 | "Martinique" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S442 | MQ | 19 | X442 | "Martinique" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S443 | MQ | 20 | X443 | "Martinique" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S444 | MQ | 21 | X444 | "Martinique" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S445 | MQ | 22 | X445 | "Martinique" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S446 | MQ | 28 | X446 | "Martinique" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S447 | MQ | 30 | X447 | "Martinique" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S448 | BL | 1 | X448 | "Saint Barthélemy" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S449 | BL | 4 | X449 | "Saint Barthélemy" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S450 | BL | 8 | X450 | "Saint Barthélemy" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S451 | BL | 11 | X451 | "Saint Barthélemy" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S452 | BL | 13 | X452 | "Saint Barthélemy" country report environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S453 | BL | 14 | X453 | "Saint Barthélemy" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S454 | BL | 18 | X454 | "Saint Barthélemy" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S455 | BL | 19 | X455 | "Saint Barthélemy" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S456 | BL | 21 | X456 | "Saint Barthélemy" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S457 | BL | 22 | X457 | "Saint Barthélemy" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S458 | BL | 27 | X458 | "Saint Barthélemy" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S459 | BL | 28 | X459 | "Saint Barthélemy" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S460 | BL | 30 | X460 | "Saint Barthélemy" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S461 | MF | 1 | X461 | "Saint Martin" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S462 | MF | 4 | X462 | "Saint Martin" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S463 | MF | 6 | X463 | "Saint Martin" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S464 | MF | 8 | X464 | "Saint Martin" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S465 | MF | 11 | X465 | "Saint Martin" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S466 | MF | 14 | X466 | "Saint Martin" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S467 | MF | 17 | X467 | "Saint Martin" country report trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S468 | MF | 21 | X468 | "Saint Martin" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S469 | MF | 22 | X469 | "Saint Martin" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S470 | MF | 27 | X470 | "Saint Martin" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S471 | MF | 30 | X471 | "Saint Martin" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S472 | GF | 3 | X472 | "French Guiana" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S473 | GF | 4 | X473 | "French Guiana" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S474 | GF | 6 | X474 | "French Guiana" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S475 | GF | 7 | X475 | "French Guiana" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S476 | GF | 8 | X476 | "French Guiana" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S477 | GF | 11 | X477 | "French Guiana" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S478 | GF | 19 | X478 | "French Guiana" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S479 | GF | 21 | X479 | "French Guiana" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S480 | GF | 22 | X480 | "French Guiana" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S481 | GF | 27 | X481 | "French Guiana" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S482 | GF | 28 | X482 | "French Guiana" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S483 | PM | 3 | X483 | "Saint Pierre and Miquelon" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S484 | PM | 4 | X484 | "Saint Pierre and Miquelon" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S485 | PM | 6 | X485 | "Saint Pierre and Miquelon" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S486 | PM | 8 | X486 | "Saint Pierre and Miquelon" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S487 | PM | 11 | X487 | "Saint Pierre and Miquelon" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S488 | PM | 12 | X488 | "Saint Pierre and Miquelon" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S489 | PM | 14 | X489 | "Saint Pierre and Miquelon" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S490 | PM | 21 | X490 | "Saint Pierre and Miquelon" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S491 | PM | 22 | X491 | "Saint Pierre and Miquelon" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S492 | PM | 23 | X492 | "Saint Pierre and Miquelon" country report legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S493 | PM | 25 | X493 | "Saint Pierre and Miquelon" country report climate data site:wmo.int OR site:ipcc.ch OR site:metoffice.gov.uk |
+| S494 | PM | 26 | X494 | "Saint Pierre and Miquelon" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S495 | PM | 30 | X495 | "Saint Pierre and Miquelon" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S496 | BE | 12 | X496 | "Belgium" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S497 | BE | 19 | X497 | "Belgium" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S498 | BE | 22 | X498 | "Belgium" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S499 | LU | 22 | X499 | "Luxembourg" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S500 | MC | 17 | X500 | "Monaco" country report trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S501 | MC | 19 | X501 | "Monaco" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S502 | MC | 27 | X502 | "Monaco" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S503 | MC | 28 | X503 | "Monaco" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S504 | MC | 29 | X504 | "Monaco" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S505 | NC | 4 | X505 | "New Caledonia" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S506 | NC | 7 | X506 | "New Caledonia" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S507 | NC | 11 | X507 | "New Caledonia" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S508 | NC | 12 | X508 | "New Caledonia" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S509 | NC | 19 | X509 | "New Caledonia" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S510 | NC | 21 | X510 | "New Caledonia" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S511 | NC | 22 | X511 | "New Caledonia" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S512 | NC | 26 | X512 | "New Caledonia" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S513 | PF | 4 | X513 | "French Polynesia" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S514 | PF | 6 | X514 | "French Polynesia" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S515 | PF | 7 | X515 | "French Polynesia" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S516 | PF | 11 | X516 | "French Polynesia" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S517 | PF | 12 | X517 | "French Polynesia" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S518 | PF | 21 | X518 | "French Polynesia" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S519 | PF | 22 | X519 | "French Polynesia" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S520 | PF | 28 | X520 | "French Polynesia" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S521 | PF | 30 | X521 | "French Polynesia" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S522 | WF | 4 | X522 | "Wallis and Futuna Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S523 | WF | 6 | X523 | "Wallis and Futuna Islands" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S524 | WF | 7 | X524 | "Wallis and Futuna Islands" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S525 | WF | 11 | X525 | "Wallis and Futuna Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S526 | WF | 14 | X526 | "Wallis and Futuna Islands" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S527 | WF | 20 | X527 | "Wallis and Futuna Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S528 | WF | 21 | X528 | "Wallis and Futuna Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S529 | WF | 22 | X529 | "Wallis and Futuna Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S530 | WF | 26 | X530 | "Wallis and Futuna Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S531 | WF | 27 | X531 | "Wallis and Futuna Islands" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S532 | GQ | 12 | X532 | "Equatorial Guinea" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S533 | GQ | 21 | X533 | "Equatorial Guinea" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S534 | GQ | 22 | X534 | "Equatorial Guinea" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S535 | GQ | 26 | X535 | "Equatorial Guinea" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S536 | GQ | 27 | X536 | "Equatorial Guinea" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S537 | CU | 7 | X537 | "Cuba" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S538 | CU | 21 | X538 | "Cuba" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S539 | CU | 22 | X539 | "Cuba" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S540 | CU | 26 | X540 | "Cuba" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S541 | CU | 27 | X541 | "Cuba" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S542 | CU | 28 | X542 | "Cuba" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S543 | DO | 20 | X543 | "Dominican Republic" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S544 | PR | 5 | X544 | "Puerto Rico" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S545 | PR | 7 | X545 | "Puerto Rico" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S546 | PR | 8 | X546 | "Puerto Rico" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S547 | PR | 20 | X547 | "Puerto Rico" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S548 | SV | 4 | X548 | "El Salvador" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S549 | SV | 5 | X549 | "El Salvador" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S550 | SV | 21 | X550 | "El Salvador" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S551 | SV | 22 | X551 | "El Salvador" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S552 | GT | 22 | X552 | "Guatemala" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S553 | HN | 19 | X553 | "Honduras" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S554 | HN | 20 | X554 | "Honduras" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S555 | NI | 28 | X555 | "Nicaragua" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S556 | PA | 22 | X556 | "Panama" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S557 | CO | 10 | X557 | "Colombia" country report port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S558 | PY | 28 | X558 | "Paraguay" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S559 | UY | 5 | X559 | "Uruguay" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S560 | UY | 26 | X560 | "Uruguay" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S561 | VE | 21 | X561 | "Venezuela" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S562 | VE | 22 | X562 | "Venezuela" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S563 | VE | 24 | X563 | "Venezuela" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S564 | VE | 26 | X564 | "Venezuela" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S565 | MZ | 22 | X565 | "Mozambique" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S566 | MZ | 28 | X566 | "Mozambique" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S567 | AO | 12 | X567 | "Angola" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S568 | AO | 20 | X568 | "Angola" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S569 | AO | 22 | X569 | "Angola" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S570 | ST | 11 | X570 | "Sao Tome and Principe" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S571 | ST | 21 | X571 | "Sao Tome and Principe" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S572 | ST | 22 | X572 | "Sao Tome and Principe" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S573 | ST | 26 | X573 | "Sao Tome and Principe" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S574 | ST | 27 | X574 | "Sao Tome and Principe" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S575 | ST | 28 | X575 | "Sao Tome and Principe" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S576 | ST | 29 | X576 | "Sao Tome and Principe" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S577 | CV | 5 | X577 | "Cabo Verde" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S578 | CV | 19 | X578 | "Cabo Verde" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S579 | CV | 20 | X579 | "Cabo Verde" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S580 | CV | 22 | X580 | "Cabo Verde" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S581 | GW | 12 | X581 | "Guinea-Bissau" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S582 | GW | 22 | X582 | "Guinea-Bissau" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S583 | GW | 27 | X583 | "Guinea-Bissau" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S584 | TL | 21 | X584 | "Timor-Leste" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S585 | LY | 20 | X585 | "Libya" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S586 | SD | 21 | X586 | "Sudan" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S587 | SD | 28 | X587 | "Sudan" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S588 | EH | 2 | X588 | "Western Sahara" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S589 | EH | 4 | X589 | "Western Sahara" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S590 | EH | 5 | X590 | "Western Sahara" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S591 | EH | 6 | X591 | "Western Sahara" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S592 | EH | 7 | X592 | "Western Sahara" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S593 | EH | 8 | X593 | "Western Sahara" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S594 | EH | 11 | X594 | "Western Sahara" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S595 | EH | 12 | X595 | "Western Sahara" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S596 | EH | 14 | X596 | "Western Sahara" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S597 | EH | 15 | X597 | "Western Sahara" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S598 | EH | 18 | X598 | "Western Sahara" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S599 | EH | 19 | X599 | "Western Sahara" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S600 | EH | 20 | X600 | "Western Sahara" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S601 | EH | 21 | X601 | "Western Sahara" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S602 | EH | 22 | X602 | "Western Sahara" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S603 | EH | 26 | X603 | "Western Sahara" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S604 | EH | 27 | X604 | "Western Sahara" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S605 | EH | 28 | X605 | "Western Sahara" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S606 | EH | 30 | X606 | "Western Sahara" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S607 | MR | 28 | X607 | "Mauritania" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S608 | BH | 22 | X608 | "Bahrain" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S609 | BH | 28 | X609 | "Bahrain" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S610 | JO | 12 | X610 | "Jordan" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S611 | KW | 12 | X611 | "Kuwait" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S612 | KW | 21 | X612 | "Kuwait" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S613 | KW | 22 | X613 | "Kuwait" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S614 | OM | 12 | X614 | "Oman" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S615 | OM | 21 | X615 | "Oman" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S616 | OM | 22 | X616 | "Oman" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S617 | QA | 12 | X617 | "Qatar" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S618 | QA | 21 | X618 | "Qatar" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S619 | PS | 4 | X619 | "Palestine" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S620 | PS | 28 | X620 | "Palestine" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S621 | SY | 5 | X621 | "Syria" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S622 | SY | 10 | X622 | "Syria" country report port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S623 | SY | 24 | X623 | "Syria" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S624 | SY | 26 | X624 | "Syria" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S625 | SY | 28 | X625 | "Syria" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S626 | YE | 21 | X626 | "Yemen" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S627 | AW | 4 | X627 | "Aruba" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S628 | AW | 8 | X628 | "Aruba" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S629 | AW | 18 | X629 | "Aruba" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S630 | AW | 20 | X630 | "Aruba" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S631 | AW | 22 | X631 | "Aruba" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S632 | AW | 24 | X632 | "Aruba" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S633 | AW | 27 | X633 | "Aruba" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S634 | AW | 28 | X634 | "Aruba" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S635 | BQ | 2 | X635 | "Bonaire" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S636 | BQ | 4 | X636 | "Bonaire" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S637 | BQ | 6 | X637 | "Bonaire" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S638 | BQ | 8 | X638 | "Bonaire" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S639 | BQ | 11 | X639 | "Bonaire" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S640 | BQ | 13 | X640 | "Bonaire" country report environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S641 | BQ | 17 | X641 | "Bonaire" country report trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S642 | BQ | 19 | X642 | "Bonaire" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S643 | BQ | 20 | X643 | "Bonaire" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S644 | BQ | 21 | X644 | "Bonaire" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S645 | BQ | 22 | X645 | "Bonaire" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S646 | BQ | 24 | X646 | "Bonaire" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S647 | BQ | 27 | X647 | "Bonaire" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S648 | BQ | 28 | X648 | "Bonaire" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S649 | BQ | 30 | X649 | "Bonaire" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S650 | CW | 4 | X650 | "Curaçao" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S651 | CW | 6 | X651 | "Curaçao" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S652 | CW | 8 | X652 | "Curaçao" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S653 | CW | 12 | X653 | "Curaçao" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S654 | CW | 19 | X654 | "Curaçao" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S655 | CW | 21 | X655 | "Curaçao" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S656 | CW | 27 | X656 | "Curaçao" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S657 | SR | 21 | X657 | "Suriname" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S658 | KG | 5 | X658 | "Kyrgyzstan" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S659 | KG | 28 | X659 | "Kyrgyzstan" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S660 | TJ | 19 | X660 | "Tajikistan" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S661 | TM | 5 | X661 | "Turkmenistan" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S662 | TM | 21 | X662 | "Turkmenistan" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S663 | UZ | 10 | X663 | "Uzbekistan" country report port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S664 | BY | 5 | X664 | "Belarus" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S665 | BY | 19 | X665 | "Belarus" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S666 | RU | 22 | X666 | "Russia" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S667 | VA | 5 | X667 | "Holy See" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S668 | VA | 13 | X668 | "Holy See" country report environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S669 | VA | 19 | X669 | "Holy See" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S670 | VA | 20 | X670 | "Holy See" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S671 | VA | 28 | X671 | "Holy See" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S672 | VA | 29 | X672 | "Holy See" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S673 | SM | 12 | X673 | "San Marino" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S674 | SM | 19 | X674 | "San Marino" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S675 | SM | 22 | X675 | "San Marino" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S676 | SM | 28 | X676 | "San Marino" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S677 | SM | 29 | X677 | "San Marino" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S678 | NO | 12 | X678 | "Norway" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S679 | NO | 21 | X679 | "Norway" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S680 | NO | 22 | X680 | "Norway" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S681 | BV | 1 | X681 | "Bouvet Island" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S682 | BV | 2 | X682 | "Bouvet Island" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S683 | BV | 3 | X683 | "Bouvet Island" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S684 | BV | 4 | X684 | "Bouvet Island" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S685 | BV | 5 | X685 | "Bouvet Island" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S686 | BV | 7 | X686 | "Bouvet Island" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S687 | BV | 8 | X687 | "Bouvet Island" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S688 | BV | 11 | X688 | "Bouvet Island" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S689 | BV | 12 | X689 | "Bouvet Island" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S690 | BV | 14 | X690 | "Bouvet Island" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S691 | BV | 15 | X691 | "Bouvet Island" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S692 | BV | 18 | X692 | "Bouvet Island" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S693 | BV | 19 | X693 | "Bouvet Island" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S694 | BV | 20 | X694 | "Bouvet Island" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S695 | BV | 21 | X695 | "Bouvet Island" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S696 | BV | 22 | X696 | "Bouvet Island" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S697 | BV | 24 | X697 | "Bouvet Island" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S698 | BV | 26 | X698 | "Bouvet Island" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S699 | BV | 27 | X699 | "Bouvet Island" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S700 | BV | 28 | X700 | "Bouvet Island" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S701 | BV | 30 | X701 | "Bouvet Island" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S702 | SJ | 1 | X702 | "Svalbard and Jan Mayen Islands" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S703 | SJ | 2 | X703 | "Svalbard and Jan Mayen Islands" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S704 | SJ | 3 | X704 | "Svalbard and Jan Mayen Islands" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S705 | SJ | 4 | X705 | "Svalbard and Jan Mayen Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S706 | SJ | 5 | X706 | "Svalbard and Jan Mayen Islands" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S707 | SJ | 6 | X707 | "Svalbard and Jan Mayen Islands" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S708 | SJ | 7 | X708 | "Svalbard and Jan Mayen Islands" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S709 | SJ | 8 | X709 | "Svalbard and Jan Mayen Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S710 | SJ | 11 | X710 | "Svalbard and Jan Mayen Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S711 | SJ | 12 | X711 | "Svalbard and Jan Mayen Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S712 | SJ | 14 | X712 | "Svalbard and Jan Mayen Islands" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S713 | SJ | 16 | X713 | "Svalbard and Jan Mayen Islands" country report telecommunications site:itu.int OR site:internetsociety.org |
+| S714 | SJ | 17 | X714 | "Svalbard and Jan Mayen Islands" country report trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S715 | SJ | 19 | X715 | "Svalbard and Jan Mayen Islands" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S716 | SJ | 20 | X716 | "Svalbard and Jan Mayen Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S717 | SJ | 21 | X717 | "Svalbard and Jan Mayen Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S718 | SJ | 22 | X718 | "Svalbard and Jan Mayen Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S719 | SJ | 23 | X719 | "Svalbard and Jan Mayen Islands" country report legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S720 | SJ | 25 | X720 | "Svalbard and Jan Mayen Islands" country report climate data site:wmo.int OR site:ipcc.ch OR site:metoffice.gov.uk |
+| S721 | SJ | 26 | X721 | "Svalbard and Jan Mayen Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S722 | SJ | 27 | X722 | "Svalbard and Jan Mayen Islands" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S723 | SJ | 28 | X723 | "Svalbard and Jan Mayen Islands" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S724 | SJ | 29 | X724 | "Svalbard and Jan Mayen Islands" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S725 | SJ | 30 | X725 | "Svalbard and Jan Mayen Islands" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S726 | DK | 26 | X726 | "Denmark" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S727 | GL | 7 | X727 | "Greenland" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S728 | GL | 12 | X728 | "Greenland" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S729 | GL | 19 | X729 | "Greenland" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S730 | GL | 20 | X730 | "Greenland" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S731 | GL | 21 | X731 | "Greenland" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S732 | GL | 22 | X732 | "Greenland" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S733 | GL | 24 | X733 | "Greenland" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S734 | GL | 26 | X734 | "Greenland" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S735 | GL | 28 | X735 | "Greenland" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S736 | GL | 30 | X736 | "Greenland" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S737 | FO | 4 | X737 | "Faroe Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S738 | FO | 7 | X738 | "Faroe Islands" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S739 | FO | 11 | X739 | "Faroe Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S740 | FO | 12 | X740 | "Faroe Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S741 | FO | 13 | X741 | "Faroe Islands" country report environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S742 | FO | 14 | X742 | "Faroe Islands" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S743 | FO | 15 | X743 | "Faroe Islands" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S744 | FO | 18 | X744 | "Faroe Islands" country report water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S745 | FO | 19 | X745 | "Faroe Islands" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S746 | FO | 20 | X746 | "Faroe Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S747 | FO | 21 | X747 | "Faroe Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S748 | FO | 22 | X748 | "Faroe Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S749 | FO | 26 | X749 | "Faroe Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S750 | FO | 27 | X750 | "Faroe Islands" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S751 | FO | 28 | X751 | "Faroe Islands" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S752 | SE | 12 | X752 | "Sweden" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S753 | AX | 1 | X753 | "Åland Islands" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S754 | AX | 2 | X754 | "Åland Islands" country report election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S755 | AX | 3 | X755 | "Åland Islands" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S756 | AX | 4 | X756 | "Åland Islands" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S757 | AX | 5 | X757 | "Åland Islands" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S758 | AX | 6 | X758 | "Åland Islands" country report legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S759 | AX | 7 | X759 | "Åland Islands" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S760 | AX | 8 | X760 | "Åland Islands" country report bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S761 | AX | 11 | X761 | "Åland Islands" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S762 | AX | 12 | X762 | "Åland Islands" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S763 | AX | 13 | X763 | "Åland Islands" country report environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S764 | AX | 14 | X764 | "Åland Islands" country report health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S765 | AX | 15 | X765 | "Åland Islands" country report emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S766 | AX | 19 | X766 | "Åland Islands" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S767 | AX | 20 | X767 | "Åland Islands" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S768 | AX | 21 | X768 | "Åland Islands" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S769 | AX | 22 | X769 | "Åland Islands" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S770 | AX | 26 | X770 | "Åland Islands" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S771 | AX | 27 | X771 | "Åland Islands" country report occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S772 | AX | 28 | X772 | "Åland Islands" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S773 | AX | 29 | X773 | "Åland Islands" country report disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S774 | AX | 30 | X774 | "Åland Islands" e-government digital strategy site:publicadministration.un.org OR site:undp.org OR site:worldbank.org |
+| S775 | SO | 22 | X775 | "Somalia" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S776 | MO | 1 | X776 | "Macao" country report protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S777 | MO | 19 | X777 | "Macao" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S778 | MO | 21 | X778 | "Macao" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S779 | MO | 22 | X779 | "Macao" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S780 | KP | 3 | X780 | "Democratic People's Republic of Korea" country report labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S781 | KP | 4 | X781 | "Democratic People's Republic of Korea" country report criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S782 | KP | 5 | X782 | "Democratic People's Republic of Korea" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S783 | KP | 7 | X783 | "Democratic People's Republic of Korea" country report economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S784 | KP | 11 | X784 | "Democratic People's Republic of Korea" railways transport site:indexmundi.com OR site:worlddata.info OR site:uic.org |
+| S785 | KP | 12 | X785 | "Democratic People's Republic of Korea" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S786 | KP | 17 | X786 | "Democratic People's Republic of Korea" country report trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S787 | KP | 19 | X787 | "Democratic People's Republic of Korea" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S788 | KP | 20 | X788 | "Democratic People's Republic of Korea" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S789 | KP | 22 | X789 | "Democratic People's Republic of Korea" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S790 | KP | 26 | X790 | "Democratic People's Republic of Korea" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S791 | KP | 28 | X791 | "Democratic People's Republic of Korea" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S792 | KR | 12 | X792 | "Republic of Korea" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S793 | KR | 21 | X793 | "Republic of Korea" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S794 | KR | 26 | X794 | "Republic of Korea" disaster risk financing insurance site:gfdrr.org OR site:insuresilience.org OR site:undp.org OR site:adb.org OR site:worldbank.org |
+| S795 | KR | 28 | X795 | "Republic of Korea" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S796 | BN | 22 | X796 | "Brunei" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S797 | LA | 20 | X797 | "Laos" mass gatherings festivals site:who.int OR site:paho.org OR site:gov.uk OR site:travel.gc.ca |
+| S798 | LA | 22 | X798 | "Laos" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S799 | MM | 5 | X799 | "Myanmar" country report company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S800 | MM | 12 | X800 | "Myanmar" infrastructure adaptation resilience site:adb.org OR site:greenclimate.fund OR site:undp.org OR site:worldbank.org |
+| S801 | AF | 21 | X801 | "Afghanistan" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S802 | AF | 24 | X802 | "Afghanistan" country report population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S803 | BD | 28 | X803 | "Bangladesh" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S804 | IR | 21 | X804 | "Iran" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S805 | IR | 22 | X805 | "Iran" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S806 | NP | 10 | X806 | "Nepal" country report port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S807 | AM | 10 | X807 | "Armenia" country report port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S808 | AM | 28 | X808 | "Armenia" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S809 | CY | 22 | X809 | "Cyprus" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S810 | CY | 28 | X810 | "Cyprus" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S811 | IL | 22 | X811 | "Israel" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S812 | SK | 19 | X812 | "Slovakia" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S813 | EE | 22 | X813 | "Estonia" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S814 | EE | 28 | X814 | "Estonia" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S815 | FI | 21 | X815 | "Finland" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S816 | IS | 21 | X816 | "Iceland" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S817 | IS | 22 | X817 | "Iceland" fact-checking media and information literacy site:unesco.org OR site:poynter.org OR site:edmo.eu OR site:dw.com |
+| S818 | LT | 28 | X818 | "Lithuania" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S819 | AD | 19 | X819 | "Andorra" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S820 | AD | 28 | X820 | "Andorra" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| S821 | BA | 10 | X821 | "Bosnia and Herzegovina" country report port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S822 | BA | 19 | X822 | "Bosnia and Herzegovina" building regulations building code site:worldbank.org OR site:gfdrr.org OR site:iccsafe.org OR site:paclii.org |
+| S823 | BA | 21 | X823 | "Bosnia and Herzegovina" rumour misinformation infodemic management site:ifrc.org OR site:who.int OR site:unicef.org OR site:unesco.org |
+| S824 | RS | 28 | X824 | "Serbia" business continuity planning private sector resilience site:undrr.org OR site:adpc.net OR site:ilo.org OR site:preventionweb.net OR site:undp.org |
+| L1 | IO | 1 | X1 | "Chagos" community violence prevention site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L2 | IO | 2 | X2 | "Chagos" election results commission site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L3 | IO | 4 | X3 | "Chagos" crime statistics police site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L4 | IO | 5 | X4 | "Chagos" company registry site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L5 | IO | 7 | X5 | "Chagos" financial stability report site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L6 | IO | 8 | X6 | "Chagos" foreign affairs diplomatic protocol site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L7 | IO | 11 | X7 | "Chagos" railway transport plan site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L8 | IO | 12 | X8 | "Chagos" infrastructure resilience site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L9 | IO | 14 | X9 | "Chagos" public health surveillance site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L10 | IO | 15 | X10 | "Chagos" disaster emergency management site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L11 | IO | 19 | X11 | "Chagos" building code construction permits site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L12 | IO | 20 | X12 | "Chagos" event permit public gatherings safety site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L13 | IO | 21 | X13 | "Chagos" disinformation false information site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L14 | IO | 22 | X14 | "Chagos" media literacy fact checking site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L15 | IO | 24 | X15 | "Chagos" population census site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L16 | IO | 26 | X16 | "Chagos" disaster risk insurance site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L17 | IO | 27 | X17 | "Chagos" occupational health safety site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L18 | IO | 28 | X18 | "Chagos" business continuity plan site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L19 | IO | 30 | X19 | "Chagos" artificial intelligence strategy site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| L20 | ER | 5 | X20 | "Eritrea" company registry site:shabait.com |
+| L21 | ER | 7 | X21 | "Eritrea" financial stability report site:shabait.com |
+| L22 | ER | 12 | X22 | "Eritrea" infrastructure resilience site:shabait.com |
+| L23 | ER | 20 | X23 | "Eritrea" event permit public gatherings safety site:shabait.com |
+| L24 | ER | 22 | X24 | "Eritrea" media literacy fact checking site:shabait.com |
+| L25 | ER | 26 | X25 | "Eritrea" disaster risk insurance site:shabait.com |
+| L26 | ER | 28 | X26 | "Eritrea" business continuity plan site:shabait.com |
+| L27 | RW | 22 | X27 | "Rwanda" media literacy fact checking site:gov.rw |
+| L28 | SC | 11 | X28 | "Seychelles" railway transport plan site:gov.sc |
+| L29 | SC | 20 | X29 | "Seychelles" event permit public gatherings safety site:gov.sc |
+| L30 | SC | 22 | X30 | "Seychelles" media literacy fact checking site:gov.sc |
+| L31 | ZM | 12 | X31 | "Zambia" infrastructure resilience site:gov.zm |
+| L32 | ZM | 22 | X32 | "Zambia" media literacy fact checking site:gov.zm |
+| L33 | BW | 12 | X33 | "Botswana" infrastructure resilience site:gov.bw |
+| L34 | SZ | 12 | X34 | "Eswatini" infrastructure resilience site:gov.sz |
+| L35 | SZ | 20 | X35 | "Eswatini" event permit public gatherings safety site:gov.sz |
+| L36 | SZ | 22 | X36 | "Eswatini" media literacy fact checking site:gov.sz |
+| L37 | NA | 28 | X37 | "Namibia" business continuity plan site:gov.na |
+| L38 | GM | 12 | X38 | "Gambia" infrastructure resilience site:gov.gm |
+| L39 | GM | 20 | X39 | "Gambia" event permit public gatherings safety site:gov.gm |
+| L40 | LR | 12 | X40 | "Liberia" infrastructure resilience site:gov.lr |
+| L41 | NG | 12 | X41 | "Nigeria" infrastructure resilience site:gov.ng |
+| L42 | SH | 8 | X42 | "Saint Helena" foreign affairs diplomatic protocol site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| L43 | SH | 20 | X43 | "Saint Helena" event permit public gatherings safety site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| L44 | SH | 21 | X44 | "Saint Helena" disinformation false information site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| L45 | SH | 26 | X45 | "Saint Helena" disaster risk insurance site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| L46 | SH | 27 | X46 | "Saint Helena" occupational health safety site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| L47 | AI | 8 | X47 | "Anguilla" foreign affairs diplomatic protocol site:gov.ai |
+| L48 | AI | 11 | X48 | "Anguilla" railway transport plan site:gov.ai |
+| L49 | AI | 13 | X49 | "Anguilla" environment monitoring pollution site:gov.ai |
+| L50 | AI | 21 | X50 | "Anguilla" disinformation false information site:gov.ai |
+| L51 | AI | 22 | X51 | "Anguilla" media literacy fact checking site:gov.ai |
+| L52 | AI | 28 | X52 | "Anguilla" business continuity plan site:gov.ai |
+| L53 | AG | 11 | X53 | "Antigua and Barbuda" railway transport plan site:gov.ag |
+| L54 | AG | 12 | X54 | "Antigua and Barbuda" infrastructure resilience site:gov.ag |
+| L55 | AG | 21 | X55 | "Antigua and Barbuda" disinformation false information site:gov.ag |
+| L56 | AG | 22 | X56 | "Antigua and Barbuda" media literacy fact checking site:gov.ag |
+| L57 | BS | 21 | X57 | "Bahamas" disinformation false information site:bahamas.gov.bs |
+| L58 | BB | 22 | X58 | "Barbados" media literacy fact checking site:gov.bb |
+| L59 | BB | 30 | X59 | "Barbados" artificial intelligence strategy site:gov.bb |
+| L60 | VG | 2 | X60 | "British Virgin Islands" election results commission site:bvi.gov.vg |
+| L61 | VG | 4 | X61 | "British Virgin Islands" crime statistics police site:bvi.gov.vg |
+| L62 | VG | 11 | X62 | "British Virgin Islands" railway transport plan site:bvi.gov.vg |
+| L63 | VG | 20 | X63 | "British Virgin Islands" event permit public gatherings safety site:bvi.gov.vg |
+| L64 | VG | 21 | X64 | "British Virgin Islands" disinformation false information site:bvi.gov.vg |
+| L65 | VG | 22 | X65 | "British Virgin Islands" media literacy fact checking site:bvi.gov.vg |
+| L66 | VG | 27 | X66 | "British Virgin Islands" occupational health safety site:bvi.gov.vg |
+| L67 | KY | 8 | X67 | "Cayman Islands" foreign affairs diplomatic protocol site:gov.ky |
+| L68 | KY | 11 | X68 | "Cayman Islands" railway transport plan site:gov.ky |
+| L69 | KY | 20 | X69 | "Cayman Islands" event permit public gatherings safety site:gov.ky |
+| L70 | KY | 22 | X70 | "Cayman Islands" media literacy fact checking site:gov.ky |
+| L71 | DM | 11 | X71 | "Dominica" railway transport plan site:gov.dm |
+| L72 | DM | 21 | X72 | "Dominica" disinformation false information site:gov.dm |
+| L73 | DM | 22 | X73 | "Dominica" media literacy fact checking site:gov.dm |
+| L74 | GD | 11 | X74 | "Grenada" railway transport plan site:gov.gd |
+| L75 | GD | 20 | X75 | "Grenada" event permit public gatherings safety site:gov.gd |
+| L76 | GD | 21 | X76 | "Grenada" disinformation false information site:gov.gd |
+| L77 | MS | 11 | X77 | "Montserrat" railway transport plan site:gov.ms |
+| L78 | MS | 16 | X78 | "Montserrat" telecommunications regulator site:gov.ms |
+| L79 | MS | 20 | X79 | "Montserrat" event permit public gatherings safety site:gov.ms |
+| L80 | MS | 21 | X80 | "Montserrat" disinformation false information site:gov.ms |
+| L81 | MS | 22 | X81 | "Montserrat" media literacy fact checking site:gov.ms |
+| L82 | KN | 11 | X82 | "Saint Kitts and Nevis" railway transport plan site:gov.kn |
+| L83 | LC | 22 | X83 | "Saint Lucia" media literacy fact checking site:govt.lc |
+| L84 | VC | 11 | X84 | "Saint Vincent and the Grenadines" railway transport plan site:gov.vc |
+| L85 | VC | 21 | X85 | "Saint Vincent and the Grenadines" disinformation false information site:gov.vc |
+| L86 | SX | 4 | X86 | "Sint Maarten (Dutch part)" crime statistics police site:sintmaartengov.org |
+| L87 | SX | 6 | X87 | "Sint Maarten (Dutch part)" court judgments database site:sintmaartengov.org |
+| L88 | SX | 20 | X88 | "Sint Maarten (Dutch part)" event permit public gatherings safety site:sintmaartengov.org |
+| L89 | SX | 21 | X89 | "Sint Maarten (Dutch part)" disinformation false information site:sintmaartengov.org |
+| L90 | SX | 22 | X90 | "Sint Maarten (Dutch part)" media literacy fact checking site:sintmaartengov.org |
+| L91 | SX | 27 | X91 | "Sint Maarten (Dutch part)" occupational health safety site:sintmaartengov.org |
+| L92 | SX | 28 | X92 | "Sint Maarten (Dutch part)" business continuity plan site:sintmaartengov.org |
+| L93 | TT | 11 | X93 | "Trinidad and Tobago" railway transport plan site:gov.tt |
+| L94 | TT | 21 | X94 | "Trinidad and Tobago" disinformation false information site:gov.tt |
+| L95 | TT | 26 | X95 | "Trinidad and Tobago" disaster risk insurance site:gov.tt |
+| L96 | TC | 3 | X96 | "Turks and Caicos Islands" labour disputes strikes site:gov.tc |
+| L97 | TC | 12 | X97 | "Turks and Caicos Islands" infrastructure resilience site:gov.tc |
+| L98 | TC | 20 | X98 | "Turks and Caicos Islands" event permit public gatherings safety site:gov.tc |
+| L99 | TC | 22 | X99 | "Turks and Caicos Islands" media literacy fact checking site:gov.tc |
+| L100 | TC | 26 | X100 | "Turks and Caicos Islands" disaster risk insurance site:gov.tc |
+| L101 | TC | 30 | X101 | "Turks and Caicos Islands" artificial intelligence strategy site:gov.tc |
+| L102 | VI | 2 | X102 | "United States Virgin Islands" election results commission site:vi.gov |
+| L103 | VI | 8 | X103 | "United States Virgin Islands" foreign affairs diplomatic protocol site:vi.gov |
+| L104 | VI | 11 | X104 | "United States Virgin Islands" railway transport plan site:vi.gov |
+| L105 | VI | 12 | X105 | "United States Virgin Islands" infrastructure resilience site:vi.gov |
+| L106 | VI | 17 | X106 | "United States Virgin Islands" customs trade statistics site:vi.gov |
+| L107 | VI | 22 | X107 | "United States Virgin Islands" media literacy fact checking site:vi.gov |
+| L108 | VI | 23 | X108 | "United States Virgin Islands" laws legislation gazette site:vi.gov |
+| L109 | VI | 28 | X109 | "United States Virgin Islands" business continuity plan site:vi.gov |
+| L110 | BZ | 21 | X110 | "Belize" disinformation false information site:gov.bz |
+| L111 | BZ | 22 | X111 | "Belize" media literacy fact checking site:gov.bz |
+| L112 | FK | 4 | X112 | "Falkland Islands" crime statistics police site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| L113 | FK | 12 | X113 | "Falkland Islands" infrastructure resilience site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| L114 | FK | 20 | X114 | "Falkland Islands" event permit public gatherings safety site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| L115 | FK | 21 | X115 | "Falkland Islands" disinformation false information site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| L116 | FK | 22 | X116 | "Falkland Islands" media literacy fact checking site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| L117 | FK | 26 | X117 | "Falkland Islands" disaster risk insurance site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| L118 | FK | 30 | X118 | "Falkland Islands" artificial intelligence strategy site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| L119 | GS | 1 | X119 | "South Georgia" community violence prevention site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L120 | GS | 3 | X120 | "South Georgia" labour disputes strikes site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L121 | GS | 5 | X121 | "South Georgia" company registry site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L122 | GS | 6 | X122 | "South Georgia" court judgments database site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L123 | GS | 7 | X123 | "South Georgia" financial stability report site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L124 | GS | 8 | X124 | "South Georgia" foreign affairs diplomatic protocol site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L125 | GS | 12 | X125 | "South Georgia" infrastructure resilience site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L126 | GS | 19 | X126 | "South Georgia" building code construction permits site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L127 | GS | 20 | X127 | "South Georgia" event permit public gatherings safety site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L128 | GS | 21 | X128 | "South Georgia" disinformation false information site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L129 | GS | 22 | X129 | "South Georgia" media literacy fact checking site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L130 | GS | 26 | X130 | "South Georgia" disaster risk insurance site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L131 | GS | 27 | X131 | "South Georgia" occupational health safety site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L132 | GS | 28 | X132 | "South Georgia" business continuity plan site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L133 | GS | 30 | X133 | "South Georgia" artificial intelligence strategy site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| L134 | BM | 8 | X134 | "Bermuda" foreign affairs diplomatic protocol site:gov.bm |
+| L135 | BM | 12 | X135 | "Bermuda" infrastructure resilience site:gov.bm |
+| L136 | BM | 22 | X136 | "Bermuda" media literacy fact checking site:gov.bm |
+| L137 | US | 11 | X137 | "United States of America" railway transport plan site:gov |
+| L138 | AQ | 1 | X138 | "Antarctic" community violence prevention site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L139 | AQ | 3 | X139 | "Antarctic" labour disputes strikes site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L140 | AQ | 4 | X140 | "Antarctic" crime statistics police site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L141 | AQ | 5 | X141 | "Antarctic" company registry site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L142 | AQ | 7 | X142 | "Antarctic" financial stability report site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L143 | AQ | 12 | X143 | "Antarctic" infrastructure resilience site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L144 | AQ | 14 | X144 | "Antarctic" public health surveillance site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L145 | AQ | 19 | X145 | "Antarctic" building code construction permits site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L146 | AQ | 20 | X146 | "Antarctic" event permit public gatherings safety site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L147 | AQ | 21 | X147 | "Antarctic" disinformation false information site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L148 | AQ | 22 | X148 | "Antarctic" media literacy fact checking site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L149 | AQ | 24 | X149 | "Antarctic" population census site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L150 | AQ | 26 | X150 | "Antarctic" disaster risk insurance site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L151 | AQ | 28 | X151 | "Antarctic" business continuity plan site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L152 | AQ | 30 | X152 | "Antarctic" artificial intelligence strategy site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| L153 | LK | 20 | X153 | "Sri Lanka" event permit public gatherings safety site:gov.lk |
+| L154 | GG | 4 | X154 | "Guernsey" crime statistics police site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L155 | GG | 8 | X155 | "Guernsey" foreign affairs diplomatic protocol site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L156 | GG | 12 | X156 | "Guernsey" infrastructure resilience site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L157 | GG | 14 | X157 | "Guernsey" public health surveillance site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L158 | GG | 15 | X158 | "Guernsey" disaster emergency management site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L159 | GG | 18 | X159 | "Guernsey" water quality drinking site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L160 | GG | 20 | X160 | "Guernsey" event permit public gatherings safety site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L161 | GG | 21 | X161 | "Guernsey" disinformation false information site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L162 | GG | 22 | X162 | "Guernsey" media literacy fact checking site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L163 | GG | 29 | X163 | "Guernsey" disaster evaluation lessons learned site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| L164 | IE | 12 | X164 | "Ireland" infrastructure resilience site:gov.ie |
+| L165 | IE | 19 | X165 | "Ireland" building code construction permits site:gov.ie |
+| L166 | IM | 8 | X166 | "Isle of Man" foreign affairs diplomatic protocol site:gov.im |
+| L167 | IM | 15 | X167 | "Isle of Man" disaster emergency management site:gov.im |
+| L168 | IM | 21 | X168 | "Isle of Man" disinformation false information site:gov.im |
+| L169 | IM | 22 | X169 | "Isle of Man" media literacy fact checking site:gov.im |
+| L170 | IM | 29 | X170 | "Isle of Man" disaster evaluation lessons learned site:gov.im |
+| L171 | JE | 2 | X171 | "Jersey" election results commission site:gov.je |
+| L172 | JE | 22 | X172 | "Jersey" media literacy fact checking site:gov.je |
+| L173 | JE | 26 | X173 | "Jersey" disaster risk insurance site:gov.je |
+| L174 | GI | 12 | X174 | "Gibraltar" infrastructure resilience site:gibraltar.gov.gi |
+| L175 | GI | 15 | X175 | "Gibraltar" disaster emergency management site:gibraltar.gov.gi |
+| L176 | GI | 20 | X176 | "Gibraltar" event permit public gatherings safety site:gibraltar.gov.gi |
+| L177 | GI | 22 | X177 | "Gibraltar" media literacy fact checking site:gibraltar.gov.gi |
+| L178 | GI | 30 | X178 | "Gibraltar" artificial intelligence strategy site:gibraltar.gov.gi |
+| L179 | MT | 12 | X179 | "Malta" infrastructure resilience site:gov.mt |
+| L180 | CX | 1 | X180 | "Christmas Island" community violence prevention site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L181 | CX | 4 | X181 | "Christmas Island" crime statistics police site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L182 | CX | 5 | X182 | "Christmas Island" company registry site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L183 | CX | 6 | X183 | "Christmas Island" court judgments database site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L184 | CX | 7 | X184 | "Christmas Island" financial stability report site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L185 | CX | 8 | X185 | "Christmas Island" foreign affairs diplomatic protocol site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L186 | CX | 11 | X186 | "Christmas Island" railway transport plan site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L187 | CX | 21 | X187 | "Christmas Island" disinformation false information site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L188 | CX | 22 | X188 | "Christmas Island" media literacy fact checking site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L189 | CX | 26 | X189 | "Christmas Island" disaster risk insurance site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L190 | CX | 27 | X190 | "Christmas Island" occupational health safety site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L191 | CX | 30 | X191 | "Christmas Island" artificial intelligence strategy site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L192 | CC | 4 | X192 | "Cocos Keeling" crime statistics police site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L193 | CC | 6 | X193 | "Cocos Keeling" court judgments database site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L194 | CC | 8 | X194 | "Cocos Keeling" foreign affairs diplomatic protocol site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L195 | CC | 11 | X195 | "Cocos Keeling" railway transport plan site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L196 | CC | 20 | X196 | "Cocos Keeling" event permit public gatherings safety site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L197 | CC | 21 | X197 | "Cocos Keeling" disinformation false information site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L198 | CC | 22 | X198 | "Cocos Keeling" media literacy fact checking site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L199 | CC | 26 | X199 | "Cocos Keeling" disaster risk insurance site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| L200 | HM | 1 | X200 | "Heard Island" community violence prevention site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L201 | HM | 2 | X201 | "Heard Island" election results commission site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L202 | HM | 3 | X202 | "Heard Island" labour disputes strikes site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L203 | HM | 4 | X203 | "Heard Island" crime statistics police site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L204 | HM | 5 | X204 | "Heard Island" company registry site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L205 | HM | 6 | X205 | "Heard Island" court judgments database site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L206 | HM | 7 | X206 | "Heard Island" financial stability report site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L207 | HM | 8 | X207 | "Heard Island" foreign affairs diplomatic protocol site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L208 | HM | 11 | X208 | "Heard Island" railway transport plan site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L209 | HM | 12 | X209 | "Heard Island" infrastructure resilience site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L210 | HM | 15 | X210 | "Heard Island" disaster emergency management site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L211 | HM | 18 | X211 | "Heard Island" water quality drinking site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L212 | HM | 19 | X212 | "Heard Island" building code construction permits site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L213 | HM | 20 | X213 | "Heard Island" event permit public gatherings safety site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L214 | HM | 21 | X214 | "Heard Island" disinformation false information site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L215 | HM | 22 | X215 | "Heard Island" media literacy fact checking site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L216 | HM | 24 | X216 | "Heard Island" population census site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L217 | HM | 26 | X217 | "Heard Island" disaster risk insurance site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L218 | HM | 27 | X218 | "Heard Island" occupational health safety site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L219 | HM | 28 | X219 | "Heard Island" business continuity plan site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L220 | HM | 29 | X220 | "Heard Island" disaster evaluation lessons learned site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L221 | HM | 30 | X221 | "Heard Island" artificial intelligence strategy site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| L222 | NF | 1 | X222 | "Norfolk Island" community violence prevention site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L223 | NF | 3 | X223 | "Norfolk Island" labour disputes strikes site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L224 | NF | 4 | X224 | "Norfolk Island" crime statistics police site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L225 | NF | 5 | X225 | "Norfolk Island" company registry site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L226 | NF | 8 | X226 | "Norfolk Island" foreign affairs diplomatic protocol site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L227 | NF | 11 | X227 | "Norfolk Island" railway transport plan site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L228 | NF | 12 | X228 | "Norfolk Island" infrastructure resilience site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L229 | NF | 21 | X229 | "Norfolk Island" disinformation false information site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L230 | NF | 22 | X230 | "Norfolk Island" media literacy fact checking site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L231 | NF | 26 | X231 | "Norfolk Island" disaster risk insurance site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L232 | NF | 30 | X232 | "Norfolk Island" artificial intelligence strategy site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| L233 | FJ | 22 | X233 | "Fiji" media literacy fact checking site:gov.fj |
+| L234 | PG | 20 | X234 | "Papua New Guinea" event permit public gatherings safety site:gov.pg |
+| L235 | VU | 11 | X235 | "Vanuatu" railway transport plan site:gov.vu |
+| L236 | VU | 20 | X236 | "Vanuatu" event permit public gatherings safety site:gov.vu |
+| L237 | VU | 22 | X237 | "Vanuatu" media literacy fact checking site:gov.vu |
+| L238 | GU | 1 | X238 | "Guam" community violence prevention site:guam.gov |
+| L239 | GU | 7 | X239 | "Guam" financial stability report site:guam.gov |
+| L240 | GU | 8 | X240 | "Guam" foreign affairs diplomatic protocol site:guam.gov |
+| L241 | GU | 12 | X241 | "Guam" infrastructure resilience site:guam.gov |
+| L242 | GU | 20 | X242 | "Guam" event permit public gatherings safety site:guam.gov |
+| L243 | GU | 21 | X243 | "Guam" disinformation false information site:guam.gov |
+| L244 | GU | 22 | X244 | "Guam" media literacy fact checking site:guam.gov |
+| L245 | GU | 26 | X245 | "Guam" disaster risk insurance site:guam.gov |
+| L246 | KI | 7 | X246 | "Kiribati" financial stability report site:gov.ki |
+| L247 | KI | 20 | X247 | "Kiribati" event permit public gatherings safety site:gov.ki |
+| L248 | KI | 21 | X248 | "Kiribati" disinformation false information site:gov.ki |
+| L249 | KI | 22 | X249 | "Kiribati" media literacy fact checking site:gov.ki |
+| L250 | MH | 11 | X250 | "Marshall Islands" railway transport plan site:gov.mh |
+| L251 | MH | 20 | X251 | "Marshall Islands" event permit public gatherings safety site:gov.mh |
+| L252 | MH | 21 | X252 | "Marshall Islands" disinformation false information site:gov.mh |
+| L253 | MH | 22 | X253 | "Marshall Islands" media literacy fact checking site:gov.mh |
+| L254 | FM | 3 | X254 | "Micronesia (Federated States of)" labour disputes strikes site:gov.fm |
+| L255 | FM | 12 | X255 | "Micronesia (Federated States of)" infrastructure resilience site:gov.fm |
+| L256 | FM | 20 | X256 | "Micronesia (Federated States of)" event permit public gatherings safety site:gov.fm |
+| L257 | FM | 21 | X257 | "Micronesia (Federated States of)" disinformation false information site:gov.fm |
+| L258 | FM | 22 | X258 | "Micronesia (Federated States of)" media literacy fact checking site:gov.fm |
+| L259 | NR | 3 | X259 | "Naoero" labour disputes strikes site:gov.nr |
+| L260 | NR | 12 | X260 | "Naoero" infrastructure resilience site:gov.nr |
+| L261 | NR | 21 | X261 | "Naoero" disinformation false information site:gov.nr |
+| L262 | NR | 22 | X262 | "Naoero" media literacy fact checking site:gov.nr |
+| L263 | NR | 28 | X263 | "Naoero" business continuity plan site:gov.nr |
+| L264 | NR | 29 | X264 | "Naoero" disaster evaluation lessons learned site:gov.nr |
+| L265 | MP | 1 | X265 | "Northern Mariana Islands" community violence prevention site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L266 | MP | 3 | X266 | "Northern Mariana Islands" labour disputes strikes site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L267 | MP | 4 | X267 | "Northern Mariana Islands" crime statistics police site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L268 | MP | 8 | X268 | "Northern Mariana Islands" foreign affairs diplomatic protocol site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L269 | MP | 12 | X269 | "Northern Mariana Islands" infrastructure resilience site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L270 | MP | 20 | X270 | "Northern Mariana Islands" event permit public gatherings safety site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L271 | MP | 21 | X271 | "Northern Mariana Islands" disinformation false information site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L272 | MP | 22 | X272 | "Northern Mariana Islands" media literacy fact checking site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L273 | MP | 28 | X273 | "Northern Mariana Islands" business continuity plan site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L274 | MP | 30 | X274 | "Northern Mariana Islands" artificial intelligence strategy site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| L275 | PW | 5 | X275 | "Palau" company registry site:palaugov.pw |
+| L276 | PW | 20 | X276 | "Palau" event permit public gatherings safety site:palaugov.pw |
+| L277 | PW | 21 | X277 | "Palau" disinformation false information site:palaugov.pw |
+| L278 | PW | 22 | X278 | "Palau" media literacy fact checking site:palaugov.pw |
+| L279 | PW | 28 | X279 | "Palau" business continuity plan site:palaugov.pw |
+| L280 | UM | 1 | X280 | "Pacific Remote Islands" community violence prevention site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L281 | UM | 2 | X281 | "Pacific Remote Islands" election results commission site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L282 | UM | 3 | X282 | "Pacific Remote Islands" labour disputes strikes site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L283 | UM | 4 | X283 | "Pacific Remote Islands" crime statistics police site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L284 | UM | 5 | X284 | "Pacific Remote Islands" company registry site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L285 | UM | 6 | X285 | "Pacific Remote Islands" court judgments database site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L286 | UM | 7 | X286 | "Pacific Remote Islands" financial stability report site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L287 | UM | 8 | X287 | "Pacific Remote Islands" foreign affairs diplomatic protocol site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L288 | UM | 11 | X288 | "Pacific Remote Islands" railway transport plan site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L289 | UM | 12 | X289 | "Pacific Remote Islands" infrastructure resilience site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L290 | UM | 14 | X290 | "Pacific Remote Islands" public health surveillance site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L291 | UM | 15 | X291 | "Pacific Remote Islands" disaster emergency management site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L292 | UM | 18 | X292 | "Pacific Remote Islands" water quality drinking site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L293 | UM | 19 | X293 | "Pacific Remote Islands" building code construction permits site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L294 | UM | 20 | X294 | "Pacific Remote Islands" event permit public gatherings safety site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L295 | UM | 21 | X295 | "Pacific Remote Islands" disinformation false information site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L296 | UM | 22 | X296 | "Pacific Remote Islands" media literacy fact checking site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L297 | UM | 23 | X297 | "Pacific Remote Islands" laws legislation gazette site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L298 | UM | 24 | X298 | "Pacific Remote Islands" population census site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L299 | UM | 25 | X299 | "Pacific Remote Islands" meteorological climate site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L300 | UM | 26 | X300 | "Pacific Remote Islands" disaster risk insurance site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L301 | UM | 27 | X301 | "Pacific Remote Islands" occupational health safety site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L302 | UM | 28 | X302 | "Pacific Remote Islands" business continuity plan site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L303 | UM | 30 | X303 | "Pacific Remote Islands" artificial intelligence strategy site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L304 | AS | 4 | X304 | "American Samoa" crime statistics police site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L305 | AS | 5 | X305 | "American Samoa" company registry site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L306 | AS | 7 | X306 | "American Samoa" financial stability report site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L307 | AS | 8 | X307 | "American Samoa" foreign affairs diplomatic protocol site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L308 | AS | 12 | X308 | "American Samoa" infrastructure resilience site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L309 | AS | 19 | X309 | "American Samoa" building code construction permits site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L310 | AS | 20 | X310 | "American Samoa" event permit public gatherings safety site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L311 | AS | 21 | X311 | "American Samoa" disinformation false information site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L312 | AS | 22 | X312 | "American Samoa" media literacy fact checking site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L313 | AS | 27 | X313 | "American Samoa" occupational health safety site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L314 | AS | 28 | X314 | "American Samoa" business continuity plan site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L315 | AS | 30 | X315 | "American Samoa" artificial intelligence strategy site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| L316 | CK | 4 | X316 | "Cook Islands" crime statistics police site:gov.ck |
+| L317 | CK | 20 | X317 | "Cook Islands" event permit public gatherings safety site:gov.ck |
+| L318 | CK | 22 | X318 | "Cook Islands" media literacy fact checking site:gov.ck |
+| L319 | NU | 3 | X319 | "Niue" labour disputes strikes site:gov.nu OR site:paclii.org OR site:spc.int |
+| L320 | NU | 4 | X320 | "Niue" crime statistics police site:gov.nu OR site:paclii.org OR site:spc.int |
+| L321 | NU | 11 | X321 | "Niue" railway transport plan site:gov.nu OR site:paclii.org OR site:spc.int |
+| L322 | NU | 20 | X322 | "Niue" event permit public gatherings safety site:gov.nu OR site:paclii.org OR site:spc.int |
+| L323 | NU | 22 | X323 | "Niue" media literacy fact checking site:gov.nu OR site:paclii.org OR site:spc.int |
+| L324 | NU | 26 | X324 | "Niue" disaster risk insurance site:gov.nu OR site:paclii.org OR site:spc.int |
+| L325 | NU | 28 | X325 | "Niue" business continuity plan site:gov.nu OR site:paclii.org OR site:spc.int |
+| L326 | PN | 3 | X326 | "Pitcairn" labour disputes strikes site:government.pn OR site:gov.uk OR site:spc.int |
+| L327 | PN | 4 | X327 | "Pitcairn" crime statistics police site:government.pn OR site:gov.uk OR site:spc.int |
+| L328 | PN | 5 | X328 | "Pitcairn" company registry site:government.pn OR site:gov.uk OR site:spc.int |
+| L329 | PN | 7 | X329 | "Pitcairn" financial stability report site:government.pn OR site:gov.uk OR site:spc.int |
+| L330 | PN | 8 | X330 | "Pitcairn" foreign affairs diplomatic protocol site:government.pn OR site:gov.uk OR site:spc.int |
+| L331 | PN | 11 | X331 | "Pitcairn" railway transport plan site:government.pn OR site:gov.uk OR site:spc.int |
+| L332 | PN | 12 | X332 | "Pitcairn" infrastructure resilience site:government.pn OR site:gov.uk OR site:spc.int |
+| L333 | PN | 18 | X333 | "Pitcairn" water quality drinking site:government.pn OR site:gov.uk OR site:spc.int |
+| L334 | PN | 20 | X334 | "Pitcairn" event permit public gatherings safety site:government.pn OR site:gov.uk OR site:spc.int |
+| L335 | PN | 21 | X335 | "Pitcairn" disinformation false information site:government.pn OR site:gov.uk OR site:spc.int |
+| L336 | PN | 22 | X336 | "Pitcairn" media literacy fact checking site:government.pn OR site:gov.uk OR site:spc.int |
+| L337 | PN | 26 | X337 | "Pitcairn" disaster risk insurance site:government.pn OR site:gov.uk OR site:spc.int |
+| L338 | PN | 27 | X338 | "Pitcairn" occupational health safety site:government.pn OR site:gov.uk OR site:spc.int |
+| L339 | PN | 28 | X339 | "Pitcairn" business continuity plan site:government.pn OR site:gov.uk OR site:spc.int |
+| L340 | WS | 22 | X340 | "Samoa" media literacy fact checking site:gov.ws |
+| L341 | TK | 4 | X341 | "Tokelau" crime statistics police site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L342 | TK | 5 | X342 | "Tokelau" company registry site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L343 | TK | 7 | X343 | "Tokelau" financial stability report site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L344 | TK | 11 | X344 | "Tokelau" railway transport plan site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L345 | TK | 12 | X345 | "Tokelau" infrastructure resilience site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L346 | TK | 20 | X346 | "Tokelau" event permit public gatherings safety site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L347 | TK | 21 | X347 | "Tokelau" disinformation false information site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L348 | TK | 22 | X348 | "Tokelau" media literacy fact checking site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L349 | TK | 26 | X349 | "Tokelau" disaster risk insurance site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L350 | TK | 28 | X350 | "Tokelau" business continuity plan site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L351 | TK | 29 | X351 | "Tokelau" disaster evaluation lessons learned site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L352 | TK | 30 | X352 | "Tokelau" artificial intelligence strategy site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| L353 | TO | 20 | X353 | "Tonga" event permit public gatherings safety site:gov.to |
+| L354 | TO | 22 | X354 | "Tonga" media literacy fact checking site:gov.to |
+| L355 | TV | 11 | X355 | "Tuvalu" railway transport plan site:gov.tv |
+| L356 | TV | 12 | X356 | "Tuvalu" infrastructure resilience site:gov.tv |
+| L357 | TV | 21 | X357 | "Tuvalu" disinformation false information site:gov.tv |
+| L358 | TV | 22 | X358 | "Tuvalu" media literacy fact checking site:gov.tv |
+| L359 | TV | 28 | X359 | "Tuvalu" business continuity plan site:gov.tv |
+| L360 | DZ | 12 | X360 | "Algeria" résilience infrastructures site:gov.dz |
+| L361 | DZ | 22 | X361 | "Algeria" éducation médias vérification information site:gov.dz |
+| L362 | DZ | 28 | X362 | "Algeria" plan continuité activité site:gov.dz |
+| L363 | TN | 12 | X363 | "Tunisia" résilience infrastructures site:gov.tn |
+| L364 | TN | 28 | X364 | "Tunisia" plan continuité activité site:gov.tn |
+| L365 | KM | 20 | X365 | "Comoros" autorisation manifestation sécurité événements site:gouv.km |
+| L366 | KM | 22 | X366 | "Comoros" éducation médias vérification information site:gouv.km |
+| L367 | KM | 28 | X367 | "Comoros" plan continuité activité site:gouv.km |
+| L368 | DJ | 22 | X368 | "Djibouti" éducation médias vérification information site:gouv.dj |
+| L369 | TF | 2 | X369 | "Terres australes" résultats élections site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L370 | TF | 3 | X370 | "Terres australes" conflits collectifs grèves travail site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L371 | TF | 4 | X371 | "Terres australes" statistiques criminalité police site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L372 | TF | 5 | X372 | "Terres australes" registre commerce sociétés site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L373 | TF | 6 | X373 | "Terres australes" jurisprudence décisions justice site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L374 | TF | 7 | X374 | "Terres australes" stabilité financière banques site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L375 | TF | 8 | X375 | "Terres australes" affaires étrangères protocole diplomatique site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L376 | TF | 11 | X376 | "Terres australes" transport ferroviaire chemins de fer site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L377 | TF | 12 | X377 | "Terres australes" résilience infrastructures site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L378 | TF | 14 | X378 | "Terres australes" surveillance santé publique site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L379 | TF | 18 | X379 | "Terres australes" qualité eau potable site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L380 | TF | 19 | X380 | "Terres australes" permis construire réglementation bâtiment site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L381 | TF | 20 | X381 | "Terres australes" autorisation manifestation sécurité événements site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L382 | TF | 21 | X382 | "Terres australes" désinformation fausses nouvelles site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L383 | TF | 22 | X383 | "Terres australes" éducation médias vérification information site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L384 | TF | 26 | X384 | "Terres australes" assurance risques catastrophes site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L385 | TF | 27 | X385 | "Terres australes" santé sécurité travail site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L386 | TF | 28 | X386 | "Terres australes" plan continuité activité site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L387 | TF | 30 | X387 | "Terres australes" stratégie intelligence artificielle site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| L388 | YT | 4 | X388 | "Mayotte" statistiques criminalité police site:mayotte.gouv.fr |
+| L389 | YT | 6 | X389 | "Mayotte" jurisprudence décisions justice site:mayotte.gouv.fr |
+| L390 | YT | 8 | X390 | "Mayotte" affaires étrangères protocole diplomatique site:mayotte.gouv.fr |
+| L391 | YT | 11 | X391 | "Mayotte" transport ferroviaire chemins de fer site:mayotte.gouv.fr |
+| L392 | YT | 22 | X392 | "Mayotte" éducation médias vérification information site:mayotte.gouv.fr |
+| L393 | YT | 28 | X393 | "Mayotte" plan continuité activité site:mayotte.gouv.fr |
+| L394 | RE | 3 | X394 | "Réunion" conflits collectifs grèves travail site:reunion.gouv.fr |
+| L395 | RE | 4 | X395 | "Réunion" statistiques criminalité police site:reunion.gouv.fr |
+| L396 | RE | 6 | X396 | "Réunion" jurisprudence décisions justice site:reunion.gouv.fr |
+| L397 | RE | 8 | X397 | "Réunion" affaires étrangères protocole diplomatique site:reunion.gouv.fr |
+| L398 | RE | 14 | X398 | "Réunion" surveillance santé publique site:reunion.gouv.fr |
+| L399 | RE | 21 | X399 | "Réunion" désinformation fausses nouvelles site:reunion.gouv.fr |
+| L400 | RE | 22 | X400 | "Réunion" éducation médias vérification information site:reunion.gouv.fr |
+| L401 | RE | 28 | X401 | "Réunion" plan continuité activité site:reunion.gouv.fr |
+| L402 | CM | 28 | X402 | "Cameroon" plan continuité activité site:gov.cm |
+| L403 | CF | 20 | X403 | "Central African Republic" autorisation manifestation sécurité événements site:gouv.cf |
+| L404 | CF | 22 | X404 | "Central African Republic" éducation médias vérification information site:gouv.cf |
+| L405 | CF | 28 | X405 | "Central African Republic" plan continuité activité site:gouv.cf |
+| L406 | TD | 20 | X406 | "Chad" autorisation manifestation sécurité événements site:gouv.td |
+| L407 | TD | 22 | X407 | "Chad" éducation médias vérification information site:gouv.td |
+| L408 | TD | 27 | X408 | "Chad" santé sécurité travail site:gouv.td |
+| L409 | CG | 12 | X409 | "Congo" résilience infrastructures site:gouv.cg |
+| L410 | CG | 22 | X410 | "Congo" éducation médias vérification information site:gouv.cg |
+| L411 | CG | 28 | X411 | "Congo" plan continuité activité site:gouv.cg |
+| L412 | CD | 5 | X412 | "Democratic Republic of the Congo" registre commerce sociétés site:gouv.cd |
+| L413 | CD | 12 | X413 | "Democratic Republic of the Congo" résilience infrastructures site:gouv.cd |
+| L414 | CD | 26 | X414 | "Democratic Republic of the Congo" assurance risques catastrophes site:gouv.cd |
+| L415 | BJ | 22 | X415 | "Benin" éducation médias vérification information site:gouv.bj |
+| L416 | BF | 22 | X416 | "Burkina Faso" éducation médias vérification information site:gov.bf |
+| L417 | CI | 4 | X417 | "Côte d’Ivoire" statistiques criminalité police site:gouv.ci |
+| L418 | CI | 22 | X418 | "Côte d’Ivoire" éducation médias vérification information site:gouv.ci |
+| L419 | CI | 28 | X419 | "Côte d’Ivoire" plan continuité activité site:gouv.ci |
+| L420 | GN | 5 | X420 | "Guinea" registre commerce sociétés site:gov.gn |
+| L421 | GN | 20 | X421 | "Guinea" autorisation manifestation sécurité événements site:gov.gn |
+| L422 | GN | 22 | X422 | "Guinea" éducation médias vérification information site:gov.gn |
+| L423 | ML | 5 | X423 | "Mali" registre commerce sociétés site:gouv.ml |
+| L424 | ML | 22 | X424 | "Mali" éducation médias vérification information site:gouv.ml |
+| L425 | NE | 5 | X425 | "Niger" registre commerce sociétés site:gouv.ne |
+| L426 | NE | 20 | X426 | "Niger" autorisation manifestation sécurité événements site:gouv.ne |
+| L427 | NE | 22 | X427 | "Niger" éducation médias vérification information site:gouv.ne |
+| L428 | SN | 20 | X428 | "Senegal" autorisation manifestation sécurité événements site:gouv.sn |
+| L429 | SN | 22 | X429 | "Senegal" éducation médias vérification information site:gouv.sn |
+| L430 | TG | 22 | X430 | "Togo" éducation médias vérification information site:gouv.tg |
+| L431 | GP | 4 | X431 | "Guadeloupe" statistiques criminalité police site:guadeloupe.gouv.fr |
+| L432 | GP | 6 | X432 | "Guadeloupe" jurisprudence décisions justice site:guadeloupe.gouv.fr |
+| L433 | GP | 8 | X433 | "Guadeloupe" affaires étrangères protocole diplomatique site:guadeloupe.gouv.fr |
+| L434 | GP | 11 | X434 | "Guadeloupe" transport ferroviaire chemins de fer site:guadeloupe.gouv.fr |
+| L435 | GP | 22 | X435 | "Guadeloupe" éducation médias vérification information site:guadeloupe.gouv.fr |
+| L436 | GP | 27 | X436 | "Guadeloupe" santé sécurité travail site:guadeloupe.gouv.fr |
+| L437 | HT | 22 | X437 | "Haiti" éducation médias vérification information site:gouv.ht |
+| L438 | MQ | 3 | X438 | "Martinique" conflits collectifs grèves travail site:martinique.gouv.fr |
+| L439 | MQ | 4 | X439 | "Martinique" statistiques criminalité police site:martinique.gouv.fr |
+| L440 | MQ | 6 | X440 | "Martinique" jurisprudence décisions justice site:martinique.gouv.fr |
+| L441 | MQ | 11 | X441 | "Martinique" transport ferroviaire chemins de fer site:martinique.gouv.fr |
+| L442 | MQ | 19 | X442 | "Martinique" permis construire réglementation bâtiment site:martinique.gouv.fr |
+| L443 | MQ | 20 | X443 | "Martinique" autorisation manifestation sécurité événements site:martinique.gouv.fr |
+| L444 | MQ | 21 | X444 | "Martinique" désinformation fausses nouvelles site:martinique.gouv.fr |
+| L445 | MQ | 22 | X445 | "Martinique" éducation médias vérification information site:martinique.gouv.fr |
+| L446 | MQ | 28 | X446 | "Martinique" plan continuité activité site:martinique.gouv.fr |
+| L447 | MQ | 30 | X447 | "Martinique" stratégie intelligence artificielle site:martinique.gouv.fr |
+| L448 | BL | 1 | X448 | "Saint-Barthélemy" prévention des violences sécurité site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L449 | BL | 4 | X449 | "Saint-Barthélemy" statistiques criminalité police site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L450 | BL | 8 | X450 | "Saint-Barthélemy" affaires étrangères protocole diplomatique site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L451 | BL | 11 | X451 | "Saint-Barthélemy" transport ferroviaire chemins de fer site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L452 | BL | 13 | X452 | "Saint-Barthélemy" surveillance pollution environnement site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L453 | BL | 14 | X453 | "Saint-Barthélemy" surveillance santé publique site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L454 | BL | 18 | X454 | "Saint-Barthélemy" qualité eau potable site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L455 | BL | 19 | X455 | "Saint-Barthélemy" permis construire réglementation bâtiment site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L456 | BL | 21 | X456 | "Saint-Barthélemy" désinformation fausses nouvelles site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L457 | BL | 22 | X457 | "Saint-Barthélemy" éducation médias vérification information site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L458 | BL | 27 | X458 | "Saint-Barthélemy" santé sécurité travail site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L459 | BL | 28 | X459 | "Saint-Barthélemy" plan continuité activité site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L460 | BL | 30 | X460 | "Saint-Barthélemy" stratégie intelligence artificielle site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L461 | MF | 1 | X461 | "Saint-Martin" prévention des violences sécurité site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L462 | MF | 4 | X462 | "Saint-Martin" statistiques criminalité police site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L463 | MF | 6 | X463 | "Saint-Martin" jurisprudence décisions justice site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L464 | MF | 8 | X464 | "Saint-Martin" affaires étrangères protocole diplomatique site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L465 | MF | 11 | X465 | "Saint-Martin" transport ferroviaire chemins de fer site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L466 | MF | 14 | X466 | "Saint-Martin" surveillance santé publique site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L467 | MF | 17 | X467 | "Saint-Martin" statistiques commerce douanes site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L468 | MF | 21 | X468 | "Saint-Martin" désinformation fausses nouvelles site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L469 | MF | 22 | X469 | "Saint-Martin" éducation médias vérification information site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L470 | MF | 27 | X470 | "Saint-Martin" santé sécurité travail site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L471 | MF | 30 | X471 | "Saint-Martin" stratégie intelligence artificielle site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L472 | GF | 3 | X472 | "French Guiana" conflits collectifs grèves travail site:guyane.gouv.fr |
+| L473 | GF | 4 | X473 | "French Guiana" statistiques criminalité police site:guyane.gouv.fr |
+| L474 | GF | 6 | X474 | "French Guiana" jurisprudence décisions justice site:guyane.gouv.fr |
+| L475 | GF | 7 | X475 | "French Guiana" stabilité financière banques site:guyane.gouv.fr |
+| L476 | GF | 8 | X476 | "French Guiana" affaires étrangères protocole diplomatique site:guyane.gouv.fr |
+| L477 | GF | 11 | X477 | "French Guiana" transport ferroviaire chemins de fer site:guyane.gouv.fr |
+| L478 | GF | 19 | X478 | "French Guiana" permis construire réglementation bâtiment site:guyane.gouv.fr |
+| L479 | GF | 21 | X479 | "French Guiana" désinformation fausses nouvelles site:guyane.gouv.fr |
+| L480 | GF | 22 | X480 | "French Guiana" éducation médias vérification information site:guyane.gouv.fr |
+| L481 | GF | 27 | X481 | "French Guiana" santé sécurité travail site:guyane.gouv.fr |
+| L482 | GF | 28 | X482 | "French Guiana" plan continuité activité site:guyane.gouv.fr |
+| L483 | PM | 3 | X483 | "Saint-Pierre-et-Miquelon" conflits collectifs grèves travail site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L484 | PM | 4 | X484 | "Saint-Pierre-et-Miquelon" statistiques criminalité police site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L485 | PM | 6 | X485 | "Saint-Pierre-et-Miquelon" jurisprudence décisions justice site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L486 | PM | 8 | X486 | "Saint-Pierre-et-Miquelon" affaires étrangères protocole diplomatique site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L487 | PM | 11 | X487 | "Saint-Pierre-et-Miquelon" transport ferroviaire chemins de fer site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L488 | PM | 12 | X488 | "Saint-Pierre-et-Miquelon" résilience infrastructures site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L489 | PM | 14 | X489 | "Saint-Pierre-et-Miquelon" surveillance santé publique site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L490 | PM | 21 | X490 | "Saint-Pierre-et-Miquelon" désinformation fausses nouvelles site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L491 | PM | 22 | X491 | "Saint-Pierre-et-Miquelon" éducation médias vérification information site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L492 | PM | 23 | X492 | "Saint-Pierre-et-Miquelon" journal officiel lois site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L493 | PM | 25 | X493 | "Saint-Pierre-et-Miquelon" météorologie climat site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L494 | PM | 26 | X494 | "Saint-Pierre-et-Miquelon" assurance risques catastrophes site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L495 | PM | 30 | X495 | "Saint-Pierre-et-Miquelon" stratégie intelligence artificielle site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| L496 | BE | 12 | X496 | "Belgium" résilience infrastructures site:belgium.be |
+| L497 | BE | 19 | X497 | "Belgium" permis construire réglementation bâtiment site:belgium.be |
+| L498 | BE | 22 | X498 | "Belgium" éducation médias vérification information site:belgium.be |
+| L499 | LU | 22 | X499 | "Luxembourg" éducation médias vérification information site:public.lu |
+| L500 | MC | 17 | X500 | "Monaco" statistiques commerce douanes site:gouv.mc |
+| L501 | MC | 19 | X501 | "Monaco" permis construire réglementation bâtiment site:gouv.mc |
+| L502 | MC | 27 | X502 | "Monaco" santé sécurité travail site:gouv.mc |
+| L503 | MC | 28 | X503 | "Monaco" plan continuité activité site:gouv.mc |
+| L504 | MC | 29 | X504 | "Monaco" retour expérience catastrophes inondations site:gouv.mc |
+| L505 | NC | 4 | X505 | "New Caledonia" statistiques criminalité police site:gouv.nc |
+| L506 | NC | 7 | X506 | "New Caledonia" stabilité financière banques site:gouv.nc |
+| L507 | NC | 11 | X507 | "New Caledonia" transport ferroviaire chemins de fer site:gouv.nc |
+| L508 | NC | 12 | X508 | "New Caledonia" résilience infrastructures site:gouv.nc |
+| L509 | NC | 19 | X509 | "New Caledonia" permis construire réglementation bâtiment site:gouv.nc |
+| L510 | NC | 21 | X510 | "New Caledonia" désinformation fausses nouvelles site:gouv.nc |
+| L511 | NC | 22 | X511 | "New Caledonia" éducation médias vérification information site:gouv.nc |
+| L512 | NC | 26 | X512 | "New Caledonia" assurance risques catastrophes site:gouv.nc |
+| L513 | PF | 4 | X513 | "French Polynesia" statistiques criminalité police site:service-public.pf |
+| L514 | PF | 6 | X514 | "French Polynesia" jurisprudence décisions justice site:service-public.pf |
+| L515 | PF | 7 | X515 | "French Polynesia" stabilité financière banques site:service-public.pf |
+| L516 | PF | 11 | X516 | "French Polynesia" transport ferroviaire chemins de fer site:service-public.pf |
+| L517 | PF | 12 | X517 | "French Polynesia" résilience infrastructures site:service-public.pf |
+| L518 | PF | 21 | X518 | "French Polynesia" désinformation fausses nouvelles site:service-public.pf |
+| L519 | PF | 22 | X519 | "French Polynesia" éducation médias vérification information site:service-public.pf |
+| L520 | PF | 28 | X520 | "French Polynesia" plan continuité activité site:service-public.pf |
+| L521 | PF | 30 | X521 | "French Polynesia" stratégie intelligence artificielle site:service-public.pf |
+| L522 | WF | 4 | X522 | "Wallis Futuna" statistiques criminalité police site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L523 | WF | 6 | X523 | "Wallis Futuna" jurisprudence décisions justice site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L524 | WF | 7 | X524 | "Wallis Futuna" stabilité financière banques site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L525 | WF | 11 | X525 | "Wallis Futuna" transport ferroviaire chemins de fer site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L526 | WF | 14 | X526 | "Wallis Futuna" surveillance santé publique site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L527 | WF | 20 | X527 | "Wallis Futuna" autorisation manifestation sécurité événements site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L528 | WF | 21 | X528 | "Wallis Futuna" désinformation fausses nouvelles site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L529 | WF | 22 | X529 | "Wallis Futuna" éducation médias vérification information site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L530 | WF | 26 | X530 | "Wallis Futuna" assurance risques catastrophes site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L531 | WF | 27 | X531 | "Wallis Futuna" santé sécurité travail site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| L532 | GQ | 12 | X532 | "Equatorial Guinea" infraestructura resiliente site:gq |
+| L533 | GQ | 21 | X533 | "Equatorial Guinea" desinformación noticias falsas site:gq |
+| L534 | GQ | 22 | X534 | "Equatorial Guinea" alfabetización mediática verificación información site:gq |
+| L535 | GQ | 26 | X535 | "Equatorial Guinea" seguros riesgos desastres site:gq |
+| L536 | GQ | 27 | X536 | "Equatorial Guinea" seguridad salud laboral site:gq |
+| L537 | CU | 7 | X537 | "Cuba" estabilidad financiera bancos site:gob.cu |
+| L538 | CU | 21 | X538 | "Cuba" desinformación noticias falsas site:gob.cu |
+| L539 | CU | 22 | X539 | "Cuba" alfabetización mediática verificación información site:gob.cu |
+| L540 | CU | 26 | X540 | "Cuba" seguros riesgos desastres site:gob.cu |
+| L541 | CU | 27 | X541 | "Cuba" seguridad salud laboral site:gob.cu |
+| L542 | CU | 28 | X542 | "Cuba" plan continuidad operativa site:gob.cu |
+| L543 | DO | 20 | X543 | "Dominican Republic" permiso eventos masivos seguridad site:gob.do |
+| L544 | PR | 5 | X544 | "Puerto Rico" registro mercantil empresas site:pr.gov |
+| L545 | PR | 7 | X545 | "Puerto Rico" estabilidad financiera bancos site:pr.gov |
+| L546 | PR | 8 | X546 | "Puerto Rico" protocolo diplomático relaciones exteriores site:pr.gov |
+| L547 | PR | 20 | X547 | "Puerto Rico" permiso eventos masivos seguridad site:pr.gov |
+| L548 | SV | 4 | X548 | "El Salvador" estadísticas delitos policía site:gob.sv |
+| L549 | SV | 5 | X549 | "El Salvador" registro mercantil empresas site:gob.sv |
+| L550 | SV | 21 | X550 | "El Salvador" desinformación noticias falsas site:gob.sv |
+| L551 | SV | 22 | X551 | "El Salvador" alfabetización mediática verificación información site:gob.sv |
+| L552 | GT | 22 | X552 | "Guatemala" alfabetización mediática verificación información site:gob.gt |
+| L553 | HN | 19 | X553 | "Honduras" licencia construcción reglamento edificaciones site:gob.hn |
+| L554 | HN | 20 | X554 | "Honduras" permiso eventos masivos seguridad site:gob.hn |
+| L555 | NI | 28 | X555 | "Nicaragua" plan continuidad operativa site:gob.ni |
+| L556 | PA | 22 | X556 | "Panama" alfabetización mediática verificación información site:gob.pa |
+| L557 | CO | 10 | X557 | "Colombia" autoridad portuaria marítima site:gov.co |
+| L558 | PY | 28 | X558 | "Paraguay" plan continuidad operativa site:gov.py |
+| L559 | UY | 5 | X559 | "Uruguay" registro mercantil empresas site:gub.uy |
+| L560 | UY | 26 | X560 | "Uruguay" seguros riesgos desastres site:gub.uy |
+| L561 | VE | 21 | X561 | "Venezuela (Bolivarian Republic of)" desinformación noticias falsas site:gob.ve |
+| L562 | VE | 22 | X562 | "Venezuela (Bolivarian Republic of)" alfabetización mediática verificación información site:gob.ve |
+| L563 | VE | 24 | X563 | "Venezuela (Bolivarian Republic of)" censo población site:gob.ve |
+| L564 | VE | 26 | X564 | "Venezuela (Bolivarian Republic of)" seguros riesgos desastres site:gob.ve |
+| L565 | MZ | 22 | X565 | "Mozambique" literacia mediática verificação fatos site:gov.mz |
+| L566 | MZ | 28 | X566 | "Mozambique" plano continuidade negócios site:gov.mz |
+| L567 | AO | 12 | X567 | "Angola" infraestruturas resilientes site:gov.ao |
+| L568 | AO | 20 | X568 | "Angola" autorização eventos segurança pública site:gov.ao |
+| L569 | AO | 22 | X569 | "Angola" literacia mediática verificação fatos site:gov.ao |
+| L570 | ST | 11 | X570 | "Sao Tome and Principe" transporte ferroviário site:gov.st |
+| L571 | ST | 21 | X571 | "Sao Tome and Principe" desinformação notícias falsas site:gov.st |
+| L572 | ST | 22 | X572 | "Sao Tome and Principe" literacia mediática verificação fatos site:gov.st |
+| L573 | ST | 26 | X573 | "Sao Tome and Principe" seguros riscos desastres site:gov.st |
+| L574 | ST | 27 | X574 | "Sao Tome and Principe" segurança saúde trabalho site:gov.st |
+| L575 | ST | 28 | X575 | "Sao Tome and Principe" plano continuidade negócios site:gov.st |
+| L576 | ST | 29 | X576 | "Sao Tome and Principe" lições aprendidas desastres inundações site:gov.st |
+| L577 | CV | 5 | X577 | "Cabo Verde" registo comercial empresas site:gov.cv |
+| L578 | CV | 19 | X578 | "Cabo Verde" licenciamento construção edificações site:gov.cv |
+| L579 | CV | 20 | X579 | "Cabo Verde" autorização eventos segurança pública site:gov.cv |
+| L580 | CV | 22 | X580 | "Cabo Verde" literacia mediática verificação fatos site:gov.cv |
+| L581 | GW | 12 | X581 | "Guinea-Bissau" infraestruturas resilientes site:gov.gw |
+| L582 | GW | 22 | X582 | "Guinea-Bissau" literacia mediática verificação fatos site:gov.gw |
+| L583 | GW | 27 | X583 | "Guinea-Bissau" segurança saúde trabalho site:gov.gw |
+| L584 | TL | 21 | X584 | "Timor-Leste" desinformação notícias falsas site:gov.tl |
+| L585 | LY | 20 | X585 | "Libya" ترخيص الفعاليات تنظيم التجمعات site:gov.ly |
+| L586 | SD | 21 | X586 | "Sudan" الأخبار الزائفة التضليل الإعلامي site:gov.sd |
+| L587 | SD | 28 | X587 | "Sudan" خطة استمرارية الأعمال site:gov.sd |
+| L588 | EH | 2 | X588 | "الصحراء الغربية" نتائج الانتخابات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L589 | EH | 4 | X589 | "الصحراء الغربية" إحصائيات الجرائم الشرطة site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L590 | EH | 5 | X590 | "الصحراء الغربية" السجل التجاري الشركات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L591 | EH | 6 | X591 | "الصحراء الغربية" الأحكام القضائية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L592 | EH | 7 | X592 | "الصحراء الغربية" الاستقرار المالي البنوك site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L593 | EH | 8 | X593 | "الصحراء الغربية" وزارة الخارجية المراسم الدبلوماسية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L594 | EH | 11 | X594 | "الصحراء الغربية" النقل السكك الحديدية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L595 | EH | 12 | X595 | "الصحراء الغربية" مرونة البنية التحتية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L596 | EH | 14 | X596 | "الصحراء الغربية" ترصد الصحة العامة site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L597 | EH | 15 | X597 | "الصحراء الغربية" الدفاع المدني الكوارث site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L598 | EH | 18 | X598 | "الصحراء الغربية" جودة مياه الشرب site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L599 | EH | 19 | X599 | "الصحراء الغربية" رخص البناء اشتراطات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L600 | EH | 20 | X600 | "الصحراء الغربية" ترخيص الفعاليات تنظيم التجمعات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L601 | EH | 21 | X601 | "الصحراء الغربية" الأخبار الزائفة التضليل الإعلامي site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L602 | EH | 22 | X602 | "الصحراء الغربية" التربية الإعلامية التحقق من الأخبار site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L603 | EH | 26 | X603 | "الصحراء الغربية" التأمين مخاطر الكوارث site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L604 | EH | 27 | X604 | "الصحراء الغربية" السلامة والصحة المهنية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L605 | EH | 28 | X605 | "الصحراء الغربية" خطة استمرارية الأعمال site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L606 | EH | 30 | X606 | "الصحراء الغربية" استراتيجية الذكاء الاصطناعي site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| L607 | MR | 28 | X607 | "Mauritania" خطة استمرارية الأعمال site:gov.mr |
+| L608 | BH | 22 | X608 | "Bahrain" التربية الإعلامية التحقق من الأخبار site:gov.bh |
+| L609 | BH | 28 | X609 | "Bahrain" خطة استمرارية الأعمال site:gov.bh |
+| L610 | JO | 12 | X610 | "Jordan" مرونة البنية التحتية site:gov.jo |
+| L611 | KW | 12 | X611 | "Kuwait" مرونة البنية التحتية site:gov.kw |
+| L612 | KW | 21 | X612 | "Kuwait" الأخبار الزائفة التضليل الإعلامي site:gov.kw |
+| L613 | KW | 22 | X613 | "Kuwait" التربية الإعلامية التحقق من الأخبار site:gov.kw |
+| L614 | OM | 12 | X614 | "Oman" مرونة البنية التحتية site:gov.om |
+| L615 | OM | 21 | X615 | "Oman" الأخبار الزائفة التضليل الإعلامي site:gov.om |
+| L616 | OM | 22 | X616 | "Oman" التربية الإعلامية التحقق من الأخبار site:gov.om |
+| L617 | QA | 12 | X617 | "Qatar" مرونة البنية التحتية site:gov.qa |
+| L618 | QA | 21 | X618 | "Qatar" الأخبار الزائفة التضليل الإعلامي site:gov.qa |
+| L619 | PS | 4 | X619 | "State of Palestine" إحصائيات الجرائم الشرطة site:gov.ps |
+| L620 | PS | 28 | X620 | "State of Palestine" خطة استمرارية الأعمال site:gov.ps |
+| L621 | SY | 5 | X621 | "Syrian Arab Republic" السجل التجاري الشركات site:gov.sy |
+| L622 | SY | 10 | X622 | "Syrian Arab Republic" هيئة الموانئ البحرية site:gov.sy |
+| L623 | SY | 24 | X623 | "Syrian Arab Republic" تعداد السكان site:gov.sy |
+| L624 | SY | 26 | X624 | "Syrian Arab Republic" التأمين مخاطر الكوارث site:gov.sy |
+| L625 | SY | 28 | X625 | "Syrian Arab Republic" خطة استمرارية الأعمال site:gov.sy |
+| L626 | YE | 21 | X626 | "Yemen" الأخبار الزائفة التضليل الإعلامي site:gov.ye |
+| L627 | AW | 4 | X627 | "Aruba" criminaliteitscijfers site:gobierno.aw |
+| L628 | AW | 8 | X628 | "Aruba" diplomatiek protocol site:gobierno.aw |
+| L629 | AW | 18 | X629 | "Aruba" drinkwater site:gobierno.aw |
+| L630 | AW | 20 | X630 | "Aruba" evenementenvergunning site:gobierno.aw |
+| L631 | AW | 22 | X631 | "Aruba" mediawijsheid site:gobierno.aw |
+| L632 | AW | 24 | X632 | "Aruba" volkstelling site:gobierno.aw |
+| L633 | AW | 27 | X633 | "Aruba" arbeidsveiligheid site:gobierno.aw |
+| L634 | AW | 28 | X634 | "Aruba" bedrijfscontinuïteit site:gobierno.aw |
+| L635 | BQ | 2 | X635 | "Bonaire" verkiezingsuitslagen site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L636 | BQ | 4 | X636 | "Bonaire" criminaliteitscijfers site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L637 | BQ | 6 | X637 | "Bonaire" rechtspraak site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L638 | BQ | 8 | X638 | "Bonaire" diplomatiek protocol site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L639 | BQ | 11 | X639 | "Bonaire" spoorwegen site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L640 | BQ | 13 | X640 | "Bonaire" milieuvervuiling site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L641 | BQ | 17 | X641 | "Bonaire" handelsstatistieken site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L642 | BQ | 19 | X642 | "Bonaire" bouwvergunning site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L643 | BQ | 20 | X643 | "Bonaire" evenementenvergunning site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L644 | BQ | 21 | X644 | "Bonaire" desinformatie site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L645 | BQ | 22 | X645 | "Bonaire" mediawijsheid site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L646 | BQ | 24 | X646 | "Bonaire" volkstelling site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L647 | BQ | 27 | X647 | "Bonaire" arbeidsveiligheid site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L648 | BQ | 28 | X648 | "Bonaire" bedrijfscontinuïteit site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L649 | BQ | 30 | X649 | "Bonaire" kunstmatige intelligentie site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| L650 | CW | 4 | X650 | "Curaçao" criminaliteitscijfers site:gobiernu.cw |
+| L651 | CW | 6 | X651 | "Curaçao" rechtspraak site:gobiernu.cw |
+| L652 | CW | 8 | X652 | "Curaçao" diplomatiek protocol site:gobiernu.cw |
+| L653 | CW | 12 | X653 | "Curaçao" infrastructuur weerbaarheid site:gobiernu.cw |
+| L654 | CW | 19 | X654 | "Curaçao" bouwvergunning site:gobiernu.cw |
+| L655 | CW | 21 | X655 | "Curaçao" desinformatie site:gobiernu.cw |
+| L656 | CW | 27 | X656 | "Curaçao" arbeidsveiligheid site:gobiernu.cw |
+| L657 | SR | 21 | X657 | "Suriname" desinformatie site:gov.sr |
+| L658 | KG | 5 | X658 | "Kyrgyzstan" реестр предприятий site:gov.kg |
+| L659 | KG | 28 | X659 | "Kyrgyzstan" непрерывность деятельности site:gov.kg |
+| L660 | TJ | 19 | X660 | "Tajikistan" разрешение строительство site:gov.tj |
+| L661 | TM | 5 | X661 | "Turkmenistan" реестр предприятий site:gov.tm |
+| L662 | TM | 21 | X662 | "Turkmenistan" дезинформация site:gov.tm |
+| L663 | UZ | 10 | X663 | "Uzbekistan" морской порт site:gov.uz |
+| L664 | BY | 5 | X664 | "Belarus" реестр предприятий site:gov.by |
+| L665 | BY | 19 | X665 | "Belarus" разрешение строительство site:gov.by |
+| L666 | RU | 22 | X666 | "Russian Federation" медиаграмотность site:gov.ru |
+| L667 | VA | 5 | X667 | "Holy See" registro imprese site:va |
+| L668 | VA | 13 | X668 | "Holy See" inquinamento site:va |
+| L669 | VA | 19 | X669 | "Holy See" permesso costruire site:va |
+| L670 | VA | 20 | X670 | "Holy See" sicurezza manifestazioni site:va |
+| L671 | VA | 28 | X671 | "Holy See" continuità operativa site:va |
+| L672 | VA | 29 | X672 | "Holy See" valutazione alluvioni site:va |
+| L673 | SM | 12 | X673 | "San Marino" resilienza infrastrutture site:sm |
+| L674 | SM | 19 | X674 | "San Marino" permesso costruire site:sm |
+| L675 | SM | 22 | X675 | "San Marino" alfabetizzazione mediatica site:sm |
+| L676 | SM | 28 | X676 | "San Marino" continuità operativa site:sm |
+| L677 | SM | 29 | X677 | "San Marino" valutazione alluvioni site:sm |
+| L678 | NO | 12 | X678 | "Norway" infrastruktur beredskap site:no |
+| L679 | NO | 21 | X679 | "Norway" desinformasjon site:no |
+| L680 | NO | 22 | X680 | "Norway" kildekritikk site:no |
+| L681 | BV | 1 | X681 | "Bouvetøya" voldsforebygging site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L682 | BV | 2 | X682 | "Bouvetøya" valgresultater site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L683 | BV | 3 | X683 | "Bouvetøya" arbeidskonflikter site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L684 | BV | 4 | X684 | "Bouvetøya" kriminalstatistikk site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L685 | BV | 5 | X685 | "Bouvetøya" foretaksregister site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L686 | BV | 7 | X686 | "Bouvetøya" finansiell stabilitet site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L687 | BV | 8 | X687 | "Bouvetøya" diplomatisk protokoll site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L688 | BV | 11 | X688 | "Bouvetøya" jernbane site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L689 | BV | 12 | X689 | "Bouvetøya" infrastruktur beredskap site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L690 | BV | 14 | X690 | "Bouvetøya" folkehelse site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L691 | BV | 15 | X691 | "Bouvetøya" samfunnssikkerhet site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L692 | BV | 18 | X692 | "Bouvetøya" drikkevann site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L693 | BV | 19 | X693 | "Bouvetøya" byggetillatelse site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L694 | BV | 20 | X694 | "Bouvetøya" arrangement sikkerhet site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L695 | BV | 21 | X695 | "Bouvetøya" desinformasjon site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L696 | BV | 22 | X696 | "Bouvetøya" kildekritikk site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L697 | BV | 24 | X697 | "Bouvetøya" folketelling site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L698 | BV | 26 | X698 | "Bouvetøya" naturskadeforsikring site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L699 | BV | 27 | X699 | "Bouvetøya" arbeidsmiljø site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L700 | BV | 28 | X700 | "Bouvetøya" kontinuitetsplanlegging site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L701 | BV | 30 | X701 | "Bouvetøya" kunstig intelligens site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| L702 | SJ | 1 | X702 | "Svalbard" voldsforebygging site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L703 | SJ | 2 | X703 | "Svalbard" valgresultater site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L704 | SJ | 3 | X704 | "Svalbard" arbeidskonflikter site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L705 | SJ | 4 | X705 | "Svalbard" kriminalstatistikk site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L706 | SJ | 5 | X706 | "Svalbard" foretaksregister site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L707 | SJ | 6 | X707 | "Svalbard" domstol site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L708 | SJ | 7 | X708 | "Svalbard" finansiell stabilitet site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L709 | SJ | 8 | X709 | "Svalbard" diplomatisk protokoll site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L710 | SJ | 11 | X710 | "Svalbard" jernbane site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L711 | SJ | 12 | X711 | "Svalbard" infrastruktur beredskap site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L712 | SJ | 14 | X712 | "Svalbard" folkehelse site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L713 | SJ | 16 | X713 | "Svalbard" telekommunikasjon site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L714 | SJ | 17 | X714 | "Svalbard" utenrikshandel site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L715 | SJ | 19 | X715 | "Svalbard" byggetillatelse site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L716 | SJ | 20 | X716 | "Svalbard" arrangement sikkerhet site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L717 | SJ | 21 | X717 | "Svalbard" desinformasjon site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L718 | SJ | 22 | X718 | "Svalbard" kildekritikk site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L719 | SJ | 23 | X719 | "Svalbard" lovgivning site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L720 | SJ | 25 | X720 | "Svalbard" vær site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L721 | SJ | 26 | X721 | "Svalbard" naturskadeforsikring site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L722 | SJ | 27 | X722 | "Svalbard" arbeidsmiljø site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L723 | SJ | 28 | X723 | "Svalbard" kontinuitetsplanlegging site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L724 | SJ | 29 | X724 | "Svalbard" evaluering flom site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L725 | SJ | 30 | X725 | "Svalbard" kunstig intelligens site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| L726 | DK | 26 | X726 | "Denmark" naturskadeforsikring site:dk |
+| L727 | GL | 7 | X727 | "Greenland" finansiel stabilitet site:naalakkersuisut.gl |
+| L728 | GL | 12 | X728 | "Greenland" infrastruktur beredskab site:naalakkersuisut.gl |
+| L729 | GL | 19 | X729 | "Greenland" byggetilladelse site:naalakkersuisut.gl |
+| L730 | GL | 20 | X730 | "Greenland" arrangement tilladelse site:naalakkersuisut.gl |
+| L731 | GL | 21 | X731 | "Greenland" desinformation site:naalakkersuisut.gl |
+| L732 | GL | 22 | X732 | "Greenland" kildekritik site:naalakkersuisut.gl |
+| L733 | GL | 24 | X733 | "Greenland" folketælling site:naalakkersuisut.gl |
+| L734 | GL | 26 | X734 | "Greenland" naturskadeforsikring site:naalakkersuisut.gl |
+| L735 | GL | 28 | X735 | "Greenland" kontinuitetsplanlægning site:naalakkersuisut.gl |
+| L736 | GL | 30 | X736 | "Greenland" kunstig intelligens site:naalakkersuisut.gl |
+| L737 | FO | 4 | X737 | "Føroyar" kriminalstatistik site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L738 | FO | 7 | X738 | "Føroyar" finansiel stabilitet site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L739 | FO | 11 | X739 | "Føroyar" jernbane site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L740 | FO | 12 | X740 | "Føroyar" infrastruktur beredskab site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L741 | FO | 13 | X741 | "Føroyar" miljøovervågning site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L742 | FO | 14 | X742 | "Føroyar" folkesundhed site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L743 | FO | 15 | X743 | "Føroyar" beredskab site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L744 | FO | 18 | X744 | "Føroyar" drikkevand site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L745 | FO | 19 | X745 | "Føroyar" byggetilladelse site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L746 | FO | 20 | X746 | "Føroyar" arrangement tilladelse site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L747 | FO | 21 | X747 | "Føroyar" desinformation site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L748 | FO | 22 | X748 | "Føroyar" kildekritik site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L749 | FO | 26 | X749 | "Føroyar" naturskadeforsikring site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L750 | FO | 27 | X750 | "Føroyar" arbejdsmiljø site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L751 | FO | 28 | X751 | "Føroyar" kontinuitetsplanlægning site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| L752 | SE | 12 | X752 | "Sweden" infrastruktur beredskap site:se |
+| L753 | AX | 1 | X753 | "Åland" våldsprevention site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L754 | AX | 2 | X754 | "Åland" valresultat site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L755 | AX | 3 | X755 | "Åland" arbetskonflikter site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L756 | AX | 4 | X756 | "Åland" brottsstatistik site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L757 | AX | 5 | X757 | "Åland" företagsregister site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L758 | AX | 6 | X758 | "Åland" rättspraxis site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L759 | AX | 7 | X759 | "Åland" finansiell stabilitet site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L760 | AX | 8 | X760 | "Åland" diplomatiskt protokoll site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L761 | AX | 11 | X761 | "Åland" järnväg site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L762 | AX | 12 | X762 | "Åland" infrastruktur beredskap site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L763 | AX | 13 | X763 | "Åland" miljöövervakning site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L764 | AX | 14 | X764 | "Åland" folkhälsa site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L765 | AX | 15 | X765 | "Åland" krisberedskap site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L766 | AX | 19 | X766 | "Åland" bygglov site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L767 | AX | 20 | X767 | "Åland" evenemang säkerhet site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L768 | AX | 21 | X768 | "Åland" desinformation site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L769 | AX | 22 | X769 | "Åland" källkritik site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L770 | AX | 26 | X770 | "Åland" naturskador försäkring site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L771 | AX | 27 | X771 | "Åland" arbetsmiljö site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L772 | AX | 28 | X772 | "Åland" kontinuitetshantering site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L773 | AX | 29 | X773 | "Åland" utvärdering översvämning site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L774 | AX | 30 | X774 | "Åland" artificiell intelligens site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| L775 | SO | 22 | X775 | "Somalia" aqoonta warbaahinta site:gov.so |
+| L776 | MO | 1 | X776 | "China, Macao Special Administrative Region" 預防暴力 site:gov.mo |
+| L777 | MO | 19 | X777 | "China, Macao Special Administrative Region" 建築准照 site:gov.mo |
+| L778 | MO | 21 | X778 | "China, Macao Special Administrative Region" 謠言 site:gov.mo |
+| L779 | MO | 22 | X779 | "China, Macao Special Administrative Region" 媒體素養 site:gov.mo |
+| L780 | KP | 3 | X780 | "Democratic People's Republic of Korea" 로동쟁의 site:kp |
+| L781 | KP | 4 | X781 | "Democratic People's Republic of Korea" 범죄통계 site:kp |
+| L782 | KP | 5 | X782 | "Democratic People's Republic of Korea" 기업등록 site:kp |
+| L783 | KP | 7 | X783 | "Democratic People's Republic of Korea" 금융안정 site:kp |
+| L784 | KP | 11 | X784 | "Democratic People's Republic of Korea" 철도운수 site:kp |
+| L785 | KP | 12 | X785 | "Democratic People's Republic of Korea" 하부구조 site:kp |
+| L786 | KP | 17 | X786 | "Democratic People's Republic of Korea" 무역통계 site:kp |
+| L787 | KP | 19 | X787 | "Democratic People's Republic of Korea" 건설허가 site:kp |
+| L788 | KP | 20 | X788 | "Democratic People's Republic of Korea" 대중행사 site:kp |
+| L789 | KP | 22 | X789 | "Democratic People's Republic of Korea" 미디어교육 site:kp |
+| L790 | KP | 26 | X790 | "Democratic People's Republic of Korea" 재해보험 site:kp |
+| L791 | KP | 28 | X791 | "Democratic People's Republic of Korea" 업무연속성 site:kp |
+| L792 | KR | 12 | X792 | "Republic of Korea" 기반시설 안전 site:go.kr |
+| L793 | KR | 21 | X793 | "Republic of Korea" 허위정보 site:go.kr |
+| L794 | KR | 26 | X794 | "Republic of Korea" 풍수해보험 site:go.kr |
+| L795 | KR | 28 | X795 | "Republic of Korea" 업무연속성 site:go.kr |
+| L796 | BN | 22 | X796 | "Brunei Darussalam" literasi media site:gov.bn |
+| L797 | LA | 20 | X797 | "Lao People's Democratic Republic" ການຈັດງານ site:gov.la |
+| L798 | LA | 22 | X798 | "Lao People's Democratic Republic" ສື່ມວນຊົນ site:gov.la |
+| L799 | MM | 5 | X799 | "Myanmar" ကုမ္ပဏီမှတ်ပုံတင် site:gov.mm |
+| L800 | MM | 12 | X800 | "Myanmar" အခြေခံအဆောက်အအုံ site:gov.mm |
+| L801 | AF | 21 | X801 | "Afghanistan" اخبار جعلی site:gov.af |
+| L802 | AF | 24 | X802 | "Afghanistan" سرشماری site:gov.af |
+| L803 | BD | 28 | X803 | "Bangladesh" ব্যবসার ধারাবাহিকতা site:gov.bd |
+| L804 | IR | 21 | X804 | "Iran (Islamic Republic of)" اخبار جعلی site:gov.ir |
+| L805 | IR | 22 | X805 | "Iran (Islamic Republic of)" سواد رسانه site:gov.ir |
+| L806 | NP | 10 | X806 | "Nepal" बन्दरगाह site:gov.np |
+| L807 | AM | 10 | X807 | "Armenia" նավահանգիստ site:gov.am |
+| L808 | AM | 28 | X808 | "Armenia" գործունեության անընդհատություն site:gov.am |
+| L809 | CY | 22 | X809 | "Cyprus" παιδεία στα μέσα site:gov.cy |
+| L810 | CY | 28 | X810 | "Cyprus" επιχειρησιακή συνέχεια site:gov.cy |
+| L811 | IL | 22 | X811 | "Israel" אוריינות תקשורת site:gov.il |
+| L812 | SK | 19 | X812 | "Slovakia" stavebné povolenie site:gov.sk |
+| L813 | EE | 22 | X813 | "Estonia" meediapädevus site:riik.ee |
+| L814 | EE | 28 | X814 | "Estonia" toimepidevus site:riik.ee |
+| L815 | FI | 21 | X815 | "Finland" disinformaatio site:fi |
+| L816 | IS | 21 | X816 | "Iceland" upplýsingaóreiða site:is |
+| L817 | IS | 22 | X817 | "Iceland" fjölmiðlalæsi site:is |
+| L818 | LT | 28 | X818 | "Lithuania" veiklos tęstinumas site:lrv.lt |
+| L819 | AD | 19 | X819 | "Andorra" llicència obres site:govern.ad |
+| L820 | AD | 28 | X820 | "Andorra" continuïtat activitat site:govern.ad |
+| L821 | BA | 10 | X821 | "Bosnia and Herzegovina" luka site:gov.ba |
+| L822 | BA | 19 | X822 | "Bosnia and Herzegovina" građevinska dozvola site:gov.ba |
+| L823 | BA | 21 | X823 | "Bosnia and Herzegovina" dezinformacije site:gov.ba |
+| L824 | RS | 28 | X824 | "Serbia" континуитет пословања site:gov.rs |
+| N1 | GW | 12 | X581 | Guiné-Bissau resiliência infraestruturas rodoviárias adaptação climática site:worldbank.org OR site:undp.org OR site:afdb.org |
+| N2 | GW | 22 | X582 | Guiné Bissau literacia mediática verificação de factos jornalismo desinformação |
+| N3 | GW | 27 | X583 | Guiné-Bissau saúde e segurança trabalho código laboral Guiné Bissau OIT |
+| N4 | BY | 5 | X664 | Беларусь единый государственный регистр юридических лиц регистрация сайт Минюст ЕГР |
+| N5 | BY | 19 | X665 | Беларусь разрешительная документация строительство Минстройархитектуры сайт выдача разрешений |
+| N6 | KM | 22 | X366 | Comores éducation aux médias vérification des faits infox journalistes |
+| N7 | DJ | 22 | X368 | Djibouti éducation aux médias vérification des faits infox journalistes |
+| N8 | YT | 22 | X392 | Mayotte éducation aux médias vérification des faits infox journalistes |
+| N9 | TD | 22 | X407 | Tchad éducation aux médias vérification des faits infox journalistes |
+| N10 | CG | 22 | X410 | Congo Brazzaville éducation aux médias vérification des faits infox journalistes |
+| N11 | GN | 22 | X422 | Guinée Conakry éducation aux médias vérification des faits infox journalistes |
+| N12 | ML | 22 | X424 | Mali éducation aux médias vérification des faits infox journalistes |
+| N13 | NE | 22 | X427 | Niger Niamey éducation aux médias vérification des faits infox journalistes |
+| N14 | GP | 22 | X435 | Guadeloupe éducation aux médias vérification des faits infox journalistes |
+| N15 | MQ | 22 | X445 | Martinique éducation aux médias vérification des faits infox journalistes |
+| N16 | GF | 22 | X480 | Guyane française éducation aux médias vérification des faits infox journalistes |
+| N17 | PM | 22 | X491 | Saint-Pierre et Miquelon éducation aux médias vérification des faits infox journalistes |
+| N18 | NC | 22 | X511 | Nouvelle-Calédonie éducation aux médias vérification des faits infox journalistes |
+| N19 | PF | 22 | X519 | Polynésie française éducation aux médias vérification des faits infox journalistes |
+| N20 | WF | 22 | X529 | Wallis et Futuna éducation aux médias vérification des faits infox journalistes |
+| N21 | MZ | 22 | X565 | Moçambique verificação de factos desinformação jornalismo projecto |
+| N22 | AO | 22 | X569 | Angola verificação de factos desinformação jornalismo projecto |
+| N23 | ST | 22 | X572 | São Tomé e Príncipe verificação de factos desinformação jornalismo projecto |
+| N24 | BH | 22 | X608 | البحرين التحقق من الأخبار الكاذبة منصة التحقق من المعلومات |
+| N25 | KW | 22 | X613 | الكويت التحقق من الأخبار الكاذبة منصة التحقق من المعلومات |
+| N26 | OM | 22 | X616 | سلطنة عمان التحقق من الأخبار الكاذبة منصة التحقق من المعلومات |
+| N27 | NO | 22 | X680 | Norge kildekritikk faktasjekk undervisning medietilsynet |
+| N28 | IS | 22 | X817 | Ísland miðlalæsi staðreyndavakt fjölmiðlanefnd |
+| N29 | GL | 22 | X732 | Grønland kildekritik sociale medier undervisning |
+| N30 | FO | 22 | X748 | Føroyar keldukritikkur miðlar keldur |
+| N31 | AX | 22 | X769 | Åland källkritik mediekunskap undervisning |
+| N32 | MO | 22 | X779 | 澳門 事實查核 媒體素養 教育 |
+| N33 | CU | 22 | X539 | Cuba verificación de datos desinformación periodismo |
+| N34 | SV | 22 | X551 | El Salvador verificación de datos desinformación periodismo |
+| N35 | GT | 22 | X552 | Guatemala verificación de datos desinformación periodismo |
+
+#### Primary queries and outcomes
+
+| Query | W09 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| X1 | V1 | IO | 1 | "British Indian Ocean Territory" victim support domestic abuse safeguarding children services | – | – |
+| X2 | V2 | IO | 2 | "British Indian Ocean Territory" legislature local elections electoral commission | – | – |
+| X3 | V3 | IO | 4 | "British Indian Ocean Territory" police service crime report offences statistics crime prevention | – | – |
+| X4 | V4 | IO | 5 | "British Indian Ocean Territory" company registration corporate registry business licensing | – | – |
+| X5 | V5 | IO | 7 | "British Indian Ocean Territory" banking regulation supervisory authority central bank | – | – |
+| X6 | V6 | IO | 8 | "British Indian Ocean Territory" foreign affairs international agreements bilateral cooperation | DA9-086-FE4BA427FC1E | – |
+| X7 | V7 | IO | 11 | "British Indian Ocean Territory" rail network railway transport history railways narrow gauge | – | – |
+| X8 | V8 | IO | 12 | "British Indian Ocean Territory" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X9 | V10 | IO | 14 | "British Indian Ocean Territory" public health agency medical services hospitals | – | – |
+| X10 | V11 | IO | 15 | "British Indian Ocean Territory" emergency management civil defence disaster preparedness | – | – |
+| X11 | V13 | IO | 19 | "British Indian Ocean Territory" planning authority development building control construction permits | – | – |
+| X12 | V14 | IO | 20 | "British Indian Ocean Territory" festival official calendar public events road closures municipality events safety | – | – |
+| X13 | V15 | IO | 21 | "British Indian Ocean Territory" press council complaints corrections code of ethics media reporting standards | – | – |
+| X14 | V16 | IO | 22 | "British Indian Ocean Territory" fact checking network local news verification media literacy training UNESCO | – | – |
+| X15 | V17 | IO | 24 | "British Indian Ocean Territory" national statistics demographic population census | – | – |
+| X16 | V18 | IO | 26 | "British Indian Ocean Territory" insurance supervision regulator insurance industry association | – | – |
+| X17 | V19 | IO | 27 | "British Indian Ocean Territory" labour inspection occupational safety health workplace | – | – |
+| X18 | V20 | IO | 28 | "British Indian Ocean Territory" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X19 | V21 | IO | 30 | "British Indian Ocean Territory" digital transformation e-government strategy public services | – | – |
+| X20 | V22 | ER | 5 | "Eritrea" company registration corporate registry business licensing | – | – |
+| X21 | V23 | ER | 7 | "Eritrea" banking regulation supervisory authority central bank | – | – |
+| X22 | V25 | ER | 12 | "Eritrea" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X23 | V26 | ER | 20 | "Eritrea" festival official calendar public events road closures municipality events safety | – | – |
+| X24 | V27 | ER | 22 | "Eritrea" fact checking network local news verification media literacy training UNESCO | – | – |
+| X25 | V28 | ER | 26 | "Eritrea" insurance supervision regulator insurance industry association | – | DA8-232-1F8131F19C39 |
+| X26 | V30 | ER | 28 | "Eritrea" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X27 | V32 | RW | 22 | "Rwanda" fact checking network local news verification media literacy training UNESCO | DA10-646-0E123FE695AA | DA10-646-B7C167753A31 |
+| X28 | V33 | SC | 11 | "Seychelles" rail network railway transport history railways narrow gauge | – | – |
+| X29 | V34 | SC | 20 | "Seychelles" festival official calendar public events road closures municipality events safety | – | – |
+| X30 | V35 | SC | 22 | "Seychelles" fact checking network local news verification media literacy training UNESCO | – | – |
+| X31 | V39 | ZM | 12 | "Zambia" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X32 | V40 | ZM | 22 | "Zambia" fact checking network local news verification media literacy training UNESCO | DA10-894-4362513C00C6 | DA10-894-C09B96E2E28A |
+| X33 | V42 | BW | 12 | "Botswana" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X34 | V45 | SZ | 12 | "Eswatini" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X35 | V46 | SZ | 20 | "Eswatini" festival official calendar public events road closures municipality events safety | – | – |
+| X36 | V47 | SZ | 22 | "Eswatini" fact checking network local news verification media literacy training UNESCO | DA10-748-505A39D6412C | – |
+| X37 | V49 | NA | 28 | "Namibia" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X38 | V51 | GM | 12 | "Gambia" climate resilient infrastructure adaptation roads utilities resilience projects | DA10-270-B9D2F89F4322 | DA10-270-72CBC70B6931 |
+| X39 | V52 | GM | 20 | "Gambia" festival official calendar public events road closures municipality events safety | – | – |
+| X40 | V53 | LR | 12 | "Liberia" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X41 | V55 | NG | 12 | "Nigeria" climate resilient infrastructure adaptation roads utilities resilience projects | DA10-566-2E7DDAA08226 DA10-566-79DE2A11F8BA | – |
+| X42 | V57 | SH | 8 | "Saint Helena" foreign affairs international agreements bilateral cooperation | – | – |
+| X43 | V59 | SH | 20 | "Saint Helena" festival official calendar public events road closures municipality events safety | – | – |
+| X44 | V60 | SH | 21 | "Saint Helena" press council complaints corrections code of ethics media reporting standards | – | – |
+| X45 | V62 | SH | 26 | "Saint Helena" insurance supervision regulator insurance industry association | – | – |
+| X46 | V63 | SH | 27 | "Saint Helena" labour inspection occupational safety health workplace | – | – |
+| X47 | V66 | AI | 8 | "Anguilla" foreign affairs international agreements bilateral cooperation | – | – |
+| X48 | V67 | AI | 11 | "Anguilla" rail network railway transport history railways narrow gauge | – | – |
+| X49 | V68 | AI | 13 | "Anguilla" environment conservation parks protected areas | DA10-660-11FEE4DC1CA8 | – |
+| X50 | V70 | AI | 21 | "Anguilla" press council complaints corrections code of ethics media reporting standards | – | – |
+| X51 | V71 | AI | 22 | "Anguilla" fact checking network local news verification media literacy training UNESCO | – | – |
+| X52 | V73 | AI | 28 | "Anguilla" disaster recovery plan business resilience SMEs continuity planning | – | DA10-660-9A28BB0B543C DX-660-1587DE46AF9 |
+| X53 | V74 | AG | 11 | "Antigua and Barbuda" rail network railway transport history railways narrow gauge | – | – |
+| X54 | V75 | AG | 12 | "Antigua and Barbuda" climate resilient infrastructure adaptation roads utilities resilience projects | DA10-028-5ECF45F4F3C1 | DA10-028-005CE8E0791A |
+| X55 | V76 | AG | 21 | "Antigua and Barbuda" press council complaints corrections code of ethics media reporting standards | – | – |
+| X56 | V77 | AG | 22 | "Antigua and Barbuda" fact checking network local news verification media literacy training UNESCO | DA10-028-8FE18EDD0EED | – |
+| X57 | V80 | BS | 21 | "Bahamas" press council complaints corrections code of ethics media reporting standards | – | – |
+| X58 | V83 | BB | 22 | "Barbados" fact checking network local news verification media literacy training UNESCO | – | – |
+| X59 | V84 | BB | 30 | "Barbados" digital transformation e-government strategy public services | DA10-052-92F23B103495 | DA10-052-3B6CF3B6166F |
+| X60 | V85 | VG | 2 | "British Virgin Islands" legislature local elections electoral commission | – | – |
+| X61 | V87 | VG | 4 | "British Virgin Islands" police service crime report offences statistics crime prevention | DA10-092-2715B202FDF5 | – |
+| X62 | V88 | VG | 11 | "British Virgin Islands" rail network railway transport history railways narrow gauge | – | – |
+| X63 | V90 | VG | 20 | "British Virgin Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X64 | V91 | VG | 21 | "British Virgin Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X65 | V92 | VG | 22 | "British Virgin Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X66 | V93 | VG | 27 | "British Virgin Islands" labour inspection occupational safety health workplace | – | RG-092-F072FFF8F200 |
+| X67 | V94 | KY | 8 | "Cayman Islands" foreign affairs international agreements bilateral cooperation | DA10-136-E661A3D7125F | – |
+| X68 | V95 | KY | 11 | "Cayman Islands" rail network railway transport history railways narrow gauge | – | – |
+| X69 | V96 | KY | 20 | "Cayman Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X70 | V97 | KY | 22 | "Cayman Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X71 | V99 | DM | 11 | "Dominica" rail network railway transport history railways narrow gauge | – | – |
+| X72 | V100 | DM | 21 | "Dominica" press council complaints corrections code of ethics media reporting standards | – | DA10-212-5058274271E1 |
+| X73 | V101 | DM | 22 | "Dominica" fact checking network local news verification media literacy training UNESCO | – | – |
+| X74 | V102 | GD | 11 | "Grenada" rail network railway transport history railways narrow gauge | – | – |
+| X75 | V103 | GD | 20 | "Grenada" festival official calendar public events road closures municipality events safety | – | – |
+| X76 | V104 | GD | 21 | "Grenada" press council complaints corrections code of ethics media reporting standards | – | – |
+| X77 | V106 | MS | 11 | "Montserrat" rail network railway transport history railways narrow gauge | – | – |
+| X78 | V108 | MS | 16 | "Montserrat" communications regulator mobile network coverage | DA10-500-A59B982E7617 | DA10-500-3F60C38DC638 DA10-500-B8BA3D125CA5 |
+| X79 | V109 | MS | 20 | "Montserrat" festival official calendar public events road closures municipality events safety | – | – |
+| X80 | V110 | MS | 21 | "Montserrat" press council complaints corrections code of ethics media reporting standards | – | – |
+| X81 | V111 | MS | 22 | "Montserrat" fact checking network local news verification media literacy training UNESCO | – | – |
+| X82 | V113 | KN | 11 | "Saint Kitts and Nevis" rail network railway transport history railways narrow gauge | DA10-659-CDD409F0AF0C | – |
+| X83 | V115 | LC | 22 | "Saint Lucia" fact checking network local news verification media literacy training UNESCO | DA10-662-272FF6A31B70 DA10-662-5F51E6AC8251 DA10-662-FC15C9F70DDE | – |
+| X84 | V118 | VC | 11 | "Saint Vincent and the Grenadines" rail network railway transport history railways narrow gauge | – | – |
+| X85 | V119 | VC | 21 | "Saint Vincent and the Grenadines" press council complaints corrections code of ethics media reporting standards | – | – |
+| X86 | V121 | SX | 4 | "Sint Maarten" police service crime report offences statistics crime prevention | DA10-534-0E97708509EA | – |
+| X87 | V122 | SX | 6 | "Sint Maarten" judicial branch court judgments case law | – | – |
+| X88 | V124 | SX | 20 | "Sint Maarten" festival official calendar public events road closures municipality events safety | – | – |
+| X89 | V125 | SX | 21 | "Sint Maarten" press council complaints corrections code of ethics media reporting standards | – | – |
+| X90 | V126 | SX | 22 | "Sint Maarten" fact checking network local news verification media literacy training UNESCO | – | – |
+| X91 | V127 | SX | 27 | "Sint Maarten" labour inspection occupational safety health workplace | – | – |
+| X92 | V128 | SX | 28 | "Sint Maarten" disaster recovery plan business resilience SMEs continuity planning | – | DA10-534-CB044E8E998B RG-534-76F1027829FD |
+| X93 | V129 | TT | 11 | "Trinidad and Tobago" rail network railway transport history railways narrow gauge | – | – |
+| X94 | V130 | TT | 21 | "Trinidad and Tobago" press council complaints corrections code of ethics media reporting standards | – | – |
+| X95 | V132 | TT | 26 | "Trinidad and Tobago" insurance supervision regulator insurance industry association | DA10-780-B02276ABABD2 | – |
+| X96 | V133 | TC | 3 | "Turks and Caicos Islands" workers labour standards wages department labour | DA10-796-B9D8FCA9A730 | – |
+| X97 | V136 | TC | 12 | "Turks and Caicos Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X98 | V137 | TC | 20 | "Turks and Caicos Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X99 | V138 | TC | 22 | "Turks and Caicos Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X100 | V139 | TC | 26 | "Turks and Caicos Islands" insurance supervision regulator insurance industry association | DA10-796-54A67983FACD DA10-796-B505C4872AB7 | DX-796-534A0B3051F |
+| X101 | V140 | TC | 30 | "Turks and Caicos Islands" digital transformation e-government strategy public services | – | – |
+| X102 | V141 | VI | 2 | "United States Virgin Islands" legislature local elections electoral commission | – | – |
+| X103 | V143 | VI | 8 | "United States Virgin Islands" foreign affairs international agreements bilateral cooperation | – | – |
+| X104 | V144 | VI | 11 | "United States Virgin Islands" rail network railway transport history railways narrow gauge | – | DA10-850-F355430994D5 |
+| X105 | V145 | VI | 12 | "United States Virgin Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X106 | V146 | VI | 17 | "United States Virgin Islands" goods imports exports trade statistics freight | – | – |
+| X107 | V147 | VI | 22 | "United States Virgin Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X108 | V148 | VI | 23 | "United States Virgin Islands" legislation ordinances official gazette | – | – |
+| X109 | V151 | VI | 28 | "United States Virgin Islands" disaster recovery plan business resilience SMEs continuity planning | – | DA10-850-8B50ADB8E9A3 |
+| X110 | V153 | BZ | 21 | "Belize" press council complaints corrections code of ethics media reporting standards | – | DA10-084-99E8A8725C9E |
+| X111 | V154 | BZ | 22 | "Belize" fact checking network local news verification media literacy training UNESCO | – | – |
+| X112 | V155 | FK | 4 | "Falkland Islands" police service crime report offences statistics crime prevention | DA10-238-938F2DB16098 | – |
+| X113 | V158 | FK | 12 | "Falkland Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X114 | V159 | FK | 20 | "Falkland Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X115 | V160 | FK | 21 | "Falkland Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X116 | V161 | FK | 22 | "Falkland Islands" fact checking network local news verification media literacy training UNESCO | – | DA10-238-77FC15F6826C |
+| X117 | V162 | FK | 26 | "Falkland Islands" insurance supervision regulator insurance industry association | – | – |
+| X118 | V163 | FK | 30 | "Falkland Islands" digital transformation e-government strategy public services | – | – |
+| X119 | V165 | GS | 1 | "South Georgia and the South Sandwich Islands" victim support domestic abuse safeguarding children services | – | – |
+| X120 | V167 | GS | 3 | "South Georgia and the South Sandwich Islands" workers labour standards wages department labour | – | – |
+| X121 | V168 | GS | 5 | "South Georgia and the South Sandwich Islands" company registration corporate registry business licensing | – | – |
+| X122 | V169 | GS | 6 | "South Georgia and the South Sandwich Islands" judicial branch court judgments case law | – | – |
+| X123 | V170 | GS | 7 | "South Georgia and the South Sandwich Islands" banking regulation supervisory authority central bank | – | – |
+| X124 | V171 | GS | 8 | "South Georgia and the South Sandwich Islands" foreign affairs international agreements bilateral cooperation | – | – |
+| X125 | V173 | GS | 12 | "South Georgia and the South Sandwich Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X126 | V174 | GS | 19 | "South Georgia and the South Sandwich Islands" planning authority development building control construction permits | – | – |
+| X127 | V175 | GS | 20 | "South Georgia and the South Sandwich Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X128 | V176 | GS | 21 | "South Georgia and the South Sandwich Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X129 | V177 | GS | 22 | "South Georgia and the South Sandwich Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X130 | V178 | GS | 26 | "South Georgia and the South Sandwich Islands" insurance supervision regulator insurance industry association | – | – |
+| X131 | V179 | GS | 27 | "South Georgia and the South Sandwich Islands" labour inspection occupational safety health workplace | DA10-239-3C367A7DD39B | – |
+| X132 | V180 | GS | 28 | "South Georgia and the South Sandwich Islands" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X133 | V181 | GS | 30 | "South Georgia and the South Sandwich Islands" digital transformation e-government strategy public services | – | – |
+| X134 | V182 | BM | 8 | "Bermuda" foreign affairs international agreements bilateral cooperation | – | – |
+| X135 | V184 | BM | 12 | "Bermuda" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X136 | V185 | BM | 22 | "Bermuda" fact checking network local news verification media literacy training UNESCO | – | – |
+| X137 | V186 | US | 11 | "United States" rail network railway transport history railways narrow gauge | DA10-840-381C72D16296 | – |
+| X138 | V187 | AQ | 1 | "Antarctica" victim support domestic abuse safeguarding children services | – | – |
+| X139 | V188 | AQ | 3 | "Antarctica" workers labour standards wages department labour | – | – |
+| X140 | V189 | AQ | 4 | "Antarctica" police service crime report offences statistics crime prevention | – | – |
+| X141 | V190 | AQ | 5 | "Antarctica" company registration corporate registry business licensing | – | – |
+| X142 | V191 | AQ | 7 | "Antarctica" banking regulation supervisory authority central bank | – | – |
+| X143 | V193 | AQ | 12 | "Antarctica" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X144 | V194 | AQ | 14 | "Antarctica" public health agency medical services hospitals | – | – |
+| X145 | V195 | AQ | 19 | "Antarctica" planning authority development building control construction permits | – | – |
+| X146 | V196 | AQ | 20 | "Antarctica" festival official calendar public events road closures municipality events safety | – | – |
+| X147 | V197 | AQ | 21 | "Antarctica" press council complaints corrections code of ethics media reporting standards | DA10-010-6B8E101BB4DD | – |
+| X148 | V198 | AQ | 22 | "Antarctica" fact checking network local news verification media literacy training UNESCO | DA10-010-6B8E101BB4DD | – |
+| X149 | V199 | AQ | 24 | "Antarctica" national statistics demographic population census | – | – |
+| X150 | V200 | AQ | 26 | "Antarctica" insurance supervision regulator insurance industry association | – | – |
+| X151 | V201 | AQ | 28 | "Antarctica" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X152 | V202 | AQ | 30 | "Antarctica" digital transformation e-government strategy public services | – | – |
+| X153 | V210 | LK | 20 | "Sri Lanka" festival official calendar public events road closures municipality events safety | DA10-144-BE4596EAF11B | – |
+| X154 | V211 | GG | 4 | "Guernsey" police service crime report offences statistics crime prevention | – | – |
+| X155 | V212 | GG | 8 | "Guernsey" foreign affairs international agreements bilateral cooperation | – | – |
+| X156 | V214 | GG | 12 | "Guernsey" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X157 | V215 | GG | 14 | "Guernsey" public health agency medical services hospitals | – | – |
+| X158 | V216 | GG | 15 | "Guernsey" emergency management civil defence disaster preparedness | – | – |
+| X159 | V218 | GG | 18 | "Guernsey" water supply sanitation drinking water quality utility | DA10-831-9AF1CC87F974 DA10-831-CFF201E94685 | DA10-831-59981C82B093 |
+| X160 | V219 | GG | 20 | "Guernsey" festival official calendar public events road closures municipality events safety | – | – |
+| X161 | V220 | GG | 21 | "Guernsey" press council complaints corrections code of ethics media reporting standards | – | – |
+| X162 | V221 | GG | 22 | "Guernsey" fact checking network local news verification media literacy training UNESCO | – | – |
+| X163 | V223 | GG | 29 | "Guernsey" disaster history emergency losses past events | – | – |
+| X164 | V224 | IE | 12 | "Ireland" climate resilient infrastructure adaptation roads utilities resilience projects | DA10-372-7ACE8BC9C104 | – |
+| X165 | V225 | IE | 19 | "Ireland" planning authority development building control construction permits | – | DA10-372-A6EE0D51EB9B DA10-372-CDCD61A73B13 |
+| X166 | V227 | IM | 8 | "Isle of Man" foreign affairs international agreements bilateral cooperation | DA10-833-5666F8F77EE3 | – |
+| X167 | V228 | IM | 15 | "Isle of Man" emergency management civil defence disaster preparedness | – | – |
+| X168 | V230 | IM | 21 | "Isle of Man" press council complaints corrections code of ethics media reporting standards | – | – |
+| X169 | V231 | IM | 22 | "Isle of Man" fact checking network local news verification media literacy training UNESCO | – | – |
+| X170 | V233 | IM | 29 | "Isle of Man" disaster history emergency losses past events | DA10-833-4955420A9106 | DA10-833-D196C8FDEE13 |
+| X171 | V234 | JE | 2 | "Jersey" legislature local elections electoral commission | DA10-832-4DA97E12C38A DA10-832-77E24455EA0C | – |
+| X172 | V236 | JE | 22 | "Jersey" fact checking network local news verification media literacy training UNESCO | – | – |
+| X173 | V237 | JE | 26 | "Jersey" insurance supervision regulator insurance industry association | – | – |
+| X174 | V240 | GI | 12 | "Gibraltar" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X175 | V241 | GI | 15 | "Gibraltar" emergency management civil defence disaster preparedness | – | – |
+| X176 | V243 | GI | 20 | "Gibraltar" festival official calendar public events road closures municipality events safety | – | – |
+| X177 | V244 | GI | 22 | "Gibraltar" fact checking network local news verification media literacy training UNESCO | – | – |
+| X178 | V246 | GI | 30 | "Gibraltar" digital transformation e-government strategy public services | – | – |
+| X179 | V248 | MT | 12 | "Malta" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X180 | V251 | CX | 1 | "Christmas Island" victim support domestic abuse safeguarding children services | – | – |
+| X181 | V252 | CX | 4 | "Christmas Island" police service crime report offences statistics crime prevention | – | – |
+| X182 | V253 | CX | 5 | "Christmas Island" company registration corporate registry business licensing | – | – |
+| X183 | V254 | CX | 6 | "Christmas Island" judicial branch court judgments case law | – | – |
+| X184 | V255 | CX | 7 | "Christmas Island" banking regulation supervisory authority central bank | – | – |
+| X185 | V256 | CX | 8 | "Christmas Island" foreign affairs international agreements bilateral cooperation | – | – |
+| X186 | V257 | CX | 11 | "Christmas Island" rail network railway transport history railways narrow gauge | DA10-162-9407D6461CEC | – |
+| X187 | V259 | CX | 21 | "Christmas Island" press council complaints corrections code of ethics media reporting standards | – | – |
+| X188 | V260 | CX | 22 | "Christmas Island" fact checking network local news verification media literacy training UNESCO | – | – |
+| X189 | V261 | CX | 26 | "Christmas Island" insurance supervision regulator insurance industry association | – | – |
+| X190 | V262 | CX | 27 | "Christmas Island" labour inspection occupational safety health workplace | – | – |
+| X191 | V263 | CX | 30 | "Christmas Island" digital transformation e-government strategy public services | – | – |
+| X192 | V264 | CC | 4 | "Cocos (Keeling) Islands" police service crime report offences statistics crime prevention | – | – |
+| X193 | V266 | CC | 6 | "Cocos (Keeling) Islands" judicial branch court judgments case law | – | – |
+| X194 | V268 | CC | 8 | "Cocos (Keeling) Islands" foreign affairs international agreements bilateral cooperation | – | – |
+| X195 | V269 | CC | 11 | "Cocos (Keeling) Islands" rail network railway transport history railways narrow gauge | – | – |
+| X196 | V271 | CC | 20 | "Cocos (Keeling) Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X197 | V272 | CC | 21 | "Cocos (Keeling) Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X198 | V273 | CC | 22 | "Cocos (Keeling) Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X199 | V274 | CC | 26 | "Cocos (Keeling) Islands" insurance supervision regulator insurance industry association | – | – |
+| X200 | V277 | HM | 1 | "Heard Island and McDonald Islands" victim support domestic abuse safeguarding children services | – | – |
+| X201 | V278 | HM | 2 | "Heard Island and McDonald Islands" legislature local elections electoral commission | – | – |
+| X202 | V279 | HM | 3 | "Heard Island and McDonald Islands" workers labour standards wages department labour | – | – |
+| X203 | V280 | HM | 4 | "Heard Island and McDonald Islands" police service crime report offences statistics crime prevention | – | – |
+| X204 | V281 | HM | 5 | "Heard Island and McDonald Islands" company registration corporate registry business licensing | – | – |
+| X205 | V282 | HM | 6 | "Heard Island and McDonald Islands" judicial branch court judgments case law | – | – |
+| X206 | V283 | HM | 7 | "Heard Island and McDonald Islands" banking regulation supervisory authority central bank | – | – |
+| X207 | V284 | HM | 8 | "Heard Island and McDonald Islands" foreign affairs international agreements bilateral cooperation | – | – |
+| X208 | V286 | HM | 11 | "Heard Island and McDonald Islands" rail network railway transport history railways narrow gauge | – | – |
+| X209 | V287 | HM | 12 | "Heard Island and McDonald Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X210 | V288 | HM | 15 | "Heard Island and McDonald Islands" emergency management civil defence disaster preparedness | – | – |
+| X211 | V290 | HM | 18 | "Heard Island and McDonald Islands" water supply sanitation drinking water quality utility | – | – |
+| X212 | V291 | HM | 19 | "Heard Island and McDonald Islands" planning authority development building control construction permits | – | – |
+| X213 | V292 | HM | 20 | "Heard Island and McDonald Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X214 | V293 | HM | 21 | "Heard Island and McDonald Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X215 | V294 | HM | 22 | "Heard Island and McDonald Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X216 | V295 | HM | 24 | "Heard Island and McDonald Islands" national statistics demographic population census | – | – |
+| X217 | V296 | HM | 26 | "Heard Island and McDonald Islands" insurance supervision regulator insurance industry association | – | – |
+| X218 | V297 | HM | 27 | "Heard Island and McDonald Islands" labour inspection occupational safety health workplace | – | – |
+| X219 | V298 | HM | 28 | "Heard Island and McDonald Islands" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X220 | V299 | HM | 29 | "Heard Island and McDonald Islands" disaster history emergency losses past events | – | – |
+| X221 | V300 | HM | 30 | "Heard Island and McDonald Islands" digital transformation e-government strategy public services | – | – |
+| X222 | V301 | NF | 1 | "Norfolk Island" victim support domestic abuse safeguarding children services | – | DA10-574-59D1D87DE533 |
+| X223 | V302 | NF | 3 | "Norfolk Island" workers labour standards wages department labour | – | – |
+| X224 | V303 | NF | 4 | "Norfolk Island" police service crime report offences statistics crime prevention | – | – |
+| X225 | V304 | NF | 5 | "Norfolk Island" company registration corporate registry business licensing | DA10-574-45A5F9BAC70C | – |
+| X226 | V306 | NF | 8 | "Norfolk Island" foreign affairs international agreements bilateral cooperation | – | – |
+| X227 | V307 | NF | 11 | "Norfolk Island" rail network railway transport history railways narrow gauge | – | – |
+| X228 | V308 | NF | 12 | "Norfolk Island" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X229 | V310 | NF | 21 | "Norfolk Island" press council complaints corrections code of ethics media reporting standards | – | – |
+| X230 | V311 | NF | 22 | "Norfolk Island" fact checking network local news verification media literacy training UNESCO | – | – |
+| X231 | V312 | NF | 26 | "Norfolk Island" insurance supervision regulator insurance industry association | – | – |
+| X232 | V313 | NF | 30 | "Norfolk Island" digital transformation e-government strategy public services | – | – |
+| X233 | V315 | FJ | 22 | "Fiji" fact checking network local news verification media literacy training UNESCO | DA10-242-2E3916A7F5EF | DA10-242-E146405E2C18 |
+| X234 | V316 | PG | 20 | "Papua New Guinea" festival official calendar public events road closures municipality events safety | – | – |
+| X235 | V319 | VU | 11 | "Vanuatu" rail network railway transport history railways narrow gauge | – | – |
+| X236 | V320 | VU | 20 | "Vanuatu" festival official calendar public events road closures municipality events safety | – | – |
+| X237 | V321 | VU | 22 | "Vanuatu" fact checking network local news verification media literacy training UNESCO | – | – |
+| X238 | V322 | GU | 1 | "Guam" victim support domestic abuse safeguarding children services | – | – |
+| X239 | V323 | GU | 7 | "Guam" banking regulation supervisory authority central bank | DA10-316-2B55CA3A79CA | – |
+| X240 | V324 | GU | 8 | "Guam" foreign affairs international agreements bilateral cooperation | – | – |
+| X241 | V326 | GU | 12 | "Guam" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X242 | V328 | GU | 20 | "Guam" festival official calendar public events road closures municipality events safety | – | – |
+| X243 | V329 | GU | 21 | "Guam" press council complaints corrections code of ethics media reporting standards | – | – |
+| X244 | V330 | GU | 22 | "Guam" fact checking network local news verification media literacy training UNESCO | – | – |
+| X245 | V331 | GU | 26 | "Guam" insurance supervision regulator insurance industry association | – | – |
+| X246 | V332 | KI | 7 | "Kiribati" banking regulation supervisory authority central bank | – | DA10-296-BBEB62CF61CB DA9-296-8893817568ED |
+| X247 | V334 | KI | 20 | "Kiribati" festival official calendar public events road closures municipality events safety | – | – |
+| X248 | V335 | KI | 21 | "Kiribati" press council complaints corrections code of ethics media reporting standards | – | – |
+| X249 | V336 | KI | 22 | "Kiribati" fact checking network local news verification media literacy training UNESCO | – | – |
+| X250 | V338 | MH | 11 | "Marshall Islands" rail network railway transport history railways narrow gauge | – | – |
+| X251 | V340 | MH | 20 | "Marshall Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X252 | V341 | MH | 21 | "Marshall Islands" press council complaints corrections code of ethics media reporting standards | DA10-584-3AE49975FABD | – |
+| X253 | V342 | MH | 22 | "Marshall Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X254 | V343 | FM | 3 | "Micronesia" workers labour standards wages department labour | – | – |
+| X255 | V345 | FM | 12 | "Micronesia" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X256 | V346 | FM | 20 | "Micronesia" festival official calendar public events road closures municipality events safety | – | – |
+| X257 | V347 | FM | 21 | "Micronesia" press council complaints corrections code of ethics media reporting standards | – | – |
+| X258 | V348 | FM | 22 | "Micronesia" fact checking network local news verification media literacy training UNESCO | – | – |
+| X259 | V350 | NR | 3 | "Nauru" workers labour standards wages department labour | DA10-520-88C79F2C4871 | – |
+| X260 | V352 | NR | 12 | "Nauru" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X261 | V353 | NR | 21 | "Nauru" press council complaints corrections code of ethics media reporting standards | – | – |
+| X262 | V354 | NR | 22 | "Nauru" fact checking network local news verification media literacy training UNESCO | – | – |
+| X263 | V356 | NR | 28 | "Nauru" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X264 | V357 | NR | 29 | "Nauru" disaster history emergency losses past events | – | DA10-520-68FF52238BC4 |
+| X265 | V358 | MP | 1 | "Northern Mariana Islands" victim support domestic abuse safeguarding children services | – | – |
+| X266 | V359 | MP | 3 | "Northern Mariana Islands" workers labour standards wages department labour | – | – |
+| X267 | V360 | MP | 4 | "Northern Mariana Islands" police service crime report offences statistics crime prevention | – | – |
+| X268 | V362 | MP | 8 | "Northern Mariana Islands" foreign affairs international agreements bilateral cooperation | – | – |
+| X269 | V364 | MP | 12 | "Northern Mariana Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X270 | V365 | MP | 20 | "Northern Mariana Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X271 | V366 | MP | 21 | "Northern Mariana Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X272 | V367 | MP | 22 | "Northern Mariana Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X273 | V369 | MP | 28 | "Northern Mariana Islands" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X274 | V370 | MP | 30 | "Northern Mariana Islands" digital transformation e-government strategy public services | – | – |
+| X275 | V371 | PW | 5 | "Palau" company registration corporate registry business licensing | – | DA10-585-5DF6292D3D2E |
+| X276 | V373 | PW | 20 | "Palau" festival official calendar public events road closures municipality events safety | – | – |
+| X277 | V374 | PW | 21 | "Palau" press council complaints corrections code of ethics media reporting standards | – | – |
+| X278 | V375 | PW | 22 | "Palau" fact checking network local news verification media literacy training UNESCO | DA10-585-C7A71E19195B DA10-585-F9A56B43CBE1 | – |
+| X279 | V377 | PW | 28 | "Palau" disaster recovery plan business resilience SMEs continuity planning | – | DA10-585-EDD2AB24C063 DA8-585-8940A20C7CC0 |
+| X280 | V378 | UM | 1 | "United States Minor Outlying Islands" victim support domestic abuse safeguarding children services | – | – |
+| X281 | V379 | UM | 2 | "United States Minor Outlying Islands" legislature local elections electoral commission | – | – |
+| X282 | V380 | UM | 3 | "United States Minor Outlying Islands" workers labour standards wages department labour | – | – |
+| X283 | V381 | UM | 4 | "United States Minor Outlying Islands" police service crime report offences statistics crime prevention | – | – |
+| X284 | V382 | UM | 5 | "United States Minor Outlying Islands" company registration corporate registry business licensing | – | – |
+| X285 | V383 | UM | 6 | "United States Minor Outlying Islands" judicial branch court judgments case law | – | – |
+| X286 | V384 | UM | 7 | "United States Minor Outlying Islands" banking regulation supervisory authority central bank | – | – |
+| X287 | V385 | UM | 8 | "United States Minor Outlying Islands" foreign affairs international agreements bilateral cooperation | – | – |
+| X288 | V386 | UM | 11 | "United States Minor Outlying Islands" rail network railway transport history railways narrow gauge | – | – |
+| X289 | V387 | UM | 12 | "United States Minor Outlying Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X290 | V388 | UM | 14 | "United States Minor Outlying Islands" public health agency medical services hospitals | – | – |
+| X291 | V389 | UM | 15 | "United States Minor Outlying Islands" emergency management civil defence disaster preparedness | – | – |
+| X292 | V390 | UM | 18 | "United States Minor Outlying Islands" water supply sanitation drinking water quality utility | – | – |
+| X293 | V391 | UM | 19 | "United States Minor Outlying Islands" planning authority development building control construction permits | – | – |
+| X294 | V392 | UM | 20 | "United States Minor Outlying Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X295 | V393 | UM | 21 | "United States Minor Outlying Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X296 | V394 | UM | 22 | "United States Minor Outlying Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X297 | V395 | UM | 23 | "United States Minor Outlying Islands" legislation ordinances official gazette | – | – |
+| X298 | V396 | UM | 24 | "United States Minor Outlying Islands" national statistics demographic population census | – | – |
+| X299 | V397 | UM | 25 | "United States Minor Outlying Islands" climate normals weather service meteorology | – | DA9-581-F32B5D4045C9 |
+| X300 | V398 | UM | 26 | "United States Minor Outlying Islands" insurance supervision regulator insurance industry association | – | – |
+| X301 | V399 | UM | 27 | "United States Minor Outlying Islands" labour inspection occupational safety health workplace | – | – |
+| X302 | V400 | UM | 28 | "United States Minor Outlying Islands" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X303 | V401 | UM | 30 | "United States Minor Outlying Islands" digital transformation e-government strategy public services | – | – |
+| X304 | V402 | AS | 4 | "American Samoa" police service crime report offences statistics crime prevention | – | – |
+| X305 | V403 | AS | 5 | "American Samoa" company registration corporate registry business licensing | – | – |
+| X306 | V404 | AS | 7 | "American Samoa" banking regulation supervisory authority central bank | – | – |
+| X307 | V405 | AS | 8 | "American Samoa" foreign affairs international agreements bilateral cooperation | – | – |
+| X308 | V407 | AS | 12 | "American Samoa" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X309 | V410 | AS | 19 | "American Samoa" planning authority development building control construction permits | – | – |
+| X310 | V411 | AS | 20 | "American Samoa" festival official calendar public events road closures municipality events safety | – | – |
+| X311 | V412 | AS | 21 | "American Samoa" press council complaints corrections code of ethics media reporting standards | – | – |
+| X312 | V413 | AS | 22 | "American Samoa" fact checking network local news verification media literacy training UNESCO | – | – |
+| X313 | V415 | AS | 27 | "American Samoa" labour inspection occupational safety health workplace | – | – |
+| X314 | V416 | AS | 28 | "American Samoa" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X315 | V417 | AS | 30 | "American Samoa" digital transformation e-government strategy public services | – | – |
+| X316 | V419 | CK | 4 | "Cook Islands" police service crime report offences statistics crime prevention | DA10-184-0D0D7A1F6CF6 | – |
+| X317 | V421 | CK | 20 | "Cook Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X318 | V422 | CK | 22 | "Cook Islands" fact checking network local news verification media literacy training UNESCO | DA10-184-B2AAE228B704 | – |
+| X319 | V423 | NU | 3 | "Niue" workers labour standards wages department labour | – | – |
+| X320 | V424 | NU | 4 | "Niue" police service crime report offences statistics crime prevention | – | – |
+| X321 | V425 | NU | 11 | "Niue" rail network railway transport history railways narrow gauge | – | – |
+| X322 | V426 | NU | 20 | "Niue" festival official calendar public events road closures municipality events safety | – | DA9-570-AB882CF47C48 |
+| X323 | V428 | NU | 22 | "Niue" fact checking network local news verification media literacy training UNESCO | DA10-570-A0326F36D3D4 | – |
+| X324 | V429 | NU | 26 | "Niue" insurance supervision regulator insurance industry association | – | DA9-570-EE93A7CC99CA |
+| X325 | V430 | NU | 28 | "Niue" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X326 | V431 | PN | 3 | "Pitcairn" workers labour standards wages department labour | – | – |
+| X327 | V432 | PN | 4 | "Pitcairn" police service crime report offences statistics crime prevention | – | – |
+| X328 | V433 | PN | 5 | "Pitcairn" company registration corporate registry business licensing | – | – |
+| X329 | V434 | PN | 7 | "Pitcairn" banking regulation supervisory authority central bank | – | DA10-612-7C3DB437EEB8 |
+| X330 | V435 | PN | 8 | "Pitcairn" foreign affairs international agreements bilateral cooperation | – | – |
+| X331 | V436 | PN | 11 | "Pitcairn" rail network railway transport history railways narrow gauge | – | – |
+| X332 | V437 | PN | 12 | "Pitcairn" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X333 | V440 | PN | 18 | "Pitcairn" water supply sanitation drinking water quality utility | – | – |
+| X334 | V442 | PN | 20 | "Pitcairn" festival official calendar public events road closures municipality events safety | – | – |
+| X335 | V443 | PN | 21 | "Pitcairn" press council complaints corrections code of ethics media reporting standards | – | – |
+| X336 | V444 | PN | 22 | "Pitcairn" fact checking network local news verification media literacy training UNESCO | – | – |
+| X337 | V445 | PN | 26 | "Pitcairn" insurance supervision regulator insurance industry association | – | – |
+| X338 | V446 | PN | 27 | "Pitcairn" labour inspection occupational safety health workplace | – | LD-612-9A3E17E6B231 |
+| X339 | V447 | PN | 28 | "Pitcairn" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X340 | V451 | WS | 22 | "Samoa" fact checking network local news verification media literacy training UNESCO | – | – |
+| X341 | V452 | TK | 4 | "Tokelau" police service crime report offences statistics crime prevention | – | – |
+| X342 | V453 | TK | 5 | "Tokelau" company registration corporate registry business licensing | – | – |
+| X343 | V454 | TK | 7 | "Tokelau" banking regulation supervisory authority central bank | – | – |
+| X344 | V455 | TK | 11 | "Tokelau" rail network railway transport history railways narrow gauge | – | – |
+| X345 | V456 | TK | 12 | "Tokelau" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X346 | V457 | TK | 20 | "Tokelau" festival official calendar public events road closures municipality events safety | – | – |
+| X347 | V458 | TK | 21 | "Tokelau" press council complaints corrections code of ethics media reporting standards | – | – |
+| X348 | V459 | TK | 22 | "Tokelau" fact checking network local news verification media literacy training UNESCO | – | – |
+| X349 | V460 | TK | 26 | "Tokelau" insurance supervision regulator insurance industry association | – | DA9-772-1E15CB4E4E62 |
+| X350 | V461 | TK | 28 | "Tokelau" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X351 | V462 | TK | 29 | "Tokelau" disaster history emergency losses past events | DA10-772-A6D31341A3B1 | – |
+| X352 | V463 | TK | 30 | "Tokelau" digital transformation e-government strategy public services | – | – |
+| X353 | V465 | TO | 20 | "Tonga" festival official calendar public events road closures municipality events safety | – | – |
+| X354 | V466 | TO | 22 | "Tonga" fact checking network local news verification media literacy training UNESCO | DA10-776-0BDEC80FACCA | DA10-776-3788228ACB1D |
+| X355 | V468 | TV | 11 | "Tuvalu" rail network railway transport history railways narrow gauge | – | – |
+| X356 | V469 | TV | 12 | "Tuvalu" climate resilient infrastructure adaptation roads utilities resilience projects | DA10-798-0D825C119BB1 | – |
+| X357 | V470 | TV | 21 | "Tuvalu" press council complaints corrections code of ethics media reporting standards | – | – |
+| X358 | V471 | TV | 22 | "Tuvalu" fact checking network local news verification media literacy training UNESCO | – | – |
+| X359 | V473 | TV | 28 | "Tuvalu" disaster recovery plan business resilience SMEs continuity planning | – | DA10-798-094AEF717325 DA9-798-CE5EF95987C6 |
+| X360 | V474 | DZ | 12 | "Algeria" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X361 | V476 | DZ | 22 | "Algeria" fact checking network local news verification media literacy training UNESCO | DA10-012-8720FF7B0364 | – |
+| X362 | V477 | DZ | 28 | "Algeria" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X363 | V478 | TN | 12 | "Tunisia" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X364 | V480 | TN | 28 | "Tunisia" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X365 | V482 | KM | 20 | "Comoros" festival official calendar public events road closures municipality events safety | – | – |
+| X366 | V483 | KM | 22 | "Comoros" fact checking network local news verification media literacy training UNESCO | DA10-174-B1EEDF8726F4 DA10-174-E9F52A720029 | – |
+| X367 | V485 | KM | 28 | "Comoros" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X368 | V487 | DJ | 22 | "Djibouti" fact checking network local news verification media literacy training UNESCO | DA10-262-55096448C815 | – |
+| X369 | V490 | TF | 2 | "French Southern Territories" legislature local elections electoral commission | – | – |
+| X370 | V491 | TF | 3 | "French Southern Territories" workers labour standards wages department labour | – | – |
+| X371 | V492 | TF | 4 | "French Southern Territories" police service crime report offences statistics crime prevention | – | – |
+| X372 | V493 | TF | 5 | "French Southern Territories" company registration corporate registry business licensing | – | – |
+| X373 | V494 | TF | 6 | "French Southern Territories" judicial branch court judgments case law | – | – |
+| X374 | V495 | TF | 7 | "French Southern Territories" banking regulation supervisory authority central bank | – | – |
+| X375 | V496 | TF | 8 | "French Southern Territories" foreign affairs international agreements bilateral cooperation | – | – |
+| X376 | V497 | TF | 11 | "French Southern Territories" rail network railway transport history railways narrow gauge | – | – |
+| X377 | V498 | TF | 12 | "French Southern Territories" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X378 | V499 | TF | 14 | "French Southern Territories" public health agency medical services hospitals | – | – |
+| X379 | V500 | TF | 18 | "French Southern Territories" water supply sanitation drinking water quality utility | – | – |
+| X380 | V501 | TF | 19 | "French Southern Territories" planning authority development building control construction permits | – | – |
+| X381 | V502 | TF | 20 | "French Southern Territories" festival official calendar public events road closures municipality events safety | – | – |
+| X382 | V503 | TF | 21 | "French Southern Territories" press council complaints corrections code of ethics media reporting standards | – | – |
+| X383 | V504 | TF | 22 | "French Southern Territories" fact checking network local news verification media literacy training UNESCO | – | – |
+| X384 | V505 | TF | 26 | "French Southern Territories" insurance supervision regulator insurance industry association | – | – |
+| X385 | V506 | TF | 27 | "French Southern Territories" labour inspection occupational safety health workplace | – | – |
+| X386 | V507 | TF | 28 | "French Southern Territories" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X387 | V508 | TF | 30 | "French Southern Territories" digital transformation e-government strategy public services | – | – |
+| X388 | V510 | YT | 4 | "Mayotte" police service crime report offences statistics crime prevention | – | – |
+| X389 | V511 | YT | 6 | "Mayotte" judicial branch court judgments case law | – | – |
+| X390 | V513 | YT | 8 | "Mayotte" foreign affairs international agreements bilateral cooperation | – | – |
+| X391 | V514 | YT | 11 | "Mayotte" rail network railway transport history railways narrow gauge | – | – |
+| X392 | V516 | YT | 22 | "Mayotte" fact checking network local news verification media literacy training UNESCO | DA10-175-038C5B87C259 DA10-175-FD0F8A6AC7BC | DA10-175-BEE4D0D64742 |
+| X393 | V518 | YT | 28 | "Mayotte" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X394 | V520 | RE | 3 | "Réunion" workers labour standards wages department labour | – | – |
+| X395 | V521 | RE | 4 | "Réunion" police service crime report offences statistics crime prevention | – | – |
+| X396 | V522 | RE | 6 | "Réunion" judicial branch court judgments case law | – | – |
+| X397 | V524 | RE | 8 | "Réunion" foreign affairs international agreements bilateral cooperation | – | – |
+| X398 | V526 | RE | 14 | "Réunion" public health agency medical services hospitals | – | – |
+| X399 | V527 | RE | 21 | "Réunion" press council complaints corrections code of ethics media reporting standards | – | – |
+| X400 | V528 | RE | 22 | "Réunion" fact checking network local news verification media literacy training UNESCO | DA10-638-BEDF59AA5E51 | – |
+| X401 | V530 | RE | 28 | "Réunion" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X402 | V532 | CM | 28 | "Cameroon" disaster recovery plan business resilience SMEs continuity planning | DA10-120-446F5E36F3EB | – |
+| X403 | V534 | CF | 20 | "Central African Republic" festival official calendar public events road closures municipality events safety | – | – |
+| X404 | V535 | CF | 22 | "Central African Republic" fact checking network local news verification media literacy training UNESCO | DA10-140-BF510B5EC47A | – |
+| X405 | V536 | CF | 28 | "Central African Republic" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X406 | V538 | TD | 20 | "Chad" festival official calendar public events road closures municipality events safety | – | – |
+| X407 | V539 | TD | 22 | "Chad" fact checking network local news verification media literacy training UNESCO | DA10-148-D0088E9417DF | – |
+| X408 | V540 | TD | 27 | "Chad" labour inspection occupational safety health workplace | – | – |
+| X409 | V541 | CG | 12 | "Congo" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X410 | V542 | CG | 22 | "Congo" fact checking network local news verification media literacy training UNESCO | DA10-178-0DB13C0A06CB DA10-178-873FAFAF68B4 | – |
+| X411 | V544 | CG | 28 | "Congo" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X412 | V545 | CD | 5 | "Democratic Republic of the Congo" company registration corporate registry business licensing | – | – |
+| X413 | V546 | CD | 12 | "Democratic Republic of the Congo" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X414 | V547 | CD | 26 | "Democratic Republic of the Congo" insurance supervision regulator insurance industry association | – | – |
+| X415 | V550 | BJ | 22 | "Benin" fact checking network local news verification media literacy training UNESCO | DA10-204-A4EA20909BF0 | – |
+| X416 | V553 | BF | 22 | "Burkina Faso" fact checking network local news verification media literacy training UNESCO | DA10-854-D889A1626A59 DA10-854-EA08A6BA6879 | – |
+| X417 | V555 | CI | 4 | "Côte d'Ivoire" police service crime report offences statistics crime prevention | DA10-384-BED0294F663E | – |
+| X418 | V556 | CI | 22 | "Côte d'Ivoire" fact checking network local news verification media literacy training UNESCO | DA10-384-2D878386B117 | – |
+| X419 | V557 | CI | 28 | "Côte d'Ivoire" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X420 | V558 | GN | 5 | "Guinea" company registration corporate registry business licensing | – | DA10-324-D0F609AA8993 |
+| X421 | V560 | GN | 20 | "Guinea" festival official calendar public events road closures municipality events safety | – | – |
+| X422 | V561 | GN | 22 | "Guinea" fact checking network local news verification media literacy training UNESCO | DA10-324-17E5C277AD90 DA10-324-85272BC5DFF2 | – |
+| X423 | V563 | ML | 5 | "Mali" company registration corporate registry business licensing | – | – |
+| X424 | V564 | ML | 22 | "Mali" fact checking network local news verification media literacy training UNESCO | – | – |
+| X425 | V565 | NE | 5 | "Niger" company registration corporate registry business licensing | – | – |
+| X426 | V567 | NE | 20 | "Niger" festival official calendar public events road closures municipality events safety | – | – |
+| X427 | V568 | NE | 22 | "Niger" fact checking network local news verification media literacy training UNESCO | DA10-562-1C2DEFE45D11 DA10-562-27D16AF1091A DA10-562-2F07B4FFCAFB | – |
+| X428 | V570 | SN | 20 | "Senegal" festival official calendar public events road closures municipality events safety | – | – |
+| X429 | V571 | SN | 22 | "Senegal" fact checking network local news verification media literacy training UNESCO | DA10-686-65918FB93091 | – |
+| X430 | V572 | TG | 22 | "Togo" fact checking network local news verification media literacy training UNESCO | DA10-768-9CA6AF2A9FE5 | – |
+| X431 | V573 | GP | 4 | "Guadeloupe" police service crime report offences statistics crime prevention | – | – |
+| X432 | V574 | GP | 6 | "Guadeloupe" judicial branch court judgments case law | – | – |
+| X433 | V576 | GP | 8 | "Guadeloupe" foreign affairs international agreements bilateral cooperation | – | – |
+| X434 | V577 | GP | 11 | "Guadeloupe" rail network railway transport history railways narrow gauge | – | – |
+| X435 | V578 | GP | 22 | "Guadeloupe" fact checking network local news verification media literacy training UNESCO | DA10-312-B20AEE511C94 | – |
+| X436 | V579 | GP | 27 | "Guadeloupe" labour inspection occupational safety health workplace | DA10-312-A5D6A0A1D446 | – |
+| X437 | V582 | HT | 22 | "Haiti" fact checking network local news verification media literacy training UNESCO | DA10-332-761CC3A930F7 | DA10-332-1C8719D044A8 |
+| X438 | V584 | MQ | 3 | "Martinique" workers labour standards wages department labour | – | – |
+| X439 | V585 | MQ | 4 | "Martinique" police service crime report offences statistics crime prevention | – | – |
+| X440 | V586 | MQ | 6 | "Martinique" judicial branch court judgments case law | – | – |
+| X441 | V588 | MQ | 11 | "Martinique" rail network railway transport history railways narrow gauge | – | – |
+| X442 | V589 | MQ | 19 | "Martinique" planning authority development building control construction permits | – | – |
+| X443 | V590 | MQ | 20 | "Martinique" festival official calendar public events road closures municipality events safety | – | – |
+| X444 | V591 | MQ | 21 | "Martinique" press council complaints corrections code of ethics media reporting standards | – | – |
+| X445 | V592 | MQ | 22 | "Martinique" fact checking network local news verification media literacy training UNESCO | – | – |
+| X446 | V593 | MQ | 28 | "Martinique" disaster recovery plan business resilience SMEs continuity planning | – | DA10-474-C427417BA4FE |
+| X447 | V594 | MQ | 30 | "Martinique" digital transformation e-government strategy public services | – | – |
+| X448 | V595 | BL | 1 | "Saint Barthélemy" victim support domestic abuse safeguarding children services | – | – |
+| X449 | V596 | BL | 4 | "Saint Barthélemy" police service crime report offences statistics crime prevention | – | – |
+| X450 | V598 | BL | 8 | "Saint Barthélemy" foreign affairs international agreements bilateral cooperation | – | – |
+| X451 | V599 | BL | 11 | "Saint Barthélemy" rail network railway transport history railways narrow gauge | – | – |
+| X452 | V600 | BL | 13 | "Saint Barthélemy" environment conservation parks protected areas | – | – |
+| X453 | V601 | BL | 14 | "Saint Barthélemy" public health agency medical services hospitals | – | – |
+| X454 | V603 | BL | 18 | "Saint Barthélemy" water supply sanitation drinking water quality utility | – | DA9-652-E157543AEF47 |
+| X455 | V604 | BL | 19 | "Saint Barthélemy" planning authority development building control construction permits | – | – |
+| X456 | V605 | BL | 21 | "Saint Barthélemy" press council complaints corrections code of ethics media reporting standards | – | – |
+| X457 | V606 | BL | 22 | "Saint Barthélemy" fact checking network local news verification media literacy training UNESCO | – | – |
+| X458 | V607 | BL | 27 | "Saint Barthélemy" labour inspection occupational safety health workplace | – | – |
+| X459 | V608 | BL | 28 | "Saint Barthélemy" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X460 | V609 | BL | 30 | "Saint Barthélemy" digital transformation e-government strategy public services | – | – |
+| X461 | V610 | MF | 1 | "Saint Martin" victim support domestic abuse safeguarding children services | – | – |
+| X462 | V612 | MF | 4 | "Saint Martin" police service crime report offences statistics crime prevention | – | – |
+| X463 | V613 | MF | 6 | "Saint Martin" judicial branch court judgments case law | – | – |
+| X464 | V615 | MF | 8 | "Saint Martin" foreign affairs international agreements bilateral cooperation | – | – |
+| X465 | V616 | MF | 11 | "Saint Martin" rail network railway transport history railways narrow gauge | – | – |
+| X466 | V617 | MF | 14 | "Saint Martin" public health agency medical services hospitals | – | – |
+| X467 | V618 | MF | 17 | "Saint Martin" goods imports exports trade statistics freight | – | DA10-663-E2D74E21837A |
+| X468 | V620 | MF | 21 | "Saint Martin" press council complaints corrections code of ethics media reporting standards | – | – |
+| X469 | V621 | MF | 22 | "Saint Martin" fact checking network local news verification media literacy training UNESCO | – | – |
+| X470 | V622 | MF | 27 | "Saint Martin" labour inspection occupational safety health workplace | – | – |
+| X471 | V623 | MF | 30 | "Saint Martin" digital transformation e-government strategy public services | – | – |
+| X472 | V624 | GF | 3 | "French Guiana" workers labour standards wages department labour | – | – |
+| X473 | V625 | GF | 4 | "French Guiana" police service crime report offences statistics crime prevention | – | – |
+| X474 | V626 | GF | 6 | "French Guiana" judicial branch court judgments case law | – | – |
+| X475 | V627 | GF | 7 | "French Guiana" banking regulation supervisory authority central bank | – | – |
+| X476 | V628 | GF | 8 | "French Guiana" foreign affairs international agreements bilateral cooperation | – | – |
+| X477 | V629 | GF | 11 | "French Guiana" rail network railway transport history railways narrow gauge | – | – |
+| X478 | V631 | GF | 19 | "French Guiana" planning authority development building control construction permits | – | – |
+| X479 | V632 | GF | 21 | "French Guiana" press council complaints corrections code of ethics media reporting standards | – | – |
+| X480 | V633 | GF | 22 | "French Guiana" fact checking network local news verification media literacy training UNESCO | DA10-254-90DE88DDAB20 DA10-254-E3978F0F74D7 | – |
+| X481 | V634 | GF | 27 | "French Guiana" labour inspection occupational safety health workplace | – | – |
+| X482 | V635 | GF | 28 | "French Guiana" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X483 | V636 | PM | 3 | "Saint Pierre and Miquelon" workers labour standards wages department labour | – | – |
+| X484 | V637 | PM | 4 | "Saint Pierre and Miquelon" police service crime report offences statistics crime prevention | – | – |
+| X485 | V638 | PM | 6 | "Saint Pierre and Miquelon" judicial branch court judgments case law | – | – |
+| X486 | V640 | PM | 8 | "Saint Pierre and Miquelon" foreign affairs international agreements bilateral cooperation | – | – |
+| X487 | V641 | PM | 11 | "Saint Pierre and Miquelon" rail network railway transport history railways narrow gauge | – | – |
+| X488 | V642 | PM | 12 | "Saint Pierre and Miquelon" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X489 | V643 | PM | 14 | "Saint Pierre and Miquelon" public health agency medical services hospitals | – | – |
+| X490 | V644 | PM | 21 | "Saint Pierre and Miquelon" press council complaints corrections code of ethics media reporting standards | – | – |
+| X491 | V645 | PM | 22 | "Saint Pierre and Miquelon" fact checking network local news verification media literacy training UNESCO | – | – |
+| X492 | V646 | PM | 23 | "Saint Pierre and Miquelon" legislation ordinances official gazette | – | – |
+| X493 | V647 | PM | 25 | "Saint Pierre and Miquelon" climate normals weather service meteorology | – | – |
+| X494 | V648 | PM | 26 | "Saint Pierre and Miquelon" insurance supervision regulator insurance industry association | – | – |
+| X495 | V649 | PM | 30 | "Saint Pierre and Miquelon" digital transformation e-government strategy public services | – | – |
+| X496 | V650 | BE | 12 | "Belgium" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X497 | V651 | BE | 19 | "Belgium" planning authority development building control construction permits | – | – |
+| X498 | V652 | BE | 22 | "Belgium" fact checking network local news verification media literacy training UNESCO | DA10-056-2B4CAFC06E05 | – |
+| X499 | V656 | LU | 22 | "Luxembourg" fact checking network local news verification media literacy training UNESCO | DA10-442-39DDF61C573D | DA10-442-571E46D5DFFF DA10-442-74C8CFB57994 |
+| X500 | V658 | MC | 17 | "Monaco" goods imports exports trade statistics freight | – | – |
+| X501 | V659 | MC | 19 | "Monaco" planning authority development building control construction permits | – | – |
+| X502 | V660 | MC | 27 | "Monaco" labour inspection occupational safety health workplace | – | – |
+| X503 | V661 | MC | 28 | "Monaco" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X504 | V662 | MC | 29 | "Monaco" disaster history emergency losses past events | – | – |
+| X505 | V663 | NC | 4 | "New Caledonia" police service crime report offences statistics crime prevention | – | – |
+| X506 | V664 | NC | 7 | "New Caledonia" banking regulation supervisory authority central bank | – | DA9-540-4D0973705A5A |
+| X507 | V665 | NC | 11 | "New Caledonia" rail network railway transport history railways narrow gauge | – | – |
+| X508 | V666 | NC | 12 | "New Caledonia" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X509 | V667 | NC | 19 | "New Caledonia" planning authority development building control construction permits | – | – |
+| X510 | V668 | NC | 21 | "New Caledonia" press council complaints corrections code of ethics media reporting standards | – | – |
+| X511 | V669 | NC | 22 | "New Caledonia" fact checking network local news verification media literacy training UNESCO | DA10-540-C857AFBB7254 | – |
+| X512 | V670 | NC | 26 | "New Caledonia" insurance supervision regulator insurance industry association | – | DA9-540-4D0973705A5A |
+| X513 | V672 | PF | 4 | "French Polynesia" police service crime report offences statistics crime prevention | – | – |
+| X514 | V673 | PF | 6 | "French Polynesia" judicial branch court judgments case law | – | – |
+| X515 | V674 | PF | 7 | "French Polynesia" banking regulation supervisory authority central bank | – | – |
+| X516 | V675 | PF | 11 | "French Polynesia" rail network railway transport history railways narrow gauge | – | – |
+| X517 | V676 | PF | 12 | "French Polynesia" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X518 | V677 | PF | 21 | "French Polynesia" press council complaints corrections code of ethics media reporting standards | – | – |
+| X519 | V678 | PF | 22 | "French Polynesia" fact checking network local news verification media literacy training UNESCO | DA10-258-09240E36AAD5 DA10-258-3E453ACA9671 DA10-258-67112CC63E74 | – |
+| X520 | V680 | PF | 28 | "French Polynesia" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X521 | V681 | PF | 30 | "French Polynesia" digital transformation e-government strategy public services | – | – |
+| X522 | V682 | WF | 4 | "Wallis and Futuna Islands" police service crime report offences statistics crime prevention | – | – |
+| X523 | V683 | WF | 6 | "Wallis and Futuna Islands" judicial branch court judgments case law | – | – |
+| X524 | V684 | WF | 7 | "Wallis and Futuna Islands" banking regulation supervisory authority central bank | – | – |
+| X525 | V685 | WF | 11 | "Wallis and Futuna Islands" rail network railway transport history railways narrow gauge | – | – |
+| X526 | V686 | WF | 14 | "Wallis and Futuna Islands" public health agency medical services hospitals | – | – |
+| X527 | V687 | WF | 20 | "Wallis and Futuna Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X528 | V688 | WF | 21 | "Wallis and Futuna Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X529 | V689 | WF | 22 | "Wallis and Futuna Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X530 | V690 | WF | 26 | "Wallis and Futuna Islands" insurance supervision regulator insurance industry association | – | – |
+| X531 | V691 | WF | 27 | "Wallis and Futuna Islands" labour inspection occupational safety health workplace | – | – |
+| X532 | V694 | GQ | 12 | "Equatorial Guinea" climate resilient infrastructure adaptation roads utilities resilience projects | – | DA10-226-D39AFAEA3214 |
+| X533 | V695 | GQ | 21 | "Equatorial Guinea" press council complaints corrections code of ethics media reporting standards | – | – |
+| X534 | V696 | GQ | 22 | "Equatorial Guinea" fact checking network local news verification media literacy training UNESCO | – | – |
+| X535 | V697 | GQ | 26 | "Equatorial Guinea" insurance supervision regulator insurance industry association | – | – |
+| X536 | V698 | GQ | 27 | "Equatorial Guinea" labour inspection occupational safety health workplace | – | – |
+| X537 | V700 | CU | 7 | "Cuba" banking regulation supervisory authority central bank | – | – |
+| X538 | V701 | CU | 21 | "Cuba" press council complaints corrections code of ethics media reporting standards | DA10-192-36D219FA245D | – |
+| X539 | V702 | CU | 22 | "Cuba" fact checking network local news verification media literacy training UNESCO | DA10-192-EC5E7C4C5106 | – |
+| X540 | V703 | CU | 26 | "Cuba" insurance supervision regulator insurance industry association | – | – |
+| X541 | V704 | CU | 27 | "Cuba" labour inspection occupational safety health workplace | – | – |
+| X542 | V705 | CU | 28 | "Cuba" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X543 | V706 | DO | 20 | "Dominican Republic" festival official calendar public events road closures municipality events safety | – | – |
+| X544 | V707 | PR | 5 | "Puerto Rico" company registration corporate registry business licensing | – | – |
+| X545 | V708 | PR | 7 | "Puerto Rico" banking regulation supervisory authority central bank | DA10-630-9AAF6A86CAC2 | – |
+| X546 | V709 | PR | 8 | "Puerto Rico" foreign affairs international agreements bilateral cooperation | – | – |
+| X547 | V711 | PR | 20 | "Puerto Rico" festival official calendar public events road closures municipality events safety | – | – |
+| X548 | V712 | SV | 4 | "El Salvador" police service crime report offences statistics crime prevention | – | – |
+| X549 | V713 | SV | 5 | "El Salvador" company registration corporate registry business licensing | – | – |
+| X550 | V715 | SV | 21 | "El Salvador" press council complaints corrections code of ethics media reporting standards | – | – |
+| X551 | V716 | SV | 22 | "El Salvador" fact checking network local news verification media literacy training UNESCO | DA10-222-5E3E9FE36CE3 | – |
+| X552 | V717 | GT | 22 | "Guatemala" fact checking network local news verification media literacy training UNESCO | DA10-320-276014B1F981 DA10-320-79AB2E0F6928 | – |
+| X553 | V718 | HN | 19 | "Honduras" planning authority development building control construction permits | DA10-340-46B0A9F5BF73 DA10-340-BCD2C0EFFE7D | DA9-340-3847B0E98B62 |
+| X554 | V719 | HN | 20 | "Honduras" festival official calendar public events road closures municipality events safety | – | – |
+| X555 | V723 | NI | 28 | "Nicaragua" disaster recovery plan business resilience SMEs continuity planning | – | DA10-558-1A87EACF8C20 RG-558-2CD39045CBFE |
+| X556 | V724 | PA | 22 | "Panama" fact checking network local news verification media literacy training UNESCO | DA10-591-4705FE2971E4 | – |
+| X557 | V726 | CO | 10 | "Colombia" port authority maritime transport waterways harbours | – | – |
+| X558 | V728 | PY | 28 | "Paraguay" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X559 | V729 | UY | 5 | "Uruguay" company registration corporate registry business licensing | – | – |
+| X560 | V730 | UY | 26 | "Uruguay" insurance supervision regulator insurance industry association | – | – |
+| X561 | V732 | VE | 21 | "Venezuela" press council complaints corrections code of ethics media reporting standards | DA10-862-3CF66DFA47C7 DA10-862-E4533D6E6603 | – |
+| X562 | V733 | VE | 22 | "Venezuela" fact checking network local news verification media literacy training UNESCO | DA10-862-3CF66DFA47C7 | – |
+| X563 | V734 | VE | 24 | "Venezuela" national statistics demographic population census | – | – |
+| X564 | V735 | VE | 26 | "Venezuela" insurance supervision regulator insurance industry association | – | – |
+| X565 | V737 | MZ | 22 | "Mozambique" fact checking network local news verification media literacy training UNESCO | DA10-508-1723102B5E32 DA10-508-1CAE20BFB9F7 DA10-508-C8156C5F0703 | – |
+| X566 | V738 | MZ | 28 | "Mozambique" disaster recovery plan business resilience SMEs continuity planning | – | DA10-508-4C928109AA79 DA10-508-D2E464921E3B |
+| X567 | V739 | AO | 12 | "Angola" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X568 | V740 | AO | 20 | "Angola" festival official calendar public events road closures municipality events safety | – | – |
+| X569 | V741 | AO | 22 | "Angola" fact checking network local news verification media literacy training UNESCO | DA10-024-49E9481C5A64 DA10-024-F05528AA7B0B | – |
+| X570 | V743 | ST | 11 | "Sao Tome and Principe" rail network railway transport history railways narrow gauge | – | – |
+| X571 | V745 | ST | 21 | "Sao Tome and Principe" press council complaints corrections code of ethics media reporting standards | – | – |
+| X572 | V746 | ST | 22 | "Sao Tome and Principe" fact checking network local news verification media literacy training UNESCO | – | – |
+| X573 | V747 | ST | 26 | "Sao Tome and Principe" insurance supervision regulator insurance industry association | – | – |
+| X574 | V748 | ST | 27 | "Sao Tome and Principe" labour inspection occupational safety health workplace | – | – |
+| X575 | V749 | ST | 28 | "Sao Tome and Principe" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X576 | V750 | ST | 29 | "Sao Tome and Principe" disaster history emergency losses past events | – | DA10-678-BD367FD9F6E9 RG-678-D5BE99BF78FB |
+| X577 | V752 | CV | 5 | "Cabo Verde" company registration corporate registry business licensing | – | DA10-132-279153DCF6A2 |
+| X578 | V755 | CV | 19 | "Cabo Verde" planning authority development building control construction permits | – | – |
+| X579 | V756 | CV | 20 | "Cabo Verde" festival official calendar public events road closures municipality events safety | – | – |
+| X580 | V757 | CV | 22 | "Cabo Verde" fact checking network local news verification media literacy training UNESCO | DA10-132-00912B0016E3 DA10-132-4B1BE4A40143 DA10-132-ADC08510387B | – |
+| X581 | V759 | GW | 12 | "Guinea-Bissau" climate resilient infrastructure adaptation roads utilities resilience projects | DA10-624-6EACA23C81A4 | DA10-624-83C787C260EB |
+| X582 | V760 | GW | 22 | "Guinea-Bissau" fact checking network local news verification media literacy training UNESCO | DA10-624-909D165197EA DA10-624-E5E73108B433 DA10-624-F00916872A59 | DA10-624-8C027B4D71EC |
+| X583 | V761 | GW | 27 | "Guinea-Bissau" labour inspection occupational safety health workplace | – | – |
+| X584 | V763 | TL | 21 | "Timor-Leste" press council complaints corrections code of ethics media reporting standards | – | – |
+| X585 | V765 | LY | 20 | "Libya" festival official calendar public events road closures municipality events safety | – | – |
+| X586 | V767 | SD | 21 | "Sudan" press council complaints corrections code of ethics media reporting standards | – | – |
+| X587 | V768 | SD | 28 | "Sudan" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X588 | V769 | EH | 2 | "Western Sahara" legislature local elections electoral commission | – | DA10-732-1369A999F5E6 |
+| X589 | V771 | EH | 4 | "Western Sahara" police service crime report offences statistics crime prevention | – | – |
+| X590 | V772 | EH | 5 | "Western Sahara" company registration corporate registry business licensing | – | – |
+| X591 | V773 | EH | 6 | "Western Sahara" judicial branch court judgments case law | – | – |
+| X592 | V774 | EH | 7 | "Western Sahara" banking regulation supervisory authority central bank | – | – |
+| X593 | V775 | EH | 8 | "Western Sahara" foreign affairs international agreements bilateral cooperation | – | DA9-732-84601C777D85 |
+| X594 | V776 | EH | 11 | "Western Sahara" rail network railway transport history railways narrow gauge | – | – |
+| X595 | V777 | EH | 12 | "Western Sahara" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X596 | V779 | EH | 14 | "Western Sahara" public health agency medical services hospitals | – | – |
+| X597 | V780 | EH | 15 | "Western Sahara" emergency management civil defence disaster preparedness | – | – |
+| X598 | V781 | EH | 18 | "Western Sahara" water supply sanitation drinking water quality utility | – | – |
+| X599 | V782 | EH | 19 | "Western Sahara" planning authority development building control construction permits | – | – |
+| X600 | V783 | EH | 20 | "Western Sahara" festival official calendar public events road closures municipality events safety | – | – |
+| X601 | V784 | EH | 21 | "Western Sahara" press council complaints corrections code of ethics media reporting standards | – | – |
+| X602 | V785 | EH | 22 | "Western Sahara" fact checking network local news verification media literacy training UNESCO | – | – |
+| X603 | V786 | EH | 26 | "Western Sahara" insurance supervision regulator insurance industry association | – | – |
+| X604 | V787 | EH | 27 | "Western Sahara" labour inspection occupational safety health workplace | – | – |
+| X605 | V788 | EH | 28 | "Western Sahara" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X606 | V789 | EH | 30 | "Western Sahara" digital transformation e-government strategy public services | – | – |
+| X607 | V790 | MR | 28 | "Mauritania" disaster recovery plan business resilience SMEs continuity planning | SP-478-6EBE7A3896C6 | – |
+| X608 | V791 | BH | 22 | "Bahrain" fact checking network local news verification media literacy training UNESCO | – | – |
+| X609 | V793 | BH | 28 | "Bahrain" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X610 | V795 | JO | 12 | "Jordan" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X611 | V797 | KW | 12 | "Kuwait" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X612 | V799 | KW | 21 | "Kuwait" press council complaints corrections code of ethics media reporting standards | – | – |
+| X613 | V800 | KW | 22 | "Kuwait" fact checking network local news verification media literacy training UNESCO | DA10-414-B9450D3039DD | DA10-414-FC48084DD2A0 |
+| X614 | V804 | OM | 12 | "Oman" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X615 | V805 | OM | 21 | "Oman" press council complaints corrections code of ethics media reporting standards | – | – |
+| X616 | V806 | OM | 22 | "Oman" fact checking network local news verification media literacy training UNESCO | – | – |
+| X617 | V808 | QA | 12 | "Qatar" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X618 | V809 | QA | 21 | "Qatar" press council complaints corrections code of ethics media reporting standards | – | – |
+| X619 | V812 | PS | 4 | "Palestine" police service crime report offences statistics crime prevention | DA10-275-10D0C6947C68 | – |
+| X620 | V816 | PS | 28 | "Palestine" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X621 | V818 | SY | 5 | "Syria" company registration corporate registry business licensing | – | – |
+| X622 | V819 | SY | 10 | "Syria" port authority maritime transport waterways harbours | – | – |
+| X623 | V820 | SY | 24 | "Syria" national statistics demographic population census | – | – |
+| X624 | V821 | SY | 26 | "Syria" insurance supervision regulator insurance industry association | – | – |
+| X625 | V822 | SY | 28 | "Syria" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X626 | V826 | YE | 21 | "Yemen" press council complaints corrections code of ethics media reporting standards | – | – |
+| X627 | V829 | AW | 4 | "Aruba" police service crime report offences statistics crime prevention | – | – |
+| X628 | V830 | AW | 8 | "Aruba" foreign affairs international agreements bilateral cooperation | DA10-533-A9E9A9FB09BB DA10-533-B61AF118A2C3 | – |
+| X629 | V832 | AW | 18 | "Aruba" water supply sanitation drinking water quality utility | – | DA9-533-1F0E8990F029 |
+| X630 | V833 | AW | 20 | "Aruba" festival official calendar public events road closures municipality events safety | – | – |
+| X631 | V834 | AW | 22 | "Aruba" fact checking network local news verification media literacy training UNESCO | – | – |
+| X632 | V835 | AW | 24 | "Aruba" national statistics demographic population census | DA10-533-2F0E99150002 | – |
+| X633 | V836 | AW | 27 | "Aruba" labour inspection occupational safety health workplace | – | – |
+| X634 | V837 | AW | 28 | "Aruba" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X635 | V838 | BQ | 2 | "Bonaire" legislature local elections electoral commission | – | – |
+| X636 | V839 | BQ | 4 | "Bonaire" police service crime report offences statistics crime prevention | DA10-535-ADED24320F98 | – |
+| X637 | V840 | BQ | 6 | "Bonaire" judicial branch court judgments case law | – | – |
+| X638 | V842 | BQ | 8 | "Bonaire" foreign affairs international agreements bilateral cooperation | – | – |
+| X639 | V843 | BQ | 11 | "Bonaire" rail network railway transport history railways narrow gauge | – | – |
+| X640 | V844 | BQ | 13 | "Bonaire" environment conservation parks protected areas | – | – |
+| X641 | V845 | BQ | 17 | "Bonaire" goods imports exports trade statistics freight | DA10-535-54CE31490F7E DA9-535-C9226EABA36F | – |
+| X642 | V846 | BQ | 19 | "Bonaire" planning authority development building control construction permits | – | – |
+| X643 | V847 | BQ | 20 | "Bonaire" festival official calendar public events road closures municipality events safety | – | – |
+| X644 | V848 | BQ | 21 | "Bonaire" press council complaints corrections code of ethics media reporting standards | – | – |
+| X645 | V849 | BQ | 22 | "Bonaire" fact checking network local news verification media literacy training UNESCO | – | – |
+| X646 | V850 | BQ | 24 | "Bonaire" national statistics demographic population census | – | – |
+| X647 | V851 | BQ | 27 | "Bonaire" labour inspection occupational safety health workplace | – | – |
+| X648 | V852 | BQ | 28 | "Bonaire" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X649 | V853 | BQ | 30 | "Bonaire" digital transformation e-government strategy public services | – | – |
+| X650 | V855 | CW | 4 | "Curaçao" police service crime report offences statistics crime prevention | – | – |
+| X651 | V856 | CW | 6 | "Curaçao" judicial branch court judgments case law | – | – |
+| X652 | V857 | CW | 8 | "Curaçao" foreign affairs international agreements bilateral cooperation | – | – |
+| X653 | V859 | CW | 12 | "Curaçao" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X654 | V860 | CW | 19 | "Curaçao" planning authority development building control construction permits | – | – |
+| X655 | V861 | CW | 21 | "Curaçao" press council complaints corrections code of ethics media reporting standards | – | – |
+| X656 | V863 | CW | 27 | "Curaçao" labour inspection occupational safety health workplace | – | – |
+| X657 | V865 | SR | 21 | "Suriname" press council complaints corrections code of ethics media reporting standards | – | – |
+| X658 | V869 | KG | 5 | "Kyrgyzstan" company registration corporate registry business licensing | – | – |
+| X659 | V871 | KG | 28 | "Kyrgyzstan" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X660 | V873 | TJ | 19 | "Tajikistan" planning authority development building control construction permits | – | DA10-762-20AF25113452 DA10-762-342DAA0E2EB8 DA9-762-347D85176779 |
+| X661 | V876 | TM | 5 | "Turkmenistan" company registration corporate registry business licensing | – | DA10-795-51EA8B78EE72 |
+| X662 | V877 | TM | 21 | "Turkmenistan" press council complaints corrections code of ethics media reporting standards | – | – |
+| X663 | V878 | UZ | 10 | "Uzbekistan" port authority maritime transport waterways harbours | – | – |
+| X664 | V879 | BY | 5 | "Belarus" company registration corporate registry business licensing | – | – |
+| X665 | V880 | BY | 19 | "Belarus" planning authority development building control construction permits | DA10-112-5C0438F9BC88 | DA9-112-3F15B26736EA |
+| X666 | V881 | RU | 22 | "Russia" fact checking network local news verification media literacy training UNESCO | DA10-643-1E792B76E586 DA10-643-78575E4BB546 DA10-643-B5C288D2C0DF DA10-643-C79011194C76 DA10-643-E3AA99E75217 DA10-643-FC1DA754A275 | – |
+| X667 | V882 | VA | 5 | "Holy See" company registration corporate registry business licensing | – | – |
+| X668 | V883 | VA | 13 | "Holy See" environment conservation parks protected areas | – | – |
+| X669 | V885 | VA | 19 | "Holy See" planning authority development building control construction permits | – | – |
+| X670 | V886 | VA | 20 | "Holy See" festival official calendar public events road closures municipality events safety | – | – |
+| X671 | V887 | VA | 28 | "Holy See" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X672 | V888 | VA | 29 | "Holy See" disaster history emergency losses past events | – | – |
+| X673 | V890 | SM | 12 | "San Marino" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X674 | V892 | SM | 19 | "San Marino" planning authority development building control construction permits | – | – |
+| X675 | V893 | SM | 22 | "San Marino" fact checking network local news verification media literacy training UNESCO | – | – |
+| X676 | V894 | SM | 28 | "San Marino" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X677 | V895 | SM | 29 | "San Marino" disaster history emergency losses past events | – | – |
+| X678 | V896 | NO | 12 | "Norway" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X679 | V897 | NO | 21 | "Norway" press council complaints corrections code of ethics media reporting standards | DA10-578-DBDA8A18AE8F | – |
+| X680 | V898 | NO | 22 | "Norway" fact checking network local news verification media literacy training UNESCO | DA10-578-438455660425 DA10-578-5DB2361DA765 DA10-578-5EB207A83B46 DA10-578-95E56CFECA01 | – |
+| X681 | V900 | BV | 1 | "Bouvet Island" victim support domestic abuse safeguarding children services | – | – |
+| X682 | V901 | BV | 2 | "Bouvet Island" legislature local elections electoral commission | – | – |
+| X683 | V902 | BV | 3 | "Bouvet Island" workers labour standards wages department labour | – | – |
+| X684 | V903 | BV | 4 | "Bouvet Island" police service crime report offences statistics crime prevention | – | – |
+| X685 | V904 | BV | 5 | "Bouvet Island" company registration corporate registry business licensing | – | – |
+| X686 | V906 | BV | 7 | "Bouvet Island" banking regulation supervisory authority central bank | – | – |
+| X687 | V907 | BV | 8 | "Bouvet Island" foreign affairs international agreements bilateral cooperation | – | – |
+| X688 | V908 | BV | 11 | "Bouvet Island" rail network railway transport history railways narrow gauge | – | – |
+| X689 | V909 | BV | 12 | "Bouvet Island" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X690 | V910 | BV | 14 | "Bouvet Island" public health agency medical services hospitals | – | – |
+| X691 | V911 | BV | 15 | "Bouvet Island" emergency management civil defence disaster preparedness | – | – |
+| X692 | V912 | BV | 18 | "Bouvet Island" water supply sanitation drinking water quality utility | – | – |
+| X693 | V913 | BV | 19 | "Bouvet Island" planning authority development building control construction permits | – | – |
+| X694 | V914 | BV | 20 | "Bouvet Island" festival official calendar public events road closures municipality events safety | – | – |
+| X695 | V915 | BV | 21 | "Bouvet Island" press council complaints corrections code of ethics media reporting standards | – | – |
+| X696 | V916 | BV | 22 | "Bouvet Island" fact checking network local news verification media literacy training UNESCO | – | – |
+| X697 | V917 | BV | 24 | "Bouvet Island" national statistics demographic population census | – | – |
+| X698 | V918 | BV | 26 | "Bouvet Island" insurance supervision regulator insurance industry association | – | – |
+| X699 | V919 | BV | 27 | "Bouvet Island" labour inspection occupational safety health workplace | – | – |
+| X700 | V920 | BV | 28 | "Bouvet Island" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X701 | V921 | BV | 30 | "Bouvet Island" digital transformation e-government strategy public services | – | – |
+| X702 | V922 | SJ | 1 | "Svalbard and Jan Mayen Islands" victim support domestic abuse safeguarding children services | – | – |
+| X703 | V923 | SJ | 2 | "Svalbard and Jan Mayen Islands" legislature local elections electoral commission | – | – |
+| X704 | V924 | SJ | 3 | "Svalbard and Jan Mayen Islands" workers labour standards wages department labour | – | – |
+| X705 | V925 | SJ | 4 | "Svalbard and Jan Mayen Islands" police service crime report offences statistics crime prevention | – | – |
+| X706 | V926 | SJ | 5 | "Svalbard and Jan Mayen Islands" company registration corporate registry business licensing | – | – |
+| X707 | V927 | SJ | 6 | "Svalbard and Jan Mayen Islands" judicial branch court judgments case law | – | – |
+| X708 | V928 | SJ | 7 | "Svalbard and Jan Mayen Islands" banking regulation supervisory authority central bank | – | – |
+| X709 | V929 | SJ | 8 | "Svalbard and Jan Mayen Islands" foreign affairs international agreements bilateral cooperation | – | – |
+| X710 | V930 | SJ | 11 | "Svalbard and Jan Mayen Islands" rail network railway transport history railways narrow gauge | – | – |
+| X711 | V931 | SJ | 12 | "Svalbard and Jan Mayen Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X712 | V932 | SJ | 14 | "Svalbard and Jan Mayen Islands" public health agency medical services hospitals | – | – |
+| X713 | V933 | SJ | 16 | "Svalbard and Jan Mayen Islands" communications regulator mobile network coverage | – | – |
+| X714 | V934 | SJ | 17 | "Svalbard and Jan Mayen Islands" goods imports exports trade statistics freight | – | – |
+| X715 | V935 | SJ | 19 | "Svalbard and Jan Mayen Islands" planning authority development building control construction permits | – | – |
+| X716 | V936 | SJ | 20 | "Svalbard and Jan Mayen Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X717 | V937 | SJ | 21 | "Svalbard and Jan Mayen Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X718 | V938 | SJ | 22 | "Svalbard and Jan Mayen Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X719 | V939 | SJ | 23 | "Svalbard and Jan Mayen Islands" legislation ordinances official gazette | – | – |
+| X720 | V940 | SJ | 25 | "Svalbard and Jan Mayen Islands" climate normals weather service meteorology | – | – |
+| X721 | V941 | SJ | 26 | "Svalbard and Jan Mayen Islands" insurance supervision regulator insurance industry association | – | – |
+| X722 | V942 | SJ | 27 | "Svalbard and Jan Mayen Islands" labour inspection occupational safety health workplace | – | – |
+| X723 | V943 | SJ | 28 | "Svalbard and Jan Mayen Islands" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X724 | V944 | SJ | 29 | "Svalbard and Jan Mayen Islands" disaster history emergency losses past events | – | – |
+| X725 | V945 | SJ | 30 | "Svalbard and Jan Mayen Islands" digital transformation e-government strategy public services | – | – |
+| X726 | V947 | DK | 26 | "Denmark" insurance supervision regulator insurance industry association | DA10-208-543A6B00C909 | – |
+| X727 | V948 | GL | 7 | "Greenland" banking regulation supervisory authority central bank | – | DA10-304-C3956A4652FB |
+| X728 | V951 | GL | 12 | "Greenland" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X729 | V952 | GL | 19 | "Greenland" planning authority development building control construction permits | – | – |
+| X730 | V953 | GL | 20 | "Greenland" festival official calendar public events road closures municipality events safety | – | – |
+| X731 | V954 | GL | 21 | "Greenland" press council complaints corrections code of ethics media reporting standards | DA10-304-6538B86C39C9 | – |
+| X732 | V955 | GL | 22 | "Greenland" fact checking network local news verification media literacy training UNESCO | DA10-304-6538B86C39C9 | DA10-304-67F0735D07FA |
+| X733 | V956 | GL | 24 | "Greenland" national statistics demographic population census | – | – |
+| X734 | V957 | GL | 26 | "Greenland" insurance supervision regulator insurance industry association | – | – |
+| X735 | V958 | GL | 28 | "Greenland" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X736 | V959 | GL | 30 | "Greenland" digital transformation e-government strategy public services | DA9-234-1559BADCE48E | – |
+| X737 | V960 | FO | 4 | "Faroe Islands" police service crime report offences statistics crime prevention | DA10-234-FBEA1CA1C2CD | – |
+| X738 | V961 | FO | 7 | "Faroe Islands" banking regulation supervisory authority central bank | – | – |
+| X739 | V962 | FO | 11 | "Faroe Islands" rail network railway transport history railways narrow gauge | DA10-234-FCB5C0787BBA | – |
+| X740 | V963 | FO | 12 | "Faroe Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X741 | V964 | FO | 13 | "Faroe Islands" environment conservation parks protected areas | – | – |
+| X742 | V965 | FO | 14 | "Faroe Islands" public health agency medical services hospitals | – | – |
+| X743 | V966 | FO | 15 | "Faroe Islands" emergency management civil defence disaster preparedness | – | – |
+| X744 | V967 | FO | 18 | "Faroe Islands" water supply sanitation drinking water quality utility | – | DA9-234-C72F1C67CA97 |
+| X745 | V968 | FO | 19 | "Faroe Islands" planning authority development building control construction permits | – | – |
+| X746 | V969 | FO | 20 | "Faroe Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X747 | V970 | FO | 21 | "Faroe Islands" press council complaints corrections code of ethics media reporting standards | – | DA10-234-C61AEC90E8CD |
+| X748 | V971 | FO | 22 | "Faroe Islands" fact checking network local news verification media literacy training UNESCO | – | – |
+| X749 | V972 | FO | 26 | "Faroe Islands" insurance supervision regulator insurance industry association | – | – |
+| X750 | V973 | FO | 27 | "Faroe Islands" labour inspection occupational safety health workplace | – | – |
+| X751 | V974 | FO | 28 | "Faroe Islands" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X752 | V976 | SE | 12 | "Sweden" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X753 | V978 | AX | 1 | "Åland Islands" victim support domestic abuse safeguarding children services | – | – |
+| X754 | V979 | AX | 2 | "Åland Islands" legislature local elections electoral commission | – | – |
+| X755 | V980 | AX | 3 | "Åland Islands" workers labour standards wages department labour | – | – |
+| X756 | V981 | AX | 4 | "Åland Islands" police service crime report offences statistics crime prevention | – | – |
+| X757 | V982 | AX | 5 | "Åland Islands" company registration corporate registry business licensing | – | – |
+| X758 | V983 | AX | 6 | "Åland Islands" judicial branch court judgments case law | – | – |
+| X759 | V984 | AX | 7 | "Åland Islands" banking regulation supervisory authority central bank | – | – |
+| X760 | V985 | AX | 8 | "Åland Islands" foreign affairs international agreements bilateral cooperation | – | – |
+| X761 | V986 | AX | 11 | "Åland Islands" rail network railway transport history railways narrow gauge | – | – |
+| X762 | V987 | AX | 12 | "Åland Islands" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X763 | V988 | AX | 13 | "Åland Islands" environment conservation parks protected areas | – | – |
+| X764 | V989 | AX | 14 | "Åland Islands" public health agency medical services hospitals | – | – |
+| X765 | V990 | AX | 15 | "Åland Islands" emergency management civil defence disaster preparedness | – | – |
+| X766 | V991 | AX | 19 | "Åland Islands" planning authority development building control construction permits | – | – |
+| X767 | V992 | AX | 20 | "Åland Islands" festival official calendar public events road closures municipality events safety | – | – |
+| X768 | V993 | AX | 21 | "Åland Islands" press council complaints corrections code of ethics media reporting standards | – | – |
+| X769 | V994 | AX | 22 | "Åland Islands" fact checking network local news verification media literacy training UNESCO | – | DA10-248-877A8A06AF3F DA10-248-BE250B24F58F |
+| X770 | V995 | AX | 26 | "Åland Islands" insurance supervision regulator insurance industry association | – | – |
+| X771 | V996 | AX | 27 | "Åland Islands" labour inspection occupational safety health workplace | – | – |
+| X772 | V997 | AX | 28 | "Åland Islands" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X773 | V998 | AX | 29 | "Åland Islands" disaster history emergency losses past events | – | – |
+| X774 | V999 | AX | 30 | "Åland Islands" digital transformation e-government strategy public services | – | – |
+| X775 | V1002 | SO | 22 | "Somalia" fact checking network local news verification media literacy training UNESCO | DA10-706-2BF29CDF18CF DA10-706-2CB4852881B8 DA10-706-4E0B11546BA1 DA10-706-7959DF7BD12C DA10-706-CFEDA4F4A423 | – |
+| X776 | V1004 | MO | 1 | "Macao" victim support domestic abuse safeguarding children services | – | – |
+| X777 | V1005 | MO | 19 | "Macao" planning authority development building control construction permits | – | – |
+| X778 | V1006 | MO | 21 | "Macao" press council complaints corrections code of ethics media reporting standards | – | – |
+| X779 | V1007 | MO | 22 | "Macao" fact checking network local news verification media literacy training UNESCO | – | – |
+| X780 | V1010 | KP | 3 | "Democratic People's Republic of Korea" workers labour standards wages department labour | – | – |
+| X781 | V1011 | KP | 4 | "Democratic People's Republic of Korea" police service crime report offences statistics crime prevention | – | – |
+| X782 | V1012 | KP | 5 | "Democratic People's Republic of Korea" company registration corporate registry business licensing | – | – |
+| X783 | V1013 | KP | 7 | "Democratic People's Republic of Korea" banking regulation supervisory authority central bank | – | – |
+| X784 | V1014 | KP | 11 | "Democratic People's Republic of Korea" rail network railway transport history railways narrow gauge | – | – |
+| X785 | V1015 | KP | 12 | "Democratic People's Republic of Korea" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X786 | V1016 | KP | 17 | "Democratic People's Republic of Korea" goods imports exports trade statistics freight | – | DA10-408-B76AABA5889C |
+| X787 | V1017 | KP | 19 | "Democratic People's Republic of Korea" planning authority development building control construction permits | – | – |
+| X788 | V1018 | KP | 20 | "Democratic People's Republic of Korea" festival official calendar public events road closures municipality events safety | – | – |
+| X789 | V1020 | KP | 22 | "Democratic People's Republic of Korea" fact checking network local news verification media literacy training UNESCO | – | – |
+| X790 | V1021 | KP | 26 | "Democratic People's Republic of Korea" insurance supervision regulator insurance industry association | – | DA10-408-215DCF9D26AA |
+| X791 | V1022 | KP | 28 | "Democratic People's Republic of Korea" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X792 | V1023 | KR | 12 | "Republic of Korea" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X793 | V1024 | KR | 21 | "Republic of Korea" press council complaints corrections code of ethics media reporting standards | – | – |
+| X794 | V1025 | KR | 26 | "Republic of Korea" insurance supervision regulator insurance industry association | – | DA10-410-457BDDA77A0A |
+| X795 | V1026 | KR | 28 | "Republic of Korea" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X796 | V1028 | BN | 22 | "Brunei" fact checking network local news verification media literacy training UNESCO | DA10-096-1F9F8ADC4FF2 DA10-096-C650547A69AB | – |
+| X797 | V1030 | LA | 20 | "Laos" festival official calendar public events road closures municipality events safety | – | – |
+| X798 | V1031 | LA | 22 | "Laos" fact checking network local news verification media literacy training UNESCO | – | – |
+| X799 | V1032 | MM | 5 | "Myanmar" company registration corporate registry business licensing | – | – |
+| X800 | V1033 | MM | 12 | "Myanmar" climate resilient infrastructure adaptation roads utilities resilience projects | – | – |
+| X801 | V1035 | AF | 21 | "Afghanistan" press council complaints corrections code of ethics media reporting standards | – | – |
+| X802 | V1036 | AF | 24 | "Afghanistan" national statistics demographic population census | DA10-004-BD06E39FE724 | – |
+| X803 | V1038 | BD | 28 | "Bangladesh" disaster recovery plan business resilience SMEs continuity planning | DA10-050-FD33764B5E29 | – |
+| X804 | V1040 | IR | 21 | "Iran" press council complaints corrections code of ethics media reporting standards | DA10-364-0BF2BEDB1210 DA10-364-2B985FDCEF85 DA10-364-3912C5E84E8B DA10-364-39A47ED75228 DA10-364-60233759D50C DA10-364-82B4C5E35E75 | – |
+| X805 | V1041 | IR | 22 | "Iran" fact checking network local news verification media literacy training UNESCO | DA10-364-0BF2BEDB1210 DA10-364-3912C5E84E8B DA10-364-39A47ED75228 DA10-364-60233759D50C DA10-364-82B4C5E35E75 | – |
+| X806 | V1042 | NP | 10 | "Nepal" port authority maritime transport waterways harbours | – | – |
+| X807 | V1043 | AM | 10 | "Armenia" port authority maritime transport waterways harbours | – | – |
+| X808 | V1045 | AM | 28 | "Armenia" disaster recovery plan business resilience SMEs continuity planning | – | DX-051-D300519C987 |
+| X809 | V1047 | CY | 22 | "Cyprus" fact checking network local news verification media literacy training UNESCO | DA10-196-08D274FB9651 DA10-196-D04A2099BC68 | LD-196-6B98397EE9E5 |
+| X810 | V1048 | CY | 28 | "Cyprus" disaster recovery plan business resilience SMEs continuity planning | DA10-196-38C33127E75F | – |
+| X811 | V1049 | IL | 22 | "Israel" fact checking network local news verification media literacy training UNESCO | DA10-376-6330B8C8C6E2 | – |
+| X812 | V1051 | SK | 19 | "Slovakia" planning authority development building control construction permits | – | – |
+| X813 | V1054 | EE | 22 | "Estonia" fact checking network local news verification media literacy training UNESCO | DA10-233-5714A37FF9F3 | – |
+| X814 | V1055 | EE | 28 | "Estonia" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X815 | V1057 | FI | 21 | "Finland" press council complaints corrections code of ethics media reporting standards | – | – |
+| X816 | V1060 | IS | 21 | "Iceland" press council complaints corrections code of ethics media reporting standards | DA10-352-E1A6C00138E6 | DA10-352-847962EA6631 |
+| X817 | V1061 | IS | 22 | "Iceland" fact checking network local news verification media literacy training UNESCO | DA10-352-E1482D57004C | – |
+| X818 | V1062 | LT | 28 | "Lithuania" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X819 | V1065 | AD | 19 | "Andorra" planning authority development building control construction permits | – | – |
+| X820 | V1066 | AD | 28 | "Andorra" disaster recovery plan business resilience SMEs continuity planning | – | – |
+| X821 | V1067 | BA | 10 | "Bosnia and Herzegovina" port authority maritime transport waterways harbours | – | – |
+| X822 | V1068 | BA | 19 | "Bosnia and Herzegovina" planning authority development building control construction permits | – | – |
+| X823 | V1069 | BA | 21 | "Bosnia and Herzegovina" press council complaints corrections code of ethics media reporting standards | DA10-070-7006E7C2D5E7 | – |
+| X824 | V1071 | RS | 28 | "Serbia" disaster recovery plan business resilience SMEs continuity planning | – | DA9-688-B35993F3E475 |
 
 ### Country evidence search W09
 
