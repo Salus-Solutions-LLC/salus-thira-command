@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-13-W12` | On demand 13 December 2026, 08:34–08:49 CST | 636e9824672baeaa5eaa1901890b5445afb5a3f5 | W11 gaps, local authorities and individual searches | 14502 on merge | 336 | 0 | 0 | 0 | 336 at submission, zero list additions pending on verified merge | See W12 PR checks and merge | 454 remain open. Human qualification outstanding. |
 | `2026-12-12-W11` | On demand 12 December 2026, 23:38–23:49 CST | 2c322aa0f1166a704522f9010c39a9636f64329f | W10 gaps, local authorities and specialist searches | 14166 on merge | 281 | 0 | 0 | 0 | 281 at submission, zero list additions pending on verified merge | See W11 PR checks and merge | 592 remain open. Human qualification outstanding. |
 | `2026-12-12-W10` | On demand 12 December 2026, 23:16–23:29 CST | e662fcd2a2584aa9d02018bf28c6b9744288ef85 | W09 gaps, local authorities and specialist searches | 13885 on merge | 213 | 0 | 0 | 0 | 213 at submission, zero list additions pending on verified merge | See W10 PR checks and merge | 712 remain open. Human qualification outstanding. |
 | `2026-12-12-W09` | On demand 12 December 2026, 22:54–23:06 CST | 50ca8cdb413af885dd9a11511959ed9e55fc34ec | W08 gaps, country profiles, local authorities and specialist indexes | 13672 on merge | 545 | 0 | 0 | 0 | 545 at submission, zero list additions pending on verified merge | See W09 PR checks and merge | 824 remain open. Human qualification outstanding. |
@@ -46,6 +47,1247 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Regional sources W12
+
+W12 screened the 592 W11 gaps across 122 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 138 combinations gained specific leads, including 138 with a new address and 0 using existing entries alone. 71 additional combinations received background only. 454 still need a specific lead. Overall, 6,986 of 7,440 combinations have a mapped lead pending verification.
+
+336 new addresses across 211 hosts, including 130 used only for context. On merge the register grows from 14,166 to 14,502 unique addresses and from 14,124 to 14,460 IDs. No existing address changed, was superseded or was newly classified unavailable. On-demand continuation of PR #1472. No schedule, production, activation, protected execution or release change.
+
+Each Z search links to its W11 Y row. Z covers 592 separately submitted queries. L covers the same gaps with local terms and public authority domains, in 211 single-area groups of up to four. Retried incomplete searches after a session interruption. Results were ranked and can be pooled within a group. The 17,126 parsed appearances include repeats. A query with no useful return does not establish absence. Indexing, local terminology, historic editions and authority coverage can limit discovery. Verify competence for each territory. Secondary accounts remain leads only.
+
+Check territorial scope and dates independently. A historic rail reference need not indicate an operating railway. Media profiles do not prove verification practice, and infrastructure projects do not establish continuity arrangements. Secondary sources are leads only. Use independent local or contrary sources before relying on an apparent match.
+
+Compared normalized addresses, hosts, paths, parameters, title and edition signals, available redirects and existing IDs. Excluded apparent personal, transaction, recruitment, unrelated and unsafe results. Some duplicates by content or language may remain. Page checks returned 264 readable results from 335 sampled search destinations. Held inconclusive samples without changing existing availability status. Other leads rely on public metadata. No full-site availability test was performed. No binary archiving, credentialed collection, personal dossiers or Protected Member queries. Human qualification, contrary evidence, publisher, rights, version, cost and local authority checks are outstanding.
+
+Follow prior rows for earlier context. A dash means no retained match for that column in this pass. Continue locally with the unresolved combinations.
+
+| D | Discipline | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | 14 | 3 | 11 |
+| 2 | Geopolitical intelligence | 8 | 1 | 7 |
+| 3 | Civil unrest and labor disruption | 18 | 5 | 13 |
+| 4 | Criminal intelligence | 28 | 10 | 18 |
+| 5 | Corporate intelligence | 24 | 6 | 18 |
+| 6 | Investigative research | 19 | 9 | 10 |
+| 7 | Financial intelligence | 23 | 5 | 18 |
+| 8 | Diplomatic intelligence | 27 | 1 | 26 |
+| 9 | Travel intelligence | 0 | 0 | 0 |
+| 10 | Maritime intelligence | 6 | 2 | 4 |
+| 11 | Rail transportation | 33 | 1 | 32 |
+| 12 | Infrastructure resilience | 49 | 26 | 23 |
+| 13 | Environmental intelligence | 5 | 2 | 3 |
+| 14 | Public health intelligence | 13 | 4 | 9 |
+| 15 | Emergency management | 10 | 3 | 7 |
+| 16 | Internet and communications | 1 | 1 | 0 |
+| 17 | Supply chain intelligence | 3 | 0 | 3 |
+| 18 | Food and water security | 9 | 3 | 6 |
+| 19 | Facility intelligence | 25 | 7 | 18 |
+| 20 | Event intelligence | 23 | 3 | 20 |
+| 21 | Reputation intelligence | 48 | 11 | 37 |
+| 22 | Media verification | 47 | 4 | 43 |
+| 23 | Legal and regulatory intelligence | 4 | 1 | 3 |
+| 24 | Community intelligence | 9 | 4 | 5 |
+| 25 | Weather and climate | 3 | 0 | 3 |
+| 26 | Insurance and loss intelligence | 35 | 5 | 30 |
+| 27 | Human factors | 24 | 5 | 19 |
+| 28 | Business continuity | 53 | 3 | 50 |
+| 29 | Historical incident intelligence | 9 | 2 | 7 |
+| 30 | Emerging technology | 22 | 11 | 11 |
+
+#### Additional searches
+
+| Code | Area | D | Origin | Query |
+| --- | --- | --- | --- | --- |
+| L1 | IO | 1 | Z1 | Chagos community violence prevention site:gov.uk OR site:biot.gov.io |
+| L2 | IO | 4 | Z2 | Chagos crime statistics police site:gov.uk OR site:biot.gov.io |
+| L3 | IO | 5 | Z3 | Chagos company registry site:gov.uk OR site:biot.gov.io |
+| L4 | IO | 7 | Z4 | Chagos financial stability report site:gov.uk OR site:biot.gov.io |
+| L5 | IO | 11 | Z5 | Chagos railway transport plan site:gov.uk OR site:biot.gov.io |
+| L6 | IO | 12 | Z6 | Chagos infrastructure resilience site:gov.uk OR site:biot.gov.io |
+| L7 | IO | 14 | Z7 | Chagos public health surveillance site:gov.uk OR site:biot.gov.io |
+| L8 | IO | 15 | Z8 | Chagos disaster emergency management site:gov.uk OR site:biot.gov.io |
+| L9 | IO | 19 | Z9 | Chagos building code construction permits site:gov.uk OR site:biot.gov.io |
+| L10 | IO | 20 | Z10 | Chagos event permit public gatherings safety site:gov.uk OR site:biot.gov.io |
+| L11 | IO | 21 | Z11 | Chagos disinformation false information site:gov.uk OR site:biot.gov.io |
+| L12 | IO | 22 | Z12 | Chagos media literacy fact checking site:gov.uk OR site:biot.gov.io |
+| L13 | IO | 24 | Z13 | Chagos population census site:gov.uk OR site:biot.gov.io |
+| L14 | IO | 26 | Z14 | Chagos disaster risk insurance site:gov.uk OR site:biot.gov.io |
+| L15 | IO | 27 | Z15 | Chagos occupational health safety site:gov.uk OR site:biot.gov.io |
+| L16 | IO | 28 | Z16 | Chagos business continuity plan site:gov.uk OR site:biot.gov.io |
+| L17 | IO | 30 | Z17 | Chagos artificial intelligence strategy site:gov.uk OR site:biot.gov.io |
+| L18 | ER | 5 | Z18 | Eritrea company registry site:shabait.com |
+| L19 | ER | 7 | Z19 | Eritrea financial stability report site:shabait.com |
+| L20 | ER | 12 | Z20 | Eritrea infrastructure resilience site:shabait.com |
+| L21 | ER | 20 | Z21 | Eritrea event permit public gatherings safety site:shabait.com |
+| L22 | ER | 26 | Z22 | Eritrea disaster risk insurance site:shabait.com |
+| L23 | ER | 28 | Z23 | Eritrea business continuity plan site:shabait.com |
+| L24 | SC | 11 | Z24 | Seychelles railway transport plan site:gov.sc |
+| L25 | SC | 22 | Z25 | Seychelles media literacy fact checking site:gov.sc |
+| L26 | BW | 12 | Z26 | Botswana infrastructure resilience site:gov.bw |
+| L27 | SZ | 12 | Z27 | Eswatini infrastructure resilience site:gov.sz |
+| L28 | NA | 28 | Z28 | Namibia business continuity plan site:gov.na |
+| L29 | LR | 12 | Z29 | Liberia infrastructure resilience site:gov.lr |
+| L30 | SH | 8 | Z30 | Saint Helena foreign affairs diplomatic protocol site:sainthelena.gov.sh |
+| L31 | SH | 26 | Z31 | Saint Helena disaster risk insurance site:sainthelena.gov.sh |
+| L32 | SH | 27 | Z32 | Saint Helena occupational health safety site:sainthelena.gov.sh |
+| L33 | AI | 8 | Z33 | Anguilla foreign affairs diplomatic protocol site:gov.ai |
+| L34 | AI | 11 | Z34 | Anguilla railway transport plan site:gov.ai |
+| L35 | AI | 21 | Z35 | Anguilla disinformation false information site:gov.ai |
+| L36 | AI | 22 | Z36 | Anguilla media literacy fact checking site:gov.ai |
+| L37 | AI | 28 | Z37 | Anguilla business continuity plan site:gov.ai |
+| L38 | AG | 11 | Z38 | Antigua and Barbuda railway transport plan site:gov.ag |
+| L39 | VG | 2 | Z39 | British Virgin Islands election results commission site:bvi.gov.vg OR site:bviddm.com |
+| L40 | VG | 11 | Z40 | British Virgin Islands railway transport plan site:bvi.gov.vg OR site:bviddm.com |
+| L41 | VG | 20 | Z41 | British Virgin Islands event permit public gatherings safety site:bvi.gov.vg OR site:bviddm.com |
+| L42 | VG | 21 | Z42 | British Virgin Islands disinformation false information site:bvi.gov.vg OR site:bviddm.com |
+| L43 | VG | 22 | Z43 | British Virgin Islands media literacy fact checking site:bvi.gov.vg OR site:bviddm.com |
+| L44 | VG | 27 | Z44 | British Virgin Islands occupational health safety site:bvi.gov.vg OR site:bviddm.com |
+| L45 | KY | 11 | Z45 | Cayman Islands railway transport plan site:gov.ky |
+| L46 | KY | 22 | Z46 | Cayman Islands media literacy fact checking site:gov.ky |
+| L47 | DM | 11 | Z47 | Dominica railway transport plan site:gov.dm |
+| L48 | DM | 21 | Z48 | Dominica disinformation false information site:gov.dm |
+| L49 | DM | 22 | Z49 | Dominica media literacy fact checking site:gov.dm |
+| L50 | GD | 11 | Z50 | Grenada railway transport plan site:gov.gd |
+| L51 | GD | 20 | Z51 | Grenada event permit public gatherings safety site:gov.gd |
+| L52 | MS | 11 | Z52 | Montserrat railway transport plan site:gov.ms |
+| L53 | MS | 21 | Z53 | Montserrat disinformation false information site:gov.ms |
+| L54 | MS | 22 | Z54 | Montserrat media literacy fact checking site:gov.ms |
+| L55 | VC | 11 | Z55 | Saint Vincent and the Grenadines railway transport plan site:gov.vc |
+| L56 | VC | 21 | Z56 | Saint Vincent and the Grenadines disinformation false information site:gov.vc |
+| L57 | SX | 6 | Z57 | Sint Maarten court judgments database site:sintmaartengov.org OR site:centralbank.cw |
+| L58 | SX | 21 | Z58 | Sint Maarten disinformation false information site:sintmaartengov.org OR site:centralbank.cw |
+| L59 | SX | 27 | Z59 | Sint Maarten occupational health safety site:sintmaartengov.org OR site:centralbank.cw |
+| L60 | TC | 12 | Z60 | Turks and Caicos Islands infrastructure resilience site:gov.tc |
+| L61 | TC | 22 | Z61 | Turks and Caicos Islands media literacy fact checking site:gov.tc |
+| L62 | TC | 30 | Z62 | Turks and Caicos Islands artificial intelligence strategy site:gov.tc |
+| L63 | VI | 2 | Z63 | United States Virgin Islands election results commission site:vi.gov OR site:usvi.org |
+| L64 | VI | 8 | Z64 | United States Virgin Islands foreign affairs diplomatic protocol site:vi.gov OR site:usvi.org |
+| L65 | VI | 11 | Z65 | United States Virgin Islands railway transport plan site:vi.gov OR site:usvi.org |
+| L66 | VI | 12 | Z66 | United States Virgin Islands infrastructure resilience site:vi.gov OR site:usvi.org |
+| L67 | VI | 17 | Z67 | United States Virgin Islands customs trade statistics site:vi.gov OR site:usvi.org |
+| L68 | VI | 22 | Z68 | United States Virgin Islands media literacy fact checking site:vi.gov OR site:usvi.org |
+| L69 | VI | 23 | Z69 | United States Virgin Islands laws legislation gazette site:vi.gov OR site:usvi.org |
+| L70 | VI | 28 | Z70 | United States Virgin Islands business continuity plan site:vi.gov OR site:usvi.org |
+| L71 | BZ | 21 | Z71 | Belize disinformation false information site:gov.bz |
+| L72 | FK | 12 | Z72 | Falkland Islands infrastructure resilience site:falklands.gov.fk |
+| L73 | FK | 21 | Z73 | Falkland Islands disinformation false information site:falklands.gov.fk |
+| L74 | FK | 22 | Z74 | Falkland Islands media literacy fact checking site:falklands.gov.fk |
+| L75 | FK | 26 | Z75 | Falkland Islands disaster risk insurance site:falklands.gov.fk |
+| L76 | FK | 30 | Z76 | Falkland Islands artificial intelligence strategy site:falklands.gov.fk |
+| L77 | GS | 1 | Z77 | South Georgia community violence prevention site:gov.gs OR site:laws.gov.gs |
+| L78 | GS | 3 | Z78 | South Georgia labour disputes strikes site:gov.gs OR site:laws.gov.gs |
+| L79 | GS | 5 | Z79 | South Georgia company registry site:gov.gs OR site:laws.gov.gs |
+| L80 | GS | 7 | Z80 | South Georgia financial stability report site:gov.gs OR site:laws.gov.gs |
+| L81 | GS | 8 | Z81 | South Georgia foreign affairs diplomatic protocol site:gov.gs OR site:laws.gov.gs |
+| L82 | GS | 12 | Z82 | South Georgia infrastructure resilience site:gov.gs OR site:laws.gov.gs |
+| L83 | GS | 19 | Z83 | South Georgia building code construction permits site:gov.gs OR site:laws.gov.gs |
+| L84 | GS | 20 | Z84 | South Georgia event permit public gatherings safety site:gov.gs OR site:laws.gov.gs |
+| L85 | GS | 21 | Z85 | South Georgia disinformation false information site:gov.gs OR site:laws.gov.gs |
+| L86 | GS | 22 | Z86 | South Georgia media literacy fact checking site:gov.gs OR site:laws.gov.gs |
+| L87 | GS | 26 | Z87 | South Georgia disaster risk insurance site:gov.gs OR site:laws.gov.gs |
+| L88 | GS | 28 | Z88 | South Georgia business continuity plan site:gov.gs OR site:laws.gov.gs |
+| L89 | GS | 30 | Z89 | South Georgia artificial intelligence strategy site:gov.gs OR site:laws.gov.gs |
+| L90 | BM | 8 | Z90 | Bermuda foreign affairs diplomatic protocol site:gov.bm |
+| L91 | BM | 12 | Z91 | Bermuda infrastructure resilience site:gov.bm |
+| L92 | BM | 22 | Z92 | Bermuda media literacy fact checking site:gov.bm |
+| L93 | AQ | 1 | Z93 | Antarctic community violence prevention site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L94 | AQ | 3 | Z94 | Antarctic labour disputes strikes site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L95 | AQ | 4 | Z95 | Antarctic crime statistics police site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L96 | AQ | 5 | Z96 | Antarctic company registry site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L97 | AQ | 7 | Z97 | Antarctic financial stability report site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L98 | AQ | 12 | Z98 | Antarctic infrastructure resilience site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L99 | AQ | 14 | Z99 | Antarctic public health surveillance site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L100 | AQ | 19 | Z100 | Antarctic building code construction permits site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L101 | AQ | 20 | Z101 | Antarctic event permit public gatherings safety site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L102 | AQ | 24 | Z102 | Antarctic population census site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L103 | AQ | 26 | Z103 | Antarctic disaster risk insurance site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L104 | AQ | 28 | Z104 | Antarctic business continuity plan site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L105 | AQ | 30 | Z105 | Antarctic artificial intelligence strategy site:ats.aq OR site:antarctica.gov.au OR site:bas.ac.uk |
+| L106 | GG | 4 | Z106 | Guernsey crime statistics police site:gov.gg |
+| L107 | GG | 8 | Z107 | Guernsey foreign affairs diplomatic protocol site:gov.gg |
+| L108 | GG | 12 | Z108 | Guernsey infrastructure resilience site:gov.gg |
+| L109 | GG | 14 | Z109 | Guernsey public health surveillance site:gov.gg |
+| L110 | GG | 15 | Z110 | Guernsey disaster emergency management site:gov.gg |
+| L111 | GG | 29 | Z111 | Guernsey disaster evaluation lessons learned site:gov.gg |
+| L112 | IE | 19 | Z112 | Ireland building code construction permits site:gov.ie |
+| L113 | IM | 15 | Z113 | Isle of Man disaster emergency management site:gov.im |
+| L114 | JE | 22 | Z114 | Jersey media literacy fact checking site:gov.je |
+| L115 | JE | 26 | Z115 | Jersey disaster risk insurance site:gov.je |
+| L116 | GI | 12 | Z116 | Gibraltar infrastructure resilience site:gibraltar.gov.gi |
+| L117 | GI | 15 | Z117 | Gibraltar disaster emergency management site:gibraltar.gov.gi |
+| L118 | GI | 20 | Z118 | Gibraltar event permit public gatherings safety site:gibraltar.gov.gi |
+| L119 | GI | 30 | Z119 | Gibraltar artificial intelligence strategy site:gibraltar.gov.gi |
+| L120 | MT | 12 | Z120 | Malta infrastructure resilience site:gov.mt |
+| L121 | CX | 1 | Z121 | Christmas Island community violence prevention site:shire.gov.cx OR site:infrastructure.gov.au |
+| L122 | CX | 4 | Z122 | Christmas Island crime statistics police site:shire.gov.cx OR site:infrastructure.gov.au |
+| L123 | CX | 5 | Z123 | Christmas Island company registry site:shire.gov.cx OR site:infrastructure.gov.au |
+| L124 | CX | 6 | Z124 | Christmas Island court judgments database site:shire.gov.cx OR site:infrastructure.gov.au |
+| L125 | CX | 7 | Z125 | Christmas Island financial stability report site:shire.gov.cx OR site:infrastructure.gov.au |
+| L126 | CX | 8 | Z126 | Christmas Island foreign affairs diplomatic protocol site:shire.gov.cx OR site:infrastructure.gov.au |
+| L127 | CX | 21 | Z127 | Christmas Island disinformation false information site:shire.gov.cx OR site:infrastructure.gov.au |
+| L128 | CX | 22 | Z128 | Christmas Island media literacy fact checking site:shire.gov.cx OR site:infrastructure.gov.au |
+| L129 | CX | 26 | Z129 | Christmas Island disaster risk insurance site:shire.gov.cx OR site:infrastructure.gov.au |
+| L130 | CX | 27 | Z130 | Christmas Island occupational health safety site:shire.gov.cx OR site:infrastructure.gov.au |
+| L131 | CX | 30 | Z131 | Christmas Island artificial intelligence strategy site:shire.gov.cx OR site:infrastructure.gov.au |
+| L132 | CC | 4 | Z132 | Cocos Keeling crime statistics police site:shire.cc OR site:infrastructure.gov.au |
+| L133 | CC | 6 | Z133 | Cocos Keeling court judgments database site:shire.cc OR site:infrastructure.gov.au |
+| L134 | CC | 8 | Z134 | Cocos Keeling foreign affairs diplomatic protocol site:shire.cc OR site:infrastructure.gov.au |
+| L135 | CC | 11 | Z135 | Cocos Keeling railway transport plan site:shire.cc OR site:infrastructure.gov.au |
+| L136 | CC | 20 | Z136 | Cocos Keeling event permit public gatherings safety site:shire.cc OR site:infrastructure.gov.au |
+| L137 | CC | 21 | Z137 | Cocos Keeling disinformation false information site:shire.cc OR site:infrastructure.gov.au |
+| L138 | CC | 22 | Z138 | Cocos Keeling media literacy fact checking site:shire.cc OR site:infrastructure.gov.au |
+| L139 | CC | 26 | Z139 | Cocos Keeling disaster risk insurance site:shire.cc OR site:infrastructure.gov.au |
+| L140 | HM | 1 | Z140 | Heard Island community violence prevention site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L141 | HM | 2 | Z141 | Heard Island election results commission site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L142 | HM | 3 | Z142 | Heard Island labour disputes strikes site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L143 | HM | 4 | Z143 | Heard Island crime statistics police site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L144 | HM | 5 | Z144 | Heard Island company registry site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L145 | HM | 6 | Z145 | Heard Island court judgments database site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L146 | HM | 7 | Z146 | Heard Island financial stability report site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L147 | HM | 8 | Z147 | Heard Island foreign affairs diplomatic protocol site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L148 | HM | 11 | Z148 | Heard Island railway transport plan site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L149 | HM | 12 | Z149 | Heard Island infrastructure resilience site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L150 | HM | 15 | Z150 | Heard Island disaster emergency management site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L151 | HM | 18 | Z151 | Heard Island water quality drinking site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L152 | HM | 19 | Z152 | Heard Island building code construction permits site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L153 | HM | 20 | Z153 | Heard Island event permit public gatherings safety site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L154 | HM | 21 | Z154 | Heard Island disinformation false information site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L155 | HM | 22 | Z155 | Heard Island media literacy fact checking site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L156 | HM | 24 | Z156 | Heard Island population census site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L157 | HM | 26 | Z157 | Heard Island disaster risk insurance site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L158 | HM | 27 | Z158 | Heard Island occupational health safety site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L159 | HM | 28 | Z159 | Heard Island business continuity plan site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L160 | HM | 29 | Z160 | Heard Island disaster evaluation lessons learned site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L161 | HM | 30 | Z161 | Heard Island artificial intelligence strategy site:antarctica.gov.au OR site:heardisland.antarctica.gov.au |
+| L162 | NF | 1 | Z162 | Norfolk Island community violence prevention site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L163 | NF | 3 | Z163 | Norfolk Island labour disputes strikes site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L164 | NF | 4 | Z164 | Norfolk Island crime statistics police site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L165 | NF | 8 | Z165 | Norfolk Island foreign affairs diplomatic protocol site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L166 | NF | 11 | Z166 | Norfolk Island railway transport plan site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L167 | NF | 12 | Z167 | Norfolk Island infrastructure resilience site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L168 | NF | 21 | Z168 | Norfolk Island disinformation false information site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L169 | NF | 22 | Z169 | Norfolk Island media literacy fact checking site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L170 | NF | 26 | Z170 | Norfolk Island disaster risk insurance site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L171 | NF | 30 | Z171 | Norfolk Island artificial intelligence strategy site:norfolkisland.gov.nf OR site:infrastructure.gov.au |
+| L172 | VU | 11 | Z172 | Vanuatu railway transport plan site:gov.vu |
+| L173 | VU | 22 | Z173 | Vanuatu media literacy fact checking site:gov.vu |
+| L174 | GU | 8 | Z174 | Guam foreign affairs diplomatic protocol site:guam.gov |
+| L175 | GU | 12 | Z175 | Guam infrastructure resilience site:guam.gov |
+| L176 | GU | 21 | Z176 | Guam disinformation false information site:guam.gov |
+| L177 | GU | 22 | Z177 | Guam media literacy fact checking site:guam.gov |
+| L178 | GU | 26 | Z178 | Guam disaster risk insurance site:guam.gov |
+| L179 | KI | 7 | Z179 | Kiribati financial stability report site:gov.ki OR site:spc.int |
+| L180 | KI | 20 | Z180 | Kiribati event permit public gatherings safety site:gov.ki OR site:spc.int |
+| L181 | KI | 21 | Z181 | Kiribati disinformation false information site:gov.ki OR site:spc.int |
+| L182 | KI | 22 | Z182 | Kiribati media literacy fact checking site:gov.ki OR site:spc.int |
+| L183 | MH | 11 | Z183 | Marshall Islands railway transport plan site:rmigovernment.org OR site:spc.int |
+| L184 | MH | 22 | Z184 | Marshall Islands media literacy fact checking site:rmigovernment.org OR site:spc.int |
+| L185 | FM | 3 | Z185 | Micronesia labour disputes strikes site:gov.fm |
+| L186 | FM | 12 | Z186 | Micronesia infrastructure resilience site:gov.fm |
+| L187 | FM | 21 | Z187 | Micronesia disinformation false information site:gov.fm |
+| L188 | FM | 22 | Z188 | Micronesia media literacy fact checking site:gov.fm |
+| L189 | NR | 21 | Z189 | Nauru disinformation false information site:gov.nr OR site:spc.int |
+| L190 | NR | 22 | Z190 | Nauru media literacy fact checking site:gov.nr OR site:spc.int |
+| L191 | NR | 28 | Z191 | Nauru business continuity plan site:gov.nr OR site:spc.int |
+| L192 | NR | 29 | Z192 | Nauru disaster evaluation lessons learned site:gov.nr OR site:spc.int |
+| L193 | MP | 1 | Z193 | Northern Mariana Islands community violence prevention site:cnmi.gov OR site:gov.mp |
+| L194 | MP | 3 | Z194 | Northern Mariana Islands labour disputes strikes site:cnmi.gov OR site:gov.mp |
+| L195 | MP | 4 | Z195 | Northern Mariana Islands crime statistics police site:cnmi.gov OR site:gov.mp |
+| L196 | MP | 8 | Z196 | Northern Mariana Islands foreign affairs diplomatic protocol site:cnmi.gov OR site:gov.mp |
+| L197 | MP | 12 | Z197 | Northern Mariana Islands infrastructure resilience site:cnmi.gov OR site:gov.mp |
+| L198 | MP | 20 | Z198 | Northern Mariana Islands event permit public gatherings safety site:cnmi.gov OR site:gov.mp |
+| L199 | MP | 21 | Z199 | Northern Mariana Islands disinformation false information site:cnmi.gov OR site:gov.mp |
+| L200 | MP | 22 | Z200 | Northern Mariana Islands media literacy fact checking site:cnmi.gov OR site:gov.mp |
+| L201 | MP | 28 | Z201 | Northern Mariana Islands business continuity plan site:cnmi.gov OR site:gov.mp |
+| L202 | MP | 30 | Z202 | Northern Mariana Islands artificial intelligence strategy site:cnmi.gov OR site:gov.mp |
+| L203 | PW | 20 | Z203 | Palau event permit public gatherings safety site:palaugov.pw OR site:spc.int |
+| L204 | PW | 21 | Z204 | Palau disinformation false information site:palaugov.pw OR site:spc.int |
+| L205 | PW | 28 | Z205 | Palau business continuity plan site:palaugov.pw OR site:spc.int |
+| L206 | UM | 1 | Z206 | Pacific Remote Islands community violence prevention site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L207 | UM | 3 | Z207 | Pacific Remote Islands labour disputes strikes site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L208 | UM | 4 | Z208 | Pacific Remote Islands crime statistics police site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L209 | UM | 5 | Z209 | Pacific Remote Islands company registry site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L210 | UM | 6 | Z210 | Pacific Remote Islands court judgments database site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L211 | UM | 7 | Z211 | Pacific Remote Islands financial stability report site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L212 | UM | 8 | Z212 | Pacific Remote Islands foreign affairs diplomatic protocol site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L213 | UM | 11 | Z213 | Pacific Remote Islands railway transport plan site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L214 | UM | 12 | Z214 | Pacific Remote Islands infrastructure resilience site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L215 | UM | 14 | Z215 | Pacific Remote Islands public health surveillance site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L216 | UM | 15 | Z216 | Pacific Remote Islands disaster emergency management site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L217 | UM | 18 | Z217 | Pacific Remote Islands water quality drinking site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L218 | UM | 19 | Z218 | Pacific Remote Islands building code construction permits site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L219 | UM | 20 | Z219 | Pacific Remote Islands event permit public gatherings safety site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L220 | UM | 21 | Z220 | Pacific Remote Islands disinformation false information site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L221 | UM | 22 | Z221 | Pacific Remote Islands media literacy fact checking site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L222 | UM | 23 | Z222 | Pacific Remote Islands laws legislation gazette site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L223 | UM | 24 | Z223 | Pacific Remote Islands population census site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L224 | UM | 25 | Z224 | Pacific Remote Islands meteorological climate site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L225 | UM | 26 | Z225 | Pacific Remote Islands disaster risk insurance site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L226 | UM | 27 | Z226 | Pacific Remote Islands occupational health safety site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L227 | UM | 28 | Z227 | Pacific Remote Islands business continuity plan site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L228 | UM | 30 | Z228 | Pacific Remote Islands artificial intelligence strategy site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| L229 | AS | 4 | Z229 | American Samoa crime statistics police site:americansamoa.gov OR site:doi.gov |
+| L230 | AS | 5 | Z230 | American Samoa company registry site:americansamoa.gov OR site:doi.gov |
+| L231 | AS | 7 | Z231 | American Samoa financial stability report site:americansamoa.gov OR site:doi.gov |
+| L232 | AS | 8 | Z232 | American Samoa foreign affairs diplomatic protocol site:americansamoa.gov OR site:doi.gov |
+| L233 | AS | 12 | Z233 | American Samoa infrastructure resilience site:americansamoa.gov OR site:doi.gov |
+| L234 | AS | 19 | Z234 | American Samoa building code construction permits site:americansamoa.gov OR site:doi.gov |
+| L235 | AS | 20 | Z235 | American Samoa event permit public gatherings safety site:americansamoa.gov OR site:doi.gov |
+| L236 | AS | 21 | Z236 | American Samoa disinformation false information site:americansamoa.gov OR site:doi.gov |
+| L237 | AS | 22 | Z237 | American Samoa media literacy fact checking site:americansamoa.gov OR site:doi.gov |
+| L238 | AS | 28 | Z238 | American Samoa business continuity plan site:americansamoa.gov OR site:doi.gov |
+| L239 | AS | 30 | Z239 | American Samoa artificial intelligence strategy site:americansamoa.gov OR site:doi.gov |
+| L240 | NU | 3 | Z240 | Niue labour disputes strikes site:gov.nu OR site:spc.int |
+| L241 | NU | 4 | Z241 | Niue crime statistics police site:gov.nu OR site:spc.int |
+| L242 | NU | 11 | Z242 | Niue railway transport plan site:gov.nu OR site:spc.int |
+| L243 | NU | 26 | Z243 | Niue disaster risk insurance site:gov.nu OR site:spc.int |
+| L244 | NU | 28 | Z244 | Niue business continuity plan site:gov.nu OR site:spc.int |
+| L245 | PN | 3 | Z245 | Pitcairn labour disputes strikes site:government.pn OR site:gov.uk |
+| L246 | PN | 4 | Z246 | Pitcairn crime statistics police site:government.pn OR site:gov.uk |
+| L247 | PN | 5 | Z247 | Pitcairn company registry site:government.pn OR site:gov.uk |
+| L248 | PN | 7 | Z248 | Pitcairn financial stability report site:government.pn OR site:gov.uk |
+| L249 | PN | 8 | Z249 | Pitcairn foreign affairs diplomatic protocol site:government.pn OR site:gov.uk |
+| L250 | PN | 11 | Z250 | Pitcairn railway transport plan site:government.pn OR site:gov.uk |
+| L251 | PN | 12 | Z251 | Pitcairn infrastructure resilience site:government.pn OR site:gov.uk |
+| L252 | PN | 18 | Z252 | Pitcairn water quality drinking site:government.pn OR site:gov.uk |
+| L253 | PN | 21 | Z253 | Pitcairn disinformation false information site:government.pn OR site:gov.uk |
+| L254 | PN | 22 | Z254 | Pitcairn media literacy fact checking site:government.pn OR site:gov.uk |
+| L255 | PN | 26 | Z255 | Pitcairn disaster risk insurance site:government.pn OR site:gov.uk |
+| L256 | PN | 27 | Z256 | Pitcairn occupational health safety site:government.pn OR site:gov.uk |
+| L257 | PN | 28 | Z257 | Pitcairn business continuity plan site:government.pn OR site:gov.uk |
+| L258 | WS | 22 | Z258 | Samoa media literacy fact checking site:gov.ws |
+| L259 | TK | 4 | Z259 | Tokelau crime statistics police site:tokelau.org.nz OR site:mfat.govt.nz |
+| L260 | TK | 5 | Z260 | Tokelau company registry site:tokelau.org.nz OR site:mfat.govt.nz |
+| L261 | TK | 7 | Z261 | Tokelau financial stability report site:tokelau.org.nz OR site:mfat.govt.nz |
+| L262 | TK | 11 | Z262 | Tokelau railway transport plan site:tokelau.org.nz OR site:mfat.govt.nz |
+| L263 | TK | 12 | Z263 | Tokelau infrastructure resilience site:tokelau.org.nz OR site:mfat.govt.nz |
+| L264 | TK | 20 | Z264 | Tokelau event permit public gatherings safety site:tokelau.org.nz OR site:mfat.govt.nz |
+| L265 | TK | 21 | Z265 | Tokelau disinformation false information site:tokelau.org.nz OR site:mfat.govt.nz |
+| L266 | TK | 22 | Z266 | Tokelau media literacy fact checking site:tokelau.org.nz OR site:mfat.govt.nz |
+| L267 | TK | 26 | Z267 | Tokelau disaster risk insurance site:tokelau.org.nz OR site:mfat.govt.nz |
+| L268 | TK | 28 | Z268 | Tokelau business continuity plan site:tokelau.org.nz OR site:mfat.govt.nz |
+| L269 | TK | 30 | Z269 | Tokelau artificial intelligence strategy site:tokelau.org.nz OR site:mfat.govt.nz |
+| L270 | TV | 11 | Z270 | Tuvalu railway transport plan site:gov.tv OR site:spc.int |
+| L271 | TV | 21 | Z271 | Tuvalu disinformation false information site:gov.tv OR site:spc.int |
+| L272 | TV | 22 | Z272 | Tuvalu media literacy fact checking site:gov.tv OR site:spc.int |
+| L273 | TV | 28 | Z273 | Tuvalu business continuity plan site:gov.tv OR site:spc.int |
+| L274 | DZ | 12 | Z274 | Algérie résilience infrastructures site:gov.dz |
+| L275 | DZ | 28 | Z275 | Algérie plan continuité activité site:gov.dz |
+| L276 | TN | 12 | Z276 | Tunisie résilience infrastructures site:gov.tn |
+| L277 | KM | 28 | Z277 | Comores plan continuité activité site:gouv.km |
+| L278 | TF | 2 | Z278 | Terres australes résultats élections site:taaf.fr OR site:legifrance.gouv.fr |
+| L279 | TF | 3 | Z279 | Terres australes conflits collectifs grèves travail site:taaf.fr OR site:legifrance.gouv.fr |
+| L280 | TF | 4 | Z280 | Terres australes statistiques criminalité police site:taaf.fr OR site:legifrance.gouv.fr |
+| L281 | TF | 5 | Z281 | Terres australes registre commerce sociétés site:taaf.fr OR site:legifrance.gouv.fr |
+| L282 | TF | 6 | Z282 | Terres australes jurisprudence décisions justice site:taaf.fr OR site:legifrance.gouv.fr |
+| L283 | TF | 7 | Z283 | Terres australes stabilité financière banques site:taaf.fr OR site:legifrance.gouv.fr |
+| L284 | TF | 8 | Z284 | Terres australes affaires étrangères protocole diplomatique site:taaf.fr OR site:legifrance.gouv.fr |
+| L285 | TF | 11 | Z285 | Terres australes transport ferroviaire chemins de fer site:taaf.fr OR site:legifrance.gouv.fr |
+| L286 | TF | 12 | Z286 | Terres australes résilience infrastructures site:taaf.fr OR site:legifrance.gouv.fr |
+| L287 | TF | 14 | Z287 | Terres australes surveillance santé publique site:taaf.fr OR site:legifrance.gouv.fr |
+| L288 | TF | 18 | Z288 | Terres australes qualité eau potable site:taaf.fr OR site:legifrance.gouv.fr |
+| L289 | TF | 19 | Z289 | Terres australes permis construire réglementation bâtiment site:taaf.fr OR site:legifrance.gouv.fr |
+| L290 | TF | 20 | Z290 | Terres australes autorisation manifestation sécurité événements site:taaf.fr OR site:legifrance.gouv.fr |
+| L291 | TF | 21 | Z291 | Terres australes désinformation fausses nouvelles site:taaf.fr OR site:legifrance.gouv.fr |
+| L292 | TF | 22 | Z292 | Terres australes éducation médias vérification information site:taaf.fr OR site:legifrance.gouv.fr |
+| L293 | TF | 26 | Z293 | Terres australes assurance risques catastrophes site:taaf.fr OR site:legifrance.gouv.fr |
+| L294 | TF | 27 | Z294 | Terres australes santé sécurité travail site:taaf.fr OR site:legifrance.gouv.fr |
+| L295 | TF | 28 | Z295 | Terres australes plan continuité activité site:taaf.fr OR site:legifrance.gouv.fr |
+| L296 | TF | 30 | Z296 | Terres australes stratégie intelligence artificielle site:taaf.fr OR site:legifrance.gouv.fr |
+| L297 | YT | 6 | Z297 | Mayotte jurisprudence décisions justice site:mayotte.gouv.fr OR site:justice.fr |
+| L298 | YT | 8 | Z298 | Mayotte affaires étrangères protocole diplomatique site:mayotte.gouv.fr OR site:justice.fr |
+| L299 | YT | 11 | Z299 | Mayotte transport ferroviaire chemins de fer site:mayotte.gouv.fr OR site:justice.fr |
+| L300 | YT | 28 | Z300 | Mayotte plan continuité activité site:mayotte.gouv.fr OR site:justice.fr |
+| L301 | RE | 3 | Z301 | La Réunion conflits collectifs grèves travail site:reunion.gouv.fr OR site:justice.fr |
+| L302 | RE | 6 | Z302 | La Réunion jurisprudence décisions justice site:reunion.gouv.fr OR site:justice.fr |
+| L303 | RE | 8 | Z303 | La Réunion affaires étrangères protocole diplomatique site:reunion.gouv.fr OR site:justice.fr |
+| L304 | RE | 28 | Z304 | La Réunion plan continuité activité site:reunion.gouv.fr OR site:justice.fr |
+| L305 | CF | 20 | Z305 | République centrafricaine autorisation manifestation sécurité événements site:gouv.cf |
+| L306 | CF | 28 | Z306 | République centrafricaine plan continuité activité site:gouv.cf |
+| L307 | CG | 12 | Z307 | Congo Brazzaville résilience infrastructures site:gouv.cg |
+| L308 | CG | 28 | Z308 | Congo Brazzaville plan continuité activité site:gouv.cg |
+| L309 | CD | 12 | Z309 | RDC résilience infrastructures site:gouv.cd |
+| L310 | CD | 26 | Z310 | RDC assurance risques catastrophes site:gouv.cd |
+| L311 | CI | 28 | Z311 | Côte d'Ivoire plan continuité activité site:gouv.ci |
+| L312 | ML | 5 | Z312 | Mali registre commerce sociétés site:gouv.ml |
+| L313 | NE | 5 | Z313 | Niger Niamey registre commerce sociétés site:gouv.ne |
+| L314 | GP | 4 | Z314 | Guadeloupe statistiques criminalité police site:guadeloupe.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L315 | GP | 6 | Z315 | Guadeloupe jurisprudence décisions justice site:guadeloupe.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L316 | GP | 8 | Z316 | Guadeloupe affaires étrangères protocole diplomatique site:guadeloupe.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L317 | MQ | 3 | Z317 | Martinique conflits collectifs grèves travail site:martinique.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L318 | MQ | 4 | Z318 | Martinique statistiques criminalité police site:martinique.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L319 | MQ | 6 | Z319 | Martinique jurisprudence décisions justice site:martinique.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L320 | MQ | 30 | Z320 | Martinique stratégie intelligence artificielle site:martinique.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L321 | BL | 1 | Z321 | Saint-Barthélemy prévention des violences sécurité site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L322 | BL | 4 | Z322 | Saint-Barthélemy statistiques criminalité police site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L323 | BL | 8 | Z323 | Saint-Barthélemy affaires étrangères protocole diplomatique site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L324 | BL | 11 | Z324 | Saint-Barthélemy transport ferroviaire chemins de fer site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L325 | BL | 13 | Z325 | Saint-Barthélemy surveillance pollution environnement site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L326 | BL | 14 | Z326 | Saint-Barthélemy surveillance santé publique site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L327 | BL | 18 | Z327 | Saint-Barthélemy qualité eau potable site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L328 | BL | 19 | Z328 | Saint-Barthélemy permis construire réglementation bâtiment site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L329 | BL | 21 | Z329 | Saint-Barthélemy désinformation fausses nouvelles site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L330 | BL | 22 | Z330 | Saint-Barthélemy éducation médias vérification information site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L331 | BL | 27 | Z331 | Saint-Barthélemy santé sécurité travail site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L332 | BL | 28 | Z332 | Saint-Barthélemy plan continuité activité site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L333 | BL | 30 | Z333 | Saint-Barthélemy stratégie intelligence artificielle site:comstbarth.fr OR site:saint-barth-saint-martin.gouv.fr |
+| L334 | MF | 1 | Z334 | Saint-Martin prévention des violences sécurité site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L335 | MF | 6 | Z335 | Saint-Martin jurisprudence décisions justice site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L336 | MF | 8 | Z336 | Saint-Martin affaires étrangères protocole diplomatique site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L337 | MF | 11 | Z337 | Saint-Martin transport ferroviaire chemins de fer site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L338 | MF | 14 | Z338 | Saint-Martin surveillance santé publique site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L339 | MF | 21 | Z339 | Saint-Martin désinformation fausses nouvelles site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L340 | MF | 22 | Z340 | Saint-Martin éducation médias vérification information site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L341 | MF | 27 | Z341 | Saint-Martin santé sécurité travail site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L342 | MF | 30 | Z342 | Saint-Martin stratégie intelligence artificielle site:saint-barth-saint-martin.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L343 | GF | 3 | Z343 | Guyane française conflits collectifs grèves travail site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L344 | GF | 4 | Z344 | Guyane française statistiques criminalité police site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L345 | GF | 6 | Z345 | Guyane française jurisprudence décisions justice site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L346 | GF | 7 | Z346 | Guyane française stabilité financière banques site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L347 | GF | 8 | Z347 | Guyane française affaires étrangères protocole diplomatique site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L348 | GF | 19 | Z348 | Guyane française permis construire réglementation bâtiment site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L349 | GF | 21 | Z349 | Guyane française désinformation fausses nouvelles site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L350 | GF | 27 | Z350 | Guyane française santé sécurité travail site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L351 | GF | 28 | Z351 | Guyane française plan continuité activité site:guyane.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L352 | PM | 3 | Z352 | Saint-Pierre-et-Miquelon conflits collectifs grèves travail site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L353 | PM | 4 | Z353 | Saint-Pierre-et-Miquelon statistiques criminalité police site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L354 | PM | 6 | Z354 | Saint-Pierre-et-Miquelon jurisprudence décisions justice site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L355 | PM | 8 | Z355 | Saint-Pierre-et-Miquelon affaires étrangères protocole diplomatique site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L356 | PM | 11 | Z356 | Saint-Pierre-et-Miquelon transport ferroviaire chemins de fer site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L357 | PM | 12 | Z357 | Saint-Pierre-et-Miquelon résilience infrastructures site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L358 | PM | 14 | Z358 | Saint-Pierre-et-Miquelon surveillance santé publique site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L359 | PM | 21 | Z359 | Saint-Pierre-et-Miquelon désinformation fausses nouvelles site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L360 | PM | 22 | Z360 | Saint-Pierre-et-Miquelon éducation médias vérification information site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L361 | PM | 23 | Z361 | Saint-Pierre-et-Miquelon journal officiel lois site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L362 | PM | 25 | Z362 | Saint-Pierre-et-Miquelon météorologie climat site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L363 | PM | 26 | Z363 | Saint-Pierre-et-Miquelon assurance risques catastrophes site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L364 | PM | 30 | Z364 | Saint-Pierre-et-Miquelon stratégie intelligence artificielle site:saint-pierre-et-miquelon.gouv.fr OR site:justice.fr OR site:insee.fr |
+| L365 | BE | 12 | Z365 | Belgique résilience infrastructures site:belgium.be |
+| L366 | BE | 19 | Z366 | Belgique permis construire réglementation bâtiment site:belgium.be |
+| L367 | MC | 19 | Z367 | Monaco permis construire réglementation bâtiment site:gouv.mc |
+| L368 | MC | 27 | Z368 | Monaco santé sécurité travail site:gouv.mc |
+| L369 | MC | 28 | Z369 | Monaco plan continuité activité site:gouv.mc |
+| L370 | MC | 29 | Z370 | Monaco retour expérience catastrophes inondations site:gouv.mc |
+| L371 | NC | 7 | Z371 | Nouvelle-Calédonie stabilité financière banques site:gouv.nc |
+| L372 | NC | 12 | Z372 | Nouvelle-Calédonie résilience infrastructures site:gouv.nc |
+| L373 | NC | 26 | Z373 | Nouvelle-Calédonie assurance risques catastrophes site:gouv.nc |
+| L374 | PF | 4 | Z374 | Polynésie française statistiques criminalité police site:service-public.pf OR site:polynesie-francaise.pref.gouv.fr OR site:justice.fr |
+| L375 | PF | 6 | Z375 | Polynésie française jurisprudence décisions justice site:service-public.pf OR site:polynesie-francaise.pref.gouv.fr OR site:justice.fr |
+| L376 | PF | 7 | Z376 | Polynésie française stabilité financière banques site:service-public.pf OR site:polynesie-francaise.pref.gouv.fr OR site:justice.fr |
+| L377 | PF | 12 | Z377 | Polynésie française résilience infrastructures site:service-public.pf OR site:polynesie-francaise.pref.gouv.fr OR site:justice.fr |
+| L378 | PF | 21 | Z378 | Polynésie française désinformation fausses nouvelles site:service-public.pf OR site:polynesie-francaise.pref.gouv.fr OR site:justice.fr |
+| L379 | PF | 28 | Z379 | Polynésie française plan continuité activité site:service-public.pf OR site:polynesie-francaise.pref.gouv.fr OR site:justice.fr |
+| L380 | WF | 4 | Z380 | Wallis Futuna statistiques criminalité police site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L381 | WF | 6 | Z381 | Wallis Futuna jurisprudence décisions justice site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L382 | WF | 7 | Z382 | Wallis Futuna stabilité financière banques site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L383 | WF | 11 | Z383 | Wallis Futuna transport ferroviaire chemins de fer site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L384 | WF | 14 | Z384 | Wallis Futuna surveillance santé publique site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L385 | WF | 20 | Z385 | Wallis Futuna autorisation manifestation sécurité événements site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L386 | WF | 21 | Z386 | Wallis Futuna désinformation fausses nouvelles site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L387 | WF | 22 | Z387 | Wallis Futuna éducation médias vérification information site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L388 | WF | 26 | Z388 | Wallis Futuna assurance risques catastrophes site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L389 | WF | 27 | Z389 | Wallis Futuna santé sécurité travail site:wallis-et-futuna.gouv.fr OR site:justice.fr OR site:ieom.fr |
+| L390 | GQ | 12 | Z390 | Guinea Ecuatorial infraestructura resiliente site:gq |
+| L391 | GQ | 21 | Z391 | Guinea Ecuatorial desinformación noticias falsas site:gq |
+| L392 | GQ | 22 | Z392 | Guinea Ecuatorial alfabetización mediática verificación información site:gq |
+| L393 | GQ | 26 | Z393 | Guinea Ecuatorial seguros riesgos desastres site:gq |
+| L394 | GQ | 27 | Z394 | Guinea Ecuatorial seguridad salud laboral site:gq |
+| L395 | CU | 26 | Z395 | Cuba seguros riesgos desastres site:gob.cu |
+| L396 | CU | 27 | Z396 | Cuba seguridad salud laboral site:gob.cu |
+| L397 | CU | 28 | Z397 | Cuba plan continuidad operativa site:gob.cu |
+| L398 | PR | 8 | Z398 | Puerto Rico protocolo diplomático relaciones exteriores site:pr.gov |
+| L399 | SV | 4 | Z399 | El Salvador estadísticas delitos policía site:gob.sv |
+| L400 | SV | 21 | Z400 | El Salvador desinformación noticias falsas site:gob.sv |
+| L401 | NI | 28 | Z401 | Nicaragua plan continuidad operativa site:gob.ni |
+| L402 | CO | 10 | Z402 | Colombia autoridad portuaria marítima site:gov.co |
+| L403 | PY | 28 | Z403 | Paraguay plan continuidad operativa site:gov.py |
+| L404 | UY | 26 | Z404 | Uruguay seguros riesgos desastres site:gub.uy |
+| L405 | VE | 24 | Z405 | Venezuela censo población site:gob.ve |
+| L406 | VE | 26 | Z406 | Venezuela seguros riesgos desastres site:gob.ve |
+| L407 | MZ | 28 | Z407 | Moçambique plano continuidade negócios site:gov.mz |
+| L408 | AO | 12 | Z408 | Angola infraestruturas resilientes site:gov.ao |
+| L409 | ST | 21 | Z409 | São Tomé e Príncipe desinformação notícias falsas site:gov.st |
+| L410 | ST | 22 | Z410 | São Tomé e Príncipe literacia mediática verificação fatos site:gov.st |
+| L411 | ST | 26 | Z411 | São Tomé e Príncipe seguros riscos desastres site:gov.st |
+| L412 | ST | 27 | Z412 | São Tomé e Príncipe segurança saúde trabalho site:gov.st |
+| L413 | ST | 28 | Z413 | São Tomé e Príncipe plano continuidade negócios site:gov.st |
+| L414 | ST | 29 | Z414 | São Tomé e Príncipe lições aprendidas desastres inundações site:gov.st |
+| L415 | CV | 5 | Z415 | Cabo Verde registo comercial empresas site:gov.cv |
+| L416 | CV | 19 | Z416 | Cabo Verde licenciamento construção edificações site:gov.cv |
+| L417 | CV | 20 | Z417 | Cabo Verde autorização eventos segurança pública site:gov.cv |
+| L418 | GW | 27 | Z418 | Guiné-Bissau segurança saúde trabalho site:gov.gw |
+| L419 | SD | 28 | Z419 | السودان خطة استمرارية الأعمال site:gov.sd |
+| L420 | EH | 2 | Z420 | الصحراء الغربية نتائج الانتخابات site:un.org OR site:unhcr.org |
+| L421 | EH | 4 | Z421 | الصحراء الغربية إحصائيات الجرائم الشرطة site:un.org OR site:unhcr.org |
+| L422 | EH | 5 | Z422 | الصحراء الغربية السجل التجاري الشركات site:un.org OR site:unhcr.org |
+| L423 | EH | 6 | Z423 | الصحراء الغربية الأحكام القضائية site:un.org OR site:unhcr.org |
+| L424 | EH | 7 | Z424 | الصحراء الغربية الاستقرار المالي البنوك site:un.org OR site:unhcr.org |
+| L425 | EH | 11 | Z425 | الصحراء الغربية النقل السكك الحديدية site:un.org OR site:unhcr.org |
+| L426 | EH | 12 | Z426 | الصحراء الغربية مرونة البنية التحتية site:un.org OR site:unhcr.org |
+| L427 | EH | 14 | Z427 | الصحراء الغربية ترصد الصحة العامة site:un.org OR site:unhcr.org |
+| L428 | EH | 15 | Z428 | الصحراء الغربية الدفاع المدني الكوارث site:un.org OR site:unhcr.org |
+| L429 | EH | 18 | Z429 | الصحراء الغربية جودة مياه الشرب site:un.org OR site:unhcr.org |
+| L430 | EH | 19 | Z430 | الصحراء الغربية رخص البناء اشتراطات site:un.org OR site:unhcr.org |
+| L431 | EH | 20 | Z431 | الصحراء الغربية ترخيص الفعاليات تنظيم التجمعات site:un.org OR site:unhcr.org |
+| L432 | EH | 21 | Z432 | الصحراء الغربية الأخبار الزائفة التضليل الإعلامي site:un.org OR site:unhcr.org |
+| L433 | EH | 22 | Z433 | الصحراء الغربية التربية الإعلامية التحقق من الأخبار site:un.org OR site:unhcr.org |
+| L434 | EH | 26 | Z434 | الصحراء الغربية التأمين مخاطر الكوارث site:un.org OR site:unhcr.org |
+| L435 | EH | 27 | Z435 | الصحراء الغربية السلامة والصحة المهنية site:un.org OR site:unhcr.org |
+| L436 | EH | 28 | Z436 | الصحراء الغربية خطة استمرارية الأعمال site:un.org OR site:unhcr.org |
+| L437 | EH | 30 | Z437 | الصحراء الغربية استراتيجية الذكاء الاصطناعي site:un.org OR site:unhcr.org |
+| L438 | JO | 12 | Z438 | الأردن مرونة البنية التحتية site:gov.jo |
+| L439 | KW | 12 | Z439 | الكويت مرونة البنية التحتية site:gov.kw |
+| L440 | KW | 21 | Z440 | الكويت الأخبار الزائفة التضليل الإعلامي site:gov.kw |
+| L441 | OM | 12 | Z441 | سلطنة عمان مرونة البنية التحتية site:gov.om |
+| L442 | OM | 22 | Z442 | سلطنة عمان التربية الإعلامية التحقق من الأخبار site:gov.om |
+| L443 | QA | 12 | Z443 | قطر مرونة البنية التحتية site:gov.qa |
+| L444 | QA | 21 | Z444 | قطر الأخبار الزائفة التضليل الإعلامي site:gov.qa |
+| L445 | SY | 5 | Z445 | سوريا السجل التجاري الشركات site:gov.sy |
+| L446 | SY | 10 | Z446 | سوريا هيئة الموانئ البحرية site:gov.sy |
+| L447 | SY | 24 | Z447 | سوريا تعداد السكان site:gov.sy |
+| L448 | SY | 26 | Z448 | سوريا التأمين مخاطر الكوارث site:gov.sy |
+| L449 | SY | 28 | Z449 | سوريا خطة استمرارية الأعمال site:gov.sy |
+| L450 | AW | 4 | Z450 | Aruba criminaliteitscijfers site:gobierno.aw |
+| L451 | AW | 18 | Z451 | Aruba drinkwater site:gobierno.aw |
+| L452 | AW | 22 | Z452 | Aruba mediawijsheid site:gobierno.aw |
+| L453 | AW | 27 | Z453 | Aruba arbeidsveiligheid site:gobierno.aw |
+| L454 | AW | 28 | Z454 | Aruba bedrijfscontinuïteit site:gobierno.aw |
+| L455 | BQ | 2 | Z455 | Bonaire verkiezingsuitslagen site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L456 | BQ | 6 | Z456 | Bonaire rechtspraak site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L457 | BQ | 8 | Z457 | Bonaire diplomatiek protocol site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L458 | BQ | 11 | Z458 | Bonaire spoorwegen site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L459 | BQ | 13 | Z459 | Bonaire milieuvervuiling site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L460 | BQ | 21 | Z460 | Bonaire desinformatie site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L461 | BQ | 22 | Z461 | Bonaire mediawijsheid site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L462 | BQ | 24 | Z462 | Bonaire volkstelling site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L463 | BQ | 28 | Z463 | Bonaire bedrijfscontinuïteit site:rijksdienstcn.com OR site:bonairegov.com OR site:overheid.nl |
+| L464 | CW | 4 | Z464 | Curaçao criminaliteitscijfers site:gobiernu.cw OR site:centralbank.cw |
+| L465 | CW | 6 | Z465 | Curaçao rechtspraak site:gobiernu.cw OR site:centralbank.cw |
+| L466 | CW | 8 | Z466 | Curaçao diplomatiek protocol site:gobiernu.cw OR site:centralbank.cw |
+| L467 | CW | 12 | Z467 | Curaçao infrastructuur weerbaarheid site:gobiernu.cw OR site:centralbank.cw |
+| L468 | CW | 19 | Z468 | Curaçao bouwvergunning site:gobiernu.cw OR site:centralbank.cw |
+| L469 | CW | 21 | Z469 | Curaçao desinformatie site:gobiernu.cw OR site:centralbank.cw |
+| L470 | CW | 27 | Z470 | Curaçao arbeidsveiligheid site:gobiernu.cw OR site:centralbank.cw |
+| L471 | SR | 21 | Z471 | Suriname desinformatie site:gov.sr |
+| L472 | KG | 5 | Z472 | Кыргызстан реестр предприятий site:gov.kg |
+| L473 | KG | 28 | Z473 | Кыргызстан непрерывность деятельности site:gov.kg |
+| L474 | TJ | 19 | Z474 | Таджикистан разрешение строительство site:gov.tj |
+| L475 | TM | 5 | Z475 | Туркменистан реестр предприятий site:gov.tm |
+| L476 | TM | 21 | Z476 | Туркменистан дезинформация site:gov.tm |
+| L477 | UZ | 10 | Z477 | Узбекистан морской порт site:gov.uz |
+| L478 | BY | 5 | Z478 | Беларусь реестр предприятий site:gov.by |
+| L479 | VA | 5 | Z479 | Città del Vaticano registro imprese site:va |
+| L480 | VA | 13 | Z480 | Città del Vaticano inquinamento site:va |
+| L481 | VA | 19 | Z481 | Città del Vaticano permesso costruire site:va |
+| L482 | VA | 28 | Z482 | Città del Vaticano continuità operativa site:va |
+| L483 | VA | 29 | Z483 | Città del Vaticano valutazione alluvioni site:va |
+| L484 | SM | 12 | Z484 | San Marino resilienza infrastrutture site:sm |
+| L485 | SM | 19 | Z485 | San Marino permesso costruire site:sm |
+| L486 | SM | 28 | Z486 | San Marino continuità operativa site:sm |
+| L487 | SM | 29 | Z487 | San Marino valutazione alluvioni site:sm |
+| L488 | NO | 12 | Z488 | Norge infrastruktur beredskap site:no |
+| L489 | BV | 1 | Z489 | Bouvetøya voldsforebygging site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L490 | BV | 3 | Z490 | Bouvetøya arbeidskonflikter site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L491 | BV | 4 | Z491 | Bouvetøya kriminalstatistikk site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L492 | BV | 5 | Z492 | Bouvetøya foretaksregister site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L493 | BV | 7 | Z493 | Bouvetøya finansiell stabilitet site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L494 | BV | 11 | Z494 | Bouvetøya jernbane site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L495 | BV | 12 | Z495 | Bouvetøya infrastruktur beredskap site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L496 | BV | 14 | Z496 | Bouvetøya folkehelse site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L497 | BV | 15 | Z497 | Bouvetøya samfunnssikkerhet site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L498 | BV | 18 | Z498 | Bouvetøya drikkevann site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L499 | BV | 19 | Z499 | Bouvetøya byggetillatelse site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L500 | BV | 20 | Z500 | Bouvetøya arrangement sikkerhet site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L501 | BV | 21 | Z501 | Bouvetøya desinformasjon site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L502 | BV | 22 | Z502 | Bouvetøya kildekritikk site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L503 | BV | 24 | Z503 | Bouvetøya folketelling site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L504 | BV | 26 | Z504 | Bouvetøya naturskadeforsikring site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L505 | BV | 27 | Z505 | Bouvetøya arbeidsmiljø site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L506 | BV | 28 | Z506 | Bouvetøya kontinuitetsplanlegging site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L507 | BV | 30 | Z507 | Bouvetøya kunstig intelligens site:npolar.no OR site:lovdata.no OR site:regjeringen.no |
+| L508 | SJ | 1 | Z508 | Svalbard voldsforebygging site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L509 | SJ | 2 | Z509 | Svalbard valgresultater site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L510 | SJ | 3 | Z510 | Svalbard arbeidskonflikter site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L511 | SJ | 5 | Z511 | Svalbard foretaksregister site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L512 | SJ | 6 | Z512 | Svalbard domstol site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L513 | SJ | 7 | Z513 | Svalbard finansiell stabilitet site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L514 | SJ | 8 | Z514 | Svalbard diplomatisk protokoll site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L515 | SJ | 11 | Z515 | Svalbard jernbane site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L516 | SJ | 14 | Z516 | Svalbard folkehelse site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L517 | SJ | 16 | Z517 | Svalbard telekommunikasjon site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L518 | SJ | 17 | Z518 | Svalbard utenrikshandel site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L519 | SJ | 20 | Z519 | Svalbard arrangement sikkerhet site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L520 | SJ | 21 | Z520 | Svalbard desinformasjon site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L521 | SJ | 22 | Z521 | Svalbard kildekritikk site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L522 | SJ | 23 | Z522 | Svalbard lovgivning site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L523 | SJ | 25 | Z523 | Svalbard vær site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L524 | SJ | 26 | Z524 | Svalbard naturskadeforsikring site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L525 | SJ | 27 | Z525 | Svalbard arbeidsmiljø site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L526 | SJ | 28 | Z526 | Svalbard kontinuitetsplanlegging site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L527 | SJ | 29 | Z527 | Svalbard evaluering flom site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L528 | SJ | 30 | Z528 | Svalbard kunstig intelligens site:sysselmesteren.no OR site:regjeringen.no OR site:lokalstyre.no |
+| L529 | GL | 7 | Z529 | Grønland finansiel stabilitet site:naalakkersuisut.gl OR site:stat.gl |
+| L530 | GL | 12 | Z530 | Grønland infrastruktur beredskab site:naalakkersuisut.gl OR site:stat.gl |
+| L531 | GL | 19 | Z531 | Grønland byggetilladelse site:naalakkersuisut.gl OR site:stat.gl |
+| L532 | GL | 24 | Z532 | Grønland folketælling site:naalakkersuisut.gl OR site:stat.gl |
+| L533 | GL | 26 | Z533 | Grønland naturskadeforsikring site:naalakkersuisut.gl OR site:stat.gl |
+| L534 | GL | 28 | Z534 | Grønland kontinuitetsplanlægning site:naalakkersuisut.gl OR site:stat.gl |
+| L535 | FO | 7 | Z535 | Føroyar finansiel stabilitet site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L536 | FO | 12 | Z536 | Føroyar infrastruktur beredskab site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L537 | FO | 13 | Z537 | Føroyar miljøovervågning site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L538 | FO | 14 | Z538 | Føroyar folkesundhed site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L539 | FO | 15 | Z539 | Føroyar beredskab site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L540 | FO | 18 | Z540 | Føroyar drikkevand site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L541 | FO | 21 | Z541 | Føroyar desinformation site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L542 | FO | 22 | Z542 | Føroyar kildekritik site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L543 | FO | 26 | Z543 | Føroyar naturskadeforsikring site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L544 | FO | 28 | Z544 | Føroyar kontinuitetsplanlægning site:government.fo OR site:landsverk.fo OR site:hmr.fo |
+| L545 | SE | 12 | Z545 | Sverige infrastruktur beredskap site:se |
+| L546 | AX | 1 | Z546 | Åland våldsprevention site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L547 | AX | 2 | Z547 | Åland valresultat site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L548 | AX | 3 | Z548 | Åland arbetskonflikter site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L549 | AX | 4 | Z549 | Åland brottsstatistik site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L550 | AX | 5 | Z550 | Åland företagsregister site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L551 | AX | 7 | Z551 | Åland finansiell stabilitet site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L552 | AX | 11 | Z552 | Åland järnväg site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L553 | AX | 12 | Z553 | Åland infrastruktur beredskap site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L554 | AX | 13 | Z554 | Åland miljöövervakning site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L555 | AX | 15 | Z555 | Åland krisberedskap site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L556 | AX | 21 | Z556 | Åland desinformation site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L557 | AX | 22 | Z557 | Åland källkritik site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L558 | AX | 26 | Z558 | Åland naturskador försäkring site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L559 | AX | 27 | Z559 | Åland arbetsmiljö site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L560 | AX | 28 | Z560 | Åland kontinuitetshantering site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L561 | AX | 29 | Z561 | Åland utvärdering översvämning site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L562 | AX | 30 | Z562 | Åland artificiell intelligens site:regeringen.ax OR site:asub.ax OR site:polisen.ax |
+| L563 | MO | 1 | Z563 | 澳門 預防暴力 site:gov.mo |
+| L564 | MO | 19 | Z564 | 澳門 建築准照 site:gov.mo |
+| L565 | MO | 21 | Z565 | 澳門 謠言 site:gov.mo |
+| L566 | MO | 22 | Z566 | 澳門 媒體素養 site:gov.mo |
+| L567 | KP | 3 | Z567 | 북한 로동쟁의 site:kp |
+| L568 | KP | 4 | Z568 | 북한 범죄통계 site:kp |
+| L569 | KP | 5 | Z569 | 북한 기업등록 site:kp |
+| L570 | KP | 7 | Z570 | 북한 금융안정 site:kp |
+| L571 | KP | 11 | Z571 | 북한 철도운수 site:kp |
+| L572 | KP | 12 | Z572 | 북한 하부구조 site:kp |
+| L573 | KP | 17 | Z573 | 북한 무역통계 site:kp |
+| L574 | KP | 19 | Z574 | 북한 건설허가 site:kp |
+| L575 | KP | 20 | Z575 | 북한 대중행사 site:kp |
+| L576 | KP | 22 | Z576 | 북한 미디어교육 site:kp |
+| L577 | KP | 26 | Z577 | 북한 재해보험 site:kp |
+| L578 | KP | 28 | Z578 | 북한 업무연속성 site:kp |
+| L579 | KR | 21 | Z579 | 대한민국 허위정보 site:go.kr |
+| L580 | KR | 26 | Z580 | 대한민국 풍수해보험 site:go.kr |
+| L581 | KR | 28 | Z581 | 대한민국 업무연속성 site:go.kr |
+| L582 | MM | 12 | Z582 | မြန်မာ အခြေခံအဆောက်အအုံ site:gov.mm |
+| L583 | NP | 10 | Z583 | नेपाल बन्दरगाह site:gov.np |
+| L584 | AM | 10 | Z584 | Հայաստան նավահանգիստ site:gov.am |
+| L585 | AM | 28 | Z585 | Հայաստան գործունեության անընդհատություն site:gov.am |
+| L586 | SK | 19 | Z586 | Slovensko stavebné povolenie site:gov.sk |
+| L587 | EE | 28 | Z587 | Eesti toimepidevus site:riik.ee |
+| L588 | LT | 28 | Z588 | Lietuva veiklos tęstinumas site:lrv.lt |
+| L589 | AD | 19 | Z589 | Andorra llicència obres site:govern.ad |
+| L590 | AD | 28 | Z590 | Andorra continuïtat activitat site:govern.ad |
+| L591 | BA | 10 | Z591 | Bosna i Hercegovina luka site:gov.ba |
+| L592 | BA | 19 | Z592 | Bosna i Hercegovina građevinska dozvola site:gov.ba |
+
+#### Primary queries and outcomes
+
+| Query | W11 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| Z1 | Y1 | IO | 1 | "British Indian Ocean Territory" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z2 | Y3 | IO | 4 | "British Indian Ocean Territory" annual policing crime figures offences public safety criminal justice data | – | DA12-086-183DD17FCDD8 DA12-086-2F92E4D08A02 DA12-086-DC56C2C083FC |
+| Z3 | Y4 | IO | 5 | "British Indian Ocean Territory" register business company incorporation business licensing government | – | – |
+| Z4 | Y5 | IO | 7 | "British Indian Ocean Territory" financial institutions banking supervision monetary system financial regulator | DA12-086-DFEBCA43F2BC | – |
+| Z5 | Y6 | IO | 11 | "British Indian Ocean Territory" railroad legacy former railway track history industrial tramways transportation | – | DA12-086-6B17046C8344 |
+| Z6 | Y7 | IO | 12 | "British Indian Ocean Territory" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z7 | Y8 | IO | 14 | "British Indian Ocean Territory" health services public hospital clinic medical care provision | DA12-086-D0BA9129ED9F | – |
+| Z8 | Y9 | IO | 15 | "British Indian Ocean Territory" civil contingencies emergency response agency disaster plan preparedness | DA12-086-C1734FAE08FD | DA12-086-1A8ABC0813AA |
+| Z9 | Y10 | IO | 19 | "British Indian Ocean Territory" town planning development approval building regulations building codes | – | – |
+| Z10 | Y11 | IO | 20 | "British Indian Ocean Territory" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z11 | Y12 | IO | 21 | "British Indian Ocean Territory" public trust misinformation rumour management disinformation media standards | – | – |
+| Z12 | Y13 | IO | 22 | "British Indian Ocean Territory" journalism verification digital media literacy fact-checking education news | – | – |
+| Z13 | Y14 | IO | 24 | "British Indian Ocean Territory" demographic statistics census population estimates residents | – | DA12-086-A65EA3EC5EE4 DA12-086-BDB352081DC1 |
+| Z14 | Y15 | IO | 26 | "British Indian Ocean Territory" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z15 | Y16 | IO | 27 | "British Indian Ocean Territory" occupational safety and health working conditions labour inspection workplace | – | LD-086-F9AA8ED5C4FC |
+| Z16 | Y17 | IO | 28 | "British Indian Ocean Territory" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z17 | Y18 | IO | 30 | "British Indian Ocean Territory" digital transformation strategy online government technology projects broadband | – | – |
+| Z18 | Y19 | ER | 5 | "Eritrea" register business company incorporation business licensing government | DA12-232-01291328F669 | – |
+| Z19 | Y20 | ER | 7 | "Eritrea" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z20 | Y21 | ER | 12 | "Eritrea" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-232-16C9AB0040A5 DA12-232-27D2D49C8EF8 DA12-232-A317CB744A00 | DA12-232-DA836F3C3849 |
+| Z21 | Y22 | ER | 20 | "Eritrea" events calendar public celebrations festivals annual cultural events official | DA12-232-7C38C0E191B9 DA12-232-AC4CE5AC9335 DA12-232-FFDF92742E6F | – |
+| Z22 | Y24 | ER | 26 | "Eritrea" insurance sector insurance regulation disaster risk insurance loss damage | DA12-232-39B2FB35FEFF DA12-232-6383F78EAE31 DA12-232-8DC2AE3712A7 | – |
+| Z23 | Y25 | ER | 28 | "Eritrea" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z24 | Y26 | SC | 11 | "Seychelles" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z25 | Y28 | SC | 22 | "Seychelles" journalism verification digital media literacy fact-checking education news | – | – |
+| Z26 | Y30 | BW | 12 | "Botswana" climate risk infrastructure vulnerability resilient transport adaptation projects | – | RG-072-B1CD917E7104 |
+| Z27 | Y31 | SZ | 12 | "Eswatini" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-748-2A2710088A1A DA12-748-7BDDE0EC2852 |
+| Z28 | Y33 | NA | 28 | "Namibia" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z29 | Y35 | LR | 12 | "Liberia" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-430-2F0FC6C770FD | DA12-430-071CCE0AA9C7 DA12-430-167D3438B153 DA12-430-261BE6D778EE DA12-430-98C3935E6977 |
+| Z30 | Y36 | SH | 8 | "Saint Helena" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z31 | Y39 | SH | 26 | "Saint Helena" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z32 | Y40 | SH | 27 | "Saint Helena" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z33 | Y41 | AI | 8 | "Anguilla" overseas representation external affairs diplomatic cooperation agreement | – | DA12-660-12DF74A2482B |
+| Z34 | Y42 | AI | 11 | "Anguilla" railroad legacy former railway track history industrial tramways transportation | DA12-660-37C47A3E3EB1 | – |
+| Z35 | Y43 | AI | 21 | "Anguilla" public trust misinformation rumour management disinformation media standards | – | DA12-660-7EAE8E62D7F2 |
+| Z36 | Y44 | AI | 22 | "Anguilla" journalism verification digital media literacy fact-checking education news | – | – |
+| Z37 | Y45 | AI | 28 | "Anguilla" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z38 | Y46 | AG | 11 | "Antigua and Barbuda" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z39 | Y50 | VG | 2 | "British Virgin Islands" constitutional government voting rights status local representation | – | – |
+| Z40 | Y51 | VG | 11 | "British Virgin Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z41 | Y52 | VG | 20 | "British Virgin Islands" events calendar public celebrations festivals annual cultural events official | – | DA11-092-FDE17AAAAA9E |
+| Z42 | Y53 | VG | 21 | "British Virgin Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z43 | Y54 | VG | 22 | "British Virgin Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z44 | Y55 | VG | 27 | "British Virgin Islands" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z45 | Y56 | KY | 11 | "Cayman Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z46 | Y58 | KY | 22 | "Cayman Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z47 | Y59 | DM | 11 | "Dominica" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z48 | Y60 | DM | 21 | "Dominica" public trust misinformation rumour management disinformation media standards | – | DA12-212-ACF2B0091126 |
+| Z49 | Y61 | DM | 22 | "Dominica" journalism verification digital media literacy fact-checking education news | – | – |
+| Z50 | Y62 | GD | 11 | "Grenada" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z51 | Y63 | GD | 20 | "Grenada" events calendar public celebrations festivals annual cultural events official | DA12-308-24D16FFB9DC5 DA12-308-D1EB197608C5 | – |
+| Z52 | Y65 | MS | 11 | "Montserrat" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z53 | Y67 | MS | 21 | "Montserrat" public trust misinformation rumour management disinformation media standards | – | – |
+| Z54 | Y68 | MS | 22 | "Montserrat" journalism verification digital media literacy fact-checking education news | – | – |
+| Z55 | Y69 | VC | 11 | "Saint Vincent and the Grenadines" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z56 | Y70 | VC | 21 | "Saint Vincent and the Grenadines" public trust misinformation rumour management disinformation media standards | – | – |
+| Z57 | Y71 | SX | 6 | "Sint Maarten" court system judiciary district court jurisdiction legal resources | DA12-534-12619FC6A6EA | – |
+| Z58 | Y73 | SX | 21 | "Sint Maarten" public trust misinformation rumour management disinformation media standards | DA12-534-AAF176CCAA7C | – |
+| Z59 | Y75 | SX | 27 | "Sint Maarten" occupational safety and health working conditions labour inspection workplace | DA12-534-5B151FA7A3C2 | – |
+| Z60 | Y79 | TC | 12 | "Turks and Caicos Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-796-8D31B13247F6 | DA9-796-BC8A9F0B4EA0 |
+| Z61 | Y81 | TC | 22 | "Turks and Caicos Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z62 | Y82 | TC | 30 | "Turks and Caicos Islands" digital transformation strategy online government technology projects broadband | – | DA12-796-C899230893D6 |
+| Z63 | Y83 | VI | 2 | "United States Virgin Islands" constitutional government voting rights status local representation | – | – |
+| Z64 | Y84 | VI | 8 | "United States Virgin Islands" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z65 | Y85 | VI | 11 | "United States Virgin Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z66 | Y86 | VI | 12 | "United States Virgin Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-850-1F602432A428 DA12-850-F7D2B46C6E44 |
+| Z67 | Y87 | VI | 17 | "United States Virgin Islands" imports export freight cargo statistics trade partners | – | DA12-850-A351B15093DC |
+| Z68 | Y88 | VI | 22 | "United States Virgin Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z69 | Y89 | VI | 23 | "United States Virgin Islands" laws ordinances legal database consolidated statutes | – | – |
+| Z70 | Y90 | VI | 28 | "United States Virgin Islands" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z71 | Y91 | BZ | 21 | "Belize" public trust misinformation rumour management disinformation media standards | DA12-084-4A85ADF064CA DA12-084-8AE263FE5CED | – |
+| Z72 | Y93 | FK | 12 | "Falkland Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z73 | Y95 | FK | 21 | "Falkland Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z74 | Y96 | FK | 22 | "Falkland Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z75 | Y97 | FK | 26 | "Falkland Islands" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z76 | Y98 | FK | 30 | "Falkland Islands" digital transformation strategy online government technology projects broadband | DA12-238-47CF77FC7EBD | – |
+| Z77 | Y99 | GS | 1 | "South Georgia and the South Sandwich Islands" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z78 | Y100 | GS | 3 | "South Georgia and the South Sandwich Islands" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z79 | Y101 | GS | 5 | "South Georgia and the South Sandwich Islands" register business company incorporation business licensing government | – | – |
+| Z80 | Y103 | GS | 7 | "South Georgia and the South Sandwich Islands" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z81 | Y104 | GS | 8 | "South Georgia and the South Sandwich Islands" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z82 | Y105 | GS | 12 | "South Georgia and the South Sandwich Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z83 | Y106 | GS | 19 | "South Georgia and the South Sandwich Islands" town planning development approval building regulations building codes | – | – |
+| Z84 | Y107 | GS | 20 | "South Georgia and the South Sandwich Islands" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z85 | Y108 | GS | 21 | "South Georgia and the South Sandwich Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z86 | Y109 | GS | 22 | "South Georgia and the South Sandwich Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z87 | Y110 | GS | 26 | "South Georgia and the South Sandwich Islands" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z88 | Y111 | GS | 28 | "South Georgia and the South Sandwich Islands" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z89 | Y112 | GS | 30 | "South Georgia and the South Sandwich Islands" digital transformation strategy online government technology projects broadband | – | – |
+| Z90 | Y113 | BM | 8 | "Bermuda" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z91 | Y114 | BM | 12 | "Bermuda" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-060-E1B8E7B8C724 DA12-060-E697A1673EEA |
+| Z92 | Y115 | BM | 22 | "Bermuda" journalism verification digital media literacy fact-checking education news | – | – |
+| Z93 | Y116 | AQ | 1 | "Antarctica" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z94 | Y117 | AQ | 3 | "Antarctica" industrial relations collective bargaining strike employment regulations worker rights | – | DA12-010-478B4936E776 |
+| Z95 | Y118 | AQ | 4 | "Antarctica" annual policing crime figures offences public safety criminal justice data | DA12-010-F56831983C48 | – |
+| Z96 | Y119 | AQ | 5 | "Antarctica" register business company incorporation business licensing government | – | – |
+| Z97 | Y120 | AQ | 7 | "Antarctica" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z98 | Y121 | AQ | 12 | "Antarctica" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-010-5799BB7FE0E5 DA12-010-B7DF34B2869D DA12-010-C0FD044154E5 | DA12-010-63D532A1E10C |
+| Z99 | Y122 | AQ | 14 | "Antarctica" health services public hospital clinic medical care provision | DA12-010-4E63482BF85E | DA11-334-1F0A4C193B8A DA12-010-9FC04E319023 |
+| Z100 | Y123 | AQ | 19 | "Antarctica" town planning development approval building regulations building codes | – | – |
+| Z101 | Y124 | AQ | 20 | "Antarctica" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z102 | Y125 | AQ | 24 | "Antarctica" demographic statistics census population estimates residents | DA12-010-67FA9BC2DBE8 | DA12-010-94C7048A5AAF |
+| Z103 | Y126 | AQ | 26 | "Antarctica" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z104 | Y127 | AQ | 28 | "Antarctica" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z105 | Y128 | AQ | 30 | "Antarctica" digital transformation strategy online government technology projects broadband | DA12-010-97C5D702C92B | DA12-010-DB243342D474 |
+| Z106 | Y129 | GG | 4 | "Guernsey" annual policing crime figures offences public safety criminal justice data | DA12-831-D56E7B30BBCE DA12-831-DDBF493505BF | – |
+| Z107 | Y130 | GG | 8 | "Guernsey" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z108 | Y131 | GG | 12 | "Guernsey" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z109 | Y132 | GG | 14 | "Guernsey" health services public hospital clinic medical care provision | DA12-831-729DEA479B44 DA12-831-B112C5EDF877 DA12-831-DAB3A1027C51 | DA12-831-3506EFCA90A6 DA12-831-5431032C918D |
+| Z110 | Y133 | GG | 15 | "Guernsey" civil contingencies emergency response agency disaster plan preparedness | DA12-831-C6476C9DF699 | – |
+| Z111 | Y137 | GG | 29 | "Guernsey" historical flood storm disaster damage emergency past events | DA12-831-29861F925432 | – |
+| Z112 | Y138 | IE | 19 | "Ireland" town planning development approval building regulations building codes | DA12-372-060D58E478FC DA12-372-E181A0D895BC DA12-372-EB6540AAE308 | – |
+| Z113 | Y139 | IM | 15 | "Isle of Man" civil contingencies emergency response agency disaster plan preparedness | – | – |
+| Z114 | Y142 | JE | 22 | "Jersey" journalism verification digital media literacy fact-checking education news | – | – |
+| Z115 | Y143 | JE | 26 | "Jersey" insurance sector insurance regulation disaster risk insurance loss damage | DA12-832-3384CC5FA9BD DA12-832-9CC83121543D DA12-832-DE139B82DB5B | DA12-832-FF4D8EE19092 LD-832-84075D421CD8 |
+| Z116 | Y144 | GI | 12 | "Gibraltar" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-292-8B7C2949D006 | DA12-292-41BD8D3F6DC2 |
+| Z117 | Y145 | GI | 15 | "Gibraltar" civil contingencies emergency response agency disaster plan preparedness | DA12-292-7EB77A448864 | – |
+| Z118 | Y146 | GI | 20 | "Gibraltar" events calendar public celebrations festivals annual cultural events official | DA12-292-BF25DDF86711 DA12-292-EB16B560629E | – |
+| Z119 | Y148 | GI | 30 | "Gibraltar" digital transformation strategy online government technology projects broadband | – | – |
+| Z120 | Y149 | MT | 12 | "Malta" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-470-00E3AC9DF3F1 DA12-470-ECC1EDCE3DE4 |
+| Z121 | Y150 | CX | 1 | "Christmas Island" child welfare protection violence prevention victim assistance government policy | – | DA12-162-D52B8E57D1C5 |
+| Z122 | Y151 | CX | 4 | "Christmas Island" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z123 | Y152 | CX | 5 | "Christmas Island" register business company incorporation business licensing government | – | DA12-162-13C4424F35E6 |
+| Z124 | Y153 | CX | 6 | "Christmas Island" court system judiciary district court jurisdiction legal resources | DA12-162-AAFC3DD3B8FB | DA12-162-2622891D03B8 |
+| Z125 | Y154 | CX | 7 | "Christmas Island" financial institutions banking supervision monetary system financial regulator | – | DA12-162-7C05EB959E78 |
+| Z126 | Y155 | CX | 8 | "Christmas Island" overseas representation external affairs diplomatic cooperation agreement | – | DA12-162-779610BBBAF2 |
+| Z127 | Y156 | CX | 21 | "Christmas Island" public trust misinformation rumour management disinformation media standards | – | – |
+| Z128 | Y157 | CX | 22 | "Christmas Island" journalism verification digital media literacy fact-checking education news | – | – |
+| Z129 | Y158 | CX | 26 | "Christmas Island" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z130 | Y159 | CX | 27 | "Christmas Island" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z131 | Y160 | CX | 30 | "Christmas Island" digital transformation strategy online government technology projects broadband | DA12-162-63CFA766CDDF | DA12-162-6845A6789246 |
+| Z132 | Y161 | CC | 4 | "Cocos (Keeling) Islands" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z133 | Y162 | CC | 6 | "Cocos (Keeling) Islands" court system judiciary district court jurisdiction legal resources | DA12-166-81A036EE4E61 | DA12-166-B444F4A1E73A |
+| Z134 | Y163 | CC | 8 | "Cocos (Keeling) Islands" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z135 | Y164 | CC | 11 | "Cocos (Keeling) Islands" railroad legacy former railway track history industrial tramways transportation | – | DA12-166-A6A0449864F9 |
+| Z136 | Y165 | CC | 20 | "Cocos (Keeling) Islands" events calendar public celebrations festivals annual cultural events official | – | DA12-166-6C3E3309A4E7 |
+| Z137 | Y166 | CC | 21 | "Cocos (Keeling) Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z138 | Y167 | CC | 22 | "Cocos (Keeling) Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z139 | Y168 | CC | 26 | "Cocos (Keeling) Islands" insurance sector insurance regulation disaster risk insurance loss damage | DA12-166-6633CBA3EF2B | – |
+| Z140 | Y169 | HM | 1 | "Heard Island and McDonald Islands" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z141 | Y170 | HM | 2 | "Heard Island and McDonald Islands" constitutional government voting rights status local representation | – | – |
+| Z142 | Y171 | HM | 3 | "Heard Island and McDonald Islands" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z143 | Y172 | HM | 4 | "Heard Island and McDonald Islands" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z144 | Y173 | HM | 5 | "Heard Island and McDonald Islands" register business company incorporation business licensing government | – | – |
+| Z145 | Y174 | HM | 6 | "Heard Island and McDonald Islands" court system judiciary district court jurisdiction legal resources | – | – |
+| Z146 | Y175 | HM | 7 | "Heard Island and McDonald Islands" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z147 | Y176 | HM | 8 | "Heard Island and McDonald Islands" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z148 | Y177 | HM | 11 | "Heard Island and McDonald Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z149 | Y178 | HM | 12 | "Heard Island and McDonald Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z150 | Y179 | HM | 15 | "Heard Island and McDonald Islands" civil contingencies emergency response agency disaster plan preparedness | – | – |
+| Z151 | Y180 | HM | 18 | "Heard Island and McDonald Islands" potable water supply water treatment freshwater quality drinking water | – | – |
+| Z152 | Y181 | HM | 19 | "Heard Island and McDonald Islands" town planning development approval building regulations building codes | – | – |
+| Z153 | Y182 | HM | 20 | "Heard Island and McDonald Islands" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z154 | Y183 | HM | 21 | "Heard Island and McDonald Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z155 | Y184 | HM | 22 | "Heard Island and McDonald Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z156 | Y185 | HM | 24 | "Heard Island and McDonald Islands" demographic statistics census population estimates residents | – | – |
+| Z157 | Y186 | HM | 26 | "Heard Island and McDonald Islands" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z158 | Y187 | HM | 27 | "Heard Island and McDonald Islands" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z159 | Y188 | HM | 28 | "Heard Island and McDonald Islands" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z160 | Y189 | HM | 29 | "Heard Island and McDonald Islands" historical flood storm disaster damage emergency past events | – | – |
+| Z161 | Y190 | HM | 30 | "Heard Island and McDonald Islands" digital transformation strategy online government technology projects broadband | – | – |
+| Z162 | Y191 | NF | 1 | "Norfolk Island" child welfare protection violence prevention victim assistance government policy | DA12-574-4CB77D7299F5 DA12-574-5C2ABB5147EA | DA10-574-59D1D87DE533 DA12-574-29D00B55B6B5 DA12-574-347CC92F3DBB |
+| Z163 | Y192 | NF | 3 | "Norfolk Island" industrial relations collective bargaining strike employment regulations worker rights | DA12-574-9F2F691B9D43 | – |
+| Z164 | Y193 | NF | 4 | "Norfolk Island" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z165 | Y194 | NF | 8 | "Norfolk Island" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z166 | Y195 | NF | 11 | "Norfolk Island" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z167 | Y196 | NF | 12 | "Norfolk Island" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-574-712574F7B1E7 DA12-574-98767B6CE5C3 DA12-574-9A8A23B3A9B3 |
+| Z168 | Y197 | NF | 21 | "Norfolk Island" public trust misinformation rumour management disinformation media standards | – | – |
+| Z169 | Y198 | NF | 22 | "Norfolk Island" journalism verification digital media literacy fact-checking education news | – | – |
+| Z170 | Y199 | NF | 26 | "Norfolk Island" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z171 | Y200 | NF | 30 | "Norfolk Island" digital transformation strategy online government technology projects broadband | DA12-574-8A057B63B990 | – |
+| Z172 | Y202 | VU | 11 | "Vanuatu" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z173 | Y204 | VU | 22 | "Vanuatu" journalism verification digital media literacy fact-checking education news | DA12-548-1BAE90108AFB | – |
+| Z174 | Y206 | GU | 8 | "Guam" overseas representation external affairs diplomatic cooperation agreement | – | DA12-316-E1D19ECD6D7D |
+| Z175 | Y207 | GU | 12 | "Guam" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-316-F7132E7613FA | DA12-316-1FF44ED71B9F DA12-316-2FE302BF654C DX-316-32304E91367 |
+| Z176 | Y209 | GU | 21 | "Guam" public trust misinformation rumour management disinformation media standards | DA12-316-5F4A87650668 | – |
+| Z177 | Y210 | GU | 22 | "Guam" journalism verification digital media literacy fact-checking education news | – | – |
+| Z178 | Y211 | GU | 26 | "Guam" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z179 | Y212 | KI | 7 | "Kiribati" financial institutions banking supervision monetary system financial regulator | DA12-296-39B3181D58FB DA12-296-CC1EBA3B5EF2 | – |
+| Z180 | Y213 | KI | 20 | "Kiribati" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z181 | Y214 | KI | 21 | "Kiribati" public trust misinformation rumour management disinformation media standards | – | – |
+| Z182 | Y215 | KI | 22 | "Kiribati" journalism verification digital media literacy fact-checking education news | – | – |
+| Z183 | Y216 | MH | 11 | "Marshall Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z184 | Y218 | MH | 22 | "Marshall Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z185 | Y219 | FM | 3 | "Micronesia" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z186 | Y220 | FM | 12 | "Micronesia" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-583-70934D55EDF9 DA12-583-7E81397B10FF | DA12-583-9927DE5E612A |
+| Z187 | Y222 | FM | 21 | "Micronesia" public trust misinformation rumour management disinformation media standards | – | DA12-583-65D136E958BE |
+| Z188 | Y223 | FM | 22 | "Micronesia" journalism verification digital media literacy fact-checking education news | – | – |
+| Z189 | Y225 | NR | 21 | "Nauru" public trust misinformation rumour management disinformation media standards | DA12-520-AEDB34B0F747 DA12-520-C9D6086A6106 | – |
+| Z190 | Y226 | NR | 22 | "Nauru" journalism verification digital media literacy fact-checking education news | – | – |
+| Z191 | Y227 | NR | 28 | "Nauru" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z192 | Y228 | NR | 29 | "Nauru" historical flood storm disaster damage emergency past events | – | – |
+| Z193 | Y229 | MP | 1 | "Northern Mariana Islands" child welfare protection violence prevention victim assistance government policy | DA12-580-0ADC65DBAFFB | – |
+| Z194 | Y230 | MP | 3 | "Northern Mariana Islands" industrial relations collective bargaining strike employment regulations worker rights | DA12-580-A8C82DB0E869 | – |
+| Z195 | Y231 | MP | 4 | "Northern Mariana Islands" annual policing crime figures offences public safety criminal justice data | DA12-580-6FD1EEDC777B | DA12-580-B21A6403075A |
+| Z196 | Y232 | MP | 8 | "Northern Mariana Islands" overseas representation external affairs diplomatic cooperation agreement | – | DA12-580-9A0EF901AE2E |
+| Z197 | Y233 | MP | 12 | "Northern Mariana Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-580-77AA08DA4F62 | – |
+| Z198 | Y234 | MP | 20 | "Northern Mariana Islands" events calendar public celebrations festivals annual cultural events official | – | DA12-580-6A32ECCC8207 |
+| Z199 | Y235 | MP | 21 | "Northern Mariana Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z200 | Y236 | MP | 22 | "Northern Mariana Islands" journalism verification digital media literacy fact-checking education news | DA12-580-06DA516FEEB6 | – |
+| Z201 | Y237 | MP | 28 | "Northern Mariana Islands" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z202 | Y238 | MP | 30 | "Northern Mariana Islands" digital transformation strategy online government technology projects broadband | DA12-580-2521395545C9 DA12-580-A416B1980922 DA12-580-B2370283B912 DA12-580-B7BF2CB3FB53 DA12-580-DAC4A4EE7317 DA12-580-EA45EF4BE110 RG-580-14790D7347C3 | – |
+| Z203 | Y240 | PW | 20 | "Palau" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z204 | Y241 | PW | 21 | "Palau" public trust misinformation rumour management disinformation media standards | DA12-585-8E84B340CA79 | DA10-585-F9A56B43CBE1 |
+| Z205 | Y242 | PW | 28 | "Palau" business continuity crisis management continuity of operations operational resilience planning | – | DA12-585-D7968AFE24A2 |
+| Z206 | Y243 | UM | 1 | "United States Minor Outlying Islands" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z207 | Y245 | UM | 3 | "United States Minor Outlying Islands" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z208 | Y246 | UM | 4 | "United States Minor Outlying Islands" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z209 | Y247 | UM | 5 | "United States Minor Outlying Islands" register business company incorporation business licensing government | – | – |
+| Z210 | Y248 | UM | 6 | "United States Minor Outlying Islands" court system judiciary district court jurisdiction legal resources | – | – |
+| Z211 | Y249 | UM | 7 | "United States Minor Outlying Islands" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z212 | Y250 | UM | 8 | "United States Minor Outlying Islands" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z213 | Y251 | UM | 11 | "United States Minor Outlying Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z214 | Y252 | UM | 12 | "United States Minor Outlying Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z215 | Y253 | UM | 14 | "United States Minor Outlying Islands" health services public hospital clinic medical care provision | – | – |
+| Z216 | Y254 | UM | 15 | "United States Minor Outlying Islands" civil contingencies emergency response agency disaster plan preparedness | – | – |
+| Z217 | Y255 | UM | 18 | "United States Minor Outlying Islands" potable water supply water treatment freshwater quality drinking water | – | – |
+| Z218 | Y256 | UM | 19 | "United States Minor Outlying Islands" town planning development approval building regulations building codes | – | – |
+| Z219 | Y257 | UM | 20 | "United States Minor Outlying Islands" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z220 | Y258 | UM | 21 | "United States Minor Outlying Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z221 | Y259 | UM | 22 | "United States Minor Outlying Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z222 | Y260 | UM | 23 | "United States Minor Outlying Islands" laws ordinances legal database consolidated statutes | – | – |
+| Z223 | Y261 | UM | 24 | "United States Minor Outlying Islands" demographic statistics census population estimates residents | – | – |
+| Z224 | Y262 | UM | 25 | "United States Minor Outlying Islands" climate observations weather station normals historical data | – | DA12-581-D55E34E31664 DA12-581-FA0152CCE326 |
+| Z225 | Y263 | UM | 26 | "United States Minor Outlying Islands" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z226 | Y264 | UM | 27 | "United States Minor Outlying Islands" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z227 | Y265 | UM | 28 | "United States Minor Outlying Islands" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z228 | Y266 | UM | 30 | "United States Minor Outlying Islands" digital transformation strategy online government technology projects broadband | – | – |
+| Z229 | Y267 | AS | 4 | "American Samoa" annual policing crime figures offences public safety criminal justice data | – | DA12-016-5B55B255B189 |
+| Z230 | Y268 | AS | 5 | "American Samoa" register business company incorporation business licensing government | DA12-016-E95FC4587E10 | – |
+| Z231 | Y269 | AS | 7 | "American Samoa" financial institutions banking supervision monetary system financial regulator | DA12-016-36A34DE10069 | – |
+| Z232 | Y270 | AS | 8 | "American Samoa" overseas representation external affairs diplomatic cooperation agreement | – | DA12-016-5524EB88C666 |
+| Z233 | Y271 | AS | 12 | "American Samoa" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-016-7D42D1556957 | DA12-016-A28D6F37EC02 DA12-016-A77B77A64659 |
+| Z234 | Y272 | AS | 19 | "American Samoa" town planning development approval building regulations building codes | – | – |
+| Z235 | Y273 | AS | 20 | "American Samoa" events calendar public celebrations festivals annual cultural events official | – | DA11-016-1C94A922272E |
+| Z236 | Y274 | AS | 21 | "American Samoa" public trust misinformation rumour management disinformation media standards | – | – |
+| Z237 | Y275 | AS | 22 | "American Samoa" journalism verification digital media literacy fact-checking education news | – | – |
+| Z238 | Y277 | AS | 28 | "American Samoa" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z239 | Y278 | AS | 30 | "American Samoa" digital transformation strategy online government technology projects broadband | DA12-016-4BA2E55F2E29 DA12-016-8823DE21C969 | – |
+| Z240 | Y280 | NU | 3 | "Niue" industrial relations collective bargaining strike employment regulations worker rights | – | DA12-570-B1358B55A5EF |
+| Z241 | Y281 | NU | 4 | "Niue" annual policing crime figures offences public safety criminal justice data | – | DA12-570-5521ECC53D70 |
+| Z242 | Y282 | NU | 11 | "Niue" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z243 | Y284 | NU | 26 | "Niue" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z244 | Y285 | NU | 28 | "Niue" business continuity crisis management continuity of operations operational resilience planning | – | DA12-570-543367D26A21 |
+| Z245 | Y286 | PN | 3 | "Pitcairn" industrial relations collective bargaining strike employment regulations worker rights | DA12-612-D33946974609 | – |
+| Z246 | Y287 | PN | 4 | "Pitcairn" annual policing crime figures offences public safety criminal justice data | – | DA12-612-A6E7BBBB104F |
+| Z247 | Y288 | PN | 5 | "Pitcairn" register business company incorporation business licensing government | – | – |
+| Z248 | Y289 | PN | 7 | "Pitcairn" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z249 | Y290 | PN | 8 | "Pitcairn" overseas representation external affairs diplomatic cooperation agreement | – | DA12-612-2561B9138703 |
+| Z250 | Y291 | PN | 11 | "Pitcairn" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z251 | Y292 | PN | 12 | "Pitcairn" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-612-3CA801BE44CB |
+| Z252 | Y293 | PN | 18 | "Pitcairn" potable water supply water treatment freshwater quality drinking water | – | – |
+| Z253 | Y295 | PN | 21 | "Pitcairn" public trust misinformation rumour management disinformation media standards | – | – |
+| Z254 | Y296 | PN | 22 | "Pitcairn" journalism verification digital media literacy fact-checking education news | – | – |
+| Z255 | Y297 | PN | 26 | "Pitcairn" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z256 | Y298 | PN | 27 | "Pitcairn" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z257 | Y299 | PN | 28 | "Pitcairn" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z258 | Y300 | WS | 22 | "Samoa" journalism verification digital media literacy fact-checking education news | – | DA12-882-FC956958E119 |
+| Z259 | Y301 | TK | 4 | "Tokelau" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z260 | Y302 | TK | 5 | "Tokelau" register business company incorporation business licensing government | – | – |
+| Z261 | Y303 | TK | 7 | "Tokelau" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z262 | Y304 | TK | 11 | "Tokelau" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z263 | Y305 | TK | 12 | "Tokelau" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-772-15CCB65FE32F DA12-772-83A6CF501FF0 DA12-772-CDF073CAFC33 | – |
+| Z264 | Y306 | TK | 20 | "Tokelau" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z265 | Y307 | TK | 21 | "Tokelau" public trust misinformation rumour management disinformation media standards | – | – |
+| Z266 | Y308 | TK | 22 | "Tokelau" journalism verification digital media literacy fact-checking education news | – | – |
+| Z267 | Y309 | TK | 26 | "Tokelau" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z268 | Y310 | TK | 28 | "Tokelau" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z269 | Y311 | TK | 30 | "Tokelau" digital transformation strategy online government technology projects broadband | DA12-772-6485B88A88D3 | – |
+| Z270 | Y313 | TV | 11 | "Tuvalu" railroad legacy former railway track history industrial tramways transportation | – | DA12-798-0537A1EB21C5 |
+| Z271 | Y314 | TV | 21 | "Tuvalu" public trust misinformation rumour management disinformation media standards | – | – |
+| Z272 | Y315 | TV | 22 | "Tuvalu" journalism verification digital media literacy fact-checking education news | – | – |
+| Z273 | Y316 | TV | 28 | "Tuvalu" business continuity crisis management continuity of operations operational resilience planning | – | DA12-798-B30D9C006988 |
+| Z274 | Y317 | DZ | 12 | "Algeria" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-012-348A61A78C89 |
+| Z275 | Y318 | DZ | 28 | "Algeria" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z276 | Y319 | TN | 12 | "Tunisia" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-788-446796ACF463 DA12-788-573625C02484 DA12-788-78BB8AD02B10 DA12-788-FFC06E6131A3 | DA12-788-80C70FEB9D1A DA12-788-AD245281FE22 DA12-788-FE460A359B4B DX-788-8C1ED620E9F |
+| Z277 | Y322 | KM | 28 | "Comoros" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z278 | Y323 | TF | 2 | "French Southern Territories" constitutional government voting rights status local representation | – | – |
+| Z279 | Y324 | TF | 3 | "French Southern Territories" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z280 | Y325 | TF | 4 | "French Southern Territories" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z281 | Y326 | TF | 5 | "French Southern Territories" register business company incorporation business licensing government | – | – |
+| Z282 | Y327 | TF | 6 | "French Southern Territories" court system judiciary district court jurisdiction legal resources | – | DA12-260-FC602E558845 |
+| Z283 | Y328 | TF | 7 | "French Southern Territories" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z284 | Y329 | TF | 8 | "French Southern Territories" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z285 | Y330 | TF | 11 | "French Southern Territories" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z286 | Y331 | TF | 12 | "French Southern Territories" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z287 | Y332 | TF | 14 | "French Southern Territories" health services public hospital clinic medical care provision | – | DA12-260-3004850B7DAC |
+| Z288 | Y333 | TF | 18 | "French Southern Territories" potable water supply water treatment freshwater quality drinking water | – | – |
+| Z289 | Y334 | TF | 19 | "French Southern Territories" town planning development approval building regulations building codes | – | – |
+| Z290 | Y335 | TF | 20 | "French Southern Territories" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z291 | Y336 | TF | 21 | "French Southern Territories" public trust misinformation rumour management disinformation media standards | – | – |
+| Z292 | Y337 | TF | 22 | "French Southern Territories" journalism verification digital media literacy fact-checking education news | – | – |
+| Z293 | Y338 | TF | 26 | "French Southern Territories" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z294 | Y339 | TF | 27 | "French Southern Territories" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z295 | Y340 | TF | 28 | "French Southern Territories" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z296 | Y341 | TF | 30 | "French Southern Territories" digital transformation strategy online government technology projects broadband | – | – |
+| Z297 | Y343 | YT | 6 | "Mayotte" court system judiciary district court jurisdiction legal resources | DA12-175-9CE328BA3F95 DA12-175-DCB39FEBBB1A DA12-175-F0D77C416273 | – |
+| Z298 | Y344 | YT | 8 | "Mayotte" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z299 | Y345 | YT | 11 | "Mayotte" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z300 | Y346 | YT | 28 | "Mayotte" business continuity crisis management continuity of operations operational resilience planning | – | DA12-175-4D59578A0431 |
+| Z301 | Y347 | RE | 3 | "Réunion" industrial relations collective bargaining strike employment regulations worker rights | DA12-638-C0934028FAC2 | – |
+| Z302 | Y349 | RE | 6 | "Réunion" court system judiciary district court jurisdiction legal resources | DA11-260-D123C1BD73B5 DA12-175-F0D77C416273 DA12-638-9DE24F2F814C DA12-638-FA98AC265417 | – |
+| Z303 | Y350 | RE | 8 | "Réunion" overseas representation external affairs diplomatic cooperation agreement | – | DA12-638-1EA03A9C25DF |
+| Z304 | Y353 | RE | 28 | "Réunion" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z305 | Y354 | CF | 20 | "Central African Republic" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z306 | Y355 | CF | 28 | "Central African Republic" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z307 | Y358 | CG | 12 | "Congo" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-178-30D0916F686B DA12-178-F8E7D89A1B39 | DA12-178-5E25C0BF3A64 DA12-178-F63C1A4FBC03 |
+| Z308 | Y359 | CG | 28 | "Congo" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z309 | Y361 | CD | 12 | "Democratic Republic of the Congo" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-180-A48ED9745D00 | – |
+| Z310 | Y362 | CD | 26 | "Democratic Republic of the Congo" insurance sector insurance regulation disaster risk insurance loss damage | – | DA12-180-93A8642FC3AA |
+| Z311 | Y363 | CI | 28 | "Côte d'Ivoire" business continuity crisis management continuity of operations operational resilience planning | DA12-384-25EE0295A61B | – |
+| Z312 | Y366 | ML | 5 | "Mali" register business company incorporation business licensing government | – | – |
+| Z313 | Y368 | NE | 5 | "Niger" register business company incorporation business licensing government | – | – |
+| Z314 | Y371 | GP | 4 | "Guadeloupe" annual policing crime figures offences public safety criminal justice data | DA12-312-36BB221C9DFC | – |
+| Z315 | Y372 | GP | 6 | "Guadeloupe" court system judiciary district court jurisdiction legal resources | DA12-312-295910E1E140 DA12-312-803A9D77E92B DA12-312-9B50CB0B1D3B DA12-312-E6AFD67F23CD DA12-312-F4F09980C2A5 | – |
+| Z316 | Y373 | GP | 8 | "Guadeloupe" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z317 | Y375 | MQ | 3 | "Martinique" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z318 | Y376 | MQ | 4 | "Martinique" annual policing crime figures offences public safety criminal justice data | DA12-474-49BA672BC03E DA12-474-7E55C4096135 | – |
+| Z319 | Y377 | MQ | 6 | "Martinique" court system judiciary district court jurisdiction legal resources | DA12-474-03E85A4765A8 | – |
+| Z320 | Y384 | MQ | 30 | "Martinique" digital transformation strategy online government technology projects broadband | – | – |
+| Z321 | Y385 | BL | 1 | "Saint Barthélemy" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z322 | Y386 | BL | 4 | "Saint Barthélemy" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z323 | Y387 | BL | 8 | "Saint Barthélemy" overseas representation external affairs diplomatic cooperation agreement | – | DA12-652-104BBEE6A8D4 |
+| Z324 | Y388 | BL | 11 | "Saint Barthélemy" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z325 | Y389 | BL | 13 | "Saint Barthélemy" nature reserve natural resources management protection | DA12-652-8690F148C630 DA12-652-E35D48FECEE2 | DA9-652-064C0390CAE0 |
+| Z326 | Y390 | BL | 14 | "Saint Barthélemy" health services public hospital clinic medical care provision | – | DA12-652-5E974168A0DA LD-652-46804E6C0155 |
+| Z327 | Y391 | BL | 18 | "Saint Barthélemy" potable water supply water treatment freshwater quality drinking water | DA12-652-27C16CE694F1 | – |
+| Z328 | Y392 | BL | 19 | "Saint Barthélemy" town planning development approval building regulations building codes | DA12-652-019D4153F277 DA12-652-2F170C70F3C4 DA12-652-3A5D9CA613EE DA12-652-FE694BDDF998 | – |
+| Z329 | Y393 | BL | 21 | "Saint Barthélemy" public trust misinformation rumour management disinformation media standards | – | – |
+| Z330 | Y394 | BL | 22 | "Saint Barthélemy" journalism verification digital media literacy fact-checking education news | – | – |
+| Z331 | Y395 | BL | 27 | "Saint Barthélemy" occupational safety and health working conditions labour inspection workplace | DA12-652-D941D1A1F390 | RG-652-B1BF102C781F |
+| Z332 | Y396 | BL | 28 | "Saint Barthélemy" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z333 | Y397 | BL | 30 | "Saint Barthélemy" digital transformation strategy online government technology projects broadband | DA12-652-2744EBC721CE | DA12-652-6E5B39785C68 |
+| Z334 | Y398 | MF | 1 | "Saint Martin" child welfare protection violence prevention victim assistance government policy | DA12-663-6A663CE96A10 | – |
+| Z335 | Y400 | MF | 6 | "Saint Martin" court system judiciary district court jurisdiction legal resources | DA12-663-0B7D1D7898CC | – |
+| Z336 | Y401 | MF | 8 | "Saint Martin" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z337 | Y402 | MF | 11 | "Saint Martin" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z338 | Y403 | MF | 14 | "Saint Martin" health services public hospital clinic medical care provision | – | DA12-663-48F8BA4E24E6 |
+| Z339 | Y405 | MF | 21 | "Saint Martin" public trust misinformation rumour management disinformation media standards | – | – |
+| Z340 | Y406 | MF | 22 | "Saint Martin" journalism verification digital media literacy fact-checking education news | – | – |
+| Z341 | Y407 | MF | 27 | "Saint Martin" occupational safety and health working conditions labour inspection workplace | DA12-663-04EB481FB752 DA12-663-4BF880F20BD8 | – |
+| Z342 | Y408 | MF | 30 | "Saint Martin" digital transformation strategy online government technology projects broadband | – | – |
+| Z343 | Y409 | GF | 3 | "French Guiana" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z344 | Y410 | GF | 4 | "French Guiana" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z345 | Y411 | GF | 6 | "French Guiana" court system judiciary district court jurisdiction legal resources | – | – |
+| Z346 | Y412 | GF | 7 | "French Guiana" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z347 | Y413 | GF | 8 | "French Guiana" overseas representation external affairs diplomatic cooperation agreement | – | DA12-254-D5EC8BEE9878 |
+| Z348 | Y415 | GF | 19 | "French Guiana" town planning development approval building regulations building codes | – | – |
+| Z349 | Y416 | GF | 21 | "French Guiana" public trust misinformation rumour management disinformation media standards | – | – |
+| Z350 | Y417 | GF | 27 | "French Guiana" occupational safety and health working conditions labour inspection workplace | DA12-254-6BC3952E7896 | DA12-254-60AD39610D91 |
+| Z351 | Y418 | GF | 28 | "French Guiana" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z352 | Y419 | PM | 3 | "Saint Pierre and Miquelon" industrial relations collective bargaining strike employment regulations worker rights | DA12-666-33CD3BEC9BC5 | – |
+| Z353 | Y420 | PM | 4 | "Saint Pierre and Miquelon" annual policing crime figures offences public safety criminal justice data | DA12-666-AA7A87859169 | – |
+| Z354 | Y421 | PM | 6 | "Saint Pierre and Miquelon" court system judiciary district court jurisdiction legal resources | – | – |
+| Z355 | Y422 | PM | 8 | "Saint Pierre and Miquelon" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z356 | Y423 | PM | 11 | "Saint Pierre and Miquelon" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z357 | Y424 | PM | 12 | "Saint Pierre and Miquelon" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-666-04BB679334DF | DA12-666-E8940601D753 LA-666-FB36D8A46A5F LD-666-0B4EF79E9A00 |
+| Z358 | Y425 | PM | 14 | "Saint Pierre and Miquelon" health services public hospital clinic medical care provision | – | DA12-666-1FD6B514E4C4 |
+| Z359 | Y426 | PM | 21 | "Saint Pierre and Miquelon" public trust misinformation rumour management disinformation media standards | – | – |
+| Z360 | Y427 | PM | 22 | "Saint Pierre and Miquelon" journalism verification digital media literacy fact-checking education news | – | – |
+| Z361 | Y428 | PM | 23 | "Saint Pierre and Miquelon" laws ordinances legal database consolidated statutes | – | – |
+| Z362 | Y429 | PM | 25 | "Saint Pierre and Miquelon" climate observations weather station normals historical data | – | DA12-666-05EB418CFB36 |
+| Z363 | Y430 | PM | 26 | "Saint Pierre and Miquelon" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z364 | Y431 | PM | 30 | "Saint Pierre and Miquelon" digital transformation strategy online government technology projects broadband | DA12-666-0378D0822277 | DA12-666-F240800D0E5F |
+| Z365 | Y432 | BE | 12 | "Belgium" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-056-0623872F7C8C DA12-056-6EE974B08EAC | DA12-056-F1395CEF4CB5 DX-056-2D5D702FE7F |
+| Z366 | Y433 | BE | 19 | "Belgium" town planning development approval building regulations building codes | – | – |
+| Z367 | Y435 | MC | 19 | "Monaco" town planning development approval building regulations building codes | DA12-492-469850C03F19 DA12-492-8AEA1A401FE7 | – |
+| Z368 | Y436 | MC | 27 | "Monaco" occupational safety and health working conditions labour inspection workplace | DA12-492-270E53C5A52E | – |
+| Z369 | Y437 | MC | 28 | "Monaco" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z370 | Y438 | MC | 29 | "Monaco" historical flood storm disaster damage emergency past events | DA12-492-D23A0064920C DA12-492-F7B84006338B | DA12-492-F30DC89B1405 |
+| Z371 | Y440 | NC | 7 | "New Caledonia" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z372 | Y442 | NC | 12 | "New Caledonia" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-540-02754E125CA7 DA12-540-072405256363 |
+| Z373 | Y445 | NC | 26 | "New Caledonia" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z374 | Y446 | PF | 4 | "French Polynesia" annual policing crime figures offences public safety criminal justice data | DA12-258-2B65C24574C7 | – |
+| Z375 | Y447 | PF | 6 | "French Polynesia" court system judiciary district court jurisdiction legal resources | – | – |
+| Z376 | Y448 | PF | 7 | "French Polynesia" financial institutions banking supervision monetary system financial regulator | – | DA12-258-5A0C637A44FC |
+| Z377 | Y450 | PF | 12 | "French Polynesia" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-258-2C60055B5EE8 | – |
+| Z378 | Y451 | PF | 21 | "French Polynesia" public trust misinformation rumour management disinformation media standards | DA12-258-EE300EC6063C | – |
+| Z379 | Y452 | PF | 28 | "French Polynesia" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z380 | Y454 | WF | 4 | "Wallis and Futuna Islands" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z381 | Y455 | WF | 6 | "Wallis and Futuna Islands" court system judiciary district court jurisdiction legal resources | – | – |
+| Z382 | Y456 | WF | 7 | "Wallis and Futuna Islands" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z383 | Y457 | WF | 11 | "Wallis and Futuna Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z384 | Y458 | WF | 14 | "Wallis and Futuna Islands" health services public hospital clinic medical care provision | – | – |
+| Z385 | Y459 | WF | 20 | "Wallis and Futuna Islands" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z386 | Y460 | WF | 21 | "Wallis and Futuna Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z387 | Y461 | WF | 22 | "Wallis and Futuna Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z388 | Y462 | WF | 26 | "Wallis and Futuna Islands" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z389 | Y463 | WF | 27 | "Wallis and Futuna Islands" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z390 | Y464 | GQ | 12 | "Equatorial Guinea" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA10-226-D39AFAEA3214 DA12-226-31C376AA841B |
+| Z391 | Y465 | GQ | 21 | "Equatorial Guinea" public trust misinformation rumour management disinformation media standards | – | – |
+| Z392 | Y466 | GQ | 22 | "Equatorial Guinea" journalism verification digital media literacy fact-checking education news | – | – |
+| Z393 | Y467 | GQ | 26 | "Equatorial Guinea" insurance sector insurance regulation disaster risk insurance loss damage | – | DA12-226-5CAFC0249F8B |
+| Z394 | Y468 | GQ | 27 | "Equatorial Guinea" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z395 | Y470 | CU | 26 | "Cuba" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z396 | Y471 | CU | 27 | "Cuba" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z397 | Y472 | CU | 28 | "Cuba" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z398 | Y475 | PR | 8 | "Puerto Rico" overseas representation external affairs diplomatic cooperation agreement | DA12-630-4ACA2B5B4840 | – |
+| Z399 | Y477 | SV | 4 | "El Salvador" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z400 | Y479 | SV | 21 | "El Salvador" public trust misinformation rumour management disinformation media standards | – | DA12-222-625DC004E4F3 |
+| Z401 | Y481 | NI | 28 | "Nicaragua" business continuity crisis management continuity of operations operational resilience planning | DA12-558-54904A96648C | DA12-558-B8063CFE63B2 |
+| Z402 | Y482 | CO | 10 | "Colombia" river ports inland waterways maritime administration ministry transport | DA12-170-2C7E572C49AD DA12-170-DD875C58C854 | – |
+| Z403 | Y483 | PY | 28 | "Paraguay" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z404 | Y485 | UY | 26 | "Uruguay" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z405 | Y486 | VE | 24 | "Venezuela" demographic statistics census population estimates residents | DA12-862-D9CE28E998BB | – |
+| Z406 | Y487 | VE | 26 | "Venezuela" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z407 | Y488 | MZ | 28 | "Mozambique" business continuity crisis management continuity of operations operational resilience planning | – | DA12-508-833898FDFE01 |
+| Z408 | Y489 | AO | 12 | "Angola" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-024-18DE8BCBC56D | DA12-024-C684B80A1A2D |
+| Z409 | Y492 | ST | 21 | "Sao Tome and Principe" public trust misinformation rumour management disinformation media standards | – | – |
+| Z410 | Y493 | ST | 22 | "Sao Tome and Principe" journalism verification digital media literacy fact-checking education news | – | – |
+| Z411 | Y494 | ST | 26 | "Sao Tome and Principe" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z412 | Y495 | ST | 27 | "Sao Tome and Principe" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z413 | Y496 | ST | 28 | "Sao Tome and Principe" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z414 | Y497 | ST | 29 | "Sao Tome and Principe" historical flood storm disaster damage emergency past events | – | DA10-678-BD367FD9F6E9 RG-678-D5BE99BF78FB |
+| Z415 | Y498 | CV | 5 | "Cabo Verde" register business company incorporation business licensing government | – | – |
+| Z416 | Y499 | CV | 19 | "Cabo Verde" town planning development approval building regulations building codes | – | – |
+| Z417 | Y500 | CV | 20 | "Cabo Verde" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z418 | Y501 | GW | 27 | "Guinea-Bissau" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z419 | Y505 | SD | 28 | "Sudan" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z420 | Y506 | EH | 2 | "Western Sahara" constitutional government voting rights status local representation | – | – |
+| Z421 | Y507 | EH | 4 | "Western Sahara" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z422 | Y508 | EH | 5 | "Western Sahara" register business company incorporation business licensing government | – | – |
+| Z423 | Y509 | EH | 6 | "Western Sahara" court system judiciary district court jurisdiction legal resources | – | – |
+| Z424 | Y510 | EH | 7 | "Western Sahara" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z425 | Y512 | EH | 11 | "Western Sahara" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z426 | Y513 | EH | 12 | "Western Sahara" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z427 | Y514 | EH | 14 | "Western Sahara" health services public hospital clinic medical care provision | – | – |
+| Z428 | Y515 | EH | 15 | "Western Sahara" civil contingencies emergency response agency disaster plan preparedness | – | – |
+| Z429 | Y516 | EH | 18 | "Western Sahara" potable water supply water treatment freshwater quality drinking water | – | – |
+| Z430 | Y517 | EH | 19 | "Western Sahara" town planning development approval building regulations building codes | – | – |
+| Z431 | Y518 | EH | 20 | "Western Sahara" events calendar public celebrations festivals annual cultural events official | – | DA12-732-18474656780A DA12-732-B00E08C58F57 |
+| Z432 | Y519 | EH | 21 | "Western Sahara" public trust misinformation rumour management disinformation media standards | – | – |
+| Z433 | Y520 | EH | 22 | "Western Sahara" journalism verification digital media literacy fact-checking education news | – | – |
+| Z434 | Y521 | EH | 26 | "Western Sahara" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z435 | Y522 | EH | 27 | "Western Sahara" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z436 | Y523 | EH | 28 | "Western Sahara" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z437 | Y524 | EH | 30 | "Western Sahara" digital transformation strategy online government technology projects broadband | DA12-732-5DEE50069396 | DA12-732-450004E6B30A |
+| Z438 | Y527 | JO | 12 | "Jordan" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-400-78AB3C61A015 | RG-400-B6C51BC8DFE8 |
+| Z439 | Y528 | KW | 12 | "Kuwait" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-414-FF10E960DEA6 | DA12-414-4349F7AD78E2 DA12-414-CD1509621D84 |
+| Z440 | Y529 | KW | 21 | "Kuwait" public trust misinformation rumour management disinformation media standards | DA12-414-F144F9B39572 | – |
+| Z441 | Y530 | OM | 12 | "Oman" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-512-4856AF295024 DA12-512-574742ED25BC DA12-512-D9D804DE63C4 | – |
+| Z442 | Y532 | OM | 22 | "Oman" journalism verification digital media literacy fact-checking education news | DA12-512-5A48390B4622 | – |
+| Z443 | Y533 | QA | 12 | "Qatar" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-634-3DB620BCD1E0 | – |
+| Z444 | Y534 | QA | 21 | "Qatar" public trust misinformation rumour management disinformation media standards | DA12-634-5A3E8F0B43B1 | DA12-634-102880ABEAE2 |
+| Z445 | Y536 | SY | 5 | "Syria" register business company incorporation business licensing government | DA12-760-23CD6F8AEEE9 | DA12-760-CDF61739772A |
+| Z446 | Y537 | SY | 10 | "Syria" river ports inland waterways maritime administration ministry transport | – | – |
+| Z447 | Y538 | SY | 24 | "Syria" demographic statistics census population estimates residents | – | DA12-760-580AFF91B144 |
+| Z448 | Y539 | SY | 26 | "Syria" insurance sector insurance regulation disaster risk insurance loss damage | DA12-760-73B07E54F7A0 DA12-760-78F4691BFC67 DA12-760-A7646AAD165C | DA12-760-037FBCAFC9EB |
+| Z449 | Y540 | SY | 28 | "Syria" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z450 | Y542 | AW | 4 | "Aruba" annual policing crime figures offences public safety criminal justice data | DA12-533-F7FC0B93A4B8 | – |
+| Z451 | Y543 | AW | 18 | "Aruba" potable water supply water treatment freshwater quality drinking water | DA12-533-435DE2E4A654 DA12-533-B4F1CDA54D3D | – |
+| Z452 | Y545 | AW | 22 | "Aruba" journalism verification digital media literacy fact-checking education news | – | – |
+| Z453 | Y546 | AW | 27 | "Aruba" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z454 | Y547 | AW | 28 | "Aruba" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z455 | Y548 | BQ | 2 | "Bonaire" constitutional government voting rights status local representation | DA12-535-D849F82C5088 | – |
+| Z456 | Y549 | BQ | 6 | "Bonaire" court system judiciary district court jurisdiction legal resources | DA12-535-319245162239 | – |
+| Z457 | Y550 | BQ | 8 | "Bonaire" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z458 | Y551 | BQ | 11 | "Bonaire" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z459 | Y552 | BQ | 13 | "Bonaire" nature reserve natural resources management protection | DA12-535-8B9A565F3E22 | DA12-535-749F418E0F8C |
+| Z460 | Y555 | BQ | 21 | "Bonaire" public trust misinformation rumour management disinformation media standards | – | – |
+| Z461 | Y556 | BQ | 22 | "Bonaire" journalism verification digital media literacy fact-checking education news | DA12-535-E40DB190D395 | – |
+| Z462 | Y557 | BQ | 24 | "Bonaire" demographic statistics census population estimates residents | DA12-535-B6746D97B26B | – |
+| Z463 | Y559 | BQ | 28 | "Bonaire" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z464 | Y561 | CW | 4 | "Curaçao" annual policing crime figures offences public safety criminal justice data | DA12-531-A89E0E268BFD | – |
+| Z465 | Y562 | CW | 6 | "Curaçao" court system judiciary district court jurisdiction legal resources | – | – |
+| Z466 | Y563 | CW | 8 | "Curaçao" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z467 | Y564 | CW | 12 | "Curaçao" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-531-1FA95EFBB40B DA12-531-D8996E58FC1E DA12-531-FB9E3B33ED48 | – |
+| Z468 | Y565 | CW | 19 | "Curaçao" town planning development approval building regulations building codes | – | DA12-531-094BA5FE6185 |
+| Z469 | Y566 | CW | 21 | "Curaçao" public trust misinformation rumour management disinformation media standards | – | DA12-531-19EF0544D105 |
+| Z470 | Y567 | CW | 27 | "Curaçao" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z471 | Y568 | SR | 21 | "Suriname" public trust misinformation rumour management disinformation media standards | DA12-740-A91460081EA3 | – |
+| Z472 | Y569 | KG | 5 | "Kyrgyzstan" register business company incorporation business licensing government | DA12-417-8A12ABF3B855 | – |
+| Z473 | Y570 | KG | 28 | "Kyrgyzstan" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z474 | Y571 | TJ | 19 | "Tajikistan" town planning development approval building regulations building codes | DA12-762-3D1728718ECF DA12-762-6560C4FF99C9 DA12-762-8E06BA987D3E | – |
+| Z475 | Y572 | TM | 5 | "Turkmenistan" register business company incorporation business licensing government | – | – |
+| Z476 | Y573 | TM | 21 | "Turkmenistan" public trust misinformation rumour management disinformation media standards | – | – |
+| Z477 | Y574 | UZ | 10 | "Uzbekistan" river ports inland waterways maritime administration ministry transport | – | – |
+| Z478 | Y575 | BY | 5 | "Belarus" register business company incorporation business licensing government | DA12-112-005753C2C748 | DA12-112-E44EB4D95C0B |
+| Z479 | Y576 | VA | 5 | "Holy See" register business company incorporation business licensing government | – | – |
+| Z480 | Y577 | VA | 13 | "Holy See" nature reserve natural resources management protection | – | – |
+| Z481 | Y578 | VA | 19 | "Holy See" town planning development approval building regulations building codes | – | – |
+| Z482 | Y580 | VA | 28 | "Holy See" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z483 | Y581 | VA | 29 | "Holy See" historical flood storm disaster damage emergency past events | – | – |
+| Z484 | Y582 | SM | 12 | "San Marino" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z485 | Y583 | SM | 19 | "San Marino" town planning development approval building regulations building codes | – | – |
+| Z486 | Y585 | SM | 28 | "San Marino" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z487 | Y586 | SM | 29 | "San Marino" historical flood storm disaster damage emergency past events | – | – |
+| Z488 | Y587 | NO | 12 | "Norway" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-578-4B3C41B77692 DA12-578-EC5573E03928 | DA12-578-5472F32B88C0 |
+| Z489 | Y588 | BV | 1 | "Bouvet Island" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z490 | Y590 | BV | 3 | "Bouvet Island" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z491 | Y591 | BV | 4 | "Bouvet Island" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z492 | Y592 | BV | 5 | "Bouvet Island" register business company incorporation business licensing government | – | – |
+| Z493 | Y593 | BV | 7 | "Bouvet Island" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z494 | Y595 | BV | 11 | "Bouvet Island" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z495 | Y596 | BV | 12 | "Bouvet Island" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z496 | Y597 | BV | 14 | "Bouvet Island" health services public hospital clinic medical care provision | – | – |
+| Z497 | Y598 | BV | 15 | "Bouvet Island" civil contingencies emergency response agency disaster plan preparedness | – | – |
+| Z498 | Y599 | BV | 18 | "Bouvet Island" potable water supply water treatment freshwater quality drinking water | – | – |
+| Z499 | Y600 | BV | 19 | "Bouvet Island" town planning development approval building regulations building codes | – | – |
+| Z500 | Y601 | BV | 20 | "Bouvet Island" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z501 | Y602 | BV | 21 | "Bouvet Island" public trust misinformation rumour management disinformation media standards | – | – |
+| Z502 | Y603 | BV | 22 | "Bouvet Island" journalism verification digital media literacy fact-checking education news | – | – |
+| Z503 | Y604 | BV | 24 | "Bouvet Island" demographic statistics census population estimates residents | – | – |
+| Z504 | Y605 | BV | 26 | "Bouvet Island" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z505 | Y606 | BV | 27 | "Bouvet Island" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z506 | Y607 | BV | 28 | "Bouvet Island" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z507 | Y608 | BV | 30 | "Bouvet Island" digital transformation strategy online government technology projects broadband | – | – |
+| Z508 | Y609 | SJ | 1 | "Svalbard and Jan Mayen Islands" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z509 | Y610 | SJ | 2 | "Svalbard and Jan Mayen Islands" constitutional government voting rights status local representation | – | – |
+| Z510 | Y611 | SJ | 3 | "Svalbard and Jan Mayen Islands" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z511 | Y613 | SJ | 5 | "Svalbard and Jan Mayen Islands" register business company incorporation business licensing government | – | – |
+| Z512 | Y614 | SJ | 6 | "Svalbard and Jan Mayen Islands" court system judiciary district court jurisdiction legal resources | – | – |
+| Z513 | Y615 | SJ | 7 | "Svalbard and Jan Mayen Islands" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z514 | Y616 | SJ | 8 | "Svalbard and Jan Mayen Islands" overseas representation external affairs diplomatic cooperation agreement | – | – |
+| Z515 | Y617 | SJ | 11 | "Svalbard and Jan Mayen Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z516 | Y619 | SJ | 14 | "Svalbard and Jan Mayen Islands" health services public hospital clinic medical care provision | – | – |
+| Z517 | Y620 | SJ | 16 | "Svalbard and Jan Mayen Islands" telecom internet mobile connectivity broadband service | DA12-744-5354685754BE | – |
+| Z518 | Y621 | SJ | 17 | "Svalbard and Jan Mayen Islands" imports export freight cargo statistics trade partners | – | – |
+| Z519 | Y623 | SJ | 20 | "Svalbard and Jan Mayen Islands" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z520 | Y624 | SJ | 21 | "Svalbard and Jan Mayen Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z521 | Y625 | SJ | 22 | "Svalbard and Jan Mayen Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z522 | Y626 | SJ | 23 | "Svalbard and Jan Mayen Islands" laws ordinances legal database consolidated statutes | DA12-744-A225AC4EA6F1 | – |
+| Z523 | Y627 | SJ | 25 | "Svalbard and Jan Mayen Islands" climate observations weather station normals historical data | – | – |
+| Z524 | Y628 | SJ | 26 | "Svalbard and Jan Mayen Islands" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z525 | Y629 | SJ | 27 | "Svalbard and Jan Mayen Islands" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z526 | Y630 | SJ | 28 | "Svalbard and Jan Mayen Islands" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z527 | Y631 | SJ | 29 | "Svalbard and Jan Mayen Islands" historical flood storm disaster damage emergency past events | – | – |
+| Z528 | Y632 | SJ | 30 | "Svalbard and Jan Mayen Islands" digital transformation strategy online government technology projects broadband | – | – |
+| Z529 | Y633 | GL | 7 | "Greenland" financial institutions banking supervision monetary system financial regulator | DA12-304-D6D05CBFA234 DA12-304-FCAE3D6CBABF | – |
+| Z530 | Y634 | GL | 12 | "Greenland" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z531 | Y635 | GL | 19 | "Greenland" town planning development approval building regulations building codes | – | – |
+| Z532 | Y637 | GL | 24 | "Greenland" demographic statistics census population estimates residents | DA12-304-4C8E5B7DDA52 | DA12-304-A9C1B627CD08 DX-304-E69A22B8499 DX-304-EB3EB18580A |
+| Z533 | Y638 | GL | 26 | "Greenland" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z534 | Y639 | GL | 28 | "Greenland" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z535 | Y640 | FO | 7 | "Faroe Islands" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z536 | Y641 | FO | 12 | "Faroe Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-234-651F891CE87C | – |
+| Z537 | Y642 | FO | 13 | "Faroe Islands" nature reserve natural resources management protection | – | – |
+| Z538 | Y643 | FO | 14 | "Faroe Islands" health services public hospital clinic medical care provision | DA12-234-3E858E7B35AE DA12-234-70DF96661F3F DA12-234-9F16413F5CAD DA12-234-AE7CF5F3AB4E | – |
+| Z539 | Y644 | FO | 15 | "Faroe Islands" civil contingencies emergency response agency disaster plan preparedness | – | DA12-234-D3B2C7A5950B |
+| Z540 | Y645 | FO | 18 | "Faroe Islands" potable water supply water treatment freshwater quality drinking water | DA12-234-A82468168A6C | – |
+| Z541 | Y648 | FO | 21 | "Faroe Islands" public trust misinformation rumour management disinformation media standards | DA12-234-68242A5652D9 | – |
+| Z542 | Y649 | FO | 22 | "Faroe Islands" journalism verification digital media literacy fact-checking education news | – | DA10-234-C61AEC90E8CD |
+| Z543 | Y650 | FO | 26 | "Faroe Islands" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z544 | Y652 | FO | 28 | "Faroe Islands" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z545 | Y653 | SE | 12 | "Sweden" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-752-E78BBB09737E | DA12-752-4ADC91F621E3 |
+| Z546 | Y654 | AX | 1 | "Åland Islands" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z547 | Y655 | AX | 2 | "Åland Islands" constitutional government voting rights status local representation | – | – |
+| Z548 | Y656 | AX | 3 | "Åland Islands" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z549 | Y657 | AX | 4 | "Åland Islands" annual policing crime figures offences public safety criminal justice data | DA12-248-7B8DE9724523 | DA12-248-2F9311FB6136 |
+| Z550 | Y658 | AX | 5 | "Åland Islands" register business company incorporation business licensing government | DA12-248-2390130EBC5C | – |
+| Z551 | Y660 | AX | 7 | "Åland Islands" financial institutions banking supervision monetary system financial regulator | DA12-248-7CA82B50A21C | – |
+| Z552 | Y662 | AX | 11 | "Åland Islands" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z553 | Y663 | AX | 12 | "Åland Islands" climate risk infrastructure vulnerability resilient transport adaptation projects | – | – |
+| Z554 | Y664 | AX | 13 | "Åland Islands" nature reserve natural resources management protection | – | – |
+| Z555 | Y666 | AX | 15 | "Åland Islands" civil contingencies emergency response agency disaster plan preparedness | – | – |
+| Z556 | Y669 | AX | 21 | "Åland Islands" public trust misinformation rumour management disinformation media standards | – | – |
+| Z557 | Y670 | AX | 22 | "Åland Islands" journalism verification digital media literacy fact-checking education news | – | – |
+| Z558 | Y671 | AX | 26 | "Åland Islands" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z559 | Y672 | AX | 27 | "Åland Islands" occupational safety and health working conditions labour inspection workplace | – | – |
+| Z560 | Y673 | AX | 28 | "Åland Islands" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z561 | Y674 | AX | 29 | "Åland Islands" historical flood storm disaster damage emergency past events | – | – |
+| Z562 | Y675 | AX | 30 | "Åland Islands" digital transformation strategy online government technology projects broadband | DA12-248-4C694B7D4C05 | DA12-248-DE57EF4478F5 |
+| Z563 | Y676 | MO | 1 | "Macao" child welfare protection violence prevention victim assistance government policy | – | – |
+| Z564 | Y677 | MO | 19 | "Macao" town planning development approval building regulations building codes | – | DA12-446-A841A8A8AA93 |
+| Z565 | Y678 | MO | 21 | "Macao" public trust misinformation rumour management disinformation media standards | DA12-446-02977B90A2F7 DA12-446-B4B452C72B66 DA12-446-B5FBD72D2BAD | – |
+| Z566 | Y679 | MO | 22 | "Macao" journalism verification digital media literacy fact-checking education news | – | – |
+| Z567 | Y680 | KP | 3 | "Democratic People's Republic of Korea" industrial relations collective bargaining strike employment regulations worker rights | – | – |
+| Z568 | Y681 | KP | 4 | "Democratic People's Republic of Korea" annual policing crime figures offences public safety criminal justice data | – | – |
+| Z569 | Y682 | KP | 5 | "Democratic People's Republic of Korea" register business company incorporation business licensing government | – | – |
+| Z570 | Y683 | KP | 7 | "Democratic People's Republic of Korea" financial institutions banking supervision monetary system financial regulator | – | – |
+| Z571 | Y684 | KP | 11 | "Democratic People's Republic of Korea" railroad legacy former railway track history industrial tramways transportation | – | – |
+| Z572 | Y685 | KP | 12 | "Democratic People's Republic of Korea" climate risk infrastructure vulnerability resilient transport adaptation projects | – | DA12-408-F7E5C0FC03E5 |
+| Z573 | Y686 | KP | 17 | "Democratic People's Republic of Korea" imports export freight cargo statistics trade partners | – | DA12-408-E3AC9422FBFD |
+| Z574 | Y687 | KP | 19 | "Democratic People's Republic of Korea" town planning development approval building regulations building codes | – | – |
+| Z575 | Y688 | KP | 20 | "Democratic People's Republic of Korea" events calendar public celebrations festivals annual cultural events official | – | – |
+| Z576 | Y689 | KP | 22 | "Democratic People's Republic of Korea" journalism verification digital media literacy fact-checking education news | – | – |
+| Z577 | Y690 | KP | 26 | "Democratic People's Republic of Korea" insurance sector insurance regulation disaster risk insurance loss damage | – | – |
+| Z578 | Y691 | KP | 28 | "Democratic People's Republic of Korea" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z579 | Y693 | KR | 21 | "Republic of Korea" public trust misinformation rumour management disinformation media standards | – | – |
+| Z580 | Y694 | KR | 26 | "Republic of Korea" insurance sector insurance regulation disaster risk insurance loss damage | DA12-410-24E4BE3BF741 | – |
+| Z581 | Y695 | KR | 28 | "Republic of Korea" business continuity crisis management continuity of operations operational resilience planning | – | DA12-410-3450B63317EB |
+| Z582 | Y699 | MM | 12 | "Myanmar" climate risk infrastructure vulnerability resilient transport adaptation projects | DA12-104-B25A960BEC4C | DA12-104-1FBE3E55A4D5 DA12-104-F95C6591DE0F |
+| Z583 | Y701 | NP | 10 | "Nepal" river ports inland waterways maritime administration ministry transport | DA12-524-079E6DA433E3 DA12-524-404CCD75A677 | – |
+| Z584 | Y702 | AM | 10 | "Armenia" river ports inland waterways maritime administration ministry transport | – | – |
+| Z585 | Y703 | AM | 28 | "Armenia" business continuity crisis management continuity of operations operational resilience planning | DA12-051-8F33EAEDEF5D | – |
+| Z586 | Y704 | SK | 19 | "Slovakia" town planning development approval building regulations building codes | DA12-703-EB43B121C569 | – |
+| Z587 | Y705 | EE | 28 | "Estonia" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z588 | Y707 | LT | 28 | "Lithuania" business continuity crisis management continuity of operations operational resilience planning | – | – |
+| Z589 | Y708 | AD | 19 | "Andorra" town planning development approval building regulations building codes | DA12-020-23C20AB96DC0 | – |
+| Z590 | Y709 | AD | 28 | "Andorra" business continuity crisis management continuity of operations operational resilience planning | – | DA12-020-451F1EAB0314 |
+| Z591 | Y710 | BA | 10 | "Bosnia and Herzegovina" river ports inland waterways maritime administration ministry transport | – | – |
+| Z592 | Y711 | BA | 19 | "Bosnia and Herzegovina" town planning development approval building regulations building codes | DA12-070-7489BDFB6B58 | – |
 
 ### Jurisdiction research W11
 
