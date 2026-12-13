@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-12-W08` | On demand 12 December 2026, 22:27–22:39 CST | 04fd8a8aab9a9a394ee9a37b154beeecace4dbd8 | W07 gaps, country profiles, local authorities and specialist indexes | 13127 on merge | 844 | 0 | 0 | 0 | 844 at submission, zero list additions pending on verified merge | See W08 PR checks and merge | 1071 remain open. Human qualification outstanding. |
 | `2026-12-12-W07` | On demand 12 December 2026, 22:07–22:19 CST | 4c8743f2b121652289e3f8b85c1454dc674b9d5f | W06 gaps, country profiles, local authorities and specialist indexes | 12283 on merge | 719 | 0 | 0 | 0 | 719 at submission, zero list additions pending on verified merge | See W07 PR checks and merge | 1314 remain open. Human qualification outstanding. |
 | `2026-12-12-W06` | On demand 12 December 2026, 21:44–21:57 CST | e01708cc8e3c1bfb9432431ab085ed423bc4c3b2 | W05 gaps, country profiles, local authorities and registry routes | 11564 on merge | 1062 | 0 | 0 | 0 | 1062 at submission, zero list additions pending on verified merge | See W06 PR checks and merge | 1654 remain open. Human qualification outstanding. |
 | `2026-12-12-W05` | On demand 12 December 2026, 21:20–21:36 CST | 16324ea0759f281227135bdfcd8d31103234af12 | W04 open combinations, specialist directories and regional authorities | 10502 on merge | 1191 | 0 | 0 | 0 | 1191 at submission, zero list additions pending on verified merge | See W05 PR checks and merge | 2110 remain open. Human qualification outstanding. |
@@ -42,6 +43,3178 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Public authority and sector research W08
+
+W08 screened the 1,314 W07 gaps across 219 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 243 combinations gained specific leads, including 229 with a new address and 14 using existing entries alone. 149 additional combinations received background only. 1,071 still need a specific lead. Overall, 6,369 of 7,440 combinations have a mapped lead pending verification.
+
+844 new addresses across 103 hosts, including 335 used only for context. On merge the register grows from 12,283 to 13,127 unique addresses and from 12,241 to 13,085 IDs. No existing address changed, was superseded or was newly classified unavailable. On-demand continuation of PR #1455. No schedule, production, activation, protected execution or release change.
+
+The ledger links each U search to the corresponding W07 T row. U covers 1,314 queries in 515 single-area groups of up to three searches. L adds 1,011 local-language and alternative public authority searches in 342 groups of up to four. S adds 698 targeted searches in 262 groups of up to four on transportation, information integrity, media, disaster finance, continuity, environmental health, historical events and technology. D adds 69 single-area searches of the Global Disaster Alert and Coordination System. The search service pooled results and returned 20,661 parsed appearances including repeats. Retried throttled groups. Ranking and indexing limit coverage.
+
+C identifies the directory and its link number during discovery. Attempted 68 links in two directories. C16 covers national and territorial child protection law summaries. C1 covers financial reporting standards and provides background for corporate registration questions. Follow the actual links and verify requirements with competent authorities. An index entry does not establish local implementation.
+
+Transport proposals, historical reports and trade publications are leads only. Confirm service status with operators and local authorities. A general transport plan cannot establish that a railway exists or is absent. Public port pages are for port identification only. No vessel tracking or person lookup. Hazard profiles provide background for loss and incident research. They cannot establish a historical loss. Check dates, occupational health sections, geographic application and methodology before interpreting scorecards. Media context alone cannot establish the accuracy of a claim.
+
+Grouped GDACS updates for the same event type and event ID. Retained one observed report per event where possible. Historical earthquakes include offshore observations and do not establish local impact. Compared normalized addresses, hosts, paths, parameters, title and edition signals, available redirects and existing IDs. Excluded apparent personal, transaction, recruitment, unrelated and unsafe results. Some duplicates by content or language may remain. Page checks returned 63 readable results from 85 sampled search destinations. Held inconclusive samples without changing existing availability status. Remaining search leads rely on public metadata. No binary archiving, credentialed collection, personal dossiers or Protected Member queries. Human qualification, contrary evidence, publisher, rights, version, cost and local authority checks are outstanding.
+
+Follow prior rows for earlier context. A dash means no retained match for that column in this pass. Continue locally with the unresolved combinations.
+
+| D | Discipline | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | 49 | 32 | 17 |
+| 2 | Geopolitical intelligence | 13 | 0 | 13 |
+| 3 | Civil unrest and labor disruption | 43 | 9 | 34 |
+| 4 | Criminal intelligence | 43 | 1 | 42 |
+| 5 | Corporate intelligence | 50 | 4 | 46 |
+| 6 | Investigative research | 23 | 0 | 23 |
+| 7 | Financial intelligence | 51 | 11 | 40 |
+| 8 | Diplomatic intelligence | 46 | 9 | 37 |
+| 9 | Travel intelligence | 0 | 0 | 0 |
+| 10 | Maritime intelligence | 35 | 26 | 9 |
+| 11 | Rail transportation | 117 | 8 | 109 |
+| 12 | Infrastructure resilience | 68 | 4 | 64 |
+| 13 | Environmental intelligence | 12 | 0 | 12 |
+| 14 | Public health intelligence | 19 | 3 | 16 |
+| 15 | Emergency management | 12 | 1 | 11 |
+| 16 | Internet and communications | 4 | 2 | 2 |
+| 17 | Supply chain intelligence | 21 | 4 | 17 |
+| 18 | Food and water security | 18 | 4 | 14 |
+| 19 | Facility intelligence | 41 | 2 | 39 |
+| 20 | Event intelligence | 64 | 2 | 62 |
+| 21 | Reputation intelligence | 84 | 1 | 83 |
+| 22 | Media verification | 122 | 3 | 119 |
+| 23 | Legal and regulatory intelligence | 6 | 1 | 5 |
+| 24 | Community intelligence | 13 | 2 | 11 |
+| 25 | Weather and climate | 3 | 0 | 3 |
+| 26 | Insurance and loss intelligence | 85 | 5 | 80 |
+| 27 | Human factors | 50 | 11 | 39 |
+| 28 | Business continuity | 116 | 40 | 76 |
+| 29 | Historical incident intelligence | 69 | 56 | 13 |
+| 30 | Emerging technology | 37 | 2 | 35 |
+
+| Directory | Search or route |
+| --- | --- |
+| C1 | https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/ |
+| C16 | https://endcorporalpunishment.org/reports-on-every-state-and-territory/ |
+| Search 0 | site:endcorporalpunishment.org country reports all states territories country reports |
+| Search 1 | site:ifrs.org jurisdiction profiles list countries use of IFRS standards |
+| Search 2 | site:survey.ituc-csi.org countries trade union rights country list |
+| Search 3 | site:thinkhazard.org countries select hazards risk profile list |
+| Search 4 | site:who.int occupational safety health country profiles ilo legosh country list |
+| Search 5 | site:africacheck.org fact checking organisations countries network Africa list members |
+| Search 6 | site:edmo.eu media literacy country reports map country fact-checking landscape country factsheets |
+| Search 7 | site:railwaygazette.com country profiles railway directory countries government railways |
+| Search 8 | site:datacatalogfiles.worldbank.org disaster risk profiles country economic losses countries list global risk profile preventionweb country disaster risk loss data |
+| Search 9 | site:africacheck.org/africa-facts-network countries members Africa fact checking members |
+| Search 10 | site:rsf.org journalism trust initiative country media literacy verification |
+| Search 11 | site:ifac.org jurisdiction profiles country financial reporting member countries list |
+| Search 12 | site:climateknowledgeportal.worldbank.org country disaster risk historical natural hazards country profile floods natural disasters data |
+| Search 13 | site:who.int "environmental health" scorecards country profiles health environment scorecards list countries occupational health |
+| Search 14 | site:worldbank.org financial inclusion country profiles country maps insurance risk insurance resilience protection gap country profiles |
+| Search 15 | site:un.org country profiles national cyber digital development e-government survey country information government data |
+
+#### Additional searches
+
+| Code | Area | D | Origin | Query |
+| --- | --- | --- | --- | --- |
+| S1 | IO | 11 | U7 | "British Indian Ocean Territory" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S2 | IO | 21 | U15 | "British Indian Ocean Territory" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S3 | IO | 22 | U16 | "British Indian Ocean Territory" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S4 | IO | 26 | U18 | "British Indian Ocean Territory" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S5 | IO | 27 | U19 | "British Indian Ocean Territory" "health and environment scorecard" site:cdn.who.int occupational health |
+| S6 | IO | 28 | U20 | "British Indian Ocean Territory" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S7 | IO | 29 | U21 | "British Indian Ocean Territory" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S8 | IO | 30 | U22 | "British Indian Ocean Territory" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S9 | ER | 11 | U26 | "Eritrea" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S10 | ER | 22 | U30 | "Eritrea" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S11 | ER | 26 | U31 | "Eritrea" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S12 | ER | 27 | U32 | "Eritrea" "health and environment scorecard" site:cdn.who.int occupational health |
+| S13 | ER | 28 | U33 | "Eritrea" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S14 | MU | 22 | U36 | "Mauritius" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S15 | MU | 29 | U37 | "Mauritius" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S16 | RW | 22 | U39 | "Rwanda" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S17 | SC | 11 | U41 | "Seychelles" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S18 | SC | 22 | U43 | "Seychelles" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S19 | SC | 28 | U44 | "Seychelles" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S20 | SC | 30 | U45 | "Seychelles" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S21 | SS | 11 | U47 | "South Sudan" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S22 | SS | 28 | U49 | "South Sudan" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S23 | ZM | 22 | U51 | "Zambia" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S24 | ZW | 22 | U53 | "Zimbabwe" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S25 | ZW | 28 | U54 | "Zimbabwe" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S26 | BW | 11 | U55 | "Botswana" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S27 | BW | 26 | U57 | "Botswana" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S28 | SZ | 11 | U58 | "Eswatini" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S29 | SZ | 22 | U62 | "Eswatini" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S30 | SZ | 28 | U63 | "Eswatini" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S31 | NA | 11 | U66 | "Namibia" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S32 | NA | 21 | U67 | "Namibia" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S33 | NA | 28 | U68 | "Namibia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S34 | GM | 11 | U70 | "Gambia" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S35 | GH | 26 | U73 | "Ghana" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S36 | LR | 26 | U75 | "Liberia" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S37 | SH | 11 | U80 | "Saint Helena" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S38 | SH | 21 | U82 | "Saint Helena" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S39 | SH | 22 | U83 | "Saint Helena" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S40 | SH | 26 | U84 | "Saint Helena" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S41 | SH | 27 | U85 | "Saint Helena" "health and environment scorecard" site:cdn.who.int occupational health |
+| S42 | SH | 29 | U86 | "Saint Helena" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S43 | SH | 30 | U87 | "Saint Helena" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S44 | AI | 11 | U91 | "Anguilla" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S45 | AI | 18 | U93 | "Anguilla" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S46 | AI | 21 | U94 | "Anguilla" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S47 | AI | 22 | U95 | "Anguilla" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S48 | AI | 27 | U96 | "Anguilla" "health and environment scorecard" site:cdn.who.int occupational health |
+| S49 | AI | 28 | U97 | "Anguilla" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S50 | AI | 29 | U98 | "Anguilla" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S51 | AG | 11 | U100 | "Antigua and Barbuda" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S52 | AG | 21 | U102 | "Antigua and Barbuda" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S53 | AG | 22 | U103 | "Antigua and Barbuda" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S54 | AG | 27 | U104 | "Antigua and Barbuda" "health and environment scorecard" site:cdn.who.int occupational health |
+| S55 | BS | 11 | U105 | "Bahamas" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S56 | BS | 21 | U107 | "Bahamas" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S57 | BS | 22 | U108 | "Bahamas" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S58 | BB | 11 | U110 | "Barbados" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S59 | BB | 22 | U111 | "Barbados" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S60 | BB | 26 | U112 | "Barbados" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S61 | BB | 30 | U113 | "Barbados" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S62 | VG | 11 | U118 | "British Virgin Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S63 | VG | 21 | U122 | "British Virgin Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S64 | VG | 22 | U123 | "British Virgin Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S65 | VG | 27 | U124 | "British Virgin Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S66 | VG | 28 | U125 | "British Virgin Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S67 | VG | 29 | U126 | "British Virgin Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S68 | KY | 11 | U128 | "Cayman Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S69 | KY | 22 | U130 | "Cayman Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S70 | KY | 27 | U131 | "Cayman Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S71 | DM | 11 | U132 | "Dominica" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S72 | DM | 21 | U133 | "Dominica" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S73 | DM | 22 | U134 | "Dominica" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S74 | DM | 28 | U135 | "Dominica" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S75 | GD | 11 | U138 | "Grenada" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S76 | GD | 21 | U140 | "Grenada" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S77 | GD | 28 | U141 | "Grenada" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S78 | MS | 11 | U143 | "Montserrat" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S79 | MS | 21 | U147 | "Montserrat" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S80 | MS | 22 | U148 | "Montserrat" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S81 | MS | 30 | U149 | "Montserrat" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S82 | KN | 11 | U150 | "Saint Kitts and Nevis" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S83 | KN | 27 | U151 | "Saint Kitts and Nevis" "health and environment scorecard" site:cdn.who.int occupational health |
+| S84 | LC | 11 | U152 | "Saint Lucia" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S85 | LC | 22 | U153 | "Saint Lucia" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S86 | VC | 11 | U157 | "Saint Vincent and the Grenadines" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S87 | VC | 21 | U158 | "Saint Vincent and the Grenadines" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S88 | VC | 22 | U159 | "Saint Vincent and the Grenadines" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S89 | SX | 11 | U162 | "Sint Maarten" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S90 | SX | 21 | U164 | "Sint Maarten" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S91 | SX | 22 | U165 | "Sint Maarten" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S92 | SX | 27 | U166 | "Sint Maarten" "health and environment scorecard" site:cdn.who.int occupational health |
+| S93 | SX | 28 | U167 | "Sint Maarten" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S94 | TT | 11 | U168 | "Trinidad and Tobago" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S95 | TT | 21 | U169 | "Trinidad and Tobago" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S96 | TT | 22 | U170 | "Trinidad and Tobago" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S97 | TT | 26 | U171 | "Trinidad and Tobago" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S98 | TC | 11 | U175 | "Turks and Caicos Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S99 | TC | 22 | U178 | "Turks and Caicos Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S100 | TC | 26 | U179 | "Turks and Caicos Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S101 | TC | 30 | U180 | "Turks and Caicos Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S102 | VI | 11 | U184 | "United States Virgin Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S103 | VI | 22 | U187 | "United States Virgin Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S104 | VI | 26 | U189 | "United States Virgin Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S105 | VI | 27 | U190 | "United States Virgin Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S106 | VI | 28 | U191 | "United States Virgin Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S107 | BZ | 11 | U192 | "Belize" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S108 | BZ | 21 | U193 | "Belize" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S109 | BZ | 22 | U194 | "Belize" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S110 | BZ | 28 | U195 | "Belize" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S111 | FK | 11 | U199 | "Falkland Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S112 | FK | 21 | U202 | "Falkland Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S113 | FK | 22 | U203 | "Falkland Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S114 | FK | 26 | U204 | "Falkland Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S115 | FK | 29 | U205 | "Falkland Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S116 | FK | 30 | U206 | "Falkland Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S117 | GY | 11 | U207 | "Guyana" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S118 | GY | 26 | U208 | "Guyana" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S119 | GY | 28 | U209 | "Guyana" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S120 | GS | 11 | U217 | "South Georgia and the South Sandwich Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S121 | GS | 21 | U221 | "South Georgia and the South Sandwich Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S122 | GS | 22 | U222 | "South Georgia and the South Sandwich Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S123 | GS | 26 | U223 | "South Georgia and the South Sandwich Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S124 | GS | 27 | U224 | "South Georgia and the South Sandwich Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S125 | GS | 28 | U225 | "South Georgia and the South Sandwich Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S126 | GS | 29 | U226 | "South Georgia and the South Sandwich Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S127 | GS | 30 | U227 | "South Georgia and the South Sandwich Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S128 | BM | 11 | U229 | "Bermuda" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S129 | BM | 22 | U231 | "Bermuda" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S130 | BM | 28 | U232 | "Bermuda" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S131 | BM | 29 | U233 | "Bermuda" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S132 | CA | 29 | U234 | "Canada" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S133 | US | 11 | U235 | "United States" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S134 | AQ | 11 | U242 | "Antarctica" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S135 | AQ | 21 | U247 | "Antarctica" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S136 | AQ | 22 | U248 | "Antarctica" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S137 | AQ | 26 | U250 | "Antarctica" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S138 | AQ | 28 | U251 | "Antarctica" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S139 | AQ | 29 | U252 | "Antarctica" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S140 | AQ | 30 | U253 | "Antarctica" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S141 | HK | 29 | U254 | "Hong Kong" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S142 | SG | 26 | U256 | "Singapore" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S143 | BT | 21 | U257 | "Bhutan" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S144 | BT | 26 | U258 | "Bhutan" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S145 | MV | 11 | U260 | "Maldives" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S146 | PK | 28 | U261 | "Pakistan" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S147 | GG | 11 | U267 | "Guernsey" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S148 | GG | 18 | U272 | "Guernsey" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S149 | GG | 21 | U274 | "Guernsey" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S150 | GG | 22 | U275 | "Guernsey" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S151 | GG | 26 | U276 | "Guernsey" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S152 | GG | 28 | U277 | "Guernsey" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S153 | GG | 29 | U278 | "Guernsey" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S154 | IE | 22 | U281 | "Ireland" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S155 | IE | 26 | U282 | "Ireland" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S156 | IE | 29 | U283 | "Ireland" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S157 | IM | 18 | U287 | "Isle of Man" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S158 | IM | 21 | U288 | "Isle of Man" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S159 | IM | 22 | U289 | "Isle of Man" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S160 | IM | 26 | U290 | "Isle of Man" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S161 | IM | 28 | U291 | "Isle of Man" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S162 | IM | 29 | U292 | "Isle of Man" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S163 | JE | 22 | U297 | "Jersey" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S164 | JE | 26 | U298 | "Jersey" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S165 | GI | 11 | U300 | "Gibraltar" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S166 | GI | 22 | U305 | "Gibraltar" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S167 | GI | 26 | U306 | "Gibraltar" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S168 | GI | 29 | U307 | "Gibraltar" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S169 | GI | 30 | U308 | "Gibraltar" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S170 | MT | 11 | U310 | "Malta" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S171 | MT | 26 | U312 | "Malta" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S172 | MT | 29 | U313 | "Malta" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S173 | AU | 26 | U315 | "Australia" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S174 | AU | 29 | U316 | "Australia" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S175 | CX | 11 | U323 | "Christmas Island" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S176 | CX | 21 | U326 | "Christmas Island" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S177 | CX | 22 | U327 | "Christmas Island" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S178 | CX | 26 | U328 | "Christmas Island" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S179 | CX | 27 | U329 | "Christmas Island" "health and environment scorecard" site:cdn.who.int occupational health |
+| S180 | CX | 30 | U330 | "Christmas Island" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S181 | CC | 11 | U336 | "Cocos (Keeling) Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S182 | CC | 21 | U340 | "Cocos (Keeling) Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S183 | CC | 22 | U341 | "Cocos (Keeling) Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S184 | CC | 26 | U342 | "Cocos (Keeling) Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S185 | CC | 27 | U343 | "Cocos (Keeling) Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S186 | CC | 30 | U344 | "Cocos (Keeling) Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S187 | HM | 11 | U354 | "Heard Island and McDonald Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S188 | HM | 18 | U358 | "Heard Island and McDonald Islands" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S189 | HM | 21 | U361 | "Heard Island and McDonald Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S190 | HM | 22 | U362 | "Heard Island and McDonald Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S191 | HM | 26 | U364 | "Heard Island and McDonald Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S192 | HM | 27 | U365 | "Heard Island and McDonald Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S193 | HM | 28 | U366 | "Heard Island and McDonald Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S194 | HM | 29 | U367 | "Heard Island and McDonald Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S195 | HM | 30 | U368 | "Heard Island and McDonald Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S196 | NF | 11 | U376 | "Norfolk Island" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S197 | NF | 21 | U379 | "Norfolk Island" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S198 | NF | 22 | U380 | "Norfolk Island" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S199 | NF | 26 | U381 | "Norfolk Island" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S200 | NF | 29 | U382 | "Norfolk Island" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S201 | NF | 30 | U383 | "Norfolk Island" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S202 | FJ | 11 | U384 | "Fiji" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S203 | FJ | 22 | U385 | "Fiji" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S204 | SB | 11 | U388 | "Solomon Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S205 | SB | 28 | U390 | "Solomon Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S206 | VU | 11 | U391 | "Vanuatu" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S207 | VU | 22 | U393 | "Vanuatu" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S208 | GU | 11 | U398 | "Guam" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S209 | GU | 21 | U402 | "Guam" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S210 | GU | 22 | U403 | "Guam" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S211 | GU | 26 | U404 | "Guam" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S212 | GU | 29 | U405 | "Guam" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S213 | KI | 11 | U407 | "Kiribati" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S214 | KI | 21 | U410 | "Kiribati" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S215 | KI | 22 | U411 | "Kiribati" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S216 | KI | 28 | U412 | "Kiribati" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S217 | MH | 11 | U414 | "Marshall Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S218 | MH | 21 | U417 | "Marshall Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S219 | MH | 22 | U418 | "Marshall Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S220 | MH | 27 | U419 | "Marshall Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S221 | MH | 28 | U420 | "Marshall Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S222 | FM | 11 | U422 | "Micronesia" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S223 | FM | 21 | U425 | "Micronesia" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S224 | FM | 22 | U426 | "Micronesia" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S225 | FM | 26 | U427 | "Micronesia" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S226 | FM | 27 | U428 | "Micronesia" "health and environment scorecard" site:cdn.who.int occupational health |
+| S227 | FM | 28 | U429 | "Micronesia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S228 | NR | 11 | U431 | "Nauru" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S229 | NR | 21 | U433 | "Nauru" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S230 | NR | 22 | U434 | "Nauru" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S231 | NR | 26 | U435 | "Nauru" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S232 | NR | 27 | U436 | "Nauru" "health and environment scorecard" site:cdn.who.int occupational health |
+| S233 | NR | 28 | U437 | "Nauru" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S234 | NR | 29 | U438 | "Nauru" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S235 | MP | 11 | U444 | "Northern Mariana Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S236 | MP | 21 | U448 | "Northern Mariana Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S237 | MP | 22 | U449 | "Northern Mariana Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S238 | MP | 26 | U450 | "Northern Mariana Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S239 | MP | 27 | U451 | "Northern Mariana Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S240 | MP | 28 | U452 | "Northern Mariana Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S241 | MP | 30 | U453 | "Northern Mariana Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S242 | PW | 11 | U457 | "Palau" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S243 | PW | 21 | U459 | "Palau" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S244 | PW | 22 | U460 | "Palau" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S245 | PW | 26 | U461 | "Palau" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S246 | PW | 27 | U462 | "Palau" "health and environment scorecard" site:cdn.who.int occupational health |
+| S247 | PW | 28 | U463 | "Palau" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S248 | UM | 11 | U472 | "United States Minor Outlying Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S249 | UM | 18 | U476 | "United States Minor Outlying Islands" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S250 | UM | 21 | U479 | "United States Minor Outlying Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S251 | UM | 22 | U480 | "United States Minor Outlying Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S252 | UM | 26 | U484 | "United States Minor Outlying Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S253 | UM | 27 | U485 | "United States Minor Outlying Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S254 | UM | 28 | U486 | "United States Minor Outlying Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S255 | UM | 30 | U487 | "United States Minor Outlying Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S256 | AS | 11 | U493 | "American Samoa" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S257 | AS | 18 | U496 | "American Samoa" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S258 | AS | 21 | U499 | "American Samoa" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S259 | AS | 22 | U500 | "American Samoa" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S260 | AS | 26 | U501 | "American Samoa" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S261 | AS | 27 | U502 | "American Samoa" "health and environment scorecard" site:cdn.who.int occupational health |
+| S262 | AS | 28 | U503 | "American Samoa" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S263 | AS | 30 | U504 | "American Samoa" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S264 | CK | 11 | U507 | "Cook Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S265 | CK | 22 | U509 | "Cook Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S266 | CK | 29 | U510 | "Cook Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S267 | NU | 11 | U514 | "Niue" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S268 | NU | 21 | U516 | "Niue" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S269 | NU | 22 | U517 | "Niue" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S270 | NU | 26 | U518 | "Niue" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S271 | NU | 27 | U519 | "Niue" "health and environment scorecard" site:cdn.who.int occupational health |
+| S272 | NU | 28 | U520 | "Niue" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S273 | NU | 29 | U521 | "Niue" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S274 | PN | 11 | U528 | "Pitcairn" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S275 | PN | 18 | U532 | "Pitcairn" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S276 | PN | 21 | U535 | "Pitcairn" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S277 | PN | 22 | U536 | "Pitcairn" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S278 | PN | 26 | U537 | "Pitcairn" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S279 | PN | 27 | U538 | "Pitcairn" "health and environment scorecard" site:cdn.who.int occupational health |
+| S280 | PN | 28 | U539 | "Pitcairn" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S281 | PN | 29 | U540 | "Pitcairn" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S282 | PN | 30 | U541 | "Pitcairn" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S283 | WS | 11 | U543 | "Samoa" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S284 | WS | 22 | U544 | "Samoa" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S285 | WS | 28 | U545 | "Samoa" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S286 | TK | 11 | U549 | "Tokelau" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S287 | TK | 21 | U552 | "Tokelau" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S288 | TK | 22 | U553 | "Tokelau" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S289 | TK | 26 | U554 | "Tokelau" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S290 | TK | 28 | U555 | "Tokelau" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S291 | TK | 29 | U556 | "Tokelau" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S292 | TK | 30 | U557 | "Tokelau" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S293 | TO | 11 | U558 | "Tonga" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S294 | TO | 18 | U559 | "Tonga" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S295 | TO | 22 | U561 | "Tonga" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S296 | TO | 28 | U562 | "Tonga" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S297 | TV | 11 | U565 | "Tuvalu" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S298 | TV | 21 | U567 | "Tuvalu" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S299 | TV | 22 | U568 | "Tuvalu" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S300 | TV | 26 | U569 | "Tuvalu" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S301 | TV | 27 | U570 | "Tuvalu" "health and environment scorecard" site:cdn.who.int occupational health |
+| S302 | TV | 28 | U571 | "Tuvalu" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S303 | TV | 29 | U572 | "Tuvalu" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S304 | DZ | 21 | U574 | "Algeria" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S305 | DZ | 22 | U575 | "Algeria" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S306 | DZ | 28 | U576 | "Algeria" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S307 | TN | 21 | U579 | "Tunisia" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S308 | TN | 28 | U580 | "Tunisia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S309 | BI | 28 | U582 | "Burundi" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S310 | KM | 11 | U583 | "Comoros" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S311 | KM | 22 | U585 | "Comoros" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S312 | KM | 27 | U586 | "Comoros" "health and environment scorecard" site:cdn.who.int occupational health |
+| S313 | KM | 28 | U587 | "Comoros" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S314 | DJ | 22 | U590 | "Djibouti" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S315 | DJ | 28 | U591 | "Djibouti" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S316 | TF | 11 | U600 | "French Southern Territories" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S317 | TF | 18 | U603 | "French Southern Territories" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S318 | TF | 21 | U606 | "French Southern Territories" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S319 | TF | 22 | U607 | "French Southern Territories" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S320 | TF | 26 | U608 | "French Southern Territories" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S321 | TF | 27 | U609 | "French Southern Territories" "health and environment scorecard" site:cdn.who.int occupational health |
+| S322 | TF | 28 | U610 | "French Southern Territories" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S323 | TF | 30 | U611 | "French Southern Territories" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S324 | YT | 11 | U617 | "Mayotte" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S325 | YT | 22 | U620 | "Mayotte" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S326 | YT | 27 | U621 | "Mayotte" "health and environment scorecard" site:cdn.who.int occupational health |
+| S327 | YT | 28 | U622 | "Mayotte" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S328 | YT | 29 | U623 | "Mayotte" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S329 | YT | 30 | U624 | "Mayotte" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S330 | RE | 11 | U630 | "Réunion" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S331 | RE | 21 | U632 | "Réunion" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S332 | RE | 22 | U633 | "Réunion" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S333 | RE | 28 | U635 | "Réunion" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S334 | CM | 27 | U636 | "Cameroon" "health and environment scorecard" site:cdn.who.int occupational health |
+| S335 | CM | 28 | U637 | "Cameroon" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S336 | CF | 11 | U638 | "Central African Republic" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S337 | CF | 22 | U640 | "Central African Republic" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S338 | CF | 28 | U641 | "Central African Republic" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S339 | TD | 11 | U643 | "Chad" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S340 | TD | 22 | U645 | "Chad" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S341 | TD | 27 | U646 | "Chad" "health and environment scorecard" site:cdn.who.int occupational health |
+| S342 | TD | 28 | U647 | "Chad" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S343 | CG | 22 | U651 | "Congo" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S344 | CG | 26 | U652 | "Congo" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S345 | CG | 28 | U653 | "Congo" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S346 | CD | 26 | U657 | "Democratic Republic of the Congo" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S347 | CD | 28 | U658 | "Democratic Republic of the Congo" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S348 | GA | 29 | U660 | "Gabon" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S349 | BJ | 11 | U662 | "Benin" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S350 | BJ | 22 | U663 | "Benin" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S351 | BJ | 28 | U664 | "Benin" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S352 | BF | 22 | U666 | "Burkina Faso" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S353 | BF | 26 | U667 | "Burkina Faso" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S354 | CI | 22 | U670 | "Côte d'Ivoire" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S355 | CI | 28 | U671 | "Côte d'Ivoire" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S356 | GN | 11 | U674 | "Guinea" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S357 | GN | 22 | U676 | "Guinea" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S358 | GN | 28 | U677 | "Guinea" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S359 | GN | 29 | U678 | "Guinea" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S360 | ML | 22 | U680 | "Mali" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S361 | ML | 28 | U681 | "Mali" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S362 | NE | 11 | U684 | "Niger" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S363 | NE | 22 | U686 | "Niger" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S364 | NE | 28 | U687 | "Niger" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S365 | SN | 11 | U688 | "Senegal" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S366 | SN | 22 | U690 | "Senegal" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S367 | SN | 28 | U691 | "Senegal" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S368 | TG | 22 | U694 | "Togo" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S369 | TG | 28 | U695 | "Togo" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S370 | GP | 11 | U700 | "Guadeloupe" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S371 | GP | 22 | U701 | "Guadeloupe" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S372 | GP | 27 | U702 | "Guadeloupe" "health and environment scorecard" site:cdn.who.int occupational health |
+| S373 | GP | 29 | U703 | "Guadeloupe" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S374 | GP | 30 | U704 | "Guadeloupe" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S375 | HT | 11 | U705 | "Haiti" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S376 | HT | 22 | U706 | "Haiti" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S377 | HT | 27 | U707 | "Haiti" "health and environment scorecard" site:cdn.who.int occupational health |
+| S378 | HT | 28 | U708 | "Haiti" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S379 | MQ | 11 | U714 | "Martinique" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S380 | MQ | 21 | U718 | "Martinique" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S381 | MQ | 22 | U719 | "Martinique" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S382 | MQ | 28 | U720 | "Martinique" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S383 | MQ | 29 | U721 | "Martinique" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S384 | MQ | 30 | U722 | "Martinique" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S385 | BL | 11 | U727 | "Saint Barthélemy" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S386 | BL | 18 | U731 | "Saint Barthélemy" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S387 | BL | 21 | U733 | "Saint Barthélemy" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S388 | BL | 22 | U734 | "Saint Barthélemy" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S389 | BL | 27 | U735 | "Saint Barthélemy" "health and environment scorecard" site:cdn.who.int occupational health |
+| S390 | BL | 28 | U736 | "Saint Barthélemy" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S391 | BL | 30 | U737 | "Saint Barthélemy" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S392 | MF | 11 | U744 | "Saint Martin" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S393 | MF | 21 | U748 | "Saint Martin" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S394 | MF | 22 | U749 | "Saint Martin" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S395 | MF | 27 | U751 | "Saint Martin" "health and environment scorecard" site:cdn.who.int occupational health |
+| S396 | MF | 30 | U752 | "Saint Martin" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S397 | GF | 11 | U758 | "French Guiana" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S398 | GF | 21 | U761 | "French Guiana" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S399 | GF | 22 | U762 | "French Guiana" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S400 | GF | 27 | U763 | "French Guiana" "health and environment scorecard" site:cdn.who.int occupational health |
+| S401 | GF | 28 | U764 | "French Guiana" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S402 | GF | 29 | U765 | "French Guiana" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S403 | PM | 11 | U771 | "Saint Pierre and Miquelon" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S404 | PM | 21 | U774 | "Saint Pierre and Miquelon" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S405 | PM | 22 | U775 | "Saint Pierre and Miquelon" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S406 | PM | 26 | U778 | "Saint Pierre and Miquelon" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S407 | PM | 29 | U779 | "Saint Pierre and Miquelon" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S408 | PM | 30 | U780 | "Saint Pierre and Miquelon" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S409 | BE | 22 | U784 | "Belgium" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S410 | BE | 26 | U785 | "Belgium" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S411 | BE | 28 | U786 | "Belgium" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S412 | BE | 29 | U787 | "Belgium" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S413 | LU | 22 | U789 | "Luxembourg" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S414 | LU | 26 | U790 | "Luxembourg" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S415 | LU | 28 | U791 | "Luxembourg" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S416 | LU | 29 | U792 | "Luxembourg" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S417 | MC | 27 | U796 | "Monaco" "health and environment scorecard" site:cdn.who.int occupational health |
+| S418 | MC | 28 | U797 | "Monaco" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S419 | MC | 29 | U798 | "Monaco" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S420 | NC | 11 | U801 | "New Caledonia" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S421 | NC | 21 | U804 | "New Caledonia" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S422 | NC | 22 | U805 | "New Caledonia" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S423 | NC | 26 | U806 | "New Caledonia" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S424 | NC | 29 | U807 | "New Caledonia" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S425 | NC | 30 | U808 | "New Caledonia" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S426 | PF | 11 | U812 | "French Polynesia" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S427 | PF | 21 | U814 | "French Polynesia" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S428 | PF | 22 | U815 | "French Polynesia" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S429 | PF | 26 | U816 | "French Polynesia" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S430 | PF | 28 | U817 | "French Polynesia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S431 | PF | 29 | U818 | "French Polynesia" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S432 | PF | 30 | U819 | "French Polynesia" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S433 | WF | 11 | U823 | "Wallis and Futuna Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S434 | WF | 21 | U826 | "Wallis and Futuna Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S435 | WF | 22 | U827 | "Wallis and Futuna Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S436 | WF | 26 | U828 | "Wallis and Futuna Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S437 | WF | 27 | U829 | "Wallis and Futuna Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S438 | WF | 29 | U830 | "Wallis and Futuna Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S439 | WF | 30 | U831 | "Wallis and Futuna Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S440 | GQ | 11 | U833 | "Equatorial Guinea" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S441 | GQ | 21 | U836 | "Equatorial Guinea" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S442 | GQ | 22 | U837 | "Equatorial Guinea" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S443 | GQ | 26 | U838 | "Equatorial Guinea" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S444 | GQ | 27 | U839 | "Equatorial Guinea" "health and environment scorecard" site:cdn.who.int occupational health |
+| S445 | GQ | 28 | U840 | "Equatorial Guinea" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S446 | GQ | 29 | U841 | "Equatorial Guinea" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S447 | CU | 11 | U845 | "Cuba" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S448 | CU | 21 | U846 | "Cuba" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S449 | CU | 22 | U847 | "Cuba" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S450 | CU | 26 | U848 | "Cuba" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S451 | CU | 27 | U849 | "Cuba" "health and environment scorecard" site:cdn.who.int occupational health |
+| S452 | CU | 28 | U850 | "Cuba" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S453 | DO | 11 | U851 | "Dominican Republic" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S454 | PR | 11 | U856 | "Puerto Rico" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S455 | CR | 11 | U859 | "Costa Rica" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S456 | SV | 11 | U863 | "El Salvador" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S457 | SV | 21 | U864 | "El Salvador" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S458 | SV | 22 | U865 | "El Salvador" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S459 | GT | 22 | U867 | "Guatemala" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S460 | NI | 11 | U873 | "Nicaragua" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S461 | NI | 21 | U874 | "Nicaragua" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S462 | NI | 28 | U875 | "Nicaragua" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S463 | PA | 22 | U877 | "Panama" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S464 | AR | 26 | U878 | "Argentina" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S465 | AR | 27 | U879 | "Argentina" "health and environment scorecard" site:cdn.who.int occupational health |
+| S466 | AR | 28 | U880 | "Argentina" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S467 | CO | 26 | U882 | "Colombia" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S468 | PY | 11 | U885 | "Paraguay" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S469 | PY | 28 | U886 | "Paraguay" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S470 | UY | 26 | U888 | "Uruguay" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S471 | VE | 11 | U891 | "Venezuela" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S472 | VE | 21 | U892 | "Venezuela" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S473 | VE | 22 | U893 | "Venezuela" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S474 | VE | 26 | U895 | "Venezuela" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S475 | VE | 28 | U896 | "Venezuela" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S476 | MZ | 22 | U898 | "Mozambique" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S477 | MZ | 28 | U899 | "Mozambique" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S478 | AO | 22 | U902 | "Angola" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S479 | AO | 28 | U903 | "Angola" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S480 | ST | 11 | U906 | "Sao Tome and Principe" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S481 | ST | 21 | U908 | "Sao Tome and Principe" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S482 | ST | 22 | U909 | "Sao Tome and Principe" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S483 | ST | 26 | U910 | "Sao Tome and Principe" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S484 | ST | 27 | U911 | "Sao Tome and Principe" "health and environment scorecard" site:cdn.who.int occupational health |
+| S485 | ST | 28 | U912 | "Sao Tome and Principe" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S486 | ST | 29 | U913 | "Sao Tome and Principe" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S487 | CV | 11 | U917 | "Cabo Verde" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S488 | CV | 22 | U920 | "Cabo Verde" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S489 | GW | 11 | U921 | "Guinea-Bissau" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S490 | GW | 22 | U923 | "Guinea-Bissau" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S491 | GW | 27 | U924 | "Guinea-Bissau" "health and environment scorecard" site:cdn.who.int occupational health |
+| S492 | GW | 30 | U925 | "Guinea-Bissau" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S493 | BR | 29 | U926 | "Brazil" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S494 | TL | 11 | U927 | "Timor-Leste" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S495 | TL | 21 | U928 | "Timor-Leste" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S496 | PT | 26 | U929 | "Portugal" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S497 | PT | 28 | U930 | "Portugal" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S498 | LY | 26 | U932 | "Libya" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S499 | SD | 21 | U933 | "Sudan" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S500 | SD | 28 | U934 | "Sudan" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S501 | EH | 11 | U943 | "Western Sahara" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S502 | EH | 18 | U948 | "Western Sahara" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S503 | EH | 21 | U951 | "Western Sahara" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S504 | EH | 22 | U952 | "Western Sahara" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S505 | EH | 26 | U953 | "Western Sahara" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S506 | EH | 27 | U954 | "Western Sahara" "health and environment scorecard" site:cdn.who.int occupational health |
+| S507 | EH | 28 | U955 | "Western Sahara" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S508 | EH | 29 | U956 | "Western Sahara" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S509 | EH | 30 | U957 | "Western Sahara" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S510 | MR | 28 | U959 | "Mauritania" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S511 | BH | 22 | U960 | "Bahrain" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S512 | BH | 26 | U961 | "Bahrain" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S513 | BH | 28 | U962 | "Bahrain" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S514 | JO | 29 | U966 | "Jordan" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S515 | KW | 11 | U968 | "Kuwait" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S516 | KW | 21 | U971 | "Kuwait" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S517 | KW | 22 | U972 | "Kuwait" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S518 | KW | 29 | U973 | "Kuwait" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S519 | LB | 11 | U975 | "Lebanon" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S520 | LB | 26 | U976 | "Lebanon" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S521 | OM | 21 | U978 | "Oman" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S522 | OM | 22 | U979 | "Oman" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S523 | OM | 26 | U980 | "Oman" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S524 | OM | 29 | U981 | "Oman" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S525 | QA | 18 | U984 | "Qatar" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S526 | QA | 21 | U985 | "Qatar" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S527 | QA | 26 | U986 | "Qatar" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S528 | SA | 29 | U987 | "Saudi Arabia" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S529 | PS | 11 | U992 | "Palestine" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S530 | PS | 26 | U993 | "Palestine" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S531 | PS | 28 | U994 | "Palestine" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S532 | SY | 26 | U999 | "Syria" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S533 | SY | 28 | U1000 | "Syria" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S534 | AE | 22 | U1001 | "United Arab Emirates" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S535 | AE | 26 | U1002 | "United Arab Emirates" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S536 | YE | 11 | U1004 | "Yemen" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S537 | YE | 21 | U1005 | "Yemen" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S538 | YE | 26 | U1006 | "Yemen" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S539 | YE | 28 | U1007 | "Yemen" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S540 | NL | 26 | U1008 | "Netherlands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S541 | NL | 28 | U1009 | "Netherlands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S542 | AW | 11 | U1013 | "Aruba" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S543 | AW | 18 | U1014 | "Aruba" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S544 | AW | 22 | U1016 | "Aruba" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S545 | AW | 27 | U1018 | "Aruba" "health and environment scorecard" site:cdn.who.int occupational health |
+| S546 | AW | 28 | U1019 | "Aruba" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S547 | BQ | 11 | U1025 | "Bonaire" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S548 | BQ | 21 | U1030 | "Bonaire" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S549 | BQ | 22 | U1031 | "Bonaire" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S550 | BQ | 27 | U1033 | "Bonaire" "health and environment scorecard" site:cdn.who.int occupational health |
+| S551 | BQ | 28 | U1034 | "Bonaire" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S552 | BQ | 30 | U1035 | "Bonaire" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S553 | CW | 11 | U1041 | "Curaçao" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S554 | CW | 18 | U1043 | "Curaçao" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S555 | CW | 21 | U1045 | "Curaçao" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S556 | CW | 26 | U1046 | "Curaçao" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S557 | CW | 27 | U1047 | "Curaçao" "health and environment scorecard" site:cdn.who.int occupational health |
+| S558 | SR | 11 | U1051 | "Suriname" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S559 | SR | 21 | U1052 | "Suriname" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S560 | SR | 28 | U1053 | "Suriname" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S561 | AT | 26 | U1054 | "Austria" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S562 | AT | 29 | U1055 | "Austria" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S563 | DE | 28 | U1056 | "Germany" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S564 | KZ | 28 | U1058 | "Kazakhstan" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S565 | KG | 21 | U1061 | "Kyrgyzstan" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S566 | KG | 28 | U1062 | "Kyrgyzstan" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S567 | KG | 29 | U1063 | "Kyrgyzstan" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S568 | TJ | 11 | U1064 | "Tajikistan" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S569 | TJ | 21 | U1066 | "Tajikistan" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S570 | TJ | 28 | U1067 | "Tajikistan" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S571 | TM | 21 | U1069 | "Turkmenistan" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S572 | UZ | 28 | U1071 | "Uzbekistan" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S573 | UZ | 29 | U1072 | "Uzbekistan" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S574 | BY | 29 | U1076 | "Belarus" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S575 | RU | 22 | U1077 | "Russia" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S576 | VA | 18 | U1081 | "Holy See" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S577 | VA | 28 | U1084 | "Holy See" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S578 | VA | 29 | U1085 | "Holy See" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S579 | SM | 11 | U1088 | "San Marino" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S580 | SM | 22 | U1092 | "San Marino" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S581 | SM | 28 | U1093 | "San Marino" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S582 | SM | 29 | U1094 | "San Marino" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S583 | NO | 21 | U1097 | "Norway" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S584 | NO | 22 | U1098 | "Norway" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S585 | NO | 26 | U1099 | "Norway" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S586 | NO | 29 | U1100 | "Norway" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S587 | BV | 11 | U1109 | "Bouvet Island" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S588 | BV | 18 | U1113 | "Bouvet Island" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S589 | BV | 21 | U1116 | "Bouvet Island" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S590 | BV | 22 | U1117 | "Bouvet Island" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S591 | BV | 26 | U1119 | "Bouvet Island" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S592 | BV | 27 | U1120 | "Bouvet Island" "health and environment scorecard" site:cdn.who.int occupational health |
+| S593 | BV | 28 | U1121 | "Bouvet Island" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S594 | BV | 30 | U1122 | "Bouvet Island" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S595 | SJ | 11 | U1131 | "Svalbard and Jan Mayen Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S596 | SJ | 21 | U1138 | "Svalbard and Jan Mayen Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S597 | SJ | 22 | U1139 | "Svalbard and Jan Mayen Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S598 | SJ | 26 | U1142 | "Svalbard and Jan Mayen Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S599 | SJ | 27 | U1143 | "Svalbard and Jan Mayen Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S600 | SJ | 28 | U1144 | "Svalbard and Jan Mayen Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S601 | SJ | 29 | U1145 | "Svalbard and Jan Mayen Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S602 | SJ | 30 | U1146 | "Svalbard and Jan Mayen Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S603 | DK | 21 | U1148 | "Denmark" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S604 | DK | 22 | U1149 | "Denmark" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S605 | DK | 26 | U1150 | "Denmark" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S606 | DK | 28 | U1151 | "Denmark" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S607 | DK | 29 | U1152 | "Denmark" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S608 | GL | 11 | U1156 | "Greenland" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S609 | GL | 21 | U1160 | "Greenland" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S610 | GL | 22 | U1161 | "Greenland" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S611 | GL | 26 | U1163 | "Greenland" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S612 | GL | 28 | U1164 | "Greenland" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S613 | GL | 29 | U1165 | "Greenland" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S614 | GL | 30 | U1166 | "Greenland" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S615 | FO | 11 | U1170 | "Faroe Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S616 | FO | 18 | U1175 | "Faroe Islands" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S617 | FO | 21 | U1178 | "Faroe Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S618 | FO | 22 | U1179 | "Faroe Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S619 | FO | 26 | U1180 | "Faroe Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S620 | FO | 27 | U1181 | "Faroe Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S621 | FO | 28 | U1182 | "Faroe Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S622 | FO | 29 | U1183 | "Faroe Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S623 | FO | 30 | U1184 | "Faroe Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S624 | SE | 18 | U1186 | "Sweden" "health and environment scorecard" site:cdn.who.int water sanitation |
+| S625 | SE | 26 | U1187 | "Sweden" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S626 | SE | 29 | U1188 | "Sweden" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S627 | AX | 11 | U1197 | "Åland Islands" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S628 | AX | 21 | U1204 | "Åland Islands" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S629 | AX | 22 | U1205 | "Åland Islands" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S630 | AX | 26 | U1206 | "Åland Islands" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S631 | AX | 27 | U1207 | "Åland Islands" "health and environment scorecard" site:cdn.who.int occupational health |
+| S632 | AX | 28 | U1208 | "Åland Islands" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S633 | AX | 29 | U1209 | "Åland Islands" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S634 | AX | 30 | U1210 | "Åland Islands" "digital" country readiness site:itu.int OR site:undp.org OR site:unctad.org |
+| S635 | ET | 28 | U1212 | "Ethiopia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S636 | SO | 11 | U1213 | "Somalia" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S637 | SO | 22 | U1214 | "Somalia" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S638 | SO | 28 | U1215 | "Somalia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S639 | MO | 21 | U1220 | "Macao" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S640 | MO | 22 | U1221 | "Macao" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S641 | MO | 26 | U1222 | "Macao" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S642 | MO | 29 | U1223 | "Macao" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S643 | KP | 11 | U1229 | "Democratic People's Republic of Korea" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S644 | KP | 21 | U1234 | "Democratic People's Republic of Korea" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S645 | KP | 22 | U1235 | "Democratic People's Republic of Korea" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S646 | KP | 26 | U1236 | "Democratic People's Republic of Korea" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S647 | KP | 27 | U1237 | "Democratic People's Republic of Korea" "health and environment scorecard" site:cdn.who.int occupational health |
+| S648 | KP | 28 | U1238 | "Democratic People's Republic of Korea" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S649 | JP | 29 | U1239 | "Japan" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S650 | MN | 26 | U1240 | "Mongolia" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S651 | KR | 21 | U1242 | "Republic of Korea" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S652 | KR | 26 | U1243 | "Republic of Korea" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S653 | KR | 28 | U1244 | "Republic of Korea" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S654 | BN | 11 | U1245 | "Brunei" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S655 | BN | 22 | U1246 | "Brunei" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S656 | BN | 26 | U1247 | "Brunei" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S657 | KH | 28 | U1248 | "Cambodia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S658 | LA | 22 | U1250 | "Laos" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S659 | MM | 28 | U1253 | "Myanmar" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S660 | AF | 21 | U1256 | "Afghanistan" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S661 | AF | 26 | U1258 | "Afghanistan" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S662 | BD | 28 | U1260 | "Bangladesh" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S663 | IR | 21 | U1263 | "Iran" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S664 | IR | 22 | U1264 | "Iran" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S665 | NP | 11 | U1266 | "Nepal" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S666 | AM | 11 | U1268 | "Armenia" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S667 | AM | 28 | U1269 | "Armenia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S668 | CY | 11 | U1271 | "Cyprus" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S669 | CY | 22 | U1272 | "Cyprus" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S670 | CY | 28 | U1273 | "Cyprus" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S671 | CY | 29 | U1274 | "Cyprus" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S672 | GE | 28 | U1275 | "Georgia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S673 | IL | 11 | U1276 | "Israel" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S674 | IL | 22 | U1277 | "Israel" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S675 | BG | 28 | U1278 | "Bulgaria" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S676 | HU | 22 | U1280 | "Hungary" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S677 | SK | 26 | U1283 | "Slovakia" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S678 | SK | 29 | U1284 | "Slovakia" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S679 | EE | 22 | U1288 | "Estonia" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S680 | EE | 28 | U1289 | "Estonia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S681 | EE | 29 | U1290 | "Estonia" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S682 | FI | 21 | U1292 | "Finland" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S683 | FI | 26 | U1294 | "Finland" "risk" insurance disaster risk financing climate profile site:ccrif.org OR site:worldbank.org OR site:insuresilience.org OR site:undp.org |
+| S684 | FI | 29 | U1295 | "Finland" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S685 | IS | 11 | U1296 | "Iceland" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S686 | IS | 21 | U1297 | "Iceland" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S687 | IS | 22 | U1298 | "Iceland" "media" journalism literacy news profile site:medialandscapes.org OR site:bbc.com OR site:unesco.org OR site:edmo.eu OR site:mediacouncils.eu |
+| S688 | IS | 29 | U1299 | "Iceland" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S689 | LV | 29 | U1300 | "Latvia" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S690 | LT | 28 | U1302 | "Lithuania" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S691 | AL | 21 | U1303 | "Albania" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S692 | AD | 11 | U1304 | "Andorra" "railways" transport infrastructure roads "rail" national transport plan filetype:pdf |
+| S693 | AD | 28 | U1306 | "Andorra" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S694 | BA | 21 | U1309 | "Bosnia and Herzegovina" disinformation mapping narratives information environment site:internews.org OR site:undp.org OR site:ifes.org OR site:ndi.org |
+| S695 | ME | 28 | U1311 | "Montenegro" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S696 | ME | 29 | U1312 | "Montenegro" historical disasters extreme events impacts site:usgs.gov OR site:nhc.noaa.gov OR site:emergency.copernicus.eu OR site:unosat.org |
+| S697 | RS | 28 | U1313 | "Serbia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| S698 | SI | 28 | U1314 | "Slovenia" "business continuity plan" resilience small businesses private sector filetype:pdf |
+| L1 | IO | 1 | U1 | "British Indian Ocean Territory" "community violence" prevention government official |
+| L2 | IO | 2 | U2 | "British Indian Ocean Territory" "election results" commission government official |
+| L3 | IO | 4 | U3 | "British Indian Ocean Territory" "crime statistics" police government official |
+| L4 | IO | 5 | U4 | "British Indian Ocean Territory" "company registry"  government official |
+| L5 | IO | 7 | U5 | "British Indian Ocean Territory" "financial stability" report government official |
+| L6 | IO | 8 | U6 | "British Indian Ocean Territory" "foreign affairs" diplomatic protocol government official |
+| L7 | IO | 12 | U8 | "British Indian Ocean Territory" "infrastructure resilience"  government official |
+| L8 | IO | 13 | U9 | "British Indian Ocean Territory" "environment monitoring" pollution government official |
+| L9 | IO | 14 | U10 | "British Indian Ocean Territory" "public health" surveillance government official |
+| L10 | IO | 15 | U11 | "British Indian Ocean Territory" "disaster emergency" management government official |
+| L11 | IO | 17 | U12 | "British Indian Ocean Territory" "customs trade" statistics government official |
+| L12 | IO | 19 | U13 | "British Indian Ocean Territory" "building code" construction permits government official |
+| L13 | IO | 20 | U14 | "British Indian Ocean Territory" "event permit" public gatherings safety government official |
+| L14 | IO | 24 | U17 | "British Indian Ocean Territory" "population census"  government official |
+| L15 | ER | 1 | U23 | "Eritrea" "community violence" prevention government official |
+| L16 | ER | 5 | U24 | "Eritrea" "company registry"  government official |
+| L17 | ER | 7 | U25 | "Eritrea" "financial stability" report government official |
+| L18 | ER | 12 | U27 | "Eritrea" "infrastructure resilience"  government official |
+| L19 | ER | 15 | U28 | "Eritrea" "disaster emergency" management government official |
+| L20 | ER | 20 | U29 | "Eritrea" "event permit" public gatherings safety government official |
+| L21 | MW | 20 | U34 | "Malawi" "event permit" public gatherings safety government official |
+| L22 | MU | 1 | U35 | "Mauritius" "community violence" prevention government official |
+| L23 | RW | 7 | U38 | "Rwanda" "financial stability" report government official |
+| L24 | SC | 1 | U40 | "Seychelles" "community violence" prevention government official |
+| L25 | SC | 20 | U42 | "Seychelles" "event permit" public gatherings safety government official |
+| L26 | SS | 10 | U46 | "South Sudan" "maritime port" authority government official |
+| L27 | SS | 17 | U48 | "South Sudan" "customs trade" statistics government official |
+| L28 | ZM | 12 | U50 | "Zambia" "infrastructure resilience"  government official |
+| L29 | ZW | 5 | U52 | "Zimbabwe" "company registry"  government official |
+| L30 | BW | 12 | U56 | "Botswana" "infrastructure resilience"  government official |
+| L31 | SZ | 12 | U59 | "Eswatini" "infrastructure resilience"  government official |
+| L32 | SZ | 19 | U60 | "Eswatini" "building code" construction permits government official |
+| L33 | SZ | 20 | U61 | "Eswatini" "event permit" public gatherings safety government official |
+| L34 | LS | 12 | U64 | "Lesotho" "infrastructure resilience"  government official |
+| L35 | NA | 10 | U65 | "Namibia" "maritime port" authority government official |
+| L36 | GM | 7 | U69 | "Gambia" "financial stability" report government official |
+| L37 | GM | 12 | U71 | "Gambia" "infrastructure resilience"  government official |
+| L38 | GM | 20 | U72 | "Gambia" "event permit" public gatherings safety government official |
+| L39 | LR | 12 | U74 | "Liberia" "infrastructure resilience"  government official |
+| L40 | NG | 10 | U76 | "Nigeria" "maritime port" authority government official |
+| L41 | NG | 12 | U77 | "Nigeria" "infrastructure resilience"  government official |
+| L42 | SH | 3 | U78 | "Saint Helena" "labour disputes" strikes government official |
+| L43 | SH | 8 | U79 | "Saint Helena" "foreign affairs" diplomatic protocol government official |
+| L44 | SH | 20 | U81 | "Saint Helena" "event permit" public gatherings safety government official |
+| L45 | SL | 3 | U88 | "Sierra Leone" "labour disputes" strikes government official |
+| L46 | SL | 12 | U89 | "Sierra Leone" "infrastructure resilience"  government official |
+| L47 | AI | 8 | U90 | "Anguilla" "foreign affairs" diplomatic protocol government official |
+| L48 | AI | 13 | U92 | "Anguilla" "environment monitoring" pollution government official |
+| L49 | AG | 1 | U99 | "Antigua and Barbuda" "community violence" prevention government official |
+| L50 | AG | 12 | U101 | "Antigua and Barbuda" "infrastructure resilience"  government official |
+| L51 | BS | 12 | U106 | "Bahamas" "infrastructure resilience"  government official |
+| L52 | BB | 1 | U109 | "Barbados" "community violence" prevention government official |
+| L53 | VG | 2 | U114 | "British Virgin Islands" "election results" commission government official |
+| L54 | VG | 3 | U115 | "British Virgin Islands" "labour disputes" strikes government official |
+| L55 | VG | 4 | U116 | "British Virgin Islands" "crime statistics" police government official |
+| L56 | VG | 8 | U117 | "British Virgin Islands" "foreign affairs" diplomatic protocol government official |
+| L57 | VG | 13 | U119 | "British Virgin Islands" "environment monitoring" pollution government official |
+| L58 | VG | 16 | U120 | "British Virgin Islands" "telecommunications regulator"  government official |
+| L59 | VG | 20 | U121 | "British Virgin Islands" "event permit" public gatherings safety government official |
+| L60 | KY | 8 | U127 | "Cayman Islands" "foreign affairs" diplomatic protocol government official |
+| L61 | KY | 20 | U129 | "Cayman Islands" "event permit" public gatherings safety government official |
+| L62 | GD | 8 | U136 | "Grenada" "foreign affairs" diplomatic protocol government official |
+| L63 | GD | 10 | U137 | "Grenada" "maritime port" authority government official |
+| L64 | GD | 20 | U139 | "Grenada" "event permit" public gatherings safety government official |
+| L65 | MS | 5 | U142 | "Montserrat" "company registry"  government official |
+| L66 | MS | 13 | U144 | "Montserrat" "environment monitoring" pollution government official |
+| L67 | MS | 16 | U145 | "Montserrat" "telecommunications regulator"  government official |
+| L68 | MS | 20 | U146 | "Montserrat" "event permit" public gatherings safety government official |
+| L69 | VC | 1 | U154 | "Saint Vincent and the Grenadines" "community violence" prevention government official |
+| L70 | VC | 5 | U155 | "Saint Vincent and the Grenadines" "company registry"  government official |
+| L71 | VC | 8 | U156 | "Saint Vincent and the Grenadines" "foreign affairs" diplomatic protocol government official |
+| L72 | SX | 4 | U160 | "Sint Maarten" "crime statistics" police government official |
+| L73 | SX | 6 | U161 | "Sint Maarten" "court judgments" database government official |
+| L74 | SX | 20 | U163 | "Sint Maarten" "event permit" public gatherings safety government official |
+| L75 | TC | 1 | U172 | "Turks and Caicos Islands" "community violence" prevention government official |
+| L76 | TC | 3 | U173 | "Turks and Caicos Islands" "labour disputes" strikes government official |
+| L77 | TC | 8 | U174 | "Turks and Caicos Islands" "foreign affairs" diplomatic protocol government official |
+| L78 | TC | 12 | U176 | "Turks and Caicos Islands" "infrastructure resilience"  government official |
+| L79 | TC | 20 | U177 | "Turks and Caicos Islands" "event permit" public gatherings safety government official |
+| L80 | VI | 2 | U181 | "United States Virgin Islands" "election results" commission government official |
+| L81 | VI | 7 | U182 | "United States Virgin Islands" "financial stability" report government official |
+| L82 | VI | 8 | U183 | "United States Virgin Islands" "foreign affairs" diplomatic protocol government official |
+| L83 | VI | 12 | U185 | "United States Virgin Islands" "infrastructure resilience"  government official |
+| L84 | VI | 17 | U186 | "United States Virgin Islands" "customs trade" statistics government official |
+| L85 | VI | 23 | U188 | "United States Virgin Islands" "laws legislation" gazette government official |
+| L86 | FK | 1 | U196 | "Falkland Islands" "community violence" prevention government official |
+| L87 | FK | 4 | U197 | "Falkland Islands" "crime statistics" police government official |
+| L88 | FK | 7 | U198 | "Falkland Islands" "financial stability" report government official |
+| L89 | FK | 12 | U200 | "Falkland Islands" "infrastructure resilience"  government official |
+| L90 | FK | 20 | U201 | "Falkland Islands" "event permit" public gatherings safety government official |
+| L91 | GS | 1 | U210 | "South Georgia and the South Sandwich Islands" "community violence" prevention government official |
+| L92 | GS | 2 | U211 | "South Georgia and the South Sandwich Islands" "election results" commission government official |
+| L93 | GS | 3 | U212 | "South Georgia and the South Sandwich Islands" "labour disputes" strikes government official |
+| L94 | GS | 5 | U213 | "South Georgia and the South Sandwich Islands" "company registry"  government official |
+| L95 | GS | 6 | U214 | "South Georgia and the South Sandwich Islands" "court judgments" database government official |
+| L96 | GS | 7 | U215 | "South Georgia and the South Sandwich Islands" "financial stability" report government official |
+| L97 | GS | 8 | U216 | "South Georgia and the South Sandwich Islands" "foreign affairs" diplomatic protocol government official |
+| L98 | GS | 12 | U218 | "South Georgia and the South Sandwich Islands" "infrastructure resilience"  government official |
+| L99 | GS | 19 | U219 | "South Georgia and the South Sandwich Islands" "building code" construction permits government official |
+| L100 | GS | 20 | U220 | "South Georgia and the South Sandwich Islands" "event permit" public gatherings safety government official |
+| L101 | BM | 8 | U228 | "Bermuda" "foreign affairs" diplomatic protocol government official |
+| L102 | BM | 12 | U230 | "Bermuda" "infrastructure resilience"  government official |
+| L103 | AQ | 1 | U236 | "Antarctica" "community violence" prevention government official |
+| L104 | AQ | 3 | U237 | "Antarctica" "labour disputes" strikes government official |
+| L105 | AQ | 4 | U238 | "Antarctica" "crime statistics" police government official |
+| L106 | AQ | 5 | U239 | "Antarctica" "company registry"  government official |
+| L107 | AQ | 7 | U240 | "Antarctica" "financial stability" report government official |
+| L108 | AQ | 10 | U241 | "Antarctica" "maritime port" authority government official |
+| L109 | AQ | 12 | U243 | "Antarctica" "infrastructure resilience"  government official |
+| L110 | AQ | 14 | U244 | "Antarctica" "public health" surveillance government official |
+| L111 | AQ | 19 | U245 | "Antarctica" "building code" construction permits government official |
+| L112 | AQ | 20 | U246 | "Antarctica" "event permit" public gatherings safety government official |
+| L113 | AQ | 24 | U249 | "Antarctica" "population census"  government official |
+| L114 | SG | 1 | U255 | "Singapore" "community violence" prevention government official |
+| L115 | MV | 3 | U259 | "Maldives" "labour disputes" strikes government official |
+| L116 | LK | 20 | U262 | "Sri Lanka" "event permit" public gatherings safety government official |
+| L117 | GG | 1 | U263 | "Guernsey" "community violence" prevention government official |
+| L118 | GG | 3 | U264 | "Guernsey" "labour disputes" strikes government official |
+| L119 | GG | 4 | U265 | "Guernsey" "crime statistics" police government official |
+| L120 | GG | 8 | U266 | "Guernsey" "foreign affairs" diplomatic protocol government official |
+| L121 | GG | 12 | U268 | "Guernsey" "infrastructure resilience"  government official |
+| L122 | GG | 14 | U269 | "Guernsey" "public health" surveillance government official |
+| L123 | GG | 15 | U270 | "Guernsey" "disaster emergency" management government official |
+| L124 | GG | 17 | U271 | "Guernsey" "customs trade" statistics government official |
+| L125 | GG | 20 | U273 | "Guernsey" "event permit" public gatherings safety government official |
+| L126 | IE | 12 | U279 | "Ireland" "infrastructure resilience"  government official |
+| L127 | IE | 19 | U280 | "Ireland" "building code" construction permits government official |
+| L128 | IM | 1 | U284 | "Isle of Man" "community violence" prevention government official |
+| L129 | IM | 8 | U285 | "Isle of Man" "foreign affairs" diplomatic protocol government official |
+| L130 | IM | 15 | U286 | "Isle of Man" "disaster emergency" management government official |
+| L131 | JE | 1 | U293 | "Jersey" "community violence" prevention government official |
+| L132 | JE | 2 | U294 | "Jersey" "election results" commission government official |
+| L133 | JE | 5 | U295 | "Jersey" "company registry"  government official |
+| L134 | JE | 8 | U296 | "Jersey" "foreign affairs" diplomatic protocol government official |
+| L135 | GI | 4 | U299 | "Gibraltar" "crime statistics" police government official |
+| L136 | GI | 12 | U301 | "Gibraltar" "infrastructure resilience"  government official |
+| L137 | GI | 15 | U302 | "Gibraltar" "disaster emergency" management government official |
+| L138 | GI | 17 | U303 | "Gibraltar" "customs trade" statistics government official |
+| L139 | GI | 20 | U304 | "Gibraltar" "event permit" public gatherings safety government official |
+| L140 | MT | 10 | U309 | "Malta" "maritime port" authority government official |
+| L141 | MT | 12 | U311 | "Malta" "infrastructure resilience"  government official |
+| L142 | AU | 10 | U314 | "Australia" "maritime port" authority government official |
+| L143 | CX | 1 | U317 | "Christmas Island" "community violence" prevention government official |
+| L144 | CX | 4 | U318 | "Christmas Island" "crime statistics" police government official |
+| L145 | CX | 5 | U319 | "Christmas Island" "company registry"  government official |
+| L146 | CX | 6 | U320 | "Christmas Island" "court judgments" database government official |
+| L147 | CX | 7 | U321 | "Christmas Island" "financial stability" report government official |
+| L148 | CX | 8 | U322 | "Christmas Island" "foreign affairs" diplomatic protocol government official |
+| L149 | CX | 12 | U324 | "Christmas Island" "infrastructure resilience"  government official |
+| L150 | CX | 14 | U325 | "Christmas Island" "public health" surveillance government official |
+| L151 | CC | 4 | U331 | "Cocos (Keeling) Islands" "crime statistics" police government official |
+| L152 | CC | 5 | U332 | "Cocos (Keeling) Islands" "company registry"  government official |
+| L153 | CC | 6 | U333 | "Cocos (Keeling) Islands" "court judgments" database government official |
+| L154 | CC | 7 | U334 | "Cocos (Keeling) Islands" "financial stability" report government official |
+| L155 | CC | 8 | U335 | "Cocos (Keeling) Islands" "foreign affairs" diplomatic protocol government official |
+| L156 | CC | 13 | U337 | "Cocos (Keeling) Islands" "environment monitoring" pollution government official |
+| L157 | CC | 14 | U338 | "Cocos (Keeling) Islands" "public health" surveillance government official |
+| L158 | CC | 20 | U339 | "Cocos (Keeling) Islands" "event permit" public gatherings safety government official |
+| L159 | HM | 1 | U345 | "Heard Island and McDonald Islands" "community violence" prevention government official |
+| L160 | HM | 2 | U346 | "Heard Island and McDonald Islands" "election results" commission government official |
+| L161 | HM | 3 | U347 | "Heard Island and McDonald Islands" "labour disputes" strikes government official |
+| L162 | HM | 4 | U348 | "Heard Island and McDonald Islands" "crime statistics" police government official |
+| L163 | HM | 5 | U349 | "Heard Island and McDonald Islands" "company registry"  government official |
+| L164 | HM | 6 | U350 | "Heard Island and McDonald Islands" "court judgments" database government official |
+| L165 | HM | 7 | U351 | "Heard Island and McDonald Islands" "financial stability" report government official |
+| L166 | HM | 8 | U352 | "Heard Island and McDonald Islands" "foreign affairs" diplomatic protocol government official |
+| L167 | HM | 10 | U353 | "Heard Island and McDonald Islands" "maritime port" authority government official |
+| L168 | HM | 12 | U355 | "Heard Island and McDonald Islands" "infrastructure resilience"  government official |
+| L169 | HM | 15 | U356 | "Heard Island and McDonald Islands" "disaster emergency" management government official |
+| L170 | HM | 17 | U357 | "Heard Island and McDonald Islands" "customs trade" statistics government official |
+| L171 | HM | 19 | U359 | "Heard Island and McDonald Islands" "building code" construction permits government official |
+| L172 | HM | 20 | U360 | "Heard Island and McDonald Islands" "event permit" public gatherings safety government official |
+| L173 | HM | 24 | U363 | "Heard Island and McDonald Islands" "population census"  government official |
+| L174 | NZ | 10 | U369 | "New Zealand" "maritime port" authority government official |
+| L175 | NF | 1 | U370 | "Norfolk Island" "community violence" prevention government official |
+| L176 | NF | 3 | U371 | "Norfolk Island" "labour disputes" strikes government official |
+| L177 | NF | 4 | U372 | "Norfolk Island" "crime statistics" police government official |
+| L178 | NF | 5 | U373 | "Norfolk Island" "company registry"  government official |
+| L179 | NF | 7 | U374 | "Norfolk Island" "financial stability" report government official |
+| L180 | NF | 8 | U375 | "Norfolk Island" "foreign affairs" diplomatic protocol government official |
+| L181 | NF | 12 | U377 | "Norfolk Island" "infrastructure resilience"  government official |
+| L182 | NF | 17 | U378 | "Norfolk Island" "customs trade" statistics government official |
+| L183 | PG | 19 | U386 | "Papua New Guinea" "building code" construction permits government official |
+| L184 | PG | 20 | U387 | "Papua New Guinea" "event permit" public gatherings safety government official |
+| L185 | SB | 20 | U389 | "Solomon Islands" "event permit" public gatherings safety government official |
+| L186 | VU | 20 | U392 | "Vanuatu" "event permit" public gatherings safety government official |
+| L187 | GU | 1 | U394 | "Guam" "community violence" prevention government official |
+| L188 | GU | 7 | U395 | "Guam" "financial stability" report government official |
+| L189 | GU | 8 | U396 | "Guam" "foreign affairs" diplomatic protocol government official |
+| L190 | GU | 10 | U397 | "Guam" "maritime port" authority government official |
+| L191 | GU | 12 | U399 | "Guam" "infrastructure resilience"  government official |
+| L192 | GU | 17 | U400 | "Guam" "customs trade" statistics government official |
+| L193 | GU | 20 | U401 | "Guam" "event permit" public gatherings safety government official |
+| L194 | KI | 7 | U406 | "Kiribati" "financial stability" report government official |
+| L195 | KI | 17 | U408 | "Kiribati" "customs trade" statistics government official |
+| L196 | KI | 20 | U409 | "Kiribati" "event permit" public gatherings safety government official |
+| L197 | MH | 1 | U413 | "Marshall Islands" "community violence" prevention government official |
+| L198 | MH | 17 | U415 | "Marshall Islands" "customs trade" statistics government official |
+| L199 | MH | 20 | U416 | "Marshall Islands" "event permit" public gatherings safety government official |
+| L200 | FM | 3 | U421 | "Micronesia" "labour disputes" strikes government official |
+| L201 | FM | 12 | U423 | "Micronesia" "infrastructure resilience"  government official |
+| L202 | FM | 20 | U424 | "Micronesia" "event permit" public gatherings safety government official |
+| L203 | NR | 3 | U430 | "Nauru" "labour disputes" strikes government official |
+| L204 | NR | 12 | U432 | "Nauru" "infrastructure resilience"  government official |
+| L205 | MP | 1 | U439 | "Northern Mariana Islands" "community violence" prevention government official |
+| L206 | MP | 3 | U440 | "Northern Mariana Islands" "labour disputes" strikes government official |
+| L207 | MP | 4 | U441 | "Northern Mariana Islands" "crime statistics" police government official |
+| L208 | MP | 7 | U442 | "Northern Mariana Islands" "financial stability" report government official |
+| L209 | MP | 8 | U443 | "Northern Mariana Islands" "foreign affairs" diplomatic protocol government official |
+| L210 | MP | 12 | U445 | "Northern Mariana Islands" "infrastructure resilience"  government official |
+| L211 | MP | 14 | U446 | "Northern Mariana Islands" "public health" surveillance government official |
+| L212 | MP | 20 | U447 | "Northern Mariana Islands" "event permit" public gatherings safety government official |
+| L213 | PW | 1 | U454 | "Palau" "community violence" prevention government official |
+| L214 | PW | 3 | U455 | "Palau" "labour disputes" strikes government official |
+| L215 | PW | 5 | U456 | "Palau" "company registry"  government official |
+| L216 | PW | 20 | U458 | "Palau" "event permit" public gatherings safety government official |
+| L217 | UM | 1 | U464 | "United States Minor Outlying Islands" "community violence" prevention government official |
+| L218 | UM | 2 | U465 | "United States Minor Outlying Islands" "election results" commission government official |
+| L219 | UM | 3 | U466 | "United States Minor Outlying Islands" "labour disputes" strikes government official |
+| L220 | UM | 4 | U467 | "United States Minor Outlying Islands" "crime statistics" police government official |
+| L221 | UM | 5 | U468 | "United States Minor Outlying Islands" "company registry"  government official |
+| L222 | UM | 6 | U469 | "United States Minor Outlying Islands" "court judgments" database government official |
+| L223 | UM | 7 | U470 | "United States Minor Outlying Islands" "financial stability" report government official |
+| L224 | UM | 8 | U471 | "United States Minor Outlying Islands" "foreign affairs" diplomatic protocol government official |
+| L225 | UM | 12 | U473 | "United States Minor Outlying Islands" "infrastructure resilience"  government official |
+| L226 | UM | 14 | U474 | "United States Minor Outlying Islands" "public health" surveillance government official |
+| L227 | UM | 15 | U475 | "United States Minor Outlying Islands" "disaster emergency" management government official |
+| L228 | UM | 19 | U477 | "United States Minor Outlying Islands" "building code" construction permits government official |
+| L229 | UM | 20 | U478 | "United States Minor Outlying Islands" "event permit" public gatherings safety government official |
+| L230 | UM | 23 | U481 | "United States Minor Outlying Islands" "laws legislation" gazette government official |
+| L231 | UM | 24 | U482 | "United States Minor Outlying Islands" "population census"  government official |
+| L232 | UM | 25 | U483 | "United States Minor Outlying Islands" "meteorological climate"  government official |
+| L233 | AS | 1 | U488 | "American Samoa" "community violence" prevention government official |
+| L234 | AS | 4 | U489 | "American Samoa" "crime statistics" police government official |
+| L235 | AS | 5 | U490 | "American Samoa" "company registry"  government official |
+| L236 | AS | 7 | U491 | "American Samoa" "financial stability" report government official |
+| L237 | AS | 8 | U492 | "American Samoa" "foreign affairs" diplomatic protocol government official |
+| L238 | AS | 12 | U494 | "American Samoa" "infrastructure resilience"  government official |
+| L239 | AS | 17 | U495 | "American Samoa" "customs trade" statistics government official |
+| L240 | AS | 19 | U497 | "American Samoa" "building code" construction permits government official |
+| L241 | AS | 20 | U498 | "American Samoa" "event permit" public gatherings safety government official |
+| L242 | CK | 3 | U505 | "Cook Islands" "labour disputes" strikes government official |
+| L243 | CK | 4 | U506 | "Cook Islands" "crime statistics" police government official |
+| L244 | CK | 20 | U508 | "Cook Islands" "event permit" public gatherings safety government official |
+| L245 | NU | 1 | U511 | "Niue" "community violence" prevention government official |
+| L246 | NU | 3 | U512 | "Niue" "labour disputes" strikes government official |
+| L247 | NU | 4 | U513 | "Niue" "crime statistics" police government official |
+| L248 | NU | 20 | U515 | "Niue" "event permit" public gatherings safety government official |
+| L249 | PN | 1 | U522 | "Pitcairn" "community violence" prevention government official |
+| L250 | PN | 3 | U523 | "Pitcairn" "labour disputes" strikes government official |
+| L251 | PN | 4 | U524 | "Pitcairn" "crime statistics" police government official |
+| L252 | PN | 5 | U525 | "Pitcairn" "company registry"  government official |
+| L253 | PN | 7 | U526 | "Pitcairn" "financial stability" report government official |
+| L254 | PN | 8 | U527 | "Pitcairn" "foreign affairs" diplomatic protocol government official |
+| L255 | PN | 12 | U529 | "Pitcairn" "infrastructure resilience"  government official |
+| L256 | PN | 13 | U530 | "Pitcairn" "environment monitoring" pollution government official |
+| L257 | PN | 15 | U531 | "Pitcairn" "disaster emergency" management government official |
+| L258 | PN | 19 | U533 | "Pitcairn" "building code" construction permits government official |
+| L259 | PN | 20 | U534 | "Pitcairn" "event permit" public gatherings safety government official |
+| L260 | WS | 3 | U542 | "Samoa" "labour disputes" strikes government official |
+| L261 | TK | 4 | U546 | "Tokelau" "crime statistics" police government official |
+| L262 | TK | 5 | U547 | "Tokelau" "company registry"  government official |
+| L263 | TK | 7 | U548 | "Tokelau" "financial stability" report government official |
+| L264 | TK | 12 | U550 | "Tokelau" "infrastructure resilience"  government official |
+| L265 | TK | 20 | U551 | "Tokelau" "event permit" public gatherings safety government official |
+| L266 | TO | 20 | U560 | "Tonga" "event permit" public gatherings safety government official |
+| L267 | TV | 3 | U563 | "Tuvalu" "labour disputes" strikes government official |
+| L268 | TV | 5 | U564 | "Tuvalu" "company registry"  government official |
+| L269 | TV | 12 | U566 | "Tuvalu" "infrastructure resilience"  government official |
+| L270 | DZ | 12 | U573 | "Algeria" "résilience infrastructures" |
+| L271 | DZ | 21 | U574 | "Algeria" "désinformation fausses" nouvelles |
+| L272 | DZ | 22 | U575 | "Algeria" "éducation médias" vérification information |
+| L273 | DZ | 28 | U576 | "Algeria" "plan continuité" activité |
+| L274 | MA | 10 | U577 | "Morocco" "autorité portuaire" maritime |
+| L275 | TN | 12 | U578 | "Tunisia" "résilience infrastructures" |
+| L276 | TN | 21 | U579 | "Tunisia" "désinformation fausses" nouvelles |
+| L277 | TN | 28 | U580 | "Tunisia" "plan continuité" activité |
+| L278 | BI | 3 | U581 | "Burundi" "conflits collectifs" grèves travail |
+| L279 | BI | 28 | U582 | "Burundi" "plan continuité" activité |
+| L280 | KM | 11 | U583 | "Comoros" "transport ferroviaire" chemins de fer |
+| L281 | KM | 20 | U584 | "Comoros" "autorisation manifestation" sécurité événements |
+| L282 | KM | 22 | U585 | "Comoros" "éducation médias" vérification information |
+| L283 | KM | 27 | U586 | "Comoros" "santé sécurité" travail |
+| L284 | KM | 28 | U587 | "Comoros" "plan continuité" activité |
+| L285 | DJ | 3 | U588 | "Djibouti" "conflits collectifs" grèves travail |
+| L286 | DJ | 7 | U589 | "Djibouti" "stabilité financière" banques |
+| L287 | DJ | 22 | U590 | "Djibouti" "éducation médias" vérification information |
+| L288 | DJ | 28 | U591 | "Djibouti" "plan continuité" activité |
+| L289 | TF | 1 | U592 | "French Southern Territories" "prévention des" violences sécurité |
+| L290 | TF | 2 | U593 | "French Southern Territories" "résultats élections" |
+| L291 | TF | 3 | U594 | "French Southern Territories" "conflits collectifs" grèves travail |
+| L292 | TF | 4 | U595 | "French Southern Territories" "statistiques criminalité" police |
+| L293 | TF | 5 | U596 | "French Southern Territories" "registre commerce" sociétés |
+| L294 | TF | 6 | U597 | "French Southern Territories" "jurisprudence décisions" justice |
+| L295 | TF | 7 | U598 | "French Southern Territories" "stabilité financière" banques |
+| L296 | TF | 8 | U599 | "French Southern Territories" "affaires étrangères" protocole diplomatique |
+| L297 | TF | 11 | U600 | "French Southern Territories" "transport ferroviaire" chemins de fer |
+| L298 | TF | 12 | U601 | "French Southern Territories" "résilience infrastructures" |
+| L299 | TF | 14 | U602 | "French Southern Territories" "surveillance santé" publique |
+| L300 | TF | 18 | U603 | "French Southern Territories" "qualité eau" potable |
+| L301 | TF | 19 | U604 | "French Southern Territories" "permis construire" réglementation bâtiment |
+| L302 | TF | 20 | U605 | "French Southern Territories" "autorisation manifestation" sécurité événements |
+| L303 | TF | 21 | U606 | "French Southern Territories" "désinformation fausses" nouvelles |
+| L304 | TF | 22 | U607 | "French Southern Territories" "éducation médias" vérification information |
+| L305 | TF | 26 | U608 | "French Southern Territories" "assurance risques" catastrophes |
+| L306 | TF | 27 | U609 | "French Southern Territories" "santé sécurité" travail |
+| L307 | TF | 28 | U610 | "French Southern Territories" "plan continuité" activité |
+| L308 | TF | 30 | U611 | "French Southern Territories" "stratégie intelligence" artificielle |
+| L309 | MG | 5 | U612 | "Madagascar" "registre commerce" sociétés |
+| L310 | YT | 4 | U613 | "Mayotte" "statistiques criminalité" police |
+| L311 | YT | 6 | U614 | "Mayotte" "jurisprudence décisions" justice |
+| L312 | YT | 7 | U615 | "Mayotte" "stabilité financière" banques |
+| L313 | YT | 8 | U616 | "Mayotte" "affaires étrangères" protocole diplomatique |
+| L314 | YT | 11 | U617 | "Mayotte" "transport ferroviaire" chemins de fer |
+| L315 | YT | 17 | U618 | "Mayotte" "statistiques commerce" douanes |
+| L316 | YT | 19 | U619 | "Mayotte" "permis construire" réglementation bâtiment |
+| L317 | YT | 22 | U620 | "Mayotte" "éducation médias" vérification information |
+| L318 | YT | 27 | U621 | "Mayotte" "santé sécurité" travail |
+| L319 | YT | 28 | U622 | "Mayotte" "plan continuité" activité |
+| L320 | YT | 29 | U623 | "Mayotte" "retour expérience" catastrophes inondations |
+| L321 | YT | 30 | U624 | "Mayotte" "stratégie intelligence" artificielle |
+| L322 | RE | 3 | U625 | "Réunion" "conflits collectifs" grèves travail |
+| L323 | RE | 4 | U626 | "Réunion" "statistiques criminalité" police |
+| L324 | RE | 6 | U627 | "Réunion" "jurisprudence décisions" justice |
+| L325 | RE | 7 | U628 | "Réunion" "stabilité financière" banques |
+| L326 | RE | 8 | U629 | "Réunion" "affaires étrangères" protocole diplomatique |
+| L327 | RE | 11 | U630 | "Réunion" "transport ferroviaire" chemins de fer |
+| L328 | RE | 14 | U631 | "Réunion" "surveillance santé" publique |
+| L329 | RE | 21 | U632 | "Réunion" "désinformation fausses" nouvelles |
+| L330 | RE | 22 | U633 | "Réunion" "éducation médias" vérification information |
+| L331 | RE | 23 | U634 | "Réunion" "journal officiel" lois |
+| L332 | RE | 28 | U635 | "Réunion" "plan continuité" activité |
+| L333 | CM | 27 | U636 | "Cameroon" "santé sécurité" travail |
+| L334 | CM | 28 | U637 | "Cameroon" "plan continuité" activité |
+| L335 | CF | 11 | U638 | "Central African Republic" "transport ferroviaire" chemins de fer |
+| L336 | CF | 20 | U639 | "Central African Republic" "autorisation manifestation" sécurité événements |
+| L337 | CF | 22 | U640 | "Central African Republic" "éducation médias" vérification information |
+| L338 | CF | 28 | U641 | "Central African Republic" "plan continuité" activité |
+| L339 | TD | 3 | U642 | "Chad" "conflits collectifs" grèves travail |
+| L340 | TD | 11 | U643 | "Chad" "transport ferroviaire" chemins de fer |
+| L341 | TD | 20 | U644 | "Chad" "autorisation manifestation" sécurité événements |
+| L342 | TD | 22 | U645 | "Chad" "éducation médias" vérification information |
+| L343 | TD | 27 | U646 | "Chad" "santé sécurité" travail |
+| L344 | TD | 28 | U647 | "Chad" "plan continuité" activité |
+| L345 | CG | 1 | U648 | "Congo" "prévention des" violences sécurité |
+| L346 | CG | 8 | U649 | "Congo" "affaires étrangères" protocole diplomatique |
+| L347 | CG | 12 | U650 | "Congo" "résilience infrastructures" |
+| L348 | CG | 22 | U651 | "Congo" "éducation médias" vérification information |
+| L349 | CG | 26 | U652 | "Congo" "assurance risques" catastrophes |
+| L350 | CG | 28 | U653 | "Congo" "plan continuité" activité |
+| L351 | CD | 5 | U654 | "Democratic Republic of the Congo" "registre commerce" sociétés |
+| L352 | CD | 10 | U655 | "Democratic Republic of the Congo" "autorité portuaire" maritime |
+| L353 | CD | 12 | U656 | "Democratic Republic of the Congo" "résilience infrastructures" |
+| L354 | CD | 26 | U657 | "Democratic Republic of the Congo" "assurance risques" catastrophes |
+| L355 | CD | 28 | U658 | "Democratic Republic of the Congo" "plan continuité" activité |
+| L356 | GA | 5 | U659 | "Gabon" "registre commerce" sociétés |
+| L357 | GA | 29 | U660 | "Gabon" "retour expérience" catastrophes inondations |
+| L358 | BJ | 7 | U661 | "Benin" "stabilité financière" banques |
+| L359 | BJ | 11 | U662 | "Benin" "transport ferroviaire" chemins de fer |
+| L360 | BJ | 22 | U663 | "Benin" "éducation médias" vérification information |
+| L361 | BJ | 28 | U664 | "Benin" "plan continuité" activité |
+| L362 | BF | 5 | U665 | "Burkina Faso" "registre commerce" sociétés |
+| L363 | BF | 22 | U666 | "Burkina Faso" "éducation médias" vérification information |
+| L364 | BF | 26 | U667 | "Burkina Faso" "assurance risques" catastrophes |
+| L365 | CI | 4 | U668 | "Côte d'Ivoire" "statistiques criminalité" police |
+| L366 | CI | 7 | U669 | "Côte d'Ivoire" "stabilité financière" banques |
+| L367 | CI | 22 | U670 | "Côte d'Ivoire" "éducation médias" vérification information |
+| L368 | CI | 28 | U671 | "Côte d'Ivoire" "plan continuité" activité |
+| L369 | GN | 1 | U672 | "Guinea" "prévention des" violences sécurité |
+| L370 | GN | 5 | U673 | "Guinea" "registre commerce" sociétés |
+| L371 | GN | 11 | U674 | "Guinea" "transport ferroviaire" chemins de fer |
+| L372 | GN | 20 | U675 | "Guinea" "autorisation manifestation" sécurité événements |
+| L373 | GN | 22 | U676 | "Guinea" "éducation médias" vérification information |
+| L374 | GN | 28 | U677 | "Guinea" "plan continuité" activité |
+| L375 | GN | 29 | U678 | "Guinea" "retour expérience" catastrophes inondations |
+| L376 | ML | 5 | U679 | "Mali" "registre commerce" sociétés |
+| L377 | ML | 22 | U680 | "Mali" "éducation médias" vérification information |
+| L378 | ML | 28 | U681 | "Mali" "plan continuité" activité |
+| L379 | NE | 5 | U682 | "Niger" "registre commerce" sociétés |
+| L380 | NE | 7 | U683 | "Niger" "stabilité financière" banques |
+| L381 | NE | 11 | U684 | "Niger" "transport ferroviaire" chemins de fer |
+| L382 | NE | 20 | U685 | "Niger" "autorisation manifestation" sécurité événements |
+| L383 | NE | 22 | U686 | "Niger" "éducation médias" vérification information |
+| L384 | NE | 28 | U687 | "Niger" "plan continuité" activité |
+| L385 | SN | 11 | U688 | "Senegal" "transport ferroviaire" chemins de fer |
+| L386 | SN | 20 | U689 | "Senegal" "autorisation manifestation" sécurité événements |
+| L387 | SN | 22 | U690 | "Senegal" "éducation médias" vérification information |
+| L388 | SN | 28 | U691 | "Senegal" "plan continuité" activité |
+| L389 | TG | 1 | U692 | "Togo" "prévention des" violences sécurité |
+| L390 | TG | 3 | U693 | "Togo" "conflits collectifs" grèves travail |
+| L391 | TG | 22 | U694 | "Togo" "éducation médias" vérification information |
+| L392 | TG | 28 | U695 | "Togo" "plan continuité" activité |
+| L393 | GP | 4 | U696 | "Guadeloupe" "statistiques criminalité" police |
+| L394 | GP | 6 | U697 | "Guadeloupe" "jurisprudence décisions" justice |
+| L395 | GP | 7 | U698 | "Guadeloupe" "stabilité financière" banques |
+| L396 | GP | 8 | U699 | "Guadeloupe" "affaires étrangères" protocole diplomatique |
+| L397 | GP | 11 | U700 | "Guadeloupe" "transport ferroviaire" chemins de fer |
+| L398 | GP | 22 | U701 | "Guadeloupe" "éducation médias" vérification information |
+| L399 | GP | 27 | U702 | "Guadeloupe" "santé sécurité" travail |
+| L400 | GP | 29 | U703 | "Guadeloupe" "retour expérience" catastrophes inondations |
+| L401 | GP | 30 | U704 | "Guadeloupe" "stratégie intelligence" artificielle |
+| L402 | HT | 11 | U705 | "Haiti" "transport ferroviaire" chemins de fer |
+| L403 | HT | 22 | U706 | "Haiti" "éducation médias" vérification information |
+| L404 | HT | 27 | U707 | "Haiti" "santé sécurité" travail |
+| L405 | HT | 28 | U708 | "Haiti" "plan continuité" activité |
+| L406 | MQ | 3 | U709 | "Martinique" "conflits collectifs" grèves travail |
+| L407 | MQ | 4 | U710 | "Martinique" "statistiques criminalité" police |
+| L408 | MQ | 6 | U711 | "Martinique" "jurisprudence décisions" justice |
+| L409 | MQ | 7 | U712 | "Martinique" "stabilité financière" banques |
+| L410 | MQ | 8 | U713 | "Martinique" "affaires étrangères" protocole diplomatique |
+| L411 | MQ | 11 | U714 | "Martinique" "transport ferroviaire" chemins de fer |
+| L412 | MQ | 17 | U715 | "Martinique" "statistiques commerce" douanes |
+| L413 | MQ | 19 | U716 | "Martinique" "permis construire" réglementation bâtiment |
+| L414 | MQ | 20 | U717 | "Martinique" "autorisation manifestation" sécurité événements |
+| L415 | MQ | 21 | U718 | "Martinique" "désinformation fausses" nouvelles |
+| L416 | MQ | 22 | U719 | "Martinique" "éducation médias" vérification information |
+| L417 | MQ | 28 | U720 | "Martinique" "plan continuité" activité |
+| L418 | MQ | 29 | U721 | "Martinique" "retour expérience" catastrophes inondations |
+| L419 | MQ | 30 | U722 | "Martinique" "stratégie intelligence" artificielle |
+| L420 | BL | 1 | U723 | "Saint Barthélemy" "prévention des" violences sécurité |
+| L421 | BL | 4 | U724 | "Saint Barthélemy" "statistiques criminalité" police |
+| L422 | BL | 7 | U725 | "Saint Barthélemy" "stabilité financière" banques |
+| L423 | BL | 8 | U726 | "Saint Barthélemy" "affaires étrangères" protocole diplomatique |
+| L424 | BL | 11 | U727 | "Saint Barthélemy" "transport ferroviaire" chemins de fer |
+| L425 | BL | 13 | U728 | "Saint Barthélemy" "surveillance pollution" environnement |
+| L426 | BL | 14 | U729 | "Saint Barthélemy" "surveillance santé" publique |
+| L427 | BL | 17 | U730 | "Saint Barthélemy" "statistiques commerce" douanes |
+| L428 | BL | 18 | U731 | "Saint Barthélemy" "qualité eau" potable |
+| L429 | BL | 19 | U732 | "Saint Barthélemy" "permis construire" réglementation bâtiment |
+| L430 | BL | 21 | U733 | "Saint Barthélemy" "désinformation fausses" nouvelles |
+| L431 | BL | 22 | U734 | "Saint Barthélemy" "éducation médias" vérification information |
+| L432 | BL | 27 | U735 | "Saint Barthélemy" "santé sécurité" travail |
+| L433 | BL | 28 | U736 | "Saint Barthélemy" "plan continuité" activité |
+| L434 | BL | 30 | U737 | "Saint Barthélemy" "stratégie intelligence" artificielle |
+| L435 | MF | 1 | U738 | "Saint Martin" "prévention des" violences sécurité |
+| L436 | MF | 3 | U739 | "Saint Martin" "conflits collectifs" grèves travail |
+| L437 | MF | 4 | U740 | "Saint Martin" "statistiques criminalité" police |
+| L438 | MF | 6 | U741 | "Saint Martin" "jurisprudence décisions" justice |
+| L439 | MF | 7 | U742 | "Saint Martin" "stabilité financière" banques |
+| L440 | MF | 8 | U743 | "Saint Martin" "affaires étrangères" protocole diplomatique |
+| L441 | MF | 11 | U744 | "Saint Martin" "transport ferroviaire" chemins de fer |
+| L442 | MF | 14 | U745 | "Saint Martin" "surveillance santé" publique |
+| L443 | MF | 17 | U746 | "Saint Martin" "statistiques commerce" douanes |
+| L444 | MF | 19 | U747 | "Saint Martin" "permis construire" réglementation bâtiment |
+| L445 | MF | 21 | U748 | "Saint Martin" "désinformation fausses" nouvelles |
+| L446 | MF | 22 | U749 | "Saint Martin" "éducation médias" vérification information |
+| L447 | MF | 23 | U750 | "Saint Martin" "journal officiel" lois |
+| L448 | MF | 27 | U751 | "Saint Martin" "santé sécurité" travail |
+| L449 | MF | 30 | U752 | "Saint Martin" "stratégie intelligence" artificielle |
+| L450 | GF | 3 | U753 | "French Guiana" "conflits collectifs" grèves travail |
+| L451 | GF | 4 | U754 | "French Guiana" "statistiques criminalité" police |
+| L452 | GF | 6 | U755 | "French Guiana" "jurisprudence décisions" justice |
+| L453 | GF | 7 | U756 | "French Guiana" "stabilité financière" banques |
+| L454 | GF | 8 | U757 | "French Guiana" "affaires étrangères" protocole diplomatique |
+| L455 | GF | 11 | U758 | "French Guiana" "transport ferroviaire" chemins de fer |
+| L456 | GF | 14 | U759 | "French Guiana" "surveillance santé" publique |
+| L457 | GF | 19 | U760 | "French Guiana" "permis construire" réglementation bâtiment |
+| L458 | GF | 21 | U761 | "French Guiana" "désinformation fausses" nouvelles |
+| L459 | GF | 22 | U762 | "French Guiana" "éducation médias" vérification information |
+| L460 | GF | 27 | U763 | "French Guiana" "santé sécurité" travail |
+| L461 | GF | 28 | U764 | "French Guiana" "plan continuité" activité |
+| L462 | GF | 29 | U765 | "French Guiana" "retour expérience" catastrophes inondations |
+| L463 | PM | 3 | U766 | "Saint Pierre and Miquelon" "conflits collectifs" grèves travail |
+| L464 | PM | 4 | U767 | "Saint Pierre and Miquelon" "statistiques criminalité" police |
+| L465 | PM | 6 | U768 | "Saint Pierre and Miquelon" "jurisprudence décisions" justice |
+| L466 | PM | 7 | U769 | "Saint Pierre and Miquelon" "stabilité financière" banques |
+| L467 | PM | 8 | U770 | "Saint Pierre and Miquelon" "affaires étrangères" protocole diplomatique |
+| L468 | PM | 11 | U771 | "Saint Pierre and Miquelon" "transport ferroviaire" chemins de fer |
+| L469 | PM | 12 | U772 | "Saint Pierre and Miquelon" "résilience infrastructures" |
+| L470 | PM | 14 | U773 | "Saint Pierre and Miquelon" "surveillance santé" publique |
+| L471 | PM | 21 | U774 | "Saint Pierre and Miquelon" "désinformation fausses" nouvelles |
+| L472 | PM | 22 | U775 | "Saint Pierre and Miquelon" "éducation médias" vérification information |
+| L473 | PM | 23 | U776 | "Saint Pierre and Miquelon" "journal officiel" lois |
+| L474 | PM | 25 | U777 | "Saint Pierre and Miquelon" "météorologie climat" |
+| L475 | PM | 26 | U778 | "Saint Pierre and Miquelon" "assurance risques" catastrophes |
+| L476 | PM | 29 | U779 | "Saint Pierre and Miquelon" "retour expérience" catastrophes inondations |
+| L477 | PM | 30 | U780 | "Saint Pierre and Miquelon" "stratégie intelligence" artificielle |
+| L478 | BE | 10 | U781 | "Belgium" "autorité portuaire" maritime |
+| L479 | BE | 12 | U782 | "Belgium" "résilience infrastructures" |
+| L480 | BE | 19 | U783 | "Belgium" "permis construire" réglementation bâtiment |
+| L481 | BE | 22 | U784 | "Belgium" "éducation médias" vérification information |
+| L482 | BE | 26 | U785 | "Belgium" "assurance risques" catastrophes |
+| L483 | BE | 28 | U786 | "Belgium" "plan continuité" activité |
+| L484 | BE | 29 | U787 | "Belgium" "retour expérience" catastrophes inondations |
+| L485 | LU | 12 | U788 | "Luxembourg" "résilience infrastructures" |
+| L486 | LU | 22 | U789 | "Luxembourg" "éducation médias" vérification information |
+| L487 | LU | 26 | U790 | "Luxembourg" "assurance risques" catastrophes |
+| L488 | LU | 28 | U791 | "Luxembourg" "plan continuité" activité |
+| L489 | LU | 29 | U792 | "Luxembourg" "retour expérience" catastrophes inondations |
+| L490 | MC | 8 | U793 | "Monaco" "affaires étrangères" protocole diplomatique |
+| L491 | MC | 17 | U794 | "Monaco" "statistiques commerce" douanes |
+| L492 | MC | 19 | U795 | "Monaco" "permis construire" réglementation bâtiment |
+| L493 | MC | 27 | U796 | "Monaco" "santé sécurité" travail |
+| L494 | MC | 28 | U797 | "Monaco" "plan continuité" activité |
+| L495 | MC | 29 | U798 | "Monaco" "retour expérience" catastrophes inondations |
+| L496 | NC | 4 | U799 | "New Caledonia" "statistiques criminalité" police |
+| L497 | NC | 7 | U800 | "New Caledonia" "stabilité financière" banques |
+| L498 | NC | 11 | U801 | "New Caledonia" "transport ferroviaire" chemins de fer |
+| L499 | NC | 12 | U802 | "New Caledonia" "résilience infrastructures" |
+| L500 | NC | 19 | U803 | "New Caledonia" "permis construire" réglementation bâtiment |
+| L501 | NC | 21 | U804 | "New Caledonia" "désinformation fausses" nouvelles |
+| L502 | NC | 22 | U805 | "New Caledonia" "éducation médias" vérification information |
+| L503 | NC | 26 | U806 | "New Caledonia" "assurance risques" catastrophes |
+| L504 | NC | 29 | U807 | "New Caledonia" "retour expérience" catastrophes inondations |
+| L505 | NC | 30 | U808 | "New Caledonia" "stratégie intelligence" artificielle |
+| L506 | PF | 4 | U809 | "French Polynesia" "statistiques criminalité" police |
+| L507 | PF | 6 | U810 | "French Polynesia" "jurisprudence décisions" justice |
+| L508 | PF | 7 | U811 | "French Polynesia" "stabilité financière" banques |
+| L509 | PF | 11 | U812 | "French Polynesia" "transport ferroviaire" chemins de fer |
+| L510 | PF | 12 | U813 | "French Polynesia" "résilience infrastructures" |
+| L511 | PF | 21 | U814 | "French Polynesia" "désinformation fausses" nouvelles |
+| L512 | PF | 22 | U815 | "French Polynesia" "éducation médias" vérification information |
+| L513 | PF | 26 | U816 | "French Polynesia" "assurance risques" catastrophes |
+| L514 | PF | 28 | U817 | "French Polynesia" "plan continuité" activité |
+| L515 | PF | 29 | U818 | "French Polynesia" "retour expérience" catastrophes inondations |
+| L516 | PF | 30 | U819 | "French Polynesia" "stratégie intelligence" artificielle |
+| L517 | WF | 4 | U820 | "Wallis and Futuna Islands" "statistiques criminalité" police |
+| L518 | WF | 6 | U821 | "Wallis and Futuna Islands" "jurisprudence décisions" justice |
+| L519 | WF | 7 | U822 | "Wallis and Futuna Islands" "stabilité financière" banques |
+| L520 | WF | 11 | U823 | "Wallis and Futuna Islands" "transport ferroviaire" chemins de fer |
+| L521 | WF | 14 | U824 | "Wallis and Futuna Islands" "surveillance santé" publique |
+| L522 | WF | 20 | U825 | "Wallis and Futuna Islands" "autorisation manifestation" sécurité événements |
+| L523 | WF | 21 | U826 | "Wallis and Futuna Islands" "désinformation fausses" nouvelles |
+| L524 | WF | 22 | U827 | "Wallis and Futuna Islands" "éducation médias" vérification information |
+| L525 | WF | 26 | U828 | "Wallis and Futuna Islands" "assurance risques" catastrophes |
+| L526 | WF | 27 | U829 | "Wallis and Futuna Islands" "santé sécurité" travail |
+| L527 | WF | 29 | U830 | "Wallis and Futuna Islands" "retour expérience" catastrophes inondations |
+| L528 | WF | 30 | U831 | "Wallis and Futuna Islands" "stratégie intelligence" artificielle |
+| L529 | GQ | 1 | U832 | "Equatorial Guinea" "prevención violencia" seguridad ciudadana |
+| L530 | GQ | 11 | U833 | "Equatorial Guinea" "transporte ferroviario" ferrocarril |
+| L531 | GQ | 12 | U834 | "Equatorial Guinea" "infraestructura resiliente" |
+| L532 | GQ | 17 | U835 | "Equatorial Guinea" "estadísticas comercio" aduanas |
+| L533 | GQ | 21 | U836 | "Equatorial Guinea" "desinformación noticias" falsas |
+| L534 | GQ | 22 | U837 | "Equatorial Guinea" "alfabetización mediática" verificación información |
+| L535 | GQ | 26 | U838 | "Equatorial Guinea" "seguros riesgos" desastres |
+| L536 | GQ | 27 | U839 | "Equatorial Guinea" "seguridad salud" laboral |
+| L537 | GQ | 28 | U840 | "Equatorial Guinea" "plan continuidad" operativa |
+| L538 | GQ | 29 | U841 | "Equatorial Guinea" "lecciones aprendidas" desastres inundaciones |
+| L539 | CU | 3 | U842 | "Cuba" "conflictos laborales" huelgas |
+| L540 | CU | 7 | U843 | "Cuba" "estabilidad financiera" bancos |
+| L541 | CU | 10 | U844 | "Cuba" "autoridad portuaria" marítima |
+| L542 | CU | 11 | U845 | "Cuba" "transporte ferroviario" ferrocarril |
+| L543 | CU | 21 | U846 | "Cuba" "desinformación noticias" falsas |
+| L544 | CU | 22 | U847 | "Cuba" "alfabetización mediática" verificación información |
+| L545 | CU | 26 | U848 | "Cuba" "seguros riesgos" desastres |
+| L546 | CU | 27 | U849 | "Cuba" "seguridad salud" laboral |
+| L547 | CU | 28 | U850 | "Cuba" "plan continuidad" operativa |
+| L548 | DO | 11 | U851 | "Dominican Republic" "transporte ferroviario" ferrocarril |
+| L549 | DO | 20 | U852 | "Dominican Republic" "permiso eventos" masivos seguridad |
+| L550 | PR | 5 | U853 | "Puerto Rico" "registro mercantil" empresas |
+| L551 | PR | 7 | U854 | "Puerto Rico" "estabilidad financiera" bancos |
+| L552 | PR | 8 | U855 | "Puerto Rico" "protocolo diplomático" relaciones exteriores |
+| L553 | PR | 11 | U856 | "Puerto Rico" "transporte ferroviario" ferrocarril |
+| L554 | PR | 20 | U857 | "Puerto Rico" "permiso eventos" masivos seguridad |
+| L555 | CR | 5 | U858 | "Costa Rica" "registro mercantil" empresas |
+| L556 | CR | 11 | U859 | "Costa Rica" "transporte ferroviario" ferrocarril |
+| L557 | SV | 4 | U860 | "El Salvador" "estadísticas delitos" policía |
+| L558 | SV | 5 | U861 | "El Salvador" "registro mercantil" empresas |
+| L559 | SV | 7 | U862 | "El Salvador" "estabilidad financiera" bancos |
+| L560 | SV | 11 | U863 | "El Salvador" "transporte ferroviario" ferrocarril |
+| L561 | SV | 21 | U864 | "El Salvador" "desinformación noticias" falsas |
+| L562 | SV | 22 | U865 | "El Salvador" "alfabetización mediática" verificación información |
+| L563 | GT | 10 | U866 | "Guatemala" "autoridad portuaria" marítima |
+| L564 | GT | 22 | U867 | "Guatemala" "alfabetización mediática" verificación información |
+| L565 | HN | 10 | U868 | "Honduras" "autoridad portuaria" marítima |
+| L566 | HN | 19 | U869 | "Honduras" "licencia construcción" reglamento edificaciones |
+| L567 | HN | 20 | U870 | "Honduras" "permiso eventos" masivos seguridad |
+| L568 | NI | 5 | U871 | "Nicaragua" "registro mercantil" empresas |
+| L569 | NI | 10 | U872 | "Nicaragua" "autoridad portuaria" marítima |
+| L570 | NI | 11 | U873 | "Nicaragua" "transporte ferroviario" ferrocarril |
+| L571 | NI | 21 | U874 | "Nicaragua" "desinformación noticias" falsas |
+| L572 | NI | 28 | U875 | "Nicaragua" "plan continuidad" operativa |
+| L573 | PA | 5 | U876 | "Panama" "registro mercantil" empresas |
+| L574 | PA | 22 | U877 | "Panama" "alfabetización mediática" verificación información |
+| L575 | AR | 26 | U878 | "Argentina" "seguros riesgos" desastres |
+| L576 | AR | 27 | U879 | "Argentina" "seguridad salud" laboral |
+| L577 | AR | 28 | U880 | "Argentina" "plan continuidad" operativa |
+| L578 | CO | 10 | U881 | "Colombia" "autoridad portuaria" marítima |
+| L579 | CO | 26 | U882 | "Colombia" "seguros riesgos" desastres |
+| L580 | PY | 5 | U883 | "Paraguay" "registro mercantil" empresas |
+| L581 | PY | 10 | U884 | "Paraguay" "autoridad portuaria" marítima |
+| L582 | PY | 11 | U885 | "Paraguay" "transporte ferroviario" ferrocarril |
+| L583 | PY | 28 | U886 | "Paraguay" "plan continuidad" operativa |
+| L584 | UY | 5 | U887 | "Uruguay" "registro mercantil" empresas |
+| L585 | UY | 26 | U888 | "Uruguay" "seguros riesgos" desastres |
+| L586 | VE | 7 | U889 | "Venezuela" "estabilidad financiera" bancos |
+| L587 | VE | 10 | U890 | "Venezuela" "autoridad portuaria" marítima |
+| L588 | VE | 11 | U891 | "Venezuela" "transporte ferroviario" ferrocarril |
+| L589 | VE | 21 | U892 | "Venezuela" "desinformación noticias" falsas |
+| L590 | VE | 22 | U893 | "Venezuela" "alfabetización mediática" verificación información |
+| L591 | VE | 24 | U894 | "Venezuela" "censo población" |
+| L592 | VE | 26 | U895 | "Venezuela" "seguros riesgos" desastres |
+| L593 | VE | 28 | U896 | "Venezuela" "plan continuidad" operativa |
+| L594 | MZ | 10 | U897 | "Mozambique" "autoridade portuária" marítima |
+| L595 | MZ | 22 | U898 | "Mozambique" "literacia mediática" verificação fatos |
+| L596 | MZ | 28 | U899 | "Mozambique" "plano continuidade" negócios |
+| L597 | AO | 12 | U900 | "Angola" "infraestruturas resilientes" |
+| L598 | AO | 20 | U901 | "Angola" "autorização eventos" segurança pública |
+| L599 | AO | 22 | U902 | "Angola" "literacia mediática" verificação fatos |
+| L600 | AO | 28 | U903 | "Angola" "plano continuidade" negócios |
+| L601 | ST | 3 | U904 | "Sao Tome and Principe" "conflitos laborais" greves |
+| L602 | ST | 7 | U905 | "Sao Tome and Principe" "estabilidade financeira" bancos |
+| L603 | ST | 11 | U906 | "Sao Tome and Principe" "transporte ferroviário" |
+| L604 | ST | 19 | U907 | "Sao Tome and Principe" "licenciamento construção" edificações |
+| L605 | ST | 21 | U908 | "Sao Tome and Principe" "desinformação notícias" falsas |
+| L606 | ST | 22 | U909 | "Sao Tome and Principe" "literacia mediática" verificação fatos |
+| L607 | ST | 26 | U910 | "Sao Tome and Principe" "seguros riscos" desastres |
+| L608 | ST | 27 | U911 | "Sao Tome and Principe" "segurança saúde" trabalho |
+| L609 | ST | 28 | U912 | "Sao Tome and Principe" "plano continuidade" negócios |
+| L610 | ST | 29 | U913 | "Sao Tome and Principe" "lições aprendidas" desastres inundações |
+| L611 | CV | 3 | U914 | "Cabo Verde" "conflitos laborais" greves |
+| L612 | CV | 5 | U915 | "Cabo Verde" "registo comercial" empresas |
+| L613 | CV | 6 | U916 | "Cabo Verde" "jurisprudência decisões" tribunais |
+| L614 | CV | 11 | U917 | "Cabo Verde" "transporte ferroviário" |
+| L615 | CV | 19 | U918 | "Cabo Verde" "licenciamento construção" edificações |
+| L616 | CV | 20 | U919 | "Cabo Verde" "autorização eventos" segurança pública |
+| L617 | CV | 22 | U920 | "Cabo Verde" "literacia mediática" verificação fatos |
+| L618 | GW | 11 | U921 | "Guinea-Bissau" "transporte ferroviário" |
+| L619 | GW | 12 | U922 | "Guinea-Bissau" "infraestruturas resilientes" |
+| L620 | GW | 22 | U923 | "Guinea-Bissau" "literacia mediática" verificação fatos |
+| L621 | GW | 27 | U924 | "Guinea-Bissau" "segurança saúde" trabalho |
+| L622 | GW | 30 | U925 | "Guinea-Bissau" "estratégia inteligência" artificial |
+| L623 | BR | 29 | U926 | "Brazil" "lições aprendidas" desastres inundações |
+| L624 | TL | 11 | U927 | "Timor-Leste" "transporte ferroviário" |
+| L625 | TL | 21 | U928 | "Timor-Leste" "desinformação notícias" falsas |
+| L626 | PT | 26 | U929 | "Portugal" "seguros riscos" desastres |
+| L627 | PT | 28 | U930 | "Portugal" "plano continuidade" negócios |
+| L628 | LY | 20 | U931 | "Libya" "ترخيص الفعاليات" تنظيم التجمعات |
+| L629 | LY | 26 | U932 | "Libya" "التأمين مخاطر" الكوارث |
+| L630 | SD | 21 | U933 | "Sudan" "الأخبار الزائفة" التضليل الإعلامي |
+| L631 | SD | 28 | U934 | "Sudan" "خطة استمرارية" الأعمال |
+| L632 | EH | 1 | U935 | "Western Sahara" "الوقاية من" العنف |
+| L633 | EH | 2 | U936 | "Western Sahara" "نتائج الانتخابات" |
+| L634 | EH | 3 | U937 | "Western Sahara" "النزاعات العمالية" إضرابات |
+| L635 | EH | 4 | U938 | "Western Sahara" "إحصائيات الجرائم" الشرطة |
+| L636 | EH | 5 | U939 | "Western Sahara" "السجل التجاري" الشركات |
+| L637 | EH | 6 | U940 | "Western Sahara" "الأحكام القضائية" |
+| L638 | EH | 7 | U941 | "Western Sahara" "الاستقرار المالي" البنوك |
+| L639 | EH | 8 | U942 | "Western Sahara" "وزارة الخارجية" المراسم الدبلوماسية |
+| L640 | EH | 11 | U943 | "Western Sahara" "النقل السكك" الحديدية |
+| L641 | EH | 12 | U944 | "Western Sahara" "مرونة البنية" التحتية |
+| L642 | EH | 13 | U945 | "Western Sahara" "رصد التلوث" البيئي |
+| L643 | EH | 14 | U946 | "Western Sahara" "ترصد الصحة" العامة |
+| L644 | EH | 15 | U947 | "Western Sahara" "الدفاع المدني" الكوارث |
+| L645 | EH | 18 | U948 | "Western Sahara" "جودة مياه" الشرب |
+| L646 | EH | 19 | U949 | "Western Sahara" "رخص البناء" اشتراطات |
+| L647 | EH | 20 | U950 | "Western Sahara" "ترخيص الفعاليات" تنظيم التجمعات |
+| L648 | EH | 21 | U951 | "Western Sahara" "الأخبار الزائفة" التضليل الإعلامي |
+| L649 | EH | 22 | U952 | "Western Sahara" "التربية الإعلامية" التحقق من الأخبار |
+| L650 | EH | 26 | U953 | "Western Sahara" "التأمين مخاطر" الكوارث |
+| L651 | EH | 27 | U954 | "Western Sahara" "السلامة والصحة" المهنية |
+| L652 | EH | 28 | U955 | "Western Sahara" "خطة استمرارية" الأعمال |
+| L653 | EH | 29 | U956 | "Western Sahara" "الدروس المستفادة" الكوارث الفيضانات |
+| L654 | EH | 30 | U957 | "Western Sahara" "استراتيجية الذكاء" الاصطناعي |
+| L655 | MR | 10 | U958 | "Mauritania" "هيئة الموانئ" البحرية |
+| L656 | MR | 28 | U959 | "Mauritania" "خطة استمرارية" الأعمال |
+| L657 | BH | 22 | U960 | "Bahrain" "التربية الإعلامية" التحقق من الأخبار |
+| L658 | BH | 26 | U961 | "Bahrain" "التأمين مخاطر" الكوارث |
+| L659 | BH | 28 | U962 | "Bahrain" "خطة استمرارية" الأعمال |
+| L660 | IQ | 5 | U963 | "Iraq" "السجل التجاري" الشركات |
+| L661 | IQ | 12 | U964 | "Iraq" "مرونة البنية" التحتية |
+| L662 | JO | 12 | U965 | "Jordan" "مرونة البنية" التحتية |
+| L663 | JO | 29 | U966 | "Jordan" "الدروس المستفادة" الكوارث الفيضانات |
+| L664 | KW | 10 | U967 | "Kuwait" "هيئة الموانئ" البحرية |
+| L665 | KW | 11 | U968 | "Kuwait" "النقل السكك" الحديدية |
+| L666 | KW | 12 | U969 | "Kuwait" "مرونة البنية" التحتية |
+| L667 | KW | 19 | U970 | "Kuwait" "رخص البناء" اشتراطات |
+| L668 | KW | 21 | U971 | "Kuwait" "الأخبار الزائفة" التضليل الإعلامي |
+| L669 | KW | 22 | U972 | "Kuwait" "التربية الإعلامية" التحقق من الأخبار |
+| L670 | KW | 29 | U973 | "Kuwait" "الدروس المستفادة" الكوارث الفيضانات |
+| L671 | LB | 3 | U974 | "Lebanon" "النزاعات العمالية" إضرابات |
+| L672 | LB | 11 | U975 | "Lebanon" "النقل السكك" الحديدية |
+| L673 | LB | 26 | U976 | "Lebanon" "التأمين مخاطر" الكوارث |
+| L674 | OM | 12 | U977 | "Oman" "مرونة البنية" التحتية |
+| L675 | OM | 21 | U978 | "Oman" "الأخبار الزائفة" التضليل الإعلامي |
+| L676 | OM | 22 | U979 | "Oman" "التربية الإعلامية" التحقق من الأخبار |
+| L677 | OM | 26 | U980 | "Oman" "التأمين مخاطر" الكوارث |
+| L678 | OM | 29 | U981 | "Oman" "الدروس المستفادة" الكوارث الفيضانات |
+| L679 | QA | 1 | U982 | "Qatar" "الوقاية من" العنف |
+| L680 | QA | 12 | U983 | "Qatar" "مرونة البنية" التحتية |
+| L681 | QA | 18 | U984 | "Qatar" "جودة مياه" الشرب |
+| L682 | QA | 21 | U985 | "Qatar" "الأخبار الزائفة" التضليل الإعلامي |
+| L683 | QA | 26 | U986 | "Qatar" "التأمين مخاطر" الكوارث |
+| L684 | SA | 29 | U987 | "Saudi Arabia" "الدروس المستفادة" الكوارث الفيضانات |
+| L685 | PS | 3 | U988 | "Palestine" "النزاعات العمالية" إضرابات |
+| L686 | PS | 4 | U989 | "Palestine" "إحصائيات الجرائم" الشرطة |
+| L687 | PS | 5 | U990 | "Palestine" "السجل التجاري" الشركات |
+| L688 | PS | 8 | U991 | "Palestine" "وزارة الخارجية" المراسم الدبلوماسية |
+| L689 | PS | 11 | U992 | "Palestine" "النقل السكك" الحديدية |
+| L690 | PS | 26 | U993 | "Palestine" "التأمين مخاطر" الكوارث |
+| L691 | PS | 28 | U994 | "Palestine" "خطة استمرارية" الأعمال |
+| L692 | SY | 3 | U995 | "Syria" "النزاعات العمالية" إضرابات |
+| L693 | SY | 5 | U996 | "Syria" "السجل التجاري" الشركات |
+| L694 | SY | 10 | U997 | "Syria" "هيئة الموانئ" البحرية |
+| L695 | SY | 24 | U998 | "Syria" "تعداد السكان" |
+| L696 | SY | 26 | U999 | "Syria" "التأمين مخاطر" الكوارث |
+| L697 | SY | 28 | U1000 | "Syria" "خطة استمرارية" الأعمال |
+| L698 | AE | 22 | U1001 | "United Arab Emirates" "التربية الإعلامية" التحقق من الأخبار |
+| L699 | AE | 26 | U1002 | "United Arab Emirates" "التأمين مخاطر" الكوارث |
+| L700 | YE | 10 | U1003 | "Yemen" "هيئة الموانئ" البحرية |
+| L701 | YE | 11 | U1004 | "Yemen" "النقل السكك" الحديدية |
+| L702 | YE | 21 | U1005 | "Yemen" "الأخبار الزائفة" التضليل الإعلامي |
+| L703 | YE | 26 | U1006 | "Yemen" "التأمين مخاطر" الكوارث |
+| L704 | YE | 28 | U1007 | "Yemen" "خطة استمرارية" الأعمال |
+| L705 | NL | 26 | U1008 | "Netherlands" "rampenverzekering" |
+| L706 | NL | 28 | U1009 | "Netherlands" "bedrijfscontinuïteit" |
+| L707 | AW | 1 | U1010 | "Aruba" "geweldpreventie" |
+| L708 | AW | 4 | U1011 | "Aruba" "criminaliteitscijfers" |
+| L709 | AW | 8 | U1012 | "Aruba" "diplomatiek protocol" |
+| L710 | AW | 11 | U1013 | "Aruba" "spoorwegen" |
+| L711 | AW | 18 | U1014 | "Aruba" "drinkwater" |
+| L712 | AW | 20 | U1015 | "Aruba" "evenementenvergunning" |
+| L713 | AW | 22 | U1016 | "Aruba" "mediawijsheid" |
+| L714 | AW | 24 | U1017 | "Aruba" "volkstelling" |
+| L715 | AW | 27 | U1018 | "Aruba" "arbeidsveiligheid" |
+| L716 | AW | 28 | U1019 | "Aruba" "bedrijfscontinuïteit" |
+| L717 | BQ | 2 | U1020 | "Bonaire" "verkiezingsuitslagen" |
+| L718 | BQ | 4 | U1021 | "Bonaire" "criminaliteitscijfers" |
+| L719 | BQ | 6 | U1022 | "Bonaire" "rechtspraak" |
+| L720 | BQ | 7 | U1023 | "Bonaire" "financiële stabiliteit" |
+| L721 | BQ | 8 | U1024 | "Bonaire" "diplomatiek protocol" |
+| L722 | BQ | 11 | U1025 | "Bonaire" "spoorwegen" |
+| L723 | BQ | 13 | U1026 | "Bonaire" "milieuvervuiling" |
+| L724 | BQ | 17 | U1027 | "Bonaire" "handelsstatistieken" |
+| L725 | BQ | 19 | U1028 | "Bonaire" "bouwvergunning" |
+| L726 | BQ | 20 | U1029 | "Bonaire" "evenementenvergunning" |
+| L727 | BQ | 21 | U1030 | "Bonaire" "desinformatie" |
+| L728 | BQ | 22 | U1031 | "Bonaire" "mediawijsheid" |
+| L729 | BQ | 24 | U1032 | "Bonaire" "volkstelling" |
+| L730 | BQ | 27 | U1033 | "Bonaire" "arbeidsveiligheid" |
+| L731 | BQ | 28 | U1034 | "Bonaire" "bedrijfscontinuïteit" |
+| L732 | BQ | 30 | U1035 | "Bonaire" "kunstmatige intelligentie" |
+| L733 | CW | 1 | U1036 | "Curaçao" "geweldpreventie" |
+| L734 | CW | 3 | U1037 | "Curaçao" "arbeidsconflicten" |
+| L735 | CW | 4 | U1038 | "Curaçao" "criminaliteitscijfers" |
+| L736 | CW | 6 | U1039 | "Curaçao" "rechtspraak" |
+| L737 | CW | 8 | U1040 | "Curaçao" "diplomatiek protocol" |
+| L738 | CW | 11 | U1041 | "Curaçao" "spoorwegen" |
+| L739 | CW | 12 | U1042 | "Curaçao" "infrastructuur weerbaarheid" |
+| L740 | CW | 18 | U1043 | "Curaçao" "drinkwater" |
+| L741 | CW | 19 | U1044 | "Curaçao" "bouwvergunning" |
+| L742 | CW | 21 | U1045 | "Curaçao" "desinformatie" |
+| L743 | CW | 26 | U1046 | "Curaçao" "rampenverzekering" |
+| L744 | CW | 27 | U1047 | "Curaçao" "arbeidsveiligheid" |
+| L745 | SR | 1 | U1048 | "Suriname" "geweldpreventie" |
+| L746 | SR | 8 | U1049 | "Suriname" "diplomatiek protocol" |
+| L747 | SR | 10 | U1050 | "Suriname" "havenautoriteit" |
+| L748 | SR | 11 | U1051 | "Suriname" "spoorwegen" |
+| L749 | SR | 21 | U1052 | "Suriname" "desinformatie" |
+| L750 | SR | 28 | U1053 | "Suriname" "bedrijfscontinuïteit" |
+| L751 | AT | 26 | U1054 | "Austria" "Elementarversicherung" |
+| L752 | AT | 29 | U1055 | "Austria" "Katastrophen Auswertung" |
+| L753 | DE | 28 | U1056 | "Germany" "Notfallplanung" |
+| L754 | CH | 10 | U1057 | "Switzerland" "Hafenbehörde" |
+| L755 | KZ | 28 | U1058 | "Kazakhstan" "непрерывность деятельности" |
+| L756 | KG | 5 | U1059 | "Kyrgyzstan" "реестр предприятий" |
+| L757 | KG | 7 | U1060 | "Kyrgyzstan" "финансовая стабильность" |
+| L758 | KG | 21 | U1061 | "Kyrgyzstan" "дезинформация" |
+| L759 | KG | 28 | U1062 | "Kyrgyzstan" "непрерывность деятельности" |
+| L760 | KG | 29 | U1063 | "Kyrgyzstan" "последствия наводнения" |
+| L761 | TJ | 11 | U1064 | "Tajikistan" "железнодорожный транспорт" |
+| L762 | TJ | 19 | U1065 | "Tajikistan" "разрешение строительство" |
+| L763 | TJ | 21 | U1066 | "Tajikistan" "дезинформация" |
+| L764 | TJ | 28 | U1067 | "Tajikistan" "непрерывность деятельности" |
+| L765 | TM | 5 | U1068 | "Turkmenistan" "реестр предприятий" |
+| L766 | TM | 21 | U1069 | "Turkmenistan" "дезинформация" |
+| L767 | UZ | 10 | U1070 | "Uzbekistan" "морской порт" |
+| L768 | UZ | 28 | U1071 | "Uzbekistan" "непрерывность деятельности" |
+| L769 | UZ | 29 | U1072 | "Uzbekistan" "последствия наводнения" |
+| L770 | BY | 5 | U1073 | "Belarus" "реестр предприятий" |
+| L771 | BY | 19 | U1074 | "Belarus" "разрешение строительство" |
+| L772 | BY | 20 | U1075 | "Belarus" "массовые мероприятия" |
+| L773 | BY | 29 | U1076 | "Belarus" "последствия наводнения" |
+| L774 | RU | 22 | U1077 | "Russia" "медиаграмотность" |
+| L775 | VA | 5 | U1078 | "Holy See" "registro imprese" |
+| L776 | VA | 13 | U1079 | "Holy See" "inquinamento" |
+| L777 | VA | 16 | U1080 | "Holy See" "telecomunicazioni" |
+| L778 | VA | 18 | U1081 | "Holy See" "acqua potabile" |
+| L779 | VA | 19 | U1082 | "Holy See" "permesso costruire" |
+| L780 | VA | 20 | U1083 | "Holy See" "sicurezza manifestazioni" |
+| L781 | VA | 28 | U1084 | "Holy See" "continuità operativa" |
+| L782 | VA | 29 | U1085 | "Holy See" "valutazione alluvioni" |
+| L783 | SM | 1 | U1086 | "San Marino" "prevenzione violenza" |
+| L784 | SM | 8 | U1087 | "San Marino" "protocollo diplomatico" |
+| L785 | SM | 11 | U1088 | "San Marino" "ferrovie" |
+| L786 | SM | 12 | U1089 | "San Marino" "resilienza infrastrutture" |
+| L787 | SM | 17 | U1090 | "San Marino" "commercio estero" |
+| L788 | SM | 19 | U1091 | "San Marino" "permesso costruire" |
+| L789 | SM | 22 | U1092 | "San Marino" "alfabetizzazione mediatica" |
+| L790 | SM | 28 | U1093 | "San Marino" "continuità operativa" |
+| L791 | SM | 29 | U1094 | "San Marino" "valutazione alluvioni" |
+| L792 | NO | 10 | U1095 | "Norway" "havn" |
+| L793 | NO | 12 | U1096 | "Norway" "infrastruktur beredskap" |
+| L794 | NO | 21 | U1097 | "Norway" "desinformasjon" |
+| L795 | NO | 22 | U1098 | "Norway" "kildekritikk" |
+| L796 | NO | 26 | U1099 | "Norway" "naturskadeforsikring" |
+| L797 | NO | 29 | U1100 | "Norway" "evaluering flom" |
+| L798 | BV | 1 | U1101 | "Bouvet Island" "voldsforebygging" |
+| L799 | BV | 2 | U1102 | "Bouvet Island" "valgresultater" |
+| L800 | BV | 3 | U1103 | "Bouvet Island" "arbeidskonflikter" |
+| L801 | BV | 4 | U1104 | "Bouvet Island" "kriminalstatistikk" |
+| L802 | BV | 5 | U1105 | "Bouvet Island" "foretaksregister" |
+| L803 | BV | 6 | U1106 | "Bouvet Island" "domstol" |
+| L804 | BV | 7 | U1107 | "Bouvet Island" "finansiell stabilitet" |
+| L805 | BV | 8 | U1108 | "Bouvet Island" "diplomatisk protokoll" |
+| L806 | BV | 11 | U1109 | "Bouvet Island" "jernbane" |
+| L807 | BV | 12 | U1110 | "Bouvet Island" "infrastruktur beredskap" |
+| L808 | BV | 14 | U1111 | "Bouvet Island" "folkehelse" |
+| L809 | BV | 15 | U1112 | "Bouvet Island" "samfunnssikkerhet" |
+| L810 | BV | 18 | U1113 | "Bouvet Island" "drikkevann" |
+| L811 | BV | 19 | U1114 | "Bouvet Island" "byggetillatelse" |
+| L812 | BV | 20 | U1115 | "Bouvet Island" "arrangement sikkerhet" |
+| L813 | BV | 21 | U1116 | "Bouvet Island" "desinformasjon" |
+| L814 | BV | 22 | U1117 | "Bouvet Island" "kildekritikk" |
+| L815 | BV | 24 | U1118 | "Bouvet Island" "folketelling" |
+| L816 | BV | 26 | U1119 | "Bouvet Island" "naturskadeforsikring" |
+| L817 | BV | 27 | U1120 | "Bouvet Island" "arbeidsmiljø" |
+| L818 | BV | 28 | U1121 | "Bouvet Island" "kontinuitetsplanlegging" |
+| L819 | BV | 30 | U1122 | "Bouvet Island" "kunstig intelligens" |
+| L820 | SJ | 1 | U1123 | "Svalbard and Jan Mayen Islands" "voldsforebygging" |
+| L821 | SJ | 2 | U1124 | "Svalbard and Jan Mayen Islands" "valgresultater" |
+| L822 | SJ | 3 | U1125 | "Svalbard and Jan Mayen Islands" "arbeidskonflikter" |
+| L823 | SJ | 4 | U1126 | "Svalbard and Jan Mayen Islands" "kriminalstatistikk" |
+| L824 | SJ | 5 | U1127 | "Svalbard and Jan Mayen Islands" "foretaksregister" |
+| L825 | SJ | 6 | U1128 | "Svalbard and Jan Mayen Islands" "domstol" |
+| L826 | SJ | 7 | U1129 | "Svalbard and Jan Mayen Islands" "finansiell stabilitet" |
+| L827 | SJ | 8 | U1130 | "Svalbard and Jan Mayen Islands" "diplomatisk protokoll" |
+| L828 | SJ | 11 | U1131 | "Svalbard and Jan Mayen Islands" "jernbane" |
+| L829 | SJ | 12 | U1132 | "Svalbard and Jan Mayen Islands" "infrastruktur beredskap" |
+| L830 | SJ | 14 | U1133 | "Svalbard and Jan Mayen Islands" "folkehelse" |
+| L831 | SJ | 16 | U1134 | "Svalbard and Jan Mayen Islands" "telekommunikasjon" |
+| L832 | SJ | 17 | U1135 | "Svalbard and Jan Mayen Islands" "utenrikshandel" |
+| L833 | SJ | 19 | U1136 | "Svalbard and Jan Mayen Islands" "byggetillatelse" |
+| L834 | SJ | 20 | U1137 | "Svalbard and Jan Mayen Islands" "arrangement sikkerhet" |
+| L835 | SJ | 21 | U1138 | "Svalbard and Jan Mayen Islands" "desinformasjon" |
+| L836 | SJ | 22 | U1139 | "Svalbard and Jan Mayen Islands" "kildekritikk" |
+| L837 | SJ | 23 | U1140 | "Svalbard and Jan Mayen Islands" "lovgivning" |
+| L838 | SJ | 25 | U1141 | "Svalbard and Jan Mayen Islands" "vær" |
+| L839 | SJ | 26 | U1142 | "Svalbard and Jan Mayen Islands" "naturskadeforsikring" |
+| L840 | SJ | 27 | U1143 | "Svalbard and Jan Mayen Islands" "arbeidsmiljø" |
+| L841 | SJ | 28 | U1144 | "Svalbard and Jan Mayen Islands" "kontinuitetsplanlegging" |
+| L842 | SJ | 29 | U1145 | "Svalbard and Jan Mayen Islands" "evaluering flom" |
+| L843 | SJ | 30 | U1146 | "Svalbard and Jan Mayen Islands" "kunstig intelligens" |
+| L844 | DK | 1 | U1147 | "Denmark" "vold forebyggelse" |
+| L845 | DK | 21 | U1148 | "Denmark" "desinformation" |
+| L846 | DK | 22 | U1149 | "Denmark" "kildekritik" |
+| L847 | DK | 26 | U1150 | "Denmark" "naturskadeforsikring" |
+| L848 | DK | 28 | U1151 | "Denmark" "kontinuitetsplanlægning" |
+| L849 | DK | 29 | U1152 | "Denmark" "evaluering oversvømmelse" |
+| L850 | GL | 7 | U1153 | "Greenland" "finansiel stabilitet" |
+| L851 | GL | 8 | U1154 | "Greenland" "diplomatisk protokol" |
+| L852 | GL | 10 | U1155 | "Greenland" "havn" |
+| L853 | GL | 11 | U1156 | "Greenland" "jernbane" |
+| L854 | GL | 12 | U1157 | "Greenland" "infrastruktur beredskab" |
+| L855 | GL | 19 | U1158 | "Greenland" "byggetilladelse" |
+| L856 | GL | 20 | U1159 | "Greenland" "arrangement tilladelse" |
+| L857 | GL | 21 | U1160 | "Greenland" "desinformation" |
+| L858 | GL | 22 | U1161 | "Greenland" "kildekritik" |
+| L859 | GL | 24 | U1162 | "Greenland" "folketælling" |
+| L860 | GL | 26 | U1163 | "Greenland" "naturskadeforsikring" |
+| L861 | GL | 28 | U1164 | "Greenland" "kontinuitetsplanlægning" |
+| L862 | GL | 29 | U1165 | "Greenland" "evaluering oversvømmelse" |
+| L863 | GL | 30 | U1166 | "Greenland" "kunstig intelligens" |
+| L864 | FO | 1 | U1167 | "Faroe Islands" "vold forebyggelse" |
+| L865 | FO | 4 | U1168 | "Faroe Islands" "kriminalstatistik" |
+| L866 | FO | 7 | U1169 | "Faroe Islands" "finansiel stabilitet" |
+| L867 | FO | 11 | U1170 | "Faroe Islands" "jernbane" |
+| L868 | FO | 12 | U1171 | "Faroe Islands" "infrastruktur beredskab" |
+| L869 | FO | 13 | U1172 | "Faroe Islands" "miljøovervågning" |
+| L870 | FO | 14 | U1173 | "Faroe Islands" "folkesundhed" |
+| L871 | FO | 15 | U1174 | "Faroe Islands" "beredskab" |
+| L872 | FO | 18 | U1175 | "Faroe Islands" "drikkevand" |
+| L873 | FO | 19 | U1176 | "Faroe Islands" "byggetilladelse" |
+| L874 | FO | 20 | U1177 | "Faroe Islands" "arrangement tilladelse" |
+| L875 | FO | 21 | U1178 | "Faroe Islands" "desinformation" |
+| L876 | FO | 22 | U1179 | "Faroe Islands" "kildekritik" |
+| L877 | FO | 26 | U1180 | "Faroe Islands" "naturskadeforsikring" |
+| L878 | FO | 27 | U1181 | "Faroe Islands" "arbejdsmiljø" |
+| L879 | FO | 28 | U1182 | "Faroe Islands" "kontinuitetsplanlægning" |
+| L880 | FO | 29 | U1183 | "Faroe Islands" "evaluering oversvømmelse" |
+| L881 | FO | 30 | U1184 | "Faroe Islands" "kunstig intelligens" |
+| L882 | SE | 12 | U1185 | "Sweden" "infrastruktur beredskap" |
+| L883 | SE | 18 | U1186 | "Sweden" "dricksvatten" |
+| L884 | SE | 26 | U1187 | "Sweden" "naturskador försäkring" |
+| L885 | SE | 29 | U1188 | "Sweden" "utvärdering översvämning" |
+| L886 | AX | 1 | U1189 | "Åland Islands" "våldsprevention" |
+| L887 | AX | 2 | U1190 | "Åland Islands" "valresultat" |
+| L888 | AX | 3 | U1191 | "Åland Islands" "arbetskonflikter" |
+| L889 | AX | 4 | U1192 | "Åland Islands" "brottsstatistik" |
+| L890 | AX | 5 | U1193 | "Åland Islands" "företagsregister" |
+| L891 | AX | 6 | U1194 | "Åland Islands" "rättspraxis" |
+| L892 | AX | 7 | U1195 | "Åland Islands" "finansiell stabilitet" |
+| L893 | AX | 8 | U1196 | "Åland Islands" "diplomatiskt protokoll" |
+| L894 | AX | 11 | U1197 | "Åland Islands" "järnväg" |
+| L895 | AX | 12 | U1198 | "Åland Islands" "infrastruktur beredskap" |
+| L896 | AX | 13 | U1199 | "Åland Islands" "miljöövervakning" |
+| L897 | AX | 14 | U1200 | "Åland Islands" "folkhälsa" |
+| L898 | AX | 15 | U1201 | "Åland Islands" "krisberedskap" |
+| L899 | AX | 19 | U1202 | "Åland Islands" "bygglov" |
+| L900 | AX | 20 | U1203 | "Åland Islands" "evenemang säkerhet" |
+| L901 | AX | 21 | U1204 | "Åland Islands" "desinformation" |
+| L902 | AX | 22 | U1205 | "Åland Islands" "källkritik" |
+| L903 | AX | 26 | U1206 | "Åland Islands" "naturskador försäkring" |
+| L904 | AX | 27 | U1207 | "Åland Islands" "arbetsmiljö" |
+| L905 | AX | 28 | U1208 | "Åland Islands" "kontinuitetshantering" |
+| L906 | AX | 29 | U1209 | "Åland Islands" "utvärdering översvämning" |
+| L907 | AX | 30 | U1210 | "Åland Islands" "artificiell intelligens" |
+| L908 | ET | 5 | U1211 | "Ethiopia" "ንግድ ምዝገባ" |
+| L909 | ET | 28 | U1212 | "Ethiopia" "የሥራ ቀጣይነት" |
+| L910 | SO | 11 | U1213 | "Somalia" "tareen" |
+| L911 | SO | 22 | U1214 | "Somalia" "aqoonta warbaahinta" |
+| L912 | SO | 28 | U1215 | "Somalia" "joogtaynta ganacsiga" |
+| L913 | CN | 4 | U1216 | "China" "犯罪统计" |
+| L914 | CN | 12 | U1217 | "China" "基础设施韧性" |
+| L915 | MO | 1 | U1218 | "Macao" "預防暴力" |
+| L916 | MO | 19 | U1219 | "Macao" "建築准照" |
+| L917 | MO | 21 | U1220 | "Macao" "謠言" |
+| L918 | MO | 22 | U1221 | "Macao" "媒體素養" |
+| L919 | MO | 26 | U1222 | "Macao" "災害保險" |
+| L920 | MO | 29 | U1223 | "Macao" "颱風檢討" |
+| L921 | KP | 1 | U1224 | "Democratic People's Republic of Korea" "폭력예방" |
+| L922 | KP | 3 | U1225 | "Democratic People's Republic of Korea" "로동쟁의" |
+| L923 | KP | 4 | U1226 | "Democratic People's Republic of Korea" "범죄통계" |
+| L924 | KP | 5 | U1227 | "Democratic People's Republic of Korea" "기업등록" |
+| L925 | KP | 7 | U1228 | "Democratic People's Republic of Korea" "금융안정" |
+| L926 | KP | 11 | U1229 | "Democratic People's Republic of Korea" "철도운수" |
+| L927 | KP | 12 | U1230 | "Democratic People's Republic of Korea" "하부구조" |
+| L928 | KP | 17 | U1231 | "Democratic People's Republic of Korea" "무역통계" |
+| L929 | KP | 19 | U1232 | "Democratic People's Republic of Korea" "건설허가" |
+| L930 | KP | 20 | U1233 | "Democratic People's Republic of Korea" "대중행사" |
+| L931 | KP | 21 | U1234 | "Democratic People's Republic of Korea" "허위정보" |
+| L932 | KP | 22 | U1235 | "Democratic People's Republic of Korea" "미디어교육" |
+| L933 | KP | 26 | U1236 | "Democratic People's Republic of Korea" "재해보험" |
+| L934 | KP | 27 | U1237 | "Democratic People's Republic of Korea" "로동안전" |
+| L935 | KP | 28 | U1238 | "Democratic People's Republic of Korea" "업무연속성" |
+| L936 | JP | 29 | U1239 | "Japan" "災害検証" |
+| L937 | MN | 26 | U1240 | "Mongolia" "гамшгийн даатгал" |
+| L938 | KR | 12 | U1241 | "Republic of Korea" "기반시설 안전" |
+| L939 | KR | 21 | U1242 | "Republic of Korea" "허위정보" |
+| L940 | KR | 26 | U1243 | "Republic of Korea" "풍수해보험" |
+| L941 | KR | 28 | U1244 | "Republic of Korea" "업무연속성" |
+| L942 | BN | 11 | U1245 | "Brunei" "kereta api" |
+| L943 | BN | 22 | U1246 | "Brunei" "literasi media" |
+| L944 | BN | 26 | U1247 | "Brunei" "insurans bencana" |
+| L945 | KH | 28 | U1248 | "Cambodia" "និរន្តរភាពអាជីវកម្ម" |
+| L946 | LA | 20 | U1249 | "Laos" "ການຈັດງານ" |
+| L947 | LA | 22 | U1250 | "Laos" "ສື່ມວນຊົນ" |
+| L948 | MM | 5 | U1251 | "Myanmar" "ကုမ္ပဏီမှတ်ပုံတင်" |
+| L949 | MM | 12 | U1252 | "Myanmar" "အခြေခံအဆောက်အအုံ" |
+| L950 | MM | 28 | U1253 | "Myanmar" "လုပ်ငန်းဆက်လက်" |
+| L951 | TH | 5 | U1254 | "Thailand" "จดทะเบียนธุรกิจ" |
+| L952 | AF | 12 | U1255 | "Afghanistan" "زیربنا" |
+| L953 | AF | 21 | U1256 | "Afghanistan" "اخبار جعلی" |
+| L954 | AF | 24 | U1257 | "Afghanistan" "سرشماری" |
+| L955 | AF | 26 | U1258 | "Afghanistan" "بیمه حوادث" |
+| L956 | BD | 7 | U1259 | "Bangladesh" "আর্থিক স্থিতিশীলতা" |
+| L957 | BD | 28 | U1260 | "Bangladesh" "ব্যবসার ধারাবাহিকতা" |
+| L958 | IR | 5 | U1261 | "Iran" "ثبت شرکت" |
+| L959 | IR | 10 | U1262 | "Iran" "بنادر" |
+| L960 | IR | 21 | U1263 | "Iran" "اخبار جعلی" |
+| L961 | IR | 22 | U1264 | "Iran" "سواد رسانه" |
+| L962 | NP | 10 | U1265 | "Nepal" "बन्दरगाह" |
+| L963 | NP | 11 | U1266 | "Nepal" "रेलमार्ग" |
+| L964 | AM | 10 | U1267 | "Armenia" "նավահանգիստ" |
+| L965 | AM | 11 | U1268 | "Armenia" "երկաթուղի" |
+| L966 | AM | 28 | U1269 | "Armenia" "գործունեության անընդհատություն" |
+| L967 | AZ | 1 | U1270 | "Azerbaijan" "zorakılığın qarşısının" |
+| L968 | CY | 11 | U1271 | "Cyprus" "σιδηρόδρομος" |
+| L969 | CY | 22 | U1272 | "Cyprus" "παιδεία στα" μέσα |
+| L970 | CY | 28 | U1273 | "Cyprus" "επιχειρησιακή συνέχεια" |
+| L971 | CY | 29 | U1274 | "Cyprus" "αποτίμηση καταστροφών" |
+| L972 | GE | 28 | U1275 | "Georgia" "უწყვეტობის გეგმა" |
+| L973 | IL | 11 | U1276 | "Israel" "רכבת" |
+| L974 | IL | 22 | U1277 | "Israel" "אוריינות תקשורת" |
+| L975 | BG | 28 | U1278 | "Bulgaria" "непрекъсваемост дейността" |
+| L976 | HU | 1 | U1279 | "Hungary" "erőszak megelőzés" |
+| L977 | HU | 22 | U1280 | "Hungary" "médiatudatosság" |
+| L978 | MD | 3 | U1281 | "Moldova" "conflicte muncă" |
+| L979 | SK | 19 | U1282 | "Slovakia" "stavebné povolenie" |
+| L980 | SK | 26 | U1283 | "Slovakia" "poistenie povodne" |
+| L981 | SK | 29 | U1284 | "Slovakia" "vyhodnotenie povodní" |
+| L982 | EE | 1 | U1285 | "Estonia" "vägivalla ennetamine" |
+| L983 | EE | 10 | U1286 | "Estonia" "sadam" |
+| L984 | EE | 19 | U1287 | "Estonia" "ehitusluba" |
+| L985 | EE | 22 | U1288 | "Estonia" "meediapädevus" |
+| L986 | EE | 28 | U1289 | "Estonia" "toimepidevus" |
+| L987 | EE | 29 | U1290 | "Estonia" "üleujutuse tagajärjed" |
+| L988 | FI | 12 | U1291 | "Finland" "infrastruktuuri" |
+| L989 | FI | 21 | U1292 | "Finland" "disinformaatio" |
+| L990 | FI | 24 | U1293 | "Finland" "väestönlaskenta" |
+| L991 | FI | 26 | U1294 | "Finland" "tulvavakuutus" |
+| L992 | FI | 29 | U1295 | "Finland" "tulva arviointi" |
+| L993 | IS | 11 | U1296 | "Iceland" "járnbrautir" |
+| L994 | IS | 21 | U1297 | "Iceland" "upplýsingaóreiða" |
+| L995 | IS | 22 | U1298 | "Iceland" "fjölmiðlalæsi" |
+| L996 | IS | 29 | U1299 | "Iceland" "mat náttúruhamfara" |
+| L997 | LV | 29 | U1300 | "Latvia" "plūdu sekas" |
+| L998 | LT | 7 | U1301 | "Lithuania" "finansinis stabilumas" |
+| L999 | LT | 28 | U1302 | "Lithuania" "veiklos tęstinumas" |
+| L1000 | AL | 21 | U1303 | "Albania" "dezinformimi" |
+| L1001 | AD | 11 | U1304 | "Andorra" "ferrocarril" |
+| L1002 | AD | 19 | U1305 | "Andorra" "llicència obres" |
+| L1003 | AD | 28 | U1306 | "Andorra" "continuïtat activitat" |
+| L1004 | BA | 10 | U1307 | "Bosnia and Herzegovina" "luka" |
+| L1005 | BA | 19 | U1308 | "Bosnia and Herzegovina" "građevinska dozvola" |
+| L1006 | BA | 21 | U1309 | "Bosnia and Herzegovina" "dezinformacije" |
+| L1007 | BA | 24 | U1310 | "Bosnia and Herzegovina" "popis stanovništva" |
+| L1008 | ME | 28 | U1311 | "Montenegro" "kontinuitet poslovanja" |
+| L1009 | ME | 29 | U1312 | "Montenegro" "procjena štete" |
+| L1010 | RS | 28 | U1313 | "Serbia" "континуитет пословања" |
+| L1011 | SI | 28 | U1314 | "Slovenia" "neprekinjeno poslovanje" |
+| D1 | IO | 29 | U21 | site:gdacs.org/report.aspx "British Indian Ocean Territory" earthquake flood tropical cyclone overall |
+| D2 | MU | 29 | U37 | site:gdacs.org/report.aspx "Mauritius" earthquake flood tropical cyclone overall |
+| D3 | SH | 29 | U86 | site:gdacs.org/report.aspx "Saint Helena" earthquake flood tropical cyclone overall |
+| D4 | AI | 29 | U98 | site:gdacs.org/report.aspx "Anguilla" earthquake flood tropical cyclone overall |
+| D5 | VG | 29 | U126 | site:gdacs.org/report.aspx "British Virgin Islands" earthquake flood tropical cyclone overall |
+| D6 | FK | 29 | U205 | site:gdacs.org/report.aspx "Falkland Islands" earthquake flood tropical cyclone overall |
+| D7 | GS | 29 | U226 | site:gdacs.org/report.aspx "South Georgia and the South Sandwich Islands" earthquake flood tropical cyclone overall |
+| D8 | BM | 29 | U233 | site:gdacs.org/report.aspx "Bermuda" earthquake flood tropical cyclone overall |
+| D9 | CA | 29 | U234 | site:gdacs.org/report.aspx "Canada" earthquake flood tropical cyclone overall |
+| D10 | AQ | 29 | U252 | site:gdacs.org/report.aspx "Antarctica" earthquake flood tropical cyclone overall |
+| D11 | HK | 29 | U254 | site:gdacs.org/report.aspx "Hong Kong" earthquake flood tropical cyclone overall |
+| D12 | GG | 29 | U278 | site:gdacs.org/report.aspx "Guernsey" earthquake flood tropical cyclone overall |
+| D13 | IE | 29 | U283 | site:gdacs.org/report.aspx "Ireland" earthquake flood tropical cyclone overall |
+| D14 | IM | 29 | U292 | site:gdacs.org/report.aspx "Isle of Man" earthquake flood tropical cyclone overall |
+| D15 | GI | 29 | U307 | site:gdacs.org/report.aspx "Gibraltar" earthquake flood tropical cyclone overall |
+| D16 | MT | 29 | U313 | site:gdacs.org/report.aspx "Malta" earthquake flood tropical cyclone overall |
+| D17 | AU | 29 | U316 | site:gdacs.org/report.aspx "Australia" earthquake flood tropical cyclone overall |
+| D18 | HM | 29 | U367 | site:gdacs.org/report.aspx "Heard Island and McDonald Islands" earthquake flood tropical cyclone overall |
+| D19 | NF | 29 | U382 | site:gdacs.org/report.aspx "Norfolk Island" earthquake flood tropical cyclone overall |
+| D20 | GU | 29 | U405 | site:gdacs.org/report.aspx "Guam" earthquake flood tropical cyclone overall |
+| D21 | NR | 29 | U438 | site:gdacs.org/report.aspx "Nauru" earthquake flood tropical cyclone overall |
+| D22 | CK | 29 | U510 | site:gdacs.org/report.aspx "Cook Islands" earthquake flood tropical cyclone overall |
+| D23 | NU | 29 | U521 | site:gdacs.org/report.aspx "Niue" earthquake flood tropical cyclone overall |
+| D24 | PN | 29 | U540 | site:gdacs.org/report.aspx "Pitcairn" earthquake flood tropical cyclone overall |
+| D25 | TK | 29 | U556 | site:gdacs.org/report.aspx "Tokelau" earthquake flood tropical cyclone overall |
+| D26 | TV | 29 | U572 | site:gdacs.org/report.aspx "Tuvalu" earthquake flood tropical cyclone overall |
+| D27 | YT | 29 | U623 | site:gdacs.org/report.aspx "Mayotte" earthquake flood tropical cyclone overall |
+| D28 | GA | 29 | U660 | site:gdacs.org/report.aspx "Gabon" earthquake flood tropical cyclone overall |
+| D29 | GN | 29 | U678 | site:gdacs.org/report.aspx "Guinea" earthquake flood tropical cyclone overall |
+| D30 | GP | 29 | U703 | site:gdacs.org/report.aspx "Guadeloupe" earthquake flood tropical cyclone overall |
+| D31 | MQ | 29 | U721 | site:gdacs.org/report.aspx "Martinique" earthquake flood tropical cyclone overall |
+| D32 | GF | 29 | U765 | site:gdacs.org/report.aspx "French Guiana" earthquake flood tropical cyclone overall |
+| D33 | PM | 29 | U779 | site:gdacs.org/report.aspx "Saint Pierre and Miquelon" earthquake flood tropical cyclone overall |
+| D34 | BE | 29 | U787 | site:gdacs.org/report.aspx "Belgium" earthquake flood tropical cyclone overall |
+| D35 | LU | 29 | U792 | site:gdacs.org/report.aspx "Luxembourg" earthquake flood tropical cyclone overall |
+| D36 | MC | 29 | U798 | site:gdacs.org/report.aspx "Monaco" earthquake flood tropical cyclone overall |
+| D37 | NC | 29 | U807 | site:gdacs.org/report.aspx "New Caledonia" earthquake flood tropical cyclone overall |
+| D38 | PF | 29 | U818 | site:gdacs.org/report.aspx "French Polynesia" earthquake flood tropical cyclone overall |
+| D39 | WF | 29 | U830 | site:gdacs.org/report.aspx "Wallis and Futuna Islands" earthquake flood tropical cyclone overall |
+| D40 | GQ | 29 | U841 | site:gdacs.org/report.aspx "Equatorial Guinea" earthquake flood tropical cyclone overall |
+| D41 | ST | 29 | U913 | site:gdacs.org/report.aspx "Sao Tome and Principe" earthquake flood tropical cyclone overall |
+| D42 | BR | 29 | U926 | site:gdacs.org/report.aspx "Brazil" earthquake flood tropical cyclone overall |
+| D43 | EH | 29 | U956 | site:gdacs.org/report.aspx "Western Sahara" earthquake flood tropical cyclone overall |
+| D44 | JO | 29 | U966 | site:gdacs.org/report.aspx "Jordan" earthquake flood tropical cyclone overall |
+| D45 | KW | 29 | U973 | site:gdacs.org/report.aspx "Kuwait" earthquake flood tropical cyclone overall |
+| D46 | OM | 29 | U981 | site:gdacs.org/report.aspx "Oman" earthquake flood tropical cyclone overall |
+| D47 | SA | 29 | U987 | site:gdacs.org/report.aspx "Saudi Arabia" earthquake flood tropical cyclone overall |
+| D48 | AT | 29 | U1055 | site:gdacs.org/report.aspx "Austria" earthquake flood tropical cyclone overall |
+| D49 | KG | 29 | U1063 | site:gdacs.org/report.aspx "Kyrgyzstan" earthquake flood tropical cyclone overall |
+| D50 | UZ | 29 | U1072 | site:gdacs.org/report.aspx "Uzbekistan" earthquake flood tropical cyclone overall |
+| D51 | BY | 29 | U1076 | site:gdacs.org/report.aspx "Belarus" earthquake flood tropical cyclone overall |
+| D52 | VA | 29 | U1085 | site:gdacs.org/report.aspx "Holy See" earthquake flood tropical cyclone overall |
+| D53 | SM | 29 | U1094 | site:gdacs.org/report.aspx "San Marino" earthquake flood tropical cyclone overall |
+| D54 | NO | 29 | U1100 | site:gdacs.org/report.aspx "Norway" earthquake flood tropical cyclone overall |
+| D55 | SJ | 29 | U1145 | site:gdacs.org/report.aspx "Svalbard and Jan Mayen Islands" earthquake flood tropical cyclone overall |
+| D56 | DK | 29 | U1152 | site:gdacs.org/report.aspx "Denmark" earthquake flood tropical cyclone overall |
+| D57 | GL | 29 | U1165 | site:gdacs.org/report.aspx "Greenland" earthquake flood tropical cyclone overall |
+| D58 | FO | 29 | U1183 | site:gdacs.org/report.aspx "Faroe Islands" earthquake flood tropical cyclone overall |
+| D59 | SE | 29 | U1188 | site:gdacs.org/report.aspx "Sweden" earthquake flood tropical cyclone overall |
+| D60 | AX | 29 | U1209 | site:gdacs.org/report.aspx "Åland Islands" earthquake flood tropical cyclone overall |
+| D61 | MO | 29 | U1223 | site:gdacs.org/report.aspx "Macao" earthquake flood tropical cyclone overall |
+| D62 | JP | 29 | U1239 | site:gdacs.org/report.aspx "Japan" earthquake flood tropical cyclone overall |
+| D63 | CY | 29 | U1274 | site:gdacs.org/report.aspx "Cyprus" earthquake flood tropical cyclone overall |
+| D64 | SK | 29 | U1284 | site:gdacs.org/report.aspx "Slovakia" earthquake flood tropical cyclone overall |
+| D65 | EE | 29 | U1290 | site:gdacs.org/report.aspx "Estonia" earthquake flood tropical cyclone overall |
+| D66 | FI | 29 | U1295 | site:gdacs.org/report.aspx "Finland" earthquake flood tropical cyclone overall |
+| D67 | IS | 29 | U1299 | site:gdacs.org/report.aspx "Iceland" earthquake flood tropical cyclone overall |
+| D68 | LV | 29 | U1300 | site:gdacs.org/report.aspx "Latvia" earthquake flood tropical cyclone overall |
+| D69 | ME | 29 | U1312 | site:gdacs.org/report.aspx "Montenegro" earthquake flood tropical cyclone overall |
+
+#### Primary queries and outcomes
+
+| Query | W07 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| U1 | T1 | IO | 1 | "British Indian Ocean Territory" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U2 | T2 | IO | 2 | "British Indian Ocean Territory" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U3 | T4 | IO | 4 | "British Indian Ocean Territory" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U4 | T5 | IO | 5 | "British Indian Ocean Territory" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U5 | T6 | IO | 7 | "British Indian Ocean Territory" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U6 | T7 | IO | 8 | "British Indian Ocean Territory" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U7 | T8 | IO | 11 | "British Indian Ocean Territory" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U8 | T9 | IO | 12 | "British Indian Ocean Territory" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U9 | T10 | IO | 13 | "British Indian Ocean Territory" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U10 | T11 | IO | 14 | "British Indian Ocean Territory" health systems site:who.int OR site:paho.org | – | – |
+| U11 | T12 | IO | 15 | "British Indian Ocean Territory" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U12 | T13 | IO | 17 | "British Indian Ocean Territory" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U13 | T14 | IO | 19 | "British Indian Ocean Territory" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U14 | T15 | IO | 20 | "British Indian Ocean Territory" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U15 | T16 | IO | 21 | "British Indian Ocean Territory" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U16 | T17 | IO | 22 | "British Indian Ocean Territory" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U17 | T18 | IO | 24 | "British Indian Ocean Territory" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U18 | T19 | IO | 26 | "British Indian Ocean Territory" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U19 | T20 | IO | 27 | "British Indian Ocean Territory" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U20 | T21 | IO | 28 | "British Indian Ocean Territory" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U21 | T22 | IO | 29 | "British Indian Ocean Territory" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-086-5A4725C2CA83 DA8-086-6C7EDB6B79EB | – |
+| U22 | T23 | IO | 30 | "British Indian Ocean Territory" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U23 | T24 | ER | 1 | "Eritrea" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-232-A2416A94EB44 | – |
+| U24 | T25 | ER | 5 | "Eritrea" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U25 | T27 | ER | 7 | "Eritrea" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U26 | T28 | ER | 11 | "Eritrea" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U27 | T29 | ER | 12 | "Eritrea" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U28 | T30 | ER | 15 | "Eritrea" disaster management civil protection site:ifrc.org OR site:undrr.org | DA8-232-1F8131F19C39 | – |
+| U29 | T32 | ER | 20 | "Eritrea" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U30 | T33 | ER | 22 | "Eritrea" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U31 | T34 | ER | 26 | "Eritrea" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-232-549FAFC3640E DA8-232-723052D12A6E DA8-232-9CCAA55BC90E DA8-232-C89F502C5510 |
+| U32 | T35 | ER | 27 | "Eritrea" occupational safety and health site:ilo.org OR site:who.int | – | DA8-232-7B9AFB4EBA81 |
+| U33 | T36 | ER | 28 | "Eritrea" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-232-398DD18E4C02 DA8-232-7B9AFB4EBA81 DA8-232-E79811A71309 |
+| U34 | T37 | MW | 20 | "Malawi" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | DA8-454-24028CA3C93C | – |
+| U35 | T38 | MU | 1 | "Mauritius" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-480-B32B33D10CC4 | – |
+| U36 | T41 | MU | 22 | "Mauritius" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U37 | T43 | MU | 29 | "Mauritius" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-480-0CC9BAB6B8E6 DA8-480-15D4978640D5 DA8-480-500B4A02F2DB | – |
+| U38 | T44 | RW | 7 | "Rwanda" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-646-5D5E45445581 DA8-646-B76A01F41D03 DA8-646-ED34F1F35F02 | DA8-646-C6004CAF5674 DA8-646-D318B523BA69 |
+| U39 | T47 | RW | 22 | "Rwanda" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U40 | T48 | SC | 1 | "Seychelles" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-690-50DF4131B6C4 DA8-690-51DF106F7D72 | – |
+| U41 | T49 | SC | 11 | "Seychelles" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U42 | T50 | SC | 20 | "Seychelles" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U43 | T51 | SC | 22 | "Seychelles" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U44 | T52 | SC | 28 | "Seychelles" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-690-283A58A2CEAF | – |
+| U45 | T53 | SC | 30 | "Seychelles" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | DA8-690-45052BC2ECBF | DA8-690-AD8F80D9EB6A |
+| U46 | T55 | SS | 10 | "South Sudan" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | – |
+| U47 | T56 | SS | 11 | "South Sudan" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U48 | T58 | SS | 17 | "South Sudan" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U49 | T60 | SS | 28 | "South Sudan" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-728-A8098F7B101F DA8-728-CA1DE4FF0985 | – |
+| U50 | T61 | ZM | 12 | "Zambia" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U51 | T63 | ZM | 22 | "Zambia" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U52 | T65 | ZW | 5 | "Zimbabwe" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-716-58B69C023100 DA8-716-96A6D5276611 |
+| U53 | T70 | ZW | 22 | "Zimbabwe" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | DA8-716-4A57D8D37269 | – |
+| U54 | T71 | ZW | 28 | "Zimbabwe" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-716-D8249550D9D6 DA8-716-E80F67DDBA9C | – |
+| U55 | T73 | BW | 11 | "Botswana" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | DA8-072-A862CF5B7D11 | – |
+| U56 | T74 | BW | 12 | "Botswana" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U57 | T76 | BW | 26 | "Botswana" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-072-3EA9DCC0C7E3 DA8-072-6A03EEFFD4FF DA8-072-B0F79F9253E9 DA8-072-C0E676BFCC90 SP-072-7351DCDCA0E3 |
+| U58 | T78 | SZ | 11 | "Eswatini" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U59 | T79 | SZ | 12 | "Eswatini" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U60 | T80 | SZ | 19 | "Eswatini" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | DA8-748-1BA7DE7F2CD2 | – |
+| U61 | T81 | SZ | 20 | "Eswatini" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U62 | T82 | SZ | 22 | "Eswatini" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U63 | T84 | SZ | 28 | "Eswatini" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-748-3AC1BE7C8561 DA8-748-93CA5EA4F750 | – |
+| U64 | T87 | LS | 12 | "Lesotho" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | DA8-426-E5B70A3A7BB6 | – |
+| U65 | T89 | NA | 10 | "Namibia" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-516-F04C68BA7264 | – |
+| U66 | T90 | NA | 11 | "Namibia" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-516-43679F39EC1C |
+| U67 | T93 | NA | 21 | "Namibia" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | DA8-516-251B4376648A | – |
+| U68 | T94 | NA | 28 | "Namibia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U69 | T96 | GM | 7 | "Gambia" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-270-618A64A9C488 | DA8-270-05D134E746C8 |
+| U70 | T97 | GM | 11 | "Gambia" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U71 | T98 | GM | 12 | "Gambia" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U72 | T100 | GM | 20 | "Gambia" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U73 | T105 | GH | 26 | "Ghana" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | DA8-288-1363AF06D227 | DA8-288-1A9C52B7BBCC DA8-288-A58A03579E5A DA8-288-E71C2ADF5EFB DA8-288-F1727283C47F |
+| U74 | T108 | LR | 12 | "Liberia" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U75 | T110 | LR | 26 | "Liberia" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-430-DFCA1820FAF2 |
+| U76 | T112 | NG | 10 | "Nigeria" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-566-301D6B6B5B52 DA8-566-37428D402BFF DA8-566-F090A18F47E9 | – |
+| U77 | T113 | NG | 12 | "Nigeria" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U78 | T114 | SH | 3 | "Saint Helena" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U79 | T115 | SH | 8 | "Saint Helena" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U80 | T116 | SH | 11 | "Saint Helena" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U81 | T117 | SH | 20 | "Saint Helena" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U82 | T118 | SH | 21 | "Saint Helena" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U83 | T119 | SH | 22 | "Saint Helena" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U84 | T120 | SH | 26 | "Saint Helena" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-654-0E0536014374 DA8-654-422F92F777D7 DA8-654-5E1CB6F42981 DA8-654-86CCB57D3ACE DA8-654-916756A0DE90 DA8-654-CF36430435CC |
+| U85 | T121 | SH | 27 | "Saint Helena" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U86 | T122 | SH | 29 | "Saint Helena" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-654-145F4F0DA0E1 DA8-654-18ABCB4C2352 DA8-654-2F7569549418 DA8-654-3FEB874A8E6C DA8-654-500F64130FDA DA8-654-742FA8EC1B40 DA8-654-94A05A73ED4C DA8-654-AE93C229A010 DA8-654-C6B5DC1A06EF DA8-654-FAE4E3AEA213 | DA8-654-0E0536014374 DA8-654-916756A0DE90 DA8-654-CF36430435CC |
+| U87 | T123 | SH | 30 | "Saint Helena" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U88 | T124 | SL | 3 | "Sierra Leone" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U89 | T125 | SL | 12 | "Sierra Leone" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | DA8-694-894C266541C7 | – |
+| U90 | T127 | AI | 8 | "Anguilla" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U91 | T128 | AI | 11 | "Anguilla" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U92 | T129 | AI | 13 | "Anguilla" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U93 | T131 | AI | 18 | "Anguilla" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U94 | T132 | AI | 21 | "Anguilla" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U95 | T133 | AI | 22 | "Anguilla" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U96 | T134 | AI | 27 | "Anguilla" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U97 | T135 | AI | 28 | "Anguilla" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U98 | T136 | AI | 29 | "Anguilla" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-660-2A0968546538 DA8-660-9122469EB56D | – |
+| U99 | T138 | AG | 1 | "Antigua and Barbuda" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-028-B1DC834B21B6 | – |
+| U100 | T139 | AG | 11 | "Antigua and Barbuda" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U101 | T140 | AG | 12 | "Antigua and Barbuda" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U102 | T141 | AG | 21 | "Antigua and Barbuda" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U103 | T142 | AG | 22 | "Antigua and Barbuda" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U104 | T143 | AG | 27 | "Antigua and Barbuda" occupational safety and health site:ilo.org OR site:who.int | DA8-028-CB6A51E2390A DA8-028-F7CD4B712A99 | – |
+| U105 | T146 | BS | 11 | "Bahamas" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U106 | T147 | BS | 12 | "Bahamas" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U107 | T149 | BS | 21 | "Bahamas" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U108 | T150 | BS | 22 | "Bahamas" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U109 | T151 | BB | 1 | "Barbados" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-052-DCB646223C7D | – |
+| U110 | T153 | BB | 11 | "Barbados" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U111 | T154 | BB | 22 | "Barbados" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U112 | T155 | BB | 26 | "Barbados" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | DA8-052-93A9ED2F1A8B | DA8-052-219ABB0CAF8E SP-052-7508FEFD475D |
+| U113 | T157 | BB | 30 | "Barbados" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | DA8-052-4B40C06F3B75 |
+| U114 | T158 | VG | 2 | "British Virgin Islands" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U115 | T159 | VG | 3 | "British Virgin Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U116 | T160 | VG | 4 | "British Virgin Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U117 | T161 | VG | 8 | "British Virgin Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | DA8-092-6A646B9A25D2 | – |
+| U118 | T162 | VG | 11 | "British Virgin Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U119 | T163 | VG | 13 | "British Virgin Islands" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U120 | T164 | VG | 16 | "British Virgin Islands" digital connectivity site:itu.int OR site:internetsociety.org | DA8-092-3D410FD35E3F | – |
+| U121 | T165 | VG | 20 | "British Virgin Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U122 | T166 | VG | 21 | "British Virgin Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U123 | T167 | VG | 22 | "British Virgin Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U124 | T168 | VG | 27 | "British Virgin Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U125 | T169 | VG | 28 | "British Virgin Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | RG-092-EDE19B1A19DA | – |
+| U126 | T170 | VG | 29 | "British Virgin Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-092-0F178149AC40 DA8-092-431C1BEFF3D4 DA8-092-A232EE6073A5 | – |
+| U127 | T173 | KY | 8 | "Cayman Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U128 | T174 | KY | 11 | "Cayman Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U129 | T176 | KY | 20 | "Cayman Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U130 | T177 | KY | 22 | "Cayman Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U131 | T178 | KY | 27 | "Cayman Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U132 | T179 | DM | 11 | "Dominica" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U133 | T181 | DM | 21 | "Dominica" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U134 | T182 | DM | 22 | "Dominica" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U135 | T184 | DM | 28 | "Dominica" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-212-40D66312E52B DA8-212-5101D2688A03 | – |
+| U136 | T185 | GD | 8 | "Grenada" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | DA8-308-EAB835943DF9 | – |
+| U137 | T186 | GD | 10 | "Grenada" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-308-12D1C436772B | – |
+| U138 | T187 | GD | 11 | "Grenada" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U139 | T188 | GD | 20 | "Grenada" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U140 | T189 | GD | 21 | "Grenada" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U141 | T190 | GD | 28 | "Grenada" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-308-ED5AE49D5520 | – |
+| U142 | T191 | MS | 5 | "Montserrat" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-500-E525D6C29AFE |
+| U143 | T192 | MS | 11 | "Montserrat" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U144 | T193 | MS | 13 | "Montserrat" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U145 | T194 | MS | 16 | "Montserrat" digital connectivity site:itu.int OR site:internetsociety.org | – | – |
+| U146 | T195 | MS | 20 | "Montserrat" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U147 | T196 | MS | 21 | "Montserrat" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U148 | T197 | MS | 22 | "Montserrat" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U149 | T198 | MS | 30 | "Montserrat" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U150 | T200 | KN | 11 | "Saint Kitts and Nevis" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U151 | T201 | KN | 27 | "Saint Kitts and Nevis" occupational safety and health site:ilo.org OR site:who.int | DA8-659-6A78FF1262CE DA8-659-D841E9F438A1 | DA8-659-057B9B0213F8 |
+| U152 | T203 | LC | 11 | "Saint Lucia" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U153 | T204 | LC | 22 | "Saint Lucia" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U154 | T205 | VC | 1 | "Saint Vincent and the Grenadines" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U155 | T206 | VC | 5 | "Saint Vincent and the Grenadines" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U156 | T208 | VC | 8 | "Saint Vincent and the Grenadines" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | DA8-670-6E0E8B4E4BF4 | – |
+| U157 | T209 | VC | 11 | "Saint Vincent and the Grenadines" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U158 | T210 | VC | 21 | "Saint Vincent and the Grenadines" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U159 | T211 | VC | 22 | "Saint Vincent and the Grenadines" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U160 | T212 | SX | 4 | "Sint Maarten" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U161 | T213 | SX | 6 | "Sint Maarten" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U162 | T214 | SX | 11 | "Sint Maarten" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U163 | T216 | SX | 20 | "Sint Maarten" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U164 | T217 | SX | 21 | "Sint Maarten" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U165 | T218 | SX | 22 | "Sint Maarten" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U166 | T219 | SX | 27 | "Sint Maarten" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U167 | T220 | SX | 28 | "Sint Maarten" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-534-153463099579 DA8-534-8D458D90615B |
+| U168 | T221 | TT | 11 | "Trinidad and Tobago" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U169 | T224 | TT | 21 | "Trinidad and Tobago" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U170 | T225 | TT | 22 | "Trinidad and Tobago" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U171 | T226 | TT | 26 | "Trinidad and Tobago" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-780-B3EE23081800 DA8-780-DB2E5F0ECB77 SP-780-76FDF3EB3B72 |
+| U172 | T227 | TC | 1 | "Turks and Caicos Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-796-0AA5A0756701 DA8-796-288F2D31B1B8 | – |
+| U173 | T228 | TC | 3 | "Turks and Caicos Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U174 | T230 | TC | 8 | "Turks and Caicos Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U175 | T231 | TC | 11 | "Turks and Caicos Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U176 | T232 | TC | 12 | "Turks and Caicos Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U177 | T233 | TC | 20 | "Turks and Caicos Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U178 | T234 | TC | 22 | "Turks and Caicos Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U179 | T235 | TC | 26 | "Turks and Caicos Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-796-0DEC2EF144B4 DA8-796-2E896A199D84 DA8-796-44BF5FD7A2D5 DA8-796-DFEB8C995B1B SP-796-988976BC0AAF |
+| U180 | T236 | TC | 30 | "Turks and Caicos Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U181 | T237 | VI | 2 | "United States Virgin Islands" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U182 | T239 | VI | 7 | "United States Virgin Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | DA8-850-ED2CAC4A8613 |
+| U183 | T240 | VI | 8 | "United States Virgin Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U184 | T241 | VI | 11 | "United States Virgin Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U185 | T242 | VI | 12 | "United States Virgin Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U186 | T243 | VI | 17 | "United States Virgin Islands" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U187 | T244 | VI | 22 | "United States Virgin Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U188 | T245 | VI | 23 | "United States Virgin Islands" law legislation site:wipo.int OR site:loc.gov | – | – |
+| U189 | T246 | VI | 26 | "United States Virgin Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-850-D5B5EFD2DDDF DA8-850-DBFB55126393 DA8-850-F6B8DA15F6B8 |
+| U190 | T247 | VI | 27 | "United States Virgin Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U191 | T248 | VI | 28 | "United States Virgin Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U192 | T250 | BZ | 11 | "Belize" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U193 | T252 | BZ | 21 | "Belize" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U194 | T253 | BZ | 22 | "Belize" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U195 | T254 | BZ | 28 | "Belize" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-084-93F7A0B2B6A4 DA8-084-F0063550079A | – |
+| U196 | T255 | FK | 1 | "Falkland Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-238-A34C8E0E89F5 | – |
+| U197 | T256 | FK | 4 | "Falkland Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U198 | T257 | FK | 7 | "Falkland Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U199 | T258 | FK | 11 | "Falkland Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U200 | T259 | FK | 12 | "Falkland Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U201 | T261 | FK | 20 | "Falkland Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U202 | T262 | FK | 21 | "Falkland Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U203 | T263 | FK | 22 | "Falkland Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U204 | T264 | FK | 26 | "Falkland Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-238-139ABFCBDD86 DA8-238-B4C5B2C835EB DA8-238-C3F47162A3C2 DA8-238-CE762834E873 DA8-238-DDDFB5A26623 |
+| U205 | T266 | FK | 29 | "Falkland Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-238-2376DB917FC3 DA8-238-2CA89F8A298C DA8-238-2F9665CA1A08 DA8-238-587F5E80A3AA DA8-238-614143B3BEC7 DA8-238-C2751A3B8198 DA8-238-E264D735930D DA8-238-F2CA0F11E316 | – |
+| U206 | T267 | FK | 30 | "Falkland Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U207 | T268 | GY | 11 | "Guyana" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-328-AEF30A98CB83 |
+| U208 | T270 | GY | 26 | "Guyana" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | DA8-328-EAED02D49375 | DA8-328-37189B7DC408 DA8-328-6CDCBD3C71F6 DA8-328-8E80399F0741 DA8-328-9D8732ED549A DA8-328-A318617AE3F4 |
+| U209 | T271 | GY | 28 | "Guyana" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-328-450D690D01A2 DX-328-E3241ED2725 | – |
+| U210 | T272 | GS | 1 | "South Georgia and the South Sandwich Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U211 | T273 | GS | 2 | "South Georgia and the South Sandwich Islands" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U212 | T274 | GS | 3 | "South Georgia and the South Sandwich Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U213 | T275 | GS | 5 | "South Georgia and the South Sandwich Islands" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U214 | T276 | GS | 6 | "South Georgia and the South Sandwich Islands" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U215 | T277 | GS | 7 | "South Georgia and the South Sandwich Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U216 | T278 | GS | 8 | "South Georgia and the South Sandwich Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U217 | T279 | GS | 11 | "South Georgia and the South Sandwich Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U218 | T280 | GS | 12 | "South Georgia and the South Sandwich Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U219 | T282 | GS | 19 | "South Georgia and the South Sandwich Islands" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U220 | T283 | GS | 20 | "South Georgia and the South Sandwich Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U221 | T284 | GS | 21 | "South Georgia and the South Sandwich Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U222 | T285 | GS | 22 | "South Georgia and the South Sandwich Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U223 | T286 | GS | 26 | "South Georgia and the South Sandwich Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-239-01AB92FD680D DA8-239-684E61740D5A DA8-239-7DD804CFFAB5 DA8-239-C69793ED1B0B |
+| U224 | T287 | GS | 27 | "South Georgia and the South Sandwich Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U225 | T288 | GS | 28 | "South Georgia and the South Sandwich Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U226 | T289 | GS | 29 | "South Georgia and the South Sandwich Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-239-23BC046CD4AF DA8-239-28D676AFDC34 DA8-239-32412DC2AA09 DA8-239-72117950238C DA8-239-A3A41EA1999C DA8-239-AB631AAF364F DA8-239-F94A691683A5 SP-239-3C8F0DC40808 | – |
+| U227 | T290 | GS | 30 | "South Georgia and the South Sandwich Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U228 | T291 | BM | 8 | "Bermuda" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U229 | T292 | BM | 11 | "Bermuda" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U230 | T293 | BM | 12 | "Bermuda" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U231 | T294 | BM | 22 | "Bermuda" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U232 | T295 | BM | 28 | "Bermuda" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-060-C09769B590C7 | – |
+| U233 | T296 | BM | 29 | "Bermuda" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-060-9E9EF2F5B3AB DA8-060-C09769B590C7 | – |
+| U234 | T298 | CA | 29 | "Canada" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-124-8D93E8D07A5B DA8-124-B25A412A0C7D DA8-124-EF4AA14E08E1 | – |
+| U235 | T299 | US | 11 | "United States" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U236 | T301 | AQ | 1 | "Antarctica" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U237 | T303 | AQ | 3 | "Antarctica" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U238 | T304 | AQ | 4 | "Antarctica" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U239 | T305 | AQ | 5 | "Antarctica" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U240 | T306 | AQ | 7 | "Antarctica" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U241 | T307 | AQ | 10 | "Antarctica" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-010-40EA851DCE64 | – |
+| U242 | T308 | AQ | 11 | "Antarctica" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U243 | T309 | AQ | 12 | "Antarctica" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U244 | T310 | AQ | 14 | "Antarctica" health systems site:who.int OR site:paho.org | – | – |
+| U245 | T311 | AQ | 19 | "Antarctica" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U246 | T312 | AQ | 20 | "Antarctica" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U247 | T313 | AQ | 21 | "Antarctica" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U248 | T314 | AQ | 22 | "Antarctica" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U249 | T315 | AQ | 24 | "Antarctica" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U250 | T316 | AQ | 26 | "Antarctica" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U251 | T318 | AQ | 28 | "Antarctica" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U252 | T319 | AQ | 29 | "Antarctica" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-010-1E2EA7F970A9 | – |
+| U253 | T320 | AQ | 30 | "Antarctica" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U254 | T321 | HK | 29 | "Hong Kong" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U255 | T324 | SG | 1 | "Singapore" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-702-40DAEBE9F642 | – |
+| U256 | T325 | SG | 26 | "Singapore" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-702-E705FAFFEEC5 SP-702-1475EF14C38D |
+| U257 | T328 | BT | 21 | "Bhutan" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U258 | T329 | BT | 26 | "Bhutan" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-064-9341F5CBC04A DA8-064-CDE8475FA806 |
+| U259 | T330 | MV | 3 | "Maldives" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | DA8-462-27D298A69E51 DA8-462-7607685A6596 |
+| U260 | T331 | MV | 11 | "Maldives" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U261 | T333 | PK | 28 | "Pakistan" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U262 | T336 | LK | 20 | "Sri Lanka" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U263 | T337 | GG | 1 | "Guernsey" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-831-D2FA5487F275 | – |
+| U264 | T338 | GG | 3 | "Guernsey" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | DA8-831-26274BA5F328 | – |
+| U265 | T339 | GG | 4 | "Guernsey" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U266 | T340 | GG | 8 | "Guernsey" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U267 | T341 | GG | 11 | "Guernsey" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U268 | T342 | GG | 12 | "Guernsey" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U269 | T343 | GG | 14 | "Guernsey" health systems site:who.int OR site:paho.org | – | – |
+| U270 | T344 | GG | 15 | "Guernsey" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U271 | T345 | GG | 17 | "Guernsey" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U272 | T346 | GG | 18 | "Guernsey" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U273 | T347 | GG | 20 | "Guernsey" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U274 | T348 | GG | 21 | "Guernsey" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U275 | T349 | GG | 22 | "Guernsey" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U276 | T350 | GG | 26 | "Guernsey" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-831-545E5BF99742 DA8-831-5CC1A542E85C DA8-831-5E05C50576AA DA8-831-A4965508776D DA8-831-F47B6C3A1CFA DA8-831-FBBB0440B656 |
+| U277 | T351 | GG | 28 | "Guernsey" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-831-2E9FB39B9A03 DA8-831-CE0F511AF9AA | – |
+| U278 | T352 | GG | 29 | "Guernsey" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U279 | T355 | IE | 12 | "Ireland" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U280 | T356 | IE | 19 | "Ireland" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | DA8-372-0FA524376C15 |
+| U281 | T357 | IE | 22 | "Ireland" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | DA8-372-5DA8224F6F8D | LD-372-1A1F16B74A43 |
+| U282 | T358 | IE | 26 | "Ireland" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-372-4A1A9C07B8B9 DA8-372-807C0DCCB3FA DA8-372-AF03A142B576 DA8-372-B154A74E274A SP-372-BABB66F1DC10 SP-826-CC68CD64A6B6 |
+| U283 | T359 | IE | 29 | "Ireland" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-372-1CE82CD8911D DA8-372-35973E0A868D DA8-372-3CAD451714D2 DA8-372-55C1A936D1CA DA8-372-770B065F5E9D DA8-372-BFCD68F7E346 DA8-372-CF309AF260F2 | DA8-372-4A1A9C07B8B9 DA8-372-4A720DB9550B DA8-372-807C0DCCB3FA |
+| U284 | T360 | IM | 1 | "Isle of Man" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-833-B4DEB8085611 | – |
+| U285 | T362 | IM | 8 | "Isle of Man" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U286 | T363 | IM | 15 | "Isle of Man" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U287 | T364 | IM | 18 | "Isle of Man" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U288 | T365 | IM | 21 | "Isle of Man" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U289 | T366 | IM | 22 | "Isle of Man" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U290 | T367 | IM | 26 | "Isle of Man" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-833-021333627437 DA8-833-5C2B16C9BBC0 DA8-833-A27A006ECE64 DA8-833-D9C944DF18EC DA8-833-E0A17C2BDF6D |
+| U291 | T368 | IM | 28 | "Isle of Man" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-833-C9331E9A7AD3 | – |
+| U292 | T369 | IM | 29 | "Isle of Man" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | DA8-833-021333627437 DA8-833-5C2B16C9BBC0 DA8-833-A27A006ECE64 DA8-833-D9C944DF18EC DA8-833-E0A17C2BDF6D |
+| U293 | T370 | JE | 1 | "Jersey" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-832-05B58EFC0E1F | – |
+| U294 | T371 | JE | 2 | "Jersey" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U295 | T373 | JE | 5 | "Jersey" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | DA8-832-043A13B887F2 | – |
+| U296 | T375 | JE | 8 | "Jersey" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U297 | T377 | JE | 22 | "Jersey" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U298 | T378 | JE | 26 | "Jersey" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U299 | T380 | GI | 4 | "Gibraltar" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U300 | T381 | GI | 11 | "Gibraltar" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U301 | T382 | GI | 12 | "Gibraltar" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U302 | T383 | GI | 15 | "Gibraltar" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U303 | T384 | GI | 17 | "Gibraltar" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U304 | T385 | GI | 20 | "Gibraltar" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U305 | T386 | GI | 22 | "Gibraltar" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U306 | T387 | GI | 26 | "Gibraltar" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-292-4AF57039A911 DA8-292-A64D4F5D51E3 DA8-292-C80115BA4808 |
+| U307 | T388 | GI | 29 | "Gibraltar" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-292-E0E97DCBA11C | DA8-292-925F327D5884 DA8-292-A64D4F5D51E3 DA8-292-C80115BA4808 |
+| U308 | T389 | GI | 30 | "Gibraltar" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U309 | T390 | MT | 10 | "Malta" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-470-0010530A1710 DA8-470-62D35396F7AD DA8-470-67D27A1590AE DA8-470-D86EDEC39EA8 DA8-470-DB390200EC99 | – |
+| U310 | T391 | MT | 11 | "Malta" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U311 | T392 | MT | 12 | "Malta" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U312 | T393 | MT | 26 | "Malta" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-470-11DA86A1BBF4 DA8-470-3886AAEAB78A DA8-470-38B5A1268AB3 DA8-470-622E5EDF5C39 DA8-470-AF051303A3C8 DA8-470-EF366881B57E |
+| U313 | T394 | MT | 29 | "Malta" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-470-1F622688289B DA8-470-2BA98761A733 DA8-470-3BA5535FC86F DA8-470-434B886A5C70 | DA8-470-11DA86A1BBF4 DA8-470-622E5EDF5C39 DA8-470-AF051303A3C8 |
+| U314 | T395 | AU | 10 | "Australia" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-036-DB213CA56DDB | – |
+| U315 | T396 | AU | 26 | "Australia" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-036-807BEC9BEFE9 |
+| U316 | T397 | AU | 29 | "Australia" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-036-AE177FEEE7B9 DA8-036-CE944678F60F | – |
+| U317 | T398 | CX | 1 | "Christmas Island" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U318 | T399 | CX | 4 | "Christmas Island" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U319 | T400 | CX | 5 | "Christmas Island" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U320 | T401 | CX | 6 | "Christmas Island" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U321 | T402 | CX | 7 | "Christmas Island" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U322 | T403 | CX | 8 | "Christmas Island" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U323 | T404 | CX | 11 | "Christmas Island" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U324 | T405 | CX | 12 | "Christmas Island" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U325 | T406 | CX | 14 | "Christmas Island" health systems site:who.int OR site:paho.org | DX-162-B577D2357AD | – |
+| U326 | T408 | CX | 21 | "Christmas Island" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U327 | T409 | CX | 22 | "Christmas Island" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U328 | T410 | CX | 26 | "Christmas Island" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-162-268A55532E29 DA8-162-84DB5AFD943B DA8-162-C306BAF0C56F |
+| U329 | T411 | CX | 27 | "Christmas Island" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U330 | T412 | CX | 30 | "Christmas Island" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U331 | T413 | CC | 4 | "Cocos (Keeling) Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U332 | T414 | CC | 5 | "Cocos (Keeling) Islands" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U333 | T415 | CC | 6 | "Cocos (Keeling) Islands" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U334 | T416 | CC | 7 | "Cocos (Keeling) Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U335 | T417 | CC | 8 | "Cocos (Keeling) Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U336 | T418 | CC | 11 | "Cocos (Keeling) Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U337 | T420 | CC | 13 | "Cocos (Keeling) Islands" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U338 | T421 | CC | 14 | "Cocos (Keeling) Islands" health systems site:who.int OR site:paho.org | DA8-166-6F5C5AF44006 | – |
+| U339 | T423 | CC | 20 | "Cocos (Keeling) Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U340 | T424 | CC | 21 | "Cocos (Keeling) Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U341 | T425 | CC | 22 | "Cocos (Keeling) Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U342 | T426 | CC | 26 | "Cocos (Keeling) Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-166-DEACB06B08E9 DA8-166-F00B38884107 |
+| U343 | T427 | CC | 27 | "Cocos (Keeling) Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U344 | T428 | CC | 30 | "Cocos (Keeling) Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U345 | T429 | HM | 1 | "Heard Island and McDonald Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U346 | T430 | HM | 2 | "Heard Island and McDonald Islands" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U347 | T431 | HM | 3 | "Heard Island and McDonald Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U348 | T432 | HM | 4 | "Heard Island and McDonald Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U349 | T433 | HM | 5 | "Heard Island and McDonald Islands" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U350 | T434 | HM | 6 | "Heard Island and McDonald Islands" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U351 | T435 | HM | 7 | "Heard Island and McDonald Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U352 | T436 | HM | 8 | "Heard Island and McDonald Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U353 | T437 | HM | 10 | "Heard Island and McDonald Islands" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | – |
+| U354 | T438 | HM | 11 | "Heard Island and McDonald Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U355 | T439 | HM | 12 | "Heard Island and McDonald Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U356 | T440 | HM | 15 | "Heard Island and McDonald Islands" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U357 | T441 | HM | 17 | "Heard Island and McDonald Islands" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U358 | T442 | HM | 18 | "Heard Island and McDonald Islands" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U359 | T443 | HM | 19 | "Heard Island and McDonald Islands" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U360 | T444 | HM | 20 | "Heard Island and McDonald Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U361 | T445 | HM | 21 | "Heard Island and McDonald Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U362 | T446 | HM | 22 | "Heard Island and McDonald Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U363 | T447 | HM | 24 | "Heard Island and McDonald Islands" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U364 | T448 | HM | 26 | "Heard Island and McDonald Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-334-55E52C905DBB DA8-334-55E7609393F3 |
+| U365 | T449 | HM | 27 | "Heard Island and McDonald Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U366 | T450 | HM | 28 | "Heard Island and McDonald Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U367 | T451 | HM | 29 | "Heard Island and McDonald Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U368 | T452 | HM | 30 | "Heard Island and McDonald Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U369 | T453 | NZ | 10 | "New Zealand" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-554-3AE5D2BA264D DA8-554-4228F44E064A DA8-554-44F252A1C207 DA8-554-63C63AAB9DEC DA8-554-991DDD16A456 DA8-554-AB96B315C251 DA8-554-CDE184F76397 DA8-554-D0D5F67BCB5B | DA8-554-350749D9C55D DA8-554-D2393C9AE731 DA8-554-F490CAFD6030 |
+| U370 | T455 | NF | 1 | "Norfolk Island" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U371 | T456 | NF | 3 | "Norfolk Island" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U372 | T457 | NF | 4 | "Norfolk Island" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U373 | T458 | NF | 5 | "Norfolk Island" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U374 | T459 | NF | 7 | "Norfolk Island" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U375 | T460 | NF | 8 | "Norfolk Island" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U376 | T461 | NF | 11 | "Norfolk Island" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U377 | T462 | NF | 12 | "Norfolk Island" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U378 | T463 | NF | 17 | "Norfolk Island" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U379 | T464 | NF | 21 | "Norfolk Island" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U380 | T465 | NF | 22 | "Norfolk Island" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U381 | T466 | NF | 26 | "Norfolk Island" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-574-234EE1978CB3 DA8-574-34B99E0BEA59 DA8-574-4D4142D1A14B DA8-574-80ADB9EB7CC9 DA8-574-99379D69E1A8 DA8-574-FB5B4F3B2532 SP-574-D9F54751202C |
+| U382 | T467 | NF | 29 | "Norfolk Island" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-574-0566A9663A43 DA8-574-142E739D51AC DA8-574-32A131F10722 DA8-574-BD7BC651C0D8 | – |
+| U383 | T468 | NF | 30 | "Norfolk Island" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U384 | T469 | FJ | 11 | "Fiji" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U385 | T471 | FJ | 22 | "Fiji" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U386 | T473 | PG | 19 | "Papua New Guinea" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | DA8-598-C9F42B30663E | – |
+| U387 | T474 | PG | 20 | "Papua New Guinea" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U388 | T476 | SB | 11 | "Solomon Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U389 | T477 | SB | 20 | "Solomon Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U390 | T478 | SB | 28 | "Solomon Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | LD-090-629B6DB71B8A LD-090-FC3ADBD952F9 | – |
+| U391 | T479 | VU | 11 | "Vanuatu" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U392 | T480 | VU | 20 | "Vanuatu" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U393 | T481 | VU | 22 | "Vanuatu" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U394 | T482 | GU | 1 | "Guam" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U395 | T484 | GU | 7 | "Guam" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U396 | T485 | GU | 8 | "Guam" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U397 | T486 | GU | 10 | "Guam" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-316-C9876FAE7A39 | – |
+| U398 | T487 | GU | 11 | "Guam" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U399 | T488 | GU | 12 | "Guam" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U400 | T489 | GU | 17 | "Guam" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U401 | T490 | GU | 20 | "Guam" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U402 | T491 | GU | 21 | "Guam" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U403 | T492 | GU | 22 | "Guam" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U404 | T493 | GU | 26 | "Guam" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-316-03E5B844E007 DA8-316-73EC004DC8E4 DA8-316-7F6D4D4BABC4 DA8-316-E172D66F9311 SP-316-89BA03A9169E |
+| U405 | T494 | GU | 29 | "Guam" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-316-0CD749CCF7C0 DA8-316-3DAC8D2BEEA0 DA8-316-FF4043B425EE | DA8-316-03E5B844E007 DA8-316-7F6D4D4BABC4 DA8-316-E172D66F9311 |
+| U406 | T496 | KI | 7 | "Kiribati" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | DA8-296-B544DBB0ED7B |
+| U407 | T497 | KI | 11 | "Kiribati" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U408 | T498 | KI | 17 | "Kiribati" trade logistics goods site:wto.org OR site:wits.worldbank.org | DA8-296-36B38F63CBAC | – |
+| U409 | T499 | KI | 20 | "Kiribati" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U410 | T500 | KI | 21 | "Kiribati" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U411 | T501 | KI | 22 | "Kiribati" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U412 | T502 | KI | 28 | "Kiribati" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U413 | T503 | MH | 1 | "Marshall Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-584-87651E360C8D | – |
+| U414 | T504 | MH | 11 | "Marshall Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U415 | T505 | MH | 17 | "Marshall Islands" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U416 | T507 | MH | 20 | "Marshall Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U417 | T508 | MH | 21 | "Marshall Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U418 | T509 | MH | 22 | "Marshall Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U419 | T510 | MH | 27 | "Marshall Islands" occupational safety and health site:ilo.org OR site:who.int | CT-584-4231128763 | – |
+| U420 | T511 | MH | 28 | "Marshall Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-584-91379CBD87A9 LD-584-C900220D6CB7 | – |
+| U421 | T512 | FM | 3 | "Micronesia" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U422 | T514 | FM | 11 | "Micronesia" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U423 | T515 | FM | 12 | "Micronesia" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U424 | T518 | FM | 20 | "Micronesia" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U425 | T519 | FM | 21 | "Micronesia" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U426 | T520 | FM | 22 | "Micronesia" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U427 | T521 | FM | 26 | "Micronesia" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-583-1DC2D3F49B5E DA8-583-3ED969B9110B |
+| U428 | T522 | FM | 27 | "Micronesia" occupational safety and health site:ilo.org OR site:who.int | CT-583-46301CF3C0 | – |
+| U429 | T523 | FM | 28 | "Micronesia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-583-D99823DEF11F | – |
+| U430 | T524 | NR | 3 | "Nauru" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U431 | T525 | NR | 11 | "Nauru" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U432 | T526 | NR | 12 | "Nauru" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U433 | T528 | NR | 21 | "Nauru" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U434 | T529 | NR | 22 | "Nauru" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U435 | T530 | NR | 26 | "Nauru" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-520-450968574488 DA8-520-D28827864BFA DX-520-31EFBC5B2C9 SP-520-74209F65BCE6 |
+| U436 | T531 | NR | 27 | "Nauru" occupational safety and health site:ilo.org OR site:who.int | DA8-520-FD3A8E306B53 | DA8-520-158BD42BF5EE |
+| U437 | T532 | NR | 28 | "Nauru" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U438 | T533 | NR | 29 | "Nauru" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U439 | T534 | MP | 1 | "Northern Mariana Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U440 | T535 | MP | 3 | "Northern Mariana Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U441 | T536 | MP | 4 | "Northern Mariana Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U442 | T537 | MP | 7 | "Northern Mariana Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | DA8-580-353A1FEACFB7 |
+| U443 | T538 | MP | 8 | "Northern Mariana Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U444 | T539 | MP | 11 | "Northern Mariana Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U445 | T540 | MP | 12 | "Northern Mariana Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U446 | T541 | MP | 14 | "Northern Mariana Islands" health systems site:who.int OR site:paho.org | DA8-580-3B9C3BA6B98E DA8-580-E89C3F408C0E | – |
+| U447 | T542 | MP | 20 | "Northern Mariana Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U448 | T543 | MP | 21 | "Northern Mariana Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U449 | T544 | MP | 22 | "Northern Mariana Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U450 | T546 | MP | 26 | "Northern Mariana Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-580-272CE3B158BC DA8-580-308909C7AC4F DA8-580-3B58D6BE4C5C DA8-580-A96D56A23D5F DA8-580-CA3D2C82A63B |
+| U451 | T547 | MP | 27 | "Northern Mariana Islands" occupational safety and health site:ilo.org OR site:who.int | DA8-580-E89C3F408C0E | – |
+| U452 | T548 | MP | 28 | "Northern Mariana Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U453 | T549 | MP | 30 | "Northern Mariana Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U454 | T550 | PW | 1 | "Palau" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-585-B4CC60B2A2C2 | – |
+| U455 | T551 | PW | 3 | "Palau" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | DA8-585-8383B24D4457 RG-585-5104623291E0 | – |
+| U456 | T552 | PW | 5 | "Palau" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U457 | T553 | PW | 11 | "Palau" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U458 | T556 | PW | 20 | "Palau" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U459 | T557 | PW | 21 | "Palau" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U460 | T558 | PW | 22 | "Palau" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U461 | T559 | PW | 26 | "Palau" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-585-262C79B16D91 DA8-585-9FDA686E1D78 DA8-585-EAB0D879CC2B |
+| U462 | T560 | PW | 27 | "Palau" occupational safety and health site:ilo.org OR site:who.int | DA8-585-A71BE3815171 | DA8-585-D60FE856EF94 |
+| U463 | T561 | PW | 28 | "Palau" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-585-8940A20C7CC0 |
+| U464 | T562 | UM | 1 | "United States Minor Outlying Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U465 | T563 | UM | 2 | "United States Minor Outlying Islands" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U466 | T564 | UM | 3 | "United States Minor Outlying Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U467 | T565 | UM | 4 | "United States Minor Outlying Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U468 | T566 | UM | 5 | "United States Minor Outlying Islands" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U469 | T567 | UM | 6 | "United States Minor Outlying Islands" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U470 | T568 | UM | 7 | "United States Minor Outlying Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U471 | T569 | UM | 8 | "United States Minor Outlying Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U472 | T570 | UM | 11 | "United States Minor Outlying Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U473 | T571 | UM | 12 | "United States Minor Outlying Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U474 | T572 | UM | 14 | "United States Minor Outlying Islands" health systems site:who.int OR site:paho.org | – | – |
+| U475 | T573 | UM | 15 | "United States Minor Outlying Islands" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U476 | T575 | UM | 18 | "United States Minor Outlying Islands" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U477 | T576 | UM | 19 | "United States Minor Outlying Islands" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U478 | T577 | UM | 20 | "United States Minor Outlying Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U479 | T578 | UM | 21 | "United States Minor Outlying Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U480 | T579 | UM | 22 | "United States Minor Outlying Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U481 | T580 | UM | 23 | "United States Minor Outlying Islands" law legislation site:wipo.int OR site:loc.gov | – | – |
+| U482 | T581 | UM | 24 | "United States Minor Outlying Islands" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U483 | T582 | UM | 25 | "United States Minor Outlying Islands" climate site:climateknowledgeportal.worldbank.org | – | – |
+| U484 | T583 | UM | 26 | "United States Minor Outlying Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U485 | T584 | UM | 27 | "United States Minor Outlying Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U486 | T585 | UM | 28 | "United States Minor Outlying Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U487 | T586 | UM | 30 | "United States Minor Outlying Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U488 | T587 | AS | 1 | "American Samoa" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-016-39BACCA58B3D | – |
+| U489 | T589 | AS | 4 | "American Samoa" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U490 | T590 | AS | 5 | "American Samoa" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U491 | T591 | AS | 7 | "American Samoa" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U492 | T592 | AS | 8 | "American Samoa" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U493 | T593 | AS | 11 | "American Samoa" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U494 | T594 | AS | 12 | "American Samoa" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U495 | T595 | AS | 17 | "American Samoa" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U496 | T596 | AS | 18 | "American Samoa" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U497 | T597 | AS | 19 | "American Samoa" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U498 | T598 | AS | 20 | "American Samoa" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U499 | T599 | AS | 21 | "American Samoa" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U500 | T600 | AS | 22 | "American Samoa" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U501 | T601 | AS | 26 | "American Samoa" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-016-56109C3E981C |
+| U502 | T602 | AS | 27 | "American Samoa" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U503 | T603 | AS | 28 | "American Samoa" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U504 | T604 | AS | 30 | "American Samoa" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U505 | T605 | CK | 3 | "Cook Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | DA8-184-A7980F8C00A5 |
+| U506 | T606 | CK | 4 | "Cook Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U507 | T607 | CK | 11 | "Cook Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U508 | T608 | CK | 20 | "Cook Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U509 | T609 | CK | 22 | "Cook Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U510 | T610 | CK | 29 | "Cook Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-184-2346599C1931 | – |
+| U511 | T611 | NU | 1 | "Niue" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-570-0189D304EC64 DA8-570-6EFAF5DDBFEF | – |
+| U512 | T612 | NU | 3 | "Niue" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U513 | T613 | NU | 4 | "Niue" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U514 | T615 | NU | 11 | "Niue" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U515 | T617 | NU | 20 | "Niue" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U516 | T618 | NU | 21 | "Niue" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U517 | T619 | NU | 22 | "Niue" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U518 | T620 | NU | 26 | "Niue" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-570-E9C143071307 DA8-570-ECB425F55F34 SP-570-38336C219FA8 |
+| U519 | T621 | NU | 27 | "Niue" occupational safety and health site:ilo.org OR site:who.int | DA8-570-0D18C08EDFDE | – |
+| U520 | T622 | NU | 28 | "Niue" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U521 | T623 | NU | 29 | "Niue" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-570-9150D50821CE DA8-570-F3246EA6B4C9 DA8-570-F816C112FC5B | – |
+| U522 | T624 | PN | 1 | "Pitcairn" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-612-BFAE90094F43 | – |
+| U523 | T626 | PN | 3 | "Pitcairn" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U524 | T627 | PN | 4 | "Pitcairn" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U525 | T628 | PN | 5 | "Pitcairn" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U526 | T629 | PN | 7 | "Pitcairn" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U527 | T630 | PN | 8 | "Pitcairn" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U528 | T631 | PN | 11 | "Pitcairn" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U529 | T632 | PN | 12 | "Pitcairn" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U530 | T633 | PN | 13 | "Pitcairn" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U531 | T634 | PN | 15 | "Pitcairn" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U532 | T635 | PN | 18 | "Pitcairn" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U533 | T636 | PN | 19 | "Pitcairn" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U534 | T637 | PN | 20 | "Pitcairn" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U535 | T638 | PN | 21 | "Pitcairn" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U536 | T639 | PN | 22 | "Pitcairn" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U537 | T640 | PN | 26 | "Pitcairn" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U538 | T641 | PN | 27 | "Pitcairn" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U539 | T642 | PN | 28 | "Pitcairn" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U540 | T643 | PN | 29 | "Pitcairn" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-612-7A53EA52C20A DA8-612-98E740540CE7 | – |
+| U541 | T644 | PN | 30 | "Pitcairn" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U542 | T645 | WS | 3 | "Samoa" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U543 | T646 | WS | 11 | "Samoa" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U544 | T647 | WS | 22 | "Samoa" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U545 | T648 | WS | 28 | "Samoa" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | LD-882-39687825B0A5 | – |
+| U546 | T650 | TK | 4 | "Tokelau" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U547 | T651 | TK | 5 | "Tokelau" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U548 | T652 | TK | 7 | "Tokelau" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U549 | T653 | TK | 11 | "Tokelau" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U550 | T654 | TK | 12 | "Tokelau" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U551 | T656 | TK | 20 | "Tokelau" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U552 | T657 | TK | 21 | "Tokelau" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U553 | T658 | TK | 22 | "Tokelau" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U554 | T659 | TK | 26 | "Tokelau" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-772-2B64E2231121 DX-772-27EC8F1461B |
+| U555 | T661 | TK | 28 | "Tokelau" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U556 | T662 | TK | 29 | "Tokelau" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U557 | T663 | TK | 30 | "Tokelau" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U558 | T664 | TO | 11 | "Tonga" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U559 | T665 | TO | 18 | "Tonga" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | DA8-776-4466796FBF38 | – |
+| U560 | T666 | TO | 20 | "Tonga" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U561 | T667 | TO | 22 | "Tonga" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U562 | T669 | TO | 28 | "Tonga" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-776-D86E60D390A6 | – |
+| U563 | T670 | TV | 3 | "Tuvalu" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | RG-798-C9FABF9C3466 | DA8-798-147847E79646 |
+| U564 | T671 | TV | 5 | "Tuvalu" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U565 | T672 | TV | 11 | "Tuvalu" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U566 | T673 | TV | 12 | "Tuvalu" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U567 | T676 | TV | 21 | "Tuvalu" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U568 | T677 | TV | 22 | "Tuvalu" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U569 | T678 | TV | 26 | "Tuvalu" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-798-6FD14A6D6CB3 DX-798-F2BA9B0DCA8 SP-798-47DD743D695E |
+| U570 | T679 | TV | 27 | "Tuvalu" occupational safety and health site:ilo.org OR site:who.int | CT-798-6F9FF6A0D4 | – |
+| U571 | T680 | TV | 28 | "Tuvalu" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U572 | T681 | TV | 29 | "Tuvalu" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-798-EF89E4C3A61C | – |
+| U573 | T682 | DZ | 12 | "Algeria" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U574 | T685 | DZ | 21 | "Algeria" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U575 | T686 | DZ | 22 | "Algeria" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U576 | T687 | DZ | 28 | "Algeria" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U577 | T689 | MA | 10 | "Morocco" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-504-5CA9DCAE92DC DA8-504-5D8E748A7554 DA8-504-C2C2C4C644C3 DA8-504-CE36184943E2 DA8-504-DF3B17A64231 | – |
+| U578 | T694 | TN | 12 | "Tunisia" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U579 | T695 | TN | 21 | "Tunisia" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-788-AB4FA58306B4 |
+| U580 | T697 | TN | 28 | "Tunisia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U581 | T699 | BI | 3 | "Burundi" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | DA8-108-5465A1D25855 | – |
+| U582 | T701 | BI | 28 | "Burundi" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-108-94E8805F5745 | DA8-108-0ADEB6D1F5B1 |
+| U583 | T702 | KM | 11 | "Comoros" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U584 | T704 | KM | 20 | "Comoros" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U585 | T706 | KM | 22 | "Comoros" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U586 | T707 | KM | 27 | "Comoros" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U587 | T708 | KM | 28 | "Comoros" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U588 | T710 | DJ | 3 | "Djibouti" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | DA8-262-69FDABB4DDE5 | – |
+| U589 | T711 | DJ | 7 | "Djibouti" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U590 | T714 | DJ | 22 | "Djibouti" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U591 | T715 | DJ | 28 | "Djibouti" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-262-ED4122F449A2 |
+| U592 | T716 | TF | 1 | "French Southern Territories" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U593 | T717 | TF | 2 | "French Southern Territories" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U594 | T718 | TF | 3 | "French Southern Territories" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U595 | T719 | TF | 4 | "French Southern Territories" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U596 | T720 | TF | 5 | "French Southern Territories" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U597 | T721 | TF | 6 | "French Southern Territories" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U598 | T722 | TF | 7 | "French Southern Territories" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U599 | T723 | TF | 8 | "French Southern Territories" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U600 | T724 | TF | 11 | "French Southern Territories" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U601 | T725 | TF | 12 | "French Southern Territories" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U602 | T727 | TF | 14 | "French Southern Territories" health systems site:who.int OR site:paho.org | – | – |
+| U603 | T728 | TF | 18 | "French Southern Territories" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U604 | T729 | TF | 19 | "French Southern Territories" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U605 | T730 | TF | 20 | "French Southern Territories" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U606 | T731 | TF | 21 | "French Southern Territories" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U607 | T732 | TF | 22 | "French Southern Territories" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U608 | T733 | TF | 26 | "French Southern Territories" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U609 | T734 | TF | 27 | "French Southern Territories" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U610 | T735 | TF | 28 | "French Southern Territories" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U611 | T737 | TF | 30 | "French Southern Territories" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U612 | T738 | MG | 5 | "Madagascar" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-450-DE963ACC1705 |
+| U613 | T744 | YT | 4 | "Mayotte" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U614 | T745 | YT | 6 | "Mayotte" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U615 | T746 | YT | 7 | "Mayotte" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U616 | T747 | YT | 8 | "Mayotte" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U617 | T748 | YT | 11 | "Mayotte" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U618 | T750 | YT | 17 | "Mayotte" trade logistics goods site:wto.org OR site:wits.worldbank.org | DA8-175-2ED94A0D51EF | – |
+| U619 | T751 | YT | 19 | "Mayotte" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U620 | T752 | YT | 22 | "Mayotte" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U621 | T753 | YT | 27 | "Mayotte" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U622 | T754 | YT | 28 | "Mayotte" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U623 | T755 | YT | 29 | "Mayotte" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-175-08D3B4BDDC90 DA8-175-1CC49D6D06DE DA8-175-7D7CB638EDA1 DA8-175-8830853D562E DA8-175-B9CDC091E95A DA8-175-D6850CD22A4A | – |
+| U624 | T756 | YT | 30 | "Mayotte" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U625 | T757 | RE | 3 | "Réunion" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U626 | T758 | RE | 4 | "Réunion" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U627 | T759 | RE | 6 | "Réunion" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U628 | T760 | RE | 7 | "Réunion" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U629 | T761 | RE | 8 | "Réunion" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U630 | T762 | RE | 11 | "Réunion" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U631 | T763 | RE | 14 | "Réunion" health systems site:who.int OR site:paho.org | – | – |
+| U632 | T764 | RE | 21 | "Réunion" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U633 | T765 | RE | 22 | "Réunion" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U634 | T766 | RE | 23 | "Réunion" law legislation site:wipo.int OR site:loc.gov | – | – |
+| U635 | T768 | RE | 28 | "Réunion" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U636 | T771 | CM | 27 | "Cameroon" occupational safety and health site:ilo.org OR site:who.int | – | DA8-120-0FB956DAE46A |
+| U637 | T772 | CM | 28 | "Cameroon" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U638 | T773 | CF | 11 | "Central African Republic" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U639 | T775 | CF | 20 | "Central African Republic" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U640 | T777 | CF | 22 | "Central African Republic" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-140-11B64F47FC1A DA8-140-196EAFEAE764 DA8-140-4D0380294DC9 DA8-140-BA4B0347123C DA8-140-F00C616E9FE7 |
+| U641 | T778 | CF | 28 | "Central African Republic" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-140-F4ACA98702EC |
+| U642 | T779 | TD | 3 | "Chad" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | DA8-148-8C713195FD45 | – |
+| U643 | T780 | TD | 11 | "Chad" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-148-79E0BC6C4FB2 |
+| U644 | T782 | TD | 20 | "Chad" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U645 | T784 | TD | 22 | "Chad" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U646 | T785 | TD | 27 | "Chad" occupational safety and health site:ilo.org OR site:who.int | – | DA8-148-893067CEE485 |
+| U647 | T786 | TD | 28 | "Chad" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-148-0449F891BFFB | – |
+| U648 | T788 | CG | 1 | "Congo" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-178-FB5C1FDFC77A | – |
+| U649 | T790 | CG | 8 | "Congo" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | DA8-178-354D9B1D03C3 | – |
+| U650 | T791 | CG | 12 | "Congo" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U651 | T794 | CG | 22 | "Congo" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U652 | T795 | CG | 26 | "Congo" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-178-9DDFDDA34823 DA8-178-E877B29E509C |
+| U653 | T796 | CG | 28 | "Congo" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U654 | T799 | CD | 5 | "Democratic Republic of the Congo" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U655 | T800 | CD | 10 | "Democratic Republic of the Congo" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-180-BCDF61ACA0E3 DA8-180-D6FFAB91586D | – |
+| U656 | T801 | CD | 12 | "Democratic Republic of the Congo" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U657 | T803 | CD | 26 | "Democratic Republic of the Congo" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-180-5D638F35F5DD |
+| U658 | T804 | CD | 28 | "Democratic Republic of the Congo" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U659 | T805 | GA | 5 | "Gabon" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-266-58F25082A348 |
+| U660 | T811 | GA | 29 | "Gabon" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-266-00BFC1E377B7 DA8-266-36009B47E3E8 DA8-266-3C57B4990CF8 DA8-266-5091533050DD DA8-266-6031A458C4D8 DA8-266-88591D504949 DA8-266-908B52E82055 DA8-266-B36A65F18F03 DA8-266-C75FAD0292FE DA8-266-ECB019B5EA7C | – |
+| U661 | T813 | BJ | 7 | "Benin" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-204-37EF67C53089 DA8-204-A731D97C3C2D DA8-204-CDA10AB142FC | – |
+| U662 | T814 | BJ | 11 | "Benin" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | DA8-204-2ACD61DA90CA | DA8-204-5E7AC521BFEF |
+| U663 | T817 | BJ | 22 | "Benin" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U664 | T819 | BJ | 28 | "Benin" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-204-7157C14B312F |
+| U665 | T820 | BF | 5 | "Burkina Faso" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-854-24580293A14E |
+| U666 | T822 | BF | 22 | "Burkina Faso" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U667 | T823 | BF | 26 | "Burkina Faso" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-854-AB405D901912 |
+| U668 | T824 | CI | 4 | "Côte d'Ivoire" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U669 | T825 | CI | 7 | "Côte d'Ivoire" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-384-3CBC3FC2499A | – |
+| U670 | T827 | CI | 22 | "Côte d'Ivoire" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U671 | T828 | CI | 28 | "Côte d'Ivoire" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U672 | T829 | GN | 1 | "Guinea" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-324-F345F7B3935B | – |
+| U673 | T830 | GN | 5 | "Guinea" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-324-FE31A1495954 |
+| U674 | T832 | GN | 11 | "Guinea" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-324-8E7CB73972D6 DA8-324-D56290F520AD |
+| U675 | T833 | GN | 20 | "Guinea" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U676 | T834 | GN | 22 | "Guinea" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U677 | T835 | GN | 28 | "Guinea" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U678 | T836 | GN | 29 | "Guinea" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-324-049901DD07E7 DA8-324-6FB9B7D6721E DA8-324-7C1072AAFD78 DA8-324-94A90DC34490 DA8-324-B2BA224B84BB DA8-324-D77E0878A0B1 | – |
+| U679 | T837 | ML | 5 | "Mali" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-466-513AE497016A |
+| U680 | T841 | ML | 22 | "Mali" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-466-7C69F52D3AD0 DA8-466-A74D2BEA1346 DA8-466-C6F8248B8138 |
+| U681 | T842 | ML | 28 | "Mali" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-466-622FE5DDEA5F DA8-466-A85C09374FAB | DA8-466-1B5BA9807C6F |
+| U682 | T843 | NE | 5 | "Niger" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-562-F3CE6F6291E8 |
+| U683 | T845 | NE | 7 | "Niger" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-562-F3CE6F6291E8 | – |
+| U684 | T846 | NE | 11 | "Niger" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U685 | T847 | NE | 20 | "Niger" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U686 | T848 | NE | 22 | "Niger" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-562-44510E1534D9 DA8-562-D1B3E43FACA8 DA8-562-E7AE01B69AD9 DA8-562-F08E7944D27B |
+| U687 | T849 | NE | 28 | "Niger" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-562-DF54CDE8F6D6 | – |
+| U688 | T851 | SN | 11 | "Senegal" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-686-A52681BB8430 |
+| U689 | T853 | SN | 20 | "Senegal" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U690 | T855 | SN | 22 | "Senegal" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U691 | T857 | SN | 28 | "Senegal" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-686-507CE6DBB924 | – |
+| U692 | T858 | TG | 1 | "Togo" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-768-7CD9A152E865 | – |
+| U693 | T859 | TG | 3 | "Togo" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | DX-768-7C5BD0CD91B | – |
+| U694 | T863 | TG | 22 | "Togo" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U695 | T864 | TG | 28 | "Togo" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-768-67C41F133B82 DA8-768-D2A33BDF1C68 | – |
+| U696 | T866 | GP | 4 | "Guadeloupe" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U697 | T867 | GP | 6 | "Guadeloupe" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U698 | T868 | GP | 7 | "Guadeloupe" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U699 | T869 | GP | 8 | "Guadeloupe" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U700 | T870 | GP | 11 | "Guadeloupe" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U701 | T873 | GP | 22 | "Guadeloupe" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U702 | T874 | GP | 27 | "Guadeloupe" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U703 | T875 | GP | 29 | "Guadeloupe" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-312-6F53FB070AEA DA8-312-8900C1A65E0A DA8-312-DB56F8661BBA | – |
+| U704 | T876 | GP | 30 | "Guadeloupe" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U705 | T878 | HT | 11 | "Haiti" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U706 | T880 | HT | 22 | "Haiti" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U707 | T881 | HT | 27 | "Haiti" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U708 | T882 | HT | 28 | "Haiti" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | CT-332-62D60D8E71 DA8-332-8A6DEF8DCD5D DA8-332-B8B5C0E12345 | – |
+| U709 | T883 | MQ | 3 | "Martinique" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U710 | T884 | MQ | 4 | "Martinique" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U711 | T885 | MQ | 6 | "Martinique" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U712 | T886 | MQ | 7 | "Martinique" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U713 | T887 | MQ | 8 | "Martinique" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | LD-474-EAD0AAAF5755 | – |
+| U714 | T888 | MQ | 11 | "Martinique" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U715 | T889 | MQ | 17 | "Martinique" trade logistics goods site:wto.org OR site:wits.worldbank.org | DA8-474-00DD05CCF9E6 | – |
+| U716 | T891 | MQ | 19 | "Martinique" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U717 | T892 | MQ | 20 | "Martinique" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U718 | T893 | MQ | 21 | "Martinique" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U719 | T894 | MQ | 22 | "Martinique" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U720 | T896 | MQ | 28 | "Martinique" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U721 | T897 | MQ | 29 | "Martinique" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-474-29535B39E31F DA8-474-AFBF6C92429A DA8-474-F4B67A43F4CD | – |
+| U722 | T898 | MQ | 30 | "Martinique" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U723 | T899 | BL | 1 | "Saint Barthélemy" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U724 | T900 | BL | 4 | "Saint Barthélemy" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U725 | T901 | BL | 7 | "Saint Barthélemy" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U726 | T902 | BL | 8 | "Saint Barthélemy" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U727 | T903 | BL | 11 | "Saint Barthélemy" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U728 | T904 | BL | 13 | "Saint Barthélemy" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U729 | T905 | BL | 14 | "Saint Barthélemy" health systems site:who.int OR site:paho.org | – | – |
+| U730 | T906 | BL | 17 | "Saint Barthélemy" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U731 | T907 | BL | 18 | "Saint Barthélemy" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U732 | T908 | BL | 19 | "Saint Barthélemy" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U733 | T909 | BL | 21 | "Saint Barthélemy" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U734 | T910 | BL | 22 | "Saint Barthélemy" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U735 | T913 | BL | 27 | "Saint Barthélemy" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U736 | T914 | BL | 28 | "Saint Barthélemy" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U737 | T916 | BL | 30 | "Saint Barthélemy" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U738 | T917 | MF | 1 | "Saint Martin" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U739 | T918 | MF | 3 | "Saint Martin" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U740 | T919 | MF | 4 | "Saint Martin" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U741 | T920 | MF | 6 | "Saint Martin" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U742 | T921 | MF | 7 | "Saint Martin" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U743 | T922 | MF | 8 | "Saint Martin" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U744 | T923 | MF | 11 | "Saint Martin" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U745 | T924 | MF | 14 | "Saint Martin" health systems site:who.int OR site:paho.org | – | – |
+| U746 | T925 | MF | 17 | "Saint Martin" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U747 | T927 | MF | 19 | "Saint Martin" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U748 | T928 | MF | 21 | "Saint Martin" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U749 | T929 | MF | 22 | "Saint Martin" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U750 | T930 | MF | 23 | "Saint Martin" law legislation site:wipo.int OR site:loc.gov | DA8-663-A11D361AE5E2 | – |
+| U751 | T931 | MF | 27 | "Saint Martin" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U752 | T932 | MF | 30 | "Saint Martin" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U753 | T934 | GF | 3 | "French Guiana" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U754 | T935 | GF | 4 | "French Guiana" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U755 | T936 | GF | 6 | "French Guiana" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U756 | T937 | GF | 7 | "French Guiana" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U757 | T938 | GF | 8 | "French Guiana" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U758 | T939 | GF | 11 | "French Guiana" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U759 | T940 | GF | 14 | "French Guiana" health systems site:who.int OR site:paho.org | – | – |
+| U760 | T941 | GF | 19 | "French Guiana" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U761 | T942 | GF | 21 | "French Guiana" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U762 | T943 | GF | 22 | "French Guiana" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U763 | T944 | GF | 27 | "French Guiana" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U764 | T945 | GF | 28 | "French Guiana" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U765 | T946 | GF | 29 | "French Guiana" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-254-0A1E61D67EC3 DA8-254-4A30360066AF | – |
+| U766 | T947 | PM | 3 | "Saint Pierre and Miquelon" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U767 | T948 | PM | 4 | "Saint Pierre and Miquelon" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U768 | T949 | PM | 6 | "Saint Pierre and Miquelon" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U769 | T950 | PM | 7 | "Saint Pierre and Miquelon" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U770 | T951 | PM | 8 | "Saint Pierre and Miquelon" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U771 | T952 | PM | 11 | "Saint Pierre and Miquelon" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U772 | T953 | PM | 12 | "Saint Pierre and Miquelon" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U773 | T954 | PM | 14 | "Saint Pierre and Miquelon" health systems site:who.int OR site:paho.org | – | – |
+| U774 | T956 | PM | 21 | "Saint Pierre and Miquelon" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U775 | T957 | PM | 22 | "Saint Pierre and Miquelon" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U776 | T958 | PM | 23 | "Saint Pierre and Miquelon" law legislation site:wipo.int OR site:loc.gov | – | – |
+| U777 | T959 | PM | 25 | "Saint Pierre and Miquelon" climate site:climateknowledgeportal.worldbank.org | – | – |
+| U778 | T960 | PM | 26 | "Saint Pierre and Miquelon" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | LD-666-0B4EF79E9A00 |
+| U779 | T961 | PM | 29 | "Saint Pierre and Miquelon" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-666-557956AC6EAE DA8-666-955D32A0C411 | – |
+| U780 | T962 | PM | 30 | "Saint Pierre and Miquelon" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U781 | T963 | BE | 10 | "Belgium" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-056-A3F9F0887B0F DA8-056-BF9F84A685F6 | – |
+| U782 | T964 | BE | 12 | "Belgium" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U783 | T965 | BE | 19 | "Belgium" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U784 | T966 | BE | 22 | "Belgium" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U785 | T967 | BE | 26 | "Belgium" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-056-14AA05163272 DA8-056-77E89FF90C88 DA8-056-B940CF15E283 SP-056-43ACED08EA4A |
+| U786 | T968 | BE | 28 | "Belgium" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-056-9C28F1AA6F95 |
+| U787 | T969 | BE | 29 | "Belgium" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-056-09FCF3167742 DA8-056-0F1D372F58CB DA8-056-1F6048B1C650 DA8-056-24EDE3984A9D DA8-056-620DE0205624 DA8-056-7CCCF5A0B11B DA8-056-B032733358A2 DA8-056-B39CC84B2F42 | – |
+| U788 | T970 | LU | 12 | "Luxembourg" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U789 | T971 | LU | 22 | "Luxembourg" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U790 | T972 | LU | 26 | "Luxembourg" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-442-2FE22E7ECF88 DA8-442-3A2366DE4C67 DA8-442-EA33B17D713A DA8-442-EA4504B226F6 SP-442-62D9FC5DD555 |
+| U791 | T973 | LU | 28 | "Luxembourg" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-442-9F28F268B8C6 | – |
+| U792 | T974 | LU | 29 | "Luxembourg" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-442-201D9769F328 DA8-442-61DD5848D02C DA8-442-91AA143FC60C DA8-442-CBD827CBD349 DA8-442-E9EDBC290A43 | – |
+| U793 | T976 | MC | 8 | "Monaco" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | DA8-492-3891F5431106 | – |
+| U794 | T978 | MC | 17 | "Monaco" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U795 | T979 | MC | 19 | "Monaco" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U796 | T981 | MC | 27 | "Monaco" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U797 | T982 | MC | 28 | "Monaco" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U798 | T983 | MC | 29 | "Monaco" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U799 | T984 | NC | 4 | "New Caledonia" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U800 | T985 | NC | 7 | "New Caledonia" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U801 | T986 | NC | 11 | "New Caledonia" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U802 | T987 | NC | 12 | "New Caledonia" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U803 | T988 | NC | 19 | "New Caledonia" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U804 | T989 | NC | 21 | "New Caledonia" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U805 | T990 | NC | 22 | "New Caledonia" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U806 | T992 | NC | 26 | "New Caledonia" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-540-071AC161A216 DA8-540-4391924AD776 DA8-540-6CCA8B364D32 DA8-540-E6D3B60685E5 SP-540-E6DA5EF2BC46 |
+| U807 | T994 | NC | 29 | "New Caledonia" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-540-03ABAE1ED3F4 DA8-540-0E38F8689315 DA8-540-14210709B8CB DA8-540-1630EF8C3603 DA8-540-2695FF1C926E DA8-540-2AAE779B4D1C DA8-540-38A818E70194 DA8-540-5C5F94C1EE1A DA8-540-5D32CB447CF0 DA8-540-6198C2B91451 DA8-540-6256F7189D8F DA8-540-6E2AF8A07B79 DA8-540-7D0F16C29D4C DA8-540-B4C529FF31A6 DA8-540-B559FFFE5F21 DA8-540-D7B6AD79D07C DA8-540-EC28CB209362 DA8-540-EE77594871AD | DA8-540-071AC161A216 DA8-540-6CCA8B364D32 DA8-540-E6D3B60685E5 |
+| U808 | T995 | NC | 30 | "New Caledonia" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U809 | T996 | PF | 4 | "French Polynesia" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U810 | T997 | PF | 6 | "French Polynesia" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U811 | T998 | PF | 7 | "French Polynesia" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U812 | T999 | PF | 11 | "French Polynesia" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U813 | T1000 | PF | 12 | "French Polynesia" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U814 | T1001 | PF | 21 | "French Polynesia" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U815 | T1002 | PF | 22 | "French Polynesia" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U816 | T1003 | PF | 26 | "French Polynesia" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-258-12EA5DA298E7 DA8-258-C1468780DC84 DA8-258-F10323B18CDF DA8-258-F1CEC3C0631C SP-258-F92D0637F427 |
+| U817 | T1004 | PF | 28 | "French Polynesia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U818 | T1005 | PF | 29 | "French Polynesia" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-258-36333BBC1ADD DA8-258-83A04903FA40 | – |
+| U819 | T1006 | PF | 30 | "French Polynesia" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U820 | T1009 | WF | 4 | "Wallis and Futuna Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U821 | T1010 | WF | 6 | "Wallis and Futuna Islands" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U822 | T1011 | WF | 7 | "Wallis and Futuna Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U823 | T1012 | WF | 11 | "Wallis and Futuna Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U824 | T1014 | WF | 14 | "Wallis and Futuna Islands" health systems site:who.int OR site:paho.org | – | – |
+| U825 | T1015 | WF | 20 | "Wallis and Futuna Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U826 | T1016 | WF | 21 | "Wallis and Futuna Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U827 | T1017 | WF | 22 | "Wallis and Futuna Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U828 | T1018 | WF | 26 | "Wallis and Futuna Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | SP-876-A9D04EA3342E |
+| U829 | T1019 | WF | 27 | "Wallis and Futuna Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U830 | T1020 | WF | 29 | "Wallis and Futuna Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-876-614F8601331F | – |
+| U831 | T1021 | WF | 30 | "Wallis and Futuna Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U832 | T1022 | GQ | 1 | "Equatorial Guinea" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-226-1213BC779CF5 | – |
+| U833 | T1024 | GQ | 11 | "Equatorial Guinea" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U834 | T1025 | GQ | 12 | "Equatorial Guinea" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U835 | T1026 | GQ | 17 | "Equatorial Guinea" trade logistics goods site:wto.org OR site:wits.worldbank.org | DX-659-FC70E03DED5 | – |
+| U836 | T1029 | GQ | 21 | "Equatorial Guinea" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-226-B9612EB0A913 |
+| U837 | T1030 | GQ | 22 | "Equatorial Guinea" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U838 | T1031 | GQ | 26 | "Equatorial Guinea" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-226-4F602799EFA2 DA8-226-8B09DCAAB086 |
+| U839 | T1032 | GQ | 27 | "Equatorial Guinea" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U840 | T1033 | GQ | 28 | "Equatorial Guinea" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-226-AFCA83531732 |
+| U841 | T1034 | GQ | 29 | "Equatorial Guinea" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-226-8EB9B24FE60C DA8-266-3C57B4990CF8 | – |
+| U842 | T1035 | CU | 3 | "Cuba" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | DA8-192-08AA6EA6EF65 DA8-192-3E8F1EB915AB | – |
+| U843 | T1037 | CU | 7 | "Cuba" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U844 | T1038 | CU | 10 | "Cuba" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-192-53FADDEC83DB | – |
+| U845 | T1039 | CU | 11 | "Cuba" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | DA8-192-F78F9A24D8B6 | DA8-192-4E9ED385C8F7 |
+| U846 | T1042 | CU | 21 | "Cuba" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-192-CA92421E4E9E |
+| U847 | T1043 | CU | 22 | "Cuba" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U848 | T1044 | CU | 26 | "Cuba" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | SP-192-F76D613749CF |
+| U849 | T1045 | CU | 27 | "Cuba" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U850 | T1046 | CU | 28 | "Cuba" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U851 | T1047 | DO | 11 | "Dominican Republic" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | DA8-214-0E1E14BAEBBE | – |
+| U852 | T1049 | DO | 20 | "Dominican Republic" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U853 | T1052 | PR | 5 | "Puerto Rico" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U854 | T1053 | PR | 7 | "Puerto Rico" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U855 | T1054 | PR | 8 | "Puerto Rico" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U856 | T1055 | PR | 11 | "Puerto Rico" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U857 | T1056 | PR | 20 | "Puerto Rico" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U858 | T1059 | CR | 5 | "Costa Rica" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | DA8-188-7104F35351E2 | DA8-188-CDED3EBF2D3C |
+| U859 | T1061 | CR | 11 | "Costa Rica" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | DA8-188-23CDBF9D67CF | DA8-188-99C99CA82531 DA8-188-9B6C1D839078 |
+| U860 | T1062 | SV | 4 | "El Salvador" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U861 | T1063 | SV | 5 | "El Salvador" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-222-51E1F9E7A60A |
+| U862 | T1064 | SV | 7 | "El Salvador" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-222-51E1F9E7A60A | – |
+| U863 | T1065 | SV | 11 | "El Salvador" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-222-22E6B3CBFF77 DA8-222-24A96ACEC31C |
+| U864 | T1066 | SV | 21 | "El Salvador" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U865 | T1067 | SV | 22 | "El Salvador" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-222-475CCB3A255C |
+| U866 | T1069 | GT | 10 | "Guatemala" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-320-2A5815C31FF8 DA8-320-674685EF8140 DA8-320-6F30C7B2AA89 DA8-320-B23775EF5AE0 DA8-320-F47A05EAD10A | – |
+| U867 | T1071 | GT | 22 | "Guatemala" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-320-828F59A13A55 |
+| U868 | T1072 | HN | 10 | "Honduras" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-340-E1A972FE5541 | – |
+| U869 | T1073 | HN | 19 | "Honduras" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U870 | T1074 | HN | 20 | "Honduras" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U871 | T1076 | NI | 5 | "Nicaragua" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-558-F501D3B359B5 |
+| U872 | T1077 | NI | 10 | "Nicaragua" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-558-0F1486B8C193 DA8-558-FFD00D64A161 | – |
+| U873 | T1078 | NI | 11 | "Nicaragua" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U874 | T1081 | NI | 21 | "Nicaragua" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-558-E55FD7C858C2 |
+| U875 | T1082 | NI | 28 | "Nicaragua" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U876 | T1083 | PA | 5 | "Panama" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | DA8-591-192223DB5CF5 | DA8-591-9E0EDE331D02 |
+| U877 | T1085 | PA | 22 | "Panama" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U878 | T1086 | AR | 26 | "Argentina" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-032-47D090C63613 DA8-032-4FC17BA202AD DA8-032-9ABDEB1102BA SP-032-D438D9391FFB |
+| U879 | T1087 | AR | 27 | "Argentina" occupational safety and health site:ilo.org OR site:who.int | DA8-032-703ACCE18150 DA8-032-9E08F4CEA4FE | DA8-032-B235D8BF0C66 |
+| U880 | T1088 | AR | 28 | "Argentina" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-032-0E80E7875602 | – |
+| U881 | T1094 | CO | 10 | "Colombia" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | – |
+| U882 | T1095 | CO | 26 | "Colombia" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | DA8-170-0685EAAD079D DA8-170-82400B9FB3C3 DA8-170-89AAAEE65999 | DA8-170-247D25AE5479 SP-170-B5B94017FF23 |
+| U883 | T1097 | PY | 5 | "Paraguay" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-600-6C46C25F984F |
+| U884 | T1098 | PY | 10 | "Paraguay" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | LD-600-3BDCA235A631 | – |
+| U885 | T1099 | PY | 11 | "Paraguay" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | DA8-600-EAC7BFE22A73 | DA8-600-5EC56D5F59D0 |
+| U886 | T1100 | PY | 28 | "Paraguay" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U887 | T1102 | UY | 5 | "Uruguay" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-858-37CC2FD5DC79 DA8-858-3A2C855345AF |
+| U888 | T1104 | UY | 26 | "Uruguay" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-858-C1ECDB6F1C0D DA8-858-FA1DC1D5DD87 |
+| U889 | T1107 | VE | 7 | "Venezuela" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-862-C46E76F06D76 DA8-862-EB7B2C6002F9 | – |
+| U890 | T1108 | VE | 10 | "Venezuela" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-862-F79E2BAD0C57 DX-862-603F75F528D | – |
+| U891 | T1109 | VE | 11 | "Venezuela" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U892 | T1111 | VE | 21 | "Venezuela" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-862-E664F1DEAF85 DA8-862-E6978B734507 |
+| U893 | T1112 | VE | 22 | "Venezuela" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-862-4EB69730B6EE |
+| U894 | T1113 | VE | 24 | "Venezuela" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U895 | T1114 | VE | 26 | "Venezuela" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-862-69DE61B260E2 DA8-862-90AF04C910F9 DA8-862-F8A82F2F0746 |
+| U896 | T1115 | VE | 28 | "Venezuela" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-862-447537477772 DA8-862-FD8EDF953646 |
+| U897 | T1117 | MZ | 10 | "Mozambique" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-508-3CA17C078589 DA8-508-7DBB3CB66E94 | – |
+| U898 | T1119 | MZ | 22 | "Mozambique" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U899 | T1120 | MZ | 28 | "Mozambique" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U900 | T1123 | AO | 12 | "Angola" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U901 | T1124 | AO | 20 | "Angola" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U902 | T1125 | AO | 22 | "Angola" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U903 | T1126 | AO | 28 | "Angola" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-024-1484A2267CA5 | – |
+| U904 | T1127 | ST | 3 | "Sao Tome and Principe" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U905 | T1128 | ST | 7 | "Sao Tome and Principe" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-678-323B76F371F0 DA8-678-D408469CC5A2 | – |
+| U906 | T1129 | ST | 11 | "Sao Tome and Principe" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U907 | T1130 | ST | 19 | "Sao Tome and Principe" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | DA8-678-437307E2A2D0 |
+| U908 | T1132 | ST | 21 | "Sao Tome and Principe" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U909 | T1133 | ST | 22 | "Sao Tome and Principe" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U910 | T1134 | ST | 26 | "Sao Tome and Principe" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-678-2CD247EC6561 DX-678-FACA03A3C16 |
+| U911 | T1135 | ST | 27 | "Sao Tome and Principe" occupational safety and health site:ilo.org OR site:who.int | – | DA8-678-8CF75BDC3C10 |
+| U912 | T1136 | ST | 28 | "Sao Tome and Principe" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U913 | T1137 | ST | 29 | "Sao Tome and Principe" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U914 | T1138 | CV | 3 | "Cabo Verde" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U915 | T1139 | CV | 5 | "Cabo Verde" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U916 | T1140 | CV | 6 | "Cabo Verde" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U917 | T1141 | CV | 11 | "Cabo Verde" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U918 | T1142 | CV | 19 | "Cabo Verde" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U919 | T1143 | CV | 20 | "Cabo Verde" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U920 | T1144 | CV | 22 | "Cabo Verde" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U921 | T1147 | GW | 11 | "Guinea-Bissau" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U922 | T1148 | GW | 12 | "Guinea-Bissau" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U923 | T1151 | GW | 22 | "Guinea-Bissau" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U924 | T1152 | GW | 27 | "Guinea-Bissau" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U925 | T1154 | GW | 30 | "Guinea-Bissau" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | DA8-624-957506E78D33 | – |
+| U926 | T1155 | BR | 29 | "Brazil" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-076-1C7AB0F59F3E DA8-076-9DA7187036FB DA8-076-A9B91E2F3A6E DA8-076-B5A75774C460 DA8-076-B5E6D0DE71FA DA8-076-C481016B074C DA8-076-F75083F99264 | – |
+| U927 | T1156 | TL | 11 | "Timor-Leste" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U928 | T1158 | TL | 21 | "Timor-Leste" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U929 | T1160 | PT | 26 | "Portugal" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | SP-620-FCFD8F30EFF0 |
+| U930 | T1161 | PT | 28 | "Portugal" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-620-F92A1AD992A6 | – |
+| U931 | T1163 | LY | 20 | "Libya" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U932 | T1164 | LY | 26 | "Libya" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | SP-434-64F7FE26DAB2 |
+| U933 | T1167 | SD | 21 | "Sudan" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U934 | T1168 | SD | 28 | "Sudan" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U935 | T1169 | EH | 1 | "Western Sahara" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-732-4A1430FD3A02 | – |
+| U936 | T1170 | EH | 2 | "Western Sahara" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U937 | T1171 | EH | 3 | "Western Sahara" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U938 | T1172 | EH | 4 | "Western Sahara" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U939 | T1173 | EH | 5 | "Western Sahara" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U940 | T1174 | EH | 6 | "Western Sahara" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U941 | T1175 | EH | 7 | "Western Sahara" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U942 | T1176 | EH | 8 | "Western Sahara" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U943 | T1177 | EH | 11 | "Western Sahara" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U944 | T1178 | EH | 12 | "Western Sahara" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U945 | T1179 | EH | 13 | "Western Sahara" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U946 | T1180 | EH | 14 | "Western Sahara" health systems site:who.int OR site:paho.org | – | – |
+| U947 | T1181 | EH | 15 | "Western Sahara" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U948 | T1183 | EH | 18 | "Western Sahara" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U949 | T1184 | EH | 19 | "Western Sahara" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U950 | T1185 | EH | 20 | "Western Sahara" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U951 | T1186 | EH | 21 | "Western Sahara" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U952 | T1187 | EH | 22 | "Western Sahara" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U953 | T1188 | EH | 26 | "Western Sahara" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-732-1CEF5784C89C DA8-732-26945967CD60 DA8-732-2E8DBF2011F1 DA8-732-64BDE9D9BB10 DA8-732-ABCA7C56D595 |
+| U954 | T1189 | EH | 27 | "Western Sahara" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U955 | T1190 | EH | 28 | "Western Sahara" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U956 | T1191 | EH | 29 | "Western Sahara" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-732-353414A8EB90 | – |
+| U957 | T1192 | EH | 30 | "Western Sahara" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U958 | T1194 | MR | 10 | "Mauritania" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-478-6F31BEE76BB1 DA8-478-7DB931043192 DA8-478-B22894E18509 | – |
+| U959 | T1197 | MR | 28 | "Mauritania" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-478-28800361EDB3 |
+| U960 | T1200 | BH | 22 | "Bahrain" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U961 | T1201 | BH | 26 | "Bahrain" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-048-4746D8D59171 DA8-048-AEB754E12A5F DA8-048-C608B10C715B |
+| U962 | T1202 | BH | 28 | "Bahrain" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U963 | T1203 | IQ | 5 | "Iraq" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-368-2A6B07CBA8D3 DA8-368-809459A9C6C7 |
+| U964 | T1204 | IQ | 12 | "Iraq" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | DA8-368-8BD649D7622B | – |
+| U965 | T1206 | JO | 12 | "Jordan" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U966 | T1209 | JO | 29 | "Jordan" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-400-326DFD2A8D1F DA8-400-3EED7B404550 DA8-400-BC12FD09D859 DA8-400-F168BB4466BE | – |
+| U967 | T1210 | KW | 10 | "Kuwait" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-414-B9DEDC85CA94 | – |
+| U968 | T1211 | KW | 11 | "Kuwait" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-414-302C61932876 |
+| U969 | T1212 | KW | 12 | "Kuwait" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U970 | T1213 | KW | 19 | "Kuwait" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | DA8-414-766EC0031C0D |
+| U971 | T1215 | KW | 21 | "Kuwait" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-414-6CA7F692417E |
+| U972 | T1216 | KW | 22 | "Kuwait" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U973 | T1217 | KW | 29 | "Kuwait" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-414-B2DBBA32917B | – |
+| U974 | T1218 | LB | 3 | "Lebanon" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U975 | T1220 | LB | 11 | "Lebanon" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U976 | T1223 | LB | 26 | "Lebanon" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-422-993F877CB33F DA8-422-BB4FCC715A08 DA8-422-E43F6746E01D |
+| U977 | T1224 | OM | 12 | "Oman" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U978 | T1225 | OM | 21 | "Oman" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U979 | T1226 | OM | 22 | "Oman" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U980 | T1227 | OM | 26 | "Oman" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-512-114DD3412F5E DA8-512-35562D722780 DA8-512-A374CA3DDD88 DA8-512-DED7FCCD78E5 |
+| U981 | T1228 | OM | 29 | "Oman" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-512-11EA7E41D03F DA8-512-24D3EA1C94AE DA8-512-7A49150F3122 DA8-512-A60F31E1D9D1 DA8-512-E6957501795F | DA8-512-114DD3412F5E DA8-512-35562D722780 DA8-512-A374CA3DDD88 |
+| U982 | T1229 | QA | 1 | "Qatar" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-634-2FAA06556B80 | – |
+| U983 | T1230 | QA | 12 | "Qatar" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U984 | T1231 | QA | 18 | "Qatar" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | CT-634-8345E4295A | – |
+| U985 | T1232 | QA | 21 | "Qatar" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U986 | T1234 | QA | 26 | "Qatar" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-634-6ABC5EBA9A30 DA8-634-C9B8904520C9 |
+| U987 | T1237 | SA | 29 | "Saudi Arabia" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-682-0EBF591C3747 DA8-682-7EB90FEC0D5C DA8-682-CE5CB50AE07A DA8-682-D51279819784 DA8-682-EFDCC4FBA727 | – |
+| U988 | T1238 | PS | 3 | "Palestine" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U989 | T1239 | PS | 4 | "Palestine" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U990 | T1240 | PS | 5 | "Palestine" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-275-9E8189CA1249 |
+| U991 | T1241 | PS | 8 | "Palestine" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | DA8-275-A2E3B576CA99 | – |
+| U992 | T1242 | PS | 11 | "Palestine" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U993 | T1245 | PS | 26 | "Palestine" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DX-275-1639661F8DB |
+| U994 | T1246 | PS | 28 | "Palestine" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U995 | T1247 | SY | 3 | "Syria" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U996 | T1248 | SY | 5 | "Syria" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-760-31938C2AF286 |
+| U997 | T1249 | SY | 10 | "Syria" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | – |
+| U998 | T1252 | SY | 24 | "Syria" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U999 | T1253 | SY | 26 | "Syria" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-760-AD6E1E4FFF11 |
+| U1000 | T1254 | SY | 28 | "Syria" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1001 | T1256 | AE | 22 | "United Arab Emirates" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1002 | T1257 | AE | 26 | "United Arab Emirates" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-784-007495DEA63D DA8-784-2093B57E0B9E DA8-784-71DCE88A47F2 DA8-784-C0F116AA5D3A DA8-784-CA8B9F88F605 |
+| U1003 | T1258 | YE | 10 | "Yemen" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-887-AE95172CC37D | – |
+| U1004 | T1259 | YE | 11 | "Yemen" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1005 | T1262 | YE | 21 | "Yemen" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1006 | T1263 | YE | 26 | "Yemen" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-760-AD6E1E4FFF11 DA8-887-49D9A484330F |
+| U1007 | T1264 | YE | 28 | "Yemen" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-887-A608161E7403 | – |
+| U1008 | T1265 | NL | 26 | "Netherlands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-528-24D133B363F4 DA8-528-5E365370C26D |
+| U1009 | T1266 | NL | 28 | "Netherlands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-528-0761D3C0E1F5 | – |
+| U1010 | T1267 | AW | 1 | "Aruba" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-533-95CAF0FD1542 | – |
+| U1011 | T1269 | AW | 4 | "Aruba" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U1012 | T1270 | AW | 8 | "Aruba" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U1013 | T1271 | AW | 11 | "Aruba" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1014 | T1273 | AW | 18 | "Aruba" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U1015 | T1274 | AW | 20 | "Aruba" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1016 | T1275 | AW | 22 | "Aruba" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1017 | T1276 | AW | 24 | "Aruba" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U1018 | T1277 | AW | 27 | "Aruba" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U1019 | T1278 | AW | 28 | "Aruba" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1020 | T1279 | BQ | 2 | "Bonaire" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U1021 | T1280 | BQ | 4 | "Bonaire" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U1022 | T1281 | BQ | 6 | "Bonaire" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U1023 | T1282 | BQ | 7 | "Bonaire" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U1024 | T1283 | BQ | 8 | "Bonaire" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U1025 | T1284 | BQ | 11 | "Bonaire" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1026 | T1285 | BQ | 13 | "Bonaire" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U1027 | T1286 | BQ | 17 | "Bonaire" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U1028 | T1287 | BQ | 19 | "Bonaire" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1029 | T1288 | BQ | 20 | "Bonaire" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1030 | T1289 | BQ | 21 | "Bonaire" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1031 | T1290 | BQ | 22 | "Bonaire" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1032 | T1291 | BQ | 24 | "Bonaire" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U1033 | T1292 | BQ | 27 | "Bonaire" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U1034 | T1293 | BQ | 28 | "Bonaire" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1035 | T1294 | BQ | 30 | "Bonaire" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U1036 | T1295 | CW | 1 | "Curaçao" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-531-F1ED0457CE27 | – |
+| U1037 | T1296 | CW | 3 | "Curaçao" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U1038 | T1297 | CW | 4 | "Curaçao" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U1039 | T1298 | CW | 6 | "Curaçao" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U1040 | T1299 | CW | 8 | "Curaçao" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U1041 | T1300 | CW | 11 | "Curaçao" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1042 | T1301 | CW | 12 | "Curaçao" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1043 | T1303 | CW | 18 | "Curaçao" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | DA8-531-A8255E96C868 | – |
+| U1044 | T1304 | CW | 19 | "Curaçao" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1045 | T1305 | CW | 21 | "Curaçao" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1046 | T1307 | CW | 26 | "Curaçao" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U1047 | T1308 | CW | 27 | "Curaçao" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U1048 | T1309 | SR | 1 | "Suriname" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-740-7072432F88D8 DA8-740-8E2B58FBF84A DA8-740-FA708023F3E3 | – |
+| U1049 | T1311 | SR | 8 | "Suriname" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | DA8-740-F71730C9039D | – |
+| U1050 | T1312 | SR | 10 | "Suriname" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-740-0DB4E48726AA | – |
+| U1051 | T1313 | SR | 11 | "Suriname" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-740-153F103C7FB9 |
+| U1052 | T1315 | SR | 21 | "Suriname" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1053 | T1316 | SR | 28 | "Suriname" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1054 | T1318 | AT | 26 | "Austria" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-040-0F1A17386337 DA8-040-3AB68A4DF7B9 DA8-040-96B0FBC5EF47 SP-040-E6C28E86E3BC |
+| U1055 | T1319 | AT | 29 | "Austria" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-040-25179FAD23F2 DA8-040-2DFA7895DF48 DA8-040-66C77C97FD72 DA8-040-8B847A4730B5 DA8-040-98AF20DBD5DF DA8-040-B5E63BF34DEF DA8-040-CA5F74E52F58 DA8-040-D7C4924E78D1 DA8-040-E27555DBDF26 | DA8-040-3AB68A4DF7B9 |
+| U1056 | T1320 | DE | 28 | "Germany" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-276-599A7D341511 | – |
+| U1057 | T1321 | CH | 10 | "Switzerland" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | – |
+| U1058 | T1325 | KZ | 28 | "Kazakhstan" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-398-17CF5D4A495E DA8-398-2ADB7AFE19D0 DA8-398-D10CC75382BB | – |
+| U1059 | T1326 | KG | 5 | "Kyrgyzstan" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-417-9F7361F8D402 |
+| U1060 | T1327 | KG | 7 | "Kyrgyzstan" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-417-9F7361F8D402 | – |
+| U1061 | T1330 | KG | 21 | "Kyrgyzstan" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-417-D0C00C81E404 |
+| U1062 | T1332 | KG | 28 | "Kyrgyzstan" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1063 | T1333 | KG | 29 | "Kyrgyzstan" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-417-0644A316E206 DA8-417-07306DFE8C0F DA8-417-109F2768E902 DA8-417-1D2D297A8EEF DA8-417-399A266CBC4F DA8-417-3BBB2B0019AB DA8-417-4179E20131D4 DA8-417-600101FAD85A DA8-417-68EF21A6FDD8 DA8-417-A9F2728E5AF1 DA8-417-AE39BC146079 DA8-417-B3D1BBFAD3F5 DA8-417-DAD2640BC45F | – |
+| U1064 | T1334 | TJ | 11 | "Tajikistan" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-762-511DD949AE62 |
+| U1065 | T1335 | TJ | 19 | "Tajikistan" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1066 | T1337 | TJ | 21 | "Tajikistan" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1067 | T1338 | TJ | 28 | "Tajikistan" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-762-222F4D11D3CB |
+| U1068 | T1339 | TM | 5 | "Turkmenistan" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U1069 | T1340 | TM | 21 | "Turkmenistan" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1070 | T1341 | UZ | 10 | "Uzbekistan" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | DA8-860-3BC1ABBD6468 |
+| U1071 | T1342 | UZ | 28 | "Uzbekistan" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-860-BC5725A283C9 RG-860-1F1DC22E5AC2 | DA8-860-7BD6E723F807 |
+| U1072 | T1343 | UZ | 29 | "Uzbekistan" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-860-15E7D29C6F7E DA8-860-30927D3053DB DA8-860-488CEEB125DA DA8-860-7568A6B3F786 DA8-860-7CD18210B15C DA8-860-8C7A38583E23 DA8-860-B03F1E83185A DA8-860-C61814CBB552 DA8-860-C818E094AEA1 DA8-860-C8B9DA0901BE | – |
+| U1073 | T1344 | BY | 5 | "Belarus" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-112-477BE543A127 |
+| U1074 | T1346 | BY | 19 | "Belarus" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1075 | T1347 | BY | 20 | "Belarus" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | DA8-112-5B5D6059795E | – |
+| U1076 | T1349 | BY | 29 | "Belarus" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-112-7F57E39BCABC DA8-112-AF8F3A06A75C DX-112-A41DFBC1EA3 | – |
+| U1077 | T1350 | RU | 22 | "Russia" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-643-8151271BBF66 |
+| U1078 | T1352 | VA | 5 | "Holy See" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U1079 | T1353 | VA | 13 | "Holy See" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U1080 | T1354 | VA | 16 | "Holy See" digital connectivity site:itu.int OR site:internetsociety.org | DA8-336-39EE24834DA8 | – |
+| U1081 | T1355 | VA | 18 | "Holy See" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U1082 | T1356 | VA | 19 | "Holy See" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1083 | T1357 | VA | 20 | "Holy See" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1084 | T1358 | VA | 28 | "Holy See" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1085 | T1359 | VA | 29 | "Holy See" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U1086 | T1360 | SM | 1 | "San Marino" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-674-3900F06C11CB | – |
+| U1087 | T1362 | SM | 8 | "San Marino" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | DA8-674-F24C2478E215 | – |
+| U1088 | T1363 | SM | 11 | "San Marino" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1089 | T1364 | SM | 12 | "San Marino" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1090 | T1365 | SM | 17 | "San Marino" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U1091 | T1366 | SM | 19 | "San Marino" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1092 | T1368 | SM | 22 | "San Marino" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1093 | T1369 | SM | 28 | "San Marino" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-674-359755D312CF |
+| U1094 | T1370 | SM | 29 | "San Marino" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U1095 | T1371 | NO | 10 | "Norway" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-578-CCFC49A3378F | – |
+| U1096 | T1372 | NO | 12 | "Norway" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1097 | T1373 | NO | 21 | "Norway" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1098 | T1374 | NO | 22 | "Norway" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1099 | T1375 | NO | 26 | "Norway" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-578-640CCEE02BD4 SP-578-AF08DE50252C |
+| U1100 | T1376 | NO | 29 | "Norway" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-578-09EBA595F31B DA8-578-57EC751A5D1E DA8-578-7232B4122A75 DA8-578-8444A6E293F6 DA8-578-FEA355F353C6 DA8-752-595EA89271BB | – |
+| U1101 | T1377 | BV | 1 | "Bouvet Island" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U1102 | T1378 | BV | 2 | "Bouvet Island" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U1103 | T1379 | BV | 3 | "Bouvet Island" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U1104 | T1380 | BV | 4 | "Bouvet Island" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U1105 | T1381 | BV | 5 | "Bouvet Island" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U1106 | T1382 | BV | 6 | "Bouvet Island" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U1107 | T1383 | BV | 7 | "Bouvet Island" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U1108 | T1384 | BV | 8 | "Bouvet Island" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U1109 | T1385 | BV | 11 | "Bouvet Island" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1110 | T1386 | BV | 12 | "Bouvet Island" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1111 | T1387 | BV | 14 | "Bouvet Island" health systems site:who.int OR site:paho.org | – | – |
+| U1112 | T1388 | BV | 15 | "Bouvet Island" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U1113 | T1389 | BV | 18 | "Bouvet Island" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U1114 | T1390 | BV | 19 | "Bouvet Island" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1115 | T1391 | BV | 20 | "Bouvet Island" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1116 | T1392 | BV | 21 | "Bouvet Island" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1117 | T1393 | BV | 22 | "Bouvet Island" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1118 | T1394 | BV | 24 | "Bouvet Island" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U1119 | T1395 | BV | 26 | "Bouvet Island" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U1120 | T1396 | BV | 27 | "Bouvet Island" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U1121 | T1397 | BV | 28 | "Bouvet Island" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1122 | T1399 | BV | 30 | "Bouvet Island" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U1123 | T1400 | SJ | 1 | "Svalbard and Jan Mayen Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U1124 | T1401 | SJ | 2 | "Svalbard and Jan Mayen Islands" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U1125 | T1402 | SJ | 3 | "Svalbard and Jan Mayen Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U1126 | T1403 | SJ | 4 | "Svalbard and Jan Mayen Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U1127 | T1404 | SJ | 5 | "Svalbard and Jan Mayen Islands" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U1128 | T1405 | SJ | 6 | "Svalbard and Jan Mayen Islands" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U1129 | T1406 | SJ | 7 | "Svalbard and Jan Mayen Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U1130 | T1407 | SJ | 8 | "Svalbard and Jan Mayen Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U1131 | T1408 | SJ | 11 | "Svalbard and Jan Mayen Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1132 | T1409 | SJ | 12 | "Svalbard and Jan Mayen Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1133 | T1410 | SJ | 14 | "Svalbard and Jan Mayen Islands" health systems site:who.int OR site:paho.org | – | – |
+| U1134 | T1411 | SJ | 16 | "Svalbard and Jan Mayen Islands" digital connectivity site:itu.int OR site:internetsociety.org | – | – |
+| U1135 | T1412 | SJ | 17 | "Svalbard and Jan Mayen Islands" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U1136 | T1413 | SJ | 19 | "Svalbard and Jan Mayen Islands" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1137 | T1414 | SJ | 20 | "Svalbard and Jan Mayen Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1138 | T1415 | SJ | 21 | "Svalbard and Jan Mayen Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1139 | T1416 | SJ | 22 | "Svalbard and Jan Mayen Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1140 | T1417 | SJ | 23 | "Svalbard and Jan Mayen Islands" law legislation site:wipo.int OR site:loc.gov | – | – |
+| U1141 | T1418 | SJ | 25 | "Svalbard and Jan Mayen Islands" climate site:climateknowledgeportal.worldbank.org | – | – |
+| U1142 | T1419 | SJ | 26 | "Svalbard and Jan Mayen Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U1143 | T1420 | SJ | 27 | "Svalbard and Jan Mayen Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U1144 | T1421 | SJ | 28 | "Svalbard and Jan Mayen Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1145 | T1422 | SJ | 29 | "Svalbard and Jan Mayen Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U1146 | T1423 | SJ | 30 | "Svalbard and Jan Mayen Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U1147 | T1424 | DK | 1 | "Denmark" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-208-A034EF6144A6 | – |
+| U1148 | T1426 | DK | 21 | "Denmark" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-208-011CC2865650 |
+| U1149 | T1427 | DK | 22 | "Denmark" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | DA8-208-A96490CD9E61 | DA8-208-3226216C2C1E LD-208-90FE0B8A3332 |
+| U1150 | T1428 | DK | 26 | "Denmark" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-208-6352AC1D424A DA8-208-8FD0356FE534 DA8-208-FCB6BCA1E54F SP-208-5DCE6371FAF8 |
+| U1151 | T1429 | DK | 28 | "Denmark" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | RG-208-26E955929AB4 | – |
+| U1152 | T1430 | DK | 29 | "Denmark" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-208-73D8C0E7785E | DA8-208-8FD0356FE534 |
+| U1153 | T1433 | GL | 7 | "Greenland" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U1154 | T1434 | GL | 8 | "Greenland" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U1155 | T1435 | GL | 10 | "Greenland" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-304-544C28A0674E | – |
+| U1156 | T1436 | GL | 11 | "Greenland" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1157 | T1437 | GL | 12 | "Greenland" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1158 | T1438 | GL | 19 | "Greenland" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1159 | T1439 | GL | 20 | "Greenland" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1160 | T1440 | GL | 21 | "Greenland" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1161 | T1441 | GL | 22 | "Greenland" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1162 | T1442 | GL | 24 | "Greenland" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U1163 | T1443 | GL | 26 | "Greenland" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U1164 | T1444 | GL | 28 | "Greenland" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1165 | T1445 | GL | 29 | "Greenland" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-304-2D06D8D24FD8 DA8-304-324ABE8D7046 DA8-304-33DC02389582 DA8-304-54F5273EF1CF DA8-304-72266FC090B2 DA8-304-728A32016687 DA8-304-B7BE270C1297 DA8-304-E83AEBE2CF32 | – |
+| U1166 | T1446 | GL | 30 | "Greenland" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U1167 | T1447 | FO | 1 | "Faroe Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-234-EFD0DD557317 | – |
+| U1168 | T1448 | FO | 4 | "Faroe Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U1169 | T1449 | FO | 7 | "Faroe Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U1170 | T1450 | FO | 11 | "Faroe Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1171 | T1451 | FO | 12 | "Faroe Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1172 | T1452 | FO | 13 | "Faroe Islands" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U1173 | T1453 | FO | 14 | "Faroe Islands" health systems site:who.int OR site:paho.org | – | – |
+| U1174 | T1454 | FO | 15 | "Faroe Islands" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U1175 | T1456 | FO | 18 | "Faroe Islands" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | – | – |
+| U1176 | T1457 | FO | 19 | "Faroe Islands" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1177 | T1458 | FO | 20 | "Faroe Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1178 | T1459 | FO | 21 | "Faroe Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1179 | T1460 | FO | 22 | "Faroe Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1180 | T1461 | FO | 26 | "Faroe Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-234-293F7E70296A DA8-234-C0BC7A2CA0BF |
+| U1181 | T1462 | FO | 27 | "Faroe Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U1182 | T1463 | FO | 28 | "Faroe Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1183 | T1464 | FO | 29 | "Faroe Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-234-0EE035574610 DA8-234-D2FA134A7F00 DA8-304-54F5273EF1CF | – |
+| U1184 | T1465 | FO | 30 | "Faroe Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U1185 | T1467 | SE | 12 | "Sweden" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1186 | T1468 | SE | 18 | "Sweden" drinking water sanitation profile site:washdata.org OR site:unwater.org OR site:who.int | CT-752-B3B4841EE5 DA8-752-49BF9E32B669 DA8-752-B6AF04B1D577 | – |
+| U1187 | T1469 | SE | 26 | "Sweden" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-752-68DC4EE1930F SP-752-69EF7A4C6937 |
+| U1188 | T1470 | SE | 29 | "Sweden" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-752-595EA89271BB DA8-752-84542DD76EA6 DA8-752-9F30F7E078F4 DA8-752-C3C52A79B53F DA8-752-CCF828D57F99 | – |
+| U1189 | T1471 | AX | 1 | "Åland Islands" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U1190 | T1472 | AX | 2 | "Åland Islands" elections electoral rights site:ifes.org OR site:electionguide.org OR site:ipu.org | – | – |
+| U1191 | T1473 | AX | 3 | "Åland Islands" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U1192 | T1474 | AX | 4 | "Åland Islands" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U1193 | T1475 | AX | 5 | "Åland Islands" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U1194 | T1476 | AX | 6 | "Åland Islands" "law" databases site:commonlii.org OR site:loc.gov OR site:worldlii.org | – | – |
+| U1195 | T1477 | AX | 7 | "Åland Islands" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U1196 | T1478 | AX | 8 | "Åland Islands" diplomatic relations bilateral foreign affairs site:state.gov OR site:gov.uk OR site:mofa.go.jp | – | – |
+| U1197 | T1479 | AX | 11 | "Åland Islands" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1198 | T1480 | AX | 12 | "Åland Islands" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1199 | T1481 | AX | 13 | "Åland Islands" nature conservation site:iucn.org OR site:protectedplanet.net | – | – |
+| U1200 | T1482 | AX | 14 | "Åland Islands" health systems site:who.int OR site:paho.org | – | – |
+| U1201 | T1483 | AX | 15 | "Åland Islands" disaster management civil protection site:ifrc.org OR site:undrr.org | – | – |
+| U1202 | T1484 | AX | 19 | "Åland Islands" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1203 | T1485 | AX | 20 | "Åland Islands" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1204 | T1486 | AX | 21 | "Åland Islands" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1205 | T1487 | AX | 22 | "Åland Islands" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1206 | T1488 | AX | 26 | "Åland Islands" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U1207 | T1489 | AX | 27 | "Åland Islands" occupational safety and health site:ilo.org OR site:who.int | – | – |
+| U1208 | T1490 | AX | 28 | "Åland Islands" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1209 | T1491 | AX | 29 | "Åland Islands" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U1210 | T1492 | AX | 30 | "Åland Islands" "digital" transformation e-government site:publicadministration.un.org OR site:itu.int OR site:undp.org | – | – |
+| U1211 | T1493 | ET | 5 | "Ethiopia" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-231-228A1FA17387 |
+| U1212 | T1495 | ET | 28 | "Ethiopia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-231-46C113806288 DA8-231-651CE5318B22 | – |
+| U1213 | T1496 | SO | 11 | "Somalia" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1214 | T1500 | SO | 22 | "Somalia" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-706-02E6072C9892 DA8-706-54F25AB997DC DA8-706-74AB18593BB2 DA8-706-C2DCDB0E7DF0 |
+| U1215 | T1501 | SO | 28 | "Somalia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | DA8-706-19EA99906BF6 DA8-706-50983F5120CD |
+| U1216 | T1503 | CN | 4 | "China" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | DA8-156-5B2212CEE94E DA8-156-C8DA377F1F8F | – |
+| U1217 | T1504 | CN | 12 | "China" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | DA8-156-17E72BD29E08 | – |
+| U1218 | T1506 | MO | 1 | "Macao" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | – | – |
+| U1219 | T1508 | MO | 19 | "Macao" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1220 | T1509 | MO | 21 | "Macao" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1221 | T1510 | MO | 22 | "Macao" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1222 | T1511 | MO | 26 | "Macao" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-446-0B691BE544FC DA8-446-626AACE928CC DA8-446-9A0389826C3B |
+| U1223 | T1512 | MO | 29 | "Macao" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | – | – |
+| U1224 | T1513 | KP | 1 | "Democratic People's Republic of Korea" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-408-1C39550DD5ED | – |
+| U1225 | T1514 | KP | 3 | "Democratic People's Republic of Korea" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | – | – |
+| U1226 | T1515 | KP | 4 | "Democratic People's Republic of Korea" crime criminal justice data site:dataunodc.un.org OR site:unodc.org OR site:ocindex.net | – | – |
+| U1227 | T1516 | KP | 5 | "Democratic People's Republic of Korea" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | – |
+| U1228 | T1517 | KP | 7 | "Democratic People's Republic of Korea" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| U1229 | T1518 | KP | 11 | "Democratic People's Republic of Korea" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1230 | T1519 | KP | 12 | "Democratic People's Republic of Korea" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1231 | T1520 | KP | 17 | "Democratic People's Republic of Korea" trade logistics goods site:wto.org OR site:wits.worldbank.org | – | – |
+| U1232 | T1521 | KP | 19 | "Democratic People's Republic of Korea" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1233 | T1522 | KP | 20 | "Democratic People's Republic of Korea" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1234 | T1523 | KP | 21 | "Democratic People's Republic of Korea" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-408-36158AFE5995 |
+| U1235 | T1524 | KP | 22 | "Democratic People's Republic of Korea" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1236 | T1525 | KP | 26 | "Democratic People's Republic of Korea" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | – |
+| U1237 | T1526 | KP | 27 | "Democratic People's Republic of Korea" occupational safety and health site:ilo.org OR site:who.int | DA8-408-AB6FF2ADD136 | DA8-408-C34FF31C120F |
+| U1238 | T1527 | KP | 28 | "Democratic People's Republic of Korea" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1239 | T1530 | JP | 29 | "Japan" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-392-18A54759CA14 DA8-392-1B0786C19F29 DA8-392-5B7BEF696A82 DA8-392-696F12CAAB4B DA8-392-912FFB2512DE DA8-392-A389A731A3E9 DA8-392-ABAD60012F40 DA8-392-AE1C40D2B35E DA8-392-B86EC51E4C35 DA8-392-C4A30A397F1E DA8-392-FF7A658CCC26 | – |
+| U1240 | T1532 | MN | 26 | "Mongolia" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | DA8-496-F2D844A79E46 | DA8-496-C93E300D99F7 SP-496-32347241B019 |
+| U1241 | T1533 | KR | 12 | "Republic of Korea" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1242 | T1534 | KR | 21 | "Republic of Korea" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1243 | T1536 | KR | 26 | "Republic of Korea" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-410-F21FCB4F4D46 |
+| U1244 | T1537 | KR | 28 | "Republic of Korea" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1245 | T1538 | BN | 11 | "Brunei" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-096-4B3865CA53E1 |
+| U1246 | T1540 | BN | 22 | "Brunei" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1247 | T1541 | BN | 26 | "Brunei" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-096-BEDAFAFB746B SP-096-7ACF2C82A1FA |
+| U1248 | T1544 | KH | 28 | "Cambodia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-116-DE421945CCE8 DA8-116-FC8FAC303A61 | – |
+| U1249 | T1545 | LA | 20 | "Laos" public assembly notification law permits site:icnl.org OR site:rightofassembly.info OR site:ohchr.org | – | – |
+| U1250 | T1546 | LA | 22 | "Laos" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1251 | T1549 | MM | 5 | "Myanmar" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-104-0E1C480D3A79 |
+| U1252 | T1551 | MM | 12 | "Myanmar" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1253 | T1552 | MM | 28 | "Myanmar" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-104-089F9BDDF1AB DA8-104-555ECC16DA90 DA8-104-CA6B2F2F9EF8 | DA8-104-41D51AE2F9AB |
+| U1254 | T1553 | TH | 5 | "Thailand" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | DA8-764-1B98D07DF945 | DA8-764-B4859BBCFA2E |
+| U1255 | T1555 | AF | 12 | "Afghanistan" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1256 | T1557 | AF | 21 | "Afghanistan" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1257 | T1558 | AF | 24 | "Afghanistan" population census site:unfpa.org OR site:unstats.un.org | – | – |
+| U1258 | T1559 | AF | 26 | "Afghanistan" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-004-43FE9411F12C DA8-004-632D1DD54EC5 DA8-004-9D77137C766C DA8-004-C76177251EE4 DA8-004-F46BF089E48C DA8-004-F8C10A0C1437 SP-004-8C957C40B8F6 |
+| U1259 | T1561 | BD | 7 | "Bangladesh" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-050-1DFA03B3C939 | – |
+| U1260 | T1562 | BD | 28 | "Bangladesh" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1261 | T1563 | IR | 5 | "Iran" company registry licensing economic profile site:trade.gov OR site:openownership.org OR site:ifac.org | – | DA8-364-171B410D865E |
+| U1262 | T1564 | IR | 10 | "Iran" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-364-1B5289404D84 | – |
+| U1263 | T1566 | IR | 21 | "Iran" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1264 | T1567 | IR | 22 | "Iran" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-364-014A98FD2BA7 DA8-364-03C9CF3AD67A DA8-364-19E8B1A52ABD DA8-364-7698924EEC63 DA8-364-A94E81FFFBFA |
+| U1265 | T1568 | NP | 10 | "Nepal" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | – |
+| U1266 | T1569 | NP | 11 | "Nepal" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | DA8-524-7A22158C1587 DA8-524-A064BB783756 | DA8-524-E10C1BE27A76 |
+| U1267 | T1571 | AM | 10 | "Armenia" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | – |
+| U1268 | T1572 | AM | 11 | "Armenia" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | DA8-051-67DA07CA2D01 DA8-051-BEE9160C0781 |
+| U1269 | T1575 | AM | 28 | "Armenia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1270 | T1576 | AZ | 1 | "Azerbaijan" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-031-3FDBCD9BE2C8 DA8-031-81A833BF3416 | DA8-031-EBF2774CE28C |
+| U1271 | T1578 | CY | 11 | "Cyprus" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1272 | T1579 | CY | 22 | "Cyprus" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | LD-196-6B98397EE9E5 |
+| U1273 | T1580 | CY | 28 | "Cyprus" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1274 | T1581 | CY | 29 | "Cyprus" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-196-0EAA2093C3A3 DA8-196-53E3197283A1 DA8-196-563089BF40AB DA8-196-5F3BA593960D DA8-196-65A9B36544E1 DA8-196-750A89A9A775 DA8-196-7FABF95232DD DA8-196-8C387101B4D9 DA8-196-8CCEB05DD203 DA8-196-9DDF25845630 DA8-196-F55A38802F7D | – |
+| U1275 | T1583 | GE | 28 | "Georgia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-268-19BD29B43ABB | – |
+| U1276 | T1584 | IL | 11 | "Israel" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | DA8-376-06F596A4AF72 DA8-376-8C9F467BF264 | DA8-376-5321F09277AE DA8-376-F96C2F801C98 DA8-376-FF85F5F064FE |
+| U1277 | T1585 | IL | 22 | "Israel" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1278 | T1587 | BG | 28 | "Bulgaria" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-100-40AFDDF542CB | DA8-100-C6E32D1BC92B |
+| U1279 | T1590 | HU | 1 | "Hungary" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-348-4F718149E20C | – |
+| U1280 | T1592 | HU | 22 | "Hungary" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | DA8-348-0C456B7FED27 DA8-348-28713C0C4316 DA8-348-3427B621D76B DA8-348-36E09EBEDDEB DA8-348-AFC60F8F492A DA8-348-E5635BCC61AC DA8-348-EF4812945AFC |
+| U1281 | T1594 | MD | 3 | "Moldova" union rights strike collective bargaining site:survey.ituc-csi.org OR site:ilo.org | DA8-498-20929E61D8A6 | – |
+| U1282 | T1597 | SK | 19 | "Slovakia" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1283 | T1600 | SK | 26 | "Slovakia" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-703-B09FA46F94AD |
+| U1284 | T1601 | SK | 29 | "Slovakia" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-703-05B5459FEDA4 DA8-703-1FF01762AD18 DA8-703-32277D0A0AA3 DA8-703-559812966E9B DA8-703-57C68CB96A11 DA8-703-91D970489FA8 DA8-703-AA8AB95064E4 DA8-703-D8E3CC6B009E | DA8-703-16DBDD04E692 |
+| U1285 | T1605 | EE | 1 | "Estonia" "violence against children" child protection system site:unicef.org OR site:endcorporalpunishment.org | DA8-233-36B3631FA817 DA8-233-A357B4C37925 | – |
+| U1286 | T1606 | EE | 10 | "Estonia" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | DA8-233-315521B56A54 DA8-233-825E3AFA6A3B | – |
+| U1287 | T1608 | EE | 19 | "Estonia" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | DA8-233-80AB965CA1DF |
+| U1288 | T1611 | EE | 22 | "Estonia" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1289 | T1612 | EE | 28 | "Estonia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1290 | T1613 | EE | 29 | "Estonia" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-233-4847FAE9EA50 DA8-233-C6A4D557F91A | – |
+| U1291 | T1614 | FI | 12 | "Finland" "infrastructure" disaster resilience site:documents.worldbank.org OR site:gfdrr.org OR site:adb.org | – | – |
+| U1292 | T1616 | FI | 21 | "Finland" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1293 | T1617 | FI | 24 | "Finland" population census site:unfpa.org OR site:unstats.un.org | DA8-246-99B669B48C77 | – |
+| U1294 | T1618 | FI | 26 | "Finland" "disaster" risk loss profile site:preventionweb.net OR site:undrr.org OR site:thinkhazard.org OR site:insurance-developmentforum.org | – | DA8-246-5E68AE1F901E DA8-246-7E66AF3DAC1D DA8-246-850273AFF985 DA8-246-CEE619127A18 DA8-246-F5C93372D6D9 |
+| U1295 | T1619 | FI | 29 | "Finland" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-246-3BB0CB221BC5 DA8-246-4D8B863850CB DA8-246-515FFDE2AFAF DA8-246-9691DD8C4F5C DA8-246-B7461C55217E | DA8-246-F5C93372D6D9 |
+| U1296 | T1621 | IS | 11 | "Iceland" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1297 | T1623 | IS | 21 | "Iceland" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1298 | T1624 | IS | 22 | "Iceland" "fact-checking" media literacy site:unesco.org OR site:africacheck.org OR site:factcheck.afp.com OR site:reutersinstitute.politics.ox.ac.uk | – | – |
+| U1299 | T1625 | IS | 29 | "Iceland" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-304-54F5273EF1CF DA8-352-237CF5414F5F DA8-352-8D44FB6FBFAA DA8-352-9B24B15F3683 DA8-352-FEA78F4EFF27 | – |
+| U1300 | T1626 | LV | 29 | "Latvia" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-233-4847FAE9EA50 DA8-428-0263DC751043 DA8-428-C813A983C118 DA8-428-E79E207EA3D4 | – |
+| U1301 | T1627 | LT | 7 | "Lithuania" financial system stability central bank supervision site:imf.org OR site:bis.org OR site:fatf-gafi.org | DA8-440-10C77D40916F DA8-440-8ED4C06C01DB DA8-440-96BE2BDC5997 DA8-440-CA213292F78B | – |
+| U1302 | T1629 | LT | 28 | "Lithuania" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1303 | T1632 | AL | 21 | "Albania" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | DA8-008-797971B9D4DC |
+| U1304 | T1633 | AD | 11 | "Andorra" "rail" railway transport network site:railwaysafrica.com OR site:railjournal.com OR site:unece.org OR site:era.europa.eu | – | – |
+| U1305 | T1634 | AD | 19 | "Andorra" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1306 | T1635 | AD | 28 | "Andorra" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1307 | T1637 | BA | 10 | "Bosnia and Herzegovina" ports maritime logistics site:dlca.logcluster.org OR site:maritimeoptima.com OR site:unctad.org | – | – |
+| U1308 | T1638 | BA | 19 | "Bosnia and Herzegovina" building construction permit site:archive.doingbusiness.org OR site:worldbank.org OR site:iccsafe.org | – | – |
+| U1309 | T1640 | BA | 21 | "Bosnia and Herzegovina" information integrity disinformation site:undp.org OR site:freedomhouse.org OR site:unesco.org OR site:disinformationindex.org | – | – |
+| U1310 | T1641 | BA | 24 | "Bosnia and Herzegovina" population census site:unfpa.org OR site:unstats.un.org | DA8-070-5D7DEE0F721F | – |
+| U1311 | T1647 | ME | 28 | "Montenegro" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1312 | T1648 | ME | 29 | "Montenegro" natural disaster damage assessment site:reliefweb.int OR site:ifrc.org OR site:emdat.be OR site:gdacs.org | DA8-499-0DCED925B3C0 DA8-499-62BEDD703DDA DA8-499-8E0E66E98AD1 DA8-499-90FBAB2A7DAE DA8-499-96A823C957FC DA8-499-C06BA82ECF4B DA8-499-C1E2BC532A4A DA8-499-D855EB65055B DA8-499-DDF29337A988 DA8-499-FBD1A3AA9B3E | – |
+| U1313 | T1653 | RS | 28 | "Serbia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | – | – |
+| U1314 | T1654 | SI | 28 | "Slovenia" "business continuity" site:imf.org OR site:worldbank.org OR site:ifrc.org OR site:adb.org | DA8-705-E7B3B3859C72 | – |
 
 ### Local and institutional research W07
 
