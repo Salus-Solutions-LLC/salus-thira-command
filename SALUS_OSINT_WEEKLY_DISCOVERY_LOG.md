@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-12-W07` | On demand 12 December 2026, 22:07–22:19 CST | 4c8743f2b121652289e3f8b85c1454dc674b9d5f | W06 gaps, country profiles, local authorities and specialist indexes | 12283 on merge | 719 | 0 | 0 | 0 | 719 at submission, zero list additions pending on verified merge | See W07 PR checks and merge | 1314 remain open. Human qualification outstanding. |
 | `2026-12-12-W06` | On demand 12 December 2026, 21:44–21:57 CST | e01708cc8e3c1bfb9432431ab085ed423bc4c3b2 | W05 gaps, country profiles, local authorities and registry routes | 11564 on merge | 1062 | 0 | 0 | 0 | 1062 at submission, zero list additions pending on verified merge | See W06 PR checks and merge | 1654 remain open. Human qualification outstanding. |
 | `2026-12-12-W05` | On demand 12 December 2026, 21:20–21:36 CST | 16324ea0759f281227135bdfcd8d31103234af12 | W04 open combinations, specialist directories and regional authorities | 10502 on merge | 1191 | 0 | 0 | 0 | 1191 at submission, zero list additions pending on verified merge | See W05 PR checks and merge | 2110 remain open. Human qualification outstanding. |
 | `2026-12-12-W04` | On demand 12 December 2026, 20:36–20:51 CST | 8b28576f0f4099e3e374fe2e9e880a0c89e96537 | Local authority and language searches for all 3762 remaining cells | 9311 on merge | 2145 | 0 | 0 | 0 | 2145 at submission, zero list additions pending upon verified merge | See W04 PR checks and readback | 2723 remain without specific leads. Human review outstanding. |
@@ -41,6 +42,3802 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Local and institutional research W07
+
+W07 screened the 1,654 W06 gaps across 238 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 340 combinations gained specific leads, including 330 with a new address and 10 using existing entries alone. 99 additional combinations received background only. 1,314 still need a specific lead. Overall, 6,126 of 7,440 combinations have a mapped lead pending verification.
+
+719 new addresses across 227 hosts, including 227 used only for context. On merge the register grows from 11,564 to 12,283 unique addresses and from 11,522 to 12,241 IDs. No existing address changed, was superseded or was newly classified unavailable. On-demand continuation of PR #1455. No schedule, production, activation, protected execution or release change.
+
+The ledger links each T search to the corresponding W06 R row. T covers 1,654 open combinations in 503 single-area groups of up to four searches. L adds 1,362 local-language, government document or alternate subject searches in 375 groups of up to five. S adds 712 specialist queries in 324 groups of up to three on rail, codes, law, verification, information integrity, continuity and historical incidents. The search service pooled results. We retried throttled requests. The 25,970 parsed result appearances include repeats and incidental mentions. Query inclusion does not establish a complete search of each website or a review of every document.
+
+C identifies the directory and link number in this session. Of 229 profile links attempted, 212 met the page and address filters. C1 covers peaceful assembly. Treat it as an event lead only if the sampled text indicates notices, permissions or public gatherings. C2 civic space ratings and other general profiles are background. Check local law, exceptions, dates and municipal rules before use. A country-level model code profile does not prove local adoption. Event histories are not live conditions. Verify territory-specific jurisdiction and the existence of infrastructure before assuming local applicability.
+
+Compared normalized addresses, hosts, paths, parameters, title and edition signals, available redirects and existing IDs. Excluded apparent personal, transaction, recruitment, unrelated and unsafe results. Some duplicates by content or language may remain. Page checks returned 62 readable results from 86 sampled search destinations. Held inconclusive samples without changing existing availability status. Remaining search leads rely on public metadata. No binary archiving, credentialed collection, personal dossiers or Protected Member queries. Human qualification, contrary evidence, publisher, rights, version, cost and local authority checks are outstanding.
+
+Follow prior rows for earlier context. A dash means no retained match for that column in this pass. Continue locally with the unresolved combinations.
+
+| D | Discipline | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | 56 | 7 | 49 |
+| 2 | Geopolitical intelligence | 15 | 2 | 13 |
+| 3 | Civil unrest and labor disruption | 55 | 12 | 43 |
+| 4 | Criminal intelligence | 43 | 0 | 43 |
+| 5 | Corporate intelligence | 62 | 12 | 50 |
+| 6 | Investigative research | 58 | 35 | 23 |
+| 7 | Financial intelligence | 51 | 0 | 51 |
+| 8 | Diplomatic intelligence | 48 | 2 | 46 |
+| 9 | Travel intelligence | 0 | 0 | 0 |
+| 10 | Maritime intelligence | 50 | 15 | 35 |
+| 11 | Rail transportation | 126 | 9 | 117 |
+| 12 | Infrastructure resilience | 81 | 13 | 68 |
+| 13 | Environmental intelligence | 20 | 8 | 12 |
+| 14 | Public health intelligence | 21 | 2 | 19 |
+| 15 | Emergency management | 13 | 1 | 12 |
+| 16 | Internet and communications | 8 | 4 | 4 |
+| 17 | Supply chain intelligence | 23 | 2 | 21 |
+| 18 | Food and water security | 25 | 7 | 18 |
+| 19 | Facility intelligence | 77 | 36 | 41 |
+| 20 | Event intelligence | 149 | 85 | 64 |
+| 21 | Reputation intelligence | 105 | 21 | 84 |
+| 22 | Media verification | 124 | 2 | 122 |
+| 23 | Legal and regulatory intelligence | 7 | 1 | 6 |
+| 24 | Community intelligence | 24 | 11 | 13 |
+| 25 | Weather and climate | 5 | 2 | 3 |
+| 26 | Insurance and loss intelligence | 87 | 2 | 85 |
+| 27 | Human factors | 58 | 8 | 50 |
+| 28 | Business continuity | 119 | 3 | 116 |
+| 29 | Historical incident intelligence | 103 | 34 | 69 |
+| 30 | Emerging technology | 41 | 4 | 37 |
+
+| Directory | Search or route |
+| --- | --- |
+| C1 | https://www.rightofassembly.info/ |
+| C2 | https://monitor.civicus.org/ |
+| Search 0 | site:icnl.org civic freedom monitor assembly countries index |
+| Search 1 | site:rightofassembly.info countries right peaceful assembly list states |
+| Search 2 | site:monitor.civicus.org countries country freedoms list |
+| Search 3 | site:edmo.eu fact checking map countries organisations Europe |
+| Search 4 | site:dlca.logcluster.org railway assessment country logistics capacity assessment railway transport |
+| Search 5 | site:ifrc.org disaster response emergency appeals country GO list country operation reports |
+
+#### Additional searches
+
+| Code | Area | D | Origin | Query |
+| --- | --- | --- | --- | --- |
+| S1 | IO | 11 | T8 | "British Indian Ocean Territory" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S2 | IO | 19 | T14 | "British Indian Ocean Territory" site:iccsafe.org global countries building codes |
+| S3 | IO | 21 | T16 | "British Indian Ocean Territory" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S4 | IO | 22 | T17 | "British Indian Ocean Territory" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S5 | IO | 28 | T21 | "British Indian Ocean Territory" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S6 | IO | 29 | T22 | "British Indian Ocean Territory" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S7 | ER | 6 | T26 | "Eritrea" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S8 | ER | 11 | T28 | "Eritrea" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S9 | ER | 19 | T31 | "Eritrea" site:iccsafe.org global countries building codes |
+| S10 | ER | 22 | T33 | "Eritrea" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S11 | ER | 28 | T36 | "Eritrea" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S12 | MU | 11 | T39 | "Mauritius" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S13 | MU | 22 | T41 | "Mauritius" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S14 | MU | 28 | T42 | "Mauritius" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S15 | MU | 29 | T43 | "Mauritius" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S16 | RW | 11 | T45 | "Rwanda" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S17 | RW | 22 | T47 | "Rwanda" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S18 | SC | 11 | T49 | "Seychelles" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S19 | SC | 22 | T51 | "Seychelles" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S20 | SC | 28 | T52 | "Seychelles" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S21 | SS | 6 | T54 | "South Sudan" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S22 | SS | 11 | T56 | "South Sudan" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S23 | SS | 28 | T60 | "South Sudan" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S24 | ZM | 22 | T63 | "Zambia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S25 | ZM | 29 | T64 | "Zambia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S26 | ZW | 6 | T66 | "Zimbabwe" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S27 | ZW | 19 | T67 | "Zimbabwe" site:iccsafe.org global countries building codes |
+| S28 | ZW | 21 | T69 | "Zimbabwe" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S29 | ZW | 22 | T70 | "Zimbabwe" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S30 | ZW | 28 | T71 | "Zimbabwe" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S31 | BW | 6 | T72 | "Botswana" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S32 | BW | 11 | T73 | "Botswana" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S33 | BW | 21 | T75 | "Botswana" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S34 | BW | 29 | T77 | "Botswana" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S35 | SZ | 11 | T78 | "Eswatini" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S36 | SZ | 19 | T80 | "Eswatini" site:iccsafe.org global countries building codes |
+| S37 | SZ | 22 | T82 | "Eswatini" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S38 | SZ | 28 | T84 | "Eswatini" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S39 | SZ | 29 | T85 | "Eswatini" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S40 | LS | 6 | T86 | "Lesotho" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S41 | NA | 11 | T90 | "Namibia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S42 | NA | 19 | T91 | "Namibia" site:iccsafe.org global countries building codes |
+| S43 | NA | 21 | T93 | "Namibia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S44 | NA | 28 | T94 | "Namibia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S45 | ZA | 6 | T95 | "South Africa" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S46 | GM | 11 | T97 | "Gambia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S47 | GM | 19 | T99 | "Gambia" site:iccsafe.org global countries building codes |
+| S48 | GM | 29 | T101 | "Gambia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S49 | GH | 29 | T106 | "Ghana" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S50 | LR | 6 | T107 | "Liberia" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S51 | LR | 29 | T111 | "Liberia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S52 | SH | 11 | T116 | "Saint Helena" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S53 | SH | 21 | T118 | "Saint Helena" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S54 | SH | 22 | T119 | "Saint Helena" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S55 | SH | 29 | T122 | "Saint Helena" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S56 | AI | 11 | T128 | "Anguilla" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S57 | AI | 21 | T132 | "Anguilla" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S58 | AI | 22 | T133 | "Anguilla" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S59 | AI | 28 | T135 | "Anguilla" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S60 | AI | 29 | T136 | "Anguilla" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S61 | AG | 11 | T139 | "Antigua and Barbuda" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S62 | AG | 21 | T141 | "Antigua and Barbuda" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S63 | AG | 22 | T142 | "Antigua and Barbuda" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S64 | BS | 11 | T146 | "Bahamas" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S65 | BS | 21 | T149 | "Bahamas" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S66 | BS | 22 | T150 | "Bahamas" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S67 | BB | 11 | T153 | "Barbados" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S68 | BB | 22 | T154 | "Barbados" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S69 | BB | 29 | T156 | "Barbados" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S70 | VG | 11 | T162 | "British Virgin Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S71 | VG | 21 | T166 | "British Virgin Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S72 | VG | 22 | T167 | "British Virgin Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S73 | VG | 28 | T169 | "British Virgin Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S74 | VG | 29 | T170 | "British Virgin Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S75 | KY | 11 | T174 | "Cayman Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S76 | KY | 22 | T177 | "Cayman Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S77 | DM | 11 | T179 | "Dominica" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S78 | DM | 21 | T181 | "Dominica" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S79 | DM | 22 | T182 | "Dominica" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S80 | DM | 28 | T184 | "Dominica" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S81 | GD | 11 | T187 | "Grenada" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S82 | GD | 21 | T189 | "Grenada" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S83 | GD | 28 | T190 | "Grenada" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S84 | MS | 11 | T192 | "Montserrat" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S85 | MS | 21 | T196 | "Montserrat" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S86 | MS | 22 | T197 | "Montserrat" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S87 | KN | 11 | T200 | "Saint Kitts and Nevis" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S88 | LC | 6 | T202 | "Saint Lucia" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S89 | LC | 11 | T203 | "Saint Lucia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S90 | LC | 22 | T204 | "Saint Lucia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S91 | VC | 6 | T207 | "Saint Vincent and the Grenadines" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S92 | VC | 11 | T209 | "Saint Vincent and the Grenadines" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S93 | VC | 21 | T210 | "Saint Vincent and the Grenadines" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S94 | VC | 22 | T211 | "Saint Vincent and the Grenadines" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S95 | SX | 6 | T213 | "Sint Maarten" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S96 | SX | 11 | T214 | "Sint Maarten" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S97 | SX | 21 | T217 | "Sint Maarten" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S98 | SX | 22 | T218 | "Sint Maarten" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S99 | SX | 28 | T220 | "Sint Maarten" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S100 | TT | 11 | T221 | "Trinidad and Tobago" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S101 | TT | 21 | T224 | "Trinidad and Tobago" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S102 | TT | 22 | T225 | "Trinidad and Tobago" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S103 | TC | 6 | T229 | "Turks and Caicos Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S104 | TC | 11 | T231 | "Turks and Caicos Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S105 | TC | 22 | T234 | "Turks and Caicos Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S106 | VI | 6 | T238 | "United States Virgin Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S107 | VI | 11 | T241 | "United States Virgin Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S108 | VI | 22 | T244 | "United States Virgin Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S109 | VI | 28 | T248 | "United States Virgin Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S110 | VI | 29 | T249 | "United States Virgin Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S111 | BZ | 11 | T250 | "Belize" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S112 | BZ | 21 | T252 | "Belize" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S113 | BZ | 22 | T253 | "Belize" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S114 | BZ | 28 | T254 | "Belize" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S115 | FK | 11 | T258 | "Falkland Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S116 | FK | 21 | T262 | "Falkland Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S117 | FK | 22 | T263 | "Falkland Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S118 | FK | 28 | T265 | "Falkland Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S119 | FK | 29 | T266 | "Falkland Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S120 | GY | 11 | T268 | "Guyana" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S121 | GY | 28 | T271 | "Guyana" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S122 | GS | 6 | T276 | "South Georgia and the South Sandwich Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S123 | GS | 11 | T279 | "South Georgia and the South Sandwich Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S124 | GS | 19 | T282 | "South Georgia and the South Sandwich Islands" site:iccsafe.org global countries building codes |
+| S125 | GS | 21 | T284 | "South Georgia and the South Sandwich Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S126 | GS | 22 | T285 | "South Georgia and the South Sandwich Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S127 | GS | 28 | T288 | "South Georgia and the South Sandwich Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S128 | GS | 29 | T289 | "South Georgia and the South Sandwich Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S129 | BM | 11 | T292 | "Bermuda" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S130 | BM | 22 | T294 | "Bermuda" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S131 | BM | 28 | T295 | "Bermuda" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S132 | BM | 29 | T296 | "Bermuda" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S133 | CA | 29 | T298 | "Canada" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S134 | US | 11 | T299 | "United States" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S135 | AQ | 11 | T308 | "Antarctica" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S136 | AQ | 19 | T311 | "Antarctica" site:iccsafe.org global countries building codes |
+| S137 | AQ | 21 | T313 | "Antarctica" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S138 | AQ | 22 | T314 | "Antarctica" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S139 | AQ | 28 | T318 | "Antarctica" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S140 | AQ | 29 | T319 | "Antarctica" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S141 | HK | 29 | T321 | "Hong Kong" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S142 | BT | 21 | T328 | "Bhutan" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S143 | MV | 11 | T331 | "Maldives" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S144 | MV | 29 | T332 | "Maldives" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S145 | PK | 28 | T333 | "Pakistan" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S146 | GG | 11 | T341 | "Guernsey" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S147 | GG | 21 | T348 | "Guernsey" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S148 | GG | 22 | T349 | "Guernsey" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S149 | GG | 28 | T351 | "Guernsey" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S150 | GG | 29 | T352 | "Guernsey" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S151 | IE | 6 | T354 | "Ireland" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S152 | IE | 19 | T356 | "Ireland" site:iccsafe.org global countries building codes |
+| S153 | IE | 22 | T357 | "Ireland" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S154 | IE | 29 | T359 | "Ireland" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S155 | IM | 6 | T361 | "Isle of Man" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S156 | IM | 21 | T365 | "Isle of Man" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S157 | IM | 22 | T366 | "Isle of Man" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S158 | IM | 28 | T368 | "Isle of Man" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S159 | IM | 29 | T369 | "Isle of Man" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S160 | JE | 6 | T374 | "Jersey" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S161 | JE | 22 | T377 | "Jersey" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S162 | GI | 11 | T381 | "Gibraltar" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S163 | GI | 22 | T386 | "Gibraltar" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S164 | GI | 29 | T388 | "Gibraltar" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S165 | MT | 11 | T391 | "Malta" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S166 | MT | 29 | T394 | "Malta" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S167 | AU | 29 | T397 | "Australia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S168 | CX | 6 | T401 | "Christmas Island" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S169 | CX | 11 | T404 | "Christmas Island" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S170 | CX | 21 | T408 | "Christmas Island" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S171 | CX | 22 | T409 | "Christmas Island" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S172 | CC | 6 | T415 | "Cocos (Keeling) Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S173 | CC | 11 | T418 | "Cocos (Keeling) Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S174 | CC | 19 | T422 | "Cocos (Keeling) Islands" site:iccsafe.org global countries building codes |
+| S175 | CC | 21 | T424 | "Cocos (Keeling) Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S176 | CC | 22 | T425 | "Cocos (Keeling) Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S177 | HM | 6 | T434 | "Heard Island and McDonald Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S178 | HM | 11 | T438 | "Heard Island and McDonald Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S179 | HM | 19 | T443 | "Heard Island and McDonald Islands" site:iccsafe.org global countries building codes |
+| S180 | HM | 21 | T445 | "Heard Island and McDonald Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S181 | HM | 22 | T446 | "Heard Island and McDonald Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S182 | HM | 28 | T450 | "Heard Island and McDonald Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S183 | HM | 29 | T451 | "Heard Island and McDonald Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S184 | NZ | 11 | T454 | "New Zealand" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S185 | NF | 11 | T461 | "Norfolk Island" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S186 | NF | 21 | T464 | "Norfolk Island" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S187 | NF | 22 | T465 | "Norfolk Island" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S188 | NF | 29 | T467 | "Norfolk Island" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S189 | FJ | 11 | T469 | "Fiji" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S190 | FJ | 22 | T471 | "Fiji" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S191 | PG | 19 | T473 | "Papua New Guinea" site:iccsafe.org global countries building codes |
+| S192 | SB | 6 | T475 | "Solomon Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S193 | SB | 11 | T476 | "Solomon Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S194 | SB | 28 | T478 | "Solomon Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S195 | VU | 11 | T479 | "Vanuatu" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S196 | VU | 22 | T481 | "Vanuatu" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S197 | GU | 11 | T487 | "Guam" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S198 | GU | 21 | T491 | "Guam" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S199 | GU | 22 | T492 | "Guam" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S200 | GU | 29 | T494 | "Guam" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S201 | KI | 11 | T497 | "Kiribati" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S202 | KI | 21 | T500 | "Kiribati" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S203 | KI | 22 | T501 | "Kiribati" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S204 | KI | 28 | T502 | "Kiribati" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S205 | MH | 11 | T504 | "Marshall Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S206 | MH | 19 | T506 | "Marshall Islands" site:iccsafe.org global countries building codes |
+| S207 | MH | 21 | T508 | "Marshall Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S208 | MH | 22 | T509 | "Marshall Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S209 | MH | 28 | T511 | "Marshall Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S210 | FM | 6 | T513 | "Micronesia" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S211 | FM | 11 | T514 | "Micronesia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S212 | FM | 19 | T517 | "Micronesia" site:iccsafe.org global countries building codes |
+| S213 | FM | 21 | T519 | "Micronesia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S214 | FM | 22 | T520 | "Micronesia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S215 | FM | 28 | T523 | "Micronesia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S216 | NR | 11 | T525 | "Nauru" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S217 | NR | 21 | T528 | "Nauru" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S218 | NR | 22 | T529 | "Nauru" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S219 | NR | 28 | T532 | "Nauru" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S220 | NR | 29 | T533 | "Nauru" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S221 | MP | 11 | T539 | "Northern Mariana Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S222 | MP | 21 | T543 | "Northern Mariana Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S223 | MP | 22 | T544 | "Northern Mariana Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S224 | MP | 28 | T548 | "Northern Mariana Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S225 | PW | 11 | T553 | "Palau" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S226 | PW | 19 | T555 | "Palau" site:iccsafe.org global countries building codes |
+| S227 | PW | 21 | T557 | "Palau" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S228 | PW | 22 | T558 | "Palau" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S229 | PW | 28 | T561 | "Palau" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S230 | UM | 6 | T567 | "United States Minor Outlying Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S231 | UM | 11 | T570 | "United States Minor Outlying Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S232 | UM | 19 | T576 | "United States Minor Outlying Islands" site:iccsafe.org global countries building codes |
+| S233 | UM | 21 | T578 | "United States Minor Outlying Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S234 | UM | 22 | T579 | "United States Minor Outlying Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S235 | UM | 28 | T585 | "United States Minor Outlying Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S236 | AS | 11 | T593 | "American Samoa" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S237 | AS | 19 | T597 | "American Samoa" site:iccsafe.org global countries building codes |
+| S238 | AS | 21 | T599 | "American Samoa" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S239 | AS | 22 | T600 | "American Samoa" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S240 | AS | 28 | T603 | "American Samoa" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S241 | CK | 11 | T607 | "Cook Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S242 | CK | 22 | T609 | "Cook Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S243 | CK | 29 | T610 | "Cook Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S244 | NU | 6 | T614 | "Niue" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S245 | NU | 11 | T615 | "Niue" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S246 | NU | 21 | T618 | "Niue" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S247 | NU | 22 | T619 | "Niue" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S248 | NU | 28 | T622 | "Niue" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S249 | NU | 29 | T623 | "Niue" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S250 | PN | 11 | T631 | "Pitcairn" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S251 | PN | 19 | T636 | "Pitcairn" site:iccsafe.org global countries building codes |
+| S252 | PN | 21 | T638 | "Pitcairn" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S253 | PN | 22 | T639 | "Pitcairn" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S254 | PN | 28 | T642 | "Pitcairn" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S255 | PN | 29 | T643 | "Pitcairn" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S256 | WS | 11 | T646 | "Samoa" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S257 | WS | 22 | T647 | "Samoa" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S258 | WS | 28 | T648 | "Samoa" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S259 | TK | 11 | T653 | "Tokelau" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S260 | TK | 21 | T657 | "Tokelau" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S261 | TK | 22 | T658 | "Tokelau" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S262 | TK | 28 | T661 | "Tokelau" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S263 | TK | 29 | T662 | "Tokelau" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S264 | TO | 11 | T664 | "Tonga" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S265 | TO | 22 | T667 | "Tonga" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S266 | TO | 28 | T669 | "Tonga" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S267 | TV | 11 | T672 | "Tuvalu" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S268 | TV | 19 | T674 | "Tuvalu" site:iccsafe.org global countries building codes |
+| S269 | TV | 21 | T676 | "Tuvalu" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S270 | TV | 22 | T677 | "Tuvalu" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S271 | TV | 28 | T680 | "Tuvalu" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S272 | TV | 29 | T681 | "Tuvalu" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S273 | DZ | 19 | T683 | "Algeria" site:iccsafe.org global countries building codes |
+| S274 | DZ | 21 | T685 | "Algeria" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S275 | DZ | 22 | T686 | "Algeria" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S276 | DZ | 28 | T687 | "Algeria" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S277 | DZ | 29 | T688 | "Algeria" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S278 | MA | 29 | T691 | "Morocco" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S279 | TN | 6 | T692 | "Tunisia" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S280 | TN | 21 | T695 | "Tunisia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S281 | TN | 28 | T697 | "Tunisia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S282 | TN | 29 | T698 | "Tunisia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S283 | BI | 28 | T701 | "Burundi" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S284 | KM | 11 | T702 | "Comoros" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S285 | KM | 19 | T703 | "Comoros" site:iccsafe.org global countries building codes |
+| S286 | KM | 21 | T705 | "Comoros" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S287 | KM | 22 | T706 | "Comoros" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S288 | KM | 28 | T708 | "Comoros" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S289 | DJ | 21 | T713 | "Djibouti" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S290 | DJ | 22 | T714 | "Djibouti" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S291 | DJ | 28 | T715 | "Djibouti" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S292 | TF | 6 | T721 | "French Southern Territories" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S293 | TF | 11 | T724 | "French Southern Territories" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S294 | TF | 19 | T729 | "French Southern Territories" site:iccsafe.org global countries building codes |
+| S295 | TF | 21 | T731 | "French Southern Territories" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S296 | TF | 22 | T732 | "French Southern Territories" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S297 | TF | 28 | T735 | "French Southern Territories" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S298 | TF | 29 | T736 | "French Southern Territories" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S299 | MG | 19 | T739 | "Madagascar" site:iccsafe.org global countries building codes |
+| S300 | MG | 21 | T741 | "Madagascar" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S301 | YT | 6 | T745 | "Mayotte" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S302 | YT | 11 | T748 | "Mayotte" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S303 | YT | 19 | T751 | "Mayotte" site:iccsafe.org global countries building codes |
+| S304 | YT | 22 | T752 | "Mayotte" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S305 | YT | 28 | T754 | "Mayotte" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S306 | YT | 29 | T755 | "Mayotte" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S307 | RE | 6 | T759 | "Réunion" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S308 | RE | 11 | T762 | "Réunion" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S309 | RE | 21 | T764 | "Réunion" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S310 | RE | 22 | T765 | "Réunion" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S311 | RE | 28 | T768 | "Réunion" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S312 | RE | 29 | T769 | "Réunion" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S313 | CM | 28 | T772 | "Cameroon" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S314 | CF | 11 | T773 | "Central African Republic" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S315 | CF | 21 | T776 | "Central African Republic" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S316 | CF | 22 | T777 | "Central African Republic" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S317 | CF | 28 | T778 | "Central African Republic" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S318 | TD | 11 | T780 | "Chad" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S319 | TD | 19 | T781 | "Chad" site:iccsafe.org global countries building codes |
+| S320 | TD | 21 | T783 | "Chad" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S321 | TD | 22 | T784 | "Chad" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S322 | TD | 28 | T786 | "Chad" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S323 | TD | 29 | T787 | "Chad" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S324 | CG | 6 | T789 | "Congo" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S325 | CG | 21 | T793 | "Congo" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S326 | CG | 22 | T794 | "Congo" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S327 | CG | 28 | T796 | "Congo" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S328 | CG | 29 | T797 | "Congo" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S329 | CD | 28 | T804 | "Democratic Republic of the Congo" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S330 | GA | 6 | T806 | "Gabon" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S331 | GA | 19 | T808 | "Gabon" site:iccsafe.org global countries building codes |
+| S332 | GA | 21 | T810 | "Gabon" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S333 | GA | 29 | T811 | "Gabon" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S334 | BJ | 11 | T814 | "Benin" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S335 | BJ | 21 | T816 | "Benin" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S336 | BJ | 22 | T817 | "Benin" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S337 | BJ | 28 | T819 | "Benin" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S338 | BF | 22 | T822 | "Burkina Faso" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S339 | CI | 22 | T827 | "Côte d'Ivoire" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S340 | CI | 28 | T828 | "Côte d'Ivoire" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S341 | GN | 6 | T831 | "Guinea" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S342 | GN | 11 | T832 | "Guinea" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S343 | GN | 22 | T834 | "Guinea" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S344 | GN | 28 | T835 | "Guinea" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S345 | GN | 29 | T836 | "Guinea" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S346 | ML | 6 | T838 | "Mali" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S347 | ML | 21 | T840 | "Mali" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S348 | ML | 22 | T841 | "Mali" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S349 | ML | 28 | T842 | "Mali" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S350 | NE | 6 | T844 | "Niger" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S351 | NE | 11 | T846 | "Niger" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S352 | NE | 22 | T848 | "Niger" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S353 | NE | 28 | T849 | "Niger" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S354 | NE | 29 | T850 | "Niger" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S355 | SN | 11 | T851 | "Senegal" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S356 | SN | 19 | T852 | "Senegal" site:iccsafe.org global countries building codes |
+| S357 | SN | 21 | T854 | "Senegal" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S358 | SN | 22 | T855 | "Senegal" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S359 | SN | 28 | T857 | "Senegal" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S360 | TG | 6 | T860 | "Togo" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S361 | TG | 21 | T862 | "Togo" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S362 | TG | 22 | T863 | "Togo" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S363 | TG | 28 | T864 | "Togo" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S364 | GP | 6 | T867 | "Guadeloupe" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S365 | GP | 11 | T870 | "Guadeloupe" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S366 | GP | 19 | T872 | "Guadeloupe" site:iccsafe.org global countries building codes |
+| S367 | GP | 22 | T873 | "Guadeloupe" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S368 | GP | 29 | T875 | "Guadeloupe" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S369 | HT | 6 | T877 | "Haiti" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S370 | HT | 11 | T878 | "Haiti" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S371 | HT | 22 | T880 | "Haiti" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S372 | HT | 28 | T882 | "Haiti" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S373 | MQ | 6 | T885 | "Martinique" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S374 | MQ | 11 | T888 | "Martinique" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S375 | MQ | 19 | T891 | "Martinique" site:iccsafe.org global countries building codes |
+| S376 | MQ | 21 | T893 | "Martinique" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S377 | MQ | 22 | T894 | "Martinique" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S378 | MQ | 28 | T896 | "Martinique" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S379 | MQ | 29 | T897 | "Martinique" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S380 | BL | 11 | T903 | "Saint Barthélemy" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S381 | BL | 19 | T908 | "Saint Barthélemy" site:iccsafe.org global countries building codes |
+| S382 | BL | 21 | T909 | "Saint Barthélemy" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S383 | BL | 22 | T910 | "Saint Barthélemy" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S384 | BL | 28 | T914 | "Saint Barthélemy" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S385 | BL | 29 | T915 | "Saint Barthélemy" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S386 | MF | 6 | T920 | "Saint Martin" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S387 | MF | 11 | T923 | "Saint Martin" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S388 | MF | 19 | T927 | "Saint Martin" site:iccsafe.org global countries building codes |
+| S389 | MF | 21 | T928 | "Saint Martin" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S390 | MF | 22 | T929 | "Saint Martin" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S391 | GF | 6 | T936 | "French Guiana" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S392 | GF | 11 | T939 | "French Guiana" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S393 | GF | 19 | T941 | "French Guiana" site:iccsafe.org global countries building codes |
+| S394 | GF | 21 | T942 | "French Guiana" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S395 | GF | 22 | T943 | "French Guiana" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S396 | GF | 28 | T945 | "French Guiana" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S397 | GF | 29 | T946 | "French Guiana" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S398 | PM | 6 | T949 | "Saint Pierre and Miquelon" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S399 | PM | 11 | T952 | "Saint Pierre and Miquelon" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S400 | PM | 21 | T956 | "Saint Pierre and Miquelon" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S401 | PM | 22 | T957 | "Saint Pierre and Miquelon" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S402 | PM | 29 | T961 | "Saint Pierre and Miquelon" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S403 | BE | 19 | T965 | "Belgium" site:iccsafe.org global countries building codes |
+| S404 | BE | 22 | T966 | "Belgium" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S405 | BE | 28 | T968 | "Belgium" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S406 | BE | 29 | T969 | "Belgium" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S407 | LU | 22 | T971 | "Luxembourg" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S408 | LU | 28 | T973 | "Luxembourg" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S409 | LU | 29 | T974 | "Luxembourg" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S410 | MC | 11 | T977 | "Monaco" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S411 | MC | 19 | T979 | "Monaco" site:iccsafe.org global countries building codes |
+| S412 | MC | 28 | T982 | "Monaco" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S413 | MC | 29 | T983 | "Monaco" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S414 | NC | 11 | T986 | "New Caledonia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S415 | NC | 19 | T988 | "New Caledonia" site:iccsafe.org global countries building codes |
+| S416 | NC | 21 | T989 | "New Caledonia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S417 | NC | 22 | T990 | "New Caledonia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S418 | NC | 29 | T994 | "New Caledonia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S419 | PF | 6 | T997 | "French Polynesia" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S420 | PF | 11 | T999 | "French Polynesia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S421 | PF | 21 | T1001 | "French Polynesia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S422 | PF | 22 | T1002 | "French Polynesia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S423 | PF | 28 | T1004 | "French Polynesia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S424 | PF | 29 | T1005 | "French Polynesia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S425 | WF | 6 | T1010 | "Wallis and Futuna Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S426 | WF | 11 | T1012 | "Wallis and Futuna Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S427 | WF | 21 | T1016 | "Wallis and Futuna Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S428 | WF | 22 | T1017 | "Wallis and Futuna Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S429 | WF | 29 | T1020 | "Wallis and Futuna Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S430 | GQ | 11 | T1024 | "Equatorial Guinea" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S431 | GQ | 19 | T1027 | "Equatorial Guinea" site:iccsafe.org global countries building codes |
+| S432 | GQ | 21 | T1029 | "Equatorial Guinea" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S433 | GQ | 22 | T1030 | "Equatorial Guinea" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S434 | GQ | 28 | T1033 | "Equatorial Guinea" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S435 | GQ | 29 | T1034 | "Equatorial Guinea" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S436 | CU | 6 | T1036 | "Cuba" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S437 | CU | 11 | T1039 | "Cuba" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S438 | CU | 19 | T1040 | "Cuba" site:iccsafe.org global countries building codes |
+| S439 | CU | 21 | T1042 | "Cuba" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S440 | CU | 22 | T1043 | "Cuba" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S441 | CU | 28 | T1046 | "Cuba" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S442 | DO | 11 | T1047 | "Dominican Republic" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S443 | DO | 29 | T1051 | "Dominican Republic" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S444 | PR | 11 | T1055 | "Puerto Rico" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S445 | PR | 21 | T1057 | "Puerto Rico" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S446 | CR | 11 | T1061 | "Costa Rica" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S447 | SV | 11 | T1065 | "El Salvador" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S448 | SV | 21 | T1066 | "El Salvador" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S449 | SV | 22 | T1067 | "El Salvador" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S450 | GT | 11 | T1070 | "Guatemala" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S451 | GT | 22 | T1071 | "Guatemala" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S452 | HN | 19 | T1073 | "Honduras" site:iccsafe.org global countries building codes |
+| S453 | HN | 29 | T1075 | "Honduras" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S454 | NI | 11 | T1078 | "Nicaragua" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S455 | NI | 19 | T1079 | "Nicaragua" site:iccsafe.org global countries building codes |
+| S456 | NI | 21 | T1081 | "Nicaragua" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S457 | NI | 28 | T1082 | "Nicaragua" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S458 | PA | 19 | T1084 | "Panama" site:iccsafe.org global countries building codes |
+| S459 | PA | 22 | T1085 | "Panama" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S460 | AR | 28 | T1088 | "Argentina" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S461 | BO | 19 | T1090 | "Bolivia" site:iccsafe.org global countries building codes |
+| S462 | CL | 19 | T1093 | "Chile" site:iccsafe.org global countries building codes |
+| S463 | EC | 29 | T1096 | "Ecuador" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S464 | PY | 11 | T1099 | "Paraguay" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S465 | PY | 28 | T1100 | "Paraguay" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S466 | UY | 19 | T1103 | "Uruguay" site:iccsafe.org global countries building codes |
+| S467 | UY | 29 | T1105 | "Uruguay" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S468 | VE | 6 | T1106 | "Venezuela" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S469 | VE | 11 | T1109 | "Venezuela" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S470 | VE | 21 | T1111 | "Venezuela" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S471 | VE | 22 | T1112 | "Venezuela" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S472 | VE | 28 | T1115 | "Venezuela" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S473 | ES | 19 | T1116 | "Spain" site:iccsafe.org global countries building codes |
+| S474 | MZ | 22 | T1119 | "Mozambique" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S475 | MZ | 28 | T1120 | "Mozambique" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S476 | AO | 6 | T1121 | "Angola" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S477 | AO | 22 | T1125 | "Angola" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S478 | AO | 28 | T1126 | "Angola" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S479 | ST | 11 | T1129 | "Sao Tome and Principe" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S480 | ST | 19 | T1130 | "Sao Tome and Principe" site:iccsafe.org global countries building codes |
+| S481 | ST | 21 | T1132 | "Sao Tome and Principe" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S482 | ST | 22 | T1133 | "Sao Tome and Principe" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S483 | ST | 28 | T1136 | "Sao Tome and Principe" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S484 | ST | 29 | T1137 | "Sao Tome and Principe" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S485 | CV | 6 | T1140 | "Cabo Verde" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S486 | CV | 11 | T1141 | "Cabo Verde" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S487 | CV | 19 | T1142 | "Cabo Verde" site:iccsafe.org global countries building codes |
+| S488 | CV | 22 | T1144 | "Cabo Verde" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S489 | GW | 11 | T1147 | "Guinea-Bissau" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S490 | GW | 19 | T1149 | "Guinea-Bissau" site:iccsafe.org global countries building codes |
+| S491 | GW | 22 | T1151 | "Guinea-Bissau" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S492 | GW | 29 | T1153 | "Guinea-Bissau" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S493 | BR | 29 | T1155 | "Brazil" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S494 | TL | 11 | T1156 | "Timor-Leste" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S495 | TL | 21 | T1158 | "Timor-Leste" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S496 | PT | 28 | T1161 | "Portugal" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S497 | EG | 29 | T1162 | "Egypt" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S498 | SD | 19 | T1165 | "Sudan" site:iccsafe.org global countries building codes |
+| S499 | SD | 21 | T1167 | "Sudan" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S500 | SD | 28 | T1168 | "Sudan" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S501 | EH | 6 | T1174 | "Western Sahara" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S502 | EH | 11 | T1177 | "Western Sahara" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S503 | EH | 19 | T1184 | "Western Sahara" site:iccsafe.org global countries building codes |
+| S504 | EH | 21 | T1186 | "Western Sahara" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S505 | EH | 22 | T1187 | "Western Sahara" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S506 | EH | 28 | T1190 | "Western Sahara" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S507 | EH | 29 | T1191 | "Western Sahara" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S508 | MR | 21 | T1196 | "Mauritania" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S509 | MR | 28 | T1197 | "Mauritania" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S510 | MR | 29 | T1198 | "Mauritania" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S511 | BH | 22 | T1200 | "Bahrain" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S512 | BH | 28 | T1202 | "Bahrain" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S513 | JO | 19 | T1207 | "Jordan" site:iccsafe.org global countries building codes |
+| S514 | JO | 29 | T1209 | "Jordan" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S515 | KW | 11 | T1211 | "Kuwait" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S516 | KW | 19 | T1213 | "Kuwait" site:iccsafe.org global countries building codes |
+| S517 | KW | 21 | T1215 | "Kuwait" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S518 | KW | 22 | T1216 | "Kuwait" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S519 | KW | 29 | T1217 | "Kuwait" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S520 | LB | 11 | T1220 | "Lebanon" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S521 | OM | 21 | T1225 | "Oman" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S522 | OM | 22 | T1226 | "Oman" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S523 | OM | 29 | T1228 | "Oman" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S524 | QA | 21 | T1232 | "Qatar" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S525 | SA | 22 | T1236 | "Saudi Arabia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S526 | SA | 29 | T1237 | "Saudi Arabia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S527 | PS | 11 | T1242 | "Palestine" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S528 | PS | 19 | T1243 | "Palestine" site:iccsafe.org global countries building codes |
+| S529 | PS | 28 | T1246 | "Palestine" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S530 | SY | 19 | T1250 | "Syria" site:iccsafe.org global countries building codes |
+| S531 | SY | 21 | T1251 | "Syria" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S532 | SY | 28 | T1254 | "Syria" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S533 | AE | 22 | T1256 | "United Arab Emirates" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S534 | YE | 11 | T1259 | "Yemen" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S535 | YE | 19 | T1260 | "Yemen" site:iccsafe.org global countries building codes |
+| S536 | YE | 21 | T1262 | "Yemen" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S537 | YE | 28 | T1264 | "Yemen" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S538 | NL | 28 | T1266 | "Netherlands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S539 | AW | 11 | T1271 | "Aruba" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S540 | AW | 22 | T1275 | "Aruba" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S541 | AW | 28 | T1278 | "Aruba" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S542 | BQ | 6 | T1281 | "Bonaire" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S543 | BQ | 11 | T1284 | "Bonaire" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S544 | BQ | 19 | T1287 | "Bonaire" site:iccsafe.org global countries building codes |
+| S545 | BQ | 21 | T1289 | "Bonaire" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S546 | BQ | 22 | T1290 | "Bonaire" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S547 | BQ | 28 | T1293 | "Bonaire" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S548 | CW | 6 | T1298 | "Curaçao" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S549 | CW | 11 | T1300 | "Curaçao" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S550 | CW | 19 | T1304 | "Curaçao" site:iccsafe.org global countries building codes |
+| S551 | CW | 21 | T1305 | "Curaçao" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S552 | SR | 11 | T1313 | "Suriname" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S553 | SR | 21 | T1315 | "Suriname" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S554 | SR | 28 | T1316 | "Suriname" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S555 | AT | 19 | T1317 | "Austria" site:iccsafe.org global countries building codes |
+| S556 | AT | 29 | T1319 | "Austria" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S557 | DE | 28 | T1320 | "Germany" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S558 | CH | 19 | T1322 | "Switzerland" site:iccsafe.org global countries building codes |
+| S559 | KZ | 6 | T1323 | "Kazakhstan" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S560 | KZ | 28 | T1325 | "Kazakhstan" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S561 | KG | 21 | T1330 | "Kyrgyzstan" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S562 | KG | 28 | T1332 | "Kyrgyzstan" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S563 | KG | 29 | T1333 | "Kyrgyzstan" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S564 | TJ | 11 | T1334 | "Tajikistan" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S565 | TJ | 19 | T1335 | "Tajikistan" site:iccsafe.org global countries building codes |
+| S566 | TJ | 21 | T1337 | "Tajikistan" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S567 | TJ | 28 | T1338 | "Tajikistan" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S568 | TM | 21 | T1340 | "Turkmenistan" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S569 | UZ | 28 | T1342 | "Uzbekistan" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S570 | UZ | 29 | T1343 | "Uzbekistan" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S571 | BY | 6 | T1345 | "Belarus" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S572 | BY | 19 | T1346 | "Belarus" site:iccsafe.org global countries building codes |
+| S573 | BY | 21 | T1348 | "Belarus" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S574 | BY | 29 | T1349 | "Belarus" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S575 | RU | 22 | T1350 | "Russia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S576 | IT | 19 | T1351 | "Italy" site:iccsafe.org global countries building codes |
+| S577 | VA | 19 | T1356 | "Holy See" site:iccsafe.org global countries building codes |
+| S578 | VA | 28 | T1358 | "Holy See" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S579 | VA | 29 | T1359 | "Holy See" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S580 | SM | 6 | T1361 | "San Marino" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S581 | SM | 11 | T1363 | "San Marino" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S582 | SM | 19 | T1366 | "San Marino" site:iccsafe.org global countries building codes |
+| S583 | SM | 22 | T1368 | "San Marino" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S584 | SM | 28 | T1369 | "San Marino" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S585 | SM | 29 | T1370 | "San Marino" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S586 | NO | 21 | T1373 | "Norway" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S587 | NO | 22 | T1374 | "Norway" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S588 | NO | 29 | T1376 | "Norway" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S589 | BV | 6 | T1382 | "Bouvet Island" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S590 | BV | 11 | T1385 | "Bouvet Island" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S591 | BV | 19 | T1390 | "Bouvet Island" site:iccsafe.org global countries building codes |
+| S592 | BV | 21 | T1392 | "Bouvet Island" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S593 | BV | 22 | T1393 | "Bouvet Island" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S594 | BV | 28 | T1397 | "Bouvet Island" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S595 | BV | 29 | T1398 | "Bouvet Island" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S596 | SJ | 6 | T1405 | "Svalbard and Jan Mayen Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S597 | SJ | 11 | T1408 | "Svalbard and Jan Mayen Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S598 | SJ | 19 | T1413 | "Svalbard and Jan Mayen Islands" site:iccsafe.org global countries building codes |
+| S599 | SJ | 21 | T1415 | "Svalbard and Jan Mayen Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S600 | SJ | 22 | T1416 | "Svalbard and Jan Mayen Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S601 | SJ | 28 | T1421 | "Svalbard and Jan Mayen Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S602 | SJ | 29 | T1422 | "Svalbard and Jan Mayen Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S603 | DK | 11 | T1425 | "Denmark" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S604 | DK | 21 | T1426 | "Denmark" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S605 | DK | 22 | T1427 | "Denmark" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S606 | DK | 28 | T1429 | "Denmark" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S607 | DK | 29 | T1430 | "Denmark" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S608 | GL | 6 | T1432 | "Greenland" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S609 | GL | 11 | T1436 | "Greenland" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S610 | GL | 19 | T1438 | "Greenland" site:iccsafe.org global countries building codes |
+| S611 | GL | 21 | T1440 | "Greenland" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S612 | GL | 22 | T1441 | "Greenland" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S613 | GL | 28 | T1444 | "Greenland" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S614 | GL | 29 | T1445 | "Greenland" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S615 | FO | 11 | T1450 | "Faroe Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S616 | FO | 19 | T1457 | "Faroe Islands" site:iccsafe.org global countries building codes |
+| S617 | FO | 21 | T1459 | "Faroe Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S618 | FO | 22 | T1460 | "Faroe Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S619 | FO | 28 | T1463 | "Faroe Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S620 | FO | 29 | T1464 | "Faroe Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S621 | SE | 11 | T1466 | "Sweden" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S622 | SE | 29 | T1470 | "Sweden" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S623 | AX | 6 | T1476 | "Åland Islands" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S624 | AX | 11 | T1479 | "Åland Islands" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S625 | AX | 19 | T1484 | "Åland Islands" site:iccsafe.org global countries building codes |
+| S626 | AX | 21 | T1486 | "Åland Islands" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S627 | AX | 22 | T1487 | "Åland Islands" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S628 | AX | 28 | T1490 | "Åland Islands" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S629 | AX | 29 | T1491 | "Åland Islands" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S630 | ET | 28 | T1495 | "Ethiopia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S631 | SO | 11 | T1496 | "Somalia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S632 | SO | 21 | T1499 | "Somalia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S633 | SO | 22 | T1500 | "Somalia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S634 | SO | 28 | T1501 | "Somalia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S635 | CN | 19 | T1505 | "China" site:iccsafe.org global countries building codes |
+| S636 | MO | 6 | T1507 | "Macao" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S637 | MO | 19 | T1508 | "Macao" site:iccsafe.org global countries building codes |
+| S638 | MO | 21 | T1509 | "Macao" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S639 | MO | 22 | T1510 | "Macao" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S640 | MO | 29 | T1512 | "Macao" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S641 | KP | 11 | T1518 | "Democratic People's Republic of Korea" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S642 | KP | 19 | T1521 | "Democratic People's Republic of Korea" site:iccsafe.org global countries building codes |
+| S643 | KP | 21 | T1523 | "Democratic People's Republic of Korea" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S644 | KP | 22 | T1524 | "Democratic People's Republic of Korea" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S645 | KP | 28 | T1527 | "Democratic People's Republic of Korea" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S646 | KP | 29 | T1528 | "Democratic People's Republic of Korea" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S647 | JP | 29 | T1530 | "Japan" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S648 | KR | 21 | T1534 | "Republic of Korea" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S649 | KR | 22 | T1535 | "Republic of Korea" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S650 | KR | 28 | T1537 | "Republic of Korea" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S651 | BN | 11 | T1538 | "Brunei" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S652 | BN | 22 | T1540 | "Brunei" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S653 | KH | 28 | T1544 | "Cambodia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S654 | LA | 22 | T1546 | "Laos" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S655 | MY | 11 | T1547 | "Malaysia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S656 | MM | 6 | T1550 | "Myanmar" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S657 | MM | 28 | T1552 | "Myanmar" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S658 | AF | 21 | T1557 | "Afghanistan" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S659 | AF | 28 | T1560 | "Afghanistan" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S660 | BD | 28 | T1562 | "Bangladesh" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S661 | IR | 19 | T1565 | "Iran" site:iccsafe.org global countries building codes |
+| S662 | IR | 21 | T1566 | "Iran" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S663 | IR | 22 | T1567 | "Iran" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S664 | NP | 11 | T1569 | "Nepal" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S665 | AM | 11 | T1572 | "Armenia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S666 | AM | 19 | T1573 | "Armenia" site:iccsafe.org global countries building codes |
+| S667 | AM | 28 | T1575 | "Armenia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S668 | AZ | 29 | T1577 | "Azerbaijan" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S669 | CY | 11 | T1578 | "Cyprus" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S670 | CY | 22 | T1579 | "Cyprus" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S671 | CY | 28 | T1580 | "Cyprus" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S672 | CY | 29 | T1581 | "Cyprus" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S673 | GE | 28 | T1583 | "Georgia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S674 | IL | 11 | T1584 | "Israel" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S675 | IL | 22 | T1585 | "Israel" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S676 | BG | 28 | T1587 | "Bulgaria" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S677 | HU | 22 | T1592 | "Hungary" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S678 | HU | 29 | T1593 | "Hungary" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S679 | SK | 19 | T1597 | "Slovakia" site:iccsafe.org global countries building codes |
+| S680 | SK | 29 | T1601 | "Slovakia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S681 | UA | 29 | T1604 | "Ukraine" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S682 | EE | 11 | T1607 | "Estonia" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S683 | EE | 19 | T1608 | "Estonia" site:iccsafe.org global countries building codes |
+| S684 | EE | 21 | T1610 | "Estonia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S685 | EE | 22 | T1611 | "Estonia" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S686 | EE | 28 | T1612 | "Estonia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S687 | EE | 29 | T1613 | "Estonia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S688 | FI | 21 | T1616 | "Finland" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S689 | FI | 29 | T1619 | "Finland" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S690 | IS | 6 | T1620 | "Iceland" site:nyulawglobal.org OR site:ials.sas.ac.uk legal research |
+| S691 | IS | 11 | T1621 | "Iceland" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S692 | IS | 21 | T1623 | "Iceland" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S693 | IS | 22 | T1624 | "Iceland" site:edmo.eu OR site:poynter.org OR site:efcsn.com fact checking media literacy |
+| S694 | IS | 29 | T1625 | "Iceland" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S695 | LV | 29 | T1626 | "Latvia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S696 | LT | 28 | T1629 | "Lithuania" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S697 | LT | 29 | T1630 | "Lithuania" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S698 | AL | 21 | T1632 | "Albania" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S699 | AD | 11 | T1633 | "Andorra" site:asiantransportobservatory.org OR site:dlca.logcluster.org OR site:railwaygazette.com railway transport country profile |
+| S700 | AD | 19 | T1634 | "Andorra" site:iccsafe.org global countries building codes |
+| S701 | AD | 28 | T1635 | "Andorra" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S702 | AD | 29 | T1636 | "Andorra" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S703 | BA | 19 | T1638 | "Bosnia and Herzegovina" site:iccsafe.org global countries building codes |
+| S704 | BA | 21 | T1640 | "Bosnia and Herzegovina" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S705 | HR | 21 | T1642 | "Croatia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S706 | HR | 29 | T1643 | "Croatia" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S707 | GR | 29 | T1645 | "Greece" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S708 | ME | 28 | T1647 | "Montenegro" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S709 | ME | 29 | T1648 | "Montenegro" site:go.ifrc.org/emergencies flood cyclone hurricane earthquake operation |
+| S710 | RS | 21 | T1652 | "Serbia" site:lexota.org/country OR site:disinformationindex.org OR site:edmo.eu disinformation |
+| S711 | RS | 28 | T1653 | "Serbia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| S712 | SI | 28 | T1654 | "Slovenia" site:undrr.org OR site:preventionweb.net OR site:ilo.org business continuity SMEs resilience |
+| L1 | IO | 3 | T3 | "British Indian Ocean Territory" "collective bargaining" law country workers |
+| L2 | IO | 11 | T8 | "British Indian Ocean Territory" "railway" transport country rail freight |
+| L3 | IO | 12 | T9 | "British Indian Ocean Territory" "resilient infrastructure" climate roads |
+| L4 | IO | 19 | T14 | "British Indian Ocean Territory" "building permit" planning regulations |
+| L5 | IO | 20 | T15 | "British Indian Ocean Territory" "special event" approval permit council festival |
+| L6 | IO | 21 | T16 | "British Indian Ocean Territory" "misinformation" fact check verification media |
+| L7 | IO | 22 | T17 | "British Indian Ocean Territory" "media literacy" journalism disinformation |
+| L8 | IO | 28 | T21 | "British Indian Ocean Territory" "business continuity" planning guide pdf |
+| L9 | IO | 29 | T22 | "British Indian Ocean Territory" "final report" flood hurricane emergency appeal |
+| L10 | ER | 11 | T28 | "Eritrea" "railway" transport country rail freight |
+| L11 | ER | 12 | T29 | "Eritrea" "resilient infrastructure" climate roads |
+| L12 | ER | 19 | T31 | "Eritrea" "building permit" planning regulations |
+| L13 | ER | 20 | T32 | "Eritrea" "special event" approval permit council festival |
+| L14 | ER | 22 | T33 | "Eritrea" "media literacy" journalism disinformation |
+| L15 | ER | 28 | T36 | "Eritrea" "business continuity" planning guide pdf |
+| L16 | MW | 20 | T37 | "Malawi" "special event" approval permit council festival |
+| L17 | MU | 11 | T39 | "Mauritius" "railway" transport country rail freight |
+| L18 | MU | 20 | T40 | "Mauritius" "special event" approval permit council festival |
+| L19 | MU | 22 | T41 | "Mauritius" "media literacy" journalism disinformation |
+| L20 | MU | 28 | T42 | "Mauritius" "business continuity" planning guide pdf |
+| L21 | MU | 29 | T43 | "Mauritius" "final report" flood hurricane emergency appeal |
+| L22 | RW | 11 | T45 | "Rwanda" "railway" transport country rail freight |
+| L23 | RW | 20 | T46 | "Rwanda" "special event" approval permit council festival |
+| L24 | RW | 22 | T47 | "Rwanda" "media literacy" journalism disinformation |
+| L25 | SC | 11 | T49 | "Seychelles" "railway" transport country rail freight |
+| L26 | SC | 20 | T50 | "Seychelles" "special event" approval permit council festival |
+| L27 | SC | 22 | T51 | "Seychelles" "media literacy" journalism disinformation |
+| L28 | SC | 28 | T52 | "Seychelles" "business continuity" planning guide pdf |
+| L29 | SS | 10 | T55 | "South Sudan" "port authority" port operations shipping |
+| L30 | SS | 11 | T56 | "South Sudan" "railway" transport country rail freight |
+| L31 | SS | 12 | T57 | "South Sudan" "resilient infrastructure" climate roads |
+| L32 | SS | 20 | T59 | "South Sudan" "special event" approval permit council festival |
+| L33 | SS | 28 | T60 | "South Sudan" "business continuity" planning guide pdf |
+| L34 | ZM | 12 | T61 | "Zambia" "resilient infrastructure" climate roads |
+| L35 | ZM | 20 | T62 | "Zambia" "special event" approval permit council festival |
+| L36 | ZM | 22 | T63 | "Zambia" "media literacy" journalism disinformation |
+| L37 | ZM | 29 | T64 | "Zambia" "final report" flood hurricane emergency appeal |
+| L38 | ZW | 19 | T67 | "Zimbabwe" "building permit" planning regulations |
+| L39 | ZW | 20 | T68 | "Zimbabwe" "special event" approval permit council festival |
+| L40 | ZW | 21 | T69 | "Zimbabwe" "misinformation" fact check verification media |
+| L41 | ZW | 22 | T70 | "Zimbabwe" "media literacy" journalism disinformation |
+| L42 | ZW | 28 | T71 | "Zimbabwe" "business continuity" planning guide pdf |
+| L43 | BW | 11 | T73 | "Botswana" "railway" transport country rail freight |
+| L44 | BW | 12 | T74 | "Botswana" "resilient infrastructure" climate roads |
+| L45 | BW | 21 | T75 | "Botswana" "misinformation" fact check verification media |
+| L46 | BW | 29 | T77 | "Botswana" "final report" flood hurricane emergency appeal |
+| L47 | SZ | 11 | T78 | "Eswatini" "railway" transport country rail freight |
+| L48 | SZ | 12 | T79 | "Eswatini" "resilient infrastructure" climate roads |
+| L49 | SZ | 19 | T80 | "Eswatini" "building permit" planning regulations |
+| L50 | SZ | 20 | T81 | "Eswatini" "special event" approval permit council festival |
+| L51 | SZ | 22 | T82 | "Eswatini" "media literacy" journalism disinformation |
+| L52 | SZ | 28 | T84 | "Eswatini" "business continuity" planning guide pdf |
+| L53 | SZ | 29 | T85 | "Eswatini" "final report" flood hurricane emergency appeal |
+| L54 | LS | 12 | T87 | "Lesotho" "resilient infrastructure" climate roads |
+| L55 | LS | 20 | T88 | "Lesotho" "special event" approval permit council festival |
+| L56 | NA | 10 | T89 | "Namibia" "port authority" port operations shipping |
+| L57 | NA | 11 | T90 | "Namibia" "railway" transport country rail freight |
+| L58 | NA | 19 | T91 | "Namibia" "building permit" planning regulations |
+| L59 | NA | 20 | T92 | "Namibia" "special event" approval permit council festival |
+| L60 | NA | 21 | T93 | "Namibia" "misinformation" fact check verification media |
+| L61 | NA | 28 | T94 | "Namibia" "business continuity" planning guide pdf |
+| L62 | GM | 11 | T97 | "Gambia" "railway" transport country rail freight |
+| L63 | GM | 12 | T98 | "Gambia" "resilient infrastructure" climate roads |
+| L64 | GM | 19 | T99 | "Gambia" "building permit" planning regulations |
+| L65 | GM | 20 | T100 | "Gambia" "special event" approval permit council festival |
+| L66 | GM | 29 | T101 | "Gambia" "final report" flood hurricane emergency appeal |
+| L67 | GH | 12 | T103 | "Ghana" "resilient infrastructure" climate roads |
+| L68 | GH | 20 | T104 | "Ghana" "special event" approval permit council festival |
+| L69 | GH | 29 | T106 | "Ghana" "final report" flood hurricane emergency appeal |
+| L70 | LR | 12 | T108 | "Liberia" "resilient infrastructure" climate roads |
+| L71 | LR | 20 | T109 | "Liberia" "special event" approval permit council festival |
+| L72 | LR | 29 | T111 | "Liberia" "final report" flood hurricane emergency appeal |
+| L73 | NG | 10 | T112 | "Nigeria" "port authority" port operations shipping |
+| L74 | NG | 12 | T113 | "Nigeria" "resilient infrastructure" climate roads |
+| L75 | SH | 3 | T114 | "Saint Helena" "collective bargaining" law country workers |
+| L76 | SH | 11 | T116 | "Saint Helena" "railway" transport country rail freight |
+| L77 | SH | 20 | T117 | "Saint Helena" "special event" approval permit council festival |
+| L78 | SH | 21 | T118 | "Saint Helena" "misinformation" fact check verification media |
+| L79 | SH | 22 | T119 | "Saint Helena" "media literacy" journalism disinformation |
+| L80 | SH | 29 | T122 | "Saint Helena" "final report" flood hurricane emergency appeal |
+| L81 | SL | 3 | T124 | "Sierra Leone" "collective bargaining" law country workers |
+| L82 | SL | 12 | T125 | "Sierra Leone" "resilient infrastructure" climate roads |
+| L83 | SL | 20 | T126 | "Sierra Leone" "special event" approval permit council festival |
+| L84 | AI | 11 | T128 | "Anguilla" "railway" transport country rail freight |
+| L85 | AI | 21 | T132 | "Anguilla" "misinformation" fact check verification media |
+| L86 | AI | 22 | T133 | "Anguilla" "media literacy" journalism disinformation |
+| L87 | AI | 28 | T135 | "Anguilla" "business continuity" planning guide pdf |
+| L88 | AI | 29 | T136 | "Anguilla" "final report" flood hurricane emergency appeal |
+| L89 | AG | 11 | T139 | "Antigua and Barbuda" "railway" transport country rail freight |
+| L90 | AG | 12 | T140 | "Antigua and Barbuda" "resilient infrastructure" climate roads |
+| L91 | AG | 21 | T141 | "Antigua and Barbuda" "misinformation" fact check verification media |
+| L92 | AG | 22 | T142 | "Antigua and Barbuda" "media literacy" journalism disinformation |
+| L93 | BS | 10 | T145 | "Bahamas" "port authority" port operations shipping |
+| L94 | BS | 11 | T146 | "Bahamas" "railway" transport country rail freight |
+| L95 | BS | 12 | T147 | "Bahamas" "resilient infrastructure" climate roads |
+| L96 | BS | 20 | T148 | "Bahamas" "special event" approval permit council festival |
+| L97 | BS | 21 | T149 | "Bahamas" "misinformation" fact check verification media |
+| L98 | BS | 22 | T150 | "Bahamas" "media literacy" journalism disinformation |
+| L99 | BB | 11 | T153 | "Barbados" "railway" transport country rail freight |
+| L100 | BB | 22 | T154 | "Barbados" "media literacy" journalism disinformation |
+| L101 | BB | 29 | T156 | "Barbados" "final report" flood hurricane emergency appeal |
+| L102 | VG | 3 | T159 | "British Virgin Islands" "collective bargaining" law country workers |
+| L103 | VG | 11 | T162 | "British Virgin Islands" "railway" transport country rail freight |
+| L104 | VG | 20 | T165 | "British Virgin Islands" "special event" approval permit council festival |
+| L105 | VG | 21 | T166 | "British Virgin Islands" "misinformation" fact check verification media |
+| L106 | VG | 22 | T167 | "British Virgin Islands" "media literacy" journalism disinformation |
+| L107 | VG | 28 | T169 | "British Virgin Islands" "business continuity" planning guide pdf |
+| L108 | VG | 29 | T170 | "British Virgin Islands" "final report" flood hurricane emergency appeal |
+| L109 | KY | 3 | T172 | "Cayman Islands" "collective bargaining" law country workers |
+| L110 | KY | 11 | T174 | "Cayman Islands" "railway" transport country rail freight |
+| L111 | KY | 20 | T176 | "Cayman Islands" "special event" approval permit council festival |
+| L112 | KY | 22 | T177 | "Cayman Islands" "media literacy" journalism disinformation |
+| L113 | DM | 11 | T179 | "Dominica" "railway" transport country rail freight |
+| L114 | DM | 20 | T180 | "Dominica" "special event" approval permit council festival |
+| L115 | DM | 21 | T181 | "Dominica" "misinformation" fact check verification media |
+| L116 | DM | 22 | T182 | "Dominica" "media literacy" journalism disinformation |
+| L117 | DM | 28 | T184 | "Dominica" "business continuity" planning guide pdf |
+| L118 | GD | 10 | T186 | "Grenada" "port authority" port operations shipping |
+| L119 | GD | 11 | T187 | "Grenada" "railway" transport country rail freight |
+| L120 | GD | 20 | T188 | "Grenada" "special event" approval permit council festival |
+| L121 | GD | 21 | T189 | "Grenada" "misinformation" fact check verification media |
+| L122 | GD | 28 | T190 | "Grenada" "business continuity" planning guide pdf |
+| L123 | MS | 11 | T192 | "Montserrat" "railway" transport country rail freight |
+| L124 | MS | 20 | T195 | "Montserrat" "special event" approval permit council festival |
+| L125 | MS | 21 | T196 | "Montserrat" "misinformation" fact check verification media |
+| L126 | MS | 22 | T197 | "Montserrat" "media literacy" journalism disinformation |
+| L127 | KN | 3 | T199 | "Saint Kitts and Nevis" "collective bargaining" law country workers |
+| L128 | KN | 11 | T200 | "Saint Kitts and Nevis" "railway" transport country rail freight |
+| L129 | LC | 11 | T203 | "Saint Lucia" "railway" transport country rail freight |
+| L130 | LC | 22 | T204 | "Saint Lucia" "media literacy" journalism disinformation |
+| L131 | VC | 11 | T209 | "Saint Vincent and the Grenadines" "railway" transport country rail freight |
+| L132 | VC | 21 | T210 | "Saint Vincent and the Grenadines" "misinformation" fact check verification media |
+| L133 | VC | 22 | T211 | "Saint Vincent and the Grenadines" "media literacy" journalism disinformation |
+| L134 | SX | 11 | T214 | "Sint Maarten" "railway" transport country rail freight |
+| L135 | SX | 20 | T216 | "Sint Maarten" "special event" approval permit council festival |
+| L136 | SX | 21 | T217 | "Sint Maarten" "misinformation" fact check verification media |
+| L137 | SX | 22 | T218 | "Sint Maarten" "media literacy" journalism disinformation |
+| L138 | SX | 28 | T220 | "Sint Maarten" "business continuity" planning guide pdf |
+| L139 | TT | 11 | T221 | "Trinidad and Tobago" "railway" transport country rail freight |
+| L140 | TT | 20 | T223 | "Trinidad and Tobago" "special event" approval permit council festival |
+| L141 | TT | 21 | T224 | "Trinidad and Tobago" "misinformation" fact check verification media |
+| L142 | TT | 22 | T225 | "Trinidad and Tobago" "media literacy" journalism disinformation |
+| L143 | TC | 3 | T228 | "Turks and Caicos Islands" "collective bargaining" law country workers |
+| L144 | TC | 11 | T231 | "Turks and Caicos Islands" "railway" transport country rail freight |
+| L145 | TC | 12 | T232 | "Turks and Caicos Islands" "resilient infrastructure" climate roads |
+| L146 | TC | 20 | T233 | "Turks and Caicos Islands" "special event" approval permit council festival |
+| L147 | TC | 22 | T234 | "Turks and Caicos Islands" "media literacy" journalism disinformation |
+| L148 | VI | 11 | T241 | "United States Virgin Islands" "railway" transport country rail freight |
+| L149 | VI | 12 | T242 | "United States Virgin Islands" "resilient infrastructure" climate roads |
+| L150 | VI | 22 | T244 | "United States Virgin Islands" "media literacy" journalism disinformation |
+| L151 | VI | 28 | T248 | "United States Virgin Islands" "business continuity" planning guide pdf |
+| L152 | VI | 29 | T249 | "United States Virgin Islands" "final report" flood hurricane emergency appeal |
+| L153 | BZ | 11 | T250 | "Belize" "railway" transport country rail freight |
+| L154 | BZ | 20 | T251 | "Belize" "special event" approval permit council festival |
+| L155 | BZ | 21 | T252 | "Belize" "misinformation" fact check verification media |
+| L156 | BZ | 22 | T253 | "Belize" "media literacy" journalism disinformation |
+| L157 | BZ | 28 | T254 | "Belize" "business continuity" planning guide pdf |
+| L158 | FK | 11 | T258 | "Falkland Islands" "railway" transport country rail freight |
+| L159 | FK | 12 | T259 | "Falkland Islands" "resilient infrastructure" climate roads |
+| L160 | FK | 20 | T261 | "Falkland Islands" "special event" approval permit council festival |
+| L161 | FK | 21 | T262 | "Falkland Islands" "misinformation" fact check verification media |
+| L162 | FK | 22 | T263 | "Falkland Islands" "media literacy" journalism disinformation |
+| L163 | FK | 28 | T265 | "Falkland Islands" "business continuity" planning guide pdf |
+| L164 | FK | 29 | T266 | "Falkland Islands" "final report" flood hurricane emergency appeal |
+| L165 | GY | 11 | T268 | "Guyana" "railway" transport country rail freight |
+| L166 | GY | 12 | T269 | "Guyana" "resilient infrastructure" climate roads |
+| L167 | GY | 28 | T271 | "Guyana" "business continuity" planning guide pdf |
+| L168 | GS | 3 | T274 | "South Georgia and the South Sandwich Islands" "collective bargaining" law country workers |
+| L169 | GS | 11 | T279 | "South Georgia and the South Sandwich Islands" "railway" transport country rail freight |
+| L170 | GS | 12 | T280 | "South Georgia and the South Sandwich Islands" "resilient infrastructure" climate roads |
+| L171 | GS | 19 | T282 | "South Georgia and the South Sandwich Islands" "building permit" planning regulations |
+| L172 | GS | 20 | T283 | "South Georgia and the South Sandwich Islands" "special event" approval permit council festival |
+| L173 | GS | 21 | T284 | "South Georgia and the South Sandwich Islands" "misinformation" fact check verification media |
+| L174 | GS | 22 | T285 | "South Georgia and the South Sandwich Islands" "media literacy" journalism disinformation |
+| L175 | GS | 28 | T288 | "South Georgia and the South Sandwich Islands" "business continuity" planning guide pdf |
+| L176 | GS | 29 | T289 | "South Georgia and the South Sandwich Islands" "final report" flood hurricane emergency appeal |
+| L177 | BM | 11 | T292 | "Bermuda" "railway" transport country rail freight |
+| L178 | BM | 12 | T293 | "Bermuda" "resilient infrastructure" climate roads |
+| L179 | BM | 22 | T294 | "Bermuda" "media literacy" journalism disinformation |
+| L180 | BM | 28 | T295 | "Bermuda" "business continuity" planning guide pdf |
+| L181 | BM | 29 | T296 | "Bermuda" "final report" flood hurricane emergency appeal |
+| L182 | CA | 10 | T297 | "Canada" "port authority" port operations shipping |
+| L183 | CA | 29 | T298 | "Canada" "final report" flood hurricane emergency appeal |
+| L184 | US | 11 | T299 | "United States" "railway" transport country rail freight |
+| L185 | AQ | 3 | T303 | "Antarctica" "collective bargaining" law country workers |
+| L186 | AQ | 10 | T307 | "Antarctica" "port authority" port operations shipping |
+| L187 | AQ | 11 | T308 | "Antarctica" "railway" transport country rail freight |
+| L188 | AQ | 12 | T309 | "Antarctica" "resilient infrastructure" climate roads |
+| L189 | AQ | 19 | T311 | "Antarctica" "building permit" planning regulations |
+| L190 | AQ | 20 | T312 | "Antarctica" "special event" approval permit council festival |
+| L191 | AQ | 21 | T313 | "Antarctica" "misinformation" fact check verification media |
+| L192 | AQ | 22 | T314 | "Antarctica" "media literacy" journalism disinformation |
+| L193 | AQ | 28 | T318 | "Antarctica" "business continuity" planning guide pdf |
+| L194 | AQ | 29 | T319 | "Antarctica" "final report" flood hurricane emergency appeal |
+| L195 | HK | 29 | T321 | "Hong Kong" "final report" flood hurricane emergency appeal |
+| L196 | PH | 10 | T322 | "Philippines" "port authority" port operations shipping |
+| L197 | PH | 20 | T323 | "Philippines" "special event" approval permit council festival |
+| L198 | BT | 20 | T327 | "Bhutan" "special event" approval permit council festival |
+| L199 | BT | 21 | T328 | "Bhutan" "misinformation" fact check verification media |
+| L200 | MV | 3 | T330 | "Maldives" "collective bargaining" law country workers |
+| L201 | MV | 11 | T331 | "Maldives" "railway" transport country rail freight |
+| L202 | MV | 29 | T332 | "Maldives" "final report" flood hurricane emergency appeal |
+| L203 | PK | 28 | T333 | "Pakistan" "business continuity" planning guide pdf |
+| L204 | LK | 12 | T335 | "Sri Lanka" "resilient infrastructure" climate roads |
+| L205 | LK | 20 | T336 | "Sri Lanka" "special event" approval permit council festival |
+| L206 | GG | 3 | T338 | "Guernsey" "collective bargaining" law country workers |
+| L207 | GG | 11 | T341 | "Guernsey" "railway" transport country rail freight |
+| L208 | GG | 12 | T342 | "Guernsey" "resilient infrastructure" climate roads |
+| L209 | GG | 20 | T347 | "Guernsey" "special event" approval permit council festival |
+| L210 | GG | 21 | T348 | "Guernsey" "misinformation" fact check verification media |
+| L211 | GG | 22 | T349 | "Guernsey" "media literacy" journalism disinformation |
+| L212 | GG | 28 | T351 | "Guernsey" "business continuity" planning guide pdf |
+| L213 | GG | 29 | T352 | "Guernsey" "final report" flood hurricane emergency appeal |
+| L214 | IE | 12 | T355 | "Ireland" "resilient infrastructure" climate roads |
+| L215 | IE | 19 | T356 | "Ireland" "building permit" planning regulations |
+| L216 | IE | 22 | T357 | "Ireland" "media literacy" journalism disinformation |
+| L217 | IE | 29 | T359 | "Ireland" "final report" flood hurricane emergency appeal |
+| L218 | IM | 21 | T365 | "Isle of Man" "misinformation" fact check verification media |
+| L219 | IM | 22 | T366 | "Isle of Man" "media literacy" journalism disinformation |
+| L220 | IM | 28 | T368 | "Isle of Man" "business continuity" planning guide pdf |
+| L221 | IM | 29 | T369 | "Isle of Man" "final report" flood hurricane emergency appeal |
+| L222 | JE | 3 | T372 | "Jersey" "collective bargaining" law country workers |
+| L223 | JE | 10 | T376 | "Jersey" "port authority" port operations shipping |
+| L224 | JE | 22 | T377 | "Jersey" "media literacy" journalism disinformation |
+| L225 | GI | 11 | T381 | "Gibraltar" "railway" transport country rail freight |
+| L226 | GI | 12 | T382 | "Gibraltar" "resilient infrastructure" climate roads |
+| L227 | GI | 20 | T385 | "Gibraltar" "special event" approval permit council festival |
+| L228 | GI | 22 | T386 | "Gibraltar" "media literacy" journalism disinformation |
+| L229 | GI | 29 | T388 | "Gibraltar" "final report" flood hurricane emergency appeal |
+| L230 | MT | 10 | T390 | "Malta" "port authority" port operations shipping |
+| L231 | MT | 11 | T391 | "Malta" "railway" transport country rail freight |
+| L232 | MT | 12 | T392 | "Malta" "resilient infrastructure" climate roads |
+| L233 | MT | 29 | T394 | "Malta" "final report" flood hurricane emergency appeal |
+| L234 | AU | 10 | T395 | "Australia" "port authority" port operations shipping |
+| L235 | AU | 29 | T397 | "Australia" "final report" flood hurricane emergency appeal |
+| L236 | CX | 11 | T404 | "Christmas Island" "railway" transport country rail freight |
+| L237 | CX | 12 | T405 | "Christmas Island" "resilient infrastructure" climate roads |
+| L238 | CX | 20 | T407 | "Christmas Island" "special event" approval permit council festival |
+| L239 | CX | 21 | T408 | "Christmas Island" "misinformation" fact check verification media |
+| L240 | CX | 22 | T409 | "Christmas Island" "media literacy" journalism disinformation |
+| L241 | CC | 11 | T418 | "Cocos (Keeling) Islands" "railway" transport country rail freight |
+| L242 | CC | 12 | T419 | "Cocos (Keeling) Islands" "resilient infrastructure" climate roads |
+| L243 | CC | 19 | T422 | "Cocos (Keeling) Islands" "building permit" planning regulations |
+| L244 | CC | 20 | T423 | "Cocos (Keeling) Islands" "special event" approval permit council festival |
+| L245 | CC | 21 | T424 | "Cocos (Keeling) Islands" "misinformation" fact check verification media |
+| L246 | CC | 22 | T425 | "Cocos (Keeling) Islands" "media literacy" journalism disinformation |
+| L247 | HM | 3 | T431 | "Heard Island and McDonald Islands" "collective bargaining" law country workers |
+| L248 | HM | 10 | T437 | "Heard Island and McDonald Islands" "port authority" port operations shipping |
+| L249 | HM | 11 | T438 | "Heard Island and McDonald Islands" "railway" transport country rail freight |
+| L250 | HM | 12 | T439 | "Heard Island and McDonald Islands" "resilient infrastructure" climate roads |
+| L251 | HM | 19 | T443 | "Heard Island and McDonald Islands" "building permit" planning regulations |
+| L252 | HM | 20 | T444 | "Heard Island and McDonald Islands" "special event" approval permit council festival |
+| L253 | HM | 21 | T445 | "Heard Island and McDonald Islands" "misinformation" fact check verification media |
+| L254 | HM | 22 | T446 | "Heard Island and McDonald Islands" "media literacy" journalism disinformation |
+| L255 | HM | 28 | T450 | "Heard Island and McDonald Islands" "business continuity" planning guide pdf |
+| L256 | HM | 29 | T451 | "Heard Island and McDonald Islands" "final report" flood hurricane emergency appeal |
+| L257 | NZ | 10 | T453 | "New Zealand" "port authority" port operations shipping |
+| L258 | NZ | 11 | T454 | "New Zealand" "railway" transport country rail freight |
+| L259 | NF | 3 | T456 | "Norfolk Island" "collective bargaining" law country workers |
+| L260 | NF | 11 | T461 | "Norfolk Island" "railway" transport country rail freight |
+| L261 | NF | 12 | T462 | "Norfolk Island" "resilient infrastructure" climate roads |
+| L262 | NF | 21 | T464 | "Norfolk Island" "misinformation" fact check verification media |
+| L263 | NF | 22 | T465 | "Norfolk Island" "media literacy" journalism disinformation |
+| L264 | NF | 29 | T467 | "Norfolk Island" "final report" flood hurricane emergency appeal |
+| L265 | FJ | 11 | T469 | "Fiji" "railway" transport country rail freight |
+| L266 | FJ | 20 | T470 | "Fiji" "special event" approval permit council festival |
+| L267 | FJ | 22 | T471 | "Fiji" "media literacy" journalism disinformation |
+| L268 | PG | 10 | T472 | "Papua New Guinea" "port authority" port operations shipping |
+| L269 | PG | 19 | T473 | "Papua New Guinea" "building permit" planning regulations |
+| L270 | PG | 20 | T474 | "Papua New Guinea" "special event" approval permit council festival |
+| L271 | SB | 11 | T476 | "Solomon Islands" "railway" transport country rail freight |
+| L272 | SB | 20 | T477 | "Solomon Islands" "special event" approval permit council festival |
+| L273 | SB | 28 | T478 | "Solomon Islands" "business continuity" planning guide pdf |
+| L274 | VU | 11 | T479 | "Vanuatu" "railway" transport country rail freight |
+| L275 | VU | 20 | T480 | "Vanuatu" "special event" approval permit council festival |
+| L276 | VU | 22 | T481 | "Vanuatu" "media literacy" journalism disinformation |
+| L277 | GU | 3 | T483 | "Guam" "collective bargaining" law country workers |
+| L278 | GU | 10 | T486 | "Guam" "port authority" port operations shipping |
+| L279 | GU | 11 | T487 | "Guam" "railway" transport country rail freight |
+| L280 | GU | 12 | T488 | "Guam" "resilient infrastructure" climate roads |
+| L281 | GU | 20 | T490 | "Guam" "special event" approval permit council festival |
+| L282 | GU | 21 | T491 | "Guam" "misinformation" fact check verification media |
+| L283 | GU | 22 | T492 | "Guam" "media literacy" journalism disinformation |
+| L284 | GU | 29 | T494 | "Guam" "final report" flood hurricane emergency appeal |
+| L285 | KI | 11 | T497 | "Kiribati" "railway" transport country rail freight |
+| L286 | KI | 20 | T499 | "Kiribati" "special event" approval permit council festival |
+| L287 | KI | 21 | T500 | "Kiribati" "misinformation" fact check verification media |
+| L288 | KI | 22 | T501 | "Kiribati" "media literacy" journalism disinformation |
+| L289 | KI | 28 | T502 | "Kiribati" "business continuity" planning guide pdf |
+| L290 | MH | 11 | T504 | "Marshall Islands" "railway" transport country rail freight |
+| L291 | MH | 19 | T506 | "Marshall Islands" "building permit" planning regulations |
+| L292 | MH | 20 | T507 | "Marshall Islands" "special event" approval permit council festival |
+| L293 | MH | 21 | T508 | "Marshall Islands" "misinformation" fact check verification media |
+| L294 | MH | 22 | T509 | "Marshall Islands" "media literacy" journalism disinformation |
+| L295 | MH | 28 | T511 | "Marshall Islands" "business continuity" planning guide pdf |
+| L296 | FM | 3 | T512 | "Micronesia" "collective bargaining" law country workers |
+| L297 | FM | 11 | T514 | "Micronesia" "railway" transport country rail freight |
+| L298 | FM | 12 | T515 | "Micronesia" "resilient infrastructure" climate roads |
+| L299 | FM | 19 | T517 | "Micronesia" "building permit" planning regulations |
+| L300 | FM | 20 | T518 | "Micronesia" "special event" approval permit council festival |
+| L301 | FM | 21 | T519 | "Micronesia" "misinformation" fact check verification media |
+| L302 | FM | 22 | T520 | "Micronesia" "media literacy" journalism disinformation |
+| L303 | FM | 28 | T523 | "Micronesia" "business continuity" planning guide pdf |
+| L304 | NR | 3 | T524 | "Nauru" "collective bargaining" law country workers |
+| L305 | NR | 11 | T525 | "Nauru" "railway" transport country rail freight |
+| L306 | NR | 12 | T526 | "Nauru" "resilient infrastructure" climate roads |
+| L307 | NR | 20 | T527 | "Nauru" "special event" approval permit council festival |
+| L308 | NR | 21 | T528 | "Nauru" "misinformation" fact check verification media |
+| L309 | NR | 22 | T529 | "Nauru" "media literacy" journalism disinformation |
+| L310 | NR | 28 | T532 | "Nauru" "business continuity" planning guide pdf |
+| L311 | NR | 29 | T533 | "Nauru" "final report" flood hurricane emergency appeal |
+| L312 | MP | 3 | T535 | "Northern Mariana Islands" "collective bargaining" law country workers |
+| L313 | MP | 11 | T539 | "Northern Mariana Islands" "railway" transport country rail freight |
+| L314 | MP | 12 | T540 | "Northern Mariana Islands" "resilient infrastructure" climate roads |
+| L315 | MP | 20 | T542 | "Northern Mariana Islands" "special event" approval permit council festival |
+| L316 | MP | 21 | T543 | "Northern Mariana Islands" "misinformation" fact check verification media |
+| L317 | MP | 22 | T544 | "Northern Mariana Islands" "media literacy" journalism disinformation |
+| L318 | MP | 28 | T548 | "Northern Mariana Islands" "business continuity" planning guide pdf |
+| L319 | PW | 3 | T551 | "Palau" "collective bargaining" law country workers |
+| L320 | PW | 11 | T553 | "Palau" "railway" transport country rail freight |
+| L321 | PW | 12 | T554 | "Palau" "resilient infrastructure" climate roads |
+| L322 | PW | 19 | T555 | "Palau" "building permit" planning regulations |
+| L323 | PW | 20 | T556 | "Palau" "special event" approval permit council festival |
+| L324 | PW | 21 | T557 | "Palau" "misinformation" fact check verification media |
+| L325 | PW | 22 | T558 | "Palau" "media literacy" journalism disinformation |
+| L326 | PW | 28 | T561 | "Palau" "business continuity" planning guide pdf |
+| L327 | UM | 3 | T564 | "United States Minor Outlying Islands" "collective bargaining" law country workers |
+| L328 | UM | 11 | T570 | "United States Minor Outlying Islands" "railway" transport country rail freight |
+| L329 | UM | 12 | T571 | "United States Minor Outlying Islands" "resilient infrastructure" climate roads |
+| L330 | UM | 19 | T576 | "United States Minor Outlying Islands" "building permit" planning regulations |
+| L331 | UM | 20 | T577 | "United States Minor Outlying Islands" "special event" approval permit council festival |
+| L332 | UM | 21 | T578 | "United States Minor Outlying Islands" "misinformation" fact check verification media |
+| L333 | UM | 22 | T579 | "United States Minor Outlying Islands" "media literacy" journalism disinformation |
+| L334 | UM | 28 | T585 | "United States Minor Outlying Islands" "business continuity" planning guide pdf |
+| L335 | AS | 3 | T588 | "American Samoa" "collective bargaining" law country workers |
+| L336 | AS | 11 | T593 | "American Samoa" "railway" transport country rail freight |
+| L337 | AS | 12 | T594 | "American Samoa" "resilient infrastructure" climate roads |
+| L338 | AS | 19 | T597 | "American Samoa" "building permit" planning regulations |
+| L339 | AS | 20 | T598 | "American Samoa" "special event" approval permit council festival |
+| L340 | AS | 21 | T599 | "American Samoa" "misinformation" fact check verification media |
+| L341 | AS | 22 | T600 | "American Samoa" "media literacy" journalism disinformation |
+| L342 | AS | 28 | T603 | "American Samoa" "business continuity" planning guide pdf |
+| L343 | CK | 3 | T605 | "Cook Islands" "collective bargaining" law country workers |
+| L344 | CK | 11 | T607 | "Cook Islands" "railway" transport country rail freight |
+| L345 | CK | 20 | T608 | "Cook Islands" "special event" approval permit council festival |
+| L346 | CK | 22 | T609 | "Cook Islands" "media literacy" journalism disinformation |
+| L347 | CK | 29 | T610 | "Cook Islands" "final report" flood hurricane emergency appeal |
+| L348 | NU | 3 | T612 | "Niue" "collective bargaining" law country workers |
+| L349 | NU | 11 | T615 | "Niue" "railway" transport country rail freight |
+| L350 | NU | 12 | T616 | "Niue" "resilient infrastructure" climate roads |
+| L351 | NU | 20 | T617 | "Niue" "special event" approval permit council festival |
+| L352 | NU | 21 | T618 | "Niue" "misinformation" fact check verification media |
+| L353 | NU | 22 | T619 | "Niue" "media literacy" journalism disinformation |
+| L354 | NU | 28 | T622 | "Niue" "business continuity" planning guide pdf |
+| L355 | NU | 29 | T623 | "Niue" "final report" flood hurricane emergency appeal |
+| L356 | PN | 3 | T626 | "Pitcairn" "collective bargaining" law country workers |
+| L357 | PN | 11 | T631 | "Pitcairn" "railway" transport country rail freight |
+| L358 | PN | 12 | T632 | "Pitcairn" "resilient infrastructure" climate roads |
+| L359 | PN | 19 | T636 | "Pitcairn" "building permit" planning regulations |
+| L360 | PN | 20 | T637 | "Pitcairn" "special event" approval permit council festival |
+| L361 | PN | 21 | T638 | "Pitcairn" "misinformation" fact check verification media |
+| L362 | PN | 22 | T639 | "Pitcairn" "media literacy" journalism disinformation |
+| L363 | PN | 28 | T642 | "Pitcairn" "business continuity" planning guide pdf |
+| L364 | PN | 29 | T643 | "Pitcairn" "final report" flood hurricane emergency appeal |
+| L365 | WS | 3 | T645 | "Samoa" "collective bargaining" law country workers |
+| L366 | WS | 11 | T646 | "Samoa" "railway" transport country rail freight |
+| L367 | WS | 22 | T647 | "Samoa" "media literacy" journalism disinformation |
+| L368 | WS | 28 | T648 | "Samoa" "business continuity" planning guide pdf |
+| L369 | TK | 3 | T649 | "Tokelau" "collective bargaining" law country workers |
+| L370 | TK | 11 | T653 | "Tokelau" "railway" transport country rail freight |
+| L371 | TK | 12 | T654 | "Tokelau" "resilient infrastructure" climate roads |
+| L372 | TK | 20 | T656 | "Tokelau" "special event" approval permit council festival |
+| L373 | TK | 21 | T657 | "Tokelau" "misinformation" fact check verification media |
+| L374 | TK | 22 | T658 | "Tokelau" "media literacy" journalism disinformation |
+| L375 | TK | 28 | T661 | "Tokelau" "business continuity" planning guide pdf |
+| L376 | TK | 29 | T662 | "Tokelau" "final report" flood hurricane emergency appeal |
+| L377 | TO | 11 | T664 | "Tonga" "railway" transport country rail freight |
+| L378 | TO | 20 | T666 | "Tonga" "special event" approval permit council festival |
+| L379 | TO | 22 | T667 | "Tonga" "media literacy" journalism disinformation |
+| L380 | TO | 28 | T669 | "Tonga" "business continuity" planning guide pdf |
+| L381 | TV | 3 | T670 | "Tuvalu" "collective bargaining" law country workers |
+| L382 | TV | 11 | T672 | "Tuvalu" "railway" transport country rail freight |
+| L383 | TV | 12 | T673 | "Tuvalu" "resilient infrastructure" climate roads |
+| L384 | TV | 19 | T674 | "Tuvalu" "building permit" planning regulations |
+| L385 | TV | 20 | T675 | "Tuvalu" "special event" approval permit council festival |
+| L386 | TV | 21 | T676 | "Tuvalu" "misinformation" fact check verification media |
+| L387 | TV | 22 | T677 | "Tuvalu" "media literacy" journalism disinformation |
+| L388 | TV | 28 | T680 | "Tuvalu" "business continuity" planning guide pdf |
+| L389 | TV | 29 | T681 | "Tuvalu" "final report" flood hurricane emergency appeal |
+| L390 | DZ | 12 | T682 | résilience infrastructures site:gov.dz filetype:pdf |
+| L391 | DZ | 19 | T683 | permis construire réglementation bâtiment site:gov.dz filetype:pdf |
+| L392 | DZ | 20 | T684 | autorisation manifestation sécurité événements site:gov.dz filetype:pdf |
+| L393 | DZ | 21 | T685 | désinformation fausses nouvelles site:gov.dz filetype:pdf |
+| L394 | DZ | 22 | T686 | éducation médias vérification information site:gov.dz filetype:pdf |
+| L395 | DZ | 28 | T687 | plan continuité activité site:gov.dz filetype:pdf |
+| L396 | DZ | 29 | T688 | retour expérience catastrophes inondations site:gov.dz filetype:pdf |
+| L397 | MA | 10 | T689 | autorité portuaire maritime site:gov.ma filetype:pdf |
+| L398 | MA | 20 | T690 | autorisation manifestation sécurité événements site:gov.ma filetype:pdf |
+| L399 | MA | 29 | T691 | retour expérience catastrophes inondations site:gov.ma filetype:pdf |
+| L400 | TN | 6 | T692 | jurisprudence décisions justice site:gov.tn filetype:pdf |
+| L401 | TN | 10 | T693 | autorité portuaire maritime site:gov.tn filetype:pdf |
+| L402 | TN | 12 | T694 | résilience infrastructures site:gov.tn filetype:pdf |
+| L403 | TN | 21 | T695 | désinformation fausses nouvelles site:gov.tn filetype:pdf |
+| L404 | TN | 24 | T696 | recensement population site:gov.tn filetype:pdf |
+| L405 | TN | 28 | T697 | plan continuité activité site:gov.tn filetype:pdf |
+| L406 | TN | 29 | T698 | retour expérience catastrophes inondations site:gov.tn filetype:pdf |
+| L407 | BI | 3 | T699 | conflits collectifs grèves travail site:gov.bi filetype:pdf |
+| L408 | BI | 20 | T700 | autorisation manifestation sécurité événements site:gov.bi filetype:pdf |
+| L409 | BI | 28 | T701 | plan continuité activité site:gov.bi filetype:pdf |
+| L410 | KM | 11 | T702 | transport ferroviaire chemins de fer site:gouv.km filetype:pdf |
+| L411 | KM | 19 | T703 | permis construire réglementation bâtiment site:gouv.km filetype:pdf |
+| L412 | KM | 20 | T704 | autorisation manifestation sécurité événements site:gouv.km filetype:pdf |
+| L413 | KM | 21 | T705 | désinformation fausses nouvelles site:gouv.km filetype:pdf |
+| L414 | KM | 22 | T706 | éducation médias vérification information site:gouv.km filetype:pdf |
+| L415 | KM | 27 | T707 | santé sécurité travail site:gouv.km filetype:pdf |
+| L416 | KM | 28 | T708 | plan continuité activité site:gouv.km filetype:pdf |
+| L417 | DJ | 1 | T709 | prévention des violences sécurité site:gouv.dj filetype:pdf |
+| L418 | DJ | 3 | T710 | conflits collectifs grèves travail site:gouv.dj filetype:pdf |
+| L419 | DJ | 7 | T711 | stabilité financière banques site:gouv.dj filetype:pdf |
+| L420 | DJ | 20 | T712 | autorisation manifestation sécurité événements site:gouv.dj filetype:pdf |
+| L421 | DJ | 21 | T713 | désinformation fausses nouvelles site:gouv.dj filetype:pdf |
+| L422 | DJ | 22 | T714 | éducation médias vérification information site:gouv.dj filetype:pdf |
+| L423 | DJ | 28 | T715 | plan continuité activité site:gouv.dj filetype:pdf |
+| L424 | TF | 1 | T716 | prévention des violences sécurité site:taaf.fr filetype:pdf |
+| L425 | TF | 2 | T717 | résultats élections site:taaf.fr filetype:pdf |
+| L426 | TF | 3 | T718 | conflits collectifs grèves travail site:taaf.fr filetype:pdf |
+| L427 | TF | 4 | T719 | statistiques criminalité police site:taaf.fr filetype:pdf |
+| L428 | TF | 5 | T720 | registre commerce sociétés site:taaf.fr filetype:pdf |
+| L429 | TF | 6 | T721 | jurisprudence décisions justice site:taaf.fr filetype:pdf |
+| L430 | TF | 7 | T722 | stabilité financière banques site:taaf.fr filetype:pdf |
+| L431 | TF | 8 | T723 | affaires étrangères protocole diplomatique site:taaf.fr filetype:pdf |
+| L432 | TF | 11 | T724 | transport ferroviaire chemins de fer site:taaf.fr filetype:pdf |
+| L433 | TF | 12 | T725 | résilience infrastructures site:taaf.fr filetype:pdf |
+| L434 | TF | 13 | T726 | surveillance pollution environnement site:taaf.fr filetype:pdf |
+| L435 | TF | 14 | T727 | surveillance santé publique site:taaf.fr filetype:pdf |
+| L436 | TF | 18 | T728 | qualité eau potable site:taaf.fr filetype:pdf |
+| L437 | TF | 19 | T729 | permis construire réglementation bâtiment site:taaf.fr filetype:pdf |
+| L438 | TF | 20 | T730 | autorisation manifestation sécurité événements site:taaf.fr filetype:pdf |
+| L439 | TF | 21 | T731 | désinformation fausses nouvelles site:taaf.fr filetype:pdf |
+| L440 | TF | 22 | T732 | éducation médias vérification information site:taaf.fr filetype:pdf |
+| L441 | TF | 26 | T733 | assurance risques catastrophes site:taaf.fr filetype:pdf |
+| L442 | TF | 27 | T734 | santé sécurité travail site:taaf.fr filetype:pdf |
+| L443 | TF | 28 | T735 | plan continuité activité site:taaf.fr filetype:pdf |
+| L444 | TF | 29 | T736 | retour expérience catastrophes inondations site:taaf.fr filetype:pdf |
+| L445 | TF | 30 | T737 | stratégie intelligence artificielle site:taaf.fr filetype:pdf |
+| L446 | MG | 5 | T738 | registre commerce sociétés site:gov.mg filetype:pdf |
+| L447 | MG | 19 | T739 | permis construire réglementation bâtiment site:gov.mg filetype:pdf |
+| L448 | MG | 20 | T740 | autorisation manifestation sécurité événements site:gov.mg filetype:pdf |
+| L449 | MG | 21 | T741 | désinformation fausses nouvelles site:gov.mg filetype:pdf |
+| L450 | YT | 1 | T742 | prévention des violences sécurité site:mayotte.gouv.fr filetype:pdf |
+| L451 | YT | 3 | T743 | conflits collectifs grèves travail site:mayotte.gouv.fr filetype:pdf |
+| L452 | YT | 4 | T744 | statistiques criminalité police site:mayotte.gouv.fr filetype:pdf |
+| L453 | YT | 6 | T745 | jurisprudence décisions justice site:mayotte.gouv.fr filetype:pdf |
+| L454 | YT | 7 | T746 | stabilité financière banques site:mayotte.gouv.fr filetype:pdf |
+| L455 | YT | 8 | T747 | affaires étrangères protocole diplomatique site:mayotte.gouv.fr filetype:pdf |
+| L456 | YT | 11 | T748 | transport ferroviaire chemins de fer site:mayotte.gouv.fr filetype:pdf |
+| L457 | YT | 14 | T749 | surveillance santé publique site:mayotte.gouv.fr filetype:pdf |
+| L458 | YT | 17 | T750 | statistiques commerce douanes site:mayotte.gouv.fr filetype:pdf |
+| L459 | YT | 19 | T751 | permis construire réglementation bâtiment site:mayotte.gouv.fr filetype:pdf |
+| L460 | YT | 22 | T752 | éducation médias vérification information site:mayotte.gouv.fr filetype:pdf |
+| L461 | YT | 27 | T753 | santé sécurité travail site:mayotte.gouv.fr filetype:pdf |
+| L462 | YT | 28 | T754 | plan continuité activité site:mayotte.gouv.fr filetype:pdf |
+| L463 | YT | 29 | T755 | retour expérience catastrophes inondations site:mayotte.gouv.fr filetype:pdf |
+| L464 | YT | 30 | T756 | stratégie intelligence artificielle site:mayotte.gouv.fr filetype:pdf |
+| L465 | RE | 3 | T757 | conflits collectifs grèves travail site:reunion.gouv.fr filetype:pdf |
+| L466 | RE | 4 | T758 | statistiques criminalité police site:reunion.gouv.fr filetype:pdf |
+| L467 | RE | 6 | T759 | jurisprudence décisions justice site:reunion.gouv.fr filetype:pdf |
+| L468 | RE | 7 | T760 | stabilité financière banques site:reunion.gouv.fr filetype:pdf |
+| L469 | RE | 8 | T761 | affaires étrangères protocole diplomatique site:reunion.gouv.fr filetype:pdf |
+| L470 | RE | 11 | T762 | transport ferroviaire chemins de fer site:reunion.gouv.fr filetype:pdf |
+| L471 | RE | 14 | T763 | surveillance santé publique site:reunion.gouv.fr filetype:pdf |
+| L472 | RE | 21 | T764 | désinformation fausses nouvelles site:reunion.gouv.fr filetype:pdf |
+| L473 | RE | 22 | T765 | éducation médias vérification information site:reunion.gouv.fr filetype:pdf |
+| L474 | RE | 23 | T766 | journal officiel lois site:reunion.gouv.fr filetype:pdf |
+| L475 | RE | 25 | T767 | météorologie climat site:reunion.gouv.fr filetype:pdf |
+| L476 | RE | 28 | T768 | plan continuité activité site:reunion.gouv.fr filetype:pdf |
+| L477 | RE | 29 | T769 | retour expérience catastrophes inondations site:reunion.gouv.fr filetype:pdf |
+| L478 | CM | 20 | T770 | autorisation manifestation sécurité événements site:gov.cm filetype:pdf |
+| L479 | CM | 27 | T771 | santé sécurité travail site:gov.cm filetype:pdf |
+| L480 | CM | 28 | T772 | plan continuité activité site:gov.cm filetype:pdf |
+| L481 | CF | 11 | T773 | transport ferroviaire chemins de fer site:gouv.cf filetype:pdf |
+| L482 | CF | 12 | T774 | résilience infrastructures site:gouv.cf filetype:pdf |
+| L483 | CF | 20 | T775 | autorisation manifestation sécurité événements site:gouv.cf filetype:pdf |
+| L484 | CF | 21 | T776 | désinformation fausses nouvelles site:gouv.cf filetype:pdf |
+| L485 | CF | 22 | T777 | éducation médias vérification information site:gouv.cf filetype:pdf |
+| L486 | CF | 28 | T778 | plan continuité activité site:gouv.cf filetype:pdf |
+| L487 | TD | 3 | T779 | conflits collectifs grèves travail site:gouv.td filetype:pdf |
+| L488 | TD | 11 | T780 | transport ferroviaire chemins de fer site:gouv.td filetype:pdf |
+| L489 | TD | 19 | T781 | permis construire réglementation bâtiment site:gouv.td filetype:pdf |
+| L490 | TD | 20 | T782 | autorisation manifestation sécurité événements site:gouv.td filetype:pdf |
+| L491 | TD | 21 | T783 | désinformation fausses nouvelles site:gouv.td filetype:pdf |
+| L492 | TD | 22 | T784 | éducation médias vérification information site:gouv.td filetype:pdf |
+| L493 | TD | 27 | T785 | santé sécurité travail site:gouv.td filetype:pdf |
+| L494 | TD | 28 | T786 | plan continuité activité site:gouv.td filetype:pdf |
+| L495 | TD | 29 | T787 | retour expérience catastrophes inondations site:gouv.td filetype:pdf |
+| L496 | CG | 1 | T788 | prévention des violences sécurité site:gouv.cg filetype:pdf |
+| L497 | CG | 6 | T789 | jurisprudence décisions justice site:gouv.cg filetype:pdf |
+| L498 | CG | 8 | T790 | affaires étrangères protocole diplomatique site:gouv.cg filetype:pdf |
+| L499 | CG | 12 | T791 | résilience infrastructures site:gouv.cg filetype:pdf |
+| L500 | CG | 20 | T792 | autorisation manifestation sécurité événements site:gouv.cg filetype:pdf |
+| L501 | CG | 21 | T793 | désinformation fausses nouvelles site:gouv.cg filetype:pdf |
+| L502 | CG | 22 | T794 | éducation médias vérification information site:gouv.cg filetype:pdf |
+| L503 | CG | 26 | T795 | assurance risques catastrophes site:gouv.cg filetype:pdf |
+| L504 | CG | 28 | T796 | plan continuité activité site:gouv.cg filetype:pdf |
+| L505 | CG | 29 | T797 | retour expérience catastrophes inondations site:gouv.cg filetype:pdf |
+| L506 | CD | 3 | T798 | conflits collectifs grèves travail site:gouv.cd filetype:pdf |
+| L507 | CD | 5 | T799 | registre commerce sociétés site:gouv.cd filetype:pdf |
+| L508 | CD | 10 | T800 | autorité portuaire maritime site:gouv.cd filetype:pdf |
+| L509 | CD | 12 | T801 | résilience infrastructures site:gouv.cd filetype:pdf |
+| L510 | CD | 20 | T802 | autorisation manifestation sécurité événements site:gouv.cd filetype:pdf |
+| L511 | CD | 26 | T803 | assurance risques catastrophes site:gouv.cd filetype:pdf |
+| L512 | CD | 28 | T804 | plan continuité activité site:gouv.cd filetype:pdf |
+| L513 | GA | 5 | T805 | registre commerce sociétés site:gouv.ga filetype:pdf |
+| L514 | GA | 6 | T806 | jurisprudence décisions justice site:gouv.ga filetype:pdf |
+| L515 | GA | 8 | T807 | affaires étrangères protocole diplomatique site:gouv.ga filetype:pdf |
+| L516 | GA | 19 | T808 | permis construire réglementation bâtiment site:gouv.ga filetype:pdf |
+| L517 | GA | 20 | T809 | autorisation manifestation sécurité événements site:gouv.ga filetype:pdf |
+| L518 | GA | 21 | T810 | désinformation fausses nouvelles site:gouv.ga filetype:pdf |
+| L519 | GA | 29 | T811 | retour expérience catastrophes inondations site:gouv.ga filetype:pdf |
+| L520 | BJ | 5 | T812 | registre commerce sociétés site:gouv.bj filetype:pdf |
+| L521 | BJ | 7 | T813 | stabilité financière banques site:gouv.bj filetype:pdf |
+| L522 | BJ | 11 | T814 | transport ferroviaire chemins de fer site:gouv.bj filetype:pdf |
+| L523 | BJ | 20 | T815 | autorisation manifestation sécurité événements site:gouv.bj filetype:pdf |
+| L524 | BJ | 21 | T816 | désinformation fausses nouvelles site:gouv.bj filetype:pdf |
+| L525 | BJ | 22 | T817 | éducation médias vérification information site:gouv.bj filetype:pdf |
+| L526 | BJ | 26 | T818 | assurance risques catastrophes site:gouv.bj filetype:pdf |
+| L527 | BJ | 28 | T819 | plan continuité activité site:gouv.bj filetype:pdf |
+| L528 | BF | 5 | T820 | registre commerce sociétés site:gov.bf filetype:pdf |
+| L529 | BF | 20 | T821 | autorisation manifestation sécurité événements site:gov.bf filetype:pdf |
+| L530 | BF | 22 | T822 | éducation médias vérification information site:gov.bf filetype:pdf |
+| L531 | BF | 26 | T823 | assurance risques catastrophes site:gov.bf filetype:pdf |
+| L532 | CI | 4 | T824 | statistiques criminalité police site:gouv.ci filetype:pdf |
+| L533 | CI | 7 | T825 | stabilité financière banques site:gouv.ci filetype:pdf |
+| L534 | CI | 20 | T826 | autorisation manifestation sécurité événements site:gouv.ci filetype:pdf |
+| L535 | CI | 22 | T827 | éducation médias vérification information site:gouv.ci filetype:pdf |
+| L536 | CI | 28 | T828 | plan continuité activité site:gouv.ci filetype:pdf |
+| L537 | GN | 1 | T829 | prévention des violences sécurité site:gov.gn filetype:pdf |
+| L538 | GN | 5 | T830 | registre commerce sociétés site:gov.gn filetype:pdf |
+| L539 | GN | 6 | T831 | jurisprudence décisions justice site:gov.gn filetype:pdf |
+| L540 | GN | 11 | T832 | transport ferroviaire chemins de fer site:gov.gn filetype:pdf |
+| L541 | GN | 20 | T833 | autorisation manifestation sécurité événements site:gov.gn filetype:pdf |
+| L542 | GN | 22 | T834 | éducation médias vérification information site:gov.gn filetype:pdf |
+| L543 | GN | 28 | T835 | plan continuité activité site:gov.gn filetype:pdf |
+| L544 | GN | 29 | T836 | retour expérience catastrophes inondations site:gov.gn filetype:pdf |
+| L545 | ML | 5 | T837 | registre commerce sociétés site:gouv.ml filetype:pdf |
+| L546 | ML | 6 | T838 | jurisprudence décisions justice site:gouv.ml filetype:pdf |
+| L547 | ML | 20 | T839 | autorisation manifestation sécurité événements site:gouv.ml filetype:pdf |
+| L548 | ML | 21 | T840 | désinformation fausses nouvelles site:gouv.ml filetype:pdf |
+| L549 | ML | 22 | T841 | éducation médias vérification information site:gouv.ml filetype:pdf |
+| L550 | ML | 28 | T842 | plan continuité activité site:gouv.ml filetype:pdf |
+| L551 | NE | 5 | T843 | registre commerce sociétés site:gouv.ne filetype:pdf |
+| L552 | NE | 6 | T844 | jurisprudence décisions justice site:gouv.ne filetype:pdf |
+| L553 | NE | 7 | T845 | stabilité financière banques site:gouv.ne filetype:pdf |
+| L554 | NE | 11 | T846 | transport ferroviaire chemins de fer site:gouv.ne filetype:pdf |
+| L555 | NE | 20 | T847 | autorisation manifestation sécurité événements site:gouv.ne filetype:pdf |
+| L556 | NE | 22 | T848 | éducation médias vérification information site:gouv.ne filetype:pdf |
+| L557 | NE | 28 | T849 | plan continuité activité site:gouv.ne filetype:pdf |
+| L558 | NE | 29 | T850 | retour expérience catastrophes inondations site:gouv.ne filetype:pdf |
+| L559 | SN | 11 | T851 | transport ferroviaire chemins de fer site:gouv.sn filetype:pdf |
+| L560 | SN | 19 | T852 | permis construire réglementation bâtiment site:gouv.sn filetype:pdf |
+| L561 | SN | 20 | T853 | autorisation manifestation sécurité événements site:gouv.sn filetype:pdf |
+| L562 | SN | 21 | T854 | désinformation fausses nouvelles site:gouv.sn filetype:pdf |
+| L563 | SN | 22 | T855 | éducation médias vérification information site:gouv.sn filetype:pdf |
+| L564 | SN | 24 | T856 | recensement population site:gouv.sn filetype:pdf |
+| L565 | SN | 28 | T857 | plan continuité activité site:gouv.sn filetype:pdf |
+| L566 | TG | 1 | T858 | prévention des violences sécurité site:gouv.tg filetype:pdf |
+| L567 | TG | 3 | T859 | conflits collectifs grèves travail site:gouv.tg filetype:pdf |
+| L568 | TG | 6 | T860 | jurisprudence décisions justice site:gouv.tg filetype:pdf |
+| L569 | TG | 20 | T861 | autorisation manifestation sécurité événements site:gouv.tg filetype:pdf |
+| L570 | TG | 21 | T862 | désinformation fausses nouvelles site:gouv.tg filetype:pdf |
+| L571 | TG | 22 | T863 | éducation médias vérification information site:gouv.tg filetype:pdf |
+| L572 | TG | 28 | T864 | plan continuité activité site:gouv.tg filetype:pdf |
+| L573 | GP | 1 | T865 | prévention des violences sécurité site:guadeloupe.gouv.fr filetype:pdf |
+| L574 | GP | 4 | T866 | statistiques criminalité police site:guadeloupe.gouv.fr filetype:pdf |
+| L575 | GP | 6 | T867 | jurisprudence décisions justice site:guadeloupe.gouv.fr filetype:pdf |
+| L576 | GP | 7 | T868 | stabilité financière banques site:guadeloupe.gouv.fr filetype:pdf |
+| L577 | GP | 8 | T869 | affaires étrangères protocole diplomatique site:guadeloupe.gouv.fr filetype:pdf |
+| L578 | GP | 11 | T870 | transport ferroviaire chemins de fer site:guadeloupe.gouv.fr filetype:pdf |
+| L579 | GP | 18 | T871 | qualité eau potable site:guadeloupe.gouv.fr filetype:pdf |
+| L580 | GP | 19 | T872 | permis construire réglementation bâtiment site:guadeloupe.gouv.fr filetype:pdf |
+| L581 | GP | 22 | T873 | éducation médias vérification information site:guadeloupe.gouv.fr filetype:pdf |
+| L582 | GP | 27 | T874 | santé sécurité travail site:guadeloupe.gouv.fr filetype:pdf |
+| L583 | GP | 29 | T875 | retour expérience catastrophes inondations site:guadeloupe.gouv.fr filetype:pdf |
+| L584 | GP | 30 | T876 | stratégie intelligence artificielle site:guadeloupe.gouv.fr filetype:pdf |
+| L585 | HT | 6 | T877 | jurisprudence décisions justice site:gouv.ht filetype:pdf |
+| L586 | HT | 11 | T878 | transport ferroviaire chemins de fer site:gouv.ht filetype:pdf |
+| L587 | HT | 20 | T879 | autorisation manifestation sécurité événements site:gouv.ht filetype:pdf |
+| L588 | HT | 22 | T880 | éducation médias vérification information site:gouv.ht filetype:pdf |
+| L589 | HT | 27 | T881 | santé sécurité travail site:gouv.ht filetype:pdf |
+| L590 | HT | 28 | T882 | plan continuité activité site:gouv.ht filetype:pdf |
+| L591 | MQ | 3 | T883 | conflits collectifs grèves travail site:martinique.gouv.fr filetype:pdf |
+| L592 | MQ | 4 | T884 | statistiques criminalité police site:martinique.gouv.fr filetype:pdf |
+| L593 | MQ | 6 | T885 | jurisprudence décisions justice site:martinique.gouv.fr filetype:pdf |
+| L594 | MQ | 7 | T886 | stabilité financière banques site:martinique.gouv.fr filetype:pdf |
+| L595 | MQ | 8 | T887 | affaires étrangères protocole diplomatique site:martinique.gouv.fr filetype:pdf |
+| L596 | MQ | 11 | T888 | transport ferroviaire chemins de fer site:martinique.gouv.fr filetype:pdf |
+| L597 | MQ | 17 | T889 | statistiques commerce douanes site:martinique.gouv.fr filetype:pdf |
+| L598 | MQ | 18 | T890 | qualité eau potable site:martinique.gouv.fr filetype:pdf |
+| L599 | MQ | 19 | T891 | permis construire réglementation bâtiment site:martinique.gouv.fr filetype:pdf |
+| L600 | MQ | 20 | T892 | autorisation manifestation sécurité événements site:martinique.gouv.fr filetype:pdf |
+| L601 | MQ | 21 | T893 | désinformation fausses nouvelles site:martinique.gouv.fr filetype:pdf |
+| L602 | MQ | 22 | T894 | éducation médias vérification information site:martinique.gouv.fr filetype:pdf |
+| L603 | MQ | 27 | T895 | santé sécurité travail site:martinique.gouv.fr filetype:pdf |
+| L604 | MQ | 28 | T896 | plan continuité activité site:martinique.gouv.fr filetype:pdf |
+| L605 | MQ | 29 | T897 | retour expérience catastrophes inondations site:martinique.gouv.fr filetype:pdf |
+| L606 | MQ | 30 | T898 | stratégie intelligence artificielle site:martinique.gouv.fr filetype:pdf |
+| L607 | BL | 1 | T899 | prévention des violences sécurité site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L608 | BL | 4 | T900 | statistiques criminalité police site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L609 | BL | 7 | T901 | stabilité financière banques site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L610 | BL | 8 | T902 | affaires étrangères protocole diplomatique site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L611 | BL | 11 | T903 | transport ferroviaire chemins de fer site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L612 | BL | 13 | T904 | surveillance pollution environnement site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L613 | BL | 14 | T905 | surveillance santé publique site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L614 | BL | 17 | T906 | statistiques commerce douanes site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L615 | BL | 18 | T907 | qualité eau potable site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L616 | BL | 19 | T908 | permis construire réglementation bâtiment site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L617 | BL | 21 | T909 | désinformation fausses nouvelles site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L618 | BL | 22 | T910 | éducation médias vérification information site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L619 | BL | 23 | T911 | journal officiel lois site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L620 | BL | 24 | T912 | recensement population site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L621 | BL | 27 | T913 | santé sécurité travail site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L622 | BL | 28 | T914 | plan continuité activité site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L623 | BL | 29 | T915 | retour expérience catastrophes inondations site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L624 | BL | 30 | T916 | stratégie intelligence artificielle site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L625 | MF | 1 | T917 | prévention des violences sécurité site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L626 | MF | 3 | T918 | conflits collectifs grèves travail site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L627 | MF | 4 | T919 | statistiques criminalité police site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L628 | MF | 6 | T920 | jurisprudence décisions justice site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L629 | MF | 7 | T921 | stabilité financière banques site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L630 | MF | 8 | T922 | affaires étrangères protocole diplomatique site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L631 | MF | 11 | T923 | transport ferroviaire chemins de fer site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L632 | MF | 14 | T924 | surveillance santé publique site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L633 | MF | 17 | T925 | statistiques commerce douanes site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L634 | MF | 18 | T926 | qualité eau potable site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L635 | MF | 19 | T927 | permis construire réglementation bâtiment site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L636 | MF | 21 | T928 | désinformation fausses nouvelles site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L637 | MF | 22 | T929 | éducation médias vérification information site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L638 | MF | 23 | T930 | journal officiel lois site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L639 | MF | 27 | T931 | santé sécurité travail site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L640 | MF | 30 | T932 | stratégie intelligence artificielle site:saint-barth-saint-martin.gouv.fr filetype:pdf |
+| L641 | GF | 1 | T933 | prévention des violences sécurité site:guyane.gouv.fr filetype:pdf |
+| L642 | GF | 3 | T934 | conflits collectifs grèves travail site:guyane.gouv.fr filetype:pdf |
+| L643 | GF | 4 | T935 | statistiques criminalité police site:guyane.gouv.fr filetype:pdf |
+| L644 | GF | 6 | T936 | jurisprudence décisions justice site:guyane.gouv.fr filetype:pdf |
+| L645 | GF | 7 | T937 | stabilité financière banques site:guyane.gouv.fr filetype:pdf |
+| L646 | GF | 8 | T938 | affaires étrangères protocole diplomatique site:guyane.gouv.fr filetype:pdf |
+| L647 | GF | 11 | T939 | transport ferroviaire chemins de fer site:guyane.gouv.fr filetype:pdf |
+| L648 | GF | 14 | T940 | surveillance santé publique site:guyane.gouv.fr filetype:pdf |
+| L649 | GF | 19 | T941 | permis construire réglementation bâtiment site:guyane.gouv.fr filetype:pdf |
+| L650 | GF | 21 | T942 | désinformation fausses nouvelles site:guyane.gouv.fr filetype:pdf |
+| L651 | GF | 22 | T943 | éducation médias vérification information site:guyane.gouv.fr filetype:pdf |
+| L652 | GF | 27 | T944 | santé sécurité travail site:guyane.gouv.fr filetype:pdf |
+| L653 | GF | 28 | T945 | plan continuité activité site:guyane.gouv.fr filetype:pdf |
+| L654 | GF | 29 | T946 | retour expérience catastrophes inondations site:guyane.gouv.fr filetype:pdf |
+| L655 | PM | 3 | T947 | conflits collectifs grèves travail site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L656 | PM | 4 | T948 | statistiques criminalité police site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L657 | PM | 6 | T949 | jurisprudence décisions justice site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L658 | PM | 7 | T950 | stabilité financière banques site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L659 | PM | 8 | T951 | affaires étrangères protocole diplomatique site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L660 | PM | 11 | T952 | transport ferroviaire chemins de fer site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L661 | PM | 12 | T953 | résilience infrastructures site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L662 | PM | 14 | T954 | surveillance santé publique site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L663 | PM | 15 | T955 | protection civile gestion catastrophes site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L664 | PM | 21 | T956 | désinformation fausses nouvelles site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L665 | PM | 22 | T957 | éducation médias vérification information site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L666 | PM | 23 | T958 | journal officiel lois site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L667 | PM | 25 | T959 | météorologie climat site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L668 | PM | 26 | T960 | assurance risques catastrophes site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L669 | PM | 29 | T961 | retour expérience catastrophes inondations site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L670 | PM | 30 | T962 | stratégie intelligence artificielle site:saint-pierre-et-miquelon.gouv.fr filetype:pdf |
+| L671 | BE | 10 | T963 | autorité portuaire maritime site:belgium.be filetype:pdf |
+| L672 | BE | 12 | T964 | résilience infrastructures site:belgium.be filetype:pdf |
+| L673 | BE | 19 | T965 | permis construire réglementation bâtiment site:belgium.be filetype:pdf |
+| L674 | BE | 22 | T966 | éducation médias vérification information site:belgium.be filetype:pdf |
+| L675 | BE | 26 | T967 | assurance risques catastrophes site:belgium.be filetype:pdf |
+| L676 | BE | 28 | T968 | plan continuité activité site:belgium.be filetype:pdf |
+| L677 | BE | 29 | T969 | retour expérience catastrophes inondations site:belgium.be filetype:pdf |
+| L678 | LU | 12 | T970 | résilience infrastructures site:public.lu filetype:pdf |
+| L679 | LU | 22 | T971 | éducation médias vérification information site:public.lu filetype:pdf |
+| L680 | LU | 26 | T972 | assurance risques catastrophes site:public.lu filetype:pdf |
+| L681 | LU | 28 | T973 | plan continuité activité site:public.lu filetype:pdf |
+| L682 | LU | 29 | T974 | retour expérience catastrophes inondations site:public.lu filetype:pdf |
+| L683 | MC | 5 | T975 | registre commerce sociétés site:gouv.mc filetype:pdf |
+| L684 | MC | 8 | T976 | affaires étrangères protocole diplomatique site:gouv.mc filetype:pdf |
+| L685 | MC | 11 | T977 | transport ferroviaire chemins de fer site:gouv.mc filetype:pdf |
+| L686 | MC | 17 | T978 | statistiques commerce douanes site:gouv.mc filetype:pdf |
+| L687 | MC | 19 | T979 | permis construire réglementation bâtiment site:gouv.mc filetype:pdf |
+| L688 | MC | 20 | T980 | autorisation manifestation sécurité événements site:gouv.mc filetype:pdf |
+| L689 | MC | 27 | T981 | santé sécurité travail site:gouv.mc filetype:pdf |
+| L690 | MC | 28 | T982 | plan continuité activité site:gouv.mc filetype:pdf |
+| L691 | MC | 29 | T983 | retour expérience catastrophes inondations site:gouv.mc filetype:pdf |
+| L692 | NC | 4 | T984 | statistiques criminalité police site:gouv.nc filetype:pdf |
+| L693 | NC | 7 | T985 | stabilité financière banques site:gouv.nc filetype:pdf |
+| L694 | NC | 11 | T986 | transport ferroviaire chemins de fer site:gouv.nc filetype:pdf |
+| L695 | NC | 12 | T987 | résilience infrastructures site:gouv.nc filetype:pdf |
+| L696 | NC | 19 | T988 | permis construire réglementation bâtiment site:gouv.nc filetype:pdf |
+| L697 | NC | 21 | T989 | désinformation fausses nouvelles site:gouv.nc filetype:pdf |
+| L698 | NC | 22 | T990 | éducation médias vérification information site:gouv.nc filetype:pdf |
+| L699 | NC | 24 | T991 | recensement population site:gouv.nc filetype:pdf |
+| L700 | NC | 26 | T992 | assurance risques catastrophes site:gouv.nc filetype:pdf |
+| L701 | NC | 27 | T993 | santé sécurité travail site:gouv.nc filetype:pdf |
+| L702 | NC | 29 | T994 | retour expérience catastrophes inondations site:gouv.nc filetype:pdf |
+| L703 | NC | 30 | T995 | stratégie intelligence artificielle site:gouv.nc filetype:pdf |
+| L704 | PF | 4 | T996 | statistiques criminalité police site:service-public.pf filetype:pdf |
+| L705 | PF | 6 | T997 | jurisprudence décisions justice site:service-public.pf filetype:pdf |
+| L706 | PF | 7 | T998 | stabilité financière banques site:service-public.pf filetype:pdf |
+| L707 | PF | 11 | T999 | transport ferroviaire chemins de fer site:service-public.pf filetype:pdf |
+| L708 | PF | 12 | T1000 | résilience infrastructures site:service-public.pf filetype:pdf |
+| L709 | PF | 21 | T1001 | désinformation fausses nouvelles site:service-public.pf filetype:pdf |
+| L710 | PF | 22 | T1002 | éducation médias vérification information site:service-public.pf filetype:pdf |
+| L711 | PF | 26 | T1003 | assurance risques catastrophes site:service-public.pf filetype:pdf |
+| L712 | PF | 28 | T1004 | plan continuité activité site:service-public.pf filetype:pdf |
+| L713 | PF | 29 | T1005 | retour expérience catastrophes inondations site:service-public.pf filetype:pdf |
+| L714 | PF | 30 | T1006 | stratégie intelligence artificielle site:service-public.pf filetype:pdf |
+| L715 | WF | 1 | T1007 | prévention des violences sécurité site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L716 | WF | 3 | T1008 | conflits collectifs grèves travail site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L717 | WF | 4 | T1009 | statistiques criminalité police site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L718 | WF | 6 | T1010 | jurisprudence décisions justice site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L719 | WF | 7 | T1011 | stabilité financière banques site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L720 | WF | 11 | T1012 | transport ferroviaire chemins de fer site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L721 | WF | 13 | T1013 | surveillance pollution environnement site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L722 | WF | 14 | T1014 | surveillance santé publique site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L723 | WF | 20 | T1015 | autorisation manifestation sécurité événements site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L724 | WF | 21 | T1016 | désinformation fausses nouvelles site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L725 | WF | 22 | T1017 | éducation médias vérification information site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L726 | WF | 26 | T1018 | assurance risques catastrophes site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L727 | WF | 27 | T1019 | santé sécurité travail site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L728 | WF | 29 | T1020 | retour expérience catastrophes inondations site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L729 | WF | 30 | T1021 | stratégie intelligence artificielle site:wallis-et-futuna.gouv.fr filetype:pdf |
+| L730 | GQ | 1 | T1022 | "Equatorial Guinea" prevención violencia seguridad ciudadana |
+| L731 | GQ | 5 | T1023 | "Equatorial Guinea" registro mercantil empresas |
+| L732 | GQ | 11 | T1024 | "Equatorial Guinea" transporte ferroviario ferrocarril |
+| L733 | GQ | 12 | T1025 | "Equatorial Guinea" infraestructura resiliente |
+| L734 | GQ | 17 | T1026 | "Equatorial Guinea" estadísticas comercio aduanas |
+| L735 | GQ | 19 | T1027 | "Equatorial Guinea" licencia construcción reglamento edificaciones |
+| L736 | GQ | 20 | T1028 | "Equatorial Guinea" permiso eventos masivos seguridad |
+| L737 | GQ | 21 | T1029 | "Equatorial Guinea" desinformación noticias falsas |
+| L738 | GQ | 22 | T1030 | "Equatorial Guinea" alfabetización mediática verificación información |
+| L739 | GQ | 26 | T1031 | "Equatorial Guinea" seguros riesgos desastres |
+| L740 | GQ | 27 | T1032 | "Equatorial Guinea" seguridad salud laboral |
+| L741 | GQ | 28 | T1033 | "Equatorial Guinea" plan continuidad operativa |
+| L742 | GQ | 29 | T1034 | "Equatorial Guinea" lecciones aprendidas desastres inundaciones |
+| L743 | CU | 3 | T1035 | conflictos laborales huelgas site:gob.cu filetype:pdf |
+| L744 | CU | 6 | T1036 | jurisprudencia sentencias judiciales site:gob.cu filetype:pdf |
+| L745 | CU | 7 | T1037 | estabilidad financiera bancos site:gob.cu filetype:pdf |
+| L746 | CU | 10 | T1038 | autoridad portuaria marítima site:gob.cu filetype:pdf |
+| L747 | CU | 11 | T1039 | transporte ferroviario ferrocarril site:gob.cu filetype:pdf |
+| L748 | CU | 19 | T1040 | licencia construcción reglamento edificaciones site:gob.cu filetype:pdf |
+| L749 | CU | 20 | T1041 | permiso eventos masivos seguridad site:gob.cu filetype:pdf |
+| L750 | CU | 21 | T1042 | desinformación noticias falsas site:gob.cu filetype:pdf |
+| L751 | CU | 22 | T1043 | alfabetización mediática verificación información site:gob.cu filetype:pdf |
+| L752 | CU | 26 | T1044 | seguros riesgos desastres site:gob.cu filetype:pdf |
+| L753 | CU | 27 | T1045 | seguridad salud laboral site:gob.cu filetype:pdf |
+| L754 | CU | 28 | T1046 | plan continuidad operativa site:gob.cu filetype:pdf |
+| L755 | DO | 11 | T1047 | transporte ferroviario ferrocarril site:gob.do filetype:pdf |
+| L756 | DO | 12 | T1048 | infraestructura resiliente site:gob.do filetype:pdf |
+| L757 | DO | 20 | T1049 | permiso eventos masivos seguridad site:gob.do filetype:pdf |
+| L758 | DO | 24 | T1050 | censo población site:gob.do filetype:pdf |
+| L759 | DO | 29 | T1051 | lecciones aprendidas desastres inundaciones site:gob.do filetype:pdf |
+| L760 | PR | 5 | T1052 | registro mercantil empresas site:pr.gov filetype:pdf |
+| L761 | PR | 7 | T1053 | estabilidad financiera bancos site:pr.gov filetype:pdf |
+| L762 | PR | 8 | T1054 | protocolo diplomático relaciones exteriores site:pr.gov filetype:pdf |
+| L763 | PR | 11 | T1055 | transporte ferroviario ferrocarril site:pr.gov filetype:pdf |
+| L764 | PR | 20 | T1056 | permiso eventos masivos seguridad site:pr.gov filetype:pdf |
+| L765 | PR | 21 | T1057 | desinformación noticias falsas site:pr.gov filetype:pdf |
+| L766 | CR | 1 | T1058 | prevención violencia seguridad ciudadana site:go.cr filetype:pdf |
+| L767 | CR | 5 | T1059 | registro mercantil empresas site:go.cr filetype:pdf |
+| L768 | CR | 10 | T1060 | autoridad portuaria marítima site:go.cr filetype:pdf |
+| L769 | CR | 11 | T1061 | transporte ferroviario ferrocarril site:go.cr filetype:pdf |
+| L770 | SV | 4 | T1062 | estadísticas delitos policía site:gob.sv filetype:pdf |
+| L771 | SV | 5 | T1063 | registro mercantil empresas site:gob.sv filetype:pdf |
+| L772 | SV | 7 | T1064 | estabilidad financiera bancos site:gob.sv filetype:pdf |
+| L773 | SV | 11 | T1065 | transporte ferroviario ferrocarril site:gob.sv filetype:pdf |
+| L774 | SV | 21 | T1066 | desinformación noticias falsas site:gob.sv filetype:pdf |
+| L775 | SV | 22 | T1067 | alfabetización mediática verificación información site:gob.sv filetype:pdf |
+| L776 | SV | 27 | T1068 | seguridad salud laboral site:gob.sv filetype:pdf |
+| L777 | GT | 10 | T1069 | autoridad portuaria marítima site:gob.gt filetype:pdf |
+| L778 | GT | 11 | T1070 | transporte ferroviario ferrocarril site:gob.gt filetype:pdf |
+| L779 | GT | 22 | T1071 | alfabetización mediática verificación información site:gob.gt filetype:pdf |
+| L780 | HN | 10 | T1072 | autoridad portuaria marítima site:gob.hn filetype:pdf |
+| L781 | HN | 19 | T1073 | licencia construcción reglamento edificaciones site:gob.hn filetype:pdf |
+| L782 | HN | 20 | T1074 | permiso eventos masivos seguridad site:gob.hn filetype:pdf |
+| L783 | HN | 29 | T1075 | lecciones aprendidas desastres inundaciones site:gob.hn filetype:pdf |
+| L784 | NI | 5 | T1076 | registro mercantil empresas site:gob.ni filetype:pdf |
+| L785 | NI | 10 | T1077 | autoridad portuaria marítima site:gob.ni filetype:pdf |
+| L786 | NI | 11 | T1078 | transporte ferroviario ferrocarril site:gob.ni filetype:pdf |
+| L787 | NI | 19 | T1079 | licencia construcción reglamento edificaciones site:gob.ni filetype:pdf |
+| L788 | NI | 20 | T1080 | permiso eventos masivos seguridad site:gob.ni filetype:pdf |
+| L789 | NI | 21 | T1081 | desinformación noticias falsas site:gob.ni filetype:pdf |
+| L790 | NI | 28 | T1082 | plan continuidad operativa site:gob.ni filetype:pdf |
+| L791 | PA | 5 | T1083 | registro mercantil empresas site:gob.pa filetype:pdf |
+| L792 | PA | 19 | T1084 | licencia construcción reglamento edificaciones site:gob.pa filetype:pdf |
+| L793 | PA | 22 | T1085 | alfabetización mediática verificación información site:gob.pa filetype:pdf |
+| L794 | AR | 26 | T1086 | seguros riesgos desastres site:gob.ar filetype:pdf |
+| L795 | AR | 27 | T1087 | seguridad salud laboral site:gob.ar filetype:pdf |
+| L796 | AR | 28 | T1088 | plan continuidad operativa site:gob.ar filetype:pdf |
+| L797 | BO | 12 | T1089 | infraestructura resiliente site:gob.bo filetype:pdf |
+| L798 | BO | 19 | T1090 | licencia construcción reglamento edificaciones site:gob.bo filetype:pdf |
+| L799 | BO | 20 | T1091 | permiso eventos masivos seguridad site:gob.bo filetype:pdf |
+| L800 | BO | 27 | T1092 | seguridad salud laboral site:gob.bo filetype:pdf |
+| L801 | CL | 19 | T1093 | licencia construcción reglamento edificaciones site:gob.cl filetype:pdf |
+| L802 | CO | 10 | T1094 | autoridad portuaria marítima site:gov.co filetype:pdf |
+| L803 | CO | 26 | T1095 | seguros riesgos desastres site:gov.co filetype:pdf |
+| L804 | EC | 29 | T1096 | lecciones aprendidas desastres inundaciones site:gob.ec filetype:pdf |
+| L805 | PY | 5 | T1097 | registro mercantil empresas site:gov.py filetype:pdf |
+| L806 | PY | 10 | T1098 | autoridad portuaria marítima site:gov.py filetype:pdf |
+| L807 | PY | 11 | T1099 | transporte ferroviario ferrocarril site:gov.py filetype:pdf |
+| L808 | PY | 28 | T1100 | plan continuidad operativa site:gov.py filetype:pdf |
+| L809 | PE | 12 | T1101 | infraestructura resiliente site:gob.pe filetype:pdf |
+| L810 | UY | 5 | T1102 | registro mercantil empresas site:gub.uy filetype:pdf |
+| L811 | UY | 19 | T1103 | licencia construcción reglamento edificaciones site:gub.uy filetype:pdf |
+| L812 | UY | 26 | T1104 | seguros riesgos desastres site:gub.uy filetype:pdf |
+| L813 | UY | 29 | T1105 | lecciones aprendidas desastres inundaciones site:gub.uy filetype:pdf |
+| L814 | VE | 6 | T1106 | jurisprudencia sentencias judiciales site:gob.ve filetype:pdf |
+| L815 | VE | 7 | T1107 | estabilidad financiera bancos site:gob.ve filetype:pdf |
+| L816 | VE | 10 | T1108 | autoridad portuaria marítima site:gob.ve filetype:pdf |
+| L817 | VE | 11 | T1109 | transporte ferroviario ferrocarril site:gob.ve filetype:pdf |
+| L818 | VE | 20 | T1110 | permiso eventos masivos seguridad site:gob.ve filetype:pdf |
+| L819 | VE | 21 | T1111 | desinformación noticias falsas site:gob.ve filetype:pdf |
+| L820 | VE | 22 | T1112 | alfabetización mediática verificación información site:gob.ve filetype:pdf |
+| L821 | VE | 24 | T1113 | censo población site:gob.ve filetype:pdf |
+| L822 | VE | 26 | T1114 | seguros riesgos desastres site:gob.ve filetype:pdf |
+| L823 | VE | 28 | T1115 | plan continuidad operativa site:gob.ve filetype:pdf |
+| L824 | ES | 19 | T1116 | licencia construcción reglamento edificaciones site:gob.es filetype:pdf |
+| L825 | MZ | 10 | T1117 | autoridade portuária marítima site:gov.mz filetype:pdf |
+| L826 | MZ | 20 | T1118 | autorização eventos segurança pública site:gov.mz filetype:pdf |
+| L827 | MZ | 22 | T1119 | literacia mediática verificação fatos site:gov.mz filetype:pdf |
+| L828 | MZ | 28 | T1120 | plano continuidade negócios site:gov.mz filetype:pdf |
+| L829 | AO | 6 | T1121 | jurisprudência decisões tribunais site:gov.ao filetype:pdf |
+| L830 | AO | 10 | T1122 | autoridade portuária marítima site:gov.ao filetype:pdf |
+| L831 | AO | 12 | T1123 | infraestruturas resilientes site:gov.ao filetype:pdf |
+| L832 | AO | 20 | T1124 | autorização eventos segurança pública site:gov.ao filetype:pdf |
+| L833 | AO | 22 | T1125 | literacia mediática verificação fatos site:gov.ao filetype:pdf |
+| L834 | AO | 28 | T1126 | plano continuidade negócios site:gov.ao filetype:pdf |
+| L835 | ST | 3 | T1127 | conflitos laborais greves site:gov.st filetype:pdf |
+| L836 | ST | 7 | T1128 | estabilidade financeira bancos site:gov.st filetype:pdf |
+| L837 | ST | 11 | T1129 | transporte ferroviário site:gov.st filetype:pdf |
+| L838 | ST | 19 | T1130 | licenciamento construção edificações site:gov.st filetype:pdf |
+| L839 | ST | 20 | T1131 | autorização eventos segurança pública site:gov.st filetype:pdf |
+| L840 | ST | 21 | T1132 | desinformação notícias falsas site:gov.st filetype:pdf |
+| L841 | ST | 22 | T1133 | literacia mediática verificação fatos site:gov.st filetype:pdf |
+| L842 | ST | 26 | T1134 | seguros riscos desastres site:gov.st filetype:pdf |
+| L843 | ST | 27 | T1135 | segurança saúde trabalho site:gov.st filetype:pdf |
+| L844 | ST | 28 | T1136 | plano continuidade negócios site:gov.st filetype:pdf |
+| L845 | ST | 29 | T1137 | lições aprendidas desastres inundações site:gov.st filetype:pdf |
+| L846 | CV | 3 | T1138 | conflitos laborais greves site:gov.cv filetype:pdf |
+| L847 | CV | 5 | T1139 | registo comercial empresas site:gov.cv filetype:pdf |
+| L848 | CV | 6 | T1140 | jurisprudência decisões tribunais site:gov.cv filetype:pdf |
+| L849 | CV | 11 | T1141 | transporte ferroviário site:gov.cv filetype:pdf |
+| L850 | CV | 19 | T1142 | licenciamento construção edificações site:gov.cv filetype:pdf |
+| L851 | CV | 20 | T1143 | autorização eventos segurança pública site:gov.cv filetype:pdf |
+| L852 | CV | 22 | T1144 | literacia mediática verificação fatos site:gov.cv filetype:pdf |
+| L853 | GW | 5 | T1145 | registo comercial empresas site:gov.gw filetype:pdf |
+| L854 | GW | 10 | T1146 | autoridade portuária marítima site:gov.gw filetype:pdf |
+| L855 | GW | 11 | T1147 | transporte ferroviário site:gov.gw filetype:pdf |
+| L856 | GW | 12 | T1148 | infraestruturas resilientes site:gov.gw filetype:pdf |
+| L857 | GW | 19 | T1149 | licenciamento construção edificações site:gov.gw filetype:pdf |
+| L858 | GW | 20 | T1150 | autorização eventos segurança pública site:gov.gw filetype:pdf |
+| L859 | GW | 22 | T1151 | literacia mediática verificação fatos site:gov.gw filetype:pdf |
+| L860 | GW | 27 | T1152 | segurança saúde trabalho site:gov.gw filetype:pdf |
+| L861 | GW | 29 | T1153 | lições aprendidas desastres inundações site:gov.gw filetype:pdf |
+| L862 | GW | 30 | T1154 | estratégia inteligência artificial site:gov.gw filetype:pdf |
+| L863 | BR | 29 | T1155 | lições aprendidas desastres inundações site:gov.br filetype:pdf |
+| L864 | TL | 11 | T1156 | transporte ferroviário site:gov.tl filetype:pdf |
+| L865 | TL | 20 | T1157 | autorização eventos segurança pública site:gov.tl filetype:pdf |
+| L866 | TL | 21 | T1158 | desinformação notícias falsas site:gov.tl filetype:pdf |
+| L867 | PT | 10 | T1159 | autoridade portuária marítima site:gov.pt filetype:pdf |
+| L868 | PT | 26 | T1160 | seguros riscos desastres site:gov.pt filetype:pdf |
+| L869 | PT | 28 | T1161 | plano continuidade negócios site:gov.pt filetype:pdf |
+| L870 | EG | 29 | T1162 | الدروس المستفادة الكوارث الفيضانات site:gov.eg filetype:pdf |
+| L871 | LY | 20 | T1163 | ترخيص الفعاليات تنظيم التجمعات site:gov.ly filetype:pdf |
+| L872 | LY | 26 | T1164 | التأمين مخاطر الكوارث site:gov.ly filetype:pdf |
+| L873 | SD | 19 | T1165 | رخص البناء اشتراطات site:gov.sd filetype:pdf |
+| L874 | SD | 20 | T1166 | ترخيص الفعاليات تنظيم التجمعات site:gov.sd filetype:pdf |
+| L875 | SD | 21 | T1167 | الأخبار الزائفة التضليل الإعلامي site:gov.sd filetype:pdf |
+| L876 | SD | 28 | T1168 | خطة استمرارية الأعمال site:gov.sd filetype:pdf |
+| L877 | EH | 1 | T1169 | "Western Sahara" الوقاية من العنف |
+| L878 | EH | 2 | T1170 | "Western Sahara" نتائج الانتخابات |
+| L879 | EH | 3 | T1171 | "Western Sahara" النزاعات العمالية إضرابات |
+| L880 | EH | 4 | T1172 | "Western Sahara" إحصائيات الجرائم الشرطة |
+| L881 | EH | 5 | T1173 | "Western Sahara" السجل التجاري الشركات |
+| L882 | EH | 6 | T1174 | "Western Sahara" الأحكام القضائية |
+| L883 | EH | 7 | T1175 | "Western Sahara" الاستقرار المالي البنوك |
+| L884 | EH | 8 | T1176 | "Western Sahara" وزارة الخارجية المراسم الدبلوماسية |
+| L885 | EH | 11 | T1177 | "Western Sahara" النقل السكك الحديدية |
+| L886 | EH | 12 | T1178 | "Western Sahara" مرونة البنية التحتية |
+| L887 | EH | 13 | T1179 | "Western Sahara" رصد التلوث البيئي |
+| L888 | EH | 14 | T1180 | "Western Sahara" ترصد الصحة العامة |
+| L889 | EH | 15 | T1181 | "Western Sahara" الدفاع المدني الكوارث |
+| L890 | EH | 16 | T1182 | "Western Sahara" هيئة تنظيم الاتصالات |
+| L891 | EH | 18 | T1183 | "Western Sahara" جودة مياه الشرب |
+| L892 | EH | 19 | T1184 | "Western Sahara" رخص البناء اشتراطات |
+| L893 | EH | 20 | T1185 | "Western Sahara" ترخيص الفعاليات تنظيم التجمعات |
+| L894 | EH | 21 | T1186 | "Western Sahara" الأخبار الزائفة التضليل الإعلامي |
+| L895 | EH | 22 | T1187 | "Western Sahara" التربية الإعلامية التحقق من الأخبار |
+| L896 | EH | 26 | T1188 | "Western Sahara" التأمين مخاطر الكوارث |
+| L897 | EH | 27 | T1189 | "Western Sahara" السلامة والصحة المهنية |
+| L898 | EH | 28 | T1190 | "Western Sahara" خطة استمرارية الأعمال |
+| L899 | EH | 29 | T1191 | "Western Sahara" الدروس المستفادة الكوارث الفيضانات |
+| L900 | EH | 30 | T1192 | "Western Sahara" استراتيجية الذكاء الاصطناعي |
+| L901 | MR | 5 | T1193 | السجل التجاري الشركات site:gov.mr filetype:pdf |
+| L902 | MR | 10 | T1194 | هيئة الموانئ البحرية site:gov.mr filetype:pdf |
+| L903 | MR | 20 | T1195 | ترخيص الفعاليات تنظيم التجمعات site:gov.mr filetype:pdf |
+| L904 | MR | 21 | T1196 | الأخبار الزائفة التضليل الإعلامي site:gov.mr filetype:pdf |
+| L905 | MR | 28 | T1197 | خطة استمرارية الأعمال site:gov.mr filetype:pdf |
+| L906 | MR | 29 | T1198 | الدروس المستفادة الكوارث الفيضانات site:gov.mr filetype:pdf |
+| L907 | BH | 20 | T1199 | ترخيص الفعاليات تنظيم التجمعات site:gov.bh filetype:pdf |
+| L908 | BH | 22 | T1200 | التربية الإعلامية التحقق من الأخبار site:gov.bh filetype:pdf |
+| L909 | BH | 26 | T1201 | التأمين مخاطر الكوارث site:gov.bh filetype:pdf |
+| L910 | BH | 28 | T1202 | خطة استمرارية الأعمال site:gov.bh filetype:pdf |
+| L911 | IQ | 5 | T1203 | السجل التجاري الشركات site:gov.iq filetype:pdf |
+| L912 | IQ | 12 | T1204 | مرونة البنية التحتية site:gov.iq filetype:pdf |
+| L913 | IQ | 20 | T1205 | ترخيص الفعاليات تنظيم التجمعات site:gov.iq filetype:pdf |
+| L914 | JO | 12 | T1206 | مرونة البنية التحتية site:gov.jo filetype:pdf |
+| L915 | JO | 19 | T1207 | رخص البناء اشتراطات site:gov.jo filetype:pdf |
+| L916 | JO | 20 | T1208 | ترخيص الفعاليات تنظيم التجمعات site:gov.jo filetype:pdf |
+| L917 | JO | 29 | T1209 | الدروس المستفادة الكوارث الفيضانات site:gov.jo filetype:pdf |
+| L918 | KW | 10 | T1210 | هيئة الموانئ البحرية site:gov.kw filetype:pdf |
+| L919 | KW | 11 | T1211 | النقل السكك الحديدية site:gov.kw filetype:pdf |
+| L920 | KW | 12 | T1212 | مرونة البنية التحتية site:gov.kw filetype:pdf |
+| L921 | KW | 19 | T1213 | رخص البناء اشتراطات site:gov.kw filetype:pdf |
+| L922 | KW | 20 | T1214 | ترخيص الفعاليات تنظيم التجمعات site:gov.kw filetype:pdf |
+| L923 | KW | 21 | T1215 | الأخبار الزائفة التضليل الإعلامي site:gov.kw filetype:pdf |
+| L924 | KW | 22 | T1216 | التربية الإعلامية التحقق من الأخبار site:gov.kw filetype:pdf |
+| L925 | KW | 29 | T1217 | الدروس المستفادة الكوارث الفيضانات site:gov.kw filetype:pdf |
+| L926 | LB | 3 | T1218 | النزاعات العمالية إضرابات site:gov.lb filetype:pdf |
+| L927 | LB | 10 | T1219 | هيئة الموانئ البحرية site:gov.lb filetype:pdf |
+| L928 | LB | 11 | T1220 | النقل السكك الحديدية site:gov.lb filetype:pdf |
+| L929 | LB | 20 | T1221 | ترخيص الفعاليات تنظيم التجمعات site:gov.lb filetype:pdf |
+| L930 | LB | 24 | T1222 | تعداد السكان site:gov.lb filetype:pdf |
+| L931 | LB | 26 | T1223 | التأمين مخاطر الكوارث site:gov.lb filetype:pdf |
+| L932 | OM | 12 | T1224 | مرونة البنية التحتية site:gov.om filetype:pdf |
+| L933 | OM | 21 | T1225 | الأخبار الزائفة التضليل الإعلامي site:gov.om filetype:pdf |
+| L934 | OM | 22 | T1226 | التربية الإعلامية التحقق من الأخبار site:gov.om filetype:pdf |
+| L935 | OM | 26 | T1227 | التأمين مخاطر الكوارث site:gov.om filetype:pdf |
+| L936 | OM | 29 | T1228 | الدروس المستفادة الكوارث الفيضانات site:gov.om filetype:pdf |
+| L937 | QA | 1 | T1229 | الوقاية من العنف site:gov.qa filetype:pdf |
+| L938 | QA | 12 | T1230 | مرونة البنية التحتية site:gov.qa filetype:pdf |
+| L939 | QA | 18 | T1231 | جودة مياه الشرب site:gov.qa filetype:pdf |
+| L940 | QA | 21 | T1232 | الأخبار الزائفة التضليل الإعلامي site:gov.qa filetype:pdf |
+| L941 | QA | 24 | T1233 | تعداد السكان site:gov.qa filetype:pdf |
+| L942 | QA | 26 | T1234 | التأمين مخاطر الكوارث site:gov.qa filetype:pdf |
+| L943 | SA | 20 | T1235 | ترخيص الفعاليات تنظيم التجمعات site:gov.sa filetype:pdf |
+| L944 | SA | 22 | T1236 | التربية الإعلامية التحقق من الأخبار site:gov.sa filetype:pdf |
+| L945 | SA | 29 | T1237 | الدروس المستفادة الكوارث الفيضانات site:gov.sa filetype:pdf |
+| L946 | PS | 3 | T1238 | النزاعات العمالية إضرابات site:gov.ps filetype:pdf |
+| L947 | PS | 4 | T1239 | إحصائيات الجرائم الشرطة site:gov.ps filetype:pdf |
+| L948 | PS | 5 | T1240 | السجل التجاري الشركات site:gov.ps filetype:pdf |
+| L949 | PS | 8 | T1241 | وزارة الخارجية المراسم الدبلوماسية site:gov.ps filetype:pdf |
+| L950 | PS | 11 | T1242 | النقل السكك الحديدية site:gov.ps filetype:pdf |
+| L951 | PS | 19 | T1243 | رخص البناء اشتراطات site:gov.ps filetype:pdf |
+| L952 | PS | 20 | T1244 | ترخيص الفعاليات تنظيم التجمعات site:gov.ps filetype:pdf |
+| L953 | PS | 26 | T1245 | التأمين مخاطر الكوارث site:gov.ps filetype:pdf |
+| L954 | PS | 28 | T1246 | خطة استمرارية الأعمال site:gov.ps filetype:pdf |
+| L955 | SY | 3 | T1247 | النزاعات العمالية إضرابات site:gov.sy filetype:pdf |
+| L956 | SY | 5 | T1248 | السجل التجاري الشركات site:gov.sy filetype:pdf |
+| L957 | SY | 10 | T1249 | هيئة الموانئ البحرية site:gov.sy filetype:pdf |
+| L958 | SY | 19 | T1250 | رخص البناء اشتراطات site:gov.sy filetype:pdf |
+| L959 | SY | 21 | T1251 | الأخبار الزائفة التضليل الإعلامي site:gov.sy filetype:pdf |
+| L960 | SY | 24 | T1252 | تعداد السكان site:gov.sy filetype:pdf |
+| L961 | SY | 26 | T1253 | التأمين مخاطر الكوارث site:gov.sy filetype:pdf |
+| L962 | SY | 28 | T1254 | خطة استمرارية الأعمال site:gov.sy filetype:pdf |
+| L963 | AE | 10 | T1255 | هيئة الموانئ البحرية site:gov.ae filetype:pdf |
+| L964 | AE | 22 | T1256 | التربية الإعلامية التحقق من الأخبار site:gov.ae filetype:pdf |
+| L965 | AE | 26 | T1257 | التأمين مخاطر الكوارث site:gov.ae filetype:pdf |
+| L966 | YE | 10 | T1258 | هيئة الموانئ البحرية site:gov.ye filetype:pdf |
+| L967 | YE | 11 | T1259 | النقل السكك الحديدية site:gov.ye filetype:pdf |
+| L968 | YE | 19 | T1260 | رخص البناء اشتراطات site:gov.ye filetype:pdf |
+| L969 | YE | 20 | T1261 | ترخيص الفعاليات تنظيم التجمعات site:gov.ye filetype:pdf |
+| L970 | YE | 21 | T1262 | الأخبار الزائفة التضليل الإعلامي site:gov.ye filetype:pdf |
+| L971 | YE | 26 | T1263 | التأمين مخاطر الكوارث site:gov.ye filetype:pdf |
+| L972 | YE | 28 | T1264 | خطة استمرارية الأعمال site:gov.ye filetype:pdf |
+| L973 | NL | 26 | T1265 | rampenverzekering site:rijksoverheid.nl filetype:pdf |
+| L974 | NL | 28 | T1266 | bedrijfscontinuïteit site:rijksoverheid.nl filetype:pdf |
+| L975 | AW | 1 | T1267 | geweldpreventie site:gobierno.aw filetype:pdf |
+| L976 | AW | 3 | T1268 | arbeidsconflicten site:gobierno.aw filetype:pdf |
+| L977 | AW | 4 | T1269 | criminaliteitscijfers site:gobierno.aw filetype:pdf |
+| L978 | AW | 8 | T1270 | diplomatiek protocol site:gobierno.aw filetype:pdf |
+| L979 | AW | 11 | T1271 | spoorwegen site:gobierno.aw filetype:pdf |
+| L980 | AW | 13 | T1272 | milieuvervuiling site:gobierno.aw filetype:pdf |
+| L981 | AW | 18 | T1273 | drinkwater site:gobierno.aw filetype:pdf |
+| L982 | AW | 20 | T1274 | evenementenvergunning site:gobierno.aw filetype:pdf |
+| L983 | AW | 22 | T1275 | mediawijsheid site:gobierno.aw filetype:pdf |
+| L984 | AW | 24 | T1276 | volkstelling site:gobierno.aw filetype:pdf |
+| L985 | AW | 27 | T1277 | arbeidsveiligheid site:gobierno.aw filetype:pdf |
+| L986 | AW | 28 | T1278 | bedrijfscontinuïteit site:gobierno.aw filetype:pdf |
+| L987 | BQ | 2 | T1279 | verkiezingsuitslagen site:rijksdienstcn.com filetype:pdf |
+| L988 | BQ | 4 | T1280 | criminaliteitscijfers site:rijksdienstcn.com filetype:pdf |
+| L989 | BQ | 6 | T1281 | rechtspraak site:rijksdienstcn.com filetype:pdf |
+| L990 | BQ | 7 | T1282 | financiële stabiliteit site:rijksdienstcn.com filetype:pdf |
+| L991 | BQ | 8 | T1283 | diplomatiek protocol site:rijksdienstcn.com filetype:pdf |
+| L992 | BQ | 11 | T1284 | spoorwegen site:rijksdienstcn.com filetype:pdf |
+| L993 | BQ | 13 | T1285 | milieuvervuiling site:rijksdienstcn.com filetype:pdf |
+| L994 | BQ | 17 | T1286 | handelsstatistieken site:rijksdienstcn.com filetype:pdf |
+| L995 | BQ | 19 | T1287 | bouwvergunning site:rijksdienstcn.com filetype:pdf |
+| L996 | BQ | 20 | T1288 | evenementenvergunning site:rijksdienstcn.com filetype:pdf |
+| L997 | BQ | 21 | T1289 | desinformatie site:rijksdienstcn.com filetype:pdf |
+| L998 | BQ | 22 | T1290 | mediawijsheid site:rijksdienstcn.com filetype:pdf |
+| L999 | BQ | 24 | T1291 | volkstelling site:rijksdienstcn.com filetype:pdf |
+| L1000 | BQ | 27 | T1292 | arbeidsveiligheid site:rijksdienstcn.com filetype:pdf |
+| L1001 | BQ | 28 | T1293 | bedrijfscontinuïteit site:rijksdienstcn.com filetype:pdf |
+| L1002 | BQ | 30 | T1294 | kunstmatige intelligentie site:rijksdienstcn.com filetype:pdf |
+| L1003 | CW | 1 | T1295 | geweldpreventie site:gobiernu.cw filetype:pdf |
+| L1004 | CW | 3 | T1296 | arbeidsconflicten site:gobiernu.cw filetype:pdf |
+| L1005 | CW | 4 | T1297 | criminaliteitscijfers site:gobiernu.cw filetype:pdf |
+| L1006 | CW | 6 | T1298 | rechtspraak site:gobiernu.cw filetype:pdf |
+| L1007 | CW | 8 | T1299 | diplomatiek protocol site:gobiernu.cw filetype:pdf |
+| L1008 | CW | 11 | T1300 | spoorwegen site:gobiernu.cw filetype:pdf |
+| L1009 | CW | 12 | T1301 | infrastructuur weerbaarheid site:gobiernu.cw filetype:pdf |
+| L1010 | CW | 13 | T1302 | milieuvervuiling site:gobiernu.cw filetype:pdf |
+| L1011 | CW | 18 | T1303 | drinkwater site:gobiernu.cw filetype:pdf |
+| L1012 | CW | 19 | T1304 | bouwvergunning site:gobiernu.cw filetype:pdf |
+| L1013 | CW | 21 | T1305 | desinformatie site:gobiernu.cw filetype:pdf |
+| L1014 | CW | 24 | T1306 | volkstelling site:gobiernu.cw filetype:pdf |
+| L1015 | CW | 26 | T1307 | rampenverzekering site:gobiernu.cw filetype:pdf |
+| L1016 | CW | 27 | T1308 | arbeidsveiligheid site:gobiernu.cw filetype:pdf |
+| L1017 | SR | 1 | T1309 | geweldpreventie site:gov.sr filetype:pdf |
+| L1018 | SR | 5 | T1310 | handelsregister site:gov.sr filetype:pdf |
+| L1019 | SR | 8 | T1311 | diplomatiek protocol site:gov.sr filetype:pdf |
+| L1020 | SR | 10 | T1312 | havenautoriteit site:gov.sr filetype:pdf |
+| L1021 | SR | 11 | T1313 | spoorwegen site:gov.sr filetype:pdf |
+| L1022 | SR | 20 | T1314 | evenementenvergunning site:gov.sr filetype:pdf |
+| L1023 | SR | 21 | T1315 | desinformatie site:gov.sr filetype:pdf |
+| L1024 | SR | 28 | T1316 | bedrijfscontinuïteit site:gov.sr filetype:pdf |
+| L1025 | AT | 19 | T1317 | Baugenehmigung site:gv.at filetype:pdf |
+| L1026 | AT | 26 | T1318 | Elementarversicherung site:gv.at filetype:pdf |
+| L1027 | AT | 29 | T1319 | Katastrophen Auswertung site:gv.at filetype:pdf |
+| L1028 | DE | 28 | T1320 | Notfallplanung site:bund.de filetype:pdf |
+| L1029 | CH | 10 | T1321 | Hafenbehörde site:admin.ch filetype:pdf |
+| L1030 | CH | 19 | T1322 | Baugenehmigung site:admin.ch filetype:pdf |
+| L1031 | KZ | 6 | T1323 | судебная практика site:gov.kz filetype:pdf |
+| L1032 | KZ | 20 | T1324 | массовые мероприятия site:gov.kz filetype:pdf |
+| L1033 | KZ | 28 | T1325 | непрерывность деятельности site:gov.kz filetype:pdf |
+| L1034 | KG | 5 | T1326 | реестр предприятий site:gov.kg filetype:pdf |
+| L1035 | KG | 7 | T1327 | финансовая стабильность site:gov.kg filetype:pdf |
+| L1036 | KG | 12 | T1328 | устойчивость инфраструктуры site:gov.kg filetype:pdf |
+| L1037 | KG | 20 | T1329 | массовые мероприятия site:gov.kg filetype:pdf |
+| L1038 | KG | 21 | T1330 | дезинформация site:gov.kg filetype:pdf |
+| L1039 | KG | 26 | T1331 | страхование рисков site:gov.kg filetype:pdf |
+| L1040 | KG | 28 | T1332 | непрерывность деятельности site:gov.kg filetype:pdf |
+| L1041 | KG | 29 | T1333 | последствия наводнения site:gov.kg filetype:pdf |
+| L1042 | TJ | 11 | T1334 | железнодорожный транспорт site:gov.tj filetype:pdf |
+| L1043 | TJ | 19 | T1335 | разрешение строительство site:gov.tj filetype:pdf |
+| L1044 | TJ | 20 | T1336 | массовые мероприятия site:gov.tj filetype:pdf |
+| L1045 | TJ | 21 | T1337 | дезинформация site:gov.tj filetype:pdf |
+| L1046 | TJ | 28 | T1338 | непрерывность деятельности site:gov.tj filetype:pdf |
+| L1047 | TM | 5 | T1339 | реестр предприятий site:gov.tm filetype:pdf |
+| L1048 | TM | 21 | T1340 | дезинформация site:gov.tm filetype:pdf |
+| L1049 | UZ | 10 | T1341 | морской порт site:gov.uz filetype:pdf |
+| L1050 | UZ | 28 | T1342 | непрерывность деятельности site:gov.uz filetype:pdf |
+| L1051 | UZ | 29 | T1343 | последствия наводнения site:gov.uz filetype:pdf |
+| L1052 | BY | 5 | T1344 | реестр предприятий site:gov.by filetype:pdf |
+| L1053 | BY | 6 | T1345 | судебная практика site:gov.by filetype:pdf |
+| L1054 | BY | 19 | T1346 | разрешение строительство site:gov.by filetype:pdf |
+| L1055 | BY | 20 | T1347 | массовые мероприятия site:gov.by filetype:pdf |
+| L1056 | BY | 21 | T1348 | дезинформация site:gov.by filetype:pdf |
+| L1057 | BY | 29 | T1349 | последствия наводнения site:gov.by filetype:pdf |
+| L1058 | RU | 22 | T1350 | медиаграмотность site:gov.ru filetype:pdf |
+| L1059 | IT | 19 | T1351 | permesso costruire site:gov.it filetype:pdf |
+| L1060 | VA | 5 | T1352 | "Holy See" registro imprese |
+| L1061 | VA | 13 | T1353 | "Holy See" inquinamento |
+| L1062 | VA | 16 | T1354 | "Holy See" telecomunicazioni |
+| L1063 | VA | 18 | T1355 | "Holy See" acqua potabile |
+| L1064 | VA | 19 | T1356 | "Holy See" permesso costruire |
+| L1065 | VA | 20 | T1357 | "Holy See" sicurezza manifestazioni |
+| L1066 | VA | 28 | T1358 | "Holy See" continuità operativa |
+| L1067 | VA | 29 | T1359 | "Holy See" valutazione alluvioni |
+| L1068 | SM | 1 | T1360 | "San Marino" prevenzione violenza |
+| L1069 | SM | 6 | T1361 | "San Marino" giurisprudenza |
+| L1070 | SM | 8 | T1362 | "San Marino" protocollo diplomatico |
+| L1071 | SM | 11 | T1363 | "San Marino" ferrovie |
+| L1072 | SM | 12 | T1364 | "San Marino" resilienza infrastrutture |
+| L1073 | SM | 17 | T1365 | "San Marino" commercio estero |
+| L1074 | SM | 19 | T1366 | "San Marino" permesso costruire |
+| L1075 | SM | 20 | T1367 | "San Marino" sicurezza manifestazioni |
+| L1076 | SM | 22 | T1368 | "San Marino" alfabetizzazione mediatica |
+| L1077 | SM | 28 | T1369 | "San Marino" continuità operativa |
+| L1078 | SM | 29 | T1370 | "San Marino" valutazione alluvioni |
+| L1079 | NO | 10 | T1371 | "Norway" havn |
+| L1080 | NO | 12 | T1372 | "Norway" infrastruktur beredskap |
+| L1081 | NO | 21 | T1373 | "Norway" desinformasjon |
+| L1082 | NO | 22 | T1374 | "Norway" kildekritikk |
+| L1083 | NO | 26 | T1375 | "Norway" naturskadeforsikring |
+| L1084 | NO | 29 | T1376 | "Norway" evaluering flom |
+| L1085 | BV | 1 | T1377 | voldsforebygging site:npolar.no filetype:pdf |
+| L1086 | BV | 2 | T1378 | valgresultater site:npolar.no filetype:pdf |
+| L1087 | BV | 3 | T1379 | arbeidskonflikter site:npolar.no filetype:pdf |
+| L1088 | BV | 4 | T1380 | kriminalstatistikk site:npolar.no filetype:pdf |
+| L1089 | BV | 5 | T1381 | foretaksregister site:npolar.no filetype:pdf |
+| L1090 | BV | 6 | T1382 | domstol site:npolar.no filetype:pdf |
+| L1091 | BV | 7 | T1383 | finansiell stabilitet site:npolar.no filetype:pdf |
+| L1092 | BV | 8 | T1384 | diplomatisk protokoll site:npolar.no filetype:pdf |
+| L1093 | BV | 11 | T1385 | jernbane site:npolar.no filetype:pdf |
+| L1094 | BV | 12 | T1386 | infrastruktur beredskap site:npolar.no filetype:pdf |
+| L1095 | BV | 14 | T1387 | folkehelse site:npolar.no filetype:pdf |
+| L1096 | BV | 15 | T1388 | samfunnssikkerhet site:npolar.no filetype:pdf |
+| L1097 | BV | 18 | T1389 | drikkevann site:npolar.no filetype:pdf |
+| L1098 | BV | 19 | T1390 | byggetillatelse site:npolar.no filetype:pdf |
+| L1099 | BV | 20 | T1391 | arrangement sikkerhet site:npolar.no filetype:pdf |
+| L1100 | BV | 21 | T1392 | desinformasjon site:npolar.no filetype:pdf |
+| L1101 | BV | 22 | T1393 | kildekritikk site:npolar.no filetype:pdf |
+| L1102 | BV | 24 | T1394 | folketelling site:npolar.no filetype:pdf |
+| L1103 | BV | 26 | T1395 | naturskadeforsikring site:npolar.no filetype:pdf |
+| L1104 | BV | 27 | T1396 | arbeidsmiljø site:npolar.no filetype:pdf |
+| L1105 | BV | 28 | T1397 | kontinuitetsplanlegging site:npolar.no filetype:pdf |
+| L1106 | BV | 29 | T1398 | evaluering flom site:npolar.no filetype:pdf |
+| L1107 | BV | 30 | T1399 | kunstig intelligens site:npolar.no filetype:pdf |
+| L1108 | SJ | 1 | T1400 | voldsforebygging site:sysselmesteren.no filetype:pdf |
+| L1109 | SJ | 2 | T1401 | valgresultater site:sysselmesteren.no filetype:pdf |
+| L1110 | SJ | 3 | T1402 | arbeidskonflikter site:sysselmesteren.no filetype:pdf |
+| L1111 | SJ | 4 | T1403 | kriminalstatistikk site:sysselmesteren.no filetype:pdf |
+| L1112 | SJ | 5 | T1404 | foretaksregister site:sysselmesteren.no filetype:pdf |
+| L1113 | SJ | 6 | T1405 | domstol site:sysselmesteren.no filetype:pdf |
+| L1114 | SJ | 7 | T1406 | finansiell stabilitet site:sysselmesteren.no filetype:pdf |
+| L1115 | SJ | 8 | T1407 | diplomatisk protokoll site:sysselmesteren.no filetype:pdf |
+| L1116 | SJ | 11 | T1408 | jernbane site:sysselmesteren.no filetype:pdf |
+| L1117 | SJ | 12 | T1409 | infrastruktur beredskap site:sysselmesteren.no filetype:pdf |
+| L1118 | SJ | 14 | T1410 | folkehelse site:sysselmesteren.no filetype:pdf |
+| L1119 | SJ | 16 | T1411 | telekommunikasjon site:sysselmesteren.no filetype:pdf |
+| L1120 | SJ | 17 | T1412 | utenrikshandel site:sysselmesteren.no filetype:pdf |
+| L1121 | SJ | 19 | T1413 | byggetillatelse site:sysselmesteren.no filetype:pdf |
+| L1122 | SJ | 20 | T1414 | arrangement sikkerhet site:sysselmesteren.no filetype:pdf |
+| L1123 | SJ | 21 | T1415 | desinformasjon site:sysselmesteren.no filetype:pdf |
+| L1124 | SJ | 22 | T1416 | kildekritikk site:sysselmesteren.no filetype:pdf |
+| L1125 | SJ | 23 | T1417 | lovgivning site:sysselmesteren.no filetype:pdf |
+| L1126 | SJ | 25 | T1418 | vær site:sysselmesteren.no filetype:pdf |
+| L1127 | SJ | 26 | T1419 | naturskadeforsikring site:sysselmesteren.no filetype:pdf |
+| L1128 | SJ | 27 | T1420 | arbeidsmiljø site:sysselmesteren.no filetype:pdf |
+| L1129 | SJ | 28 | T1421 | kontinuitetsplanlegging site:sysselmesteren.no filetype:pdf |
+| L1130 | SJ | 29 | T1422 | evaluering flom site:sysselmesteren.no filetype:pdf |
+| L1131 | SJ | 30 | T1423 | kunstig intelligens site:sysselmesteren.no filetype:pdf |
+| L1132 | DK | 1 | T1424 | "Denmark" vold forebyggelse |
+| L1133 | DK | 11 | T1425 | "Denmark" jernbane |
+| L1134 | DK | 21 | T1426 | "Denmark" desinformation |
+| L1135 | DK | 22 | T1427 | "Denmark" kildekritik |
+| L1136 | DK | 26 | T1428 | "Denmark" naturskadeforsikring |
+| L1137 | DK | 28 | T1429 | "Denmark" kontinuitetsplanlægning |
+| L1138 | DK | 29 | T1430 | "Denmark" evaluering oversvømmelse |
+| L1139 | GL | 3 | T1431 | arbejdskonflikter site:naalakkersuisut.gl filetype:pdf |
+| L1140 | GL | 6 | T1432 | domstole site:naalakkersuisut.gl filetype:pdf |
+| L1141 | GL | 7 | T1433 | finansiel stabilitet site:naalakkersuisut.gl filetype:pdf |
+| L1142 | GL | 8 | T1434 | diplomatisk protokol site:naalakkersuisut.gl filetype:pdf |
+| L1143 | GL | 10 | T1435 | havn site:naalakkersuisut.gl filetype:pdf |
+| L1144 | GL | 11 | T1436 | jernbane site:naalakkersuisut.gl filetype:pdf |
+| L1145 | GL | 12 | T1437 | infrastruktur beredskab site:naalakkersuisut.gl filetype:pdf |
+| L1146 | GL | 19 | T1438 | byggetilladelse site:naalakkersuisut.gl filetype:pdf |
+| L1147 | GL | 20 | T1439 | arrangement tilladelse site:naalakkersuisut.gl filetype:pdf |
+| L1148 | GL | 21 | T1440 | desinformation site:naalakkersuisut.gl filetype:pdf |
+| L1149 | GL | 22 | T1441 | kildekritik site:naalakkersuisut.gl filetype:pdf |
+| L1150 | GL | 24 | T1442 | folketælling site:naalakkersuisut.gl filetype:pdf |
+| L1151 | GL | 26 | T1443 | naturskadeforsikring site:naalakkersuisut.gl filetype:pdf |
+| L1152 | GL | 28 | T1444 | kontinuitetsplanlægning site:naalakkersuisut.gl filetype:pdf |
+| L1153 | GL | 29 | T1445 | evaluering oversvømmelse site:naalakkersuisut.gl filetype:pdf |
+| L1154 | GL | 30 | T1446 | kunstig intelligens site:naalakkersuisut.gl filetype:pdf |
+| L1155 | FO | 1 | T1447 | "Faroe Islands" vold forebyggelse |
+| L1156 | FO | 4 | T1448 | "Faroe Islands" kriminalstatistik |
+| L1157 | FO | 7 | T1449 | "Faroe Islands" finansiel stabilitet |
+| L1158 | FO | 11 | T1450 | "Faroe Islands" jernbane |
+| L1159 | FO | 12 | T1451 | "Faroe Islands" infrastruktur beredskab |
+| L1160 | FO | 13 | T1452 | "Faroe Islands" miljøovervågning |
+| L1161 | FO | 14 | T1453 | "Faroe Islands" folkesundhed |
+| L1162 | FO | 15 | T1454 | "Faroe Islands" beredskab |
+| L1163 | FO | 16 | T1455 | "Faroe Islands" telekommunikation |
+| L1164 | FO | 18 | T1456 | "Faroe Islands" drikkevand |
+| L1165 | FO | 19 | T1457 | "Faroe Islands" byggetilladelse |
+| L1166 | FO | 20 | T1458 | "Faroe Islands" arrangement tilladelse |
+| L1167 | FO | 21 | T1459 | "Faroe Islands" desinformation |
+| L1168 | FO | 22 | T1460 | "Faroe Islands" kildekritik |
+| L1169 | FO | 26 | T1461 | "Faroe Islands" naturskadeforsikring |
+| L1170 | FO | 27 | T1462 | "Faroe Islands" arbejdsmiljø |
+| L1171 | FO | 28 | T1463 | "Faroe Islands" kontinuitetsplanlægning |
+| L1172 | FO | 29 | T1464 | "Faroe Islands" evaluering oversvømmelse |
+| L1173 | FO | 30 | T1465 | "Faroe Islands" kunstig intelligens |
+| L1174 | SE | 11 | T1466 | "Sweden" järnväg |
+| L1175 | SE | 12 | T1467 | "Sweden" infrastruktur beredskap |
+| L1176 | SE | 18 | T1468 | "Sweden" dricksvatten |
+| L1177 | SE | 26 | T1469 | "Sweden" naturskador försäkring |
+| L1178 | SE | 29 | T1470 | "Sweden" utvärdering översvämning |
+| L1179 | AX | 1 | T1471 | "Åland Islands" våldsprevention |
+| L1180 | AX | 2 | T1472 | "Åland Islands" valresultat |
+| L1181 | AX | 3 | T1473 | "Åland Islands" arbetskonflikter |
+| L1182 | AX | 4 | T1474 | "Åland Islands" brottsstatistik |
+| L1183 | AX | 5 | T1475 | "Åland Islands" företagsregister |
+| L1184 | AX | 6 | T1476 | "Åland Islands" rättspraxis |
+| L1185 | AX | 7 | T1477 | "Åland Islands" finansiell stabilitet |
+| L1186 | AX | 8 | T1478 | "Åland Islands" diplomatiskt protokoll |
+| L1187 | AX | 11 | T1479 | "Åland Islands" järnväg |
+| L1188 | AX | 12 | T1480 | "Åland Islands" infrastruktur beredskap |
+| L1189 | AX | 13 | T1481 | "Åland Islands" miljöövervakning |
+| L1190 | AX | 14 | T1482 | "Åland Islands" folkhälsa |
+| L1191 | AX | 15 | T1483 | "Åland Islands" krisberedskap |
+| L1192 | AX | 19 | T1484 | "Åland Islands" bygglov |
+| L1193 | AX | 20 | T1485 | "Åland Islands" evenemang säkerhet |
+| L1194 | AX | 21 | T1486 | "Åland Islands" desinformation |
+| L1195 | AX | 22 | T1487 | "Åland Islands" källkritik |
+| L1196 | AX | 26 | T1488 | "Åland Islands" naturskador försäkring |
+| L1197 | AX | 27 | T1489 | "Åland Islands" arbetsmiljö |
+| L1198 | AX | 28 | T1490 | "Åland Islands" kontinuitetshantering |
+| L1199 | AX | 29 | T1491 | "Åland Islands" utvärdering översvämning |
+| L1200 | AX | 30 | T1492 | "Åland Islands" artificiell intelligens |
+| L1201 | ET | 5 | T1493 | ንግድ ምዝገባ site:gov.et filetype:pdf |
+| L1202 | ET | 20 | T1494 | ሕዝባዊ ስብሰባ site:gov.et filetype:pdf |
+| L1203 | ET | 28 | T1495 | የሥራ ቀጣይነት site:gov.et filetype:pdf |
+| L1204 | SO | 11 | T1496 | tareen site:gov.so filetype:pdf |
+| L1205 | SO | 12 | T1497 | kaabayaasha dhaqaalaha site:gov.so filetype:pdf |
+| L1206 | SO | 20 | T1498 | munaasabadaha site:gov.so filetype:pdf |
+| L1207 | SO | 21 | T1499 | wararka been abuurka site:gov.so filetype:pdf |
+| L1208 | SO | 22 | T1500 | aqoonta warbaahinta site:gov.so filetype:pdf |
+| L1209 | SO | 28 | T1501 | joogtaynta ganacsiga site:gov.so filetype:pdf |
+| L1210 | TZ | 20 | T1502 | usalama mikusanyiko site:go.tz filetype:pdf |
+| L1211 | CN | 4 | T1503 | 犯罪统计 site:gov.cn filetype:pdf |
+| L1212 | CN | 12 | T1504 | 基础设施韧性 site:gov.cn filetype:pdf |
+| L1213 | CN | 19 | T1505 | 建筑施工许可 site:gov.cn filetype:pdf |
+| L1214 | MO | 1 | T1506 | 預防暴力 site:gov.mo filetype:pdf |
+| L1215 | MO | 6 | T1507 | 法院裁判 site:gov.mo filetype:pdf |
+| L1216 | MO | 19 | T1508 | 建築准照 site:gov.mo filetype:pdf |
+| L1217 | MO | 21 | T1509 | 謠言 site:gov.mo filetype:pdf |
+| L1218 | MO | 22 | T1510 | 媒體素養 site:gov.mo filetype:pdf |
+| L1219 | MO | 26 | T1511 | 災害保險 site:gov.mo filetype:pdf |
+| L1220 | MO | 29 | T1512 | 颱風檢討 site:gov.mo filetype:pdf |
+| L1221 | KP | 1 | T1513 | "Democratic People's Republic of Korea" 폭력예방 |
+| L1222 | KP | 3 | T1514 | "Democratic People's Republic of Korea" 로동쟁의 |
+| L1223 | KP | 4 | T1515 | "Democratic People's Republic of Korea" 범죄통계 |
+| L1224 | KP | 5 | T1516 | "Democratic People's Republic of Korea" 기업등록 |
+| L1225 | KP | 7 | T1517 | "Democratic People's Republic of Korea" 금융안정 |
+| L1226 | KP | 11 | T1518 | "Democratic People's Republic of Korea" 철도운수 |
+| L1227 | KP | 12 | T1519 | "Democratic People's Republic of Korea" 하부구조 |
+| L1228 | KP | 17 | T1520 | "Democratic People's Republic of Korea" 무역통계 |
+| L1229 | KP | 19 | T1521 | "Democratic People's Republic of Korea" 건설허가 |
+| L1230 | KP | 20 | T1522 | "Democratic People's Republic of Korea" 대중행사 |
+| L1231 | KP | 21 | T1523 | "Democratic People's Republic of Korea" 허위정보 |
+| L1232 | KP | 22 | T1524 | "Democratic People's Republic of Korea" 미디어교육 |
+| L1233 | KP | 26 | T1525 | "Democratic People's Republic of Korea" 재해보험 |
+| L1234 | KP | 27 | T1526 | "Democratic People's Republic of Korea" 로동안전 |
+| L1235 | KP | 28 | T1527 | "Democratic People's Republic of Korea" 업무연속성 |
+| L1236 | KP | 29 | T1528 | "Democratic People's Republic of Korea" 재해복구 |
+| L1237 | JP | 20 | T1529 | イベント安全対策 site:go.jp filetype:pdf |
+| L1238 | JP | 29 | T1530 | 災害検証 site:go.jp filetype:pdf |
+| L1239 | MN | 20 | T1531 | олон нийтийн арга хэмжээ site:gov.mn filetype:pdf |
+| L1240 | MN | 26 | T1532 | гамшгийн даатгал site:gov.mn filetype:pdf |
+| L1241 | KR | 12 | T1533 | 기반시설 안전 site:go.kr filetype:pdf |
+| L1242 | KR | 21 | T1534 | 허위정보 site:go.kr filetype:pdf |
+| L1243 | KR | 22 | T1535 | 미디어 리터러시 site:go.kr filetype:pdf |
+| L1244 | KR | 26 | T1536 | 풍수해보험 site:go.kr filetype:pdf |
+| L1245 | KR | 28 | T1537 | 업무연속성 site:go.kr filetype:pdf |
+| L1246 | BN | 11 | T1538 | kereta api site:gov.bn filetype:pdf |
+| L1247 | BN | 20 | T1539 | keselamatan acara site:gov.bn filetype:pdf |
+| L1248 | BN | 22 | T1540 | literasi media site:gov.bn filetype:pdf |
+| L1249 | BN | 26 | T1541 | insurans bencana site:gov.bn filetype:pdf |
+| L1250 | KH | 10 | T1542 | កំពង់ផែ site:gov.kh filetype:pdf |
+| L1251 | KH | 20 | T1543 | ព្រឹត្តិការណ៍ site:gov.kh filetype:pdf |
+| L1252 | KH | 28 | T1544 | និរន្តរភាពអាជីវកម្ម site:gov.kh filetype:pdf |
+| L1253 | LA | 20 | T1545 | ການຈັດງານ site:gov.la filetype:pdf |
+| L1254 | LA | 22 | T1546 | ສື່ມວນຊົນ site:gov.la filetype:pdf |
+| L1255 | MY | 11 | T1547 | kereta api site:gov.my filetype:pdf |
+| L1256 | MY | 20 | T1548 | permit acara site:gov.my filetype:pdf |
+| L1257 | MM | 5 | T1549 | ကုမ္ပဏီမှတ်ပုံတင် site:gov.mm filetype:pdf |
+| L1258 | MM | 6 | T1550 | တရားစီရင်ထုံး site:gov.mm filetype:pdf |
+| L1259 | MM | 12 | T1551 | အခြေခံအဆောက်အအုံ site:gov.mm filetype:pdf |
+| L1260 | MM | 28 | T1552 | လုပ်ငန်းဆက်လက် site:gov.mm filetype:pdf |
+| L1261 | TH | 5 | T1553 | จดทะเบียนธุรกิจ site:go.th filetype:pdf |
+| L1262 | VN | 20 | T1554 | tổ chức sự kiện site:gov.vn filetype:pdf |
+| L1263 | AF | 12 | T1555 | زیربنا site:gov.af filetype:pdf |
+| L1264 | AF | 20 | T1556 | تجمعات site:gov.af filetype:pdf |
+| L1265 | AF | 21 | T1557 | اخبار جعلی site:gov.af filetype:pdf |
+| L1266 | AF | 24 | T1558 | سرشماری site:gov.af filetype:pdf |
+| L1267 | AF | 26 | T1559 | بیمه حوادث site:gov.af filetype:pdf |
+| L1268 | AF | 28 | T1560 | تداوم فعالیت site:gov.af filetype:pdf |
+| L1269 | BD | 7 | T1561 | আর্থিক স্থিতিশীলতা site:gov.bd filetype:pdf |
+| L1270 | BD | 28 | T1562 | ব্যবসার ধারাবাহিকতা site:gov.bd filetype:pdf |
+| L1271 | IR | 5 | T1563 | ثبت شرکت site:gov.ir filetype:pdf |
+| L1272 | IR | 10 | T1564 | بنادر site:gov.ir filetype:pdf |
+| L1273 | IR | 19 | T1565 | پروانه ساختمان site:gov.ir filetype:pdf |
+| L1274 | IR | 21 | T1566 | اخبار جعلی site:gov.ir filetype:pdf |
+| L1275 | IR | 22 | T1567 | سواد رسانه site:gov.ir filetype:pdf |
+| L1276 | NP | 10 | T1568 | बन्दरगाह site:gov.np filetype:pdf |
+| L1277 | NP | 11 | T1569 | रेलमार्ग site:gov.np filetype:pdf |
+| L1278 | NP | 20 | T1570 | कार्यक्रम अनुमति site:gov.np filetype:pdf |
+| L1279 | AM | 10 | T1571 | նավահանգիստ site:gov.am filetype:pdf |
+| L1280 | AM | 11 | T1572 | երկաթուղի site:gov.am filetype:pdf |
+| L1281 | AM | 19 | T1573 | շինարարության թույլտվություն site:gov.am filetype:pdf |
+| L1282 | AM | 20 | T1574 | զանգվածային միջոցառումներ site:gov.am filetype:pdf |
+| L1283 | AM | 28 | T1575 | գործունեության անընդհատություն site:gov.am filetype:pdf |
+| L1284 | AZ | 1 | T1576 | zorakılığın qarşısının site:gov.az filetype:pdf |
+| L1285 | AZ | 29 | T1577 | daşqınların nəticələri site:gov.az filetype:pdf |
+| L1286 | CY | 11 | T1578 | σιδηρόδρομος site:gov.cy filetype:pdf |
+| L1287 | CY | 22 | T1579 | παιδεία στα μέσα site:gov.cy filetype:pdf |
+| L1288 | CY | 28 | T1580 | επιχειρησιακή συνέχεια site:gov.cy filetype:pdf |
+| L1289 | CY | 29 | T1581 | αποτίμηση καταστροφών site:gov.cy filetype:pdf |
+| L1290 | GE | 20 | T1582 | მასობრივი ღონისძიებები site:gov.ge filetype:pdf |
+| L1291 | GE | 28 | T1583 | უწყვეტობის გეგმა site:gov.ge filetype:pdf |
+| L1292 | IL | 11 | T1584 | רכבת site:gov.il filetype:pdf |
+| L1293 | IL | 22 | T1585 | אוריינות תקשורת site:gov.il filetype:pdf |
+| L1294 | BG | 24 | T1586 | преброяване site:government.bg filetype:pdf |
+| L1295 | BG | 28 | T1587 | непрекъсваемост дейността site:government.bg filetype:pdf |
+| L1296 | CZ | 18 | T1588 | pitná voda site:gov.cz filetype:pdf |
+| L1297 | CZ | 20 | T1589 | bezpečnost akcí site:gov.cz filetype:pdf |
+| L1298 | HU | 1 | T1590 | erőszak megelőzés site:gov.hu filetype:pdf |
+| L1299 | HU | 20 | T1591 | rendezvénybiztonság site:gov.hu filetype:pdf |
+| L1300 | HU | 22 | T1592 | médiatudatosság site:gov.hu filetype:pdf |
+| L1301 | HU | 29 | T1593 | árvíz tapasztalatok site:gov.hu filetype:pdf |
+| L1302 | MD | 3 | T1594 | conflicte muncă site:gov.md filetype:pdf |
+| L1303 | MD | 5 | T1595 | registrul întreprinderilor site:gov.md filetype:pdf |
+| L1304 | RO | 10 | T1596 | autoritate portuară site:gov.ro filetype:pdf |
+| L1305 | SK | 19 | T1597 | stavebné povolenie site:gov.sk filetype:pdf |
+| L1306 | SK | 20 | T1598 | verejné podujatia site:gov.sk filetype:pdf |
+| L1307 | SK | 25 | T1599 | meteorológia site:gov.sk filetype:pdf |
+| L1308 | SK | 26 | T1600 | poistenie povodne site:gov.sk filetype:pdf |
+| L1309 | SK | 29 | T1601 | vyhodnotenie povodní site:gov.sk filetype:pdf |
+| L1310 | UA | 5 | T1602 | реєстр підприємств site:gov.ua filetype:pdf |
+| L1311 | UA | 20 | T1603 | масові заходи site:gov.ua filetype:pdf |
+| L1312 | UA | 29 | T1604 | оцінка наслідків повені site:gov.ua filetype:pdf |
+| L1313 | EE | 1 | T1605 | vägivalla ennetamine site:riik.ee filetype:pdf |
+| L1314 | EE | 10 | T1606 | sadam site:riik.ee filetype:pdf |
+| L1315 | EE | 11 | T1607 | raudtee site:riik.ee filetype:pdf |
+| L1316 | EE | 19 | T1608 | ehitusluba site:riik.ee filetype:pdf |
+| L1317 | EE | 20 | T1609 | avalik üritus site:riik.ee filetype:pdf |
+| L1318 | EE | 21 | T1610 | desinformatsioon site:riik.ee filetype:pdf |
+| L1319 | EE | 22 | T1611 | meediapädevus site:riik.ee filetype:pdf |
+| L1320 | EE | 28 | T1612 | toimepidevus site:riik.ee filetype:pdf |
+| L1321 | EE | 29 | T1613 | üleujutuse tagajärjed site:riik.ee filetype:pdf |
+| L1322 | FI | 12 | T1614 | "Finland" infrastruktuuri |
+| L1323 | FI | 18 | T1615 | "Finland" talousvesi |
+| L1324 | FI | 21 | T1616 | "Finland" disinformaatio |
+| L1325 | FI | 24 | T1617 | "Finland" väestönlaskenta |
+| L1326 | FI | 26 | T1618 | "Finland" tulvavakuutus |
+| L1327 | FI | 29 | T1619 | "Finland" tulva arviointi |
+| L1328 | IS | 6 | T1620 | "Iceland" dómar |
+| L1329 | IS | 11 | T1621 | "Iceland" járnbrautir |
+| L1330 | IS | 20 | T1622 | "Iceland" skemmtanaleyfi |
+| L1331 | IS | 21 | T1623 | "Iceland" upplýsingaóreiða |
+| L1332 | IS | 22 | T1624 | "Iceland" fjölmiðlalæsi |
+| L1333 | IS | 29 | T1625 | "Iceland" mat náttúruhamfara |
+| L1334 | LV | 29 | T1626 | plūdu sekas site:gov.lv filetype:pdf |
+| L1335 | LT | 7 | T1627 | finansinis stabilumas site:lrv.lt filetype:pdf |
+| L1336 | LT | 10 | T1628 | uostas site:lrv.lt filetype:pdf |
+| L1337 | LT | 28 | T1629 | veiklos tęstinumas site:lrv.lt filetype:pdf |
+| L1338 | LT | 29 | T1630 | potvynio padariniai site:lrv.lt filetype:pdf |
+| L1339 | AL | 20 | T1631 | leje aktivitetesh site:gov.al filetype:pdf |
+| L1340 | AL | 21 | T1632 | dezinformimi site:gov.al filetype:pdf |
+| L1341 | AD | 11 | T1633 | ferrocarril site:govern.ad filetype:pdf |
+| L1342 | AD | 19 | T1634 | llicència obres site:govern.ad filetype:pdf |
+| L1343 | AD | 28 | T1635 | continuïtat activitat site:govern.ad filetype:pdf |
+| L1344 | AD | 29 | T1636 | avaluació inundacions site:govern.ad filetype:pdf |
+| L1345 | BA | 10 | T1637 | luka site:gov.ba filetype:pdf |
+| L1346 | BA | 19 | T1638 | građevinska dozvola site:gov.ba filetype:pdf |
+| L1347 | BA | 20 | T1639 | javna okupljanja site:gov.ba filetype:pdf |
+| L1348 | BA | 21 | T1640 | dezinformacije site:gov.ba filetype:pdf |
+| L1349 | BA | 24 | T1641 | popis stanovništva site:gov.ba filetype:pdf |
+| L1350 | HR | 21 | T1642 | dezinformacije site:gov.hr filetype:pdf |
+| L1351 | HR | 29 | T1643 | procjena štete site:gov.hr filetype:pdf |
+| L1352 | GR | 20 | T1644 | άδεια εκδηλώσεων site:gov.gr filetype:pdf |
+| L1353 | GR | 29 | T1645 | αποτίμηση καταστροφών site:gov.gr filetype:pdf |
+| L1354 | ME | 20 | T1646 | javna okupljanja site:gov.me filetype:pdf |
+| L1355 | ME | 28 | T1647 | kontinuitet poslovanja site:gov.me filetype:pdf |
+| L1356 | ME | 29 | T1648 | procjena štete site:gov.me filetype:pdf |
+| L1357 | MK | 20 | T1649 | јавни собири site:gov.mk filetype:pdf |
+| L1358 | RS | 18 | T1650 | вода пиће site:gov.rs filetype:pdf |
+| L1359 | RS | 20 | T1651 | јавна окупљања site:gov.rs filetype:pdf |
+| L1360 | RS | 21 | T1652 | дезинформације site:gov.rs filetype:pdf |
+| L1361 | RS | 28 | T1653 | континуитет пословања site:gov.rs filetype:pdf |
+| L1362 | SI | 28 | T1654 | neprekinjeno poslovanje site:gov.si filetype:pdf |
+
+#### Primary queries and outcomes
+
+| Query | W06 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1 | R1 | IO | 1 | "British Indian Ocean Territory" violence prevention national action plan women UN | – | – |
+| T2 | R2 | IO | 2 | "British Indian Ocean Territory" electoral system election commission results | – | – |
+| T3 | R3 | IO | 3 | "British Indian Ocean Territory" workers rights collective bargaining strike labour law ILO | LD-086-F9AA8ED5C4FC | – |
+| T4 | R4 | IO | 4 | "British Indian Ocean Territory" police crime statistics crime trends national report | – | – |
+| T5 | R5 | IO | 5 | "British Indian Ocean Territory" beneficial ownership register legal entities incorporation | – | – |
+| T6 | R6 | IO | 7 | "British Indian Ocean Territory" central bank financial stability report economy | – | – |
+| T7 | R7 | IO | 8 | "British Indian Ocean Territory" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T8 | R8 | IO | 11 | "British Indian Ocean Territory" railways rail transport railway network logistics assessment | – | – |
+| T9 | R9 | IO | 12 | "British Indian Ocean Territory" resilient infrastructure investment transport climate risk roads | – | – |
+| T10 | R10 | IO | 13 | "British Indian Ocean Territory" environmental policy biodiversity strategy pollution report | – | LD-086-9EC1BECF9BB3 |
+| T11 | R11 | IO | 14 | "British Indian Ocean Territory" ministry of health disease surveillance public health | – | – |
+| T12 | R12 | IO | 15 | "British Indian Ocean Territory" civil protection disaster management national response plan | – | – |
+| T13 | R14 | IO | 17 | "British Indian Ocean Territory" trade logistics supply chain transport profile | – | – |
+| T14 | R15 | IO | 19 | "British Indian Ocean Territory" building regulations construction permit planning development control | – | – |
+| T15 | R16 | IO | 20 | "British Indian Ocean Territory" public events permits outdoor gatherings assembly law notification | – | – |
+| T16 | R17 | IO | 21 | "British Indian Ocean Territory" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T17 | R18 | IO | 22 | "British Indian Ocean Territory" fact checking media literacy journalism local fact-checkers | – | – |
+| T18 | R19 | IO | 24 | "British Indian Ocean Territory" population housing census national statistics | – | – |
+| T19 | R20 | IO | 26 | "British Indian Ocean Territory" disaster risk finance insurance economic losses disasters | – | – |
+| T20 | R21 | IO | 27 | "British Indian Ocean Territory" occupational health safety laws working conditions | – | – |
+| T21 | R22 | IO | 28 | "British Indian Ocean Territory" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T22 | R23 | IO | 29 | "British Indian Ocean Territory" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T23 | R24 | IO | 30 | "British Indian Ocean Territory" digital transformation AI strategy government | – | – |
+| T24 | R25 | ER | 1 | "Eritrea" violence prevention national action plan women UN | – | – |
+| T25 | R27 | ER | 5 | "Eritrea" beneficial ownership register legal entities incorporation | – | – |
+| T26 | R28 | ER | 6 | "Eritrea" laws courts legal research judicial system library | LD-232-5C7D280C0D23 LD-232-6F26690F319D LD-232-849FAAF2532B LD-232-D87DF2C11BFB | – |
+| T27 | R29 | ER | 7 | "Eritrea" central bank financial stability report economy | – | – |
+| T28 | R30 | ER | 11 | "Eritrea" railways rail transport railway network logistics assessment | – | – |
+| T29 | R31 | ER | 12 | "Eritrea" resilient infrastructure investment transport climate risk roads | – | – |
+| T30 | R32 | ER | 15 | "Eritrea" civil protection disaster management national response plan | – | LD-232-9DA979B926FB |
+| T31 | R33 | ER | 19 | "Eritrea" building regulations construction permit planning development control | LD-232-764CA6284635 | – |
+| T32 | R34 | ER | 20 | "Eritrea" public events permits outdoor gatherings assembly law notification | – | LD-232-3EDD5E59F3F7 LD-232-A0CE45BC1EEA |
+| T33 | R35 | ER | 22 | "Eritrea" fact checking media literacy journalism local fact-checkers | – | – |
+| T34 | R36 | ER | 26 | "Eritrea" disaster risk finance insurance economic losses disasters | – | – |
+| T35 | R37 | ER | 27 | "Eritrea" occupational health safety laws working conditions | – | – |
+| T36 | R38 | ER | 28 | "Eritrea" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T37 | R41 | MW | 20 | "Malawi" public events permits outdoor gatherings assembly law notification | – | LD-454-CE836FAABC48 |
+| T38 | R42 | MU | 1 | "Mauritius" violence prevention national action plan women UN | – | – |
+| T39 | R45 | MU | 11 | "Mauritius" railways rail transport railway network logistics assessment | LD-480-FBDE93445498 | – |
+| T40 | R47 | MU | 20 | "Mauritius" public events permits outdoor gatherings assembly law notification | LD-480-0D18598E4133 LD-480-EDA4C3B9E69A | LD-480-EFAAB9ACF29E |
+| T41 | R48 | MU | 22 | "Mauritius" fact checking media literacy journalism local fact-checkers | – | – |
+| T42 | R50 | MU | 28 | "Mauritius" business continuity planning disaster recovery SMEs resilience UNDRR | DX-480-C7EA76E6B35 | – |
+| T43 | R51 | MU | 29 | "Mauritius" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T44 | R53 | RW | 7 | "Rwanda" central bank financial stability report economy | – | – |
+| T45 | R54 | RW | 11 | "Rwanda" railways rail transport railway network logistics assessment | LD-646-5E196C2D9E99 LD-646-E0A1D4F6209B | – |
+| T46 | R55 | RW | 20 | "Rwanda" public events permits outdoor gatherings assembly law notification | LD-646-25335626CB25 | LD-646-22A26859C242 |
+| T47 | R56 | RW | 22 | "Rwanda" fact checking media literacy journalism local fact-checkers | – | – |
+| T48 | R57 | SC | 1 | "Seychelles" violence prevention national action plan women UN | – | – |
+| T49 | R58 | SC | 11 | "Seychelles" railways rail transport railway network logistics assessment | – | – |
+| T50 | R59 | SC | 20 | "Seychelles" public events permits outdoor gatherings assembly law notification | – | LD-690-6927A43855B3 |
+| T51 | R60 | SC | 22 | "Seychelles" fact checking media literacy journalism local fact-checkers | – | – |
+| T52 | R61 | SC | 28 | "Seychelles" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T53 | R62 | SC | 30 | "Seychelles" digital transformation AI strategy government | – | LD-690-31F4D5A984B9 |
+| T54 | R63 | SS | 6 | "South Sudan" laws courts legal research judicial system library | LD-728-4EB9EC418206 LD-728-BC8FAA347181 LD-728-C335E6B0A75A | – |
+| T55 | R64 | SS | 10 | "South Sudan" port authority maritime transport shipping profile | – | – |
+| T56 | R65 | SS | 11 | "South Sudan" railways rail transport railway network logistics assessment | – | – |
+| T57 | R66 | SS | 12 | "South Sudan" resilient infrastructure investment transport climate risk roads | LD-728-C66AAD8BB2E4 | – |
+| T58 | R68 | SS | 17 | "South Sudan" trade logistics supply chain transport profile | – | LD-728-C607B09D02AA |
+| T59 | R69 | SS | 20 | "South Sudan" public events permits outdoor gatherings assembly law notification | LD-728-7E3166773D7C | LD-728-E71ACA164E7A |
+| T60 | R70 | SS | 28 | "South Sudan" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T61 | R74 | ZM | 12 | "Zambia" resilient infrastructure investment transport climate risk roads | – | – |
+| T62 | R75 | ZM | 20 | "Zambia" public events permits outdoor gatherings assembly law notification | LD-894-5B241A7E246D | LD-894-224DA4374BF6 |
+| T63 | R76 | ZM | 22 | "Zambia" fact checking media literacy journalism local fact-checkers | – | – |
+| T64 | R77 | ZM | 29 | "Zambia" disaster emergency flood earthquake final report IFRC DREF | LD-894-935CD8FE88F0 LD-894-CDD6817E9640 | – |
+| T65 | R79 | ZW | 5 | "Zimbabwe" beneficial ownership register legal entities incorporation | – | – |
+| T66 | R80 | ZW | 6 | "Zimbabwe" laws courts legal research judicial system library | LD-716-652024A16346 LD-716-684A57C5745F LD-716-DB8F4F9F44C2 LD-716-F6BF18260129 | LD-716-944568BDEBAD |
+| T67 | R83 | ZW | 19 | "Zimbabwe" building regulations construction permit planning development control | LD-716-40703019AC98 | – |
+| T68 | R84 | ZW | 20 | "Zimbabwe" public events permits outdoor gatherings assembly law notification | LD-716-0CB4AB8F5846 | LD-716-1800D50EF929 |
+| T69 | R85 | ZW | 21 | "Zimbabwe" disinformation misinformation information integrity assessment UNESCO | LD-716-64848524D34D SP-716-DC9D920F2E90 | – |
+| T70 | R86 | ZW | 22 | "Zimbabwe" fact checking media literacy journalism local fact-checkers | – | SP-716-DC9D920F2E90 |
+| T71 | R87 | ZW | 28 | "Zimbabwe" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T72 | R89 | BW | 6 | "Botswana" laws courts legal research judicial system library | LD-072-3266D4067687 LD-072-740C5D592426 LD-072-8B93699809F2 LD-072-A50FE9D2091F | – |
+| T73 | R90 | BW | 11 | "Botswana" railways rail transport railway network logistics assessment | – | – |
+| T74 | R91 | BW | 12 | "Botswana" resilient infrastructure investment transport climate risk roads | – | – |
+| T75 | R94 | BW | 21 | "Botswana" disinformation misinformation information integrity assessment UNESCO | LD-072-18083A2EDC4F | – |
+| T76 | R95 | BW | 26 | "Botswana" disaster risk finance insurance economic losses disasters | – | – |
+| T77 | R96 | BW | 29 | "Botswana" disaster emergency flood earthquake final report IFRC DREF | LD-072-0A87189EBFAD LD-072-125098D538B9 | LD-072-0A03DAF9F8D7 |
+| T78 | R99 | SZ | 11 | "Eswatini" railways rail transport railway network logistics assessment | – | – |
+| T79 | R100 | SZ | 12 | "Eswatini" resilient infrastructure investment transport climate risk roads | – | – |
+| T80 | R102 | SZ | 19 | "Eswatini" building regulations construction permit planning development control | – | – |
+| T81 | R103 | SZ | 20 | "Eswatini" public events permits outdoor gatherings assembly law notification | – | LD-748-9F78D6F8FE25 |
+| T82 | R104 | SZ | 22 | "Eswatini" fact checking media literacy journalism local fact-checkers | – | – |
+| T83 | R105 | SZ | 24 | "Eswatini" population housing census national statistics | LD-748-70260E4B6CB6 | – |
+| T84 | R106 | SZ | 28 | "Eswatini" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T85 | R107 | SZ | 29 | "Eswatini" disaster emergency flood earthquake final report IFRC DREF | LD-748-9B800726F9AD | – |
+| T86 | R108 | LS | 6 | "Lesotho" laws courts legal research judicial system library | LD-426-6A76A01A6796 LD-426-6FDAF22C310A LD-426-A787B970D6F0 LD-426-F89350FAA106 | – |
+| T87 | R109 | LS | 12 | "Lesotho" resilient infrastructure investment transport climate risk roads | – | – |
+| T88 | R111 | LS | 20 | "Lesotho" public events permits outdoor gatherings assembly law notification | LD-426-0A232FFC91A9 | LD-426-A314E292880F |
+| T89 | R114 | NA | 10 | "Namibia" port authority maritime transport shipping profile | – | – |
+| T90 | R115 | NA | 11 | "Namibia" railways rail transport railway network logistics assessment | – | LD-516-5E5D12706BC8 |
+| T91 | R119 | NA | 19 | "Namibia" building regulations construction permit planning development control | LD-516-F281421F7D9F | – |
+| T92 | R120 | NA | 20 | "Namibia" public events permits outdoor gatherings assembly law notification | LD-516-2E12528EBA15 | LD-516-65E9A61E253A |
+| T93 | R121 | NA | 21 | "Namibia" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T94 | R122 | NA | 28 | "Namibia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T95 | R124 | ZA | 6 | "South Africa" laws courts legal research judicial system library | LD-710-042EC9106767 LD-710-69F73DE17751 LD-710-861A91AB4BD5 | – |
+| T96 | R128 | GM | 7 | "Gambia" central bank financial stability report economy | – | – |
+| T97 | R129 | GM | 11 | "Gambia" railways rail transport railway network logistics assessment | – | – |
+| T98 | R130 | GM | 12 | "Gambia" resilient infrastructure investment transport climate risk roads | – | – |
+| T99 | R132 | GM | 19 | "Gambia" building regulations construction permit planning development control | LD-270-950866816D3A | – |
+| T100 | R133 | GM | 20 | "Gambia" public events permits outdoor gatherings assembly law notification | – | LD-270-8D66AB6D716D |
+| T101 | R134 | GM | 29 | "Gambia" disaster emergency flood earthquake final report IFRC DREF | LD-270-171F41D4C46F LD-270-9104A28BE4A6 LD-270-EB89132DDADE | – |
+| T102 | R135 | GH | 5 | "Ghana" beneficial ownership register legal entities incorporation | LD-288-6A6DA0AE85B0 | – |
+| T103 | R136 | GH | 12 | "Ghana" resilient infrastructure investment transport climate risk roads | LD-288-0B335BA7DB38 LD-288-63F00825803D LD-288-B87D195056FB | – |
+| T104 | R137 | GH | 20 | "Ghana" public events permits outdoor gatherings assembly law notification | LD-288-DDD8E5840407 | LD-288-801CB0DD2EEC |
+| T105 | R138 | GH | 26 | "Ghana" disaster risk finance insurance economic losses disasters | – | – |
+| T106 | R139 | GH | 29 | "Ghana" disaster emergency flood earthquake final report IFRC DREF | LD-288-02B329C28A4B | – |
+| T107 | R140 | LR | 6 | "Liberia" laws courts legal research judicial system library | LD-430-253F0536F84D LD-430-4764EBA7E284 LD-430-850494C23230 LD-430-D5F602B761DD | – |
+| T108 | R141 | LR | 12 | "Liberia" resilient infrastructure investment transport climate risk roads | – | – |
+| T109 | R142 | LR | 20 | "Liberia" public events permits outdoor gatherings assembly law notification | LD-430-58C22D1FB703 | LD-430-017BBD972D01 |
+| T110 | R143 | LR | 26 | "Liberia" disaster risk finance insurance economic losses disasters | – | – |
+| T111 | R144 | LR | 29 | "Liberia" disaster emergency flood earthquake final report IFRC DREF | LD-430-007B8943D20E | – |
+| T112 | R145 | NG | 10 | "Nigeria" port authority maritime transport shipping profile | – | – |
+| T113 | R146 | NG | 12 | "Nigeria" resilient infrastructure investment transport climate risk roads | – | – |
+| T114 | R147 | SH | 3 | "Saint Helena" workers rights collective bargaining strike labour law ILO | – | – |
+| T115 | R148 | SH | 8 | "Saint Helena" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T116 | R149 | SH | 11 | "Saint Helena" railways rail transport railway network logistics assessment | – | – |
+| T117 | R150 | SH | 20 | "Saint Helena" public events permits outdoor gatherings assembly law notification | – | – |
+| T118 | R151 | SH | 21 | "Saint Helena" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T119 | R152 | SH | 22 | "Saint Helena" fact checking media literacy journalism local fact-checkers | – | – |
+| T120 | R153 | SH | 26 | "Saint Helena" disaster risk finance insurance economic losses disasters | – | – |
+| T121 | R154 | SH | 27 | "Saint Helena" occupational health safety laws working conditions | – | – |
+| T122 | R155 | SH | 29 | "Saint Helena" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T123 | R156 | SH | 30 | "Saint Helena" digital transformation AI strategy government | – | – |
+| T124 | R157 | SL | 3 | "Sierra Leone" workers rights collective bargaining strike labour law ILO | – | LD-694-0A7C7CC8FB4B LD-694-DE725E18FAF4 |
+| T125 | R159 | SL | 12 | "Sierra Leone" resilient infrastructure investment transport climate risk roads | – | – |
+| T126 | R161 | SL | 20 | "Sierra Leone" public events permits outdoor gatherings assembly law notification | LD-694-358F31C5117E | LD-694-DE725E18FAF4 |
+| T127 | R163 | AI | 8 | "Anguilla" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T128 | R164 | AI | 11 | "Anguilla" railways rail transport railway network logistics assessment | – | – |
+| T129 | R166 | AI | 13 | "Anguilla" environmental policy biodiversity strategy pollution report | – | – |
+| T130 | R167 | AI | 16 | "Anguilla" broadband market telecommunications connectivity regulator | LD-660-68E17BAA7F30 | – |
+| T131 | R168 | AI | 18 | "Anguilla" drinking water supply sanitation food security assessment | – | LD-660-A1DED29E552B |
+| T132 | R169 | AI | 21 | "Anguilla" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T133 | R170 | AI | 22 | "Anguilla" fact checking media literacy journalism local fact-checkers | – | – |
+| T134 | R173 | AI | 27 | "Anguilla" occupational health safety laws working conditions | – | – |
+| T135 | R174 | AI | 28 | "Anguilla" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T136 | R175 | AI | 29 | "Anguilla" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T137 | R176 | AI | 30 | "Anguilla" digital transformation AI strategy government | LD-660-6F9B4B48D5B2 | LD-660-E06F26B52F78 |
+| T138 | R177 | AG | 1 | "Antigua and Barbuda" violence prevention national action plan women UN | – | – |
+| T139 | R179 | AG | 11 | "Antigua and Barbuda" railways rail transport railway network logistics assessment | – | – |
+| T140 | R180 | AG | 12 | "Antigua and Barbuda" resilient infrastructure investment transport climate risk roads | – | – |
+| T141 | R181 | AG | 21 | "Antigua and Barbuda" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T142 | R182 | AG | 22 | "Antigua and Barbuda" fact checking media literacy journalism local fact-checkers | – | – |
+| T143 | R183 | AG | 27 | "Antigua and Barbuda" occupational health safety laws working conditions | – | – |
+| T144 | R184 | BS | 5 | "Bahamas" beneficial ownership register legal entities incorporation | LD-044-7501629EC4CE | – |
+| T145 | R185 | BS | 10 | "Bahamas" port authority maritime transport shipping profile | LD-044-6A53C8A99CC2 | – |
+| T146 | R186 | BS | 11 | "Bahamas" railways rail transport railway network logistics assessment | – | – |
+| T147 | R187 | BS | 12 | "Bahamas" resilient infrastructure investment transport climate risk roads | – | – |
+| T148 | R189 | BS | 20 | "Bahamas" public events permits outdoor gatherings assembly law notification | LD-044-C93F67C5D829 | LD-044-B0577C1620B3 |
+| T149 | R190 | BS | 21 | "Bahamas" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T150 | R191 | BS | 22 | "Bahamas" fact checking media literacy journalism local fact-checkers | – | – |
+| T151 | R192 | BB | 1 | "Barbados" violence prevention national action plan women UN | – | – |
+| T152 | R193 | BB | 5 | "Barbados" beneficial ownership register legal entities incorporation | LD-052-F1B34584AFD6 | LD-052-83D54C728005 |
+| T153 | R194 | BB | 11 | "Barbados" railways rail transport railway network logistics assessment | – | – |
+| T154 | R195 | BB | 22 | "Barbados" fact checking media literacy journalism local fact-checkers | – | – |
+| T155 | R196 | BB | 26 | "Barbados" disaster risk finance insurance economic losses disasters | – | – |
+| T156 | R197 | BB | 29 | "Barbados" disaster emergency flood earthquake final report IFRC DREF | LD-052-659A8E946A2A | LD-052-668EBFDE29B4 |
+| T157 | R198 | BB | 30 | "Barbados" digital transformation AI strategy government | – | – |
+| T158 | R199 | VG | 2 | "British Virgin Islands" electoral system election commission results | – | – |
+| T159 | R200 | VG | 3 | "British Virgin Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T160 | R201 | VG | 4 | "British Virgin Islands" police crime statistics crime trends national report | – | – |
+| T161 | R203 | VG | 8 | "British Virgin Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T162 | R204 | VG | 11 | "British Virgin Islands" railways rail transport railway network logistics assessment | – | – |
+| T163 | R206 | VG | 13 | "British Virgin Islands" environmental policy biodiversity strategy pollution report | – | – |
+| T164 | R207 | VG | 16 | "British Virgin Islands" broadband market telecommunications connectivity regulator | – | – |
+| T165 | R208 | VG | 20 | "British Virgin Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T166 | R209 | VG | 21 | "British Virgin Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T167 | R210 | VG | 22 | "British Virgin Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T168 | R212 | VG | 27 | "British Virgin Islands" occupational health safety laws working conditions | – | – |
+| T169 | R213 | VG | 28 | "British Virgin Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T170 | R214 | VG | 29 | "British Virgin Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T171 | R215 | VG | 30 | "British Virgin Islands" digital transformation AI strategy government | LD-092-ACC9F435BC99 | – |
+| T172 | R216 | KY | 3 | "Cayman Islands" workers rights collective bargaining strike labour law ILO | LD-136-4F141DA5C43C LD-136-D100A2FB3337 | – |
+| T173 | R219 | KY | 8 | "Cayman Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T174 | R220 | KY | 11 | "Cayman Islands" railways rail transport railway network logistics assessment | – | – |
+| T175 | R222 | KY | 14 | "Cayman Islands" ministry of health disease surveillance public health | LD-136-3202CEA91CC8 | – |
+| T176 | R224 | KY | 20 | "Cayman Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T177 | R225 | KY | 22 | "Cayman Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T178 | R227 | KY | 27 | "Cayman Islands" occupational health safety laws working conditions | – | – |
+| T179 | R229 | DM | 11 | "Dominica" railways rail transport railway network logistics assessment | – | – |
+| T180 | R231 | DM | 20 | "Dominica" public events permits outdoor gatherings assembly law notification | LD-212-B248F0963D3C | LD-212-9B23C6292656 |
+| T181 | R232 | DM | 21 | "Dominica" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T182 | R233 | DM | 22 | "Dominica" fact checking media literacy journalism local fact-checkers | – | – |
+| T183 | R234 | DM | 27 | "Dominica" occupational health safety laws working conditions | LD-212-885384E00684 LD-212-A6A661FBB827 | – |
+| T184 | R235 | DM | 28 | "Dominica" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T185 | R238 | GD | 8 | "Grenada" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T186 | R239 | GD | 10 | "Grenada" port authority maritime transport shipping profile | – | – |
+| T187 | R240 | GD | 11 | "Grenada" railways rail transport railway network logistics assessment | – | – |
+| T188 | R242 | GD | 20 | "Grenada" public events permits outdoor gatherings assembly law notification | – | – |
+| T189 | R243 | GD | 21 | "Grenada" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T190 | R244 | GD | 28 | "Grenada" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T191 | R248 | MS | 5 | "Montserrat" beneficial ownership register legal entities incorporation | – | LD-500-9BE8532138FA |
+| T192 | R249 | MS | 11 | "Montserrat" railways rail transport railway network logistics assessment | – | – |
+| T193 | R251 | MS | 13 | "Montserrat" environmental policy biodiversity strategy pollution report | – | – |
+| T194 | R252 | MS | 16 | "Montserrat" broadband market telecommunications connectivity regulator | – | – |
+| T195 | R253 | MS | 20 | "Montserrat" public events permits outdoor gatherings assembly law notification | – | – |
+| T196 | R254 | MS | 21 | "Montserrat" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T197 | R255 | MS | 22 | "Montserrat" fact checking media literacy journalism local fact-checkers | – | – |
+| T198 | R256 | MS | 30 | "Montserrat" digital transformation AI strategy government | – | – |
+| T199 | R258 | KN | 3 | "Saint Kitts and Nevis" workers rights collective bargaining strike labour law ILO | LD-659-4558F7989FD7 | – |
+| T200 | R259 | KN | 11 | "Saint Kitts and Nevis" railways rail transport railway network logistics assessment | – | – |
+| T201 | R263 | KN | 27 | "Saint Kitts and Nevis" occupational health safety laws working conditions | – | – |
+| T202 | R264 | LC | 6 | "Saint Lucia" laws courts legal research judicial system library | LD-662-01C51AA2DCC7 LD-662-242E00D252D1 LD-662-6CF837813395 LD-662-734F43F94EAA | – |
+| T203 | R265 | LC | 11 | "Saint Lucia" railways rail transport railway network logistics assessment | – | – |
+| T204 | R267 | LC | 22 | "Saint Lucia" fact checking media literacy journalism local fact-checkers | – | – |
+| T205 | R268 | VC | 1 | "Saint Vincent and the Grenadines" violence prevention national action plan women UN | – | – |
+| T206 | R269 | VC | 5 | "Saint Vincent and the Grenadines" beneficial ownership register legal entities incorporation | – | – |
+| T207 | R270 | VC | 6 | "Saint Vincent and the Grenadines" laws courts legal research judicial system library | LD-670-B40E571EA769 LD-670-B9411C9D7234 | – |
+| T208 | R271 | VC | 8 | "Saint Vincent and the Grenadines" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T209 | R272 | VC | 11 | "Saint Vincent and the Grenadines" railways rail transport railway network logistics assessment | – | – |
+| T210 | R275 | VC | 21 | "Saint Vincent and the Grenadines" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T211 | R276 | VC | 22 | "Saint Vincent and the Grenadines" fact checking media literacy journalism local fact-checkers | – | – |
+| T212 | R277 | SX | 4 | "Sint Maarten" police crime statistics crime trends national report | – | – |
+| T213 | R278 | SX | 6 | "Sint Maarten" laws courts legal research judicial system library | – | – |
+| T214 | R279 | SX | 11 | "Sint Maarten" railways rail transport railway network logistics assessment | – | – |
+| T215 | R281 | SX | 13 | "Sint Maarten" environmental policy biodiversity strategy pollution report | LD-534-C6EB132E58ED | – |
+| T216 | R283 | SX | 20 | "Sint Maarten" public events permits outdoor gatherings assembly law notification | – | – |
+| T217 | R284 | SX | 21 | "Sint Maarten" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T218 | R285 | SX | 22 | "Sint Maarten" fact checking media literacy journalism local fact-checkers | – | – |
+| T219 | R286 | SX | 27 | "Sint Maarten" occupational health safety laws working conditions | – | – |
+| T220 | R287 | SX | 28 | "Sint Maarten" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T221 | R288 | TT | 11 | "Trinidad and Tobago" railways rail transport railway network logistics assessment | – | – |
+| T222 | R289 | TT | 18 | "Trinidad and Tobago" drinking water supply sanitation food security assessment | LD-780-25782509ED43 LD-780-B3B6FB7A2F7D | – |
+| T223 | R290 | TT | 20 | "Trinidad and Tobago" public events permits outdoor gatherings assembly law notification | LD-780-7F77FB0C0EE1 LD-780-80096587BDC8 LD-780-CE6D3621638E | LD-780-D6A05D441E9F |
+| T224 | R291 | TT | 21 | "Trinidad and Tobago" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T225 | R292 | TT | 22 | "Trinidad and Tobago" fact checking media literacy journalism local fact-checkers | – | – |
+| T226 | R293 | TT | 26 | "Trinidad and Tobago" disaster risk finance insurance economic losses disasters | – | – |
+| T227 | R294 | TC | 1 | "Turks and Caicos Islands" violence prevention national action plan women UN | – | – |
+| T228 | R295 | TC | 3 | "Turks and Caicos Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T229 | R297 | TC | 6 | "Turks and Caicos Islands" laws courts legal research judicial system library | LD-796-094642D6783C LD-796-696B84246A20 LD-796-DCEE7BE22042 LD-796-E9DE49E08535 | – |
+| T230 | R298 | TC | 8 | "Turks and Caicos Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T231 | R299 | TC | 11 | "Turks and Caicos Islands" railways rail transport railway network logistics assessment | – | – |
+| T232 | R300 | TC | 12 | "Turks and Caicos Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T233 | R301 | TC | 20 | "Turks and Caicos Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T234 | R302 | TC | 22 | "Turks and Caicos Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T235 | R303 | TC | 26 | "Turks and Caicos Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T236 | R304 | TC | 30 | "Turks and Caicos Islands" digital transformation AI strategy government | – | – |
+| T237 | R305 | VI | 2 | "United States Virgin Islands" electoral system election commission results | – | – |
+| T238 | R306 | VI | 6 | "United States Virgin Islands" laws courts legal research judicial system library | LD-850-58764EE97016 | – |
+| T239 | R307 | VI | 7 | "United States Virgin Islands" central bank financial stability report economy | – | – |
+| T240 | R308 | VI | 8 | "United States Virgin Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T241 | R309 | VI | 11 | "United States Virgin Islands" railways rail transport railway network logistics assessment | – | – |
+| T242 | R310 | VI | 12 | "United States Virgin Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T243 | R311 | VI | 17 | "United States Virgin Islands" trade logistics supply chain transport profile | – | – |
+| T244 | R312 | VI | 22 | "United States Virgin Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T245 | R313 | VI | 23 | "United States Virgin Islands" legislation official gazette laws database | – | – |
+| T246 | R314 | VI | 26 | "United States Virgin Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T247 | R315 | VI | 27 | "United States Virgin Islands" occupational health safety laws working conditions | – | – |
+| T248 | R316 | VI | 28 | "United States Virgin Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T249 | R317 | VI | 29 | "United States Virgin Islands" disaster emergency flood earthquake final report IFRC DREF | LD-850-05016CBA2E3A | – |
+| T250 | R319 | BZ | 11 | "Belize" railways rail transport railway network logistics assessment | – | – |
+| T251 | R320 | BZ | 20 | "Belize" public events permits outdoor gatherings assembly law notification | LD-084-48858084CB2E | LD-084-1B2F41486606 |
+| T252 | R321 | BZ | 21 | "Belize" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T253 | R322 | BZ | 22 | "Belize" fact checking media literacy journalism local fact-checkers | – | – |
+| T254 | R323 | BZ | 28 | "Belize" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T255 | R324 | FK | 1 | "Falkland Islands" violence prevention national action plan women UN | – | – |
+| T256 | R325 | FK | 4 | "Falkland Islands" police crime statistics crime trends national report | – | – |
+| T257 | R326 | FK | 7 | "Falkland Islands" central bank financial stability report economy | – | – |
+| T258 | R327 | FK | 11 | "Falkland Islands" railways rail transport railway network logistics assessment | – | – |
+| T259 | R328 | FK | 12 | "Falkland Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T260 | R329 | FK | 17 | "Falkland Islands" trade logistics supply chain transport profile | LD-238-17AE9B7B0A9A | – |
+| T261 | R330 | FK | 20 | "Falkland Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T262 | R331 | FK | 21 | "Falkland Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T263 | R332 | FK | 22 | "Falkland Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T264 | R333 | FK | 26 | "Falkland Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T265 | R334 | FK | 28 | "Falkland Islands" business continuity planning disaster recovery SMEs resilience UNDRR | RG-238-DE9230C3C446 | – |
+| T266 | R335 | FK | 29 | "Falkland Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T267 | R336 | FK | 30 | "Falkland Islands" digital transformation AI strategy government | – | – |
+| T268 | R337 | GY | 11 | "Guyana" railways rail transport railway network logistics assessment | – | – |
+| T269 | R338 | GY | 12 | "Guyana" resilient infrastructure investment transport climate risk roads | LD-328-CB42E1A15A86 LD-328-FD959D98772D | LD-328-3CF6741637F3 |
+| T270 | R340 | GY | 26 | "Guyana" disaster risk finance insurance economic losses disasters | – | – |
+| T271 | R341 | GY | 28 | "Guyana" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T272 | R342 | GS | 1 | "South Georgia and the South Sandwich Islands" violence prevention national action plan women UN | – | – |
+| T273 | R343 | GS | 2 | "South Georgia and the South Sandwich Islands" electoral system election commission results | – | LD-239-3AF1CFDAD953 |
+| T274 | R344 | GS | 3 | "South Georgia and the South Sandwich Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T275 | R345 | GS | 5 | "South Georgia and the South Sandwich Islands" beneficial ownership register legal entities incorporation | – | – |
+| T276 | R346 | GS | 6 | "South Georgia and the South Sandwich Islands" laws courts legal research judicial system library | – | – |
+| T277 | R347 | GS | 7 | "South Georgia and the South Sandwich Islands" central bank financial stability report economy | – | – |
+| T278 | R348 | GS | 8 | "South Georgia and the South Sandwich Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T279 | R349 | GS | 11 | "South Georgia and the South Sandwich Islands" railways rail transport railway network logistics assessment | – | – |
+| T280 | R350 | GS | 12 | "South Georgia and the South Sandwich Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T281 | R351 | GS | 13 | "South Georgia and the South Sandwich Islands" environmental policy biodiversity strategy pollution report | LD-239-0C845BE8CCB0 LD-239-13DA283134DB LD-239-6BF508E74A5C LD-239-B1A1F6095D09 | – |
+| T282 | R353 | GS | 19 | "South Georgia and the South Sandwich Islands" building regulations construction permit planning development control | – | – |
+| T283 | R354 | GS | 20 | "South Georgia and the South Sandwich Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T284 | R355 | GS | 21 | "South Georgia and the South Sandwich Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T285 | R356 | GS | 22 | "South Georgia and the South Sandwich Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T286 | R357 | GS | 26 | "South Georgia and the South Sandwich Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T287 | R358 | GS | 27 | "South Georgia and the South Sandwich Islands" occupational health safety laws working conditions | – | – |
+| T288 | R359 | GS | 28 | "South Georgia and the South Sandwich Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T289 | R360 | GS | 29 | "South Georgia and the South Sandwich Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T290 | R361 | GS | 30 | "South Georgia and the South Sandwich Islands" digital transformation AI strategy government | – | – |
+| T291 | R362 | BM | 8 | "Bermuda" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T292 | R363 | BM | 11 | "Bermuda" railways rail transport railway network logistics assessment | – | – |
+| T293 | R364 | BM | 12 | "Bermuda" resilient infrastructure investment transport climate risk roads | – | – |
+| T294 | R366 | BM | 22 | "Bermuda" fact checking media literacy journalism local fact-checkers | – | – |
+| T295 | R367 | BM | 28 | "Bermuda" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T296 | R368 | BM | 29 | "Bermuda" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T297 | R370 | CA | 10 | "Canada" port authority maritime transport shipping profile | LD-124-278A69F11113 LD-124-77BC731E65EB LD-124-A789F29C8AD9 | LD-124-4B4939F64D19 |
+| T298 | R372 | CA | 29 | "Canada" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T299 | R373 | US | 11 | "United States" railways rail transport railway network logistics assessment | – | – |
+| T300 | R374 | US | 13 | "United States" environmental policy biodiversity strategy pollution report | LD-840-64E85D799E1D LD-840-6558D5B3286C LD-840-C5319F965608 | – |
+| T301 | R375 | AQ | 1 | "Antarctica" violence prevention national action plan women UN | – | – |
+| T302 | R376 | AQ | 2 | "Antarctica" electoral system election commission results | LD-010-333EA411FA3A | – |
+| T303 | R377 | AQ | 3 | "Antarctica" workers rights collective bargaining strike labour law ILO | – | – |
+| T304 | R378 | AQ | 4 | "Antarctica" police crime statistics crime trends national report | – | – |
+| T305 | R379 | AQ | 5 | "Antarctica" beneficial ownership register legal entities incorporation | – | – |
+| T306 | R381 | AQ | 7 | "Antarctica" central bank financial stability report economy | – | – |
+| T307 | R382 | AQ | 10 | "Antarctica" port authority maritime transport shipping profile | – | – |
+| T308 | R383 | AQ | 11 | "Antarctica" railways rail transport railway network logistics assessment | – | – |
+| T309 | R384 | AQ | 12 | "Antarctica" resilient infrastructure investment transport climate risk roads | – | – |
+| T310 | R385 | AQ | 14 | "Antarctica" ministry of health disease surveillance public health | – | – |
+| T311 | R387 | AQ | 19 | "Antarctica" building regulations construction permit planning development control | – | – |
+| T312 | R388 | AQ | 20 | "Antarctica" public events permits outdoor gatherings assembly law notification | – | – |
+| T313 | R389 | AQ | 21 | "Antarctica" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T314 | R390 | AQ | 22 | "Antarctica" fact checking media literacy journalism local fact-checkers | – | – |
+| T315 | R391 | AQ | 24 | "Antarctica" population housing census national statistics | – | – |
+| T316 | R392 | AQ | 26 | "Antarctica" disaster risk finance insurance economic losses disasters | – | – |
+| T317 | R393 | AQ | 27 | "Antarctica" occupational health safety laws working conditions | LD-010-3797BE7DCE33 | – |
+| T318 | R394 | AQ | 28 | "Antarctica" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T319 | R395 | AQ | 29 | "Antarctica" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T320 | R396 | AQ | 30 | "Antarctica" digital transformation AI strategy government | – | – |
+| T321 | R398 | HK | 29 | "Hong Kong" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T322 | R399 | PH | 10 | "Philippines" port authority maritime transport shipping profile | LD-608-DCBA1A36FB4D LD-608-EEBD1CA8D62D | LD-608-F64C311079B8 |
+| T323 | R401 | PH | 20 | "Philippines" public events permits outdoor gatherings assembly law notification | LD-608-7A29330E3F3E | LD-608-D09E8DE91975 |
+| T324 | R402 | SG | 1 | "Singapore" violence prevention national action plan women UN | – | – |
+| T325 | R403 | SG | 26 | "Singapore" disaster risk finance insurance economic losses disasters | – | – |
+| T326 | R404 | BT | 1 | "Bhutan" violence prevention national action plan women UN | LD-064-51A175E9502C | – |
+| T327 | R406 | BT | 20 | "Bhutan" public events permits outdoor gatherings assembly law notification | LD-064-B3FCF71530C6 | LD-064-88C7BAF3B36B |
+| T328 | R407 | BT | 21 | "Bhutan" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T329 | R408 | BT | 26 | "Bhutan" disaster risk finance insurance economic losses disasters | – | – |
+| T330 | R411 | MV | 3 | "Maldives" workers rights collective bargaining strike labour law ILO | – | LD-462-267333EE6574 LD-462-D11CD01E7D79 |
+| T331 | R413 | MV | 11 | "Maldives" railways rail transport railway network logistics assessment | – | – |
+| T332 | R415 | MV | 29 | "Maldives" disaster emergency flood earthquake final report IFRC DREF | LD-462-BB865B74CEBB | – |
+| T333 | R417 | PK | 28 | "Pakistan" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T334 | R419 | LK | 5 | "Sri Lanka" beneficial ownership register legal entities incorporation | LD-144-560B3B2A9121 | – |
+| T335 | R420 | LK | 12 | "Sri Lanka" resilient infrastructure investment transport climate risk roads | LD-144-80ECC51305D8 | LD-144-1B666CAB3D89 |
+| T336 | R422 | LK | 20 | "Sri Lanka" public events permits outdoor gatherings assembly law notification | – | LD-144-DE36327FAD10 |
+| T337 | R423 | GG | 1 | "Guernsey" violence prevention national action plan women UN | – | – |
+| T338 | R424 | GG | 3 | "Guernsey" workers rights collective bargaining strike labour law ILO | – | – |
+| T339 | R425 | GG | 4 | "Guernsey" police crime statistics crime trends national report | – | – |
+| T340 | R427 | GG | 8 | "Guernsey" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T341 | R428 | GG | 11 | "Guernsey" railways rail transport railway network logistics assessment | – | – |
+| T342 | R429 | GG | 12 | "Guernsey" resilient infrastructure investment transport climate risk roads | – | – |
+| T343 | R430 | GG | 14 | "Guernsey" ministry of health disease surveillance public health | – | – |
+| T344 | R431 | GG | 15 | "Guernsey" civil protection disaster management national response plan | – | – |
+| T345 | R433 | GG | 17 | "Guernsey" trade logistics supply chain transport profile | – | – |
+| T346 | R434 | GG | 18 | "Guernsey" drinking water supply sanitation food security assessment | – | – |
+| T347 | R436 | GG | 20 | "Guernsey" public events permits outdoor gatherings assembly law notification | – | – |
+| T348 | R437 | GG | 21 | "Guernsey" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T349 | R438 | GG | 22 | "Guernsey" fact checking media literacy journalism local fact-checkers | – | – |
+| T350 | R441 | GG | 26 | "Guernsey" disaster risk finance insurance economic losses disasters | – | – |
+| T351 | R442 | GG | 28 | "Guernsey" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T352 | R443 | GG | 29 | "Guernsey" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T353 | R444 | GG | 30 | "Guernsey" digital transformation AI strategy government | LD-831-9D894FEB3E78 | – |
+| T354 | R446 | IE | 6 | "Ireland" laws courts legal research judicial system library | LD-372-30EAF988D2C6 | – |
+| T355 | R447 | IE | 12 | "Ireland" resilient infrastructure investment transport climate risk roads | – | – |
+| T356 | R449 | IE | 19 | "Ireland" building regulations construction permit planning development control | – | – |
+| T357 | R450 | IE | 22 | "Ireland" fact checking media literacy journalism local fact-checkers | – | LD-372-1A1F16B74A43 |
+| T358 | R451 | IE | 26 | "Ireland" disaster risk finance insurance economic losses disasters | – | – |
+| T359 | R452 | IE | 29 | "Ireland" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T360 | R453 | IM | 1 | "Isle of Man" violence prevention national action plan women UN | – | – |
+| T361 | R454 | IM | 6 | "Isle of Man" laws courts legal research judicial system library | LD-833-075D5BFF646C LD-833-4D0F817FF5F9 LD-833-4DDC214EAF72 LD-833-75D9B2500F50 LD-833-F491787BEE54 | – |
+| T362 | R455 | IM | 8 | "Isle of Man" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T363 | R456 | IM | 15 | "Isle of Man" civil protection disaster management national response plan | – | – |
+| T364 | R457 | IM | 18 | "Isle of Man" drinking water supply sanitation food security assessment | – | LD-833-7F23AD1B507B |
+| T365 | R458 | IM | 21 | "Isle of Man" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T366 | R459 | IM | 22 | "Isle of Man" fact checking media literacy journalism local fact-checkers | – | – |
+| T367 | R460 | IM | 26 | "Isle of Man" disaster risk finance insurance economic losses disasters | – | – |
+| T368 | R461 | IM | 28 | "Isle of Man" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T369 | R462 | IM | 29 | "Isle of Man" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T370 | R463 | JE | 1 | "Jersey" violence prevention national action plan women UN | – | – |
+| T371 | R464 | JE | 2 | "Jersey" electoral system election commission results | – | – |
+| T372 | R465 | JE | 3 | "Jersey" workers rights collective bargaining strike labour law ILO | LD-832-111CF4DEE225 | – |
+| T373 | R466 | JE | 5 | "Jersey" beneficial ownership register legal entities incorporation | – | LD-832-84075D421CD8 LD-832-89B76666603F |
+| T374 | R467 | JE | 6 | "Jersey" laws courts legal research judicial system library | LD-832-04335BA534F4 | – |
+| T375 | R468 | JE | 8 | "Jersey" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T376 | R469 | JE | 10 | "Jersey" port authority maritime transport shipping profile | LD-832-3BA8B54F7A06 | – |
+| T377 | R470 | JE | 22 | "Jersey" fact checking media literacy journalism local fact-checkers | – | – |
+| T378 | R471 | JE | 26 | "Jersey" disaster risk finance insurance economic losses disasters | – | – |
+| T379 | R473 | GB | 8 | "United Kingdom" foreign ministry diplomatic missions protocol accreditation | LD-826-9980C6B6FEFD | – |
+| T380 | R476 | GI | 4 | "Gibraltar" police crime statistics crime trends national report | – | – |
+| T381 | R478 | GI | 11 | "Gibraltar" railways rail transport railway network logistics assessment | – | LD-292-6C1563D4ACE0 |
+| T382 | R479 | GI | 12 | "Gibraltar" resilient infrastructure investment transport climate risk roads | – | – |
+| T383 | R480 | GI | 15 | "Gibraltar" civil protection disaster management national response plan | – | – |
+| T384 | R481 | GI | 17 | "Gibraltar" trade logistics supply chain transport profile | – | – |
+| T385 | R482 | GI | 20 | "Gibraltar" public events permits outdoor gatherings assembly law notification | – | – |
+| T386 | R483 | GI | 22 | "Gibraltar" fact checking media literacy journalism local fact-checkers | – | – |
+| T387 | R484 | GI | 26 | "Gibraltar" disaster risk finance insurance economic losses disasters | – | – |
+| T388 | R485 | GI | 29 | "Gibraltar" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T389 | R486 | GI | 30 | "Gibraltar" digital transformation AI strategy government | – | – |
+| T390 | R487 | MT | 10 | "Malta" port authority maritime transport shipping profile | – | – |
+| T391 | R488 | MT | 11 | "Malta" railways rail transport railway network logistics assessment | – | – |
+| T392 | R489 | MT | 12 | "Malta" resilient infrastructure investment transport climate risk roads | – | – |
+| T393 | R490 | MT | 26 | "Malta" disaster risk finance insurance economic losses disasters | – | – |
+| T394 | R491 | MT | 29 | "Malta" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T395 | R493 | AU | 10 | "Australia" port authority maritime transport shipping profile | – | LD-036-800F07B3428F |
+| T396 | R494 | AU | 26 | "Australia" disaster risk finance insurance economic losses disasters | – | – |
+| T397 | R495 | AU | 29 | "Australia" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T398 | R496 | CX | 1 | "Christmas Island" violence prevention national action plan women UN | – | – |
+| T399 | R497 | CX | 4 | "Christmas Island" police crime statistics crime trends national report | – | – |
+| T400 | R498 | CX | 5 | "Christmas Island" beneficial ownership register legal entities incorporation | – | – |
+| T401 | R499 | CX | 6 | "Christmas Island" laws courts legal research judicial system library | – | – |
+| T402 | R500 | CX | 7 | "Christmas Island" central bank financial stability report economy | – | – |
+| T403 | R501 | CX | 8 | "Christmas Island" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T404 | R502 | CX | 11 | "Christmas Island" railways rail transport railway network logistics assessment | – | – |
+| T405 | R503 | CX | 12 | "Christmas Island" resilient infrastructure investment transport climate risk roads | – | – |
+| T406 | R504 | CX | 14 | "Christmas Island" ministry of health disease surveillance public health | – | – |
+| T407 | R505 | CX | 20 | "Christmas Island" public events permits outdoor gatherings assembly law notification | LD-162-088F6D3AA9FA | – |
+| T408 | R506 | CX | 21 | "Christmas Island" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T409 | R507 | CX | 22 | "Christmas Island" fact checking media literacy journalism local fact-checkers | – | – |
+| T410 | R508 | CX | 26 | "Christmas Island" disaster risk finance insurance economic losses disasters | – | – |
+| T411 | R509 | CX | 27 | "Christmas Island" occupational health safety laws working conditions | – | LD-162-FA7E0DB56574 |
+| T412 | R510 | CX | 30 | "Christmas Island" digital transformation AI strategy government | – | – |
+| T413 | R511 | CC | 4 | "Cocos (Keeling) Islands" police crime statistics crime trends national report | – | – |
+| T414 | R512 | CC | 5 | "Cocos (Keeling) Islands" beneficial ownership register legal entities incorporation | – | – |
+| T415 | R513 | CC | 6 | "Cocos (Keeling) Islands" laws courts legal research judicial system library | – | – |
+| T416 | R514 | CC | 7 | "Cocos (Keeling) Islands" central bank financial stability report economy | – | – |
+| T417 | R515 | CC | 8 | "Cocos (Keeling) Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T418 | R516 | CC | 11 | "Cocos (Keeling) Islands" railways rail transport railway network logistics assessment | – | – |
+| T419 | R517 | CC | 12 | "Cocos (Keeling) Islands" resilient infrastructure investment transport climate risk roads | DX-166-F3AC01692CE LD-166-1489CCCF8101 | – |
+| T420 | R518 | CC | 13 | "Cocos (Keeling) Islands" environmental policy biodiversity strategy pollution report | – | – |
+| T421 | R519 | CC | 14 | "Cocos (Keeling) Islands" ministry of health disease surveillance public health | – | – |
+| T422 | R521 | CC | 19 | "Cocos (Keeling) Islands" building regulations construction permit planning development control | LD-166-0DDE55E4C288 | – |
+| T423 | R522 | CC | 20 | "Cocos (Keeling) Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T424 | R523 | CC | 21 | "Cocos (Keeling) Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T425 | R524 | CC | 22 | "Cocos (Keeling) Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T426 | R525 | CC | 26 | "Cocos (Keeling) Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T427 | R526 | CC | 27 | "Cocos (Keeling) Islands" occupational health safety laws working conditions | – | – |
+| T428 | R527 | CC | 30 | "Cocos (Keeling) Islands" digital transformation AI strategy government | – | – |
+| T429 | R528 | HM | 1 | "Heard Island and McDonald Islands" violence prevention national action plan women UN | – | – |
+| T430 | R529 | HM | 2 | "Heard Island and McDonald Islands" electoral system election commission results | – | – |
+| T431 | R530 | HM | 3 | "Heard Island and McDonald Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T432 | R531 | HM | 4 | "Heard Island and McDonald Islands" police crime statistics crime trends national report | – | – |
+| T433 | R532 | HM | 5 | "Heard Island and McDonald Islands" beneficial ownership register legal entities incorporation | – | – |
+| T434 | R533 | HM | 6 | "Heard Island and McDonald Islands" laws courts legal research judicial system library | – | – |
+| T435 | R534 | HM | 7 | "Heard Island and McDonald Islands" central bank financial stability report economy | – | – |
+| T436 | R535 | HM | 8 | "Heard Island and McDonald Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T437 | R536 | HM | 10 | "Heard Island and McDonald Islands" port authority maritime transport shipping profile | – | – |
+| T438 | R537 | HM | 11 | "Heard Island and McDonald Islands" railways rail transport railway network logistics assessment | – | – |
+| T439 | R538 | HM | 12 | "Heard Island and McDonald Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T440 | R539 | HM | 15 | "Heard Island and McDonald Islands" civil protection disaster management national response plan | – | – |
+| T441 | R541 | HM | 17 | "Heard Island and McDonald Islands" trade logistics supply chain transport profile | – | – |
+| T442 | R542 | HM | 18 | "Heard Island and McDonald Islands" drinking water supply sanitation food security assessment | – | – |
+| T443 | R543 | HM | 19 | "Heard Island and McDonald Islands" building regulations construction permit planning development control | – | – |
+| T444 | R544 | HM | 20 | "Heard Island and McDonald Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T445 | R545 | HM | 21 | "Heard Island and McDonald Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T446 | R546 | HM | 22 | "Heard Island and McDonald Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T447 | R547 | HM | 24 | "Heard Island and McDonald Islands" population housing census national statistics | – | – |
+| T448 | R548 | HM | 26 | "Heard Island and McDonald Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T449 | R549 | HM | 27 | "Heard Island and McDonald Islands" occupational health safety laws working conditions | – | – |
+| T450 | R550 | HM | 28 | "Heard Island and McDonald Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T451 | R551 | HM | 29 | "Heard Island and McDonald Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T452 | R552 | HM | 30 | "Heard Island and McDonald Islands" digital transformation AI strategy government | – | – |
+| T453 | R554 | NZ | 10 | "New Zealand" port authority maritime transport shipping profile | – | – |
+| T454 | R555 | NZ | 11 | "New Zealand" railways rail transport railway network logistics assessment | LD-554-42909DDB1675 LD-554-817B453F9E56 LD-554-B4187DE57C2F | – |
+| T455 | R556 | NF | 1 | "Norfolk Island" violence prevention national action plan women UN | – | – |
+| T456 | R557 | NF | 3 | "Norfolk Island" workers rights collective bargaining strike labour law ILO | – | – |
+| T457 | R558 | NF | 4 | "Norfolk Island" police crime statistics crime trends national report | – | – |
+| T458 | R559 | NF | 5 | "Norfolk Island" beneficial ownership register legal entities incorporation | – | – |
+| T459 | R560 | NF | 7 | "Norfolk Island" central bank financial stability report economy | – | – |
+| T460 | R561 | NF | 8 | "Norfolk Island" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T461 | R562 | NF | 11 | "Norfolk Island" railways rail transport railway network logistics assessment | – | – |
+| T462 | R563 | NF | 12 | "Norfolk Island" resilient infrastructure investment transport climate risk roads | – | – |
+| T463 | R564 | NF | 17 | "Norfolk Island" trade logistics supply chain transport profile | – | – |
+| T464 | R565 | NF | 21 | "Norfolk Island" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T465 | R566 | NF | 22 | "Norfolk Island" fact checking media literacy journalism local fact-checkers | – | – |
+| T466 | R567 | NF | 26 | "Norfolk Island" disaster risk finance insurance economic losses disasters | – | – |
+| T467 | R568 | NF | 29 | "Norfolk Island" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T468 | R569 | NF | 30 | "Norfolk Island" digital transformation AI strategy government | – | – |
+| T469 | R570 | FJ | 11 | "Fiji" railways rail transport railway network logistics assessment | – | – |
+| T470 | R571 | FJ | 20 | "Fiji" public events permits outdoor gatherings assembly law notification | LD-242-941C160D942E | LD-242-DC27C38581E5 |
+| T471 | R572 | FJ | 22 | "Fiji" fact checking media literacy journalism local fact-checkers | – | – |
+| T472 | R573 | PG | 10 | "Papua New Guinea" port authority maritime transport shipping profile | LD-598-5D72E704983B | – |
+| T473 | R575 | PG | 19 | "Papua New Guinea" building regulations construction permit planning development control | – | – |
+| T474 | R576 | PG | 20 | "Papua New Guinea" public events permits outdoor gatherings assembly law notification | – | LD-598-67942E66EE3D LD-598-CAAAA588714E |
+| T475 | R577 | SB | 6 | "Solomon Islands" laws courts legal research judicial system library | LD-090-E17B86B2D769 | – |
+| T476 | R579 | SB | 11 | "Solomon Islands" railways rail transport railway network logistics assessment | – | – |
+| T477 | R580 | SB | 20 | "Solomon Islands" public events permits outdoor gatherings assembly law notification | – | LD-090-B1F45881253C |
+| T478 | R581 | SB | 28 | "Solomon Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | LD-090-629B6DB71B8A LD-090-FC3ADBD952F9 |
+| T479 | R585 | VU | 11 | "Vanuatu" railways rail transport railway network logistics assessment | – | – |
+| T480 | R587 | VU | 20 | "Vanuatu" public events permits outdoor gatherings assembly law notification | – | LD-548-94E3FC016FCA LD-548-AFD3F9F8E63A |
+| T481 | R588 | VU | 22 | "Vanuatu" fact checking media literacy journalism local fact-checkers | – | – |
+| T482 | R589 | GU | 1 | "Guam" violence prevention national action plan women UN | – | – |
+| T483 | R590 | GU | 3 | "Guam" workers rights collective bargaining strike labour law ILO | LD-316-32DF114A3093 LD-316-C0E4ECDF0A8C | – |
+| T484 | R592 | GU | 7 | "Guam" central bank financial stability report economy | – | – |
+| T485 | R593 | GU | 8 | "Guam" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T486 | R594 | GU | 10 | "Guam" port authority maritime transport shipping profile | – | – |
+| T487 | R595 | GU | 11 | "Guam" railways rail transport railway network logistics assessment | – | – |
+| T488 | R596 | GU | 12 | "Guam" resilient infrastructure investment transport climate risk roads | – | – |
+| T489 | R598 | GU | 17 | "Guam" trade logistics supply chain transport profile | – | – |
+| T490 | R599 | GU | 20 | "Guam" public events permits outdoor gatherings assembly law notification | – | – |
+| T491 | R600 | GU | 21 | "Guam" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T492 | R601 | GU | 22 | "Guam" fact checking media literacy journalism local fact-checkers | – | – |
+| T493 | R602 | GU | 26 | "Guam" disaster risk finance insurance economic losses disasters | – | – |
+| T494 | R603 | GU | 29 | "Guam" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T495 | R604 | GU | 30 | "Guam" digital transformation AI strategy government | LD-316-7C3CB91E3A11 | – |
+| T496 | R605 | KI | 7 | "Kiribati" central bank financial stability report economy | – | – |
+| T497 | R606 | KI | 11 | "Kiribati" railways rail transport railway network logistics assessment | – | – |
+| T498 | R608 | KI | 17 | "Kiribati" trade logistics supply chain transport profile | – | – |
+| T499 | R609 | KI | 20 | "Kiribati" public events permits outdoor gatherings assembly law notification | – | LD-296-55D8169A6300 LD-296-F09FCB74079C |
+| T500 | R610 | KI | 21 | "Kiribati" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T501 | R611 | KI | 22 | "Kiribati" fact checking media literacy journalism local fact-checkers | – | – |
+| T502 | R612 | KI | 28 | "Kiribati" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T503 | R613 | MH | 1 | "Marshall Islands" violence prevention national action plan women UN | – | – |
+| T504 | R616 | MH | 11 | "Marshall Islands" railways rail transport railway network logistics assessment | – | – |
+| T505 | R617 | MH | 17 | "Marshall Islands" trade logistics supply chain transport profile | – | – |
+| T506 | R618 | MH | 19 | "Marshall Islands" building regulations construction permit planning development control | LD-584-F597F0A80D5D | – |
+| T507 | R619 | MH | 20 | "Marshall Islands" public events permits outdoor gatherings assembly law notification | – | LD-584-1929D6830208 LD-584-445A3E94B633 |
+| T508 | R620 | MH | 21 | "Marshall Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T509 | R621 | MH | 22 | "Marshall Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T510 | R622 | MH | 27 | "Marshall Islands" occupational health safety laws working conditions | – | – |
+| T511 | R623 | MH | 28 | "Marshall Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | LD-584-C900220D6CB7 |
+| T512 | R624 | FM | 3 | "Micronesia" workers rights collective bargaining strike labour law ILO | – | LD-583-A11A51C8B1CA |
+| T513 | R627 | FM | 6 | "Micronesia" laws courts legal research judicial system library | LD-583-5D79FE8214CC | – |
+| T514 | R629 | FM | 11 | "Micronesia" railways rail transport railway network logistics assessment | – | – |
+| T515 | R630 | FM | 12 | "Micronesia" resilient infrastructure investment transport climate risk roads | – | – |
+| T516 | R631 | FM | 17 | "Micronesia" trade logistics supply chain transport profile | LD-583-7CB9C896B6D3 | – |
+| T517 | R632 | FM | 19 | "Micronesia" building regulations construction permit planning development control | LD-583-4CD6B6F17570 | – |
+| T518 | R633 | FM | 20 | "Micronesia" public events permits outdoor gatherings assembly law notification | – | LD-583-136700975E54 LD-583-A11A51C8B1CA |
+| T519 | R634 | FM | 21 | "Micronesia" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T520 | R635 | FM | 22 | "Micronesia" fact checking media literacy journalism local fact-checkers | – | – |
+| T521 | R636 | FM | 26 | "Micronesia" disaster risk finance insurance economic losses disasters | – | – |
+| T522 | R637 | FM | 27 | "Micronesia" occupational health safety laws working conditions | – | – |
+| T523 | R638 | FM | 28 | "Micronesia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T524 | R639 | NR | 3 | "Nauru" workers rights collective bargaining strike labour law ILO | – | LD-520-5FF085B62112 |
+| T525 | R640 | NR | 11 | "Nauru" railways rail transport railway network logistics assessment | – | – |
+| T526 | R641 | NR | 12 | "Nauru" resilient infrastructure investment transport climate risk roads | – | – |
+| T527 | R643 | NR | 20 | "Nauru" public events permits outdoor gatherings assembly law notification | LD-520-43474862F2E5 LD-520-C8266F11606E | LD-520-5FF085B62112 |
+| T528 | R644 | NR | 21 | "Nauru" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T529 | R645 | NR | 22 | "Nauru" fact checking media literacy journalism local fact-checkers | – | – |
+| T530 | R646 | NR | 26 | "Nauru" disaster risk finance insurance economic losses disasters | – | – |
+| T531 | R647 | NR | 27 | "Nauru" occupational health safety laws working conditions | – | – |
+| T532 | R648 | NR | 28 | "Nauru" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T533 | R649 | NR | 29 | "Nauru" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T534 | R650 | MP | 1 | "Northern Mariana Islands" violence prevention national action plan women UN | – | – |
+| T535 | R651 | MP | 3 | "Northern Mariana Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T536 | R652 | MP | 4 | "Northern Mariana Islands" police crime statistics crime trends national report | – | – |
+| T537 | R653 | MP | 7 | "Northern Mariana Islands" central bank financial stability report economy | – | – |
+| T538 | R654 | MP | 8 | "Northern Mariana Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T539 | R655 | MP | 11 | "Northern Mariana Islands" railways rail transport railway network logistics assessment | – | – |
+| T540 | R656 | MP | 12 | "Northern Mariana Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T541 | R657 | MP | 14 | "Northern Mariana Islands" ministry of health disease surveillance public health | – | – |
+| T542 | R658 | MP | 20 | "Northern Mariana Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T543 | R659 | MP | 21 | "Northern Mariana Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T544 | R660 | MP | 22 | "Northern Mariana Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T545 | R661 | MP | 24 | "Northern Mariana Islands" population housing census national statistics | LD-580-655C994DE4B2 | – |
+| T546 | R662 | MP | 26 | "Northern Mariana Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T547 | R663 | MP | 27 | "Northern Mariana Islands" occupational health safety laws working conditions | – | – |
+| T548 | R664 | MP | 28 | "Northern Mariana Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T549 | R665 | MP | 30 | "Northern Mariana Islands" digital transformation AI strategy government | – | – |
+| T550 | R666 | PW | 1 | "Palau" violence prevention national action plan women UN | – | – |
+| T551 | R667 | PW | 3 | "Palau" workers rights collective bargaining strike labour law ILO | – | LD-585-BDC5BCCBE642 |
+| T552 | R668 | PW | 5 | "Palau" beneficial ownership register legal entities incorporation | – | – |
+| T553 | R669 | PW | 11 | "Palau" railways rail transport railway network logistics assessment | – | – |
+| T554 | R670 | PW | 12 | "Palau" resilient infrastructure investment transport climate risk roads | DX-585-0456D070F1E | – |
+| T555 | R671 | PW | 19 | "Palau" building regulations construction permit planning development control | LD-585-42B38AAB559A | – |
+| T556 | R672 | PW | 20 | "Palau" public events permits outdoor gatherings assembly law notification | – | LD-585-BDC5BCCBE642 LD-585-FABEC2DA27CF |
+| T557 | R673 | PW | 21 | "Palau" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T558 | R674 | PW | 22 | "Palau" fact checking media literacy journalism local fact-checkers | – | – |
+| T559 | R675 | PW | 26 | "Palau" disaster risk finance insurance economic losses disasters | – | – |
+| T560 | R676 | PW | 27 | "Palau" occupational health safety laws working conditions | – | – |
+| T561 | R677 | PW | 28 | "Palau" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T562 | R678 | UM | 1 | "United States Minor Outlying Islands" violence prevention national action plan women UN | – | – |
+| T563 | R679 | UM | 2 | "United States Minor Outlying Islands" electoral system election commission results | – | – |
+| T564 | R680 | UM | 3 | "United States Minor Outlying Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T565 | R681 | UM | 4 | "United States Minor Outlying Islands" police crime statistics crime trends national report | – | – |
+| T566 | R682 | UM | 5 | "United States Minor Outlying Islands" beneficial ownership register legal entities incorporation | – | – |
+| T567 | R683 | UM | 6 | "United States Minor Outlying Islands" laws courts legal research judicial system library | – | – |
+| T568 | R684 | UM | 7 | "United States Minor Outlying Islands" central bank financial stability report economy | – | – |
+| T569 | R685 | UM | 8 | "United States Minor Outlying Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T570 | R686 | UM | 11 | "United States Minor Outlying Islands" railways rail transport railway network logistics assessment | – | – |
+| T571 | R687 | UM | 12 | "United States Minor Outlying Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T572 | R688 | UM | 14 | "United States Minor Outlying Islands" ministry of health disease surveillance public health | – | – |
+| T573 | R689 | UM | 15 | "United States Minor Outlying Islands" civil protection disaster management national response plan | – | – |
+| T574 | R690 | UM | 16 | "United States Minor Outlying Islands" broadband market telecommunications connectivity regulator | LD-581-2420CE91DF06 | – |
+| T575 | R691 | UM | 18 | "United States Minor Outlying Islands" drinking water supply sanitation food security assessment | – | – |
+| T576 | R692 | UM | 19 | "United States Minor Outlying Islands" building regulations construction permit planning development control | – | – |
+| T577 | R693 | UM | 20 | "United States Minor Outlying Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T578 | R694 | UM | 21 | "United States Minor Outlying Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T579 | R695 | UM | 22 | "United States Minor Outlying Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T580 | R696 | UM | 23 | "United States Minor Outlying Islands" legislation official gazette laws database | – | – |
+| T581 | R697 | UM | 24 | "United States Minor Outlying Islands" population housing census national statistics | – | – |
+| T582 | R698 | UM | 25 | "United States Minor Outlying Islands" climate change adaptation vulnerability risks country profile | – | – |
+| T583 | R699 | UM | 26 | "United States Minor Outlying Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T584 | R700 | UM | 27 | "United States Minor Outlying Islands" occupational health safety laws working conditions | – | – |
+| T585 | R701 | UM | 28 | "United States Minor Outlying Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T586 | R702 | UM | 30 | "United States Minor Outlying Islands" digital transformation AI strategy government | – | – |
+| T587 | R703 | AS | 1 | "American Samoa" violence prevention national action plan women UN | – | – |
+| T588 | R704 | AS | 3 | "American Samoa" workers rights collective bargaining strike labour law ILO | LD-016-DA233963EF4F | – |
+| T589 | R705 | AS | 4 | "American Samoa" police crime statistics crime trends national report | – | – |
+| T590 | R706 | AS | 5 | "American Samoa" beneficial ownership register legal entities incorporation | – | – |
+| T591 | R707 | AS | 7 | "American Samoa" central bank financial stability report economy | – | – |
+| T592 | R708 | AS | 8 | "American Samoa" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T593 | R709 | AS | 11 | "American Samoa" railways rail transport railway network logistics assessment | – | – |
+| T594 | R710 | AS | 12 | "American Samoa" resilient infrastructure investment transport climate risk roads | – | – |
+| T595 | R713 | AS | 17 | "American Samoa" trade logistics supply chain transport profile | – | – |
+| T596 | R714 | AS | 18 | "American Samoa" drinking water supply sanitation food security assessment | – | – |
+| T597 | R715 | AS | 19 | "American Samoa" building regulations construction permit planning development control | – | – |
+| T598 | R716 | AS | 20 | "American Samoa" public events permits outdoor gatherings assembly law notification | – | – |
+| T599 | R717 | AS | 21 | "American Samoa" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T600 | R718 | AS | 22 | "American Samoa" fact checking media literacy journalism local fact-checkers | – | – |
+| T601 | R719 | AS | 26 | "American Samoa" disaster risk finance insurance economic losses disasters | – | – |
+| T602 | R720 | AS | 27 | "American Samoa" occupational health safety laws working conditions | – | – |
+| T603 | R721 | AS | 28 | "American Samoa" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T604 | R722 | AS | 30 | "American Samoa" digital transformation AI strategy government | – | – |
+| T605 | R723 | CK | 3 | "Cook Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T606 | R724 | CK | 4 | "Cook Islands" police crime statistics crime trends national report | – | – |
+| T607 | R726 | CK | 11 | "Cook Islands" railways rail transport railway network logistics assessment | – | – |
+| T608 | R727 | CK | 20 | "Cook Islands" public events permits outdoor gatherings assembly law notification | – | LD-184-DE6B92C8AEA1 |
+| T609 | R728 | CK | 22 | "Cook Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T610 | R729 | CK | 29 | "Cook Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T611 | R730 | NU | 1 | "Niue" violence prevention national action plan women UN | – | – |
+| T612 | R731 | NU | 3 | "Niue" workers rights collective bargaining strike labour law ILO | – | – |
+| T613 | R732 | NU | 4 | "Niue" police crime statistics crime trends national report | – | – |
+| T614 | R733 | NU | 6 | "Niue" laws courts legal research judicial system library | LD-570-2F57D59CCFE5 | – |
+| T615 | R734 | NU | 11 | "Niue" railways rail transport railway network logistics assessment | – | – |
+| T616 | R735 | NU | 12 | "Niue" resilient infrastructure investment transport climate risk roads | LD-570-268990C3C8D0 | LD-570-955F7F4C6484 |
+| T617 | R736 | NU | 20 | "Niue" public events permits outdoor gatherings assembly law notification | – | LD-570-6424F36673EE |
+| T618 | R737 | NU | 21 | "Niue" disinformation misinformation information integrity assessment UNESCO | – | LD-570-EC97058A7415 |
+| T619 | R738 | NU | 22 | "Niue" fact checking media literacy journalism local fact-checkers | – | – |
+| T620 | R739 | NU | 26 | "Niue" disaster risk finance insurance economic losses disasters | – | – |
+| T621 | R740 | NU | 27 | "Niue" occupational health safety laws working conditions | – | – |
+| T622 | R741 | NU | 28 | "Niue" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T623 | R742 | NU | 29 | "Niue" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T624 | R743 | PN | 1 | "Pitcairn" violence prevention national action plan women UN | – | – |
+| T625 | R744 | PN | 2 | "Pitcairn" electoral system election commission results | LD-612-4570E88E3E80 | – |
+| T626 | R745 | PN | 3 | "Pitcairn" workers rights collective bargaining strike labour law ILO | – | – |
+| T627 | R746 | PN | 4 | "Pitcairn" police crime statistics crime trends national report | – | – |
+| T628 | R747 | PN | 5 | "Pitcairn" beneficial ownership register legal entities incorporation | – | – |
+| T629 | R748 | PN | 7 | "Pitcairn" central bank financial stability report economy | – | – |
+| T630 | R749 | PN | 8 | "Pitcairn" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T631 | R750 | PN | 11 | "Pitcairn" railways rail transport railway network logistics assessment | – | – |
+| T632 | R751 | PN | 12 | "Pitcairn" resilient infrastructure investment transport climate risk roads | – | – |
+| T633 | R752 | PN | 13 | "Pitcairn" environmental policy biodiversity strategy pollution report | – | – |
+| T634 | R753 | PN | 15 | "Pitcairn" civil protection disaster management national response plan | – | – |
+| T635 | R755 | PN | 18 | "Pitcairn" drinking water supply sanitation food security assessment | – | – |
+| T636 | R756 | PN | 19 | "Pitcairn" building regulations construction permit planning development control | – | – |
+| T637 | R757 | PN | 20 | "Pitcairn" public events permits outdoor gatherings assembly law notification | – | – |
+| T638 | R758 | PN | 21 | "Pitcairn" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T639 | R759 | PN | 22 | "Pitcairn" fact checking media literacy journalism local fact-checkers | – | – |
+| T640 | R760 | PN | 26 | "Pitcairn" disaster risk finance insurance economic losses disasters | – | – |
+| T641 | R761 | PN | 27 | "Pitcairn" occupational health safety laws working conditions | – | LD-612-9A3E17E6B231 |
+| T642 | R762 | PN | 28 | "Pitcairn" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T643 | R763 | PN | 29 | "Pitcairn" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T644 | R764 | PN | 30 | "Pitcairn" digital transformation AI strategy government | – | – |
+| T645 | R765 | WS | 3 | "Samoa" workers rights collective bargaining strike labour law ILO | – | LD-882-8C331FA91C21 |
+| T646 | R767 | WS | 11 | "Samoa" railways rail transport railway network logistics assessment | – | – |
+| T647 | R769 | WS | 22 | "Samoa" fact checking media literacy journalism local fact-checkers | – | – |
+| T648 | R770 | WS | 28 | "Samoa" business continuity planning disaster recovery SMEs resilience UNDRR | – | LD-882-39687825B0A5 |
+| T649 | R771 | TK | 3 | "Tokelau" workers rights collective bargaining strike labour law ILO | LD-772-0162967AF6B9 | – |
+| T650 | R772 | TK | 4 | "Tokelau" police crime statistics crime trends national report | – | – |
+| T651 | R773 | TK | 5 | "Tokelau" beneficial ownership register legal entities incorporation | – | – |
+| T652 | R774 | TK | 7 | "Tokelau" central bank financial stability report economy | – | – |
+| T653 | R775 | TK | 11 | "Tokelau" railways rail transport railway network logistics assessment | – | – |
+| T654 | R776 | TK | 12 | "Tokelau" resilient infrastructure investment transport climate risk roads | – | – |
+| T655 | R777 | TK | 13 | "Tokelau" environmental policy biodiversity strategy pollution report | DX-772-AAAB4B4EA0C LD-772-2033F1ED7107 LD-772-65C31EC56DE1 LD-772-D348D1A7355E | – |
+| T656 | R778 | TK | 20 | "Tokelau" public events permits outdoor gatherings assembly law notification | – | – |
+| T657 | R779 | TK | 21 | "Tokelau" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T658 | R780 | TK | 22 | "Tokelau" fact checking media literacy journalism local fact-checkers | – | – |
+| T659 | R781 | TK | 26 | "Tokelau" disaster risk finance insurance economic losses disasters | – | – |
+| T660 | R782 | TK | 27 | "Tokelau" occupational health safety laws working conditions | CT-772-CDAE04665E | – |
+| T661 | R783 | TK | 28 | "Tokelau" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T662 | R784 | TK | 29 | "Tokelau" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T663 | R785 | TK | 30 | "Tokelau" digital transformation AI strategy government | – | – |
+| T664 | R789 | TO | 11 | "Tonga" railways rail transport railway network logistics assessment | – | – |
+| T665 | R791 | TO | 18 | "Tonga" drinking water supply sanitation food security assessment | – | – |
+| T666 | R792 | TO | 20 | "Tonga" public events permits outdoor gatherings assembly law notification | – | LD-776-8C5E7679ED3D LD-776-FEE11F86CD53 |
+| T667 | R793 | TO | 22 | "Tonga" fact checking media literacy journalism local fact-checkers | – | – |
+| T668 | R794 | TO | 27 | "Tonga" occupational health safety laws working conditions | LD-776-EDA107940A74 | LD-776-2C04FE7DDE69 |
+| T669 | R795 | TO | 28 | "Tonga" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T670 | R796 | TV | 3 | "Tuvalu" workers rights collective bargaining strike labour law ILO | – | – |
+| T671 | R798 | TV | 5 | "Tuvalu" beneficial ownership register legal entities incorporation | – | – |
+| T672 | R799 | TV | 11 | "Tuvalu" railways rail transport railway network logistics assessment | – | – |
+| T673 | R800 | TV | 12 | "Tuvalu" resilient infrastructure investment transport climate risk roads | – | – |
+| T674 | R801 | TV | 19 | "Tuvalu" building regulations construction permit planning development control | LD-798-74C1256E72B9 LD-798-A028DE9092E3 LD-798-E7BF66C91121 | – |
+| T675 | R802 | TV | 20 | "Tuvalu" public events permits outdoor gatherings assembly law notification | LD-798-019503DAF154 | LD-798-417B98CB6463 |
+| T676 | R803 | TV | 21 | "Tuvalu" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T677 | R804 | TV | 22 | "Tuvalu" fact checking media literacy journalism local fact-checkers | – | – |
+| T678 | R805 | TV | 26 | "Tuvalu" disaster risk finance insurance economic losses disasters | – | – |
+| T679 | R806 | TV | 27 | "Tuvalu" occupational health safety laws working conditions | – | – |
+| T680 | R807 | TV | 28 | "Tuvalu" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T681 | R808 | TV | 29 | "Tuvalu" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T682 | R810 | DZ | 12 | "Algeria" resilient infrastructure investment transport climate risk roads | – | – |
+| T683 | R812 | DZ | 19 | "Algeria" building regulations construction permit planning development control | LD-012-69C2CD9F1A9C | – |
+| T684 | R813 | DZ | 20 | "Algeria" public events permits outdoor gatherings assembly law notification | LD-012-5165C32E6463 | LD-012-9935DAF3BC1D |
+| T685 | R814 | DZ | 21 | "Algeria" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T686 | R815 | DZ | 22 | "Algeria" fact checking media literacy journalism local fact-checkers | – | – |
+| T687 | R816 | DZ | 28 | "Algeria" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T688 | R817 | DZ | 29 | "Algeria" disaster emergency flood earthquake final report IFRC DREF | CT-012-7300576DEA LD-012-D3DF37DA9712 | – |
+| T689 | R818 | MA | 10 | "Morocco" port authority maritime transport shipping profile | – | – |
+| T690 | R820 | MA | 20 | "Morocco" public events permits outdoor gatherings assembly law notification | LD-504-12EA4EC9656D LD-504-442127849F0B | LD-504-D18D46ABB27C |
+| T691 | R821 | MA | 29 | "Morocco" disaster emergency flood earthquake final report IFRC DREF | LD-504-0B20C44EA178 LD-504-36BF7B84D189 LD-504-471F1A8EA238 | – |
+| T692 | R823 | TN | 6 | "Tunisia" laws courts legal research judicial system library | LD-788-F35DCB8FE47B | – |
+| T693 | R824 | TN | 10 | "Tunisia" port authority maritime transport shipping profile | LD-788-4C490F3F35E2 | – |
+| T694 | R825 | TN | 12 | "Tunisia" resilient infrastructure investment transport climate risk roads | – | – |
+| T695 | R826 | TN | 21 | "Tunisia" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T696 | R827 | TN | 24 | "Tunisia" population housing census national statistics | LD-788-1E7175A99F3F | – |
+| T697 | R828 | TN | 28 | "Tunisia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T698 | R829 | TN | 29 | "Tunisia" disaster emergency flood earthquake final report IFRC DREF | CT-788-DDBFE91BAF LD-788-1E7911F9EAE6 | – |
+| T699 | R830 | BI | 3 | "Burundi" workers rights collective bargaining strike labour law ILO | – | LD-108-5406EB9F2DCA LD-108-76F49954147B |
+| T700 | R832 | BI | 20 | "Burundi" public events permits outdoor gatherings assembly law notification | LD-108-7EA8ACC8AC4B | LD-108-5406EB9F2DCA |
+| T701 | R834 | BI | 28 | "Burundi" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T702 | R836 | KM | 11 | "Comoros" railways rail transport railway network logistics assessment | – | – |
+| T703 | R838 | KM | 19 | "Comoros" building regulations construction permit planning development control | LD-174-0538BFD86DCF | – |
+| T704 | R839 | KM | 20 | "Comoros" public events permits outdoor gatherings assembly law notification | – | LD-174-6189B4D3FFF6 |
+| T705 | R840 | KM | 21 | "Comoros" disinformation misinformation information integrity assessment UNESCO | LD-174-20D3363DCD78 | – |
+| T706 | R841 | KM | 22 | "Comoros" fact checking media literacy journalism local fact-checkers | – | – |
+| T707 | R843 | KM | 27 | "Comoros" occupational health safety laws working conditions | – | – |
+| T708 | R844 | KM | 28 | "Comoros" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T709 | R846 | DJ | 1 | "Djibouti" violence prevention national action plan women UN | LD-262-5B5C45B3460B | – |
+| T710 | R847 | DJ | 3 | "Djibouti" workers rights collective bargaining strike labour law ILO | – | LD-262-AD9FA80AB227 |
+| T711 | R849 | DJ | 7 | "Djibouti" central bank financial stability report economy | – | LD-262-CDAABDAE43C1 |
+| T712 | R851 | DJ | 20 | "Djibouti" public events permits outdoor gatherings assembly law notification | LD-262-AC37EE5351F8 | LD-262-AD9FA80AB227 |
+| T713 | R852 | DJ | 21 | "Djibouti" disinformation misinformation information integrity assessment UNESCO | LD-262-0E63F7EC2EED | – |
+| T714 | R853 | DJ | 22 | "Djibouti" fact checking media literacy journalism local fact-checkers | – | – |
+| T715 | R855 | DJ | 28 | "Djibouti" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T716 | R856 | TF | 1 | "French Southern Territories" violence prevention national action plan women UN | – | LD-260-DF32BDDEE81B |
+| T717 | R857 | TF | 2 | "French Southern Territories" electoral system election commission results | – | – |
+| T718 | R858 | TF | 3 | "French Southern Territories" workers rights collective bargaining strike labour law ILO | – | – |
+| T719 | R859 | TF | 4 | "French Southern Territories" police crime statistics crime trends national report | – | – |
+| T720 | R860 | TF | 5 | "French Southern Territories" beneficial ownership register legal entities incorporation | – | – |
+| T721 | R861 | TF | 6 | "French Southern Territories" laws courts legal research judicial system library | – | – |
+| T722 | R862 | TF | 7 | "French Southern Territories" central bank financial stability report economy | – | – |
+| T723 | R863 | TF | 8 | "French Southern Territories" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T724 | R864 | TF | 11 | "French Southern Territories" railways rail transport railway network logistics assessment | – | – |
+| T725 | R865 | TF | 12 | "French Southern Territories" resilient infrastructure investment transport climate risk roads | – | – |
+| T726 | R866 | TF | 13 | "French Southern Territories" environmental policy biodiversity strategy pollution report | LD-260-D0B19F7C2668 | – |
+| T727 | R867 | TF | 14 | "French Southern Territories" ministry of health disease surveillance public health | – | – |
+| T728 | R869 | TF | 18 | "French Southern Territories" drinking water supply sanitation food security assessment | – | – |
+| T729 | R870 | TF | 19 | "French Southern Territories" building regulations construction permit planning development control | – | – |
+| T730 | R871 | TF | 20 | "French Southern Territories" public events permits outdoor gatherings assembly law notification | – | – |
+| T731 | R872 | TF | 21 | "French Southern Territories" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T732 | R873 | TF | 22 | "French Southern Territories" fact checking media literacy journalism local fact-checkers | – | – |
+| T733 | R874 | TF | 26 | "French Southern Territories" disaster risk finance insurance economic losses disasters | – | – |
+| T734 | R875 | TF | 27 | "French Southern Territories" occupational health safety laws working conditions | – | – |
+| T735 | R876 | TF | 28 | "French Southern Territories" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T736 | R877 | TF | 29 | "French Southern Territories" disaster emergency flood earthquake final report IFRC DREF | LD-260-76C5299F882C | – |
+| T737 | R878 | TF | 30 | "French Southern Territories" digital transformation AI strategy government | – | – |
+| T738 | R880 | MG | 5 | "Madagascar" beneficial ownership register legal entities incorporation | – | – |
+| T739 | R882 | MG | 19 | "Madagascar" building regulations construction permit planning development control | LD-450-FC5DB994FADC | – |
+| T740 | R883 | MG | 20 | "Madagascar" public events permits outdoor gatherings assembly law notification | LD-450-338EA9281B2C | LD-450-5F8DD418BDEC |
+| T741 | R884 | MG | 21 | "Madagascar" disinformation misinformation information integrity assessment UNESCO | LD-450-129772B95415 LD-450-877977FFFAE1 | – |
+| T742 | R885 | YT | 1 | "Mayotte" violence prevention national action plan women UN | LD-175-82731D6A3288 LD-175-9D2457B08E60 | LD-175-800E648E9149 LD-175-E5020C48EB38 |
+| T743 | R886 | YT | 3 | "Mayotte" workers rights collective bargaining strike labour law ILO | LD-175-3C33BFD6B6EE LD-175-53EE1A0C37D6 | – |
+| T744 | R887 | YT | 4 | "Mayotte" police crime statistics crime trends national report | – | – |
+| T745 | R889 | YT | 6 | "Mayotte" laws courts legal research judicial system library | – | – |
+| T746 | R890 | YT | 7 | "Mayotte" central bank financial stability report economy | – | – |
+| T747 | R891 | YT | 8 | "Mayotte" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T748 | R892 | YT | 11 | "Mayotte" railways rail transport railway network logistics assessment | – | – |
+| T749 | R894 | YT | 14 | "Mayotte" ministry of health disease surveillance public health | LD-175-BB8C13A7C61E | – |
+| T750 | R897 | YT | 17 | "Mayotte" trade logistics supply chain transport profile | – | – |
+| T751 | R898 | YT | 19 | "Mayotte" building regulations construction permit planning development control | – | – |
+| T752 | R899 | YT | 22 | "Mayotte" fact checking media literacy journalism local fact-checkers | – | – |
+| T753 | R901 | YT | 27 | "Mayotte" occupational health safety laws working conditions | – | – |
+| T754 | R902 | YT | 28 | "Mayotte" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T755 | R903 | YT | 29 | "Mayotte" disaster emergency flood earthquake final report IFRC DREF | – | LD-175-E2F30D52CD8D |
+| T756 | R904 | YT | 30 | "Mayotte" digital transformation AI strategy government | – | – |
+| T757 | R905 | RE | 3 | "Réunion" workers rights collective bargaining strike labour law ILO | – | – |
+| T758 | R906 | RE | 4 | "Réunion" police crime statistics crime trends national report | – | – |
+| T759 | R908 | RE | 6 | "Réunion" laws courts legal research judicial system library | – | – |
+| T760 | R909 | RE | 7 | "Réunion" central bank financial stability report economy | – | – |
+| T761 | R910 | RE | 8 | "Réunion" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T762 | R911 | RE | 11 | "Réunion" railways rail transport railway network logistics assessment | – | – |
+| T763 | R913 | RE | 14 | "Réunion" ministry of health disease surveillance public health | – | – |
+| T764 | R914 | RE | 21 | "Réunion" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T765 | R915 | RE | 22 | "Réunion" fact checking media literacy journalism local fact-checkers | – | – |
+| T766 | R916 | RE | 23 | "Réunion" legislation official gazette laws database | – | – |
+| T767 | R917 | RE | 25 | "Réunion" climate change adaptation vulnerability risks country profile | LD-638-C99E48C90A96 | – |
+| T768 | R919 | RE | 28 | "Réunion" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T769 | R920 | RE | 29 | "Réunion" disaster emergency flood earthquake final report IFRC DREF | LD-638-09B51970E7B2 LD-638-5A2ED539BAEF | – |
+| T770 | R924 | CM | 20 | "Cameroon" public events permits outdoor gatherings assembly law notification | LD-120-C159F1AEBF15 | LD-120-D460D1DEAE75 |
+| T771 | R925 | CM | 27 | "Cameroon" occupational health safety laws working conditions | – | – |
+| T772 | R926 | CM | 28 | "Cameroon" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T773 | R928 | CF | 11 | "Central African Republic" railways rail transport railway network logistics assessment | – | – |
+| T774 | R929 | CF | 12 | "Central African Republic" resilient infrastructure investment transport climate risk roads | LD-140-4E9FD6046D9B | – |
+| T775 | R932 | CF | 20 | "Central African Republic" public events permits outdoor gatherings assembly law notification | – | LD-140-7E433FA6B447 LD-140-7EAA7AA5BD7D |
+| T776 | R933 | CF | 21 | "Central African Republic" disinformation misinformation information integrity assessment UNESCO | LD-140-9E8D2CCB6DB4 | – |
+| T777 | R934 | CF | 22 | "Central African Republic" fact checking media literacy journalism local fact-checkers | – | – |
+| T778 | R936 | CF | 28 | "Central African Republic" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T779 | R937 | TD | 3 | "Chad" workers rights collective bargaining strike labour law ILO | – | LD-148-740D776AF0F6 LD-148-763F93E27041 |
+| T780 | R939 | TD | 11 | "Chad" railways rail transport railway network logistics assessment | – | – |
+| T781 | R941 | TD | 19 | "Chad" building regulations construction permit planning development control | LD-148-9B2FE1031F1C | – |
+| T782 | R942 | TD | 20 | "Chad" public events permits outdoor gatherings assembly law notification | – | LD-148-763F93E27041 |
+| T783 | R943 | TD | 21 | "Chad" disinformation misinformation information integrity assessment UNESCO | LD-148-04E796B4FC40 LD-148-7A4AD7D45E3A | – |
+| T784 | R944 | TD | 22 | "Chad" fact checking media literacy journalism local fact-checkers | – | – |
+| T785 | R945 | TD | 27 | "Chad" occupational health safety laws working conditions | – | – |
+| T786 | R946 | TD | 28 | "Chad" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T787 | R947 | TD | 29 | "Chad" disaster emergency flood earthquake final report IFRC DREF | CT-148-350AF3408B | – |
+| T788 | R948 | CG | 1 | "Congo" violence prevention national action plan women UN | – | – |
+| T789 | R950 | CG | 6 | "Congo" laws courts legal research judicial system library | LD-178-71A1A294E70F LD-178-DDD00511D2BD LD-178-EB30B8A1C43C | – |
+| T790 | R951 | CG | 8 | "Congo" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T791 | R952 | CG | 12 | "Congo" resilient infrastructure investment transport climate risk roads | – | – |
+| T792 | R953 | CG | 20 | "Congo" public events permits outdoor gatherings assembly law notification | LD-178-79BAF6BF38B6 | – |
+| T793 | R954 | CG | 21 | "Congo" disinformation misinformation information integrity assessment UNESCO | LD-178-60F987B44D48 LD-178-F82B8511E0CF | – |
+| T794 | R955 | CG | 22 | "Congo" fact checking media literacy journalism local fact-checkers | – | – |
+| T795 | R957 | CG | 26 | "Congo" disaster risk finance insurance economic losses disasters | – | LD-178-9F9D66005D1E |
+| T796 | R958 | CG | 28 | "Congo" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T797 | R959 | CG | 29 | "Congo" disaster emergency flood earthquake final report IFRC DREF | LD-178-68EE81AF164D | – |
+| T798 | R960 | CD | 3 | "Democratic Republic of the Congo" workers rights collective bargaining strike labour law ILO | LD-180-F2DA69E3C7B0 | LD-180-0E48A6BF1E31 |
+| T799 | R962 | CD | 5 | "Democratic Republic of the Congo" beneficial ownership register legal entities incorporation | – | – |
+| T800 | R963 | CD | 10 | "Democratic Republic of the Congo" port authority maritime transport shipping profile | – | – |
+| T801 | R964 | CD | 12 | "Democratic Republic of the Congo" resilient infrastructure investment transport climate risk roads | – | – |
+| T802 | R965 | CD | 20 | "Democratic Republic of the Congo" public events permits outdoor gatherings assembly law notification | LD-180-B3D8D1E1F802 | LD-180-0E48A6BF1E31 |
+| T803 | R966 | CD | 26 | "Democratic Republic of the Congo" disaster risk finance insurance economic losses disasters | – | – |
+| T804 | R967 | CD | 28 | "Democratic Republic of the Congo" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T805 | R969 | GA | 5 | "Gabon" beneficial ownership register legal entities incorporation | – | – |
+| T806 | R970 | GA | 6 | "Gabon" laws courts legal research judicial system library | LD-266-0D518F755CF3 LD-266-47E68DF7D93E | – |
+| T807 | R972 | GA | 8 | "Gabon" foreign ministry diplomatic missions protocol accreditation | LD-266-36F85397F9F1 LD-266-DCE46FE9412B | – |
+| T808 | R976 | GA | 19 | "Gabon" building regulations construction permit planning development control | LD-266-183CD12ED76B | – |
+| T809 | R977 | GA | 20 | "Gabon" public events permits outdoor gatherings assembly law notification | LD-266-ABE2E544CFBF | LD-266-E59BF3FD57EF |
+| T810 | R978 | GA | 21 | "Gabon" disinformation misinformation information integrity assessment UNESCO | LD-266-047E988B5771 LD-266-CEB1C73039C2 | – |
+| T811 | R980 | GA | 29 | "Gabon" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T812 | R982 | BJ | 5 | "Benin" beneficial ownership register legal entities incorporation | LD-204-965446B6F779 | – |
+| T813 | R983 | BJ | 7 | "Benin" central bank financial stability report economy | – | LD-204-14DA957BB005 |
+| T814 | R984 | BJ | 11 | "Benin" railways rail transport railway network logistics assessment | – | – |
+| T815 | R985 | BJ | 20 | "Benin" public events permits outdoor gatherings assembly law notification | LD-204-B5E40DEDA133 | LD-204-FE31416DD04F |
+| T816 | R986 | BJ | 21 | "Benin" disinformation misinformation information integrity assessment UNESCO | LD-204-FD7CECD1EE19 | – |
+| T817 | R987 | BJ | 22 | "Benin" fact checking media literacy journalism local fact-checkers | – | – |
+| T818 | R988 | BJ | 26 | "Benin" disaster risk finance insurance economic losses disasters | LD-204-BCC92B2F33C8 | – |
+| T819 | R989 | BJ | 28 | "Benin" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T820 | R992 | BF | 5 | "Burkina Faso" beneficial ownership register legal entities incorporation | – | – |
+| T821 | R999 | BF | 20 | "Burkina Faso" public events permits outdoor gatherings assembly law notification | LD-854-3A13056E809C | LD-854-D2E55EB8603B |
+| T822 | R1000 | BF | 22 | "Burkina Faso" fact checking media literacy journalism local fact-checkers | – | – |
+| T823 | R1001 | BF | 26 | "Burkina Faso" disaster risk finance insurance economic losses disasters | – | – |
+| T824 | R1002 | CI | 4 | "Côte d'Ivoire" police crime statistics crime trends national report | – | – |
+| T825 | R1003 | CI | 7 | "Côte d'Ivoire" central bank financial stability report economy | – | – |
+| T826 | R1005 | CI | 20 | "Côte d'Ivoire" public events permits outdoor gatherings assembly law notification | LD-384-A4BFB855DDCA | LD-384-FDA9C4D68B75 |
+| T827 | R1006 | CI | 22 | "Côte d'Ivoire" fact checking media literacy journalism local fact-checkers | – | – |
+| T828 | R1008 | CI | 28 | "Côte d'Ivoire" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T829 | R1009 | GN | 1 | "Guinea" violence prevention national action plan women UN | – | – |
+| T830 | R1011 | GN | 5 | "Guinea" beneficial ownership register legal entities incorporation | – | – |
+| T831 | R1012 | GN | 6 | "Guinea" laws courts legal research judicial system library | LD-324-EAE786ED61AF | – |
+| T832 | R1013 | GN | 11 | "Guinea" railways rail transport railway network logistics assessment | – | – |
+| T833 | R1014 | GN | 20 | "Guinea" public events permits outdoor gatherings assembly law notification | – | LD-324-010EA914EA1F LD-324-EE14B896F37E |
+| T834 | R1015 | GN | 22 | "Guinea" fact checking media literacy journalism local fact-checkers | – | LD-324-274377ADD4FE |
+| T835 | R1017 | GN | 28 | "Guinea" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T836 | R1018 | GN | 29 | "Guinea" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T837 | R1019 | ML | 5 | "Mali" beneficial ownership register legal entities incorporation | – | – |
+| T838 | R1020 | ML | 6 | "Mali" laws courts legal research judicial system library | LD-466-3D2EBF749F4C LD-466-685D4504BCED LD-466-882DFAD45BE4 | – |
+| T839 | R1023 | ML | 20 | "Mali" public events permits outdoor gatherings assembly law notification | LD-466-13A46BDB8283 | LD-466-2266E3ED57D5 |
+| T840 | R1024 | ML | 21 | "Mali" disinformation misinformation information integrity assessment UNESCO | LD-466-28A30C92A65E | – |
+| T841 | R1025 | ML | 22 | "Mali" fact checking media literacy journalism local fact-checkers | – | – |
+| T842 | R1027 | ML | 28 | "Mali" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T843 | R1028 | NE | 5 | "Niger" beneficial ownership register legal entities incorporation | – | – |
+| T844 | R1029 | NE | 6 | "Niger" laws courts legal research judicial system library | LA-562-358B3BDDDEE4 LD-562-265908A84329 LD-562-3615AF4480BC LD-562-47907299CF29 LD-562-68643A2A8505 LD-562-99CC813BB0A0 LD-562-C2B772F967B0 | – |
+| T845 | R1030 | NE | 7 | "Niger" central bank financial stability report economy | – | – |
+| T846 | R1031 | NE | 11 | "Niger" railways rail transport railway network logistics assessment | – | – |
+| T847 | R1034 | NE | 20 | "Niger" public events permits outdoor gatherings assembly law notification | – | LD-562-01ECFA5A6E1B LD-562-5306D2804A8B |
+| T848 | R1035 | NE | 22 | "Niger" fact checking media literacy journalism local fact-checkers | – | – |
+| T849 | R1036 | NE | 28 | "Niger" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T850 | R1037 | NE | 29 | "Niger" disaster emergency flood earthquake final report IFRC DREF | LD-562-542FE41E5B7D | – |
+| T851 | R1040 | SN | 11 | "Senegal" railways rail transport railway network logistics assessment | – | – |
+| T852 | R1041 | SN | 19 | "Senegal" building regulations construction permit planning development control | LD-686-5879322DDB94 | – |
+| T853 | R1042 | SN | 20 | "Senegal" public events permits outdoor gatherings assembly law notification | – | LD-686-1D1219A7CAD4 |
+| T854 | R1043 | SN | 21 | "Senegal" disinformation misinformation information integrity assessment UNESCO | LD-686-6A91C509932F LD-686-E144702CAA8B | – |
+| T855 | R1044 | SN | 22 | "Senegal" fact checking media literacy journalism local fact-checkers | – | – |
+| T856 | R1045 | SN | 24 | "Senegal" population housing census national statistics | LD-686-4F14DE1FED2A | – |
+| T857 | R1046 | SN | 28 | "Senegal" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T858 | R1047 | TG | 1 | "Togo" violence prevention national action plan women UN | – | – |
+| T859 | R1048 | TG | 3 | "Togo" workers rights collective bargaining strike labour law ILO | – | LD-768-DFE79292961F |
+| T860 | R1051 | TG | 6 | "Togo" laws courts legal research judicial system library | LD-768-FB81339FE298 | – |
+| T861 | R1053 | TG | 20 | "Togo" public events permits outdoor gatherings assembly law notification | LD-768-6F56C39EB95C LD-768-C9D04147A05A | LD-768-DFE79292961F |
+| T862 | R1054 | TG | 21 | "Togo" disinformation misinformation information integrity assessment UNESCO | LD-768-86459FE2F115 | – |
+| T863 | R1055 | TG | 22 | "Togo" fact checking media literacy journalism local fact-checkers | – | – |
+| T864 | R1057 | TG | 28 | "Togo" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T865 | R1058 | GP | 1 | "Guadeloupe" violence prevention national action plan women UN | LD-312-13165B3CFAF8 LD-312-E729395910C3 | – |
+| T866 | R1059 | GP | 4 | "Guadeloupe" police crime statistics crime trends national report | – | – |
+| T867 | R1060 | GP | 6 | "Guadeloupe" laws courts legal research judicial system library | – | – |
+| T868 | R1061 | GP | 7 | "Guadeloupe" central bank financial stability report economy | – | – |
+| T869 | R1062 | GP | 8 | "Guadeloupe" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T870 | R1063 | GP | 11 | "Guadeloupe" railways rail transport railway network logistics assessment | – | – |
+| T871 | R1066 | GP | 18 | "Guadeloupe" drinking water supply sanitation food security assessment | LD-312-38DC7017DFEE | LD-312-440F56030821 |
+| T872 | R1067 | GP | 19 | "Guadeloupe" building regulations construction permit planning development control | LD-312-EA7FAFA09F7F | – |
+| T873 | R1068 | GP | 22 | "Guadeloupe" fact checking media literacy journalism local fact-checkers | – | – |
+| T874 | R1071 | GP | 27 | "Guadeloupe" occupational health safety laws working conditions | – | – |
+| T875 | R1072 | GP | 29 | "Guadeloupe" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T876 | R1073 | GP | 30 | "Guadeloupe" digital transformation AI strategy government | – | – |
+| T877 | R1075 | HT | 6 | "Haiti" laws courts legal research judicial system library | LD-332-4550EACFC15A LD-332-4BF1D41716E1 LD-332-D17D5CE37769 LD-332-DC24A70497BA | – |
+| T878 | R1076 | HT | 11 | "Haiti" railways rail transport railway network logistics assessment | – | – |
+| T879 | R1077 | HT | 20 | "Haiti" public events permits outdoor gatherings assembly law notification | LD-332-2D7056475452 | LD-332-78B54561EA84 |
+| T880 | R1079 | HT | 22 | "Haiti" fact checking media literacy journalism local fact-checkers | – | – |
+| T881 | R1080 | HT | 27 | "Haiti" occupational health safety laws working conditions | – | – |
+| T882 | R1081 | HT | 28 | "Haiti" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T883 | R1082 | MQ | 3 | "Martinique" workers rights collective bargaining strike labour law ILO | – | – |
+| T884 | R1083 | MQ | 4 | "Martinique" police crime statistics crime trends national report | – | – |
+| T885 | R1085 | MQ | 6 | "Martinique" laws courts legal research judicial system library | – | – |
+| T886 | R1086 | MQ | 7 | "Martinique" central bank financial stability report economy | – | – |
+| T887 | R1087 | MQ | 8 | "Martinique" foreign ministry diplomatic missions protocol accreditation | – | LD-474-EAD0AAAF5755 |
+| T888 | R1088 | MQ | 11 | "Martinique" railways rail transport railway network logistics assessment | – | – |
+| T889 | R1091 | MQ | 17 | "Martinique" trade logistics supply chain transport profile | – | – |
+| T890 | R1092 | MQ | 18 | "Martinique" drinking water supply sanitation food security assessment | DX-474-B7D8BD73EA9 | – |
+| T891 | R1093 | MQ | 19 | "Martinique" building regulations construction permit planning development control | – | – |
+| T892 | R1094 | MQ | 20 | "Martinique" public events permits outdoor gatherings assembly law notification | – | – |
+| T893 | R1095 | MQ | 21 | "Martinique" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T894 | R1096 | MQ | 22 | "Martinique" fact checking media literacy journalism local fact-checkers | – | – |
+| T895 | R1098 | MQ | 27 | "Martinique" occupational health safety laws working conditions | LD-474-0456177A0D0B | – |
+| T896 | R1099 | MQ | 28 | "Martinique" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T897 | R1100 | MQ | 29 | "Martinique" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T898 | R1101 | MQ | 30 | "Martinique" digital transformation AI strategy government | – | – |
+| T899 | R1102 | BL | 1 | "Saint Barthélemy" violence prevention national action plan women UN | – | – |
+| T900 | R1103 | BL | 4 | "Saint Barthélemy" police crime statistics crime trends national report | – | – |
+| T901 | R1105 | BL | 7 | "Saint Barthélemy" central bank financial stability report economy | – | – |
+| T902 | R1106 | BL | 8 | "Saint Barthélemy" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T903 | R1107 | BL | 11 | "Saint Barthélemy" railways rail transport railway network logistics assessment | – | – |
+| T904 | R1109 | BL | 13 | "Saint Barthélemy" environmental policy biodiversity strategy pollution report | – | – |
+| T905 | R1110 | BL | 14 | "Saint Barthélemy" ministry of health disease surveillance public health | – | – |
+| T906 | R1112 | BL | 17 | "Saint Barthélemy" trade logistics supply chain transport profile | – | – |
+| T907 | R1113 | BL | 18 | "Saint Barthélemy" drinking water supply sanitation food security assessment | – | – |
+| T908 | R1114 | BL | 19 | "Saint Barthélemy" building regulations construction permit planning development control | – | – |
+| T909 | R1115 | BL | 21 | "Saint Barthélemy" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T910 | R1116 | BL | 22 | "Saint Barthélemy" fact checking media literacy journalism local fact-checkers | – | – |
+| T911 | R1117 | BL | 23 | "Saint Barthélemy" legislation official gazette laws database | LD-652-B46DE604589C | – |
+| T912 | R1118 | BL | 24 | "Saint Barthélemy" population housing census national statistics | LD-652-46804E6C0155 | – |
+| T913 | R1120 | BL | 27 | "Saint Barthélemy" occupational health safety laws working conditions | – | – |
+| T914 | R1121 | BL | 28 | "Saint Barthélemy" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T915 | R1122 | BL | 29 | "Saint Barthélemy" disaster emergency flood earthquake final report IFRC DREF | LD-652-3B3D41775642 | – |
+| T916 | R1123 | BL | 30 | "Saint Barthélemy" digital transformation AI strategy government | – | – |
+| T917 | R1124 | MF | 1 | "Saint Martin" violence prevention national action plan women UN | – | – |
+| T918 | R1125 | MF | 3 | "Saint Martin" workers rights collective bargaining strike labour law ILO | – | – |
+| T919 | R1126 | MF | 4 | "Saint Martin" police crime statistics crime trends national report | – | – |
+| T920 | R1128 | MF | 6 | "Saint Martin" laws courts legal research judicial system library | – | – |
+| T921 | R1129 | MF | 7 | "Saint Martin" central bank financial stability report economy | – | – |
+| T922 | R1130 | MF | 8 | "Saint Martin" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T923 | R1131 | MF | 11 | "Saint Martin" railways rail transport railway network logistics assessment | – | – |
+| T924 | R1132 | MF | 14 | "Saint Martin" ministry of health disease surveillance public health | – | – |
+| T925 | R1134 | MF | 17 | "Saint Martin" trade logistics supply chain transport profile | – | – |
+| T926 | R1135 | MF | 18 | "Saint Martin" drinking water supply sanitation food security assessment | LD-663-F4F1E95D613D | LD-663-ED0B3C90EDB9 |
+| T927 | R1136 | MF | 19 | "Saint Martin" building regulations construction permit planning development control | – | – |
+| T928 | R1137 | MF | 21 | "Saint Martin" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T929 | R1138 | MF | 22 | "Saint Martin" fact checking media literacy journalism local fact-checkers | – | – |
+| T930 | R1139 | MF | 23 | "Saint Martin" legislation official gazette laws database | – | – |
+| T931 | R1142 | MF | 27 | "Saint Martin" occupational health safety laws working conditions | – | – |
+| T932 | R1143 | MF | 30 | "Saint Martin" digital transformation AI strategy government | – | – |
+| T933 | R1144 | GF | 1 | "French Guiana" violence prevention national action plan women UN | LD-254-5F71503BFF5B | – |
+| T934 | R1145 | GF | 3 | "French Guiana" workers rights collective bargaining strike labour law ILO | – | – |
+| T935 | R1146 | GF | 4 | "French Guiana" police crime statistics crime trends national report | – | – |
+| T936 | R1147 | GF | 6 | "French Guiana" laws courts legal research judicial system library | – | – |
+| T937 | R1148 | GF | 7 | "French Guiana" central bank financial stability report economy | – | – |
+| T938 | R1149 | GF | 8 | "French Guiana" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T939 | R1150 | GF | 11 | "French Guiana" railways rail transport railway network logistics assessment | – | – |
+| T940 | R1151 | GF | 14 | "French Guiana" ministry of health disease surveillance public health | – | – |
+| T941 | R1152 | GF | 19 | "French Guiana" building regulations construction permit planning development control | – | – |
+| T942 | R1153 | GF | 21 | "French Guiana" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T943 | R1154 | GF | 22 | "French Guiana" fact checking media literacy journalism local fact-checkers | – | – |
+| T944 | R1156 | GF | 27 | "French Guiana" occupational health safety laws working conditions | – | – |
+| T945 | R1157 | GF | 28 | "French Guiana" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T946 | R1158 | GF | 29 | "French Guiana" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T947 | R1159 | PM | 3 | "Saint Pierre and Miquelon" workers rights collective bargaining strike labour law ILO | – | – |
+| T948 | R1160 | PM | 4 | "Saint Pierre and Miquelon" police crime statistics crime trends national report | – | – |
+| T949 | R1162 | PM | 6 | "Saint Pierre and Miquelon" laws courts legal research judicial system library | – | – |
+| T950 | R1163 | PM | 7 | "Saint Pierre and Miquelon" central bank financial stability report economy | – | – |
+| T951 | R1164 | PM | 8 | "Saint Pierre and Miquelon" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T952 | R1165 | PM | 11 | "Saint Pierre and Miquelon" railways rail transport railway network logistics assessment | – | – |
+| T953 | R1166 | PM | 12 | "Saint Pierre and Miquelon" resilient infrastructure investment transport climate risk roads | – | – |
+| T954 | R1167 | PM | 14 | "Saint Pierre and Miquelon" ministry of health disease surveillance public health | – | – |
+| T955 | R1168 | PM | 15 | "Saint Pierre and Miquelon" civil protection disaster management national response plan | LD-666-0B4EF79E9A00 | – |
+| T956 | R1170 | PM | 21 | "Saint Pierre and Miquelon" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T957 | R1171 | PM | 22 | "Saint Pierre and Miquelon" fact checking media literacy journalism local fact-checkers | – | – |
+| T958 | R1172 | PM | 23 | "Saint Pierre and Miquelon" legislation official gazette laws database | – | – |
+| T959 | R1173 | PM | 25 | "Saint Pierre and Miquelon" climate change adaptation vulnerability risks country profile | – | – |
+| T960 | R1174 | PM | 26 | "Saint Pierre and Miquelon" disaster risk finance insurance economic losses disasters | – | – |
+| T961 | R1175 | PM | 29 | "Saint Pierre and Miquelon" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T962 | R1176 | PM | 30 | "Saint Pierre and Miquelon" digital transformation AI strategy government | – | LD-666-DED0C7165834 |
+| T963 | R1177 | BE | 10 | "Belgium" port authority maritime transport shipping profile | – | – |
+| T964 | R1178 | BE | 12 | "Belgium" resilient infrastructure investment transport climate risk roads | – | – |
+| T965 | R1179 | BE | 19 | "Belgium" building regulations construction permit planning development control | – | – |
+| T966 | R1180 | BE | 22 | "Belgium" fact checking media literacy journalism local fact-checkers | – | LD-056-A6FD2E20472F |
+| T967 | R1181 | BE | 26 | "Belgium" disaster risk finance insurance economic losses disasters | – | – |
+| T968 | R1182 | BE | 28 | "Belgium" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T969 | R1183 | BE | 29 | "Belgium" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T970 | R1185 | LU | 12 | "Luxembourg" resilient infrastructure investment transport climate risk roads | – | – |
+| T971 | R1187 | LU | 22 | "Luxembourg" fact checking media literacy journalism local fact-checkers | – | – |
+| T972 | R1188 | LU | 26 | "Luxembourg" disaster risk finance insurance economic losses disasters | – | – |
+| T973 | R1189 | LU | 28 | "Luxembourg" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T974 | R1190 | LU | 29 | "Luxembourg" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T975 | R1192 | MC | 5 | "Monaco" beneficial ownership register legal entities incorporation | LD-492-C5CE136E6C34 | – |
+| T976 | R1194 | MC | 8 | "Monaco" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T977 | R1195 | MC | 11 | "Monaco" railways rail transport railway network logistics assessment | LD-492-F9AA14F20023 | – |
+| T978 | R1199 | MC | 17 | "Monaco" trade logistics supply chain transport profile | – | – |
+| T979 | R1200 | MC | 19 | "Monaco" building regulations construction permit planning development control | – | – |
+| T980 | R1201 | MC | 20 | "Monaco" public events permits outdoor gatherings assembly law notification | LD-492-5E96821DF541 | LD-492-828203658F73 |
+| T981 | R1203 | MC | 27 | "Monaco" occupational health safety laws working conditions | – | – |
+| T982 | R1204 | MC | 28 | "Monaco" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T983 | R1205 | MC | 29 | "Monaco" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T984 | R1206 | NC | 4 | "New Caledonia" police crime statistics crime trends national report | – | – |
+| T985 | R1207 | NC | 7 | "New Caledonia" central bank financial stability report economy | – | – |
+| T986 | R1208 | NC | 11 | "New Caledonia" railways rail transport railway network logistics assessment | – | – |
+| T987 | R1209 | NC | 12 | "New Caledonia" resilient infrastructure investment transport climate risk roads | – | – |
+| T988 | R1211 | NC | 19 | "New Caledonia" building regulations construction permit planning development control | – | – |
+| T989 | R1212 | NC | 21 | "New Caledonia" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T990 | R1213 | NC | 22 | "New Caledonia" fact checking media literacy journalism local fact-checkers | – | – |
+| T991 | R1214 | NC | 24 | "New Caledonia" population housing census national statistics | LD-540-5E3FCB2F2DA7 | – |
+| T992 | R1215 | NC | 26 | "New Caledonia" disaster risk finance insurance economic losses disasters | – | – |
+| T993 | R1216 | NC | 27 | "New Caledonia" occupational health safety laws working conditions | LD-540-9745CEA01E0A LD-540-A8ACC5E49A63 LD-540-E26F9923D3A2 | – |
+| T994 | R1217 | NC | 29 | "New Caledonia" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T995 | R1218 | NC | 30 | "New Caledonia" digital transformation AI strategy government | – | – |
+| T996 | R1219 | PF | 4 | "French Polynesia" police crime statistics crime trends national report | – | – |
+| T997 | R1220 | PF | 6 | "French Polynesia" laws courts legal research judicial system library | – | – |
+| T998 | R1221 | PF | 7 | "French Polynesia" central bank financial stability report economy | – | – |
+| T999 | R1222 | PF | 11 | "French Polynesia" railways rail transport railway network logistics assessment | – | – |
+| T1000 | R1223 | PF | 12 | "French Polynesia" resilient infrastructure investment transport climate risk roads | – | – |
+| T1001 | R1225 | PF | 21 | "French Polynesia" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1002 | R1226 | PF | 22 | "French Polynesia" fact checking media literacy journalism local fact-checkers | – | – |
+| T1003 | R1227 | PF | 26 | "French Polynesia" disaster risk finance insurance economic losses disasters | – | – |
+| T1004 | R1228 | PF | 28 | "French Polynesia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1005 | R1229 | PF | 29 | "French Polynesia" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1006 | R1230 | PF | 30 | "French Polynesia" digital transformation AI strategy government | – | – |
+| T1007 | R1231 | WF | 1 | "Wallis and Futuna Islands" violence prevention national action plan women UN | LD-876-3B90A853C19F LD-876-C9F9F966920A | – |
+| T1008 | R1232 | WF | 3 | "Wallis and Futuna Islands" workers rights collective bargaining strike labour law ILO | LD-876-2794AEB87CC9 | – |
+| T1009 | R1233 | WF | 4 | "Wallis and Futuna Islands" police crime statistics crime trends national report | – | – |
+| T1010 | R1235 | WF | 6 | "Wallis and Futuna Islands" laws courts legal research judicial system library | – | – |
+| T1011 | R1236 | WF | 7 | "Wallis and Futuna Islands" central bank financial stability report economy | – | – |
+| T1012 | R1237 | WF | 11 | "Wallis and Futuna Islands" railways rail transport railway network logistics assessment | – | – |
+| T1013 | R1238 | WF | 13 | "Wallis and Futuna Islands" environmental policy biodiversity strategy pollution report | LD-876-AAEE1D647E68 | – |
+| T1014 | R1239 | WF | 14 | "Wallis and Futuna Islands" ministry of health disease surveillance public health | – | – |
+| T1015 | R1240 | WF | 20 | "Wallis and Futuna Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T1016 | R1241 | WF | 21 | "Wallis and Futuna Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1017 | R1242 | WF | 22 | "Wallis and Futuna Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T1018 | R1243 | WF | 26 | "Wallis and Futuna Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T1019 | R1244 | WF | 27 | "Wallis and Futuna Islands" occupational health safety laws working conditions | – | – |
+| T1020 | R1245 | WF | 29 | "Wallis and Futuna Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1021 | R1246 | WF | 30 | "Wallis and Futuna Islands" digital transformation AI strategy government | – | – |
+| T1022 | R1247 | GQ | 1 | "Equatorial Guinea" violence prevention national action plan women UN | – | – |
+| T1023 | R1249 | GQ | 5 | "Equatorial Guinea" beneficial ownership register legal entities incorporation | LD-226-7F53B918964F | – |
+| T1024 | R1250 | GQ | 11 | "Equatorial Guinea" railways rail transport railway network logistics assessment | – | – |
+| T1025 | R1251 | GQ | 12 | "Equatorial Guinea" resilient infrastructure investment transport climate risk roads | – | – |
+| T1026 | R1253 | GQ | 17 | "Equatorial Guinea" trade logistics supply chain transport profile | – | – |
+| T1027 | R1254 | GQ | 19 | "Equatorial Guinea" building regulations construction permit planning development control | LD-226-ABE752E6263C | – |
+| T1028 | R1255 | GQ | 20 | "Equatorial Guinea" public events permits outdoor gatherings assembly law notification | LD-226-BF0D4C4F083E | LD-226-AEB2DE5A4C1F |
+| T1029 | R1256 | GQ | 21 | "Equatorial Guinea" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1030 | R1257 | GQ | 22 | "Equatorial Guinea" fact checking media literacy journalism local fact-checkers | – | – |
+| T1031 | R1258 | GQ | 26 | "Equatorial Guinea" disaster risk finance insurance economic losses disasters | – | – |
+| T1032 | R1259 | GQ | 27 | "Equatorial Guinea" occupational health safety laws working conditions | – | – |
+| T1033 | R1260 | GQ | 28 | "Equatorial Guinea" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1034 | R1261 | GQ | 29 | "Equatorial Guinea" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1035 | R1262 | CU | 3 | "Cuba" workers rights collective bargaining strike labour law ILO | – | LD-192-6D012269F0AA |
+| T1036 | R1265 | CU | 6 | "Cuba" laws courts legal research judicial system library | LD-192-185BA15ED2C2 LD-192-47A8E829C01E LD-192-6855C22B85B8 LD-192-70BD2C3744CC LD-192-A064A5A77EDD LD-192-D36D6691BA09 | – |
+| T1037 | R1266 | CU | 7 | "Cuba" central bank financial stability report economy | – | – |
+| T1038 | R1267 | CU | 10 | "Cuba" port authority maritime transport shipping profile | – | – |
+| T1039 | R1268 | CU | 11 | "Cuba" railways rail transport railway network logistics assessment | – | – |
+| T1040 | R1269 | CU | 19 | "Cuba" building regulations construction permit planning development control | LD-192-512D74B4B9D2 | – |
+| T1041 | R1270 | CU | 20 | "Cuba" public events permits outdoor gatherings assembly law notification | LD-192-9D4B6E143A2D | LD-192-6D012269F0AA |
+| T1042 | R1271 | CU | 21 | "Cuba" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1043 | R1272 | CU | 22 | "Cuba" fact checking media literacy journalism local fact-checkers | – | – |
+| T1044 | R1273 | CU | 26 | "Cuba" disaster risk finance insurance economic losses disasters | – | – |
+| T1045 | R1274 | CU | 27 | "Cuba" occupational health safety laws working conditions | – | – |
+| T1046 | R1275 | CU | 28 | "Cuba" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1047 | R1277 | DO | 11 | "Dominican Republic" railways rail transport railway network logistics assessment | – | – |
+| T1048 | R1278 | DO | 12 | "Dominican Republic" resilient infrastructure investment transport climate risk roads | LD-214-34250DFDAB1D | – |
+| T1049 | R1279 | DO | 20 | "Dominican Republic" public events permits outdoor gatherings assembly law notification | – | LD-214-B9BB1E3FEF8B LD-214-BC7D247BB951 |
+| T1050 | R1280 | DO | 24 | "Dominican Republic" population housing census national statistics | LD-214-38659E5B3735 | – |
+| T1051 | R1281 | DO | 29 | "Dominican Republic" disaster emergency flood earthquake final report IFRC DREF | CT-214-8BCA799285 LD-214-36C4A2A487B4 | – |
+| T1052 | R1282 | PR | 5 | "Puerto Rico" beneficial ownership register legal entities incorporation | – | – |
+| T1053 | R1283 | PR | 7 | "Puerto Rico" central bank financial stability report economy | – | – |
+| T1054 | R1284 | PR | 8 | "Puerto Rico" foreign ministry diplomatic missions protocol accreditation | – | LD-630-97FE2D8626E3 |
+| T1055 | R1285 | PR | 11 | "Puerto Rico" railways rail transport railway network logistics assessment | – | – |
+| T1056 | R1286 | PR | 20 | "Puerto Rico" public events permits outdoor gatherings assembly law notification | – | – |
+| T1057 | R1287 | PR | 21 | "Puerto Rico" disinformation misinformation information integrity assessment UNESCO | LA-630-A5D3D4C9D3FB | – |
+| T1058 | R1288 | CR | 1 | "Costa Rica" violence prevention national action plan women UN | LD-188-3AF4C8F04F6E LD-188-F2E7B1FE5CF8 | – |
+| T1059 | R1289 | CR | 5 | "Costa Rica" beneficial ownership register legal entities incorporation | – | – |
+| T1060 | R1290 | CR | 10 | "Costa Rica" port authority maritime transport shipping profile | DX-188-4137C727A78 DX-188-C179577276E | – |
+| T1061 | R1291 | CR | 11 | "Costa Rica" railways rail transport railway network logistics assessment | – | – |
+| T1062 | R1293 | SV | 4 | "El Salvador" police crime statistics crime trends national report | – | – |
+| T1063 | R1294 | SV | 5 | "El Salvador" beneficial ownership register legal entities incorporation | – | – |
+| T1064 | R1295 | SV | 7 | "El Salvador" central bank financial stability report economy | – | – |
+| T1065 | R1296 | SV | 11 | "El Salvador" railways rail transport railway network logistics assessment | – | – |
+| T1066 | R1298 | SV | 21 | "El Salvador" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1067 | R1299 | SV | 22 | "El Salvador" fact checking media literacy journalism local fact-checkers | – | – |
+| T1068 | R1300 | SV | 27 | "El Salvador" occupational health safety laws working conditions | LD-222-2D3988E4B3D7 LD-222-76D52CC19A3B | – |
+| T1069 | R1301 | GT | 10 | "Guatemala" port authority maritime transport shipping profile | – | – |
+| T1070 | R1302 | GT | 11 | "Guatemala" railways rail transport railway network logistics assessment | LD-320-82E9DFECA704 | – |
+| T1071 | R1304 | GT | 22 | "Guatemala" fact checking media literacy journalism local fact-checkers | – | LD-320-D4864BC0FA4A |
+| T1072 | R1306 | HN | 10 | "Honduras" port authority maritime transport shipping profile | – | – |
+| T1073 | R1308 | HN | 19 | "Honduras" building regulations construction permit planning development control | – | – |
+| T1074 | R1309 | HN | 20 | "Honduras" public events permits outdoor gatherings assembly law notification | – | LD-340-4F6411FCC366 |
+| T1075 | R1310 | HN | 29 | "Honduras" disaster emergency flood earthquake final report IFRC DREF | LD-340-2E0B25FBAF3D | – |
+| T1076 | R1313 | NI | 5 | "Nicaragua" beneficial ownership register legal entities incorporation | – | LD-558-E59FAD82BCDB |
+| T1077 | R1314 | NI | 10 | "Nicaragua" port authority maritime transport shipping profile | – | – |
+| T1078 | R1315 | NI | 11 | "Nicaragua" railways rail transport railway network logistics assessment | – | – |
+| T1079 | R1317 | NI | 19 | "Nicaragua" building regulations construction permit planning development control | LD-558-71947CAE5EC9 LD-558-84AEFC281CDB | – |
+| T1080 | R1318 | NI | 20 | "Nicaragua" public events permits outdoor gatherings assembly law notification | LD-558-4FC2815C13BD | LD-558-40DF1BC62C50 |
+| T1081 | R1319 | NI | 21 | "Nicaragua" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1082 | R1320 | NI | 28 | "Nicaragua" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1083 | R1321 | PA | 5 | "Panama" beneficial ownership register legal entities incorporation | – | – |
+| T1084 | R1322 | PA | 19 | "Panama" building regulations construction permit planning development control | LD-591-6AF84E5A23A4 | – |
+| T1085 | R1323 | PA | 22 | "Panama" fact checking media literacy journalism local fact-checkers | – | – |
+| T1086 | R1325 | AR | 26 | "Argentina" disaster risk finance insurance economic losses disasters | – | – |
+| T1087 | R1326 | AR | 27 | "Argentina" occupational health safety laws working conditions | – | – |
+| T1088 | R1327 | AR | 28 | "Argentina" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1089 | R1330 | BO | 12 | "Bolivia" resilient infrastructure investment transport climate risk roads | LD-068-45AF306456B4 | – |
+| T1090 | R1331 | BO | 19 | "Bolivia" building regulations construction permit planning development control | LD-068-D9270211A195 | – |
+| T1091 | R1332 | BO | 20 | "Bolivia" public events permits outdoor gatherings assembly law notification | LD-068-C9A034FCC677 | LD-068-1862591BD45C |
+| T1092 | R1335 | BO | 27 | "Bolivia" occupational health safety laws working conditions | LD-068-7F15D4860699 | – |
+| T1093 | R1337 | CL | 19 | "Chile" building regulations construction permit planning development control | LD-152-E64F9219556C | – |
+| T1094 | R1339 | CO | 10 | "Colombia" port authority maritime transport shipping profile | – | – |
+| T1095 | R1340 | CO | 26 | "Colombia" disaster risk finance insurance economic losses disasters | – | – |
+| T1096 | R1343 | EC | 29 | "Ecuador" disaster emergency flood earthquake final report IFRC DREF | LD-218-4F4BDB71EB60 LD-218-C6F29084185A | – |
+| T1097 | R1345 | PY | 5 | "Paraguay" beneficial ownership register legal entities incorporation | – | LD-600-949B5EC72F79 |
+| T1098 | R1346 | PY | 10 | "Paraguay" port authority maritime transport shipping profile | – | LD-600-3BDCA235A631 |
+| T1099 | R1347 | PY | 11 | "Paraguay" railways rail transport railway network logistics assessment | – | – |
+| T1100 | R1349 | PY | 28 | "Paraguay" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1101 | R1351 | PE | 12 | "Peru" resilient infrastructure investment transport climate risk roads | LD-604-339CAAFF05E6 | – |
+| T1102 | R1353 | UY | 5 | "Uruguay" beneficial ownership register legal entities incorporation | – | LD-858-453ED755B001 |
+| T1103 | R1354 | UY | 19 | "Uruguay" building regulations construction permit planning development control | LD-858-7E44EF741CF0 LD-858-D7D0393C6332 | – |
+| T1104 | R1355 | UY | 26 | "Uruguay" disaster risk finance insurance economic losses disasters | – | – |
+| T1105 | R1356 | UY | 29 | "Uruguay" disaster emergency flood earthquake final report IFRC DREF | LD-858-F962D20184DC | – |
+| T1106 | R1360 | VE | 6 | "Venezuela" laws courts legal research judicial system library | LA-862-61D30C9BE03F LD-862-4074C8FF6D49 LD-862-A0FFD5EDF2A7 | – |
+| T1107 | R1361 | VE | 7 | "Venezuela" central bank financial stability report economy | – | LD-862-BFDD616F941F |
+| T1108 | R1362 | VE | 10 | "Venezuela" port authority maritime transport shipping profile | – | – |
+| T1109 | R1363 | VE | 11 | "Venezuela" railways rail transport railway network logistics assessment | – | – |
+| T1110 | R1365 | VE | 20 | "Venezuela" public events permits outdoor gatherings assembly law notification | LD-862-3B577B30FD14 | LD-862-5D1CECA2E759 |
+| T1111 | R1366 | VE | 21 | "Venezuela" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1112 | R1367 | VE | 22 | "Venezuela" fact checking media literacy journalism local fact-checkers | – | – |
+| T1113 | R1368 | VE | 24 | "Venezuela" population housing census national statistics | – | – |
+| T1114 | R1369 | VE | 26 | "Venezuela" disaster risk finance insurance economic losses disasters | – | – |
+| T1115 | R1370 | VE | 28 | "Venezuela" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1116 | R1371 | ES | 19 | "Spain" building regulations construction permit planning development control | LD-724-1845907027E0 | – |
+| T1117 | R1376 | MZ | 10 | "Mozambique" port authority maritime transport shipping profile | – | – |
+| T1118 | R1379 | MZ | 20 | "Mozambique" public events permits outdoor gatherings assembly law notification | LD-508-E7A7C0603FB4 | LD-508-DC4A7B467AEF |
+| T1119 | R1380 | MZ | 22 | "Mozambique" fact checking media literacy journalism local fact-checkers | – | – |
+| T1120 | R1381 | MZ | 28 | "Mozambique" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1121 | R1382 | AO | 6 | "Angola" laws courts legal research judicial system library | LD-024-629DF9689823 LD-024-C47296FFB3BA LD-024-D406A8DA8456 LD-024-E5FEFE208B7A LD-024-ED01F3EA5263 | – |
+| T1122 | R1383 | AO | 10 | "Angola" port authority maritime transport shipping profile | LD-024-10DDB645779C | – |
+| T1123 | R1384 | AO | 12 | "Angola" resilient infrastructure investment transport climate risk roads | – | – |
+| T1124 | R1387 | AO | 20 | "Angola" public events permits outdoor gatherings assembly law notification | – | LD-024-4EB54A4DCA72 |
+| T1125 | R1388 | AO | 22 | "Angola" fact checking media literacy journalism local fact-checkers | – | – |
+| T1126 | R1389 | AO | 28 | "Angola" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1127 | R1390 | ST | 3 | "Sao Tome and Principe" workers rights collective bargaining strike labour law ILO | – | LD-678-226E167CE74E |
+| T1128 | R1392 | ST | 7 | "Sao Tome and Principe" central bank financial stability report economy | – | – |
+| T1129 | R1393 | ST | 11 | "Sao Tome and Principe" railways rail transport railway network logistics assessment | – | – |
+| T1130 | R1395 | ST | 19 | "Sao Tome and Principe" building regulations construction permit planning development control | – | – |
+| T1131 | R1396 | ST | 20 | "Sao Tome and Principe" public events permits outdoor gatherings assembly law notification | LD-678-1EF719C38738 | LD-678-226E167CE74E |
+| T1132 | R1397 | ST | 21 | "Sao Tome and Principe" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1133 | R1398 | ST | 22 | "Sao Tome and Principe" fact checking media literacy journalism local fact-checkers | – | – |
+| T1134 | R1399 | ST | 26 | "Sao Tome and Principe" disaster risk finance insurance economic losses disasters | – | – |
+| T1135 | R1400 | ST | 27 | "Sao Tome and Principe" occupational health safety laws working conditions | – | – |
+| T1136 | R1401 | ST | 28 | "Sao Tome and Principe" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1137 | R1402 | ST | 29 | "Sao Tome and Principe" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1138 | R1403 | CV | 3 | "Cabo Verde" workers rights collective bargaining strike labour law ILO | – | LD-132-C4B6991CD4B5 |
+| T1139 | R1404 | CV | 5 | "Cabo Verde" beneficial ownership register legal entities incorporation | – | – |
+| T1140 | R1405 | CV | 6 | "Cabo Verde" laws courts legal research judicial system library | – | – |
+| T1141 | R1406 | CV | 11 | "Cabo Verde" railways rail transport railway network logistics assessment | – | – |
+| T1142 | R1407 | CV | 19 | "Cabo Verde" building regulations construction permit planning development control | – | – |
+| T1143 | R1408 | CV | 20 | "Cabo Verde" public events permits outdoor gatherings assembly law notification | – | LD-132-C4B6991CD4B5 LD-132-E4D2AB06E50E |
+| T1144 | R1409 | CV | 22 | "Cabo Verde" fact checking media literacy journalism local fact-checkers | – | – |
+| T1145 | R1412 | GW | 5 | "Guinea-Bissau" beneficial ownership register legal entities incorporation | LD-624-B282B427AF3A | LD-624-408724C6C347 |
+| T1146 | R1413 | GW | 10 | "Guinea-Bissau" port authority maritime transport shipping profile | LD-624-B43C3DFBDDA1 | – |
+| T1147 | R1414 | GW | 11 | "Guinea-Bissau" railways rail transport railway network logistics assessment | – | – |
+| T1148 | R1415 | GW | 12 | "Guinea-Bissau" resilient infrastructure investment transport climate risk roads | – | – |
+| T1149 | R1418 | GW | 19 | "Guinea-Bissau" building regulations construction permit planning development control | LD-624-F776A79D7BC2 | – |
+| T1150 | R1419 | GW | 20 | "Guinea-Bissau" public events permits outdoor gatherings assembly law notification | LD-624-84CF0E3C37E1 | LD-624-49A27A7E352F |
+| T1151 | R1420 | GW | 22 | "Guinea-Bissau" fact checking media literacy journalism local fact-checkers | – | – |
+| T1152 | R1422 | GW | 27 | "Guinea-Bissau" occupational health safety laws working conditions | – | – |
+| T1153 | R1423 | GW | 29 | "Guinea-Bissau" disaster emergency flood earthquake final report IFRC DREF | SP-624-E14B0F79CD58 | – |
+| T1154 | R1424 | GW | 30 | "Guinea-Bissau" digital transformation AI strategy government | – | – |
+| T1155 | R1426 | BR | 29 | "Brazil" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1156 | R1429 | TL | 11 | "Timor-Leste" railways rail transport railway network logistics assessment | – | – |
+| T1157 | R1430 | TL | 20 | "Timor-Leste" public events permits outdoor gatherings assembly law notification | LD-626-EE91A6581005 | LD-626-68915ACE4B09 |
+| T1158 | R1431 | TL | 21 | "Timor-Leste" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1159 | R1433 | PT | 10 | "Portugal" port authority maritime transport shipping profile | LD-620-86BE268D1D21 LD-620-D046AE2F54D1 | – |
+| T1160 | R1436 | PT | 26 | "Portugal" disaster risk finance insurance economic losses disasters | – | – |
+| T1161 | R1437 | PT | 28 | "Portugal" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1162 | R1440 | EG | 29 | "Egypt" disaster emergency flood earthquake final report IFRC DREF | LD-818-25D97DA9C4AA | LD-818-1154261B8719 |
+| T1163 | R1442 | LY | 20 | "Libya" public events permits outdoor gatherings assembly law notification | – | LD-434-8097F12B7421 LD-434-F5CE60ECCFB1 |
+| T1164 | R1443 | LY | 26 | "Libya" disaster risk finance insurance economic losses disasters | – | LD-434-F2B09D19A569 |
+| T1165 | R1446 | SD | 19 | "Sudan" building regulations construction permit planning development control | LD-729-FB4318E6EF54 | – |
+| T1166 | R1447 | SD | 20 | "Sudan" public events permits outdoor gatherings assembly law notification | LD-729-40BC79C31575 | LD-729-7BCC68277317 |
+| T1167 | R1448 | SD | 21 | "Sudan" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1168 | R1449 | SD | 28 | "Sudan" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1169 | R1450 | EH | 1 | "Western Sahara" violence prevention national action plan women UN | – | – |
+| T1170 | R1451 | EH | 2 | "Western Sahara" electoral system election commission results | – | – |
+| T1171 | R1452 | EH | 3 | "Western Sahara" workers rights collective bargaining strike labour law ILO | – | – |
+| T1172 | R1453 | EH | 4 | "Western Sahara" police crime statistics crime trends national report | – | – |
+| T1173 | R1454 | EH | 5 | "Western Sahara" beneficial ownership register legal entities incorporation | – | – |
+| T1174 | R1455 | EH | 6 | "Western Sahara" laws courts legal research judicial system library | – | – |
+| T1175 | R1456 | EH | 7 | "Western Sahara" central bank financial stability report economy | – | – |
+| T1176 | R1457 | EH | 8 | "Western Sahara" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1177 | R1458 | EH | 11 | "Western Sahara" railways rail transport railway network logistics assessment | – | – |
+| T1178 | R1459 | EH | 12 | "Western Sahara" resilient infrastructure investment transport climate risk roads | – | – |
+| T1179 | R1460 | EH | 13 | "Western Sahara" environmental policy biodiversity strategy pollution report | – | – |
+| T1180 | R1461 | EH | 14 | "Western Sahara" ministry of health disease surveillance public health | – | – |
+| T1181 | R1462 | EH | 15 | "Western Sahara" civil protection disaster management national response plan | – | – |
+| T1182 | R1463 | EH | 16 | "Western Sahara" broadband market telecommunications connectivity regulator | LD-732-D5D3F5EEB839 | – |
+| T1183 | R1464 | EH | 18 | "Western Sahara" drinking water supply sanitation food security assessment | – | – |
+| T1184 | R1465 | EH | 19 | "Western Sahara" building regulations construction permit planning development control | – | – |
+| T1185 | R1466 | EH | 20 | "Western Sahara" public events permits outdoor gatherings assembly law notification | – | – |
+| T1186 | R1467 | EH | 21 | "Western Sahara" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1187 | R1468 | EH | 22 | "Western Sahara" fact checking media literacy journalism local fact-checkers | – | – |
+| T1188 | R1469 | EH | 26 | "Western Sahara" disaster risk finance insurance economic losses disasters | – | – |
+| T1189 | R1470 | EH | 27 | "Western Sahara" occupational health safety laws working conditions | – | – |
+| T1190 | R1471 | EH | 28 | "Western Sahara" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1191 | R1472 | EH | 29 | "Western Sahara" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1192 | R1473 | EH | 30 | "Western Sahara" digital transformation AI strategy government | – | – |
+| T1193 | R1475 | MR | 5 | "Mauritania" beneficial ownership register legal entities incorporation | LD-478-A362E58CCD28 | – |
+| T1194 | R1476 | MR | 10 | "Mauritania" port authority maritime transport shipping profile | – | – |
+| T1195 | R1478 | MR | 20 | "Mauritania" public events permits outdoor gatherings assembly law notification | LD-478-FF82C1627356 | LD-478-9F1492D61F2F |
+| T1196 | R1479 | MR | 21 | "Mauritania" disinformation misinformation information integrity assessment UNESCO | LD-478-BC94AB6CE24E | – |
+| T1197 | R1480 | MR | 28 | "Mauritania" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1198 | R1481 | MR | 29 | "Mauritania" disaster emergency flood earthquake final report IFRC DREF | LD-478-2101E9822104 LD-478-A48180F1B7F1 | – |
+| T1199 | R1484 | BH | 20 | "Bahrain" public events permits outdoor gatherings assembly law notification | LD-048-2940CF73E959 | LD-048-32DDA1FA7214 |
+| T1200 | R1485 | BH | 22 | "Bahrain" fact checking media literacy journalism local fact-checkers | – | – |
+| T1201 | R1486 | BH | 26 | "Bahrain" disaster risk finance insurance economic losses disasters | – | – |
+| T1202 | R1487 | BH | 28 | "Bahrain" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1203 | R1489 | IQ | 5 | "Iraq" beneficial ownership register legal entities incorporation | – | – |
+| T1204 | R1491 | IQ | 12 | "Iraq" resilient infrastructure investment transport climate risk roads | – | – |
+| T1205 | R1492 | IQ | 20 | "Iraq" public events permits outdoor gatherings assembly law notification | LD-368-9BFEB9806543 | LD-368-D0BB64E8950C |
+| T1206 | R1495 | JO | 12 | "Jordan" resilient infrastructure investment transport climate risk roads | – | – |
+| T1207 | R1496 | JO | 19 | "Jordan" building regulations construction permit planning development control | LD-400-47EC596A3F20 | – |
+| T1208 | R1497 | JO | 20 | "Jordan" public events permits outdoor gatherings assembly law notification | LD-400-F99106069D8E | LD-400-2ADB0D4BD9A4 |
+| T1209 | R1498 | JO | 29 | "Jordan" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1210 | R1500 | KW | 10 | "Kuwait" port authority maritime transport shipping profile | – | – |
+| T1211 | R1501 | KW | 11 | "Kuwait" railways rail transport railway network logistics assessment | – | – |
+| T1212 | R1502 | KW | 12 | "Kuwait" resilient infrastructure investment transport climate risk roads | – | – |
+| T1213 | R1503 | KW | 19 | "Kuwait" building regulations construction permit planning development control | – | – |
+| T1214 | R1504 | KW | 20 | "Kuwait" public events permits outdoor gatherings assembly law notification | LD-414-B06473F87C77 | LD-414-B3A2B62A0988 |
+| T1215 | R1505 | KW | 21 | "Kuwait" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1216 | R1506 | KW | 22 | "Kuwait" fact checking media literacy journalism local fact-checkers | – | – |
+| T1217 | R1507 | KW | 29 | "Kuwait" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1218 | R1508 | LB | 3 | "Lebanon" workers rights collective bargaining strike labour law ILO | – | LD-422-388173C9960B |
+| T1219 | R1510 | LB | 10 | "Lebanon" port authority maritime transport shipping profile | LD-422-A014964412DA LD-422-BAAC87D208E0 | – |
+| T1220 | R1511 | LB | 11 | "Lebanon" railways rail transport railway network logistics assessment | – | – |
+| T1221 | R1513 | LB | 20 | "Lebanon" public events permits outdoor gatherings assembly law notification | LD-422-C907A0D79E7A | LD-422-388173C9960B |
+| T1222 | R1514 | LB | 24 | "Lebanon" population housing census national statistics | LD-422-801581E02E32 | LD-422-81BE4F97C08F |
+| T1223 | R1515 | LB | 26 | "Lebanon" disaster risk finance insurance economic losses disasters | – | LD-422-8142A7477D28 LD-422-94A5750B11F8 LD-422-C3E737910704 LD-422-DF47048E8455 |
+| T1224 | R1516 | OM | 12 | "Oman" resilient infrastructure investment transport climate risk roads | – | – |
+| T1225 | R1517 | OM | 21 | "Oman" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1226 | R1518 | OM | 22 | "Oman" fact checking media literacy journalism local fact-checkers | – | – |
+| T1227 | R1519 | OM | 26 | "Oman" disaster risk finance insurance economic losses disasters | – | – |
+| T1228 | R1520 | OM | 29 | "Oman" disaster emergency flood earthquake final report IFRC DREF | – | LD-512-B91D8CAA8818 |
+| T1229 | R1521 | QA | 1 | "Qatar" violence prevention national action plan women UN | – | – |
+| T1230 | R1524 | QA | 12 | "Qatar" resilient infrastructure investment transport climate risk roads | – | – |
+| T1231 | R1526 | QA | 18 | "Qatar" drinking water supply sanitation food security assessment | – | – |
+| T1232 | R1527 | QA | 21 | "Qatar" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1233 | R1528 | QA | 24 | "Qatar" population housing census national statistics | LD-634-2240D3036070 LD-634-715D54125AB4 LD-634-DC9543072F96 LD-634-F48F6324DCB9 | – |
+| T1234 | R1529 | QA | 26 | "Qatar" disaster risk finance insurance economic losses disasters | – | – |
+| T1235 | R1531 | SA | 20 | "Saudi Arabia" public events permits outdoor gatherings assembly law notification | LD-682-4434969BCAF0 | LD-682-489DAE339DC2 LD-682-62BAE333CD62 LD-682-F207384D85EE |
+| T1236 | R1532 | SA | 22 | "Saudi Arabia" fact checking media literacy journalism local fact-checkers | LD-682-FA40DA6ED5B0 | – |
+| T1237 | R1533 | SA | 29 | "Saudi Arabia" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1238 | R1534 | PS | 3 | "Palestine" workers rights collective bargaining strike labour law ILO | – | LD-275-A3333D927690 |
+| T1239 | R1535 | PS | 4 | "Palestine" police crime statistics crime trends national report | – | – |
+| T1240 | R1536 | PS | 5 | "Palestine" beneficial ownership register legal entities incorporation | – | – |
+| T1241 | R1537 | PS | 8 | "Palestine" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1242 | R1538 | PS | 11 | "Palestine" railways rail transport railway network logistics assessment | – | – |
+| T1243 | R1539 | PS | 19 | "Palestine" building regulations construction permit planning development control | LD-275-DA065E0DC374 | – |
+| T1244 | R1540 | PS | 20 | "Palestine" public events permits outdoor gatherings assembly law notification | LD-275-93F0BD9A62E7 | – |
+| T1245 | R1541 | PS | 26 | "Palestine" disaster risk finance insurance economic losses disasters | – | – |
+| T1246 | R1542 | PS | 28 | "Palestine" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1247 | R1543 | SY | 3 | "Syria" workers rights collective bargaining strike labour law ILO | – | LD-760-809E36EE8050 |
+| T1248 | R1545 | SY | 5 | "Syria" beneficial ownership register legal entities incorporation | – | – |
+| T1249 | R1546 | SY | 10 | "Syria" port authority maritime transport shipping profile | – | – |
+| T1250 | R1548 | SY | 19 | "Syria" building regulations construction permit planning development control | LD-760-1CFA0B7B802A | – |
+| T1251 | R1549 | SY | 21 | "Syria" disinformation misinformation information integrity assessment UNESCO | LD-760-11F109E1ACFE | – |
+| T1252 | R1550 | SY | 24 | "Syria" population housing census national statistics | – | – |
+| T1253 | R1551 | SY | 26 | "Syria" disaster risk finance insurance economic losses disasters | – | – |
+| T1254 | R1552 | SY | 28 | "Syria" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1255 | R1555 | AE | 10 | "United Arab Emirates" port authority maritime transport shipping profile | LD-784-F9D751E99113 | – |
+| T1256 | R1558 | AE | 22 | "United Arab Emirates" fact checking media literacy journalism local fact-checkers | – | – |
+| T1257 | R1559 | AE | 26 | "United Arab Emirates" disaster risk finance insurance economic losses disasters | – | – |
+| T1258 | R1561 | YE | 10 | "Yemen" port authority maritime transport shipping profile | – | – |
+| T1259 | R1562 | YE | 11 | "Yemen" railways rail transport railway network logistics assessment | – | – |
+| T1260 | R1564 | YE | 19 | "Yemen" building regulations construction permit planning development control | LD-887-B8333135CC9D | – |
+| T1261 | R1565 | YE | 20 | "Yemen" public events permits outdoor gatherings assembly law notification | LD-887-F5C16698FF15 | LD-887-D136A0BC9AB1 |
+| T1262 | R1566 | YE | 21 | "Yemen" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1263 | R1567 | YE | 26 | "Yemen" disaster risk finance insurance economic losses disasters | – | – |
+| T1264 | R1568 | YE | 28 | "Yemen" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1265 | R1571 | NL | 26 | "Netherlands" disaster risk finance insurance economic losses disasters | – | – |
+| T1266 | R1572 | NL | 28 | "Netherlands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1267 | R1573 | AW | 1 | "Aruba" violence prevention national action plan women UN | – | – |
+| T1268 | R1574 | AW | 3 | "Aruba" workers rights collective bargaining strike labour law ILO | LD-533-BFAF016A6E50 | – |
+| T1269 | R1575 | AW | 4 | "Aruba" police crime statistics crime trends national report | – | – |
+| T1270 | R1576 | AW | 8 | "Aruba" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1271 | R1577 | AW | 11 | "Aruba" railways rail transport railway network logistics assessment | – | – |
+| T1272 | R1578 | AW | 13 | "Aruba" environmental policy biodiversity strategy pollution report | LD-533-AA0DD5A66614 | – |
+| T1273 | R1579 | AW | 18 | "Aruba" drinking water supply sanitation food security assessment | – | – |
+| T1274 | R1580 | AW | 20 | "Aruba" public events permits outdoor gatherings assembly law notification | – | – |
+| T1275 | R1581 | AW | 22 | "Aruba" fact checking media literacy journalism local fact-checkers | – | – |
+| T1276 | R1582 | AW | 24 | "Aruba" population housing census national statistics | – | – |
+| T1277 | R1584 | AW | 27 | "Aruba" occupational health safety laws working conditions | – | – |
+| T1278 | R1585 | AW | 28 | "Aruba" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1279 | R1586 | BQ | 2 | "Bonaire" electoral system election commission results | – | – |
+| T1280 | R1588 | BQ | 4 | "Bonaire" police crime statistics crime trends national report | – | – |
+| T1281 | R1590 | BQ | 6 | "Bonaire" laws courts legal research judicial system library | – | – |
+| T1282 | R1591 | BQ | 7 | "Bonaire" central bank financial stability report economy | – | – |
+| T1283 | R1592 | BQ | 8 | "Bonaire" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1284 | R1593 | BQ | 11 | "Bonaire" railways rail transport railway network logistics assessment | – | – |
+| T1285 | R1594 | BQ | 13 | "Bonaire" environmental policy biodiversity strategy pollution report | – | – |
+| T1286 | R1596 | BQ | 17 | "Bonaire" trade logistics supply chain transport profile | – | – |
+| T1287 | R1597 | BQ | 19 | "Bonaire" building regulations construction permit planning development control | – | – |
+| T1288 | R1598 | BQ | 20 | "Bonaire" public events permits outdoor gatherings assembly law notification | – | – |
+| T1289 | R1599 | BQ | 21 | "Bonaire" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1290 | R1600 | BQ | 22 | "Bonaire" fact checking media literacy journalism local fact-checkers | – | – |
+| T1291 | R1601 | BQ | 24 | "Bonaire" population housing census national statistics | – | – |
+| T1292 | R1603 | BQ | 27 | "Bonaire" occupational health safety laws working conditions | – | – |
+| T1293 | R1604 | BQ | 28 | "Bonaire" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1294 | R1605 | BQ | 30 | "Bonaire" digital transformation AI strategy government | – | – |
+| T1295 | R1606 | CW | 1 | "Curaçao" violence prevention national action plan women UN | – | – |
+| T1296 | R1607 | CW | 3 | "Curaçao" workers rights collective bargaining strike labour law ILO | – | – |
+| T1297 | R1608 | CW | 4 | "Curaçao" police crime statistics crime trends national report | – | – |
+| T1298 | R1609 | CW | 6 | "Curaçao" laws courts legal research judicial system library | – | – |
+| T1299 | R1610 | CW | 8 | "Curaçao" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1300 | R1611 | CW | 11 | "Curaçao" railways rail transport railway network logistics assessment | – | – |
+| T1301 | R1612 | CW | 12 | "Curaçao" resilient infrastructure investment transport climate risk roads | – | – |
+| T1302 | R1613 | CW | 13 | "Curaçao" environmental policy biodiversity strategy pollution report | LD-531-20225D380B65 LD-531-C7A6ED927DBF | – |
+| T1303 | R1615 | CW | 18 | "Curaçao" drinking water supply sanitation food security assessment | – | – |
+| T1304 | R1616 | CW | 19 | "Curaçao" building regulations construction permit planning development control | – | – |
+| T1305 | R1617 | CW | 21 | "Curaçao" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1306 | R1618 | CW | 24 | "Curaçao" population housing census national statistics | LD-531-1A3ECC4F8879 LD-531-1BBCAF616F83 | LD-531-18BE79139789 |
+| T1307 | R1619 | CW | 26 | "Curaçao" disaster risk finance insurance economic losses disasters | – | – |
+| T1308 | R1620 | CW | 27 | "Curaçao" occupational health safety laws working conditions | – | – |
+| T1309 | R1621 | SR | 1 | "Suriname" violence prevention national action plan women UN | – | – |
+| T1310 | R1622 | SR | 5 | "Suriname" beneficial ownership register legal entities incorporation | LD-740-B3535AF12C98 | LD-740-5849B1B4CF77 |
+| T1311 | R1623 | SR | 8 | "Suriname" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1312 | R1624 | SR | 10 | "Suriname" port authority maritime transport shipping profile | – | – |
+| T1313 | R1625 | SR | 11 | "Suriname" railways rail transport railway network logistics assessment | – | – |
+| T1314 | R1627 | SR | 20 | "Suriname" public events permits outdoor gatherings assembly law notification | LD-740-0BAF77347515 | LD-740-D02CE086A148 |
+| T1315 | R1628 | SR | 21 | "Suriname" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1316 | R1629 | SR | 28 | "Suriname" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1317 | R1631 | AT | 19 | "Austria" building regulations construction permit planning development control | LD-040-03729FDBB028 LD-040-A3A74C9AF857 LD-040-B4C39A42F8E2 LD-040-F73E61AEB4AB | – |
+| T1318 | R1632 | AT | 26 | "Austria" disaster risk finance insurance economic losses disasters | – | – |
+| T1319 | R1633 | AT | 29 | "Austria" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1320 | R1636 | DE | 28 | "Germany" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1321 | R1641 | CH | 10 | "Switzerland" port authority maritime transport shipping profile | – | – |
+| T1322 | R1642 | CH | 19 | "Switzerland" building regulations construction permit planning development control | LD-756-B1FAA9330552 | – |
+| T1323 | R1643 | KZ | 6 | "Kazakhstan" laws courts legal research judicial system library | LD-398-0A6857A73E98 LD-398-83E55877A674 | – |
+| T1324 | R1644 | KZ | 20 | "Kazakhstan" public events permits outdoor gatherings assembly law notification | LD-398-241E45F4BB2D | LD-398-0269922E56CD LD-398-D2761115167D |
+| T1325 | R1646 | KZ | 28 | "Kazakhstan" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1326 | R1647 | KG | 5 | "Kyrgyzstan" beneficial ownership register legal entities incorporation | – | – |
+| T1327 | R1648 | KG | 7 | "Kyrgyzstan" central bank financial stability report economy | – | – |
+| T1328 | R1649 | KG | 12 | "Kyrgyzstan" resilient infrastructure investment transport climate risk roads | LD-417-9C3758E12CEF | – |
+| T1329 | R1650 | KG | 20 | "Kyrgyzstan" public events permits outdoor gatherings assembly law notification | LD-417-4328C9483C99 LD-417-454393BD0ED8 | LD-417-FC5AD39E9CA5 |
+| T1330 | R1651 | KG | 21 | "Kyrgyzstan" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1331 | R1652 | KG | 26 | "Kyrgyzstan" disaster risk finance insurance economic losses disasters | LD-417-683E9C44096B | – |
+| T1332 | R1654 | KG | 28 | "Kyrgyzstan" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1333 | R1655 | KG | 29 | "Kyrgyzstan" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1334 | R1658 | TJ | 11 | "Tajikistan" railways rail transport railway network logistics assessment | – | – |
+| T1335 | R1659 | TJ | 19 | "Tajikistan" building regulations construction permit planning development control | – | – |
+| T1336 | R1660 | TJ | 20 | "Tajikistan" public events permits outdoor gatherings assembly law notification | LD-762-18B8D0DB4B79 LD-762-21F9A0F3AE59 | LD-762-74304FE4B196 |
+| T1337 | R1661 | TJ | 21 | "Tajikistan" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1338 | R1662 | TJ | 28 | "Tajikistan" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1339 | R1664 | TM | 5 | "Turkmenistan" beneficial ownership register legal entities incorporation | – | LD-795-C75E09D169E6 |
+| T1340 | R1666 | TM | 21 | "Turkmenistan" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1341 | R1667 | UZ | 10 | "Uzbekistan" port authority maritime transport shipping profile | – | – |
+| T1342 | R1669 | UZ | 28 | "Uzbekistan" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1343 | R1670 | UZ | 29 | "Uzbekistan" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1344 | R1672 | BY | 5 | "Belarus" beneficial ownership register legal entities incorporation | – | – |
+| T1345 | R1673 | BY | 6 | "Belarus" laws courts legal research judicial system library | LD-112-048BFEBAEA6A LD-112-4EC5F64E7EB1 LD-112-4F35551F0936 LD-112-96FEFA8E971E LD-112-D0210DFEA215 LD-112-DB018843871B | – |
+| T1346 | R1676 | BY | 19 | "Belarus" building regulations construction permit planning development control | – | – |
+| T1347 | R1677 | BY | 20 | "Belarus" public events permits outdoor gatherings assembly law notification | – | LD-112-72173C1A3BE3 |
+| T1348 | R1678 | BY | 21 | "Belarus" disinformation misinformation information integrity assessment UNESCO | LD-112-1EC68CF7E638 | LD-112-C9C151B6355D LD-112-D8B9A78AC8E1 |
+| T1349 | R1681 | BY | 29 | "Belarus" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1350 | R1682 | RU | 22 | "Russia" fact checking media literacy journalism local fact-checkers | – | – |
+| T1351 | R1685 | IT | 19 | "Italy" building regulations construction permit planning development control | LD-380-7D78B23448CD | – |
+| T1352 | R1687 | VA | 5 | "Holy See" beneficial ownership register legal entities incorporation | – | – |
+| T1353 | R1689 | VA | 13 | "Holy See" environmental policy biodiversity strategy pollution report | – | – |
+| T1354 | R1691 | VA | 16 | "Holy See" broadband market telecommunications connectivity regulator | – | – |
+| T1355 | R1692 | VA | 18 | "Holy See" drinking water supply sanitation food security assessment | – | LD-336-8286E1959272 |
+| T1356 | R1693 | VA | 19 | "Holy See" building regulations construction permit planning development control | – | – |
+| T1357 | R1694 | VA | 20 | "Holy See" public events permits outdoor gatherings assembly law notification | – | LD-336-56FAE120EE02 |
+| T1358 | R1696 | VA | 28 | "Holy See" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1359 | R1697 | VA | 29 | "Holy See" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1360 | R1698 | SM | 1 | "San Marino" violence prevention national action plan women UN | – | – |
+| T1361 | R1701 | SM | 6 | "San Marino" laws courts legal research judicial system library | LD-674-0C0B7FFB4547 LD-674-53DA2975374B LD-674-A1CB02D54BE0 LD-674-AEE9D14CCB8C RG-674-8625F9CB2296 | – |
+| T1362 | R1702 | SM | 8 | "San Marino" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1363 | R1703 | SM | 11 | "San Marino" railways rail transport railway network logistics assessment | – | – |
+| T1364 | R1704 | SM | 12 | "San Marino" resilient infrastructure investment transport climate risk roads | – | – |
+| T1365 | R1706 | SM | 17 | "San Marino" trade logistics supply chain transport profile | – | – |
+| T1366 | R1707 | SM | 19 | "San Marino" building regulations construction permit planning development control | – | – |
+| T1367 | R1708 | SM | 20 | "San Marino" public events permits outdoor gatherings assembly law notification | LD-674-563FD1CA9681 | LD-674-4D2685D2CC58 |
+| T1368 | R1709 | SM | 22 | "San Marino" fact checking media literacy journalism local fact-checkers | – | – |
+| T1369 | R1712 | SM | 28 | "San Marino" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1370 | R1713 | SM | 29 | "San Marino" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1371 | R1717 | NO | 10 | "Norway" port authority maritime transport shipping profile | – | – |
+| T1372 | R1718 | NO | 12 | "Norway" resilient infrastructure investment transport climate risk roads | – | – |
+| T1373 | R1719 | NO | 21 | "Norway" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1374 | R1720 | NO | 22 | "Norway" fact checking media literacy journalism local fact-checkers | – | – |
+| T1375 | R1721 | NO | 26 | "Norway" disaster risk finance insurance economic losses disasters | – | – |
+| T1376 | R1722 | NO | 29 | "Norway" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1377 | R1723 | BV | 1 | "Bouvet Island" violence prevention national action plan women UN | – | – |
+| T1378 | R1724 | BV | 2 | "Bouvet Island" electoral system election commission results | – | – |
+| T1379 | R1725 | BV | 3 | "Bouvet Island" workers rights collective bargaining strike labour law ILO | – | – |
+| T1380 | R1726 | BV | 4 | "Bouvet Island" police crime statistics crime trends national report | – | – |
+| T1381 | R1727 | BV | 5 | "Bouvet Island" beneficial ownership register legal entities incorporation | – | – |
+| T1382 | R1728 | BV | 6 | "Bouvet Island" laws courts legal research judicial system library | – | – |
+| T1383 | R1729 | BV | 7 | "Bouvet Island" central bank financial stability report economy | – | – |
+| T1384 | R1730 | BV | 8 | "Bouvet Island" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1385 | R1731 | BV | 11 | "Bouvet Island" railways rail transport railway network logistics assessment | – | – |
+| T1386 | R1732 | BV | 12 | "Bouvet Island" resilient infrastructure investment transport climate risk roads | – | – |
+| T1387 | R1733 | BV | 14 | "Bouvet Island" ministry of health disease surveillance public health | – | – |
+| T1388 | R1734 | BV | 15 | "Bouvet Island" civil protection disaster management national response plan | – | – |
+| T1389 | R1736 | BV | 18 | "Bouvet Island" drinking water supply sanitation food security assessment | – | – |
+| T1390 | R1737 | BV | 19 | "Bouvet Island" building regulations construction permit planning development control | – | – |
+| T1391 | R1738 | BV | 20 | "Bouvet Island" public events permits outdoor gatherings assembly law notification | – | – |
+| T1392 | R1739 | BV | 21 | "Bouvet Island" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1393 | R1740 | BV | 22 | "Bouvet Island" fact checking media literacy journalism local fact-checkers | – | – |
+| T1394 | R1741 | BV | 24 | "Bouvet Island" population housing census national statistics | – | – |
+| T1395 | R1742 | BV | 26 | "Bouvet Island" disaster risk finance insurance economic losses disasters | – | – |
+| T1396 | R1743 | BV | 27 | "Bouvet Island" occupational health safety laws working conditions | – | – |
+| T1397 | R1744 | BV | 28 | "Bouvet Island" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1398 | R1745 | BV | 29 | "Bouvet Island" disaster emergency flood earthquake final report IFRC DREF | LD-074-1CB2548B5002 LD-074-1E86675C8EB7 | – |
+| T1399 | R1746 | BV | 30 | "Bouvet Island" digital transformation AI strategy government | – | – |
+| T1400 | R1747 | SJ | 1 | "Svalbard and Jan Mayen Islands" violence prevention national action plan women UN | – | – |
+| T1401 | R1748 | SJ | 2 | "Svalbard and Jan Mayen Islands" electoral system election commission results | – | – |
+| T1402 | R1749 | SJ | 3 | "Svalbard and Jan Mayen Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T1403 | R1750 | SJ | 4 | "Svalbard and Jan Mayen Islands" police crime statistics crime trends national report | – | – |
+| T1404 | R1751 | SJ | 5 | "Svalbard and Jan Mayen Islands" beneficial ownership register legal entities incorporation | – | – |
+| T1405 | R1752 | SJ | 6 | "Svalbard and Jan Mayen Islands" laws courts legal research judicial system library | – | – |
+| T1406 | R1753 | SJ | 7 | "Svalbard and Jan Mayen Islands" central bank financial stability report economy | – | – |
+| T1407 | R1754 | SJ | 8 | "Svalbard and Jan Mayen Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1408 | R1755 | SJ | 11 | "Svalbard and Jan Mayen Islands" railways rail transport railway network logistics assessment | – | – |
+| T1409 | R1756 | SJ | 12 | "Svalbard and Jan Mayen Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T1410 | R1757 | SJ | 14 | "Svalbard and Jan Mayen Islands" ministry of health disease surveillance public health | – | – |
+| T1411 | R1758 | SJ | 16 | "Svalbard and Jan Mayen Islands" broadband market telecommunications connectivity regulator | – | – |
+| T1412 | R1759 | SJ | 17 | "Svalbard and Jan Mayen Islands" trade logistics supply chain transport profile | – | – |
+| T1413 | R1760 | SJ | 19 | "Svalbard and Jan Mayen Islands" building regulations construction permit planning development control | – | – |
+| T1414 | R1761 | SJ | 20 | "Svalbard and Jan Mayen Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T1415 | R1762 | SJ | 21 | "Svalbard and Jan Mayen Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1416 | R1763 | SJ | 22 | "Svalbard and Jan Mayen Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T1417 | R1764 | SJ | 23 | "Svalbard and Jan Mayen Islands" legislation official gazette laws database | – | – |
+| T1418 | R1765 | SJ | 25 | "Svalbard and Jan Mayen Islands" climate change adaptation vulnerability risks country profile | – | – |
+| T1419 | R1766 | SJ | 26 | "Svalbard and Jan Mayen Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T1420 | R1767 | SJ | 27 | "Svalbard and Jan Mayen Islands" occupational health safety laws working conditions | – | – |
+| T1421 | R1768 | SJ | 28 | "Svalbard and Jan Mayen Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1422 | R1769 | SJ | 29 | "Svalbard and Jan Mayen Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1423 | R1770 | SJ | 30 | "Svalbard and Jan Mayen Islands" digital transformation AI strategy government | – | – |
+| T1424 | R1771 | DK | 1 | "Denmark" violence prevention national action plan women UN | – | – |
+| T1425 | R1773 | DK | 11 | "Denmark" railways rail transport railway network logistics assessment | LD-208-A81093508170 | – |
+| T1426 | R1776 | DK | 21 | "Denmark" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1427 | R1777 | DK | 22 | "Denmark" fact checking media literacy journalism local fact-checkers | – | LD-208-90FE0B8A3332 |
+| T1428 | R1778 | DK | 26 | "Denmark" disaster risk finance insurance economic losses disasters | – | – |
+| T1429 | R1779 | DK | 28 | "Denmark" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1430 | R1780 | DK | 29 | "Denmark" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1431 | R1781 | GL | 3 | "Greenland" workers rights collective bargaining strike labour law ILO | LD-304-C54E3FDF037C | – |
+| T1432 | R1783 | GL | 6 | "Greenland" laws courts legal research judicial system library | LD-304-2CAFB0EDEB21 LD-304-5F54FA9698F2 LD-304-692D238088EE | – |
+| T1433 | R1784 | GL | 7 | "Greenland" central bank financial stability report economy | – | – |
+| T1434 | R1785 | GL | 8 | "Greenland" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1435 | R1786 | GL | 10 | "Greenland" port authority maritime transport shipping profile | – | – |
+| T1436 | R1787 | GL | 11 | "Greenland" railways rail transport railway network logistics assessment | – | – |
+| T1437 | R1788 | GL | 12 | "Greenland" resilient infrastructure investment transport climate risk roads | – | – |
+| T1438 | R1791 | GL | 19 | "Greenland" building regulations construction permit planning development control | – | – |
+| T1439 | R1792 | GL | 20 | "Greenland" public events permits outdoor gatherings assembly law notification | – | – |
+| T1440 | R1793 | GL | 21 | "Greenland" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1441 | R1794 | GL | 22 | "Greenland" fact checking media literacy journalism local fact-checkers | – | – |
+| T1442 | R1795 | GL | 24 | "Greenland" population housing census national statistics | – | – |
+| T1443 | R1796 | GL | 26 | "Greenland" disaster risk finance insurance economic losses disasters | – | – |
+| T1444 | R1797 | GL | 28 | "Greenland" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1445 | R1798 | GL | 29 | "Greenland" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1446 | R1799 | GL | 30 | "Greenland" digital transformation AI strategy government | – | – |
+| T1447 | R1800 | FO | 1 | "Faroe Islands" violence prevention national action plan women UN | – | – |
+| T1448 | R1801 | FO | 4 | "Faroe Islands" police crime statistics crime trends national report | – | – |
+| T1449 | R1803 | FO | 7 | "Faroe Islands" central bank financial stability report economy | – | – |
+| T1450 | R1804 | FO | 11 | "Faroe Islands" railways rail transport railway network logistics assessment | – | – |
+| T1451 | R1805 | FO | 12 | "Faroe Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T1452 | R1806 | FO | 13 | "Faroe Islands" environmental policy biodiversity strategy pollution report | – | – |
+| T1453 | R1807 | FO | 14 | "Faroe Islands" ministry of health disease surveillance public health | – | – |
+| T1454 | R1808 | FO | 15 | "Faroe Islands" civil protection disaster management national response plan | – | – |
+| T1455 | R1809 | FO | 16 | "Faroe Islands" broadband market telecommunications connectivity regulator | LD-234-9121ADE85EC6 | – |
+| T1456 | R1810 | FO | 18 | "Faroe Islands" drinking water supply sanitation food security assessment | – | – |
+| T1457 | R1811 | FO | 19 | "Faroe Islands" building regulations construction permit planning development control | – | – |
+| T1458 | R1812 | FO | 20 | "Faroe Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T1459 | R1813 | FO | 21 | "Faroe Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1460 | R1814 | FO | 22 | "Faroe Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T1461 | R1817 | FO | 26 | "Faroe Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T1462 | R1818 | FO | 27 | "Faroe Islands" occupational health safety laws working conditions | – | – |
+| T1463 | R1819 | FO | 28 | "Faroe Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1464 | R1820 | FO | 29 | "Faroe Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1465 | R1821 | FO | 30 | "Faroe Islands" digital transformation AI strategy government | – | – |
+| T1466 | R1824 | SE | 11 | "Sweden" railways rail transport railway network logistics assessment | LD-752-7C51DC93B1ED | – |
+| T1467 | R1825 | SE | 12 | "Sweden" resilient infrastructure investment transport climate risk roads | – | – |
+| T1468 | R1827 | SE | 18 | "Sweden" drinking water supply sanitation food security assessment | – | – |
+| T1469 | R1829 | SE | 26 | "Sweden" disaster risk finance insurance economic losses disasters | – | – |
+| T1470 | R1830 | SE | 29 | "Sweden" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1471 | R1831 | AX | 1 | "Åland Islands" violence prevention national action plan women UN | – | – |
+| T1472 | R1832 | AX | 2 | "Åland Islands" electoral system election commission results | – | – |
+| T1473 | R1833 | AX | 3 | "Åland Islands" workers rights collective bargaining strike labour law ILO | – | – |
+| T1474 | R1834 | AX | 4 | "Åland Islands" police crime statistics crime trends national report | – | – |
+| T1475 | R1835 | AX | 5 | "Åland Islands" beneficial ownership register legal entities incorporation | – | – |
+| T1476 | R1836 | AX | 6 | "Åland Islands" laws courts legal research judicial system library | – | – |
+| T1477 | R1837 | AX | 7 | "Åland Islands" central bank financial stability report economy | – | – |
+| T1478 | R1838 | AX | 8 | "Åland Islands" foreign ministry diplomatic missions protocol accreditation | – | – |
+| T1479 | R1839 | AX | 11 | "Åland Islands" railways rail transport railway network logistics assessment | – | – |
+| T1480 | R1840 | AX | 12 | "Åland Islands" resilient infrastructure investment transport climate risk roads | – | – |
+| T1481 | R1841 | AX | 13 | "Åland Islands" environmental policy biodiversity strategy pollution report | – | – |
+| T1482 | R1842 | AX | 14 | "Åland Islands" ministry of health disease surveillance public health | – | – |
+| T1483 | R1843 | AX | 15 | "Åland Islands" civil protection disaster management national response plan | – | – |
+| T1484 | R1845 | AX | 19 | "Åland Islands" building regulations construction permit planning development control | – | – |
+| T1485 | R1846 | AX | 20 | "Åland Islands" public events permits outdoor gatherings assembly law notification | – | – |
+| T1486 | R1847 | AX | 21 | "Åland Islands" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1487 | R1848 | AX | 22 | "Åland Islands" fact checking media literacy journalism local fact-checkers | – | – |
+| T1488 | R1849 | AX | 26 | "Åland Islands" disaster risk finance insurance economic losses disasters | – | – |
+| T1489 | R1850 | AX | 27 | "Åland Islands" occupational health safety laws working conditions | – | – |
+| T1490 | R1851 | AX | 28 | "Åland Islands" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1491 | R1852 | AX | 29 | "Åland Islands" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1492 | R1853 | AX | 30 | "Åland Islands" digital transformation AI strategy government | – | – |
+| T1493 | R1854 | ET | 5 | "Ethiopia" beneficial ownership register legal entities incorporation | – | LD-231-4D05FD5D0014 |
+| T1494 | R1855 | ET | 20 | "Ethiopia" public events permits outdoor gatherings assembly law notification | LD-231-2E65CE425D7F | LD-231-64E4D8DD685E |
+| T1495 | R1856 | ET | 28 | "Ethiopia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1496 | R1857 | SO | 11 | "Somalia" railways rail transport railway network logistics assessment | – | – |
+| T1497 | R1858 | SO | 12 | "Somalia" resilient infrastructure investment transport climate risk roads | LD-706-FFAF7D501150 | LD-706-AD6B42B60165 |
+| T1498 | R1859 | SO | 20 | "Somalia" public events permits outdoor gatherings assembly law notification | LD-706-769C82B2547C | LD-706-45A5442CF4E6 |
+| T1499 | R1860 | SO | 21 | "Somalia" disinformation misinformation information integrity assessment UNESCO | LD-706-3127BEC68FA1 | – |
+| T1500 | R1861 | SO | 22 | "Somalia" fact checking media literacy journalism local fact-checkers | – | – |
+| T1501 | R1862 | SO | 28 | "Somalia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1502 | R1863 | TZ | 20 | "Tanzania" public events permits outdoor gatherings assembly law notification | LD-834-102A4F6E664A | LD-834-809FEBA56B49 |
+| T1503 | R1865 | CN | 4 | "China" police crime statistics crime trends national report | – | – |
+| T1504 | R1866 | CN | 12 | "China" resilient infrastructure investment transport climate risk roads | – | – |
+| T1505 | R1867 | CN | 19 | "China" building regulations construction permit planning development control | LD-156-BEFCC8037491 | – |
+| T1506 | R1868 | MO | 1 | "Macao" violence prevention national action plan women UN | – | – |
+| T1507 | R1869 | MO | 6 | "Macao" laws courts legal research judicial system library | LD-446-C169687F0EA9 | – |
+| T1508 | R1871 | MO | 19 | "Macao" building regulations construction permit planning development control | – | – |
+| T1509 | R1872 | MO | 21 | "Macao" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1510 | R1873 | MO | 22 | "Macao" fact checking media literacy journalism local fact-checkers | – | – |
+| T1511 | R1874 | MO | 26 | "Macao" disaster risk finance insurance economic losses disasters | – | – |
+| T1512 | R1875 | MO | 29 | "Macao" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1513 | R1876 | KP | 1 | "Democratic People's Republic of Korea" violence prevention national action plan women UN | – | – |
+| T1514 | R1877 | KP | 3 | "Democratic People's Republic of Korea" workers rights collective bargaining strike labour law ILO | – | LD-408-694BF0F28332 |
+| T1515 | R1878 | KP | 4 | "Democratic People's Republic of Korea" police crime statistics crime trends national report | – | – |
+| T1516 | R1879 | KP | 5 | "Democratic People's Republic of Korea" beneficial ownership register legal entities incorporation | – | – |
+| T1517 | R1880 | KP | 7 | "Democratic People's Republic of Korea" central bank financial stability report economy | – | – |
+| T1518 | R1881 | KP | 11 | "Democratic People's Republic of Korea" railways rail transport railway network logistics assessment | – | – |
+| T1519 | R1882 | KP | 12 | "Democratic People's Republic of Korea" resilient infrastructure investment transport climate risk roads | – | – |
+| T1520 | R1883 | KP | 17 | "Democratic People's Republic of Korea" trade logistics supply chain transport profile | – | – |
+| T1521 | R1884 | KP | 19 | "Democratic People's Republic of Korea" building regulations construction permit planning development control | – | – |
+| T1522 | R1885 | KP | 20 | "Democratic People's Republic of Korea" public events permits outdoor gatherings assembly law notification | – | LD-408-24F9135B803F LD-408-694BF0F28332 |
+| T1523 | R1886 | KP | 21 | "Democratic People's Republic of Korea" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1524 | R1887 | KP | 22 | "Democratic People's Republic of Korea" fact checking media literacy journalism local fact-checkers | – | – |
+| T1525 | R1888 | KP | 26 | "Democratic People's Republic of Korea" disaster risk finance insurance economic losses disasters | – | – |
+| T1526 | R1889 | KP | 27 | "Democratic People's Republic of Korea" occupational health safety laws working conditions | – | – |
+| T1527 | R1890 | KP | 28 | "Democratic People's Republic of Korea" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1528 | R1891 | KP | 29 | "Democratic People's Republic of Korea" disaster emergency flood earthquake final report IFRC DREF | LD-408-2DFB3AB077A1 LD-408-4C4CAABDA5F4 | – |
+| T1529 | R1892 | JP | 20 | "Japan" public events permits outdoor gatherings assembly law notification | LD-392-862547ADB62C | LD-392-B154F02A8701 |
+| T1530 | R1893 | JP | 29 | "Japan" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1531 | R1894 | MN | 20 | "Mongolia" public events permits outdoor gatherings assembly law notification | LD-496-75BAD4E887BB | LD-496-0689FCD211BB LD-496-81836A8BBC99 |
+| T1532 | R1895 | MN | 26 | "Mongolia" disaster risk finance insurance economic losses disasters | – | – |
+| T1533 | R1898 | KR | 12 | "Republic of Korea" resilient infrastructure investment transport climate risk roads | – | – |
+| T1534 | R1901 | KR | 21 | "Republic of Korea" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1535 | R1902 | KR | 22 | "Republic of Korea" fact checking media literacy journalism local fact-checkers | LD-410-AAAEA9246EF8 | – |
+| T1536 | R1903 | KR | 26 | "Republic of Korea" disaster risk finance insurance economic losses disasters | – | – |
+| T1537 | R1904 | KR | 28 | "Republic of Korea" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1538 | R1905 | BN | 11 | "Brunei" railways rail transport railway network logistics assessment | – | – |
+| T1539 | R1906 | BN | 20 | "Brunei" public events permits outdoor gatherings assembly law notification | LD-096-C43E3762615D | LD-096-3B207F43DB3D |
+| T1540 | R1907 | BN | 22 | "Brunei" fact checking media literacy journalism local fact-checkers | – | – |
+| T1541 | R1908 | BN | 26 | "Brunei" disaster risk finance insurance economic losses disasters | – | – |
+| T1542 | R1909 | KH | 10 | "Cambodia" port authority maritime transport shipping profile | LD-116-ACE990DEB6D2 | – |
+| T1543 | R1911 | KH | 20 | "Cambodia" public events permits outdoor gatherings assembly law notification | LD-116-DF1909A5AA69 | LD-116-4B7103439408 |
+| T1544 | R1912 | KH | 28 | "Cambodia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1545 | R1917 | LA | 20 | "Laos" public events permits outdoor gatherings assembly law notification | – | LD-418-0748CCB1C556 LD-418-7CA617AEE541 |
+| T1546 | R1918 | LA | 22 | "Laos" fact checking media literacy journalism local fact-checkers | – | LD-418-8C215E0CCFFF |
+| T1547 | R1919 | MY | 11 | "Malaysia" railways rail transport railway network logistics assessment | LD-458-CBC34E15AE1D LD-458-D223F4BB1274 | – |
+| T1548 | R1921 | MY | 20 | "Malaysia" public events permits outdoor gatherings assembly law notification | LD-458-00C1DCF7C170 | LD-458-E57C47BBF2BC |
+| T1549 | R1922 | MM | 5 | "Myanmar" beneficial ownership register legal entities incorporation | – | LD-104-4797B7D8DFE7 |
+| T1550 | R1923 | MM | 6 | "Myanmar" laws courts legal research judicial system library | LD-104-088C2AE5150B LD-104-ADC9E49BB77A LD-104-F3B3E23C5211 | – |
+| T1551 | R1924 | MM | 12 | "Myanmar" resilient infrastructure investment transport climate risk roads | – | – |
+| T1552 | R1927 | MM | 28 | "Myanmar" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1553 | R1928 | TH | 5 | "Thailand" beneficial ownership register legal entities incorporation | – | LD-764-9E2B94535A20 |
+| T1554 | R1931 | VN | 20 | "Viet Nam" public events permits outdoor gatherings assembly law notification | LA-704-34B01AC3347F LD-704-44E95D981F56 LD-704-54060DC92DBA LD-704-C95F3CEF17E1 | LD-704-26A3999975D1 LD-704-2E4D73184AAA |
+| T1555 | R1933 | AF | 12 | "Afghanistan" resilient infrastructure investment transport climate risk roads | – | – |
+| T1556 | R1934 | AF | 20 | "Afghanistan" public events permits outdoor gatherings assembly law notification | LD-004-256DEDBD069F | LD-004-C3A4AD696529 |
+| T1557 | R1935 | AF | 21 | "Afghanistan" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1558 | R1936 | AF | 24 | "Afghanistan" population housing census national statistics | – | – |
+| T1559 | R1937 | AF | 26 | "Afghanistan" disaster risk finance insurance economic losses disasters | – | – |
+| T1560 | R1938 | AF | 28 | "Afghanistan" business continuity planning disaster recovery SMEs resilience UNDRR | LD-004-2AD5183854A3 | – |
+| T1561 | R1939 | BD | 7 | "Bangladesh" central bank financial stability report economy | – | – |
+| T1562 | R1942 | BD | 28 | "Bangladesh" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1563 | R1944 | IR | 5 | "Iran" beneficial ownership register legal entities incorporation | – | – |
+| T1564 | R1945 | IR | 10 | "Iran" port authority maritime transport shipping profile | – | – |
+| T1565 | R1948 | IR | 19 | "Iran" building regulations construction permit planning development control | LD-364-C4FFD49AA378 | – |
+| T1566 | R1949 | IR | 21 | "Iran" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1567 | R1950 | IR | 22 | "Iran" fact checking media literacy journalism local fact-checkers | – | – |
+| T1568 | R1952 | NP | 10 | "Nepal" port authority maritime transport shipping profile | – | LD-524-A7D4BAA248DB |
+| T1569 | R1953 | NP | 11 | "Nepal" railways rail transport railway network logistics assessment | – | – |
+| T1570 | R1955 | NP | 20 | "Nepal" public events permits outdoor gatherings assembly law notification | LD-524-6BAC0E6591B7 LD-524-B4936CBF91F0 | LD-524-574193B3A499 |
+| T1571 | R1957 | AM | 10 | "Armenia" port authority maritime transport shipping profile | – | – |
+| T1572 | R1958 | AM | 11 | "Armenia" railways rail transport railway network logistics assessment | – | – |
+| T1573 | R1959 | AM | 19 | "Armenia" building regulations construction permit planning development control | LD-051-E94DAB7520A1 | – |
+| T1574 | R1960 | AM | 20 | "Armenia" public events permits outdoor gatherings assembly law notification | LD-051-48FC52485212 | LD-051-27ED12EABC66 |
+| T1575 | R1961 | AM | 28 | "Armenia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1576 | R1962 | AZ | 1 | "Azerbaijan" violence prevention national action plan women UN | – | – |
+| T1577 | R1966 | AZ | 29 | "Azerbaijan" disaster emergency flood earthquake final report IFRC DREF | LD-031-027A4E07AFBE LD-031-0799BE058B2A LD-031-0E821D336DAC LD-031-3BA142AEF6E3 | – |
+| T1578 | R1967 | CY | 11 | "Cyprus" railways rail transport railway network logistics assessment | – | – |
+| T1579 | R1970 | CY | 22 | "Cyprus" fact checking media literacy journalism local fact-checkers | – | LD-196-6B98397EE9E5 |
+| T1580 | R1972 | CY | 28 | "Cyprus" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1581 | R1973 | CY | 29 | "Cyprus" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1582 | R1976 | GE | 20 | "Georgia" public events permits outdoor gatherings assembly law notification | LD-268-044E222AD846 LD-268-1A5CBBF75F73 LD-268-219D9CBB8420 LD-268-52E84D72C6FE | LD-268-66661D96C34F |
+| T1583 | R1977 | GE | 28 | "Georgia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1584 | R1978 | IL | 11 | "Israel" railways rail transport railway network logistics assessment | – | – |
+| T1585 | R1980 | IL | 22 | "Israel" fact checking media literacy journalism local fact-checkers | – | – |
+| T1586 | R1987 | BG | 24 | "Bulgaria" population housing census national statistics | LD-100-93968E33C500 LD-100-FF2249EEBCFC | – |
+| T1587 | R1988 | BG | 28 | "Bulgaria" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1588 | R1990 | CZ | 18 | "Czechia" drinking water supply sanitation food security assessment | LD-203-2315FB8AE2D0 LD-203-28EDBED8E7AE LD-203-85F37DC80A0D LD-203-8A6D36C18914 LD-203-A92847D19011 | LD-203-7BBD8FD06590 |
+| T1589 | R1991 | CZ | 20 | "Czechia" public events permits outdoor gatherings assembly law notification | LD-203-F3DCE7B1CD0A | LD-203-3DD247CDEBFB |
+| T1590 | R1994 | HU | 1 | "Hungary" violence prevention national action plan women UN | – | – |
+| T1591 | R1999 | HU | 20 | "Hungary" public events permits outdoor gatherings assembly law notification | LD-348-9FF3DE0BF4E1 | LD-348-04B173DE4C01 |
+| T1592 | R2001 | HU | 22 | "Hungary" fact checking media literacy journalism local fact-checkers | – | LD-348-D78676BB006D |
+| T1593 | R2003 | HU | 29 | "Hungary" disaster emergency flood earthquake final report IFRC DREF | LD-348-28BE62D5E676 | – |
+| T1594 | R2006 | MD | 3 | "Moldova" workers rights collective bargaining strike labour law ILO | – | LD-498-BBBB84AE3434 |
+| T1595 | R2007 | MD | 5 | "Moldova" beneficial ownership register legal entities incorporation | LD-498-A71A8B425C6F LD-498-F6031BFB1536 | – |
+| T1596 | R2009 | RO | 10 | "Romania" port authority maritime transport shipping profile | LD-642-A8F72B4431B9 | LD-642-6B8CD65E5F1F |
+| T1597 | R2013 | SK | 19 | "Slovakia" building regulations construction permit planning development control | – | – |
+| T1598 | R2014 | SK | 20 | "Slovakia" public events permits outdoor gatherings assembly law notification | LD-703-3624B6C59AE8 | LD-703-BA3DC349161F LD-703-E4356C6ECD7E |
+| T1599 | R2015 | SK | 25 | "Slovakia" climate change adaptation vulnerability risks country profile | LD-703-5BDAE8C7B3BA | – |
+| T1600 | R2016 | SK | 26 | "Slovakia" disaster risk finance insurance economic losses disasters | – | – |
+| T1601 | R2017 | SK | 29 | "Slovakia" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1602 | R2018 | UA | 5 | "Ukraine" beneficial ownership register legal entities incorporation | LD-804-CC72C4EF666D LD-804-ED07207D0F17 | – |
+| T1603 | R2020 | UA | 20 | "Ukraine" public events permits outdoor gatherings assembly law notification | LD-804-396B327C6BBB | LD-804-9D3BBD0AAFE4 |
+| T1604 | R2021 | UA | 29 | "Ukraine" disaster emergency flood earthquake final report IFRC DREF | LD-804-0D919A521451 LD-804-B4AA5D0297C6 LD-804-FDC2BFE33E3E | – |
+| T1605 | R2022 | EE | 1 | "Estonia" violence prevention national action plan women UN | – | – |
+| T1606 | R2024 | EE | 10 | "Estonia" port authority maritime transport shipping profile | – | – |
+| T1607 | R2025 | EE | 11 | "Estonia" railways rail transport railway network logistics assessment | LD-233-E96D9BEB1656 | – |
+| T1608 | R2028 | EE | 19 | "Estonia" building regulations construction permit planning development control | – | – |
+| T1609 | R2029 | EE | 20 | "Estonia" public events permits outdoor gatherings assembly law notification | LD-233-474EFCD16A91 | LD-233-289C613DE031 |
+| T1610 | R2030 | EE | 21 | "Estonia" disinformation misinformation information integrity assessment UNESCO | SP-233-CB4D4636749C | LD-233-B610F5A3A4F6 LD-233-D13E90AD3904 |
+| T1611 | R2031 | EE | 22 | "Estonia" fact checking media literacy journalism local fact-checkers | – | – |
+| T1612 | R2032 | EE | 28 | "Estonia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1613 | R2033 | EE | 29 | "Estonia" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1614 | R2035 | FI | 12 | "Finland" resilient infrastructure investment transport climate risk roads | – | – |
+| T1615 | R2036 | FI | 18 | "Finland" drinking water supply sanitation food security assessment | LD-246-A401A6E0A347 LD-246-CDC9F6E22325 | LD-246-3A341C7A0878 |
+| T1616 | R2037 | FI | 21 | "Finland" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1617 | R2038 | FI | 24 | "Finland" population housing census national statistics | – | – |
+| T1618 | R2039 | FI | 26 | "Finland" disaster risk finance insurance economic losses disasters | – | – |
+| T1619 | R2040 | FI | 29 | "Finland" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1620 | R2043 | IS | 6 | "Iceland" laws courts legal research judicial system library | LD-352-3562BDBB8091 LD-352-4368C9C218A5 LD-352-AA663DAE32EC | – |
+| T1621 | R2044 | IS | 11 | "Iceland" railways rail transport railway network logistics assessment | – | – |
+| T1622 | R2047 | IS | 20 | "Iceland" public events permits outdoor gatherings assembly law notification | LD-352-7B77EE097506 | LD-352-D0EDF942C564 |
+| T1623 | R2048 | IS | 21 | "Iceland" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1624 | R2049 | IS | 22 | "Iceland" fact checking media literacy journalism local fact-checkers | – | – |
+| T1625 | R2050 | IS | 29 | "Iceland" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1626 | R2055 | LV | 29 | "Latvia" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1627 | R2056 | LT | 7 | "Lithuania" central bank financial stability report economy | – | – |
+| T1628 | R2057 | LT | 10 | "Lithuania" port authority maritime transport shipping profile | LD-440-B4FB4389178A | – |
+| T1629 | R2060 | LT | 28 | "Lithuania" business continuity planning disaster recovery SMEs resilience UNDRR | – | LD-440-5033AC117322 |
+| T1630 | R2061 | LT | 29 | "Lithuania" disaster emergency flood earthquake final report IFRC DREF | LD-440-61572AD30588 LD-440-ECF8C91C40AA | – |
+| T1631 | R2062 | AL | 20 | "Albania" public events permits outdoor gatherings assembly law notification | LD-008-BF79F1C29EE8 | LD-008-7AC19C385037 |
+| T1632 | R2063 | AL | 21 | "Albania" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1633 | R2067 | AD | 11 | "Andorra" railways rail transport railway network logistics assessment | – | – |
+| T1634 | R2069 | AD | 19 | "Andorra" building regulations construction permit planning development control | – | – |
+| T1635 | R2072 | AD | 28 | "Andorra" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1636 | R2073 | AD | 29 | "Andorra" disaster emergency flood earthquake final report IFRC DREF | LD-020-D2EA13DB65DF | – |
+| T1637 | R2075 | BA | 10 | "Bosnia and Herzegovina" port authority maritime transport shipping profile | – | – |
+| T1638 | R2076 | BA | 19 | "Bosnia and Herzegovina" building regulations construction permit planning development control | – | – |
+| T1639 | R2077 | BA | 20 | "Bosnia and Herzegovina" public events permits outdoor gatherings assembly law notification | LD-070-51F6098500B4 | – |
+| T1640 | R2078 | BA | 21 | "Bosnia and Herzegovina" disinformation misinformation information integrity assessment UNESCO | – | – |
+| T1641 | R2079 | BA | 24 | "Bosnia and Herzegovina" population housing census national statistics | – | – |
+| T1642 | R2084 | HR | 21 | "Croatia" disinformation misinformation information integrity assessment UNESCO | LD-191-08A8E6092EFE LD-191-29DCDBA3279B LD-191-5EDAF16A5C84 | – |
+| T1643 | R2086 | HR | 29 | "Croatia" disaster emergency flood earthquake final report IFRC DREF | LD-191-6FB2B3522C15 | – |
+| T1644 | R2088 | GR | 20 | "Greece" public events permits outdoor gatherings assembly law notification | LD-300-E2A54DD8A4A9 | LD-300-168851953BD7 |
+| T1645 | R2090 | GR | 29 | "Greece" disaster emergency flood earthquake final report IFRC DREF | LD-300-49EF4ED88425 LD-300-E8F7D4B66299 LD-300-F3C723756EAE | – |
+| T1646 | R2093 | ME | 20 | "Montenegro" public events permits outdoor gatherings assembly law notification | LD-499-C05FFF3DED7E | LD-499-79647363430C |
+| T1647 | R2094 | ME | 28 | "Montenegro" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1648 | R2095 | ME | 29 | "Montenegro" disaster emergency flood earthquake final report IFRC DREF | – | – |
+| T1649 | R2099 | MK | 20 | "North Macedonia" public events permits outdoor gatherings assembly law notification | LD-807-D7EA45EFF5FC LD-807-E6D9D55D5836 | LD-807-F79419B35C85 |
+| T1650 | R2102 | RS | 18 | "Serbia" drinking water supply sanitation food security assessment | LD-688-4E7272AA498F | LD-688-5DFA97A61DE2 LD-688-C2EF67C835BB |
+| T1651 | R2103 | RS | 20 | "Serbia" public events permits outdoor gatherings assembly law notification | LD-688-33D789EDC279 | LD-688-E579E02618E0 |
+| T1652 | R2104 | RS | 21 | "Serbia" disinformation misinformation information integrity assessment UNESCO | LD-688-AA977121A903 LD-688-EADAF75DB8AD | – |
+| T1653 | R2106 | RS | 28 | "Serbia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
+| T1654 | R2110 | SI | 28 | "Slovenia" business continuity planning disaster recovery SMEs resilience UNDRR | – | – |
 
 ### Specialist discovery W06
 

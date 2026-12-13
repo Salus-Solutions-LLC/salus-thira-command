@@ -257,6 +257,12 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 # Salus Solutions — Current Handoff
 
+## 12 December 2026 — Intelligence and Research Library local and institutional research W07
+
+PR #1455 merged at 4c8743f2b121652289e3f8b85c1454dc674b9d5f. W07 ran on demand from 22:07 to 22:19 CST. W07 screened the 1,654 W06 gaps across 238 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 340 combinations gained specific leads, including 330 with a new address and 10 using existing entries alone. 99 additional combinations received background only. 1,314 still need a specific lead. Overall, 6,126 of 7,440 combinations have a mapped lead pending verification.
+
+719 new addresses across 227 hosts, including 227 used only for context. On merge the register grows from 11,564 to 12,283 unique addresses and from 11,522 to 12,241 IDs. No existing address changed, was superseded or was newly classified unavailable. See [W07 evidence](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#local-and-institutional-research-w07). Preserve the weekly clock, concurrent work and deployment holds. Verify the PR against current development and recount after merge under SAL-D140. Continue the open combinations using competent local authorities. Check applicability on islands and territories before assuming a service exists. No activation, release or qualification.
+
 ## 12 December 2026 — Intelligence and Research Library specialist discovery W06
 
 PR #1454 merged at e01708cc8e3c1bfb9432431ab085ed423bc4c3b2. W06 ran on demand from 21:44 to 21:57 CST. W06 screened the 2,110 W05 gaps across 247 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 456 combinations gained specific leads, including 456 with a new address and 0 using existing entries alone. 284 additional combinations received background only. 1,654 still need a specific lead. Overall, 5,786 of 7,440 combinations have a mapped lead pending verification.
