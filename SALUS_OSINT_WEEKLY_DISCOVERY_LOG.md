@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-12-W05` | On demand 12 December 2026, 21:20–21:36 CST | 16324ea0759f281227135bdfcd8d31103234af12 | W04 open combinations, specialist directories and regional authorities | 10502 on merge | 1191 | 0 | 0 | 0 | 1191 at submission, zero list additions pending on verified merge | See W05 PR checks and merge | 2110 remain open. Human qualification outstanding. |
 | `2026-12-12-W04` | On demand 12 December 2026, 20:36–20:51 CST | 8b28576f0f4099e3e374fe2e9e880a0c89e96537 | Local authority and language searches for all 3762 remaining cells | 9311 on merge | 2145 | 0 | 0 | 0 | 2145 at submission, zero list additions pending upon verified merge | See W04 PR checks and readback | 2723 remain without specific leads. Human review outstanding. |
 | `2026-12-12-W03` | On demand 12 December 2026, 11:37–11:57 CST | 8348dcf5e3ce00e9b350fd905219693cfd015fe5 | W02 gaps across 248 areas and 30 disciplines | 7166 on merge | 3789 | 0 | 0 | 0 | 3789 at submission, zero list additions pending upon verified merge | See W03 PR checks and readback | 3762 specific leads still needed. All unvetted. |
 | `2026-12-12-W02` | On demand 12 December 2026, 10:49–11:06 CST discovery. | `0dea3b03dd6b4ebccfc5ab2409514bb8460b754b` | 248 areas × 30 disciplines. Grouped queries and publisher directories. | 3377 on merge | 2914 | 0 | 0 | 0 | 2914 at submission, zero upon verified merge | See PR for current checks, head and receipt. | Partial coverage. See matrix below. |
@@ -39,6 +40,4068 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Regional and specialist research W05
+
+W05 screened the 2,723 W04 gaps across 248 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 613 combinations gained specific leads, including 602 with a new address and 11 using existing entries alone. 59 additional combinations received background only. 2,110 still need a specific lead. Overall, 5,330 of 7,440 combinations have a mapped lead pending verification.
+
+1,191 new addresses across 284 hosts, including 81 used only for context. On merge the register grows from 9,311 to 10,502 unique addresses and from 9,269 to 10,460 IDs. No existing address changed, was superseded or was newly classified unavailable. This on-demand continuation used the public gaps from PR #1450 without any private submissions, cases or Protected Member data. The weekly schedule remains unchanged.
+
+P identifies 2,723 primary searches in 776 groups. S adds 603 specialist queries in 225 groups for labor, rail, events and media. L adds 660 local-domain queries in 263 groups for crime statistics, construction, events, information integrity and continuity. Each group contains up to four queries for one area. Search results may be pooled and uneven. Retried throttled groups. Three L groups for American Samoa and Cuba had no parsed result. Local and administrative language searches supplement English. Search metadata and topic matching can misclassify coverage. No finding of absence, inapplicability or current availability follows.
+
+Screening checked geography, topics, host, normalized paths, common query parameters, institutional record identifiers and title matches. Reused 26 prior matches and 154 repeat matches. Held 16 same-host title matches for edition review. Excluded incidental terms, including unrelated commodity tables, and sensitive or ambiguous routes. Spot checks of 101 web routes yielded 81 responses and 20 access barriers. Withheld the 20 inaccessible routes and two additional uncertain matches. This does not establish that a publisher disappeared. Final redirect chains, substantive equivalence, rights and coverage still need verification.
+
+IFRC uses the country link from World Disaster Laws. NDC numbers refer to lines in the public UN climate registry snapshot, filtered to active submissions for matching parties. Joint EU filings serve as context. The direct index fetch returned a challenge, so the review used the publicly indexed HTML only. WDS uses World Bank catalog metadata. For each WDS term URL-encode the phrase in https://search.worldbank.org/api/v3/wds?format=json&display_title=PHRASE&rows=300&fl=docdt,count,display_title,url&lang_exact=English and match a single country, document ID and topic. Document addresses are navigation leads. No binary retrieval or claim of reading every document.
+
+INDEX numbers identify source directories. Followed public country links for EU delegations, British missions, IFES, ILO and UNICEF. Alternative language selectors, inaccessible routes and unconfirmed destinations were excluded. Country offices lacking a specific topic match, shared regional pages and overseas accreditation were kept as background. Do not infer a resident mission. Directory searches below include discovery attempts without accepted links. Investigate missing cells locally and preserve W04 background. A dash denotes no retained match for that column.
+
+| D | Discipline | WDS term | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | child protection | 105 | 43 | 62 |
+| 2 | Geopolitical intelligence | elections | 51 | 36 | 15 |
+| 3 | Civil unrest and labor disruption | labor relations | 120 | 59 | 61 |
+| 4 | Criminal intelligence | citizen security | 133 | 13 | 120 |
+| 5 | Corporate intelligence | business registry | 125 | 8 | 117 |
+| 6 | Investigative research | justice sector | 77 | 6 | 71 |
+| 7 | Financial intelligence | financial sector assessment | 95 | 24 | 71 |
+| 8 | Diplomatic intelligence | diplomatic missions | 138 | 88 | 50 |
+| 9 | Travel intelligence | – | 0 | 0 | 0 |
+| 10 | Maritime intelligence | maritime transport | 69 | 7 | 62 |
+| 11 | Rail transportation | rail transport | 157 | 25 | 132 |
+| 12 | Infrastructure resilience | infrastructure resilience | 131 | 5 | 126 |
+| 13 | Environmental intelligence | environmental performance | 117 | 22 | 95 |
+| 14 | Public health intelligence | health security | 23 | 1 | 22 |
+| 15 | Emergency management | disaster preparedness | 45 | 20 | 25 |
+| 16 | Internet and communications | broadband | 61 | 19 | 42 |
+| 17 | Supply chain intelligence | trade facilitation | 30 | 7 | 23 |
+| 18 | Food and water security | water security | 32 | 5 | 27 |
+| 19 | Facility intelligence | building codes | 101 | 21 | 80 |
+| 20 | Event intelligence | mass gatherings | 174 | 18 | 156 |
+| 21 | Reputation intelligence | misinformation | 125 | 14 | 111 |
+| 22 | Media verification | media development | 152 | 27 | 125 |
+| 23 | Legal and regulatory intelligence | legal framework | 36 | 28 | 8 |
+| 24 | Community intelligence | population and housing census | 38 | 7 | 31 |
+| 25 | Weather and climate | climate adaptation | 62 | 51 | 11 |
+| 26 | Insurance and loss intelligence | disaster risk finance | 149 | 9 | 140 |
+| 27 | Human factors | labor inspection | 62 | 3 | 59 |
+| 28 | Business continuity | business resilience | 127 | 8 | 119 |
+| 29 | Historical incident intelligence | damage assessment | 136 | 28 | 108 |
+| 30 | Emerging technology | digital economy assessment | 52 | 11 | 41 |
+
+| Directory | Search or route |
+| --- | --- |
+| INDEX0 | https://rsf.org/en/index |
+| INDEX1 | https://www.eeas.europa.eu/eeas/eu-world-0_en |
+| INDEX2 | https://www.state.gov/countries-areas/ |
+| INDEX3 | https://www.gov.uk/world/embassies |
+| INDEX4 | https://www.electionguide.org/countries/ |
+| INDEX5 | https://www.loc.gov/collections/guide-to-law-online/ |
+| INDEX6 | https://www.ilo.org/regions-and-countries |
+| INDEX7 | https://www.unicef.org/where-we-work |
+| Search 0 | site:ilo.org NATLEX country profiles labour law legislation countries ILO → https://www.ilo.org/normlex/ |
+| Search 1 | site:ifrc.org disaster law database country profiles disasters legislation → https://disasterlaw.ifrc.org/world-disaster-laws |
+| Search 2 | site:unctad.org maritime profile countries maritime connectivity statistics country profiles → https://unctad.org/system/files/official-document/rmt2025ch4_en.pdf#page=9 |
+| Search 3 | site:unesco.org media development indicators country assessments journalism media literacy → https://www.unesco.org/en/media-development-indicators?hub=668 |
+| Search 4 | site:worldbank.org disaster risk finance country diagnostics reports insurance → https://www.worldbank.org/ext/en/topic/financial-sector/disaster-risk-finance-and-insurance |
+| Search 5 | site:unfccc.int NDC registry countries submissions nationally determined contributions → https://unfccc.int/NDCREG |
+| Search 6 | site:itu.int digital development dashboard country profiles digital country statistics → https://www.itu.int/en/ITU-D/Statistics/Dashboards/Pages/Digital-Development.aspx |
+| Search 7 | site:ilo.org LEGOSH occupational safety law country profiles database ILO country list → https://www.ilo.org/dyn/legosh/en |
+
+#### Additional searches
+
+| Code | Area | D | Query |
+| --- | --- | --- | --- |
+| S1 | IO | 3 | "British Indian Ocean Territory" site:ilo.org "collective bargaining" labour relations trade unions |
+| S2 | IO | 11 | "British Indian Ocean Territory" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S3 | IO | 20 | "British Indian Ocean Territory" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S4 | IO | 22 | "British Indian Ocean Territory" site:unesco.org "media" journalism OR "media literacy" |
+| S5 | ER | 11 | "Eritrea" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S6 | ER | 20 | "Eritrea" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S7 | ER | 22 | "Eritrea" site:unesco.org "media" journalism OR "media literacy" |
+| S8 | KE | 3 | "Kenya" site:ilo.org "collective bargaining" labour relations trade unions |
+| S9 | MW | 3 | "Malawi" site:ilo.org "collective bargaining" labour relations trade unions |
+| S10 | MW | 20 | "Malawi" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S11 | MW | 22 | "Malawi" site:unesco.org "media" journalism OR "media literacy" |
+| S12 | MU | 11 | "Mauritius" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S13 | MU | 20 | "Mauritius" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S14 | MU | 22 | "Mauritius" site:unesco.org "media" journalism OR "media literacy" |
+| S15 | RW | 11 | "Rwanda" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S16 | RW | 20 | "Rwanda" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S17 | RW | 22 | "Rwanda" site:unesco.org "media" journalism OR "media literacy" |
+| S18 | SC | 11 | "Seychelles" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S19 | SC | 20 | "Seychelles" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S20 | SC | 22 | "Seychelles" site:unesco.org "media" journalism OR "media literacy" |
+| S21 | SS | 11 | "South Sudan" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S22 | SS | 20 | "South Sudan" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S23 | UG | 3 | "Uganda" site:ilo.org "collective bargaining" labour relations trade unions |
+| S24 | UG | 22 | "Uganda" site:unesco.org "media" journalism OR "media literacy" |
+| S25 | ZM | 20 | "Zambia" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S26 | ZM | 22 | "Zambia" site:unesco.org "media" journalism OR "media literacy" |
+| S27 | ZW | 20 | "Zimbabwe" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S28 | ZW | 22 | "Zimbabwe" site:unesco.org "media" journalism OR "media literacy" |
+| S29 | BW | 11 | "Botswana" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S30 | SZ | 3 | "Eswatini" site:ilo.org "collective bargaining" labour relations trade unions |
+| S31 | SZ | 11 | "Eswatini" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S32 | SZ | 20 | "Eswatini" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S33 | SZ | 22 | "Eswatini" site:unesco.org "media" journalism OR "media literacy" |
+| S34 | LS | 3 | "Lesotho" site:ilo.org "collective bargaining" labour relations trade unions |
+| S35 | LS | 20 | "Lesotho" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S36 | NA | 11 | "Namibia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S37 | NA | 20 | "Namibia" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S38 | NA | 22 | "Namibia" site:unesco.org "media" journalism OR "media literacy" |
+| S39 | GM | 3 | "Gambia" site:ilo.org "collective bargaining" labour relations trade unions |
+| S40 | GM | 11 | "Gambia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S41 | GM | 20 | "Gambia" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S42 | GH | 20 | "Ghana" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S43 | LR | 20 | "Liberia" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S44 | SH | 3 | "Saint Helena" site:ilo.org "collective bargaining" labour relations trade unions |
+| S45 | SH | 11 | "Saint Helena" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S46 | SH | 20 | "Saint Helena" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S47 | SH | 22 | "Saint Helena" site:unesco.org "media" journalism OR "media literacy" |
+| S48 | SL | 3 | "Sierra Leone" site:ilo.org "collective bargaining" labour relations trade unions |
+| S49 | SL | 20 | "Sierra Leone" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S50 | AI | 3 | "Anguilla" site:ilo.org "collective bargaining" labour relations trade unions |
+| S51 | AI | 11 | "Anguilla" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S52 | AI | 20 | "Anguilla" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S53 | AI | 22 | "Anguilla" site:unesco.org "media" journalism OR "media literacy" |
+| S54 | AG | 11 | "Antigua and Barbuda" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S55 | AG | 22 | "Antigua and Barbuda" site:unesco.org "media" journalism OR "media literacy" |
+| S56 | BS | 3 | "Bahamas" site:ilo.org "collective bargaining" labour relations trade unions |
+| S57 | BS | 11 | "Bahamas" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S58 | BS | 20 | "Bahamas" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S59 | BS | 22 | "Bahamas" site:unesco.org "media" journalism OR "media literacy" |
+| S60 | BB | 11 | "Barbados" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S61 | BB | 20 | "Barbados" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S62 | BB | 22 | "Barbados" site:unesco.org "media" journalism OR "media literacy" |
+| S63 | VG | 3 | "British Virgin Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S64 | VG | 11 | "British Virgin Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S65 | VG | 20 | "British Virgin Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S66 | VG | 22 | "British Virgin Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S67 | KY | 3 | "Cayman Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S68 | KY | 11 | "Cayman Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S69 | KY | 20 | "Cayman Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S70 | KY | 22 | "Cayman Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S71 | DM | 3 | "Dominica" site:ilo.org "collective bargaining" labour relations trade unions |
+| S72 | DM | 11 | "Dominica" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S73 | DM | 20 | "Dominica" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S74 | DM | 22 | "Dominica" site:unesco.org "media" journalism OR "media literacy" |
+| S75 | GD | 11 | "Grenada" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S76 | GD | 20 | "Grenada" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S77 | GD | 22 | "Grenada" site:unesco.org "media" journalism OR "media literacy" |
+| S78 | JM | 3 | "Jamaica" site:ilo.org "collective bargaining" labour relations trade unions |
+| S79 | MS | 11 | "Montserrat" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S80 | MS | 20 | "Montserrat" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S81 | MS | 22 | "Montserrat" site:unesco.org "media" journalism OR "media literacy" |
+| S82 | KN | 3 | "Saint Kitts and Nevis" site:ilo.org "collective bargaining" labour relations trade unions |
+| S83 | KN | 11 | "Saint Kitts and Nevis" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S84 | LC | 3 | "Saint Lucia" site:ilo.org "collective bargaining" labour relations trade unions |
+| S85 | LC | 11 | "Saint Lucia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S86 | LC | 20 | "Saint Lucia" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S87 | LC | 22 | "Saint Lucia" site:unesco.org "media" journalism OR "media literacy" |
+| S88 | VC | 3 | "Saint Vincent and the Grenadines" site:ilo.org "collective bargaining" labour relations trade unions |
+| S89 | VC | 11 | "Saint Vincent and the Grenadines" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S90 | VC | 22 | "Saint Vincent and the Grenadines" site:unesco.org "media" journalism OR "media literacy" |
+| S91 | SX | 3 | "Sint Maarten" site:ilo.org "collective bargaining" labour relations trade unions |
+| S92 | SX | 11 | "Sint Maarten" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S93 | SX | 20 | "Sint Maarten" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S94 | SX | 22 | "Sint Maarten" site:unesco.org "media" journalism OR "media literacy" |
+| S95 | TT | 11 | "Trinidad and Tobago" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S96 | TT | 20 | "Trinidad and Tobago" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S97 | TT | 22 | "Trinidad and Tobago" site:unesco.org "media" journalism OR "media literacy" |
+| S98 | TC | 3 | "Turks and Caicos Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S99 | TC | 11 | "Turks and Caicos Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S100 | TC | 20 | "Turks and Caicos Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S101 | TC | 22 | "Turks and Caicos Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S102 | VI | 3 | "United States Virgin Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S103 | VI | 11 | "United States Virgin Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S104 | VI | 22 | "United States Virgin Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S105 | BZ | 3 | "Belize" site:ilo.org "collective bargaining" labour relations trade unions |
+| S106 | BZ | 11 | "Belize" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S107 | BZ | 20 | "Belize" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S108 | BZ | 22 | "Belize" site:unesco.org "media" journalism OR "media literacy" |
+| S109 | FK | 3 | "Falkland Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S110 | FK | 11 | "Falkland Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S111 | FK | 20 | "Falkland Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S112 | FK | 22 | "Falkland Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S113 | GY | 3 | "Guyana" site:ilo.org "collective bargaining" labour relations trade unions |
+| S114 | GY | 11 | "Guyana" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S115 | GY | 20 | "Guyana" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S116 | GY | 22 | "Guyana" site:unesco.org "media" journalism OR "media literacy" |
+| S117 | GS | 3 | "South Georgia and the South Sandwich Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S118 | GS | 11 | "South Georgia and the South Sandwich Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S119 | GS | 20 | "South Georgia and the South Sandwich Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S120 | GS | 22 | "South Georgia and the South Sandwich Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S121 | BM | 11 | "Bermuda" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S122 | BM | 20 | "Bermuda" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S123 | BM | 22 | "Bermuda" site:unesco.org "media" journalism OR "media literacy" |
+| S124 | CA | 11 | "Canada" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S125 | US | 11 | "United States" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S126 | AQ | 3 | "Antarctica" site:ilo.org "collective bargaining" labour relations trade unions |
+| S127 | AQ | 11 | "Antarctica" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S128 | AQ | 20 | "Antarctica" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S129 | AQ | 22 | "Antarctica" site:unesco.org "media" journalism OR "media literacy" |
+| S130 | PH | 11 | "Philippines" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S131 | PH | 20 | "Philippines" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S132 | BT | 3 | "Bhutan" site:ilo.org "collective bargaining" labour relations trade unions |
+| S133 | BT | 20 | "Bhutan" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S134 | MV | 3 | "Maldives" site:ilo.org "collective bargaining" labour relations trade unions |
+| S135 | MV | 11 | "Maldives" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S136 | MV | 22 | "Maldives" site:unesco.org "media" journalism OR "media literacy" |
+| S137 | LK | 11 | "Sri Lanka" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S138 | LK | 20 | "Sri Lanka" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S139 | GG | 3 | "Guernsey" site:ilo.org "collective bargaining" labour relations trade unions |
+| S140 | GG | 11 | "Guernsey" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S141 | GG | 20 | "Guernsey" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S142 | GG | 22 | "Guernsey" site:unesco.org "media" journalism OR "media literacy" |
+| S143 | IE | 11 | "Ireland" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S144 | IE | 22 | "Ireland" site:unesco.org "media" journalism OR "media literacy" |
+| S145 | IM | 11 | "Isle of Man" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S146 | IM | 22 | "Isle of Man" site:unesco.org "media" journalism OR "media literacy" |
+| S147 | JE | 3 | "Jersey" site:ilo.org "collective bargaining" labour relations trade unions |
+| S148 | JE | 11 | "Jersey" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S149 | JE | 22 | "Jersey" site:unesco.org "media" journalism OR "media literacy" |
+| S150 | GI | 3 | "Gibraltar" site:ilo.org "collective bargaining" labour relations trade unions |
+| S151 | GI | 11 | "Gibraltar" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S152 | GI | 20 | "Gibraltar" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S153 | GI | 22 | "Gibraltar" site:unesco.org "media" journalism OR "media literacy" |
+| S154 | MT | 11 | "Malta" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S155 | AU | 11 | "Australia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S156 | CX | 11 | "Christmas Island" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S157 | CX | 20 | "Christmas Island" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S158 | CX | 22 | "Christmas Island" site:unesco.org "media" journalism OR "media literacy" |
+| S159 | CC | 11 | "Cocos (Keeling) Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S160 | CC | 20 | "Cocos (Keeling) Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S161 | CC | 22 | "Cocos (Keeling) Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S162 | HM | 3 | "Heard Island and McDonald Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S163 | HM | 11 | "Heard Island and McDonald Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S164 | HM | 20 | "Heard Island and McDonald Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S165 | HM | 22 | "Heard Island and McDonald Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S166 | NZ | 11 | "New Zealand" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S167 | NF | 3 | "Norfolk Island" site:ilo.org "collective bargaining" labour relations trade unions |
+| S168 | NF | 11 | "Norfolk Island" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S169 | NF | 22 | "Norfolk Island" site:unesco.org "media" journalism OR "media literacy" |
+| S170 | FJ | 3 | "Fiji" site:ilo.org "collective bargaining" labour relations trade unions |
+| S171 | FJ | 11 | "Fiji" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S172 | FJ | 20 | "Fiji" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S173 | FJ | 22 | "Fiji" site:unesco.org "media" journalism OR "media literacy" |
+| S174 | PG | 20 | "Papua New Guinea" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S175 | SB | 3 | "Solomon Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S176 | SB | 11 | "Solomon Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S177 | SB | 20 | "Solomon Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S178 | VU | 3 | "Vanuatu" site:ilo.org "collective bargaining" labour relations trade unions |
+| S179 | VU | 11 | "Vanuatu" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S180 | VU | 20 | "Vanuatu" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S181 | VU | 22 | "Vanuatu" site:unesco.org "media" journalism OR "media literacy" |
+| S182 | GU | 3 | "Guam" site:ilo.org "collective bargaining" labour relations trade unions |
+| S183 | GU | 11 | "Guam" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S184 | GU | 20 | "Guam" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S185 | GU | 22 | "Guam" site:unesco.org "media" journalism OR "media literacy" |
+| S186 | KI | 3 | "Kiribati" site:ilo.org "collective bargaining" labour relations trade unions |
+| S187 | KI | 11 | "Kiribati" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S188 | KI | 20 | "Kiribati" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S189 | KI | 22 | "Kiribati" site:unesco.org "media" journalism OR "media literacy" |
+| S190 | MH | 3 | "Marshall Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S191 | MH | 11 | "Marshall Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S192 | MH | 20 | "Marshall Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S193 | MH | 22 | "Marshall Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S194 | FM | 3 | "Micronesia" site:ilo.org "collective bargaining" labour relations trade unions |
+| S195 | FM | 11 | "Micronesia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S196 | FM | 20 | "Micronesia" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S197 | FM | 22 | "Micronesia" site:unesco.org "media" journalism OR "media literacy" |
+| S198 | NR | 3 | "Nauru" site:ilo.org "collective bargaining" labour relations trade unions |
+| S199 | NR | 11 | "Nauru" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S200 | NR | 20 | "Nauru" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S201 | NR | 22 | "Nauru" site:unesco.org "media" journalism OR "media literacy" |
+| S202 | MP | 3 | "Northern Mariana Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S203 | MP | 11 | "Northern Mariana Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S204 | MP | 20 | "Northern Mariana Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S205 | MP | 22 | "Northern Mariana Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S206 | PW | 3 | "Palau" site:ilo.org "collective bargaining" labour relations trade unions |
+| S207 | PW | 11 | "Palau" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S208 | PW | 20 | "Palau" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S209 | PW | 22 | "Palau" site:unesco.org "media" journalism OR "media literacy" |
+| S210 | UM | 3 | "United States Minor Outlying Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S211 | UM | 11 | "United States Minor Outlying Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S212 | UM | 20 | "United States Minor Outlying Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S213 | UM | 22 | "United States Minor Outlying Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S214 | AS | 3 | "American Samoa" site:ilo.org "collective bargaining" labour relations trade unions |
+| S215 | AS | 11 | "American Samoa" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S216 | AS | 20 | "American Samoa" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S217 | AS | 22 | "American Samoa" site:unesco.org "media" journalism OR "media literacy" |
+| S218 | CK | 3 | "Cook Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S219 | CK | 11 | "Cook Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S220 | CK | 20 | "Cook Islands" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S221 | CK | 22 | "Cook Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S222 | NU | 3 | "Niue" site:ilo.org "collective bargaining" labour relations trade unions |
+| S223 | NU | 11 | "Niue" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S224 | NU | 20 | "Niue" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S225 | NU | 22 | "Niue" site:unesco.org "media" journalism OR "media literacy" |
+| S226 | PN | 3 | "Pitcairn" site:ilo.org "collective bargaining" labour relations trade unions |
+| S227 | PN | 11 | "Pitcairn" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S228 | PN | 20 | "Pitcairn" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S229 | PN | 22 | "Pitcairn" site:unesco.org "media" journalism OR "media literacy" |
+| S230 | WS | 3 | "Samoa" site:ilo.org "collective bargaining" labour relations trade unions |
+| S231 | WS | 11 | "Samoa" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S232 | WS | 20 | "Samoa" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S233 | WS | 22 | "Samoa" site:unesco.org "media" journalism OR "media literacy" |
+| S234 | TK | 3 | "Tokelau" site:ilo.org "collective bargaining" labour relations trade unions |
+| S235 | TK | 11 | "Tokelau" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S236 | TK | 20 | "Tokelau" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S237 | TK | 22 | "Tokelau" site:unesco.org "media" journalism OR "media literacy" |
+| S238 | TO | 3 | "Tonga" site:ilo.org "collective bargaining" labour relations trade unions |
+| S239 | TO | 11 | "Tonga" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S240 | TO | 20 | "Tonga" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S241 | TO | 22 | "Tonga" site:unesco.org "media" journalism OR "media literacy" |
+| S242 | TV | 3 | "Tuvalu" site:ilo.org "collective bargaining" labour relations trade unions |
+| S243 | TV | 11 | "Tuvalu" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S244 | TV | 20 | "Tuvalu" "safety" event permit public gatherings safety public event permit OR festival OR licence |
+| S245 | TV | 22 | "Tuvalu" site:unesco.org "media" journalism OR "media literacy" |
+| S246 | DZ | 20 | "Algeria" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S247 | DZ | 22 | "Algeria" site:unesco.org "media" journalism OR "media literacy" |
+| S248 | MA | 3 | "Morocco" site:ilo.org "collective bargaining" labour relations trade unions |
+| S249 | MA | 11 | "Morocco" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S250 | MA | 20 | "Morocco" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S251 | MA | 22 | "Morocco" site:unesco.org "media" journalism OR "media literacy" |
+| S252 | TN | 11 | "Tunisia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S253 | TN | 22 | "Tunisia" site:unesco.org "media" journalism OR "media literacy" |
+| S254 | BI | 3 | "Burundi" site:ilo.org "collective bargaining" labour relations trade unions |
+| S255 | BI | 20 | "Burundi" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S256 | BI | 22 | "Burundi" site:unesco.org "media" journalism OR "media literacy" |
+| S257 | KM | 3 | "Comoros" site:ilo.org "collective bargaining" labour relations trade unions |
+| S258 | KM | 11 | "Comoros" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S259 | KM | 20 | "Comoros" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S260 | KM | 22 | "Comoros" site:unesco.org "media" journalism OR "media literacy" |
+| S261 | DJ | 3 | "Djibouti" site:ilo.org "collective bargaining" labour relations trade unions |
+| S262 | DJ | 20 | "Djibouti" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S263 | DJ | 22 | "Djibouti" site:unesco.org "media" journalism OR "media literacy" |
+| S264 | TF | 3 | "French Southern Territories" site:ilo.org "collective bargaining" labour relations trade unions |
+| S265 | TF | 11 | "French Southern Territories" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S266 | TF | 20 | "French Southern Territories" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S267 | TF | 22 | "French Southern Territories" site:unesco.org "media" journalism OR "media literacy" |
+| S268 | MG | 11 | "Madagascar" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S269 | MG | 20 | "Madagascar" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S270 | YT | 3 | "Mayotte" site:ilo.org "collective bargaining" labour relations trade unions |
+| S271 | YT | 11 | "Mayotte" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S272 | YT | 20 | "Mayotte" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S273 | YT | 22 | "Mayotte" site:unesco.org "media" journalism OR "media literacy" |
+| S274 | RE | 3 | "Réunion" site:ilo.org "collective bargaining" labour relations trade unions |
+| S275 | RE | 11 | "Réunion" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S276 | RE | 22 | "Réunion" site:unesco.org "media" journalism OR "media literacy" |
+| S277 | CM | 3 | "Cameroon" site:ilo.org "collective bargaining" labour relations trade unions |
+| S278 | CM | 11 | "Cameroon" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S279 | CM | 20 | "Cameroon" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S280 | CF | 3 | "Central African Republic" site:ilo.org "collective bargaining" labour relations trade unions |
+| S281 | CF | 11 | "Central African Republic" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S282 | CF | 20 | "Central African Republic" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S283 | CF | 22 | "Central African Republic" site:unesco.org "media" journalism OR "media literacy" |
+| S284 | TD | 3 | "Chad" site:ilo.org "collective bargaining" labour relations trade unions |
+| S285 | TD | 11 | "Chad" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S286 | TD | 20 | "Chad" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S287 | TD | 22 | "Chad" site:unesco.org "media" journalism OR "media literacy" |
+| S288 | CG | 3 | "Congo" site:ilo.org "collective bargaining" labour relations trade unions |
+| S289 | CG | 20 | "Congo" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S290 | CG | 22 | "Congo" site:unesco.org "media" journalism OR "media literacy" |
+| S291 | CD | 3 | "Democratic Republic of the Congo" site:ilo.org "collective bargaining" labour relations trade unions |
+| S292 | CD | 20 | "Democratic Republic of the Congo" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S293 | GA | 20 | "Gabon" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S294 | BJ | 11 | "Benin" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S295 | BJ | 20 | "Benin" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S296 | BJ | 22 | "Benin" site:unesco.org "media" journalism OR "media literacy" |
+| S297 | BF | 11 | "Burkina Faso" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S298 | BF | 20 | "Burkina Faso" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S299 | BF | 22 | "Burkina Faso" site:unesco.org "media" journalism OR "media literacy" |
+| S300 | CI | 3 | "Côte d'Ivoire" site:ilo.org "collective bargaining" labour relations trade unions |
+| S301 | CI | 20 | "Côte d'Ivoire" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S302 | CI | 22 | "Côte d'Ivoire" site:unesco.org "media" journalism OR "media literacy" |
+| S303 | GN | 11 | "Guinea" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S304 | GN | 20 | "Guinea" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S305 | GN | 22 | "Guinea" site:unesco.org "media" journalism OR "media literacy" |
+| S306 | ML | 3 | "Mali" site:ilo.org "collective bargaining" labour relations trade unions |
+| S307 | ML | 11 | "Mali" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S308 | ML | 20 | "Mali" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S309 | ML | 22 | "Mali" site:unesco.org "media" journalism OR "media literacy" |
+| S310 | NE | 3 | "Niger" site:ilo.org "collective bargaining" labour relations trade unions |
+| S311 | NE | 11 | "Niger" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S312 | NE | 20 | "Niger" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S313 | NE | 22 | "Niger" site:unesco.org "media" journalism OR "media literacy" |
+| S314 | SN | 11 | "Senegal" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S315 | SN | 20 | "Senegal" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S316 | SN | 22 | "Senegal" site:unesco.org "media" journalism OR "media literacy" |
+| S317 | TG | 3 | "Togo" site:ilo.org "collective bargaining" labour relations trade unions |
+| S318 | TG | 20 | "Togo" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S319 | TG | 22 | "Togo" site:unesco.org "media" journalism OR "media literacy" |
+| S320 | GP | 11 | "Guadeloupe" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S321 | GP | 22 | "Guadeloupe" site:unesco.org "media" journalism OR "media literacy" |
+| S322 | HT | 11 | "Haiti" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S323 | HT | 20 | "Haiti" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S324 | HT | 22 | "Haiti" site:unesco.org "media" journalism OR "media literacy" |
+| S325 | MQ | 3 | "Martinique" site:ilo.org "collective bargaining" labour relations trade unions |
+| S326 | MQ | 11 | "Martinique" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S327 | MQ | 20 | "Martinique" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S328 | MQ | 22 | "Martinique" site:unesco.org "media" journalism OR "media literacy" |
+| S329 | BL | 3 | "Saint Barthélemy" site:ilo.org "collective bargaining" labour relations trade unions |
+| S330 | BL | 11 | "Saint Barthélemy" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S331 | BL | 20 | "Saint Barthélemy" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S332 | BL | 22 | "Saint Barthélemy" site:unesco.org "media" journalism OR "media literacy" |
+| S333 | MF | 3 | "Saint Martin" site:ilo.org "collective bargaining" labour relations trade unions |
+| S334 | MF | 11 | "Saint Martin" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S335 | MF | 20 | "Saint Martin" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S336 | MF | 22 | "Saint Martin" site:unesco.org "media" journalism OR "media literacy" |
+| S337 | GF | 3 | "French Guiana" site:ilo.org "collective bargaining" labour relations trade unions |
+| S338 | GF | 11 | "French Guiana" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S339 | GF | 20 | "French Guiana" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S340 | GF | 22 | "French Guiana" site:unesco.org "media" journalism OR "media literacy" |
+| S341 | PM | 3 | "Saint Pierre and Miquelon" site:ilo.org "collective bargaining" labour relations trade unions |
+| S342 | PM | 11 | "Saint Pierre and Miquelon" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S343 | PM | 20 | "Saint Pierre and Miquelon" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S344 | PM | 22 | "Saint Pierre and Miquelon" site:unesco.org "media" journalism OR "media literacy" |
+| S345 | BE | 22 | "Belgium" site:unesco.org "media" journalism OR "media literacy" |
+| S346 | LU | 22 | "Luxembourg" site:unesco.org "media" journalism OR "media literacy" |
+| S347 | MC | 11 | "Monaco" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S348 | MC | 20 | "Monaco" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S349 | MC | 22 | "Monaco" site:unesco.org "media" journalism OR "media literacy" |
+| S350 | NC | 11 | "New Caledonia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S351 | NC | 20 | "New Caledonia" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S352 | NC | 22 | "New Caledonia" site:unesco.org "media" journalism OR "media literacy" |
+| S353 | PF | 3 | "French Polynesia" site:ilo.org "collective bargaining" labour relations trade unions |
+| S354 | PF | 11 | "French Polynesia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S355 | PF | 20 | "French Polynesia" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S356 | PF | 22 | "French Polynesia" site:unesco.org "media" journalism OR "media literacy" |
+| S357 | WF | 3 | "Wallis and Futuna Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S358 | WF | 11 | "Wallis and Futuna Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S359 | WF | 20 | "Wallis and Futuna Islands" "événements" autorisation manifestation sécurité événements public event permit OR festival OR licence |
+| S360 | WF | 22 | "Wallis and Futuna Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S361 | GQ | 11 | "Equatorial Guinea" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S362 | GQ | 20 | "Equatorial Guinea" "seguridad" permiso eventos masivos seguridad public event permit OR festival OR licence |
+| S363 | GQ | 22 | "Equatorial Guinea" site:unesco.org "media" journalism OR "media literacy" |
+| S364 | CU | 3 | "Cuba" site:ilo.org "collective bargaining" labour relations trade unions |
+| S365 | CU | 11 | "Cuba" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S366 | CU | 20 | "Cuba" "seguridad" permiso eventos masivos seguridad public event permit OR festival OR licence |
+| S367 | CU | 22 | "Cuba" site:unesco.org "media" journalism OR "media literacy" |
+| S368 | DO | 3 | "Dominican Republic" site:ilo.org "collective bargaining" labour relations trade unions |
+| S369 | DO | 11 | "Dominican Republic" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S370 | DO | 20 | "Dominican Republic" "seguridad" permiso eventos masivos seguridad public event permit OR festival OR licence |
+| S371 | PR | 11 | "Puerto Rico" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S372 | PR | 20 | "Puerto Rico" "seguridad" permiso eventos masivos seguridad public event permit OR festival OR licence |
+| S373 | CR | 11 | "Costa Rica" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S374 | CR | 22 | "Costa Rica" site:unesco.org "media" journalism OR "media literacy" |
+| S375 | SV | 11 | "El Salvador" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S376 | SV | 22 | "El Salvador" site:unesco.org "media" journalism OR "media literacy" |
+| S377 | GT | 11 | "Guatemala" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S378 | GT | 22 | "Guatemala" site:unesco.org "media" journalism OR "media literacy" |
+| S379 | HN | 20 | "Honduras" "seguridad" permiso eventos masivos seguridad public event permit OR festival OR licence |
+| S380 | HN | 22 | "Honduras" site:unesco.org "media" journalism OR "media literacy" |
+| S381 | NI | 3 | "Nicaragua" site:ilo.org "collective bargaining" labour relations trade unions |
+| S382 | NI | 11 | "Nicaragua" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S383 | NI | 20 | "Nicaragua" "seguridad" permiso eventos masivos seguridad public event permit OR festival OR licence |
+| S384 | NI | 22 | "Nicaragua" site:unesco.org "media" journalism OR "media literacy" |
+| S385 | PA | 22 | "Panama" site:unesco.org "media" journalism OR "media literacy" |
+| S386 | BO | 20 | "Bolivia" "seguridad" permiso eventos masivos seguridad public event permit OR festival OR licence |
+| S387 | BO | 22 | "Bolivia" site:unesco.org "media" journalism OR "media literacy" |
+| S388 | CL | 11 | "Chile" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S389 | EC | 3 | "Ecuador" site:ilo.org "collective bargaining" labour relations trade unions |
+| S390 | PY | 3 | "Paraguay" site:ilo.org "collective bargaining" labour relations trade unions |
+| S391 | PY | 11 | "Paraguay" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S392 | VE | 11 | "Venezuela" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S393 | VE | 20 | "Venezuela" "seguridad" permiso eventos masivos seguridad public event permit OR festival OR licence |
+| S394 | VE | 22 | "Venezuela" site:unesco.org "media" journalism OR "media literacy" |
+| S395 | ES | 11 | "Spain" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S396 | ES | 22 | "Spain" site:unesco.org "media" journalism OR "media literacy" |
+| S397 | MZ | 3 | "Mozambique" site:ilo.org "collective bargaining" labour relations trade unions |
+| S398 | MZ | 11 | "Mozambique" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S399 | MZ | 20 | "Mozambique" "pública" autorização eventos segurança pública public event permit OR festival OR licence |
+| S400 | MZ | 22 | "Mozambique" site:unesco.org "media" journalism OR "media literacy" |
+| S401 | AO | 3 | "Angola" site:ilo.org "collective bargaining" labour relations trade unions |
+| S402 | AO | 20 | "Angola" "pública" autorização eventos segurança pública public event permit OR festival OR licence |
+| S403 | AO | 22 | "Angola" site:unesco.org "media" journalism OR "media literacy" |
+| S404 | ST | 3 | "Sao Tome and Principe" site:ilo.org "collective bargaining" labour relations trade unions |
+| S405 | ST | 11 | "Sao Tome and Principe" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S406 | ST | 20 | "Sao Tome and Principe" "pública" autorização eventos segurança pública public event permit OR festival OR licence |
+| S407 | ST | 22 | "Sao Tome and Principe" site:unesco.org "media" journalism OR "media literacy" |
+| S408 | CV | 3 | "Cabo Verde" site:ilo.org "collective bargaining" labour relations trade unions |
+| S409 | CV | 11 | "Cabo Verde" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S410 | CV | 20 | "Cabo Verde" "pública" autorização eventos segurança pública public event permit OR festival OR licence |
+| S411 | CV | 22 | "Cabo Verde" site:unesco.org "media" journalism OR "media literacy" |
+| S412 | GW | 3 | "Guinea-Bissau" site:ilo.org "collective bargaining" labour relations trade unions |
+| S413 | GW | 11 | "Guinea-Bissau" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S414 | GW | 20 | "Guinea-Bissau" "pública" autorização eventos segurança pública public event permit OR festival OR licence |
+| S415 | GW | 22 | "Guinea-Bissau" site:unesco.org "media" journalism OR "media literacy" |
+| S416 | BR | 22 | "Brazil" site:unesco.org "media" journalism OR "media literacy" |
+| S417 | TL | 3 | "Timor-Leste" site:ilo.org "collective bargaining" labour relations trade unions |
+| S418 | TL | 11 | "Timor-Leste" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S419 | TL | 20 | "Timor-Leste" "pública" autorização eventos segurança pública public event permit OR festival OR licence |
+| S420 | TL | 22 | "Timor-Leste" site:unesco.org "media" journalism OR "media literacy" |
+| S421 | PT | 11 | "Portugal" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S422 | LY | 3 | "Libya" site:ilo.org "collective bargaining" labour relations trade unions |
+| S423 | LY | 20 | "Libya" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S424 | LY | 22 | "Libya" site:unesco.org "media" journalism OR "media literacy" |
+| S425 | SD | 20 | "Sudan" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S426 | SD | 22 | "Sudan" site:unesco.org "media" journalism OR "media literacy" |
+| S427 | EH | 3 | "Western Sahara" site:ilo.org "collective bargaining" labour relations trade unions |
+| S428 | EH | 11 | "Western Sahara" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S429 | EH | 20 | "Western Sahara" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S430 | EH | 22 | "Western Sahara" site:unesco.org "media" journalism OR "media literacy" |
+| S431 | MR | 11 | "Mauritania" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S432 | MR | 20 | "Mauritania" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S433 | BH | 3 | "Bahrain" site:ilo.org "collective bargaining" labour relations trade unions |
+| S434 | BH | 20 | "Bahrain" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S435 | BH | 22 | "Bahrain" site:unesco.org "media" journalism OR "media literacy" |
+| S436 | IQ | 20 | "Iraq" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S437 | JO | 20 | "Jordan" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S438 | KW | 11 | "Kuwait" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S439 | KW | 20 | "Kuwait" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S440 | KW | 22 | "Kuwait" site:unesco.org "media" journalism OR "media literacy" |
+| S441 | LB | 3 | "Lebanon" site:ilo.org "collective bargaining" labour relations trade unions |
+| S442 | LB | 11 | "Lebanon" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S443 | LB | 20 | "Lebanon" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S444 | OM | 3 | "Oman" site:ilo.org "collective bargaining" labour relations trade unions |
+| S445 | OM | 11 | "Oman" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S446 | OM | 20 | "Oman" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S447 | OM | 22 | "Oman" site:unesco.org "media" journalism OR "media literacy" |
+| S448 | SA | 20 | "Saudi Arabia" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S449 | SA | 22 | "Saudi Arabia" site:unesco.org "media" journalism OR "media literacy" |
+| S450 | PS | 3 | "Palestine" site:ilo.org "collective bargaining" labour relations trade unions |
+| S451 | PS | 11 | "Palestine" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S452 | PS | 20 | "Palestine" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S453 | SY | 3 | "Syria" site:ilo.org "collective bargaining" labour relations trade unions |
+| S454 | SY | 22 | "Syria" site:unesco.org "media" journalism OR "media literacy" |
+| S455 | AE | 11 | "United Arab Emirates" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S456 | AE | 22 | "United Arab Emirates" site:unesco.org "media" journalism OR "media literacy" |
+| S457 | YE | 11 | "Yemen" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S458 | YE | 20 | "Yemen" "التجمعات" ترخيص الفعاليات تنظيم التجمعات public event permit OR festival OR licence |
+| S459 | AW | 3 | "Aruba" site:ilo.org "collective bargaining" labour relations trade unions |
+| S460 | AW | 11 | "Aruba" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S461 | AW | 20 | "Aruba" "evenementenvergunning" evenementenvergunning public event permit OR festival OR licence |
+| S462 | AW | 22 | "Aruba" site:unesco.org "media" journalism OR "media literacy" |
+| S463 | BQ | 3 | "Bonaire" site:ilo.org "collective bargaining" labour relations trade unions |
+| S464 | BQ | 11 | "Bonaire" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S465 | BQ | 20 | "Bonaire" "evenementenvergunning" evenementenvergunning public event permit OR festival OR licence |
+| S466 | BQ | 22 | "Bonaire" site:unesco.org "media" journalism OR "media literacy" |
+| S467 | CW | 3 | "Curaçao" site:ilo.org "collective bargaining" labour relations trade unions |
+| S468 | CW | 11 | "Curaçao" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S469 | CW | 22 | "Curaçao" site:unesco.org "media" journalism OR "media literacy" |
+| S470 | SR | 11 | "Suriname" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S471 | SR | 20 | "Suriname" "evenementenvergunning" evenementenvergunning public event permit OR festival OR licence |
+| S472 | AT | 3 | "Austria" site:ilo.org "collective bargaining" labour relations trade unions |
+| S473 | DE | 11 | "Germany" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S474 | LI | 3 | "Liechtenstein" site:ilo.org "collective bargaining" labour relations trade unions |
+| S475 | LI | 11 | "Liechtenstein" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S476 | LI | 20 | "Liechtenstein" "Veranstaltungssicherheit" Veranstaltungssicherheit public event permit OR festival OR licence |
+| S477 | KZ | 3 | "Kazakhstan" site:ilo.org "collective bargaining" labour relations trade unions |
+| S478 | KZ | 20 | "Kazakhstan" "мероприятия" массовые мероприятия public event permit OR festival OR licence |
+| S479 | KG | 20 | "Kyrgyzstan" "мероприятия" массовые мероприятия public event permit OR festival OR licence |
+| S480 | TJ | 3 | "Tajikistan" site:ilo.org "collective bargaining" labour relations trade unions |
+| S481 | TJ | 11 | "Tajikistan" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S482 | TJ | 20 | "Tajikistan" "мероприятия" массовые мероприятия public event permit OR festival OR licence |
+| S483 | TM | 3 | "Turkmenistan" site:ilo.org "collective bargaining" labour relations trade unions |
+| S484 | UZ | 20 | "Uzbekistan" "мероприятия" массовые мероприятия public event permit OR festival OR licence |
+| S485 | BY | 11 | "Belarus" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S486 | BY | 20 | "Belarus" "мероприятия" массовые мероприятия public event permit OR festival OR licence |
+| S487 | BY | 22 | "Belarus" site:unesco.org "media" journalism OR "media literacy" |
+| S488 | RU | 22 | "Russia" site:unesco.org "media" journalism OR "media literacy" |
+| S489 | IT | 11 | "Italy" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S490 | VA | 20 | "Holy See" "manifestazioni" sicurezza manifestazioni public event permit OR festival OR licence |
+| S491 | SM | 11 | "San Marino" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S492 | SM | 20 | "San Marino" "manifestazioni" sicurezza manifestazioni public event permit OR festival OR licence |
+| S493 | SM | 22 | "San Marino" site:unesco.org "media" journalism OR "media literacy" |
+| S494 | NO | 22 | "Norway" site:unesco.org "media" journalism OR "media literacy" |
+| S495 | BV | 3 | "Bouvet Island" site:ilo.org "collective bargaining" labour relations trade unions |
+| S496 | BV | 11 | "Bouvet Island" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S497 | BV | 20 | "Bouvet Island" "sikkerhet" arrangement sikkerhet public event permit OR festival OR licence |
+| S498 | BV | 22 | "Bouvet Island" site:unesco.org "media" journalism OR "media literacy" |
+| S499 | SJ | 3 | "Svalbard and Jan Mayen Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S500 | SJ | 11 | "Svalbard and Jan Mayen Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S501 | SJ | 20 | "Svalbard and Jan Mayen Islands" "sikkerhet" arrangement sikkerhet public event permit OR festival OR licence |
+| S502 | SJ | 22 | "Svalbard and Jan Mayen Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S503 | DK | 11 | "Denmark" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S504 | DK | 22 | "Denmark" site:unesco.org "media" journalism OR "media literacy" |
+| S505 | GL | 3 | "Greenland" site:ilo.org "collective bargaining" labour relations trade unions |
+| S506 | GL | 11 | "Greenland" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S507 | GL | 20 | "Greenland" "tilladelse" arrangement tilladelse public event permit OR festival OR licence |
+| S508 | GL | 22 | "Greenland" site:unesco.org "media" journalism OR "media literacy" |
+| S509 | FO | 11 | "Faroe Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S510 | FO | 20 | "Faroe Islands" "tilladelse" arrangement tilladelse public event permit OR festival OR licence |
+| S511 | FO | 22 | "Faroe Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S512 | SE | 11 | "Sweden" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S513 | AX | 3 | "Åland Islands" site:ilo.org "collective bargaining" labour relations trade unions |
+| S514 | AX | 11 | "Åland Islands" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S515 | AX | 20 | "Åland Islands" "säkerhet" evenemang säkerhet public event permit OR festival OR licence |
+| S516 | AX | 22 | "Åland Islands" site:unesco.org "media" journalism OR "media literacy" |
+| S517 | ET | 3 | "Ethiopia" site:ilo.org "collective bargaining" labour relations trade unions |
+| S518 | ET | 20 | "Ethiopia" "ስብሰባ" ሕዝባዊ ስብሰባ public event permit OR festival OR licence |
+| S519 | SO | 3 | "Somalia" site:ilo.org "collective bargaining" labour relations trade unions |
+| S520 | SO | 11 | "Somalia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S521 | SO | 20 | "Somalia" "munaasabadaha" munaasabadaha public event permit OR festival OR licence |
+| S522 | SO | 22 | "Somalia" site:unesco.org "media" journalism OR "media literacy" |
+| S523 | TZ | 20 | "Tanzania" "mikusanyiko" usalama mikusanyiko public event permit OR festival OR licence |
+| S524 | MO | 22 | "Macao" site:unesco.org "media" journalism OR "media literacy" |
+| S525 | KP | 3 | "Democratic People's Republic of Korea" site:ilo.org "collective bargaining" labour relations trade unions |
+| S526 | KP | 11 | "Democratic People's Republic of Korea" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S527 | KP | 20 | "Democratic People's Republic of Korea" "대중행사" 대중행사 public event permit OR festival OR licence |
+| S528 | KP | 22 | "Democratic People's Republic of Korea" site:unesco.org "media" journalism OR "media literacy" |
+| S529 | JP | 20 | "Japan" "イベント安全対策" イベント安全対策 public event permit OR festival OR licence |
+| S530 | MN | 20 | "Mongolia" "хэмжээ" олон нийтийн арга хэмжээ public event permit OR festival OR licence |
+| S531 | KR | 11 | "Republic of Korea" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S532 | KR | 22 | "Republic of Korea" site:unesco.org "media" journalism OR "media literacy" |
+| S533 | BN | 3 | "Brunei" site:ilo.org "collective bargaining" labour relations trade unions |
+| S534 | BN | 11 | "Brunei" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S535 | BN | 20 | "Brunei" "acara" keselamatan acara public event permit OR festival OR licence |
+| S536 | BN | 22 | "Brunei" site:unesco.org "media" journalism OR "media literacy" |
+| S537 | KH | 20 | "Cambodia" "ព្រឹត្តិការណ៍" ព្រឹត្តិការណ៍ public event permit OR festival OR licence |
+| S538 | KH | 22 | "Cambodia" site:unesco.org "media" journalism OR "media literacy" |
+| S539 | LA | 3 | "Laos" site:ilo.org "collective bargaining" labour relations trade unions |
+| S540 | LA | 20 | "Laos" "ການຈັດງານ" ການຈັດງານ public event permit OR festival OR licence |
+| S541 | LA | 22 | "Laos" site:unesco.org "media" journalism OR "media literacy" |
+| S542 | MY | 11 | "Malaysia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S543 | MY | 20 | "Malaysia" "acara" permit acara public event permit OR festival OR licence |
+| S544 | MM | 3 | "Myanmar" site:ilo.org "collective bargaining" labour relations trade unions |
+| S545 | MM | 20 | "Myanmar" "အခမ်းအနား" အခမ်းအနား public event permit OR festival OR licence |
+| S546 | MM | 22 | "Myanmar" site:unesco.org "media" journalism OR "media literacy" |
+| S547 | VN | 20 | "Viet Nam" "kiện" tổ chức sự kiện public event permit OR festival OR licence |
+| S548 | AF | 3 | "Afghanistan" site:ilo.org "collective bargaining" labour relations trade unions |
+| S549 | AF | 11 | "Afghanistan" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S550 | AF | 20 | "Afghanistan" "تجمعات" تجمعات public event permit OR festival OR licence |
+| S551 | BD | 3 | "Bangladesh" site:ilo.org "collective bargaining" labour relations trade unions |
+| S552 | BD | 11 | "Bangladesh" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S553 | BD | 20 | "Bangladesh" "জনসমাবেশ" জনসমাবেশ public event permit OR festival OR licence |
+| S554 | BD | 22 | "Bangladesh" site:unesco.org "media" journalism OR "media literacy" |
+| S555 | IR | 11 | "Iran" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S556 | IR | 22 | "Iran" site:unesco.org "media" journalism OR "media literacy" |
+| S557 | NP | 11 | "Nepal" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S558 | NP | 20 | "Nepal" "अनुमति" कार्यक्रम अनुमति public event permit OR festival OR licence |
+| S559 | AM | 3 | "Armenia" site:ilo.org "collective bargaining" labour relations trade unions |
+| S560 | AM | 11 | "Armenia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S561 | AM | 20 | "Armenia" "միջոցառումներ" զանգվածային միջոցառումներ public event permit OR festival OR licence |
+| S562 | AM | 22 | "Armenia" site:unesco.org "media" journalism OR "media literacy" |
+| S563 | AZ | 3 | "Azerbaijan" site:ilo.org "collective bargaining" labour relations trade unions |
+| S564 | AZ | 20 | "Azerbaijan" "tədbirlər" kütləvi tədbirlər public event permit OR festival OR licence |
+| S565 | CY | 11 | "Cyprus" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S566 | CY | 20 | "Cyprus" "εκδηλώσεων" άδεια εκδηλώσεων public event permit OR festival OR licence |
+| S567 | CY | 22 | "Cyprus" site:unesco.org "media" journalism OR "media literacy" |
+| S568 | GE | 20 | "Georgia" "ღონისძიებები" მასობრივი ღონისძიებები public event permit OR festival OR licence |
+| S569 | IL | 11 | "Israel" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S570 | IL | 20 | "Israel" "המוניים" אירועים המוניים public event permit OR festival OR licence |
+| S571 | IL | 22 | "Israel" site:unesco.org "media" journalism OR "media literacy" |
+| S572 | TR | 3 | "Türkiye" site:ilo.org "collective bargaining" labour relations trade unions |
+| S573 | CZ | 11 | "Czechia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S574 | CZ | 20 | "Czechia" "akcí" bezpečnost akcí public event permit OR festival OR licence |
+| S575 | HU | 11 | "Hungary" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S576 | HU | 20 | "Hungary" "rendezvénybiztonság" rendezvénybiztonság public event permit OR festival OR licence |
+| S577 | HU | 22 | "Hungary" site:unesco.org "media" journalism OR "media literacy" |
+| S578 | PL | 22 | "Poland" site:unesco.org "media" journalism OR "media literacy" |
+| S579 | MD | 3 | "Moldova" site:ilo.org "collective bargaining" labour relations trade unions |
+| S580 | MD | 20 | "Moldova" "publice" evenimente publice public event permit OR festival OR licence |
+| S581 | SK | 20 | "Slovakia" "podujatia" verejné podujatia public event permit OR festival OR licence |
+| S582 | UA | 20 | "Ukraine" "заходи" масові заходи public event permit OR festival OR licence |
+| S583 | EE | 11 | "Estonia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S584 | EE | 20 | "Estonia" "üritus" avalik üritus public event permit OR festival OR licence |
+| S585 | EE | 22 | "Estonia" site:unesco.org "media" journalism OR "media literacy" |
+| S586 | FI | 22 | "Finland" site:unesco.org "media" journalism OR "media literacy" |
+| S587 | IS | 11 | "Iceland" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S588 | IS | 20 | "Iceland" "skemmtanaleyfi" skemmtanaleyfi public event permit OR festival OR licence |
+| S589 | IS | 22 | "Iceland" site:unesco.org "media" journalism OR "media literacy" |
+| S590 | LV | 20 | "Latvia" "pasākumu" publisku pasākumu public event permit OR festival OR licence |
+| S591 | AL | 20 | "Albania" "aktivitetesh" leje aktivitetesh public event permit OR festival OR licence |
+| S592 | AD | 3 | "Andorra" site:ilo.org "collective bargaining" labour relations trade unions |
+| S593 | AD | 11 | "Andorra" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S594 | BA | 3 | "Bosnia and Herzegovina" site:ilo.org "collective bargaining" labour relations trade unions |
+| S595 | BA | 20 | "Bosnia and Herzegovina" "okupljanja" javna okupljanja public event permit OR festival OR licence |
+| S596 | HR | 20 | "Croatia" "okupljanja" javna okupljanja public event permit OR festival OR licence |
+| S597 | GR | 20 | "Greece" "εκδηλώσεων" άδεια εκδηλώσεων public event permit OR festival OR licence |
+| S598 | ME | 20 | "Montenegro" "okupljanja" javna okupljanja public event permit OR festival OR licence |
+| S599 | MK | 3 | "North Macedonia" site:ilo.org "collective bargaining" labour relations trade unions |
+| S600 | MK | 11 | "North Macedonia" railway sector rail transport site:worldbank.org OR site:adb.org OR site:unece.org OR site:afdb.org |
+| S601 | MK | 20 | "North Macedonia" "собири" јавни собири public event permit OR festival OR licence |
+| S602 | RS | 20 | "Serbia" "окупљања" јавна окупљања public event permit OR festival OR licence |
+| S603 | SI | 20 | "Slovenia" "prireditve" javne prireditve public event permit OR festival OR licence |
+| L1 | IO | 4 | site:gov.uk British Indian Ocean Territory police annual crime report statistics |
+| L2 | IO | 19 | site:gov.uk British Indian Ocean Territory planning department building regulations development permission |
+| L3 | IO | 20 | site:gov.uk British Indian Ocean Territory public entertainment licence organising festivals council event application |
+| L4 | IO | 21 | site:gov.uk British Indian Ocean Territory countering misinformation rumour management fact checking |
+| L5 | IO | 28 | site:gov.uk British Indian Ocean Territory emergency preparedness business continuity planning guidance businesses |
+| L6 | ER | 4 | site:er police annual crime report statistics |
+| L7 | ER | 19 | site:er planning department building regulations development permission |
+| L8 | ER | 20 | site:er public entertainment licence organising festivals council event application |
+| L9 | ER | 28 | site:er emergency preparedness business continuity planning guidance businesses |
+| L10 | MW | 4 | site:mw police annual crime report statistics |
+| L11 | MW | 20 | site:mw public entertainment licence organising festivals council event application |
+| L12 | MU | 4 | site:mu police annual crime report statistics |
+| L13 | MU | 19 | site:mu planning department building regulations development permission |
+| L14 | MU | 20 | site:mu public entertainment licence organising festivals council event application |
+| L15 | MU | 28 | site:mu emergency preparedness business continuity planning guidance businesses |
+| L16 | RW | 20 | site:rw public entertainment licence organising festivals council event application |
+| L17 | SC | 19 | site:sc planning department building regulations development permission |
+| L18 | SC | 20 | site:sc public entertainment licence organising festivals council event application |
+| L19 | SC | 21 | site:sc countering misinformation rumour management fact checking |
+| L20 | SC | 28 | site:sc emergency preparedness business continuity planning guidance businesses |
+| L21 | SS | 20 | site:ss public entertainment licence organising festivals council event application |
+| L22 | SS | 28 | site:ss emergency preparedness business continuity planning guidance businesses |
+| L23 | ZM | 4 | site:zm police annual crime report statistics |
+| L24 | ZM | 19 | site:zm planning department building regulations development permission |
+| L25 | ZM | 20 | site:zm public entertainment licence organising festivals council event application |
+| L26 | ZW | 4 | site:zw police annual crime report statistics |
+| L27 | ZW | 19 | site:zw planning department building regulations development permission |
+| L28 | ZW | 20 | site:zw public entertainment licence organising festivals council event application |
+| L29 | ZW | 21 | site:zw countering misinformation rumour management fact checking |
+| L30 | ZW | 28 | site:zw emergency preparedness business continuity planning guidance businesses |
+| L31 | BW | 19 | site:bw planning department building regulations development permission |
+| L32 | BW | 21 | site:bw countering misinformation rumour management fact checking |
+| L33 | SZ | 4 | site:sz police annual crime report statistics |
+| L34 | SZ | 19 | site:sz planning department building regulations development permission |
+| L35 | SZ | 20 | site:sz public entertainment licence organising festivals council event application |
+| L36 | SZ | 28 | site:sz emergency preparedness business continuity planning guidance businesses |
+| L37 | LS | 20 | site:ls public entertainment licence organising festivals council event application |
+| L38 | LS | 21 | site:ls countering misinformation rumour management fact checking |
+| L39 | LS | 28 | site:ls emergency preparedness business continuity planning guidance businesses |
+| L40 | NA | 19 | site:na planning department building regulations development permission |
+| L41 | NA | 20 | site:na public entertainment licence organising festivals council event application |
+| L42 | NA | 21 | site:na countering misinformation rumour management fact checking |
+| L43 | NA | 28 | site:na emergency preparedness business continuity planning guidance businesses |
+| L44 | GM | 4 | site:gm police annual crime report statistics |
+| L45 | GM | 19 | site:gm planning department building regulations development permission |
+| L46 | GM | 20 | site:gm public entertainment licence organising festivals council event application |
+| L47 | GM | 28 | site:gm emergency preparedness business continuity planning guidance businesses |
+| L48 | GH | 4 | site:gh police annual crime report statistics |
+| L49 | GH | 20 | site:gh public entertainment licence organising festivals council event application |
+| L50 | LR | 20 | site:lr public entertainment licence organising festivals council event application |
+| L51 | SH | 20 | site:sainthelena.gov.sh public entertainment licence organising festivals council event application |
+| L52 | SH | 21 | site:sainthelena.gov.sh countering misinformation rumour management fact checking |
+| L53 | SH | 28 | site:sainthelena.gov.sh emergency preparedness business continuity planning guidance businesses |
+| L54 | SL | 20 | site:sl public entertainment licence organising festivals council event application |
+| L55 | AI | 20 | site:gov.ai public entertainment licence organising festivals council event application |
+| L56 | AI | 21 | site:gov.ai countering misinformation rumour management fact checking |
+| L57 | AI | 28 | site:gov.ai emergency preparedness business continuity planning guidance businesses |
+| L58 | AG | 4 | site:ag police annual crime report statistics |
+| L59 | AG | 19 | site:ag planning department building regulations development permission |
+| L60 | AG | 21 | site:ag countering misinformation rumour management fact checking |
+| L61 | BS | 4 | site:bs police annual crime report statistics |
+| L62 | BS | 20 | site:bs public entertainment licence organising festivals council event application |
+| L63 | BS | 21 | site:bs countering misinformation rumour management fact checking |
+| L64 | BB | 20 | site:bb public entertainment licence organising festivals council event application |
+| L65 | VG | 4 | site:bvi.gov.vg police annual crime report statistics |
+| L66 | VG | 19 | site:bvi.gov.vg planning department building regulations development permission |
+| L67 | VG | 20 | site:bvi.gov.vg public entertainment licence organising festivals council event application |
+| L68 | VG | 21 | site:bvi.gov.vg countering misinformation rumour management fact checking |
+| L69 | VG | 28 | site:bvi.gov.vg emergency preparedness business continuity planning guidance businesses |
+| L70 | KY | 20 | site:gov.ky public entertainment licence organising festivals council event application |
+| L71 | KY | 28 | site:gov.ky emergency preparedness business continuity planning guidance businesses |
+| L72 | DM | 4 | site:dm police annual crime report statistics |
+| L73 | DM | 20 | site:dm public entertainment licence organising festivals council event application |
+| L74 | DM | 21 | site:dm countering misinformation rumour management fact checking |
+| L75 | DM | 28 | site:dm emergency preparedness business continuity planning guidance businesses |
+| L76 | GD | 4 | site:gd police annual crime report statistics |
+| L77 | GD | 20 | site:gd public entertainment licence organising festivals council event application |
+| L78 | GD | 21 | site:gd countering misinformation rumour management fact checking |
+| L79 | GD | 28 | site:gd emergency preparedness business continuity planning guidance businesses |
+| L80 | JM | 19 | site:jm planning department building regulations development permission |
+| L81 | MS | 19 | site:gov.ms planning department building regulations development permission |
+| L82 | MS | 20 | site:gov.ms public entertainment licence organising festivals council event application |
+| L83 | MS | 21 | site:gov.ms countering misinformation rumour management fact checking |
+| L84 | KN | 19 | site:kn planning department building regulations development permission |
+| L85 | LC | 20 | site:lc public entertainment licence organising festivals council event application |
+| L86 | LC | 21 | site:lc countering misinformation rumour management fact checking |
+| L87 | VC | 21 | site:vc countering misinformation rumour management fact checking |
+| L88 | SX | 4 | site:sx police annual crime report statistics |
+| L89 | SX | 20 | site:sx public entertainment licence organising festivals council event application |
+| L90 | SX | 21 | site:sx countering misinformation rumour management fact checking |
+| L91 | SX | 28 | site:sx emergency preparedness business continuity planning guidance businesses |
+| L92 | TT | 20 | site:tt public entertainment licence organising festivals council event application |
+| L93 | TT | 21 | site:tt countering misinformation rumour management fact checking |
+| L94 | TC | 19 | site:gov.tc planning department building regulations development permission |
+| L95 | TC | 20 | site:gov.tc public entertainment licence organising festivals council event application |
+| L96 | VI | 21 | site:vi.gov countering misinformation rumour management fact checking |
+| L97 | VI | 28 | site:vi.gov emergency preparedness business continuity planning guidance businesses |
+| L98 | BZ | 20 | site:bz public entertainment licence organising festivals council event application |
+| L99 | BZ | 21 | site:bz countering misinformation rumour management fact checking |
+| L100 | BZ | 28 | site:bz emergency preparedness business continuity planning guidance businesses |
+| L101 | FK | 4 | site:falklands.gov.fk police annual crime report statistics |
+| L102 | FK | 20 | site:falklands.gov.fk public entertainment licence organising festivals council event application |
+| L103 | FK | 21 | site:falklands.gov.fk countering misinformation rumour management fact checking |
+| L104 | FK | 28 | site:falklands.gov.fk emergency preparedness business continuity planning guidance businesses |
+| L105 | GY | 19 | site:gy planning department building regulations development permission |
+| L106 | GY | 20 | site:gy public entertainment licence organising festivals council event application |
+| L107 | GY | 28 | site:gy emergency preparedness business continuity planning guidance businesses |
+| L108 | GS | 19 | site:gov.gs planning department building regulations development permission |
+| L109 | GS | 20 | site:gov.gs public entertainment licence organising festivals council event application |
+| L110 | GS | 21 | site:gov.gs countering misinformation rumour management fact checking |
+| L111 | GS | 28 | site:gov.gs emergency preparedness business continuity planning guidance businesses |
+| L112 | BM | 20 | site:gov.bm public entertainment licence organising festivals council event application |
+| L113 | BM | 28 | site:gov.bm emergency preparedness business continuity planning guidance businesses |
+| L114 | AQ | 4 | site:ats.aq police annual crime report statistics |
+| L115 | AQ | 19 | site:ats.aq planning department building regulations development permission |
+| L116 | AQ | 20 | site:ats.aq public entertainment licence organising festivals council event application |
+| L117 | AQ | 21 | site:ats.aq countering misinformation rumour management fact checking |
+| L118 | AQ | 28 | site:ats.aq emergency preparedness business continuity planning guidance businesses |
+| L119 | PH | 20 | site:ph public entertainment licence organising festivals council event application |
+| L120 | SG | 19 | site:sg planning department building regulations development permission |
+| L121 | BT | 20 | site:bt public entertainment licence organising festivals council event application |
+| L122 | BT | 21 | site:bt countering misinformation rumour management fact checking |
+| L123 | MV | 21 | site:mv countering misinformation rumour management fact checking |
+| L124 | PK | 28 | site:pk emergency preparedness business continuity planning guidance businesses |
+| L125 | LK | 4 | site:lk police annual crime report statistics |
+| L126 | LK | 20 | site:lk public entertainment licence organising festivals council event application |
+| L127 | GG | 4 | site:gov.gg police annual crime report statistics |
+| L128 | GG | 19 | site:gov.gg planning department building regulations development permission |
+| L129 | GG | 20 | site:gov.gg public entertainment licence organising festivals council event application |
+| L130 | GG | 21 | site:gov.gg countering misinformation rumour management fact checking |
+| L131 | GG | 28 | site:gov.gg emergency preparedness business continuity planning guidance businesses |
+| L132 | IE | 4 | site:ie police annual crime report statistics |
+| L133 | IE | 19 | site:ie planning department building regulations development permission |
+| L134 | IM | 4 | site:gov.im police annual crime report statistics |
+| L135 | IM | 21 | site:gov.im countering misinformation rumour management fact checking |
+| L136 | IM | 28 | site:gov.im emergency preparedness business continuity planning guidance businesses |
+| L137 | JE | 19 | site:je planning department building regulations development permission |
+| L138 | JE | 21 | site:je countering misinformation rumour management fact checking |
+| L139 | GB | 19 | site:gov.uk planning department building regulations development permission |
+| L140 | GI | 4 | site:gibraltar.gov.gi police annual crime report statistics |
+| L141 | GI | 20 | site:gibraltar.gov.gi public entertainment licence organising festivals council event application |
+| L142 | GI | 28 | site:gibraltar.gov.gi emergency preparedness business continuity planning guidance businesses |
+| L143 | CX | 4 | site:gov.au Christmas Island police annual crime report statistics |
+| L144 | CX | 20 | site:gov.au Christmas Island public entertainment licence organising festivals council event application |
+| L145 | CX | 21 | site:gov.au Christmas Island countering misinformation rumour management fact checking |
+| L146 | CC | 4 | site:gov.au Cocos (Keeling) Islands police annual crime report statistics |
+| L147 | CC | 19 | site:gov.au Cocos (Keeling) Islands planning department building regulations development permission |
+| L148 | CC | 20 | site:gov.au Cocos (Keeling) Islands public entertainment licence organising festivals council event application |
+| L149 | CC | 21 | site:gov.au Cocos (Keeling) Islands countering misinformation rumour management fact checking |
+| L150 | HM | 4 | site:antarctica.gov.au Heard Island and McDonald Islands police annual crime report statistics |
+| L151 | HM | 19 | site:antarctica.gov.au Heard Island and McDonald Islands planning department building regulations development permission |
+| L152 | HM | 20 | site:antarctica.gov.au Heard Island and McDonald Islands public entertainment licence organising festivals council event application |
+| L153 | HM | 21 | site:antarctica.gov.au Heard Island and McDonald Islands countering misinformation rumour management fact checking |
+| L154 | HM | 28 | site:antarctica.gov.au Heard Island and McDonald Islands emergency preparedness business continuity planning guidance businesses |
+| L155 | NF | 4 | site:gov.au Norfolk Island police annual crime report statistics |
+| L156 | NF | 19 | site:gov.au Norfolk Island planning department building regulations development permission |
+| L157 | NF | 21 | site:gov.au Norfolk Island countering misinformation rumour management fact checking |
+| L158 | FJ | 20 | site:fj public entertainment licence organising festivals council event application |
+| L159 | PG | 19 | site:pg planning department building regulations development permission |
+| L160 | PG | 20 | site:pg public entertainment licence organising festivals council event application |
+| L161 | SB | 20 | site:sb public entertainment licence organising festivals council event application |
+| L162 | SB | 28 | site:sb emergency preparedness business continuity planning guidance businesses |
+| L163 | VU | 4 | site:vu police annual crime report statistics |
+| L164 | VU | 20 | site:vu public entertainment licence organising festivals council event application |
+| L165 | GU | 20 | site:gu public entertainment licence organising festivals council event application |
+| L166 | GU | 21 | site:gu countering misinformation rumour management fact checking |
+| L167 | KI | 20 | site:ki public entertainment licence organising festivals council event application |
+| L168 | KI | 21 | site:ki countering misinformation rumour management fact checking |
+| L169 | KI | 28 | site:ki emergency preparedness business continuity planning guidance businesses |
+| L170 | MH | 4 | site:mh police annual crime report statistics |
+| L171 | MH | 19 | site:mh planning department building regulations development permission |
+| L172 | MH | 20 | site:mh public entertainment licence organising festivals council event application |
+| L173 | MH | 21 | site:mh countering misinformation rumour management fact checking |
+| L174 | MH | 28 | site:mh emergency preparedness business continuity planning guidance businesses |
+| L175 | FM | 4 | site:fm police annual crime report statistics |
+| L176 | FM | 19 | site:fm planning department building regulations development permission |
+| L177 | FM | 20 | site:fm public entertainment licence organising festivals council event application |
+| L178 | FM | 21 | site:fm countering misinformation rumour management fact checking |
+| L179 | FM | 28 | site:fm emergency preparedness business continuity planning guidance businesses |
+| L180 | NR | 4 | site:nr police annual crime report statistics |
+| L181 | NR | 20 | site:nr public entertainment licence organising festivals council event application |
+| L182 | NR | 21 | site:nr countering misinformation rumour management fact checking |
+| L183 | NR | 28 | site:nr emergency preparedness business continuity planning guidance businesses |
+| L184 | MP | 4 | site:gov.mp police annual crime report statistics |
+| L185 | MP | 20 | site:gov.mp public entertainment licence organising festivals council event application |
+| L186 | MP | 21 | site:gov.mp countering misinformation rumour management fact checking |
+| L187 | MP | 28 | site:gov.mp emergency preparedness business continuity planning guidance businesses |
+| L188 | PW | 19 | site:pw planning department building regulations development permission |
+| L189 | PW | 20 | site:pw public entertainment licence organising festivals council event application |
+| L190 | PW | 21 | site:pw countering misinformation rumour management fact checking |
+| L191 | PW | 28 | site:pw emergency preparedness business continuity planning guidance businesses |
+| L192 | UM | 4 | site:fws.gov United States Minor Outlying Islands police annual crime report statistics |
+| L193 | UM | 19 | site:fws.gov United States Minor Outlying Islands planning department building regulations development permission |
+| L194 | UM | 20 | site:fws.gov United States Minor Outlying Islands public entertainment licence organising festivals council event application |
+| L195 | UM | 21 | site:fws.gov United States Minor Outlying Islands countering misinformation rumour management fact checking |
+| L196 | UM | 28 | site:fws.gov United States Minor Outlying Islands emergency preparedness business continuity planning guidance businesses |
+| L197 | AS | 4 | site:gov.as police annual crime report statistics |
+| L198 | AS | 19 | site:gov.as planning department building regulations development permission |
+| L199 | AS | 20 | site:gov.as public entertainment licence organising festivals council event application |
+| L200 | AS | 21 | site:gov.as countering misinformation rumour management fact checking |
+| L201 | AS | 28 | site:gov.as emergency preparedness business continuity planning guidance businesses |
+| L202 | CK | 4 | site:ck police annual crime report statistics |
+| L203 | CK | 20 | site:ck public entertainment licence organising festivals council event application |
+| L204 | NU | 4 | site:nu police annual crime report statistics |
+| L205 | NU | 20 | site:nu public entertainment licence organising festivals council event application |
+| L206 | NU | 21 | site:nu countering misinformation rumour management fact checking |
+| L207 | NU | 28 | site:nu emergency preparedness business continuity planning guidance businesses |
+| L208 | PN | 4 | site:government.pn police annual crime report statistics |
+| L209 | PN | 19 | site:government.pn planning department building regulations development permission |
+| L210 | PN | 20 | site:government.pn public entertainment licence organising festivals council event application |
+| L211 | PN | 21 | site:government.pn countering misinformation rumour management fact checking |
+| L212 | PN | 28 | site:government.pn emergency preparedness business continuity planning guidance businesses |
+| L213 | WS | 4 | site:ws police annual crime report statistics |
+| L214 | WS | 20 | site:ws public entertainment licence organising festivals council event application |
+| L215 | WS | 28 | site:ws emergency preparedness business continuity planning guidance businesses |
+| L216 | TK | 4 | site:tokelau.org.nz police annual crime report statistics |
+| L217 | TK | 20 | site:tokelau.org.nz public entertainment licence organising festivals council event application |
+| L218 | TK | 21 | site:tokelau.org.nz countering misinformation rumour management fact checking |
+| L219 | TK | 28 | site:tokelau.org.nz emergency preparedness business continuity planning guidance businesses |
+| L220 | TO | 4 | site:to police annual crime report statistics |
+| L221 | TO | 20 | site:to public entertainment licence organising festivals council event application |
+| L222 | TO | 21 | site:to countering misinformation rumour management fact checking |
+| L223 | TO | 28 | site:to emergency preparedness business continuity planning guidance businesses |
+| L224 | TV | 4 | site:tv police annual crime report statistics |
+| L225 | TV | 19 | site:tv planning department building regulations development permission |
+| L226 | TV | 20 | site:tv public entertainment licence organising festivals council event application |
+| L227 | TV | 21 | site:tv countering misinformation rumour management fact checking |
+| L228 | TV | 28 | site:tv emergency preparedness business continuity planning guidance businesses |
+| L229 | DZ | 4 | site:dz statistiques délinquance sécurité intérieure |
+| L230 | DZ | 19 | site:dz urbanisme autorisation travaux permis de construire |
+| L231 | DZ | 20 | site:dz organisation manifestation voie publique déclaration préfet mairie |
+| L232 | DZ | 21 | site:dz lutte infox rumeurs vérification des faits |
+| L233 | DZ | 28 | site:dz continuité des services plan de reprise après sinistre entreprise |
+| L234 | MA | 20 | site:ma organisation manifestation voie publique déclaration préfet mairie |
+| L235 | MA | 21 | site:ma lutte infox rumeurs vérification des faits |
+| L236 | TN | 4 | site:tn statistiques délinquance sécurité intérieure |
+| L237 | TN | 21 | site:tn lutte infox rumeurs vérification des faits |
+| L238 | TN | 28 | site:tn continuité des services plan de reprise après sinistre entreprise |
+| L239 | BI | 20 | site:bi organisation manifestation voie publique déclaration préfet mairie |
+| L240 | BI | 28 | site:bi continuité des services plan de reprise après sinistre entreprise |
+| L241 | KM | 4 | site:km statistiques délinquance sécurité intérieure |
+| L242 | KM | 19 | site:km urbanisme autorisation travaux permis de construire |
+| L243 | KM | 20 | site:km organisation manifestation voie publique déclaration préfet mairie |
+| L244 | KM | 21 | site:km lutte infox rumeurs vérification des faits |
+| L245 | KM | 28 | site:km continuité des services plan de reprise après sinistre entreprise |
+| L246 | DJ | 4 | site:dj statistiques délinquance sécurité intérieure |
+| L247 | DJ | 20 | site:dj organisation manifestation voie publique déclaration préfet mairie |
+| L248 | DJ | 21 | site:dj lutte infox rumeurs vérification des faits |
+| L249 | DJ | 28 | site:dj continuité des services plan de reprise après sinistre entreprise |
+| L250 | TF | 4 | site:taaf.fr statistiques délinquance sécurité intérieure |
+| L251 | TF | 19 | site:taaf.fr urbanisme autorisation travaux permis de construire |
+| L252 | TF | 20 | site:taaf.fr organisation manifestation voie publique déclaration préfet mairie |
+| L253 | TF | 21 | site:taaf.fr lutte infox rumeurs vérification des faits |
+| L254 | TF | 28 | site:taaf.fr continuité des services plan de reprise après sinistre entreprise |
+| L255 | MG | 4 | site:mg statistiques délinquance sécurité intérieure |
+| L256 | MG | 19 | site:mg urbanisme autorisation travaux permis de construire |
+| L257 | MG | 20 | site:mg organisation manifestation voie publique déclaration préfet mairie |
+| L258 | MG | 21 | site:mg lutte infox rumeurs vérification des faits |
+| L259 | YT | 4 | site:mayotte.gouv.fr statistiques délinquance sécurité intérieure |
+| L260 | YT | 19 | site:mayotte.gouv.fr urbanisme autorisation travaux permis de construire |
+| L261 | YT | 20 | site:mayotte.gouv.fr organisation manifestation voie publique déclaration préfet mairie |
+| L262 | YT | 28 | site:mayotte.gouv.fr continuité des services plan de reprise après sinistre entreprise |
+| L263 | RE | 4 | site:reunion.gouv.fr statistiques délinquance sécurité intérieure |
+| L264 | RE | 21 | site:reunion.gouv.fr lutte infox rumeurs vérification des faits |
+| L265 | RE | 28 | site:reunion.gouv.fr continuité des services plan de reprise après sinistre entreprise |
+| L266 | CM | 20 | site:cm organisation manifestation voie publique déclaration préfet mairie |
+| L267 | CM | 28 | site:cm continuité des services plan de reprise après sinistre entreprise |
+| L268 | CF | 4 | site:cf statistiques délinquance sécurité intérieure |
+| L269 | CF | 20 | site:cf organisation manifestation voie publique déclaration préfet mairie |
+| L270 | CF | 21 | site:cf lutte infox rumeurs vérification des faits |
+| L271 | CF | 28 | site:cf continuité des services plan de reprise après sinistre entreprise |
+| L272 | TD | 4 | site:td statistiques délinquance sécurité intérieure |
+| L273 | TD | 19 | site:td urbanisme autorisation travaux permis de construire |
+| L274 | TD | 20 | site:td organisation manifestation voie publique déclaration préfet mairie |
+| L275 | TD | 21 | site:td lutte infox rumeurs vérification des faits |
+| L276 | TD | 28 | site:td continuité des services plan de reprise après sinistre entreprise |
+| L277 | CG | 4 | site:cg statistiques délinquance sécurité intérieure |
+| L278 | CG | 20 | site:cg organisation manifestation voie publique déclaration préfet mairie |
+| L279 | CG | 21 | site:cg lutte infox rumeurs vérification des faits |
+| L280 | CG | 28 | site:cg continuité des services plan de reprise après sinistre entreprise |
+| L281 | CD | 4 | site:cd statistiques délinquance sécurité intérieure |
+| L282 | CD | 20 | site:cd organisation manifestation voie publique déclaration préfet mairie |
+| L283 | CD | 28 | site:cd continuité des services plan de reprise après sinistre entreprise |
+| L284 | GA | 4 | site:ga statistiques délinquance sécurité intérieure |
+| L285 | GA | 19 | site:ga urbanisme autorisation travaux permis de construire |
+| L286 | GA | 20 | site:ga organisation manifestation voie publique déclaration préfet mairie |
+| L287 | GA | 21 | site:ga lutte infox rumeurs vérification des faits |
+| L288 | BJ | 4 | site:bj statistiques délinquance sécurité intérieure |
+| L289 | BJ | 20 | site:bj organisation manifestation voie publique déclaration préfet mairie |
+| L290 | BJ | 21 | site:bj lutte infox rumeurs vérification des faits |
+| L291 | BJ | 28 | site:bj continuité des services plan de reprise après sinistre entreprise |
+| L292 | BF | 4 | site:bf statistiques délinquance sécurité intérieure |
+| L293 | BF | 20 | site:bf organisation manifestation voie publique déclaration préfet mairie |
+| L294 | CI | 4 | site:ci statistiques délinquance sécurité intérieure |
+| L295 | CI | 20 | site:ci organisation manifestation voie publique déclaration préfet mairie |
+| L296 | CI | 28 | site:ci continuité des services plan de reprise après sinistre entreprise |
+| L297 | GN | 4 | site:gn statistiques délinquance sécurité intérieure |
+| L298 | GN | 20 | site:gn organisation manifestation voie publique déclaration préfet mairie |
+| L299 | GN | 21 | site:gn lutte infox rumeurs vérification des faits |
+| L300 | GN | 28 | site:gn continuité des services plan de reprise après sinistre entreprise |
+| L301 | ML | 20 | site:ml organisation manifestation voie publique déclaration préfet mairie |
+| L302 | ML | 21 | site:ml lutte infox rumeurs vérification des faits |
+| L303 | ML | 28 | site:ml continuité des services plan de reprise après sinistre entreprise |
+| L304 | NE | 20 | site:ne organisation manifestation voie publique déclaration préfet mairie |
+| L305 | NE | 28 | site:ne continuité des services plan de reprise après sinistre entreprise |
+| L306 | SN | 4 | site:sn statistiques délinquance sécurité intérieure |
+| L307 | SN | 19 | site:sn urbanisme autorisation travaux permis de construire |
+| L308 | SN | 20 | site:sn organisation manifestation voie publique déclaration préfet mairie |
+| L309 | SN | 21 | site:sn lutte infox rumeurs vérification des faits |
+| L310 | SN | 28 | site:sn continuité des services plan de reprise après sinistre entreprise |
+| L311 | TG | 4 | site:tg statistiques délinquance sécurité intérieure |
+| L312 | TG | 20 | site:tg organisation manifestation voie publique déclaration préfet mairie |
+| L313 | TG | 21 | site:tg lutte infox rumeurs vérification des faits |
+| L314 | TG | 28 | site:tg continuité des services plan de reprise après sinistre entreprise |
+| L315 | GP | 4 | site:guadeloupe.gouv.fr statistiques délinquance sécurité intérieure |
+| L316 | GP | 19 | site:guadeloupe.gouv.fr urbanisme autorisation travaux permis de construire |
+| L317 | GP | 28 | site:guadeloupe.gouv.fr continuité des services plan de reprise après sinistre entreprise |
+| L318 | HT | 4 | site:ht statistiques délinquance sécurité intérieure |
+| L319 | HT | 20 | site:ht organisation manifestation voie publique déclaration préfet mairie |
+| L320 | HT | 21 | site:ht lutte infox rumeurs vérification des faits |
+| L321 | HT | 28 | site:ht continuité des services plan de reprise après sinistre entreprise |
+| L322 | MQ | 4 | site:martinique.gouv.fr statistiques délinquance sécurité intérieure |
+| L323 | MQ | 19 | site:martinique.gouv.fr urbanisme autorisation travaux permis de construire |
+| L324 | MQ | 20 | site:martinique.gouv.fr organisation manifestation voie publique déclaration préfet mairie |
+| L325 | MQ | 21 | site:martinique.gouv.fr lutte infox rumeurs vérification des faits |
+| L326 | MQ | 28 | site:martinique.gouv.fr continuité des services plan de reprise après sinistre entreprise |
+| L327 | BL | 4 | site:saint-barth-saint-martin.gouv.fr Saint Barthélemy statistiques délinquance sécurité intérieure |
+| L328 | BL | 19 | site:saint-barth-saint-martin.gouv.fr Saint Barthélemy urbanisme autorisation travaux permis de construire |
+| L329 | BL | 20 | site:saint-barth-saint-martin.gouv.fr Saint Barthélemy organisation manifestation voie publique déclaration préfet mairie |
+| L330 | BL | 21 | site:saint-barth-saint-martin.gouv.fr Saint Barthélemy lutte infox rumeurs vérification des faits |
+| L331 | BL | 28 | site:saint-barth-saint-martin.gouv.fr Saint Barthélemy continuité des services plan de reprise après sinistre entreprise |
+| L332 | MF | 4 | site:saint-barth-saint-martin.gouv.fr Saint Martin statistiques délinquance sécurité intérieure |
+| L333 | MF | 19 | site:saint-barth-saint-martin.gouv.fr Saint Martin urbanisme autorisation travaux permis de construire |
+| L334 | MF | 20 | site:saint-barth-saint-martin.gouv.fr Saint Martin organisation manifestation voie publique déclaration préfet mairie |
+| L335 | MF | 21 | site:saint-barth-saint-martin.gouv.fr Saint Martin lutte infox rumeurs vérification des faits |
+| L336 | GF | 4 | site:guyane.gouv.fr statistiques délinquance sécurité intérieure |
+| L337 | GF | 19 | site:guyane.gouv.fr urbanisme autorisation travaux permis de construire |
+| L338 | GF | 20 | site:guyane.gouv.fr organisation manifestation voie publique déclaration préfet mairie |
+| L339 | GF | 21 | site:guyane.gouv.fr lutte infox rumeurs vérification des faits |
+| L340 | GF | 28 | site:guyane.gouv.fr continuité des services plan de reprise après sinistre entreprise |
+| L341 | PM | 4 | site:saint-pierre-et-miquelon.gouv.fr statistiques délinquance sécurité intérieure |
+| L342 | PM | 20 | site:saint-pierre-et-miquelon.gouv.fr organisation manifestation voie publique déclaration préfet mairie |
+| L343 | PM | 21 | site:saint-pierre-et-miquelon.gouv.fr lutte infox rumeurs vérification des faits |
+| L344 | BE | 4 | site:be statistiques délinquance sécurité intérieure |
+| L345 | BE | 19 | site:be urbanisme autorisation travaux permis de construire |
+| L346 | BE | 28 | site:be continuité des services plan de reprise après sinistre entreprise |
+| L347 | LU | 28 | site:lu continuité des services plan de reprise après sinistre entreprise |
+| L348 | MC | 4 | site:mc statistiques délinquance sécurité intérieure |
+| L349 | MC | 19 | site:mc urbanisme autorisation travaux permis de construire |
+| L350 | MC | 20 | site:mc organisation manifestation voie publique déclaration préfet mairie |
+| L351 | MC | 21 | site:mc lutte infox rumeurs vérification des faits |
+| L352 | MC | 28 | site:mc continuité des services plan de reprise après sinistre entreprise |
+| L353 | NC | 4 | site:gouv.nc statistiques délinquance sécurité intérieure |
+| L354 | NC | 19 | site:gouv.nc urbanisme autorisation travaux permis de construire |
+| L355 | NC | 20 | site:gouv.nc organisation manifestation voie publique déclaration préfet mairie |
+| L356 | NC | 21 | site:gouv.nc lutte infox rumeurs vérification des faits |
+| L357 | PF | 4 | site:service-public.pf statistiques délinquance sécurité intérieure |
+| L358 | PF | 20 | site:service-public.pf organisation manifestation voie publique déclaration préfet mairie |
+| L359 | PF | 21 | site:service-public.pf lutte infox rumeurs vérification des faits |
+| L360 | PF | 28 | site:service-public.pf continuité des services plan de reprise après sinistre entreprise |
+| L361 | WF | 4 | site:wallis-et-futuna.gouv.fr statistiques délinquance sécurité intérieure |
+| L362 | WF | 20 | site:wallis-et-futuna.gouv.fr organisation manifestation voie publique déclaration préfet mairie |
+| L363 | WF | 21 | site:wallis-et-futuna.gouv.fr lutte infox rumeurs vérification des faits |
+| L364 | GQ | 4 | site:gq observatorio seguridad datos delitos |
+| L365 | GQ | 19 | site:gq urbanismo permisos de obras normas edificación |
+| L366 | GQ | 20 | site:gq autorización espectáculos públicos municipalidad requisitos |
+| L367 | GQ | 21 | site:gq verificación de datos bulos información falsa |
+| L368 | GQ | 28 | site:gq continuidad del negocio recuperación desastres empresas |
+| L369 | CU | 4 | site:cu observatorio seguridad datos delitos |
+| L370 | CU | 19 | site:cu urbanismo permisos de obras normas edificación |
+| L371 | CU | 20 | site:cu autorización espectáculos públicos municipalidad requisitos |
+| L372 | CU | 21 | site:cu verificación de datos bulos información falsa |
+| L373 | CU | 28 | site:cu continuidad del negocio recuperación desastres empresas |
+| L374 | DO | 20 | site:do autorización espectáculos públicos municipalidad requisitos |
+| L375 | PR | 20 | site:pr.gov autorización espectáculos públicos municipalidad requisitos |
+| L376 | PR | 21 | site:pr.gov verificación de datos bulos información falsa |
+| L377 | SV | 4 | site:sv observatorio seguridad datos delitos |
+| L378 | SV | 21 | site:sv verificación de datos bulos información falsa |
+| L379 | HN | 19 | site:hn urbanismo permisos de obras normas edificación |
+| L380 | HN | 20 | site:hn autorización espectáculos públicos municipalidad requisitos |
+| L381 | NI | 19 | site:ni urbanismo permisos de obras normas edificación |
+| L382 | NI | 20 | site:ni autorización espectáculos públicos municipalidad requisitos |
+| L383 | NI | 21 | site:ni verificación de datos bulos información falsa |
+| L384 | NI | 28 | site:ni continuidad del negocio recuperación desastres empresas |
+| L385 | PA | 19 | site:pa urbanismo permisos de obras normas edificación |
+| L386 | AR | 28 | site:ar continuidad del negocio recuperación desastres empresas |
+| L387 | BO | 4 | site:bo observatorio seguridad datos delitos |
+| L388 | BO | 19 | site:bo urbanismo permisos de obras normas edificación |
+| L389 | BO | 20 | site:bo autorización espectáculos públicos municipalidad requisitos |
+| L390 | CL | 19 | site:cl urbanismo permisos de obras normas edificación |
+| L391 | PY | 4 | site:py observatorio seguridad datos delitos |
+| L392 | PY | 28 | site:py continuidad del negocio recuperación desastres empresas |
+| L393 | PE | 4 | site:pe observatorio seguridad datos delitos |
+| L394 | UY | 19 | site:uy urbanismo permisos de obras normas edificación |
+| L395 | VE | 4 | site:ve observatorio seguridad datos delitos |
+| L396 | VE | 19 | site:ve urbanismo permisos de obras normas edificación |
+| L397 | VE | 20 | site:ve autorización espectáculos públicos municipalidad requisitos |
+| L398 | VE | 21 | site:ve verificación de datos bulos información falsa |
+| L399 | VE | 28 | site:ve continuidad del negocio recuperación desastres empresas |
+| L400 | ES | 19 | site:es urbanismo permisos de obras normas edificación |
+| L401 | MZ | 4 | site:mz criminalidade dados segurança pública |
+| L402 | MZ | 20 | site:mz licença realização espetáculos públicos prefeitura |
+| L403 | MZ | 28 | site:mz continuidade de negócios recuperação desastres |
+| L404 | AO | 20 | site:ao licença realização espetáculos públicos prefeitura |
+| L405 | AO | 28 | site:ao continuidade de negócios recuperação desastres |
+| L406 | ST | 4 | site:st criminalidade dados segurança pública |
+| L407 | ST | 19 | site:st código obras licença edificação |
+| L408 | ST | 20 | site:st licença realização espetáculos públicos prefeitura |
+| L409 | ST | 21 | site:st combate notícias falsas verificação |
+| L410 | ST | 28 | site:st continuidade de negócios recuperação desastres |
+| L411 | CV | 19 | site:cv código obras licença edificação |
+| L412 | CV | 20 | site:cv licença realização espetáculos públicos prefeitura |
+| L413 | CV | 21 | site:cv combate notícias falsas verificação |
+| L414 | GW | 4 | site:gw criminalidade dados segurança pública |
+| L415 | GW | 19 | site:gw código obras licença edificação |
+| L416 | GW | 20 | site:gw licença realização espetáculos públicos prefeitura |
+| L417 | GW | 28 | site:gw continuidade de negócios recuperação desastres |
+| L418 | BR | 19 | site:br código obras licença edificação |
+| L419 | TL | 4 | site:tl criminalidade dados segurança pública |
+| L420 | TL | 20 | site:tl licença realização espetáculos públicos prefeitura |
+| L421 | TL | 21 | site:tl combate notícias falsas verificação |
+| L422 | PT | 28 | site:pt continuidade de negócios recuperação desastres |
+| L423 | EG | 4 | site:eg إحصاءات الأمن الجرائم |
+| L424 | LY | 4 | site:ly إحصاءات الأمن الجرائم |
+| L425 | LY | 20 | site:ly تصاريح إقامة فعاليات بلدية |
+| L426 | SD | 4 | site:sd إحصاءات الأمن الجرائم |
+| L427 | SD | 19 | site:sd كود البناء تراخيص البلدية |
+| L428 | SD | 20 | site:sd تصاريح إقامة فعاليات بلدية |
+| L429 | SD | 21 | site:sd مكافحة الشائعات التحقق الأخبار |
+| L430 | SD | 28 | site:sd إدارة استمرارية الأعمال التعافي من الكوارث |
+| L431 | EH | 4 | site:ma إحصاءات الأمن الجرائم |
+| L432 | EH | 19 | site:ma كود البناء تراخيص البلدية |
+| L433 | EH | 20 | site:ma تصاريح إقامة فعاليات بلدية |
+| L434 | EH | 21 | site:ma مكافحة الشائعات التحقق الأخبار |
+| L435 | EH | 28 | site:ma إدارة استمرارية الأعمال التعافي من الكوارث |
+| L436 | MR | 4 | site:mr إحصاءات الأمن الجرائم |
+| L437 | MR | 20 | site:mr تصاريح إقامة فعاليات بلدية |
+| L438 | MR | 21 | site:mr مكافحة الشائعات التحقق الأخبار |
+| L439 | MR | 28 | site:mr إدارة استمرارية الأعمال التعافي من الكوارث |
+| L440 | BH | 4 | site:bh إحصاءات الأمن الجرائم |
+| L441 | BH | 20 | site:bh تصاريح إقامة فعاليات بلدية |
+| L442 | BH | 28 | site:bh إدارة استمرارية الأعمال التعافي من الكوارث |
+| L443 | IQ | 4 | site:iq إحصاءات الأمن الجرائم |
+| L444 | IQ | 20 | site:iq تصاريح إقامة فعاليات بلدية |
+| L445 | IQ | 28 | site:iq إدارة استمرارية الأعمال التعافي من الكوارث |
+| L446 | JO | 19 | site:jo كود البناء تراخيص البلدية |
+| L447 | JO | 20 | site:jo تصاريح إقامة فعاليات بلدية |
+| L448 | KW | 4 | site:kw إحصاءات الأمن الجرائم |
+| L449 | KW | 19 | site:kw كود البناء تراخيص البلدية |
+| L450 | KW | 20 | site:kw تصاريح إقامة فعاليات بلدية |
+| L451 | KW | 21 | site:kw مكافحة الشائعات التحقق الأخبار |
+| L452 | LB | 4 | site:lb إحصاءات الأمن الجرائم |
+| L453 | LB | 20 | site:lb تصاريح إقامة فعاليات بلدية |
+| L454 | OM | 20 | site:om تصاريح إقامة فعاليات بلدية |
+| L455 | OM | 21 | site:om مكافحة الشائعات التحقق الأخبار |
+| L456 | QA | 4 | site:qa إحصاءات الأمن الجرائم |
+| L457 | QA | 21 | site:qa مكافحة الشائعات التحقق الأخبار |
+| L458 | SA | 4 | site:sa إحصاءات الأمن الجرائم |
+| L459 | SA | 20 | site:sa تصاريح إقامة فعاليات بلدية |
+| L460 | PS | 4 | site:ps إحصاءات الأمن الجرائم |
+| L461 | PS | 19 | site:ps كود البناء تراخيص البلدية |
+| L462 | PS | 20 | site:ps تصاريح إقامة فعاليات بلدية |
+| L463 | PS | 28 | site:ps إدارة استمرارية الأعمال التعافي من الكوارث |
+| L464 | SY | 4 | site:sy إحصاءات الأمن الجرائم |
+| L465 | SY | 19 | site:sy كود البناء تراخيص البلدية |
+| L466 | SY | 21 | site:sy مكافحة الشائعات التحقق الأخبار |
+| L467 | SY | 28 | site:sy إدارة استمرارية الأعمال التعافي من الكوارث |
+| L468 | AE | 4 | site:gov.ae إحصاءات الأمن الجرائم |
+| L469 | AE | 19 | site:gov.ae كود البناء تراخيص البلدية |
+| L470 | YE | 4 | site:ye إحصاءات الأمن الجرائم |
+| L471 | YE | 19 | site:ye كود البناء تراخيص البلدية |
+| L472 | YE | 20 | site:ye تصاريح إقامة فعاليات بلدية |
+| L473 | YE | 21 | site:ye مكافحة الشائعات التحقق الأخبار |
+| L474 | YE | 28 | site:ye إدارة استمرارية الأعمال التعافي من الكوارث |
+| L475 | NL | 4 | site:nl criminaliteitscijfers PDF |
+| L476 | NL | 28 | site:nl bedrijfscontinuïteit PDF |
+| L477 | AW | 4 | site:aw criminaliteitscijfers PDF |
+| L478 | AW | 20 | site:aw evenementenvergunning PDF |
+| L479 | AW | 21 | site:aw desinformatie PDF |
+| L480 | AW | 28 | site:aw bedrijfscontinuïteit PDF |
+| L481 | BQ | 4 | site:rijksdienstcn.com criminaliteitscijfers PDF |
+| L482 | BQ | 19 | site:rijksdienstcn.com bouwvergunning PDF |
+| L483 | BQ | 20 | site:rijksdienstcn.com evenementenvergunning PDF |
+| L484 | BQ | 21 | site:rijksdienstcn.com desinformatie PDF |
+| L485 | BQ | 28 | site:rijksdienstcn.com bedrijfscontinuïteit PDF |
+| L486 | CW | 4 | site:cw criminaliteitscijfers PDF |
+| L487 | CW | 19 | site:cw bouwvergunning PDF |
+| L488 | CW | 21 | site:cw desinformatie PDF |
+| L489 | SR | 4 | site:sr criminaliteitscijfers PDF |
+| L490 | SR | 20 | site:sr evenementenvergunning PDF |
+| L491 | SR | 21 | site:sr desinformatie PDF |
+| L492 | SR | 28 | site:sr bedrijfscontinuïteit PDF |
+| L493 | AT | 19 | site:at Baugenehmigung PDF |
+| L494 | DE | 4 | site:de Kriminalstatistik PDF |
+| L495 | DE | 28 | site:de Notfallplanung PDF |
+| L496 | LI | 4 | site:li Kriminalstatistik PDF |
+| L497 | LI | 19 | site:li Baugenehmigung PDF |
+| L498 | LI | 20 | site:li Veranstaltungssicherheit PDF |
+| L499 | CH | 19 | site:ch Baugenehmigung PDF |
+| L500 | KZ | 20 | site:kz массовые мероприятия PDF |
+| L501 | KZ | 21 | site:kz дезинформация PDF |
+| L502 | KZ | 28 | site:kz непрерывность деятельности PDF |
+| L503 | KG | 20 | site:kg массовые мероприятия PDF |
+| L504 | KG | 21 | site:kg дезинформация PDF |
+| L505 | KG | 28 | site:kg непрерывность деятельности PDF |
+| L506 | TJ | 4 | site:tj преступность PDF |
+| L507 | TJ | 19 | site:tj разрешение строительство PDF |
+| L508 | TJ | 20 | site:tj массовые мероприятия PDF |
+| L509 | TJ | 21 | site:tj дезинформация PDF |
+| L510 | TJ | 28 | site:tj непрерывность деятельности PDF |
+| L511 | TM | 4 | site:tm преступность PDF |
+| L512 | TM | 21 | site:tm дезинформация PDF |
+| L513 | UZ | 20 | site:uz массовые мероприятия PDF |
+| L514 | UZ | 28 | site:uz непрерывность деятельности PDF |
+| L515 | BY | 4 | site:by преступность PDF |
+| L516 | BY | 19 | site:by разрешение строительство PDF |
+| L517 | BY | 20 | site:by массовые мероприятия PDF |
+| L518 | BY | 21 | site:by дезинформация PDF |
+| L519 | RU | 4 | site:ru преступность PDF |
+| L520 | IT | 19 | site:it permesso costruire PDF |
+| L521 | VA | 19 | site:va permesso costruire PDF |
+| L522 | VA | 20 | site:va sicurezza manifestazioni PDF |
+| L523 | VA | 28 | site:va continuità operativa PDF |
+| L524 | SM | 4 | site:sm criminalità PDF |
+| L525 | SM | 19 | site:sm permesso costruire PDF |
+| L526 | SM | 20 | site:sm sicurezza manifestazioni PDF |
+| L527 | SM | 28 | site:sm continuità operativa PDF |
+| L528 | NO | 4 | site:no kriminalstatistikk PDF |
+| L529 | NO | 19 | site:no byggetillatelse PDF |
+| L530 | NO | 21 | site:no desinformasjon PDF |
+| L531 | BV | 4 | site:npolar.no Bouvet Island kriminalstatistikk PDF |
+| L532 | BV | 19 | site:npolar.no Bouvet Island byggetillatelse PDF |
+| L533 | BV | 20 | site:npolar.no Bouvet Island arrangement sikkerhet PDF |
+| L534 | BV | 21 | site:npolar.no Bouvet Island desinformasjon PDF |
+| L535 | BV | 28 | site:npolar.no Bouvet Island kontinuitetsplanlegging PDF |
+| L536 | SJ | 4 | site:sysselmesteren.no Svalbard and Jan Mayen Islands kriminalstatistikk PDF |
+| L537 | SJ | 19 | site:sysselmesteren.no Svalbard and Jan Mayen Islands byggetillatelse PDF |
+| L538 | SJ | 20 | site:sysselmesteren.no Svalbard and Jan Mayen Islands arrangement sikkerhet PDF |
+| L539 | SJ | 21 | site:sysselmesteren.no Svalbard and Jan Mayen Islands desinformasjon PDF |
+| L540 | SJ | 28 | site:sysselmesteren.no Svalbard and Jan Mayen Islands kontinuitetsplanlegging PDF |
+| L541 | DK | 21 | site:dk desinformation PDF |
+| L542 | DK | 28 | site:dk kontinuitetsplanlægning PDF |
+| L543 | GL | 19 | site:naalakkersuisut.gl byggetilladelse PDF |
+| L544 | GL | 20 | site:naalakkersuisut.gl arrangement tilladelse PDF |
+| L545 | GL | 21 | site:naalakkersuisut.gl desinformation PDF |
+| L546 | GL | 28 | site:naalakkersuisut.gl kontinuitetsplanlægning PDF |
+| L547 | FO | 4 | site:fo kriminalstatistik PDF |
+| L548 | FO | 19 | site:fo byggetilladelse PDF |
+| L549 | FO | 20 | site:fo arrangement tilladelse PDF |
+| L550 | FO | 21 | site:fo desinformation PDF |
+| L551 | FO | 28 | site:fo kontinuitetsplanlægning PDF |
+| L552 | SE | 4 | site:se brottsstatistik PDF |
+| L553 | AX | 4 | site:ax brottsstatistik PDF |
+| L554 | AX | 19 | site:ax bygglov PDF |
+| L555 | AX | 20 | site:ax evenemang säkerhet PDF |
+| L556 | AX | 21 | site:ax desinformation PDF |
+| L557 | AX | 28 | site:ax kontinuitetshantering PDF |
+| L558 | ET | 20 | site:et ሕዝባዊ ስብሰባ PDF |
+| L559 | ET | 21 | site:et የሐሰት መረጃ PDF |
+| L560 | ET | 28 | site:et የሥራ ቀጣይነት PDF |
+| L561 | SO | 4 | site:so dambiyada PDF |
+| L562 | SO | 20 | site:so munaasabadaha PDF |
+| L563 | SO | 21 | site:so wararka been abuurka PDF |
+| L564 | SO | 28 | site:so joogtaynta ganacsiga PDF |
+| L565 | TZ | 20 | site:tz usalama mikusanyiko PDF |
+| L566 | CN | 4 | site:cn 犯罪统计 PDF |
+| L567 | CN | 19 | site:cn 建筑施工许可 PDF |
+| L568 | CN | 21 | site:cn 辟谣 PDF |
+| L569 | MO | 19 | site:mo 建築准照 PDF |
+| L570 | MO | 21 | site:mo 謠言 PDF |
+| L571 | KP | 4 | site:kp 범죄통계 PDF |
+| L572 | KP | 19 | site:kp 건설허가 PDF |
+| L573 | KP | 20 | site:kp 대중행사 PDF |
+| L574 | KP | 21 | site:kp 허위정보 PDF |
+| L575 | KP | 28 | site:kp 업무연속성 PDF |
+| L576 | JP | 20 | site:jp イベント安全対策 PDF |
+| L577 | MN | 20 | site:mn олон нийтийн арга хэмжээ PDF |
+| L578 | KR | 19 | site:kr 건축허가 PDF |
+| L579 | KR | 21 | site:kr 허위정보 PDF |
+| L580 | KR | 28 | site:kr 업무연속성 PDF |
+| L581 | BN | 20 | site:bn keselamatan acara PDF |
+| L582 | KH | 20 | site:kh ព្រឹត្តិការណ៍ PDF |
+| L583 | KH | 28 | site:kh និរន្តរភាពអាជីវកម្ម PDF |
+| L584 | LA | 4 | site:la ອາຊະຍາກຳ PDF |
+| L585 | LA | 19 | site:la ໃບອະນຸຍາດກໍ່ສ້າງ PDF |
+| L586 | LA | 20 | site:la ການຈັດງານ PDF |
+| L587 | MY | 20 | site:my permit acara PDF |
+| L588 | MM | 20 | site:mm အခမ်းအနား PDF |
+| L589 | MM | 28 | site:mm လုပ်ငန်းဆက်လက် PDF |
+| L590 | VN | 20 | site:vn tổ chức sự kiện PDF |
+| L591 | AF | 4 | site:af جرایم PDF |
+| L592 | AF | 20 | site:af تجمعات PDF |
+| L593 | AF | 21 | site:af اخبار جعلی PDF |
+| L594 | AF | 28 | site:af تداوم فعالیت PDF |
+| L595 | BD | 20 | site:bd জনসমাবেশ PDF |
+| L596 | BD | 28 | site:bd ব্যবসার ধারাবাহিকতা PDF |
+| L597 | IR | 4 | site:ir آمار جرایم PDF |
+| L598 | IR | 19 | site:ir پروانه ساختمان PDF |
+| L599 | IR | 21 | site:ir اخبار جعلی PDF |
+| L600 | NP | 20 | site:np कार्यक्रम अनुमति PDF |
+| L601 | AM | 4 | site:am հանցագործությունների վիճակագրություն PDF |
+| L602 | AM | 19 | site:am շինարարության թույլտվություն PDF |
+| L603 | AM | 20 | site:am զանգվածային միջոցառումներ PDF |
+| L604 | AM | 28 | site:am գործունեության անընդհատություն PDF |
+| L605 | AZ | 20 | site:az kütləvi tədbirlər PDF |
+| L606 | CY | 20 | site:cy άδεια εκδηλώσεων PDF |
+| L607 | CY | 21 | site:cy παραπληροφόρηση PDF |
+| L608 | CY | 28 | site:cy επιχειρησιακή συνέχεια PDF |
+| L609 | GE | 20 | site:ge მასობრივი ღონისძიებები PDF |
+| L610 | GE | 28 | site:ge უწყვეტობის გეგმა PDF |
+| L611 | IL | 20 | site:il אירועים המוניים PDF |
+| L612 | TR | 4 | site:tr suç istatistikleri PDF |
+| L613 | BG | 4 | site:bg статистика престъпност PDF |
+| L614 | BG | 19 | site:bg разрешение строеж PDF |
+| L615 | BG | 28 | site:bg непрекъсваемост дейността PDF |
+| L616 | CZ | 20 | site:cz bezpečnost akcí PDF |
+| L617 | HU | 4 | site:hu bűnügyi statisztika PDF |
+| L618 | HU | 20 | site:hu rendezvénybiztonság PDF |
+| L619 | HU | 21 | site:hu dezinformáció PDF |
+| L620 | MD | 20 | site:md evenimente publice PDF |
+| L621 | SK | 4 | site:sk kriminalita PDF |
+| L622 | SK | 19 | site:sk stavebné povolenie PDF |
+| L623 | SK | 20 | site:sk verejné podujatia PDF |
+| L624 | UA | 4 | site:ua статистика злочинності PDF |
+| L625 | UA | 20 | site:ua масові заходи PDF |
+| L626 | EE | 4 | site:ee kuritegevus PDF |
+| L627 | EE | 19 | site:ee ehitusluba PDF |
+| L628 | EE | 20 | site:ee avalik üritus PDF |
+| L629 | EE | 21 | site:ee desinformatsioon PDF |
+| L630 | EE | 28 | site:ee toimepidevus PDF |
+| L631 | FI | 21 | site:fi disinformaatio PDF |
+| L632 | IS | 4 | site:is afbrot PDF |
+| L633 | IS | 20 | site:is skemmtanaleyfi PDF |
+| L634 | IS | 21 | site:is upplýsingaóreiða PDF |
+| L635 | LV | 20 | site:lv publisku pasākumu PDF |
+| L636 | LT | 4 | site:lt nusikalstamumas PDF |
+| L637 | LT | 21 | site:lt dezinformacija PDF |
+| L638 | LT | 28 | site:lt veiklos tęstinumas PDF |
+| L639 | AL | 20 | site:al leje aktivitetesh PDF |
+| L640 | AL | 21 | site:al dezinformimi PDF |
+| L641 | AD | 19 | site:ad llicència obres PDF |
+| L642 | AD | 21 | site:ad desinformació PDF |
+| L643 | AD | 28 | site:ad continuïtat activitat PDF |
+| L644 | BA | 19 | site:ba građevinska dozvola PDF |
+| L645 | BA | 20 | site:ba javna okupljanja PDF |
+| L646 | BA | 21 | site:ba dezinformacije PDF |
+| L647 | HR | 4 | site:hr kriminalitet PDF |
+| L648 | HR | 20 | site:hr javna okupljanja PDF |
+| L649 | HR | 21 | site:hr dezinformacije PDF |
+| L650 | GR | 20 | site:gr άδεια εκδηλώσεων PDF |
+| L651 | ME | 4 | site:me kriminalitet PDF |
+| L652 | ME | 20 | site:me javna okupljanja PDF |
+| L653 | ME | 28 | site:me kontinuitet poslovanja PDF |
+| L654 | MK | 4 | site:mk криминал PDF |
+| L655 | MK | 20 | site:mk јавни собири PDF |
+| L656 | RS | 20 | site:rs јавна окупљања PDF |
+| L657 | RS | 21 | site:rs дезинформације PDF |
+| L658 | RS | 28 | site:rs континуитет пословања PDF |
+| L659 | SI | 20 | site:si javne prireditve PDF |
+| L660 | SI | 28 | site:si neprekinjeno poslovanje PDF |
+
+#### Primary queries and outcomes
+
+| Query | W04 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| P1 | Q0001 | IO | 1 | "British Indian Ocean Territory" violence prevention UNICEF child protection national action plan | – | – |
+| P2 | Q0002 | IO | 2 | "British Indian Ocean Territory" electoral system voting elections results IFES IPU | – | – |
+| P3 | Q0003 | IO | 3 | "British Indian Ocean Territory" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P4 | Q0004 | IO | 4 | "British Indian Ocean Territory" crime trends homicide police statistics UNODC | – | – |
+| P5 | Q0005 | IO | 5 | "British Indian Ocean Territory" business incorporation companies register registration portal | – | – |
+| P6 | Q0006 | IO | 7 | "British Indian Ocean Territory" central bank financial sector assessment IMF banking stability | – | – |
+| P7 | Q0007 | IO | 8 | "British Indian Ocean Territory" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P8 | Q0008 | IO | 11 | "British Indian Ocean Territory" rail transport railways sector assessment transport master plan | – | – |
+| P9 | Q0009 | IO | 12 | "British Indian Ocean Territory" critical infrastructure resilient transport utilities World Bank | – | – |
+| P10 | Q0010 | IO | 13 | "British Indian Ocean Territory" environmental assessment pollution monitoring state of environment UN | – | – |
+| P11 | Q0011 | IO | 14 | "British Indian Ocean Territory" health security epidemiology WHO country cooperation strategy | – | – |
+| P12 | Q0012 | IO | 15 | "British Indian Ocean Territory" national disaster preparedness response plan emergency management IFRC | – | – |
+| P13 | Q0013 | IO | 16 | "British Indian Ocean Territory" digital development broadband telecommunications country profile ITU | – | – |
+| P14 | Q0014 | IO | 17 | "British Indian Ocean Territory" trade facilitation customs logistics import clearance WTO | – | – |
+| P15 | Q0015 | IO | 19 | "British Indian Ocean Territory" construction regulations development control planning building standards | – | – |
+| P16 | Q0016 | IO | 20 | "British Indian Ocean Territory" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P17 | Q0017 | IO | 21 | "British Indian Ocean Territory" misinformation rumours risk communication information integrity UNDP | – | – |
+| P18 | Q0018 | IO | 22 | "British Indian Ocean Territory" media development media literacy journalism UNESCO assessment | – | – |
+| P19 | Q0019 | IO | 24 | "British Indian Ocean Territory" demographics population statistics census report UNFPA | – | – |
+| P20 | Q0021 | IO | 26 | "British Indian Ocean Territory" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P21 | Q0022 | IO | 27 | "British Indian Ocean Territory" labour inspection occupational safety health legislation ILO | – | – |
+| P22 | Q0023 | IO | 28 | "British Indian Ocean Territory" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P23 | Q0024 | IO | 29 | "British Indian Ocean Territory" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P24 | Q0025 | IO | 30 | "British Indian Ocean Territory" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P25 | Q0026 | ER | 1 | "Eritrea" violence prevention UNICEF child protection national action plan | – | – |
+| P26 | Q0027 | ER | 2 | "Eritrea" electoral system voting elections results IFES IPU | RG-232-79578469D4D4 RG-232-C6C6592D9AF6 | – |
+| P27 | Q0028 | ER | 4 | "Eritrea" crime trends homicide police statistics UNODC | – | – |
+| P28 | Q0029 | ER | 5 | "Eritrea" business incorporation companies register registration portal | – | – |
+| P29 | Q0030 | ER | 6 | "Eritrea" legal research courts jurisprudence law reports judiciary | – | – |
+| P30 | Q0031 | ER | 7 | "Eritrea" central bank financial sector assessment IMF banking stability | – | – |
+| P31 | Q0032 | ER | 8 | "Eritrea" diplomatic missions foreign ministry embassies protocol accreditation | RG-232-07F5170A318D | – |
+| P32 | Q0033 | ER | 11 | "Eritrea" rail transport railways sector assessment transport master plan | – | – |
+| P33 | Q0034 | ER | 12 | "Eritrea" critical infrastructure resilient transport utilities World Bank | – | – |
+| P34 | Q0036 | ER | 15 | "Eritrea" national disaster preparedness response plan emergency management IFRC | – | – |
+| P35 | Q0037 | ER | 19 | "Eritrea" construction regulations development control planning building standards | – | – |
+| P36 | Q0038 | ER | 20 | "Eritrea" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P37 | Q0040 | ER | 22 | "Eritrea" media development media literacy journalism UNESCO assessment | – | – |
+| P38 | Q0043 | ER | 26 | "Eritrea" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P39 | Q0044 | ER | 27 | "Eritrea" labour inspection occupational safety health legislation ILO | – | – |
+| P40 | Q0045 | ER | 28 | "Eritrea" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P41 | Q0046 | KE | 3 | "Kenya" industrial relations trade unions collective agreements labour law ILO | RG-404-15B8E66BC5F4 RG-404-17B60D5A00A6 RG-404-222695A1D29C RG-404-79D6ADC5A972 RG-404-838763A18A89 RG-404-A8E5286537A0 RG-404-C7851EA4BAFC RG-404-F99D02FDB35B | RG-404-0C69CBE9473B |
+| P42 | Q0052 | MW | 1 | "Malawi" violence prevention UNICEF child protection national action plan | RG-454-0F1950CD2E14 RG-454-334717166D04 RG-454-65C5ACFD7282 RG-454-A8620D1B0F1D | – |
+| P43 | Q0053 | MW | 3 | "Malawi" industrial relations trade unions collective agreements labour law ILO | RG-454-1B0160A21896 | RG-454-055587FABE7B |
+| P44 | Q0054 | MW | 4 | "Malawi" crime trends homicide police statistics UNODC | – | – |
+| P45 | Q0055 | MW | 7 | "Malawi" central bank financial sector assessment IMF banking stability | – | – |
+| P46 | Q0056 | MW | 20 | "Malawi" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P47 | Q0058 | MW | 22 | "Malawi" media development media literacy journalism UNESCO assessment | RG-454-0AD06F68F179 RG-454-21475B28D166 | – |
+| P48 | Q0061 | MU | 1 | "Mauritius" violence prevention UNICEF child protection national action plan | – | – |
+| P49 | Q0063 | MU | 4 | "Mauritius" crime trends homicide police statistics UNODC | – | – |
+| P50 | Q0065 | MU | 7 | "Mauritius" central bank financial sector assessment IMF banking stability | – | – |
+| P51 | Q0066 | MU | 8 | "Mauritius" diplomatic missions foreign ministry embassies protocol accreditation | RG-480-79B58EFF6C2D | – |
+| P52 | Q0067 | MU | 11 | "Mauritius" rail transport railways sector assessment transport master plan | – | – |
+| P53 | Q0068 | MU | 12 | "Mauritius" critical infrastructure resilient transport utilities World Bank | – | – |
+| P54 | Q0071 | MU | 16 | "Mauritius" digital development broadband telecommunications country profile ITU | RG-480-05AF2B331F27 RG-480-5212641A9826 | – |
+| P55 | Q0072 | MU | 19 | "Mauritius" construction regulations development control planning building standards | RG-480-3F41A76DEDEF | – |
+| P56 | Q0073 | MU | 20 | "Mauritius" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P57 | Q0074 | MU | 22 | "Mauritius" media development media literacy journalism UNESCO assessment | – | – |
+| P58 | Q0076 | MU | 26 | "Mauritius" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P59 | Q0077 | MU | 28 | "Mauritius" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P60 | Q0078 | MU | 29 | "Mauritius" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P61 | Q0081 | RW | 5 | "Rwanda" business incorporation companies register registration portal | – | – |
+| P62 | Q0082 | RW | 7 | "Rwanda" central bank financial sector assessment IMF banking stability | – | – |
+| P63 | Q0083 | RW | 11 | "Rwanda" rail transport railways sector assessment transport master plan | – | – |
+| P64 | Q0086 | RW | 20 | "Rwanda" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P65 | Q0087 | RW | 22 | "Rwanda" media development media literacy journalism UNESCO assessment | – | – |
+| P66 | Q0089 | SC | 1 | "Seychelles" violence prevention UNICEF child protection national action plan | – | – |
+| P67 | Q0091 | SC | 11 | "Seychelles" rail transport railways sector assessment transport master plan | – | – |
+| P68 | Q0093 | SC | 19 | "Seychelles" construction regulations development control planning building standards | RG-690-BE7BACDC06D7 RG-690-D954C63A80FC RG-690-FB6702C5800D | – |
+| P69 | Q0094 | SC | 20 | "Seychelles" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P70 | Q0095 | SC | 21 | "Seychelles" misinformation rumours risk communication information integrity UNDP | RG-690-9BBA844DB116 | – |
+| P71 | Q0096 | SC | 22 | "Seychelles" media development media literacy journalism UNESCO assessment | – | – |
+| P72 | Q0098 | SC | 28 | "Seychelles" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P73 | Q0099 | SC | 30 | "Seychelles" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P74 | Q0101 | SS | 6 | "South Sudan" legal research courts jurisprudence law reports judiciary | – | – |
+| P75 | Q0102 | SS | 10 | "South Sudan" port operations shipping authority maritime transport UNCTAD | – | – |
+| P76 | Q0103 | SS | 11 | "South Sudan" rail transport railways sector assessment transport master plan | – | – |
+| P77 | Q0104 | SS | 12 | "South Sudan" critical infrastructure resilient transport utilities World Bank | – | – |
+| P78 | Q0105 | SS | 13 | "South Sudan" environmental assessment pollution monitoring state of environment UN | – | – |
+| P79 | Q0106 | SS | 17 | "South Sudan" trade facilitation customs logistics import clearance WTO | – | – |
+| P80 | Q0107 | SS | 20 | "South Sudan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P81 | Q0108 | SS | 28 | "South Sudan" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P82 | Q0110 | UG | 1 | "Uganda" violence prevention UNICEF child protection national action plan | RG-800-36D748941F39 RG-800-6DD2D7834D73 RG-800-71F254FB32A4 | RG-800-4780E57AA76C |
+| P83 | Q0111 | UG | 3 | "Uganda" industrial relations trade unions collective agreements labour law ILO | DX-729-FEF29D190BA DX-800-2181E99114E RG-800-DFF204514371 | RG-800-F326BD570B9A |
+| P84 | Q0113 | UG | 12 | "Uganda" critical infrastructure resilient transport utilities World Bank | – | – |
+| P85 | Q0115 | UG | 22 | "Uganda" media development media literacy journalism UNESCO assessment | RG-800-B9FFA781C2E8 | – |
+| P86 | Q0117 | UG | 26 | "Uganda" catastrophe disaster risk finance insurance protection World Bank | RG-800-C3EDDE813493 RG-800-CDD178095CAA | – |
+| P87 | Q0119 | ZM | 4 | "Zambia" crime trends homicide police statistics UNODC | – | – |
+| P88 | Q0120 | ZM | 5 | "Zambia" business incorporation companies register registration portal | RG-894-4EA157BA2092 | – |
+| P89 | Q0121 | ZM | 6 | "Zambia" legal research courts jurisprudence law reports judiciary | – | – |
+| P90 | Q0122 | ZM | 7 | "Zambia" central bank financial sector assessment IMF banking stability | RG-894-A4E83DE0EB06 | – |
+| P91 | Q0124 | ZM | 12 | "Zambia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P92 | Q0125 | ZM | 13 | "Zambia" environmental assessment pollution monitoring state of environment UN | RG-894-64190C0672BD | – |
+| P93 | Q0126 | ZM | 19 | "Zambia" construction regulations development control planning building standards | RG-894-21682DDEF170 RG-894-FDF044DF960E | – |
+| P94 | Q0127 | ZM | 20 | "Zambia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P95 | Q0128 | ZM | 22 | "Zambia" media development media literacy journalism UNESCO assessment | – | – |
+| P96 | Q0129 | ZM | 25 | "Zambia" national climate adaptation climate change UNFCCC | RG-894-07C4F54C5B68 RG-894-26E3CCF7FC4C RG-894-39D40FFE777C RG-894-5E1C2AC7E42C RG-894-9FCC348574DA RG-894-E4ECC50B745C | – |
+| P97 | Q0131 | ZM | 29 | "Zambia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P98 | Q0132 | ZW | 2 | "Zimbabwe" electoral system voting elections results IFES IPU | RG-716-A6CFEA6EE5F0 RG-716-ED524AD0F7A5 | – |
+| P99 | Q0133 | ZW | 4 | "Zimbabwe" crime trends homicide police statistics UNODC | – | – |
+| P100 | Q0134 | ZW | 5 | "Zimbabwe" business incorporation companies register registration portal | – | – |
+| P101 | Q0135 | ZW | 6 | "Zimbabwe" legal research courts jurisprudence law reports judiciary | – | – |
+| P102 | Q0138 | ZW | 12 | "Zimbabwe" critical infrastructure resilient transport utilities World Bank | – | – |
+| P103 | Q0139 | ZW | 13 | "Zimbabwe" environmental assessment pollution monitoring state of environment UN | – | – |
+| P104 | Q0141 | ZW | 19 | "Zimbabwe" construction regulations development control planning building standards | – | – |
+| P105 | Q0142 | ZW | 20 | "Zimbabwe" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P106 | Q0143 | ZW | 21 | "Zimbabwe" misinformation rumours risk communication information integrity UNDP | – | – |
+| P107 | Q0144 | ZW | 22 | "Zimbabwe" media development media literacy journalism UNESCO assessment | – | – |
+| P108 | Q0146 | ZW | 25 | "Zimbabwe" national climate adaptation climate change UNFCCC | RG-716-1B368CAFECE1 RG-716-567B3D0AE6D1 RG-716-72FFE023CD72 RG-716-9B72CF67A8DB RG-716-B42030B9BF09 RG-716-CF5681E416D6 RG-716-D0C7F5034B31 RG-716-F9F4A5BE93F2 | – |
+| P109 | Q0148 | ZW | 28 | "Zimbabwe" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P110 | Q0149 | BW | 5 | "Botswana" business incorporation companies register registration portal | – | – |
+| P111 | Q0150 | BW | 6 | "Botswana" legal research courts jurisprudence law reports judiciary | – | – |
+| P112 | Q0152 | BW | 11 | "Botswana" rail transport railways sector assessment transport master plan | – | – |
+| P113 | Q0153 | BW | 12 | "Botswana" critical infrastructure resilient transport utilities World Bank | – | – |
+| P114 | Q0154 | BW | 13 | "Botswana" environmental assessment pollution monitoring state of environment UN | – | – |
+| P115 | Q0155 | BW | 16 | "Botswana" digital development broadband telecommunications country profile ITU | – | – |
+| P116 | Q0156 | BW | 19 | "Botswana" construction regulations development control planning building standards | RG-072-2AEFC19AE729 RG-072-C891A65E806E | – |
+| P117 | Q0158 | BW | 21 | "Botswana" misinformation rumours risk communication information integrity UNDP | – | – |
+| P118 | Q0159 | BW | 25 | "Botswana" national climate adaptation climate change UNFCCC | RG-072-05623A6EFAA7 RG-072-3D5FA5EA60A6 RG-072-66312D54D9B0 RG-072-6A9F43BEAF6C RG-072-99F27FD68A83 RG-072-B1CD917E7104 RG-072-E2F47C85F1CF RG-072-EA91B43D6119 | – |
+| P119 | Q0160 | BW | 26 | "Botswana" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P120 | Q0161 | BW | 29 | "Botswana" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P121 | Q0162 | SZ | 1 | "Eswatini" violence prevention UNICEF child protection national action plan | RG-748-16D5458416DD | RG-748-305D70D06EBC |
+| P122 | Q0163 | SZ | 3 | "Eswatini" industrial relations trade unions collective agreements labour law ILO | RG-748-70694F141A8F | RG-748-C40E7D32586B |
+| P123 | Q0164 | SZ | 4 | "Eswatini" crime trends homicide police statistics UNODC | – | – |
+| P124 | Q0165 | SZ | 5 | "Eswatini" business incorporation companies register registration portal | – | – |
+| P125 | Q0166 | SZ | 11 | "Eswatini" rail transport railways sector assessment transport master plan | – | – |
+| P126 | Q0167 | SZ | 12 | "Eswatini" critical infrastructure resilient transport utilities World Bank | – | – |
+| P127 | Q0168 | SZ | 13 | "Eswatini" environmental assessment pollution monitoring state of environment UN | – | – |
+| P128 | Q0170 | SZ | 19 | "Eswatini" construction regulations development control planning building standards | – | – |
+| P129 | Q0171 | SZ | 20 | "Eswatini" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P130 | Q0172 | SZ | 22 | "Eswatini" media development media literacy journalism UNESCO assessment | – | – |
+| P131 | Q0173 | SZ | 24 | "Eswatini" demographics population statistics census report UNFPA | – | – |
+| P132 | Q0174 | SZ | 28 | "Eswatini" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P133 | Q0175 | SZ | 29 | "Eswatini" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P134 | Q0176 | LS | 2 | "Lesotho" electoral system voting elections results IFES IPU | RG-426-4560E1907754 | – |
+| P135 | Q0177 | LS | 3 | "Lesotho" industrial relations trade unions collective agreements labour law ILO | RG-426-0E1D7BF6CAC2 RG-426-9F554D698473 RG-426-AC49F7983610 | RG-426-33E0C19B421A |
+| P136 | Q0178 | LS | 6 | "Lesotho" legal research courts jurisprudence law reports judiciary | – | – |
+| P137 | Q0179 | LS | 8 | "Lesotho" diplomatic missions foreign ministry embassies protocol accreditation | RG-426-D96665616098 RG-426-E44060503927 RG-426-E9A039B14223 | – |
+| P138 | Q0181 | LS | 12 | "Lesotho" critical infrastructure resilient transport utilities World Bank | – | – |
+| P139 | Q0182 | LS | 13 | "Lesotho" environmental assessment pollution monitoring state of environment UN | – | – |
+| P140 | Q0184 | LS | 20 | "Lesotho" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P141 | Q0185 | LS | 21 | "Lesotho" misinformation rumours risk communication information integrity UNDP | RG-426-4960035D8F1D | – |
+| P142 | Q0186 | LS | 28 | "Lesotho" business continuity resilience planning SMEs private sector UNDRR | RG-426-4119BC102D09 | – |
+| P143 | Q0187 | LS | 29 | "Lesotho" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-426-8B4CD007DBDD | – |
+| P144 | Q0188 | NA | 1 | "Namibia" violence prevention UNICEF child protection national action plan | RG-516-37B1947A62E1 RG-516-BD732A7DDBC2 | – |
+| P145 | Q0189 | NA | 2 | "Namibia" electoral system voting elections results IFES IPU | RG-516-4CDC03BF9F35 RG-516-732AB92604DB | – |
+| P146 | Q0191 | NA | 5 | "Namibia" business incorporation companies register registration portal | – | – |
+| P147 | Q0192 | NA | 6 | "Namibia" legal research courts jurisprudence law reports judiciary | – | – |
+| P148 | Q0193 | NA | 7 | "Namibia" central bank financial sector assessment IMF banking stability | RG-516-D7784856859D | – |
+| P149 | Q0194 | NA | 8 | "Namibia" diplomatic missions foreign ministry embassies protocol accreditation | RG-516-73D521D8CE4F RG-516-D459A764FC37 RG-516-D4F2F74D356F RG-516-E1461D5221AF | – |
+| P150 | Q0195 | NA | 10 | "Namibia" port operations shipping authority maritime transport UNCTAD | – | – |
+| P151 | Q0196 | NA | 11 | "Namibia" rail transport railways sector assessment transport master plan | – | – |
+| P152 | Q0197 | NA | 12 | "Namibia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P153 | Q0198 | NA | 13 | "Namibia" environmental assessment pollution monitoring state of environment UN | – | – |
+| P154 | Q0199 | NA | 15 | "Namibia" national disaster preparedness response plan emergency management IFRC | RG-516-0B93539B4B21 RG-516-7ED2CC8B7FAE RG-516-99D18052D1E8 RG-516-C7EBA3CD623D | – |
+| P155 | Q0200 | NA | 16 | "Namibia" digital development broadband telecommunications country profile ITU | – | – |
+| P156 | Q0201 | NA | 19 | "Namibia" construction regulations development control planning building standards | – | – |
+| P157 | Q0202 | NA | 20 | "Namibia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P158 | Q0203 | NA | 21 | "Namibia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P159 | Q0204 | NA | 22 | "Namibia" media development media literacy journalism UNESCO assessment | RG-516-EB166F2308A2 | – |
+| P160 | Q0205 | NA | 28 | "Namibia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P161 | Q0207 | ZA | 5 | "South Africa" business incorporation companies register registration portal | – | – |
+| P162 | Q0208 | ZA | 6 | "South Africa" legal research courts jurisprudence law reports judiciary | – | – |
+| P163 | Q0211 | ZA | 13 | "South Africa" environmental assessment pollution monitoring state of environment UN | – | – |
+| P164 | Q0212 | ZA | 16 | "South Africa" digital development broadband telecommunications country profile ITU | – | – |
+| P165 | Q0217 | GM | 3 | "Gambia" industrial relations trade unions collective agreements labour law ILO | DX-729-FEF29D190BA RG-270-8DCC2B8853AC | RG-270-A5101A396380 |
+| P166 | Q0218 | GM | 4 | "Gambia" crime trends homicide police statistics UNODC | – | – |
+| P167 | Q0219 | GM | 7 | "Gambia" central bank financial sector assessment IMF banking stability | – | – |
+| P168 | Q0220 | GM | 11 | "Gambia" rail transport railways sector assessment transport master plan | – | – |
+| P169 | Q0221 | GM | 12 | "Gambia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P170 | Q0222 | GM | 13 | "Gambia" environmental assessment pollution monitoring state of environment UN | – | – |
+| P171 | Q0224 | GM | 19 | "Gambia" construction regulations development control planning building standards | – | – |
+| P172 | Q0225 | GM | 20 | "Gambia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P173 | Q0227 | GM | 25 | "Gambia" national climate adaptation climate change UNFCCC | RG-270-00E1469D704E RG-270-2F46C2AD431F RG-270-4EC359D3A49D RG-270-78A2D88958A5 RG-270-79761E4A4C12 | – |
+| P174 | Q0229 | GM | 28 | "Gambia" business continuity resilience planning SMEs private sector UNDRR | RG-270-81DCE49174E0 | – |
+| P175 | Q0230 | GM | 29 | "Gambia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P176 | Q0231 | GH | 4 | "Ghana" crime trends homicide police statistics UNODC | RG-288-13919D7C210B RG-288-86C08B6856E6 | – |
+| P177 | Q0232 | GH | 5 | "Ghana" business incorporation companies register registration portal | – | – |
+| P178 | Q0233 | GH | 8 | "Ghana" diplomatic missions foreign ministry embassies protocol accreditation | RG-288-35DA3AEE98B5 RG-288-86CD9928F049 | – |
+| P179 | Q0234 | GH | 12 | "Ghana" critical infrastructure resilient transport utilities World Bank | – | – |
+| P180 | Q0235 | GH | 20 | "Ghana" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P181 | Q0237 | GH | 26 | "Ghana" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P182 | Q0239 | GH | 29 | "Ghana" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P183 | Q0240 | LR | 1 | "Liberia" violence prevention UNICEF child protection national action plan | RG-430-585AB9FA04D4 RG-430-DD98E245837C | – |
+| P184 | Q0241 | LR | 6 | "Liberia" legal research courts jurisprudence law reports judiciary | – | – |
+| P185 | Q0242 | LR | 8 | "Liberia" diplomatic missions foreign ministry embassies protocol accreditation | RG-430-9CD289BCE4C6 RG-430-CB4CD6822DDF | – |
+| P186 | Q0243 | LR | 12 | "Liberia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P187 | Q0244 | LR | 20 | "Liberia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P188 | Q0247 | LR | 26 | "Liberia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P189 | Q0248 | LR | 29 | "Liberia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P190 | Q0250 | NG | 10 | "Nigeria" port operations shipping authority maritime transport UNCTAD | – | – |
+| P191 | Q0251 | NG | 12 | "Nigeria" critical infrastructure resilient transport utilities World Bank | – | – |
+| P192 | Q0254 | NG | 25 | "Nigeria" national climate adaptation climate change UNFCCC | RG-566-0AAFDC63AA23 RG-566-1412B2B09C0F RG-566-230DAC04453B RG-566-4345A5837681 RG-566-DB7FCE570E16 RG-566-E9F8C10BB3E6 | – |
+| P193 | Q0256 | SH | 2 | "Saint Helena" electoral system voting elections results IFES IPU | RG-654-06F7ABDE6388 RG-654-738AFFA34184 RG-654-DF662B3BA432 | – |
+| P194 | Q0257 | SH | 3 | "Saint Helena" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P195 | Q0259 | SH | 8 | "Saint Helena" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P196 | Q0260 | SH | 11 | "Saint Helena" rail transport railways sector assessment transport master plan | – | – |
+| P197 | Q0261 | SH | 13 | "Saint Helena" environmental assessment pollution monitoring state of environment UN | RG-654-C8E2BB1928FB | – |
+| P198 | Q0264 | SH | 20 | "Saint Helena" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P199 | Q0265 | SH | 21 | "Saint Helena" misinformation rumours risk communication information integrity UNDP | – | – |
+| P200 | Q0266 | SH | 22 | "Saint Helena" media development media literacy journalism UNESCO assessment | – | – |
+| P201 | Q0267 | SH | 26 | "Saint Helena" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P202 | Q0268 | SH | 27 | "Saint Helena" labour inspection occupational safety health legislation ILO | – | – |
+| P203 | Q0269 | SH | 28 | "Saint Helena" business continuity resilience planning SMEs private sector UNDRR | RG-654-FE676D50EB7A | – |
+| P204 | Q0270 | SH | 29 | "Saint Helena" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P205 | Q0271 | SH | 30 | "Saint Helena" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P206 | Q0272 | SL | 1 | "Sierra Leone" violence prevention UNICEF child protection national action plan | RG-694-0DEA2F40D549 RG-694-C33AB7057DC3 | – |
+| P207 | Q0273 | SL | 3 | "Sierra Leone" industrial relations trade unions collective agreements labour law ILO | – | RG-694-848FA0603E30 |
+| P208 | Q0274 | SL | 10 | "Sierra Leone" port operations shipping authority maritime transport UNCTAD | – | – |
+| P209 | Q0276 | SL | 12 | "Sierra Leone" critical infrastructure resilient transport utilities World Bank | – | – |
+| P210 | Q0277 | SL | 13 | "Sierra Leone" environmental assessment pollution monitoring state of environment UN | – | – |
+| P211 | Q0279 | SL | 20 | "Sierra Leone" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P212 | Q0281 | SL | 29 | "Sierra Leone" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-694-6A42A6085D7C | – |
+| P213 | Q0282 | AI | 1 | "Anguilla" violence prevention UNICEF child protection national action plan | RG-660-4156C924B6A3 | RG-660-768383CF49CC |
+| P214 | Q0283 | AI | 2 | "Anguilla" electoral system voting elections results IFES IPU | RG-660-0DA88C62CF0E RG-660-13EDAD642CDA RG-660-53765150489F RG-660-6B63DB7CE20D | – |
+| P215 | Q0284 | AI | 3 | "Anguilla" industrial relations trade unions collective agreements labour law ILO | – | RG-660-FD2D5779D8B1 |
+| P216 | Q0285 | AI | 8 | "Anguilla" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P217 | Q0286 | AI | 11 | "Anguilla" rail transport railways sector assessment transport master plan | – | – |
+| P218 | Q0287 | AI | 12 | "Anguilla" critical infrastructure resilient transport utilities World Bank | – | – |
+| P219 | Q0288 | AI | 13 | "Anguilla" environmental assessment pollution monitoring state of environment UN | – | – |
+| P220 | Q0289 | AI | 16 | "Anguilla" digital development broadband telecommunications country profile ITU | – | – |
+| P221 | Q0291 | AI | 18 | "Anguilla" water supply sanitation drinking water WASH UNICEF | – | – |
+| P222 | Q0292 | AI | 20 | "Anguilla" public events licence festival safety permit sports gatherings guidelines | RG-660-5A682E6DF462 | – |
+| P223 | Q0293 | AI | 21 | "Anguilla" misinformation rumours risk communication information integrity UNDP | – | – |
+| P224 | Q0294 | AI | 22 | "Anguilla" media development media literacy journalism UNESCO assessment | – | – |
+| P225 | Q0295 | AI | 25 | "Anguilla" national climate adaptation climate change UNFCCC | – | – |
+| P226 | Q0296 | AI | 26 | "Anguilla" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P227 | Q0297 | AI | 27 | "Anguilla" labour inspection occupational safety health legislation ILO | – | – |
+| P228 | Q0298 | AI | 28 | "Anguilla" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P229 | Q0299 | AI | 29 | "Anguilla" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P230 | Q0300 | AI | 30 | "Anguilla" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P231 | Q0301 | AG | 1 | "Antigua and Barbuda" violence prevention UNICEF child protection national action plan | – | RG-660-768383CF49CC |
+| P232 | Q0302 | AG | 4 | "Antigua and Barbuda" crime trends homicide police statistics UNODC | – | – |
+| P233 | Q0303 | AG | 8 | "Antigua and Barbuda" diplomatic missions foreign ministry embassies protocol accreditation | RG-028-14F41EA8872B | – |
+| P234 | Q0304 | AG | 11 | "Antigua and Barbuda" rail transport railways sector assessment transport master plan | – | – |
+| P235 | Q0305 | AG | 12 | "Antigua and Barbuda" critical infrastructure resilient transport utilities World Bank | – | – |
+| P236 | Q0306 | AG | 13 | "Antigua and Barbuda" environmental assessment pollution monitoring state of environment UN | RG-028-FCCDDA853B9F | – |
+| P237 | Q0307 | AG | 19 | "Antigua and Barbuda" construction regulations development control planning building standards | RG-028-82AFE038A943 | – |
+| P238 | Q0308 | AG | 21 | "Antigua and Barbuda" misinformation rumours risk communication information integrity UNDP | – | – |
+| P239 | Q0309 | AG | 22 | "Antigua and Barbuda" media development media literacy journalism UNESCO assessment | – | – |
+| P240 | Q0310 | AG | 27 | "Antigua and Barbuda" labour inspection occupational safety health legislation ILO | – | – |
+| P241 | Q0312 | BS | 2 | "Bahamas" electoral system voting elections results IFES IPU | RG-044-412119E6739B RG-044-D713356D7EAD | – |
+| P242 | Q0313 | BS | 3 | "Bahamas" industrial relations trade unions collective agreements labour law ILO | RG-044-451DE754F163 | – |
+| P243 | Q0314 | BS | 4 | "Bahamas" crime trends homicide police statistics UNODC | RG-044-DF900BAA6163 | – |
+| P244 | Q0315 | BS | 5 | "Bahamas" business incorporation companies register registration portal | – | – |
+| P245 | Q0316 | BS | 10 | "Bahamas" port operations shipping authority maritime transport UNCTAD | – | – |
+| P246 | Q0317 | BS | 11 | "Bahamas" rail transport railways sector assessment transport master plan | – | – |
+| P247 | Q0318 | BS | 12 | "Bahamas" critical infrastructure resilient transport utilities World Bank | – | – |
+| P248 | Q0319 | BS | 13 | "Bahamas" environmental assessment pollution monitoring state of environment UN | – | – |
+| P249 | Q0320 | BS | 18 | "Bahamas" water supply sanitation drinking water WASH UNICEF | RG-044-13C6CAF6BF1A RG-044-A6FB16448296 | – |
+| P250 | Q0321 | BS | 20 | "Bahamas" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P251 | Q0322 | BS | 21 | "Bahamas" misinformation rumours risk communication information integrity UNDP | – | – |
+| P252 | Q0323 | BS | 22 | "Bahamas" media development media literacy journalism UNESCO assessment | – | – |
+| P253 | Q0325 | BS | 30 | "Bahamas" digital transformation artificial intelligence readiness strategy UNDP | DX-044-A11C195B41D | – |
+| P254 | Q0326 | BB | 1 | "Barbados" violence prevention UNICEF child protection national action plan | – | RG-660-768383CF49CC |
+| P255 | Q0327 | BB | 5 | "Barbados" business incorporation companies register registration portal | – | – |
+| P256 | Q0328 | BB | 11 | "Barbados" rail transport railways sector assessment transport master plan | – | – |
+| P257 | Q0330 | BB | 20 | "Barbados" public events licence festival safety permit sports gatherings guidelines | RG-052-3CF7CA64DD03 RG-052-4379E13363DD RG-052-53DD87609523 RG-052-B4E74D44CB83 RG-052-F8EBC2E4887E | – |
+| P258 | Q0331 | BB | 22 | "Barbados" media development media literacy journalism UNESCO assessment | – | – |
+| P259 | Q0332 | BB | 26 | "Barbados" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P260 | Q0333 | BB | 29 | "Barbados" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P261 | Q0334 | BB | 30 | "Barbados" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P262 | Q0336 | VG | 2 | "British Virgin Islands" electoral system voting elections results IFES IPU | – | – |
+| P263 | Q0337 | VG | 3 | "British Virgin Islands" industrial relations trade unions collective agreements labour law ILO | – | RG-092-F072FFF8F200 |
+| P264 | Q0338 | VG | 4 | "British Virgin Islands" crime trends homicide police statistics UNODC | – | – |
+| P265 | Q0339 | VG | 5 | "British Virgin Islands" business incorporation companies register registration portal | – | – |
+| P266 | Q0340 | VG | 7 | "British Virgin Islands" central bank financial sector assessment IMF banking stability | RG-092-EDE19B1A19DA | – |
+| P267 | Q0341 | VG | 8 | "British Virgin Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P268 | Q0342 | VG | 10 | "British Virgin Islands" port operations shipping authority maritime transport UNCTAD | RG-092-97C4B39645CA | – |
+| P269 | Q0343 | VG | 11 | "British Virgin Islands" rail transport railways sector assessment transport master plan | – | – |
+| P270 | Q0344 | VG | 12 | "British Virgin Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P271 | Q0345 | VG | 13 | "British Virgin Islands" environmental assessment pollution monitoring state of environment UN | – | – |
+| P272 | Q0346 | VG | 16 | "British Virgin Islands" digital development broadband telecommunications country profile ITU | – | – |
+| P273 | Q0347 | VG | 19 | "British Virgin Islands" construction regulations development control planning building standards | RG-092-1B349894CB22 | – |
+| P274 | Q0348 | VG | 20 | "British Virgin Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P275 | Q0349 | VG | 21 | "British Virgin Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P276 | Q0350 | VG | 22 | "British Virgin Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P277 | Q0351 | VG | 26 | "British Virgin Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P278 | Q0352 | VG | 27 | "British Virgin Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P279 | Q0353 | VG | 28 | "British Virgin Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P280 | Q0354 | VG | 29 | "British Virgin Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P281 | Q0355 | VG | 30 | "British Virgin Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P282 | Q0357 | KY | 3 | "Cayman Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P283 | Q0358 | KY | 5 | "Cayman Islands" business incorporation companies register registration portal | – | – |
+| P284 | Q0359 | KY | 7 | "Cayman Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P285 | Q0360 | KY | 8 | "Cayman Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P286 | Q0361 | KY | 10 | "Cayman Islands" port operations shipping authority maritime transport UNCTAD | RG-136-B6007CF56A9D | – |
+| P287 | Q0362 | KY | 11 | "Cayman Islands" rail transport railways sector assessment transport master plan | – | – |
+| P288 | Q0363 | KY | 12 | "Cayman Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P289 | Q0365 | KY | 14 | "Cayman Islands" health security epidemiology WHO country cooperation strategy | – | – |
+| P290 | Q0366 | KY | 16 | "Cayman Islands" digital development broadband telecommunications country profile ITU | – | – |
+| P291 | Q0369 | KY | 20 | "Cayman Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P292 | Q0370 | KY | 22 | "Cayman Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P293 | Q0371 | KY | 26 | "Cayman Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P294 | Q0372 | KY | 27 | "Cayman Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P295 | Q0373 | KY | 28 | "Cayman Islands" business continuity resilience planning SMEs private sector UNDRR | RG-136-15A06C3E9F3C | – |
+| P296 | Q0376 | DM | 3 | "Dominica" industrial relations trade unions collective agreements labour law ILO | RG-212-610EE5EBF850 RG-212-B48BCFEA3647 | – |
+| P297 | Q0377 | DM | 4 | "Dominica" crime trends homicide police statistics UNODC | – | – |
+| P298 | Q0378 | DM | 11 | "Dominica" rail transport railways sector assessment transport master plan | – | – |
+| P299 | Q0379 | DM | 13 | "Dominica" environmental assessment pollution monitoring state of environment UN | – | – |
+| P300 | Q0381 | DM | 20 | "Dominica" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P301 | Q0382 | DM | 21 | "Dominica" misinformation rumours risk communication information integrity UNDP | – | – |
+| P302 | Q0383 | DM | 22 | "Dominica" media development media literacy journalism UNESCO assessment | – | – |
+| P303 | Q0384 | DM | 27 | "Dominica" labour inspection occupational safety health legislation ILO | – | – |
+| P304 | Q0385 | DM | 28 | "Dominica" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P305 | Q0386 | DM | 29 | "Dominica" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-212-9C8700344B80 RG-212-D1C9F4D39B44 | – |
+| P306 | Q0389 | GD | 4 | "Grenada" crime trends homicide police statistics UNODC | – | – |
+| P307 | Q0390 | GD | 5 | "Grenada" business incorporation companies register registration portal | – | – |
+| P308 | Q0391 | GD | 8 | "Grenada" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-308-B4060FF54460 |
+| P309 | Q0392 | GD | 10 | "Grenada" port operations shipping authority maritime transport UNCTAD | – | – |
+| P310 | Q0393 | GD | 11 | "Grenada" rail transport railways sector assessment transport master plan | – | – |
+| P311 | Q0394 | GD | 13 | "Grenada" environmental assessment pollution monitoring state of environment UN | – | – |
+| P312 | Q0395 | GD | 20 | "Grenada" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P313 | Q0396 | GD | 21 | "Grenada" misinformation rumours risk communication information integrity UNDP | – | – |
+| P314 | Q0397 | GD | 22 | "Grenada" media development media literacy journalism UNESCO assessment | RG-308-F635651F0AC4 | – |
+| P315 | Q0398 | GD | 28 | "Grenada" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P316 | Q0400 | JM | 3 | "Jamaica" industrial relations trade unions collective agreements labour law ILO | RG-388-B6E9566DC316 RG-388-F6C2B6A2DBEE | – |
+| P317 | Q0401 | JM | 5 | "Jamaica" business incorporation companies register registration portal | – | – |
+| P318 | Q0402 | JM | 7 | "Jamaica" central bank financial sector assessment IMF banking stability | RG-388-30BC935C5B46 RG-388-47320DCD1CF2 | – |
+| P319 | Q0404 | JM | 12 | "Jamaica" critical infrastructure resilient transport utilities World Bank | – | – |
+| P320 | Q0405 | JM | 13 | "Jamaica" environmental assessment pollution monitoring state of environment UN | – | – |
+| P321 | Q0406 | JM | 19 | "Jamaica" construction regulations development control planning building standards | RG-388-FDC344BD83DA | – |
+| P322 | Q0408 | MS | 5 | "Montserrat" business incorporation companies register registration portal | – | – |
+| P323 | Q0411 | MS | 11 | "Montserrat" rail transport railways sector assessment transport master plan | – | – |
+| P324 | Q0412 | MS | 12 | "Montserrat" critical infrastructure resilient transport utilities World Bank | – | – |
+| P325 | Q0413 | MS | 13 | "Montserrat" environmental assessment pollution monitoring state of environment UN | – | – |
+| P326 | Q0414 | MS | 16 | "Montserrat" digital development broadband telecommunications country profile ITU | – | – |
+| P327 | Q0415 | MS | 19 | "Montserrat" construction regulations development control planning building standards | RG-500-0DD0B5D6FE68 RG-500-C84E4CEB3873 RG-500-F2E8712F461B | – |
+| P328 | Q0416 | MS | 20 | "Montserrat" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P329 | Q0417 | MS | 21 | "Montserrat" misinformation rumours risk communication information integrity UNDP | – | – |
+| P330 | Q0418 | MS | 22 | "Montserrat" media development media literacy journalism UNESCO assessment | – | – |
+| P331 | Q0422 | MS | 29 | "Montserrat" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-500-19D0870E964C | – |
+| P332 | Q0423 | MS | 30 | "Montserrat" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P333 | Q0424 | KN | 1 | "Saint Kitts and Nevis" violence prevention UNICEF child protection national action plan | – | RG-660-768383CF49CC |
+| P334 | Q0425 | KN | 3 | "Saint Kitts and Nevis" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P335 | Q0426 | KN | 11 | "Saint Kitts and Nevis" rail transport railways sector assessment transport master plan | – | – |
+| P336 | Q0427 | KN | 12 | "Saint Kitts and Nevis" critical infrastructure resilient transport utilities World Bank | – | – |
+| P337 | Q0428 | KN | 13 | "Saint Kitts and Nevis" environmental assessment pollution monitoring state of environment UN | – | – |
+| P338 | Q0429 | KN | 19 | "Saint Kitts and Nevis" construction regulations development control planning building standards | RG-659-191C86A57F7E RG-659-25C6AA010E75 RG-659-66C8FE083CDC RG-659-9556FAC63D64 RG-659-9742EA6C3C43 RG-659-E4017D80C68C | – |
+| P339 | Q0433 | KN | 26 | "Saint Kitts and Nevis" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P340 | Q0434 | KN | 27 | "Saint Kitts and Nevis" labour inspection occupational safety health legislation ILO | – | – |
+| P341 | Q0437 | KN | 30 | "Saint Kitts and Nevis" digital transformation artificial intelligence readiness strategy UNDP | RG-659-1DD6DDB2FF6F RG-659-9280DC8D9A67 | – |
+| P342 | Q0438 | LC | 3 | "Saint Lucia" industrial relations trade unions collective agreements labour law ILO | RG-662-0B727051F703 RG-662-3B226F6BBD9C RG-662-E05B84B2964E | RG-662-95CC5CC9AF56 |
+| P343 | Q0439 | LC | 6 | "Saint Lucia" legal research courts jurisprudence law reports judiciary | – | – |
+| P344 | Q0440 | LC | 11 | "Saint Lucia" rail transport railways sector assessment transport master plan | – | – |
+| P345 | Q0441 | LC | 12 | "Saint Lucia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P346 | Q0442 | LC | 13 | "Saint Lucia" environmental assessment pollution monitoring state of environment UN | RG-662-CBCE5ABF29AD | – |
+| P347 | Q0443 | LC | 18 | "Saint Lucia" water supply sanitation drinking water WASH UNICEF | RG-662-2FABBDA9EDB1 RG-662-91E04AA705B2 | – |
+| P348 | Q0445 | LC | 20 | "Saint Lucia" public events licence festival safety permit sports gatherings guidelines | RG-662-51303B8EA638 RG-662-AAA9B146A1CF | – |
+| P349 | Q0446 | LC | 21 | "Saint Lucia" misinformation rumours risk communication information integrity UNDP | RG-662-68035E0892D1 | – |
+| P350 | Q0447 | LC | 22 | "Saint Lucia" media development media literacy journalism UNESCO assessment | – | – |
+| P351 | Q0448 | VC | 1 | "Saint Vincent and the Grenadines" violence prevention UNICEF child protection national action plan | – | RG-660-768383CF49CC |
+| P352 | Q0449 | VC | 3 | "Saint Vincent and the Grenadines" industrial relations trade unions collective agreements labour law ILO | RG-670-CEA656C82979 | – |
+| P353 | Q0450 | VC | 5 | "Saint Vincent and the Grenadines" business incorporation companies register registration portal | – | – |
+| P354 | Q0451 | VC | 6 | "Saint Vincent and the Grenadines" legal research courts jurisprudence law reports judiciary | – | – |
+| P355 | Q0452 | VC | 8 | "Saint Vincent and the Grenadines" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P356 | Q0453 | VC | 11 | "Saint Vincent and the Grenadines" rail transport railways sector assessment transport master plan | – | – |
+| P357 | Q0454 | VC | 12 | "Saint Vincent and the Grenadines" critical infrastructure resilient transport utilities World Bank | – | – |
+| P358 | Q0455 | VC | 13 | "Saint Vincent and the Grenadines" environmental assessment pollution monitoring state of environment UN | – | – |
+| P359 | Q0457 | VC | 21 | "Saint Vincent and the Grenadines" misinformation rumours risk communication information integrity UNDP | – | – |
+| P360 | Q0458 | VC | 22 | "Saint Vincent and the Grenadines" media development media literacy journalism UNESCO assessment | – | – |
+| P361 | Q0460 | VC | 30 | "Saint Vincent and the Grenadines" digital transformation artificial intelligence readiness strategy UNDP | RG-670-B68DB6A5F3B4 | – |
+| P362 | Q0461 | SX | 1 | "Sint Maarten" violence prevention UNICEF child protection national action plan | RG-534-07D4CC827397 | – |
+| P363 | Q0462 | SX | 2 | "Sint Maarten" electoral system voting elections results IFES IPU | RG-534-94E9399BFEAC RG-534-9BDCD873BAE8 | – |
+| P364 | Q0463 | SX | 3 | "Sint Maarten" industrial relations trade unions collective agreements labour law ILO | RG-534-1AB58744B94D | – |
+| P365 | Q0464 | SX | 4 | "Sint Maarten" crime trends homicide police statistics UNODC | – | – |
+| P366 | Q0465 | SX | 5 | "Sint Maarten" business incorporation companies register registration portal | RG-534-61A25A00826B | – |
+| P367 | Q0466 | SX | 6 | "Sint Maarten" legal research courts jurisprudence law reports judiciary | – | – |
+| P368 | Q0467 | SX | 8 | "Sint Maarten" diplomatic missions foreign ministry embassies protocol accreditation | RG-533-B9CE9FAEDF50 | – |
+| P369 | Q0468 | SX | 11 | "Sint Maarten" rail transport railways sector assessment transport master plan | – | – |
+| P370 | Q0469 | SX | 12 | "Sint Maarten" critical infrastructure resilient transport utilities World Bank | – | – |
+| P371 | Q0470 | SX | 13 | "Sint Maarten" environmental assessment pollution monitoring state of environment UN | – | – |
+| P372 | Q0473 | SX | 16 | "Sint Maarten" digital development broadband telecommunications country profile ITU | – | – |
+| P373 | Q0475 | SX | 20 | "Sint Maarten" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P374 | Q0476 | SX | 21 | "Sint Maarten" misinformation rumours risk communication information integrity UNDP | – | – |
+| P375 | Q0477 | SX | 22 | "Sint Maarten" media development media literacy journalism UNESCO assessment | – | – |
+| P376 | Q0479 | SX | 25 | "Sint Maarten" national climate adaptation climate change UNFCCC | RG-534-76F1027829FD | – |
+| P377 | Q0480 | SX | 27 | "Sint Maarten" labour inspection occupational safety health legislation ILO | – | – |
+| P378 | Q0481 | SX | 28 | "Sint Maarten" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P379 | Q0482 | SX | 29 | "Sint Maarten" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-534-B2DF89A36581 | – |
+| P380 | Q0483 | SX | 30 | "Sint Maarten" digital transformation artificial intelligence readiness strategy UNDP | RG-534-F9932BC8E5E2 | – |
+| P381 | Q0484 | TT | 8 | "Trinidad and Tobago" diplomatic missions foreign ministry embassies protocol accreditation | RG-780-01FCF76D6974 RG-780-12BFCFDD7E57 RG-780-A50A988B4AEA | – |
+| P382 | Q0485 | TT | 11 | "Trinidad and Tobago" rail transport railways sector assessment transport master plan | – | – |
+| P383 | Q0486 | TT | 12 | "Trinidad and Tobago" critical infrastructure resilient transport utilities World Bank | RG-780-1DF1FF9BD30F | – |
+| P384 | Q0487 | TT | 13 | "Trinidad and Tobago" environmental assessment pollution monitoring state of environment UN | RG-780-04A4AE68E00E RG-780-B97B2316064D | – |
+| P385 | Q0489 | TT | 18 | "Trinidad and Tobago" water supply sanitation drinking water WASH UNICEF | – | – |
+| P386 | Q0490 | TT | 20 | "Trinidad and Tobago" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P387 | Q0491 | TT | 21 | "Trinidad and Tobago" misinformation rumours risk communication information integrity UNDP | – | – |
+| P388 | Q0492 | TT | 22 | "Trinidad and Tobago" media development media literacy journalism UNESCO assessment | – | – |
+| P389 | Q0493 | TT | 26 | "Trinidad and Tobago" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P390 | Q0494 | TC | 1 | "Turks and Caicos Islands" violence prevention UNICEF child protection national action plan | – | RG-660-768383CF49CC |
+| P391 | Q0495 | TC | 3 | "Turks and Caicos Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P392 | Q0496 | TC | 5 | "Turks and Caicos Islands" business incorporation companies register registration portal | – | – |
+| P393 | Q0497 | TC | 6 | "Turks and Caicos Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P394 | Q0498 | TC | 8 | "Turks and Caicos Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P395 | Q0499 | TC | 11 | "Turks and Caicos Islands" rail transport railways sector assessment transport master plan | – | – |
+| P396 | Q0500 | TC | 12 | "Turks and Caicos Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P397 | Q0502 | TC | 17 | "Turks and Caicos Islands" trade facilitation customs logistics import clearance WTO | RG-796-74EF80340073 RG-796-CE9C6CD789F4 | – |
+| P398 | Q0504 | TC | 19 | "Turks and Caicos Islands" construction regulations development control planning building standards | RG-796-2DC33F400A9B RG-796-ADCA97BF6CE4 RG-796-BFE3D054EE4F RG-796-DAA4F49CDDF9 | – |
+| P399 | Q0505 | TC | 20 | "Turks and Caicos Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P400 | Q0507 | TC | 22 | "Turks and Caicos Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P401 | Q0509 | TC | 26 | "Turks and Caicos Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P402 | Q0511 | TC | 29 | "Turks and Caicos Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-796-3CAC57AF0F67 RG-796-77FD801D41B9 | – |
+| P403 | Q0512 | TC | 30 | "Turks and Caicos Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P404 | Q0514 | VI | 2 | "United States Virgin Islands" electoral system voting elections results IFES IPU | – | – |
+| P405 | Q0515 | VI | 3 | "United States Virgin Islands" industrial relations trade unions collective agreements labour law ILO | RG-850-CDD39F5F81CA | – |
+| P406 | Q0516 | VI | 6 | "United States Virgin Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P407 | Q0517 | VI | 7 | "United States Virgin Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P408 | Q0518 | VI | 8 | "United States Virgin Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P409 | Q0519 | VI | 11 | "United States Virgin Islands" rail transport railways sector assessment transport master plan | – | – |
+| P410 | Q0520 | VI | 12 | "United States Virgin Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P411 | Q0523 | VI | 17 | "United States Virgin Islands" trade facilitation customs logistics import clearance WTO | – | – |
+| P412 | Q0525 | VI | 21 | "United States Virgin Islands" misinformation rumours risk communication information integrity UNDP | RG-850-29C2DE1EED9D | – |
+| P413 | Q0526 | VI | 22 | "United States Virgin Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P414 | Q0527 | VI | 23 | "United States Virgin Islands" national legislation laws legal information institute gazette FAOLEX | – | – |
+| P415 | Q0529 | VI | 26 | "United States Virgin Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P416 | Q0530 | VI | 27 | "United States Virgin Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P417 | Q0531 | VI | 28 | "United States Virgin Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P418 | Q0532 | VI | 29 | "United States Virgin Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P419 | Q0534 | BZ | 1 | "Belize" violence prevention UNICEF child protection national action plan | RG-084-0423A5D07E39 RG-084-C3D7010FAF9A | – |
+| P420 | Q0535 | BZ | 3 | "Belize" industrial relations trade unions collective agreements labour law ILO | RG-084-55D2CD3D8894 RG-084-FF3F69335FCE | – |
+| P421 | Q0536 | BZ | 5 | "Belize" business incorporation companies register registration portal | – | – |
+| P422 | Q0538 | BZ | 11 | "Belize" rail transport railways sector assessment transport master plan | – | – |
+| P423 | Q0539 | BZ | 13 | "Belize" environmental assessment pollution monitoring state of environment UN | RG-084-D754349A0FFD | – |
+| P424 | Q0541 | BZ | 20 | "Belize" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P425 | Q0542 | BZ | 21 | "Belize" misinformation rumours risk communication information integrity UNDP | – | – |
+| P426 | Q0543 | BZ | 22 | "Belize" media development media literacy journalism UNESCO assessment | – | – |
+| P427 | Q0544 | BZ | 28 | "Belize" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P428 | Q0545 | FK | 1 | "Falkland Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P429 | Q0546 | FK | 3 | "Falkland Islands" industrial relations trade unions collective agreements labour law ILO | RG-238-1BCE51BA463C | – |
+| P430 | Q0547 | FK | 4 | "Falkland Islands" crime trends homicide police statistics UNODC | – | – |
+| P431 | Q0548 | FK | 7 | "Falkland Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P432 | Q0549 | FK | 8 | "Falkland Islands" diplomatic missions foreign ministry embassies protocol accreditation | RG-238-645D592A6B30 | – |
+| P433 | Q0550 | FK | 11 | "Falkland Islands" rail transport railways sector assessment transport master plan | – | – |
+| P434 | Q0551 | FK | 12 | "Falkland Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P435 | Q0553 | FK | 15 | "Falkland Islands" national disaster preparedness response plan emergency management IFRC | RG-238-DE9230C3C446 | – |
+| P436 | Q0554 | FK | 17 | "Falkland Islands" trade facilitation customs logistics import clearance WTO | – | – |
+| P437 | Q0555 | FK | 20 | "Falkland Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P438 | Q0556 | FK | 21 | "Falkland Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P439 | Q0557 | FK | 22 | "Falkland Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P440 | Q0558 | FK | 25 | "Falkland Islands" national climate adaptation climate change UNFCCC | RG-238-2E71E96C5391 | – |
+| P441 | Q0559 | FK | 26 | "Falkland Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P442 | Q0560 | FK | 28 | "Falkland Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P443 | Q0561 | FK | 29 | "Falkland Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P444 | Q0562 | FK | 30 | "Falkland Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P445 | Q0564 | GY | 3 | "Guyana" industrial relations trade unions collective agreements labour law ILO | RG-328-0B4B4273420F RG-328-52A04526F851 RG-328-68FB3602F76B | – |
+| P446 | Q0565 | GY | 5 | "Guyana" business incorporation companies register registration portal | RG-328-8032BBD4E8FB | – |
+| P447 | Q0566 | GY | 8 | "Guyana" diplomatic missions foreign ministry embassies protocol accreditation | RG-328-07AA1F6DFA7D RG-328-23F63407165F RG-328-715BE89E92E3 | – |
+| P448 | Q0567 | GY | 11 | "Guyana" rail transport railways sector assessment transport master plan | – | – |
+| P449 | Q0568 | GY | 12 | "Guyana" critical infrastructure resilient transport utilities World Bank | – | – |
+| P450 | Q0569 | GY | 13 | "Guyana" environmental assessment pollution monitoring state of environment UN | – | – |
+| P451 | Q0571 | GY | 19 | "Guyana" construction regulations development control planning building standards | RG-328-4D18F9EEB0EF RG-328-70B6E2F4B54F RG-328-E5069ADD82CE | – |
+| P452 | Q0572 | GY | 20 | "Guyana" public events licence festival safety permit sports gatherings guidelines | RG-328-CC04D457CE89 | – |
+| P453 | Q0574 | GY | 22 | "Guyana" media development media literacy journalism UNESCO assessment | RG-328-FA4A22FD4D21 | – |
+| P454 | Q0575 | GY | 26 | "Guyana" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P455 | Q0576 | GY | 28 | "Guyana" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P456 | Q0577 | GY | 29 | "Guyana" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-328-7C4C5E15BD7F | – |
+| P457 | Q0578 | GS | 1 | "South Georgia and the South Sandwich Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P458 | Q0579 | GS | 2 | "South Georgia and the South Sandwich Islands" electoral system voting elections results IFES IPU | – | – |
+| P459 | Q0580 | GS | 3 | "South Georgia and the South Sandwich Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P460 | Q0581 | GS | 5 | "South Georgia and the South Sandwich Islands" business incorporation companies register registration portal | – | – |
+| P461 | Q0582 | GS | 6 | "South Georgia and the South Sandwich Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P462 | Q0583 | GS | 7 | "South Georgia and the South Sandwich Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P463 | Q0584 | GS | 8 | "South Georgia and the South Sandwich Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P464 | Q0585 | GS | 11 | "South Georgia and the South Sandwich Islands" rail transport railways sector assessment transport master plan | – | – |
+| P465 | Q0586 | GS | 12 | "South Georgia and the South Sandwich Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P466 | Q0587 | GS | 13 | "South Georgia and the South Sandwich Islands" environmental assessment pollution monitoring state of environment UN | – | – |
+| P467 | Q0589 | GS | 15 | "South Georgia and the South Sandwich Islands" national disaster preparedness response plan emergency management IFRC | – | – |
+| P468 | Q0591 | GS | 19 | "South Georgia and the South Sandwich Islands" construction regulations development control planning building standards | – | – |
+| P469 | Q0592 | GS | 20 | "South Georgia and the South Sandwich Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P470 | Q0593 | GS | 21 | "South Georgia and the South Sandwich Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P471 | Q0594 | GS | 22 | "South Georgia and the South Sandwich Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P472 | Q0597 | GS | 26 | "South Georgia and the South Sandwich Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P473 | Q0598 | GS | 27 | "South Georgia and the South Sandwich Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P474 | Q0599 | GS | 28 | "South Georgia and the South Sandwich Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P475 | Q0600 | GS | 29 | "South Georgia and the South Sandwich Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P476 | Q0601 | GS | 30 | "South Georgia and the South Sandwich Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P477 | Q0603 | BM | 8 | "Bermuda" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P478 | Q0604 | BM | 11 | "Bermuda" rail transport railways sector assessment transport master plan | – | – |
+| P479 | Q0605 | BM | 12 | "Bermuda" critical infrastructure resilient transport utilities World Bank | – | – |
+| P480 | Q0606 | BM | 16 | "Bermuda" digital development broadband telecommunications country profile ITU | – | – |
+| P481 | Q0608 | BM | 20 | "Bermuda" public events licence festival safety permit sports gatherings guidelines | RG-060-870233BD71CC | – |
+| P482 | Q0609 | BM | 22 | "Bermuda" media development media literacy journalism UNESCO assessment | – | – |
+| P483 | Q0610 | BM | 26 | "Bermuda" catastrophe disaster risk finance insurance protection World Bank | RG-060-6E42D5FA1CF8 | – |
+| P484 | Q0611 | BM | 28 | "Bermuda" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P485 | Q0612 | BM | 29 | "Bermuda" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P486 | Q0614 | CA | 6 | "Canada" legal research courts jurisprudence law reports judiciary | – | – |
+| P487 | Q0616 | CA | 10 | "Canada" port operations shipping authority maritime transport UNCTAD | – | – |
+| P488 | Q0617 | CA | 11 | "Canada" rail transport railways sector assessment transport master plan | RG-124-5ACCB8B89EE2 RG-124-BB0016B7BA77 | – |
+| P489 | Q0618 | CA | 12 | "Canada" critical infrastructure resilient transport utilities World Bank | – | – |
+| P490 | Q0623 | CA | 29 | "Canada" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P491 | Q0626 | US | 11 | "United States" rail transport railways sector assessment transport master plan | – | – |
+| P492 | Q0628 | US | 13 | "United States" environmental assessment pollution monitoring state of environment UN | – | – |
+| P493 | Q0631 | US | 23 | "United States" national legislation laws legal information institute gazette FAOLEX | RG-840-5F7A4CDCB6B5 | – |
+| P494 | Q0632 | AQ | 1 | "Antarctica" violence prevention UNICEF child protection national action plan | – | – |
+| P495 | Q0633 | AQ | 2 | "Antarctica" electoral system voting elections results IFES IPU | – | – |
+| P496 | Q0634 | AQ | 3 | "Antarctica" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P497 | Q0635 | AQ | 4 | "Antarctica" crime trends homicide police statistics UNODC | – | – |
+| P498 | Q0636 | AQ | 5 | "Antarctica" business incorporation companies register registration portal | – | – |
+| P499 | Q0637 | AQ | 6 | "Antarctica" legal research courts jurisprudence law reports judiciary | – | – |
+| P500 | Q0638 | AQ | 7 | "Antarctica" central bank financial sector assessment IMF banking stability | – | – |
+| P501 | Q0639 | AQ | 8 | "Antarctica" diplomatic missions foreign ministry embassies protocol accreditation | RG-010-893AB835B6D5 | – |
+| P502 | Q0640 | AQ | 10 | "Antarctica" port operations shipping authority maritime transport UNCTAD | – | – |
+| P503 | Q0641 | AQ | 11 | "Antarctica" rail transport railways sector assessment transport master plan | – | – |
+| P504 | Q0642 | AQ | 12 | "Antarctica" critical infrastructure resilient transport utilities World Bank | – | – |
+| P505 | Q0643 | AQ | 14 | "Antarctica" health security epidemiology WHO country cooperation strategy | – | – |
+| P506 | Q0644 | AQ | 15 | "Antarctica" national disaster preparedness response plan emergency management IFRC | RG-010-89EDD719D9F0 | – |
+| P507 | Q0645 | AQ | 16 | "Antarctica" digital development broadband telecommunications country profile ITU | – | – |
+| P508 | Q0647 | AQ | 19 | "Antarctica" construction regulations development control planning building standards | – | – |
+| P509 | Q0648 | AQ | 20 | "Antarctica" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P510 | Q0649 | AQ | 21 | "Antarctica" misinformation rumours risk communication information integrity UNDP | – | – |
+| P511 | Q0650 | AQ | 22 | "Antarctica" media development media literacy journalism UNESCO assessment | – | – |
+| P512 | Q0651 | AQ | 24 | "Antarctica" demographics population statistics census report UNFPA | – | – |
+| P513 | Q0652 | AQ | 26 | "Antarctica" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P514 | Q0653 | AQ | 27 | "Antarctica" labour inspection occupational safety health legislation ILO | – | – |
+| P515 | Q0654 | AQ | 28 | "Antarctica" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P516 | Q0655 | AQ | 29 | "Antarctica" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P517 | Q0656 | AQ | 30 | "Antarctica" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P518 | Q0659 | HK | 10 | "Hong Kong" port operations shipping authority maritime transport UNCTAD | – | – |
+| P519 | Q0664 | HK | 26 | "Hong Kong" catastrophe disaster risk finance insurance protection World Bank | RG-344-546467D3038B | – |
+| P520 | Q0665 | HK | 29 | "Hong Kong" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P521 | Q0666 | PH | 1 | "Philippines" violence prevention UNICEF child protection national action plan | RG-608-5F7A24051D48 RG-608-9C60CFA41D39 RG-608-BD02E6A20C8F RG-608-E216E2F9AC43 | RG-608-66A7DE138265 |
+| P522 | Q0668 | PH | 10 | "Philippines" port operations shipping authority maritime transport UNCTAD | – | – |
+| P523 | Q0669 | PH | 11 | "Philippines" rail transport railways sector assessment transport master plan | RG-608-4C0A9D935A27 RG-608-993726FEBCDF RG-608-EE6FEAEA5586 | – |
+| P524 | Q0670 | PH | 13 | "Philippines" environmental assessment pollution monitoring state of environment UN | – | – |
+| P525 | Q0672 | PH | 20 | "Philippines" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P526 | Q0673 | SG | 1 | "Singapore" violence prevention UNICEF child protection national action plan | – | – |
+| P527 | Q0674 | SG | 2 | "Singapore" electoral system voting elections results IFES IPU | RG-702-3E80F24FDA3B RG-702-9A00A2496C78 | – |
+| P528 | Q0675 | SG | 8 | "Singapore" diplomatic missions foreign ministry embassies protocol accreditation | RG-702-15104B07E6C3 RG-702-4A936F17F35E | – |
+| P529 | Q0677 | SG | 19 | "Singapore" construction regulations development control planning building standards | RG-702-104AF275D518 RG-702-CA25F1857982 RG-702-CD6F22AB4776 RG-702-CF7ED62013CF RG-702-F0B5C1809587 RG-702-F2745AC2BD4A RG-702-F8E3532ECE08 RG-702-FBF2EC26D557 | – |
+| P530 | Q0679 | SG | 25 | "Singapore" national climate adaptation climate change UNFCCC | RG-702-17D69E234424 RG-702-37FB6E084C97 RG-702-676F4FDBAE6C RG-702-6CA7EB074813 RG-702-6E92C166E204 RG-702-BF2C92015A7C RG-702-D2702C0541FE | – |
+| P531 | Q0680 | SG | 26 | "Singapore" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P532 | Q0681 | BT | 1 | "Bhutan" violence prevention UNICEF child protection national action plan | – | RG-064-07FDCF9DAFD0 |
+| P533 | Q0682 | BT | 3 | "Bhutan" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P534 | Q0683 | BT | 7 | "Bhutan" central bank financial sector assessment IMF banking stability | RG-064-814A6E0146A8 RG-064-8B91AA808CA1 | – |
+| P535 | Q0685 | BT | 20 | "Bhutan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P536 | Q0686 | BT | 21 | "Bhutan" misinformation rumours risk communication information integrity UNDP | – | – |
+| P537 | Q0687 | BT | 26 | "Bhutan" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P538 | Q0691 | IN | 5 | "India" business incorporation companies register registration portal | – | – |
+| P539 | Q0692 | IN | 6 | "India" legal research courts jurisprudence law reports judiciary | RG-356-32196F580069 | – |
+| P540 | Q0693 | IN | 7 | "India" central bank financial sector assessment IMF banking stability | RG-356-9A042B94FCA3 RG-356-D06D84E6C2C7 | – |
+| P541 | Q0694 | IN | 12 | "India" critical infrastructure resilient transport utilities World Bank | – | – |
+| P542 | Q0699 | MV | 3 | "Maldives" industrial relations trade unions collective agreements labour law ILO | – | RG-462-3F8A3DCF89A2 |
+| P543 | Q0700 | MV | 6 | "Maldives" legal research courts jurisprudence law reports judiciary | – | – |
+| P544 | Q0701 | MV | 8 | "Maldives" diplomatic missions foreign ministry embassies protocol accreditation | RG-462-64D5091DAACD RG-462-C2545C1D10FF | – |
+| P545 | Q0702 | MV | 11 | "Maldives" rail transport railways sector assessment transport master plan | – | – |
+| P546 | Q0703 | MV | 13 | "Maldives" environmental assessment pollution monitoring state of environment UN | – | – |
+| P547 | Q0706 | MV | 21 | "Maldives" misinformation rumours risk communication information integrity UNDP | RG-462-C41749AA77C0 | – |
+| P548 | Q0707 | MV | 22 | "Maldives" media development media literacy journalism UNESCO assessment | RG-462-8971854CBC8B RG-462-AA17DFFEFA16 | – |
+| P549 | Q0710 | MV | 29 | "Maldives" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P550 | Q0713 | PK | 7 | "Pakistan" central bank financial sector assessment IMF banking stability | – | – |
+| P551 | Q0714 | PK | 8 | "Pakistan" diplomatic missions foreign ministry embassies protocol accreditation | RG-586-1EA5FBC6FD0A RG-586-AF1F3CCCCEC8 | – |
+| P552 | Q0718 | PK | 23 | "Pakistan" national legislation laws legal information institute gazette FAOLEX | RG-586-9630093632D1 | – |
+| P553 | Q0720 | PK | 28 | "Pakistan" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P554 | Q0721 | LK | 1 | "Sri Lanka" violence prevention UNICEF child protection national action plan | RG-144-39C4C693371F RG-144-BE50FB5F3F77 RG-144-FECF8D47F0AC | – |
+| P555 | Q0722 | LK | 4 | "Sri Lanka" crime trends homicide police statistics UNODC | – | – |
+| P556 | Q0723 | LK | 5 | "Sri Lanka" business incorporation companies register registration portal | – | – |
+| P557 | Q0724 | LK | 11 | "Sri Lanka" rail transport railways sector assessment transport master plan | RG-144-28A17599C16C RG-144-E981F03EAA92 | – |
+| P558 | Q0725 | LK | 12 | "Sri Lanka" critical infrastructure resilient transport utilities World Bank | – | – |
+| P559 | Q0726 | LK | 13 | "Sri Lanka" environmental assessment pollution monitoring state of environment UN | – | – |
+| P560 | Q0728 | LK | 20 | "Sri Lanka" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P561 | Q0730 | GG | 1 | "Guernsey" violence prevention UNICEF child protection national action plan | – | – |
+| P562 | Q0732 | GG | 3 | "Guernsey" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P563 | Q0733 | GG | 4 | "Guernsey" crime trends homicide police statistics UNODC | – | – |
+| P564 | Q0734 | GG | 5 | "Guernsey" business incorporation companies register registration portal | – | – |
+| P565 | Q0735 | GG | 7 | "Guernsey" central bank financial sector assessment IMF banking stability | RG-831-4F71B93C2449 RG-831-7AB32B5E04C2 RG-831-EB09EC6C7AD6 | – |
+| P566 | Q0736 | GG | 8 | "Guernsey" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P567 | Q0737 | GG | 11 | "Guernsey" rail transport railways sector assessment transport master plan | – | – |
+| P568 | Q0738 | GG | 12 | "Guernsey" critical infrastructure resilient transport utilities World Bank | – | – |
+| P569 | Q0740 | GG | 14 | "Guernsey" health security epidemiology WHO country cooperation strategy | – | – |
+| P570 | Q0741 | GG | 15 | "Guernsey" national disaster preparedness response plan emergency management IFRC | – | – |
+| P571 | Q0742 | GG | 16 | "Guernsey" digital development broadband telecommunications country profile ITU | – | – |
+| P572 | Q0743 | GG | 17 | "Guernsey" trade facilitation customs logistics import clearance WTO | – | – |
+| P573 | Q0744 | GG | 18 | "Guernsey" water supply sanitation drinking water WASH UNICEF | – | – |
+| P574 | Q0745 | GG | 19 | "Guernsey" construction regulations development control planning building standards | – | – |
+| P575 | Q0746 | GG | 20 | "Guernsey" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P576 | Q0747 | GG | 21 | "Guernsey" misinformation rumours risk communication information integrity UNDP | – | – |
+| P577 | Q0748 | GG | 22 | "Guernsey" media development media literacy journalism UNESCO assessment | – | – |
+| P578 | Q0750 | GG | 24 | "Guernsey" demographics population statistics census report UNFPA | – | – |
+| P579 | Q0751 | GG | 25 | "Guernsey" national climate adaptation climate change UNFCCC | – | – |
+| P580 | Q0752 | GG | 26 | "Guernsey" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P581 | Q0754 | GG | 28 | "Guernsey" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P582 | Q0755 | GG | 29 | "Guernsey" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P583 | Q0756 | GG | 30 | "Guernsey" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P584 | Q0757 | IE | 4 | "Ireland" crime trends homicide police statistics UNODC | – | – |
+| P585 | Q0758 | IE | 6 | "Ireland" legal research courts jurisprudence law reports judiciary | – | – |
+| P586 | Q0759 | IE | 7 | "Ireland" central bank financial sector assessment IMF banking stability | RG-372-055CEE1083E0 RG-372-6CC9DB4F63AD | – |
+| P587 | Q0760 | IE | 8 | "Ireland" diplomatic missions foreign ministry embassies protocol accreditation | RG-372-5CB51A0EB87D | – |
+| P588 | Q0761 | IE | 11 | "Ireland" rail transport railways sector assessment transport master plan | RG-372-73483E9338B7 | – |
+| P589 | Q0762 | IE | 12 | "Ireland" critical infrastructure resilient transport utilities World Bank | – | – |
+| P590 | Q0763 | IE | 13 | "Ireland" environmental assessment pollution monitoring state of environment UN | – | – |
+| P591 | Q0764 | IE | 16 | "Ireland" digital development broadband telecommunications country profile ITU | RG-372-9B027151CCF6 | – |
+| P592 | Q0765 | IE | 19 | "Ireland" construction regulations development control planning building standards | – | – |
+| P593 | Q0767 | IE | 22 | "Ireland" media development media literacy journalism UNESCO assessment | – | – |
+| P594 | Q0768 | IE | 23 | "Ireland" national legislation laws legal information institute gazette FAOLEX | RG-372-768B64EF54F7 | – |
+| P595 | Q0769 | IE | 25 | "Ireland" national climate adaptation climate change UNFCCC | RG-372-077518A9EB39 RG-372-A54EFB9006BB | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P596 | Q0770 | IE | 26 | "Ireland" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P597 | Q0771 | IE | 29 | "Ireland" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P598 | Q0772 | IM | 1 | "Isle of Man" violence prevention UNICEF child protection national action plan | – | – |
+| P599 | Q0773 | IM | 4 | "Isle of Man" crime trends homicide police statistics UNODC | RG-833-70B7C767FE80 | – |
+| P600 | Q0774 | IM | 6 | "Isle of Man" legal research courts jurisprudence law reports judiciary | – | – |
+| P601 | Q0775 | IM | 8 | "Isle of Man" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P602 | Q0776 | IM | 11 | "Isle of Man" rail transport railways sector assessment transport master plan | RG-833-3F9B0EA22A57 | – |
+| P603 | Q0777 | IM | 15 | "Isle of Man" national disaster preparedness response plan emergency management IFRC | – | – |
+| P604 | Q0779 | IM | 18 | "Isle of Man" water supply sanitation drinking water WASH UNICEF | – | – |
+| P605 | Q0780 | IM | 21 | "Isle of Man" misinformation rumours risk communication information integrity UNDP | – | – |
+| P606 | Q0781 | IM | 22 | "Isle of Man" media development media literacy journalism UNESCO assessment | – | – |
+| P607 | Q0783 | IM | 25 | "Isle of Man" national climate adaptation climate change UNFCCC | RG-833-174B7428FFA7 RG-833-3D9B4CB2C7C0 RG-833-55623188F96B RG-833-66B5D53A1AC1 | – |
+| P608 | Q0784 | IM | 26 | "Isle of Man" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P609 | Q0785 | IM | 28 | "Isle of Man" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P610 | Q0786 | IM | 29 | "Isle of Man" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P611 | Q0788 | JE | 1 | "Jersey" violence prevention UNICEF child protection national action plan | – | – |
+| P612 | Q0789 | JE | 2 | "Jersey" electoral system voting elections results IFES IPU | – | – |
+| P613 | Q0790 | JE | 3 | "Jersey" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P614 | Q0791 | JE | 5 | "Jersey" business incorporation companies register registration portal | – | – |
+| P615 | Q0792 | JE | 6 | "Jersey" legal research courts jurisprudence law reports judiciary | – | – |
+| P616 | Q0793 | JE | 8 | "Jersey" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P617 | Q0794 | JE | 10 | "Jersey" port operations shipping authority maritime transport UNCTAD | – | – |
+| P618 | Q0795 | JE | 11 | "Jersey" rail transport railways sector assessment transport master plan | RG-832-29E00C279BC8 | – |
+| P619 | Q0796 | JE | 16 | "Jersey" digital development broadband telecommunications country profile ITU | DX-832-5A604ACA347 RG-832-CFF0C3E6C8D6 | – |
+| P620 | Q0797 | JE | 17 | "Jersey" trade facilitation customs logistics import clearance WTO | RG-832-95E16964409C | – |
+| P621 | Q0798 | JE | 19 | "Jersey" construction regulations development control planning building standards | RG-832-1A72D51BEA8C RG-832-3DAEDFF5FA29 RG-832-5F01FD56B393 | – |
+| P622 | Q0799 | JE | 21 | "Jersey" misinformation rumours risk communication information integrity UNDP | RG-832-CFBF1EE50111 | – |
+| P623 | Q0800 | JE | 22 | "Jersey" media development media literacy journalism UNESCO assessment | – | – |
+| P624 | Q0801 | JE | 26 | "Jersey" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P625 | Q0803 | JE | 29 | "Jersey" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-832-1EEB4EF7D189 | – |
+| P626 | Q0804 | GB | 2 | "United Kingdom" electoral system voting elections results IFES IPU | RG-826-6AADED2FBB08 RG-826-BA8BA309856B RG-826-F5A177DA14F3 | – |
+| P627 | Q0805 | GB | 5 | "United Kingdom" business incorporation companies register registration portal | – | – |
+| P628 | Q0806 | GB | 8 | "United Kingdom" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P629 | Q0808 | GB | 16 | "United Kingdom" digital development broadband telecommunications country profile ITU | – | – |
+| P630 | Q0809 | GB | 19 | "United Kingdom" construction regulations development control planning building standards | RG-826-073706EAC157 RG-826-177CE26EE7CA RG-826-6D2E7406754D RG-826-A11EEAC9DF7C RG-826-ADAC7F9DCBA0 RG-826-C89CA06D7279 RG-826-EE18838BE9EE | – |
+| P631 | Q0812 | GB | 25 | "United Kingdom" national climate adaptation climate change UNFCCC | RG-826-523393F9AF3A RG-826-6B3F3AF0BF42 RG-826-9422E97206E7 RG-826-9FCF36E13AD2 RG-826-A2578BD1B5AD RG-826-D14917EBA9F5 RG-826-F7352F0E66A3 | – |
+| P632 | Q0813 | GB | 26 | "United Kingdom" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P633 | Q0815 | GI | 1 | "Gibraltar" violence prevention UNICEF child protection national action plan | RG-292-4D2BFF8E75EC | – |
+| P634 | Q0816 | GI | 3 | "Gibraltar" industrial relations trade unions collective agreements labour law ILO | RG-292-6B752E1CE735 | – |
+| P635 | Q0817 | GI | 4 | "Gibraltar" crime trends homicide police statistics UNODC | – | – |
+| P636 | Q0818 | GI | 7 | "Gibraltar" central bank financial sector assessment IMF banking stability | – | – |
+| P637 | Q0819 | GI | 8 | "Gibraltar" diplomatic missions foreign ministry embassies protocol accreditation | RG-292-91596CA776B6 RG-292-C6B7B7869E7C RG-292-DA0DB3139149 | – |
+| P638 | Q0820 | GI | 11 | "Gibraltar" rail transport railways sector assessment transport master plan | – | – |
+| P639 | Q0821 | GI | 12 | "Gibraltar" critical infrastructure resilient transport utilities World Bank | – | – |
+| P640 | Q0822 | GI | 15 | "Gibraltar" national disaster preparedness response plan emergency management IFRC | – | – |
+| P641 | Q0824 | GI | 17 | "Gibraltar" trade facilitation customs logistics import clearance WTO | – | – |
+| P642 | Q0827 | GI | 20 | "Gibraltar" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P643 | Q0829 | GI | 22 | "Gibraltar" media development media literacy journalism UNESCO assessment | – | – |
+| P644 | Q0830 | GI | 26 | "Gibraltar" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P645 | Q0831 | GI | 27 | "Gibraltar" labour inspection occupational safety health legislation ILO | RG-292-B797A9561E29 | – |
+| P646 | Q0832 | GI | 28 | "Gibraltar" business continuity resilience planning SMEs private sector UNDRR | RG-292-8D6895759A8B | – |
+| P647 | Q0833 | GI | 29 | "Gibraltar" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P648 | Q0834 | GI | 30 | "Gibraltar" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P649 | Q0836 | MT | 5 | "Malta" business incorporation companies register registration portal | RG-470-CE3991FA9A6A | – |
+| P650 | Q0837 | MT | 7 | "Malta" central bank financial sector assessment IMF banking stability | RG-470-A6C7E50D1F77 | – |
+| P651 | Q0838 | MT | 10 | "Malta" port operations shipping authority maritime transport UNCTAD | – | – |
+| P652 | Q0839 | MT | 11 | "Malta" rail transport railways sector assessment transport master plan | – | – |
+| P653 | Q0840 | MT | 12 | "Malta" critical infrastructure resilient transport utilities World Bank | – | – |
+| P654 | Q0845 | MT | 26 | "Malta" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P655 | Q0847 | MT | 29 | "Malta" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P656 | Q0848 | AU | 1 | "Australia" violence prevention UNICEF child protection national action plan | – | RG-036-D943A1384BC5 |
+| P657 | Q0849 | AU | 10 | "Australia" port operations shipping authority maritime transport UNCTAD | – | – |
+| P658 | Q0850 | AU | 11 | "Australia" rail transport railways sector assessment transport master plan | RG-036-E18958C63E5D | – |
+| P659 | Q0852 | AU | 24 | "Australia" demographics population statistics census report UNFPA | RG-036-857FA8369558 | – |
+| P660 | Q0853 | AU | 26 | "Australia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P661 | Q0854 | AU | 29 | "Australia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P662 | Q0855 | CX | 1 | "Christmas Island" violence prevention UNICEF child protection national action plan | – | – |
+| P663 | Q0856 | CX | 4 | "Christmas Island" crime trends homicide police statistics UNODC | – | – |
+| P664 | Q0857 | CX | 5 | "Christmas Island" business incorporation companies register registration portal | – | – |
+| P665 | Q0858 | CX | 6 | "Christmas Island" legal research courts jurisprudence law reports judiciary | – | – |
+| P666 | Q0859 | CX | 7 | "Christmas Island" central bank financial sector assessment IMF banking stability | – | – |
+| P667 | Q0860 | CX | 8 | "Christmas Island" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P668 | Q0861 | CX | 10 | "Christmas Island" port operations shipping authority maritime transport UNCTAD | DX-162-8B636C6A789 | – |
+| P669 | Q0862 | CX | 11 | "Christmas Island" rail transport railways sector assessment transport master plan | – | – |
+| P670 | Q0863 | CX | 12 | "Christmas Island" critical infrastructure resilient transport utilities World Bank | – | – |
+| P671 | Q0864 | CX | 13 | "Christmas Island" environmental assessment pollution monitoring state of environment UN | RG-162-43A38CA103E1 | – |
+| P672 | Q0865 | CX | 14 | "Christmas Island" health security epidemiology WHO country cooperation strategy | – | – |
+| P673 | Q0867 | CX | 20 | "Christmas Island" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P674 | Q0868 | CX | 21 | "Christmas Island" misinformation rumours risk communication information integrity UNDP | – | – |
+| P675 | Q0869 | CX | 22 | "Christmas Island" media development media literacy journalism UNESCO assessment | – | – |
+| P676 | Q0870 | CX | 25 | "Christmas Island" national climate adaptation climate change UNFCCC | RG-162-5B085BB98025 RG-162-B49E966C5E7D | – |
+| P677 | Q0871 | CX | 26 | "Christmas Island" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P678 | Q0872 | CX | 27 | "Christmas Island" labour inspection occupational safety health legislation ILO | – | – |
+| P679 | Q0873 | CX | 29 | "Christmas Island" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | DX-162-1AC057B9787 DX-162-31FF40C323D RG-162-F74DA77DAC0C | – |
+| P680 | Q0874 | CX | 30 | "Christmas Island" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P681 | Q0877 | CC | 4 | "Cocos (Keeling) Islands" crime trends homicide police statistics UNODC | – | – |
+| P682 | Q0878 | CC | 5 | "Cocos (Keeling) Islands" business incorporation companies register registration portal | – | – |
+| P683 | Q0879 | CC | 6 | "Cocos (Keeling) Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P684 | Q0880 | CC | 7 | "Cocos (Keeling) Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P685 | Q0881 | CC | 8 | "Cocos (Keeling) Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P686 | Q0882 | CC | 10 | "Cocos (Keeling) Islands" port operations shipping authority maritime transport UNCTAD | DX-166-77800235931 | – |
+| P687 | Q0883 | CC | 11 | "Cocos (Keeling) Islands" rail transport railways sector assessment transport master plan | – | – |
+| P688 | Q0884 | CC | 12 | "Cocos (Keeling) Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P689 | Q0885 | CC | 13 | "Cocos (Keeling) Islands" environmental assessment pollution monitoring state of environment UN | – | – |
+| P690 | Q0886 | CC | 14 | "Cocos (Keeling) Islands" health security epidemiology WHO country cooperation strategy | – | – |
+| P691 | Q0887 | CC | 16 | "Cocos (Keeling) Islands" digital development broadband telecommunications country profile ITU | – | – |
+| P692 | Q0888 | CC | 19 | "Cocos (Keeling) Islands" construction regulations development control planning building standards | – | – |
+| P693 | Q0889 | CC | 20 | "Cocos (Keeling) Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P694 | Q0890 | CC | 21 | "Cocos (Keeling) Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P695 | Q0891 | CC | 22 | "Cocos (Keeling) Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P696 | Q0893 | CC | 26 | "Cocos (Keeling) Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P697 | Q0894 | CC | 27 | "Cocos (Keeling) Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P698 | Q0895 | CC | 29 | "Cocos (Keeling) Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | DX-166-26D4E457D43 RG-166-39A0B8AE135F | – |
+| P699 | Q0896 | CC | 30 | "Cocos (Keeling) Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P700 | Q0897 | HM | 1 | "Heard Island and McDonald Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P701 | Q0898 | HM | 2 | "Heard Island and McDonald Islands" electoral system voting elections results IFES IPU | – | – |
+| P702 | Q0899 | HM | 3 | "Heard Island and McDonald Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P703 | Q0900 | HM | 4 | "Heard Island and McDonald Islands" crime trends homicide police statistics UNODC | – | – |
+| P704 | Q0901 | HM | 5 | "Heard Island and McDonald Islands" business incorporation companies register registration portal | – | – |
+| P705 | Q0902 | HM | 6 | "Heard Island and McDonald Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P706 | Q0903 | HM | 7 | "Heard Island and McDonald Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P707 | Q0904 | HM | 8 | "Heard Island and McDonald Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P708 | Q0905 | HM | 10 | "Heard Island and McDonald Islands" port operations shipping authority maritime transport UNCTAD | – | – |
+| P709 | Q0906 | HM | 11 | "Heard Island and McDonald Islands" rail transport railways sector assessment transport master plan | – | – |
+| P710 | Q0907 | HM | 12 | "Heard Island and McDonald Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P711 | Q0908 | HM | 15 | "Heard Island and McDonald Islands" national disaster preparedness response plan emergency management IFRC | – | – |
+| P712 | Q0909 | HM | 16 | "Heard Island and McDonald Islands" digital development broadband telecommunications country profile ITU | – | – |
+| P713 | Q0910 | HM | 17 | "Heard Island and McDonald Islands" trade facilitation customs logistics import clearance WTO | – | – |
+| P714 | Q0911 | HM | 18 | "Heard Island and McDonald Islands" water supply sanitation drinking water WASH UNICEF | – | – |
+| P715 | Q0912 | HM | 19 | "Heard Island and McDonald Islands" construction regulations development control planning building standards | – | – |
+| P716 | Q0913 | HM | 20 | "Heard Island and McDonald Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P717 | Q0914 | HM | 21 | "Heard Island and McDonald Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P718 | Q0915 | HM | 22 | "Heard Island and McDonald Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P719 | Q0916 | HM | 24 | "Heard Island and McDonald Islands" demographics population statistics census report UNFPA | – | – |
+| P720 | Q0917 | HM | 26 | "Heard Island and McDonald Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P721 | Q0918 | HM | 27 | "Heard Island and McDonald Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P722 | Q0919 | HM | 28 | "Heard Island and McDonald Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P723 | Q0920 | HM | 29 | "Heard Island and McDonald Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P724 | Q0921 | HM | 30 | "Heard Island and McDonald Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P725 | Q0924 | NZ | 5 | "New Zealand" business incorporation companies register registration portal | – | – |
+| P726 | Q0925 | NZ | 10 | "New Zealand" port operations shipping authority maritime transport UNCTAD | – | – |
+| P727 | Q0926 | NZ | 11 | "New Zealand" rail transport railways sector assessment transport master plan | – | – |
+| P728 | Q0929 | NZ | 24 | "New Zealand" demographics population statistics census report UNFPA | RG-554-4ACCD854FD7A | – |
+| P729 | Q0930 | NF | 1 | "Norfolk Island" violence prevention UNICEF child protection national action plan | – | – |
+| P730 | Q0931 | NF | 3 | "Norfolk Island" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P731 | Q0932 | NF | 4 | "Norfolk Island" crime trends homicide police statistics UNODC | – | – |
+| P732 | Q0933 | NF | 5 | "Norfolk Island" business incorporation companies register registration portal | – | – |
+| P733 | Q0935 | NF | 7 | "Norfolk Island" central bank financial sector assessment IMF banking stability | – | – |
+| P734 | Q0936 | NF | 8 | "Norfolk Island" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P735 | Q0937 | NF | 10 | "Norfolk Island" port operations shipping authority maritime transport UNCTAD | RG-574-80FD83FC2519 | – |
+| P736 | Q0938 | NF | 11 | "Norfolk Island" rail transport railways sector assessment transport master plan | – | – |
+| P737 | Q0939 | NF | 12 | "Norfolk Island" critical infrastructure resilient transport utilities World Bank | – | – |
+| P738 | Q0940 | NF | 17 | "Norfolk Island" trade facilitation customs logistics import clearance WTO | – | – |
+| P739 | Q0941 | NF | 19 | "Norfolk Island" construction regulations development control planning building standards | RG-574-BF1C4CDA6A9E | – |
+| P740 | Q0943 | NF | 21 | "Norfolk Island" misinformation rumours risk communication information integrity UNDP | – | – |
+| P741 | Q0944 | NF | 22 | "Norfolk Island" media development media literacy journalism UNESCO assessment | – | – |
+| P742 | Q0945 | NF | 26 | "Norfolk Island" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P743 | Q0946 | NF | 29 | "Norfolk Island" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P744 | Q0947 | NF | 30 | "Norfolk Island" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P745 | Q0948 | FJ | 1 | "Fiji" violence prevention UNICEF child protection national action plan | RG-242-81FAFFF41A55 | RG-184-5F39381E50AF |
+| P746 | Q0949 | FJ | 3 | "Fiji" industrial relations trade unions collective agreements labour law ILO | RG-242-D1C0F49781F6 | – |
+| P747 | Q0950 | FJ | 11 | "Fiji" rail transport railways sector assessment transport master plan | – | – |
+| P748 | Q0951 | FJ | 20 | "Fiji" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P749 | Q0952 | FJ | 22 | "Fiji" media development media literacy journalism UNESCO assessment | – | – |
+| P750 | Q0956 | PG | 2 | "Papua New Guinea" electoral system voting elections results IFES IPU | RG-598-31C728229080 RG-598-EC7B781C874F RG-598-FE47A540D4E3 | – |
+| P751 | Q0958 | PG | 10 | "Papua New Guinea" port operations shipping authority maritime transport UNCTAD | – | – |
+| P752 | Q0961 | PG | 13 | "Papua New Guinea" environmental assessment pollution monitoring state of environment UN | – | – |
+| P753 | Q0962 | PG | 19 | "Papua New Guinea" construction regulations development control planning building standards | – | – |
+| P754 | Q0963 | PG | 20 | "Papua New Guinea" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P755 | Q0965 | PG | 29 | "Papua New Guinea" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-598-C89E966A7B2C | – |
+| P756 | Q0966 | SB | 3 | "Solomon Islands" industrial relations trade unions collective agreements labour law ILO | RG-090-3EC22120DD14 | – |
+| P757 | Q0967 | SB | 6 | "Solomon Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P758 | Q0968 | SB | 7 | "Solomon Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P759 | Q0969 | SB | 8 | "Solomon Islands" diplomatic missions foreign ministry embassies protocol accreditation | RG-090-BFC45495C749 RG-090-C566FF023B59 | – |
+| P760 | Q0970 | SB | 11 | "Solomon Islands" rail transport railways sector assessment transport master plan | – | – |
+| P761 | Q0971 | SB | 13 | "Solomon Islands" environmental assessment pollution monitoring state of environment UN | RG-090-128B98B1B2DF RG-090-1FCB786FE0E7 | – |
+| P762 | Q0973 | SB | 20 | "Solomon Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P763 | Q0974 | SB | 28 | "Solomon Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P764 | Q0975 | VU | 1 | "Vanuatu" violence prevention UNICEF child protection national action plan | RG-548-8B484726B27F | RG-184-5F39381E50AF |
+| P765 | Q0976 | VU | 3 | "Vanuatu" industrial relations trade unions collective agreements labour law ILO | RG-548-AFBC1A5FCD66 RG-548-DD5731953866 | – |
+| P766 | Q0977 | VU | 4 | "Vanuatu" crime trends homicide police statistics UNODC | – | – |
+| P767 | Q0978 | VU | 5 | "Vanuatu" business incorporation companies register registration portal | – | – |
+| P768 | Q0980 | VU | 10 | "Vanuatu" port operations shipping authority maritime transport UNCTAD | – | – |
+| P769 | Q0981 | VU | 11 | "Vanuatu" rail transport railways sector assessment transport master plan | – | – |
+| P770 | Q0983 | VU | 16 | "Vanuatu" digital development broadband telecommunications country profile ITU | – | – |
+| P771 | Q0984 | VU | 20 | "Vanuatu" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P772 | Q0985 | VU | 22 | "Vanuatu" media development media literacy journalism UNESCO assessment | – | – |
+| P773 | Q0990 | GU | 1 | "Guam" violence prevention UNICEF child protection national action plan | – | – |
+| P774 | Q0991 | GU | 3 | "Guam" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P775 | Q0992 | GU | 5 | "Guam" business incorporation companies register registration portal | – | – |
+| P776 | Q0993 | GU | 7 | "Guam" central bank financial sector assessment IMF banking stability | – | – |
+| P777 | Q0994 | GU | 8 | "Guam" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P778 | Q0995 | GU | 10 | "Guam" port operations shipping authority maritime transport UNCTAD | – | – |
+| P779 | Q0996 | GU | 11 | "Guam" rail transport railways sector assessment transport master plan | – | – |
+| P780 | Q0997 | GU | 12 | "Guam" critical infrastructure resilient transport utilities World Bank | – | – |
+| P781 | Q0998 | GU | 16 | "Guam" digital development broadband telecommunications country profile ITU | – | – |
+| P782 | Q0999 | GU | 17 | "Guam" trade facilitation customs logistics import clearance WTO | – | – |
+| P783 | Q1000 | GU | 20 | "Guam" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P784 | Q1001 | GU | 21 | "Guam" misinformation rumours risk communication information integrity UNDP | – | – |
+| P785 | Q1002 | GU | 22 | "Guam" media development media literacy journalism UNESCO assessment | – | – |
+| P786 | Q1004 | GU | 26 | "Guam" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P787 | Q1005 | GU | 29 | "Guam" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P788 | Q1006 | GU | 30 | "Guam" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P789 | Q1008 | KI | 3 | "Kiribati" industrial relations trade unions collective agreements labour law ILO | RG-296-3CC44CFE762B RG-296-F5BF65DC18F8 | RG-296-FBB5F0D7328D |
+| P790 | Q1009 | KI | 7 | "Kiribati" central bank financial sector assessment IMF banking stability | – | – |
+| P791 | Q1010 | KI | 11 | "Kiribati" rail transport railways sector assessment transport master plan | – | – |
+| P792 | Q1011 | KI | 13 | "Kiribati" environmental assessment pollution monitoring state of environment UN | – | – |
+| P793 | Q1012 | KI | 17 | "Kiribati" trade facilitation customs logistics import clearance WTO | – | – |
+| P794 | Q1013 | KI | 20 | "Kiribati" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P795 | Q1014 | KI | 21 | "Kiribati" misinformation rumours risk communication information integrity UNDP | – | – |
+| P796 | Q1015 | KI | 22 | "Kiribati" media development media literacy journalism UNESCO assessment | – | – |
+| P797 | Q1016 | KI | 26 | "Kiribati" catastrophe disaster risk finance insurance protection World Bank | RG-296-FDCD78713659 | – |
+| P798 | Q1017 | KI | 28 | "Kiribati" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P799 | Q1019 | MH | 1 | "Marshall Islands" violence prevention UNICEF child protection national action plan | – | RG-184-5F39381E50AF |
+| P800 | Q1020 | MH | 3 | "Marshall Islands" industrial relations trade unions collective agreements labour law ILO | RG-584-448AE377F4F2 | – |
+| P801 | Q1021 | MH | 4 | "Marshall Islands" crime trends homicide police statistics UNODC | – | – |
+| P802 | Q1022 | MH | 5 | "Marshall Islands" business incorporation companies register registration portal | – | – |
+| P803 | Q1023 | MH | 8 | "Marshall Islands" diplomatic missions foreign ministry embassies protocol accreditation | RG-584-9F9AB1B9B3ED | RG-584-75CB4E7D07AE |
+| P804 | Q1024 | MH | 11 | "Marshall Islands" rail transport railways sector assessment transport master plan | – | – |
+| P805 | Q1025 | MH | 13 | "Marshall Islands" environmental assessment pollution monitoring state of environment UN | RG-584-31F2D0B1D921 | – |
+| P806 | Q1026 | MH | 17 | "Marshall Islands" trade facilitation customs logistics import clearance WTO | – | – |
+| P807 | Q1027 | MH | 19 | "Marshall Islands" construction regulations development control planning building standards | – | – |
+| P808 | Q1028 | MH | 20 | "Marshall Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P809 | Q1029 | MH | 21 | "Marshall Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P810 | Q1030 | MH | 22 | "Marshall Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P811 | Q1033 | MH | 27 | "Marshall Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P812 | Q1034 | MH | 28 | "Marshall Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P813 | Q1035 | FM | 3 | "Micronesia" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P814 | Q1036 | FM | 4 | "Micronesia" crime trends homicide police statistics UNODC | – | – |
+| P815 | Q1037 | FM | 5 | "Micronesia" business incorporation companies register registration portal | – | – |
+| P816 | Q1038 | FM | 6 | "Micronesia" legal research courts jurisprudence law reports judiciary | – | – |
+| P817 | Q1039 | FM | 7 | "Micronesia" central bank financial sector assessment IMF banking stability | RG-583-0B1D204EE4BB | – |
+| P818 | Q1040 | FM | 8 | "Micronesia" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P819 | Q1041 | FM | 11 | "Micronesia" rail transport railways sector assessment transport master plan | – | – |
+| P820 | Q1042 | FM | 12 | "Micronesia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P821 | Q1043 | FM | 17 | "Micronesia" trade facilitation customs logistics import clearance WTO | – | – |
+| P822 | Q1044 | FM | 19 | "Micronesia" construction regulations development control planning building standards | – | – |
+| P823 | Q1045 | FM | 20 | "Micronesia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P824 | Q1046 | FM | 21 | "Micronesia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P825 | Q1047 | FM | 22 | "Micronesia" media development media literacy journalism UNESCO assessment | – | – |
+| P826 | Q1049 | FM | 26 | "Micronesia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P827 | Q1050 | FM | 27 | "Micronesia" labour inspection occupational safety health legislation ILO | – | – |
+| P828 | Q1051 | FM | 28 | "Micronesia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P829 | Q1052 | FM | 29 | "Micronesia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-583-2E9CBA6AA3F1 | – |
+| P830 | Q1054 | NR | 3 | "Nauru" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P831 | Q1055 | NR | 4 | "Nauru" crime trends homicide police statistics UNODC | RG-520-5EC514DBF28A | – |
+| P832 | Q1056 | NR | 11 | "Nauru" rail transport railways sector assessment transport master plan | – | – |
+| P833 | Q1057 | NR | 12 | "Nauru" critical infrastructure resilient transport utilities World Bank | – | – |
+| P834 | Q1058 | NR | 13 | "Nauru" environmental assessment pollution monitoring state of environment UN | – | – |
+| P835 | Q1059 | NR | 20 | "Nauru" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P836 | Q1060 | NR | 21 | "Nauru" misinformation rumours risk communication information integrity UNDP | – | – |
+| P837 | Q1061 | NR | 22 | "Nauru" media development media literacy journalism UNESCO assessment | – | – |
+| P838 | Q1062 | NR | 26 | "Nauru" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P839 | Q1063 | NR | 27 | "Nauru" labour inspection occupational safety health legislation ILO | – | – |
+| P840 | Q1064 | NR | 28 | "Nauru" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P841 | Q1065 | NR | 29 | "Nauru" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P842 | Q1066 | NR | 30 | "Nauru" digital transformation artificial intelligence readiness strategy UNDP | RG-520-7821B4E917E7 RG-520-9616D8A719DE | – |
+| P843 | Q1067 | MP | 1 | "Northern Mariana Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P844 | Q1068 | MP | 3 | "Northern Mariana Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P845 | Q1069 | MP | 4 | "Northern Mariana Islands" crime trends homicide police statistics UNODC | – | – |
+| P846 | Q1070 | MP | 5 | "Northern Mariana Islands" business incorporation companies register registration portal | RG-580-718D0AD8EA97 | – |
+| P847 | Q1071 | MP | 7 | "Northern Mariana Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P848 | Q1072 | MP | 8 | "Northern Mariana Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P849 | Q1073 | MP | 11 | "Northern Mariana Islands" rail transport railways sector assessment transport master plan | – | – |
+| P850 | Q1074 | MP | 12 | "Northern Mariana Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P851 | Q1075 | MP | 14 | "Northern Mariana Islands" health security epidemiology WHO country cooperation strategy | – | – |
+| P852 | Q1077 | MP | 16 | "Northern Mariana Islands" digital development broadband telecommunications country profile ITU | RG-580-14790D7347C3 | – |
+| P853 | Q1078 | MP | 17 | "Northern Mariana Islands" trade facilitation customs logistics import clearance WTO | RG-580-D11F6B95DB3B | – |
+| P854 | Q1080 | MP | 20 | "Northern Mariana Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P855 | Q1081 | MP | 21 | "Northern Mariana Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P856 | Q1082 | MP | 22 | "Northern Mariana Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P857 | Q1083 | MP | 23 | "Northern Mariana Islands" national legislation laws legal information institute gazette FAOLEX | RG-580-56A303E0B9C9 | – |
+| P858 | Q1084 | MP | 24 | "Northern Mariana Islands" demographics population statistics census report UNFPA | – | – |
+| P859 | Q1085 | MP | 26 | "Northern Mariana Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P860 | Q1086 | MP | 27 | "Northern Mariana Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P861 | Q1087 | MP | 28 | "Northern Mariana Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P862 | Q1089 | MP | 30 | "Northern Mariana Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P863 | Q1090 | PW | 1 | "Palau" violence prevention UNICEF child protection national action plan | – | RG-184-5F39381E50AF |
+| P864 | Q1091 | PW | 3 | "Palau" industrial relations trade unions collective agreements labour law ILO | – | RG-585-5104623291E0 |
+| P865 | Q1092 | PW | 5 | "Palau" business incorporation companies register registration portal | – | – |
+| P866 | Q1093 | PW | 8 | "Palau" diplomatic missions foreign ministry embassies protocol accreditation | RG-585-4BDBF9D51029 | RG-585-D645CDD84580 |
+| P867 | Q1094 | PW | 11 | "Palau" rail transport railways sector assessment transport master plan | – | – |
+| P868 | Q1095 | PW | 12 | "Palau" critical infrastructure resilient transport utilities World Bank | – | – |
+| P869 | Q1096 | PW | 13 | "Palau" environmental assessment pollution monitoring state of environment UN | RG-585-178B9F558B6C | – |
+| P870 | Q1099 | PW | 19 | "Palau" construction regulations development control planning building standards | – | – |
+| P871 | Q1100 | PW | 20 | "Palau" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P872 | Q1101 | PW | 21 | "Palau" misinformation rumours risk communication information integrity UNDP | – | – |
+| P873 | Q1102 | PW | 22 | "Palau" media development media literacy journalism UNESCO assessment | – | – |
+| P874 | Q1105 | PW | 25 | "Palau" national climate adaptation climate change UNFCCC | RG-585-210164EED88F RG-585-2CFFFB6C36B3 RG-585-57C421591B86 RG-585-73F5C02B1967 RG-585-7F7B7FA8EA10 RG-585-CEEDDF315F83 RG-585-F213CCF56A12 | – |
+| P875 | Q1106 | PW | 26 | "Palau" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P876 | Q1107 | PW | 27 | "Palau" labour inspection occupational safety health legislation ILO | – | – |
+| P877 | Q1108 | PW | 28 | "Palau" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P878 | Q1109 | PW | 30 | "Palau" digital transformation artificial intelligence readiness strategy UNDP | RG-585-4045E4B99310 | – |
+| P879 | Q1110 | UM | 1 | "United States Minor Outlying Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P880 | Q1111 | UM | 2 | "United States Minor Outlying Islands" electoral system voting elections results IFES IPU | – | – |
+| P881 | Q1112 | UM | 3 | "United States Minor Outlying Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P882 | Q1113 | UM | 4 | "United States Minor Outlying Islands" crime trends homicide police statistics UNODC | – | – |
+| P883 | Q1114 | UM | 5 | "United States Minor Outlying Islands" business incorporation companies register registration portal | – | – |
+| P884 | Q1115 | UM | 6 | "United States Minor Outlying Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P885 | Q1116 | UM | 7 | "United States Minor Outlying Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P886 | Q1117 | UM | 8 | "United States Minor Outlying Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P887 | Q1118 | UM | 11 | "United States Minor Outlying Islands" rail transport railways sector assessment transport master plan | – | – |
+| P888 | Q1119 | UM | 12 | "United States Minor Outlying Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P889 | Q1120 | UM | 14 | "United States Minor Outlying Islands" health security epidemiology WHO country cooperation strategy | – | – |
+| P890 | Q1121 | UM | 15 | "United States Minor Outlying Islands" national disaster preparedness response plan emergency management IFRC | – | – |
+| P891 | Q1122 | UM | 16 | "United States Minor Outlying Islands" digital development broadband telecommunications country profile ITU | – | – |
+| P892 | Q1123 | UM | 18 | "United States Minor Outlying Islands" water supply sanitation drinking water WASH UNICEF | – | – |
+| P893 | Q1124 | UM | 19 | "United States Minor Outlying Islands" construction regulations development control planning building standards | – | – |
+| P894 | Q1125 | UM | 20 | "United States Minor Outlying Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P895 | Q1126 | UM | 21 | "United States Minor Outlying Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P896 | Q1127 | UM | 22 | "United States Minor Outlying Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P897 | Q1128 | UM | 23 | "United States Minor Outlying Islands" national legislation laws legal information institute gazette FAOLEX | – | – |
+| P898 | Q1129 | UM | 24 | "United States Minor Outlying Islands" demographics population statistics census report UNFPA | – | – |
+| P899 | Q1130 | UM | 25 | "United States Minor Outlying Islands" national climate adaptation climate change UNFCCC | – | – |
+| P900 | Q1131 | UM | 26 | "United States Minor Outlying Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P901 | Q1132 | UM | 27 | "United States Minor Outlying Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P902 | Q1133 | UM | 28 | "United States Minor Outlying Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P903 | Q1135 | UM | 30 | "United States Minor Outlying Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P904 | Q1136 | AS | 1 | "American Samoa" violence prevention UNICEF child protection national action plan | – | – |
+| P905 | Q1137 | AS | 2 | "American Samoa" electoral system voting elections results IFES IPU | RG-016-71F53A8D220D | – |
+| P906 | Q1138 | AS | 3 | "American Samoa" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P907 | Q1139 | AS | 4 | "American Samoa" crime trends homicide police statistics UNODC | – | – |
+| P908 | Q1140 | AS | 5 | "American Samoa" business incorporation companies register registration portal | – | – |
+| P909 | Q1141 | AS | 7 | "American Samoa" central bank financial sector assessment IMF banking stability | – | – |
+| P910 | Q1142 | AS | 8 | "American Samoa" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-016-843E99EA4D61 |
+| P911 | Q1143 | AS | 11 | "American Samoa" rail transport railways sector assessment transport master plan | – | – |
+| P912 | Q1144 | AS | 12 | "American Samoa" critical infrastructure resilient transport utilities World Bank | – | – |
+| P913 | Q1145 | AS | 13 | "American Samoa" environmental assessment pollution monitoring state of environment UN | – | – |
+| P914 | Q1147 | AS | 16 | "American Samoa" digital development broadband telecommunications country profile ITU | – | – |
+| P915 | Q1148 | AS | 17 | "American Samoa" trade facilitation customs logistics import clearance WTO | – | – |
+| P916 | Q1149 | AS | 18 | "American Samoa" water supply sanitation drinking water WASH UNICEF | – | – |
+| P917 | Q1150 | AS | 19 | "American Samoa" construction regulations development control planning building standards | – | – |
+| P918 | Q1151 | AS | 20 | "American Samoa" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P919 | Q1152 | AS | 21 | "American Samoa" misinformation rumours risk communication information integrity UNDP | – | – |
+| P920 | Q1153 | AS | 22 | "American Samoa" media development media literacy journalism UNESCO assessment | – | – |
+| P921 | Q1154 | AS | 23 | "American Samoa" national legislation laws legal information institute gazette FAOLEX | RG-016-BC2415D25E82 | – |
+| P922 | Q1156 | AS | 26 | "American Samoa" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P923 | Q1157 | AS | 27 | "American Samoa" labour inspection occupational safety health legislation ILO | – | – |
+| P924 | Q1158 | AS | 28 | "American Samoa" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P925 | Q1159 | AS | 29 | "American Samoa" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-016-7B2E20A3BD20 | – |
+| P926 | Q1160 | AS | 30 | "American Samoa" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P927 | Q1161 | CK | 1 | "Cook Islands" violence prevention UNICEF child protection national action plan | RG-184-3A9BC6834CAE RG-184-F6B10ACACF2C | RG-184-5F39381E50AF |
+| P928 | Q1162 | CK | 3 | "Cook Islands" industrial relations trade unions collective agreements labour law ILO | – | DX-184-7806DB9741A |
+| P929 | Q1163 | CK | 4 | "Cook Islands" crime trends homicide police statistics UNODC | – | – |
+| P930 | Q1164 | CK | 7 | "Cook Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P931 | Q1165 | CK | 11 | "Cook Islands" rail transport railways sector assessment transport master plan | – | – |
+| P932 | Q1166 | CK | 13 | "Cook Islands" environmental assessment pollution monitoring state of environment UN | RG-184-905AC020CB94 | – |
+| P933 | Q1168 | CK | 20 | "Cook Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P934 | Q1169 | CK | 22 | "Cook Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P935 | Q1170 | CK | 25 | "Cook Islands" national climate adaptation climate change UNFCCC | RG-184-8345BF8B50E6 RG-184-86DBC6153451 | – |
+| P936 | Q1172 | CK | 29 | "Cook Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P937 | Q1173 | NU | 1 | "Niue" violence prevention UNICEF child protection national action plan | – | RG-184-5F39381E50AF |
+| P938 | Q1174 | NU | 3 | "Niue" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P939 | Q1175 | NU | 4 | "Niue" crime trends homicide police statistics UNODC | – | – |
+| P940 | Q1177 | NU | 6 | "Niue" legal research courts jurisprudence law reports judiciary | – | – |
+| P941 | Q1178 | NU | 11 | "Niue" rail transport railways sector assessment transport master plan | – | – |
+| P942 | Q1179 | NU | 12 | "Niue" critical infrastructure resilient transport utilities World Bank | – | – |
+| P943 | Q1181 | NU | 17 | "Niue" trade facilitation customs logistics import clearance WTO | RG-570-2BC274C37F93 RG-570-4CA85060F6E4 RG-570-CBB239218339 | – |
+| P944 | Q1182 | NU | 20 | "Niue" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P945 | Q1183 | NU | 21 | "Niue" misinformation rumours risk communication information integrity UNDP | – | – |
+| P946 | Q1184 | NU | 22 | "Niue" media development media literacy journalism UNESCO assessment | – | – |
+| P947 | Q1185 | NU | 26 | "Niue" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P948 | Q1186 | NU | 27 | "Niue" labour inspection occupational safety health legislation ILO | – | – |
+| P949 | Q1187 | NU | 28 | "Niue" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P950 | Q1188 | NU | 29 | "Niue" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P951 | Q1189 | PN | 1 | "Pitcairn" violence prevention UNICEF child protection national action plan | – | – |
+| P952 | Q1190 | PN | 2 | "Pitcairn" electoral system voting elections results IFES IPU | – | – |
+| P953 | Q1191 | PN | 3 | "Pitcairn" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P954 | Q1192 | PN | 4 | "Pitcairn" crime trends homicide police statistics UNODC | – | – |
+| P955 | Q1193 | PN | 5 | "Pitcairn" business incorporation companies register registration portal | – | – |
+| P956 | Q1194 | PN | 7 | "Pitcairn" central bank financial sector assessment IMF banking stability | – | – |
+| P957 | Q1195 | PN | 8 | "Pitcairn" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P958 | Q1196 | PN | 11 | "Pitcairn" rail transport railways sector assessment transport master plan | – | – |
+| P959 | Q1197 | PN | 12 | "Pitcairn" critical infrastructure resilient transport utilities World Bank | – | – |
+| P960 | Q1198 | PN | 13 | "Pitcairn" environmental assessment pollution monitoring state of environment UN | – | – |
+| P961 | Q1199 | PN | 15 | "Pitcairn" national disaster preparedness response plan emergency management IFRC | – | – |
+| P962 | Q1200 | PN | 16 | "Pitcairn" digital development broadband telecommunications country profile ITU | – | – |
+| P963 | Q1201 | PN | 18 | "Pitcairn" water supply sanitation drinking water WASH UNICEF | – | – |
+| P964 | Q1202 | PN | 19 | "Pitcairn" construction regulations development control planning building standards | – | – |
+| P965 | Q1203 | PN | 20 | "Pitcairn" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P966 | Q1204 | PN | 21 | "Pitcairn" misinformation rumours risk communication information integrity UNDP | – | – |
+| P967 | Q1205 | PN | 22 | "Pitcairn" media development media literacy journalism UNESCO assessment | – | – |
+| P968 | Q1206 | PN | 25 | "Pitcairn" national climate adaptation climate change UNFCCC | RG-612-EC8DA6D9C554 | – |
+| P969 | Q1207 | PN | 26 | "Pitcairn" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P970 | Q1208 | PN | 27 | "Pitcairn" labour inspection occupational safety health legislation ILO | – | – |
+| P971 | Q1209 | PN | 28 | "Pitcairn" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P972 | Q1210 | PN | 29 | "Pitcairn" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P973 | Q1211 | PN | 30 | "Pitcairn" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P974 | Q1212 | WS | 3 | "Samoa" industrial relations trade unions collective agreements labour law ILO | – | RG-882-7254943F3CF7 |
+| P975 | Q1213 | WS | 4 | "Samoa" crime trends homicide police statistics UNODC | – | – |
+| P976 | Q1214 | WS | 11 | "Samoa" rail transport railways sector assessment transport master plan | – | – |
+| P977 | Q1215 | WS | 12 | "Samoa" critical infrastructure resilient transport utilities World Bank | RG-882-D511DC4BFE36 | – |
+| P978 | Q1216 | WS | 13 | "Samoa" environmental assessment pollution monitoring state of environment UN | – | – |
+| P979 | Q1218 | WS | 20 | "Samoa" public events licence festival safety permit sports gatherings guidelines | RG-882-D8607993630F | – |
+| P980 | Q1220 | WS | 22 | "Samoa" media development media literacy journalism UNESCO assessment | – | – |
+| P981 | Q1221 | WS | 28 | "Samoa" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P982 | Q1223 | TK | 3 | "Tokelau" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P983 | Q1224 | TK | 4 | "Tokelau" crime trends homicide police statistics UNODC | – | – |
+| P984 | Q1225 | TK | 5 | "Tokelau" business incorporation companies register registration portal | – | – |
+| P985 | Q1226 | TK | 7 | "Tokelau" central bank financial sector assessment IMF banking stability | – | – |
+| P986 | Q1227 | TK | 11 | "Tokelau" rail transport railways sector assessment transport master plan | – | – |
+| P987 | Q1228 | TK | 12 | "Tokelau" critical infrastructure resilient transport utilities World Bank | – | – |
+| P988 | Q1229 | TK | 13 | "Tokelau" environmental assessment pollution monitoring state of environment UN | – | – |
+| P989 | Q1232 | TK | 20 | "Tokelau" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P990 | Q1233 | TK | 21 | "Tokelau" misinformation rumours risk communication information integrity UNDP | – | – |
+| P991 | Q1234 | TK | 22 | "Tokelau" media development media literacy journalism UNESCO assessment | – | – |
+| P992 | Q1235 | TK | 26 | "Tokelau" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P993 | Q1236 | TK | 27 | "Tokelau" labour inspection occupational safety health legislation ILO | – | – |
+| P994 | Q1237 | TK | 28 | "Tokelau" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P995 | Q1238 | TK | 29 | "Tokelau" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P996 | Q1239 | TK | 30 | "Tokelau" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P997 | Q1240 | TO | 1 | "Tonga" violence prevention UNICEF child protection national action plan | – | RG-184-5F39381E50AF |
+| P998 | Q1241 | TO | 3 | "Tonga" industrial relations trade unions collective agreements labour law ILO | RG-776-3387D68FF6BE | – |
+| P999 | Q1242 | TO | 4 | "Tonga" crime trends homicide police statistics UNODC | – | – |
+| P1000 | Q1244 | TO | 7 | "Tonga" central bank financial sector assessment IMF banking stability | – | – |
+| P1001 | Q1245 | TO | 11 | "Tonga" rail transport railways sector assessment transport master plan | – | – |
+| P1002 | Q1246 | TO | 13 | "Tonga" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1003 | Q1247 | TO | 18 | "Tonga" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1004 | Q1248 | TO | 20 | "Tonga" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1005 | Q1249 | TO | 21 | "Tonga" misinformation rumours risk communication information integrity UNDP | RG-776-92218E7714EB | – |
+| P1006 | Q1250 | TO | 22 | "Tonga" media development media literacy journalism UNESCO assessment | – | – |
+| P1007 | Q1251 | TO | 27 | "Tonga" labour inspection occupational safety health legislation ILO | – | – |
+| P1008 | Q1252 | TO | 28 | "Tonga" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1009 | Q1253 | TV | 3 | "Tuvalu" industrial relations trade unions collective agreements labour law ILO | – | RG-798-C9FABF9C3466 |
+| P1010 | Q1254 | TV | 4 | "Tuvalu" crime trends homicide police statistics UNODC | – | – |
+| P1011 | Q1255 | TV | 5 | "Tuvalu" business incorporation companies register registration portal | – | – |
+| P1012 | Q1257 | TV | 8 | "Tuvalu" diplomatic missions foreign ministry embassies protocol accreditation | RG-798-150C441DDEA6 | RG-584-75CB4E7D07AE |
+| P1013 | Q1258 | TV | 11 | "Tuvalu" rail transport railways sector assessment transport master plan | – | – |
+| P1014 | Q1259 | TV | 12 | "Tuvalu" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1015 | Q1261 | TV | 19 | "Tuvalu" construction regulations development control planning building standards | – | – |
+| P1016 | Q1262 | TV | 20 | "Tuvalu" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1017 | Q1263 | TV | 21 | "Tuvalu" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1018 | Q1264 | TV | 22 | "Tuvalu" media development media literacy journalism UNESCO assessment | – | – |
+| P1019 | Q1265 | TV | 26 | "Tuvalu" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1020 | Q1266 | TV | 27 | "Tuvalu" labour inspection occupational safety health legislation ILO | – | – |
+| P1021 | Q1267 | TV | 28 | "Tuvalu" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1022 | Q1268 | TV | 29 | "Tuvalu" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1023 | Q1269 | TV | 30 | "Tuvalu" digital transformation artificial intelligence readiness strategy UNDP | RG-798-B4D1C3AB670A | – |
+| P1024 | Q1270 | DZ | 1 | "Algeria" violence prevention UNICEF child protection national action plan | RG-012-641CA879F410 RG-012-D9C92E8E1261 | RG-012-D24494AFF355 |
+| P1025 | Q1271 | DZ | 4 | "Algeria" crime trends homicide police statistics UNODC | – | – |
+| P1026 | Q1273 | DZ | 12 | "Algeria" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1027 | Q1274 | DZ | 13 | "Algeria" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1028 | Q1275 | DZ | 19 | "Algeria" construction regulations development control planning building standards | – | – |
+| P1029 | Q1276 | DZ | 20 | "Algeria" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1030 | Q1277 | DZ | 21 | "Algeria" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1031 | Q1278 | DZ | 22 | "Algeria" media development media literacy journalism UNESCO assessment | – | – |
+| P1032 | Q1279 | DZ | 23 | "Algeria" national legislation laws legal information institute gazette FAOLEX | RG-012-00D714EDC76B | – |
+| P1033 | Q1280 | DZ | 28 | "Algeria" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1034 | Q1281 | DZ | 29 | "Algeria" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1035 | Q1283 | MA | 1 | "Morocco" violence prevention UNICEF child protection national action plan | RG-504-0D389AE14261 | RG-504-91D3062CF8F3 |
+| P1036 | Q1284 | MA | 3 | "Morocco" industrial relations trade unions collective agreements labour law ILO | RG-504-2465688DC226 RG-504-4A56DF73BB47 RG-504-55D5C022E36D RG-504-67F6824700F8 RG-504-89B661886C21 | – |
+| P1037 | Q1286 | MA | 8 | "Morocco" diplomatic missions foreign ministry embassies protocol accreditation | RG-504-B649699410D4 RG-504-C9D6F3C7259A | – |
+| P1038 | Q1287 | MA | 10 | "Morocco" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1039 | Q1288 | MA | 11 | "Morocco" rail transport railways sector assessment transport master plan | RG-504-0E9E52A8A9B2 RG-504-6D23A75A139A | – |
+| P1040 | Q1289 | MA | 12 | "Morocco" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1041 | Q1292 | MA | 20 | "Morocco" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1042 | Q1293 | MA | 21 | "Morocco" misinformation rumours risk communication information integrity UNDP | RG-504-56627EF6D019 | – |
+| P1043 | Q1294 | MA | 22 | "Morocco" media development media literacy journalism UNESCO assessment | RG-504-FB662325B2AD | – |
+| P1044 | Q1296 | MA | 29 | "Morocco" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1045 | Q1297 | TN | 4 | "Tunisia" crime trends homicide police statistics UNODC | – | – |
+| P1046 | Q1298 | TN | 6 | "Tunisia" legal research courts jurisprudence law reports judiciary | – | – |
+| P1047 | Q1299 | TN | 8 | "Tunisia" diplomatic missions foreign ministry embassies protocol accreditation | RG-434-549E73BFF76C RG-788-765C197BD2C5 | – |
+| P1048 | Q1300 | TN | 10 | "Tunisia" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1049 | Q1301 | TN | 11 | "Tunisia" rail transport railways sector assessment transport master plan | RG-788-32B6E86DE9C6 RG-788-98D48747870A | – |
+| P1050 | Q1302 | TN | 12 | "Tunisia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1051 | Q1303 | TN | 16 | "Tunisia" digital development broadband telecommunications country profile ITU | RG-788-16B01A1C25BE RG-788-C67FCFF21A0F | – |
+| P1052 | Q1306 | TN | 21 | "Tunisia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1053 | Q1307 | TN | 22 | "Tunisia" media development media literacy journalism UNESCO assessment | RG-788-2985014B7B67 | – |
+| P1054 | Q1308 | TN | 24 | "Tunisia" demographics population statistics census report UNFPA | – | – |
+| P1055 | Q1309 | TN | 28 | "Tunisia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1056 | Q1310 | TN | 29 | "Tunisia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1057 | Q1311 | BI | 3 | "Burundi" industrial relations trade unions collective agreements labour law ILO | – | RG-108-2C9738BEDF49 |
+| P1058 | Q1313 | BI | 5 | "Burundi" business incorporation companies register registration portal | – | – |
+| P1059 | Q1317 | BI | 20 | "Burundi" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1060 | Q1319 | BI | 22 | "Burundi" media development media literacy journalism UNESCO assessment | RG-108-E0B9CA59A817 | – |
+| P1061 | Q1320 | BI | 26 | "Burundi" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1062 | Q1322 | BI | 28 | "Burundi" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1063 | Q1324 | KM | 3 | "Comoros" industrial relations trade unions collective agreements labour law ILO | RG-174-79C8829C734D | – |
+| P1064 | Q1325 | KM | 4 | "Comoros" crime trends homicide police statistics UNODC | – | – |
+| P1065 | Q1326 | KM | 11 | "Comoros" rail transport railways sector assessment transport master plan | – | – |
+| P1066 | Q1327 | KM | 13 | "Comoros" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1067 | Q1328 | KM | 15 | "Comoros" national disaster preparedness response plan emergency management IFRC | CT-174-BA1AF0D2D9 RG-174-3E8843FE21CD | – |
+| P1068 | Q1329 | KM | 19 | "Comoros" construction regulations development control planning building standards | – | – |
+| P1069 | Q1330 | KM | 20 | "Comoros" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1070 | Q1331 | KM | 21 | "Comoros" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1071 | Q1332 | KM | 22 | "Comoros" media development media literacy journalism UNESCO assessment | – | – |
+| P1072 | Q1333 | KM | 26 | "Comoros" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1073 | Q1334 | KM | 27 | "Comoros" labour inspection occupational safety health legislation ILO | – | – |
+| P1074 | Q1335 | KM | 28 | "Comoros" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1075 | Q1336 | KM | 29 | "Comoros" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1076 | Q1337 | KM | 30 | "Comoros" digital transformation artificial intelligence readiness strategy UNDP | RG-174-2633D44A0778 | – |
+| P1077 | Q1338 | DJ | 1 | "Djibouti" violence prevention UNICEF child protection national action plan | – | RG-262-A544C8FAC5C1 |
+| P1078 | Q1339 | DJ | 3 | "Djibouti" industrial relations trade unions collective agreements labour law ILO | – | RG-262-53AC9A4E1475 |
+| P1079 | Q1340 | DJ | 4 | "Djibouti" crime trends homicide police statistics UNODC | – | – |
+| P1080 | Q1342 | DJ | 7 | "Djibouti" central bank financial sector assessment IMF banking stability | – | – |
+| P1081 | Q1343 | DJ | 8 | "Djibouti" diplomatic missions foreign ministry embassies protocol accreditation | RG-262-05C66D11F56F RG-262-478B6AD31E97 | – |
+| P1082 | Q1344 | DJ | 13 | "Djibouti" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1083 | Q1347 | DJ | 20 | "Djibouti" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1084 | Q1348 | DJ | 21 | "Djibouti" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1085 | Q1349 | DJ | 22 | "Djibouti" media development media literacy journalism UNESCO assessment | – | – |
+| P1086 | Q1350 | DJ | 24 | "Djibouti" demographics population statistics census report UNFPA | RG-262-C87DFDB514B5 | – |
+| P1087 | Q1351 | DJ | 26 | "Djibouti" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1088 | Q1352 | DJ | 28 | "Djibouti" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1089 | Q1353 | TF | 1 | "French Southern Territories" violence prevention UNICEF child protection national action plan | – | – |
+| P1090 | Q1354 | TF | 2 | "French Southern Territories" electoral system voting elections results IFES IPU | – | – |
+| P1091 | Q1355 | TF | 3 | "French Southern Territories" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1092 | Q1356 | TF | 4 | "French Southern Territories" crime trends homicide police statistics UNODC | – | – |
+| P1093 | Q1357 | TF | 5 | "French Southern Territories" business incorporation companies register registration portal | – | – |
+| P1094 | Q1358 | TF | 6 | "French Southern Territories" legal research courts jurisprudence law reports judiciary | – | – |
+| P1095 | Q1359 | TF | 7 | "French Southern Territories" central bank financial sector assessment IMF banking stability | – | – |
+| P1096 | Q1360 | TF | 8 | "French Southern Territories" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P1097 | Q1361 | TF | 11 | "French Southern Territories" rail transport railways sector assessment transport master plan | – | – |
+| P1098 | Q1362 | TF | 12 | "French Southern Territories" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1099 | Q1363 | TF | 13 | "French Southern Territories" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1100 | Q1364 | TF | 14 | "French Southern Territories" health security epidemiology WHO country cooperation strategy | – | – |
+| P1101 | Q1366 | TF | 16 | "French Southern Territories" digital development broadband telecommunications country profile ITU | – | – |
+| P1102 | Q1367 | TF | 18 | "French Southern Territories" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1103 | Q1368 | TF | 19 | "French Southern Territories" construction regulations development control planning building standards | – | – |
+| P1104 | Q1369 | TF | 20 | "French Southern Territories" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1105 | Q1370 | TF | 21 | "French Southern Territories" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1106 | Q1371 | TF | 22 | "French Southern Territories" media development media literacy journalism UNESCO assessment | – | – |
+| P1107 | Q1373 | TF | 26 | "French Southern Territories" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1108 | Q1374 | TF | 27 | "French Southern Territories" labour inspection occupational safety health legislation ILO | – | – |
+| P1109 | Q1375 | TF | 28 | "French Southern Territories" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1110 | Q1376 | TF | 29 | "French Southern Territories" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1111 | Q1377 | TF | 30 | "French Southern Territories" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1112 | Q1378 | MG | 1 | "Madagascar" violence prevention UNICEF child protection national action plan | RG-450-3D0F9B9EAA06 RG-450-5B192150C73A | RG-450-7E932BCD72D8 |
+| P1113 | Q1379 | MG | 4 | "Madagascar" crime trends homicide police statistics UNODC | – | – |
+| P1114 | Q1380 | MG | 5 | "Madagascar" business incorporation companies register registration portal | – | – |
+| P1115 | Q1382 | MG | 8 | "Madagascar" diplomatic missions foreign ministry embassies protocol accreditation | RG-450-66CE618DADDF RG-450-AE8C1706893B | – |
+| P1116 | Q1383 | MG | 11 | "Madagascar" rail transport railways sector assessment transport master plan | RG-450-47EB1C82A547 | – |
+| P1117 | Q1384 | MG | 13 | "Madagascar" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1118 | Q1385 | MG | 19 | "Madagascar" construction regulations development control planning building standards | – | – |
+| P1119 | Q1386 | MG | 20 | "Madagascar" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1120 | Q1387 | MG | 21 | "Madagascar" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1121 | Q1388 | MG | 23 | "Madagascar" national legislation laws legal information institute gazette FAOLEX | RG-450-37FED90EE5F3 RG-450-8F8643492BF7 | – |
+| P1122 | Q1389 | MG | 25 | "Madagascar" national climate adaptation climate change UNFCCC | RG-450-1B5691F70801 RG-450-7430092C2755 RG-450-A2D16C77ECB2 RG-450-AC74DB31CBD1 RG-450-BA86141D2095 RG-450-F849C929BD3A RG-450-F98C81EABB17 | – |
+| P1123 | Q1392 | YT | 1 | "Mayotte" violence prevention UNICEF child protection national action plan | – | – |
+| P1124 | Q1394 | YT | 3 | "Mayotte" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1125 | Q1395 | YT | 4 | "Mayotte" crime trends homicide police statistics UNODC | – | – |
+| P1126 | Q1396 | YT | 5 | "Mayotte" business incorporation companies register registration portal | – | – |
+| P1127 | Q1397 | YT | 6 | "Mayotte" legal research courts jurisprudence law reports judiciary | – | – |
+| P1128 | Q1398 | YT | 7 | "Mayotte" central bank financial sector assessment IMF banking stability | – | – |
+| P1129 | Q1399 | YT | 8 | "Mayotte" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-254-7095F610987B |
+| P1130 | Q1400 | YT | 11 | "Mayotte" rail transport railways sector assessment transport master plan | – | – |
+| P1131 | Q1401 | YT | 12 | "Mayotte" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1132 | Q1403 | YT | 14 | "Mayotte" health security epidemiology WHO country cooperation strategy | – | – |
+| P1133 | Q1404 | YT | 15 | "Mayotte" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1134 | Q1405 | YT | 16 | "Mayotte" digital development broadband telecommunications country profile ITU | – | – |
+| P1135 | Q1406 | YT | 17 | "Mayotte" trade facilitation customs logistics import clearance WTO | – | – |
+| P1136 | Q1407 | YT | 19 | "Mayotte" construction regulations development control planning building standards | – | – |
+| P1137 | Q1408 | YT | 20 | "Mayotte" public events licence festival safety permit sports gatherings guidelines | RG-175-6DDAE6B9D606 RG-175-6E598E3C768D | – |
+| P1138 | Q1410 | YT | 22 | "Mayotte" media development media literacy journalism UNESCO assessment | – | – |
+| P1139 | Q1411 | YT | 23 | "Mayotte" national legislation laws legal information institute gazette FAOLEX | RG-175-92FFD425D196 | – |
+| P1140 | Q1412 | YT | 24 | "Mayotte" demographics population statistics census report UNFPA | RG-175-1969A4CF8B10 | – |
+| P1141 | Q1414 | YT | 26 | "Mayotte" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1142 | Q1415 | YT | 27 | "Mayotte" labour inspection occupational safety health legislation ILO | – | – |
+| P1143 | Q1416 | YT | 28 | "Mayotte" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1144 | Q1417 | YT | 29 | "Mayotte" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1145 | Q1418 | YT | 30 | "Mayotte" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1146 | Q1421 | RE | 3 | "Réunion" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1147 | Q1422 | RE | 4 | "Réunion" crime trends homicide police statistics UNODC | – | – |
+| P1148 | Q1423 | RE | 5 | "Réunion" business incorporation companies register registration portal | – | – |
+| P1149 | Q1424 | RE | 6 | "Réunion" legal research courts jurisprudence law reports judiciary | – | – |
+| P1150 | Q1425 | RE | 7 | "Réunion" central bank financial sector assessment IMF banking stability | – | – |
+| P1151 | Q1426 | RE | 8 | "Réunion" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-254-7095F610987B |
+| P1152 | Q1427 | RE | 11 | "Réunion" rail transport railways sector assessment transport master plan | – | – |
+| P1153 | Q1428 | RE | 12 | "Réunion" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1154 | Q1430 | RE | 14 | "Réunion" health security epidemiology WHO country cooperation strategy | – | – |
+| P1155 | Q1432 | RE | 16 | "Réunion" digital development broadband telecommunications country profile ITU | RG-638-43AFC0290DC3 | – |
+| P1156 | Q1436 | RE | 21 | "Réunion" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1157 | Q1437 | RE | 22 | "Réunion" media development media literacy journalism UNESCO assessment | – | – |
+| P1158 | Q1438 | RE | 23 | "Réunion" national legislation laws legal information institute gazette FAOLEX | – | – |
+| P1159 | Q1439 | RE | 25 | "Réunion" national climate adaptation climate change UNFCCC | – | – |
+| P1160 | Q1440 | RE | 26 | "Réunion" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1161 | Q1441 | RE | 28 | "Réunion" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1162 | Q1442 | RE | 29 | "Réunion" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1163 | Q1444 | CM | 2 | "Cameroon" electoral system voting elections results IFES IPU | RG-120-06BACB3E42F9 | – |
+| P1164 | Q1445 | CM | 3 | "Cameroon" industrial relations trade unions collective agreements labour law ILO | RG-120-CFDC7D3D8439 | – |
+| P1165 | Q1447 | CM | 7 | "Cameroon" central bank financial sector assessment IMF banking stability | – | – |
+| P1166 | Q1448 | CM | 8 | "Cameroon" diplomatic missions foreign ministry embassies protocol accreditation | RG-120-3B77209862E8 RG-120-D653D4E90666 | – |
+| P1167 | Q1449 | CM | 10 | "Cameroon" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1168 | Q1450 | CM | 11 | "Cameroon" rail transport railways sector assessment transport master plan | RG-120-E6513DA69DD9 | – |
+| P1169 | Q1452 | CM | 13 | "Cameroon" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1170 | Q1454 | CM | 20 | "Cameroon" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1171 | Q1456 | CM | 23 | "Cameroon" national legislation laws legal information institute gazette FAOLEX | RG-120-1D55530AD068 | – |
+| P1172 | Q1458 | CM | 27 | "Cameroon" labour inspection occupational safety health legislation ILO | – | – |
+| P1173 | Q1459 | CM | 28 | "Cameroon" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1174 | Q1461 | CF | 3 | "Central African Republic" industrial relations trade unions collective agreements labour law ILO | RG-140-B863B13FE27E | – |
+| P1175 | Q1462 | CF | 4 | "Central African Republic" crime trends homicide police statistics UNODC | – | – |
+| P1176 | Q1466 | CF | 11 | "Central African Republic" rail transport railways sector assessment transport master plan | – | – |
+| P1177 | Q1467 | CF | 12 | "Central African Republic" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1178 | Q1468 | CF | 13 | "Central African Republic" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1179 | Q1469 | CF | 15 | "Central African Republic" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1180 | Q1471 | CF | 20 | "Central African Republic" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1181 | Q1472 | CF | 21 | "Central African Republic" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1182 | Q1473 | CF | 22 | "Central African Republic" media development media literacy journalism UNESCO assessment | – | – |
+| P1183 | Q1475 | CF | 25 | "Central African Republic" national climate adaptation climate change UNFCCC | RG-140-29DDB1BFC3CE RG-140-4B4758C3A7B7 RG-140-8180BF18D5A9 | – |
+| P1184 | Q1476 | CF | 26 | "Central African Republic" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1185 | Q1478 | CF | 28 | "Central African Republic" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1186 | Q1479 | CF | 29 | "Central African Republic" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-140-7D2210ED9FA6 RG-140-F017A0AB6727 | – |
+| P1187 | Q1480 | TD | 3 | "Chad" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1188 | Q1481 | TD | 4 | "Chad" crime trends homicide police statistics UNODC | – | – |
+| P1189 | Q1483 | TD | 8 | "Chad" diplomatic missions foreign ministry embassies protocol accreditation | RG-148-A17AD29C2820 | – |
+| P1190 | Q1484 | TD | 11 | "Chad" rail transport railways sector assessment transport master plan | – | – |
+| P1191 | Q1485 | TD | 13 | "Chad" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1192 | Q1486 | TD | 19 | "Chad" construction regulations development control planning building standards | – | – |
+| P1193 | Q1487 | TD | 20 | "Chad" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1194 | Q1488 | TD | 21 | "Chad" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1195 | Q1489 | TD | 22 | "Chad" media development media literacy journalism UNESCO assessment | – | – |
+| P1196 | Q1491 | TD | 27 | "Chad" labour inspection occupational safety health legislation ILO | – | – |
+| P1197 | Q1492 | TD | 28 | "Chad" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1198 | Q1493 | TD | 29 | "Chad" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1199 | Q1494 | CG | 1 | "Congo" violence prevention UNICEF child protection national action plan | – | RG-178-24CAF4A9D5D9 |
+| P1200 | Q1495 | CG | 3 | "Congo" industrial relations trade unions collective agreements labour law ILO | RG-178-453617A29E66 | – |
+| P1201 | Q1496 | CG | 4 | "Congo" crime trends homicide police statistics UNODC | – | – |
+| P1202 | Q1498 | CG | 6 | "Congo" legal research courts jurisprudence law reports judiciary | – | – |
+| P1203 | Q1499 | CG | 8 | "Congo" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-178-A6C8F270D49E |
+| P1204 | Q1500 | CG | 12 | "Congo" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1205 | Q1505 | CG | 20 | "Congo" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1206 | Q1506 | CG | 21 | "Congo" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1207 | Q1507 | CG | 22 | "Congo" media development media literacy journalism UNESCO assessment | – | – |
+| P1208 | Q1509 | CG | 24 | "Congo" demographics population statistics census report UNFPA | – | – |
+| P1209 | Q1511 | CG | 26 | "Congo" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1210 | Q1512 | CG | 28 | "Congo" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1211 | Q1513 | CG | 29 | "Congo" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1212 | Q1514 | CD | 3 | "Democratic Republic of the Congo" industrial relations trade unions collective agreements labour law ILO | – | RG-180-AAC03829CA14 |
+| P1213 | Q1515 | CD | 4 | "Democratic Republic of the Congo" crime trends homicide police statistics UNODC | – | – |
+| P1214 | Q1516 | CD | 5 | "Democratic Republic of the Congo" business incorporation companies register registration portal | – | – |
+| P1215 | Q1517 | CD | 8 | "Democratic Republic of the Congo" diplomatic missions foreign ministry embassies protocol accreditation | RG-178-A6C8F270D49E | – |
+| P1216 | Q1518 | CD | 10 | "Democratic Republic of the Congo" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1217 | Q1520 | CD | 12 | "Democratic Republic of the Congo" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1218 | Q1521 | CD | 13 | "Democratic Republic of the Congo" environmental assessment pollution monitoring state of environment UN | RG-180-322068D1174E | – |
+| P1219 | Q1523 | CD | 20 | "Democratic Republic of the Congo" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1220 | Q1527 | CD | 25 | "Democratic Republic of the Congo" national climate adaptation climate change UNFCCC | RG-180-178E9F2C4808 RG-180-8DC1C86850EE RG-180-DAB620696B6C RG-180-E786A1084028 | – |
+| P1221 | Q1528 | CD | 26 | "Democratic Republic of the Congo" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1222 | Q1530 | CD | 28 | "Democratic Republic of the Congo" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1223 | Q1532 | GA | 4 | "Gabon" crime trends homicide police statistics UNODC | – | – |
+| P1224 | Q1533 | GA | 5 | "Gabon" business incorporation companies register registration portal | – | – |
+| P1225 | Q1534 | GA | 6 | "Gabon" legal research courts jurisprudence law reports judiciary | – | – |
+| P1226 | Q1535 | GA | 7 | "Gabon" central bank financial sector assessment IMF banking stability | – | – |
+| P1227 | Q1536 | GA | 8 | "Gabon" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-120-3B77209862E8 |
+| P1228 | Q1539 | GA | 13 | "Gabon" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1229 | Q1540 | GA | 15 | "Gabon" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1230 | Q1541 | GA | 16 | "Gabon" digital development broadband telecommunications country profile ITU | – | – |
+| P1231 | Q1542 | GA | 19 | "Gabon" construction regulations development control planning building standards | – | – |
+| P1232 | Q1543 | GA | 20 | "Gabon" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1233 | Q1544 | GA | 21 | "Gabon" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1234 | Q1547 | GA | 26 | "Gabon" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1235 | Q1550 | GA | 29 | "Gabon" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1236 | Q1552 | BJ | 4 | "Benin" crime trends homicide police statistics UNODC | – | – |
+| P1237 | Q1553 | BJ | 5 | "Benin" business incorporation companies register registration portal | – | – |
+| P1238 | Q1554 | BJ | 7 | "Benin" central bank financial sector assessment IMF banking stability | – | – |
+| P1239 | Q1556 | BJ | 11 | "Benin" rail transport railways sector assessment transport master plan | – | – |
+| P1240 | Q1560 | BJ | 20 | "Benin" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1241 | Q1561 | BJ | 21 | "Benin" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1242 | Q1562 | BJ | 22 | "Benin" media development media literacy journalism UNESCO assessment | – | – |
+| P1243 | Q1563 | BJ | 26 | "Benin" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1244 | Q1564 | BJ | 28 | "Benin" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1245 | Q1565 | BJ | 29 | "Benin" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-204-49A054397F86 | – |
+| P1246 | Q1566 | BF | 1 | "Burkina Faso" violence prevention UNICEF child protection national action plan | – | RG-854-3555745A3250 |
+| P1247 | Q1568 | BF | 4 | "Burkina Faso" crime trends homicide police statistics UNODC | – | – |
+| P1248 | Q1569 | BF | 5 | "Burkina Faso" business incorporation companies register registration portal | – | – |
+| P1249 | Q1570 | BF | 7 | "Burkina Faso" central bank financial sector assessment IMF banking stability | – | – |
+| P1250 | Q1571 | BF | 8 | "Burkina Faso" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P1251 | Q1572 | BF | 10 | "Burkina Faso" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1252 | Q1573 | BF | 11 | "Burkina Faso" rail transport railways sector assessment transport master plan | – | – |
+| P1253 | Q1574 | BF | 13 | "Burkina Faso" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1254 | Q1575 | BF | 16 | "Burkina Faso" digital development broadband telecommunications country profile ITU | – | – |
+| P1255 | Q1577 | BF | 20 | "Burkina Faso" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1256 | Q1578 | BF | 22 | "Burkina Faso" media development media literacy journalism UNESCO assessment | – | – |
+| P1257 | Q1579 | BF | 26 | "Burkina Faso" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1258 | Q1585 | CI | 3 | "Côte d'Ivoire" industrial relations trade unions collective agreements labour law ILO | DX-384-0DB9A4DC7E0 | RG-384-CE2C38F95FB1 |
+| P1259 | Q1586 | CI | 4 | "Côte d'Ivoire" crime trends homicide police statistics UNODC | – | – |
+| P1260 | Q1588 | CI | 6 | "Côte d'Ivoire" legal research courts jurisprudence law reports judiciary | RG-384-3DD951A125E6 | – |
+| P1261 | Q1589 | CI | 7 | "Côte d'Ivoire" central bank financial sector assessment IMF banking stability | – | – |
+| P1262 | Q1590 | CI | 8 | "Côte d'Ivoire" diplomatic missions foreign ministry embassies protocol accreditation | RG-384-23EE95752B50 RG-384-A68E88B23734 | – |
+| P1263 | Q1592 | CI | 13 | "Côte d'Ivoire" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1264 | Q1596 | CI | 20 | "Côte d'Ivoire" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1265 | Q1598 | CI | 22 | "Côte d'Ivoire" media development media literacy journalism UNESCO assessment | – | – |
+| P1266 | Q1599 | CI | 26 | "Côte d'Ivoire" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1267 | Q1601 | CI | 28 | "Côte d'Ivoire" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1268 | Q1602 | CI | 29 | "Côte d'Ivoire" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-384-E6ED7C3EC743 | – |
+| P1269 | Q1603 | GN | 1 | "Guinea" violence prevention UNICEF child protection national action plan | – | RG-324-047F37ADD116 |
+| P1270 | Q1604 | GN | 4 | "Guinea" crime trends homicide police statistics UNODC | – | – |
+| P1271 | Q1605 | GN | 5 | "Guinea" business incorporation companies register registration portal | – | – |
+| P1272 | Q1606 | GN | 6 | "Guinea" legal research courts jurisprudence law reports judiciary | – | – |
+| P1273 | Q1607 | GN | 8 | "Guinea" diplomatic missions foreign ministry embassies protocol accreditation | RG-324-57589C8E6422 RG-324-BBF06A64142D | – |
+| P1274 | Q1608 | GN | 11 | "Guinea" rail transport railways sector assessment transport master plan | – | – |
+| P1275 | Q1613 | GN | 20 | "Guinea" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1276 | Q1614 | GN | 21 | "Guinea" misinformation rumours risk communication information integrity UNDP | RG-324-956C55A5EEB1 | – |
+| P1277 | Q1615 | GN | 22 | "Guinea" media development media literacy journalism UNESCO assessment | – | – |
+| P1278 | Q1616 | GN | 26 | "Guinea" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1279 | Q1617 | GN | 28 | "Guinea" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1280 | Q1618 | GN | 29 | "Guinea" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1281 | Q1619 | ML | 3 | "Mali" industrial relations trade unions collective agreements labour law ILO | RG-466-6BCB81946774 RG-466-8270C8E93A7F | – |
+| P1282 | Q1620 | ML | 5 | "Mali" business incorporation companies register registration portal | – | – |
+| P1283 | Q1621 | ML | 6 | "Mali" legal research courts jurisprudence law reports judiciary | – | – |
+| P1284 | Q1623 | ML | 8 | "Mali" diplomatic missions foreign ministry embassies protocol accreditation | RG-466-88B9DFEC6FCA RG-466-9FC97FF9A706 | – |
+| P1285 | Q1624 | ML | 10 | "Mali" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1286 | Q1625 | ML | 11 | "Mali" rail transport railways sector assessment transport master plan | RG-466-97371C84E25A | – |
+| P1287 | Q1626 | ML | 13 | "Mali" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1288 | Q1628 | ML | 20 | "Mali" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1289 | Q1629 | ML | 21 | "Mali" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1290 | Q1630 | ML | 22 | "Mali" media development media literacy journalism UNESCO assessment | – | – |
+| P1291 | Q1632 | ML | 25 | "Mali" national climate adaptation climate change UNFCCC | RG-466-34FA64719C60 RG-466-B1EAAA45468C | – |
+| P1292 | Q1633 | ML | 26 | "Mali" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1293 | Q1634 | ML | 28 | "Mali" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1294 | Q1635 | ML | 30 | "Mali" digital transformation artificial intelligence readiness strategy UNDP | DX-466-5A775090A00 | – |
+| P1295 | Q1637 | NE | 3 | "Niger" industrial relations trade unions collective agreements labour law ILO | RG-562-38222A471F09 | – |
+| P1296 | Q1638 | NE | 5 | "Niger" business incorporation companies register registration portal | – | – |
+| P1297 | Q1639 | NE | 6 | "Niger" legal research courts jurisprudence law reports judiciary | – | – |
+| P1298 | Q1640 | NE | 7 | "Niger" central bank financial sector assessment IMF banking stability | – | – |
+| P1299 | Q1642 | NE | 11 | "Niger" rail transport railways sector assessment transport master plan | – | – |
+| P1300 | Q1643 | NE | 12 | "Niger" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1301 | Q1644 | NE | 13 | "Niger" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1302 | Q1645 | NE | 15 | "Niger" national disaster preparedness response plan emergency management IFRC | RG-562-B4D0675A64AD | – |
+| P1303 | Q1647 | NE | 20 | "Niger" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1304 | Q1649 | NE | 22 | "Niger" media development media literacy journalism UNESCO assessment | – | – |
+| P1305 | Q1651 | NE | 28 | "Niger" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1306 | Q1652 | NE | 29 | "Niger" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1307 | Q1655 | SN | 4 | "Senegal" crime trends homicide police statistics UNODC | – | – |
+| P1308 | Q1656 | SN | 5 | "Senegal" business incorporation companies register registration portal | – | – |
+| P1309 | Q1658 | SN | 7 | "Senegal" central bank financial sector assessment IMF banking stability | RG-686-E4B99A21CA6D RG-686-E88925063C19 | – |
+| P1310 | Q1659 | SN | 8 | "Senegal" diplomatic missions foreign ministry embassies protocol accreditation | RG-624-6CB0A8761DD2 RG-686-8F71916E3DA1 | – |
+| P1311 | Q1660 | SN | 11 | "Senegal" rail transport railways sector assessment transport master plan | – | – |
+| P1312 | Q1662 | SN | 19 | "Senegal" construction regulations development control planning building standards | – | – |
+| P1313 | Q1663 | SN | 20 | "Senegal" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1314 | Q1664 | SN | 21 | "Senegal" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1315 | Q1665 | SN | 22 | "Senegal" media development media literacy journalism UNESCO assessment | – | – |
+| P1316 | Q1666 | SN | 24 | "Senegal" demographics population statistics census report UNFPA | – | – |
+| P1317 | Q1667 | SN | 25 | "Senegal" national climate adaptation climate change UNFCCC | RG-686-048CDB2DBCA6 RG-686-3698423B6EF5 | – |
+| P1318 | Q1670 | SN | 28 | "Senegal" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1319 | Q1671 | SN | 29 | "Senegal" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-686-543B93F7DF68 RG-686-A6CF8E053DFF RG-686-C0CD45CA16E4 RG-686-D4FF1ACFF30D RG-686-DACD9C0DBFF0 | – |
+| P1320 | Q1672 | TG | 1 | "Togo" violence prevention UNICEF child protection national action plan | – | – |
+| P1321 | Q1673 | TG | 3 | "Togo" industrial relations trade unions collective agreements labour law ILO | – | RG-768-2666952D46C4 |
+| P1322 | Q1674 | TG | 4 | "Togo" crime trends homicide police statistics UNODC | – | – |
+| P1323 | Q1675 | TG | 5 | "Togo" business incorporation companies register registration portal | – | – |
+| P1324 | Q1676 | TG | 6 | "Togo" legal research courts jurisprudence law reports judiciary | – | – |
+| P1325 | Q1678 | TG | 12 | "Togo" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1326 | Q1681 | TG | 20 | "Togo" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1327 | Q1682 | TG | 21 | "Togo" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1328 | Q1683 | TG | 22 | "Togo" media development media literacy journalism UNESCO assessment | – | – |
+| P1329 | Q1684 | TG | 26 | "Togo" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1330 | Q1685 | TG | 28 | "Togo" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1331 | Q1686 | TG | 29 | "Togo" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-768-7868CF6C94E3 RG-768-8ADE134A99EC | – |
+| P1332 | Q1687 | GP | 1 | "Guadeloupe" violence prevention UNICEF child protection national action plan | – | – |
+| P1333 | Q1689 | GP | 4 | "Guadeloupe" crime trends homicide police statistics UNODC | – | – |
+| P1334 | Q1691 | GP | 6 | "Guadeloupe" legal research courts jurisprudence law reports judiciary | – | – |
+| P1335 | Q1692 | GP | 7 | "Guadeloupe" central bank financial sector assessment IMF banking stability | – | – |
+| P1336 | Q1693 | GP | 8 | "Guadeloupe" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-254-7095F610987B |
+| P1337 | Q1694 | GP | 11 | "Guadeloupe" rail transport railways sector assessment transport master plan | – | – |
+| P1338 | Q1695 | GP | 12 | "Guadeloupe" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1339 | Q1699 | GP | 16 | "Guadeloupe" digital development broadband telecommunications country profile ITU | – | – |
+| P1340 | Q1700 | GP | 18 | "Guadeloupe" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1341 | Q1701 | GP | 19 | "Guadeloupe" construction regulations development control planning building standards | – | – |
+| P1342 | Q1704 | GP | 22 | "Guadeloupe" media development media literacy journalism UNESCO assessment | – | – |
+| P1343 | Q1705 | GP | 23 | "Guadeloupe" national legislation laws legal information institute gazette FAOLEX | RG-312-31FE561B7A3C | – |
+| P1344 | Q1706 | GP | 25 | "Guadeloupe" national climate adaptation climate change UNFCCC | – | – |
+| P1345 | Q1707 | GP | 26 | "Guadeloupe" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1346 | Q1708 | GP | 27 | "Guadeloupe" labour inspection occupational safety health legislation ILO | – | – |
+| P1347 | Q1709 | GP | 28 | "Guadeloupe" business continuity resilience planning SMEs private sector UNDRR | RG-312-EFBA5D34A692 | – |
+| P1348 | Q1710 | GP | 29 | "Guadeloupe" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1349 | Q1711 | GP | 30 | "Guadeloupe" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1350 | Q1712 | HT | 1 | "Haiti" violence prevention UNICEF child protection national action plan | RG-332-1A3A3324C1A1 | RG-332-4C9A3E531262 |
+| P1351 | Q1713 | HT | 2 | "Haiti" electoral system voting elections results IFES IPU | RG-332-3028F55179BE RG-332-87D1658709F0 | – |
+| P1352 | Q1714 | HT | 4 | "Haiti" crime trends homicide police statistics UNODC | – | – |
+| P1353 | Q1716 | HT | 6 | "Haiti" legal research courts jurisprudence law reports judiciary | – | – |
+| P1354 | Q1717 | HT | 8 | "Haiti" diplomatic missions foreign ministry embassies protocol accreditation | RG-332-015DD8520070 RG-332-B7FA483E1A68 | – |
+| P1355 | Q1718 | HT | 11 | "Haiti" rail transport railways sector assessment transport master plan | – | – |
+| P1356 | Q1720 | HT | 20 | "Haiti" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1357 | Q1721 | HT | 21 | "Haiti" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1358 | Q1722 | HT | 22 | "Haiti" media development media literacy journalism UNESCO assessment | – | – |
+| P1359 | Q1723 | HT | 26 | "Haiti" catastrophe disaster risk finance insurance protection World Bank | DX-332-B920FE6E362 | – |
+| P1360 | Q1724 | HT | 27 | "Haiti" labour inspection occupational safety health legislation ILO | – | – |
+| P1361 | Q1725 | HT | 28 | "Haiti" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1362 | Q1726 | HT | 29 | "Haiti" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-332-2F39C0B49C18 RG-332-81E666DBD131 RG-332-AEB46CA8F127 | – |
+| P1363 | Q1729 | MQ | 3 | "Martinique" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1364 | Q1730 | MQ | 4 | "Martinique" crime trends homicide police statistics UNODC | – | – |
+| P1365 | Q1731 | MQ | 5 | "Martinique" business incorporation companies register registration portal | – | – |
+| P1366 | Q1732 | MQ | 6 | "Martinique" legal research courts jurisprudence law reports judiciary | – | – |
+| P1367 | Q1733 | MQ | 7 | "Martinique" central bank financial sector assessment IMF banking stability | – | – |
+| P1368 | Q1734 | MQ | 8 | "Martinique" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P1369 | Q1735 | MQ | 11 | "Martinique" rail transport railways sector assessment transport master plan | – | – |
+| P1370 | Q1736 | MQ | 12 | "Martinique" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1371 | Q1739 | MQ | 15 | "Martinique" national disaster preparedness response plan emergency management IFRC | RG-474-3019EC6993E2 | – |
+| P1372 | Q1740 | MQ | 16 | "Martinique" digital development broadband telecommunications country profile ITU | – | – |
+| P1373 | Q1741 | MQ | 17 | "Martinique" trade facilitation customs logistics import clearance WTO | – | – |
+| P1374 | Q1742 | MQ | 18 | "Martinique" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1375 | Q1743 | MQ | 19 | "Martinique" construction regulations development control planning building standards | – | – |
+| P1376 | Q1744 | MQ | 20 | "Martinique" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1377 | Q1745 | MQ | 21 | "Martinique" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1378 | Q1746 | MQ | 22 | "Martinique" media development media literacy journalism UNESCO assessment | – | – |
+| P1379 | Q1747 | MQ | 23 | "Martinique" national legislation laws legal information institute gazette FAOLEX | RG-474-3019EC6993E2 | – |
+| P1380 | Q1748 | MQ | 26 | "Martinique" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1381 | Q1749 | MQ | 27 | "Martinique" labour inspection occupational safety health legislation ILO | – | – |
+| P1382 | Q1750 | MQ | 28 | "Martinique" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1383 | Q1751 | MQ | 29 | "Martinique" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1384 | Q1752 | MQ | 30 | "Martinique" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1385 | Q1753 | BL | 1 | "Saint Barthélemy" violence prevention UNICEF child protection national action plan | – | – |
+| P1386 | Q1755 | BL | 3 | "Saint Barthélemy" industrial relations trade unions collective agreements labour law ILO | RG-652-B1BF102C781F | – |
+| P1387 | Q1756 | BL | 4 | "Saint Barthélemy" crime trends homicide police statistics UNODC | – | – |
+| P1388 | Q1757 | BL | 5 | "Saint Barthélemy" business incorporation companies register registration portal | – | – |
+| P1389 | Q1758 | BL | 6 | "Saint Barthélemy" legal research courts jurisprudence law reports judiciary | RG-652-25358168FA2B | – |
+| P1390 | Q1759 | BL | 7 | "Saint Barthélemy" central bank financial sector assessment IMF banking stability | – | – |
+| P1391 | Q1760 | BL | 8 | "Saint Barthélemy" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P1392 | Q1761 | BL | 11 | "Saint Barthélemy" rail transport railways sector assessment transport master plan | – | – |
+| P1393 | Q1762 | BL | 12 | "Saint Barthélemy" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1394 | Q1763 | BL | 13 | "Saint Barthélemy" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1395 | Q1764 | BL | 14 | "Saint Barthélemy" health security epidemiology WHO country cooperation strategy | – | – |
+| P1396 | Q1766 | BL | 16 | "Saint Barthélemy" digital development broadband telecommunications country profile ITU | – | – |
+| P1397 | Q1767 | BL | 17 | "Saint Barthélemy" trade facilitation customs logistics import clearance WTO | – | – |
+| P1398 | Q1768 | BL | 18 | "Saint Barthélemy" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1399 | Q1769 | BL | 19 | "Saint Barthélemy" construction regulations development control planning building standards | – | – |
+| P1400 | Q1770 | BL | 20 | "Saint Barthélemy" public events licence festival safety permit sports gatherings guidelines | RG-652-29EE567ED578 RG-652-EB2484190C61 | – |
+| P1401 | Q1771 | BL | 21 | "Saint Barthélemy" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1402 | Q1772 | BL | 22 | "Saint Barthélemy" media development media literacy journalism UNESCO assessment | – | – |
+| P1403 | Q1773 | BL | 23 | "Saint Barthélemy" national legislation laws legal information institute gazette FAOLEX | – | – |
+| P1404 | Q1774 | BL | 24 | "Saint Barthélemy" demographics population statistics census report UNFPA | – | – |
+| P1405 | Q1775 | BL | 25 | "Saint Barthélemy" national climate adaptation climate change UNFCCC | RG-652-AA8F2F7F6EFF | – |
+| P1406 | Q1776 | BL | 26 | "Saint Barthélemy" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1407 | Q1777 | BL | 27 | "Saint Barthélemy" labour inspection occupational safety health legislation ILO | – | – |
+| P1408 | Q1778 | BL | 28 | "Saint Barthélemy" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1409 | Q1779 | BL | 29 | "Saint Barthélemy" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1410 | Q1780 | BL | 30 | "Saint Barthélemy" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1411 | Q1781 | MF | 1 | "Saint Martin" violence prevention UNICEF child protection national action plan | – | – |
+| P1412 | Q1783 | MF | 3 | "Saint Martin" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1413 | Q1784 | MF | 4 | "Saint Martin" crime trends homicide police statistics UNODC | – | – |
+| P1414 | Q1785 | MF | 5 | "Saint Martin" business incorporation companies register registration portal | – | – |
+| P1415 | Q1786 | MF | 6 | "Saint Martin" legal research courts jurisprudence law reports judiciary | – | – |
+| P1416 | Q1787 | MF | 7 | "Saint Martin" central bank financial sector assessment IMF banking stability | – | – |
+| P1417 | Q1788 | MF | 8 | "Saint Martin" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P1418 | Q1789 | MF | 11 | "Saint Martin" rail transport railways sector assessment transport master plan | – | – |
+| P1419 | Q1791 | MF | 14 | "Saint Martin" health security epidemiology WHO country cooperation strategy | – | – |
+| P1420 | Q1793 | MF | 16 | "Saint Martin" digital development broadband telecommunications country profile ITU | – | – |
+| P1421 | Q1794 | MF | 17 | "Saint Martin" trade facilitation customs logistics import clearance WTO | – | – |
+| P1422 | Q1795 | MF | 18 | "Saint Martin" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1423 | Q1796 | MF | 19 | "Saint Martin" construction regulations development control planning building standards | – | – |
+| P1424 | Q1797 | MF | 20 | "Saint Martin" public events licence festival safety permit sports gatherings guidelines | RG-652-29EE567ED578 RG-652-EB2484190C61 | – |
+| P1425 | Q1798 | MF | 21 | "Saint Martin" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1426 | Q1799 | MF | 22 | "Saint Martin" media development media literacy journalism UNESCO assessment | – | – |
+| P1427 | Q1800 | MF | 23 | "Saint Martin" national legislation laws legal information institute gazette FAOLEX | – | – |
+| P1428 | Q1801 | MF | 24 | "Saint Martin" demographics population statistics census report UNFPA | – | – |
+| P1429 | Q1803 | MF | 26 | "Saint Martin" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1430 | Q1804 | MF | 27 | "Saint Martin" labour inspection occupational safety health legislation ILO | – | – |
+| P1431 | Q1806 | MF | 29 | "Saint Martin" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-663-C24A1FFADD6A | – |
+| P1432 | Q1807 | MF | 30 | "Saint Martin" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1433 | Q1808 | GF | 1 | "French Guiana" violence prevention UNICEF child protection national action plan | – | – |
+| P1434 | Q1810 | GF | 3 | "French Guiana" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1435 | Q1811 | GF | 4 | "French Guiana" crime trends homicide police statistics UNODC | – | – |
+| P1436 | Q1813 | GF | 6 | "French Guiana" legal research courts jurisprudence law reports judiciary | – | – |
+| P1437 | Q1814 | GF | 7 | "French Guiana" central bank financial sector assessment IMF banking stability | – | – |
+| P1438 | Q1815 | GF | 8 | "French Guiana" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-254-7095F610987B |
+| P1439 | Q1816 | GF | 11 | "French Guiana" rail transport railways sector assessment transport master plan | – | – |
+| P1440 | Q1819 | GF | 14 | "French Guiana" health security epidemiology WHO country cooperation strategy | – | – |
+| P1441 | Q1820 | GF | 16 | "French Guiana" digital development broadband telecommunications country profile ITU | RG-254-D6667F6FC322 | – |
+| P1442 | Q1821 | GF | 19 | "French Guiana" construction regulations development control planning building standards | – | – |
+| P1443 | Q1822 | GF | 20 | "French Guiana" public events licence festival safety permit sports gatherings guidelines | RG-254-026F14002E77 RG-254-BC1EF77A4440 | – |
+| P1444 | Q1823 | GF | 21 | "French Guiana" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1445 | Q1824 | GF | 22 | "French Guiana" media development media literacy journalism UNESCO assessment | – | – |
+| P1446 | Q1825 | GF | 23 | "French Guiana" national legislation laws legal information institute gazette FAOLEX | CT-254-DB643F81EB | – |
+| P1447 | Q1826 | GF | 26 | "French Guiana" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1448 | Q1827 | GF | 27 | "French Guiana" labour inspection occupational safety health legislation ILO | – | – |
+| P1449 | Q1828 | GF | 28 | "French Guiana" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1450 | Q1829 | GF | 29 | "French Guiana" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1451 | Q1832 | PM | 3 | "Saint Pierre and Miquelon" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1452 | Q1833 | PM | 4 | "Saint Pierre and Miquelon" crime trends homicide police statistics UNODC | – | – |
+| P1453 | Q1834 | PM | 5 | "Saint Pierre and Miquelon" business incorporation companies register registration portal | – | – |
+| P1454 | Q1835 | PM | 6 | "Saint Pierre and Miquelon" legal research courts jurisprudence law reports judiciary | – | – |
+| P1455 | Q1836 | PM | 7 | "Saint Pierre and Miquelon" central bank financial sector assessment IMF banking stability | – | – |
+| P1456 | Q1837 | PM | 8 | "Saint Pierre and Miquelon" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P1457 | Q1838 | PM | 11 | "Saint Pierre and Miquelon" rail transport railways sector assessment transport master plan | – | – |
+| P1458 | Q1839 | PM | 12 | "Saint Pierre and Miquelon" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1459 | Q1841 | PM | 14 | "Saint Pierre and Miquelon" health security epidemiology WHO country cooperation strategy | – | – |
+| P1460 | Q1842 | PM | 15 | "Saint Pierre and Miquelon" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1461 | Q1843 | PM | 16 | "Saint Pierre and Miquelon" digital development broadband telecommunications country profile ITU | – | – |
+| P1462 | Q1845 | PM | 20 | "Saint Pierre and Miquelon" public events licence festival safety permit sports gatherings guidelines | RG-666-5EF7E8CF1CD3 RG-666-F07C88368B58 | – |
+| P1463 | Q1846 | PM | 21 | "Saint Pierre and Miquelon" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1464 | Q1847 | PM | 22 | "Saint Pierre and Miquelon" media development media literacy journalism UNESCO assessment | – | – |
+| P1465 | Q1848 | PM | 23 | "Saint Pierre and Miquelon" national legislation laws legal information institute gazette FAOLEX | – | – |
+| P1466 | Q1850 | PM | 25 | "Saint Pierre and Miquelon" national climate adaptation climate change UNFCCC | – | – |
+| P1467 | Q1851 | PM | 26 | "Saint Pierre and Miquelon" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1468 | Q1854 | PM | 29 | "Saint Pierre and Miquelon" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1469 | Q1855 | PM | 30 | "Saint Pierre and Miquelon" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1470 | Q1857 | BE | 4 | "Belgium" crime trends homicide police statistics UNODC | RG-056-3D509E877BCD RG-056-5BF8B955C982 RG-056-80D63B5CB170 RG-056-9B8F53815AB7 | – |
+| P1471 | Q1858 | BE | 5 | "Belgium" business incorporation companies register registration portal | RG-056-AAD515A72D0C | – |
+| P1472 | Q1859 | BE | 10 | "Belgium" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1473 | Q1861 | BE | 12 | "Belgium" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1474 | Q1864 | BE | 19 | "Belgium" construction regulations development control planning building standards | – | – |
+| P1475 | Q1866 | BE | 22 | "Belgium" media development media literacy journalism UNESCO assessment | – | – |
+| P1476 | Q1867 | BE | 26 | "Belgium" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1477 | Q1868 | BE | 28 | "Belgium" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1478 | Q1869 | BE | 29 | "Belgium" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1479 | Q1872 | FR | 5 | "France" business incorporation companies register registration portal | – | – |
+| P1480 | Q1873 | FR | 7 | "France" central bank financial sector assessment IMF banking stability | RG-250-46203205F46C RG-250-5DE8C83E6B4C RG-250-603448D2775C | – |
+| P1481 | Q1879 | FR | 25 | "France" national climate adaptation climate change UNFCCC | DX-250-755D41C7D5F RG-250-00CE887A4C9E RG-250-C8B7571B6DB3 | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P1482 | Q1885 | LU | 8 | "Luxembourg" diplomatic missions foreign ministry embassies protocol accreditation | RG-442-46FFFDD88768 | – |
+| P1483 | Q1887 | LU | 12 | "Luxembourg" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1484 | Q1889 | LU | 16 | "Luxembourg" digital development broadband telecommunications country profile ITU | – | – |
+| P1485 | Q1893 | LU | 22 | "Luxembourg" media development media literacy journalism UNESCO assessment | – | – |
+| P1486 | Q1894 | LU | 26 | "Luxembourg" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1487 | Q1896 | LU | 28 | "Luxembourg" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1488 | Q1897 | LU | 29 | "Luxembourg" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1489 | Q1901 | MC | 4 | "Monaco" crime trends homicide police statistics UNODC | – | – |
+| P1490 | Q1902 | MC | 5 | "Monaco" business incorporation companies register registration portal | – | – |
+| P1491 | Q1903 | MC | 6 | "Monaco" legal research courts jurisprudence law reports judiciary | RG-492-1B0DDE8E0E96 | – |
+| P1492 | Q1904 | MC | 7 | "Monaco" central bank financial sector assessment IMF banking stability | – | – |
+| P1493 | Q1905 | MC | 8 | "Monaco" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-254-7095F610987B |
+| P1494 | Q1906 | MC | 11 | "Monaco" rail transport railways sector assessment transport master plan | – | – |
+| P1495 | Q1907 | MC | 12 | "Monaco" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1496 | Q1908 | MC | 13 | "Monaco" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1497 | Q1909 | MC | 15 | "Monaco" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1498 | Q1910 | MC | 17 | "Monaco" trade facilitation customs logistics import clearance WTO | – | – |
+| P1499 | Q1912 | MC | 19 | "Monaco" construction regulations development control planning building standards | – | – |
+| P1500 | Q1913 | MC | 20 | "Monaco" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1501 | Q1914 | MC | 21 | "Monaco" misinformation rumours risk communication information integrity UNDP | RG-492-E258447719CB | – |
+| P1502 | Q1915 | MC | 22 | "Monaco" media development media literacy journalism UNESCO assessment | RG-492-E258447719CB | – |
+| P1503 | Q1916 | MC | 23 | "Monaco" national legislation laws legal information institute gazette FAOLEX | RG-492-384E0DDFA843 RG-492-E2F21A206D86 | – |
+| P1504 | Q1917 | MC | 25 | "Monaco" national climate adaptation climate change UNFCCC | RG-492-4F99CBE1A1BF RG-492-8B0CE01BBD46 | – |
+| P1505 | Q1918 | MC | 26 | "Monaco" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1506 | Q1919 | MC | 27 | "Monaco" labour inspection occupational safety health legislation ILO | – | – |
+| P1507 | Q1920 | MC | 28 | "Monaco" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1508 | Q1921 | MC | 29 | "Monaco" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1509 | Q1925 | NC | 4 | "New Caledonia" crime trends homicide police statistics UNODC | – | – |
+| P1510 | Q1927 | NC | 7 | "New Caledonia" central bank financial sector assessment IMF banking stability | – | – |
+| P1511 | Q1928 | NC | 8 | "New Caledonia" diplomatic missions foreign ministry embassies protocol accreditation | RG-540-75E50A1582B8 | RG-254-7095F610987B |
+| P1512 | Q1929 | NC | 11 | "New Caledonia" rail transport railways sector assessment transport master plan | – | – |
+| P1513 | Q1930 | NC | 12 | "New Caledonia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1514 | Q1932 | NC | 14 | "New Caledonia" health security epidemiology WHO country cooperation strategy | – | – |
+| P1515 | Q1936 | NC | 19 | "New Caledonia" construction regulations development control planning building standards | – | – |
+| P1516 | Q1937 | NC | 20 | "New Caledonia" public events licence festival safety permit sports gatherings guidelines | RG-540-9B79DA002A99 RG-540-D99C659F893D | – |
+| P1517 | Q1938 | NC | 21 | "New Caledonia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1518 | Q1939 | NC | 22 | "New Caledonia" media development media literacy journalism UNESCO assessment | – | – |
+| P1519 | Q1940 | NC | 24 | "New Caledonia" demographics population statistics census report UNFPA | – | – |
+| P1520 | Q1941 | NC | 26 | "New Caledonia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1521 | Q1942 | NC | 27 | "New Caledonia" labour inspection occupational safety health legislation ILO | – | – |
+| P1522 | Q1944 | NC | 29 | "New Caledonia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1523 | Q1945 | NC | 30 | "New Caledonia" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1524 | Q1947 | PF | 2 | "French Polynesia" electoral system voting elections results IFES IPU | RG-258-FF1696D63DDE | – |
+| P1525 | Q1948 | PF | 3 | "French Polynesia" industrial relations trade unions collective agreements labour law ILO | RG-258-A14B39369F06 | – |
+| P1526 | Q1949 | PF | 4 | "French Polynesia" crime trends homicide police statistics UNODC | – | – |
+| P1527 | Q1951 | PF | 6 | "French Polynesia" legal research courts jurisprudence law reports judiciary | – | – |
+| P1528 | Q1952 | PF | 7 | "French Polynesia" central bank financial sector assessment IMF banking stability | – | – |
+| P1529 | Q1953 | PF | 8 | "French Polynesia" diplomatic missions foreign ministry embassies protocol accreditation | RG-258-C8536C949F42 | RG-254-7095F610987B |
+| P1530 | Q1954 | PF | 11 | "French Polynesia" rail transport railways sector assessment transport master plan | – | – |
+| P1531 | Q1955 | PF | 12 | "French Polynesia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1532 | Q1957 | PF | 15 | "French Polynesia" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1533 | Q1960 | PF | 20 | "French Polynesia" public events licence festival safety permit sports gatherings guidelines | RG-258-5DBF827DF94C RG-258-CF10D4929A27 | – |
+| P1534 | Q1961 | PF | 21 | "French Polynesia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1535 | Q1962 | PF | 22 | "French Polynesia" media development media literacy journalism UNESCO assessment | – | – |
+| P1536 | Q1965 | PF | 26 | "French Polynesia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1537 | Q1967 | PF | 28 | "French Polynesia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1538 | Q1968 | PF | 29 | "French Polynesia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1539 | Q1969 | PF | 30 | "French Polynesia" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1540 | Q1970 | WF | 1 | "Wallis and Futuna Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P1541 | Q1972 | WF | 3 | "Wallis and Futuna Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1542 | Q1973 | WF | 4 | "Wallis and Futuna Islands" crime trends homicide police statistics UNODC | – | – |
+| P1543 | Q1974 | WF | 5 | "Wallis and Futuna Islands" business incorporation companies register registration portal | – | – |
+| P1544 | Q1975 | WF | 6 | "Wallis and Futuna Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P1545 | Q1976 | WF | 7 | "Wallis and Futuna Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P1546 | Q1977 | WF | 8 | "Wallis and Futuna Islands" diplomatic missions foreign ministry embassies protocol accreditation | RG-876-F96168A3ACE2 | RG-254-7095F610987B |
+| P1547 | Q1978 | WF | 11 | "Wallis and Futuna Islands" rail transport railways sector assessment transport master plan | – | – |
+| P1548 | Q1980 | WF | 13 | "Wallis and Futuna Islands" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1549 | Q1981 | WF | 14 | "Wallis and Futuna Islands" health security epidemiology WHO country cooperation strategy | – | – |
+| P1550 | Q1985 | WF | 20 | "Wallis and Futuna Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1551 | Q1986 | WF | 21 | "Wallis and Futuna Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1552 | Q1987 | WF | 22 | "Wallis and Futuna Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P1553 | Q1990 | WF | 26 | "Wallis and Futuna Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1554 | Q1991 | WF | 27 | "Wallis and Futuna Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P1555 | Q1993 | WF | 29 | "Wallis and Futuna Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1556 | Q1994 | WF | 30 | "Wallis and Futuna Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1557 | Q1995 | GQ | 1 | "Equatorial Guinea" violence prevention UNICEF child protection national action plan | – | RG-226-24895B3C52E8 |
+| P1558 | Q1996 | GQ | 4 | "Equatorial Guinea" crime trends homicide police statistics UNODC | – | – |
+| P1559 | Q1997 | GQ | 5 | "Equatorial Guinea" business incorporation companies register registration portal | – | – |
+| P1560 | Q1998 | GQ | 11 | "Equatorial Guinea" rail transport railways sector assessment transport master plan | – | – |
+| P1561 | Q1999 | GQ | 12 | "Equatorial Guinea" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1562 | Q2000 | GQ | 13 | "Equatorial Guinea" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1563 | Q2001 | GQ | 15 | "Equatorial Guinea" national disaster preparedness response plan emergency management IFRC | RG-226-1EE4BDABEF8B RG-226-A0FE90BDF807 | – |
+| P1564 | Q2002 | GQ | 17 | "Equatorial Guinea" trade facilitation customs logistics import clearance WTO | – | – |
+| P1565 | Q2003 | GQ | 19 | "Equatorial Guinea" construction regulations development control planning building standards | – | – |
+| P1566 | Q2004 | GQ | 20 | "Equatorial Guinea" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1567 | Q2005 | GQ | 21 | "Equatorial Guinea" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1568 | Q2006 | GQ | 22 | "Equatorial Guinea" media development media literacy journalism UNESCO assessment | – | – |
+| P1569 | Q2008 | GQ | 25 | "Equatorial Guinea" national climate adaptation climate change UNFCCC | RG-226-49AAC0AD91F4 RG-226-AEBA539B1B96 | – |
+| P1570 | Q2009 | GQ | 26 | "Equatorial Guinea" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1571 | Q2010 | GQ | 27 | "Equatorial Guinea" labour inspection occupational safety health legislation ILO | – | – |
+| P1572 | Q2011 | GQ | 28 | "Equatorial Guinea" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1573 | Q2012 | GQ | 29 | "Equatorial Guinea" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1574 | Q2013 | CU | 1 | "Cuba" violence prevention UNICEF child protection national action plan | RG-192-310A891C28F1 RG-192-484D1CAA0F34 | RG-192-79E742512789 |
+| P1575 | Q2014 | CU | 2 | "Cuba" electoral system voting elections results IFES IPU | RG-192-7E59729644C5 RG-192-D9076D7D1444 | – |
+| P1576 | Q2015 | CU | 3 | "Cuba" industrial relations trade unions collective agreements labour law ILO | – | RG-192-D247B9FA8F6D |
+| P1577 | Q2016 | CU | 4 | "Cuba" crime trends homicide police statistics UNODC | – | – |
+| P1578 | Q2017 | CU | 5 | "Cuba" business incorporation companies register registration portal | – | – |
+| P1579 | Q2018 | CU | 6 | "Cuba" legal research courts jurisprudence law reports judiciary | – | – |
+| P1580 | Q2019 | CU | 7 | "Cuba" central bank financial sector assessment IMF banking stability | – | – |
+| P1581 | Q2020 | CU | 10 | "Cuba" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1582 | Q2021 | CU | 11 | "Cuba" rail transport railways sector assessment transport master plan | – | – |
+| P1583 | Q2022 | CU | 13 | "Cuba" environmental assessment pollution monitoring state of environment UN | RG-192-74945F419304 | – |
+| P1584 | Q2023 | CU | 19 | "Cuba" construction regulations development control planning building standards | – | – |
+| P1585 | Q2024 | CU | 20 | "Cuba" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1586 | Q2025 | CU | 21 | "Cuba" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1587 | Q2026 | CU | 22 | "Cuba" media development media literacy journalism UNESCO assessment | – | – |
+| P1588 | Q2028 | CU | 26 | "Cuba" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1589 | Q2029 | CU | 27 | "Cuba" labour inspection occupational safety health legislation ILO | – | – |
+| P1590 | Q2030 | CU | 28 | "Cuba" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1591 | Q2031 | CU | 29 | "Cuba" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1592 | Q2033 | DO | 3 | "Dominican Republic" industrial relations trade unions collective agreements labour law ILO | RG-214-C7E64B9C25CB | – |
+| P1593 | Q2037 | DO | 11 | "Dominican Republic" rail transport railways sector assessment transport master plan | – | – |
+| P1594 | Q2038 | DO | 12 | "Dominican Republic" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1595 | Q2041 | DO | 20 | "Dominican Republic" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1596 | Q2043 | DO | 24 | "Dominican Republic" demographics population statistics census report UNFPA | – | – |
+| P1597 | Q2044 | DO | 25 | "Dominican Republic" national climate adaptation climate change UNFCCC | RG-214-103A75D60278 RG-214-A7F23817F23F RG-214-E1AC0F4DA113 | – |
+| P1598 | Q2047 | DO | 29 | "Dominican Republic" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1599 | Q2049 | PR | 5 | "Puerto Rico" business incorporation companies register registration portal | – | – |
+| P1600 | Q2051 | PR | 7 | "Puerto Rico" central bank financial sector assessment IMF banking stability | – | – |
+| P1601 | Q2052 | PR | 8 | "Puerto Rico" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P1602 | Q2053 | PR | 11 | "Puerto Rico" rail transport railways sector assessment transport master plan | – | – |
+| P1603 | Q2056 | PR | 20 | "Puerto Rico" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1604 | Q2057 | PR | 21 | "Puerto Rico" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1605 | Q2059 | PR | 25 | "Puerto Rico" national climate adaptation climate change UNFCCC | RG-630-61260773A545 | – |
+| P1606 | Q2061 | CR | 1 | "Costa Rica" violence prevention UNICEF child protection national action plan | – | RG-188-3958CF28DBE0 |
+| P1607 | Q2063 | CR | 5 | "Costa Rica" business incorporation companies register registration portal | – | – |
+| P1608 | Q2064 | CR | 8 | "Costa Rica" diplomatic missions foreign ministry embassies protocol accreditation | RG-188-B3048A81F0EF RG-188-F603E271B68A | – |
+| P1609 | Q2065 | CR | 10 | "Costa Rica" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1610 | Q2066 | CR | 11 | "Costa Rica" rail transport railways sector assessment transport master plan | – | – |
+| P1611 | Q2070 | CR | 22 | "Costa Rica" media development media literacy journalism UNESCO assessment | RG-188-BB23208D5897 | – |
+| P1612 | Q2071 | CR | 25 | "Costa Rica" national climate adaptation climate change UNFCCC | RG-188-3A141636969A RG-188-90E9F7D2C0C0 RG-188-E2A69B53A0B5 | – |
+| P1613 | Q2072 | CR | 26 | "Costa Rica" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1614 | Q2075 | SV | 4 | "El Salvador" crime trends homicide police statistics UNODC | – | – |
+| P1615 | Q2076 | SV | 5 | "El Salvador" business incorporation companies register registration portal | – | – |
+| P1616 | Q2077 | SV | 7 | "El Salvador" central bank financial sector assessment IMF banking stability | – | – |
+| P1617 | Q2078 | SV | 8 | "El Salvador" diplomatic missions foreign ministry embassies protocol accreditation | RG-222-549F3B00095A RG-222-5BEED84BE804 | – |
+| P1618 | Q2080 | SV | 11 | "El Salvador" rail transport railways sector assessment transport master plan | – | – |
+| P1619 | Q2081 | SV | 12 | "El Salvador" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1620 | Q2083 | SV | 21 | "El Salvador" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1621 | Q2084 | SV | 22 | "El Salvador" media development media literacy journalism UNESCO assessment | – | – |
+| P1622 | Q2086 | SV | 27 | "El Salvador" labour inspection occupational safety health legislation ILO | – | – |
+| P1623 | Q2089 | GT | 8 | "Guatemala" diplomatic missions foreign ministry embassies protocol accreditation | RG-320-7445BEEFF38D RG-320-904135F37AF0 | – |
+| P1624 | Q2090 | GT | 10 | "Guatemala" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1625 | Q2091 | GT | 11 | "Guatemala" rail transport railways sector assessment transport master plan | – | – |
+| P1626 | Q2092 | GT | 12 | "Guatemala" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1627 | Q2093 | GT | 15 | "Guatemala" national disaster preparedness response plan emergency management IFRC | RG-320-70FD367E90A8 | – |
+| P1628 | Q2096 | GT | 22 | "Guatemala" media development media literacy journalism UNESCO assessment | – | – |
+| P1629 | Q2099 | GT | 26 | "Guatemala" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1630 | Q2104 | HN | 8 | "Honduras" diplomatic missions foreign ministry embassies protocol accreditation | RG-340-6378C4DCE3E1 | RG-340-B28864F6C8C9 |
+| P1631 | Q2105 | HN | 10 | "Honduras" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1632 | Q2106 | HN | 12 | "Honduras" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1633 | Q2108 | HN | 19 | "Honduras" construction regulations development control planning building standards | – | – |
+| P1634 | Q2109 | HN | 20 | "Honduras" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1635 | Q2110 | HN | 22 | "Honduras" media development media literacy journalism UNESCO assessment | RG-340-0C018A93DCAF | – |
+| P1636 | Q2113 | HN | 29 | "Honduras" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1637 | Q2115 | MX | 5 | "Mexico" business incorporation companies register registration portal | – | – |
+| P1638 | Q2116 | MX | 12 | "Mexico" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1639 | Q2119 | MX | 26 | "Mexico" catastrophe disaster risk finance insurance protection World Bank | RG-484-B702F66C57A5 | – |
+| P1640 | Q2123 | NI | 3 | "Nicaragua" industrial relations trade unions collective agreements labour law ILO | RG-558-A258376E093F | – |
+| P1641 | Q2125 | NI | 5 | "Nicaragua" business incorporation companies register registration portal | – | – |
+| P1642 | Q2126 | NI | 8 | "Nicaragua" diplomatic missions foreign ministry embassies protocol accreditation | RG-558-4550524F8D7D RG-558-A4F959CA59ED | – |
+| P1643 | Q2127 | NI | 10 | "Nicaragua" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1644 | Q2128 | NI | 11 | "Nicaragua" rail transport railways sector assessment transport master plan | – | – |
+| P1645 | Q2130 | NI | 13 | "Nicaragua" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1646 | Q2131 | NI | 15 | "Nicaragua" national disaster preparedness response plan emergency management IFRC | RG-558-2CD39045CBFE | – |
+| P1647 | Q2132 | NI | 19 | "Nicaragua" construction regulations development control planning building standards | – | – |
+| P1648 | Q2133 | NI | 20 | "Nicaragua" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1649 | Q2134 | NI | 21 | "Nicaragua" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1650 | Q2135 | NI | 22 | "Nicaragua" media development media literacy journalism UNESCO assessment | RG-558-073EFD5F6980 | – |
+| P1651 | Q2136 | NI | 28 | "Nicaragua" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1652 | Q2137 | PA | 5 | "Panama" business incorporation companies register registration portal | – | – |
+| P1653 | Q2141 | PA | 19 | "Panama" construction regulations development control planning building standards | – | – |
+| P1654 | Q2142 | PA | 22 | "Panama" media development media literacy journalism UNESCO assessment | – | – |
+| P1655 | Q2143 | PA | 23 | "Panama" national legislation laws legal information institute gazette FAOLEX | RG-591-1B4A354263E6 | – |
+| P1656 | Q2147 | AR | 1 | "Argentina" violence prevention UNICEF child protection national action plan | RG-032-3789E1748C19 RG-032-5FC8B369E7D5 RG-032-A350464EFAD7 | RG-032-7FD9649B24C5 |
+| P1657 | Q2148 | AR | 5 | "Argentina" business incorporation companies register registration portal | – | – |
+| P1658 | Q2149 | AR | 8 | "Argentina" diplomatic missions foreign ministry embassies protocol accreditation | RG-032-2C931A7B728A RG-032-948E65BB9C5D RG-032-EE356FF29AD2 | – |
+| P1659 | Q2152 | AR | 25 | "Argentina" national climate adaptation climate change UNFCCC | RG-032-1BF50B63B42B RG-032-33C4D714CE4D RG-032-72B3F69FE1E0 RG-032-C9A5D203A399 | – |
+| P1660 | Q2153 | AR | 26 | "Argentina" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1661 | Q2154 | AR | 27 | "Argentina" labour inspection occupational safety health legislation ILO | – | – |
+| P1662 | Q2155 | AR | 28 | "Argentina" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1663 | Q2158 | BO | 4 | "Bolivia" crime trends homicide police statistics UNODC | – | – |
+| P1664 | Q2159 | BO | 5 | "Bolivia" business incorporation companies register registration portal | – | – |
+| P1665 | Q2160 | BO | 8 | "Bolivia" diplomatic missions foreign ministry embassies protocol accreditation | RG-068-D58223E022A2 | – |
+| P1666 | Q2161 | BO | 12 | "Bolivia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1667 | Q2163 | BO | 19 | "Bolivia" construction regulations development control planning building standards | – | – |
+| P1668 | Q2164 | BO | 20 | "Bolivia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1669 | Q2165 | BO | 22 | "Bolivia" media development media literacy journalism UNESCO assessment | RG-068-75C3726B9303 RG-068-7BE3759CDEDD RG-068-C5BC09714361 | – |
+| P1670 | Q2166 | BO | 23 | "Bolivia" national legislation laws legal information institute gazette FAOLEX | RG-068-5FDF941DFCA9 RG-068-6140CF6D9875 | – |
+| P1671 | Q2167 | BO | 24 | "Bolivia" demographics population statistics census report UNFPA | – | – |
+| P1672 | Q2168 | BO | 26 | "Bolivia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1673 | Q2169 | BO | 27 | "Bolivia" labour inspection occupational safety health legislation ILO | – | – |
+| P1674 | Q2173 | CL | 2 | "Chile" electoral system voting elections results IFES IPU | RG-152-36DFE8622725 RG-152-B3307FBB0E41 | – |
+| P1675 | Q2176 | CL | 8 | "Chile" diplomatic missions foreign ministry embassies protocol accreditation | RG-152-141BE7A88870 | – |
+| P1676 | Q2178 | CL | 11 | "Chile" rail transport railways sector assessment transport master plan | RG-152-27B11E97A8D9 RG-152-B307EE4B9D3F | – |
+| P1677 | Q2179 | CL | 15 | "Chile" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1678 | Q2180 | CL | 19 | "Chile" construction regulations development control planning building standards | – | – |
+| P1679 | Q2182 | CL | 26 | "Chile" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1680 | Q2185 | CO | 1 | "Colombia" violence prevention UNICEF child protection national action plan | RG-170-454C59B781FD | RG-170-1BA28DE53A9E |
+| P1681 | Q2188 | CO | 8 | "Colombia" diplomatic missions foreign ministry embassies protocol accreditation | RG-170-53DBA6F59698 | – |
+| P1682 | Q2189 | CO | 10 | "Colombia" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1683 | Q2193 | CO | 26 | "Colombia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1684 | Q2195 | EC | 1 | "Ecuador" violence prevention UNICEF child protection national action plan | RG-218-81DAD4D5F205 RG-218-EF738664F38A | RG-218-95BBB90E4779 |
+| P1685 | Q2196 | EC | 3 | "Ecuador" industrial relations trade unions collective agreements labour law ILO | RG-218-F70C0CF1ED87 | – |
+| P1686 | Q2200 | EC | 10 | "Ecuador" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1687 | Q2201 | EC | 13 | "Ecuador" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1688 | Q2202 | EC | 15 | "Ecuador" national disaster preparedness response plan emergency management IFRC | RG-218-946F0E3B0BC2 | – |
+| P1689 | Q2206 | EC | 23 | "Ecuador" national legislation laws legal information institute gazette FAOLEX | RG-218-2A0D74CE881A RG-218-946F0E3B0BC2 | – |
+| P1690 | Q2207 | EC | 25 | "Ecuador" national climate adaptation climate change UNFCCC | RG-218-485274BF86B3 RG-218-8E0A6610CC50 | – |
+| P1691 | Q2210 | EC | 29 | "Ecuador" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1692 | Q2212 | PY | 3 | "Paraguay" industrial relations trade unions collective agreements labour law ILO | RG-600-1C7E8548A0F7 | RG-600-4BC37D9F524E |
+| P1693 | Q2213 | PY | 4 | "Paraguay" crime trends homicide police statistics UNODC | – | – |
+| P1694 | Q2214 | PY | 5 | "Paraguay" business incorporation companies register registration portal | – | – |
+| P1695 | Q2216 | PY | 10 | "Paraguay" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1696 | Q2217 | PY | 11 | "Paraguay" rail transport railways sector assessment transport master plan | – | – |
+| P1697 | Q2219 | PY | 15 | "Paraguay" national disaster preparedness response plan emergency management IFRC | RG-600-32DF9785940D RG-600-F9810405681D | – |
+| P1698 | Q2224 | PY | 26 | "Paraguay" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1699 | Q2226 | PY | 28 | "Paraguay" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1700 | Q2228 | PE | 4 | "Peru" crime trends homicide police statistics UNODC | RG-604-AACCA7EB660B RG-604-E54DD1ECD693 RG-604-EA0A04D50AA9 | – |
+| P1701 | Q2229 | PE | 5 | "Peru" business incorporation companies register registration portal | – | – |
+| P1702 | Q2230 | PE | 8 | "Peru" diplomatic missions foreign ministry embassies protocol accreditation | RG-604-094BCD861CC1 RG-604-F80BB10CEF33 | – |
+| P1703 | Q2231 | PE | 12 | "Peru" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1704 | Q2234 | PE | 25 | "Peru" national climate adaptation climate change UNFCCC | RG-604-64F47E624766 RG-604-D05F5CA85109 RG-604-FAF2B5A7470D | – |
+| P1705 | Q2235 | PE | 26 | "Peru" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1706 | Q2241 | UY | 5 | "Uruguay" business incorporation companies register registration portal | – | – |
+| P1707 | Q2247 | UY | 15 | "Uruguay" national disaster preparedness response plan emergency management IFRC | RG-858-2C0468322A3E | – |
+| P1708 | Q2249 | UY | 19 | "Uruguay" construction regulations development control planning building standards | – | – |
+| P1709 | Q2253 | UY | 23 | "Uruguay" national legislation laws legal information institute gazette FAOLEX | RG-858-2C0468322A3E | – |
+| P1710 | Q2254 | UY | 25 | "Uruguay" national climate adaptation climate change UNFCCC | RG-858-03A6361E3F36 RG-858-1C7787E22636 RG-858-4B60990F097E | – |
+| P1711 | Q2255 | UY | 26 | "Uruguay" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1712 | Q2257 | UY | 29 | "Uruguay" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1713 | Q2259 | VE | 1 | "Venezuela" violence prevention UNICEF child protection national action plan | – | RG-862-689DECFD1CE9 |
+| P1714 | Q2260 | VE | 4 | "Venezuela" crime trends homicide police statistics UNODC | – | – |
+| P1715 | Q2261 | VE | 5 | "Venezuela" business incorporation companies register registration portal | – | – |
+| P1716 | Q2262 | VE | 6 | "Venezuela" legal research courts jurisprudence law reports judiciary | – | – |
+| P1717 | Q2263 | VE | 7 | "Venezuela" central bank financial sector assessment IMF banking stability | – | – |
+| P1718 | Q2264 | VE | 8 | "Venezuela" diplomatic missions foreign ministry embassies protocol accreditation | RG-862-770F0D8B49D4 RG-862-A10D86C11995 | – |
+| P1719 | Q2265 | VE | 10 | "Venezuela" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1720 | Q2266 | VE | 11 | "Venezuela" rail transport railways sector assessment transport master plan | – | – |
+| P1721 | Q2267 | VE | 13 | "Venezuela" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1722 | Q2268 | VE | 18 | "Venezuela" water supply sanitation drinking water WASH UNICEF | RG-862-AE70E6D89736 RG-862-E71E96A57561 | – |
+| P1723 | Q2269 | VE | 19 | "Venezuela" construction regulations development control planning building standards | RG-862-F8323263679B | – |
+| P1724 | Q2270 | VE | 20 | "Venezuela" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1725 | Q2271 | VE | 21 | "Venezuela" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1726 | Q2272 | VE | 22 | "Venezuela" media development media literacy journalism UNESCO assessment | – | – |
+| P1727 | Q2274 | VE | 24 | "Venezuela" demographics population statistics census report UNFPA | – | – |
+| P1728 | Q2275 | VE | 25 | "Venezuela" national climate adaptation climate change UNFCCC | RG-862-A1C2798DA8FE RG-862-C65DD0091C40 | – |
+| P1729 | Q2276 | VE | 26 | "Venezuela" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1730 | Q2277 | VE | 28 | "Venezuela" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1731 | Q2281 | ES | 11 | "Spain" rail transport railways sector assessment transport master plan | RG-724-92E6AC301278 RG-724-9FA26524E9DA | – |
+| P1732 | Q2284 | ES | 19 | "Spain" construction regulations development control planning building standards | – | – |
+| P1733 | Q2286 | ES | 22 | "Spain" media development media literacy journalism UNESCO assessment | – | – |
+| P1734 | Q2290 | MZ | 3 | "Mozambique" industrial relations trade unions collective agreements labour law ILO | – | RG-508-EB570CAAADB0 |
+| P1735 | Q2291 | MZ | 4 | "Mozambique" crime trends homicide police statistics UNODC | – | – |
+| P1736 | Q2293 | MZ | 7 | "Mozambique" central bank financial sector assessment IMF banking stability | – | – |
+| P1737 | Q2294 | MZ | 8 | "Mozambique" diplomatic missions foreign ministry embassies protocol accreditation | RG-508-017B980DC261 RG-508-AA3820985588 | – |
+| P1738 | Q2295 | MZ | 10 | "Mozambique" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1739 | Q2296 | MZ | 11 | "Mozambique" rail transport railways sector assessment transport master plan | RG-508-5A1238EFB3C5 RG-508-94CC7D7736AF | – |
+| P1740 | Q2297 | MZ | 12 | "Mozambique" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1741 | Q2298 | MZ | 13 | "Mozambique" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1742 | Q2300 | MZ | 20 | "Mozambique" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1743 | Q2302 | MZ | 22 | "Mozambique" media development media literacy journalism UNESCO assessment | – | – |
+| P1744 | Q2304 | MZ | 26 | "Mozambique" catastrophe disaster risk finance insurance protection World Bank | RG-508-16150B2B7C50 RG-508-6350B5FA509B RG-508-9CCCBED835B5 | – |
+| P1745 | Q2305 | MZ | 28 | "Mozambique" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1746 | Q2307 | AO | 2 | "Angola" electoral system voting elections results IFES IPU | RG-024-884A3477CB2E | – |
+| P1747 | Q2308 | AO | 3 | "Angola" industrial relations trade unions collective agreements labour law ILO | RG-024-69D220B8B56D | – |
+| P1748 | Q2309 | AO | 6 | "Angola" legal research courts jurisprudence law reports judiciary | – | – |
+| P1749 | Q2310 | AO | 8 | "Angola" diplomatic missions foreign ministry embassies protocol accreditation | RG-024-02C6836FDB3F RG-024-5A768B602631 RG-024-780D78EB8CB0 | – |
+| P1750 | Q2311 | AO | 10 | "Angola" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1751 | Q2313 | AO | 12 | "Angola" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1752 | Q2314 | AO | 13 | "Angola" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1753 | Q2315 | AO | 16 | "Angola" digital development broadband telecommunications country profile ITU | – | – |
+| P1754 | Q2317 | AO | 20 | "Angola" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1755 | Q2319 | AO | 22 | "Angola" media development media literacy journalism UNESCO assessment | – | – |
+| P1756 | Q2321 | AO | 28 | "Angola" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1757 | Q2322 | ST | 1 | "Sao Tome and Principe" violence prevention UNICEF child protection national action plan | RG-678-A5F5511D6174 | – |
+| P1758 | Q2323 | ST | 3 | "Sao Tome and Principe" industrial relations trade unions collective agreements labour law ILO | – | RG-678-B70CAC413CF0 |
+| P1759 | Q2324 | ST | 4 | "Sao Tome and Principe" crime trends homicide police statistics UNODC | – | – |
+| P1760 | Q2325 | ST | 7 | "Sao Tome and Principe" central bank financial sector assessment IMF banking stability | – | – |
+| P1761 | Q2326 | ST | 8 | "Sao Tome and Principe" diplomatic missions foreign ministry embassies protocol accreditation | RG-678-9EAF5565C402 | RG-024-02C6836FDB3F |
+| P1762 | Q2327 | ST | 11 | "Sao Tome and Principe" rail transport railways sector assessment transport master plan | – | – |
+| P1763 | Q2329 | ST | 13 | "Sao Tome and Principe" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1764 | Q2330 | ST | 15 | "Sao Tome and Principe" national disaster preparedness response plan emergency management IFRC | RG-678-CB8B3B66EC24 RG-678-D5BE99BF78FB | – |
+| P1765 | Q2331 | ST | 16 | "Sao Tome and Principe" digital development broadband telecommunications country profile ITU | RG-678-408A7BF678E9 RG-678-D4C893655D34 | – |
+| P1766 | Q2332 | ST | 19 | "Sao Tome and Principe" construction regulations development control planning building standards | – | – |
+| P1767 | Q2333 | ST | 20 | "Sao Tome and Principe" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1768 | Q2334 | ST | 21 | "Sao Tome and Principe" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1769 | Q2335 | ST | 22 | "Sao Tome and Principe" media development media literacy journalism UNESCO assessment | – | – |
+| P1770 | Q2336 | ST | 26 | "Sao Tome and Principe" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1771 | Q2337 | ST | 27 | "Sao Tome and Principe" labour inspection occupational safety health legislation ILO | – | – |
+| P1772 | Q2338 | ST | 28 | "Sao Tome and Principe" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1773 | Q2339 | ST | 29 | "Sao Tome and Principe" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1774 | Q2341 | CV | 3 | "Cabo Verde" industrial relations trade unions collective agreements labour law ILO | – | RG-132-3EC20547C1AB |
+| P1775 | Q2343 | CV | 5 | "Cabo Verde" business incorporation companies register registration portal | – | – |
+| P1776 | Q2344 | CV | 6 | "Cabo Verde" legal research courts jurisprudence law reports judiciary | – | – |
+| P1777 | Q2345 | CV | 8 | "Cabo Verde" diplomatic missions foreign ministry embassies protocol accreditation | RG-132-AD809E9AE7A8 | RG-132-10A0B75FFE06 |
+| P1778 | Q2346 | CV | 11 | "Cabo Verde" rail transport railways sector assessment transport master plan | – | – |
+| P1779 | Q2347 | CV | 19 | "Cabo Verde" construction regulations development control planning building standards | – | – |
+| P1780 | Q2348 | CV | 20 | "Cabo Verde" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1781 | Q2349 | CV | 21 | "Cabo Verde" misinformation rumours risk communication information integrity UNDP | RG-132-6F27C776F6A9 | – |
+| P1782 | Q2350 | CV | 22 | "Cabo Verde" media development media literacy journalism UNESCO assessment | – | – |
+| P1783 | Q2353 | CV | 26 | "Cabo Verde" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1784 | Q2355 | GW | 3 | "Guinea-Bissau" industrial relations trade unions collective agreements labour law ILO | RG-624-4FE6B5A02068 | – |
+| P1785 | Q2356 | GW | 4 | "Guinea-Bissau" crime trends homicide police statistics UNODC | – | – |
+| P1786 | Q2357 | GW | 5 | "Guinea-Bissau" business incorporation companies register registration portal | – | – |
+| P1787 | Q2358 | GW | 8 | "Guinea-Bissau" diplomatic missions foreign ministry embassies protocol accreditation | RG-624-8F3CCE76D506 | RG-624-6CB0A8761DD2 |
+| P1788 | Q2359 | GW | 10 | "Guinea-Bissau" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1789 | Q2360 | GW | 11 | "Guinea-Bissau" rail transport railways sector assessment transport master plan | – | – |
+| P1790 | Q2361 | GW | 12 | "Guinea-Bissau" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1791 | Q2362 | GW | 13 | "Guinea-Bissau" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1792 | Q2363 | GW | 15 | "Guinea-Bissau" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1793 | Q2366 | GW | 19 | "Guinea-Bissau" construction regulations development control planning building standards | – | – |
+| P1794 | Q2367 | GW | 20 | "Guinea-Bissau" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1795 | Q2368 | GW | 22 | "Guinea-Bissau" media development media literacy journalism UNESCO assessment | – | – |
+| P1796 | Q2369 | GW | 26 | "Guinea-Bissau" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1797 | Q2370 | GW | 27 | "Guinea-Bissau" labour inspection occupational safety health legislation ILO | – | – |
+| P1798 | Q2371 | GW | 28 | "Guinea-Bissau" business continuity resilience planning SMEs private sector UNDRR | RG-624-F191960F9C2F | – |
+| P1799 | Q2372 | GW | 29 | "Guinea-Bissau" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1800 | Q2373 | GW | 30 | "Guinea-Bissau" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1801 | Q2376 | BR | 5 | "Brazil" business incorporation companies register registration portal | – | – |
+| P1802 | Q2378 | BR | 8 | "Brazil" diplomatic missions foreign ministry embassies protocol accreditation | RG-076-02788EB809C1 RG-076-96A7DE4FB573 | – |
+| P1803 | Q2379 | BR | 19 | "Brazil" construction regulations development control planning building standards | RG-076-1452FDCB733D | – |
+| P1804 | Q2381 | BR | 22 | "Brazil" media development media literacy journalism UNESCO assessment | RG-076-104380B5B287 RG-076-F6F010C0D767 | – |
+| P1805 | Q2382 | BR | 26 | "Brazil" catastrophe disaster risk finance insurance protection World Bank | RG-076-6FD4A59942E6 | – |
+| P1806 | Q2384 | BR | 29 | "Brazil" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1807 | Q2385 | TL | 2 | "Timor-Leste" electoral system voting elections results IFES IPU | RG-626-8B09160F6F83 RG-626-B14339B27F21 RG-626-C5E5CAD859D4 RG-626-D3B4228FE66E | – |
+| P1808 | Q2386 | TL | 3 | "Timor-Leste" industrial relations trade unions collective agreements labour law ILO | RG-626-7FAC1E071521 RG-626-E2AE656171D1 | RG-626-D18593A3391D |
+| P1809 | Q2387 | TL | 4 | "Timor-Leste" crime trends homicide police statistics UNODC | – | – |
+| P1810 | Q2388 | TL | 7 | "Timor-Leste" central bank financial sector assessment IMF banking stability | – | – |
+| P1811 | Q2389 | TL | 11 | "Timor-Leste" rail transport railways sector assessment transport master plan | – | – |
+| P1812 | Q2390 | TL | 17 | "Timor-Leste" trade facilitation customs logistics import clearance WTO | RG-626-32AC3D19DB08 RG-626-66D1A6EC5A45 RG-626-A06CAB242F80 | – |
+| P1813 | Q2392 | TL | 20 | "Timor-Leste" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1814 | Q2393 | TL | 21 | "Timor-Leste" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1815 | Q2394 | TL | 22 | "Timor-Leste" media development media literacy journalism UNESCO assessment | RG-626-03A7CA1E4280 | – |
+| P1816 | Q2395 | TL | 23 | "Timor-Leste" national legislation laws legal information institute gazette FAOLEX | RG-626-79EF8BDECE3C RG-626-F71311C7C227 | – |
+| P1817 | Q2396 | TL | 26 | "Timor-Leste" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1818 | Q2399 | PT | 8 | "Portugal" diplomatic missions foreign ministry embassies protocol accreditation | RG-132-10A0B75FFE06 | – |
+| P1819 | Q2400 | PT | 10 | "Portugal" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1820 | Q2401 | PT | 11 | "Portugal" rail transport railways sector assessment transport master plan | – | – |
+| P1821 | Q2403 | PT | 18 | "Portugal" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1822 | Q2407 | PT | 26 | "Portugal" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1823 | Q2409 | PT | 28 | "Portugal" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1824 | Q2411 | EG | 4 | "Egypt" crime trends homicide police statistics UNODC | – | – |
+| P1825 | Q2413 | EG | 7 | "Egypt" central bank financial sector assessment IMF banking stability | – | – |
+| P1826 | Q2416 | EG | 29 | "Egypt" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1827 | Q2417 | LY | 3 | "Libya" industrial relations trade unions collective agreements labour law ILO | RG-434-4E8FE12463A4 RG-434-5278200481B5 | RG-434-12FC3AA61BD8 |
+| P1828 | Q2418 | LY | 4 | "Libya" crime trends homicide police statistics UNODC | – | – |
+| P1829 | Q2420 | LY | 8 | "Libya" diplomatic missions foreign ministry embassies protocol accreditation | RG-434-2307CA1653C1 | RG-434-549E73BFF76C |
+| P1830 | Q2424 | LY | 20 | "Libya" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1831 | Q2425 | LY | 22 | "Libya" media development media literacy journalism UNESCO assessment | RG-434-D49B2F855C7F | – |
+| P1832 | Q2426 | LY | 26 | "Libya" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1833 | Q2429 | SD | 1 | "Sudan" violence prevention UNICEF child protection national action plan | RG-729-0E3544976B47 RG-729-B42951D47F72 | – |
+| P1834 | Q2430 | SD | 4 | "Sudan" crime trends homicide police statistics UNODC | – | – |
+| P1835 | Q2432 | SD | 8 | "Sudan" diplomatic missions foreign ministry embassies protocol accreditation | RG-729-0EA64C359BD7 | – |
+| P1836 | Q2433 | SD | 12 | "Sudan" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1837 | Q2434 | SD | 13 | "Sudan" environmental assessment pollution monitoring state of environment UN | RG-729-4AED9A95C33F RG-729-BFAABB33FB94 | – |
+| P1838 | Q2435 | SD | 17 | "Sudan" trade facilitation customs logistics import clearance WTO | RG-729-9C604E945F06 | – |
+| P1839 | Q2436 | SD | 19 | "Sudan" construction regulations development control planning building standards | – | – |
+| P1840 | Q2437 | SD | 20 | "Sudan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1841 | Q2438 | SD | 21 | "Sudan" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1842 | Q2439 | SD | 22 | "Sudan" media development media literacy journalism UNESCO assessment | RG-729-10CBE5D4AA2E RG-729-99194E72275C | – |
+| P1843 | Q2441 | SD | 28 | "Sudan" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1844 | Q2442 | SD | 29 | "Sudan" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-729-0D5696A07A49 RG-729-1D4D389DEC39 | – |
+| P1845 | Q2444 | EH | 1 | "Western Sahara" violence prevention UNICEF child protection national action plan | – | – |
+| P1846 | Q2445 | EH | 2 | "Western Sahara" electoral system voting elections results IFES IPU | – | – |
+| P1847 | Q2446 | EH | 3 | "Western Sahara" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1848 | Q2447 | EH | 4 | "Western Sahara" crime trends homicide police statistics UNODC | – | – |
+| P1849 | Q2448 | EH | 5 | "Western Sahara" business incorporation companies register registration portal | – | – |
+| P1850 | Q2449 | EH | 6 | "Western Sahara" legal research courts jurisprudence law reports judiciary | – | – |
+| P1851 | Q2450 | EH | 7 | "Western Sahara" central bank financial sector assessment IMF banking stability | – | – |
+| P1852 | Q2451 | EH | 8 | "Western Sahara" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-504-C9D6F3C7259A |
+| P1853 | Q2452 | EH | 11 | "Western Sahara" rail transport railways sector assessment transport master plan | – | – |
+| P1854 | Q2453 | EH | 12 | "Western Sahara" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1855 | Q2454 | EH | 13 | "Western Sahara" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1856 | Q2455 | EH | 14 | "Western Sahara" health security epidemiology WHO country cooperation strategy | – | – |
+| P1857 | Q2456 | EH | 15 | "Western Sahara" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1858 | Q2457 | EH | 16 | "Western Sahara" digital development broadband telecommunications country profile ITU | – | – |
+| P1859 | Q2458 | EH | 18 | "Western Sahara" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1860 | Q2459 | EH | 19 | "Western Sahara" construction regulations development control planning building standards | – | – |
+| P1861 | Q2460 | EH | 20 | "Western Sahara" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1862 | Q2461 | EH | 21 | "Western Sahara" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1863 | Q2462 | EH | 22 | "Western Sahara" media development media literacy journalism UNESCO assessment | – | – |
+| P1864 | Q2464 | EH | 26 | "Western Sahara" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1865 | Q2465 | EH | 27 | "Western Sahara" labour inspection occupational safety health legislation ILO | – | – |
+| P1866 | Q2466 | EH | 28 | "Western Sahara" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1867 | Q2467 | EH | 29 | "Western Sahara" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1868 | Q2468 | EH | 30 | "Western Sahara" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P1869 | Q2469 | MR | 1 | "Mauritania" violence prevention UNICEF child protection national action plan | RG-478-32A2444F1D1C | RG-478-33FB2FD54049 |
+| P1870 | Q2471 | MR | 4 | "Mauritania" crime trends homicide police statistics UNODC | – | – |
+| P1871 | Q2472 | MR | 5 | "Mauritania" business incorporation companies register registration portal | – | – |
+| P1872 | Q2474 | MR | 10 | "Mauritania" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1873 | Q2475 | MR | 11 | "Mauritania" rail transport railways sector assessment transport master plan | RG-478-3802EB80227B | – |
+| P1874 | Q2477 | MR | 13 | "Mauritania" environmental assessment pollution monitoring state of environment UN | RG-478-56EC4E3E59FB RG-478-A2A5A3F4E18C | – |
+| P1875 | Q2478 | MR | 15 | "Mauritania" national disaster preparedness response plan emergency management IFRC | – | – |
+| P1876 | Q2480 | MR | 20 | "Mauritania" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1877 | Q2481 | MR | 21 | "Mauritania" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1878 | Q2484 | MR | 28 | "Mauritania" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1879 | Q2485 | MR | 29 | "Mauritania" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1880 | Q2486 | BH | 2 | "Bahrain" electoral system voting elections results IFES IPU | RG-048-93A17B892EAC | – |
+| P1881 | Q2487 | BH | 3 | "Bahrain" industrial relations trade unions collective agreements labour law ILO | DX-729-FEF29D190BA RG-048-7C35CC9F3902 RG-048-B621D64590FC RG-048-EAF654154767 | – |
+| P1882 | Q2488 | BH | 4 | "Bahrain" crime trends homicide police statistics UNODC | – | – |
+| P1883 | Q2491 | BH | 13 | "Bahrain" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1884 | Q2493 | BH | 20 | "Bahrain" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1885 | Q2494 | BH | 22 | "Bahrain" media development media literacy journalism UNESCO assessment | – | – |
+| P1886 | Q2495 | BH | 24 | "Bahrain" demographics population statistics census report UNFPA | RG-048-A6D6164F79BB | – |
+| P1887 | Q2496 | BH | 26 | "Bahrain" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1888 | Q2497 | BH | 28 | "Bahrain" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1889 | Q2499 | IQ | 1 | "Iraq" violence prevention UNICEF child protection national action plan | RG-368-3FF4528CA57C | RG-368-CDE96ED11587 |
+| P1890 | Q2500 | IQ | 4 | "Iraq" crime trends homicide police statistics UNODC | – | – |
+| P1891 | Q2501 | IQ | 5 | "Iraq" business incorporation companies register registration portal | – | – |
+| P1892 | Q2502 | IQ | 6 | "Iraq" legal research courts jurisprudence law reports judiciary | – | – |
+| P1893 | Q2503 | IQ | 8 | "Iraq" diplomatic missions foreign ministry embassies protocol accreditation | RG-368-076DFBFC1A08 RG-368-BDFEECEC31A2 | – |
+| P1894 | Q2504 | IQ | 12 | "Iraq" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1895 | Q2507 | IQ | 20 | "Iraq" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1896 | Q2509 | IQ | 25 | "Iraq" national climate adaptation climate change UNFCCC | RG-368-43EEF9A63345 RG-368-48E9038A8F12 RG-368-6048B5782F9A RG-368-69CCF7F0FB05 | – |
+| P1897 | Q2510 | IQ | 28 | "Iraq" business continuity resilience planning SMEs private sector UNDRR | RG-368-28CDB36AA969 RG-368-5035D8DA4A41 RG-368-A92EF0FE9F8B | – |
+| P1898 | Q2511 | IQ | 29 | "Iraq" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1899 | Q2512 | JO | 1 | "Jordan" violence prevention UNICEF child protection national action plan | RG-400-827D45F02233 RG-400-8DD765BBEAEC RG-400-D5A525FFF1E7 | RG-400-BD7387A73FF8 |
+| P1900 | Q2513 | JO | 2 | "Jordan" electoral system voting elections results IFES IPU | RG-400-06BEA0345E78 RG-400-268744655E21 RG-400-77109837F514 | – |
+| P1901 | Q2514 | JO | 5 | "Jordan" business incorporation companies register registration portal | RG-400-DFE30EDE64FD | – |
+| P1902 | Q2515 | JO | 6 | "Jordan" legal research courts jurisprudence law reports judiciary | – | – |
+| P1903 | Q2516 | JO | 8 | "Jordan" diplomatic missions foreign ministry embassies protocol accreditation | RG-400-DD338AB47530 RG-400-F4B15D015949 | – |
+| P1904 | Q2517 | JO | 12 | "Jordan" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1905 | Q2519 | JO | 19 | "Jordan" construction regulations development control planning building standards | – | – |
+| P1906 | Q2520 | JO | 20 | "Jordan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1907 | Q2521 | JO | 25 | "Jordan" national climate adaptation climate change UNFCCC | RG-400-11CCD391F7FC RG-400-304EC0446970 RG-400-4792D60571B3 RG-400-57AF4F4B43FA RG-400-59D2F10CAE91 RG-400-63A090238008 RG-400-8517A4918FE4 RG-400-A72DFC5ADF7C RG-400-AF3F8F29F5A4 RG-400-B6C51BC8DFE8 RG-400-D278C242AF0F | – |
+| P1908 | Q2522 | JO | 29 | "Jordan" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1909 | Q2524 | KW | 4 | "Kuwait" crime trends homicide police statistics UNODC | – | – |
+| P1910 | Q2527 | KW | 10 | "Kuwait" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1911 | Q2528 | KW | 11 | "Kuwait" rail transport railways sector assessment transport master plan | – | – |
+| P1912 | Q2529 | KW | 12 | "Kuwait" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1913 | Q2530 | KW | 19 | "Kuwait" construction regulations development control planning building standards | – | – |
+| P1914 | Q2531 | KW | 20 | "Kuwait" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1915 | Q2532 | KW | 21 | "Kuwait" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1916 | Q2533 | KW | 22 | "Kuwait" media development media literacy journalism UNESCO assessment | – | – |
+| P1917 | Q2534 | KW | 23 | "Kuwait" national legislation laws legal information institute gazette FAOLEX | RG-414-5E0BEA39AEEC RG-414-90FCFB9DCB14 RG-414-CA017357B015 | – |
+| P1918 | Q2536 | KW | 29 | "Kuwait" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1919 | Q2537 | LB | 1 | "Lebanon" violence prevention UNICEF child protection national action plan | RG-422-EA08BD81B2E1 | RG-422-D5A5A42A25BE |
+| P1920 | Q2538 | LB | 3 | "Lebanon" industrial relations trade unions collective agreements labour law ILO | – | RG-422-53EEFC946BB6 |
+| P1921 | Q2539 | LB | 4 | "Lebanon" crime trends homicide police statistics UNODC | – | – |
+| P1922 | Q2541 | LB | 10 | "Lebanon" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1923 | Q2542 | LB | 11 | "Lebanon" rail transport railways sector assessment transport master plan | – | – |
+| P1924 | Q2544 | LB | 13 | "Lebanon" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1925 | Q2545 | LB | 20 | "Lebanon" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1926 | Q2547 | LB | 24 | "Lebanon" demographics population statistics census report UNFPA | – | – |
+| P1927 | Q2549 | LB | 26 | "Lebanon" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1928 | Q2551 | OM | 1 | "Oman" violence prevention UNICEF child protection national action plan | RG-512-2D35D151B4DA | RG-512-54579390A658 |
+| P1929 | Q2552 | OM | 2 | "Oman" electoral system voting elections results IFES IPU | RG-512-5F83E50E9D5A RG-512-CCF88D438989 RG-512-E51E624B80AF | – |
+| P1930 | Q2553 | OM | 3 | "Oman" industrial relations trade unions collective agreements labour law ILO | RG-512-3E212DDEBCFB RG-512-8E4283833CBE | – |
+| P1931 | Q2556 | OM | 8 | "Oman" diplomatic missions foreign ministry embassies protocol accreditation | RG-512-40E6AD9FFC3F RG-512-BA9E3D2DB25B | – |
+| P1932 | Q2557 | OM | 11 | "Oman" rail transport railways sector assessment transport master plan | RG-512-3377A781C83B | – |
+| P1933 | Q2558 | OM | 12 | "Oman" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1934 | Q2559 | OM | 20 | "Oman" public events licence festival safety permit sports gatherings guidelines | RG-512-C74034A68537 | – |
+| P1935 | Q2560 | OM | 21 | "Oman" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1936 | Q2561 | OM | 22 | "Oman" media development media literacy journalism UNESCO assessment | – | – |
+| P1937 | Q2563 | OM | 26 | "Oman" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1938 | Q2565 | OM | 29 | "Oman" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1939 | Q2566 | QA | 1 | "Qatar" violence prevention UNICEF child protection national action plan | – | – |
+| P1940 | Q2567 | QA | 4 | "Qatar" crime trends homicide police statistics UNODC | – | – |
+| P1941 | Q2568 | QA | 5 | "Qatar" business incorporation companies register registration portal | – | – |
+| P1942 | Q2571 | QA | 12 | "Qatar" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1943 | Q2572 | QA | 13 | "Qatar" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1944 | Q2573 | QA | 15 | "Qatar" national disaster preparedness response plan emergency management IFRC | RG-634-2DBB68A76FD6 | – |
+| P1945 | Q2574 | QA | 18 | "Qatar" water supply sanitation drinking water WASH UNICEF | – | – |
+| P1946 | Q2576 | QA | 21 | "Qatar" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1947 | Q2577 | QA | 24 | "Qatar" demographics population statistics census report UNFPA | – | – |
+| P1948 | Q2578 | QA | 26 | "Qatar" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1949 | Q2581 | SA | 4 | "Saudi Arabia" crime trends homicide police statistics UNODC | – | – |
+| P1950 | Q2582 | SA | 8 | "Saudi Arabia" diplomatic missions foreign ministry embassies protocol accreditation | RG-682-40F76E93BDBE RG-682-C17384225E72 | – |
+| P1951 | Q2585 | SA | 20 | "Saudi Arabia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1952 | Q2586 | SA | 22 | "Saudi Arabia" media development media literacy journalism UNESCO assessment | – | – |
+| P1953 | Q2588 | SA | 29 | "Saudi Arabia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P1954 | Q2589 | PS | 1 | "Palestine" violence prevention UNICEF child protection national action plan | RG-275-A2A6868F1D23 | RG-275-FB55213F2CA5 |
+| P1955 | Q2590 | PS | 3 | "Palestine" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P1956 | Q2591 | PS | 4 | "Palestine" crime trends homicide police statistics UNODC | – | – |
+| P1957 | Q2592 | PS | 5 | "Palestine" business incorporation companies register registration portal | – | – |
+| P1958 | Q2593 | PS | 8 | "Palestine" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P1959 | Q2594 | PS | 11 | "Palestine" rail transport railways sector assessment transport master plan | – | – |
+| P1960 | Q2596 | PS | 13 | "Palestine" environmental assessment pollution monitoring state of environment UN | RG-275-9715BF293C97 RG-275-B4664CE99335 | – |
+| P1961 | Q2597 | PS | 19 | "Palestine" construction regulations development control planning building standards | – | – |
+| P1962 | Q2598 | PS | 20 | "Palestine" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1963 | Q2600 | PS | 26 | "Palestine" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1964 | Q2601 | PS | 28 | "Palestine" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1965 | Q2603 | SY | 3 | "Syria" industrial relations trade unions collective agreements labour law ILO | – | DX-760-40BB286743B |
+| P1966 | Q2604 | SY | 4 | "Syria" crime trends homicide police statistics UNODC | – | – |
+| P1967 | Q2605 | SY | 5 | "Syria" business incorporation companies register registration portal | – | – |
+| P1968 | Q2607 | SY | 8 | "Syria" diplomatic missions foreign ministry embassies protocol accreditation | RG-760-12E85F930F53 | RG-760-FC3385B886D8 |
+| P1969 | Q2608 | SY | 10 | "Syria" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1970 | Q2610 | SY | 13 | "Syria" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1971 | Q2612 | SY | 19 | "Syria" construction regulations development control planning building standards | – | – |
+| P1972 | Q2614 | SY | 21 | "Syria" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1973 | Q2615 | SY | 22 | "Syria" media development media literacy journalism UNESCO assessment | RG-760-91CA196AEE29 RG-760-A3C5BD03997F | – |
+| P1974 | Q2616 | SY | 23 | "Syria" national legislation laws legal information institute gazette FAOLEX | RG-760-6A51A16472C9 | – |
+| P1975 | Q2617 | SY | 24 | "Syria" demographics population statistics census report UNFPA | – | – |
+| P1976 | Q2618 | SY | 25 | "Syria" national climate adaptation climate change UNFCCC | RG-760-43A59F166696 RG-760-A01F71A8C84C | – |
+| P1977 | Q2619 | SY | 26 | "Syria" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1978 | Q2620 | SY | 28 | "Syria" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P1979 | Q2624 | AE | 4 | "United Arab Emirates" crime trends homicide police statistics UNODC | – | – |
+| P1980 | Q2626 | AE | 7 | "United Arab Emirates" central bank financial sector assessment IMF banking stability | – | – |
+| P1981 | Q2628 | AE | 10 | "United Arab Emirates" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1982 | Q2629 | AE | 11 | "United Arab Emirates" rail transport railways sector assessment transport master plan | – | – |
+| P1983 | Q2630 | AE | 12 | "United Arab Emirates" critical infrastructure resilient transport utilities World Bank | – | – |
+| P1984 | Q2631 | AE | 19 | "United Arab Emirates" construction regulations development control planning building standards | RG-784-932301072004 | – |
+| P1985 | Q2634 | AE | 22 | "United Arab Emirates" media development media literacy journalism UNESCO assessment | – | – |
+| P1986 | Q2635 | AE | 25 | "United Arab Emirates" national climate adaptation climate change UNFCCC | RG-784-388FFEAE0166 RG-784-D130988FB6CB | – |
+| P1987 | Q2636 | AE | 26 | "United Arab Emirates" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P1988 | Q2638 | YE | 1 | "Yemen" violence prevention UNICEF child protection national action plan | RG-887-0D9E95748EE7 | RG-887-14C74CF543CE |
+| P1989 | Q2639 | YE | 2 | "Yemen" electoral system voting elections results IFES IPU | RG-887-20203497B27B RG-887-AD2FFF3D0E72 | – |
+| P1990 | Q2641 | YE | 4 | "Yemen" crime trends homicide police statistics UNODC | – | – |
+| P1991 | Q2642 | YE | 8 | "Yemen" diplomatic missions foreign ministry embassies protocol accreditation | RG-887-2B54558D9D31 RG-887-3EA71024902A | – |
+| P1992 | Q2643 | YE | 10 | "Yemen" port operations shipping authority maritime transport UNCTAD | – | – |
+| P1993 | Q2644 | YE | 11 | "Yemen" rail transport railways sector assessment transport master plan | – | – |
+| P1994 | Q2646 | YE | 13 | "Yemen" environmental assessment pollution monitoring state of environment UN | – | – |
+| P1995 | Q2647 | YE | 16 | "Yemen" digital development broadband telecommunications country profile ITU | DX-887-30FFEA01248 | – |
+| P1996 | Q2648 | YE | 19 | "Yemen" construction regulations development control planning building standards | – | – |
+| P1997 | Q2649 | YE | 20 | "Yemen" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P1998 | Q2650 | YE | 21 | "Yemen" misinformation rumours risk communication information integrity UNDP | – | – |
+| P1999 | Q2651 | YE | 26 | "Yemen" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2000 | Q2652 | YE | 28 | "Yemen" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2001 | Q2653 | YE | 29 | "Yemen" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-887-177D48951284 | – |
+| P2002 | Q2654 | NL | 4 | "Netherlands" crime trends homicide police statistics UNODC | – | – |
+| P2003 | Q2657 | NL | 8 | "Netherlands" diplomatic missions foreign ministry embassies protocol accreditation | RG-533-B9CE9FAEDF50 | – |
+| P2004 | Q2659 | NL | 15 | "Netherlands" national disaster preparedness response plan emergency management IFRC | RG-528-40F2F78DF1D9 | – |
+| P2005 | Q2660 | NL | 16 | "Netherlands" digital development broadband telecommunications country profile ITU | RG-528-F628FBE83BA2 | – |
+| P2006 | Q2664 | NL | 24 | "Netherlands" demographics population statistics census report UNFPA | – | – |
+| P2007 | Q2665 | NL | 25 | "Netherlands" national climate adaptation climate change UNFCCC | RG-528-B3040D984134 RG-528-D36218F57C26 | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P2008 | Q2666 | NL | 26 | "Netherlands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2009 | Q2667 | NL | 28 | "Netherlands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2010 | Q2668 | NL | 29 | "Netherlands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-528-7AB3F6F7C7AF | – |
+| P2011 | Q2669 | AW | 1 | "Aruba" violence prevention UNICEF child protection national action plan | – | – |
+| P2012 | Q2671 | AW | 3 | "Aruba" industrial relations trade unions collective agreements labour law ILO | – | RG-533-D5AE10851618 |
+| P2013 | Q2672 | AW | 4 | "Aruba" crime trends homicide police statistics UNODC | – | – |
+| P2014 | Q2673 | AW | 5 | "Aruba" business incorporation companies register registration portal | RG-533-159D8FDA1B3F RG-533-FE870AC6618F | – |
+| P2015 | Q2674 | AW | 6 | "Aruba" legal research courts jurisprudence law reports judiciary | RG-533-28E60540A09D | – |
+| P2016 | Q2676 | AW | 8 | "Aruba" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-533-B9CE9FAEDF50 |
+| P2017 | Q2677 | AW | 11 | "Aruba" rail transport railways sector assessment transport master plan | – | – |
+| P2018 | Q2679 | AW | 13 | "Aruba" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2019 | Q2682 | AW | 18 | "Aruba" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2020 | Q2684 | AW | 20 | "Aruba" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2021 | Q2685 | AW | 21 | "Aruba" misinformation rumours risk communication information integrity UNDP | RG-533-705926D5B431 | – |
+| P2022 | Q2686 | AW | 22 | "Aruba" media development media literacy journalism UNESCO assessment | – | – |
+| P2023 | Q2688 | AW | 24 | "Aruba" demographics population statistics census report UNFPA | – | – |
+| P2024 | Q2689 | AW | 26 | "Aruba" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2025 | Q2690 | AW | 27 | "Aruba" labour inspection occupational safety health legislation ILO | – | – |
+| P2026 | Q2691 | AW | 28 | "Aruba" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2027 | Q2695 | BQ | 2 | "Bonaire" electoral system voting elections results IFES IPU | – | – |
+| P2028 | Q2696 | BQ | 3 | "Bonaire" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P2029 | Q2697 | BQ | 4 | "Bonaire" crime trends homicide police statistics UNODC | – | – |
+| P2030 | Q2698 | BQ | 5 | "Bonaire" business incorporation companies register registration portal | – | – |
+| P2031 | Q2699 | BQ | 6 | "Bonaire" legal research courts jurisprudence law reports judiciary | – | – |
+| P2032 | Q2700 | BQ | 7 | "Bonaire" central bank financial sector assessment IMF banking stability | – | – |
+| P2033 | Q2701 | BQ | 8 | "Bonaire" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-533-B9CE9FAEDF50 |
+| P2034 | Q2702 | BQ | 11 | "Bonaire" rail transport railways sector assessment transport master plan | – | – |
+| P2035 | Q2704 | BQ | 13 | "Bonaire" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2036 | Q2705 | BQ | 15 | "Bonaire" national disaster preparedness response plan emergency management IFRC | – | – |
+| P2037 | Q2707 | BQ | 17 | "Bonaire" trade facilitation customs logistics import clearance WTO | – | – |
+| P2038 | Q2708 | BQ | 19 | "Bonaire" construction regulations development control planning building standards | – | – |
+| P2039 | Q2709 | BQ | 20 | "Bonaire" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2040 | Q2710 | BQ | 21 | "Bonaire" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2041 | Q2711 | BQ | 22 | "Bonaire" media development media literacy journalism UNESCO assessment | – | – |
+| P2042 | Q2713 | BQ | 24 | "Bonaire" demographics population statistics census report UNFPA | – | – |
+| P2043 | Q2715 | BQ | 26 | "Bonaire" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2044 | Q2716 | BQ | 27 | "Bonaire" labour inspection occupational safety health legislation ILO | – | – |
+| P2045 | Q2717 | BQ | 28 | "Bonaire" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2046 | Q2718 | BQ | 30 | "Bonaire" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P2047 | Q2719 | CW | 1 | "Curaçao" violence prevention UNICEF child protection national action plan | – | – |
+| P2048 | Q2720 | CW | 3 | "Curaçao" industrial relations trade unions collective agreements labour law ILO | – | RG-531-CEE8D0ECBCB4 |
+| P2049 | Q2721 | CW | 4 | "Curaçao" crime trends homicide police statistics UNODC | – | – |
+| P2050 | Q2723 | CW | 6 | "Curaçao" legal research courts jurisprudence law reports judiciary | – | – |
+| P2051 | Q2724 | CW | 8 | "Curaçao" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-533-B9CE9FAEDF50 |
+| P2052 | Q2725 | CW | 11 | "Curaçao" rail transport railways sector assessment transport master plan | – | – |
+| P2053 | Q2726 | CW | 12 | "Curaçao" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2054 | Q2727 | CW | 13 | "Curaçao" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2055 | Q2730 | CW | 16 | "Curaçao" digital development broadband telecommunications country profile ITU | – | – |
+| P2056 | Q2731 | CW | 18 | "Curaçao" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2057 | Q2732 | CW | 19 | "Curaçao" construction regulations development control planning building standards | – | – |
+| P2058 | Q2734 | CW | 21 | "Curaçao" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2059 | Q2735 | CW | 22 | "Curaçao" media development media literacy journalism UNESCO assessment | RG-531-F3F93E1D956A | – |
+| P2060 | Q2737 | CW | 24 | "Curaçao" demographics population statistics census report UNFPA | – | – |
+| P2061 | Q2738 | CW | 26 | "Curaçao" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2062 | Q2739 | CW | 27 | "Curaçao" labour inspection occupational safety health legislation ILO | – | – |
+| P2063 | Q2740 | SR | 1 | "Suriname" violence prevention UNICEF child protection national action plan | – | RG-740-71B3A2E33400 |
+| P2064 | Q2741 | SR | 4 | "Suriname" crime trends homicide police statistics UNODC | RG-740-04FF3727C669 RG-740-57CD5D20D331 | – |
+| P2065 | Q2742 | SR | 5 | "Suriname" business incorporation companies register registration portal | – | – |
+| P2066 | Q2745 | SR | 8 | "Suriname" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-328-23F63407165F |
+| P2067 | Q2746 | SR | 10 | "Suriname" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2068 | Q2747 | SR | 11 | "Suriname" rail transport railways sector assessment transport master plan | – | – |
+| P2069 | Q2748 | SR | 13 | "Suriname" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2070 | Q2749 | SR | 15 | "Suriname" national disaster preparedness response plan emergency management IFRC | RG-740-2FC205971984 RG-740-74B143E4655B RG-740-760F174D6C96 RG-740-CB4FD3083F76 | – |
+| P2071 | Q2751 | SR | 20 | "Suriname" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2072 | Q2752 | SR | 21 | "Suriname" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2073 | Q2755 | SR | 28 | "Suriname" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2074 | Q2757 | AT | 3 | "Austria" industrial relations trade unions collective agreements labour law ILO | RG-040-ECA68CE3EE93 | RG-040-14E84CE74473 |
+| P2075 | Q2759 | AT | 7 | "Austria" central bank financial sector assessment IMF banking stability | RG-040-035479FB428E RG-040-03D40BDD81AD RG-040-A2389D1CD38F RG-040-F0E75239BBC1 | – |
+| P2076 | Q2760 | AT | 10 | "Austria" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2077 | Q2762 | AT | 19 | "Austria" construction regulations development control planning building standards | – | – |
+| P2078 | Q2765 | AT | 26 | "Austria" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2079 | Q2766 | AT | 29 | "Austria" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2080 | Q2768 | DE | 2 | "Germany" electoral system voting elections results IFES IPU | RG-276-479B2ABE76D9 | – |
+| P2081 | Q2769 | DE | 4 | "Germany" crime trends homicide police statistics UNODC | – | – |
+| P2082 | Q2771 | DE | 8 | "Germany" diplomatic missions foreign ministry embassies protocol accreditation | RG-276-8D63FB0B98E2 | – |
+| P2083 | Q2772 | DE | 11 | "Germany" rail transport railways sector assessment transport master plan | RG-276-5014C39677EF | – |
+| P2084 | Q2779 | DE | 25 | "Germany" national climate adaptation climate change UNFCCC | RG-276-4E1341AE0642 RG-276-6AFE4359D6EE | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P2085 | Q2780 | DE | 26 | "Germany" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2086 | Q2781 | DE | 28 | "Germany" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2087 | Q2782 | LI | 3 | "Liechtenstein" industrial relations trade unions collective agreements labour law ILO | RG-438-5DDEDE5326F0 | – |
+| P2088 | Q2783 | LI | 4 | "Liechtenstein" crime trends homicide police statistics UNODC | – | – |
+| P2089 | Q2787 | LI | 11 | "Liechtenstein" rail transport railways sector assessment transport master plan | – | – |
+| P2090 | Q2789 | LI | 13 | "Liechtenstein" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2091 | Q2790 | LI | 16 | "Liechtenstein" digital development broadband telecommunications country profile ITU | DX-438-067CD11CF27 | – |
+| P2092 | Q2791 | LI | 17 | "Liechtenstein" trade facilitation customs logistics import clearance WTO | RG-438-08CBB8F72357 | – |
+| P2093 | Q2793 | LI | 19 | "Liechtenstein" construction regulations development control planning building standards | RG-438-F5B9B216F8CA | – |
+| P2094 | Q2794 | LI | 20 | "Liechtenstein" public events licence festival safety permit sports gatherings guidelines | RG-438-9E8B6F21F458 | – |
+| P2095 | Q2799 | LI | 26 | "Liechtenstein" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2096 | Q2802 | CH | 2 | "Switzerland" electoral system voting elections results IFES IPU | RG-756-0806103F3AEE RG-756-D244FFD1A982 RG-756-DE6232F66784 | – |
+| P2097 | Q2805 | CH | 10 | "Switzerland" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2098 | Q2807 | CH | 19 | "Switzerland" construction regulations development control planning building standards | – | – |
+| P2099 | Q2810 | CH | 23 | "Switzerland" national legislation laws legal information institute gazette FAOLEX | RG-756-0F25CEF240C7 RG-756-1E1E004D302E RG-756-AF01F0464E43 | – |
+| P2100 | Q2811 | CH | 25 | "Switzerland" national climate adaptation climate change UNFCCC | RG-756-266DDECA0EE0 RG-756-2C096C2F2153 RG-756-64D38CBD2EAF RG-756-6BE8A4B2CCF0 RG-756-78736D6F3395 RG-756-BCD0691CC753 RG-756-D14F1D539E07 RG-756-F176501FFD76 | – |
+| P2101 | Q2812 | CH | 26 | "Switzerland" catastrophe disaster risk finance insurance protection World Bank | RG-756-4AB2C04EB7D6 | – |
+| P2102 | Q2815 | KZ | 3 | "Kazakhstan" industrial relations trade unions collective agreements labour law ILO | RG-398-0FD6E8CB94E4 RG-398-1ACD97D132E8 | – |
+| P2103 | Q2818 | KZ | 6 | "Kazakhstan" legal research courts jurisprudence law reports judiciary | – | – |
+| P2104 | Q2823 | KZ | 20 | "Kazakhstan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2105 | Q2824 | KZ | 21 | "Kazakhstan" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2106 | Q2826 | KZ | 28 | "Kazakhstan" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2107 | Q2829 | KG | 5 | "Kyrgyzstan" business incorporation companies register registration portal | – | – |
+| P2108 | Q2830 | KG | 7 | "Kyrgyzstan" central bank financial sector assessment IMF banking stability | – | – |
+| P2109 | Q2831 | KG | 8 | "Kyrgyzstan" diplomatic missions foreign ministry embassies protocol accreditation | RG-417-7F4491411837 | – |
+| P2110 | Q2833 | KG | 12 | "Kyrgyzstan" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2111 | Q2834 | KG | 13 | "Kyrgyzstan" environmental assessment pollution monitoring state of environment UN | RG-417-5150F30C458A RG-417-B5748F2D04B7 | – |
+| P2112 | Q2837 | KG | 20 | "Kyrgyzstan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2113 | Q2838 | KG | 21 | "Kyrgyzstan" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2114 | Q2841 | KG | 26 | "Kyrgyzstan" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2115 | Q2842 | KG | 27 | "Kyrgyzstan" labour inspection occupational safety health legislation ILO | – | – |
+| P2116 | Q2843 | KG | 28 | "Kyrgyzstan" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2117 | Q2844 | KG | 29 | "Kyrgyzstan" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2118 | Q2845 | KG | 30 | "Kyrgyzstan" digital transformation artificial intelligence readiness strategy UNDP | RG-417-255F46F81EBC RG-417-41F9C6257171 RG-417-7734C57DF424 | – |
+| P2119 | Q2846 | TJ | 1 | "Tajikistan" violence prevention UNICEF child protection national action plan | RG-762-340C5F3B67AC RG-762-9295E385DAD1 RG-762-DE39D5155F73 | – |
+| P2120 | Q2847 | TJ | 3 | "Tajikistan" industrial relations trade unions collective agreements labour law ILO | RG-762-84B4129AA8C6 | – |
+| P2121 | Q2848 | TJ | 4 | "Tajikistan" crime trends homicide police statistics UNODC | – | – |
+| P2122 | Q2849 | TJ | 5 | "Tajikistan" business incorporation companies register registration portal | – | – |
+| P2123 | Q2850 | TJ | 11 | "Tajikistan" rail transport railways sector assessment transport master plan | – | – |
+| P2124 | Q2852 | TJ | 19 | "Tajikistan" construction regulations development control planning building standards | – | – |
+| P2125 | Q2853 | TJ | 20 | "Tajikistan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2126 | Q2854 | TJ | 21 | "Tajikistan" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2127 | Q2855 | TJ | 23 | "Tajikistan" national legislation laws legal information institute gazette FAOLEX | RG-762-334998DACCB6 RG-762-5F243B9C5ECB | – |
+| P2128 | Q2856 | TJ | 28 | "Tajikistan" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2129 | Q2857 | TJ | 30 | "Tajikistan" digital transformation artificial intelligence readiness strategy UNDP | DX-762-DF01331EA08 | – |
+| P2130 | Q2858 | TM | 1 | "Turkmenistan" violence prevention UNICEF child protection national action plan | RG-795-04EBB014248F | – |
+| P2131 | Q2859 | TM | 3 | "Turkmenistan" industrial relations trade unions collective agreements labour law ILO | RG-795-3244671844F9 RG-795-3E85616D16AB RG-795-C5EF4F894CA5 RG-795-FAE445A39928 | – |
+| P2132 | Q2860 | TM | 4 | "Turkmenistan" crime trends homicide police statistics UNODC | – | – |
+| P2133 | Q2861 | TM | 5 | "Turkmenistan" business incorporation companies register registration portal | – | – |
+| P2134 | Q2862 | TM | 12 | "Turkmenistan" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2135 | Q2866 | TM | 21 | "Turkmenistan" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2136 | Q2868 | UZ | 1 | "Uzbekistan" violence prevention UNICEF child protection national action plan | RG-860-8F045878B7ED | RG-860-F5A4AB452978 |
+| P2137 | Q2871 | UZ | 7 | "Uzbekistan" central bank financial sector assessment IMF banking stability | RG-860-1F1DC22E5AC2 RG-860-3A5B278AB083 RG-860-B7B551748D17 | – |
+| P2138 | Q2872 | UZ | 10 | "Uzbekistan" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2139 | Q2877 | UZ | 20 | "Uzbekistan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2140 | Q2878 | UZ | 27 | "Uzbekistan" labour inspection occupational safety health legislation ILO | RG-860-0B2F93F7AA9C RG-860-9C95E5B4CA6F RG-860-FCF5AE4E430F | – |
+| P2141 | Q2879 | UZ | 28 | "Uzbekistan" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2142 | Q2880 | UZ | 29 | "Uzbekistan" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2143 | Q2881 | BY | 4 | "Belarus" crime trends homicide police statistics UNODC | – | – |
+| P2144 | Q2882 | BY | 5 | "Belarus" business incorporation companies register registration portal | – | – |
+| P2145 | Q2883 | BY | 6 | "Belarus" legal research courts jurisprudence law reports judiciary | – | – |
+| P2146 | Q2884 | BY | 8 | "Belarus" diplomatic missions foreign ministry embassies protocol accreditation | RG-112-91B17FBA43EC RG-112-F1F911841D1F RG-112-FA74232927E0 | – |
+| P2147 | Q2885 | BY | 11 | "Belarus" rail transport railways sector assessment transport master plan | RG-112-57FECCF95EBC RG-112-E1B696CA7368 | – |
+| P2148 | Q2886 | BY | 12 | "Belarus" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2149 | Q2887 | BY | 13 | "Belarus" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2150 | Q2888 | BY | 19 | "Belarus" construction regulations development control planning building standards | – | – |
+| P2151 | Q2889 | BY | 20 | "Belarus" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2152 | Q2890 | BY | 21 | "Belarus" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2153 | Q2891 | BY | 22 | "Belarus" media development media literacy journalism UNESCO assessment | RG-112-41543E6153A7 | – |
+| P2154 | Q2892 | BY | 23 | "Belarus" national legislation laws legal information institute gazette FAOLEX | RG-112-5D99074B2146 | – |
+| P2155 | Q2893 | BY | 24 | "Belarus" demographics population statistics census report UNFPA | – | – |
+| P2156 | Q2894 | BY | 26 | "Belarus" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2157 | Q2897 | BY | 29 | "Belarus" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2158 | Q2898 | RU | 1 | "Russia" violence prevention UNICEF child protection national action plan | RG-643-0F0BA852F8AE | – |
+| P2159 | Q2899 | RU | 2 | "Russia" electoral system voting elections results IFES IPU | RG-643-1C220EB2A934 RG-643-70F79058DE14 RG-643-932B8D54F033 RG-643-E3BE24F114F1 RG-643-ED3EC985B73D | – |
+| P2160 | Q2900 | RU | 4 | "Russia" crime trends homicide police statistics UNODC | RG-643-14B420AB7C0A RG-643-F749D49747F8 | – |
+| P2161 | Q2904 | RU | 8 | "Russia" diplomatic missions foreign ministry embassies protocol accreditation | RG-643-0A28B38264DD | – |
+| P2162 | Q2909 | RU | 16 | "Russia" digital development broadband telecommunications country profile ITU | RG-643-4C84152A7E9A RG-643-C3D4C525C0B6 RG-643-D6F1977738AE RG-643-E74282248961 | – |
+| P2163 | Q2912 | RU | 22 | "Russia" media development media literacy journalism UNESCO assessment | – | – |
+| P2164 | Q2913 | RU | 26 | "Russia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2165 | Q2919 | IT | 7 | "Italy" central bank financial sector assessment IMF banking stability | RG-380-4C16CC40CAA7 RG-380-A73068840044 RG-380-ECBAB8778BBA | – |
+| P2166 | Q2921 | IT | 11 | "Italy" rail transport railways sector assessment transport master plan | RG-380-8B2831BA7F45 | – |
+| P2167 | Q2922 | IT | 13 | "Italy" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2168 | Q2923 | IT | 19 | "Italy" construction regulations development control planning building standards | – | – |
+| P2169 | Q2927 | IT | 23 | "Italy" national legislation laws legal information institute gazette FAOLEX | RG-380-B5DBDED944D3 | – |
+| P2170 | Q2928 | IT | 25 | "Italy" national climate adaptation climate change UNFCCC | RG-380-4DBCC5FB92BE | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P2171 | Q2929 | IT | 26 | "Italy" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2172 | Q2933 | VA | 2 | "Holy See" electoral system voting elections results IFES IPU | RG-336-2DC2B168F220 | – |
+| P2173 | Q2935 | VA | 5 | "Holy See" business incorporation companies register registration portal | – | – |
+| P2174 | Q2936 | VA | 7 | "Holy See" central bank financial sector assessment IMF banking stability | – | – |
+| P2175 | Q2937 | VA | 8 | "Holy See" diplomatic missions foreign ministry embassies protocol accreditation | RG-336-1C8D603A591E | – |
+| P2176 | Q2940 | VA | 13 | "Holy See" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2177 | Q2942 | VA | 15 | "Holy See" national disaster preparedness response plan emergency management IFRC | – | – |
+| P2178 | Q2943 | VA | 16 | "Holy See" digital development broadband telecommunications country profile ITU | – | – |
+| P2179 | Q2944 | VA | 18 | "Holy See" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2180 | Q2945 | VA | 19 | "Holy See" construction regulations development control planning building standards | – | – |
+| P2181 | Q2946 | VA | 20 | "Holy See" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2182 | Q2950 | VA | 25 | "Holy See" national climate adaptation climate change UNFCCC | RG-336-22FAD43589E1 RG-336-315FE0079F2A RG-336-4637F8B14ACD RG-336-87EF29513092 | – |
+| P2183 | Q2951 | VA | 26 | "Holy See" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2184 | Q2953 | VA | 28 | "Holy See" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2185 | Q2954 | VA | 29 | "Holy See" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2186 | Q2956 | SM | 1 | "San Marino" violence prevention UNICEF child protection national action plan | – | – |
+| P2187 | Q2957 | SM | 4 | "San Marino" crime trends homicide police statistics UNODC | – | – |
+| P2188 | Q2958 | SM | 5 | "San Marino" business incorporation companies register registration portal | – | – |
+| P2189 | Q2959 | SM | 6 | "San Marino" legal research courts jurisprudence law reports judiciary | – | – |
+| P2190 | Q2960 | SM | 8 | "San Marino" diplomatic missions foreign ministry embassies protocol accreditation | – | RG-336-1C8D603A591E |
+| P2191 | Q2961 | SM | 11 | "San Marino" rail transport railways sector assessment transport master plan | – | – |
+| P2192 | Q2962 | SM | 12 | "San Marino" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2193 | Q2963 | SM | 13 | "San Marino" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2194 | Q2965 | SM | 17 | "San Marino" trade facilitation customs logistics import clearance WTO | – | – |
+| P2195 | Q2966 | SM | 19 | "San Marino" construction regulations development control planning building standards | – | – |
+| P2196 | Q2967 | SM | 20 | "San Marino" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2197 | Q2968 | SM | 22 | "San Marino" media development media literacy journalism UNESCO assessment | – | – |
+| P2198 | Q2969 | SM | 23 | "San Marino" national legislation laws legal information institute gazette FAOLEX | RG-674-8625F9CB2296 | – |
+| P2199 | Q2970 | SM | 24 | "San Marino" demographics population statistics census report UNFPA | – | – |
+| P2200 | Q2971 | SM | 26 | "San Marino" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2201 | Q2972 | SM | 28 | "San Marino" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2202 | Q2973 | SM | 29 | "San Marino" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2203 | Q2975 | NO | 4 | "Norway" crime trends homicide police statistics UNODC | – | – |
+| P2204 | Q2976 | NO | 5 | "Norway" business incorporation companies register registration portal | – | – |
+| P2205 | Q2977 | NO | 6 | "Norway" legal research courts jurisprudence law reports judiciary | – | – |
+| P2206 | Q2978 | NO | 7 | "Norway" central bank financial sector assessment IMF banking stability | RG-578-B2D3843BC8FD RG-578-D22B49668449 | – |
+| P2207 | Q2979 | NO | 8 | "Norway" diplomatic missions foreign ministry embassies protocol accreditation | RG-578-81357DBE2D18 RG-578-DD1439693402 | – |
+| P2208 | Q2980 | NO | 10 | "Norway" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2209 | Q2982 | NO | 12 | "Norway" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2210 | Q2984 | NO | 16 | "Norway" digital development broadband telecommunications country profile ITU | RG-578-9B7D69F70EBB RG-578-9FF9FAEC2DAF | – |
+| P2211 | Q2985 | NO | 19 | "Norway" construction regulations development control planning building standards | RG-578-7D276114475D | – |
+| P2212 | Q2987 | NO | 21 | "Norway" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2213 | Q2988 | NO | 22 | "Norway" media development media literacy journalism UNESCO assessment | – | – |
+| P2214 | Q2989 | NO | 26 | "Norway" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2215 | Q2991 | NO | 29 | "Norway" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2216 | Q2992 | BV | 1 | "Bouvet Island" violence prevention UNICEF child protection national action plan | – | – |
+| P2217 | Q2993 | BV | 2 | "Bouvet Island" electoral system voting elections results IFES IPU | – | – |
+| P2218 | Q2994 | BV | 3 | "Bouvet Island" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P2219 | Q2995 | BV | 4 | "Bouvet Island" crime trends homicide police statistics UNODC | – | – |
+| P2220 | Q2996 | BV | 5 | "Bouvet Island" business incorporation companies register registration portal | – | – |
+| P2221 | Q2997 | BV | 6 | "Bouvet Island" legal research courts jurisprudence law reports judiciary | – | – |
+| P2222 | Q2998 | BV | 7 | "Bouvet Island" central bank financial sector assessment IMF banking stability | – | – |
+| P2223 | Q2999 | BV | 8 | "Bouvet Island" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P2224 | Q3000 | BV | 11 | "Bouvet Island" rail transport railways sector assessment transport master plan | – | – |
+| P2225 | Q3001 | BV | 12 | "Bouvet Island" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2226 | Q3003 | BV | 14 | "Bouvet Island" health security epidemiology WHO country cooperation strategy | – | – |
+| P2227 | Q3004 | BV | 15 | "Bouvet Island" national disaster preparedness response plan emergency management IFRC | – | – |
+| P2228 | Q3005 | BV | 16 | "Bouvet Island" digital development broadband telecommunications country profile ITU | – | – |
+| P2229 | Q3006 | BV | 18 | "Bouvet Island" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2230 | Q3007 | BV | 19 | "Bouvet Island" construction regulations development control planning building standards | – | – |
+| P2231 | Q3008 | BV | 20 | "Bouvet Island" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2232 | Q3009 | BV | 21 | "Bouvet Island" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2233 | Q3010 | BV | 22 | "Bouvet Island" media development media literacy journalism UNESCO assessment | – | – |
+| P2234 | Q3011 | BV | 24 | "Bouvet Island" demographics population statistics census report UNFPA | – | – |
+| P2235 | Q3012 | BV | 26 | "Bouvet Island" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2236 | Q3013 | BV | 27 | "Bouvet Island" labour inspection occupational safety health legislation ILO | – | – |
+| P2237 | Q3014 | BV | 28 | "Bouvet Island" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2238 | Q3015 | BV | 29 | "Bouvet Island" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2239 | Q3016 | BV | 30 | "Bouvet Island" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P2240 | Q3017 | SJ | 1 | "Svalbard and Jan Mayen Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P2241 | Q3018 | SJ | 2 | "Svalbard and Jan Mayen Islands" electoral system voting elections results IFES IPU | – | – |
+| P2242 | Q3019 | SJ | 3 | "Svalbard and Jan Mayen Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P2243 | Q3020 | SJ | 4 | "Svalbard and Jan Mayen Islands" crime trends homicide police statistics UNODC | – | – |
+| P2244 | Q3021 | SJ | 5 | "Svalbard and Jan Mayen Islands" business incorporation companies register registration portal | – | – |
+| P2245 | Q3022 | SJ | 6 | "Svalbard and Jan Mayen Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P2246 | Q3023 | SJ | 7 | "Svalbard and Jan Mayen Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P2247 | Q3024 | SJ | 8 | "Svalbard and Jan Mayen Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P2248 | Q3025 | SJ | 11 | "Svalbard and Jan Mayen Islands" rail transport railways sector assessment transport master plan | – | – |
+| P2249 | Q3026 | SJ | 12 | "Svalbard and Jan Mayen Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2250 | Q3028 | SJ | 14 | "Svalbard and Jan Mayen Islands" health security epidemiology WHO country cooperation strategy | – | – |
+| P2251 | Q3030 | SJ | 16 | "Svalbard and Jan Mayen Islands" digital development broadband telecommunications country profile ITU | – | – |
+| P2252 | Q3031 | SJ | 17 | "Svalbard and Jan Mayen Islands" trade facilitation customs logistics import clearance WTO | – | – |
+| P2253 | Q3032 | SJ | 19 | "Svalbard and Jan Mayen Islands" construction regulations development control planning building standards | – | – |
+| P2254 | Q3033 | SJ | 20 | "Svalbard and Jan Mayen Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2255 | Q3034 | SJ | 21 | "Svalbard and Jan Mayen Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2256 | Q3035 | SJ | 22 | "Svalbard and Jan Mayen Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P2257 | Q3036 | SJ | 23 | "Svalbard and Jan Mayen Islands" national legislation laws legal information institute gazette FAOLEX | – | – |
+| P2258 | Q3037 | SJ | 25 | "Svalbard and Jan Mayen Islands" national climate adaptation climate change UNFCCC | – | – |
+| P2259 | Q3038 | SJ | 26 | "Svalbard and Jan Mayen Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2260 | Q3039 | SJ | 27 | "Svalbard and Jan Mayen Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P2261 | Q3040 | SJ | 28 | "Svalbard and Jan Mayen Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2262 | Q3041 | SJ | 29 | "Svalbard and Jan Mayen Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2263 | Q3042 | SJ | 30 | "Svalbard and Jan Mayen Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P2264 | Q3043 | DK | 1 | "Denmark" violence prevention UNICEF child protection national action plan | – | RG-208-96AEA424AD39 |
+| P2265 | Q3045 | DK | 5 | "Denmark" business incorporation companies register registration portal | – | – |
+| P2266 | Q3046 | DK | 7 | "Denmark" central bank financial sector assessment IMF banking stability | RG-208-26E955929AB4 RG-208-DBDA27B5D580 | – |
+| P2267 | Q3047 | DK | 8 | "Denmark" diplomatic missions foreign ministry embassies protocol accreditation | RG-208-669F56E544A0 | – |
+| P2268 | Q3048 | DK | 11 | "Denmark" rail transport railways sector assessment transport master plan | – | – |
+| P2269 | Q3050 | DK | 13 | "Denmark" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2270 | Q3051 | DK | 15 | "Denmark" national disaster preparedness response plan emergency management IFRC | RG-208-431488FDF0BC | – |
+| P2271 | Q3052 | DK | 16 | "Denmark" digital development broadband telecommunications country profile ITU | RG-208-4E70CD7DB8FD | – |
+| P2272 | Q3053 | DK | 18 | "Denmark" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2273 | Q3056 | DK | 21 | "Denmark" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2274 | Q3057 | DK | 22 | "Denmark" media development media literacy journalism UNESCO assessment | – | – |
+| P2275 | Q3058 | DK | 26 | "Denmark" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2276 | Q3059 | DK | 28 | "Denmark" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2277 | Q3060 | DK | 29 | "Denmark" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2278 | Q3062 | GL | 2 | "Greenland" electoral system voting elections results IFES IPU | RG-304-86211ED6AA39 | – |
+| P2279 | Q3063 | GL | 3 | "Greenland" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P2280 | Q3064 | GL | 5 | "Greenland" business incorporation companies register registration portal | – | – |
+| P2281 | Q3065 | GL | 6 | "Greenland" legal research courts jurisprudence law reports judiciary | – | – |
+| P2282 | Q3066 | GL | 7 | "Greenland" central bank financial sector assessment IMF banking stability | – | – |
+| P2283 | Q3067 | GL | 8 | "Greenland" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P2284 | Q3068 | GL | 10 | "Greenland" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2285 | Q3069 | GL | 11 | "Greenland" rail transport railways sector assessment transport master plan | – | – |
+| P2286 | Q3070 | GL | 12 | "Greenland" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2287 | Q3071 | GL | 13 | "Greenland" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2288 | Q3072 | GL | 14 | "Greenland" health security epidemiology WHO country cooperation strategy | RG-304-3026E09BD2DB | – |
+| P2289 | Q3073 | GL | 15 | "Greenland" national disaster preparedness response plan emergency management IFRC | RG-304-3026E09BD2DB | – |
+| P2290 | Q3074 | GL | 16 | "Greenland" digital development broadband telecommunications country profile ITU | – | – |
+| P2291 | Q3075 | GL | 19 | "Greenland" construction regulations development control planning building standards | – | – |
+| P2292 | Q3076 | GL | 20 | "Greenland" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2293 | Q3077 | GL | 21 | "Greenland" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2294 | Q3078 | GL | 22 | "Greenland" media development media literacy journalism UNESCO assessment | – | – |
+| P2295 | Q3079 | GL | 24 | "Greenland" demographics population statistics census report UNFPA | – | – |
+| P2296 | Q3080 | GL | 26 | "Greenland" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2297 | Q3082 | GL | 28 | "Greenland" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2298 | Q3083 | GL | 29 | "Greenland" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2299 | Q3084 | GL | 30 | "Greenland" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P2300 | Q3085 | FO | 1 | "Faroe Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P2301 | Q3086 | FO | 2 | "Faroe Islands" electoral system voting elections results IFES IPU | RG-234-0FD7BFA860DF | – |
+| P2302 | Q3087 | FO | 4 | "Faroe Islands" crime trends homicide police statistics UNODC | – | – |
+| P2303 | Q3088 | FO | 5 | "Faroe Islands" business incorporation companies register registration portal | – | – |
+| P2304 | Q3089 | FO | 7 | "Faroe Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P2305 | Q3091 | FO | 10 | "Faroe Islands" port operations shipping authority maritime transport UNCTAD | RG-234-B4B16B4CEBF0 | – |
+| P2306 | Q3092 | FO | 11 | "Faroe Islands" rail transport railways sector assessment transport master plan | – | – |
+| P2307 | Q3093 | FO | 12 | "Faroe Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2308 | Q3094 | FO | 13 | "Faroe Islands" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2309 | Q3095 | FO | 14 | "Faroe Islands" health security epidemiology WHO country cooperation strategy | – | – |
+| P2310 | Q3096 | FO | 15 | "Faroe Islands" national disaster preparedness response plan emergency management IFRC | – | – |
+| P2311 | Q3097 | FO | 16 | "Faroe Islands" digital development broadband telecommunications country profile ITU | – | – |
+| P2312 | Q3098 | FO | 18 | "Faroe Islands" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2313 | Q3099 | FO | 19 | "Faroe Islands" construction regulations development control planning building standards | – | – |
+| P2314 | Q3100 | FO | 20 | "Faroe Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2315 | Q3101 | FO | 21 | "Faroe Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2316 | Q3102 | FO | 22 | "Faroe Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P2317 | Q3103 | FO | 23 | "Faroe Islands" national legislation laws legal information institute gazette FAOLEX | – | – |
+| P2318 | Q3104 | FO | 25 | "Faroe Islands" national climate adaptation climate change UNFCCC | – | – |
+| P2319 | Q3105 | FO | 26 | "Faroe Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2320 | Q3106 | FO | 27 | "Faroe Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P2321 | Q3107 | FO | 28 | "Faroe Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2322 | Q3108 | FO | 29 | "Faroe Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2323 | Q3109 | FO | 30 | "Faroe Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P2324 | Q3110 | SE | 4 | "Sweden" crime trends homicide police statistics UNODC | – | – |
+| P2325 | Q3111 | SE | 5 | "Sweden" business incorporation companies register registration portal | – | – |
+| P2326 | Q3113 | SE | 11 | "Sweden" rail transport railways sector assessment transport master plan | – | – |
+| P2327 | Q3114 | SE | 12 | "Sweden" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2328 | Q3115 | SE | 13 | "Sweden" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2329 | Q3116 | SE | 18 | "Sweden" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2330 | Q3120 | SE | 25 | "Sweden" national climate adaptation climate change UNFCCC | – | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P2331 | Q3121 | SE | 26 | "Sweden" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2332 | Q3123 | SE | 29 | "Sweden" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2333 | Q3124 | AX | 1 | "Åland Islands" violence prevention UNICEF child protection national action plan | – | – |
+| P2334 | Q3125 | AX | 2 | "Åland Islands" electoral system voting elections results IFES IPU | – | – |
+| P2335 | Q3126 | AX | 3 | "Åland Islands" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P2336 | Q3127 | AX | 4 | "Åland Islands" crime trends homicide police statistics UNODC | – | – |
+| P2337 | Q3128 | AX | 5 | "Åland Islands" business incorporation companies register registration portal | – | – |
+| P2338 | Q3129 | AX | 6 | "Åland Islands" legal research courts jurisprudence law reports judiciary | – | – |
+| P2339 | Q3130 | AX | 7 | "Åland Islands" central bank financial sector assessment IMF banking stability | – | – |
+| P2340 | Q3131 | AX | 8 | "Åland Islands" diplomatic missions foreign ministry embassies protocol accreditation | – | – |
+| P2341 | Q3132 | AX | 11 | "Åland Islands" rail transport railways sector assessment transport master plan | – | – |
+| P2342 | Q3133 | AX | 12 | "Åland Islands" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2343 | Q3134 | AX | 13 | "Åland Islands" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2344 | Q3135 | AX | 14 | "Åland Islands" health security epidemiology WHO country cooperation strategy | – | – |
+| P2345 | Q3136 | AX | 15 | "Åland Islands" national disaster preparedness response plan emergency management IFRC | – | – |
+| P2346 | Q3137 | AX | 16 | "Åland Islands" digital development broadband telecommunications country profile ITU | – | – |
+| P2347 | Q3139 | AX | 19 | "Åland Islands" construction regulations development control planning building standards | – | – |
+| P2348 | Q3140 | AX | 20 | "Åland Islands" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2349 | Q3141 | AX | 21 | "Åland Islands" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2350 | Q3142 | AX | 22 | "Åland Islands" media development media literacy journalism UNESCO assessment | – | – |
+| P2351 | Q3144 | AX | 25 | "Åland Islands" national climate adaptation climate change UNFCCC | RG-248-DA22558DCE59 | – |
+| P2352 | Q3145 | AX | 26 | "Åland Islands" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2353 | Q3146 | AX | 27 | "Åland Islands" labour inspection occupational safety health legislation ILO | – | – |
+| P2354 | Q3147 | AX | 28 | "Åland Islands" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2355 | Q3148 | AX | 29 | "Åland Islands" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2356 | Q3149 | AX | 30 | "Åland Islands" digital transformation artificial intelligence readiness strategy UNDP | – | – |
+| P2357 | Q3150 | ET | 1 | "Ethiopia" violence prevention UNICEF child protection national action plan | RG-231-B0507A240FA7 RG-231-CD258B9B7DC2 RG-231-FC4E22330615 | – |
+| P2358 | Q3152 | ET | 3 | "Ethiopia" industrial relations trade unions collective agreements labour law ILO | RG-231-D2AD5543BD55 | RG-231-273401A3C733 |
+| P2359 | Q3154 | ET | 5 | "Ethiopia" business incorporation companies register registration portal | – | – |
+| P2360 | Q3155 | ET | 8 | "Ethiopia" diplomatic missions foreign ministry embassies protocol accreditation | RG-231-8C91121EECD0 RG-231-F0A45A0D1CC1 | – |
+| P2361 | Q3159 | ET | 20 | "Ethiopia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2362 | Q3160 | ET | 21 | "Ethiopia" misinformation rumours risk communication information integrity UNDP | RG-231-926C33A1DBDD RG-231-93DFC224C98F RG-231-95BA44840F2D | – |
+| P2363 | Q3161 | ET | 23 | "Ethiopia" national legislation laws legal information institute gazette FAOLEX | RG-231-24EB50BD6D1D | – |
+| P2364 | Q3162 | ET | 28 | "Ethiopia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2365 | Q3163 | SO | 1 | "Somalia" violence prevention UNICEF child protection national action plan | RG-706-99EAF0A24CA7 RG-706-F6E935F6FEB6 | – |
+| P2366 | Q3164 | SO | 3 | "Somalia" industrial relations trade unions collective agreements labour law ILO | RG-706-89E141F0687F RG-706-BB1D44D2D3BC | RG-706-84506832FE92 |
+| P2367 | Q3165 | SO | 4 | "Somalia" crime trends homicide police statistics UNODC | RG-706-A6744FC10D30 | – |
+| P2368 | Q3167 | SO | 11 | "Somalia" rail transport railways sector assessment transport master plan | – | – |
+| P2369 | Q3168 | SO | 12 | "Somalia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2370 | Q3169 | SO | 20 | "Somalia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2371 | Q3170 | SO | 21 | "Somalia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2372 | Q3171 | SO | 22 | "Somalia" media development media literacy journalism UNESCO assessment | – | – |
+| P2373 | Q3172 | SO | 25 | "Somalia" national climate adaptation climate change UNFCCC | RG-706-2B9B5E4C685D RG-706-3EBD1D9CCCD1 RG-706-47CADF3A45F0 RG-706-4BB8AF5F40EC RG-706-5BD004CB9DEF RG-706-807C4F839F18 RG-706-8C24192ED2B6 RG-706-B1CA52438838 RG-706-E6F46480EF2F RG-706-FCF66A84307C | – |
+| P2374 | Q3173 | SO | 28 | "Somalia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2375 | Q3175 | TZ | 15 | "Tanzania" national disaster preparedness response plan emergency management IFRC | RG-834-472F9A5BD91C RG-834-58EDA1BC5282 RG-834-82E64A54D878 RG-834-ACF12E2E8E07 RG-834-B91BE7E22774 RG-834-EE07683CEBC6 RG-834-FC9FD7E40EB8 | – |
+| P2376 | Q3176 | TZ | 20 | "Tanzania" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2377 | Q3180 | CN | 1 | "China" violence prevention UNICEF child protection national action plan | – | – |
+| P2378 | Q3182 | CN | 4 | "China" crime trends homicide police statistics UNODC | – | – |
+| P2379 | Q3186 | CN | 12 | "China" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2380 | Q3188 | CN | 19 | "China" construction regulations development control planning building standards | – | – |
+| P2381 | Q3190 | CN | 21 | "China" misinformation rumours risk communication information integrity UNDP | RG-156-1CE2BDEE89F0 RG-156-62605BAD5466 RG-156-8914FF900FF6 | – |
+| P2382 | Q3192 | CN | 25 | "China" national climate adaptation climate change UNFCCC | RG-156-21715FB07863 RG-156-292B4777D99E RG-156-29AF87F3A7A0 RG-156-3120640C8B34 RG-156-3BDB0B5D243A RG-156-3E894AF4EB2C RG-156-4778BF279A12 RG-156-629E464357E8 RG-156-C777F240AB10 RG-156-E2431CA74330 | – |
+| P2383 | Q3194 | MO | 1 | "Macao" violence prevention UNICEF child protection national action plan | – | – |
+| P2384 | Q3196 | MO | 6 | "Macao" legal research courts jurisprudence law reports judiciary | – | – |
+| P2385 | Q3197 | MO | 8 | "Macao" diplomatic missions foreign ministry embassies protocol accreditation | RG-446-87C5216422A2 | – |
+| P2386 | Q3202 | MO | 16 | "Macao" digital development broadband telecommunications country profile ITU | – | – |
+| P2387 | Q3203 | MO | 19 | "Macao" construction regulations development control planning building standards | – | – |
+| P2388 | Q3205 | MO | 21 | "Macao" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2389 | Q3206 | MO | 22 | "Macao" media development media literacy journalism UNESCO assessment | – | – |
+| P2390 | Q3208 | MO | 26 | "Macao" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2391 | Q3209 | MO | 29 | "Macao" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2392 | Q3211 | KP | 1 | "Democratic People's Republic of Korea" violence prevention UNICEF child protection national action plan | – | – |
+| P2393 | Q3212 | KP | 3 | "Democratic People's Republic of Korea" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P2394 | Q3213 | KP | 4 | "Democratic People's Republic of Korea" crime trends homicide police statistics UNODC | – | – |
+| P2395 | Q3214 | KP | 5 | "Democratic People's Republic of Korea" business incorporation companies register registration portal | – | – |
+| P2396 | Q3215 | KP | 7 | "Democratic People's Republic of Korea" central bank financial sector assessment IMF banking stability | – | – |
+| P2397 | Q3216 | KP | 11 | "Democratic People's Republic of Korea" rail transport railways sector assessment transport master plan | – | – |
+| P2398 | Q3217 | KP | 12 | "Democratic People's Republic of Korea" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2399 | Q3218 | KP | 13 | "Democratic People's Republic of Korea" environmental assessment pollution monitoring state of environment UN | RG-408-137DE8CCB31C | – |
+| P2400 | Q3219 | KP | 17 | "Democratic People's Republic of Korea" trade facilitation customs logistics import clearance WTO | – | – |
+| P2401 | Q3220 | KP | 19 | "Democratic People's Republic of Korea" construction regulations development control planning building standards | – | – |
+| P2402 | Q3221 | KP | 20 | "Democratic People's Republic of Korea" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2403 | Q3222 | KP | 21 | "Democratic People's Republic of Korea" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2404 | Q3223 | KP | 22 | "Democratic People's Republic of Korea" media development media literacy journalism UNESCO assessment | – | – |
+| P2405 | Q3224 | KP | 23 | "Democratic People's Republic of Korea" national legislation laws legal information institute gazette FAOLEX | RG-408-01F6D2E4A471 RG-408-1D9181417883 RG-408-91973FF5ECD1 RG-408-BBBDEF6B9208 RG-408-FACA13A430B1 | – |
+| P2406 | Q3226 | KP | 26 | "Democratic People's Republic of Korea" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2407 | Q3227 | KP | 27 | "Democratic People's Republic of Korea" labour inspection occupational safety health legislation ILO | – | – |
+| P2408 | Q3228 | KP | 28 | "Democratic People's Republic of Korea" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2409 | Q3229 | KP | 29 | "Democratic People's Republic of Korea" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2410 | Q3234 | JP | 12 | "Japan" critical infrastructure resilient transport utilities World Bank | RG-392-0F56CA228625 | – |
+| P2411 | Q3236 | JP | 20 | "Japan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2412 | Q3237 | JP | 29 | "Japan" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2413 | Q3241 | MN | 8 | "Mongolia" diplomatic missions foreign ministry embassies protocol accreditation | RG-496-082381ED7A17 RG-496-EF44061C4C62 | – |
+| P2414 | Q3243 | MN | 20 | "Mongolia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2415 | Q3245 | MN | 26 | "Mongolia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2416 | Q3248 | KR | 5 | "Republic of Korea" business incorporation companies register registration portal | – | – |
+| P2417 | Q3249 | KR | 10 | "Republic of Korea" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2418 | Q3250 | KR | 11 | "Republic of Korea" rail transport railways sector assessment transport master plan | RG-410-A4D04623E004 | – |
+| P2419 | Q3251 | KR | 12 | "Republic of Korea" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2420 | Q3252 | KR | 13 | "Republic of Korea" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2421 | Q3253 | KR | 19 | "Republic of Korea" construction regulations development control planning building standards | – | – |
+| P2422 | Q3255 | KR | 21 | "Republic of Korea" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2423 | Q3256 | KR | 22 | "Republic of Korea" media development media literacy journalism UNESCO assessment | – | – |
+| P2424 | Q3257 | KR | 25 | "Republic of Korea" national climate adaptation climate change UNFCCC | RG-410-7B6700101CBA RG-410-AAB5FB8245A1 RG-410-D7BA7EA04CF4 | – |
+| P2425 | Q3258 | KR | 26 | "Republic of Korea" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2426 | Q3259 | KR | 28 | "Republic of Korea" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2427 | Q3260 | BN | 1 | "Brunei" violence prevention UNICEF child protection national action plan | RG-184-3A9BC6834CAE | – |
+| P2428 | Q3261 | BN | 2 | "Brunei" electoral system voting elections results IFES IPU | RG-096-30B537DC50F8 | – |
+| P2429 | Q3262 | BN | 3 | "Brunei" industrial relations trade unions collective agreements labour law ILO | RG-096-0A6C7BFDE0DA | RG-096-259A36E9FC59 |
+| P2430 | Q3265 | BN | 11 | "Brunei" rail transport railways sector assessment transport master plan | – | – |
+| P2431 | Q3267 | BN | 13 | "Brunei" environmental assessment pollution monitoring state of environment UN | RG-096-F60BE0EF7042 | – |
+| P2432 | Q3268 | BN | 20 | "Brunei" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2433 | Q3270 | BN | 22 | "Brunei" media development media literacy journalism UNESCO assessment | – | – |
+| P2434 | Q3271 | BN | 26 | "Brunei" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2435 | Q3276 | KH | 8 | "Cambodia" diplomatic missions foreign ministry embassies protocol accreditation | RG-116-8A16E41F6A94 RG-116-BBB881EB059A | – |
+| P2436 | Q3277 | KH | 10 | "Cambodia" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2437 | Q3278 | KH | 12 | "Cambodia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2438 | Q3280 | KH | 20 | "Cambodia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2439 | Q3282 | KH | 22 | "Cambodia" media development media literacy journalism UNESCO assessment | RG-116-3D18C810C0B4 RG-116-42D6EC5B9BAD RG-116-B6C934B692DC RG-116-DB0298EE1A9C | – |
+| P2440 | Q3283 | KH | 28 | "Cambodia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2441 | Q3284 | ID | 2 | "Indonesia" electoral system voting elections results IFES IPU | RG-360-973E30662740 RG-360-B5F0C04EFC47 RG-360-C810A88285D0 RG-360-D3EF91F2805B | – |
+| P2442 | Q3286 | ID | 5 | "Indonesia" business incorporation companies register registration portal | – | – |
+| P2443 | Q3287 | ID | 6 | "Indonesia" legal research courts jurisprudence law reports judiciary | – | – |
+| P2444 | Q3288 | ID | 8 | "Indonesia" diplomatic missions foreign ministry embassies protocol accreditation | RG-360-ADB3A71BD599 RG-360-C9DA37AA1D59 | – |
+| P2445 | Q3291 | LA | 1 | "Laos" violence prevention UNICEF child protection national action plan | RG-418-7FF059645030 RG-418-99127EEE7C7D | RG-418-EF43FCC4166E |
+| P2446 | Q3293 | LA | 3 | "Laos" industrial relations trade unions collective agreements labour law ILO | RG-418-4F378BAC7694 | RG-418-C2028DB477FD |
+| P2447 | Q3294 | LA | 4 | "Laos" crime trends homicide police statistics UNODC | – | – |
+| P2448 | Q3296 | LA | 8 | "Laos" diplomatic missions foreign ministry embassies protocol accreditation | RG-418-38ED4231139B RG-418-68BCE4DA94B5 | – |
+| P2449 | Q3297 | LA | 10 | "Laos" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2450 | Q3299 | LA | 19 | "Laos" construction regulations development control planning building standards | RG-418-30F5F8FDD00F | – |
+| P2451 | Q3300 | LA | 20 | "Laos" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2452 | Q3301 | LA | 22 | "Laos" media development media literacy journalism UNESCO assessment | – | – |
+| P2453 | Q3302 | LA | 27 | "Laos" labour inspection occupational safety health legislation ILO | RG-418-189CB9F4506B RG-418-A679F71707F2 | – |
+| P2454 | Q3304 | LA | 29 | "Laos" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-418-A9CE0C11EA38 | – |
+| P2455 | Q3307 | MY | 8 | "Malaysia" diplomatic missions foreign ministry embassies protocol accreditation | RG-458-2A2A0C8F1BE4 RG-458-3000B264ED8B RG-458-CEFEEADCFA56 | – |
+| P2456 | Q3308 | MY | 11 | "Malaysia" rail transport railways sector assessment transport master plan | – | – |
+| P2457 | Q3309 | MY | 12 | "Malaysia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2458 | Q3310 | MY | 16 | "Malaysia" digital development broadband telecommunications country profile ITU | RG-458-A493EB2D7EBA | – |
+| P2459 | Q3312 | MY | 20 | "Malaysia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2460 | Q3315 | MY | 23 | "Malaysia" national legislation laws legal information institute gazette FAOLEX | RG-458-AE4764F53DDB | – |
+| P2461 | Q3316 | MY | 24 | "Malaysia" demographics population statistics census report UNFPA | RG-458-96A35493A01B RG-458-FCDF0EA331EA | – |
+| P2462 | Q3318 | MM | 1 | "Myanmar" violence prevention UNICEF child protection national action plan | RG-104-C68824CEA22B | RG-104-4150898429B1 |
+| P2463 | Q3319 | MM | 3 | "Myanmar" industrial relations trade unions collective agreements labour law ILO | RG-104-05AA1798C8D1 RG-104-4902A6B204D3 | RG-104-C5395BCCB607 |
+| P2464 | Q3320 | MM | 5 | "Myanmar" business incorporation companies register registration portal | – | – |
+| P2465 | Q3321 | MM | 6 | "Myanmar" legal research courts jurisprudence law reports judiciary | – | – |
+| P2466 | Q3322 | MM | 12 | "Myanmar" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2467 | Q3323 | MM | 13 | "Myanmar" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2468 | Q3325 | MM | 20 | "Myanmar" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2469 | Q3326 | MM | 22 | "Myanmar" media development media literacy journalism UNESCO assessment | RG-104-0EA9FD198389 RG-104-8DEB1391B07C | – |
+| P2470 | Q3328 | MM | 28 | "Myanmar" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2471 | Q3330 | TH | 5 | "Thailand" business incorporation companies register registration portal | – | – |
+| P2472 | Q3332 | TH | 7 | "Thailand" central bank financial sector assessment IMF banking stability | RG-764-19EC1B66C89D RG-764-2E52D98FAF6E RG-764-4262D944E9C9 RG-764-7BE32BADB2C0 | – |
+| P2473 | Q3333 | TH | 13 | "Thailand" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2474 | Q3337 | VN | 5 | "Viet Nam" business incorporation companies register registration portal | – | – |
+| P2475 | Q3341 | VN | 20 | "Viet Nam" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2476 | Q3345 | AF | 1 | "Afghanistan" violence prevention UNICEF child protection national action plan | RG-004-4090260413B9 | RG-004-45AB35377CA9 |
+| P2477 | Q3346 | AF | 3 | "Afghanistan" industrial relations trade unions collective agreements labour law ILO | – | RG-004-0F5841C73067 |
+| P2478 | Q3347 | AF | 4 | "Afghanistan" crime trends homicide police statistics UNODC | RG-004-285C1853EB82 | – |
+| P2479 | Q3349 | AF | 8 | "Afghanistan" diplomatic missions foreign ministry embassies protocol accreditation | RG-004-19514D72EDD7 RG-004-9B50FD7CB180 | – |
+| P2480 | Q3350 | AF | 11 | "Afghanistan" rail transport railways sector assessment transport master plan | RG-004-120BD5D988C7 RG-004-A712E2F5C152 | – |
+| P2481 | Q3351 | AF | 12 | "Afghanistan" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2482 | Q3354 | AF | 20 | "Afghanistan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2483 | Q3355 | AF | 21 | "Afghanistan" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2484 | Q3356 | AF | 24 | "Afghanistan" demographics population statistics census report UNFPA | – | – |
+| P2485 | Q3357 | AF | 26 | "Afghanistan" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2486 | Q3359 | AF | 28 | "Afghanistan" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2487 | Q3360 | BD | 3 | "Bangladesh" industrial relations trade unions collective agreements labour law ILO | RG-050-3CF1A0784293 RG-050-BA84F88DCE56 RG-050-D034D2E922C6 | – |
+| P2488 | Q3363 | BD | 7 | "Bangladesh" central bank financial sector assessment IMF banking stability | – | – |
+| P2489 | Q3364 | BD | 8 | "Bangladesh" diplomatic missions foreign ministry embassies protocol accreditation | RG-050-1D8B146739DA RG-050-A949724CC8EF | – |
+| P2490 | Q3365 | BD | 11 | "Bangladesh" rail transport railways sector assessment transport master plan | – | – |
+| P2491 | Q3366 | BD | 12 | "Bangladesh" critical infrastructure resilient transport utilities World Bank | RG-050-CAB0188BF110 | – |
+| P2492 | Q3369 | BD | 20 | "Bangladesh" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2493 | Q3370 | BD | 22 | "Bangladesh" media development media literacy journalism UNESCO assessment | RG-050-0A986F6E5570 RG-050-14B574C54DD8 RG-050-6993D5E77FED | – |
+| P2494 | Q3371 | BD | 28 | "Bangladesh" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2495 | Q3372 | IR | 1 | "Iran" violence prevention UNICEF child protection national action plan | RG-184-3A9BC6834CAE RG-364-70E82A0D4D29 | – |
+| P2496 | Q3373 | IR | 4 | "Iran" crime trends homicide police statistics UNODC | – | – |
+| P2497 | Q3374 | IR | 5 | "Iran" business incorporation companies register registration portal | – | – |
+| P2498 | Q3375 | IR | 6 | "Iran" legal research courts jurisprudence law reports judiciary | RG-364-BEA694A2C696 | – |
+| P2499 | Q3376 | IR | 8 | "Iran" diplomatic missions foreign ministry embassies protocol accreditation | RG-364-7363BD3F5302 | – |
+| P2500 | Q3377 | IR | 10 | "Iran" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2501 | Q3378 | IR | 11 | "Iran" rail transport railways sector assessment transport master plan | – | – |
+| P2502 | Q3379 | IR | 13 | "Iran" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2503 | Q3380 | IR | 19 | "Iran" construction regulations development control planning building standards | – | – |
+| P2504 | Q3381 | IR | 21 | "Iran" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2505 | Q3382 | IR | 22 | "Iran" media development media literacy journalism UNESCO assessment | – | – |
+| P2506 | Q3383 | IR | 25 | "Iran" national climate adaptation climate change UNFCCC | RG-364-67FE337E4F9E RG-364-8EB3676AE52B RG-364-998E7BBC00BA | – |
+| P2507 | Q3385 | IR | 29 | "Iran" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-364-69F8E99B7855 RG-364-9A9063F0590B RG-364-F120924151ED | – |
+| P2508 | Q3388 | NP | 6 | "Nepal" legal research courts jurisprudence law reports judiciary | – | – |
+| P2509 | Q3389 | NP | 10 | "Nepal" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2510 | Q3390 | NP | 11 | "Nepal" rail transport railways sector assessment transport master plan | – | – |
+| P2511 | Q3391 | NP | 12 | "Nepal" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2512 | Q3394 | NP | 20 | "Nepal" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2513 | Q3399 | AM | 3 | "Armenia" industrial relations trade unions collective agreements labour law ILO | RG-051-4A1D1136931B RG-051-EFC20AFB1EE9 | – |
+| P2514 | Q3400 | AM | 4 | "Armenia" crime trends homicide police statistics UNODC | RG-051-BBEFE820CB7E | – |
+| P2515 | Q3401 | AM | 5 | "Armenia" business incorporation companies register registration portal | – | – |
+| P2516 | Q3402 | AM | 7 | "Armenia" central bank financial sector assessment IMF banking stability | RG-051-6044757171C8 | – |
+| P2517 | Q3403 | AM | 10 | "Armenia" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2518 | Q3404 | AM | 11 | "Armenia" rail transport railways sector assessment transport master plan | – | – |
+| P2519 | Q3407 | AM | 19 | "Armenia" construction regulations development control planning building standards | – | – |
+| P2520 | Q3408 | AM | 20 | "Armenia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2521 | Q3409 | AM | 22 | "Armenia" media development media literacy journalism UNESCO assessment | RG-051-DB4ABDFB3B82 | – |
+| P2522 | Q3411 | AM | 28 | "Armenia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2523 | Q3412 | AZ | 1 | "Azerbaijan" violence prevention UNICEF child protection national action plan | – | – |
+| P2524 | Q3413 | AZ | 3 | "Azerbaijan" industrial relations trade unions collective agreements labour law ILO | RG-031-CF94F05D6516 RG-031-D115D4B462F1 | – |
+| P2525 | Q3415 | AZ | 12 | "Azerbaijan" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2526 | Q3419 | AZ | 20 | "Azerbaijan" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2527 | Q3421 | AZ | 26 | "Azerbaijan" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2528 | Q3422 | AZ | 29 | "Azerbaijan" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2529 | Q3424 | CY | 11 | "Cyprus" rail transport railways sector assessment transport master plan | – | – |
+| P2530 | Q3425 | CY | 12 | "Cyprus" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2531 | Q3426 | CY | 18 | "Cyprus" water supply sanitation drinking water WASH UNICEF | RG-196-5DF503B8C33D | – |
+| P2532 | Q3427 | CY | 20 | "Cyprus" public events licence festival safety permit sports gatherings guidelines | RG-196-567368FE1786 | – |
+| P2533 | Q3428 | CY | 21 | "Cyprus" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2534 | Q3429 | CY | 22 | "Cyprus" media development media literacy journalism UNESCO assessment | – | – |
+| P2535 | Q3430 | CY | 26 | "Cyprus" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2536 | Q3431 | CY | 28 | "Cyprus" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2537 | Q3432 | CY | 29 | "Cyprus" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2538 | Q3434 | GE | 2 | "Georgia" electoral system voting elections results IFES IPU | RG-268-216B5B7392B7 RG-268-44C3F0F3D766 RG-268-8591567E691D RG-268-F796473316FC | – |
+| P2539 | Q3435 | GE | 8 | "Georgia" diplomatic missions foreign ministry embassies protocol accreditation | RG-268-18048BA8B7C1 RG-268-4066A18C8944 RG-268-D0BCD495D893 | – |
+| P2540 | Q3436 | GE | 10 | "Georgia" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2541 | Q3438 | GE | 15 | "Georgia" national disaster preparedness response plan emergency management IFRC | – | – |
+| P2542 | Q3440 | GE | 20 | "Georgia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2543 | Q3441 | GE | 28 | "Georgia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2544 | Q3442 | GE | 29 | "Georgia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-268-A042ED3F574C | – |
+| P2545 | Q3443 | IL | 11 | "Israel" rail transport railways sector assessment transport master plan | – | – |
+| P2546 | Q3444 | IL | 12 | "Israel" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2547 | Q3445 | IL | 13 | "Israel" environmental assessment pollution monitoring state of environment UN | RG-376-0D949702AB77 RG-376-9C7767932D54 | – |
+| P2548 | Q3447 | IL | 20 | "Israel" public events licence festival safety permit sports gatherings guidelines | RG-376-AB535CB23DFD | – |
+| P2549 | Q3449 | IL | 22 | "Israel" media development media literacy journalism UNESCO assessment | – | – |
+| P2550 | Q3453 | TR | 3 | "Türkiye" industrial relations trade unions collective agreements labour law ILO | RG-792-72CCD4FF21FF RG-792-F8EDE439D4FF | – |
+| P2551 | Q3454 | TR | 4 | "Türkiye" crime trends homicide police statistics UNODC | – | – |
+| P2552 | Q3456 | TR | 6 | "Türkiye" legal research courts jurisprudence law reports judiciary | – | – |
+| P2553 | Q3457 | TR | 12 | "Türkiye" critical infrastructure resilient transport utilities World Bank | RG-792-45AFD75B81BA | – |
+| P2554 | Q3458 | TR | 13 | "Türkiye" environmental assessment pollution monitoring state of environment UN | RG-792-3858F84E0376 RG-792-8AB72780489E RG-792-CAC0FA542F68 | – |
+| P2555 | Q3462 | BG | 4 | "Bulgaria" crime trends homicide police statistics UNODC | – | – |
+| P2556 | Q3463 | BG | 5 | "Bulgaria" business incorporation companies register registration portal | – | – |
+| P2557 | Q3466 | BG | 12 | "Bulgaria" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2558 | Q3471 | BG | 19 | "Bulgaria" construction regulations development control planning building standards | – | – |
+| P2559 | Q3475 | BG | 24 | "Bulgaria" demographics population statistics census report UNFPA | – | – |
+| P2560 | Q3476 | BG | 28 | "Bulgaria" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2561 | Q3479 | CZ | 11 | "Czechia" rail transport railways sector assessment transport master plan | RG-203-CDE7EDD55D6B | – |
+| P2562 | Q3481 | CZ | 13 | "Czechia" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2563 | Q3483 | CZ | 18 | "Czechia" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2564 | Q3485 | CZ | 20 | "Czechia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2565 | Q3488 | CZ | 26 | "Czechia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2566 | Q3490 | CZ | 29 | "Czechia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2567 | Q3491 | HU | 1 | "Hungary" violence prevention UNICEF child protection national action plan | – | – |
+| P2568 | Q3492 | HU | 4 | "Hungary" crime trends homicide police statistics UNODC | – | – |
+| P2569 | Q3493 | HU | 7 | "Hungary" central bank financial sector assessment IMF banking stability | – | – |
+| P2570 | Q3494 | HU | 8 | "Hungary" diplomatic missions foreign ministry embassies protocol accreditation | RG-348-708A346F681F | – |
+| P2571 | Q3495 | HU | 11 | "Hungary" rail transport railways sector assessment transport master plan | RG-348-B18C809C618D | – |
+| P2572 | Q3496 | HU | 12 | "Hungary" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2573 | Q3497 | HU | 13 | "Hungary" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2574 | Q3498 | HU | 15 | "Hungary" national disaster preparedness response plan emergency management IFRC | RG-348-8C1AC716F1EE | – |
+| P2575 | Q3499 | HU | 20 | "Hungary" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2576 | Q3500 | HU | 21 | "Hungary" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2577 | Q3501 | HU | 22 | "Hungary" media development media literacy journalism UNESCO assessment | – | – |
+| P2578 | Q3503 | HU | 25 | "Hungary" national climate adaptation climate change UNFCCC | RG-348-351EB2887430 RG-348-4E8EADEE9656 RG-348-806359D8F820 | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P2579 | Q3504 | HU | 26 | "Hungary" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2580 | Q3506 | HU | 29 | "Hungary" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2581 | Q3508 | PL | 5 | "Poland" business incorporation companies register registration portal | – | – |
+| P2582 | Q3509 | PL | 7 | "Poland" central bank financial sector assessment IMF banking stability | RG-616-18F37A190C1C RG-616-CC1CC7CEF605 | – |
+| P2583 | Q3511 | PL | 13 | "Poland" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2584 | Q3514 | PL | 22 | "Poland" media development media literacy journalism UNESCO assessment | RG-616-9724F2F4BFF1 | – |
+| P2585 | Q3515 | PL | 25 | "Poland" national climate adaptation climate change UNFCCC | RG-616-1E238809197B RG-616-2659E05D9E2F RG-616-417EC5739153 RG-616-4F7B0677D523 RG-616-BF07B2405690 | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P2586 | Q3519 | MD | 2 | "Moldova" electoral system voting elections results IFES IPU | RG-498-4713E0E78D6F RG-498-4F9610380728 RG-498-D42058623321 | – |
+| P2587 | Q3520 | MD | 3 | "Moldova" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P2588 | Q3521 | MD | 5 | "Moldova" business incorporation companies register registration portal | – | – |
+| P2589 | Q3522 | MD | 7 | "Moldova" central bank financial sector assessment IMF banking stability | RG-498-3796F35B0B21 RG-498-DCE2EAF46D2C | – |
+| P2590 | Q3525 | MD | 20 | "Moldova" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2591 | Q3529 | RO | 8 | "Romania" diplomatic missions foreign ministry embassies protocol accreditation | RG-642-C88978E0EE1C | – |
+| P2592 | Q3530 | RO | 10 | "Romania" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2593 | Q3533 | RO | 13 | "Romania" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2594 | Q3539 | SK | 4 | "Slovakia" crime trends homicide police statistics UNODC | – | – |
+| P2595 | Q3540 | SK | 8 | "Slovakia" diplomatic missions foreign ministry embassies protocol accreditation | RG-703-3B78020C9EE1 | – |
+| P2596 | Q3542 | SK | 13 | "Slovakia" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2597 | Q3544 | SK | 16 | "Slovakia" digital development broadband telecommunications country profile ITU | RG-703-50BA61A4208E RG-703-C845FC0CF537 RG-703-D39C914916BF | – |
+| P2598 | Q3545 | SK | 19 | "Slovakia" construction regulations development control planning building standards | – | – |
+| P2599 | Q3546 | SK | 20 | "Slovakia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2600 | Q3549 | SK | 25 | "Slovakia" national climate adaptation climate change UNFCCC | – | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P2601 | Q3550 | SK | 26 | "Slovakia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2602 | Q3552 | SK | 29 | "Slovakia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2603 | Q3554 | UA | 4 | "Ukraine" crime trends homicide police statistics UNODC | RG-804-842706868396 | – |
+| P2604 | Q3555 | UA | 5 | "Ukraine" business incorporation companies register registration portal | – | – |
+| P2605 | Q3557 | UA | 10 | "Ukraine" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2606 | Q3558 | UA | 20 | "Ukraine" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2607 | Q3560 | UA | 29 | "Ukraine" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2608 | Q3561 | EE | 1 | "Estonia" violence prevention UNICEF child protection national action plan | – | – |
+| P2609 | Q3562 | EE | 4 | "Estonia" crime trends homicide police statistics UNODC | – | – |
+| P2610 | Q3564 | EE | 8 | "Estonia" diplomatic missions foreign ministry embassies protocol accreditation | RG-233-BC88F6E75D31 | – |
+| P2611 | Q3565 | EE | 10 | "Estonia" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2612 | Q3566 | EE | 11 | "Estonia" rail transport railways sector assessment transport master plan | – | – |
+| P2613 | Q3567 | EE | 12 | "Estonia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2614 | Q3568 | EE | 13 | "Estonia" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2615 | Q3570 | EE | 16 | "Estonia" digital development broadband telecommunications country profile ITU | RG-233-8FEBF7581323 RG-233-D379745FFAFE | – |
+| P2616 | Q3571 | EE | 19 | "Estonia" construction regulations development control planning building standards | – | – |
+| P2617 | Q3572 | EE | 20 | "Estonia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2618 | Q3573 | EE | 21 | "Estonia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2619 | Q3574 | EE | 22 | "Estonia" media development media literacy journalism UNESCO assessment | – | – |
+| P2620 | Q3576 | EE | 28 | "Estonia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2621 | Q3577 | EE | 29 | "Estonia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2622 | Q3579 | FI | 5 | "Finland" business incorporation companies register registration portal | – | – |
+| P2623 | Q3580 | FI | 7 | "Finland" central bank financial sector assessment IMF banking stability | RG-246-352D1FE2EB7E | – |
+| P2624 | Q3581 | FI | 8 | "Finland" diplomatic missions foreign ministry embassies protocol accreditation | RG-246-9A8AE821015F | – |
+| P2625 | Q3583 | FI | 12 | "Finland" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2626 | Q3585 | FI | 16 | "Finland" digital development broadband telecommunications country profile ITU | RG-246-A240BD906ADD | – |
+| P2627 | Q3586 | FI | 18 | "Finland" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2628 | Q3588 | FI | 21 | "Finland" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2629 | Q3589 | FI | 22 | "Finland" media development media literacy journalism UNESCO assessment | RG-246-ADF193DE1C70 | – |
+| P2630 | Q3590 | FI | 24 | "Finland" demographics population statistics census report UNFPA | – | – |
+| P2631 | Q3591 | FI | 26 | "Finland" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2632 | Q3593 | FI | 29 | "Finland" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2633 | Q3595 | IS | 2 | "Iceland" electoral system voting elections results IFES IPU | RG-352-6747AEB930EA RG-352-BBA57D3518B0 RG-352-FA240686B68C | – |
+| P2634 | Q3596 | IS | 4 | "Iceland" crime trends homicide police statistics UNODC | – | – |
+| P2635 | Q3597 | IS | 5 | "Iceland" business incorporation companies register registration portal | – | – |
+| P2636 | Q3598 | IS | 6 | "Iceland" legal research courts jurisprudence law reports judiciary | – | – |
+| P2637 | Q3599 | IS | 7 | "Iceland" central bank financial sector assessment IMF banking stability | RG-352-51386313391F RG-352-8FD3A61E20C3 RG-352-F366BB561F25 | – |
+| P2638 | Q3601 | IS | 11 | "Iceland" rail transport railways sector assessment transport master plan | – | – |
+| P2639 | Q3602 | IS | 13 | "Iceland" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2640 | Q3603 | IS | 16 | "Iceland" digital development broadband telecommunications country profile ITU | – | – |
+| P2641 | Q3606 | IS | 20 | "Iceland" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2642 | Q3607 | IS | 21 | "Iceland" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2643 | Q3608 | IS | 22 | "Iceland" media development media literacy journalism UNESCO assessment | – | – |
+| P2644 | Q3609 | IS | 25 | "Iceland" national climate adaptation climate change UNFCCC | RG-352-24E6DF534384 RG-352-345B4FB74787 RG-352-458E555DFD3B RG-352-6A45068FBDF9 RG-352-82B0D3ACC42B RG-352-A1529C9FBD51 RG-352-EA254767CC2A | – |
+| P2645 | Q3611 | IS | 29 | "Iceland" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2646 | Q3614 | LV | 12 | "Latvia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2647 | Q3615 | LV | 13 | "Latvia" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2648 | Q3618 | LV | 20 | "Latvia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2649 | Q3620 | LV | 26 | "Latvia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2650 | Q3622 | LV | 29 | "Latvia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2651 | Q3624 | LT | 4 | "Lithuania" crime trends homicide police statistics UNODC | RG-440-CF99576F8BF5 RG-440-E74473A7EFF2 | – |
+| P2652 | Q3625 | LT | 7 | "Lithuania" central bank financial sector assessment IMF banking stability | – | – |
+| P2653 | Q3626 | LT | 10 | "Lithuania" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2654 | Q3628 | LT | 12 | "Lithuania" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2655 | Q3629 | LT | 13 | "Lithuania" environmental assessment pollution monitoring state of environment UN | RG-440-AC1BB8603A8A | – |
+| P2656 | Q3631 | LT | 16 | "Lithuania" digital development broadband telecommunications country profile ITU | RG-440-C3E007E1644C | – |
+| P2657 | Q3634 | LT | 21 | "Lithuania" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2658 | Q3636 | LT | 28 | "Lithuania" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2659 | Q3637 | LT | 29 | "Lithuania" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2660 | Q3640 | AL | 10 | "Albania" port operations shipping authority maritime transport UNCTAD | RG-008-A6C6AD41B5CF | – |
+| P2661 | Q3641 | AL | 20 | "Albania" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2662 | Q3642 | AL | 21 | "Albania" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2663 | Q3643 | AL | 26 | "Albania" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2664 | Q3644 | AL | 29 | "Albania" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2665 | Q3646 | AD | 2 | "Andorra" electoral system voting elections results IFES IPU | RG-020-19D2374B4D71 RG-020-641AEB4E6B9D RG-020-AFC8E28FF81E | – |
+| P2666 | Q3647 | AD | 3 | "Andorra" industrial relations trade unions collective agreements labour law ILO | DX-020-5C8CD00B71B | – |
+| P2667 | Q3649 | AD | 6 | "Andorra" legal research courts jurisprudence law reports judiciary | – | – |
+| P2668 | Q3652 | AD | 11 | "Andorra" rail transport railways sector assessment transport master plan | – | – |
+| P2669 | Q3654 | AD | 13 | "Andorra" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2670 | Q3656 | AD | 18 | "Andorra" water supply sanitation drinking water WASH UNICEF | RG-020-94F941D353E5 | – |
+| P2671 | Q3657 | AD | 19 | "Andorra" construction regulations development control planning building standards | – | – |
+| P2672 | Q3659 | AD | 21 | "Andorra" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2673 | Q3662 | AD | 25 | "Andorra" national climate adaptation climate change UNFCCC | RG-020-33F9DA886A76 RG-020-693029BA0328 RG-020-7439B7ACBDB2 RG-020-78F6E85420B1 RG-020-D6FF8240B254 | – |
+| P2674 | Q3663 | AD | 26 | "Andorra" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2675 | Q3664 | AD | 28 | "Andorra" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2676 | Q3665 | AD | 29 | "Andorra" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2677 | Q3667 | BA | 3 | "Bosnia and Herzegovina" industrial relations trade unions collective agreements labour law ILO | RG-070-0EE09ABDF397 | – |
+| P2678 | Q3669 | BA | 5 | "Bosnia and Herzegovina" business incorporation companies register registration portal | – | – |
+| P2679 | Q3671 | BA | 10 | "Bosnia and Herzegovina" port operations shipping authority maritime transport UNCTAD | – | – |
+| P2680 | Q3675 | BA | 19 | "Bosnia and Herzegovina" construction regulations development control planning building standards | – | – |
+| P2681 | Q3676 | BA | 20 | "Bosnia and Herzegovina" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2682 | Q3677 | BA | 21 | "Bosnia and Herzegovina" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2683 | Q3680 | BA | 24 | "Bosnia and Herzegovina" demographics population statistics census report UNFPA | – | – |
+| P2684 | Q3681 | BA | 26 | "Bosnia and Herzegovina" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2685 | Q3683 | BA | 29 | "Bosnia and Herzegovina" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-070-1DBCC076C139 RG-070-8FABFC8FCAE1 RG-070-C0F3C1D2ED5D | – |
+| P2686 | Q3685 | HR | 4 | "Croatia" crime trends homicide police statistics UNODC | – | – |
+| P2687 | Q3691 | HR | 16 | "Croatia" digital development broadband telecommunications country profile ITU | – | – |
+| P2688 | Q3692 | HR | 20 | "Croatia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2689 | Q3693 | HR | 21 | "Croatia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2690 | Q3695 | HR | 26 | "Croatia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2691 | Q3697 | HR | 29 | "Croatia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2692 | Q3701 | GR | 6 | "Greece" legal research courts jurisprudence law reports judiciary | – | – |
+| P2693 | Q3702 | GR | 7 | "Greece" central bank financial sector assessment IMF banking stability | RG-300-1EFCFF75861D RG-300-371399660132 RG-300-4BEBABF8DFFE | – |
+| P2694 | Q3703 | GR | 8 | "Greece" diplomatic missions foreign ministry embassies protocol accreditation | RG-300-418076356301 | – |
+| P2695 | Q3707 | GR | 20 | "Greece" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2696 | Q3710 | GR | 24 | "Greece" demographics population statistics census report UNFPA | RG-300-1201EAAEACD8 | – |
+| P2697 | Q3711 | GR | 25 | "Greece" national climate adaptation climate change UNFCCC | – | RG-372-1C09AF58E2E2 RG-372-819921B93F67 |
+| P2698 | Q3714 | GR | 29 | "Greece" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2699 | Q3715 | ME | 2 | "Montenegro" electoral system voting elections results IFES IPU | RG-499-2D4FAB5F0249 RG-499-7D228A090ABE RG-499-BBE8CFBA1FD0 RG-499-D59D5282B505 | – |
+| P2700 | Q3716 | ME | 4 | "Montenegro" crime trends homicide police statistics UNODC | – | – |
+| P2701 | Q3721 | ME | 13 | "Montenegro" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2702 | Q3723 | ME | 20 | "Montenegro" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2703 | Q3726 | ME | 28 | "Montenegro" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2704 | Q3727 | ME | 29 | "Montenegro" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | – | – |
+| P2705 | Q3729 | MK | 3 | "North Macedonia" industrial relations trade unions collective agreements labour law ILO | – | – |
+| P2706 | Q3730 | MK | 4 | "North Macedonia" crime trends homicide police statistics UNODC | – | – |
+| P2707 | Q3733 | MK | 11 | "North Macedonia" rail transport railways sector assessment transport master plan | RG-807-BE4BE96269BD | – |
+| P2708 | Q3735 | MK | 13 | "North Macedonia" environmental assessment pollution monitoring state of environment UN | – | – |
+| P2709 | Q3737 | MK | 20 | "North Macedonia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2710 | Q3739 | MK | 26 | "North Macedonia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2711 | Q3744 | RS | 7 | "Serbia" central bank financial sector assessment IMF banking stability | – | – |
+| P2712 | Q3746 | RS | 18 | "Serbia" water supply sanitation drinking water WASH UNICEF | – | – |
+| P2713 | Q3748 | RS | 20 | "Serbia" public events licence festival safety permit sports gatherings guidelines | – | – |
+| P2714 | Q3749 | RS | 21 | "Serbia" misinformation rumours risk communication information integrity UNDP | – | – |
+| P2715 | Q3751 | RS | 25 | "Serbia" national climate adaptation climate change UNFCCC | RG-688-4A3E7F80DA27 RG-688-55D975CCC69F RG-688-67D7EDDA528A RG-688-94102013D252 RG-688-EDA2BBF91012 | – |
+| P2716 | Q3752 | RS | 26 | "Serbia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2717 | Q3753 | RS | 28 | "Serbia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2718 | Q3755 | SI | 7 | "Slovenia" central bank financial sector assessment IMF banking stability | – | – |
+| P2719 | Q3756 | SI | 12 | "Slovenia" critical infrastructure resilient transport utilities World Bank | – | – |
+| P2720 | Q3758 | SI | 20 | "Slovenia" public events licence festival safety permit sports gatherings guidelines | RG-705-7AA59DF578EA RG-705-B325EA2E665D | – |
+| P2721 | Q3760 | SI | 26 | "Slovenia" catastrophe disaster risk finance insurance protection World Bank | – | – |
+| P2722 | Q3761 | SI | 28 | "Slovenia" business continuity resilience planning SMEs private sector UNDRR | – | – |
+| P2723 | Q3762 | SI | 29 | "Slovenia" disaster assessment recovery lessons evaluation cyclone floods ReliefWeb | RG-705-F0FE7082922A | – |
 
 ### Local authority discovery W04
 
