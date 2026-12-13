@@ -13,7 +13,19 @@ def chat_links(ctx):
     result = {}
     for area in ('ROLLOUT', 'OSINT', 'LIBRARY', 'ADVON'):
         key = f"SALUS_STAFF_CHAT_{ctx['tenant_id']}_{ctx['user_id']}_{area}"
-        token = os.environ.get(key, '')
+        if os.getenv('SALUS_STAFF_CHAT_VAULT_ENABLED') == '1':
+            if os.getenv('SALUS_SECRET_BACKEND', '').strip().lower() not in ('azure', 'azure_keyvault', 'keyvault'):
+                continue
+            # Do not resolve unapproved aliases or direct overrides in managed mode.
+            if key in os.environ or key + '_KEYVAULT_NAME' in os.environ:
+                continue
+            from secret_provider import secret, SecretProviderError
+            try:
+                token = secret(key)
+            except SecretProviderError:
+                continue
+        else:
+            token = os.environ.get(key, '')
         if re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', token):
             prefix = 'https://chatgpt.com/c/' if area == 'ADVON' else 'codex://threads/'
             result[area] = prefix + token

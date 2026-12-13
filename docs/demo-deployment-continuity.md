@@ -1,31 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 12 December 2026 12:00 CST
+last_verified_at: 12 December 2026 21:04 CST
 environment: azure_development_demonstration
-deployed_release: v3.283
-deployed_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
-image_digest: sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2
-deployed_at: 12 December 2026 11:10 CST
-deployment_workflow_run: 49001076163
+deployed_release: v3.285
+deployed_commit: a62880c99c88af3f4685ab441932f57db91019e6
+image_digest: sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a
+deployed_at: 12 December 2026 20:53 CST
+deployment_workflow_run: 49057865037
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.283
-current_stable_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
-promotion_candidate: v3.283
-promotion_candidate_image_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
-promotion_candidate_image_digest: sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2
-promotion_candidate_image_published_at: 12 December 2026 10:53 CST
-promotion_candidate_image_workflow_run: 49000172488
+current_stable_release: v3.285
+current_stable_commit: a62880c99c88af3f4685ab441932f57db91019e6
+promotion_candidate: v3.285
+promotion_candidate_image_commit: a62880c99c88af3f4685ab441932f57db91019e6
+promotion_candidate_image_digest: sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a
+promotion_candidate_image_published_at: 12 December 2026 19:20 CST
+promotion_candidate_image_workflow_run: 49050313026
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.282
-genuine_blocker: v3283_first_paid_buyer_acceptance_and_report_issue_open
+rollback_baseline: v3.283
+genuine_blocker: v3285_staff_assignment_and_first_paid_journey_unverified
 ---
 
 # SalCAPA development demonstration continuity
+
+## 12 December 2026 21:04 CST — v3.285 protected deployment and optional v3.286 staff guidance candidate
+
+Marc authorized the exact revisions. App and scheduled knowledge worker #1446 merged at 19d3fa22958db1984f2c527e9537f71c34697d88 and passed run 49057865037. Frozen release/v3.285 a62880c99c88af3f4685ab441932f57db91019e6, registry run 49050313026, sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a. Retain v3.283 rollback. Scanner #1447 merged at f821ac4cac97ca9f781327cf17112e885678a0a6, run 49058744817. Azure execution ending 29952180 succeeded at 21:00 CST. Wix transfer #1448 merged at 36daa258fbc1a33d070ffda985d1fc3c85249362, run 49059337892 verified managed credential access, paid-order screened transfer enabled and direct checkout closed. Live v3.285 OIDC, anonymous Web Links HTTP 401 and authenticated staff Web Links read succeeded. No genuine buyer journey, new charge, intake or report issue.
+
+PR #1449 merged at 3d2576464290befa3f7bcebc4f3f9d741517a3d6 as source only. A signed-in administrator saw no assessments and a hidden Research & Planning button even after refresh. Root cause remains unconfirmed. The v3.286 candidate refreshes role-aware visibility, versions the dashboard script and connects staff configuration to the managed vault. Local tests passed with synthetic data. Recheck in the deployed browser. The current Azure portal account cannot list secrets. Confirm the staff tenant, user and assignment before binding any private routes. Never commit private IDs. Verify the four routes individually and keep Review queue unlinked. No assistant activation, paid inference, access grant or account sharing. Qualify the organization key, model, request limit and budget before activation.
+
+Astra 6.3 review flagged the need to prove Wix case reconciliation, per-order staff authorization, clearing stale transfer responses and accurate portfolio counts. Treat these as review findings pending qualification, separate from this source release. Keep human report review, issue, delivery and acknowledgment distinct.
 
 ## 12 December 2026 12:00 CST — Combined staff dashboard v3.285 source candidate
 
