@@ -1,0 +1,192 @@
+"""Offline, synthetic checks. An internal assignment cannot grant case access."""
+from hashlib import sha256
+import os
+from pathlib import Path
+import shutil
+import sqlite3
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+import salus_staff_assistant as staff
+import secret_provider
+
+
+def digest(s):
+    return sha256(s.encode()).hexdigest()
+
+
+class InternalWork(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+
+        def db():
+            con = sqlite3.connect(folder.name + "/main.db")
+            con.row_factory = sqlite3.Row
+            return con
+
+        self.db = db
+        self.con = c = db()
+        self.addCleanup(c.close)
+        # No assessments, access table, or report tables.
+        c.executescript("""
+            CREATE TABLE users(id,tenant_id,identity_provider,role,status,sensitivity_clearance,external_subject);
+            CREATE TABLE tenants(id,status);
+            CREATE TABLE auth_sessions(user_id,token_hash,created_at,expires_at);
+            CREATE TABLE identity_acceptance_events(
+                tenant_id,user_id,identity_provider,external_subject_sha256,mapped_role,mapped_clearance,
+                authority_source,authentication_method,oidc_issuer_sha256,accepted_at,session_expires_at);
+            CREATE TABLE audit_log(tenant_id,action,ts,kind,target,detail);
+            INSERT INTO tenants VALUES(3,'Active');
+            INSERT INTO users VALUES(5,3,'entra','Assessment Director','Active','Standard','test-subject');
+        """)
+        subject, issuer = digest("test-subject"), digest("test-issuer")
+        c.execute("INSERT INTO auth_sessions VALUES(5,?,'2026-12-12T01:00:00Z','2026-12-12T05:00:00Z')",
+                  (digest("fixture"),))
+        c.execute("""INSERT INTO identity_acceptance_events VALUES(3,5,'entra',?,'Assessment Director',
+                  'Standard','server_user_mapping','oidc_authorization_code',?,
+                  '2026-12-12T01:00:00Z','2026-12-12T05:00:00Z')""", (subject, issuer))
+        c.commit()
+        self.ctx = dict(auth_mode="oidc", role="Assessment Director", tenant_id=3,
+                        user_id=5, username="test", clearance="Standard")
+        self.member = self.report = False
+
+        def audit(conn, action, kind, target, detail, name, tenant_override):
+            conn.execute("INSERT INTO audit_log VALUES(?,?,'2026-12-12T02:00:00Z',?,?,?)",
+                         (tenant_override, action, kind, target, detail))
+
+        def require(request, perm):
+            if self.report:
+                request.state.level1a_report_tenant_id = 101
+
+        self.env = dict(db=db, AUTH_MODE="oidc", OIDC_PROVIDER_NAME="entra", DB_BACKEND="sqlite",
+                        require=require, protected_member_request=lambda r: self.member,
+                        auth_context=lambda r: self.ctx, audit=audit, _hash_token=digest,
+                        now=lambda: "2026-12-12T02:00:00Z")
+        app = FastAPI()
+        staff.register_staff_assistant(app, self.env)
+        self.client = TestClient(app)
+        self.addCleanup(self.client.close)
+        self.client.cookies.set("salus_session", "fixture")
+        self.pin = digest(f"salus-internal-v1|3|5|{issuer}|{subject}")
+        cfg = patch.dict(os.environ, {"SALUS_STAFF_INTERNAL_ENABLED": "1",
+                                      "SALUS_STAFF_INTERNAL_3_5": self.pin}, clear=True)
+        cfg.start()
+        self.addCleanup(cfg.stop)
+        for owner, key in ((secret_provider, "secret"), (staff, "guidance")):
+            mock = patch.object(owner, key)
+            setattr(self, key, mock.start())
+            self.addCleanup(mock.stop)
+
+    def load(self, **body):
+        return self.client.post("/api/staff/internal-work", json=body)
+
+    def ask(self, **extra):
+        body = dict(internal=True, area="public", question="check")
+        body.update(extra)
+        return self.client.post("/api/staff/assistant", json=body, headers={"X-Salus-Guidance": "1"})
+
+    def enable_ai(self):
+        self.secret.return_value = "fake"
+        os.environ.update(SALUS_STAFF_ASSISTANT_ENABLED="1", SALUS_STAFF_ASSISTANT_3_5="1",
+                          SALUS_STAFF_OPENAI_MODEL="fake_model", SALUS_STAFF_AI_DAILY_REQUESTS="1",
+                          SALUS_SECRET_BACKEND="azure_keyvault")
+
+    def test_reference_without_customer_or_provider(self):
+        r = self.load()
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("no-store", r.headers["cache-control"])
+        result = r.json()
+        self.assertEqual(set(result), {"reference", "chats", "assistant"})
+        self.assertFalse(result["chats"])
+        self.assertIsNone(result["assistant"])
+        self.assertEqual(set(result["reference"]), set(staff.AREAS))
+        for answers in result["reference"].values():
+            self.assertEqual(set(answers), set(staff.QUESTIONS))
+            self.assertTrue(all(isinstance(v, str) and v.strip() for v in answers.values()))
+        self.assertEqual(self.ask().status_code, 403)
+        self.secret.assert_not_called()
+        self.guidance.assert_not_called()
+
+    def test_denials_before_secret_resolution(self):
+        self.enable_ai()
+        os.environ.update(SALUS_STAFF_INTERNAL_AI_3_5="1", SALUS_STAFF_CHAT_VAULT_ENABLED="1")
+        for change in ({"SALUS_STAFF_INTERNAL_ENABLED": "0"}, {"SALUS_STAFF_INTERNAL_3_5": "0"*64}):
+            with patch.dict(os.environ, change):
+                self.assertEqual(self.load().status_code, 403)
+                self.assertEqual(self.ask().status_code, 403)
+        for changes in (dict(tenant_id=2), dict(user_id=9), dict(role="Auditor"),
+                        dict(role="System Administrator"), dict(auth_mode="session")):
+            with patch.dict(self.ctx, changes):
+                self.assertEqual(self.load().status_code, 403)
+        for key in ("member", "report"):
+            with patch.object(self, key, True):
+                self.assertEqual(self.load().status_code, 403)
+                self.assertEqual(self.ask().status_code, 403)
+        path = "/api/staff/internal-work"
+        self.assertEqual(self.client.post(path, json={}, headers={"Sec-Fetch-Site":"cross-site"}).status_code, 403)
+        self.client.cookies.clear()
+        self.assertEqual(self.load().status_code, 403)
+        self.secret.assert_not_called()
+        self.guidance.assert_not_called()
+
+    def test_scoped_links_without_paid_requests(self):
+        os.environ.update(SALUS_STAFF_CHAT_VAULT_ENABLED="1", SALUS_SECRET_BACKEND="azure_keyvault")
+        self.secret.return_value = "00000000-0000-4000-8000-000000000001"
+        data = self.load().json()
+        self.assertEqual(set(data["chats"]), {"OSINT", "LIBRARY", "ADVON", "ROLLOUT"})
+        self.assertTrue(all(call.args[0].startswith("SALUS_STAFF_CHAT_3_5_")
+                            for call in self.secret.call_args_list))
+        self.assertNotIn(self.secret.return_value, str(list(map(tuple, self.con.execute("SELECT * FROM audit_log")))))
+        self.assertNotIn(self.pin, str(data))
+        self.guidance.assert_not_called()
+
+    def test_scope_confusion_is_denied(self):
+        for body in ({"assessment_id": 1}, {"user_id": 3}, {"tenant_id": 8}, {"term": "private"}):
+            self.assertEqual(self.load(**body).status_code, 422)
+        for extra in (dict(assessment_id=1),dict(assessment_id=None),dict(internal=False),
+                      dict(internal=1),dict(prompt="private")):
+            self.assertEqual(self.ask(**extra).status_code, 422)
+
+    def test_ai_requires_separate_grant_and_shares_quota(self):
+        self.enable_ai()
+        self.assertIsNone(self.load().json()["assistant"])
+        self.assertEqual(self.ask().status_code, 403)
+        self.secret.assert_not_called()
+        os.environ["SALUS_STAFF_INTERNAL_AI_3_5"] = "1"
+        self.assertEqual(len(self.load().json()["assistant"]["questions"]), 5)
+        self.guidance.return_value = "fixture answer"
+        self.assertEqual(self.ask().json(), {"answer": "fixture answer"})
+        self.guidance.assert_called_once_with("fake", "fake_model", "public", "check")
+        self.assertEqual(self.ask().status_code, 429)
+        rows = list(map(tuple, self.con.execute("SELECT kind,target FROM audit_log")))
+        self.assertEqual(set(rows), {("staff_internal", 5)})
+
+    def test_withdrawal_during_call(self):
+        self.enable_ai()
+        os.environ["SALUS_STAFF_INTERNAL_AI_3_5"] = "1"
+
+        def revoke(*args):
+            con = self.db()
+            con.execute("DELETE FROM auth_sessions")
+            con.commit()
+            con.close()
+            return "withheld"
+
+        self.guidance.side_effect = revoke
+        r = self.ask()
+        self.assertEqual(r.status_code, 403)
+        self.assertNotIn("withheld", r.text)
+        self.assertEqual(self.load().status_code, 403)
+
+
+class InternalInterface(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node required")
+    def test_internal_interface(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run(["node", "tests/test_staff_internal_ui.cjs"], cwd=root, timeout=20, check=True)

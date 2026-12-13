@@ -7,7 +7,9 @@ from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from salus_research import assigned
+from salus_research import assigned, chat_links
+from salus_staff_reference import REFERENCE
+from salus_staff_internal import internal_assignment, internal_ai_enabled
 
 AREAS = {
     "work": "organizing a professional assessment task",
@@ -29,9 +31,14 @@ INSTRUCTIONS = ("Provide general guidance in plain English in 180 words or fewer
 HEADERS = {"Cache-Control": "private, no-store"}
 
 
+class InternalRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
 class Question(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    assessment_id: int = Field(gt=0, le=9223372036854775807)
+    assessment_id: int | None = Field(default=None, gt=0, le=9223372036854775807)
+    internal: bool = False
     area: str = Field(max_length=16)
     question: str = Field(max_length=16)
 
@@ -95,8 +102,34 @@ def register_staff_assistant(app, env):
             raise PermissionError
         return env["auth_context"](request)
 
+    @app.post("/api/staff/internal-work")
+    def internal_work(query: InternalRequest, request: Request):
+        if request.headers.get("sec-fetch-site", "same-origin") != "same-origin":
+            raise HTTPException(403, "Internal work unavailable")
+        conn = env["db"]()
+        try:
+            ctx = identity(request)
+            internal_assignment(conn, ctx, request, env)
+            links = (chat_links(ctx)
+                     if os.getenv("SALUS_STAFF_CHAT_VAULT_ENABLED") == "1" else {})
+            assistant = catalog(ctx) if internal_ai_enabled(ctx) else None
+            # Vault calls can take time. Recheck the assignment before disclosing any route.
+            internal_assignment(conn, ctx, request, env)
+            env["audit"](conn, "STAFF_INTERNAL_VIEW", "staff_internal", ctx["user_id"],
+                         "general", ctx["username"], tenant_override=ctx["tenant_id"])
+            conn.commit()
+            return JSONResponse({"chats": links, "reference": REFERENCE, "assistant": assistant},
+                                headers=HEADERS)
+        except PermissionError:
+            raise HTTPException(403, "Internal work unavailable") from None
+        finally:
+            conn.close()
+
     @app.post("/api/staff/assistant")
     def ask(query: Question, request: Request):
+        if ((query.internal and "assessment_id" in query.model_fields_set)
+                or (not query.internal and query.assessment_id is None)):
+            raise HTTPException(422, "Select exactly one work area")
         if (query.area not in AREAS or query.question not in QUESTIONS
                 or request.headers.get("x-salus-guidance") != "1"
                 or request.headers.get("sec-fetch-site", "same-origin") != "same-origin"):
@@ -106,6 +139,17 @@ def register_staff_assistant(app, env):
             ctx = identity(request)
             aid = query.assessment_id
             tid = ctx["tenant_id"]
+
+            def authorize():
+                if query.internal:
+                    internal_assignment(conn, ctx, request, env)
+                    if not internal_ai_enabled(ctx):
+                        raise PermissionError
+                else:
+                    assigned(conn, ctx, aid)
+
+            if query.internal:
+                authorize()
             config = configuration(ctx)
             if not config:
                 raise PermissionError
@@ -115,14 +159,15 @@ def register_staff_assistant(app, env):
                 conn.execute("BEGIN IMMEDIATE")
             else:
                 conn.execute("SELECT id FROM tenants WHERE id=? FOR UPDATE", (tid,)).fetchone()
-            assigned(conn, ctx, aid)
+            authorize()
             used = conn.execute(
                 "SELECT COUNT(*) AS used FROM audit_log WHERE tenant_id=? AND action=? AND ts>=?",
                 (tid, "STAFF_AI_REQUEST", env["now"]()[:10] + "T00:00:00Z")).fetchone()["used"]
             if used >= limit:
                 raise HTTPException(429, "Daily guidance limit reached")
             def record(action):
-                env["audit"](conn, action, "assessment", aid,
+                env["audit"](conn, action, "staff_internal" if query.internal else "assessment",
+                             ctx["user_id"] if query.internal else aid,
                              f"{query.area}/{query.question}/{model}", ctx["username"],
                              tenant_override=tid)
                 conn.commit()
@@ -132,7 +177,7 @@ def register_staff_assistant(app, env):
             except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
                 record("STAFF_AI_UNAVAILABLE")
                 raise HTTPException(503, "Guidance unavailable") from None
-            assigned(conn, ctx, aid)
+            authorize()
             if configuration(ctx) != config:
                 raise PermissionError
             record("STAFF_AI_ANSWER")
