@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-12-W09` | On demand 12 December 2026, 22:54–23:06 CST | 50ca8cdb413af885dd9a11511959ed9e55fc34ec | W08 gaps, country profiles, local authorities and specialist indexes | 13672 on merge | 545 | 0 | 0 | 0 | 545 at submission, zero list additions pending on verified merge | See W09 PR checks and merge | 824 remain open. Human qualification outstanding. |
 | `2026-12-12-W08` | On demand 12 December 2026, 22:27–22:39 CST | 04fd8a8aab9a9a394ee9a37b154beeecace4dbd8 | W07 gaps, country profiles, local authorities and specialist indexes | 13127 on merge | 844 | 0 | 0 | 0 | 844 at submission, zero list additions pending on verified merge | See W08 PR checks and merge | 1071 remain open. Human qualification outstanding. |
 | `2026-12-12-W07` | On demand 12 December 2026, 22:07–22:19 CST | 4c8743f2b121652289e3f8b85c1454dc674b9d5f | W06 gaps, country profiles, local authorities and specialist indexes | 12283 on merge | 719 | 0 | 0 | 0 | 719 at submission, zero list additions pending on verified merge | See W07 PR checks and merge | 1314 remain open. Human qualification outstanding. |
 | `2026-12-12-W06` | On demand 12 December 2026, 21:44–21:57 CST | e01708cc8e3c1bfb9432431ab085ed423bc4c3b2 | W05 gaps, country profiles, local authorities and registry routes | 11564 on merge | 1062 | 0 | 0 | 0 | 1062 at submission, zero list additions pending on verified merge | See W06 PR checks and merge | 1654 remain open. Human qualification outstanding. |
@@ -43,6 +44,3687 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Country evidence search W09
+
+W09 screened the 1,071 W08 gaps across 196 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 247 combinations gained specific leads, including 218 with a new address and 29 using existing entries alone. 104 additional combinations received background only. 824 still need a specific lead. Overall, 6,616 of 7,440 combinations have a mapped lead pending verification.
+
+545 new addresses across 196 hosts, including 213 used only for context. On merge the register grows from 13,127 to 13,672 unique addresses and from 13,085 to 13,630 IDs. No existing address changed, was superseded or was newly classified unavailable. On-demand continuation of PR #1455. No schedule, production, activation, protected execution or release change.
+
+The ledger links each V search to its W08 U row. V covers 1,071 document searches in 430 single-area groups of up to three queries. S covers the same combinations with institution-specific searches in 352 groups. L adds 836 local-language and alternative searches in 295 groups. S and L use at most four queries per group. A adds 434 jurisdiction-specific searches across 27 territories and other areas in 99 groups of up to five using local names and administering authorities. D and I add 109 rail archive and 80 insurance regulator searches individually. Retried rate-limited groups. The service returned 24,085 parsed appearances before filtering. Ranking, pooled results, indexing and file-type filters can be incomplete or imprecise.
+
+C8 refers to the IREX Media Sustainability Index archive. Of 98 directory link attempts, 97 returned PDF metadata for a country edition. The archive is historical media context only. Use the profile year and confirm changes in local media, verification practices and ownership independently. Directory discovery attempts below include routes with no retained results.
+
+A rail history may cover former industrial lines, proposals or absence of service. Check current passenger and freight service separately with operators and public authorities. Treat commercial directories as pointers and confirm the regulator with the jurisdiction. Validate the law in force and local application before citing any historical regulation. No private or case-specific information was used.
+
+The Sinfin railway pages and Insurers Global regulator profiles are secondary discovery leads. Grouped regional insurance directory aliases and individual reader pages from the same IEDOM report. Compared normalized addresses, hosts, paths, parameters, title and edition signals, available redirects and existing IDs. Excluded apparent personal, transaction, recruitment, unrelated and unsafe results. Some duplicates by content or language may remain. Page checks returned 68 readable results from 79 sampled search destinations. Held inconclusive samples without changing existing availability status. Remaining search leads rely on public metadata. No binary archiving, credentialed collection, personal dossiers or Protected Member queries. Human qualification, contrary evidence, publisher, rights, version, cost and local authority checks are outstanding.
+
+Follow prior rows for earlier context. A dash means no retained match for that column in this pass. Continue locally with the unresolved combinations.
+
+| D | Discipline | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | 17 | 2 | 15 |
+| 2 | Geopolitical intelligence | 13 | 1 | 12 |
+| 3 | Civil unrest and labor disruption | 34 | 14 | 20 |
+| 4 | Criminal intelligence | 42 | 1 | 41 |
+| 5 | Corporate intelligence | 46 | 14 | 32 |
+| 6 | Investigative research | 23 | 2 | 21 |
+| 7 | Financial intelligence | 40 | 14 | 26 |
+| 8 | Diplomatic intelligence | 37 | 3 | 34 |
+| 9 | Travel intelligence | 0 | 0 | 0 |
+| 10 | Maritime intelligence | 9 | 3 | 6 |
+| 11 | Rail transportation | 109 | 65 | 44 |
+| 12 | Infrastructure resilience | 64 | 5 | 59 |
+| 13 | Environmental intelligence | 12 | 6 | 6 |
+| 14 | Public health intelligence | 16 | 1 | 15 |
+| 15 | Emergency management | 11 | 1 | 10 |
+| 16 | Internet and communications | 2 | 0 | 2 |
+| 17 | Supply chain intelligence | 17 | 11 | 6 |
+| 18 | Food and water security | 14 | 4 | 10 |
+| 19 | Facility intelligence | 39 | 6 | 33 |
+| 20 | Event intelligence | 62 | 1 | 61 |
+| 21 | Reputation intelligence | 83 | 10 | 73 |
+| 22 | Media verification | 119 | 7 | 112 |
+| 23 | Legal and regulatory intelligence | 5 | 1 | 4 |
+| 24 | Community intelligence | 11 | 0 | 11 |
+| 25 | Weather and climate | 3 | 0 | 3 |
+| 26 | Insurance and loss intelligence | 80 | 42 | 38 |
+| 27 | Human factors | 39 | 9 | 30 |
+| 28 | Business continuity | 76 | 13 | 63 |
+| 29 | Historical incident intelligence | 13 | 2 | 11 |
+| 30 | Emerging technology | 35 | 9 | 26 |
+
+| Directory | Search or route |
+| --- | --- |
+| C0 | https://www.iais.org/uploads/2022/02/List-of-IAIS-Members.pdf |
+| C3 | https://www.bis.org/committees/mc/fx-global-code/cb-register |
+| C5 | https://edmo.eu/about-us/edmo-hubs/ |
+| C8 | https://www.irex.org/media-sustainability-index-archived-reports |
+| C12 | https://www.ustr.gov/countries-regions |
+| Search 0 | site:iais.org members list national supervisory authorities insurance countries associations |
+| Search 1 | site:irff.undp.org country diagnostics insurance risk finance countries country profiles |
+| Search 2 | site:world-psi.org central banks financial regulator list territories |
+| Search 3 | site:bis.org list central banks monetary authorities countries territories |
+| Search 4 | site:ecb.europa.eu list financial supervisors countries overseas territories |
+| Search 5 | site:edmo.eu hubs disinformation country hubs media literacy all countries member states |
+| Search 6 | site:mediaownershipmonitor.org countries country list profiles media transparency |
+| Search 7 | site:cpj.org country pages press freedom countries safety data |
+| Search 8 | site:irex.org media sustainability index countries country reports library Africa |
+| Search 9 | site:unodc.org crime data country profiles statistics country profiles territories |
+| Search 10 | site:ilo.org LEGOSH Occupational Safety and Health Legislation countries profiles legislation list |
+| Search 11 | site:itu.int country profile digital development ICT datahub countries territories |
+| Search 12 | site:ustr.gov countries regions countries A-Z trade countries list territories |
+
+#### Additional searches
+
+| Code | Area | D | Origin | Query |
+| --- | --- | --- | --- | --- |
+| S1 | IO | 1 | V1 | "British Indian Ocean Territory" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S2 | IO | 2 | V2 | "British Indian Ocean Territory" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S3 | IO | 4 | V3 | "British Indian Ocean Territory" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S4 | IO | 5 | V4 | "British Indian Ocean Territory" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S5 | IO | 7 | V5 | "British Indian Ocean Territory" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S6 | IO | 8 | V6 | "British Indian Ocean Territory" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S7 | IO | 11 | V7 | "British Indian Ocean Territory" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S8 | IO | 12 | V8 | "British Indian Ocean Territory" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S9 | IO | 13 | V9 | "British Indian Ocean Territory" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S10 | IO | 14 | V10 | "British Indian Ocean Territory" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S11 | IO | 15 | V11 | "British Indian Ocean Territory" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S12 | IO | 17 | V12 | "British Indian Ocean Territory" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S13 | IO | 19 | V13 | "British Indian Ocean Territory" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S14 | IO | 20 | V14 | "British Indian Ocean Territory" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S15 | IO | 21 | V15 | "British Indian Ocean Territory" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S16 | IO | 22 | V16 | "British Indian Ocean Territory" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S17 | IO | 24 | V17 | "British Indian Ocean Territory" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S18 | IO | 26 | V18 | "British Indian Ocean Territory" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S19 | IO | 27 | V19 | "British Indian Ocean Territory" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S20 | IO | 28 | V20 | "British Indian Ocean Territory" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S21 | IO | 30 | V21 | "British Indian Ocean Territory" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S22 | ER | 5 | V22 | "Eritrea" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S23 | ER | 7 | V23 | "Eritrea" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S24 | ER | 11 | V24 | "Eritrea" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S25 | ER | 12 | V25 | "Eritrea" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S26 | ER | 20 | V26 | "Eritrea" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S27 | ER | 22 | V27 | "Eritrea" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S28 | ER | 26 | V28 | "Eritrea" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S29 | ER | 27 | V29 | "Eritrea" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S30 | ER | 28 | V30 | "Eritrea" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S31 | MU | 22 | V31 | "Mauritius" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S32 | RW | 22 | V32 | "Rwanda" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S33 | SC | 11 | V33 | "Seychelles" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S34 | SC | 20 | V34 | "Seychelles" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S35 | SC | 22 | V35 | "Seychelles" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S36 | SS | 10 | V36 | "South Sudan" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S37 | SS | 11 | V37 | "South Sudan" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S38 | SS | 17 | V38 | "South Sudan" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S39 | ZM | 12 | V39 | "Zambia" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S40 | ZM | 22 | V40 | "Zambia" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S41 | ZW | 5 | V41 | "Zimbabwe" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S42 | BW | 12 | V42 | "Botswana" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S43 | BW | 26 | V43 | "Botswana" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S44 | SZ | 11 | V44 | "Eswatini" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S45 | SZ | 12 | V45 | "Eswatini" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S46 | SZ | 20 | V46 | "Eswatini" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S47 | SZ | 22 | V47 | "Eswatini" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S48 | NA | 11 | V48 | "Namibia" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S49 | NA | 28 | V49 | "Namibia" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S50 | GM | 11 | V50 | "Gambia" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S51 | GM | 12 | V51 | "Gambia" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S52 | GM | 20 | V52 | "Gambia" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S53 | LR | 12 | V53 | "Liberia" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S54 | LR | 26 | V54 | "Liberia" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S55 | NG | 12 | V55 | "Nigeria" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S56 | SH | 3 | V56 | "Saint Helena" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S57 | SH | 8 | V57 | "Saint Helena" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S58 | SH | 11 | V58 | "Saint Helena" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S59 | SH | 20 | V59 | "Saint Helena" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S60 | SH | 21 | V60 | "Saint Helena" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S61 | SH | 22 | V61 | "Saint Helena" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S62 | SH | 26 | V62 | "Saint Helena" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S63 | SH | 27 | V63 | "Saint Helena" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S64 | SH | 30 | V64 | "Saint Helena" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S65 | SL | 3 | V65 | "Sierra Leone" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S66 | AI | 8 | V66 | "Anguilla" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S67 | AI | 11 | V67 | "Anguilla" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S68 | AI | 13 | V68 | "Anguilla" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S69 | AI | 18 | V69 | "Anguilla" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S70 | AI | 21 | V70 | "Anguilla" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S71 | AI | 22 | V71 | "Anguilla" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S72 | AI | 27 | V72 | "Anguilla" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S73 | AI | 28 | V73 | "Anguilla" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S74 | AG | 11 | V74 | "Antigua and Barbuda" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S75 | AG | 12 | V75 | "Antigua and Barbuda" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S76 | AG | 21 | V76 | "Antigua and Barbuda" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S77 | AG | 22 | V77 | "Antigua and Barbuda" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S78 | BS | 11 | V78 | "Bahamas" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S79 | BS | 12 | V79 | "Bahamas" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S80 | BS | 21 | V80 | "Bahamas" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S81 | BS | 22 | V81 | "Bahamas" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S82 | BB | 11 | V82 | "Barbados" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S83 | BB | 22 | V83 | "Barbados" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S84 | BB | 30 | V84 | "Barbados" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S85 | VG | 2 | V85 | "British Virgin Islands" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S86 | VG | 3 | V86 | "British Virgin Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S87 | VG | 4 | V87 | "British Virgin Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S88 | VG | 11 | V88 | "British Virgin Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S89 | VG | 13 | V89 | "British Virgin Islands" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S90 | VG | 20 | V90 | "British Virgin Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S91 | VG | 21 | V91 | "British Virgin Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S92 | VG | 22 | V92 | "British Virgin Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S93 | VG | 27 | V93 | "British Virgin Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S94 | KY | 8 | V94 | "Cayman Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S95 | KY | 11 | V95 | "Cayman Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S96 | KY | 20 | V96 | "Cayman Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S97 | KY | 22 | V97 | "Cayman Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S98 | KY | 27 | V98 | "Cayman Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S99 | DM | 11 | V99 | "Dominica" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S100 | DM | 21 | V100 | "Dominica" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S101 | DM | 22 | V101 | "Dominica" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S102 | GD | 11 | V102 | "Grenada" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S103 | GD | 20 | V103 | "Grenada" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S104 | GD | 21 | V104 | "Grenada" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S105 | MS | 5 | V105 | "Montserrat" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S106 | MS | 11 | V106 | "Montserrat" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S107 | MS | 13 | V107 | "Montserrat" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S108 | MS | 16 | V108 | "Montserrat" telecommunications site:itu.int OR site:internetsociety.org |
+| S109 | MS | 20 | V109 | "Montserrat" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S110 | MS | 21 | V110 | "Montserrat" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S111 | MS | 22 | V111 | "Montserrat" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S112 | MS | 30 | V112 | "Montserrat" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S113 | KN | 11 | V113 | "Saint Kitts and Nevis" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S114 | LC | 11 | V114 | "Saint Lucia" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S115 | LC | 22 | V115 | "Saint Lucia" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S116 | VC | 1 | V116 | "Saint Vincent and the Grenadines" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S117 | VC | 5 | V117 | "Saint Vincent and the Grenadines" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S118 | VC | 11 | V118 | "Saint Vincent and the Grenadines" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S119 | VC | 21 | V119 | "Saint Vincent and the Grenadines" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S120 | VC | 22 | V120 | "Saint Vincent and the Grenadines" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S121 | SX | 4 | V121 | "Sint Maarten" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S122 | SX | 6 | V122 | "Sint Maarten" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S123 | SX | 11 | V123 | "Sint Maarten" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S124 | SX | 20 | V124 | "Sint Maarten" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S125 | SX | 21 | V125 | "Sint Maarten" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S126 | SX | 22 | V126 | "Sint Maarten" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S127 | SX | 27 | V127 | "Sint Maarten" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S128 | SX | 28 | V128 | "Sint Maarten" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S129 | TT | 11 | V129 | "Trinidad and Tobago" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S130 | TT | 21 | V130 | "Trinidad and Tobago" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S131 | TT | 22 | V131 | "Trinidad and Tobago" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S132 | TT | 26 | V132 | "Trinidad and Tobago" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S133 | TC | 3 | V133 | "Turks and Caicos Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S134 | TC | 8 | V134 | "Turks and Caicos Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S135 | TC | 11 | V135 | "Turks and Caicos Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S136 | TC | 12 | V136 | "Turks and Caicos Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S137 | TC | 20 | V137 | "Turks and Caicos Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S138 | TC | 22 | V138 | "Turks and Caicos Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S139 | TC | 26 | V139 | "Turks and Caicos Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S140 | TC | 30 | V140 | "Turks and Caicos Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S141 | VI | 2 | V141 | "United States Virgin Islands" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S142 | VI | 7 | V142 | "United States Virgin Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S143 | VI | 8 | V143 | "United States Virgin Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S144 | VI | 11 | V144 | "United States Virgin Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S145 | VI | 12 | V145 | "United States Virgin Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S146 | VI | 17 | V146 | "United States Virgin Islands" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S147 | VI | 22 | V147 | "United States Virgin Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S148 | VI | 23 | V148 | "United States Virgin Islands" legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S149 | VI | 26 | V149 | "United States Virgin Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S150 | VI | 27 | V150 | "United States Virgin Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S151 | VI | 28 | V151 | "United States Virgin Islands" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S152 | BZ | 11 | V152 | "Belize" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S153 | BZ | 21 | V153 | "Belize" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S154 | BZ | 22 | V154 | "Belize" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S155 | FK | 4 | V155 | "Falkland Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S156 | FK | 7 | V156 | "Falkland Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S157 | FK | 11 | V157 | "Falkland Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S158 | FK | 12 | V158 | "Falkland Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S159 | FK | 20 | V159 | "Falkland Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S160 | FK | 21 | V160 | "Falkland Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S161 | FK | 22 | V161 | "Falkland Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S162 | FK | 26 | V162 | "Falkland Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S163 | FK | 30 | V163 | "Falkland Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S164 | GY | 11 | V164 | "Guyana" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S165 | GS | 1 | V165 | "South Georgia and the South Sandwich Islands" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S166 | GS | 2 | V166 | "South Georgia and the South Sandwich Islands" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S167 | GS | 3 | V167 | "South Georgia and the South Sandwich Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S168 | GS | 5 | V168 | "South Georgia and the South Sandwich Islands" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S169 | GS | 6 | V169 | "South Georgia and the South Sandwich Islands" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S170 | GS | 7 | V170 | "South Georgia and the South Sandwich Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S171 | GS | 8 | V171 | "South Georgia and the South Sandwich Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S172 | GS | 11 | V172 | "South Georgia and the South Sandwich Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S173 | GS | 12 | V173 | "South Georgia and the South Sandwich Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S174 | GS | 19 | V174 | "South Georgia and the South Sandwich Islands" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S175 | GS | 20 | V175 | "South Georgia and the South Sandwich Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S176 | GS | 21 | V176 | "South Georgia and the South Sandwich Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S177 | GS | 22 | V177 | "South Georgia and the South Sandwich Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S178 | GS | 26 | V178 | "South Georgia and the South Sandwich Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S179 | GS | 27 | V179 | "South Georgia and the South Sandwich Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S180 | GS | 28 | V180 | "South Georgia and the South Sandwich Islands" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S181 | GS | 30 | V181 | "South Georgia and the South Sandwich Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S182 | BM | 8 | V182 | "Bermuda" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S183 | BM | 11 | V183 | "Bermuda" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S184 | BM | 12 | V184 | "Bermuda" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S185 | BM | 22 | V185 | "Bermuda" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S186 | US | 11 | V186 | "United States" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S187 | AQ | 1 | V187 | "Antarctica" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S188 | AQ | 3 | V188 | "Antarctica" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S189 | AQ | 4 | V189 | "Antarctica" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S190 | AQ | 5 | V190 | "Antarctica" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S191 | AQ | 7 | V191 | "Antarctica" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S192 | AQ | 11 | V192 | "Antarctica" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S193 | AQ | 12 | V193 | "Antarctica" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S194 | AQ | 14 | V194 | "Antarctica" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S195 | AQ | 19 | V195 | "Antarctica" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S196 | AQ | 20 | V196 | "Antarctica" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S197 | AQ | 21 | V197 | "Antarctica" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S198 | AQ | 22 | V198 | "Antarctica" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S199 | AQ | 24 | V199 | "Antarctica" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S200 | AQ | 26 | V200 | "Antarctica" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S201 | AQ | 28 | V201 | "Antarctica" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S202 | AQ | 30 | V202 | "Antarctica" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S203 | HK | 29 | V203 | "Hong Kong" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S204 | SG | 26 | V204 | "Singapore" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S205 | BT | 21 | V205 | "Bhutan" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S206 | BT | 26 | V206 | "Bhutan" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S207 | MV | 3 | V207 | "Maldives" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S208 | MV | 11 | V208 | "Maldives" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S209 | PK | 28 | V209 | "Pakistan" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S210 | LK | 20 | V210 | "Sri Lanka" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S211 | GG | 4 | V211 | "Guernsey" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S212 | GG | 8 | V212 | "Guernsey" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S213 | GG | 11 | V213 | "Guernsey" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S214 | GG | 12 | V214 | "Guernsey" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S215 | GG | 14 | V215 | "Guernsey" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S216 | GG | 15 | V216 | "Guernsey" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S217 | GG | 17 | V217 | "Guernsey" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S218 | GG | 18 | V218 | "Guernsey" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S219 | GG | 20 | V219 | "Guernsey" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S220 | GG | 21 | V220 | "Guernsey" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S221 | GG | 22 | V221 | "Guernsey" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S222 | GG | 26 | V222 | "Guernsey" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S223 | GG | 29 | V223 | "Guernsey" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S224 | IE | 12 | V224 | "Ireland" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S225 | IE | 19 | V225 | "Ireland" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S226 | IE | 26 | V226 | "Ireland" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S227 | IM | 8 | V227 | "Isle of Man" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S228 | IM | 15 | V228 | "Isle of Man" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S229 | IM | 18 | V229 | "Isle of Man" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S230 | IM | 21 | V230 | "Isle of Man" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S231 | IM | 22 | V231 | "Isle of Man" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S232 | IM | 26 | V232 | "Isle of Man" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S233 | IM | 29 | V233 | "Isle of Man" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S234 | JE | 2 | V234 | "Jersey" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S235 | JE | 8 | V235 | "Jersey" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S236 | JE | 22 | V236 | "Jersey" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S237 | JE | 26 | V237 | "Jersey" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S238 | GI | 4 | V238 | "Gibraltar" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S239 | GI | 11 | V239 | "Gibraltar" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S240 | GI | 12 | V240 | "Gibraltar" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S241 | GI | 15 | V241 | "Gibraltar" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S242 | GI | 17 | V242 | "Gibraltar" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S243 | GI | 20 | V243 | "Gibraltar" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S244 | GI | 22 | V244 | "Gibraltar" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S245 | GI | 26 | V245 | "Gibraltar" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S246 | GI | 30 | V246 | "Gibraltar" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S247 | MT | 11 | V247 | "Malta" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S248 | MT | 12 | V248 | "Malta" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S249 | MT | 26 | V249 | "Malta" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S250 | AU | 26 | V250 | "Australia" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S251 | CX | 1 | V251 | "Christmas Island" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S252 | CX | 4 | V252 | "Christmas Island" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S253 | CX | 5 | V253 | "Christmas Island" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S254 | CX | 6 | V254 | "Christmas Island" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S255 | CX | 7 | V255 | "Christmas Island" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S256 | CX | 8 | V256 | "Christmas Island" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S257 | CX | 11 | V257 | "Christmas Island" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S258 | CX | 12 | V258 | "Christmas Island" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S259 | CX | 21 | V259 | "Christmas Island" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S260 | CX | 22 | V260 | "Christmas Island" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S261 | CX | 26 | V261 | "Christmas Island" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S262 | CX | 27 | V262 | "Christmas Island" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S263 | CX | 30 | V263 | "Christmas Island" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S264 | CC | 4 | V264 | "Cocos (Keeling) Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S265 | CC | 5 | V265 | "Cocos (Keeling) Islands" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S266 | CC | 6 | V266 | "Cocos (Keeling) Islands" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S267 | CC | 7 | V267 | "Cocos (Keeling) Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S268 | CC | 8 | V268 | "Cocos (Keeling) Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S269 | CC | 11 | V269 | "Cocos (Keeling) Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S270 | CC | 13 | V270 | "Cocos (Keeling) Islands" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S271 | CC | 20 | V271 | "Cocos (Keeling) Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S272 | CC | 21 | V272 | "Cocos (Keeling) Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S273 | CC | 22 | V273 | "Cocos (Keeling) Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S274 | CC | 26 | V274 | "Cocos (Keeling) Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S275 | CC | 27 | V275 | "Cocos (Keeling) Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S276 | CC | 30 | V276 | "Cocos (Keeling) Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S277 | HM | 1 | V277 | "Heard Island and McDonald Islands" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S278 | HM | 2 | V278 | "Heard Island and McDonald Islands" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S279 | HM | 3 | V279 | "Heard Island and McDonald Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S280 | HM | 4 | V280 | "Heard Island and McDonald Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S281 | HM | 5 | V281 | "Heard Island and McDonald Islands" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S282 | HM | 6 | V282 | "Heard Island and McDonald Islands" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S283 | HM | 7 | V283 | "Heard Island and McDonald Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S284 | HM | 8 | V284 | "Heard Island and McDonald Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S285 | HM | 10 | V285 | "Heard Island and McDonald Islands" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S286 | HM | 11 | V286 | "Heard Island and McDonald Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S287 | HM | 12 | V287 | "Heard Island and McDonald Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S288 | HM | 15 | V288 | "Heard Island and McDonald Islands" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S289 | HM | 17 | V289 | "Heard Island and McDonald Islands" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S290 | HM | 18 | V290 | "Heard Island and McDonald Islands" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S291 | HM | 19 | V291 | "Heard Island and McDonald Islands" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S292 | HM | 20 | V292 | "Heard Island and McDonald Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S293 | HM | 21 | V293 | "Heard Island and McDonald Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S294 | HM | 22 | V294 | "Heard Island and McDonald Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S295 | HM | 24 | V295 | "Heard Island and McDonald Islands" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S296 | HM | 26 | V296 | "Heard Island and McDonald Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S297 | HM | 27 | V297 | "Heard Island and McDonald Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S298 | HM | 28 | V298 | "Heard Island and McDonald Islands" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S299 | HM | 29 | V299 | "Heard Island and McDonald Islands" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S300 | HM | 30 | V300 | "Heard Island and McDonald Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S301 | NF | 1 | V301 | "Norfolk Island" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S302 | NF | 3 | V302 | "Norfolk Island" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S303 | NF | 4 | V303 | "Norfolk Island" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S304 | NF | 5 | V304 | "Norfolk Island" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S305 | NF | 7 | V305 | "Norfolk Island" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S306 | NF | 8 | V306 | "Norfolk Island" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S307 | NF | 11 | V307 | "Norfolk Island" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S308 | NF | 12 | V308 | "Norfolk Island" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S309 | NF | 17 | V309 | "Norfolk Island" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S310 | NF | 21 | V310 | "Norfolk Island" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S311 | NF | 22 | V311 | "Norfolk Island" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S312 | NF | 26 | V312 | "Norfolk Island" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S313 | NF | 30 | V313 | "Norfolk Island" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S314 | FJ | 11 | V314 | "Fiji" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S315 | FJ | 22 | V315 | "Fiji" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S316 | PG | 20 | V316 | "Papua New Guinea" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S317 | SB | 11 | V317 | "Solomon Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S318 | SB | 20 | V318 | "Solomon Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S319 | VU | 11 | V319 | "Vanuatu" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S320 | VU | 20 | V320 | "Vanuatu" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S321 | VU | 22 | V321 | "Vanuatu" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S322 | GU | 1 | V322 | "Guam" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S323 | GU | 7 | V323 | "Guam" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S324 | GU | 8 | V324 | "Guam" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S325 | GU | 11 | V325 | "Guam" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S326 | GU | 12 | V326 | "Guam" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S327 | GU | 17 | V327 | "Guam" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S328 | GU | 20 | V328 | "Guam" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S329 | GU | 21 | V329 | "Guam" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S330 | GU | 22 | V330 | "Guam" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S331 | GU | 26 | V331 | "Guam" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S332 | KI | 7 | V332 | "Kiribati" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S333 | KI | 11 | V333 | "Kiribati" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S334 | KI | 20 | V334 | "Kiribati" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S335 | KI | 21 | V335 | "Kiribati" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S336 | KI | 22 | V336 | "Kiribati" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S337 | KI | 28 | V337 | "Kiribati" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S338 | MH | 11 | V338 | "Marshall Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S339 | MH | 17 | V339 | "Marshall Islands" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S340 | MH | 20 | V340 | "Marshall Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S341 | MH | 21 | V341 | "Marshall Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S342 | MH | 22 | V342 | "Marshall Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S343 | FM | 3 | V343 | "Micronesia" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S344 | FM | 11 | V344 | "Micronesia" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S345 | FM | 12 | V345 | "Micronesia" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S346 | FM | 20 | V346 | "Micronesia" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S347 | FM | 21 | V347 | "Micronesia" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S348 | FM | 22 | V348 | "Micronesia" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S349 | FM | 26 | V349 | "Micronesia" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S350 | NR | 3 | V350 | "Nauru" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S351 | NR | 11 | V351 | "Nauru" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S352 | NR | 12 | V352 | "Nauru" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S353 | NR | 21 | V353 | "Nauru" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S354 | NR | 22 | V354 | "Nauru" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S355 | NR | 26 | V355 | "Nauru" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S356 | NR | 28 | V356 | "Nauru" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S357 | NR | 29 | V357 | "Nauru" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S358 | MP | 1 | V358 | "Northern Mariana Islands" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S359 | MP | 3 | V359 | "Northern Mariana Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S360 | MP | 4 | V360 | "Northern Mariana Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S361 | MP | 7 | V361 | "Northern Mariana Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S362 | MP | 8 | V362 | "Northern Mariana Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S363 | MP | 11 | V363 | "Northern Mariana Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S364 | MP | 12 | V364 | "Northern Mariana Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S365 | MP | 20 | V365 | "Northern Mariana Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S366 | MP | 21 | V366 | "Northern Mariana Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S367 | MP | 22 | V367 | "Northern Mariana Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S368 | MP | 26 | V368 | "Northern Mariana Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S369 | MP | 28 | V369 | "Northern Mariana Islands" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S370 | MP | 30 | V370 | "Northern Mariana Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S371 | PW | 5 | V371 | "Palau" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S372 | PW | 11 | V372 | "Palau" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S373 | PW | 20 | V373 | "Palau" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S374 | PW | 21 | V374 | "Palau" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S375 | PW | 22 | V375 | "Palau" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S376 | PW | 26 | V376 | "Palau" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S377 | PW | 28 | V377 | "Palau" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S378 | UM | 1 | V378 | "United States Minor Outlying Islands" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S379 | UM | 2 | V379 | "United States Minor Outlying Islands" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S380 | UM | 3 | V380 | "United States Minor Outlying Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S381 | UM | 4 | V381 | "United States Minor Outlying Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S382 | UM | 5 | V382 | "United States Minor Outlying Islands" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S383 | UM | 6 | V383 | "United States Minor Outlying Islands" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S384 | UM | 7 | V384 | "United States Minor Outlying Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S385 | UM | 8 | V385 | "United States Minor Outlying Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S386 | UM | 11 | V386 | "United States Minor Outlying Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S387 | UM | 12 | V387 | "United States Minor Outlying Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S388 | UM | 14 | V388 | "United States Minor Outlying Islands" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S389 | UM | 15 | V389 | "United States Minor Outlying Islands" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S390 | UM | 18 | V390 | "United States Minor Outlying Islands" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S391 | UM | 19 | V391 | "United States Minor Outlying Islands" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S392 | UM | 20 | V392 | "United States Minor Outlying Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S393 | UM | 21 | V393 | "United States Minor Outlying Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S394 | UM | 22 | V394 | "United States Minor Outlying Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S395 | UM | 23 | V395 | "United States Minor Outlying Islands" legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S396 | UM | 24 | V396 | "United States Minor Outlying Islands" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S397 | UM | 25 | V397 | "United States Minor Outlying Islands" climate data site:wmo.int OR site:ipcc.ch OR site:metoffice.gov.uk |
+| S398 | UM | 26 | V398 | "United States Minor Outlying Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S399 | UM | 27 | V399 | "United States Minor Outlying Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S400 | UM | 28 | V400 | "United States Minor Outlying Islands" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S401 | UM | 30 | V401 | "United States Minor Outlying Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S402 | AS | 4 | V402 | "American Samoa" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S403 | AS | 5 | V403 | "American Samoa" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S404 | AS | 7 | V404 | "American Samoa" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S405 | AS | 8 | V405 | "American Samoa" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S406 | AS | 11 | V406 | "American Samoa" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S407 | AS | 12 | V407 | "American Samoa" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S408 | AS | 17 | V408 | "American Samoa" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S409 | AS | 18 | V409 | "American Samoa" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S410 | AS | 19 | V410 | "American Samoa" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S411 | AS | 20 | V411 | "American Samoa" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S412 | AS | 21 | V412 | "American Samoa" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S413 | AS | 22 | V413 | "American Samoa" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S414 | AS | 26 | V414 | "American Samoa" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S415 | AS | 27 | V415 | "American Samoa" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S416 | AS | 28 | V416 | "American Samoa" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S417 | AS | 30 | V417 | "American Samoa" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S418 | CK | 3 | V418 | "Cook Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S419 | CK | 4 | V419 | "Cook Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S420 | CK | 11 | V420 | "Cook Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S421 | CK | 20 | V421 | "Cook Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S422 | CK | 22 | V422 | "Cook Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S423 | NU | 3 | V423 | "Niue" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S424 | NU | 4 | V424 | "Niue" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S425 | NU | 11 | V425 | "Niue" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S426 | NU | 20 | V426 | "Niue" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S427 | NU | 21 | V427 | "Niue" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S428 | NU | 22 | V428 | "Niue" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S429 | NU | 26 | V429 | "Niue" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S430 | NU | 28 | V430 | "Niue" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S431 | PN | 3 | V431 | "Pitcairn" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S432 | PN | 4 | V432 | "Pitcairn" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S433 | PN | 5 | V433 | "Pitcairn" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S434 | PN | 7 | V434 | "Pitcairn" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S435 | PN | 8 | V435 | "Pitcairn" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S436 | PN | 11 | V436 | "Pitcairn" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S437 | PN | 12 | V437 | "Pitcairn" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S438 | PN | 13 | V438 | "Pitcairn" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S439 | PN | 15 | V439 | "Pitcairn" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S440 | PN | 18 | V440 | "Pitcairn" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S441 | PN | 19 | V441 | "Pitcairn" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S442 | PN | 20 | V442 | "Pitcairn" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S443 | PN | 21 | V443 | "Pitcairn" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S444 | PN | 22 | V444 | "Pitcairn" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S445 | PN | 26 | V445 | "Pitcairn" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S446 | PN | 27 | V446 | "Pitcairn" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S447 | PN | 28 | V447 | "Pitcairn" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S448 | PN | 30 | V448 | "Pitcairn" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S449 | WS | 3 | V449 | "Samoa" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S450 | WS | 11 | V450 | "Samoa" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S451 | WS | 22 | V451 | "Samoa" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S452 | TK | 4 | V452 | "Tokelau" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S453 | TK | 5 | V453 | "Tokelau" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S454 | TK | 7 | V454 | "Tokelau" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S455 | TK | 11 | V455 | "Tokelau" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S456 | TK | 12 | V456 | "Tokelau" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S457 | TK | 20 | V457 | "Tokelau" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S458 | TK | 21 | V458 | "Tokelau" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S459 | TK | 22 | V459 | "Tokelau" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S460 | TK | 26 | V460 | "Tokelau" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S461 | TK | 28 | V461 | "Tokelau" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S462 | TK | 29 | V462 | "Tokelau" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S463 | TK | 30 | V463 | "Tokelau" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S464 | TO | 11 | V464 | "Tonga" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S465 | TO | 20 | V465 | "Tonga" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S466 | TO | 22 | V466 | "Tonga" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S467 | TV | 5 | V467 | "Tuvalu" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S468 | TV | 11 | V468 | "Tuvalu" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S469 | TV | 12 | V469 | "Tuvalu" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S470 | TV | 21 | V470 | "Tuvalu" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S471 | TV | 22 | V471 | "Tuvalu" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S472 | TV | 26 | V472 | "Tuvalu" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S473 | TV | 28 | V473 | "Tuvalu" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S474 | DZ | 12 | V474 | "Algeria" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S475 | DZ | 21 | V475 | "Algeria" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S476 | DZ | 22 | V476 | "Algeria" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S477 | DZ | 28 | V477 | "Algeria" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S478 | TN | 12 | V478 | "Tunisia" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S479 | TN | 21 | V479 | "Tunisia" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S480 | TN | 28 | V480 | "Tunisia" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S481 | KM | 11 | V481 | "Comoros" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S482 | KM | 20 | V482 | "Comoros" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S483 | KM | 22 | V483 | "Comoros" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S484 | KM | 27 | V484 | "Comoros" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S485 | KM | 28 | V485 | "Comoros" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S486 | DJ | 7 | V486 | "Djibouti" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S487 | DJ | 22 | V487 | "Djibouti" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S488 | DJ | 28 | V488 | "Djibouti" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S489 | TF | 1 | V489 | "French Southern Territories" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S490 | TF | 2 | V490 | "French Southern Territories" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S491 | TF | 3 | V491 | "French Southern Territories" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S492 | TF | 4 | V492 | "French Southern Territories" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S493 | TF | 5 | V493 | "French Southern Territories" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S494 | TF | 6 | V494 | "French Southern Territories" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S495 | TF | 7 | V495 | "French Southern Territories" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S496 | TF | 8 | V496 | "French Southern Territories" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S497 | TF | 11 | V497 | "French Southern Territories" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S498 | TF | 12 | V498 | "French Southern Territories" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S499 | TF | 14 | V499 | "French Southern Territories" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S500 | TF | 18 | V500 | "French Southern Territories" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S501 | TF | 19 | V501 | "French Southern Territories" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S502 | TF | 20 | V502 | "French Southern Territories" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S503 | TF | 21 | V503 | "French Southern Territories" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S504 | TF | 22 | V504 | "French Southern Territories" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S505 | TF | 26 | V505 | "French Southern Territories" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S506 | TF | 27 | V506 | "French Southern Territories" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S507 | TF | 28 | V507 | "French Southern Territories" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S508 | TF | 30 | V508 | "French Southern Territories" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S509 | MG | 5 | V509 | "Madagascar" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S510 | YT | 4 | V510 | "Mayotte" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S511 | YT | 6 | V511 | "Mayotte" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S512 | YT | 7 | V512 | "Mayotte" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S513 | YT | 8 | V513 | "Mayotte" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S514 | YT | 11 | V514 | "Mayotte" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S515 | YT | 19 | V515 | "Mayotte" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S516 | YT | 22 | V516 | "Mayotte" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S517 | YT | 27 | V517 | "Mayotte" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S518 | YT | 28 | V518 | "Mayotte" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S519 | YT | 30 | V519 | "Mayotte" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S520 | RE | 3 | V520 | "Réunion" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S521 | RE | 4 | V521 | "Réunion" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S522 | RE | 6 | V522 | "Réunion" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S523 | RE | 7 | V523 | "Réunion" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S524 | RE | 8 | V524 | "Réunion" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S525 | RE | 11 | V525 | "Réunion" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S526 | RE | 14 | V526 | "Réunion" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S527 | RE | 21 | V527 | "Réunion" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S528 | RE | 22 | V528 | "Réunion" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S529 | RE | 23 | V529 | "Réunion" legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S530 | RE | 28 | V530 | "Réunion" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S531 | CM | 27 | V531 | "Cameroon" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S532 | CM | 28 | V532 | "Cameroon" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S533 | CF | 11 | V533 | "Central African Republic" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S534 | CF | 20 | V534 | "Central African Republic" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S535 | CF | 22 | V535 | "Central African Republic" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S536 | CF | 28 | V536 | "Central African Republic" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S537 | TD | 11 | V537 | "Chad" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S538 | TD | 20 | V538 | "Chad" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S539 | TD | 22 | V539 | "Chad" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S540 | TD | 27 | V540 | "Chad" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S541 | CG | 12 | V541 | "Congo" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S542 | CG | 22 | V542 | "Congo" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S543 | CG | 26 | V543 | "Congo" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S544 | CG | 28 | V544 | "Congo" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S545 | CD | 5 | V545 | "Democratic Republic of the Congo" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S546 | CD | 12 | V546 | "Democratic Republic of the Congo" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S547 | CD | 26 | V547 | "Democratic Republic of the Congo" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S548 | CD | 28 | V548 | "Democratic Republic of the Congo" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S549 | GA | 5 | V549 | "Gabon" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S550 | BJ | 22 | V550 | "Benin" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S551 | BJ | 28 | V551 | "Benin" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S552 | BF | 5 | V552 | "Burkina Faso" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S553 | BF | 22 | V553 | "Burkina Faso" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S554 | BF | 26 | V554 | "Burkina Faso" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S555 | CI | 4 | V555 | "Côte d'Ivoire" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S556 | CI | 22 | V556 | "Côte d'Ivoire" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S557 | CI | 28 | V557 | "Côte d'Ivoire" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S558 | GN | 5 | V558 | "Guinea" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S559 | GN | 11 | V559 | "Guinea" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S560 | GN | 20 | V560 | "Guinea" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S561 | GN | 22 | V561 | "Guinea" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S562 | GN | 28 | V562 | "Guinea" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S563 | ML | 5 | V563 | "Mali" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S564 | ML | 22 | V564 | "Mali" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S565 | NE | 5 | V565 | "Niger" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S566 | NE | 11 | V566 | "Niger" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S567 | NE | 20 | V567 | "Niger" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S568 | NE | 22 | V568 | "Niger" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S569 | SN | 11 | V569 | "Senegal" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S570 | SN | 20 | V570 | "Senegal" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S571 | SN | 22 | V571 | "Senegal" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S572 | TG | 22 | V572 | "Togo" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S573 | GP | 4 | V573 | "Guadeloupe" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S574 | GP | 6 | V574 | "Guadeloupe" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S575 | GP | 7 | V575 | "Guadeloupe" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S576 | GP | 8 | V576 | "Guadeloupe" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S577 | GP | 11 | V577 | "Guadeloupe" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S578 | GP | 22 | V578 | "Guadeloupe" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S579 | GP | 27 | V579 | "Guadeloupe" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S580 | GP | 30 | V580 | "Guadeloupe" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S581 | HT | 11 | V581 | "Haiti" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S582 | HT | 22 | V582 | "Haiti" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S583 | HT | 27 | V583 | "Haiti" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S584 | MQ | 3 | V584 | "Martinique" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S585 | MQ | 4 | V585 | "Martinique" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S586 | MQ | 6 | V586 | "Martinique" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S587 | MQ | 7 | V587 | "Martinique" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S588 | MQ | 11 | V588 | "Martinique" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S589 | MQ | 19 | V589 | "Martinique" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S590 | MQ | 20 | V590 | "Martinique" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S591 | MQ | 21 | V591 | "Martinique" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S592 | MQ | 22 | V592 | "Martinique" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S593 | MQ | 28 | V593 | "Martinique" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S594 | MQ | 30 | V594 | "Martinique" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S595 | BL | 1 | V595 | "Saint Barthélemy" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S596 | BL | 4 | V596 | "Saint Barthélemy" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S597 | BL | 7 | V597 | "Saint Barthélemy" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S598 | BL | 8 | V598 | "Saint Barthélemy" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S599 | BL | 11 | V599 | "Saint Barthélemy" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S600 | BL | 13 | V600 | "Saint Barthélemy" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S601 | BL | 14 | V601 | "Saint Barthélemy" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S602 | BL | 17 | V602 | "Saint Barthélemy" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S603 | BL | 18 | V603 | "Saint Barthélemy" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S604 | BL | 19 | V604 | "Saint Barthélemy" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S605 | BL | 21 | V605 | "Saint Barthélemy" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S606 | BL | 22 | V606 | "Saint Barthélemy" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S607 | BL | 27 | V607 | "Saint Barthélemy" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S608 | BL | 28 | V608 | "Saint Barthélemy" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S609 | BL | 30 | V609 | "Saint Barthélemy" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S610 | MF | 1 | V610 | "Saint Martin" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S611 | MF | 3 | V611 | "Saint Martin" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S612 | MF | 4 | V612 | "Saint Martin" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S613 | MF | 6 | V613 | "Saint Martin" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S614 | MF | 7 | V614 | "Saint Martin" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S615 | MF | 8 | V615 | "Saint Martin" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S616 | MF | 11 | V616 | "Saint Martin" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S617 | MF | 14 | V617 | "Saint Martin" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S618 | MF | 17 | V618 | "Saint Martin" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S619 | MF | 19 | V619 | "Saint Martin" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S620 | MF | 21 | V620 | "Saint Martin" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S621 | MF | 22 | V621 | "Saint Martin" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S622 | MF | 27 | V622 | "Saint Martin" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S623 | MF | 30 | V623 | "Saint Martin" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S624 | GF | 3 | V624 | "French Guiana" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S625 | GF | 4 | V625 | "French Guiana" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S626 | GF | 6 | V626 | "French Guiana" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S627 | GF | 7 | V627 | "French Guiana" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S628 | GF | 8 | V628 | "French Guiana" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S629 | GF | 11 | V629 | "French Guiana" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S630 | GF | 14 | V630 | "French Guiana" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S631 | GF | 19 | V631 | "French Guiana" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S632 | GF | 21 | V632 | "French Guiana" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S633 | GF | 22 | V633 | "French Guiana" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S634 | GF | 27 | V634 | "French Guiana" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S635 | GF | 28 | V635 | "French Guiana" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S636 | PM | 3 | V636 | "Saint Pierre and Miquelon" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S637 | PM | 4 | V637 | "Saint Pierre and Miquelon" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S638 | PM | 6 | V638 | "Saint Pierre and Miquelon" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S639 | PM | 7 | V639 | "Saint Pierre and Miquelon" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S640 | PM | 8 | V640 | "Saint Pierre and Miquelon" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S641 | PM | 11 | V641 | "Saint Pierre and Miquelon" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S642 | PM | 12 | V642 | "Saint Pierre and Miquelon" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S643 | PM | 14 | V643 | "Saint Pierre and Miquelon" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S644 | PM | 21 | V644 | "Saint Pierre and Miquelon" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S645 | PM | 22 | V645 | "Saint Pierre and Miquelon" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S646 | PM | 23 | V646 | "Saint Pierre and Miquelon" legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S647 | PM | 25 | V647 | "Saint Pierre and Miquelon" climate data site:wmo.int OR site:ipcc.ch OR site:metoffice.gov.uk |
+| S648 | PM | 26 | V648 | "Saint Pierre and Miquelon" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S649 | PM | 30 | V649 | "Saint Pierre and Miquelon" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S650 | BE | 12 | V650 | "Belgium" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S651 | BE | 19 | V651 | "Belgium" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S652 | BE | 22 | V652 | "Belgium" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S653 | BE | 26 | V653 | "Belgium" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S654 | BE | 28 | V654 | "Belgium" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S655 | LU | 12 | V655 | "Luxembourg" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S656 | LU | 22 | V656 | "Luxembourg" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S657 | LU | 26 | V657 | "Luxembourg" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S658 | MC | 17 | V658 | "Monaco" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S659 | MC | 19 | V659 | "Monaco" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S660 | MC | 27 | V660 | "Monaco" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S661 | MC | 28 | V661 | "Monaco" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S662 | MC | 29 | V662 | "Monaco" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S663 | NC | 4 | V663 | "New Caledonia" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S664 | NC | 7 | V664 | "New Caledonia" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S665 | NC | 11 | V665 | "New Caledonia" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S666 | NC | 12 | V666 | "New Caledonia" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S667 | NC | 19 | V667 | "New Caledonia" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S668 | NC | 21 | V668 | "New Caledonia" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S669 | NC | 22 | V669 | "New Caledonia" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S670 | NC | 26 | V670 | "New Caledonia" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S671 | NC | 30 | V671 | "New Caledonia" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S672 | PF | 4 | V672 | "French Polynesia" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S673 | PF | 6 | V673 | "French Polynesia" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S674 | PF | 7 | V674 | "French Polynesia" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S675 | PF | 11 | V675 | "French Polynesia" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S676 | PF | 12 | V676 | "French Polynesia" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S677 | PF | 21 | V677 | "French Polynesia" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S678 | PF | 22 | V678 | "French Polynesia" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S679 | PF | 26 | V679 | "French Polynesia" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S680 | PF | 28 | V680 | "French Polynesia" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S681 | PF | 30 | V681 | "French Polynesia" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S682 | WF | 4 | V682 | "Wallis and Futuna Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S683 | WF | 6 | V683 | "Wallis and Futuna Islands" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S684 | WF | 7 | V684 | "Wallis and Futuna Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S685 | WF | 11 | V685 | "Wallis and Futuna Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S686 | WF | 14 | V686 | "Wallis and Futuna Islands" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S687 | WF | 20 | V687 | "Wallis and Futuna Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S688 | WF | 21 | V688 | "Wallis and Futuna Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S689 | WF | 22 | V689 | "Wallis and Futuna Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S690 | WF | 26 | V690 | "Wallis and Futuna Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S691 | WF | 27 | V691 | "Wallis and Futuna Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S692 | WF | 30 | V692 | "Wallis and Futuna Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S693 | GQ | 11 | V693 | "Equatorial Guinea" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S694 | GQ | 12 | V694 | "Equatorial Guinea" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S695 | GQ | 21 | V695 | "Equatorial Guinea" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S696 | GQ | 22 | V696 | "Equatorial Guinea" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S697 | GQ | 26 | V697 | "Equatorial Guinea" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S698 | GQ | 27 | V698 | "Equatorial Guinea" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S699 | GQ | 28 | V699 | "Equatorial Guinea" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S700 | CU | 7 | V700 | "Cuba" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S701 | CU | 21 | V701 | "Cuba" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S702 | CU | 22 | V702 | "Cuba" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S703 | CU | 26 | V703 | "Cuba" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S704 | CU | 27 | V704 | "Cuba" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S705 | CU | 28 | V705 | "Cuba" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S706 | DO | 20 | V706 | "Dominican Republic" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S707 | PR | 5 | V707 | "Puerto Rico" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S708 | PR | 7 | V708 | "Puerto Rico" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S709 | PR | 8 | V709 | "Puerto Rico" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S710 | PR | 11 | V710 | "Puerto Rico" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S711 | PR | 20 | V711 | "Puerto Rico" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S712 | SV | 4 | V712 | "El Salvador" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S713 | SV | 5 | V713 | "El Salvador" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S714 | SV | 11 | V714 | "El Salvador" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S715 | SV | 21 | V715 | "El Salvador" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S716 | SV | 22 | V716 | "El Salvador" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S717 | GT | 22 | V717 | "Guatemala" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S718 | HN | 19 | V718 | "Honduras" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S719 | HN | 20 | V719 | "Honduras" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S720 | NI | 5 | V720 | "Nicaragua" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S721 | NI | 11 | V721 | "Nicaragua" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S722 | NI | 21 | V722 | "Nicaragua" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S723 | NI | 28 | V723 | "Nicaragua" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S724 | PA | 22 | V724 | "Panama" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S725 | AR | 26 | V725 | "Argentina" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S726 | CO | 10 | V726 | "Colombia" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S727 | PY | 5 | V727 | "Paraguay" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S728 | PY | 28 | V728 | "Paraguay" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S729 | UY | 5 | V729 | "Uruguay" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S730 | UY | 26 | V730 | "Uruguay" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S731 | VE | 11 | V731 | "Venezuela" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S732 | VE | 21 | V732 | "Venezuela" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S733 | VE | 22 | V733 | "Venezuela" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S734 | VE | 24 | V734 | "Venezuela" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S735 | VE | 26 | V735 | "Venezuela" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S736 | VE | 28 | V736 | "Venezuela" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S737 | MZ | 22 | V737 | "Mozambique" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S738 | MZ | 28 | V738 | "Mozambique" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S739 | AO | 12 | V739 | "Angola" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S740 | AO | 20 | V740 | "Angola" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S741 | AO | 22 | V741 | "Angola" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S742 | ST | 3 | V742 | "Sao Tome and Principe" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S743 | ST | 11 | V743 | "Sao Tome and Principe" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S744 | ST | 19 | V744 | "Sao Tome and Principe" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S745 | ST | 21 | V745 | "Sao Tome and Principe" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S746 | ST | 22 | V746 | "Sao Tome and Principe" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S747 | ST | 26 | V747 | "Sao Tome and Principe" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S748 | ST | 27 | V748 | "Sao Tome and Principe" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S749 | ST | 28 | V749 | "Sao Tome and Principe" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S750 | ST | 29 | V750 | "Sao Tome and Principe" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S751 | CV | 3 | V751 | "Cabo Verde" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S752 | CV | 5 | V752 | "Cabo Verde" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S753 | CV | 6 | V753 | "Cabo Verde" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S754 | CV | 11 | V754 | "Cabo Verde" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S755 | CV | 19 | V755 | "Cabo Verde" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S756 | CV | 20 | V756 | "Cabo Verde" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S757 | CV | 22 | V757 | "Cabo Verde" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S758 | GW | 11 | V758 | "Guinea-Bissau" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S759 | GW | 12 | V759 | "Guinea-Bissau" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S760 | GW | 22 | V760 | "Guinea-Bissau" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S761 | GW | 27 | V761 | "Guinea-Bissau" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S762 | TL | 11 | V762 | "Timor-Leste" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S763 | TL | 21 | V763 | "Timor-Leste" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S764 | PT | 26 | V764 | "Portugal" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S765 | LY | 20 | V765 | "Libya" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S766 | LY | 26 | V766 | "Libya" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S767 | SD | 21 | V767 | "Sudan" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S768 | SD | 28 | V768 | "Sudan" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S769 | EH | 2 | V769 | "Western Sahara" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S770 | EH | 3 | V770 | "Western Sahara" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S771 | EH | 4 | V771 | "Western Sahara" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S772 | EH | 5 | V772 | "Western Sahara" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S773 | EH | 6 | V773 | "Western Sahara" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S774 | EH | 7 | V774 | "Western Sahara" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S775 | EH | 8 | V775 | "Western Sahara" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S776 | EH | 11 | V776 | "Western Sahara" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S777 | EH | 12 | V777 | "Western Sahara" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S778 | EH | 13 | V778 | "Western Sahara" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S779 | EH | 14 | V779 | "Western Sahara" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S780 | EH | 15 | V780 | "Western Sahara" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S781 | EH | 18 | V781 | "Western Sahara" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S782 | EH | 19 | V782 | "Western Sahara" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S783 | EH | 20 | V783 | "Western Sahara" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S784 | EH | 21 | V784 | "Western Sahara" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S785 | EH | 22 | V785 | "Western Sahara" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S786 | EH | 26 | V786 | "Western Sahara" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S787 | EH | 27 | V787 | "Western Sahara" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S788 | EH | 28 | V788 | "Western Sahara" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S789 | EH | 30 | V789 | "Western Sahara" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S790 | MR | 28 | V790 | "Mauritania" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S791 | BH | 22 | V791 | "Bahrain" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S792 | BH | 26 | V792 | "Bahrain" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S793 | BH | 28 | V793 | "Bahrain" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S794 | IQ | 5 | V794 | "Iraq" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S795 | JO | 12 | V795 | "Jordan" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S796 | KW | 11 | V796 | "Kuwait" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S797 | KW | 12 | V797 | "Kuwait" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S798 | KW | 19 | V798 | "Kuwait" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S799 | KW | 21 | V799 | "Kuwait" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S800 | KW | 22 | V800 | "Kuwait" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S801 | LB | 3 | V801 | "Lebanon" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S802 | LB | 11 | V802 | "Lebanon" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S803 | LB | 26 | V803 | "Lebanon" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S804 | OM | 12 | V804 | "Oman" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S805 | OM | 21 | V805 | "Oman" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S806 | OM | 22 | V806 | "Oman" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S807 | OM | 26 | V807 | "Oman" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S808 | QA | 12 | V808 | "Qatar" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S809 | QA | 21 | V809 | "Qatar" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S810 | QA | 26 | V810 | "Qatar" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S811 | PS | 3 | V811 | "Palestine" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S812 | PS | 4 | V812 | "Palestine" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S813 | PS | 5 | V813 | "Palestine" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S814 | PS | 11 | V814 | "Palestine" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S815 | PS | 26 | V815 | "Palestine" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S816 | PS | 28 | V816 | "Palestine" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S817 | SY | 3 | V817 | "Syria" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S818 | SY | 5 | V818 | "Syria" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S819 | SY | 10 | V819 | "Syria" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S820 | SY | 24 | V820 | "Syria" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S821 | SY | 26 | V821 | "Syria" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S822 | SY | 28 | V822 | "Syria" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S823 | AE | 22 | V823 | "United Arab Emirates" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S824 | AE | 26 | V824 | "United Arab Emirates" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S825 | YE | 11 | V825 | "Yemen" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S826 | YE | 21 | V826 | "Yemen" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S827 | YE | 26 | V827 | "Yemen" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S828 | NL | 26 | V828 | "Netherlands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S829 | AW | 4 | V829 | "Aruba" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S830 | AW | 8 | V830 | "Aruba" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S831 | AW | 11 | V831 | "Aruba" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S832 | AW | 18 | V832 | "Aruba" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S833 | AW | 20 | V833 | "Aruba" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S834 | AW | 22 | V834 | "Aruba" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S835 | AW | 24 | V835 | "Aruba" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S836 | AW | 27 | V836 | "Aruba" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S837 | AW | 28 | V837 | "Aruba" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S838 | BQ | 2 | V838 | "Bonaire" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S839 | BQ | 4 | V839 | "Bonaire" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S840 | BQ | 6 | V840 | "Bonaire" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S841 | BQ | 7 | V841 | "Bonaire" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S842 | BQ | 8 | V842 | "Bonaire" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S843 | BQ | 11 | V843 | "Bonaire" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S844 | BQ | 13 | V844 | "Bonaire" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S845 | BQ | 17 | V845 | "Bonaire" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S846 | BQ | 19 | V846 | "Bonaire" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S847 | BQ | 20 | V847 | "Bonaire" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S848 | BQ | 21 | V848 | "Bonaire" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S849 | BQ | 22 | V849 | "Bonaire" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S850 | BQ | 24 | V850 | "Bonaire" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S851 | BQ | 27 | V851 | "Bonaire" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S852 | BQ | 28 | V852 | "Bonaire" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S853 | BQ | 30 | V853 | "Bonaire" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S854 | CW | 3 | V854 | "Curaçao" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S855 | CW | 4 | V855 | "Curaçao" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S856 | CW | 6 | V856 | "Curaçao" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S857 | CW | 8 | V857 | "Curaçao" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S858 | CW | 11 | V858 | "Curaçao" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S859 | CW | 12 | V859 | "Curaçao" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S860 | CW | 19 | V860 | "Curaçao" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S861 | CW | 21 | V861 | "Curaçao" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S862 | CW | 26 | V862 | "Curaçao" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S863 | CW | 27 | V863 | "Curaçao" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S864 | SR | 11 | V864 | "Suriname" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S865 | SR | 21 | V865 | "Suriname" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S866 | SR | 28 | V866 | "Suriname" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S867 | AT | 26 | V867 | "Austria" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S868 | CH | 10 | V868 | "Switzerland" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S869 | KG | 5 | V869 | "Kyrgyzstan" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S870 | KG | 21 | V870 | "Kyrgyzstan" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S871 | KG | 28 | V871 | "Kyrgyzstan" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S872 | TJ | 11 | V872 | "Tajikistan" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S873 | TJ | 19 | V873 | "Tajikistan" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S874 | TJ | 21 | V874 | "Tajikistan" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S875 | TJ | 28 | V875 | "Tajikistan" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S876 | TM | 5 | V876 | "Turkmenistan" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S877 | TM | 21 | V877 | "Turkmenistan" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S878 | UZ | 10 | V878 | "Uzbekistan" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S879 | BY | 5 | V879 | "Belarus" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S880 | BY | 19 | V880 | "Belarus" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S881 | RU | 22 | V881 | "Russia" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S882 | VA | 5 | V882 | "Holy See" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S883 | VA | 13 | V883 | "Holy See" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S884 | VA | 18 | V884 | "Holy See" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S885 | VA | 19 | V885 | "Holy See" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S886 | VA | 20 | V886 | "Holy See" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S887 | VA | 28 | V887 | "Holy See" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S888 | VA | 29 | V888 | "Holy See" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S889 | SM | 11 | V889 | "San Marino" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S890 | SM | 12 | V890 | "San Marino" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S891 | SM | 17 | V891 | "San Marino" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S892 | SM | 19 | V892 | "San Marino" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S893 | SM | 22 | V893 | "San Marino" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S894 | SM | 28 | V894 | "San Marino" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S895 | SM | 29 | V895 | "San Marino" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S896 | NO | 12 | V896 | "Norway" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S897 | NO | 21 | V897 | "Norway" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S898 | NO | 22 | V898 | "Norway" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S899 | NO | 26 | V899 | "Norway" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S900 | BV | 1 | V900 | "Bouvet Island" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S901 | BV | 2 | V901 | "Bouvet Island" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S902 | BV | 3 | V902 | "Bouvet Island" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S903 | BV | 4 | V903 | "Bouvet Island" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S904 | BV | 5 | V904 | "Bouvet Island" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S905 | BV | 6 | V905 | "Bouvet Island" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S906 | BV | 7 | V906 | "Bouvet Island" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S907 | BV | 8 | V907 | "Bouvet Island" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S908 | BV | 11 | V908 | "Bouvet Island" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S909 | BV | 12 | V909 | "Bouvet Island" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S910 | BV | 14 | V910 | "Bouvet Island" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S911 | BV | 15 | V911 | "Bouvet Island" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S912 | BV | 18 | V912 | "Bouvet Island" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S913 | BV | 19 | V913 | "Bouvet Island" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S914 | BV | 20 | V914 | "Bouvet Island" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S915 | BV | 21 | V915 | "Bouvet Island" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S916 | BV | 22 | V916 | "Bouvet Island" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S917 | BV | 24 | V917 | "Bouvet Island" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S918 | BV | 26 | V918 | "Bouvet Island" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S919 | BV | 27 | V919 | "Bouvet Island" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S920 | BV | 28 | V920 | "Bouvet Island" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S921 | BV | 30 | V921 | "Bouvet Island" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S922 | SJ | 1 | V922 | "Svalbard and Jan Mayen Islands" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S923 | SJ | 2 | V923 | "Svalbard and Jan Mayen Islands" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S924 | SJ | 3 | V924 | "Svalbard and Jan Mayen Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S925 | SJ | 4 | V925 | "Svalbard and Jan Mayen Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S926 | SJ | 5 | V926 | "Svalbard and Jan Mayen Islands" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S927 | SJ | 6 | V927 | "Svalbard and Jan Mayen Islands" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S928 | SJ | 7 | V928 | "Svalbard and Jan Mayen Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S929 | SJ | 8 | V929 | "Svalbard and Jan Mayen Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S930 | SJ | 11 | V930 | "Svalbard and Jan Mayen Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S931 | SJ | 12 | V931 | "Svalbard and Jan Mayen Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S932 | SJ | 14 | V932 | "Svalbard and Jan Mayen Islands" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S933 | SJ | 16 | V933 | "Svalbard and Jan Mayen Islands" telecommunications site:itu.int OR site:internetsociety.org |
+| S934 | SJ | 17 | V934 | "Svalbard and Jan Mayen Islands" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S935 | SJ | 19 | V935 | "Svalbard and Jan Mayen Islands" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S936 | SJ | 20 | V936 | "Svalbard and Jan Mayen Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S937 | SJ | 21 | V937 | "Svalbard and Jan Mayen Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S938 | SJ | 22 | V938 | "Svalbard and Jan Mayen Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S939 | SJ | 23 | V939 | "Svalbard and Jan Mayen Islands" legislation laws site:wipo.int OR site:paclii.org OR site:legislation.gov.uk |
+| S940 | SJ | 25 | V940 | "Svalbard and Jan Mayen Islands" climate data site:wmo.int OR site:ipcc.ch OR site:metoffice.gov.uk |
+| S941 | SJ | 26 | V941 | "Svalbard and Jan Mayen Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S942 | SJ | 27 | V942 | "Svalbard and Jan Mayen Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S943 | SJ | 28 | V943 | "Svalbard and Jan Mayen Islands" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S944 | SJ | 29 | V944 | "Svalbard and Jan Mayen Islands" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S945 | SJ | 30 | V945 | "Svalbard and Jan Mayen Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S946 | DK | 21 | V946 | "Denmark" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S947 | DK | 26 | V947 | "Denmark" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S948 | GL | 7 | V948 | "Greenland" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S949 | GL | 8 | V949 | "Greenland" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S950 | GL | 11 | V950 | "Greenland" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S951 | GL | 12 | V951 | "Greenland" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S952 | GL | 19 | V952 | "Greenland" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S953 | GL | 20 | V953 | "Greenland" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S954 | GL | 21 | V954 | "Greenland" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S955 | GL | 22 | V955 | "Greenland" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S956 | GL | 24 | V956 | "Greenland" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S957 | GL | 26 | V957 | "Greenland" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S958 | GL | 28 | V958 | "Greenland" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S959 | GL | 30 | V959 | "Greenland" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S960 | FO | 4 | V960 | "Faroe Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S961 | FO | 7 | V961 | "Faroe Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S962 | FO | 11 | V962 | "Faroe Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S963 | FO | 12 | V963 | "Faroe Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S964 | FO | 13 | V964 | "Faroe Islands" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S965 | FO | 14 | V965 | "Faroe Islands" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S966 | FO | 15 | V966 | "Faroe Islands" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S967 | FO | 18 | V967 | "Faroe Islands" water sanitation services site:unicef.org OR site:who.int OR site:spc.int |
+| S968 | FO | 19 | V968 | "Faroe Islands" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S969 | FO | 20 | V969 | "Faroe Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S970 | FO | 21 | V970 | "Faroe Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S971 | FO | 22 | V971 | "Faroe Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S972 | FO | 26 | V972 | "Faroe Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S973 | FO | 27 | V973 | "Faroe Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S974 | FO | 28 | V974 | "Faroe Islands" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S975 | FO | 30 | V975 | "Faroe Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S976 | SE | 12 | V976 | "Sweden" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S977 | SE | 26 | V977 | "Sweden" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S978 | AX | 1 | V978 | "Åland Islands" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S979 | AX | 2 | V979 | "Åland Islands" election results site:electionguide.org OR site:ifes.org OR site:idea.int |
+| S980 | AX | 3 | V980 | "Åland Islands" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S981 | AX | 4 | V981 | "Åland Islands" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S982 | AX | 5 | V982 | "Åland Islands" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S983 | AX | 6 | V983 | "Åland Islands" legal information laws site:loc.gov OR site:worldlii.org OR site:nyulawglobal.org |
+| S984 | AX | 7 | V984 | "Åland Islands" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S985 | AX | 8 | V985 | "Åland Islands" bilateral relations site:mfa.gov.cn OR site:mofa.go.jp OR site:diplomatie.gouv.fr |
+| S986 | AX | 11 | V986 | "Åland Islands" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S987 | AX | 12 | V987 | "Åland Islands" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S988 | AX | 13 | V988 | "Åland Islands" environment status site:protectedplanet.net OR site:unep.org OR site:sprep.org |
+| S989 | AX | 14 | V989 | "Åland Islands" health country profile site:paho.org OR site:who.int OR site:spc.int |
+| S990 | AX | 15 | V990 | "Åland Islands" emergency management site:cdema.org OR site:ifrc.org OR site:spc.int |
+| S991 | AX | 19 | V991 | "Åland Islands" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S992 | AX | 20 | V992 | "Åland Islands" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S993 | AX | 21 | V993 | "Åland Islands" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S994 | AX | 22 | V994 | "Åland Islands" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S995 | AX | 26 | V995 | "Åland Islands" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S996 | AX | 27 | V996 | "Åland Islands" occupational safety site:ilo.org OR site:dol.gov OR site:osha.gov |
+| S997 | AX | 28 | V997 | "Åland Islands" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S998 | AX | 29 | V998 | "Åland Islands" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S999 | AX | 30 | V999 | "Åland Islands" e-government digital survey site:unctad.org OR site:publicadministration.un.org OR site:itu.int |
+| S1000 | ET | 5 | V1000 | "Ethiopia" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S1001 | SO | 11 | V1001 | "Somalia" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S1002 | SO | 22 | V1002 | "Somalia" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1003 | SO | 28 | V1003 | "Somalia" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1004 | MO | 1 | V1004 | "Macao" protection children violence site:unicef.org OR site:un.org OR site:equalitynow.org |
+| S1005 | MO | 19 | V1005 | "Macao" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S1006 | MO | 21 | V1006 | "Macao" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1007 | MO | 22 | V1007 | "Macao" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1008 | MO | 26 | V1008 | "Macao" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S1009 | MO | 29 | V1009 | "Macao" disaster impacts site:reliefweb.int OR site:usgs.gov OR site:emdat.be |
+| S1010 | KP | 3 | V1010 | "Democratic People's Republic of Korea" labour standards collective agreements site:ilo.org OR site:ituc-csi.org OR site:dol.gov |
+| S1011 | KP | 4 | V1011 | "Democratic People's Republic of Korea" criminal justice policing crime trends site:unodc.org OR site:oas.org OR site:osac.gov |
+| S1012 | KP | 5 | V1012 | "Democratic People's Republic of Korea" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S1013 | KP | 7 | V1013 | "Democratic People's Republic of Korea" economic financial reports site:iedom.fr OR site:ieom.fr OR site:imf.org OR site:bis.org |
+| S1014 | KP | 11 | V1014 | "Democratic People's Republic of Korea" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S1015 | KP | 12 | V1015 | "Democratic People's Republic of Korea" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S1016 | KP | 17 | V1016 | "Democratic People's Republic of Korea" trade policy review site:wto.org OR site:wits.worldbank.org OR site:ustr.gov |
+| S1017 | KP | 19 | V1017 | "Democratic People's Republic of Korea" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S1018 | KP | 20 | V1018 | "Democratic People's Republic of Korea" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S1019 | KP | 21 | V1019 | "Democratic People's Republic of Korea" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1020 | KP | 22 | V1020 | "Democratic People's Republic of Korea" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1021 | KP | 26 | V1021 | "Democratic People's Republic of Korea" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S1022 | KP | 28 | V1022 | "Democratic People's Republic of Korea" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1023 | KR | 12 | V1023 | "Republic of Korea" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S1024 | KR | 21 | V1024 | "Republic of Korea" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1025 | KR | 26 | V1025 | "Republic of Korea" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S1026 | KR | 28 | V1026 | "Republic of Korea" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1027 | BN | 11 | V1027 | "Brunei" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S1028 | BN | 22 | V1028 | "Brunei" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1029 | BN | 26 | V1029 | "Brunei" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S1030 | LA | 20 | V1030 | "Laos" mass gatherings public events law site:icnl.org OR site:oshwiki.osha.europa.eu OR site:who.int |
+| S1031 | LA | 22 | V1031 | "Laos" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1032 | MM | 5 | V1032 | "Myanmar" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S1033 | MM | 12 | V1033 | "Myanmar" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S1034 | AF | 12 | V1034 | "Afghanistan" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S1035 | AF | 21 | V1035 | "Afghanistan" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1036 | AF | 24 | V1036 | "Afghanistan" population census site:census.gov OR site:unstats.un.org OR site:insee.fr |
+| S1037 | AF | 26 | V1037 | "Afghanistan" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S1038 | BD | 28 | V1038 | "Bangladesh" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1039 | IR | 5 | V1039 | "Iran" company registration site:opencorporates.com OR site:companieshouse.gov.uk OR site:trade.gov |
+| S1040 | IR | 21 | V1040 | "Iran" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1041 | IR | 22 | V1041 | "Iran" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1042 | NP | 10 | V1042 | "Nepal" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S1043 | AM | 10 | V1043 | "Armenia" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S1044 | AM | 11 | V1044 | "Armenia" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S1045 | AM | 28 | V1045 | "Armenia" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1046 | CY | 11 | V1046 | "Cyprus" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S1047 | CY | 22 | V1047 | "Cyprus" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1048 | CY | 28 | V1048 | "Cyprus" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1049 | IL | 22 | V1049 | "Israel" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1050 | HU | 22 | V1050 | "Hungary" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1051 | SK | 19 | V1051 | "Slovakia" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S1052 | SK | 26 | V1052 | "Slovakia" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S1053 | EE | 19 | V1053 | "Estonia" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S1054 | EE | 22 | V1054 | "Estonia" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1055 | EE | 28 | V1055 | "Estonia" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1056 | FI | 12 | V1056 | "Finland" infrastructure resilience climate site:unops.org OR site:worldbank.org OR site:preventionweb.net |
+| S1057 | FI | 21 | V1057 | "Finland" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1058 | FI | 26 | V1058 | "Finland" insurance disaster protection gap site:insurance-protection-gap.eiopa.europa.eu OR site:eiopa.europa.eu OR site:iais.org OR site:ecb.europa.eu OR site:ccrif.org |
+| S1059 | IS | 11 | V1059 | "Iceland" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S1060 | IS | 21 | V1060 | "Iceland" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1061 | IS | 22 | V1061 | "Iceland" media and information literacy fact checking site:unesco.org OR site:edmo.eu OR site:publicmediaalliance.org OR site:factcheckingday.com |
+| S1062 | LT | 28 | V1062 | "Lithuania" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1063 | AL | 21 | V1063 | "Albania" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1064 | AD | 11 | V1064 | "Andorra" railways network transport site:cia.gov OR site:railwaysafrica.com OR site:railjournal.com OR site:railwaygazette.com |
+| S1065 | AD | 19 | V1065 | "Andorra" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S1066 | AD | 28 | V1066 | "Andorra" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1067 | BA | 10 | V1067 | "Bosnia and Herzegovina" port profile site:iaphworldports.org OR site:portauthority.gov OR site:unctad.org |
+| S1068 | BA | 19 | V1068 | "Bosnia and Herzegovina" construction building code site:unhabitat.org OR site:worldbank.org OR site:faolex.fao.org |
+| S1069 | BA | 21 | V1069 | "Bosnia and Herzegovina" information integrity disinformation site:unesco.org OR site:undp.org OR site:internews.org OR site:edmo.eu |
+| S1070 | ME | 28 | V1070 | "Montenegro" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| S1071 | RS | 28 | V1071 | "Serbia" business continuity management site:undrr.org OR site:unops.org OR site:unicef.org OR site:unfpa.org OR site:ifrc.org |
+| L1 | IO | 11 | V7 | "British Indian Ocean Territory" "railway" heritage rail network public transport |
+| L2 | IO | 20 | V14 | "British Indian Ocean Territory" festival licence event permits local council |
+| L3 | IO | 21 | V15 | "British Indian Ocean Territory" "misinformation" local media press council |
+| L4 | IO | 22 | V16 | "British Indian Ocean Territory" "media literacy" schools newspaper broadcast news education |
+| L5 | IO | 26 | V18 | "British Indian Ocean Territory" "insurance" prudential regulator catastrophe risk |
+| L6 | IO | 28 | V20 | "British Indian Ocean Territory" "continuity of operations" emergency planning businesses |
+| L7 | ER | 11 | V24 | "Eritrea" "railway" heritage rail network public transport |
+| L8 | ER | 20 | V26 | "Eritrea" festival licence event permits local council |
+| L9 | ER | 22 | V27 | "Eritrea" "media literacy" schools newspaper broadcast news education |
+| L10 | ER | 26 | V28 | "Eritrea" "insurance" prudential regulator catastrophe risk |
+| L11 | ER | 28 | V30 | "Eritrea" "continuity of operations" emergency planning businesses |
+| L12 | MU | 22 | V31 | "Mauritius" "media literacy" schools newspaper broadcast news education |
+| L13 | RW | 22 | V32 | "Rwanda" "media literacy" schools newspaper broadcast news education |
+| L14 | SC | 11 | V33 | "Seychelles" "railway" heritage rail network public transport |
+| L15 | SC | 20 | V34 | "Seychelles" festival licence event permits local council |
+| L16 | SC | 22 | V35 | "Seychelles" "media literacy" schools newspaper broadcast news education |
+| L17 | SS | 11 | V37 | "South Sudan" "railway" heritage rail network public transport |
+| L18 | ZM | 22 | V40 | "Zambia" "media literacy" schools newspaper broadcast news education |
+| L19 | BW | 26 | V43 | "Botswana" "insurance" prudential regulator catastrophe risk |
+| L20 | SZ | 11 | V44 | "Eswatini" "railway" heritage rail network public transport |
+| L21 | SZ | 20 | V46 | "Eswatini" festival licence event permits local council |
+| L22 | SZ | 22 | V47 | "Eswatini" "media literacy" schools newspaper broadcast news education |
+| L23 | NA | 11 | V48 | "Namibia" "railway" heritage rail network public transport |
+| L24 | NA | 28 | V49 | "Namibia" "continuity of operations" emergency planning businesses |
+| L25 | GM | 11 | V50 | "Gambia" "railway" heritage rail network public transport |
+| L26 | GM | 20 | V52 | "Gambia" festival licence event permits local council |
+| L27 | LR | 26 | V54 | "Liberia" "insurance" prudential regulator catastrophe risk |
+| L28 | SH | 11 | V58 | "Saint Helena" "railway" heritage rail network public transport |
+| L29 | SH | 20 | V59 | "Saint Helena" festival licence event permits local council |
+| L30 | SH | 21 | V60 | "Saint Helena" "misinformation" local media press council |
+| L31 | SH | 22 | V61 | "Saint Helena" "media literacy" schools newspaper broadcast news education |
+| L32 | SH | 26 | V62 | "Saint Helena" "insurance" prudential regulator catastrophe risk |
+| L33 | AI | 11 | V67 | "Anguilla" "railway" heritage rail network public transport |
+| L34 | AI | 21 | V70 | "Anguilla" "misinformation" local media press council |
+| L35 | AI | 22 | V71 | "Anguilla" "media literacy" schools newspaper broadcast news education |
+| L36 | AI | 28 | V73 | "Anguilla" "continuity of operations" emergency planning businesses |
+| L37 | AG | 11 | V74 | "Antigua and Barbuda" "railway" heritage rail network public transport |
+| L38 | AG | 21 | V76 | "Antigua and Barbuda" "misinformation" local media press council |
+| L39 | AG | 22 | V77 | "Antigua and Barbuda" "media literacy" schools newspaper broadcast news education |
+| L40 | BS | 11 | V78 | "Bahamas" "railway" heritage rail network public transport |
+| L41 | BS | 21 | V80 | "Bahamas" "misinformation" local media press council |
+| L42 | BS | 22 | V81 | "Bahamas" "media literacy" schools newspaper broadcast news education |
+| L43 | BB | 11 | V82 | "Barbados" "railway" heritage rail network public transport |
+| L44 | BB | 22 | V83 | "Barbados" "media literacy" schools newspaper broadcast news education |
+| L45 | VG | 11 | V88 | "British Virgin Islands" "railway" heritage rail network public transport |
+| L46 | VG | 20 | V90 | "British Virgin Islands" festival licence event permits local council |
+| L47 | VG | 21 | V91 | "British Virgin Islands" "misinformation" local media press council |
+| L48 | VG | 22 | V92 | "British Virgin Islands" "media literacy" schools newspaper broadcast news education |
+| L49 | KY | 11 | V95 | "Cayman Islands" "railway" heritage rail network public transport |
+| L50 | KY | 20 | V96 | "Cayman Islands" festival licence event permits local council |
+| L51 | KY | 22 | V97 | "Cayman Islands" "media literacy" schools newspaper broadcast news education |
+| L52 | DM | 11 | V99 | "Dominica" "railway" heritage rail network public transport |
+| L53 | DM | 21 | V100 | "Dominica" "misinformation" local media press council |
+| L54 | DM | 22 | V101 | "Dominica" "media literacy" schools newspaper broadcast news education |
+| L55 | GD | 11 | V102 | "Grenada" "railway" heritage rail network public transport |
+| L56 | GD | 20 | V103 | "Grenada" festival licence event permits local council |
+| L57 | GD | 21 | V104 | "Grenada" "misinformation" local media press council |
+| L58 | MS | 11 | V106 | "Montserrat" "railway" heritage rail network public transport |
+| L59 | MS | 20 | V109 | "Montserrat" festival licence event permits local council |
+| L60 | MS | 21 | V110 | "Montserrat" "misinformation" local media press council |
+| L61 | MS | 22 | V111 | "Montserrat" "media literacy" schools newspaper broadcast news education |
+| L62 | KN | 11 | V113 | "Saint Kitts and Nevis" "railway" heritage rail network public transport |
+| L63 | LC | 11 | V114 | "Saint Lucia" "railway" heritage rail network public transport |
+| L64 | LC | 22 | V115 | "Saint Lucia" "media literacy" schools newspaper broadcast news education |
+| L65 | VC | 11 | V118 | "Saint Vincent and the Grenadines" "railway" heritage rail network public transport |
+| L66 | VC | 21 | V119 | "Saint Vincent and the Grenadines" "misinformation" local media press council |
+| L67 | VC | 22 | V120 | "Saint Vincent and the Grenadines" "media literacy" schools newspaper broadcast news education |
+| L68 | SX | 11 | V123 | "Sint Maarten" "railway" heritage rail network public transport |
+| L69 | SX | 20 | V124 | "Sint Maarten" festival licence event permits local council |
+| L70 | SX | 21 | V125 | "Sint Maarten" "misinformation" local media press council |
+| L71 | SX | 22 | V126 | "Sint Maarten" "media literacy" schools newspaper broadcast news education |
+| L72 | SX | 28 | V128 | "Sint Maarten" "continuity of operations" emergency planning businesses |
+| L73 | TT | 11 | V129 | "Trinidad and Tobago" "railway" heritage rail network public transport |
+| L74 | TT | 21 | V130 | "Trinidad and Tobago" "misinformation" local media press council |
+| L75 | TT | 22 | V131 | "Trinidad and Tobago" "media literacy" schools newspaper broadcast news education |
+| L76 | TT | 26 | V132 | "Trinidad and Tobago" "insurance" prudential regulator catastrophe risk |
+| L77 | TC | 11 | V135 | "Turks and Caicos Islands" "railway" heritage rail network public transport |
+| L78 | TC | 20 | V137 | "Turks and Caicos Islands" festival licence event permits local council |
+| L79 | TC | 22 | V138 | "Turks and Caicos Islands" "media literacy" schools newspaper broadcast news education |
+| L80 | TC | 26 | V139 | "Turks and Caicos Islands" "insurance" prudential regulator catastrophe risk |
+| L81 | VI | 11 | V144 | "United States Virgin Islands" "railway" heritage rail network public transport |
+| L82 | VI | 22 | V147 | "United States Virgin Islands" "media literacy" schools newspaper broadcast news education |
+| L83 | VI | 26 | V149 | "United States Virgin Islands" "insurance" prudential regulator catastrophe risk |
+| L84 | VI | 28 | V151 | "United States Virgin Islands" "continuity of operations" emergency planning businesses |
+| L85 | BZ | 11 | V152 | "Belize" "railway" heritage rail network public transport |
+| L86 | BZ | 21 | V153 | "Belize" "misinformation" local media press council |
+| L87 | BZ | 22 | V154 | "Belize" "media literacy" schools newspaper broadcast news education |
+| L88 | FK | 11 | V157 | "Falkland Islands" "railway" heritage rail network public transport |
+| L89 | FK | 20 | V159 | "Falkland Islands" festival licence event permits local council |
+| L90 | FK | 21 | V160 | "Falkland Islands" "misinformation" local media press council |
+| L91 | FK | 22 | V161 | "Falkland Islands" "media literacy" schools newspaper broadcast news education |
+| L92 | FK | 26 | V162 | "Falkland Islands" "insurance" prudential regulator catastrophe risk |
+| L93 | GY | 11 | V164 | "Guyana" "railway" heritage rail network public transport |
+| L94 | GS | 11 | V172 | "South Georgia and the South Sandwich Islands" "railway" heritage rail network public transport |
+| L95 | GS | 20 | V175 | "South Georgia and the South Sandwich Islands" festival licence event permits local council |
+| L96 | GS | 21 | V176 | "South Georgia and the South Sandwich Islands" "misinformation" local media press council |
+| L97 | GS | 22 | V177 | "South Georgia and the South Sandwich Islands" "media literacy" schools newspaper broadcast news education |
+| L98 | GS | 26 | V178 | "South Georgia and the South Sandwich Islands" "insurance" prudential regulator catastrophe risk |
+| L99 | GS | 28 | V180 | "South Georgia and the South Sandwich Islands" "continuity of operations" emergency planning businesses |
+| L100 | BM | 11 | V183 | "Bermuda" "railway" heritage rail network public transport |
+| L101 | BM | 22 | V185 | "Bermuda" "media literacy" schools newspaper broadcast news education |
+| L102 | US | 11 | V186 | "United States" "railway" heritage rail network public transport |
+| L103 | AQ | 11 | V192 | "Antarctica" "railway" heritage rail network public transport |
+| L104 | AQ | 20 | V196 | "Antarctica" festival licence event permits local council |
+| L105 | AQ | 21 | V197 | "Antarctica" "misinformation" local media press council |
+| L106 | AQ | 22 | V198 | "Antarctica" "media literacy" schools newspaper broadcast news education |
+| L107 | AQ | 26 | V200 | "Antarctica" "insurance" prudential regulator catastrophe risk |
+| L108 | AQ | 28 | V201 | "Antarctica" "continuity of operations" emergency planning businesses |
+| L109 | SG | 26 | V204 | "Singapore" "insurance" prudential regulator catastrophe risk |
+| L110 | BT | 21 | V205 | "Bhutan" "misinformation" local media press council |
+| L111 | BT | 26 | V206 | "Bhutan" "insurance" prudential regulator catastrophe risk |
+| L112 | MV | 11 | V208 | "Maldives" "railway" heritage rail network public transport |
+| L113 | PK | 28 | V209 | "Pakistan" "continuity of operations" emergency planning businesses |
+| L114 | LK | 20 | V210 | "Sri Lanka" festival licence event permits local council |
+| L115 | GG | 11 | V213 | "Guernsey" "railway" heritage rail network public transport |
+| L116 | GG | 20 | V219 | "Guernsey" festival licence event permits local council |
+| L117 | GG | 21 | V220 | "Guernsey" "misinformation" local media press council |
+| L118 | GG | 22 | V221 | "Guernsey" "media literacy" schools newspaper broadcast news education |
+| L119 | GG | 26 | V222 | "Guernsey" "insurance" prudential regulator catastrophe risk |
+| L120 | IE | 26 | V226 | "Ireland" "insurance" prudential regulator catastrophe risk |
+| L121 | IM | 21 | V230 | "Isle of Man" "misinformation" local media press council |
+| L122 | IM | 22 | V231 | "Isle of Man" "media literacy" schools newspaper broadcast news education |
+| L123 | IM | 26 | V232 | "Isle of Man" "insurance" prudential regulator catastrophe risk |
+| L124 | JE | 22 | V236 | "Jersey" "media literacy" schools newspaper broadcast news education |
+| L125 | JE | 26 | V237 | "Jersey" "insurance" prudential regulator catastrophe risk |
+| L126 | GI | 11 | V239 | "Gibraltar" "railway" heritage rail network public transport |
+| L127 | GI | 20 | V243 | "Gibraltar" festival licence event permits local council |
+| L128 | GI | 22 | V244 | "Gibraltar" "media literacy" schools newspaper broadcast news education |
+| L129 | GI | 26 | V245 | "Gibraltar" "insurance" prudential regulator catastrophe risk |
+| L130 | MT | 11 | V247 | "Malta" "railway" heritage rail network public transport |
+| L131 | MT | 26 | V249 | "Malta" "insurance" prudential regulator catastrophe risk |
+| L132 | AU | 26 | V250 | "Australia" "insurance" prudential regulator catastrophe risk |
+| L133 | CX | 11 | V257 | "Christmas Island" "railway" heritage rail network public transport |
+| L134 | CX | 21 | V259 | "Christmas Island" "misinformation" local media press council |
+| L135 | CX | 22 | V260 | "Christmas Island" "media literacy" schools newspaper broadcast news education |
+| L136 | CX | 26 | V261 | "Christmas Island" "insurance" prudential regulator catastrophe risk |
+| L137 | CC | 11 | V269 | "Cocos (Keeling) Islands" "railway" heritage rail network public transport |
+| L138 | CC | 20 | V271 | "Cocos (Keeling) Islands" festival licence event permits local council |
+| L139 | CC | 21 | V272 | "Cocos (Keeling) Islands" "misinformation" local media press council |
+| L140 | CC | 22 | V273 | "Cocos (Keeling) Islands" "media literacy" schools newspaper broadcast news education |
+| L141 | CC | 26 | V274 | "Cocos (Keeling) Islands" "insurance" prudential regulator catastrophe risk |
+| L142 | HM | 11 | V286 | "Heard Island and McDonald Islands" "railway" heritage rail network public transport |
+| L143 | HM | 20 | V292 | "Heard Island and McDonald Islands" festival licence event permits local council |
+| L144 | HM | 21 | V293 | "Heard Island and McDonald Islands" "misinformation" local media press council |
+| L145 | HM | 22 | V294 | "Heard Island and McDonald Islands" "media literacy" schools newspaper broadcast news education |
+| L146 | HM | 26 | V296 | "Heard Island and McDonald Islands" "insurance" prudential regulator catastrophe risk |
+| L147 | HM | 28 | V298 | "Heard Island and McDonald Islands" "continuity of operations" emergency planning businesses |
+| L148 | NF | 11 | V307 | "Norfolk Island" "railway" heritage rail network public transport |
+| L149 | NF | 21 | V310 | "Norfolk Island" "misinformation" local media press council |
+| L150 | NF | 22 | V311 | "Norfolk Island" "media literacy" schools newspaper broadcast news education |
+| L151 | NF | 26 | V312 | "Norfolk Island" "insurance" prudential regulator catastrophe risk |
+| L152 | FJ | 11 | V314 | "Fiji" "railway" heritage rail network public transport |
+| L153 | FJ | 22 | V315 | "Fiji" "media literacy" schools newspaper broadcast news education |
+| L154 | PG | 20 | V316 | "Papua New Guinea" festival licence event permits local council |
+| L155 | SB | 11 | V317 | "Solomon Islands" "railway" heritage rail network public transport |
+| L156 | SB | 20 | V318 | "Solomon Islands" festival licence event permits local council |
+| L157 | VU | 11 | V319 | "Vanuatu" "railway" heritage rail network public transport |
+| L158 | VU | 20 | V320 | "Vanuatu" festival licence event permits local council |
+| L159 | VU | 22 | V321 | "Vanuatu" "media literacy" schools newspaper broadcast news education |
+| L160 | GU | 11 | V325 | "Guam" "railway" heritage rail network public transport |
+| L161 | GU | 20 | V328 | "Guam" festival licence event permits local council |
+| L162 | GU | 21 | V329 | "Guam" "misinformation" local media press council |
+| L163 | GU | 22 | V330 | "Guam" "media literacy" schools newspaper broadcast news education |
+| L164 | GU | 26 | V331 | "Guam" "insurance" prudential regulator catastrophe risk |
+| L165 | KI | 11 | V333 | "Kiribati" "railway" heritage rail network public transport |
+| L166 | KI | 20 | V334 | "Kiribati" festival licence event permits local council |
+| L167 | KI | 21 | V335 | "Kiribati" "misinformation" local media press council |
+| L168 | KI | 22 | V336 | "Kiribati" "media literacy" schools newspaper broadcast news education |
+| L169 | KI | 28 | V337 | "Kiribati" "continuity of operations" emergency planning businesses |
+| L170 | MH | 11 | V338 | "Marshall Islands" "railway" heritage rail network public transport |
+| L171 | MH | 20 | V340 | "Marshall Islands" festival licence event permits local council |
+| L172 | MH | 21 | V341 | "Marshall Islands" "misinformation" local media press council |
+| L173 | MH | 22 | V342 | "Marshall Islands" "media literacy" schools newspaper broadcast news education |
+| L174 | FM | 11 | V344 | "Micronesia" "railway" heritage rail network public transport |
+| L175 | FM | 20 | V346 | "Micronesia" festival licence event permits local council |
+| L176 | FM | 21 | V347 | "Micronesia" "misinformation" local media press council |
+| L177 | FM | 22 | V348 | "Micronesia" "media literacy" schools newspaper broadcast news education |
+| L178 | FM | 26 | V349 | "Micronesia" "insurance" prudential regulator catastrophe risk |
+| L179 | NR | 11 | V351 | "Nauru" "railway" heritage rail network public transport |
+| L180 | NR | 21 | V353 | "Nauru" "misinformation" local media press council |
+| L181 | NR | 22 | V354 | "Nauru" "media literacy" schools newspaper broadcast news education |
+| L182 | NR | 26 | V355 | "Nauru" "insurance" prudential regulator catastrophe risk |
+| L183 | NR | 28 | V356 | "Nauru" "continuity of operations" emergency planning businesses |
+| L184 | MP | 11 | V363 | "Northern Mariana Islands" "railway" heritage rail network public transport |
+| L185 | MP | 20 | V365 | "Northern Mariana Islands" festival licence event permits local council |
+| L186 | MP | 21 | V366 | "Northern Mariana Islands" "misinformation" local media press council |
+| L187 | MP | 22 | V367 | "Northern Mariana Islands" "media literacy" schools newspaper broadcast news education |
+| L188 | MP | 26 | V368 | "Northern Mariana Islands" "insurance" prudential regulator catastrophe risk |
+| L189 | MP | 28 | V369 | "Northern Mariana Islands" "continuity of operations" emergency planning businesses |
+| L190 | PW | 11 | V372 | "Palau" "railway" heritage rail network public transport |
+| L191 | PW | 20 | V373 | "Palau" festival licence event permits local council |
+| L192 | PW | 21 | V374 | "Palau" "misinformation" local media press council |
+| L193 | PW | 22 | V375 | "Palau" "media literacy" schools newspaper broadcast news education |
+| L194 | PW | 26 | V376 | "Palau" "insurance" prudential regulator catastrophe risk |
+| L195 | PW | 28 | V377 | "Palau" "continuity of operations" emergency planning businesses |
+| L196 | UM | 11 | V386 | "United States Minor Outlying Islands" "railway" heritage rail network public transport |
+| L197 | UM | 20 | V392 | "United States Minor Outlying Islands" festival licence event permits local council |
+| L198 | UM | 21 | V393 | "United States Minor Outlying Islands" "misinformation" local media press council |
+| L199 | UM | 22 | V394 | "United States Minor Outlying Islands" "media literacy" schools newspaper broadcast news education |
+| L200 | UM | 26 | V398 | "United States Minor Outlying Islands" "insurance" prudential regulator catastrophe risk |
+| L201 | UM | 28 | V400 | "United States Minor Outlying Islands" "continuity of operations" emergency planning businesses |
+| L202 | AS | 11 | V406 | "American Samoa" "railway" heritage rail network public transport |
+| L203 | AS | 20 | V411 | "American Samoa" festival licence event permits local council |
+| L204 | AS | 21 | V412 | "American Samoa" "misinformation" local media press council |
+| L205 | AS | 22 | V413 | "American Samoa" "media literacy" schools newspaper broadcast news education |
+| L206 | AS | 26 | V414 | "American Samoa" "insurance" prudential regulator catastrophe risk |
+| L207 | AS | 28 | V416 | "American Samoa" "continuity of operations" emergency planning businesses |
+| L208 | CK | 11 | V420 | "Cook Islands" "railway" heritage rail network public transport |
+| L209 | CK | 20 | V421 | "Cook Islands" festival licence event permits local council |
+| L210 | CK | 22 | V422 | "Cook Islands" "media literacy" schools newspaper broadcast news education |
+| L211 | NU | 11 | V425 | "Niue" "railway" heritage rail network public transport |
+| L212 | NU | 20 | V426 | "Niue" festival licence event permits local council |
+| L213 | NU | 21 | V427 | "Niue" "misinformation" local media press council |
+| L214 | NU | 22 | V428 | "Niue" "media literacy" schools newspaper broadcast news education |
+| L215 | NU | 26 | V429 | "Niue" "insurance" prudential regulator catastrophe risk |
+| L216 | NU | 28 | V430 | "Niue" "continuity of operations" emergency planning businesses |
+| L217 | PN | 11 | V436 | "Pitcairn" "railway" heritage rail network public transport |
+| L218 | PN | 20 | V442 | "Pitcairn" festival licence event permits local council |
+| L219 | PN | 21 | V443 | "Pitcairn" "misinformation" local media press council |
+| L220 | PN | 22 | V444 | "Pitcairn" "media literacy" schools newspaper broadcast news education |
+| L221 | PN | 26 | V445 | "Pitcairn" "insurance" prudential regulator catastrophe risk |
+| L222 | PN | 28 | V447 | "Pitcairn" "continuity of operations" emergency planning businesses |
+| L223 | WS | 11 | V450 | "Samoa" "railway" heritage rail network public transport |
+| L224 | WS | 22 | V451 | "Samoa" "media literacy" schools newspaper broadcast news education |
+| L225 | TK | 11 | V455 | "Tokelau" "railway" heritage rail network public transport |
+| L226 | TK | 20 | V457 | "Tokelau" festival licence event permits local council |
+| L227 | TK | 21 | V458 | "Tokelau" "misinformation" local media press council |
+| L228 | TK | 22 | V459 | "Tokelau" "media literacy" schools newspaper broadcast news education |
+| L229 | TK | 26 | V460 | "Tokelau" "insurance" prudential regulator catastrophe risk |
+| L230 | TK | 28 | V461 | "Tokelau" "continuity of operations" emergency planning businesses |
+| L231 | TO | 11 | V464 | "Tonga" "railway" heritage rail network public transport |
+| L232 | TO | 20 | V465 | "Tonga" festival licence event permits local council |
+| L233 | TO | 22 | V466 | "Tonga" "media literacy" schools newspaper broadcast news education |
+| L234 | TV | 11 | V468 | "Tuvalu" "railway" heritage rail network public transport |
+| L235 | TV | 21 | V470 | "Tuvalu" "misinformation" local media press council |
+| L236 | TV | 22 | V471 | "Tuvalu" "media literacy" schools newspaper broadcast news education |
+| L237 | TV | 26 | V472 | "Tuvalu" "insurance" prudential regulator catastrophe risk |
+| L238 | TV | 28 | V473 | "Tuvalu" "continuity of operations" emergency planning businesses |
+| L239 | DZ | 12 | V474 | "Algeria" résilience infrastructures site:gov.dz |
+| L240 | DZ | 21 | V475 | "Algeria" désinformation fausses nouvelles site:gov.dz |
+| L241 | DZ | 22 | V476 | "Algeria" éducation médias vérification information site:gov.dz |
+| L242 | DZ | 28 | V477 | "Algeria" plan continuité activité site:gov.dz |
+| L243 | TN | 12 | V478 | "Tunisia" résilience infrastructures site:gov.tn |
+| L244 | TN | 21 | V479 | "Tunisia" désinformation fausses nouvelles site:gov.tn |
+| L245 | TN | 28 | V480 | "Tunisia" plan continuité activité site:gov.tn |
+| L246 | KM | 11 | V481 | "Comoros" transport ferroviaire chemins de fer site:gouv.km |
+| L247 | KM | 20 | V482 | "Comoros" autorisation manifestation sécurité événements site:gouv.km |
+| L248 | KM | 22 | V483 | "Comoros" éducation médias vérification information site:gouv.km |
+| L249 | KM | 27 | V484 | "Comoros" santé sécurité travail site:gouv.km |
+| L250 | KM | 28 | V485 | "Comoros" plan continuité activité site:gouv.km |
+| L251 | DJ | 7 | V486 | "Djibouti" stabilité financière banques site:gouv.dj |
+| L252 | DJ | 22 | V487 | "Djibouti" éducation médias vérification information site:gouv.dj |
+| L253 | DJ | 28 | V488 | "Djibouti" plan continuité activité site:gouv.dj |
+| L254 | TF | 1 | V489 | "French Southern Territories" prévention des violences sécurité site:taaf.fr |
+| L255 | TF | 2 | V490 | "French Southern Territories" résultats élections site:taaf.fr |
+| L256 | TF | 3 | V491 | "French Southern Territories" conflits collectifs grèves travail site:taaf.fr |
+| L257 | TF | 4 | V492 | "French Southern Territories" statistiques criminalité police site:taaf.fr |
+| L258 | TF | 5 | V493 | "French Southern Territories" registre commerce sociétés site:taaf.fr |
+| L259 | TF | 6 | V494 | "French Southern Territories" jurisprudence décisions justice site:taaf.fr |
+| L260 | TF | 7 | V495 | "French Southern Territories" stabilité financière banques site:taaf.fr |
+| L261 | TF | 8 | V496 | "French Southern Territories" affaires étrangères protocole diplomatique site:taaf.fr |
+| L262 | TF | 11 | V497 | "French Southern Territories" transport ferroviaire chemins de fer site:taaf.fr |
+| L263 | TF | 12 | V498 | "French Southern Territories" résilience infrastructures site:taaf.fr |
+| L264 | TF | 14 | V499 | "French Southern Territories" surveillance santé publique site:taaf.fr |
+| L265 | TF | 18 | V500 | "French Southern Territories" qualité eau potable site:taaf.fr |
+| L266 | TF | 19 | V501 | "French Southern Territories" permis construire réglementation bâtiment site:taaf.fr |
+| L267 | TF | 20 | V502 | "French Southern Territories" autorisation manifestation sécurité événements site:taaf.fr |
+| L268 | TF | 21 | V503 | "French Southern Territories" désinformation fausses nouvelles site:taaf.fr |
+| L269 | TF | 22 | V504 | "French Southern Territories" éducation médias vérification information site:taaf.fr |
+| L270 | TF | 26 | V505 | "French Southern Territories" assurance risques catastrophes site:taaf.fr |
+| L271 | TF | 27 | V506 | "French Southern Territories" santé sécurité travail site:taaf.fr |
+| L272 | TF | 28 | V507 | "French Southern Territories" plan continuité activité site:taaf.fr |
+| L273 | TF | 30 | V508 | "French Southern Territories" stratégie intelligence artificielle site:taaf.fr |
+| L274 | MG | 5 | V509 | "Madagascar" registre commerce sociétés site:gov.mg |
+| L275 | YT | 4 | V510 | "Mayotte" statistiques criminalité police site:mayotte.gouv.fr |
+| L276 | YT | 6 | V511 | "Mayotte" jurisprudence décisions justice site:mayotte.gouv.fr |
+| L277 | YT | 7 | V512 | "Mayotte" stabilité financière banques site:mayotte.gouv.fr |
+| L278 | YT | 8 | V513 | "Mayotte" affaires étrangères protocole diplomatique site:mayotte.gouv.fr |
+| L279 | YT | 11 | V514 | "Mayotte" transport ferroviaire chemins de fer site:mayotte.gouv.fr |
+| L280 | YT | 19 | V515 | "Mayotte" permis construire réglementation bâtiment site:mayotte.gouv.fr |
+| L281 | YT | 22 | V516 | "Mayotte" éducation médias vérification information site:mayotte.gouv.fr |
+| L282 | YT | 27 | V517 | "Mayotte" santé sécurité travail site:mayotte.gouv.fr |
+| L283 | YT | 28 | V518 | "Mayotte" plan continuité activité site:mayotte.gouv.fr |
+| L284 | YT | 30 | V519 | "Mayotte" stratégie intelligence artificielle site:mayotte.gouv.fr |
+| L285 | RE | 3 | V520 | "Réunion" conflits collectifs grèves travail site:reunion.gouv.fr |
+| L286 | RE | 4 | V521 | "Réunion" statistiques criminalité police site:reunion.gouv.fr |
+| L287 | RE | 6 | V522 | "Réunion" jurisprudence décisions justice site:reunion.gouv.fr |
+| L288 | RE | 7 | V523 | "Réunion" stabilité financière banques site:reunion.gouv.fr |
+| L289 | RE | 8 | V524 | "Réunion" affaires étrangères protocole diplomatique site:reunion.gouv.fr |
+| L290 | RE | 11 | V525 | "Réunion" transport ferroviaire chemins de fer site:reunion.gouv.fr |
+| L291 | RE | 14 | V526 | "Réunion" surveillance santé publique site:reunion.gouv.fr |
+| L292 | RE | 21 | V527 | "Réunion" désinformation fausses nouvelles site:reunion.gouv.fr |
+| L293 | RE | 22 | V528 | "Réunion" éducation médias vérification information site:reunion.gouv.fr |
+| L294 | RE | 23 | V529 | "Réunion" journal officiel lois site:reunion.gouv.fr |
+| L295 | RE | 28 | V530 | "Réunion" plan continuité activité site:reunion.gouv.fr |
+| L296 | CM | 27 | V531 | "Cameroon" santé sécurité travail site:gov.cm |
+| L297 | CM | 28 | V532 | "Cameroon" plan continuité activité site:gov.cm |
+| L298 | CF | 11 | V533 | "Central African Republic" transport ferroviaire chemins de fer site:gouv.cf |
+| L299 | CF | 20 | V534 | "Central African Republic" autorisation manifestation sécurité événements site:gouv.cf |
+| L300 | CF | 22 | V535 | "Central African Republic" éducation médias vérification information site:gouv.cf |
+| L301 | CF | 28 | V536 | "Central African Republic" plan continuité activité site:gouv.cf |
+| L302 | TD | 11 | V537 | "Chad" transport ferroviaire chemins de fer site:gouv.td |
+| L303 | TD | 20 | V538 | "Chad" autorisation manifestation sécurité événements site:gouv.td |
+| L304 | TD | 22 | V539 | "Chad" éducation médias vérification information site:gouv.td |
+| L305 | TD | 27 | V540 | "Chad" santé sécurité travail site:gouv.td |
+| L306 | CG | 12 | V541 | "Congo" résilience infrastructures site:gouv.cg |
+| L307 | CG | 22 | V542 | "Congo" éducation médias vérification information site:gouv.cg |
+| L308 | CG | 26 | V543 | "Congo" assurance risques catastrophes site:gouv.cg |
+| L309 | CG | 28 | V544 | "Congo" plan continuité activité site:gouv.cg |
+| L310 | CD | 5 | V545 | "Democratic Republic of the Congo" registre commerce sociétés site:gouv.cd |
+| L311 | CD | 12 | V546 | "Democratic Republic of the Congo" résilience infrastructures site:gouv.cd |
+| L312 | CD | 26 | V547 | "Democratic Republic of the Congo" assurance risques catastrophes site:gouv.cd |
+| L313 | CD | 28 | V548 | "Democratic Republic of the Congo" plan continuité activité site:gouv.cd |
+| L314 | GA | 5 | V549 | "Gabon" registre commerce sociétés site:gouv.ga |
+| L315 | BJ | 22 | V550 | "Benin" éducation médias vérification information site:gouv.bj |
+| L316 | BJ | 28 | V551 | "Benin" plan continuité activité site:gouv.bj |
+| L317 | BF | 5 | V552 | "Burkina Faso" registre commerce sociétés site:gov.bf |
+| L318 | BF | 22 | V553 | "Burkina Faso" éducation médias vérification information site:gov.bf |
+| L319 | BF | 26 | V554 | "Burkina Faso" assurance risques catastrophes site:gov.bf |
+| L320 | CI | 4 | V555 | "Côte d'Ivoire" statistiques criminalité police site:gouv.ci |
+| L321 | CI | 22 | V556 | "Côte d'Ivoire" éducation médias vérification information site:gouv.ci |
+| L322 | CI | 28 | V557 | "Côte d'Ivoire" plan continuité activité site:gouv.ci |
+| L323 | GN | 5 | V558 | "Guinea" registre commerce sociétés site:gov.gn |
+| L324 | GN | 11 | V559 | "Guinea" transport ferroviaire chemins de fer site:gov.gn |
+| L325 | GN | 20 | V560 | "Guinea" autorisation manifestation sécurité événements site:gov.gn |
+| L326 | GN | 22 | V561 | "Guinea" éducation médias vérification information site:gov.gn |
+| L327 | GN | 28 | V562 | "Guinea" plan continuité activité site:gov.gn |
+| L328 | ML | 5 | V563 | "Mali" registre commerce sociétés site:gouv.ml |
+| L329 | ML | 22 | V564 | "Mali" éducation médias vérification information site:gouv.ml |
+| L330 | NE | 5 | V565 | "Niger" registre commerce sociétés site:gouv.ne |
+| L331 | NE | 11 | V566 | "Niger" transport ferroviaire chemins de fer site:gouv.ne |
+| L332 | NE | 20 | V567 | "Niger" autorisation manifestation sécurité événements site:gouv.ne |
+| L333 | NE | 22 | V568 | "Niger" éducation médias vérification information site:gouv.ne |
+| L334 | SN | 11 | V569 | "Senegal" transport ferroviaire chemins de fer site:gouv.sn |
+| L335 | SN | 20 | V570 | "Senegal" autorisation manifestation sécurité événements site:gouv.sn |
+| L336 | SN | 22 | V571 | "Senegal" éducation médias vérification information site:gouv.sn |
+| L337 | TG | 22 | V572 | "Togo" éducation médias vérification information site:gouv.tg |
+| L338 | GP | 4 | V573 | "Guadeloupe" statistiques criminalité police site:guadeloupe.gouv.fr |
+| L339 | GP | 6 | V574 | "Guadeloupe" jurisprudence décisions justice site:guadeloupe.gouv.fr |
+| L340 | GP | 7 | V575 | "Guadeloupe" stabilité financière banques site:guadeloupe.gouv.fr |
+| L341 | GP | 8 | V576 | "Guadeloupe" affaires étrangères protocole diplomatique site:guadeloupe.gouv.fr |
+| L342 | GP | 11 | V577 | "Guadeloupe" transport ferroviaire chemins de fer site:guadeloupe.gouv.fr |
+| L343 | GP | 22 | V578 | "Guadeloupe" éducation médias vérification information site:guadeloupe.gouv.fr |
+| L344 | GP | 27 | V579 | "Guadeloupe" santé sécurité travail site:guadeloupe.gouv.fr |
+| L345 | GP | 30 | V580 | "Guadeloupe" stratégie intelligence artificielle site:guadeloupe.gouv.fr |
+| L346 | HT | 11 | V581 | "Haiti" transport ferroviaire chemins de fer site:gouv.ht |
+| L347 | HT | 22 | V582 | "Haiti" éducation médias vérification information site:gouv.ht |
+| L348 | HT | 27 | V583 | "Haiti" santé sécurité travail site:gouv.ht |
+| L349 | MQ | 3 | V584 | "Martinique" conflits collectifs grèves travail site:martinique.gouv.fr |
+| L350 | MQ | 4 | V585 | "Martinique" statistiques criminalité police site:martinique.gouv.fr |
+| L351 | MQ | 6 | V586 | "Martinique" jurisprudence décisions justice site:martinique.gouv.fr |
+| L352 | MQ | 7 | V587 | "Martinique" stabilité financière banques site:martinique.gouv.fr |
+| L353 | MQ | 11 | V588 | "Martinique" transport ferroviaire chemins de fer site:martinique.gouv.fr |
+| L354 | MQ | 19 | V589 | "Martinique" permis construire réglementation bâtiment site:martinique.gouv.fr |
+| L355 | MQ | 20 | V590 | "Martinique" autorisation manifestation sécurité événements site:martinique.gouv.fr |
+| L356 | MQ | 21 | V591 | "Martinique" désinformation fausses nouvelles site:martinique.gouv.fr |
+| L357 | MQ | 22 | V592 | "Martinique" éducation médias vérification information site:martinique.gouv.fr |
+| L358 | MQ | 28 | V593 | "Martinique" plan continuité activité site:martinique.gouv.fr |
+| L359 | MQ | 30 | V594 | "Martinique" stratégie intelligence artificielle site:martinique.gouv.fr |
+| L360 | BL | 1 | V595 | "Saint Barthélemy" prévention des violences sécurité site:saint-barth-saint-martin.gouv.fr |
+| L361 | BL | 4 | V596 | "Saint Barthélemy" statistiques criminalité police site:saint-barth-saint-martin.gouv.fr |
+| L362 | BL | 7 | V597 | "Saint Barthélemy" stabilité financière banques site:saint-barth-saint-martin.gouv.fr |
+| L363 | BL | 8 | V598 | "Saint Barthélemy" affaires étrangères protocole diplomatique site:saint-barth-saint-martin.gouv.fr |
+| L364 | BL | 11 | V599 | "Saint Barthélemy" transport ferroviaire chemins de fer site:saint-barth-saint-martin.gouv.fr |
+| L365 | BL | 13 | V600 | "Saint Barthélemy" surveillance pollution environnement site:saint-barth-saint-martin.gouv.fr |
+| L366 | BL | 14 | V601 | "Saint Barthélemy" surveillance santé publique site:saint-barth-saint-martin.gouv.fr |
+| L367 | BL | 17 | V602 | "Saint Barthélemy" statistiques commerce douanes site:saint-barth-saint-martin.gouv.fr |
+| L368 | BL | 18 | V603 | "Saint Barthélemy" qualité eau potable site:saint-barth-saint-martin.gouv.fr |
+| L369 | BL | 19 | V604 | "Saint Barthélemy" permis construire réglementation bâtiment site:saint-barth-saint-martin.gouv.fr |
+| L370 | BL | 21 | V605 | "Saint Barthélemy" désinformation fausses nouvelles site:saint-barth-saint-martin.gouv.fr |
+| L371 | BL | 22 | V606 | "Saint Barthélemy" éducation médias vérification information site:saint-barth-saint-martin.gouv.fr |
+| L372 | BL | 27 | V607 | "Saint Barthélemy" santé sécurité travail site:saint-barth-saint-martin.gouv.fr |
+| L373 | BL | 28 | V608 | "Saint Barthélemy" plan continuité activité site:saint-barth-saint-martin.gouv.fr |
+| L374 | BL | 30 | V609 | "Saint Barthélemy" stratégie intelligence artificielle site:saint-barth-saint-martin.gouv.fr |
+| L375 | MF | 1 | V610 | "Saint Martin" prévention des violences sécurité site:saint-barth-saint-martin.gouv.fr |
+| L376 | MF | 3 | V611 | "Saint Martin" conflits collectifs grèves travail site:saint-barth-saint-martin.gouv.fr |
+| L377 | MF | 4 | V612 | "Saint Martin" statistiques criminalité police site:saint-barth-saint-martin.gouv.fr |
+| L378 | MF | 6 | V613 | "Saint Martin" jurisprudence décisions justice site:saint-barth-saint-martin.gouv.fr |
+| L379 | MF | 7 | V614 | "Saint Martin" stabilité financière banques site:saint-barth-saint-martin.gouv.fr |
+| L380 | MF | 8 | V615 | "Saint Martin" affaires étrangères protocole diplomatique site:saint-barth-saint-martin.gouv.fr |
+| L381 | MF | 11 | V616 | "Saint Martin" transport ferroviaire chemins de fer site:saint-barth-saint-martin.gouv.fr |
+| L382 | MF | 14 | V617 | "Saint Martin" surveillance santé publique site:saint-barth-saint-martin.gouv.fr |
+| L383 | MF | 17 | V618 | "Saint Martin" statistiques commerce douanes site:saint-barth-saint-martin.gouv.fr |
+| L384 | MF | 19 | V619 | "Saint Martin" permis construire réglementation bâtiment site:saint-barth-saint-martin.gouv.fr |
+| L385 | MF | 21 | V620 | "Saint Martin" désinformation fausses nouvelles site:saint-barth-saint-martin.gouv.fr |
+| L386 | MF | 22 | V621 | "Saint Martin" éducation médias vérification information site:saint-barth-saint-martin.gouv.fr |
+| L387 | MF | 27 | V622 | "Saint Martin" santé sécurité travail site:saint-barth-saint-martin.gouv.fr |
+| L388 | MF | 30 | V623 | "Saint Martin" stratégie intelligence artificielle site:saint-barth-saint-martin.gouv.fr |
+| L389 | GF | 3 | V624 | "French Guiana" conflits collectifs grèves travail site:guyane.gouv.fr |
+| L390 | GF | 4 | V625 | "French Guiana" statistiques criminalité police site:guyane.gouv.fr |
+| L391 | GF | 6 | V626 | "French Guiana" jurisprudence décisions justice site:guyane.gouv.fr |
+| L392 | GF | 7 | V627 | "French Guiana" stabilité financière banques site:guyane.gouv.fr |
+| L393 | GF | 8 | V628 | "French Guiana" affaires étrangères protocole diplomatique site:guyane.gouv.fr |
+| L394 | GF | 11 | V629 | "French Guiana" transport ferroviaire chemins de fer site:guyane.gouv.fr |
+| L395 | GF | 14 | V630 | "French Guiana" surveillance santé publique site:guyane.gouv.fr |
+| L396 | GF | 19 | V631 | "French Guiana" permis construire réglementation bâtiment site:guyane.gouv.fr |
+| L397 | GF | 21 | V632 | "French Guiana" désinformation fausses nouvelles site:guyane.gouv.fr |
+| L398 | GF | 22 | V633 | "French Guiana" éducation médias vérification information site:guyane.gouv.fr |
+| L399 | GF | 27 | V634 | "French Guiana" santé sécurité travail site:guyane.gouv.fr |
+| L400 | GF | 28 | V635 | "French Guiana" plan continuité activité site:guyane.gouv.fr |
+| L401 | PM | 3 | V636 | "Saint Pierre and Miquelon" conflits collectifs grèves travail site:saint-pierre-et-miquelon.gouv.fr |
+| L402 | PM | 4 | V637 | "Saint Pierre and Miquelon" statistiques criminalité police site:saint-pierre-et-miquelon.gouv.fr |
+| L403 | PM | 6 | V638 | "Saint Pierre and Miquelon" jurisprudence décisions justice site:saint-pierre-et-miquelon.gouv.fr |
+| L404 | PM | 7 | V639 | "Saint Pierre and Miquelon" stabilité financière banques site:saint-pierre-et-miquelon.gouv.fr |
+| L405 | PM | 8 | V640 | "Saint Pierre and Miquelon" affaires étrangères protocole diplomatique site:saint-pierre-et-miquelon.gouv.fr |
+| L406 | PM | 11 | V641 | "Saint Pierre and Miquelon" transport ferroviaire chemins de fer site:saint-pierre-et-miquelon.gouv.fr |
+| L407 | PM | 12 | V642 | "Saint Pierre and Miquelon" résilience infrastructures site:saint-pierre-et-miquelon.gouv.fr |
+| L408 | PM | 14 | V643 | "Saint Pierre and Miquelon" surveillance santé publique site:saint-pierre-et-miquelon.gouv.fr |
+| L409 | PM | 21 | V644 | "Saint Pierre and Miquelon" désinformation fausses nouvelles site:saint-pierre-et-miquelon.gouv.fr |
+| L410 | PM | 22 | V645 | "Saint Pierre and Miquelon" éducation médias vérification information site:saint-pierre-et-miquelon.gouv.fr |
+| L411 | PM | 23 | V646 | "Saint Pierre and Miquelon" journal officiel lois site:saint-pierre-et-miquelon.gouv.fr |
+| L412 | PM | 25 | V647 | "Saint Pierre and Miquelon" météorologie climat site:saint-pierre-et-miquelon.gouv.fr |
+| L413 | PM | 26 | V648 | "Saint Pierre and Miquelon" assurance risques catastrophes site:saint-pierre-et-miquelon.gouv.fr |
+| L414 | PM | 30 | V649 | "Saint Pierre and Miquelon" stratégie intelligence artificielle site:saint-pierre-et-miquelon.gouv.fr |
+| L415 | BE | 12 | V650 | "Belgium" résilience infrastructures site:belgium.be |
+| L416 | BE | 19 | V651 | "Belgium" permis construire réglementation bâtiment site:belgium.be |
+| L417 | BE | 22 | V652 | "Belgium" éducation médias vérification information site:belgium.be |
+| L418 | BE | 26 | V653 | "Belgium" assurance risques catastrophes site:belgium.be |
+| L419 | BE | 28 | V654 | "Belgium" plan continuité activité site:belgium.be |
+| L420 | LU | 12 | V655 | "Luxembourg" résilience infrastructures site:public.lu |
+| L421 | LU | 22 | V656 | "Luxembourg" éducation médias vérification information site:public.lu |
+| L422 | LU | 26 | V657 | "Luxembourg" assurance risques catastrophes site:public.lu |
+| L423 | MC | 17 | V658 | "Monaco" statistiques commerce douanes site:gouv.mc |
+| L424 | MC | 19 | V659 | "Monaco" permis construire réglementation bâtiment site:gouv.mc |
+| L425 | MC | 27 | V660 | "Monaco" santé sécurité travail site:gouv.mc |
+| L426 | MC | 28 | V661 | "Monaco" plan continuité activité site:gouv.mc |
+| L427 | MC | 29 | V662 | "Monaco" retour expérience catastrophes inondations site:gouv.mc |
+| L428 | NC | 4 | V663 | "New Caledonia" statistiques criminalité police site:gouv.nc |
+| L429 | NC | 7 | V664 | "New Caledonia" stabilité financière banques site:gouv.nc |
+| L430 | NC | 11 | V665 | "New Caledonia" transport ferroviaire chemins de fer site:gouv.nc |
+| L431 | NC | 12 | V666 | "New Caledonia" résilience infrastructures site:gouv.nc |
+| L432 | NC | 19 | V667 | "New Caledonia" permis construire réglementation bâtiment site:gouv.nc |
+| L433 | NC | 21 | V668 | "New Caledonia" désinformation fausses nouvelles site:gouv.nc |
+| L434 | NC | 22 | V669 | "New Caledonia" éducation médias vérification information site:gouv.nc |
+| L435 | NC | 26 | V670 | "New Caledonia" assurance risques catastrophes site:gouv.nc |
+| L436 | NC | 30 | V671 | "New Caledonia" stratégie intelligence artificielle site:gouv.nc |
+| L437 | PF | 4 | V672 | "French Polynesia" statistiques criminalité police site:service-public.pf |
+| L438 | PF | 6 | V673 | "French Polynesia" jurisprudence décisions justice site:service-public.pf |
+| L439 | PF | 7 | V674 | "French Polynesia" stabilité financière banques site:service-public.pf |
+| L440 | PF | 11 | V675 | "French Polynesia" transport ferroviaire chemins de fer site:service-public.pf |
+| L441 | PF | 12 | V676 | "French Polynesia" résilience infrastructures site:service-public.pf |
+| L442 | PF | 21 | V677 | "French Polynesia" désinformation fausses nouvelles site:service-public.pf |
+| L443 | PF | 22 | V678 | "French Polynesia" éducation médias vérification information site:service-public.pf |
+| L444 | PF | 26 | V679 | "French Polynesia" assurance risques catastrophes site:service-public.pf |
+| L445 | PF | 28 | V680 | "French Polynesia" plan continuité activité site:service-public.pf |
+| L446 | PF | 30 | V681 | "French Polynesia" stratégie intelligence artificielle site:service-public.pf |
+| L447 | WF | 4 | V682 | "Wallis and Futuna Islands" statistiques criminalité police site:wallis-et-futuna.gouv.fr |
+| L448 | WF | 6 | V683 | "Wallis and Futuna Islands" jurisprudence décisions justice site:wallis-et-futuna.gouv.fr |
+| L449 | WF | 7 | V684 | "Wallis and Futuna Islands" stabilité financière banques site:wallis-et-futuna.gouv.fr |
+| L450 | WF | 11 | V685 | "Wallis and Futuna Islands" transport ferroviaire chemins de fer site:wallis-et-futuna.gouv.fr |
+| L451 | WF | 14 | V686 | "Wallis and Futuna Islands" surveillance santé publique site:wallis-et-futuna.gouv.fr |
+| L452 | WF | 20 | V687 | "Wallis and Futuna Islands" autorisation manifestation sécurité événements site:wallis-et-futuna.gouv.fr |
+| L453 | WF | 21 | V688 | "Wallis and Futuna Islands" désinformation fausses nouvelles site:wallis-et-futuna.gouv.fr |
+| L454 | WF | 22 | V689 | "Wallis and Futuna Islands" éducation médias vérification information site:wallis-et-futuna.gouv.fr |
+| L455 | WF | 26 | V690 | "Wallis and Futuna Islands" assurance risques catastrophes site:wallis-et-futuna.gouv.fr |
+| L456 | WF | 27 | V691 | "Wallis and Futuna Islands" santé sécurité travail site:wallis-et-futuna.gouv.fr |
+| L457 | WF | 30 | V692 | "Wallis and Futuna Islands" stratégie intelligence artificielle site:wallis-et-futuna.gouv.fr |
+| L458 | GQ | 11 | V693 | "Equatorial Guinea" transporte ferroviario ferrocarril administration |
+| L459 | GQ | 12 | V694 | "Equatorial Guinea" infraestructura resiliente administration |
+| L460 | GQ | 21 | V695 | "Equatorial Guinea" desinformación noticias falsas administration |
+| L461 | GQ | 22 | V696 | "Equatorial Guinea" alfabetización mediática verificación información administration |
+| L462 | GQ | 26 | V697 | "Equatorial Guinea" seguros riesgos desastres administration |
+| L463 | GQ | 27 | V698 | "Equatorial Guinea" seguridad salud laboral administration |
+| L464 | GQ | 28 | V699 | "Equatorial Guinea" plan continuidad operativa administration |
+| L465 | CU | 7 | V700 | "Cuba" estabilidad financiera bancos site:gob.cu |
+| L466 | CU | 21 | V701 | "Cuba" desinformación noticias falsas site:gob.cu |
+| L467 | CU | 22 | V702 | "Cuba" alfabetización mediática verificación información site:gob.cu |
+| L468 | CU | 26 | V703 | "Cuba" seguros riesgos desastres site:gob.cu |
+| L469 | CU | 27 | V704 | "Cuba" seguridad salud laboral site:gob.cu |
+| L470 | CU | 28 | V705 | "Cuba" plan continuidad operativa site:gob.cu |
+| L471 | DO | 20 | V706 | "Dominican Republic" permiso eventos masivos seguridad site:gob.do |
+| L472 | PR | 5 | V707 | "Puerto Rico" registro mercantil empresas site:pr.gov |
+| L473 | PR | 7 | V708 | "Puerto Rico" estabilidad financiera bancos site:pr.gov |
+| L474 | PR | 8 | V709 | "Puerto Rico" protocolo diplomático relaciones exteriores site:pr.gov |
+| L475 | PR | 11 | V710 | "Puerto Rico" transporte ferroviario ferrocarril site:pr.gov |
+| L476 | PR | 20 | V711 | "Puerto Rico" permiso eventos masivos seguridad site:pr.gov |
+| L477 | SV | 4 | V712 | "El Salvador" estadísticas delitos policía site:gob.sv |
+| L478 | SV | 5 | V713 | "El Salvador" registro mercantil empresas site:gob.sv |
+| L479 | SV | 11 | V714 | "El Salvador" transporte ferroviario ferrocarril site:gob.sv |
+| L480 | SV | 21 | V715 | "El Salvador" desinformación noticias falsas site:gob.sv |
+| L481 | SV | 22 | V716 | "El Salvador" alfabetización mediática verificación información site:gob.sv |
+| L482 | GT | 22 | V717 | "Guatemala" alfabetización mediática verificación información site:gob.gt |
+| L483 | HN | 19 | V718 | "Honduras" licencia construcción reglamento edificaciones site:gob.hn |
+| L484 | HN | 20 | V719 | "Honduras" permiso eventos masivos seguridad site:gob.hn |
+| L485 | NI | 5 | V720 | "Nicaragua" registro mercantil empresas site:gob.ni |
+| L486 | NI | 11 | V721 | "Nicaragua" transporte ferroviario ferrocarril site:gob.ni |
+| L487 | NI | 21 | V722 | "Nicaragua" desinformación noticias falsas site:gob.ni |
+| L488 | NI | 28 | V723 | "Nicaragua" plan continuidad operativa site:gob.ni |
+| L489 | PA | 22 | V724 | "Panama" alfabetización mediática verificación información site:gob.pa |
+| L490 | AR | 26 | V725 | "Argentina" seguros riesgos desastres site:gob.ar |
+| L491 | CO | 10 | V726 | "Colombia" autoridad portuaria marítima site:gov.co |
+| L492 | PY | 5 | V727 | "Paraguay" registro mercantil empresas site:gov.py |
+| L493 | PY | 28 | V728 | "Paraguay" plan continuidad operativa site:gov.py |
+| L494 | UY | 5 | V729 | "Uruguay" registro mercantil empresas site:gub.uy |
+| L495 | UY | 26 | V730 | "Uruguay" seguros riesgos desastres site:gub.uy |
+| L496 | VE | 11 | V731 | "Venezuela" transporte ferroviario ferrocarril site:gob.ve |
+| L497 | VE | 21 | V732 | "Venezuela" desinformación noticias falsas site:gob.ve |
+| L498 | VE | 22 | V733 | "Venezuela" alfabetización mediática verificación información site:gob.ve |
+| L499 | VE | 24 | V734 | "Venezuela" censo población site:gob.ve |
+| L500 | VE | 26 | V735 | "Venezuela" seguros riesgos desastres site:gob.ve |
+| L501 | VE | 28 | V736 | "Venezuela" plan continuidad operativa site:gob.ve |
+| L502 | MZ | 22 | V737 | "Mozambique" literacia mediática verificação fatos site:gov.mz |
+| L503 | MZ | 28 | V738 | "Mozambique" plano continuidade negócios site:gov.mz |
+| L504 | AO | 12 | V739 | "Angola" infraestruturas resilientes site:gov.ao |
+| L505 | AO | 20 | V740 | "Angola" autorização eventos segurança pública site:gov.ao |
+| L506 | AO | 22 | V741 | "Angola" literacia mediática verificação fatos site:gov.ao |
+| L507 | ST | 3 | V742 | "Sao Tome and Principe" conflitos laborais greves site:gov.st |
+| L508 | ST | 11 | V743 | "Sao Tome and Principe" transporte ferroviário site:gov.st |
+| L509 | ST | 19 | V744 | "Sao Tome and Principe" licenciamento construção edificações site:gov.st |
+| L510 | ST | 21 | V745 | "Sao Tome and Principe" desinformação notícias falsas site:gov.st |
+| L511 | ST | 22 | V746 | "Sao Tome and Principe" literacia mediática verificação fatos site:gov.st |
+| L512 | ST | 26 | V747 | "Sao Tome and Principe" seguros riscos desastres site:gov.st |
+| L513 | ST | 27 | V748 | "Sao Tome and Principe" segurança saúde trabalho site:gov.st |
+| L514 | ST | 28 | V749 | "Sao Tome and Principe" plano continuidade negócios site:gov.st |
+| L515 | ST | 29 | V750 | "Sao Tome and Principe" lições aprendidas desastres inundações site:gov.st |
+| L516 | CV | 3 | V751 | "Cabo Verde" conflitos laborais greves site:gov.cv |
+| L517 | CV | 5 | V752 | "Cabo Verde" registo comercial empresas site:gov.cv |
+| L518 | CV | 6 | V753 | "Cabo Verde" jurisprudência decisões tribunais site:gov.cv |
+| L519 | CV | 11 | V754 | "Cabo Verde" transporte ferroviário site:gov.cv |
+| L520 | CV | 19 | V755 | "Cabo Verde" licenciamento construção edificações site:gov.cv |
+| L521 | CV | 20 | V756 | "Cabo Verde" autorização eventos segurança pública site:gov.cv |
+| L522 | CV | 22 | V757 | "Cabo Verde" literacia mediática verificação fatos site:gov.cv |
+| L523 | GW | 11 | V758 | "Guinea-Bissau" transporte ferroviário site:gov.gw |
+| L524 | GW | 12 | V759 | "Guinea-Bissau" infraestruturas resilientes site:gov.gw |
+| L525 | GW | 22 | V760 | "Guinea-Bissau" literacia mediática verificação fatos site:gov.gw |
+| L526 | GW | 27 | V761 | "Guinea-Bissau" segurança saúde trabalho site:gov.gw |
+| L527 | TL | 11 | V762 | "Timor-Leste" transporte ferroviário site:gov.tl |
+| L528 | TL | 21 | V763 | "Timor-Leste" desinformação notícias falsas site:gov.tl |
+| L529 | PT | 26 | V764 | "Portugal" seguros riscos desastres site:gov.pt |
+| L530 | LY | 20 | V765 | "Libya" ترخيص الفعاليات تنظيم التجمعات site:gov.ly |
+| L531 | LY | 26 | V766 | "Libya" التأمين مخاطر الكوارث site:gov.ly |
+| L532 | SD | 21 | V767 | "Sudan" الأخبار الزائفة التضليل الإعلامي site:gov.sd |
+| L533 | SD | 28 | V768 | "Sudan" خطة استمرارية الأعمال site:gov.sd |
+| L534 | EH | 2 | V769 | "Western Sahara" نتائج الانتخابات administration |
+| L535 | EH | 3 | V770 | "Western Sahara" النزاعات العمالية إضرابات administration |
+| L536 | EH | 4 | V771 | "Western Sahara" إحصائيات الجرائم الشرطة administration |
+| L537 | EH | 5 | V772 | "Western Sahara" السجل التجاري الشركات administration |
+| L538 | EH | 6 | V773 | "Western Sahara" الأحكام القضائية administration |
+| L539 | EH | 7 | V774 | "Western Sahara" الاستقرار المالي البنوك administration |
+| L540 | EH | 8 | V775 | "Western Sahara" وزارة الخارجية المراسم الدبلوماسية administration |
+| L541 | EH | 11 | V776 | "Western Sahara" النقل السكك الحديدية administration |
+| L542 | EH | 12 | V777 | "Western Sahara" مرونة البنية التحتية administration |
+| L543 | EH | 13 | V778 | "Western Sahara" رصد التلوث البيئي administration |
+| L544 | EH | 14 | V779 | "Western Sahara" ترصد الصحة العامة administration |
+| L545 | EH | 15 | V780 | "Western Sahara" الدفاع المدني الكوارث administration |
+| L546 | EH | 18 | V781 | "Western Sahara" جودة مياه الشرب administration |
+| L547 | EH | 19 | V782 | "Western Sahara" رخص البناء اشتراطات administration |
+| L548 | EH | 20 | V783 | "Western Sahara" ترخيص الفعاليات تنظيم التجمعات administration |
+| L549 | EH | 21 | V784 | "Western Sahara" الأخبار الزائفة التضليل الإعلامي administration |
+| L550 | EH | 22 | V785 | "Western Sahara" التربية الإعلامية التحقق من الأخبار administration |
+| L551 | EH | 26 | V786 | "Western Sahara" التأمين مخاطر الكوارث administration |
+| L552 | EH | 27 | V787 | "Western Sahara" السلامة والصحة المهنية administration |
+| L553 | EH | 28 | V788 | "Western Sahara" خطة استمرارية الأعمال administration |
+| L554 | EH | 30 | V789 | "Western Sahara" استراتيجية الذكاء الاصطناعي administration |
+| L555 | MR | 28 | V790 | "Mauritania" خطة استمرارية الأعمال site:gov.mr |
+| L556 | BH | 22 | V791 | "Bahrain" التربية الإعلامية التحقق من الأخبار site:gov.bh |
+| L557 | BH | 26 | V792 | "Bahrain" التأمين مخاطر الكوارث site:gov.bh |
+| L558 | BH | 28 | V793 | "Bahrain" خطة استمرارية الأعمال site:gov.bh |
+| L559 | IQ | 5 | V794 | "Iraq" السجل التجاري الشركات site:gov.iq |
+| L560 | JO | 12 | V795 | "Jordan" مرونة البنية التحتية site:gov.jo |
+| L561 | KW | 11 | V796 | "Kuwait" النقل السكك الحديدية site:gov.kw |
+| L562 | KW | 12 | V797 | "Kuwait" مرونة البنية التحتية site:gov.kw |
+| L563 | KW | 19 | V798 | "Kuwait" رخص البناء اشتراطات site:gov.kw |
+| L564 | KW | 21 | V799 | "Kuwait" الأخبار الزائفة التضليل الإعلامي site:gov.kw |
+| L565 | KW | 22 | V800 | "Kuwait" التربية الإعلامية التحقق من الأخبار site:gov.kw |
+| L566 | LB | 3 | V801 | "Lebanon" النزاعات العمالية إضرابات site:gov.lb |
+| L567 | LB | 11 | V802 | "Lebanon" النقل السكك الحديدية site:gov.lb |
+| L568 | LB | 26 | V803 | "Lebanon" التأمين مخاطر الكوارث site:gov.lb |
+| L569 | OM | 12 | V804 | "Oman" مرونة البنية التحتية site:gov.om |
+| L570 | OM | 21 | V805 | "Oman" الأخبار الزائفة التضليل الإعلامي site:gov.om |
+| L571 | OM | 22 | V806 | "Oman" التربية الإعلامية التحقق من الأخبار site:gov.om |
+| L572 | OM | 26 | V807 | "Oman" التأمين مخاطر الكوارث site:gov.om |
+| L573 | QA | 12 | V808 | "Qatar" مرونة البنية التحتية site:gov.qa |
+| L574 | QA | 21 | V809 | "Qatar" الأخبار الزائفة التضليل الإعلامي site:gov.qa |
+| L575 | QA | 26 | V810 | "Qatar" التأمين مخاطر الكوارث site:gov.qa |
+| L576 | PS | 3 | V811 | "Palestine" النزاعات العمالية إضرابات site:gov.ps |
+| L577 | PS | 4 | V812 | "Palestine" إحصائيات الجرائم الشرطة site:gov.ps |
+| L578 | PS | 5 | V813 | "Palestine" السجل التجاري الشركات site:gov.ps |
+| L579 | PS | 11 | V814 | "Palestine" النقل السكك الحديدية site:gov.ps |
+| L580 | PS | 26 | V815 | "Palestine" التأمين مخاطر الكوارث site:gov.ps |
+| L581 | PS | 28 | V816 | "Palestine" خطة استمرارية الأعمال site:gov.ps |
+| L582 | SY | 3 | V817 | "Syria" النزاعات العمالية إضرابات site:gov.sy |
+| L583 | SY | 5 | V818 | "Syria" السجل التجاري الشركات site:gov.sy |
+| L584 | SY | 10 | V819 | "Syria" هيئة الموانئ البحرية site:gov.sy |
+| L585 | SY | 24 | V820 | "Syria" تعداد السكان site:gov.sy |
+| L586 | SY | 26 | V821 | "Syria" التأمين مخاطر الكوارث site:gov.sy |
+| L587 | SY | 28 | V822 | "Syria" خطة استمرارية الأعمال site:gov.sy |
+| L588 | AE | 22 | V823 | "United Arab Emirates" التربية الإعلامية التحقق من الأخبار site:gov.ae |
+| L589 | AE | 26 | V824 | "United Arab Emirates" التأمين مخاطر الكوارث site:gov.ae |
+| L590 | YE | 11 | V825 | "Yemen" النقل السكك الحديدية site:gov.ye |
+| L591 | YE | 21 | V826 | "Yemen" الأخبار الزائفة التضليل الإعلامي site:gov.ye |
+| L592 | YE | 26 | V827 | "Yemen" التأمين مخاطر الكوارث site:gov.ye |
+| L593 | NL | 26 | V828 | "Netherlands" rampenverzekering site:rijksoverheid.nl |
+| L594 | AW | 4 | V829 | "Aruba" criminaliteitscijfers site:gobierno.aw |
+| L595 | AW | 8 | V830 | "Aruba" diplomatiek protocol site:gobierno.aw |
+| L596 | AW | 11 | V831 | "Aruba" spoorwegen site:gobierno.aw |
+| L597 | AW | 18 | V832 | "Aruba" drinkwater site:gobierno.aw |
+| L598 | AW | 20 | V833 | "Aruba" evenementenvergunning site:gobierno.aw |
+| L599 | AW | 22 | V834 | "Aruba" mediawijsheid site:gobierno.aw |
+| L600 | AW | 24 | V835 | "Aruba" volkstelling site:gobierno.aw |
+| L601 | AW | 27 | V836 | "Aruba" arbeidsveiligheid site:gobierno.aw |
+| L602 | AW | 28 | V837 | "Aruba" bedrijfscontinuïteit site:gobierno.aw |
+| L603 | BQ | 2 | V838 | "Bonaire" verkiezingsuitslagen site:rijksdienstcn.com |
+| L604 | BQ | 4 | V839 | "Bonaire" criminaliteitscijfers site:rijksdienstcn.com |
+| L605 | BQ | 6 | V840 | "Bonaire" rechtspraak site:rijksdienstcn.com |
+| L606 | BQ | 7 | V841 | "Bonaire" financiële stabiliteit site:rijksdienstcn.com |
+| L607 | BQ | 8 | V842 | "Bonaire" diplomatiek protocol site:rijksdienstcn.com |
+| L608 | BQ | 11 | V843 | "Bonaire" spoorwegen site:rijksdienstcn.com |
+| L609 | BQ | 13 | V844 | "Bonaire" milieuvervuiling site:rijksdienstcn.com |
+| L610 | BQ | 17 | V845 | "Bonaire" handelsstatistieken site:rijksdienstcn.com |
+| L611 | BQ | 19 | V846 | "Bonaire" bouwvergunning site:rijksdienstcn.com |
+| L612 | BQ | 20 | V847 | "Bonaire" evenementenvergunning site:rijksdienstcn.com |
+| L613 | BQ | 21 | V848 | "Bonaire" desinformatie site:rijksdienstcn.com |
+| L614 | BQ | 22 | V849 | "Bonaire" mediawijsheid site:rijksdienstcn.com |
+| L615 | BQ | 24 | V850 | "Bonaire" volkstelling site:rijksdienstcn.com |
+| L616 | BQ | 27 | V851 | "Bonaire" arbeidsveiligheid site:rijksdienstcn.com |
+| L617 | BQ | 28 | V852 | "Bonaire" bedrijfscontinuïteit site:rijksdienstcn.com |
+| L618 | BQ | 30 | V853 | "Bonaire" kunstmatige intelligentie site:rijksdienstcn.com |
+| L619 | CW | 3 | V854 | "Curaçao" arbeidsconflicten site:gobiernu.cw |
+| L620 | CW | 4 | V855 | "Curaçao" criminaliteitscijfers site:gobiernu.cw |
+| L621 | CW | 6 | V856 | "Curaçao" rechtspraak site:gobiernu.cw |
+| L622 | CW | 8 | V857 | "Curaçao" diplomatiek protocol site:gobiernu.cw |
+| L623 | CW | 11 | V858 | "Curaçao" spoorwegen site:gobiernu.cw |
+| L624 | CW | 12 | V859 | "Curaçao" infrastructuur weerbaarheid site:gobiernu.cw |
+| L625 | CW | 19 | V860 | "Curaçao" bouwvergunning site:gobiernu.cw |
+| L626 | CW | 21 | V861 | "Curaçao" desinformatie site:gobiernu.cw |
+| L627 | CW | 26 | V862 | "Curaçao" rampenverzekering site:gobiernu.cw |
+| L628 | CW | 27 | V863 | "Curaçao" arbeidsveiligheid site:gobiernu.cw |
+| L629 | SR | 11 | V864 | "Suriname" spoorwegen site:gov.sr |
+| L630 | SR | 21 | V865 | "Suriname" desinformatie site:gov.sr |
+| L631 | SR | 28 | V866 | "Suriname" bedrijfscontinuïteit site:gov.sr |
+| L632 | AT | 26 | V867 | "Austria" Elementarversicherung site:gv.at |
+| L633 | CH | 10 | V868 | "Switzerland" Hafenbehörde site:admin.ch |
+| L634 | KG | 5 | V869 | "Kyrgyzstan" реестр предприятий site:gov.kg |
+| L635 | KG | 21 | V870 | "Kyrgyzstan" дезинформация site:gov.kg |
+| L636 | KG | 28 | V871 | "Kyrgyzstan" непрерывность деятельности site:gov.kg |
+| L637 | TJ | 11 | V872 | "Tajikistan" железнодорожный транспорт site:gov.tj |
+| L638 | TJ | 19 | V873 | "Tajikistan" разрешение строительство site:gov.tj |
+| L639 | TJ | 21 | V874 | "Tajikistan" дезинформация site:gov.tj |
+| L640 | TJ | 28 | V875 | "Tajikistan" непрерывность деятельности site:gov.tj |
+| L641 | TM | 5 | V876 | "Turkmenistan" реестр предприятий site:gov.tm |
+| L642 | TM | 21 | V877 | "Turkmenistan" дезинформация site:gov.tm |
+| L643 | UZ | 10 | V878 | "Uzbekistan" морской порт site:gov.uz |
+| L644 | BY | 5 | V879 | "Belarus" реестр предприятий site:gov.by |
+| L645 | BY | 19 | V880 | "Belarus" разрешение строительство site:gov.by |
+| L646 | RU | 22 | V881 | "Russia" медиаграмотность site:gov.ru |
+| L647 | VA | 5 | V882 | "Holy See" registro imprese administration |
+| L648 | VA | 13 | V883 | "Holy See" inquinamento administration |
+| L649 | VA | 18 | V884 | "Holy See" acqua potabile administration |
+| L650 | VA | 19 | V885 | "Holy See" permesso costruire administration |
+| L651 | VA | 20 | V886 | "Holy See" sicurezza manifestazioni administration |
+| L652 | VA | 28 | V887 | "Holy See" continuità operativa administration |
+| L653 | VA | 29 | V888 | "Holy See" valutazione alluvioni administration |
+| L654 | SM | 11 | V889 | "San Marino" ferrovie administration |
+| L655 | SM | 12 | V890 | "San Marino" resilienza infrastrutture administration |
+| L656 | SM | 17 | V891 | "San Marino" commercio estero administration |
+| L657 | SM | 19 | V892 | "San Marino" permesso costruire administration |
+| L658 | SM | 22 | V893 | "San Marino" alfabetizzazione mediatica administration |
+| L659 | SM | 28 | V894 | "San Marino" continuità operativa administration |
+| L660 | SM | 29 | V895 | "San Marino" valutazione alluvioni administration |
+| L661 | NO | 12 | V896 | "Norway" infrastruktur beredskap administration |
+| L662 | NO | 21 | V897 | "Norway" desinformasjon administration |
+| L663 | NO | 22 | V898 | "Norway" kildekritikk administration |
+| L664 | NO | 26 | V899 | "Norway" naturskadeforsikring administration |
+| L665 | BV | 1 | V900 | "Bouvet Island" voldsforebygging site:npolar.no |
+| L666 | BV | 2 | V901 | "Bouvet Island" valgresultater site:npolar.no |
+| L667 | BV | 3 | V902 | "Bouvet Island" arbeidskonflikter site:npolar.no |
+| L668 | BV | 4 | V903 | "Bouvet Island" kriminalstatistikk site:npolar.no |
+| L669 | BV | 5 | V904 | "Bouvet Island" foretaksregister site:npolar.no |
+| L670 | BV | 6 | V905 | "Bouvet Island" domstol site:npolar.no |
+| L671 | BV | 7 | V906 | "Bouvet Island" finansiell stabilitet site:npolar.no |
+| L672 | BV | 8 | V907 | "Bouvet Island" diplomatisk protokoll site:npolar.no |
+| L673 | BV | 11 | V908 | "Bouvet Island" jernbane site:npolar.no |
+| L674 | BV | 12 | V909 | "Bouvet Island" infrastruktur beredskap site:npolar.no |
+| L675 | BV | 14 | V910 | "Bouvet Island" folkehelse site:npolar.no |
+| L676 | BV | 15 | V911 | "Bouvet Island" samfunnssikkerhet site:npolar.no |
+| L677 | BV | 18 | V912 | "Bouvet Island" drikkevann site:npolar.no |
+| L678 | BV | 19 | V913 | "Bouvet Island" byggetillatelse site:npolar.no |
+| L679 | BV | 20 | V914 | "Bouvet Island" arrangement sikkerhet site:npolar.no |
+| L680 | BV | 21 | V915 | "Bouvet Island" desinformasjon site:npolar.no |
+| L681 | BV | 22 | V916 | "Bouvet Island" kildekritikk site:npolar.no |
+| L682 | BV | 24 | V917 | "Bouvet Island" folketelling site:npolar.no |
+| L683 | BV | 26 | V918 | "Bouvet Island" naturskadeforsikring site:npolar.no |
+| L684 | BV | 27 | V919 | "Bouvet Island" arbeidsmiljø site:npolar.no |
+| L685 | BV | 28 | V920 | "Bouvet Island" kontinuitetsplanlegging site:npolar.no |
+| L686 | BV | 30 | V921 | "Bouvet Island" kunstig intelligens site:npolar.no |
+| L687 | SJ | 1 | V922 | "Svalbard and Jan Mayen Islands" voldsforebygging site:sysselmesteren.no |
+| L688 | SJ | 2 | V923 | "Svalbard and Jan Mayen Islands" valgresultater site:sysselmesteren.no |
+| L689 | SJ | 3 | V924 | "Svalbard and Jan Mayen Islands" arbeidskonflikter site:sysselmesteren.no |
+| L690 | SJ | 4 | V925 | "Svalbard and Jan Mayen Islands" kriminalstatistikk site:sysselmesteren.no |
+| L691 | SJ | 5 | V926 | "Svalbard and Jan Mayen Islands" foretaksregister site:sysselmesteren.no |
+| L692 | SJ | 6 | V927 | "Svalbard and Jan Mayen Islands" domstol site:sysselmesteren.no |
+| L693 | SJ | 7 | V928 | "Svalbard and Jan Mayen Islands" finansiell stabilitet site:sysselmesteren.no |
+| L694 | SJ | 8 | V929 | "Svalbard and Jan Mayen Islands" diplomatisk protokoll site:sysselmesteren.no |
+| L695 | SJ | 11 | V930 | "Svalbard and Jan Mayen Islands" jernbane site:sysselmesteren.no |
+| L696 | SJ | 12 | V931 | "Svalbard and Jan Mayen Islands" infrastruktur beredskap site:sysselmesteren.no |
+| L697 | SJ | 14 | V932 | "Svalbard and Jan Mayen Islands" folkehelse site:sysselmesteren.no |
+| L698 | SJ | 16 | V933 | "Svalbard and Jan Mayen Islands" telekommunikasjon site:sysselmesteren.no |
+| L699 | SJ | 17 | V934 | "Svalbard and Jan Mayen Islands" utenrikshandel site:sysselmesteren.no |
+| L700 | SJ | 19 | V935 | "Svalbard and Jan Mayen Islands" byggetillatelse site:sysselmesteren.no |
+| L701 | SJ | 20 | V936 | "Svalbard and Jan Mayen Islands" arrangement sikkerhet site:sysselmesteren.no |
+| L702 | SJ | 21 | V937 | "Svalbard and Jan Mayen Islands" desinformasjon site:sysselmesteren.no |
+| L703 | SJ | 22 | V938 | "Svalbard and Jan Mayen Islands" kildekritikk site:sysselmesteren.no |
+| L704 | SJ | 23 | V939 | "Svalbard and Jan Mayen Islands" lovgivning site:sysselmesteren.no |
+| L705 | SJ | 25 | V940 | "Svalbard and Jan Mayen Islands" vær site:sysselmesteren.no |
+| L706 | SJ | 26 | V941 | "Svalbard and Jan Mayen Islands" naturskadeforsikring site:sysselmesteren.no |
+| L707 | SJ | 27 | V942 | "Svalbard and Jan Mayen Islands" arbeidsmiljø site:sysselmesteren.no |
+| L708 | SJ | 28 | V943 | "Svalbard and Jan Mayen Islands" kontinuitetsplanlegging site:sysselmesteren.no |
+| L709 | SJ | 29 | V944 | "Svalbard and Jan Mayen Islands" evaluering flom site:sysselmesteren.no |
+| L710 | SJ | 30 | V945 | "Svalbard and Jan Mayen Islands" kunstig intelligens site:sysselmesteren.no |
+| L711 | DK | 21 | V946 | "Denmark" desinformation administration |
+| L712 | DK | 26 | V947 | "Denmark" naturskadeforsikring administration |
+| L713 | GL | 7 | V948 | "Greenland" finansiel stabilitet site:naalakkersuisut.gl |
+| L714 | GL | 8 | V949 | "Greenland" diplomatisk protokol site:naalakkersuisut.gl |
+| L715 | GL | 11 | V950 | "Greenland" jernbane site:naalakkersuisut.gl |
+| L716 | GL | 12 | V951 | "Greenland" infrastruktur beredskab site:naalakkersuisut.gl |
+| L717 | GL | 19 | V952 | "Greenland" byggetilladelse site:naalakkersuisut.gl |
+| L718 | GL | 20 | V953 | "Greenland" arrangement tilladelse site:naalakkersuisut.gl |
+| L719 | GL | 21 | V954 | "Greenland" desinformation site:naalakkersuisut.gl |
+| L720 | GL | 22 | V955 | "Greenland" kildekritik site:naalakkersuisut.gl |
+| L721 | GL | 24 | V956 | "Greenland" folketælling site:naalakkersuisut.gl |
+| L722 | GL | 26 | V957 | "Greenland" naturskadeforsikring site:naalakkersuisut.gl |
+| L723 | GL | 28 | V958 | "Greenland" kontinuitetsplanlægning site:naalakkersuisut.gl |
+| L724 | GL | 30 | V959 | "Greenland" kunstig intelligens site:naalakkersuisut.gl |
+| L725 | FO | 4 | V960 | "Faroe Islands" kriminalstatistik administration |
+| L726 | FO | 7 | V961 | "Faroe Islands" finansiel stabilitet administration |
+| L727 | FO | 11 | V962 | "Faroe Islands" jernbane administration |
+| L728 | FO | 12 | V963 | "Faroe Islands" infrastruktur beredskab administration |
+| L729 | FO | 13 | V964 | "Faroe Islands" miljøovervågning administration |
+| L730 | FO | 14 | V965 | "Faroe Islands" folkesundhed administration |
+| L731 | FO | 15 | V966 | "Faroe Islands" beredskab administration |
+| L732 | FO | 18 | V967 | "Faroe Islands" drikkevand administration |
+| L733 | FO | 19 | V968 | "Faroe Islands" byggetilladelse administration |
+| L734 | FO | 20 | V969 | "Faroe Islands" arrangement tilladelse administration |
+| L735 | FO | 21 | V970 | "Faroe Islands" desinformation administration |
+| L736 | FO | 22 | V971 | "Faroe Islands" kildekritik administration |
+| L737 | FO | 26 | V972 | "Faroe Islands" naturskadeforsikring administration |
+| L738 | FO | 27 | V973 | "Faroe Islands" arbejdsmiljø administration |
+| L739 | FO | 28 | V974 | "Faroe Islands" kontinuitetsplanlægning administration |
+| L740 | FO | 30 | V975 | "Faroe Islands" kunstig intelligens administration |
+| L741 | SE | 12 | V976 | "Sweden" infrastruktur beredskap administration |
+| L742 | SE | 26 | V977 | "Sweden" naturskador försäkring administration |
+| L743 | AX | 1 | V978 | "Åland Islands" våldsprevention administration |
+| L744 | AX | 2 | V979 | "Åland Islands" valresultat administration |
+| L745 | AX | 3 | V980 | "Åland Islands" arbetskonflikter administration |
+| L746 | AX | 4 | V981 | "Åland Islands" brottsstatistik administration |
+| L747 | AX | 5 | V982 | "Åland Islands" företagsregister administration |
+| L748 | AX | 6 | V983 | "Åland Islands" rättspraxis administration |
+| L749 | AX | 7 | V984 | "Åland Islands" finansiell stabilitet administration |
+| L750 | AX | 8 | V985 | "Åland Islands" diplomatiskt protokoll administration |
+| L751 | AX | 11 | V986 | "Åland Islands" järnväg administration |
+| L752 | AX | 12 | V987 | "Åland Islands" infrastruktur beredskap administration |
+| L753 | AX | 13 | V988 | "Åland Islands" miljöövervakning administration |
+| L754 | AX | 14 | V989 | "Åland Islands" folkhälsa administration |
+| L755 | AX | 15 | V990 | "Åland Islands" krisberedskap administration |
+| L756 | AX | 19 | V991 | "Åland Islands" bygglov administration |
+| L757 | AX | 20 | V992 | "Åland Islands" evenemang säkerhet administration |
+| L758 | AX | 21 | V993 | "Åland Islands" desinformation administration |
+| L759 | AX | 22 | V994 | "Åland Islands" källkritik administration |
+| L760 | AX | 26 | V995 | "Åland Islands" naturskador försäkring administration |
+| L761 | AX | 27 | V996 | "Åland Islands" arbetsmiljö administration |
+| L762 | AX | 28 | V997 | "Åland Islands" kontinuitetshantering administration |
+| L763 | AX | 29 | V998 | "Åland Islands" utvärdering översvämning administration |
+| L764 | AX | 30 | V999 | "Åland Islands" artificiell intelligens administration |
+| L765 | ET | 5 | V1000 | "Ethiopia" ንግድ ምዝገባ site:gov.et |
+| L766 | SO | 11 | V1001 | "Somalia" tareen site:gov.so |
+| L767 | SO | 22 | V1002 | "Somalia" aqoonta warbaahinta site:gov.so |
+| L768 | SO | 28 | V1003 | "Somalia" joogtaynta ganacsiga site:gov.so |
+| L769 | MO | 1 | V1004 | "Macao" 預防暴力 site:gov.mo |
+| L770 | MO | 19 | V1005 | "Macao" 建築准照 site:gov.mo |
+| L771 | MO | 21 | V1006 | "Macao" 謠言 site:gov.mo |
+| L772 | MO | 22 | V1007 | "Macao" 媒體素養 site:gov.mo |
+| L773 | MO | 26 | V1008 | "Macao" 災害保險 site:gov.mo |
+| L774 | MO | 29 | V1009 | "Macao" 颱風檢討 site:gov.mo |
+| L775 | KP | 3 | V1010 | "Democratic People's Republic of Korea" 로동쟁의 administration |
+| L776 | KP | 4 | V1011 | "Democratic People's Republic of Korea" 범죄통계 administration |
+| L777 | KP | 5 | V1012 | "Democratic People's Republic of Korea" 기업등록 administration |
+| L778 | KP | 7 | V1013 | "Democratic People's Republic of Korea" 금융안정 administration |
+| L779 | KP | 11 | V1014 | "Democratic People's Republic of Korea" 철도운수 administration |
+| L780 | KP | 12 | V1015 | "Democratic People's Republic of Korea" 하부구조 administration |
+| L781 | KP | 17 | V1016 | "Democratic People's Republic of Korea" 무역통계 administration |
+| L782 | KP | 19 | V1017 | "Democratic People's Republic of Korea" 건설허가 administration |
+| L783 | KP | 20 | V1018 | "Democratic People's Republic of Korea" 대중행사 administration |
+| L784 | KP | 21 | V1019 | "Democratic People's Republic of Korea" 허위정보 administration |
+| L785 | KP | 22 | V1020 | "Democratic People's Republic of Korea" 미디어교육 administration |
+| L786 | KP | 26 | V1021 | "Democratic People's Republic of Korea" 재해보험 administration |
+| L787 | KP | 28 | V1022 | "Democratic People's Republic of Korea" 업무연속성 administration |
+| L788 | KR | 12 | V1023 | "Republic of Korea" 기반시설 안전 site:go.kr |
+| L789 | KR | 21 | V1024 | "Republic of Korea" 허위정보 site:go.kr |
+| L790 | KR | 26 | V1025 | "Republic of Korea" 풍수해보험 site:go.kr |
+| L791 | KR | 28 | V1026 | "Republic of Korea" 업무연속성 site:go.kr |
+| L792 | BN | 11 | V1027 | "Brunei" kereta api site:gov.bn |
+| L793 | BN | 22 | V1028 | "Brunei" literasi media site:gov.bn |
+| L794 | BN | 26 | V1029 | "Brunei" insurans bencana site:gov.bn |
+| L795 | LA | 20 | V1030 | "Laos" ການຈັດງານ site:gov.la |
+| L796 | LA | 22 | V1031 | "Laos" ສື່ມວນຊົນ site:gov.la |
+| L797 | MM | 5 | V1032 | "Myanmar" ကုမ္ပဏီမှတ်ပုံတင် site:gov.mm |
+| L798 | MM | 12 | V1033 | "Myanmar" အခြေခံအဆောက်အအုံ site:gov.mm |
+| L799 | AF | 12 | V1034 | "Afghanistan" زیربنا site:gov.af |
+| L800 | AF | 21 | V1035 | "Afghanistan" اخبار جعلی site:gov.af |
+| L801 | AF | 24 | V1036 | "Afghanistan" سرشماری site:gov.af |
+| L802 | AF | 26 | V1037 | "Afghanistan" بیمه حوادث site:gov.af |
+| L803 | BD | 28 | V1038 | "Bangladesh" ব্যবসার ধারাবাহিকতা site:gov.bd |
+| L804 | IR | 5 | V1039 | "Iran" ثبت شرکت site:gov.ir |
+| L805 | IR | 21 | V1040 | "Iran" اخبار جعلی site:gov.ir |
+| L806 | IR | 22 | V1041 | "Iran" سواد رسانه site:gov.ir |
+| L807 | NP | 10 | V1042 | "Nepal" बन्दरगाह site:gov.np |
+| L808 | AM | 10 | V1043 | "Armenia" նավահանգիստ site:gov.am |
+| L809 | AM | 11 | V1044 | "Armenia" երկաթուղի site:gov.am |
+| L810 | AM | 28 | V1045 | "Armenia" գործունեության անընդհատություն site:gov.am |
+| L811 | CY | 11 | V1046 | "Cyprus" σιδηρόδρομος site:gov.cy |
+| L812 | CY | 22 | V1047 | "Cyprus" παιδεία στα μέσα site:gov.cy |
+| L813 | CY | 28 | V1048 | "Cyprus" επιχειρησιακή συνέχεια site:gov.cy |
+| L814 | IL | 22 | V1049 | "Israel" אוריינות תקשורת site:gov.il |
+| L815 | HU | 22 | V1050 | "Hungary" médiatudatosság site:gov.hu |
+| L816 | SK | 19 | V1051 | "Slovakia" stavebné povolenie site:gov.sk |
+| L817 | SK | 26 | V1052 | "Slovakia" poistenie povodne site:gov.sk |
+| L818 | EE | 19 | V1053 | "Estonia" ehitusluba site:riik.ee |
+| L819 | EE | 22 | V1054 | "Estonia" meediapädevus site:riik.ee |
+| L820 | EE | 28 | V1055 | "Estonia" toimepidevus site:riik.ee |
+| L821 | FI | 12 | V1056 | "Finland" infrastruktuuri administration |
+| L822 | FI | 21 | V1057 | "Finland" disinformaatio administration |
+| L823 | FI | 26 | V1058 | "Finland" tulvavakuutus administration |
+| L824 | IS | 11 | V1059 | "Iceland" járnbrautir administration |
+| L825 | IS | 21 | V1060 | "Iceland" upplýsingaóreiða administration |
+| L826 | IS | 22 | V1061 | "Iceland" fjölmiðlalæsi administration |
+| L827 | LT | 28 | V1062 | "Lithuania" veiklos tęstinumas site:lrv.lt |
+| L828 | AL | 21 | V1063 | "Albania" dezinformimi site:gov.al |
+| L829 | AD | 11 | V1064 | "Andorra" ferrocarril site:govern.ad |
+| L830 | AD | 19 | V1065 | "Andorra" llicència obres site:govern.ad |
+| L831 | AD | 28 | V1066 | "Andorra" continuïtat activitat site:govern.ad |
+| L832 | BA | 10 | V1067 | "Bosnia and Herzegovina" luka site:gov.ba |
+| L833 | BA | 19 | V1068 | "Bosnia and Herzegovina" građevinska dozvola site:gov.ba |
+| L834 | BA | 21 | V1069 | "Bosnia and Herzegovina" dezinformacije site:gov.ba |
+| L835 | ME | 28 | V1070 | "Montenegro" kontinuitet poslovanja site:gov.me |
+| L836 | RS | 28 | V1071 | "Serbia" континуитет пословања site:gov.rs |
+| D1 | IO | 11 | V7 | site:sinfin.net/railways/world/ "Railways in" "British Indian Ocean Territory" |
+| D2 | ER | 11 | V24 | site:sinfin.net/railways/world/ "Railways in" "Eritrea" |
+| D3 | SC | 11 | V33 | site:sinfin.net/railways/world/ "Railways in" "Seychelles" |
+| D4 | SS | 11 | V37 | site:sinfin.net/railways/world/ "Railways in" "South Sudan" |
+| D5 | SZ | 11 | V44 | site:sinfin.net/railways/world/ "Railways in" "Eswatini" |
+| D6 | NA | 11 | V48 | site:sinfin.net/railways/world/ "Railways in" "Namibia" |
+| D7 | GM | 11 | V50 | site:sinfin.net/railways/world/ "Railways in" "Gambia" |
+| D8 | SH | 11 | V58 | site:sinfin.net/railways/world/ "Railways in" "Saint Helena" |
+| D9 | AI | 11 | V67 | site:sinfin.net/railways/world/ "Railways in" "Anguilla" |
+| D10 | AG | 11 | V74 | site:sinfin.net/railways/world/ "Railways in" "Antigua and Barbuda" |
+| D11 | BS | 11 | V78 | site:sinfin.net/railways/world/ "Railways in" "Bahamas" |
+| D12 | BB | 11 | V82 | site:sinfin.net/railways/world/ "Railways in" "Barbados" |
+| D13 | VG | 11 | V88 | site:sinfin.net/railways/world/ "Railways in" "British Virgin Islands" |
+| D14 | KY | 11 | V95 | site:sinfin.net/railways/world/ "Railways in" "Cayman Islands" |
+| D15 | DM | 11 | V99 | site:sinfin.net/railways/world/ "Railways in" "Dominica" |
+| D16 | GD | 11 | V102 | site:sinfin.net/railways/world/ "Railways in" "Grenada" |
+| D17 | MS | 11 | V106 | site:sinfin.net/railways/world/ "Railways in" "Montserrat" |
+| D18 | KN | 11 | V113 | site:sinfin.net/railways/world/ "Railways in" "Saint Kitts and Nevis" |
+| D19 | LC | 11 | V114 | site:sinfin.net/railways/world/ "Railways in" "Saint Lucia" |
+| D20 | VC | 11 | V118 | site:sinfin.net/railways/world/ "Railways in" "Saint Vincent and the Grenadines" |
+| D21 | SX | 11 | V123 | site:sinfin.net/railways/world/ "Railways in" "Sint Maarten" |
+| D22 | TT | 11 | V129 | site:sinfin.net/railways/world/ "Railways in" "Trinidad and Tobago" |
+| D23 | TC | 11 | V135 | site:sinfin.net/railways/world/ "Railways in" "Turks and Caicos Islands" |
+| D24 | VI | 11 | V144 | site:sinfin.net/railways/world/ "Railways in" "United States Virgin Islands" |
+| D25 | BZ | 11 | V152 | site:sinfin.net/railways/world/ "Railways in" "Belize" |
+| D26 | FK | 11 | V157 | site:sinfin.net/railways/world/ "Railways in" "Falkland Islands" |
+| D27 | GY | 11 | V164 | site:sinfin.net/railways/world/ "Railways in" "Guyana" |
+| D28 | GS | 11 | V172 | site:sinfin.net/railways/world/ "Railways in" "South Georgia and the South Sandwich Islands" |
+| D29 | BM | 11 | V183 | site:sinfin.net/railways/world/ "Railways in" "Bermuda" |
+| D30 | US | 11 | V186 | site:sinfin.net/railways/world/ "Railways in" "United States" |
+| D31 | AQ | 11 | V192 | site:sinfin.net/railways/world/ "Railways in" "Antarctica" |
+| D32 | MV | 11 | V208 | site:sinfin.net/railways/world/ "Railways in" "Maldives" |
+| D33 | GG | 11 | V213 | site:sinfin.net/railways/world/ "Railways in" "Guernsey" |
+| D34 | GI | 11 | V239 | site:sinfin.net/railways/world/ "Railways in" "Gibraltar" |
+| D35 | MT | 11 | V247 | site:sinfin.net/railways/world/ "Railways in" "Malta" |
+| D36 | CX | 11 | V257 | site:sinfin.net/railways/world/ "Railways in" "Christmas Island" |
+| D37 | CC | 11 | V269 | site:sinfin.net/railways/world/ "Railways in" "Cocos (Keeling) Islands" |
+| D38 | HM | 11 | V286 | site:sinfin.net/railways/world/ "Railways in" "Heard Island and McDonald Islands" |
+| D39 | NF | 11 | V307 | site:sinfin.net/railways/world/ "Railways in" "Norfolk Island" |
+| D40 | FJ | 11 | V314 | site:sinfin.net/railways/world/ "Railways in" "Fiji" |
+| D41 | SB | 11 | V317 | site:sinfin.net/railways/world/ "Railways in" "Solomon Islands" |
+| D42 | VU | 11 | V319 | site:sinfin.net/railways/world/ "Railways in" "Vanuatu" |
+| D43 | GU | 11 | V325 | site:sinfin.net/railways/world/ "Railways in" "Guam" |
+| D44 | KI | 11 | V333 | site:sinfin.net/railways/world/ "Railways in" "Kiribati" |
+| D45 | MH | 11 | V338 | site:sinfin.net/railways/world/ "Railways in" "Marshall Islands" |
+| D46 | FM | 11 | V344 | site:sinfin.net/railways/world/ "Railways in" "Micronesia" |
+| D47 | NR | 11 | V351 | site:sinfin.net/railways/world/ "Railways in" "Nauru" |
+| D48 | MP | 11 | V363 | site:sinfin.net/railways/world/ "Railways in" "Northern Mariana Islands" |
+| D49 | PW | 11 | V372 | site:sinfin.net/railways/world/ "Railways in" "Palau" |
+| D50 | UM | 11 | V386 | site:sinfin.net/railways/world/ "Railways in" "United States Minor Outlying Islands" |
+| D51 | AS | 11 | V406 | site:sinfin.net/railways/world/ "Railways in" "American Samoa" |
+| D52 | CK | 11 | V420 | site:sinfin.net/railways/world/ "Railways in" "Cook Islands" |
+| D53 | NU | 11 | V425 | site:sinfin.net/railways/world/ "Railways in" "Niue" |
+| D54 | PN | 11 | V436 | site:sinfin.net/railways/world/ "Railways in" "Pitcairn" |
+| D55 | WS | 11 | V450 | site:sinfin.net/railways/world/ "Railways in" "Samoa" |
+| D56 | TK | 11 | V455 | site:sinfin.net/railways/world/ "Railways in" "Tokelau" |
+| D57 | TO | 11 | V464 | site:sinfin.net/railways/world/ "Railways in" "Tonga" |
+| D58 | TV | 11 | V468 | site:sinfin.net/railways/world/ "Railways in" "Tuvalu" |
+| D59 | KM | 11 | V481 | site:sinfin.net/railways/world/ "Railways in" "Comoros" |
+| D60 | TF | 11 | V497 | site:sinfin.net/railways/world/ "Railways in" "French Southern Territories" |
+| D61 | YT | 11 | V514 | site:sinfin.net/railways/world/ "Railways in" "Mayotte" |
+| D62 | RE | 11 | V525 | site:sinfin.net/railways/world/ "Railways in" "Réunion" |
+| D63 | CF | 11 | V533 | site:sinfin.net/railways/world/ "Railways in" "Central African Republic" |
+| D64 | TD | 11 | V537 | site:sinfin.net/railways/world/ "Railways in" "Chad" |
+| D65 | GN | 11 | V559 | site:sinfin.net/railways/world/ "Railways in" "Guinea" |
+| D66 | NE | 11 | V566 | site:sinfin.net/railways/world/ "Railways in" "Niger" |
+| D67 | SN | 11 | V569 | site:sinfin.net/railways/world/ "Railways in" "Senegal" |
+| D68 | GP | 11 | V577 | site:sinfin.net/railways/world/ "Railways in" "Guadeloupe" |
+| D69 | HT | 11 | V581 | site:sinfin.net/railways/world/ "Railways in" "Haiti" |
+| D70 | MQ | 11 | V588 | site:sinfin.net/railways/world/ "Railways in" "Martinique" |
+| D71 | BL | 11 | V599 | site:sinfin.net/railways/world/ "Railways in" "Saint Barthélemy" |
+| D72 | MF | 11 | V616 | site:sinfin.net/railways/world/ "Railways in" "Saint Martin" |
+| D73 | GF | 11 | V629 | site:sinfin.net/railways/world/ "Railways in" "French Guiana" |
+| D74 | PM | 11 | V641 | site:sinfin.net/railways/world/ "Railways in" "Saint Pierre and Miquelon" |
+| D75 | NC | 11 | V665 | site:sinfin.net/railways/world/ "Railways in" "New Caledonia" |
+| D76 | PF | 11 | V675 | site:sinfin.net/railways/world/ "Railways in" "French Polynesia" |
+| D77 | WF | 11 | V685 | site:sinfin.net/railways/world/ "Railways in" "Wallis and Futuna Islands" |
+| D78 | GQ | 11 | V693 | site:sinfin.net/railways/world/ "Railways in" "Equatorial Guinea" |
+| D79 | PR | 11 | V710 | site:sinfin.net/railways/world/ "Railways in" "Puerto Rico" |
+| D80 | SV | 11 | V714 | site:sinfin.net/railways/world/ "Railways in" "El Salvador" |
+| D81 | NI | 11 | V721 | site:sinfin.net/railways/world/ "Railways in" "Nicaragua" |
+| D82 | VE | 11 | V731 | site:sinfin.net/railways/world/ "Railways in" "Venezuela" |
+| D83 | ST | 11 | V743 | site:sinfin.net/railways/world/ "Railways in" "Sao Tome and Principe" |
+| D84 | CV | 11 | V754 | site:sinfin.net/railways/world/ "Railways in" "Cabo Verde" |
+| D85 | GW | 11 | V758 | site:sinfin.net/railways/world/ "Railways in" "Guinea-Bissau" |
+| D86 | TL | 11 | V762 | site:sinfin.net/railways/world/ "Railways in" "Timor-Leste" |
+| D87 | EH | 11 | V776 | site:sinfin.net/railways/world/ "Railways in" "Western Sahara" |
+| D88 | KW | 11 | V796 | site:sinfin.net/railways/world/ "Railways in" "Kuwait" |
+| D89 | LB | 11 | V802 | site:sinfin.net/railways/world/ "Railways in" "Lebanon" |
+| D90 | PS | 11 | V814 | site:sinfin.net/railways/world/ "Railways in" "Palestine" |
+| D91 | YE | 11 | V825 | site:sinfin.net/railways/world/ "Railways in" "Yemen" |
+| D92 | AW | 11 | V831 | site:sinfin.net/railways/world/ "Railways in" "Aruba" |
+| D93 | BQ | 11 | V843 | site:sinfin.net/railways/world/ "Railways in" "Bonaire" |
+| D94 | CW | 11 | V858 | site:sinfin.net/railways/world/ "Railways in" "Curaçao" |
+| D95 | SR | 11 | V864 | site:sinfin.net/railways/world/ "Railways in" "Suriname" |
+| D96 | TJ | 11 | V872 | site:sinfin.net/railways/world/ "Railways in" "Tajikistan" |
+| D97 | SM | 11 | V889 | site:sinfin.net/railways/world/ "Railways in" "San Marino" |
+| D98 | BV | 11 | V908 | site:sinfin.net/railways/world/ "Railways in" "Bouvet Island" |
+| D99 | SJ | 11 | V930 | site:sinfin.net/railways/world/ "Railways in" "Svalbard and Jan Mayen Islands" |
+| D100 | GL | 11 | V950 | site:sinfin.net/railways/world/ "Railways in" "Greenland" |
+| D101 | FO | 11 | V962 | site:sinfin.net/railways/world/ "Railways in" "Faroe Islands" |
+| D102 | AX | 11 | V986 | site:sinfin.net/railways/world/ "Railways in" "Åland Islands" |
+| D103 | SO | 11 | V1001 | site:sinfin.net/railways/world/ "Railways in" "Somalia" |
+| D104 | KP | 11 | V1014 | site:sinfin.net/railways/world/ "Railways in" "Democratic People's Republic of Korea" |
+| D105 | BN | 11 | V1027 | site:sinfin.net/railways/world/ "Railways in" "Brunei" |
+| D106 | AM | 11 | V1044 | site:sinfin.net/railways/world/ "Railways in" "Armenia" |
+| D107 | CY | 11 | V1046 | site:sinfin.net/railways/world/ "Railways in" "Cyprus" |
+| D108 | IS | 11 | V1059 | site:sinfin.net/railways/world/ "Railways in" "Iceland" |
+| D109 | AD | 11 | V1064 | site:sinfin.net/railways/world/ "Railways in" "Andorra" |
+| I1 | IO | 26 | V18 | site:insurers.global/regulators/ "British Indian Ocean Territory" insurance regulator supervisor |
+| I2 | ER | 26 | V28 | site:insurers.global/regulators/ "Eritrea" insurance regulator supervisor |
+| I3 | BW | 26 | V43 | site:insurers.global/regulators/ "Botswana" insurance regulator supervisor |
+| I4 | LR | 26 | V54 | site:insurers.global/regulators/ "Liberia" insurance regulator supervisor |
+| I5 | SH | 26 | V62 | site:insurers.global/regulators/ "Saint Helena" insurance regulator supervisor |
+| I6 | TT | 26 | V132 | site:insurers.global/regulators/ "Trinidad and Tobago" insurance regulator supervisor |
+| I7 | TC | 26 | V139 | site:insurers.global/regulators/ "Turks and Caicos Islands" insurance regulator supervisor |
+| I8 | VI | 26 | V149 | site:insurers.global/regulators/ "United States Virgin Islands" insurance regulator supervisor |
+| I9 | FK | 26 | V162 | site:insurers.global/regulators/ "Falkland Islands" insurance regulator supervisor |
+| I10 | GS | 26 | V178 | site:insurers.global/regulators/ "South Georgia and the South Sandwich Islands" insurance regulator supervisor |
+| I11 | AQ | 26 | V200 | site:insurers.global/regulators/ "Antarctica" insurance regulator supervisor |
+| I12 | SG | 26 | V204 | site:insurers.global/regulators/ "Singapore" insurance regulator supervisor |
+| I13 | BT | 26 | V206 | site:insurers.global/regulators/ "Bhutan" insurance regulator supervisor |
+| I14 | GG | 26 | V222 | site:insurers.global/regulators/ "Guernsey" insurance regulator supervisor |
+| I15 | IE | 26 | V226 | site:insurers.global/regulators/ "Ireland" insurance regulator supervisor |
+| I16 | IM | 26 | V232 | site:insurers.global/regulators/ "Isle of Man" insurance regulator supervisor |
+| I17 | JE | 26 | V237 | site:insurers.global/regulators/ "Jersey" insurance regulator supervisor |
+| I18 | GI | 26 | V245 | site:insurers.global/regulators/ "Gibraltar" insurance regulator supervisor |
+| I19 | MT | 26 | V249 | site:insurers.global/regulators/ "Malta" insurance regulator supervisor |
+| I20 | AU | 26 | V250 | site:insurers.global/regulators/ "Australia" insurance regulator supervisor |
+| I21 | CX | 26 | V261 | site:insurers.global/regulators/ "Christmas Island" insurance regulator supervisor |
+| I22 | CC | 26 | V274 | site:insurers.global/regulators/ "Cocos (Keeling) Islands" insurance regulator supervisor |
+| I23 | HM | 26 | V296 | site:insurers.global/regulators/ "Heard Island and McDonald Islands" insurance regulator supervisor |
+| I24 | NF | 26 | V312 | site:insurers.global/regulators/ "Norfolk Island" insurance regulator supervisor |
+| I25 | GU | 26 | V331 | site:insurers.global/regulators/ "Guam" insurance regulator supervisor |
+| I26 | FM | 26 | V349 | site:insurers.global/regulators/ "Micronesia" insurance regulator supervisor |
+| I27 | NR | 26 | V355 | site:insurers.global/regulators/ "Nauru" insurance regulator supervisor |
+| I28 | MP | 26 | V368 | site:insurers.global/regulators/ "Northern Mariana Islands" insurance regulator supervisor |
+| I29 | PW | 26 | V376 | site:insurers.global/regulators/ "Palau" insurance regulator supervisor |
+| I30 | UM | 26 | V398 | site:insurers.global/regulators/ "United States Minor Outlying Islands" insurance regulator supervisor |
+| I31 | AS | 26 | V414 | site:insurers.global/regulators/ "American Samoa" insurance regulator supervisor |
+| I32 | NU | 26 | V429 | site:insurers.global/regulators/ "Niue" insurance regulator supervisor |
+| I33 | PN | 26 | V445 | site:insurers.global/regulators/ "Pitcairn" insurance regulator supervisor |
+| I34 | TK | 26 | V460 | site:insurers.global/regulators/ "Tokelau" insurance regulator supervisor |
+| I35 | TV | 26 | V472 | site:insurers.global/regulators/ "Tuvalu" insurance regulator supervisor |
+| I36 | TF | 26 | V505 | site:insurers.global/regulators/ "French Southern Territories" insurance regulator supervisor |
+| I37 | CG | 26 | V543 | site:insurers.global/regulators/ "Congo" insurance regulator supervisor |
+| I38 | CD | 26 | V547 | site:insurers.global/regulators/ "Democratic Republic of the Congo" insurance regulator supervisor |
+| I39 | BF | 26 | V554 | site:insurers.global/regulators/ "Burkina Faso" insurance regulator supervisor |
+| I40 | PM | 26 | V648 | site:insurers.global/regulators/ "Saint Pierre and Miquelon" insurance regulator supervisor |
+| I41 | BE | 26 | V653 | site:insurers.global/regulators/ "Belgium" insurance regulator supervisor |
+| I42 | LU | 26 | V657 | site:insurers.global/regulators/ "Luxembourg" insurance regulator supervisor |
+| I43 | NC | 26 | V670 | site:insurers.global/regulators/ "New Caledonia" insurance regulator supervisor |
+| I44 | PF | 26 | V679 | site:insurers.global/regulators/ "French Polynesia" insurance regulator supervisor |
+| I45 | WF | 26 | V690 | site:insurers.global/regulators/ "Wallis and Futuna Islands" insurance regulator supervisor |
+| I46 | GQ | 26 | V697 | site:insurers.global/regulators/ "Equatorial Guinea" insurance regulator supervisor |
+| I47 | CU | 26 | V703 | site:insurers.global/regulators/ "Cuba" insurance regulator supervisor |
+| I48 | AR | 26 | V725 | site:insurers.global/regulators/ "Argentina" insurance regulator supervisor |
+| I49 | UY | 26 | V730 | site:insurers.global/regulators/ "Uruguay" insurance regulator supervisor |
+| I50 | VE | 26 | V735 | site:insurers.global/regulators/ "Venezuela" insurance regulator supervisor |
+| I51 | ST | 26 | V747 | site:insurers.global/regulators/ "Sao Tome and Principe" insurance regulator supervisor |
+| I52 | PT | 26 | V764 | site:insurers.global/regulators/ "Portugal" insurance regulator supervisor |
+| I53 | LY | 26 | V766 | site:insurers.global/regulators/ "Libya" insurance regulator supervisor |
+| I54 | EH | 26 | V786 | site:insurers.global/regulators/ "Western Sahara" insurance regulator supervisor |
+| I55 | BH | 26 | V792 | site:insurers.global/regulators/ "Bahrain" insurance regulator supervisor |
+| I56 | LB | 26 | V803 | site:insurers.global/regulators/ "Lebanon" insurance regulator supervisor |
+| I57 | OM | 26 | V807 | site:insurers.global/regulators/ "Oman" insurance regulator supervisor |
+| I58 | QA | 26 | V810 | site:insurers.global/regulators/ "Qatar" insurance regulator supervisor |
+| I59 | PS | 26 | V815 | site:insurers.global/regulators/ "Palestine" insurance regulator supervisor |
+| I60 | SY | 26 | V821 | site:insurers.global/regulators/ "Syria" insurance regulator supervisor |
+| I61 | AE | 26 | V824 | site:insurers.global/regulators/ "United Arab Emirates" insurance regulator supervisor |
+| I62 | YE | 26 | V827 | site:insurers.global/regulators/ "Yemen" insurance regulator supervisor |
+| I63 | NL | 26 | V828 | site:insurers.global/regulators/ "Netherlands" insurance regulator supervisor |
+| I64 | CW | 26 | V862 | site:insurers.global/regulators/ "Curaçao" insurance regulator supervisor |
+| I65 | AT | 26 | V867 | site:insurers.global/regulators/ "Austria" insurance regulator supervisor |
+| I66 | NO | 26 | V899 | site:insurers.global/regulators/ "Norway" insurance regulator supervisor |
+| I67 | BV | 26 | V918 | site:insurers.global/regulators/ "Bouvet Island" insurance regulator supervisor |
+| I68 | SJ | 26 | V941 | site:insurers.global/regulators/ "Svalbard and Jan Mayen Islands" insurance regulator supervisor |
+| I69 | DK | 26 | V947 | site:insurers.global/regulators/ "Denmark" insurance regulator supervisor |
+| I70 | GL | 26 | V957 | site:insurers.global/regulators/ "Greenland" insurance regulator supervisor |
+| I71 | FO | 26 | V972 | site:insurers.global/regulators/ "Faroe Islands" insurance regulator supervisor |
+| I72 | SE | 26 | V977 | site:insurers.global/regulators/ "Sweden" insurance regulator supervisor |
+| I73 | AX | 26 | V995 | site:insurers.global/regulators/ "Åland Islands" insurance regulator supervisor |
+| I74 | MO | 26 | V1008 | site:insurers.global/regulators/ "Macao" insurance regulator supervisor |
+| I75 | KP | 26 | V1021 | site:insurers.global/regulators/ "Democratic People's Republic of Korea" insurance regulator supervisor |
+| I76 | KR | 26 | V1025 | site:insurers.global/regulators/ "Republic of Korea" insurance regulator supervisor |
+| I77 | BN | 26 | V1029 | site:insurers.global/regulators/ "Brunei" insurance regulator supervisor |
+| I78 | AF | 26 | V1037 | site:insurers.global/regulators/ "Afghanistan" insurance regulator supervisor |
+| I79 | SK | 26 | V1052 | site:insurers.global/regulators/ "Slovakia" insurance regulator supervisor |
+| I80 | FI | 26 | V1058 | site:insurers.global/regulators/ "Finland" insurance regulator supervisor |
+| A1 | IO | 1 | V1 | "Chagos" community violence prevention site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A2 | IO | 2 | V2 | "Chagos" election results commission site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A3 | IO | 4 | V3 | "Chagos" crime statistics police site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A4 | IO | 5 | V4 | "Chagos" company registry site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A5 | IO | 7 | V5 | "Chagos" financial stability report site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A6 | IO | 8 | V6 | "Chagos" foreign affairs diplomatic protocol site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A7 | IO | 11 | V7 | "Chagos" railway transport plan site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A8 | IO | 12 | V8 | "Chagos" infrastructure resilience site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A9 | IO | 13 | V9 | "Chagos" environment monitoring pollution site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A10 | IO | 14 | V10 | "Chagos" public health surveillance site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A11 | IO | 15 | V11 | "Chagos" disaster emergency management site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A12 | IO | 17 | V12 | "Chagos" customs trade statistics site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A13 | IO | 19 | V13 | "Chagos" building code construction permits site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A14 | IO | 20 | V14 | "Chagos" event permit public gatherings safety site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A15 | IO | 21 | V15 | "Chagos" disinformation false information site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A16 | IO | 22 | V16 | "Chagos" media literacy fact checking site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A17 | IO | 24 | V17 | "Chagos" population census site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A18 | IO | 26 | V18 | "Chagos" disaster risk insurance site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A19 | IO | 27 | V19 | "Chagos" occupational health safety site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A20 | IO | 28 | V20 | "Chagos" business continuity plan site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A21 | IO | 30 | V21 | "Chagos" artificial intelligence strategy site:gov.uk OR site:biot.gov.io OR site:parliament.uk |
+| A22 | SH | 3 | V56 | "Saint Helena" labour disputes strikes site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A23 | SH | 8 | V57 | "Saint Helena" foreign affairs diplomatic protocol site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A24 | SH | 11 | V58 | "Saint Helena" railway transport plan site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A25 | SH | 20 | V59 | "Saint Helena" event permit public gatherings safety site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A26 | SH | 21 | V60 | "Saint Helena" disinformation false information site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A27 | SH | 22 | V61 | "Saint Helena" media literacy fact checking site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A28 | SH | 26 | V62 | "Saint Helena" disaster risk insurance site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A29 | SH | 27 | V63 | "Saint Helena" occupational health safety site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A30 | SH | 30 | V64 | "Saint Helena" artificial intelligence strategy site:sainthelena.gov.sh OR site:ascension.gov.ac OR site:tristandc.com |
+| A31 | FK | 4 | V155 | "Falkland Islands" crime statistics police site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A32 | FK | 7 | V156 | "Falkland Islands" financial stability report site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A33 | FK | 11 | V157 | "Falkland Islands" railway transport plan site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A34 | FK | 12 | V158 | "Falkland Islands" infrastructure resilience site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A35 | FK | 20 | V159 | "Falkland Islands" event permit public gatherings safety site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A36 | FK | 21 | V160 | "Falkland Islands" disinformation false information site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A37 | FK | 22 | V161 | "Falkland Islands" media literacy fact checking site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A38 | FK | 26 | V162 | "Falkland Islands" disaster risk insurance site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A39 | FK | 30 | V163 | "Falkland Islands" artificial intelligence strategy site:falklands.gov.fk OR site:legislation.gov.fk OR site:gov.uk |
+| A40 | GS | 1 | V165 | "South Georgia" community violence prevention site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A41 | GS | 2 | V166 | "South Georgia" election results commission site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A42 | GS | 3 | V167 | "South Georgia" labour disputes strikes site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A43 | GS | 5 | V168 | "South Georgia" company registry site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A44 | GS | 6 | V169 | "South Georgia" court judgments database site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A45 | GS | 7 | V170 | "South Georgia" financial stability report site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A46 | GS | 8 | V171 | "South Georgia" foreign affairs diplomatic protocol site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A47 | GS | 11 | V172 | "South Georgia" railway transport plan site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A48 | GS | 12 | V173 | "South Georgia" infrastructure resilience site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A49 | GS | 19 | V174 | "South Georgia" building code construction permits site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A50 | GS | 20 | V175 | "South Georgia" event permit public gatherings safety site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A51 | GS | 21 | V176 | "South Georgia" disinformation false information site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A52 | GS | 22 | V177 | "South Georgia" media literacy fact checking site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A53 | GS | 26 | V178 | "South Georgia" disaster risk insurance site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A54 | GS | 27 | V179 | "South Georgia" occupational health safety site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A55 | GS | 28 | V180 | "South Georgia" business continuity plan site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A56 | GS | 30 | V181 | "South Georgia" artificial intelligence strategy site:gov.gs OR site:laws.gov.gs OR site:bas.ac.uk |
+| A57 | AQ | 1 | V187 | "Antarctic" community violence prevention site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A58 | AQ | 3 | V188 | "Antarctic" labour disputes strikes site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A59 | AQ | 4 | V189 | "Antarctic" crime statistics police site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A60 | AQ | 5 | V190 | "Antarctic" company registry site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A61 | AQ | 7 | V191 | "Antarctic" financial stability report site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A62 | AQ | 11 | V192 | "Antarctic" railway transport plan site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A63 | AQ | 12 | V193 | "Antarctic" infrastructure resilience site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A64 | AQ | 14 | V194 | "Antarctic" public health surveillance site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A65 | AQ | 19 | V195 | "Antarctic" building code construction permits site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A66 | AQ | 20 | V196 | "Antarctic" event permit public gatherings safety site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A67 | AQ | 21 | V197 | "Antarctic" disinformation false information site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A68 | AQ | 22 | V198 | "Antarctic" media literacy fact checking site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A69 | AQ | 24 | V199 | "Antarctic" population census site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A70 | AQ | 26 | V200 | "Antarctic" disaster risk insurance site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A71 | AQ | 28 | V201 | "Antarctic" business continuity plan site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A72 | AQ | 30 | V202 | "Antarctic" artificial intelligence strategy site:ats.aq OR site:bas.ac.uk OR site:antarctica.gov.au |
+| A73 | GG | 4 | V211 | "Guernsey" crime statistics police site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A74 | GG | 8 | V212 | "Guernsey" foreign affairs diplomatic protocol site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A75 | GG | 11 | V213 | "Guernsey" railway transport plan site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A76 | GG | 12 | V214 | "Guernsey" infrastructure resilience site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A77 | GG | 14 | V215 | "Guernsey" public health surveillance site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A78 | GG | 15 | V216 | "Guernsey" disaster emergency management site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A79 | GG | 17 | V217 | "Guernsey" customs trade statistics site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A80 | GG | 18 | V218 | "Guernsey" water quality drinking site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A81 | GG | 20 | V219 | "Guernsey" event permit public gatherings safety site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A82 | GG | 21 | V220 | "Guernsey" disinformation false information site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A83 | GG | 22 | V221 | "Guernsey" media literacy fact checking site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A84 | GG | 26 | V222 | "Guernsey" disaster risk insurance site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A85 | GG | 29 | V223 | "Guernsey" disaster evaluation lessons learned site:gov.gg OR site:guernseylegalresources.gg OR site:gfsc.gg |
+| A86 | CX | 1 | V251 | "Christmas Island" community violence prevention site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A87 | CX | 4 | V252 | "Christmas Island" crime statistics police site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A88 | CX | 5 | V253 | "Christmas Island" company registry site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A89 | CX | 6 | V254 | "Christmas Island" court judgments database site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A90 | CX | 7 | V255 | "Christmas Island" financial stability report site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A91 | CX | 8 | V256 | "Christmas Island" foreign affairs diplomatic protocol site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A92 | CX | 11 | V257 | "Christmas Island" railway transport plan site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A93 | CX | 12 | V258 | "Christmas Island" infrastructure resilience site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A94 | CX | 21 | V259 | "Christmas Island" disinformation false information site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A95 | CX | 22 | V260 | "Christmas Island" media literacy fact checking site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A96 | CX | 26 | V261 | "Christmas Island" disaster risk insurance site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A97 | CX | 27 | V262 | "Christmas Island" occupational health safety site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A98 | CX | 30 | V263 | "Christmas Island" artificial intelligence strategy site:shire.gov.cx OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A99 | CC | 4 | V264 | "Cocos Keeling" crime statistics police site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A100 | CC | 5 | V265 | "Cocos Keeling" company registry site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A101 | CC | 6 | V266 | "Cocos Keeling" court judgments database site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A102 | CC | 7 | V267 | "Cocos Keeling" financial stability report site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A103 | CC | 8 | V268 | "Cocos Keeling" foreign affairs diplomatic protocol site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A104 | CC | 11 | V269 | "Cocos Keeling" railway transport plan site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A105 | CC | 13 | V270 | "Cocos Keeling" environment monitoring pollution site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A106 | CC | 20 | V271 | "Cocos Keeling" event permit public gatherings safety site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A107 | CC | 21 | V272 | "Cocos Keeling" disinformation false information site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A108 | CC | 22 | V273 | "Cocos Keeling" media literacy fact checking site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A109 | CC | 26 | V274 | "Cocos Keeling" disaster risk insurance site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A110 | CC | 27 | V275 | "Cocos Keeling" occupational health safety site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A111 | CC | 30 | V276 | "Cocos Keeling" artificial intelligence strategy site:shire.cc OR site:infrastructure.gov.au OR site:legislation.gov.au |
+| A112 | HM | 1 | V277 | "Heard Island" community violence prevention site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A113 | HM | 2 | V278 | "Heard Island" election results commission site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A114 | HM | 3 | V279 | "Heard Island" labour disputes strikes site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A115 | HM | 4 | V280 | "Heard Island" crime statistics police site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A116 | HM | 5 | V281 | "Heard Island" company registry site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A117 | HM | 6 | V282 | "Heard Island" court judgments database site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A118 | HM | 7 | V283 | "Heard Island" financial stability report site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A119 | HM | 8 | V284 | "Heard Island" foreign affairs diplomatic protocol site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A120 | HM | 10 | V285 | "Heard Island" maritime port authority site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A121 | HM | 11 | V286 | "Heard Island" railway transport plan site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A122 | HM | 12 | V287 | "Heard Island" infrastructure resilience site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A123 | HM | 15 | V288 | "Heard Island" disaster emergency management site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A124 | HM | 17 | V289 | "Heard Island" customs trade statistics site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A125 | HM | 18 | V290 | "Heard Island" water quality drinking site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A126 | HM | 19 | V291 | "Heard Island" building code construction permits site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A127 | HM | 20 | V292 | "Heard Island" event permit public gatherings safety site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A128 | HM | 21 | V293 | "Heard Island" disinformation false information site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A129 | HM | 22 | V294 | "Heard Island" media literacy fact checking site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A130 | HM | 24 | V295 | "Heard Island" population census site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A131 | HM | 26 | V296 | "Heard Island" disaster risk insurance site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A132 | HM | 27 | V297 | "Heard Island" occupational health safety site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A133 | HM | 28 | V298 | "Heard Island" business continuity plan site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A134 | HM | 29 | V299 | "Heard Island" disaster evaluation lessons learned site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A135 | HM | 30 | V300 | "Heard Island" artificial intelligence strategy site:heardisland.antarctica.gov.au OR site:antarctica.gov.au OR site:dcceew.gov.au |
+| A136 | NF | 1 | V301 | "Norfolk Island" community violence prevention site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A137 | NF | 3 | V302 | "Norfolk Island" labour disputes strikes site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A138 | NF | 4 | V303 | "Norfolk Island" crime statistics police site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A139 | NF | 5 | V304 | "Norfolk Island" company registry site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A140 | NF | 7 | V305 | "Norfolk Island" financial stability report site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A141 | NF | 8 | V306 | "Norfolk Island" foreign affairs diplomatic protocol site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A142 | NF | 11 | V307 | "Norfolk Island" railway transport plan site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A143 | NF | 12 | V308 | "Norfolk Island" infrastructure resilience site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A144 | NF | 17 | V309 | "Norfolk Island" customs trade statistics site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A145 | NF | 21 | V310 | "Norfolk Island" disinformation false information site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A146 | NF | 22 | V311 | "Norfolk Island" media literacy fact checking site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A147 | NF | 26 | V312 | "Norfolk Island" disaster risk insurance site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A148 | NF | 30 | V313 | "Norfolk Island" artificial intelligence strategy site:infrastructure.gov.au OR site:norfolkisland.gov.nf OR site:legislation.gov.au |
+| A149 | MP | 1 | V358 | "Northern Mariana Islands" community violence prevention site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A150 | MP | 3 | V359 | "Northern Mariana Islands" labour disputes strikes site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A151 | MP | 4 | V360 | "Northern Mariana Islands" crime statistics police site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A152 | MP | 7 | V361 | "Northern Mariana Islands" financial stability report site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A153 | MP | 8 | V362 | "Northern Mariana Islands" foreign affairs diplomatic protocol site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A154 | MP | 11 | V363 | "Northern Mariana Islands" railway transport plan site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A155 | MP | 12 | V364 | "Northern Mariana Islands" infrastructure resilience site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A156 | MP | 20 | V365 | "Northern Mariana Islands" event permit public gatherings safety site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A157 | MP | 21 | V366 | "Northern Mariana Islands" disinformation false information site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A158 | MP | 22 | V367 | "Northern Mariana Islands" media literacy fact checking site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A159 | MP | 26 | V368 | "Northern Mariana Islands" disaster risk insurance site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A160 | MP | 28 | V369 | "Northern Mariana Islands" business continuity plan site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A161 | MP | 30 | V370 | "Northern Mariana Islands" artificial intelligence strategy site:gov.mp OR site:cnmilaw.org OR site:doi.gov |
+| A162 | UM | 1 | V378 | "Pacific Remote Islands" community violence prevention site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A163 | UM | 2 | V379 | "Pacific Remote Islands" election results commission site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A164 | UM | 3 | V380 | "Pacific Remote Islands" labour disputes strikes site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A165 | UM | 4 | V381 | "Pacific Remote Islands" crime statistics police site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A166 | UM | 5 | V382 | "Pacific Remote Islands" company registry site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A167 | UM | 6 | V383 | "Pacific Remote Islands" court judgments database site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A168 | UM | 7 | V384 | "Pacific Remote Islands" financial stability report site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A169 | UM | 8 | V385 | "Pacific Remote Islands" foreign affairs diplomatic protocol site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A170 | UM | 11 | V386 | "Pacific Remote Islands" railway transport plan site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A171 | UM | 12 | V387 | "Pacific Remote Islands" infrastructure resilience site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A172 | UM | 14 | V388 | "Pacific Remote Islands" public health surveillance site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A173 | UM | 15 | V389 | "Pacific Remote Islands" disaster emergency management site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A174 | UM | 18 | V390 | "Pacific Remote Islands" water quality drinking site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A175 | UM | 19 | V391 | "Pacific Remote Islands" building code construction permits site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A176 | UM | 20 | V392 | "Pacific Remote Islands" event permit public gatherings safety site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A177 | UM | 21 | V393 | "Pacific Remote Islands" disinformation false information site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A178 | UM | 22 | V394 | "Pacific Remote Islands" media literacy fact checking site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A179 | UM | 23 | V395 | "Pacific Remote Islands" laws legislation gazette site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A180 | UM | 24 | V396 | "Pacific Remote Islands" population census site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A181 | UM | 25 | V397 | "Pacific Remote Islands" meteorological climate site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A182 | UM | 26 | V398 | "Pacific Remote Islands" disaster risk insurance site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A183 | UM | 27 | V399 | "Pacific Remote Islands" occupational health safety site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A184 | UM | 28 | V400 | "Pacific Remote Islands" business continuity plan site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A185 | UM | 30 | V401 | "Pacific Remote Islands" artificial intelligence strategy site:fws.gov OR site:doi.gov OR site:noaa.gov |
+| A186 | AS | 4 | V402 | "American Samoa" crime statistics police site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A187 | AS | 5 | V403 | "American Samoa" company registry site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A188 | AS | 7 | V404 | "American Samoa" financial stability report site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A189 | AS | 8 | V405 | "American Samoa" foreign affairs diplomatic protocol site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A190 | AS | 11 | V406 | "American Samoa" railway transport plan site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A191 | AS | 12 | V407 | "American Samoa" infrastructure resilience site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A192 | AS | 17 | V408 | "American Samoa" customs trade statistics site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A193 | AS | 18 | V409 | "American Samoa" water quality drinking site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A194 | AS | 19 | V410 | "American Samoa" building code construction permits site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A195 | AS | 20 | V411 | "American Samoa" event permit public gatherings safety site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A196 | AS | 21 | V412 | "American Samoa" disinformation false information site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A197 | AS | 22 | V413 | "American Samoa" media literacy fact checking site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A198 | AS | 26 | V414 | "American Samoa" disaster risk insurance site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A199 | AS | 27 | V415 | "American Samoa" occupational health safety site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A200 | AS | 28 | V416 | "American Samoa" business continuity plan site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A201 | AS | 30 | V417 | "American Samoa" artificial intelligence strategy site:americansamoa.gov OR site:doi.gov OR site:gao.gov |
+| A202 | NU | 3 | V423 | "Niue" labour disputes strikes site:gov.nu OR site:paclii.org OR site:spc.int |
+| A203 | NU | 4 | V424 | "Niue" crime statistics police site:gov.nu OR site:paclii.org OR site:spc.int |
+| A204 | NU | 11 | V425 | "Niue" railway transport plan site:gov.nu OR site:paclii.org OR site:spc.int |
+| A205 | NU | 20 | V426 | "Niue" event permit public gatherings safety site:gov.nu OR site:paclii.org OR site:spc.int |
+| A206 | NU | 21 | V427 | "Niue" disinformation false information site:gov.nu OR site:paclii.org OR site:spc.int |
+| A207 | NU | 22 | V428 | "Niue" media literacy fact checking site:gov.nu OR site:paclii.org OR site:spc.int |
+| A208 | NU | 26 | V429 | "Niue" disaster risk insurance site:gov.nu OR site:paclii.org OR site:spc.int |
+| A209 | NU | 28 | V430 | "Niue" business continuity plan site:gov.nu OR site:paclii.org OR site:spc.int |
+| A210 | PN | 3 | V431 | "Pitcairn" labour disputes strikes site:government.pn OR site:gov.uk OR site:spc.int |
+| A211 | PN | 4 | V432 | "Pitcairn" crime statistics police site:government.pn OR site:gov.uk OR site:spc.int |
+| A212 | PN | 5 | V433 | "Pitcairn" company registry site:government.pn OR site:gov.uk OR site:spc.int |
+| A213 | PN | 7 | V434 | "Pitcairn" financial stability report site:government.pn OR site:gov.uk OR site:spc.int |
+| A214 | PN | 8 | V435 | "Pitcairn" foreign affairs diplomatic protocol site:government.pn OR site:gov.uk OR site:spc.int |
+| A215 | PN | 11 | V436 | "Pitcairn" railway transport plan site:government.pn OR site:gov.uk OR site:spc.int |
+| A216 | PN | 12 | V437 | "Pitcairn" infrastructure resilience site:government.pn OR site:gov.uk OR site:spc.int |
+| A217 | PN | 13 | V438 | "Pitcairn" environment monitoring pollution site:government.pn OR site:gov.uk OR site:spc.int |
+| A218 | PN | 15 | V439 | "Pitcairn" disaster emergency management site:government.pn OR site:gov.uk OR site:spc.int |
+| A219 | PN | 18 | V440 | "Pitcairn" water quality drinking site:government.pn OR site:gov.uk OR site:spc.int |
+| A220 | PN | 19 | V441 | "Pitcairn" building code construction permits site:government.pn OR site:gov.uk OR site:spc.int |
+| A221 | PN | 20 | V442 | "Pitcairn" event permit public gatherings safety site:government.pn OR site:gov.uk OR site:spc.int |
+| A222 | PN | 21 | V443 | "Pitcairn" disinformation false information site:government.pn OR site:gov.uk OR site:spc.int |
+| A223 | PN | 22 | V444 | "Pitcairn" media literacy fact checking site:government.pn OR site:gov.uk OR site:spc.int |
+| A224 | PN | 26 | V445 | "Pitcairn" disaster risk insurance site:government.pn OR site:gov.uk OR site:spc.int |
+| A225 | PN | 27 | V446 | "Pitcairn" occupational health safety site:government.pn OR site:gov.uk OR site:spc.int |
+| A226 | PN | 28 | V447 | "Pitcairn" business continuity plan site:government.pn OR site:gov.uk OR site:spc.int |
+| A227 | PN | 30 | V448 | "Pitcairn" artificial intelligence strategy site:government.pn OR site:gov.uk OR site:spc.int |
+| A228 | TK | 4 | V452 | "Tokelau" crime statistics police site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A229 | TK | 5 | V453 | "Tokelau" company registry site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A230 | TK | 7 | V454 | "Tokelau" financial stability report site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A231 | TK | 11 | V455 | "Tokelau" railway transport plan site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A232 | TK | 12 | V456 | "Tokelau" infrastructure resilience site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A233 | TK | 20 | V457 | "Tokelau" event permit public gatherings safety site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A234 | TK | 21 | V458 | "Tokelau" disinformation false information site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A235 | TK | 22 | V459 | "Tokelau" media literacy fact checking site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A236 | TK | 26 | V460 | "Tokelau" disaster risk insurance site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A237 | TK | 28 | V461 | "Tokelau" business continuity plan site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A238 | TK | 29 | V462 | "Tokelau" disaster evaluation lessons learned site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A239 | TK | 30 | V463 | "Tokelau" artificial intelligence strategy site:tokelau.org.nz OR site:mfat.govt.nz OR site:spc.int |
+| A240 | TF | 1 | V489 | "Terres australes" prévention des violences sécurité site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A241 | TF | 2 | V490 | "Terres australes" résultats élections site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A242 | TF | 3 | V491 | "Terres australes" conflits collectifs grèves travail site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A243 | TF | 4 | V492 | "Terres australes" statistiques criminalité police site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A244 | TF | 5 | V493 | "Terres australes" registre commerce sociétés site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A245 | TF | 6 | V494 | "Terres australes" jurisprudence décisions justice site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A246 | TF | 7 | V495 | "Terres australes" stabilité financière banques site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A247 | TF | 8 | V496 | "Terres australes" affaires étrangères protocole diplomatique site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A248 | TF | 11 | V497 | "Terres australes" transport ferroviaire chemins de fer site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A249 | TF | 12 | V498 | "Terres australes" résilience infrastructures site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A250 | TF | 14 | V499 | "Terres australes" surveillance santé publique site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A251 | TF | 18 | V500 | "Terres australes" qualité eau potable site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A252 | TF | 19 | V501 | "Terres australes" permis construire réglementation bâtiment site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A253 | TF | 20 | V502 | "Terres australes" autorisation manifestation sécurité événements site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A254 | TF | 21 | V503 | "Terres australes" désinformation fausses nouvelles site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A255 | TF | 22 | V504 | "Terres australes" éducation médias vérification information site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A256 | TF | 26 | V505 | "Terres australes" assurance risques catastrophes site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A257 | TF | 27 | V506 | "Terres australes" santé sécurité travail site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A258 | TF | 28 | V507 | "Terres australes" plan continuité activité site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A259 | TF | 30 | V508 | "Terres australes" stratégie intelligence artificielle site:taaf.fr OR site:legifrance.gouv.fr OR site:senat.fr |
+| A260 | BL | 1 | V595 | "Saint-Barthélemy" prévention des violences sécurité site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A261 | BL | 4 | V596 | "Saint-Barthélemy" statistiques criminalité police site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A262 | BL | 7 | V597 | "Saint-Barthélemy" stabilité financière banques site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A263 | BL | 8 | V598 | "Saint-Barthélemy" affaires étrangères protocole diplomatique site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A264 | BL | 11 | V599 | "Saint-Barthélemy" transport ferroviaire chemins de fer site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A265 | BL | 13 | V600 | "Saint-Barthélemy" surveillance pollution environnement site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A266 | BL | 14 | V601 | "Saint-Barthélemy" surveillance santé publique site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A267 | BL | 17 | V602 | "Saint-Barthélemy" statistiques commerce douanes site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A268 | BL | 18 | V603 | "Saint-Barthélemy" qualité eau potable site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A269 | BL | 19 | V604 | "Saint-Barthélemy" permis construire réglementation bâtiment site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A270 | BL | 21 | V605 | "Saint-Barthélemy" désinformation fausses nouvelles site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A271 | BL | 22 | V606 | "Saint-Barthélemy" éducation médias vérification information site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A272 | BL | 27 | V607 | "Saint-Barthélemy" santé sécurité travail site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A273 | BL | 28 | V608 | "Saint-Barthélemy" plan continuité activité site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A274 | BL | 30 | V609 | "Saint-Barthélemy" stratégie intelligence artificielle site:comstbarth.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A275 | MF | 1 | V610 | "Saint-Martin" prévention des violences sécurité site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A276 | MF | 3 | V611 | "Saint-Martin" conflits collectifs grèves travail site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A277 | MF | 4 | V612 | "Saint-Martin" statistiques criminalité police site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A278 | MF | 6 | V613 | "Saint-Martin" jurisprudence décisions justice site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A279 | MF | 7 | V614 | "Saint-Martin" stabilité financière banques site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A280 | MF | 8 | V615 | "Saint-Martin" affaires étrangères protocole diplomatique site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A281 | MF | 11 | V616 | "Saint-Martin" transport ferroviaire chemins de fer site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A282 | MF | 14 | V617 | "Saint-Martin" surveillance santé publique site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A283 | MF | 17 | V618 | "Saint-Martin" statistiques commerce douanes site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A284 | MF | 19 | V619 | "Saint-Martin" permis construire réglementation bâtiment site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A285 | MF | 21 | V620 | "Saint-Martin" désinformation fausses nouvelles site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A286 | MF | 22 | V621 | "Saint-Martin" éducation médias vérification information site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A287 | MF | 27 | V622 | "Saint-Martin" santé sécurité travail site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A288 | MF | 30 | V623 | "Saint-Martin" stratégie intelligence artificielle site:com-saint-martin.fr OR site:iedom.fr OR site:saint-barth-saint-martin.gouv.fr |
+| A289 | PM | 3 | V636 | "Saint-Pierre-et-Miquelon" conflits collectifs grèves travail site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A290 | PM | 4 | V637 | "Saint-Pierre-et-Miquelon" statistiques criminalité police site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A291 | PM | 6 | V638 | "Saint-Pierre-et-Miquelon" jurisprudence décisions justice site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A292 | PM | 7 | V639 | "Saint-Pierre-et-Miquelon" stabilité financière banques site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A293 | PM | 8 | V640 | "Saint-Pierre-et-Miquelon" affaires étrangères protocole diplomatique site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A294 | PM | 11 | V641 | "Saint-Pierre-et-Miquelon" transport ferroviaire chemins de fer site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A295 | PM | 12 | V642 | "Saint-Pierre-et-Miquelon" résilience infrastructures site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A296 | PM | 14 | V643 | "Saint-Pierre-et-Miquelon" surveillance santé publique site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A297 | PM | 21 | V644 | "Saint-Pierre-et-Miquelon" désinformation fausses nouvelles site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A298 | PM | 22 | V645 | "Saint-Pierre-et-Miquelon" éducation médias vérification information site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A299 | PM | 23 | V646 | "Saint-Pierre-et-Miquelon" journal officiel lois site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A300 | PM | 25 | V647 | "Saint-Pierre-et-Miquelon" météorologie climat site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A301 | PM | 26 | V648 | "Saint-Pierre-et-Miquelon" assurance risques catastrophes site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A302 | PM | 30 | V649 | "Saint-Pierre-et-Miquelon" stratégie intelligence artificielle site:saint-pierre-et-miquelon.gouv.fr OR site:iedom.fr OR site:collectiviteterritoriale975.fr |
+| A303 | WF | 4 | V682 | "Wallis Futuna" statistiques criminalité police site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A304 | WF | 6 | V683 | "Wallis Futuna" jurisprudence décisions justice site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A305 | WF | 7 | V684 | "Wallis Futuna" stabilité financière banques site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A306 | WF | 11 | V685 | "Wallis Futuna" transport ferroviaire chemins de fer site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A307 | WF | 14 | V686 | "Wallis Futuna" surveillance santé publique site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A308 | WF | 20 | V687 | "Wallis Futuna" autorisation manifestation sécurité événements site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A309 | WF | 21 | V688 | "Wallis Futuna" désinformation fausses nouvelles site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A310 | WF | 22 | V689 | "Wallis Futuna" éducation médias vérification information site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A311 | WF | 26 | V690 | "Wallis Futuna" assurance risques catastrophes site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A312 | WF | 27 | V691 | "Wallis Futuna" santé sécurité travail site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A313 | WF | 30 | V692 | "Wallis Futuna" stratégie intelligence artificielle site:wallis-et-futuna.gouv.fr OR site:ieom.fr OR site:insee.fr |
+| A314 | EH | 2 | V769 | "الصحراء الغربية" نتائج الانتخابات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A315 | EH | 3 | V770 | "الصحراء الغربية" النزاعات العمالية إضرابات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A316 | EH | 4 | V771 | "الصحراء الغربية" إحصائيات الجرائم الشرطة site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A317 | EH | 5 | V772 | "الصحراء الغربية" السجل التجاري الشركات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A318 | EH | 6 | V773 | "الصحراء الغربية" الأحكام القضائية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A319 | EH | 7 | V774 | "الصحراء الغربية" الاستقرار المالي البنوك site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A320 | EH | 8 | V775 | "الصحراء الغربية" وزارة الخارجية المراسم الدبلوماسية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A321 | EH | 11 | V776 | "الصحراء الغربية" النقل السكك الحديدية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A322 | EH | 12 | V777 | "الصحراء الغربية" مرونة البنية التحتية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A323 | EH | 13 | V778 | "الصحراء الغربية" رصد التلوث البيئي site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A324 | EH | 14 | V779 | "الصحراء الغربية" ترصد الصحة العامة site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A325 | EH | 15 | V780 | "الصحراء الغربية" الدفاع المدني الكوارث site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A326 | EH | 18 | V781 | "الصحراء الغربية" جودة مياه الشرب site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A327 | EH | 19 | V782 | "الصحراء الغربية" رخص البناء اشتراطات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A328 | EH | 20 | V783 | "الصحراء الغربية" ترخيص الفعاليات تنظيم التجمعات site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A329 | EH | 21 | V784 | "الصحراء الغربية" الأخبار الزائفة التضليل الإعلامي site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A330 | EH | 22 | V785 | "الصحراء الغربية" التربية الإعلامية التحقق من الأخبار site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A331 | EH | 26 | V786 | "الصحراء الغربية" التأمين مخاطر الكوارث site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A332 | EH | 27 | V787 | "الصحراء الغربية" السلامة والصحة المهنية site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A333 | EH | 28 | V788 | "الصحراء الغربية" خطة استمرارية الأعمال site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A334 | EH | 30 | V789 | "الصحراء الغربية" استراتيجية الذكاء الاصطناعي site:un.org OR site:unhcr.org OR site:minurso.unmissions.org |
+| A335 | BQ | 2 | V838 | "Bonaire" verkiezingsuitslagen site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A336 | BQ | 4 | V839 | "Bonaire" criminaliteitscijfers site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A337 | BQ | 6 | V840 | "Bonaire" rechtspraak site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A338 | BQ | 7 | V841 | "Bonaire" financiële stabiliteit site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A339 | BQ | 8 | V842 | "Bonaire" diplomatiek protocol site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A340 | BQ | 11 | V843 | "Bonaire" spoorwegen site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A341 | BQ | 13 | V844 | "Bonaire" milieuvervuiling site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A342 | BQ | 17 | V845 | "Bonaire" handelsstatistieken site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A343 | BQ | 19 | V846 | "Bonaire" bouwvergunning site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A344 | BQ | 20 | V847 | "Bonaire" evenementenvergunning site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A345 | BQ | 21 | V848 | "Bonaire" desinformatie site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A346 | BQ | 22 | V849 | "Bonaire" mediawijsheid site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A347 | BQ | 24 | V850 | "Bonaire" volkstelling site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A348 | BQ | 27 | V851 | "Bonaire" arbeidsveiligheid site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A349 | BQ | 28 | V852 | "Bonaire" bedrijfscontinuïteit site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A350 | BQ | 30 | V853 | "Bonaire" kunstmatige intelligentie site:rijksdienstcn.com OR site:overheid.nl OR site:cbs.nl |
+| A351 | BV | 1 | V900 | "Bouvetøya" voldsforebygging site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A352 | BV | 2 | V901 | "Bouvetøya" valgresultater site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A353 | BV | 3 | V902 | "Bouvetøya" arbeidskonflikter site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A354 | BV | 4 | V903 | "Bouvetøya" kriminalstatistikk site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A355 | BV | 5 | V904 | "Bouvetøya" foretaksregister site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A356 | BV | 6 | V905 | "Bouvetøya" domstol site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A357 | BV | 7 | V906 | "Bouvetøya" finansiell stabilitet site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A358 | BV | 8 | V907 | "Bouvetøya" diplomatisk protokoll site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A359 | BV | 11 | V908 | "Bouvetøya" jernbane site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A360 | BV | 12 | V909 | "Bouvetøya" infrastruktur beredskap site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A361 | BV | 14 | V910 | "Bouvetøya" folkehelse site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A362 | BV | 15 | V911 | "Bouvetøya" samfunnssikkerhet site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A363 | BV | 18 | V912 | "Bouvetøya" drikkevann site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A364 | BV | 19 | V913 | "Bouvetøya" byggetillatelse site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A365 | BV | 20 | V914 | "Bouvetøya" arrangement sikkerhet site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A366 | BV | 21 | V915 | "Bouvetøya" desinformasjon site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A367 | BV | 22 | V916 | "Bouvetøya" kildekritikk site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A368 | BV | 24 | V917 | "Bouvetøya" folketelling site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A369 | BV | 26 | V918 | "Bouvetøya" naturskadeforsikring site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A370 | BV | 27 | V919 | "Bouvetøya" arbeidsmiljø site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A371 | BV | 28 | V920 | "Bouvetøya" kontinuitetsplanlegging site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A372 | BV | 30 | V921 | "Bouvetøya" kunstig intelligens site:npolar.no OR site:regjeringen.no OR site:lovdata.no |
+| A373 | SJ | 1 | V922 | "Svalbard" voldsforebygging site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A374 | SJ | 2 | V923 | "Svalbard" valgresultater site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A375 | SJ | 3 | V924 | "Svalbard" arbeidskonflikter site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A376 | SJ | 4 | V925 | "Svalbard" kriminalstatistikk site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A377 | SJ | 5 | V926 | "Svalbard" foretaksregister site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A378 | SJ | 6 | V927 | "Svalbard" domstol site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A379 | SJ | 7 | V928 | "Svalbard" finansiell stabilitet site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A380 | SJ | 8 | V929 | "Svalbard" diplomatisk protokoll site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A381 | SJ | 11 | V930 | "Svalbard" jernbane site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A382 | SJ | 12 | V931 | "Svalbard" infrastruktur beredskap site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A383 | SJ | 14 | V932 | "Svalbard" folkehelse site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A384 | SJ | 16 | V933 | "Svalbard" telekommunikasjon site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A385 | SJ | 17 | V934 | "Svalbard" utenrikshandel site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A386 | SJ | 19 | V935 | "Svalbard" byggetillatelse site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A387 | SJ | 20 | V936 | "Svalbard" arrangement sikkerhet site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A388 | SJ | 21 | V937 | "Svalbard" desinformasjon site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A389 | SJ | 22 | V938 | "Svalbard" kildekritikk site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A390 | SJ | 23 | V939 | "Svalbard" lovgivning site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A391 | SJ | 25 | V940 | "Svalbard" vær site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A392 | SJ | 26 | V941 | "Svalbard" naturskadeforsikring site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A393 | SJ | 27 | V942 | "Svalbard" arbeidsmiljø site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A394 | SJ | 28 | V943 | "Svalbard" kontinuitetsplanlegging site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A395 | SJ | 29 | V944 | "Svalbard" evaluering flom site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A396 | SJ | 30 | V945 | "Svalbard" kunstig intelligens site:sysselmesteren.no OR site:regjeringen.no OR site:ssb.no |
+| A397 | FO | 4 | V960 | "Føroyar" kriminalstatistik site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A398 | FO | 7 | V961 | "Føroyar" finansiel stabilitet site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A399 | FO | 11 | V962 | "Føroyar" jernbane site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A400 | FO | 12 | V963 | "Føroyar" infrastruktur beredskab site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A401 | FO | 13 | V964 | "Føroyar" miljøovervågning site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A402 | FO | 14 | V965 | "Føroyar" folkesundhed site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A403 | FO | 15 | V966 | "Føroyar" beredskab site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A404 | FO | 18 | V967 | "Føroyar" drikkevand site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A405 | FO | 19 | V968 | "Føroyar" byggetilladelse site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A406 | FO | 20 | V969 | "Føroyar" arrangement tilladelse site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A407 | FO | 21 | V970 | "Føroyar" desinformation site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A408 | FO | 22 | V971 | "Føroyar" kildekritik site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A409 | FO | 26 | V972 | "Føroyar" naturskadeforsikring site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A410 | FO | 27 | V973 | "Føroyar" arbejdsmiljø site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A411 | FO | 28 | V974 | "Føroyar" kontinuitetsplanlægning site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A412 | FO | 30 | V975 | "Føroyar" kunstig intelligens site:government.fo OR site:tinganes.fo OR site:hagstova.fo |
+| A413 | AX | 1 | V978 | "Åland" våldsprevention site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A414 | AX | 2 | V979 | "Åland" valresultat site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A415 | AX | 3 | V980 | "Åland" arbetskonflikter site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A416 | AX | 4 | V981 | "Åland" brottsstatistik site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A417 | AX | 5 | V982 | "Åland" företagsregister site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A418 | AX | 6 | V983 | "Åland" rättspraxis site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A419 | AX | 7 | V984 | "Åland" finansiell stabilitet site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A420 | AX | 8 | V985 | "Åland" diplomatiskt protokoll site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A421 | AX | 11 | V986 | "Åland" järnväg site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A422 | AX | 12 | V987 | "Åland" infrastruktur beredskap site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A423 | AX | 13 | V988 | "Åland" miljöövervakning site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A424 | AX | 14 | V989 | "Åland" folkhälsa site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A425 | AX | 15 | V990 | "Åland" krisberedskap site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A426 | AX | 19 | V991 | "Åland" bygglov site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A427 | AX | 20 | V992 | "Åland" evenemang säkerhet site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A428 | AX | 21 | V993 | "Åland" desinformation site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A429 | AX | 22 | V994 | "Åland" källkritik site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A430 | AX | 26 | V995 | "Åland" naturskador försäkring site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A431 | AX | 27 | V996 | "Åland" arbetsmiljö site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A432 | AX | 28 | V997 | "Åland" kontinuitetshantering site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A433 | AX | 29 | V998 | "Åland" utvärdering översvämning site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+| A434 | AX | 30 | V999 | "Åland" artificiell intelligens site:regeringen.ax OR site:asub.ax OR site:aland.ax |
+
+#### Primary queries and outcomes
+
+| Query | W08 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| V1 | U1 | IO | 1 | "British Indian Ocean Territory" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V2 | U2 | IO | 2 | "British Indian Ocean Territory" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V3 | U3 | IO | 4 | "British Indian Ocean Territory" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V4 | U4 | IO | 5 | "British Indian Ocean Territory" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V5 | U5 | IO | 7 | "British Indian Ocean Territory" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V6 | U6 | IO | 8 | "British Indian Ocean Territory" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | DA9-086-7751A338A16A DA9-086-FE4BA427FC1E |
+| V7 | U7 | IO | 11 | "British Indian Ocean Territory" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V8 | U8 | IO | 12 | "British Indian Ocean Territory" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V9 | U9 | IO | 13 | "British Indian Ocean Territory" environment report nature management conservation protected areas filetype:pdf | LD-086-9EC1BECF9BB3 | – |
+| V10 | U10 | IO | 14 | "British Indian Ocean Territory" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V11 | U11 | IO | 15 | "British Indian Ocean Territory" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V12 | U12 | IO | 17 | "British Indian Ocean Territory" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-086-7ACB1B7BDABD | – |
+| V13 | U13 | IO | 19 | "British Indian Ocean Territory" building permit construction law town planning regulations filetype:pdf | – | – |
+| V14 | U14 | IO | 20 | "British Indian Ocean Territory" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V15 | U15 | IO | 21 | "British Indian Ocean Territory" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V16 | U16 | IO | 22 | "British Indian Ocean Territory" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V17 | U17 | IO | 24 | "British Indian Ocean Territory" official population housing statistics latest census data filetype:pdf | – | – |
+| V18 | U18 | IO | 26 | "British Indian Ocean Territory" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V19 | U19 | IO | 27 | "British Indian Ocean Territory" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V20 | U20 | IO | 28 | "British Indian Ocean Territory" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V21 | U22 | IO | 30 | "British Indian Ocean Territory" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V22 | U24 | ER | 5 | "Eritrea" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V23 | U25 | ER | 7 | "Eritrea" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | DA9-232-EB02E0AD6E12 |
+| V24 | U26 | ER | 11 | "Eritrea" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-232-166146D9A877 DA9-232-DE59E547BE7D | – |
+| V25 | U27 | ER | 12 | "Eritrea" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V26 | U29 | ER | 20 | "Eritrea" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V27 | U30 | ER | 22 | "Eritrea" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-232-178CF6D1891B DA9-232-23AFC5AD5E69 DA9-232-4CD9096320F0 DA9-232-9E6D503CC939 DA9-232-D2BAE27A1501 |
+| V28 | U31 | ER | 26 | "Eritrea" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V29 | U32 | ER | 27 | "Eritrea" workplace health and safety at work legislation occupational safety regulations filetype:pdf | DA9-232-1A293150AC78 | – |
+| V30 | U33 | ER | 28 | "Eritrea" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-232-1A1EF477807D |
+| V31 | U36 | MU | 22 | "Mauritius" media literacy verification journalism fact checker initiative news literacy filetype:pdf | DA9-480-954F72D904AF | – |
+| V32 | U39 | RW | 22 | "Rwanda" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-646-2BC0A4FB05CA DA9-646-70E84072721C DA9-646-AD429B228C9A DA9-646-E8809B0B7AFF |
+| V33 | U41 | SC | 11 | "Seychelles" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V34 | U42 | SC | 20 | "Seychelles" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V35 | U43 | SC | 22 | "Seychelles" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V36 | U46 | SS | 10 | "South Sudan" ports shipping marine harbour authority nautical maritime safety filetype:pdf | DA9-728-3FD1AC0585F4 | – |
+| V37 | U47 | SS | 11 | "South Sudan" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-728-B5D2C170F740 | DA9-728-5CA9920082DA |
+| V38 | U48 | SS | 17 | "South Sudan" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-728-522150812FDA DA9-728-5B7B8DC79A51 | – |
+| V39 | U50 | ZM | 12 | "Zambia" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V40 | U51 | ZM | 22 | "Zambia" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-894-48626D8DB787 DA9-894-6778FEE57144 DA9-894-96AD8B26CAFB DA9-894-C48A66260200 DA9-894-C7273E908287 |
+| V41 | U52 | ZW | 5 | "Zimbabwe" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-716-22F53D299FF8 DA9-716-672E3B284294 DA9-716-AE94CF0A6E68 DA9-716-DF6B36C34FC2 | – |
+| V42 | U56 | BW | 12 | "Botswana" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V43 | U57 | BW | 26 | "Botswana" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-072-4C4ECD2D07E4 | DA9-072-7D5552783392 DA9-072-7DB928949814 |
+| V44 | U58 | SZ | 11 | "Eswatini" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-748-18E57ED502B8 | – |
+| V45 | U59 | SZ | 12 | "Eswatini" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V46 | U61 | SZ | 20 | "Eswatini" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V47 | U62 | SZ | 22 | "Eswatini" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V48 | U66 | NA | 11 | "Namibia" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-516-3E29EBBF9E14 DA9-516-9B173BDD48A9 LD-516-5E5D12706BC8 | DA9-516-0252B80C087B |
+| V49 | U68 | NA | 28 | "Namibia" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V50 | U70 | GM | 11 | "Gambia" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-270-8D8A22B314EB | – |
+| V51 | U71 | GM | 12 | "Gambia" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V52 | U72 | GM | 20 | "Gambia" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V53 | U74 | LR | 12 | "Liberia" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V54 | U75 | LR | 26 | "Liberia" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-430-603BC0ED9039 | DA9-430-2B44A36967B1 DA9-430-61011B8E5004 DA9-430-F7EA1E0C24B4 |
+| V55 | U77 | NG | 12 | "Nigeria" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V56 | U78 | SH | 3 | "Saint Helena" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-654-0005192F727F DA9-654-19FDD73A173D DA9-654-6B71B0D0AEB1 | – |
+| V57 | U79 | SH | 8 | "Saint Helena" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V58 | U80 | SH | 11 | "Saint Helena" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-654-A62D5978A176 DA9-654-B8B0F584FC79 | – |
+| V59 | U81 | SH | 20 | "Saint Helena" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V60 | U82 | SH | 21 | "Saint Helena" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V61 | U83 | SH | 22 | "Saint Helena" media literacy verification journalism fact checker initiative news literacy filetype:pdf | DA9-654-EC0F0F3957EB | – |
+| V62 | U84 | SH | 26 | "Saint Helena" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-654-0E0536014374 |
+| V63 | U85 | SH | 27 | "Saint Helena" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V64 | U87 | SH | 30 | "Saint Helena" digital strategy digital government artificial intelligence public sector filetype:pdf | DA9-654-B60F48D22B8B DX-654-E5C2A4D7317 | DA9-654-2D8BFB521BD7 |
+| V65 | U88 | SL | 3 | "Sierra Leone" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-694-2FAD3236C165 DA9-694-B1B447F69B41 | DA9-694-365D4C2FC9CB DA9-694-709E96861BCD |
+| V66 | U90 | AI | 8 | "Anguilla" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V67 | U91 | AI | 11 | "Anguilla" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V68 | U92 | AI | 13 | "Anguilla" environment report nature management conservation protected areas filetype:pdf | – | – |
+| V69 | U93 | AI | 18 | "Anguilla" drinking water quality supply desalination water safety plan filetype:pdf | DA9-660-F3AB897BDDE7 LD-660-A1DED29E552B | – |
+| V70 | U94 | AI | 21 | "Anguilla" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V71 | U95 | AI | 22 | "Anguilla" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V72 | U96 | AI | 27 | "Anguilla" workplace health and safety at work legislation occupational safety regulations filetype:pdf | DA9-660-A70D8E6E7D08 | – |
+| V73 | U97 | AI | 28 | "Anguilla" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V74 | U100 | AG | 11 | "Antigua and Barbuda" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V75 | U101 | AG | 12 | "Antigua and Barbuda" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | DA9-028-24C1CC539C87 |
+| V76 | U102 | AG | 21 | "Antigua and Barbuda" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V77 | U103 | AG | 22 | "Antigua and Barbuda" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V78 | U105 | BS | 11 | "Bahamas" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-044-E87CB887FAF0 | – |
+| V79 | U106 | BS | 12 | "Bahamas" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | DA9-044-E781D826F96B DX-044-148450C0227 | – |
+| V80 | U107 | BS | 21 | "Bahamas" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V81 | U108 | BS | 22 | "Bahamas" media literacy verification journalism fact checker initiative news literacy filetype:pdf | DA9-044-9839F6BC7A90 | – |
+| V82 | U110 | BB | 11 | "Barbados" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-052-4C20D0FCF058 | – |
+| V83 | U111 | BB | 22 | "Barbados" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V84 | U113 | BB | 30 | "Barbados" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V85 | U114 | VG | 2 | "British Virgin Islands" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V86 | U115 | VG | 3 | "British Virgin Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-092-E97877CEE3BB RG-092-F072FFF8F200 | – |
+| V87 | U116 | VG | 4 | "British Virgin Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V88 | U118 | VG | 11 | "British Virgin Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V89 | U119 | VG | 13 | "British Virgin Islands" environment report nature management conservation protected areas filetype:pdf | DA9-092-40EE9EE7CDCF | – |
+| V90 | U121 | VG | 20 | "British Virgin Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | DA9-092-24EC37F20397 |
+| V91 | U122 | VG | 21 | "British Virgin Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V92 | U123 | VG | 22 | "British Virgin Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V93 | U124 | VG | 27 | "British Virgin Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V94 | U127 | KY | 8 | "Cayman Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V95 | U128 | KY | 11 | "Cayman Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V96 | U129 | KY | 20 | "Cayman Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V97 | U130 | KY | 22 | "Cayman Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V98 | U131 | KY | 27 | "Cayman Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | DA9-136-F574EBA7318B | – |
+| V99 | U132 | DM | 11 | "Dominica" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V100 | U133 | DM | 21 | "Dominica" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V101 | U134 | DM | 22 | "Dominica" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-212-5FD8A25380FF |
+| V102 | U138 | GD | 11 | "Grenada" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V103 | U139 | GD | 20 | "Grenada" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V104 | U140 | GD | 21 | "Grenada" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V105 | U142 | MS | 5 | "Montserrat" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-500-45ABB188FABA | – |
+| V106 | U143 | MS | 11 | "Montserrat" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V107 | U144 | MS | 13 | "Montserrat" environment report nature management conservation protected areas filetype:pdf | DA9-500-9C4592F458D8 | – |
+| V108 | U145 | MS | 16 | "Montserrat" telecommunication regulator country communication data filetype:pdf | – | – |
+| V109 | U146 | MS | 20 | "Montserrat" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V110 | U147 | MS | 21 | "Montserrat" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V111 | U148 | MS | 22 | "Montserrat" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V112 | U149 | MS | 30 | "Montserrat" digital strategy digital government artificial intelligence public sector filetype:pdf | DA9-500-80707EB7F52E | – |
+| V113 | U150 | KN | 11 | "Saint Kitts and Nevis" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V114 | U152 | LC | 11 | "Saint Lucia" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-662-8761946CE2E5 | – |
+| V115 | U153 | LC | 22 | "Saint Lucia" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V116 | U154 | VC | 1 | "Saint Vincent and the Grenadines" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | DA9-670-E9D99C40C87F | – |
+| V117 | U155 | VC | 5 | "Saint Vincent and the Grenadines" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-670-E59F60A18C7C | DA9-670-6375BE5376FE DA9-670-D481CF2CB3ED |
+| V118 | U157 | VC | 11 | "Saint Vincent and the Grenadines" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V119 | U158 | VC | 21 | "Saint Vincent and the Grenadines" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V120 | U159 | VC | 22 | "Saint Vincent and the Grenadines" media literacy verification journalism fact checker initiative news literacy filetype:pdf | DA9-044-9839F6BC7A90 | – |
+| V121 | U160 | SX | 4 | "Sint Maarten" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V122 | U161 | SX | 6 | "Sint Maarten" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V123 | U162 | SX | 11 | "Sint Maarten" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-534-50CF694BA68C | – |
+| V124 | U163 | SX | 20 | "Sint Maarten" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V125 | U164 | SX | 21 | "Sint Maarten" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V126 | U165 | SX | 22 | "Sint Maarten" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V127 | U166 | SX | 27 | "Sint Maarten" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V128 | U167 | SX | 28 | "Sint Maarten" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V129 | U168 | TT | 11 | "Trinidad and Tobago" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V130 | U169 | TT | 21 | "Trinidad and Tobago" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V131 | U170 | TT | 22 | "Trinidad and Tobago" media literacy verification journalism fact checker initiative news literacy filetype:pdf | DA9-044-9839F6BC7A90 | – |
+| V132 | U171 | TT | 26 | "Trinidad and Tobago" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-780-B3EE23081800 |
+| V133 | U173 | TC | 3 | "Turks and Caicos Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V134 | U174 | TC | 8 | "Turks and Caicos Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | DA9-796-44ABC5DAAC69 | – |
+| V135 | U175 | TC | 11 | "Turks and Caicos Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-796-B073F5B73A2F | – |
+| V136 | U176 | TC | 12 | "Turks and Caicos Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V137 | U177 | TC | 20 | "Turks and Caicos Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V138 | U178 | TC | 22 | "Turks and Caicos Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V139 | U179 | TC | 26 | "Turks and Caicos Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V140 | U180 | TC | 30 | "Turks and Caicos Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | – | DA9-796-781EDEE46DF2 DA9-796-BC8A9F0B4EA0 |
+| V141 | U181 | VI | 2 | "United States Virgin Islands" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V142 | U182 | VI | 7 | "United States Virgin Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-850-AEC27A7B84A5 | – |
+| V143 | U183 | VI | 8 | "United States Virgin Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V144 | U184 | VI | 11 | "United States Virgin Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V145 | U185 | VI | 12 | "United States Virgin Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V146 | U186 | VI | 17 | "United States Virgin Islands" imports trade profile statistics ports goods freight logistics filetype:pdf | – | – |
+| V147 | U187 | VI | 22 | "United States Virgin Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V148 | U188 | VI | 23 | "United States Virgin Islands" laws ordinances statute database gazette legislature filetype:pdf | – | – |
+| V149 | U189 | VI | 26 | "United States Virgin Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-850-AEC27A7B84A5 DA9-850-BFCA09617785 | – |
+| V150 | U190 | VI | 27 | "United States Virgin Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | DA9-850-073255454781 DA9-850-3033F6226E03 | – |
+| V151 | U191 | VI | 28 | "United States Virgin Islands" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V152 | U192 | BZ | 11 | "Belize" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-084-DCD486FCAE13 | – |
+| V153 | U193 | BZ | 21 | "Belize" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V154 | U194 | BZ | 22 | "Belize" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V155 | U197 | FK | 4 | "Falkland Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V156 | U198 | FK | 7 | "Falkland Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-238-BE1E92393FBF DA9-238-C582B33F8645 | – |
+| V157 | U199 | FK | 11 | "Falkland Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-238-75EAEDEF86E9 | – |
+| V158 | U200 | FK | 12 | "Falkland Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V159 | U201 | FK | 20 | "Falkland Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V160 | U202 | FK | 21 | "Falkland Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V161 | U203 | FK | 22 | "Falkland Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V162 | U204 | FK | 26 | "Falkland Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V163 | U206 | FK | 30 | "Falkland Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V164 | U207 | GY | 11 | "Guyana" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA8-328-AEF30A98CB83 DA9-328-503E2493BC16 | – |
+| V165 | U210 | GS | 1 | "South Georgia and the South Sandwich Islands" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V166 | U211 | GS | 2 | "South Georgia and the South Sandwich Islands" parliament election electoral law voting rights referendum government filetype:pdf | LD-239-3AF1CFDAD953 | – |
+| V167 | U212 | GS | 3 | "South Georgia and the South Sandwich Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V168 | U213 | GS | 5 | "South Georgia and the South Sandwich Islands" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V169 | U214 | GS | 6 | "South Georgia and the South Sandwich Islands" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V170 | U215 | GS | 7 | "South Georgia and the South Sandwich Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V171 | U216 | GS | 8 | "South Georgia and the South Sandwich Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V172 | U217 | GS | 11 | "South Georgia and the South Sandwich Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-239-07F7952B0C41 | – |
+| V173 | U218 | GS | 12 | "South Georgia and the South Sandwich Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V174 | U219 | GS | 19 | "South Georgia and the South Sandwich Islands" building permit construction law town planning regulations filetype:pdf | – | – |
+| V175 | U220 | GS | 20 | "South Georgia and the South Sandwich Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V176 | U221 | GS | 21 | "South Georgia and the South Sandwich Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V177 | U222 | GS | 22 | "South Georgia and the South Sandwich Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V178 | U223 | GS | 26 | "South Georgia and the South Sandwich Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V179 | U224 | GS | 27 | "South Georgia and the South Sandwich Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V180 | U225 | GS | 28 | "South Georgia and the South Sandwich Islands" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V181 | U227 | GS | 30 | "South Georgia and the South Sandwich Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V182 | U228 | BM | 8 | "Bermuda" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V183 | U229 | BM | 11 | "Bermuda" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-060-8E31283A0870 | DA9-060-35E8B5E34A1C |
+| V184 | U230 | BM | 12 | "Bermuda" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V185 | U231 | BM | 22 | "Bermuda" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V186 | U235 | US | 11 | "United States" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V187 | U236 | AQ | 1 | "Antarctica" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V188 | U237 | AQ | 3 | "Antarctica" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V189 | U238 | AQ | 4 | "Antarctica" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V190 | U239 | AQ | 5 | "Antarctica" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V191 | U240 | AQ | 7 | "Antarctica" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | DA9-010-29D0AC8D9254 |
+| V192 | U242 | AQ | 11 | "Antarctica" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-010-45F7C72B9485 | – |
+| V193 | U243 | AQ | 12 | "Antarctica" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V194 | U244 | AQ | 14 | "Antarctica" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V195 | U245 | AQ | 19 | "Antarctica" building permit construction law town planning regulations filetype:pdf | – | – |
+| V196 | U246 | AQ | 20 | "Antarctica" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V197 | U247 | AQ | 21 | "Antarctica" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V198 | U248 | AQ | 22 | "Antarctica" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V199 | U249 | AQ | 24 | "Antarctica" official population housing statistics latest census data filetype:pdf | – | – |
+| V200 | U250 | AQ | 26 | "Antarctica" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V201 | U251 | AQ | 28 | "Antarctica" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-010-C1751B47F31D |
+| V202 | U253 | AQ | 30 | "Antarctica" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V203 | U254 | HK | 29 | "Hong Kong" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | DA9-344-4169C30DC54F DA9-344-4E61218A0DF8 DA9-344-E6C64F332DB0 DA9-344-FFEC0CD40EDB | – |
+| V204 | U256 | SG | 26 | "Singapore" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-702-A37DBDF6B3BA DA9-702-AA207A8AE3FB DA9-702-AF4C0819D7BC DA9-702-C979E7D20DBC DA9-702-EE58003691E5 | – |
+| V205 | U257 | BT | 21 | "Bhutan" countering disinformation false information media integrity misinformation fact checking filetype:pdf | DX-064-3CEF9EEBFDE DX-064-595C6A4EE6C | DA9-064-94807592A306 |
+| V206 | U258 | BT | 26 | "Bhutan" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-064-0D65E9C885F5 RG-064-8B91AA808CA1 | DA9-064-1368933570AF |
+| V207 | U259 | MV | 3 | "Maldives" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-462-029C36B30765 DA9-462-2A6F0931A413 DA9-462-48DD32B2DD10 DA9-462-59EC1E070E3E DA9-462-6A183DCFE015 DA9-462-6CE8AAB8A0EE DA9-462-784E8CF86739 DA9-462-7952116E9D1F DA9-462-7B437FC747B3 DA9-462-DE926812BEFE DA9-462-F128F13B820E RG-462-3F8A3DCF89A2 | – |
+| V208 | U260 | MV | 11 | "Maldives" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-462-EC909E90F3F0 | – |
+| V209 | U261 | PK | 28 | "Pakistan" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA9-586-A2F2DBA50874 | DA9-586-C3117157B8B5 DA9-586-CD48E865CF86 |
+| V210 | U262 | LK | 20 | "Sri Lanka" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V211 | U265 | GG | 4 | "Guernsey" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V212 | U266 | GG | 8 | "Guernsey" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V213 | U267 | GG | 11 | "Guernsey" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-831-E2D107C7CCEA | – |
+| V214 | U268 | GG | 12 | "Guernsey" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V215 | U269 | GG | 14 | "Guernsey" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V216 | U270 | GG | 15 | "Guernsey" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V217 | U271 | GG | 17 | "Guernsey" imports trade profile statistics ports goods freight logistics filetype:pdf | CT-831-407E8CDFD6 DA9-831-117444E641E1 | – |
+| V218 | U272 | GG | 18 | "Guernsey" drinking water quality supply desalination water safety plan filetype:pdf | – | – |
+| V219 | U273 | GG | 20 | "Guernsey" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V220 | U274 | GG | 21 | "Guernsey" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V221 | U275 | GG | 22 | "Guernsey" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V222 | U276 | GG | 26 | "Guernsey" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-831-2FC06E828514 DA9-831-612FC82DE801 DA9-831-625671B99379 DA9-831-9B59122AE8CE | DA9-831-9479A0EB6D74 |
+| V223 | U278 | GG | 29 | "Guernsey" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | DA8-831-A4965508776D |
+| V224 | U279 | IE | 12 | "Ireland" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V225 | U280 | IE | 19 | "Ireland" building permit construction law town planning regulations filetype:pdf | – | – |
+| V226 | U282 | IE | 26 | "Ireland" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-372-2D171FFDBE17 DA9-372-4580674807E2 DA9-372-F7490ED0D496 | DA9-372-210674ECCEAE DA9-372-FFCF85FA0575 |
+| V227 | U285 | IM | 8 | "Isle of Man" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V228 | U286 | IM | 15 | "Isle of Man" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V229 | U287 | IM | 18 | "Isle of Man" drinking water quality supply desalination water safety plan filetype:pdf | LD-833-7F23AD1B507B | – |
+| V230 | U288 | IM | 21 | "Isle of Man" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V231 | U289 | IM | 22 | "Isle of Man" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V232 | U290 | IM | 26 | "Isle of Man" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-833-511E0E57E69A DA9-833-A9EB2B9A9E4F DA9-833-B7910689F0FE | DA9-831-9479A0EB6D74 |
+| V233 | U292 | IM | 29 | "Isle of Man" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | – |
+| V234 | U294 | JE | 2 | "Jersey" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V235 | U296 | JE | 8 | "Jersey" "external relations" international relations government diplomatic representation treaties filetype:pdf | DA9-832-9B7565AE6487 | – |
+| V236 | U297 | JE | 22 | "Jersey" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V237 | U298 | JE | 26 | "Jersey" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA9-831-9479A0EB6D74 |
+| V238 | U299 | GI | 4 | "Gibraltar" police crime annual statistics crime prevention public safety annual report filetype:pdf | DA9-292-1051D0BC5D42 DA9-292-B0891DAD6A71 | – |
+| V239 | U300 | GI | 11 | "Gibraltar" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | LD-292-6C1563D4ACE0 | – |
+| V240 | U301 | GI | 12 | "Gibraltar" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V241 | U302 | GI | 15 | "Gibraltar" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V242 | U303 | GI | 17 | "Gibraltar" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-292-1ABB03F30D68 DA9-292-400095E4C324 DA9-292-5BF964C27A42 DA9-292-AB9FBD30F631 | – |
+| V243 | U304 | GI | 20 | "Gibraltar" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V244 | U305 | GI | 22 | "Gibraltar" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V245 | U306 | GI | 26 | "Gibraltar" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-292-CF08AB56A050 | – |
+| V246 | U308 | GI | 30 | "Gibraltar" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V247 | U310 | MT | 11 | "Malta" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-470-49AF6DBABC61 | DA9-470-3BB4D3D17F52 DA9-470-8F998FBA70A7 |
+| V248 | U311 | MT | 12 | "Malta" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V249 | U312 | MT | 26 | "Malta" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-470-83A8FFEC77DB | – |
+| V250 | U315 | AU | 26 | "Australia" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-036-3ED8BFB41648 DA9-036-D5CDCA66DE8D | – |
+| V251 | U317 | CX | 1 | "Christmas Island" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V252 | U318 | CX | 4 | "Christmas Island" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V253 | U319 | CX | 5 | "Christmas Island" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V254 | U320 | CX | 6 | "Christmas Island" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V255 | U321 | CX | 7 | "Christmas Island" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V256 | U322 | CX | 8 | "Christmas Island" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V257 | U323 | CX | 11 | "Christmas Island" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V258 | U324 | CX | 12 | "Christmas Island" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | RG-162-F74DA77DAC0C | – |
+| V259 | U326 | CX | 21 | "Christmas Island" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V260 | U327 | CX | 22 | "Christmas Island" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V261 | U328 | CX | 26 | "Christmas Island" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-162-84DB5AFD943B |
+| V262 | U329 | CX | 27 | "Christmas Island" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | DA9-162-99D77FF27928 |
+| V263 | U330 | CX | 30 | "Christmas Island" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V264 | U331 | CC | 4 | "Cocos (Keeling) Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V265 | U332 | CC | 5 | "Cocos (Keeling) Islands" business licence register companies incorporation "companies" registry legislation filetype:pdf | DX-166-919C38B9B5E | – |
+| V266 | U333 | CC | 6 | "Cocos (Keeling) Islands" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V267 | U334 | CC | 7 | "Cocos (Keeling) Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DX-166-919C38B9B5E | – |
+| V268 | U335 | CC | 8 | "Cocos (Keeling) Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V269 | U336 | CC | 11 | "Cocos (Keeling) Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V270 | U337 | CC | 13 | "Cocos (Keeling) Islands" environment report nature management conservation protected areas filetype:pdf | DA9-166-2069412EF428 | – |
+| V271 | U339 | CC | 20 | "Cocos (Keeling) Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V272 | U340 | CC | 21 | "Cocos (Keeling) Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V273 | U341 | CC | 22 | "Cocos (Keeling) Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V274 | U342 | CC | 26 | "Cocos (Keeling) Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-166-DEACB06B08E9 |
+| V275 | U343 | CC | 27 | "Cocos (Keeling) Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | DA8-166-6F5C5AF44006 DA9-166-49382CD2295F | DA9-166-1715EB424741 DA9-166-1755EE9D5D22 DA9-166-C9B09502FEEE |
+| V276 | U344 | CC | 30 | "Cocos (Keeling) Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | DX-166-8E2BBBB5986 | DA9-166-2141E6827A4B |
+| V277 | U345 | HM | 1 | "Heard Island and McDonald Islands" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V278 | U346 | HM | 2 | "Heard Island and McDonald Islands" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V279 | U347 | HM | 3 | "Heard Island and McDonald Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V280 | U348 | HM | 4 | "Heard Island and McDonald Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V281 | U349 | HM | 5 | "Heard Island and McDonald Islands" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V282 | U350 | HM | 6 | "Heard Island and McDonald Islands" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V283 | U351 | HM | 7 | "Heard Island and McDonald Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V284 | U352 | HM | 8 | "Heard Island and McDonald Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V285 | U353 | HM | 10 | "Heard Island and McDonald Islands" ports shipping marine harbour authority nautical maritime safety filetype:pdf | DA9-334-823616A39795 | DA9-334-9B716D9A2335 |
+| V286 | U354 | HM | 11 | "Heard Island and McDonald Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V287 | U355 | HM | 12 | "Heard Island and McDonald Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V288 | U356 | HM | 15 | "Heard Island and McDonald Islands" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V289 | U357 | HM | 17 | "Heard Island and McDonald Islands" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-334-48A906582202 | – |
+| V290 | U358 | HM | 18 | "Heard Island and McDonald Islands" drinking water quality supply desalination water safety plan filetype:pdf | – | – |
+| V291 | U359 | HM | 19 | "Heard Island and McDonald Islands" building permit construction law town planning regulations filetype:pdf | – | – |
+| V292 | U360 | HM | 20 | "Heard Island and McDonald Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V293 | U361 | HM | 21 | "Heard Island and McDonald Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V294 | U362 | HM | 22 | "Heard Island and McDonald Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V295 | U363 | HM | 24 | "Heard Island and McDonald Islands" official population housing statistics latest census data filetype:pdf | – | – |
+| V296 | U364 | HM | 26 | "Heard Island and McDonald Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-334-55E52C905DBB DA8-334-55E7609393F3 |
+| V297 | U365 | HM | 27 | "Heard Island and McDonald Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V298 | U366 | HM | 28 | "Heard Island and McDonald Islands" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA8-334-55E52C905DBB |
+| V299 | U367 | HM | 29 | "Heard Island and McDonald Islands" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | DA8-334-55E7609393F3 |
+| V300 | U368 | HM | 30 | "Heard Island and McDonald Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V301 | U370 | NF | 1 | "Norfolk Island" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V302 | U371 | NF | 3 | "Norfolk Island" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V303 | U372 | NF | 4 | "Norfolk Island" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V304 | U373 | NF | 5 | "Norfolk Island" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V305 | U374 | NF | 7 | "Norfolk Island" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-574-1EA32C72880A | – |
+| V306 | U375 | NF | 8 | "Norfolk Island" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V307 | U376 | NF | 11 | "Norfolk Island" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V308 | U377 | NF | 12 | "Norfolk Island" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V309 | U378 | NF | 17 | "Norfolk Island" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-574-61DBF0E748D3 DA9-574-6449A3E49878 DA9-574-A49815995379 RG-574-80FD83FC2519 | – |
+| V310 | U379 | NF | 21 | "Norfolk Island" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V311 | U380 | NF | 22 | "Norfolk Island" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V312 | U381 | NF | 26 | "Norfolk Island" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-574-34B99E0BEA59 DA9-574-48EF1F4A6604 SP-574-D9F54751202C |
+| V313 | U383 | NF | 30 | "Norfolk Island" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V314 | U384 | FJ | 11 | "Fiji" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-242-165A25A93C9B | – |
+| V315 | U385 | FJ | 22 | "Fiji" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V316 | U387 | PG | 20 | "Papua New Guinea" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V317 | U388 | SB | 11 | "Solomon Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-090-E01DC9C43143 | – |
+| V318 | U389 | SB | 20 | "Solomon Islands" organising public events licensing permit application public gatherings safety filetype:pdf | DA9-090-230DECF54389 | – |
+| V319 | U391 | VU | 11 | "Vanuatu" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V320 | U392 | VU | 20 | "Vanuatu" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V321 | U393 | VU | 22 | "Vanuatu" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V322 | U394 | GU | 1 | "Guam" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V323 | U395 | GU | 7 | "Guam" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V324 | U396 | GU | 8 | "Guam" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V325 | U398 | GU | 11 | "Guam" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-316-AD6688A8927E | – |
+| V326 | U399 | GU | 12 | "Guam" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V327 | U400 | GU | 17 | "Guam" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-316-4F8B02D8DD3E DA9-316-5B6B502B6893 | – |
+| V328 | U401 | GU | 20 | "Guam" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V329 | U402 | GU | 21 | "Guam" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V330 | U403 | GU | 22 | "Guam" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V331 | U404 | GU | 26 | "Guam" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V332 | U406 | KI | 7 | "Kiribati" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | DA9-296-0CA6EA98E264 |
+| V333 | U407 | KI | 11 | "Kiribati" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-296-87D4DA43338B | DA9-296-3A9C0AD397CB |
+| V334 | U409 | KI | 20 | "Kiribati" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V335 | U410 | KI | 21 | "Kiribati" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V336 | U411 | KI | 22 | "Kiribati" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V337 | U412 | KI | 28 | "Kiribati" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA9-296-8893817568ED | DA9-296-D551BF18EF0A |
+| V338 | U414 | MH | 11 | "Marshall Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V339 | U415 | MH | 17 | "Marshall Islands" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-584-2CB8F3351AE2 | – |
+| V340 | U416 | MH | 20 | "Marshall Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V341 | U417 | MH | 21 | "Marshall Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-584-B52016F211CD |
+| V342 | U418 | MH | 22 | "Marshall Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V343 | U421 | FM | 3 | "Micronesia" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V344 | U422 | FM | 11 | "Micronesia" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-583-C5635CAB29AF | – |
+| V345 | U423 | FM | 12 | "Micronesia" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V346 | U424 | FM | 20 | "Micronesia" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V347 | U425 | FM | 21 | "Micronesia" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-583-98501DC37CDD |
+| V348 | U426 | FM | 22 | "Micronesia" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V349 | U427 | FM | 26 | "Micronesia" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-583-D4A0908B7F1B | – |
+| V350 | U430 | NR | 3 | "Nauru" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V351 | U431 | NR | 11 | "Nauru" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-520-5D694A2224E6 | – |
+| V352 | U432 | NR | 12 | "Nauru" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V353 | U433 | NR | 21 | "Nauru" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V354 | U434 | NR | 22 | "Nauru" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V355 | U435 | NR | 26 | "Nauru" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-520-0A91B90D5FCE | DA8-520-D28827864BFA DA9-520-AAD561896637 DX-520-31EFBC5B2C9 SP-520-74209F65BCE6 |
+| V356 | U437 | NR | 28 | "Nauru" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-520-AAD561896637 |
+| V357 | U438 | NR | 29 | "Nauru" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | DA9-520-7712ADC28009 DA9-520-B62CE190CF7E |
+| V358 | U439 | MP | 1 | "Northern Mariana Islands" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V359 | U440 | MP | 3 | "Northern Mariana Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V360 | U441 | MP | 4 | "Northern Mariana Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V361 | U442 | MP | 7 | "Northern Mariana Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-580-9502C550BFE4 DA9-580-AF1ED15FAD20 DA9-580-E72F612A2435 | – |
+| V362 | U443 | MP | 8 | "Northern Mariana Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V363 | U444 | MP | 11 | "Northern Mariana Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-580-397495969055 | – |
+| V364 | U445 | MP | 12 | "Northern Mariana Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V365 | U447 | MP | 20 | "Northern Mariana Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V366 | U448 | MP | 21 | "Northern Mariana Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V367 | U449 | MP | 22 | "Northern Mariana Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V368 | U450 | MP | 26 | "Northern Mariana Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-580-73AEE23BAC7F DA9-580-E74A1DBDB6DA DA9-580-F445B719930F DA9-580-FBE844E1E2F2 | – |
+| V369 | U452 | MP | 28 | "Northern Mariana Islands" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V370 | U453 | MP | 30 | "Northern Mariana Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V371 | U456 | PW | 5 | "Palau" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V372 | U457 | PW | 11 | "Palau" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-585-31A182184E66 | – |
+| V373 | U458 | PW | 20 | "Palau" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V374 | U459 | PW | 21 | "Palau" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V375 | U460 | PW | 22 | "Palau" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V376 | U461 | PW | 26 | "Palau" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-585-35D4D44B0E58 | DA8-585-9FDA686E1D78 |
+| V377 | U463 | PW | 28 | "Palau" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V378 | U464 | UM | 1 | "United States Minor Outlying Islands" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V379 | U465 | UM | 2 | "United States Minor Outlying Islands" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V380 | U466 | UM | 3 | "United States Minor Outlying Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V381 | U467 | UM | 4 | "United States Minor Outlying Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V382 | U468 | UM | 5 | "United States Minor Outlying Islands" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V383 | U469 | UM | 6 | "United States Minor Outlying Islands" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V384 | U470 | UM | 7 | "United States Minor Outlying Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V385 | U471 | UM | 8 | "United States Minor Outlying Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V386 | U472 | UM | 11 | "United States Minor Outlying Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V387 | U473 | UM | 12 | "United States Minor Outlying Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V388 | U474 | UM | 14 | "United States Minor Outlying Islands" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V389 | U475 | UM | 15 | "United States Minor Outlying Islands" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V390 | U476 | UM | 18 | "United States Minor Outlying Islands" drinking water quality supply desalination water safety plan filetype:pdf | – | – |
+| V391 | U477 | UM | 19 | "United States Minor Outlying Islands" building permit construction law town planning regulations filetype:pdf | – | – |
+| V392 | U478 | UM | 20 | "United States Minor Outlying Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V393 | U479 | UM | 21 | "United States Minor Outlying Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V394 | U480 | UM | 22 | "United States Minor Outlying Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V395 | U481 | UM | 23 | "United States Minor Outlying Islands" laws ordinances statute database gazette legislature filetype:pdf | – | – |
+| V396 | U482 | UM | 24 | "United States Minor Outlying Islands" official population housing statistics latest census data filetype:pdf | – | – |
+| V397 | U483 | UM | 25 | "United States Minor Outlying Islands" climate data risk weather meteorology filetype:pdf | – | DA9-581-F32B5D4045C9 |
+| V398 | U484 | UM | 26 | "United States Minor Outlying Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V399 | U485 | UM | 27 | "United States Minor Outlying Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V400 | U486 | UM | 28 | "United States Minor Outlying Islands" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V401 | U487 | UM | 30 | "United States Minor Outlying Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V402 | U489 | AS | 4 | "American Samoa" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V403 | U490 | AS | 5 | "American Samoa" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V404 | U491 | AS | 7 | "American Samoa" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V405 | U492 | AS | 8 | "American Samoa" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V406 | U493 | AS | 11 | "American Samoa" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-016-A5DAC42AE3CB | – |
+| V407 | U494 | AS | 12 | "American Samoa" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V408 | U495 | AS | 17 | "American Samoa" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-016-60D0A4A008D5 | DA9-016-E3BA21EF007F |
+| V409 | U496 | AS | 18 | "American Samoa" drinking water quality supply desalination water safety plan filetype:pdf | DA9-016-258E37CA1458 | DA9-016-45279255BBA8 |
+| V410 | U497 | AS | 19 | "American Samoa" building permit construction law town planning regulations filetype:pdf | – | – |
+| V411 | U498 | AS | 20 | "American Samoa" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V412 | U499 | AS | 21 | "American Samoa" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V413 | U500 | AS | 22 | "American Samoa" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V414 | U501 | AS | 26 | "American Samoa" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-016-471DC7A400D3 | – |
+| V415 | U502 | AS | 27 | "American Samoa" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V416 | U503 | AS | 28 | "American Samoa" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V417 | U504 | AS | 30 | "American Samoa" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V418 | U505 | CK | 3 | "Cook Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA8-184-A7980F8C00A5 DA9-184-293DBBAF3603 DA9-184-ECAC50083847 DA9-184-F8E7D83A7DC2 DX-184-7806DB9741A | – |
+| V419 | U506 | CK | 4 | "Cook Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V420 | U507 | CK | 11 | "Cook Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-184-036309B9E7BA | – |
+| V421 | U508 | CK | 20 | "Cook Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V422 | U509 | CK | 22 | "Cook Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V423 | U512 | NU | 3 | "Niue" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V424 | U513 | NU | 4 | "Niue" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V425 | U514 | NU | 11 | "Niue" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V426 | U515 | NU | 20 | "Niue" organising public events licensing permit application public gatherings safety filetype:pdf | – | DA9-570-AB882CF47C48 |
+| V427 | U516 | NU | 21 | "Niue" countering disinformation false information media integrity misinformation fact checking filetype:pdf | LD-570-EC97058A7415 | – |
+| V428 | U517 | NU | 22 | "Niue" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V429 | U518 | NU | 26 | "Niue" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA9-570-558F6774E074 DA9-570-EE93A7CC99CA SP-570-38336C219FA8 |
+| V430 | U520 | NU | 28 | "Niue" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V431 | U523 | PN | 3 | "Pitcairn" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V432 | U524 | PN | 4 | "Pitcairn" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V433 | U525 | PN | 5 | "Pitcairn" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V434 | U526 | PN | 7 | "Pitcairn" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V435 | U527 | PN | 8 | "Pitcairn" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V436 | U528 | PN | 11 | "Pitcairn" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V437 | U529 | PN | 12 | "Pitcairn" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V438 | U530 | PN | 13 | "Pitcairn" environment report nature management conservation protected areas filetype:pdf | DA9-612-F22E8096AE22 | – |
+| V439 | U531 | PN | 15 | "Pitcairn" emergency management disaster response preparedness emergency plan filetype:pdf | DA9-612-EC390670EEB4 | – |
+| V440 | U532 | PN | 18 | "Pitcairn" drinking water quality supply desalination water safety plan filetype:pdf | – | – |
+| V441 | U533 | PN | 19 | "Pitcairn" building permit construction law town planning regulations filetype:pdf | CT-612-524E5818DC | – |
+| V442 | U534 | PN | 20 | "Pitcairn" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V443 | U535 | PN | 21 | "Pitcairn" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V444 | U536 | PN | 22 | "Pitcairn" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V445 | U537 | PN | 26 | "Pitcairn" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V446 | U538 | PN | 27 | "Pitcairn" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V447 | U539 | PN | 28 | "Pitcairn" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V448 | U541 | PN | 30 | "Pitcairn" digital strategy digital government artificial intelligence public sector filetype:pdf | LA-612-E6BCA64B24AB LD-612-9A3E17E6B231 | – |
+| V449 | U542 | WS | 3 | "Samoa" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-882-D8A9231BCA71 DA9-882-ED4BD08A4E15 | – |
+| V450 | U543 | WS | 11 | "Samoa" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-882-0F2F0AB8A7A1 | – |
+| V451 | U544 | WS | 22 | "Samoa" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V452 | U546 | TK | 4 | "Tokelau" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V453 | U547 | TK | 5 | "Tokelau" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V454 | U548 | TK | 7 | "Tokelau" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V455 | U549 | TK | 11 | "Tokelau" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V456 | U550 | TK | 12 | "Tokelau" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V457 | U551 | TK | 20 | "Tokelau" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V458 | U552 | TK | 21 | "Tokelau" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V459 | U553 | TK | 22 | "Tokelau" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V460 | U554 | TK | 26 | "Tokelau" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-772-2B64E2231121 DA9-772-1E15CB4E4E62 DA9-772-A5E7EF50252D DX-772-27EC8F1461B |
+| V461 | U555 | TK | 28 | "Tokelau" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V462 | U556 | TK | 29 | "Tokelau" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | – |
+| V463 | U557 | TK | 30 | "Tokelau" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V464 | U558 | TO | 11 | "Tonga" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-776-8F58F5482031 | – |
+| V465 | U560 | TO | 20 | "Tonga" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V466 | U561 | TO | 22 | "Tonga" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V467 | U564 | TV | 5 | "Tuvalu" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-798-2BC73B5564D4 | – |
+| V468 | U565 | TV | 11 | "Tuvalu" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V469 | U566 | TV | 12 | "Tuvalu" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V470 | U567 | TV | 21 | "Tuvalu" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V471 | U568 | TV | 22 | "Tuvalu" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V472 | U569 | TV | 26 | "Tuvalu" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-798-E1CFF6BAF458 | DA9-798-863CEBE26107 DA9-798-CE5EF95987C6 |
+| V473 | U571 | TV | 28 | "Tuvalu" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V474 | U573 | DZ | 12 | "Algeria" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V475 | U574 | DZ | 21 | "Algeria" countering disinformation false information media integrity misinformation fact checking filetype:pdf | DA9-012-F3E54EC08E2F | DA9-012-01A191E10F65 DA9-012-31152550283E DA9-012-791EE6D77D69 DA9-012-8FFF991C6682 |
+| V476 | U575 | DZ | 22 | "Algeria" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-012-01A191E10F65 DA9-012-31152550283E DA9-012-791EE6D77D69 DA9-012-8FFF991C6682 |
+| V477 | U576 | DZ | 28 | "Algeria" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V478 | U578 | TN | 12 | "Tunisia" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V479 | U579 | TN | 21 | "Tunisia" countering disinformation false information media integrity misinformation fact checking filetype:pdf | DA9-788-02E96B3C8C6E | DA9-788-3458ECAC2697 DA9-788-3D7369D40482 |
+| V480 | U580 | TN | 28 | "Tunisia" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V481 | U583 | KM | 11 | "Comoros" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-174-AD0EBE4D43BD | – |
+| V482 | U584 | KM | 20 | "Comoros" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V483 | U585 | KM | 22 | "Comoros" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V484 | U586 | KM | 27 | "Comoros" workplace health and safety at work legislation occupational safety regulations filetype:pdf | RG-174-79C8829C734D | – |
+| V485 | U587 | KM | 28 | "Comoros" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-174-81E12E8A741C |
+| V486 | U589 | DJ | 7 | "Djibouti" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-262-4BEE6819D53F DA9-262-77B6835502E8 | – |
+| V487 | U590 | DJ | 22 | "Djibouti" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-262-0E23B8AD9AB5 DA9-262-2FE8DBA6812B DA9-262-7352F0E12816 DA9-262-C32CDF92C747 |
+| V488 | U591 | DJ | 28 | "Djibouti" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA8-262-ED4122F449A2 | – |
+| V489 | U592 | TF | 1 | "French Southern Territories" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | LD-260-DF32BDDEE81B | – |
+| V490 | U593 | TF | 2 | "French Southern Territories" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V491 | U594 | TF | 3 | "French Southern Territories" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V492 | U595 | TF | 4 | "French Southern Territories" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V493 | U596 | TF | 5 | "French Southern Territories" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V494 | U597 | TF | 6 | "French Southern Territories" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V495 | U598 | TF | 7 | "French Southern Territories" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V496 | U599 | TF | 8 | "French Southern Territories" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V497 | U600 | TF | 11 | "French Southern Territories" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V498 | U601 | TF | 12 | "French Southern Territories" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V499 | U602 | TF | 14 | "French Southern Territories" ministry public health statistics annual health strategy services filetype:pdf | – | DA9-260-55D3956FCFB5 |
+| V500 | U603 | TF | 18 | "French Southern Territories" drinking water quality supply desalination water safety plan filetype:pdf | – | – |
+| V501 | U604 | TF | 19 | "French Southern Territories" building permit construction law town planning regulations filetype:pdf | – | – |
+| V502 | U605 | TF | 20 | "French Southern Territories" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V503 | U606 | TF | 21 | "French Southern Territories" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V504 | U607 | TF | 22 | "French Southern Territories" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V505 | U608 | TF | 26 | "French Southern Territories" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V506 | U609 | TF | 27 | "French Southern Territories" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V507 | U610 | TF | 28 | "French Southern Territories" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V508 | U611 | TF | 30 | "French Southern Territories" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V509 | U612 | MG | 5 | "Madagascar" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-450-BAD7F3C89AA9 | – |
+| V510 | U613 | YT | 4 | "Mayotte" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V511 | U614 | YT | 6 | "Mayotte" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V512 | U615 | YT | 7 | "Mayotte" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-175-10A5754097BA DA9-175-8590346A89EB DA9-175-91CCACF1DE67 DA9-175-E2BC706EC8E5 | – |
+| V513 | U616 | YT | 8 | "Mayotte" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V514 | U617 | YT | 11 | "Mayotte" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V515 | U619 | YT | 19 | "Mayotte" building permit construction law town planning regulations filetype:pdf | DA9-175-D5FBEFE24D2F | – |
+| V516 | U620 | YT | 22 | "Mayotte" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V517 | U621 | YT | 27 | "Mayotte" workplace health and safety at work legislation occupational safety regulations filetype:pdf | DA9-175-7928B65035E1 | – |
+| V518 | U622 | YT | 28 | "Mayotte" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V519 | U624 | YT | 30 | "Mayotte" digital strategy digital government artificial intelligence public sector filetype:pdf | DA9-175-1A02B1A66A07 | – |
+| V520 | U625 | RE | 3 | "Réunion" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V521 | U626 | RE | 4 | "Réunion" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V522 | U627 | RE | 6 | "Réunion" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V523 | U628 | RE | 7 | "Réunion" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-638-1ED660E06D0F DA9-638-409AB302C34E DA9-638-A7A344CAF023 | – |
+| V524 | U629 | RE | 8 | "Réunion" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V525 | U630 | RE | 11 | "Réunion" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-638-6F9A5830E552 | – |
+| V526 | U631 | RE | 14 | "Réunion" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V527 | U632 | RE | 21 | "Réunion" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V528 | U633 | RE | 22 | "Réunion" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V529 | U634 | RE | 23 | "Réunion" laws ordinances statute database gazette legislature filetype:pdf | DA9-638-A625252AFDAC | – |
+| V530 | U635 | RE | 28 | "Réunion" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V531 | U636 | CM | 27 | "Cameroon" workplace health and safety at work legislation occupational safety regulations filetype:pdf | DA8-120-0FB956DAE46A | – |
+| V532 | U637 | CM | 28 | "Cameroon" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-120-D6D7A8489F0A |
+| V533 | U638 | CF | 11 | "Central African Republic" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-140-E997D0A62185 | – |
+| V534 | U639 | CF | 20 | "Central African Republic" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V535 | U640 | CF | 22 | "Central African Republic" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-140-78B21B09F67D DA9-140-96C8B5F083D7 DA9-140-B90476956046 DA9-140-F0B3A0E6A84E |
+| V536 | U641 | CF | 28 | "Central African Republic" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V537 | U643 | TD | 11 | "Chad" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-148-C2501B2EAADD | – |
+| V538 | U644 | TD | 20 | "Chad" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V539 | U645 | TD | 22 | "Chad" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-148-08FBEEA4208A DA9-148-2607DB3F77FB DA9-148-A6F393F9D6E0 DA9-148-BD8C78526ABD |
+| V540 | U646 | TD | 27 | "Chad" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V541 | U650 | CG | 12 | "Congo" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V542 | U651 | CG | 22 | "Congo" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V543 | U652 | CG | 26 | "Congo" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-178-737438F8CFDF DA9-178-DCC770D8D3E5 | – |
+| V544 | U653 | CG | 28 | "Congo" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V545 | U654 | CD | 5 | "Democratic Republic of the Congo" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V546 | U656 | CD | 12 | "Democratic Republic of the Congo" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V547 | U657 | CD | 26 | "Democratic Republic of the Congo" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-180-5D638F35F5DD |
+| V548 | U658 | CD | 28 | "Democratic Republic of the Congo" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DX-180-F2493FFEDB0 | – |
+| V549 | U659 | GA | 5 | "Gabon" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-266-46B144068EA1 | DA9-266-25BD8188CEFD DA9-266-3D6F1F0DA631 |
+| V550 | U663 | BJ | 22 | "Benin" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-204-182F209FA643 DA9-204-554AE5F57BB3 DA9-204-9EEDD79CFDC7 DA9-204-A805EED9C9C4 |
+| V551 | U664 | BJ | 28 | "Benin" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA8-204-7157C14B312F | – |
+| V552 | U665 | BF | 5 | "Burkina Faso" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-854-B071F84B7335 | – |
+| V553 | U666 | BF | 22 | "Burkina Faso" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-854-306D25BD74B1 DA9-854-C2444D5745A4 DA9-854-F02680CA5C46 DA9-854-F66F84263199 |
+| V554 | U667 | BF | 26 | "Burkina Faso" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-854-618609353C41 | DA9-854-995E2CE997C7 |
+| V555 | U668 | CI | 4 | "Côte d'Ivoire" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V556 | U670 | CI | 22 | "Côte d'Ivoire" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-384-55E4CB180373 DA9-384-615FC2662F0C DA9-384-73BC964ED0BA DA9-384-C41DD9AAD9A6 |
+| V557 | U671 | CI | 28 | "Côte d'Ivoire" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-384-66A9B6BED984 |
+| V558 | U673 | GN | 5 | "Guinea" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V559 | U674 | GN | 11 | "Guinea" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-324-8D424E11D777 | – |
+| V560 | U675 | GN | 20 | "Guinea" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V561 | U676 | GN | 22 | "Guinea" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-324-6C1A6D688186 DA9-324-B1AD92250619 DA9-324-F95FF3B3542B |
+| V562 | U677 | GN | 28 | "Guinea" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA9-324-DEEADFC90F37 | – |
+| V563 | U679 | ML | 5 | "Mali" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V564 | U680 | ML | 22 | "Mali" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-466-66C34E537AE8 DA9-466-B67A7D448414 DA9-466-C7F252D5189E DA9-466-DE25C538799B |
+| V565 | U682 | NE | 5 | "Niger" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V566 | U684 | NE | 11 | "Niger" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-562-FEDEBA71A5BA | – |
+| V567 | U685 | NE | 20 | "Niger" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V568 | U686 | NE | 22 | "Niger" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-562-666249361C2A DA9-562-88625F3F51AC DA9-562-9CB4C40BC554 DA9-562-A7B9A41B85AE |
+| V569 | U688 | SN | 11 | "Senegal" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-686-2451BE0263CF | – |
+| V570 | U689 | SN | 20 | "Senegal" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V571 | U690 | SN | 22 | "Senegal" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-686-0068AF8BCBC1 DA9-686-0EF093619AAD DA9-686-1B6A70F1CC9D DA9-686-F049862195CC |
+| V572 | U694 | TG | 22 | "Togo" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-768-621724E000BA DA9-768-A9CF0F0A5CF8 DA9-768-C732F2C7E9AA DA9-768-D6939C8D4FD6 |
+| V573 | U696 | GP | 4 | "Guadeloupe" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V574 | U697 | GP | 6 | "Guadeloupe" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V575 | U698 | GP | 7 | "Guadeloupe" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-312-47017E86453A DA9-312-AD1E2514A2CA DA9-312-C0D3722D8233 DA9-312-F2787E8634E4 | – |
+| V576 | U699 | GP | 8 | "Guadeloupe" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V577 | U700 | GP | 11 | "Guadeloupe" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V578 | U701 | GP | 22 | "Guadeloupe" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V579 | U702 | GP | 27 | "Guadeloupe" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V580 | U704 | GP | 30 | "Guadeloupe" digital strategy digital government artificial intelligence public sector filetype:pdf | DA9-312-BE70B54B29AC DA9-312-BF6A90C35097 DA9-312-F62B8CACCA0C | DA9-312-D61997A5C65A |
+| V581 | U705 | HT | 11 | "Haiti" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-332-70F68AF0C0A2 | – |
+| V582 | U706 | HT | 22 | "Haiti" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V583 | U707 | HT | 27 | "Haiti" workplace health and safety at work legislation occupational safety regulations filetype:pdf | DA9-332-35A1C006619A | – |
+| V584 | U709 | MQ | 3 | "Martinique" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V585 | U710 | MQ | 4 | "Martinique" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V586 | U711 | MQ | 6 | "Martinique" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V587 | U712 | MQ | 7 | "Martinique" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-474-2E447C39D9E0 DA9-474-5B932F487B36 DA9-474-F4507B74E5D9 | – |
+| V588 | U714 | MQ | 11 | "Martinique" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V589 | U716 | MQ | 19 | "Martinique" building permit construction law town planning regulations filetype:pdf | – | – |
+| V590 | U717 | MQ | 20 | "Martinique" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V591 | U718 | MQ | 21 | "Martinique" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V592 | U719 | MQ | 22 | "Martinique" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V593 | U720 | MQ | 28 | "Martinique" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V594 | U722 | MQ | 30 | "Martinique" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V595 | U723 | BL | 1 | "Saint Barthélemy" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V596 | U724 | BL | 4 | "Saint Barthélemy" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V597 | U725 | BL | 7 | "Saint Barthélemy" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-652-B3F656D85D96 DA9-652-BF50E4A6E361 DA9-652-F1BDC7864C5C DA9-652-FB659FB66FE6 | DA9-652-064C0390CAE0 |
+| V598 | U726 | BL | 8 | "Saint Barthélemy" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V599 | U727 | BL | 11 | "Saint Barthélemy" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V600 | U728 | BL | 13 | "Saint Barthélemy" environment report nature management conservation protected areas filetype:pdf | – | – |
+| V601 | U729 | BL | 14 | "Saint Barthélemy" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V602 | U730 | BL | 17 | "Saint Barthélemy" imports trade profile statistics ports goods freight logistics filetype:pdf | CT-652-F1E1CCFCA1 | – |
+| V603 | U731 | BL | 18 | "Saint Barthélemy" drinking water quality supply desalination water safety plan filetype:pdf | – | DA9-652-E157543AEF47 |
+| V604 | U732 | BL | 19 | "Saint Barthélemy" building permit construction law town planning regulations filetype:pdf | – | – |
+| V605 | U733 | BL | 21 | "Saint Barthélemy" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V606 | U734 | BL | 22 | "Saint Barthélemy" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V607 | U735 | BL | 27 | "Saint Barthélemy" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V608 | U736 | BL | 28 | "Saint Barthélemy" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V609 | U737 | BL | 30 | "Saint Barthélemy" digital strategy digital government artificial intelligence public sector filetype:pdf | – | DA9-652-064C0390CAE0 |
+| V610 | U738 | MF | 1 | "Saint Martin" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V611 | U739 | MF | 3 | "Saint Martin" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-663-20B9F164D1F3 DA9-663-D42597FC3EBC | – |
+| V612 | U740 | MF | 4 | "Saint Martin" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V613 | U741 | MF | 6 | "Saint Martin" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V614 | U742 | MF | 7 | "Saint Martin" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-663-1687D3BB073F DA9-663-2C658E7E36C0 DA9-663-A65D7AE57149 DA9-663-DC9159C341E4 DA9-663-EC79FEC3704B | – |
+| V615 | U743 | MF | 8 | "Saint Martin" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V616 | U744 | MF | 11 | "Saint Martin" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V617 | U745 | MF | 14 | "Saint Martin" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V618 | U746 | MF | 17 | "Saint Martin" imports trade profile statistics ports goods freight logistics filetype:pdf | – | DA9-663-8124C68EC620 |
+| V619 | U747 | MF | 19 | "Saint Martin" building permit construction law town planning regulations filetype:pdf | DA9-663-1840A944451E DA9-663-1B49F2056BBD DA9-663-58A9F9FE1490 DA9-663-5F2CC6C7DB8F DA9-663-E8FEFEB3E62B | – |
+| V620 | U748 | MF | 21 | "Saint Martin" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V621 | U749 | MF | 22 | "Saint Martin" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V622 | U751 | MF | 27 | "Saint Martin" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V623 | U752 | MF | 30 | "Saint Martin" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V624 | U753 | GF | 3 | "French Guiana" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V625 | U754 | GF | 4 | "French Guiana" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V626 | U755 | GF | 6 | "French Guiana" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V627 | U756 | GF | 7 | "French Guiana" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V628 | U757 | GF | 8 | "French Guiana" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V629 | U758 | GF | 11 | "French Guiana" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V630 | U759 | GF | 14 | "French Guiana" ministry public health statistics annual health strategy services filetype:pdf | DA9-254-481F2F1A5E9B DA9-254-9C5F7EE0FBA8 | – |
+| V631 | U760 | GF | 19 | "French Guiana" building permit construction law town planning regulations filetype:pdf | – | – |
+| V632 | U761 | GF | 21 | "French Guiana" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V633 | U762 | GF | 22 | "French Guiana" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V634 | U763 | GF | 27 | "French Guiana" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V635 | U764 | GF | 28 | "French Guiana" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V636 | U766 | PM | 3 | "Saint Pierre and Miquelon" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V637 | U767 | PM | 4 | "Saint Pierre and Miquelon" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V638 | U768 | PM | 6 | "Saint Pierre and Miquelon" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V639 | U769 | PM | 7 | "Saint Pierre and Miquelon" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-666-072BC16C2DBA DA9-666-C8123480401B | – |
+| V640 | U770 | PM | 8 | "Saint Pierre and Miquelon" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V641 | U771 | PM | 11 | "Saint Pierre and Miquelon" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V642 | U772 | PM | 12 | "Saint Pierre and Miquelon" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V643 | U773 | PM | 14 | "Saint Pierre and Miquelon" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V644 | U774 | PM | 21 | "Saint Pierre and Miquelon" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V645 | U775 | PM | 22 | "Saint Pierre and Miquelon" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V646 | U776 | PM | 23 | "Saint Pierre and Miquelon" laws ordinances statute database gazette legislature filetype:pdf | – | – |
+| V647 | U777 | PM | 25 | "Saint Pierre and Miquelon" climate data risk weather meteorology filetype:pdf | – | – |
+| V648 | U778 | PM | 26 | "Saint Pierre and Miquelon" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | LD-666-0B4EF79E9A00 |
+| V649 | U780 | PM | 30 | "Saint Pierre and Miquelon" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V650 | U782 | BE | 12 | "Belgium" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V651 | U783 | BE | 19 | "Belgium" building permit construction law town planning regulations filetype:pdf | – | – |
+| V652 | U784 | BE | 22 | "Belgium" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V653 | U785 | BE | 26 | "Belgium" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-056-2D9D4C80A092 DA9-056-524D9C6F9954 | DA9-056-1460BF49EA5C |
+| V654 | U786 | BE | 28 | "Belgium" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA9-056-7FB6B598B9EF | – |
+| V655 | U788 | LU | 12 | "Luxembourg" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | DA9-442-A29AF83642C0 | – |
+| V656 | U789 | LU | 22 | "Luxembourg" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V657 | U790 | LU | 26 | "Luxembourg" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-442-35B9B21ABC84 DA9-442-BE4D65506B8D | – |
+| V658 | U794 | MC | 17 | "Monaco" imports trade profile statistics ports goods freight logistics filetype:pdf | – | – |
+| V659 | U795 | MC | 19 | "Monaco" building permit construction law town planning regulations filetype:pdf | – | – |
+| V660 | U796 | MC | 27 | "Monaco" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V661 | U797 | MC | 28 | "Monaco" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V662 | U798 | MC | 29 | "Monaco" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | – |
+| V663 | U799 | NC | 4 | "New Caledonia" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V664 | U800 | NC | 7 | "New Caledonia" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | DA9-540-4D0973705A5A |
+| V665 | U801 | NC | 11 | "New Caledonia" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V666 | U802 | NC | 12 | "New Caledonia" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V667 | U803 | NC | 19 | "New Caledonia" building permit construction law town planning regulations filetype:pdf | – | – |
+| V668 | U804 | NC | 21 | "New Caledonia" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V669 | U805 | NC | 22 | "New Caledonia" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V670 | U806 | NC | 26 | "New Caledonia" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | SP-540-E6DA5EF2BC46 |
+| V671 | U808 | NC | 30 | "New Caledonia" digital strategy digital government artificial intelligence public sector filetype:pdf | DA9-540-103AD74D0288 DA9-540-5C5742DCFB20 | – |
+| V672 | U809 | PF | 4 | "French Polynesia" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V673 | U810 | PF | 6 | "French Polynesia" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V674 | U811 | PF | 7 | "French Polynesia" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V675 | U812 | PF | 11 | "French Polynesia" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V676 | U813 | PF | 12 | "French Polynesia" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V677 | U814 | PF | 21 | "French Polynesia" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V678 | U815 | PF | 22 | "French Polynesia" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V679 | U816 | PF | 26 | "French Polynesia" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-258-68ADE7F3388D DA9-258-EB2AC3AAC11C | SP-258-F92D0637F427 |
+| V680 | U817 | PF | 28 | "French Polynesia" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V681 | U819 | PF | 30 | "French Polynesia" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V682 | U820 | WF | 4 | "Wallis and Futuna Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V683 | U821 | WF | 6 | "Wallis and Futuna Islands" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V684 | U822 | WF | 7 | "Wallis and Futuna Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V685 | U823 | WF | 11 | "Wallis and Futuna Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V686 | U824 | WF | 14 | "Wallis and Futuna Islands" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V687 | U825 | WF | 20 | "Wallis and Futuna Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V688 | U826 | WF | 21 | "Wallis and Futuna Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V689 | U827 | WF | 22 | "Wallis and Futuna Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V690 | U828 | WF | 26 | "Wallis and Futuna Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | SP-876-A9D04EA3342E |
+| V691 | U829 | WF | 27 | "Wallis and Futuna Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V692 | U831 | WF | 30 | "Wallis and Futuna Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | DA9-876-6B7F984E9B4A DA9-876-AC3432974220 | – |
+| V693 | U833 | GQ | 11 | "Equatorial Guinea" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-226-40BBD923AA8A | – |
+| V694 | U834 | GQ | 12 | "Equatorial Guinea" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V695 | U836 | GQ | 21 | "Equatorial Guinea" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-226-08135E69441E DA9-226-2F86C68C9EEE DA9-226-79F9087FA789 DA9-226-A5F87D01EBCA |
+| V696 | U837 | GQ | 22 | "Equatorial Guinea" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-226-08135E69441E DA9-226-2F86C68C9EEE DA9-226-79F9087FA789 DA9-226-A5F87D01EBCA |
+| V697 | U838 | GQ | 26 | "Equatorial Guinea" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-226-4F602799EFA2 |
+| V698 | U839 | GQ | 27 | "Equatorial Guinea" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V699 | U840 | GQ | 28 | "Equatorial Guinea" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA8-226-AFCA83531732 | – |
+| V700 | U843 | CU | 7 | "Cuba" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V701 | U846 | CU | 21 | "Cuba" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-192-67AA501CF0A2 |
+| V702 | U847 | CU | 22 | "Cuba" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V703 | U848 | CU | 26 | "Cuba" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V704 | U849 | CU | 27 | "Cuba" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V705 | U850 | CU | 28 | "Cuba" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-192-E0888822C4A6 |
+| V706 | U852 | DO | 20 | "Dominican Republic" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V707 | U853 | PR | 5 | "Puerto Rico" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V708 | U854 | PR | 7 | "Puerto Rico" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V709 | U855 | PR | 8 | "Puerto Rico" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V710 | U856 | PR | 11 | "Puerto Rico" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-630-0CCDB4871047 | DA9-630-51AF83F2A05B |
+| V711 | U857 | PR | 20 | "Puerto Rico" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V712 | U860 | SV | 4 | "El Salvador" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V713 | U861 | SV | 5 | "El Salvador" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V714 | U863 | SV | 11 | "El Salvador" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-222-609369D46CC0 | – |
+| V715 | U864 | SV | 21 | "El Salvador" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V716 | U865 | SV | 22 | "El Salvador" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V717 | U867 | GT | 22 | "Guatemala" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-320-2B0338737D36 |
+| V718 | U869 | HN | 19 | "Honduras" building permit construction law town planning regulations filetype:pdf | – | DA9-340-3847B0E98B62 |
+| V719 | U870 | HN | 20 | "Honduras" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V720 | U871 | NI | 5 | "Nicaragua" business licence register companies incorporation "companies" registry legislation filetype:pdf | LD-558-E59FAD82BCDB | DA9-558-DCBE54CDE81C |
+| V721 | U873 | NI | 11 | "Nicaragua" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-558-D9EA95E3B7ED | – |
+| V722 | U874 | NI | 21 | "Nicaragua" countering disinformation false information media integrity misinformation fact checking filetype:pdf | DA9-558-17E73EA50EA1 | – |
+| V723 | U875 | NI | 28 | "Nicaragua" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-558-D6E7411A49EA |
+| V724 | U877 | PA | 22 | "Panama" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V725 | U878 | AR | 26 | "Argentina" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-032-97E41B7D55FE | – |
+| V726 | U881 | CO | 10 | "Colombia" ports shipping marine harbour authority nautical maritime safety filetype:pdf | – | – |
+| V727 | U883 | PY | 5 | "Paraguay" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-600-7054F89299C9 | DA9-600-FA95A72EC987 |
+| V728 | U886 | PY | 28 | "Paraguay" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-600-A4F56748EDA0 |
+| V729 | U887 | UY | 5 | "Uruguay" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V730 | U888 | UY | 26 | "Uruguay" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V731 | U891 | VE | 11 | "Venezuela" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-862-924B61851204 | – |
+| V732 | U892 | VE | 21 | "Venezuela" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA8-862-E6978B734507 |
+| V733 | U893 | VE | 22 | "Venezuela" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V734 | U894 | VE | 24 | "Venezuela" official population housing statistics latest census data filetype:pdf | – | – |
+| V735 | U895 | VE | 26 | "Venezuela" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V736 | U896 | VE | 28 | "Venezuela" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA8-862-FD8EDF953646 | – |
+| V737 | U898 | MZ | 22 | "Mozambique" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V738 | U899 | MZ | 28 | "Mozambique" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-508-5CF126DEF108 |
+| V739 | U900 | AO | 12 | "Angola" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V740 | U901 | AO | 20 | "Angola" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V741 | U902 | AO | 22 | "Angola" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-024-2C0ED6789642 DA9-024-C723DFCB0796 |
+| V742 | U904 | ST | 3 | "Sao Tome and Principe" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-678-DD715D9711A8 | DA9-678-677B909C2D54 |
+| V743 | U906 | ST | 11 | "Sao Tome and Principe" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V744 | U907 | ST | 19 | "Sao Tome and Principe" building permit construction law town planning regulations filetype:pdf | DA8-678-437307E2A2D0 | – |
+| V745 | U908 | ST | 21 | "Sao Tome and Principe" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V746 | U909 | ST | 22 | "Sao Tome and Principe" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V747 | U910 | ST | 26 | "Sao Tome and Principe" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-678-2CD247EC6561 DX-678-FACA03A3C16 |
+| V748 | U911 | ST | 27 | "Sao Tome and Principe" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V749 | U912 | ST | 28 | "Sao Tome and Principe" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V750 | U913 | ST | 29 | "Sao Tome and Principe" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | – |
+| V751 | U914 | CV | 3 | "Cabo Verde" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-132-7FED855F24A9 DA9-132-A19AF2616E92 | – |
+| V752 | U915 | CV | 5 | "Cabo Verde" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V753 | U916 | CV | 6 | "Cabo Verde" legal system judiciary laws court legislation ordinances justice filetype:pdf | DA9-132-682959A94C01 | – |
+| V754 | U917 | CV | 11 | "Cabo Verde" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-132-54AF9888D67D | – |
+| V755 | U918 | CV | 19 | "Cabo Verde" building permit construction law town planning regulations filetype:pdf | – | – |
+| V756 | U919 | CV | 20 | "Cabo Verde" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V757 | U920 | CV | 22 | "Cabo Verde" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V758 | U921 | GW | 11 | "Guinea-Bissau" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-624-9648327309E8 | – |
+| V759 | U922 | GW | 12 | "Guinea-Bissau" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V760 | U923 | GW | 22 | "Guinea-Bissau" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V761 | U924 | GW | 27 | "Guinea-Bissau" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | DA9-624-89A5DDD2EF8E |
+| V762 | U927 | TL | 11 | "Timor-Leste" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-626-9648E3D25CE0 | – |
+| V763 | U928 | TL | 21 | "Timor-Leste" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V764 | U929 | PT | 26 | "Portugal" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-620-9590558ADCA7 | – |
+| V765 | U931 | LY | 20 | "Libya" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V766 | U932 | LY | 26 | "Libya" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-434-D122ABE439D3 DA9-434-F54D4E7FF515 | – |
+| V767 | U933 | SD | 21 | "Sudan" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-729-3492FDCEC3F3 DA9-729-49842C06D502 DA9-729-4BED2F8D429C DA9-729-7E187021DDC1 DA9-729-8CA75C2E81EC |
+| V768 | U934 | SD | 28 | "Sudan" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V769 | U936 | EH | 2 | "Western Sahara" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V770 | U937 | EH | 3 | "Western Sahara" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-732-05F6B8DE5687 | – |
+| V771 | U938 | EH | 4 | "Western Sahara" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V772 | U939 | EH | 5 | "Western Sahara" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V773 | U940 | EH | 6 | "Western Sahara" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V774 | U941 | EH | 7 | "Western Sahara" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V775 | U942 | EH | 8 | "Western Sahara" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | DA9-732-84601C777D85 |
+| V776 | U943 | EH | 11 | "Western Sahara" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V777 | U944 | EH | 12 | "Western Sahara" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V778 | U945 | EH | 13 | "Western Sahara" environment report nature management conservation protected areas filetype:pdf | DA9-732-67403DF4EDB2 | – |
+| V779 | U946 | EH | 14 | "Western Sahara" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V780 | U947 | EH | 15 | "Western Sahara" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V781 | U948 | EH | 18 | "Western Sahara" drinking water quality supply desalination water safety plan filetype:pdf | – | – |
+| V782 | U949 | EH | 19 | "Western Sahara" building permit construction law town planning regulations filetype:pdf | – | – |
+| V783 | U950 | EH | 20 | "Western Sahara" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V784 | U951 | EH | 21 | "Western Sahara" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V785 | U952 | EH | 22 | "Western Sahara" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V786 | U953 | EH | 26 | "Western Sahara" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA8-732-64BDE9D9BB10 |
+| V787 | U954 | EH | 27 | "Western Sahara" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V788 | U955 | EH | 28 | "Western Sahara" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V789 | U957 | EH | 30 | "Western Sahara" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V790 | U959 | MR | 28 | "Mauritania" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-478-B13DFC91DCE7 |
+| V791 | U960 | BH | 22 | "Bahrain" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-048-3AAC4EA93507 DA9-048-67DC7CF399E6 DA9-048-7BEFEA1AB1FE DA9-048-B5BE9043E59D |
+| V792 | U961 | BH | 26 | "Bahrain" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-048-0B5FF8F61B59 DA9-048-F026944FDC7C | – |
+| V793 | U962 | BH | 28 | "Bahrain" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V794 | U963 | IQ | 5 | "Iraq" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-368-5EFCDFD013B1 DA9-368-790D8EE5E325 DA9-368-A5148511CF9E | – |
+| V795 | U965 | JO | 12 | "Jordan" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V796 | U968 | KW | 11 | "Kuwait" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-414-BB2E24BFC60E | – |
+| V797 | U969 | KW | 12 | "Kuwait" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V798 | U970 | KW | 19 | "Kuwait" building permit construction law town planning regulations filetype:pdf | DA8-414-766EC0031C0D | DA9-414-0695C7245658 |
+| V799 | U971 | KW | 21 | "Kuwait" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-414-0F160A852B11 DA9-414-93C0BE58AD5E DA9-414-CC43B8A849DA DA9-414-D2F9CFB3AAB8 |
+| V800 | U972 | KW | 22 | "Kuwait" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-414-0F160A852B11 DA9-414-93C0BE58AD5E DA9-414-CC43B8A849DA DA9-414-D2F9CFB3AAB8 |
+| V801 | U974 | LB | 3 | "Lebanon" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-422-3D2D73F76FAE | – |
+| V802 | U975 | LB | 11 | "Lebanon" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-422-191821E2A3FD | – |
+| V803 | U976 | LB | 26 | "Lebanon" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-422-5553C0D8967D | – |
+| V804 | U977 | OM | 12 | "Oman" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V805 | U978 | OM | 21 | "Oman" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-512-02BAA037EECC DA9-512-4F1D41B71386 DA9-512-558F37DAD47F DA9-512-D0BEB904A2EE |
+| V806 | U979 | OM | 22 | "Oman" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-512-02BAA037EECC DA9-512-4F1D41B71386 DA9-512-558F37DAD47F DA9-512-D0BEB904A2EE |
+| V807 | U980 | OM | 26 | "Oman" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-512-C42DA242FAF1 DA9-512-DBC71519FEF1 DA9-512-EB68A49A4EDE | – |
+| V808 | U983 | QA | 12 | "Qatar" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V809 | U985 | QA | 21 | "Qatar" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-634-00489DD4B631 DA9-634-8C3E1EC874FB DA9-634-B016A48EA2B7 DA9-634-BB4B8008BC54 |
+| V810 | U986 | QA | 26 | "Qatar" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-634-2A120174CCE3 DA9-634-428C4BD6D748 DA9-634-F727FA897B66 | DA9-634-312C1447B872 |
+| V811 | U988 | PS | 3 | "Palestine" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-275-7650C1160118 | DA9-275-1A4297CBC991 |
+| V812 | U989 | PS | 4 | "Palestine" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V813 | U990 | PS | 5 | "Palestine" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-275-4D9F935971D5 | – |
+| V814 | U992 | PS | 11 | "Palestine" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-275-2DA113337D78 | – |
+| V815 | U993 | PS | 26 | "Palestine" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-275-28474B740D49 | DA9-275-236BCB26E5AD |
+| V816 | U994 | PS | 28 | "Palestine" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-275-AF6921E9A6F5 |
+| V817 | U995 | SY | 3 | "Syria" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-760-71F3094EC099 | – |
+| V818 | U996 | SY | 5 | "Syria" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V819 | U997 | SY | 10 | "Syria" ports shipping marine harbour authority nautical maritime safety filetype:pdf | – | – |
+| V820 | U998 | SY | 24 | "Syria" official population housing statistics latest census data filetype:pdf | – | – |
+| V821 | U999 | SY | 26 | "Syria" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA9-275-236BCB26E5AD |
+| V822 | U1000 | SY | 28 | "Syria" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V823 | U1001 | AE | 22 | "United Arab Emirates" media literacy verification journalism fact checker initiative news literacy filetype:pdf | DA9-784-95BED256295D | – |
+| V824 | U1002 | AE | 26 | "United Arab Emirates" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-784-969E6D6B303D | – |
+| V825 | U1004 | YE | 11 | "Yemen" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-887-8937DD40BBB2 | – |
+| V826 | U1005 | YE | 21 | "Yemen" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V827 | U1006 | YE | 26 | "Yemen" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-887-0E858B6C2E5F | DA9-275-236BCB26E5AD |
+| V828 | U1008 | NL | 26 | "Netherlands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-528-61BF8E2A1E1C DA9-528-6A3031C68392 DA9-528-F9C46A73DE38 | – |
+| V829 | U1011 | AW | 4 | "Aruba" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V830 | U1012 | AW | 8 | "Aruba" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V831 | U1013 | AW | 11 | "Aruba" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-533-861252CB59BF | – |
+| V832 | U1014 | AW | 18 | "Aruba" drinking water quality supply desalination water safety plan filetype:pdf | – | DA9-533-1F0E8990F029 |
+| V833 | U1015 | AW | 20 | "Aruba" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V834 | U1016 | AW | 22 | "Aruba" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V835 | U1017 | AW | 24 | "Aruba" official population housing statistics latest census data filetype:pdf | – | – |
+| V836 | U1018 | AW | 27 | "Aruba" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V837 | U1019 | AW | 28 | "Aruba" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V838 | U1020 | BQ | 2 | "Bonaire" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V839 | U1021 | BQ | 4 | "Bonaire" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V840 | U1022 | BQ | 6 | "Bonaire" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V841 | U1023 | BQ | 7 | "Bonaire" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | DA9-535-5C81BA8932A9 | – |
+| V842 | U1024 | BQ | 8 | "Bonaire" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V843 | U1025 | BQ | 11 | "Bonaire" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V844 | U1026 | BQ | 13 | "Bonaire" environment report nature management conservation protected areas filetype:pdf | – | – |
+| V845 | U1027 | BQ | 17 | "Bonaire" imports trade profile statistics ports goods freight logistics filetype:pdf | – | DA9-535-C9226EABA36F |
+| V846 | U1028 | BQ | 19 | "Bonaire" building permit construction law town planning regulations filetype:pdf | – | – |
+| V847 | U1029 | BQ | 20 | "Bonaire" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V848 | U1030 | BQ | 21 | "Bonaire" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V849 | U1031 | BQ | 22 | "Bonaire" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V850 | U1032 | BQ | 24 | "Bonaire" official population housing statistics latest census data filetype:pdf | – | – |
+| V851 | U1033 | BQ | 27 | "Bonaire" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V852 | U1034 | BQ | 28 | "Bonaire" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V853 | U1035 | BQ | 30 | "Bonaire" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V854 | U1037 | CW | 3 | "Curaçao" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | DA9-531-0AFC45EFE009 | – |
+| V855 | U1038 | CW | 4 | "Curaçao" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V856 | U1039 | CW | 6 | "Curaçao" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | DA9-531-06B759CCF20E |
+| V857 | U1040 | CW | 8 | "Curaçao" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V858 | U1041 | CW | 11 | "Curaçao" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-531-FD9994484F9F | – |
+| V859 | U1042 | CW | 12 | "Curaçao" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V860 | U1044 | CW | 19 | "Curaçao" building permit construction law town planning regulations filetype:pdf | – | – |
+| V861 | U1045 | CW | 21 | "Curaçao" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V862 | U1046 | CW | 26 | "Curaçao" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-531-BC25FA9C1D2C DX-531-36DE37BB1D1 | – |
+| V863 | U1047 | CW | 27 | "Curaçao" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V864 | U1051 | SR | 11 | "Suriname" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA8-740-153F103C7FB9 DA9-740-A76CB0EC6829 | – |
+| V865 | U1052 | SR | 21 | "Suriname" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V866 | U1053 | SR | 28 | "Suriname" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA9-740-457A7A2A6918 | – |
+| V867 | U1054 | AT | 26 | "Austria" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-040-1F177BE8A26A DA9-040-2CC98E15B3E0 DA9-040-50DF4EA47BF3 DA9-040-9399E268D1A5 DA9-040-C13166EF0142 DA9-040-C553B1DB0B36 DA9-040-CA7440E248B8 | – |
+| V868 | U1057 | CH | 10 | "Switzerland" ports shipping marine harbour authority nautical maritime safety filetype:pdf | DA9-756-230397C241F1 DA9-756-79ABA669FECB DA9-756-C8D4AC59854D DA9-756-EA2CE4E7046B | – |
+| V869 | U1059 | KG | 5 | "Kyrgyzstan" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V870 | U1061 | KG | 21 | "Kyrgyzstan" countering disinformation false information media integrity misinformation fact checking filetype:pdf | CT-417-31CFB177B1 | – |
+| V871 | U1062 | KG | 28 | "Kyrgyzstan" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V872 | U1064 | TJ | 11 | "Tajikistan" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-762-2D389E95C7D8 | DA9-762-09FE236461B3 |
+| V873 | U1065 | TJ | 19 | "Tajikistan" building permit construction law town planning regulations filetype:pdf | – | DA9-762-347D85176779 |
+| V874 | U1066 | TJ | 21 | "Tajikistan" countering disinformation false information media integrity misinformation fact checking filetype:pdf | DA9-762-89A69FA749AD | – |
+| V875 | U1067 | TJ | 28 | "Tajikistan" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA8-762-222F4D11D3CB DA9-762-01C7FE0CBDEF | – |
+| V876 | U1068 | TM | 5 | "Turkmenistan" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V877 | U1069 | TM | 21 | "Turkmenistan" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V878 | U1070 | UZ | 10 | "Uzbekistan" ports shipping marine harbour authority nautical maritime safety filetype:pdf | – | DA9-860-7A31DDE5B2F8 DA9-860-FFD883597A8C |
+| V879 | U1073 | BY | 5 | "Belarus" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V880 | U1074 | BY | 19 | "Belarus" building permit construction law town planning regulations filetype:pdf | – | DA9-112-3F15B26736EA |
+| V881 | U1077 | RU | 22 | "Russia" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V882 | U1078 | VA | 5 | "Holy See" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V883 | U1079 | VA | 13 | "Holy See" environment report nature management conservation protected areas filetype:pdf | – | – |
+| V884 | U1081 | VA | 18 | "Holy See" drinking water quality supply desalination water safety plan filetype:pdf | LD-336-8286E1959272 | – |
+| V885 | U1082 | VA | 19 | "Holy See" building permit construction law town planning regulations filetype:pdf | – | – |
+| V886 | U1083 | VA | 20 | "Holy See" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V887 | U1084 | VA | 28 | "Holy See" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V888 | U1085 | VA | 29 | "Holy See" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | – |
+| V889 | U1088 | SM | 11 | "San Marino" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-674-2115B05706C8 | – |
+| V890 | U1089 | SM | 12 | "San Marino" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V891 | U1090 | SM | 17 | "San Marino" imports trade profile statistics ports goods freight logistics filetype:pdf | DA9-674-4FAAAB4C4D76 DA9-674-5A755E17BC49 | – |
+| V892 | U1091 | SM | 19 | "San Marino" building permit construction law town planning regulations filetype:pdf | – | DA9-674-D4C956859274 |
+| V893 | U1092 | SM | 22 | "San Marino" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V894 | U1093 | SM | 28 | "San Marino" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V895 | U1094 | SM | 29 | "San Marino" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | DA9-674-110312A8F610 DA9-674-6B1646D9DC9B |
+| V896 | U1096 | NO | 12 | "Norway" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V897 | U1097 | NO | 21 | "Norway" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V898 | U1098 | NO | 22 | "Norway" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V899 | U1099 | NO | 26 | "Norway" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-578-CFAB1D9CAC58 | – |
+| V900 | U1101 | BV | 1 | "Bouvet Island" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V901 | U1102 | BV | 2 | "Bouvet Island" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V902 | U1103 | BV | 3 | "Bouvet Island" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V903 | U1104 | BV | 4 | "Bouvet Island" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V904 | U1105 | BV | 5 | "Bouvet Island" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V905 | U1106 | BV | 6 | "Bouvet Island" legal system judiciary laws court legislation ordinances justice filetype:pdf | DA9-074-61559EFACB7E | – |
+| V906 | U1107 | BV | 7 | "Bouvet Island" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V907 | U1108 | BV | 8 | "Bouvet Island" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V908 | U1109 | BV | 11 | "Bouvet Island" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V909 | U1110 | BV | 12 | "Bouvet Island" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V910 | U1111 | BV | 14 | "Bouvet Island" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V911 | U1112 | BV | 15 | "Bouvet Island" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V912 | U1113 | BV | 18 | "Bouvet Island" drinking water quality supply desalination water safety plan filetype:pdf | – | – |
+| V913 | U1114 | BV | 19 | "Bouvet Island" building permit construction law town planning regulations filetype:pdf | – | – |
+| V914 | U1115 | BV | 20 | "Bouvet Island" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V915 | U1116 | BV | 21 | "Bouvet Island" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V916 | U1117 | BV | 22 | "Bouvet Island" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V917 | U1118 | BV | 24 | "Bouvet Island" official population housing statistics latest census data filetype:pdf | – | – |
+| V918 | U1119 | BV | 26 | "Bouvet Island" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V919 | U1120 | BV | 27 | "Bouvet Island" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V920 | U1121 | BV | 28 | "Bouvet Island" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V921 | U1122 | BV | 30 | "Bouvet Island" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V922 | U1123 | SJ | 1 | "Svalbard and Jan Mayen Islands" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V923 | U1124 | SJ | 2 | "Svalbard and Jan Mayen Islands" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V924 | U1125 | SJ | 3 | "Svalbard and Jan Mayen Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V925 | U1126 | SJ | 4 | "Svalbard and Jan Mayen Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V926 | U1127 | SJ | 5 | "Svalbard and Jan Mayen Islands" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V927 | U1128 | SJ | 6 | "Svalbard and Jan Mayen Islands" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V928 | U1129 | SJ | 7 | "Svalbard and Jan Mayen Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V929 | U1130 | SJ | 8 | "Svalbard and Jan Mayen Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V930 | U1131 | SJ | 11 | "Svalbard and Jan Mayen Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V931 | U1132 | SJ | 12 | "Svalbard and Jan Mayen Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V932 | U1133 | SJ | 14 | "Svalbard and Jan Mayen Islands" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V933 | U1134 | SJ | 16 | "Svalbard and Jan Mayen Islands" telecommunication regulator country communication data filetype:pdf | – | – |
+| V934 | U1135 | SJ | 17 | "Svalbard and Jan Mayen Islands" imports trade profile statistics ports goods freight logistics filetype:pdf | – | – |
+| V935 | U1136 | SJ | 19 | "Svalbard and Jan Mayen Islands" building permit construction law town planning regulations filetype:pdf | – | – |
+| V936 | U1137 | SJ | 20 | "Svalbard and Jan Mayen Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V937 | U1138 | SJ | 21 | "Svalbard and Jan Mayen Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V938 | U1139 | SJ | 22 | "Svalbard and Jan Mayen Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V939 | U1140 | SJ | 23 | "Svalbard and Jan Mayen Islands" laws ordinances statute database gazette legislature filetype:pdf | – | – |
+| V940 | U1141 | SJ | 25 | "Svalbard and Jan Mayen Islands" climate data risk weather meteorology filetype:pdf | – | – |
+| V941 | U1142 | SJ | 26 | "Svalbard and Jan Mayen Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V942 | U1143 | SJ | 27 | "Svalbard and Jan Mayen Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V943 | U1144 | SJ | 28 | "Svalbard and Jan Mayen Islands" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V944 | U1145 | SJ | 29 | "Svalbard and Jan Mayen Islands" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | – |
+| V945 | U1146 | SJ | 30 | "Svalbard and Jan Mayen Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V946 | U1148 | DK | 21 | "Denmark" countering disinformation false information media integrity misinformation fact checking filetype:pdf | DA9-208-BAF5C0104095 | – |
+| V947 | U1150 | DK | 26 | "Denmark" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V948 | U1153 | GL | 7 | "Greenland" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V949 | U1154 | GL | 8 | "Greenland" "external relations" international relations government diplomatic representation treaties filetype:pdf | DA9-304-6D6CF61A693C | DA9-304-0F1ED6024DFF |
+| V950 | U1156 | GL | 11 | "Greenland" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-304-60B4E9C614A3 | – |
+| V951 | U1157 | GL | 12 | "Greenland" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V952 | U1158 | GL | 19 | "Greenland" building permit construction law town planning regulations filetype:pdf | – | – |
+| V953 | U1159 | GL | 20 | "Greenland" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V954 | U1160 | GL | 21 | "Greenland" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V955 | U1161 | GL | 22 | "Greenland" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V956 | U1162 | GL | 24 | "Greenland" official population housing statistics latest census data filetype:pdf | – | – |
+| V957 | U1163 | GL | 26 | "Greenland" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V958 | U1164 | GL | 28 | "Greenland" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V959 | U1166 | GL | 30 | "Greenland" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V960 | U1168 | FO | 4 | "Faroe Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V961 | U1169 | FO | 7 | "Faroe Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V962 | U1170 | FO | 11 | "Faroe Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V963 | U1171 | FO | 12 | "Faroe Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V964 | U1172 | FO | 13 | "Faroe Islands" environment report nature management conservation protected areas filetype:pdf | – | – |
+| V965 | U1173 | FO | 14 | "Faroe Islands" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V966 | U1174 | FO | 15 | "Faroe Islands" emergency management disaster response preparedness emergency plan filetype:pdf | – | DA8-234-293F7E70296A |
+| V967 | U1175 | FO | 18 | "Faroe Islands" drinking water quality supply desalination water safety plan filetype:pdf | – | DA9-234-C72F1C67CA97 |
+| V968 | U1176 | FO | 19 | "Faroe Islands" building permit construction law town planning regulations filetype:pdf | – | – |
+| V969 | U1177 | FO | 20 | "Faroe Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V970 | U1178 | FO | 21 | "Faroe Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V971 | U1179 | FO | 22 | "Faroe Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V972 | U1180 | FO | 26 | "Faroe Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V973 | U1181 | FO | 27 | "Faroe Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V974 | U1182 | FO | 28 | "Faroe Islands" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V975 | U1184 | FO | 30 | "Faroe Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | DA9-234-09D8D0EC8056 DA9-234-1559BADCE48E | – |
+| V976 | U1185 | SE | 12 | "Sweden" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V977 | U1187 | SE | 26 | "Sweden" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-752-6545FCBE57B5 DA9-752-7842C26B81BC DA9-752-E55702E658D0 DA9-752-EEC73036B4C5 | SP-752-69EF7A4C6937 |
+| V978 | U1189 | AX | 1 | "Åland Islands" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V979 | U1190 | AX | 2 | "Åland Islands" parliament election electoral law voting rights referendum government filetype:pdf | – | – |
+| V980 | U1191 | AX | 3 | "Åland Islands" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V981 | U1192 | AX | 4 | "Åland Islands" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V982 | U1193 | AX | 5 | "Åland Islands" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V983 | U1194 | AX | 6 | "Åland Islands" legal system judiciary laws court legislation ordinances justice filetype:pdf | – | – |
+| V984 | U1195 | AX | 7 | "Åland Islands" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V985 | U1196 | AX | 8 | "Åland Islands" "external relations" international relations government diplomatic representation treaties filetype:pdf | – | – |
+| V986 | U1197 | AX | 11 | "Åland Islands" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V987 | U1198 | AX | 12 | "Åland Islands" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V988 | U1199 | AX | 13 | "Åland Islands" environment report nature management conservation protected areas filetype:pdf | – | – |
+| V989 | U1200 | AX | 14 | "Åland Islands" ministry public health statistics annual health strategy services filetype:pdf | – | – |
+| V990 | U1201 | AX | 15 | "Åland Islands" emergency management disaster response preparedness emergency plan filetype:pdf | – | – |
+| V991 | U1202 | AX | 19 | "Åland Islands" building permit construction law town planning regulations filetype:pdf | – | – |
+| V992 | U1203 | AX | 20 | "Åland Islands" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V993 | U1204 | AX | 21 | "Åland Islands" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V994 | U1205 | AX | 22 | "Åland Islands" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V995 | U1206 | AX | 26 | "Åland Islands" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V996 | U1207 | AX | 27 | "Åland Islands" workplace health and safety at work legislation occupational safety regulations filetype:pdf | – | – |
+| V997 | U1208 | AX | 28 | "Åland Islands" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V998 | U1209 | AX | 29 | "Åland Islands" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | – | – |
+| V999 | U1210 | AX | 30 | "Åland Islands" digital strategy digital government artificial intelligence public sector filetype:pdf | – | – |
+| V1000 | U1211 | ET | 5 | "Ethiopia" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-231-0E82B07CB537 | – |
+| V1001 | U1213 | SO | 11 | "Somalia" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-706-BA0353B0D766 | – |
+| V1002 | U1214 | SO | 22 | "Somalia" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-706-0C6141C67033 DA9-706-1ED1B335F2B2 DA9-706-787F41FA64EC DA9-706-C7298BC40FE3 DA9-706-D46D4A5B48B0 |
+| V1003 | U1215 | SO | 28 | "Somalia" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA8-706-50983F5120CD | – |
+| V1004 | U1218 | MO | 1 | "Macao" "child safeguarding" domestic violence prevention law policy social services filetype:pdf | – | – |
+| V1005 | U1219 | MO | 19 | "Macao" building permit construction law town planning regulations filetype:pdf | – | – |
+| V1006 | U1220 | MO | 21 | "Macao" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V1007 | U1221 | MO | 22 | "Macao" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V1008 | U1222 | MO | 26 | "Macao" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-446-6CA661156F13 | – |
+| V1009 | U1223 | MO | 29 | "Macao" natural hazards past disaster floods historical impacts hurricane damage filetype:pdf | DA9-446-58EA45BB9A51 | – |
+| V1010 | U1225 | KP | 3 | "Democratic People's Republic of Korea" employment ordinance labour disputes industrial relations minimum wage employment rights filetype:pdf | – | – |
+| V1011 | U1226 | KP | 4 | "Democratic People's Republic of Korea" police crime annual statistics crime prevention public safety annual report filetype:pdf | – | – |
+| V1012 | U1227 | KP | 5 | "Democratic People's Republic of Korea" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V1013 | U1228 | KP | 7 | "Democratic People's Republic of Korea" financial services regulator financial sector supervision annual report monetary policy filetype:pdf | – | – |
+| V1014 | U1229 | KP | 11 | "Democratic People's Republic of Korea" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | – | – |
+| V1015 | U1230 | KP | 12 | "Democratic People's Republic of Korea" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V1016 | U1231 | KP | 17 | "Democratic People's Republic of Korea" imports trade profile statistics ports goods freight logistics filetype:pdf | – | – |
+| V1017 | U1232 | KP | 19 | "Democratic People's Republic of Korea" building permit construction law town planning regulations filetype:pdf | – | – |
+| V1018 | U1233 | KP | 20 | "Democratic People's Republic of Korea" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V1019 | U1234 | KP | 21 | "Democratic People's Republic of Korea" countering disinformation false information media integrity misinformation fact checking filetype:pdf | DA8-408-36158AFE5995 | – |
+| V1020 | U1235 | KP | 22 | "Democratic People's Republic of Korea" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-408-3A00D84A0A8B |
+| V1021 | U1236 | KP | 26 | "Democratic People's Republic of Korea" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | DA9-408-41CB4D4C04FA |
+| V1022 | U1238 | KP | 28 | "Democratic People's Republic of Korea" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V1023 | U1241 | KR | 12 | "Republic of Korea" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | DA9-410-7167BDF0C4CF |
+| V1024 | U1242 | KR | 21 | "Republic of Korea" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V1025 | U1243 | KR | 26 | "Republic of Korea" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | – | – |
+| V1026 | U1244 | KR | 28 | "Republic of Korea" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V1027 | U1245 | BN | 11 | "Brunei" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA8-096-4B3865CA53E1 DA9-096-C3A3998908BC | – |
+| V1028 | U1246 | BN | 22 | "Brunei" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V1029 | U1247 | BN | 26 | "Brunei" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-096-111958979AD8 DA9-096-7B487C5A03A1 DA9-096-CFBAAFE30C6E | – |
+| V1030 | U1249 | LA | 20 | "Laos" organising public events licensing permit application public gatherings safety filetype:pdf | – | – |
+| V1031 | U1250 | LA | 22 | "Laos" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-418-F5C9B1960547 |
+| V1032 | U1251 | MM | 5 | "Myanmar" business licence register companies incorporation "companies" registry legislation filetype:pdf | – | – |
+| V1033 | U1252 | MM | 12 | "Myanmar" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | – | – |
+| V1034 | U1255 | AF | 12 | "Afghanistan" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | DA9-004-09D4C5D4A11D | – |
+| V1035 | U1256 | AF | 21 | "Afghanistan" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V1036 | U1257 | AF | 24 | "Afghanistan" official population housing statistics latest census data filetype:pdf | – | – |
+| V1037 | U1258 | AF | 26 | "Afghanistan" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-004-355A7C257D7D DA9-004-B7EB4588C0E5 | DA8-004-F46BF089E48C DA9-004-2C11279BB025 |
+| V1038 | U1260 | BD | 28 | "Bangladesh" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V1039 | U1261 | IR | 5 | "Iran" business licence register companies incorporation "companies" registry legislation filetype:pdf | DA9-364-17361DCB4A04 | – |
+| V1040 | U1263 | IR | 21 | "Iran" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | DA9-364-0608F1129B96 DA9-364-2E9F3BF99CAE DA9-364-7B0623A69CCF DA9-364-865A07977BCD |
+| V1041 | U1264 | IR | 22 | "Iran" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | DA9-364-0608F1129B96 DA9-364-2E9F3BF99CAE DA9-364-7B0623A69CCF DA9-364-865A07977BCD |
+| V1042 | U1265 | NP | 10 | "Nepal" ports shipping marine harbour authority nautical maritime safety filetype:pdf | – | DA9-524-1D16D2585B69 |
+| V1043 | U1267 | AM | 10 | "Armenia" ports shipping marine harbour authority nautical maritime safety filetype:pdf | – | – |
+| V1044 | U1268 | AM | 11 | "Armenia" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA8-051-BEE9160C0781 DA9-051-6EB9750716B9 | – |
+| V1045 | U1269 | AM | 28 | "Armenia" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V1046 | U1271 | CY | 11 | "Cyprus" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-196-D8E094323461 | – |
+| V1047 | U1272 | CY | 22 | "Cyprus" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | LD-196-6B98397EE9E5 |
+| V1048 | U1273 | CY | 28 | "Cyprus" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V1049 | U1277 | IL | 22 | "Israel" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V1050 | U1280 | HU | 22 | "Hungary" media literacy verification journalism fact checker initiative news literacy filetype:pdf | DA9-348-EFADF12BD364 | DA9-348-B025AE699BC6 |
+| V1051 | U1282 | SK | 19 | "Slovakia" building permit construction law town planning regulations filetype:pdf | – | – |
+| V1052 | U1283 | SK | 26 | "Slovakia" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-703-BD64726DAC80 | – |
+| V1053 | U1287 | EE | 19 | "Estonia" building permit construction law town planning regulations filetype:pdf | DA8-233-80AB965CA1DF | – |
+| V1054 | U1288 | EE | 22 | "Estonia" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | – |
+| V1055 | U1289 | EE | 28 | "Estonia" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V1056 | U1291 | FI | 12 | "Finland" critical infrastructure resilience disaster resilient public works lifelines utilities roads filetype:pdf | DA9-246-046CB6AD628C | – |
+| V1057 | U1292 | FI | 21 | "Finland" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V1058 | U1294 | FI | 26 | "Finland" insurance market natural catastrophe risk annual report disaster losses insurance supervisor filetype:pdf | DA9-246-876B623F9AD2 | – |
+| V1059 | U1296 | IS | 11 | "Iceland" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-352-B94D8F39F5EF | – |
+| V1060 | U1297 | IS | 21 | "Iceland" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V1061 | U1298 | IS | 22 | "Iceland" media literacy verification journalism fact checker initiative news literacy filetype:pdf | – | SP-352-5E761DCCC2F9 |
+| V1062 | U1302 | LT | 28 | "Lithuania" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V1063 | U1303 | AL | 21 | "Albania" countering disinformation false information media integrity misinformation fact checking filetype:pdf | DA9-008-78E1E6BEB799 DA9-008-7A6550B8614D DA9-008-BA577D98471E | DA9-008-317176F52CDF |
+| V1064 | U1304 | AD | 11 | "Andorra" rail transport "railways" no railroads trains railway lines transport history filetype:pdf | DA9-020-04E99BD7A3A0 | – |
+| V1065 | U1305 | AD | 19 | "Andorra" building permit construction law town planning regulations filetype:pdf | – | – |
+| V1066 | U1306 | AD | 28 | "Andorra" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | – |
+| V1067 | U1307 | BA | 10 | "Bosnia and Herzegovina" ports shipping marine harbour authority nautical maritime safety filetype:pdf | – | – |
+| V1068 | U1308 | BA | 19 | "Bosnia and Herzegovina" building permit construction law town planning regulations filetype:pdf | – | DA9-070-0F0FAC6D0A55 |
+| V1069 | U1309 | BA | 21 | "Bosnia and Herzegovina" countering disinformation false information media integrity misinformation fact checking filetype:pdf | – | – |
+| V1070 | U1311 | ME | 28 | "Montenegro" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | DA9-499-494BAA8769AE DA9-499-AA15ED6AB48F | – |
+| V1071 | U1313 | RS | 28 | "Serbia" "business continuity" contingency planning operational resilience regulator central bank filetype:pdf | – | DA9-688-37969AF66DD9 DA9-688-B35993F3E475 |
 
 ### Public authority and sector research W08
 
