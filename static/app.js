@@ -850,6 +850,7 @@ async function staffResearch(){
         if(a.id!==id)throw Error();
         Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
         body.innerHTML='<h2 tabindex="-1">'+areas[i]+'</h2><p>'+esc(a.name)+' · '+esc(a.status)+' · Target date '+esc(fmtPackageDate(a.target_completion))+'</p><p>'+guidance[i]+'</p>';
+        staffGuidance(body,result.assistant,['work','public','library','advance','review'][i],id,()=>valid(n));
         const route=['ROLLOUT','OSINT','LIBRARY','ADVON'][i],url=result.chats?.[route];
         const title=['SalCAPA Level 1A Roll-out','OSINT Links and Connectors','Knowledge Library Build','ADVON Capability Planning'][i];
         const provider=route==='ADVON'?'ChatGPT':'Codex';
@@ -898,4 +899,69 @@ async function staffResearch(){
     areas.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b)});
     select.onchange=()=>show(0);await show(0);
   }catch{if(valid(0))root.textContent='An active staff assignment is required.'}
+}
+
+function staffGuidance(body, catalog, area, id, valid) {
+  const choices=catalog?.questions?.[area];
+  if(!choices)return;
+  const add=(tag,parent,text)=>{
+    const el=document.createElement(tag);
+    if(text)el.textContent=text;
+    parent.append(el);
+    return el;
+  };
+  const panel=add('section',body);
+  panel.setAttribute('aria-label','SalCAPA staff assistant');
+  panel.style.cssText='border-left:4px solid #145481;padding:1rem;background:#f2f6fa;color:#122d48;margin:1rem 0';
+  add('h3',panel,'Staff assistant');
+  add('p',panel,'Choose a general question. Only the question and instructions below go to OpenAI. Your files, assignment details and private chats stay separate.');
+  const label=add('label',panel,'Question ');
+  const select=add('select',label);
+  select.style.cssText='display:block;width:100%;max-width:100%';
+  const detail=add('details',panel);
+  add('summary',detail,'Review what will be sent');
+  add('p',detail,catalog.instructions);
+  const preview=add('p',detail);
+  for(const [code,text] of Object.entries(choices)){
+    add('option',select,text.split('answer this question. ').pop()).value=code;
+  }
+  select.onchange=()=>{preview.textContent=choices[select.value]};
+  select.onchange();
+  const ask=add('button',panel,'Ask staff assistant');
+  ask.type='button';
+  const clear=add('button',panel,'Clear answers');
+  clear.type='button';
+  const status=add('p',panel);
+  status.setAttribute('role','status');
+  const history=add('div',panel);
+  let generation=0;
+  clear.onclick=()=>{generation++;history.replaceChildren();status.textContent='Answers cleared.'};
+  ask.onclick=async()=>{
+    if(!valid()||ask.disabled)return;
+    const ticket=++generation,question=select.value;
+    ask.disabled=true;
+    status.textContent='Checking access and preparing guidance…';
+    try{
+      const res=await fetch('/api/staff/assistant',{
+        method:'POST',credentials:'same-origin',cache:'no-store',
+        headers:{'Content-Type':'application/json','X-Salus-Guidance':'1'},
+        body:JSON.stringify({assessment_id:id,area,question})
+      });
+      if(!valid()||generation!==ticket)return;
+      if(!res.ok){
+        if([401,403].includes(res.status))history.replaceChildren();
+        status.textContent=res.status===429?'Daily limit reached.':'Guidance unavailable. Check your assignment or try later.';
+        return;
+      }
+      const data=await res.json();
+      if(!valid()||generation!==ticket)return;
+      const answer=add('article',history);
+      add('h4',answer,choices[question]);
+      const text=add('p',answer,data.answer);
+      text.style.whiteSpace='pre-wrap';
+      status.textContent='AI draft. Check sources and conclusions before use. Each question is independent.';
+    }catch{
+      if(valid()&&generation===ticket)status.textContent='No answer received. Check your connection.';
+    }finally{ask.disabled=false}
+  };
 }
