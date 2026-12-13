@@ -852,7 +852,7 @@ async function staffResearch(){
   ];
   function shortcut(body,result,i){
     const route=['ROLLOUT','OSINT','LIBRARY','ADVON'][i],url=result.chats?.[route];
-    const title=['SalCAPA Level 1A Roll-out','OSINT Links and Connectors','Knowledge Library Build','ADVON Capability Planning'][i];
+    const title=['SalCAPA Level 1A Roll-out','Salus Intelligence & Research Library','Knowledge Library Build','ADVON Planning'][i];
     const provider=route==='ADVON'?'ChatGPT':'Codex';
     const prefix=route==='ADVON'?'https://chatgpt.com/c/':'codex://threads/';
     if(route && typeof url==='string' && url.startsWith(prefix) && url.length===prefix.length+36 &&

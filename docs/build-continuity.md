@@ -1,33 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 23:19 CST
+last_verified_at: 13 December 2026 08:43 CST
 current_frozen_release: v3.288
 current_frozen_commit: 6d605eead523b91b183bbf8f4a3409913bfa5e22
 active_development_branch: development/salcapa-platform
-current_development_head: 6d605eead523b91b183bbf8f4a3409913bfa5e22
+current_development_head: dc64e1d0d3d1da28cfc016442836ccb46acf569e
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: salus_internal_staff_work_v3288_immutable_image_publication
-last_completed_increment: v3288_frozen_release_guard_passed
-candidate_release: v3.288
-validation_pr: 1465
-validation_branch: codex/internal-work-release-v3288-20261212
+active_increment: wix_member_verification_and_staff_dashboard_v3289
+last_completed_increment: v3288_image_published_and_wix_member_fix_merged
+candidate_release: v3.289
+validation_pr: 1473
+validation_branch: codex/wix-level1a-member-fields-20261213
 validation_base: development/salcapa-platform
-validation_head: aaabc3d3f4d66a68bb9e5649d8143fcca36b771e
+validation_head: ee0d4def3c128a6762e4510ee46fabde623338e6
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: general_staff_work_blocked_without_customer_assessment
-repair_head: aaabc3d3f4d66a68bb9e5649d8143fcca36b771e
-repair_summary: separate_explicit_internal_assignment_and_guide_without_customer_access
-genuine_blockers: v3288_immutable_image_runtime_readback_staff_binding_managed_routes_provider_configuration_and_first_buyer_pending
-next_authorized_step: validate_v3288_image_request_before_separate_protected_publication
+root_cause: wix_default_public_fields_omit_verified_login_and_staff_shortcut_labels_outdated
+repair_head: ee0d4def3c128a6762e4510ee46fabde623338e6
+repair_summary: request_full_wix_member_fields_and_refresh_two_dashboard_titles
+genuine_blockers: v3288_held_for_member_fix_pending_v3289_source_review_private_activation_and_first_paid_buyer
+next_authorized_step: check_v3289_source_and_obtain_exact_merge_and_freeze_authorization
 deployed_demo_release: v3.287
 deployed_demo_state: v3287_app_both_workers_and_wix_screened_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 13 December 2026 08:43 CST — v3.289 candidate for Wix member verification and staff navigation
+
+Marc approved [#1473](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1473) at ee0d4def3c128a6762e4510ee46fabde623338e6 after all nine checks passed. Merge dc64e1d0d3d1da28cfc016442836ccb46acf569e matched the reviewed files, preserved Library W11 and passed five push checks. The approved lookup requests the Wix fields needed for the existing paid order, member and verified email checks. The default lookup rejected a simulated eligible buyer. The corrected lookup passed 47 isolated checks and 11 simulated route cases.
+
+The [v3.288 image](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49071791498) was published at salcapadevb48224acr.azurecr.io/salcapa@sha256:3ab3f0f336d3859b75ae3da03c2b168db8f694afe78d86f70d8e757ae19f9546. It predates the correction. Hold #1469, #1470 and #1471. Keep v3.287 as the live and rollback release with screened Wix transfer enabled and direct purchase closed. The proposed successor keeps the internal workspace and refreshes the visible Public research and ADVON destinations. No private conversation identifiers are included.
+
+Validate the exact candidate, obtain merge and freeze approval, then verify the frozen release before any protected image request. Require a new digest and approval for each protected change. Check the app, both workers, the five-minute scanner schedule and Wix transfer. Verify anonymous denial and staff Web Links separately. Keep paid guidance and personal routes off pending their own controls.
 
 ## 12 December 2026 23:19 CST — Request the v3.288 internal staff workspace image
 
