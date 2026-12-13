@@ -35,6 +35,18 @@ PR #1453 passed ten checks at 09ac89e7c679443dd223089266a38cae9b4e2743. The merg
 
 Frozen v3.286 remains immutable and is superseded before publication. Keep #1452 on hold. Build only v3.287 and verify the registry digest before proposing deployment. The v3.285 app and both workers remain the live baseline. Keep its image for rollback. This request leaves Wix paid transfer, direct checkout, report issuance and staff assistant settings unchanged.
 
+### Previous freeze and successor recorded at [the source merge](https://github.com/Salus-Solutions-LLC/salus-thira-command/blob/0f43007e88889fd29631f09961b3c40840d2ccb2/docs/build-continuity.md)
+
+The image preflight checks which frozen release was skipped between the running application and the publication candidate. These fields preserve the original record at the point of the hold. The current freeze appears at the top of this file.
+
+```text
+last_verified_at: 12 December 2026 21:23 CST
+current_frozen_release: v3.286
+current_frozen_commit: 5d836ac4fb6ca5b834c340b65fa9181f7917f643
+candidate_release: v3.287
+validation_pr: 1453
+```
+
 ## 12 December 2026 21:23 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
 
 PR #1451 merged at 5d836ac4fb6ca5b834c340b65fa9181f7917f643 with the same tree as approved 1123509422b4977378fa5a89305896345936cecc. Verified release/v3.286 at that exact merge. Release guard 49060260097 and the frozen workflows passed. Keep image PR #1452 at fbdda873c85a4b826da8487ecefb7c6d2d31ab4e on hold. No image or deployment of this candidate.
