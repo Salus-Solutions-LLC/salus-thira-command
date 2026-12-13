@@ -295,6 +295,33 @@ else:
         assert "candidate_release: v3.246" in continuity
         assert "v3245_image_superseded_before_deployment" in continuity
         assert image_publication["source_commit"] == "f4b0539fc1a155cb1c99819ddbd7b6834ed89b50"
+    elif (accepted_version, published_version) == ((3, 287), (3, 289)):
+        # The v3.288 image was published, then held before deployment for
+        # the Wix member fix. Bind this gap to the verified publication,
+        # the approved successor and the unchanged v3.287 activation.
+        build = front_matter(BUILD_CONTINUITY)
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.289"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "981691ca9ade0cec40b56f507a88e061815f9977"
+        assert build["deployed_demo_release"] == "v3.287"
+        assert build["validation_pr"] == "1474"
+        assert build["validation_head"] == "4602f00e9369e0db96240e986c7f6b4248a5abb8"
+        assert "v3288_held_for_wix_member_fix" in build["genuine_blockers"]
+        lines = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+        records = [line for line in lines if line.startswith("v3288_image_published_held_before_deployment ")]
+        assert records == [
+            "v3288_image_published_held_before_deployment 6d605eead523b91b183bbf8f4a3409913bfa5e22 49071791498 "
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:3ab3f0f336d3859b75ae3da03c2b168db8f694afe78d86f70d8e757ae19f9546"
+        ]
+        assert not any("v3288_superseded_before_publication" in line for line in lines)
+        assert accepted_application["source_commit"] == "0f43007e88889fd29631f09961b3c40840d2ccb2"
+        assert accepted_application["activation_key"] == "salcapa-v3.287-application-0f43007e"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716"
+        assert accepted_application["rollback_release"] == "release/v3.285"
+        assert accepted_application["rollback_commit"] == "a62880c99c88af3f4685ab441932f57db91019e6"
+        rollback = "salcapadevb48224acr.azurecr.io/salcapa@sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a"
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
     elif published_version == superseding_successor:
         continuity = (ROOT / "docs" / "build-continuity.md").read_text(encoding="utf-8")
         skipped = f"v{immediate_successor[0]}.{immediate_successor[1]}"

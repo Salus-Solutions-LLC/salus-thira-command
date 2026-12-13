@@ -33,6 +33,12 @@ deployed_demo_state: v3287_app_both_workers_and_wix_screened_transfer_verified
 
 Marc approved [#1474](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1474) at 4602f00e9369e0db96240e986c7f6b4248a5abb8 after all ten checks passed. Merge 981691ca9ade0cec40b56f507a88e061815f9977 matched the six reviewed files with no differences from that commit. The release/v3.289 branch points to the same merge. [Release guard 49127103582](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49127103582) passed. Preserve the v3.288 image at source 6d605eead523b91b183bbf8f4a3409913bfa5e22 on hold because it lacks the verified Wix member correction.
 
+The [v3.288 publication](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49071791498) succeeded before the hold. The first v3.289 preflight treated this as a skipped publication and stopped before Azure. The corrected check requires the exact prior publication, reviewed source, serving image and rollback evidence for this transition.
+
+```text
+v3288_image_published_held_before_deployment 6d605eead523b91b183bbf8f4a3409913bfa5e22 49071791498 salcapadevb48224acr.azurecr.io/salcapa@sha256:3ab3f0f336d3859b75ae3da03c2b168db8f694afe78d86f70d8e757ae19f9546
+```
+
 Require successful development and frozen checks and exact review of this image request before publication. Verify the source tag and immutable registry digest before requesting any deployment. The serving and rollback release is v3.287. The app, knowledge worker, scheduled scanner and screened Wix transfer require separate verification. Observe the next scheduled scanner execution before restoring transfer. Direct purchase remains closed.
 
 The offline routing checks confirmed the expected managed secret names and rejected mismatched accounts. Keep live routing and paid guidance disabled until their separate identity, assignment, private destination, credential and spending requirements are met. No protected staff access, customer transaction, provider request, report issue or end-to-end acceptance follows from this image request.
