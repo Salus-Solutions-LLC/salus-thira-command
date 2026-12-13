@@ -37,9 +37,19 @@ function setView(v){
 }
 [...document.querySelectorAll('#nav button')].forEach(b=>b.onclick=()=>setView(b.dataset.view));
 function isProtectedMember(){return workspaceState?.experience==='Protected Member';}
-function applyWorkspaceNavigation(){
+function syncStaffResearchNavigation(){
   const rp=document.querySelector('#nav [data-view="research_planning"]');
-  if(rp)rp.hidden=isProtectedMember()||!['Assessment Director','System Administrator'].includes(currentRole);
+  if(!rp)return;
+  const staff=workspaceState?.experience==='Salus Personnel' && workspaceState.role===currentRole;
+  const label=document.querySelector('#workspace-kind');
+  if(label)label.textContent=staff?'Salus staff workspace':isProtectedMember()?'Protected Member workspace':'Private workspace';
+  const show=Boolean(staff && ['System Administrator','Assessment Director'].includes(currentRole)
+    && ['oidc','session'].includes(systemMode.auth_mode) && accessState?.role===currentRole);
+  rp.hidden=!show;
+  rp.style.display=show?'':'none';
+}
+function applyWorkspaceNavigation(){
+  syncStaffResearchNavigation();
   const protectedMember=isProtectedMember();
   document.querySelectorAll('#nav [data-salus-only="true"]').forEach(item=>{ item.hidden=protectedMember; });
   const adminOnly= !protectedMember && currentRole==='System Administrator';
@@ -52,7 +62,7 @@ function applyWorkspaceNavigation(){
   }
 }
 
-async function render(){if(currentView==='research_planning')return staffResearch();if(currentView==='level1a')return level1aView();try{if(currentView==='level1a_staff') return level1aStaffView(); if(currentView==='overview') return overview(); if(currentView==='dashboard'||currentView==='common_operating_picture') return dashboard(); if(currentView==='salintel') return salintel(); if(currentView==='salintel_domains') return salintelDomains(); if(currentView==='salops') return salops(); if(currentView==='salthira') return entityView('assessments'); if(currentView==='risk') return riskAnalytics(); if(currentView==='priorities') return prioritization(); if(currentView==='reassessment') return entityView('reassessment_triggers'); if(currentView==='trace') return trace(); if(currentView==='attachments') return attachments(); if(currentView==='governance') return governance(); if(currentView==='audit') return audit(); if(currentView==='backups') return backups(); if(currentView==='security') return securityReadiness(); if(currentView==='shared_web_links') return sharedWebLinks(); if(currentView==='implementation') return implementation(); if(currentView==='reports') return reports(); if(currentView==='configuration') return configuration(); return entityView(currentView);}catch(e){$('#content').innerHTML=`<div class="notice"><strong>Error</strong><br>${esc(e.message)}</div>`}}
+async function render(){syncStaffResearchNavigation();if(currentView==='research_planning')return staffResearch();if(currentView==='level1a')return level1aView();try{if(currentView==='level1a_staff') return level1aStaffView(); if(currentView==='overview') return overview(); if(currentView==='dashboard'||currentView==='common_operating_picture') return dashboard(); if(currentView==='salintel') return salintel(); if(currentView==='salintel_domains') return salintelDomains(); if(currentView==='salops') return salops(); if(currentView==='salthira') return entityView('assessments'); if(currentView==='risk') return riskAnalytics(); if(currentView==='priorities') return prioritization(); if(currentView==='reassessment') return entityView('reassessment_triggers'); if(currentView==='trace') return trace(); if(currentView==='attachments') return attachments(); if(currentView==='governance') return governance(); if(currentView==='audit') return audit(); if(currentView==='backups') return backups(); if(currentView==='security') return securityReadiness(); if(currentView==='shared_web_links') return sharedWebLinks(); if(currentView==='implementation') return implementation(); if(currentView==='reports') return reports(); if(currentView==='configuration') return configuration(); return entityView(currentView);}catch(e){$('#content').innerHTML=`<div class="notice"><strong>Error</strong><br>${esc(e.message)}</div>`}}
 
 async function overview(){
   const d=await api('/api/salcapa/common-operating-picture'),m=d.metrics,w=d.workspace,threads=d.coordinate?.threads||[],requests=d.act?.decision_requests||[];
@@ -898,7 +908,7 @@ async function staffResearch(){
     }
     areas.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b)});
     select.onchange=()=>show(0);await show(0);
-  }catch{if(valid(0))root.textContent='An active staff assignment is required.'}
+  }catch{if(valid(0))root.textContent='No assigned work is available. Check your staff sign-in and assignment with the assessment director. Private chats and staff guidance require an active assignment.'}
 }
 
 function staffGuidance(body, catalog, area, id, valid) {

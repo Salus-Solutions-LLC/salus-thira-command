@@ -1,33 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 12:00 CST
-current_frozen_release: v3.284
-current_frozen_commit: 3a91024709b25f7c28bccf1215500a48dd89bf0d
+last_verified_at: 12 December 2026 21:04 CST
+current_frozen_release: v3.285
+current_frozen_commit: a62880c99c88af3f4685ab441932f57db91019e6
 active_development_branch: development/salcapa-platform
-current_development_head: 6f6400102d760d077b77d168bca184d479ce8fae
+current_development_head: 3d2576464290befa3f7bcebc4f3f9d741517a3d6
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: combined_staff_dashboard_v3285_source_candidate
-last_completed_increment: v3284_frozen_then_advon_and_public_source_lookup_merged
-candidate_release: v3.285
+active_increment: staff_navigation_and_managed_guidance_v3286_source_candidate
+last_completed_increment: v3285_app_both_workers_and_wix_transfer_verified
+candidate_release: v3.286
 validation_pr: pending
-validation_branch: codex/combined-dashboard-v3285-20261212
+validation_branch: codex/staff-dashboard-v3286-20261212
 validation_base: development/salcapa-platform
 validation_head: pending_exact_source_candidate_head
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: none_in_v3283_protected_deployment
-first_root_failing_gate: v3284_excludes_advon_and_source_lookup
-root_cause: both_changes_merged_after_v3284_freeze
-repair_head: 6f6400102d760d077b77d168bca184d479ce8fae
-repair_summary: combine_dashboard_chat_routes_and_source_lookup_v3285
-genuine_blockers: v3284_held_image_withheld_staff_routing_live_verification_and_first_paid_journey_open
-next_authorized_step: validate_exact_v3285_source_before_freeze
-deployed_demo_release: v3.283
-deployed_demo_state: v3283_app_and_both_workers_verified_wix_transfer_enabled
+failed_workflows: none_in_v3285_protected_deployment
+first_root_failing_gate: research_navigation_hidden_for_verified_administrator
+root_cause: staff_navigation_missing_after_refresh_cause_unconfirmed
+repair_head: 3d2576464290befa3f7bcebc4f3f9d741517a3d6
+repair_summary: refresh_staff_navigation_and_use_managed_secret_provider
+genuine_blockers: verified_assignment_private_destinations_provider_configuration_and_paid_journey_open
+next_authorized_step: validate_exact_v3286_source_before_freeze
+deployed_demo_release: v3.285
+deployed_demo_state: v3285_app_and_both_workers_verified_wix_transfer_enabled
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 21:04 CST — v3.285 protected deployment and optional v3.286 staff guidance candidate
+
+Marc authorized the exact revisions. App and scheduled knowledge worker #1446 merged at 19d3fa22958db1984f2c527e9537f71c34697d88 and passed run 49057865037. Frozen release/v3.285 a62880c99c88af3f4685ab441932f57db91019e6, registry run 49050313026, sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a. Retain v3.283 rollback. Scanner #1447 merged at f821ac4cac97ca9f781327cf17112e885678a0a6, run 49058744817. Azure execution ending 29952180 succeeded at 21:00 CST. Wix transfer #1448 merged at 36daa258fbc1a33d070ffda985d1fc3c85249362, run 49059337892 verified managed credential access, paid-order screened transfer enabled and direct checkout closed. Live v3.285 OIDC, anonymous Web Links HTTP 401 and authenticated staff Web Links read succeeded. No genuine buyer journey, new charge, intake or report issue.
+
+PR #1449 merged at 3d2576464290befa3f7bcebc4f3f9d741517a3d6 as source only. A signed-in administrator saw no assessments and a hidden Research & Planning button even after refresh. Root cause remains unconfirmed. The v3.286 candidate refreshes role-aware visibility, versions the dashboard script and connects staff configuration to the managed vault. Local tests passed with synthetic data. Recheck in the deployed browser. The current Azure portal account cannot list secrets. Confirm the staff tenant, user and assignment before binding any private routes. Never commit private IDs. Verify the four routes individually and keep Review queue unlinked. No assistant activation, paid inference, access grant or account sharing. Qualify the organization key, model, request limit and budget before activation.
+
+Astra 6.3 review flagged the need to prove Wix case reconciliation, per-order staff authorization, clearing stale transfer responses and accurate portfolio counts. Treat these as review findings pending qualification, separate from this source release. Keep human report review, issue, delivery and acknowledgment distinct.
 
 ## 12 December 2026 12:19 CST — Combined dashboard image request
 
