@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 13 December 2026 13:16 CST
-current_frozen_release: v3.289
-current_frozen_commit: 981691ca9ade0cec40b56f507a88e061815f9977
+last_verified_at: 13 December 2026 13:47 CST
+current_frozen_release: v3.290
+current_frozen_commit: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
 active_development_branch: development/salcapa-platform
-current_development_head: 596b65f40d4ea8cf74f3707802e320f78f6d7475
+current_development_head: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: protected_member_and_salus_personnel_dashboard_v3290
-last_completed_increment: v3289_application_knowledge_worker_scanner_and_wix_transfer_verified
+active_increment: protected_member_and_salus_personnel_dashboard_v3290_immutable_image_publication
+last_completed_increment: v3290_source_merged_and_release_guard_verified
 candidate_release: v3.290
-validation_pr: pending
+validation_pr: 1484
 validation_branch: codex/dashboard-workspaces-v3290-20261213
 validation_base: development/salcapa-platform
-validation_head: pending
-validation_gate_state: local_verified_github_pending
+validation_head: 33549744a00b1f3746fd53096578308c5b9bfeb0
+validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: multiple_starting_points_hide_each_roles_next_action_and_staff_workspaces
-repair_head: pending
+repair_head: 33549744a00b1f3746fd53096578308c5b9bfeb0
 repair_summary: one_role_specific_home_with_next_action_and_existing_staff_workspace_links
-genuine_blockers: v3290_source_review_and_release_pending_staff_eligibility_and_first_paid_buyer_unverified
-next_authorized_step: validate_dashboard_isolation_and_submit_exact_source_for_review
+genuine_blockers: v3290_registry_deployment_transfer_signed_in_dashboard_and_first_paid_buyer_unverified
+next_authorized_step: verify_source_checks_and_exact_image_approval_then_publish_and_read_back_registry_digest
 deployed_demo_release: v3.289
 deployed_demo_state: v3289_app_both_workers_and_wix_screened_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 13 December 2026 13:47 CST — Dashboard v3.290 image candidate
+
+Marc authorized [PR #1484](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1484) at 33549744a00b1f3746fd53096578308c5b9bfeb0 after all eleven workflows passed. Merge 0f4a69c7ac189a4bbd338aa85548b910086f6f97 had no file differences from the approved revision. All twelve file hashes matched. The release/v3.290 branch points to the same merge and [release guard 49155274086](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49155274086) passed.
+
+Check every development and frozen workflow before publishing. Bind the image to this frozen source and verify the registry tag and digest before deployment. The application, knowledge worker, scanner and screened Wix transfer remain on the verified v3.289 baseline. Retain that release for rollback. Confirm the role-specific home pages, phone actions, staff links, member isolation and anonymous denial after promotion. Preserve #1480, staff assignment checks, assistant restrictions and the separate first paid Wix journey. This request publishes no report and changes no runtime access.
 
 ## 13 December 2026 13:16 CST — v3.290 dashboard candidate for Protected Members and Salus personnel
 
