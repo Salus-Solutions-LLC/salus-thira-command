@@ -257,6 +257,12 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 # Salus Solutions — Current Handoff
 
+## 12 December 2026 — Intelligence and Research Library specialist discovery W06
+
+PR #1454 merged at e01708cc8e3c1bfb9432431ab085ed423bc4c3b2. W06 ran on demand from 21:44 to 21:57 CST. W06 screened the 2,110 W05 gaps across 247 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 456 combinations gained specific leads, including 456 with a new address and 0 using existing entries alone. 284 additional combinations received background only. 1,654 still need a specific lead. Overall, 5,786 of 7,440 combinations have a mapped lead pending verification.
+
+1,062 new addresses across 266 hosts, including 255 used only for context. On merge the register grows from 10,502 to 11,564 unique addresses and from 10,460 to 11,522 IDs. No existing address changed, was superseded or was newly classified unavailable. See [W06 evidence](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#specialist-discovery-w06). Preserve the weekly clock, concurrent work and deployment holds. Verify the PR against current development and recount after merge under SAL-D140. Continue the open combinations using competent local authorities. Check applicability on islands and territories before assuming a service exists. No activation, release or qualification.
+
 ## 12 December 2026 — Intelligence and Research Library regional discovery W05
 
 PR #1450 merged at 16324ea0759f281227135bdfcd8d31103234af12. W05 ran on demand from 21:20 to 21:36 CST. W05 screened the 2,723 W04 gaps across 248 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 613 combinations gained specific leads, including 602 with a new address and 11 using existing entries alone. 59 additional combinations received background only. 2,110 still need a specific lead. Overall, 5,330 of 7,440 combinations have a mapped lead pending verification.

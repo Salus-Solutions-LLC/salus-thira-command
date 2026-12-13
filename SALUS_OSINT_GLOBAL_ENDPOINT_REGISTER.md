@@ -191,6 +191,1079 @@ The following seven addresses were observed by passive public HTTPS reading. All
 | WK-20261130-06 | [Landsat Collection 2](https://www.usgs.gov/landsat-missions/landsat-collection-2) | USGS. Worldwide. HTML, imagery catalogue and documentation links. Collection revisions. Observed 30 November 2026. | Weekly worldwide discovery / geospatial environmental change. Compare sensor, processing level, cloud cover and acquisition dates before inference. |
 | WK-20261130-07 | [Managed identities in Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/managed-identity) | Microsoft. Azure product documentation. HTML with examples. Vendor revisions. Observed 30 November 2026. | Engineering methodology / cloud identity configuration. Compare vendor guidance with the authorized environment and observed configuration. Read documentation only. |
 
+## Specialist discovery W06
+
+1,062 new addresses across 266 hosts, including 255 used only for context. On merge the register grows from 10,502 to 11,564 unique addresses and from 10,460 to 11,522 IDs. No existing address changed, was superseded or was newly classified unavailable.
+
+The SP entries are public, member-neutral routes for Salus Solutions, Protection Advisor, SalINTEL™, SalTHIRA™, SalOPS™ and SalCAPA™ research. First and last observed 12 December 2026 Central. The first mapped subject area may differ from the jurisdiction of the host or regional office. See the [W06 evidence and query ledger](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#specialist-discovery-w06) for route codes, additional jurisdictions, exact searches and distinctions between direct leads and background.
+
+Hosts are apparent custodians. Format and year are hints except for specific catalog dates. Dates on RA rows refer to the GLEIF catalog. The catalog itself has global scope. RA codes identify listed authorities, including sector regulators. Metadata, directory links and sampled pages do not establish operational conditions. Verify publisher, jurisdiction, language, authenticity, versions, redirects, currency, update cadence, terms, access, cost, rate limits, reuse and original local sources before reliance. Seek independent and contrary evidence. No personal dossiers, protected queries, paid services, credentialed collection or binary archiving. Human qualification and issue controls remain in force.
+
+| Endpoint ID | Source host and address | Area and topic | Route and status |
+| --- | --- | --- | --- |
+| SP-086-8FE23AAA076A | [gleif.org](https://www.gleif.org/lei-data/code-lists/gleif-registration-authorities-list/2026-09-30_ra-list-v1.9.csv) | Global · D05 Corporate intelligence | G · CSV · 2026-09-30 · Context · Unvetted Candidate |
+| SP-032-77F65F41D5FB | [argentina.gob.ar](https://www.argentina.gob.ar/justicia/registro-nacional-sociedades) | Argentina · D05 Corporate intelligence | RA000010 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-032-C1D9AE6DB539 | [argentina.gob.ar](https://www.argentina.gob.ar/cnv) | Argentina · D05 Corporate intelligence | RA000800 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-051-88D6B3E83B69 | [e-register.am](https://www.e-register.am/) | Armenia · D05 Corporate intelligence | RA000011 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-051-894D85861C86 | [cba.am](https://www.cba.am/) | Armenia · D05 Corporate intelligence | RA000801 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-044-EBB9410BFC8D | [scb.gov.bs](https://www.scb.gov.bs/) | Bahamas · D05 Corporate intelligence | RA000805 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-044-8817281F5236 | [centralbankbahamas.com](https://www.centralbankbahamas.com/) | Bahamas · D05 Corporate intelligence | RA000806 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-112-796EA069C413 | [nbrb.by](https://www.nbrb.by/) | Belarus · D05 Corporate intelligence | RA000810 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-084-25155E7082D4 | [bccar.bz](https://bccar.bz/) | Belize · D05 Corporate intelligence | RA000026 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-084-6160622176A1 | [belizefsc.org.bz](https://www.belizefsc.org.bz/bicar/) | Belize · D05 Corporate intelligence | RA000693 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-084-FA150A9D4FD1 | [belizefsc.org.bz](https://www.belizefsc.org.bz/home/) | Belize · D05 Corporate intelligence | RA000813 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-204-130C3C149DC9 | [bceao.int](https://www.bceao.int/index.php/en) | Benin · D05 Corporate intelligence | RA000814 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-068-B1B7EB52F8D1 | [www2.bbv.com.bo](https://www2.bbv.com.bo/) | Bolivia (Plurinational State of) · D05 Corporate intelligence | RA000816 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-068-2FF0232FC931 | [asfi.gob.bo](https://www.asfi.gob.bo/) | Bolivia (Plurinational State of) · D05 Corporate intelligence | RA000817 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-068-5759F0AEC9AF | [seprec.gob.bo](https://www.seprec.gob.bo/) | Bolivia (Plurinational State of) · D05 Corporate intelligence | RA001062 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-070-40FB2411D363 | [apif.net](https://www.apif.net/index.php/en/) | Bosnia and Herzegovina · D05 Corporate intelligence | RA000692 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-072-1A8A1DBB1579 | [cipa.co.bw](https://www.cipa.co.bw/) | Botswana · D05 Corporate intelligence | RA000035 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-072-5962463F0C98 | [bankofbotswana.bw](https://www.bankofbotswana.bw/) | Botswana · D05 Corporate intelligence | RA000820 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-072-A219779ED930 | [nbfira.org.bw](https://www.nbfira.org.bw/) | Botswana · D05 Corporate intelligence | RA000821 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-076-893339797A32 | [gov.br](https://www.gov.br/cvm/pt-br) | Brazil · D05 Corporate intelligence | RA000822 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-076-1F76BD639C97 | [bcb.gov.br](https://www.bcb.gov.br/) | Brazil · D05 Corporate intelligence | RA000823 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-076-CB2C876AA9C7 | [jucees.es.gov.br](https://www.jucees.es.gov.br/consulta_empresas/) | Brazil · D05 Corporate intelligence | RA000042 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-076-9646CF356DC4 | [jucese.se.gov.br](https://www.jucese.se.gov.br/) | Brazil · D05 Corporate intelligence | RA000060 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-076-FD06481B7B2D | [jucetins.to.gov.br](https://jucetins.to.gov.br/) | Brazil · D05 Corporate intelligence | RA000061 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-100-2937F180B87B | [ngo.mjs.bg](https://ngo.mjs.bg/bg) | Bulgaria · D05 Corporate intelligence | RA000731 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-108-D02BC3B83D1F | [en.investburundi.bi](https://en.investburundi.bi/) | Burundi · D05 Corporate intelligence | RA000068 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-108-C7D7B0A73490 | [brb.bi](https://www.brb.bi/) | Burundi · D05 Corporate intelligence | RA000825 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-136-CCE226D7EBF4 | [ciregistry.ky](https://www.ciregistry.ky/) | Cayman Islands · D05 Corporate intelligence | RA000086 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-136-A38D4B9AFF4E | [cima.ky](https://www.cima.ky/) | Cayman Islands · D05 Corporate intelligence | RA000087 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-180-BB4C684B34A4 | [bcc.cd](https://www.bcc.cd/) | Democratic Republic of the Congo · D05 Corporate intelligence | RA000851 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-188-4A841F6B36E8 | [sugeval.fi.cr](https://www.sugeval.fi.cr/) | Costa Rica · D05 Corporate intelligence | RA000852 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-188-60DA5D83E17D | [sugef.fi.cr](https://www.sugef.fi.cr/) | Costa Rica · D05 Corporate intelligence | RA000853 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-192-7CF54ED9E6B4 | [minjus.gob.cu](https://www.minjus.gob.cu/es/servicios/registro-mercantil) | Cuba · D05 Corporate intelligence | RA000159 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-192-1AD2FC5A141C | [bc.gob.cu](https://www.bc.gob.cu/) | Cuba · D05 Corporate intelligence | RA000854 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-208-BDDBB232FCDC | [danishbusinessauthority.dk](https://danishbusinessauthority.dk/) | Denmark · D05 Corporate intelligence | RA000170 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-208-B322DEE8DE6B | [virksomhedsregister.finanstilsynet.dk](https://virksomhedsregister.finanstilsynet.dk/virksomhedsomraader-en.html) | Denmark · D05 Corporate intelligence | RA000171 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-222-FB1E38DEBF77 | [ssf.gob.sv](https://ssf.gob.sv/) | El Salvador · D05 Corporate intelligence | RA000871 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-226-A60E5732A446 | [beac.int](https://www.beac.int/) | Equatorial Guinea · D05 Corporate intelligence | RA000829 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-748-DC72D5848665 | [centralbank.org.sz](https://www.centralbank.org.sz/) | Eswatini · D05 Corporate intelligence | RA000872 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-748-E18EF85C34D6 | [fsra.co.sz](https://www.fsra.co.sz/) | Eswatini · D05 Corporate intelligence | RA000873 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-231-E05ABCEA72EA | [nbe.gov.et](https://nbe.gov.et/) | Ethiopia · D05 Corporate intelligence | RA000874 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-234-1A4D2381689C | [tryggingareftirlitid.fo](https://www.tryggingareftirlitid.fo/fo/english/welcome) | Faroe Islands · D05 Corporate intelligence | RA000876 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-246-DCF231DCF944 | [finanssivalvonta.fi](https://www.finanssivalvonta.fi/en) | Finland · D05 Corporate intelligence | RA000878 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-250-B83C2ED7CC96 | [annuaire-entreprises.data.gouv.fr](https://annuaire-entreprises.data.gouv.fr/) | France · D05 Corporate intelligence | RA000189 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-250-E3F0929495B0 | [acpr.banque-france.fr](https://acpr.banque-france.fr/) | France · D05 Corporate intelligence | RA000879 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-250-21A594067898 | [data.inpi.fr](https://data.inpi.fr/) | France · D05 Corporate intelligence | RA001129 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-288-A2FD8BD90F2B | [egovonline.gegov.gov.gh](https://egovonline.gegov.gov.gh/RGDPortalWeb/portal/RGDHome/eghana.portal) | Ghana · D05 Corporate intelligence | RA000374 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-288-275E07CD8D15 | [sec.gov.gh](https://sec.gov.gh/) | Ghana · D05 Corporate intelligence | RA000882 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-308-8FF03529CFC7 | [garfin.gd](https://www.garfin.gd/) | Grenada · D05 Corporate intelligence | RA000884 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-316-9296A95654DA | [guamtax.com](https://www.guamtax.com/) | Guam · D05 Corporate intelligence | RA000381 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-316-5E7DB93356C7 | [sec.gov](https://www.sec.gov/edgar/searchedgar/webusers.htm) | Guam · D05 Corporate intelligence | RA000665 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-316-352AA932EA9B | [mapping.ncua.gov](https://mapping.ncua.gov/ResearchCreditUnion.aspx) | Guam · D05 Corporate intelligence | RA000745 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-831-D4E9FCF9B239 | [gfsc.gg](https://www.gfsc.gg/) | Guernsey · D05 Corporate intelligence | RA000886 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-831-F2788AA8BA5B | [guernseyregistry.com](https://www.guernseyregistry.com/CharityNPOregister) | Guernsey · D05 Corporate intelligence | RA001134 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-624-47D74D5BFB7E | [cfegb.com](https://cfegb.com/) | Guinea-Bissau · D05 Corporate intelligence | RA001135 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-324-53A85DC32947 | [bcrg-guinee.org](https://www.bcrg-guinee.org/) | Guinea · D05 Corporate intelligence | RA000887 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-336-99F764D08206 | [aif.va](https://www.aif.va/ENG/Home.aspx) | Holy See · D05 Corporate intelligence | RA000891 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-352-B08D87575D02 | [rsk.is](https://www.rsk.is/english) | Iceland · D05 Corporate intelligence | RA000393 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-352-3A14A88E7700 | [en.fme.is](https://en.fme.is/supervision/) | Iceland · D05 Corporate intelligence | RA000898 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-356-C6431E84D034 | [dicgc.org.in](https://www.dicgc.org.in/) | India · D05 Corporate intelligence | RA000398 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-356-85384F5DC781 | [cdslindia.com](https://www.cdslindia.com/investors/searchDNR.aspx) | India · D05 Corporate intelligence | RA000708 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-356-5AC6ECC77F70 | [icegate.gov.in](https://www.icegate.gov.in/EnqMod/) | India · D05 Corporate intelligence | RA000713 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-356-4F0B1F9E0122 | [ngodarpan.gov.in](https://ngodarpan.gov.in/index.php/search/) | India · D05 Corporate intelligence | RA000717 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-356-C2C139CBC407 | [gst.gov.in](https://www.gst.gov.in/) | India · D05 Corporate intelligence | RA000754 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-356-2F264C46DB30 | [rbi.org.in](https://www.rbi.org.in/commonperson/English/Scripts/BanksInIndia.aspx) | India · D05 Corporate intelligence | RA000778 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-356-3546959E17FC | [foscos.fssai.gov.in](https://foscos.fssai.gov.in/) | India · D05 Corporate intelligence | RA001081 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-356-2DFBFB29AA7C | [incometax.gov.in](https://www.incometax.gov.in/iec/foportal/) | India · D05 Corporate intelligence | RA001095 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-356-4A533E2B6596 | [rfs.mponline.gov.in](https://rfs.mponline.gov.in/Portal/Services/FirmsAndSociety/Homenew.aspx) | India · D05 Corporate intelligence | RA000902 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-356-A4AD8EF280F0 | [registration.telangana.gov.in](https://registration.telangana.gov.in/index.htm) | India · D05 Corporate intelligence | RA000903 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-360-7EC15929F7D1 | [kemendag.go.id](https://www.kemendag.go.id/en) | Indonesia · D05 Corporate intelligence | RA000400 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-360-B19612F3B157 | [ahu.go.id](https://ahu.go.id/profil-pt) | Indonesia · D05 Corporate intelligence | RA000763 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-360-6D0D18334F71 | [ojk.go.id](https://www.ojk.go.id/en/Default.aspx) | Indonesia · D05 Corporate intelligence | RA000904 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-360-091371F7529E | [oss.go.id](https://oss.go.id/) | Indonesia · D05 Corporate intelligence | RA001108 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-364-D3109F1A6CB1 | [cbi.ir](https://www.cbi.ir/simplelist/1462.aspx) | Iran (Islamic Republic of) · D05 Corporate intelligence | RA000680 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-368-DDC4EEECFF9C | [isc.gov.iq](https://www.isc.gov.iq/index.php?lang=en) | Iraq · D05 Corporate intelligence | RA000906 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-368-97A96FAAC637 | [cbiraq.org](https://www.cbiraq.org/) | Iraq · D05 Corporate intelligence | RA000907 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-388-B5D7DC9D2B6F | [orcjamaica.com](https://www.orcjamaica.com/) | Jamaica · D05 Corporate intelligence | RA000411 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-388-615E92993534 | [boj.org.jm](https://boj.org.jm/) | Jamaica · D05 Corporate intelligence | RA000910 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-832-E2FA9B612BC7 | [jerseyfsc.org](https://www.jerseyfsc.org/industry/sectors/funds/) | Jersey · D05 Corporate intelligence | RA000913 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-832-1EF7A97CBE0D | [charitycommissioner.je](https://charitycommissioner.je/) | Jersey · D05 Corporate intelligence | RA001139 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-410-42A431EA90BD | [fsc.go.kr](https://www.fsc.go.kr/eng/index) | Republic of Korea · D05 Corporate intelligence | RA000923 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-410-D140B8FE69D5 | [motie.go.kr](https://www.motie.go.kr/kor/contents/105) | Republic of Korea · D05 Corporate intelligence | RA001065 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-410-6D955F8D15EA | [dart.fss.or.kr](https://dart.fss.or.kr/main.do) | Republic of Korea · D05 Corporate intelligence | RA001073 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-417-C2E9CA81591C | [nbkr.kg](https://www.nbkr.kg/index.jsp?lang=ENG) | Kyrgyzstan · D05 Corporate intelligence | RA000929 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-450-3C21944C719F | [banky-foibe.mg](https://www.banky-foibe.mg/) | Madagascar · D05 Corporate intelligence | RA000939 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-584-5D95FE4E7F86 | [register-iri.com](https://www.register-iri.com/corporate/) | Marshall Islands · D05 Corporate intelligence | RA000444 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-584-1AA7E4D810EB | [rmi-mof.com](https://rmi-mof.com/) | Marshall Islands · D05 Corporate intelligence | RA000946 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-478-8E8157144CEE | [bcm.mr](https://www.bcm.mr/) | Mauritania · D05 Corporate intelligence | RA000947 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-484-111FB27D7CD0 | [gob.mx](https://www.gob.mx/shcp/documentos/catalogo-del-sistema-financiero-mexicano) | Mexico · D05 Corporate intelligence | RA000682 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-484-14FAF6997E19 | [rpc.economia.gob.mx](https://rpc.economia.gob.mx/) | Mexico · D05 Corporate intelligence | RA000703 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-484-5A9C0A211F50 | [gob.mx](https://www.gob.mx/cnbv) | Mexico · D05 Corporate intelligence | RA000949 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-583-72986DDA2B73 | [roc.doj.gov.fm](https://www.roc.doj.gov.fm/) | Micronesia (Federated States of) · D05 Corporate intelligence | RA000186 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-583-8337CBE4F41C | [bankingboard.gov.fm](https://bankingboard.gov.fm/index.html) | Micronesia (Federated States of) · D05 Corporate intelligence | RA000948 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-498-BACB9EC1A9FE | [bnm.md](https://www.bnm.md/en) | Republic of Moldova · D05 Corporate intelligence | RA000951 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-492-A5D074E92C84 | [groupements-associatifs.gouv.mc](https://groupements-associatifs.gouv.mc/assomc/assocmc.nsf) | Monaco · D05 Corporate intelligence | RA001082 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-104-37352585619D | [secm.gov.mm](https://secm.gov.mm/en/home/) | Myanmar · D05 Corporate intelligence | RA000957 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-104-E81EF5C0EC5C | [cbm.gov.mm](https://www.cbm.gov.mm/my) | Myanmar · D05 Corporate intelligence | RA000958 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-516-399989FCE8D4 | [bon.com.na](https://www.bon.com.na/) | Namibia · D05 Corporate intelligence | RA000959 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-516-183F0F57CAA5 | [namfisa.com.na](https://www.namfisa.com.na/) | Namibia · D05 Corporate intelligence | RA000960 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-554-6C0E224A5A63 | [companies-register.companiesoffice.govt.nz](https://companies-register.companiesoffice.govt.nz/) | New Zealand · D05 Corporate intelligence | RA000466 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-554-154B90E8DA08 | [nzbn.govt.nz](https://www.nzbn.govt.nz/) | New Zealand · D05 Corporate intelligence | RA000749 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-554-5A3219D89157 | [fma.govt.nz](https://www.fma.govt.nz/) | New Zealand · D05 Corporate intelligence | RA000964 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-554-6912AC950352 | [disclose-register.companiesoffice.govt.nz](https://disclose-register.companiesoffice.govt.nz/) | New Zealand · D05 Corporate intelligence | RA001079 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-554-32A067FEB43A | [is-register.companiesoffice.govt.nz](https://is-register.companiesoffice.govt.nz/) | New Zealand · D05 Corporate intelligence | RA001098 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-558-46727A4311AD | [superintendencia.gob.ni](https://www.superintendencia.gob.ni/) | Nicaragua · D05 Corporate intelligence | RA000965 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-578-214957AC49ED | [brreg.no](https://www.brreg.no/) | Norway · D05 Corporate intelligence | RA000472 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-578-912B4F074901 | [finanstilsynet.no](https://www.finanstilsynet.no/) | Norway · D05 Corporate intelligence | RA000971 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-275-82790A2D030A | [pma.ps](https://www.pma.ps/en/) | State of Palestine · D05 Corporate intelligence | RA000974 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-275-3D21B527F5C0 | [pcma.ps](https://www.pcma.ps/portal/english/Pages/Home.aspx) | State of Palestine · D05 Corporate intelligence | RA000975 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-591-4CEACA115243 | [supervalores.gob.pa](https://supervalores.gob.pa/) | Panama · D05 Corporate intelligence | RA000976 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-600-CA02DC5BE3EC | [cnv.gov.py](https://www.cnv.gov.py/) | Paraguay · D05 Corporate intelligence | RA000978 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-600-53A4DC3545E3 | [servicios.set.gov.py](https://servicios.set.gov.py/eset-publico/perfilPublicoContribIService.do) | Paraguay · D05 Corporate intelligence | RA001072 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-604-5C79A8ED4DDC | [sunarp.gob.pe](https://www.sunarp.gob.pe/index.asp) | Peru · D05 Corporate intelligence | RA000482 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-604-E185E435D237 | [smv.gob.pe](https://www.smv.gob.pe/) | Peru · D05 Corporate intelligence | RA000979 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-604-C642DF69E36E | [sbs.gob.pe](https://www.sbs.gob.pe/) | Peru · D05 Corporate intelligence | RA000980 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-616-2255ED102B17 | [ekrs.ms.gov.pl](https://ekrs.ms.gov.pl/web/wyszukiwarka-krs/strona-glowna) | Poland · D05 Corporate intelligence | RA000484 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-616-8FB0842D0488 | [knf.gov.pl](https://www.knf.gov.pl/podmioty) | Poland · D05 Corporate intelligence | RA000485 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-616-4323375B9666 | [prod.ceidg.gov.pl](https://prod.ceidg.gov.pl/CEIDG/CEIDG.Public.UI/Search.aspx) | Poland · D05 Corporate intelligence | RA000486 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-616-75C72EFE2D6C | [wyszukiwarkaregon.stat.gov.pl](https://wyszukiwarkaregon.stat.gov.pl/appBIR/index.aspx) | Poland · D05 Corporate intelligence | RA000654 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-630-49CE4AB262F3 | [ocif.pr.gov](https://ocif.pr.gov/) | Puerto Rico · D05 Corporate intelligence | RA000982 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-634-20FBC0D2C485 | [moci.gov.qa](https://www.moci.gov.qa/) | Qatar · D05 Corporate intelligence | RA000494 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-634-125E278886B9 | [qfma.org.qa](https://www.qfma.org.qa/english/Pages/default.aspx) | Qatar · D05 Corporate intelligence | RA000983 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-634-4554415D9ECC | [qfcra.com](https://www.qfcra.com/) | Qatar · D05 Corporate intelligence | RA000984 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-646-96AA4DF687DA | [bnr.rw](https://www.bnr.rw/home/) | Rwanda · D05 Corporate intelligence | RA000986 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-670-54D128C7594F | [svgfsa.com](https://svgfsa.com/) | Saint Vincent and the Grenadines · D05 Corporate intelligence | RA000992 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-674-257B3CDA7755 | [registroimprese.cc.sm](https://registroimprese.cc.sm/) | San Marino · D05 Corporate intelligence | RA000511 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-674-F2928352D650 | [bcsm.sm](https://www.bcsm.sm/site/en/home.html) | San Marino · D05 Corporate intelligence | RA000993 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-686-B517A61D21F5 | [creationdentreprise.sn](https://www.creationdentreprise.sn/rechercher-une-societe) | Senegal · D05 Corporate intelligence | RA000779 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-710-124DE2C9ED30 | [fsca.co.za](https://www.fsca.co.za/) | South Africa · D05 Corporate intelligence | RA000782 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-710-8246A845B5CC | [resbank.co.za](https://www.resbank.co.za/) | South Africa · D05 Corporate intelligence | RA001000 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-144-F6A1C975B78C | [sec.gov.lk](https://www.sec.gov.lk/) | Sri Lanka · D05 Corporate intelligence | RA001004 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-144-74B22CC8BC45 | [cbsl.gov.lk](https://www.cbsl.gov.lk/) | Sri Lanka · D05 Corporate intelligence | RA001005 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-740-5411528E73D3 | [cbvs.sr](https://www.cbvs.sr/en/) | Suriname · D05 Corporate intelligence | RA001007 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-752-CAE76796D73B | [stiftelser.lansstyrelsen.se](https://stiftelser.lansstyrelsen.se/StiftWeb/SSearch.aspx) | Sweden · D05 Corporate intelligence | RA000735 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-762-95E1FBB4B652 | [andoz.tj](https://andoz.tj/) | Tajikistan · D05 Corporate intelligence | RA000552 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-762-6241F5E19CAC | [nbt.tj](https://www.nbt.tj/en/) | Tajikistan · D05 Corporate intelligence | RA001010 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-764-1612DA969C4E | [sec.or.th](https://www.sec.or.th/EN) | Thailand · D05 Corporate intelligence | RA001014 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-768-C28C09D7655C | [cfetogo.tg](https://www.cfetogo.tg/) | Togo · D05 Corporate intelligence | RA000556 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-768-1FFBFF1560E6 | [finances.gouv.tg](https://finances.gouv.tg/) | Togo · D05 Corporate intelligence | RA001016 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-795-DFC8FAA69B4D | [cbt.tm](https://www.cbt.tm/en/) | Turkmenistan · D05 Corporate intelligence | RA001023 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-804-7FFF37E454F7 | [nssmc.gov.ua](https://www.nssmc.gov.ua/en/) | Ukraine · D05 Corporate intelligence | RA001026 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-804-5DD5BB92A99D | [bank.gov.ua](https://bank.gov.ua/en/) | Ukraine · D05 Corporate intelligence | RA001027 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-826-306ED128BD9E | [gov.uk](https://www.gov.uk/government/organisations/charity-commission) | United Kingdom of Great Britain and Northern Ireland · D05 Corporate intelligence | RA000589 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-826-BCAB0539CDB1 | [charitycommissionni.org.uk](https://www.charitycommissionni.org.uk/) | United Kingdom of Great Britain and Northern Ireland · D05 Corporate intelligence | RA000701 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-826-F0485ADE7494 | [mutuals.fca.org.uk](https://mutuals.fca.org.uk/) | United Kingdom of Great Britain and Northern Ireland · D05 Corporate intelligence | RA000588 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-826-40417E2878E2 | [register.fca.org.uk](https://register.fca.org.uk/) | United Kingdom of Great Britain and Northern Ireland · D05 Corporate intelligence | RA000592 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-826-38B069A44C16 | [gov.uk](https://www.gov.uk/government/publications/public-list-of-active-trade-unions-official-list-and-schedule) | United Kingdom of Great Britain and Northern Ireland · D05 Corporate intelligence | RA000789 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-826-B531D814643A | [ukrlp.co.uk](https://www.ukrlp.co.uk/ukrlp/ukrlp.first) | United Kingdom of Great Britain and Northern Ireland · D05 Corporate intelligence | RA000791 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-858-830950515400 | [portal.dgr.gub.uy](https://portal.dgr.gub.uy/) | Uruguay · D05 Corporate intelligence | RA000645 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-858-DE98C19C1CBD | [bcu.gub.uy](https://www.bcu.gub.uy/Servicios-Financieros-SSF/Paginas/Default.aspx) | Uruguay · D05 Corporate intelligence | RA001034 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-862-1B96C6D20B11 | [sunaval.gob.ve](https://www.sunaval.gob.ve/) | Venezuela (Bolivarian Republic of) · D05 Corporate intelligence | RA001037 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-862-4610444AA32C | [saren.gob.ve](https://www.saren.gob.ve/registro-mercantil/) | Venezuela (Bolivarian Republic of) · D05 Corporate intelligence | RA001056 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-704-06645BD1EC55 | [dangkykinhdoanh.gov.vn](https://dangkykinhdoanh.gov.vn/en/Pages/default.aspx) | Viet Nam · D05 Corporate intelligence | RA000649 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-092-2794AD683F44 | [bvifsc.vg](https://www.bvifsc.vg/registry-corporate-affairs) | British Virgin Islands · D05 Corporate intelligence | RA000063 · web · 2026-09-30 · Lead · Unvetted Candidate |
+| SP-716-5B50F03AD190 | [rbz.co.zw](https://www.rbz.co.zw/) | Zimbabwe · D05 Corporate intelligence | RA001043 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-716-3057360A39CC | [seczim.co.zw](https://seczim.co.zw/) | Zimbabwe · D05 Corporate intelligence | RA001044 · web · 2026-09-30 · Context · Unvetted Candidate |
+| SP-124-654C857E36F8 | [judiciariesworldwide.fjc.gov](https://judiciariesworldwide.fjc.gov/country-profile/canada) | Canada · D06 Investigative research | C3-7 · web · Lead · Unvetted Candidate |
+| SP-462-DD448D48F4A6 | [judiciariesworldwide.fjc.gov](https://judiciariesworldwide.fjc.gov/country-profile/maldives) | Maldives · D06 Investigative research | C3-23 · web · Lead · Unvetted Candidate |
+| SP-516-48F302A4D0A9 | [judiciariesworldwide.fjc.gov](https://judiciariesworldwide.fjc.gov/country-profile/namibia) | Namibia · D06 Investigative research | C3-26 · web · Lead · Unvetted Candidate |
+| SP-792-D61F33F6615E | [judiciariesworldwide.fjc.gov](https://judiciariesworldwide.fjc.gov/country-profile/turkey) | Türkiye · D06 Investigative research | C3-39 · web · Lead · Unvetted Candidate |
+| SP-012-65E781B88E43 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=dz) | Algeria · D13 Environmental intelligence | C5-18 · web · Lead · Unvetted Candidate |
+| SP-020-5B60307FDFB1 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ad) | Andorra · D13 Environmental intelligence | C5-19 · web · Lead · Unvetted Candidate |
+| SP-024-311F4EF29956 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ao) | Angola · D13 Environmental intelligence | C5-20 · web · Lead · Unvetted Candidate |
+| SP-048-B2FA8A68BDF2 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=bh) | Bahrain · D13 Environmental intelligence | C5-28 · web · Lead · Unvetted Candidate |
+| SP-112-9EC4E53F01E8 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=by) | Belarus · D13 Environmental intelligence | C5-31 · web · Lead · Unvetted Candidate |
+| SP-072-E0A7C3582463 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=bw) | Botswana · D13 Environmental intelligence | C5-38 · web · Lead · Unvetted Candidate |
+| SP-854-383DCFAF3FA0 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=bf) | Burkina Faso · D13 Environmental intelligence | C5-42 · web · Lead · Unvetted Candidate |
+| SP-120-E0B44ABD42BC | [cbd.int](https://www.cbd.int/countries/default.shtml?country=cm) | Cameroon · D13 Environmental intelligence | C5-46 · web · Lead · Unvetted Candidate |
+| SP-140-4037B99A86BA | [cbd.int](https://www.cbd.int/countries/default.shtml?country=cf) | Central African Republic · D13 Environmental intelligence | C5-48 · web · Lead · Unvetted Candidate |
+| SP-148-33050AA292D1 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=td) | Chad · D13 Environmental intelligence | C5-49 · web · Lead · Unvetted Candidate |
+| SP-174-81D66DF3C47C | [cbd.int](https://www.cbd.int/countries/default.shtml?country=km) | Comoros · D13 Environmental intelligence | C5-53 · web · Lead · Unvetted Candidate |
+| SP-384-ABD895112F39 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ci) | Côte d’Ivoire · D13 Environmental intelligence | C5-57 · web · Lead · Unvetted Candidate |
+| SP-203-217AE2350AB7 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=cz) | Czechia · D13 Environmental intelligence | C5-61 · web · Lead · Unvetted Candidate |
+| SP-208-FF81A4EE39E2 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=dk) | Denmark · D13 Environmental intelligence | C5-64 · web · Lead · Unvetted Candidate |
+| SP-262-E5CD148578E0 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=dj) | Djibouti · D13 Environmental intelligence | C5-65 · web · Lead · Unvetted Candidate |
+| SP-212-8CF98F5A08EE | [cbd.int](https://www.cbd.int/countries/default.shtml?country=dm) | Dominica · D13 Environmental intelligence | C5-66 · web · Lead · Unvetted Candidate |
+| SP-218-5A88B2E4C64D | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ec) | Ecuador · D13 Environmental intelligence | C5-68 · web · Lead · Unvetted Candidate |
+| SP-226-305B0B3B1319 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=gq) | Equatorial Guinea · D13 Environmental intelligence | C5-71 · web · Lead · Unvetted Candidate |
+| SP-233-7342E7BD4326 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ee) | Estonia · D13 Environmental intelligence | C5-73 · web · Lead · Unvetted Candidate |
+| SP-748-A694B9DEF1E8 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=sz) | Eswatini · D13 Environmental intelligence | C5-74 · web · Lead · Unvetted Candidate |
+| SP-266-E626CCE94B3C | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ga) | Gabon · D13 Environmental intelligence | C5-80 · web · Lead · Unvetted Candidate |
+| SP-270-CF09D4F51399 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=gm) | Gambia · D13 Environmental intelligence | C5-81 · web · Lead · Unvetted Candidate |
+| SP-308-CA48FDC5E035 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=gd) | Grenada · D13 Environmental intelligence | C5-86 · web · Lead · Unvetted Candidate |
+| SP-624-3D24F87BE752 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=gw) | Guinea-Bissau · D13 Environmental intelligence | C5-89 · web · Lead · Unvetted Candidate |
+| SP-328-C52052EE95B5 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=gy) | Guyana · D13 Environmental intelligence | C5-90 · web · Lead · Unvetted Candidate |
+| SP-348-B425A80148A7 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=hu) | Hungary · D13 Environmental intelligence | C5-93 · web · Lead · Unvetted Candidate |
+| SP-352-F7AE41404FA9 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=is) | Iceland · D13 Environmental intelligence | C5-94 · web · Lead · Unvetted Candidate |
+| SP-364-CDE6D1CCE3C9 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ir) | Iran (Islamic Republic of) · D13 Environmental intelligence | C5-97 · web · Lead · Unvetted Candidate |
+| SP-372-3BD01803A9A6 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ie) | Ireland · D13 Environmental intelligence | C5-99 · web · Lead · Unvetted Candidate |
+| SP-380-E559E66A3AB5 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=it) | Italy · D13 Environmental intelligence | C5-101 · web · Lead · Unvetted Candidate |
+| SP-388-03EB6AD40E4C | [cbd.int](https://www.cbd.int/countries/default.shtml?country=jm) | Jamaica · D13 Environmental intelligence | C5-102 · web · Lead · Unvetted Candidate |
+| SP-296-210FE1A1E1AC | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ki) | Kiribati · D13 Environmental intelligence | C5-107 · web · Lead · Unvetted Candidate |
+| SP-428-EC17FAF54770 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=lv) | Latvia · D13 Environmental intelligence | C5-111 · web · Lead · Unvetted Candidate |
+| SP-422-915E05E76633 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=lb) | Lebanon · D13 Environmental intelligence | C5-112 · web · Lead · Unvetted Candidate |
+| SP-426-49B9E28FA268 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ls) | Lesotho · D13 Environmental intelligence | C5-113 · web · Lead · Unvetted Candidate |
+| SP-438-4480B0FF9204 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=li) | Liechtenstein · D13 Environmental intelligence | C5-116 · web · Lead · Unvetted Candidate |
+| SP-450-4F128FD2999D | [cbd.int](https://www.cbd.int/countries/default.shtml?country=mg) | Madagascar · D13 Environmental intelligence | C5-119 · web · Lead · Unvetted Candidate |
+| SP-462-E75316F29F62 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=mv) | Maldives · D13 Environmental intelligence | C5-122 · web · Lead · Unvetted Candidate |
+| SP-466-75E05B0161C8 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ml) | Mali · D13 Environmental intelligence | C5-123 · web · Lead · Unvetted Candidate |
+| SP-492-D3276E318C08 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=mc) | Monaco · D13 Environmental intelligence | C5-130 · web · Lead · Unvetted Candidate |
+| SP-499-C5259B6B6BC4 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=me) | Montenegro · D13 Environmental intelligence | C5-132 · web · Lead · Unvetted Candidate |
+| SP-508-51E3B8260609 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=mz) | Mozambique · D13 Environmental intelligence | C5-134 · web · Lead · Unvetted Candidate |
+| SP-104-3DD4D18A6111 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=mm) | Myanmar · D13 Environmental intelligence | C5-135 · web · Lead · Unvetted Candidate |
+| SP-516-A58CA2DAA82E | [cbd.int](https://www.cbd.int/countries/default.shtml?country=na) | Namibia · D13 Environmental intelligence | C5-136 · web · Lead · Unvetted Candidate |
+| SP-520-AFDB579DF8C1 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=nr) | Naoero · D13 Environmental intelligence | C5-137 · web · Lead · Unvetted Candidate |
+| SP-558-BFA66BFE3A1D | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ni) | Nicaragua · D13 Environmental intelligence | C5-141 · web · Lead · Unvetted Candidate |
+| SP-562-A2C8C90AF5D5 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ne) | Niger · D13 Environmental intelligence | C5-142 · web · Lead · Unvetted Candidate |
+| SP-807-0D39543C0840 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=mk) | North Macedonia · D13 Environmental intelligence | C5-145 · web · Lead · Unvetted Candidate |
+| SP-598-62FB7ABBA645 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=pg) | Papua New Guinea · D13 Environmental intelligence | C5-151 · web · Lead · Unvetted Candidate |
+| SP-608-BCC219791A3C | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ph) | Philippines · D13 Environmental intelligence | C5-154 · web · Lead · Unvetted Candidate |
+| SP-616-16EABEC7BC4C | [cbd.int](https://www.cbd.int/countries/default.shtml?country=pl) | Poland · D13 Environmental intelligence | C5-155 · web · Lead · Unvetted Candidate |
+| SP-634-DB5C5376D9C2 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=qa) | Qatar · D13 Environmental intelligence | C5-157 · web · Lead · Unvetted Candidate |
+| SP-410-A2C1FA5EE0A6 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=kr) | Republic of Korea · D13 Environmental intelligence | C5-158 · web · Lead · Unvetted Candidate |
+| SP-642-E19E75F25150 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ro) | Romania · D13 Environmental intelligence | C5-160 · web · Lead · Unvetted Candidate |
+| SP-659-378604F7E33E | [cbd.int](https://www.cbd.int/countries/default.shtml?country=kn) | Saint Kitts and Nevis · D13 Environmental intelligence | C5-163 · web · Lead · Unvetted Candidate |
+| SP-670-F8A7FE3AA78C | [cbd.int](https://www.cbd.int/countries/default.shtml?country=vc) | Saint Vincent and the Grenadines · D13 Environmental intelligence | C5-165 · web · Lead · Unvetted Candidate |
+| SP-882-394E61F5019C | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ws) | Samoa · D13 Environmental intelligence | C5-166 · web · Lead · Unvetted Candidate |
+| SP-674-61D908553DF2 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=sm) | San Marino · D13 Environmental intelligence | C5-167 · web · Lead · Unvetted Candidate |
+| SP-678-C1BCAACC4B62 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=st) | Sao Tome and Principe · D13 Environmental intelligence | C5-168 · web · Lead · Unvetted Candidate |
+| SP-694-BBFF70DECF9A | [cbd.int](https://www.cbd.int/countries/default.shtml?country=sl) | Sierra Leone · D13 Environmental intelligence | C5-173 · web · Lead · Unvetted Candidate |
+| SP-703-BDFDF1CB6FDA | [cbd.int](https://www.cbd.int/countries/default.shtml?country=sk) | Slovakia · D13 Environmental intelligence | C5-175 · web · Lead · Unvetted Candidate |
+| SP-710-DFDD1700E74A | [cbd.int](https://www.cbd.int/countries/default.shtml?country=za) | South Africa · D13 Environmental intelligence | C5-179 · web · Lead · Unvetted Candidate |
+| SP-728-70F811986655 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ss) | South Sudan · D13 Environmental intelligence | C5-180 · web · Lead · Unvetted Candidate |
+| SP-144-225C52B80640 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=lk) | Sri Lanka · D13 Environmental intelligence | C5-182 · web · Lead · Unvetted Candidate |
+| SP-740-B91EA74784EF | [cbd.int](https://www.cbd.int/countries/default.shtml?country=sr) | Suriname · D13 Environmental intelligence | C5-185 · web · Lead · Unvetted Candidate |
+| SP-752-4786EE0939DD | [cbd.int](https://www.cbd.int/countries/default.shtml?country=se) | Sweden · D13 Environmental intelligence | C5-186 · web · Lead · Unvetted Candidate |
+| SP-760-8374777B17F1 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=sy) | Syrian Arab Republic · D13 Environmental intelligence | C5-188 · web · Lead · Unvetted Candidate |
+| SP-764-6ED467AF86FA | [cbd.int](https://www.cbd.int/countries/default.shtml?country=th) | Thailand · D13 Environmental intelligence | C5-190 · web · Lead · Unvetted Candidate |
+| SP-776-0050D1D33F5B | [cbd.int](https://www.cbd.int/countries/default.shtml?country=to) | Tonga · D13 Environmental intelligence | C5-193 · web · Lead · Unvetted Candidate |
+| SP-862-AA8654420C16 | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ve) | Venezuela (Bolivarian Republic of) · D13 Environmental intelligence | C5-207 · web · Lead · Unvetted Candidate |
+| SP-887-126FD3FB22DD | [cbd.int](https://www.cbd.int/countries/default.shtml?country=ye) | Yemen · D13 Environmental intelligence | C5-209 · web · Lead · Unvetted Candidate |
+| SP-716-AFAD9DA0276B | [cbd.int](https://www.cbd.int/countries/default.shtml?country=zw) | Zimbabwe · D13 Environmental intelligence | C5-211 · web · Lead · Unvetted Candidate |
+| SP-004-8C957C40B8F6 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/afghanistan) | Afghanistan · D12 Infrastructure resilience | C11-9 · web · Context · Unvetted Candidate |
+| SP-008-E42C70AE8953 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/albania) | Albania · D26 Insurance and loss intelligence | C11-10 · web · Context · Unvetted Candidate |
+| SP-020-B81759D3452B | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/andorra) | Andorra · D26 Insurance and loss intelligence | C11-13 · web · Lead · Unvetted Candidate |
+| SP-024-46088BE2FFB5 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/angola) | Angola · D12 Infrastructure resilience | C11-14 · web · Context · Unvetted Candidate |
+| SP-660-5226416BC0D8 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/anguilla) | Anguilla · D12 Infrastructure resilience | C11-15 · web · Lead · Unvetted Candidate |
+| SP-028-FF82EF7344FF | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/antigua-and-barbuda) | Antigua and Barbuda · D12 Infrastructure resilience | C11-16 · web · Context · Unvetted Candidate |
+| SP-032-D438D9391FFB | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/argentina) | Argentina · D26 Insurance and loss intelligence | C11-17 · web · Context · Unvetted Candidate |
+| SP-533-FD0F54FDAD0D | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/aruba) | Aruba · D26 Insurance and loss intelligence | C11-19 · web · Context · Unvetted Candidate |
+| SP-040-E6C28E86E3BC | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/austria) | Austria · D26 Insurance and loss intelligence | C11-21 · web · Context · Unvetted Candidate |
+| SP-050-88E5C284F31D | [preventionweb.net](https://www.preventionweb.net/countries-and-regions/asia/bangladesh) | Bangladesh · D28 Business continuity | C11-25 · web · Context · Unvetted Candidate |
+| SP-052-7508FEFD475D | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/barbados) | Barbados · D26 Insurance and loss intelligence | C11-26 · web · Context · Unvetted Candidate |
+| SP-112-F3923EF94242 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/belarus) | Belarus · D12 Infrastructure resilience | C11-27 · web · Lead · Unvetted Candidate |
+| SP-056-43ACED08EA4A | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/belgium) | Belgium · D12 Infrastructure resilience | C11-28 · web · Context · Unvetted Candidate |
+| SP-084-D2CCC3F4C995 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/belize) | Belize · D28 Business continuity | C11-29 · web · Context · Unvetted Candidate |
+| SP-204-4A9A9FA3D616 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/benin) | Benin · D26 Insurance and loss intelligence | C11-30 · web · Context · Unvetted Candidate |
+| SP-068-EF4066307652 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/bolivia-plurinational-state) | Bolivia (Plurinational State of) · D12 Infrastructure resilience | C11-33 · web · Lead · Unvetted Candidate |
+| SP-070-A9E23566E7B2 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/bosnia-and-herzegovina) | Bosnia and Herzegovina · D26 Insurance and loss intelligence | C11-34 · web · Lead · Unvetted Candidate |
+| SP-072-7351DCDCA0E3 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/botswana) | Botswana · D12 Infrastructure resilience | C11-35 · web · Context · Unvetted Candidate |
+| SP-092-359ACD0BA43F | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/british-virgin-islands) | British Virgin Islands · D12 Infrastructure resilience | C11-37 · web · Lead · Unvetted Candidate |
+| SP-096-7ACF2C82A1FA | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/brunei-darussalam) | Brunei Darussalam · D26 Insurance and loss intelligence | C11-38 · web · Context · Unvetted Candidate |
+| SP-100-D038C0042311 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/bulgaria) | Bulgaria · D12 Infrastructure resilience | C11-39 · web · Context · Unvetted Candidate |
+| SP-108-A0BC8488583D | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/burundi) | Burundi · D26 Insurance and loss intelligence | C11-41 · web · Lead · Unvetted Candidate |
+| SP-132-CF64A7BEF343 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/cabo-verde) | Cabo Verde · D26 Insurance and loss intelligence | C11-42 · web · Context · Unvetted Candidate |
+| SP-124-470EF56C3DFA | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/canada) | Canada · D12 Infrastructure resilience | C11-45 · web · Lead · Unvetted Candidate |
+| SP-136-B4C412858F6E | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/cayman-islands) | Cayman Islands · D12 Infrastructure resilience | C11-47 · web · Lead · Unvetted Candidate |
+| SP-140-03B403B4DE1E | [preventionweb.net](https://www.preventionweb.net/countries-and-regions/africa/central-african-republic) | Central African Republic · D12 Infrastructure resilience | C11-48 · web · Lead · Unvetted Candidate |
+| SP-148-25427FB89C55 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/chad) | Chad · D28 Business continuity | C11-49 · web · Context · Unvetted Candidate |
+| SP-152-02375A9F1892 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/chile) | Chile · D15 Emergency management | C11-50 · web · Lead · Unvetted Candidate |
+| SP-156-486942732915 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/china) | China · D12 Infrastructure resilience | C11-51 · web · Context · Unvetted Candidate |
+| SP-170-B5B94017FF23 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/colombia) | Colombia · D26 Insurance and loss intelligence | C11-52 · web · Context · Unvetted Candidate |
+| SP-184-1F84385C8945 | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/cook-islands) | Cook Islands · D29 Historical incident intelligence | C11-56 · web · Context · Unvetted Candidate |
+| SP-188-AFF0AC9B1E21 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/costa-rica) | Costa Rica · D26 Insurance and loss intelligence | C11-57 · web · Lead · Unvetted Candidate |
+| SP-384-60F74D8C0784 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/cote-divoire) | Côte d’Ivoire · D26 Insurance and loss intelligence | C11-58 · web · Lead · Unvetted Candidate |
+| SP-191-46DF37F35434 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/croatia) | Croatia · D26 Insurance and loss intelligence | C11-59 · web · Context · Unvetted Candidate |
+| SP-192-F76D613749CF | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/cuba) | Cuba · D26 Insurance and loss intelligence | C11-60 · web · Context · Unvetted Candidate |
+| SP-196-917905D0DDC8 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/cyprus) | Cyprus · D12 Infrastructure resilience | C11-61 · web · Lead · Unvetted Candidate |
+| SP-203-1DB4909E53B7 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/czech-republic) | Czechia · D26 Insurance and loss intelligence | C11-62 · web · Lead · Unvetted Candidate |
+| SP-208-5DCE6371FAF8 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/denmark) | Denmark · D26 Insurance and loss intelligence | C11-63 · web · Context · Unvetted Candidate |
+| SP-262-1DD873AC77CD | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/djibouti) | Djibouti · D26 Insurance and loss intelligence | C11-64 · web · Lead · Unvetted Candidate |
+| SP-212-8888D975B1A6 | [preventionweb.net](https://www.preventionweb.net/countries-and-regions/sids-small-island-developing-states/americas/dominica) | Dominica · D28 Business continuity | C11-65 · web · Context · Unvetted Candidate |
+| SP-214-D451D08B4E0A | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/dominican-republic) | Dominican Republic · D12 Infrastructure resilience | C11-66 · web · Context · Unvetted Candidate |
+| SP-818-CFC764FA828D | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/egypt) | Egypt · D29 Historical incident intelligence | C11-68 · web · Context · Unvetted Candidate |
+| SP-233-29EC49891287 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/estonia) | Estonia · D12 Infrastructure resilience | C11-72 · web · Lead · Unvetted Candidate |
+| SP-748-B6ACE125CBF9 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/eswatini) | Eswatini · D12 Infrastructure resilience | C11-73 · web · Context · Unvetted Candidate |
+| SP-231-A86171DA3D6D | [preventionweb.net](https://www.preventionweb.net/countries-and-regions/africa/ethiopia) | Ethiopia · D28 Business continuity | C11-74 · web · Context · Unvetted Candidate |
+| SP-254-40B41AB188C7 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/french-guiana) | French Guiana · D26 Insurance and loss intelligence | C11-78 · web · Lead · Unvetted Candidate |
+| SP-258-F92D0637F427 | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/french-polynesia) | French Polynesia · D12 Infrastructure resilience | C11-79 · web · Lead · Unvetted Candidate |
+| SP-266-A6F94CDBFFCA | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/gabon) | Gabon · D15 Emergency management | C11-80 · web · Lead · Unvetted Candidate |
+| SP-270-FBF6804085E4 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/gambia-republic) | Gambia · D12 Infrastructure resilience | C11-81 · web · Context · Unvetted Candidate |
+| SP-268-03DF68D0DEC0 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/georgia) | Georgia · D15 Emergency management | C11-82 · web · Lead · Unvetted Candidate |
+| SP-276-F151E1A99EAC | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/germany) | Germany · D26 Insurance and loss intelligence | C11-83 · web · Lead · Unvetted Candidate |
+| SP-308-13A2AE796A4D | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/grenada) | Grenada · D28 Business continuity | C11-86 · web · Context · Unvetted Candidate |
+| SP-312-1190040D149E | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/guadeloupe) | Guadeloupe · D12 Infrastructure resilience | C11-87 · web · Lead · Unvetted Candidate |
+| SP-316-89BA03A9169E | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/guam) | Guam · D12 Infrastructure resilience | C11-88 · web · Context · Unvetted Candidate |
+| SP-320-25EBFFFFEF0F | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/guatemala) | Guatemala · D12 Infrastructure resilience | C11-89 · web · Context · Unvetted Candidate |
+| SP-324-43CD6BD2D634 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/guinea) | Guinea · D26 Insurance and loss intelligence | C11-90 · web · Lead · Unvetted Candidate |
+| SP-624-8F094DF24354 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/guinea-bissau) | Guinea-Bissau · D12 Infrastructure resilience | C11-91 · web · Lead · Unvetted Candidate |
+| SP-336-135C210A6F7B | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/holy-see) | Holy See · D15 Emergency management | C11-94 · web · Lead · Unvetted Candidate |
+| SP-340-654E96CC8A73 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/honduras) | Honduras · D12 Infrastructure resilience | C11-95 · web · Context · Unvetted Candidate |
+| SP-356-8BB7837D6C8F | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/india) | India · D12 Infrastructure resilience | C11-99 · web · Lead · Unvetted Candidate |
+| SP-368-F57CC4C9DCFF | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/iraq) | Iraq · D12 Infrastructure resilience | C11-102 · web · Context · Unvetted Candidate |
+| SP-372-BABB66F1DC10 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/ireland) | Ireland · D12 Infrastructure resilience | C11-103 · web · Context · Unvetted Candidate |
+| SP-380-76D58859374C | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/italy) | Italy · D26 Insurance and loss intelligence | C11-105 · web · Lead · Unvetted Candidate |
+| SP-388-E59CB9BC7EC0 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/jamaica) | Jamaica · D12 Infrastructure resilience | C11-106 · web · Context · Unvetted Candidate |
+| SP-398-07FC5D0B7A7E | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/kazakhstan) | Kazakhstan · D28 Business continuity | C11-109 · web · Context · Unvetted Candidate |
+| SP-428-F774B7F43503 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/latvia) | Latvia · D12 Infrastructure resilience | C11-117 · web · Lead · Unvetted Candidate |
+| SP-422-7F7F298DE6C5 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/lebanon) | Lebanon · D26 Insurance and loss intelligence | C11-118 · web · Context · Unvetted Candidate |
+| SP-434-64F7FE26DAB2 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/libya) | Libya · D26 Insurance and loss intelligence | C11-121 · web · Context · Unvetted Candidate |
+| SP-438-00940CDA5E50 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/liechtenstein) | Liechtenstein · D26 Insurance and loss intelligence | C11-122 · web · Lead · Unvetted Candidate |
+| SP-440-A5855800D988 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/lithuania) | Lithuania · D12 Infrastructure resilience | C11-123 · web · Lead · Unvetted Candidate |
+| SP-442-62D9FC5DD555 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/luxembourg) | Luxembourg · D12 Infrastructure resilience | C11-124 · web · Context · Unvetted Candidate |
+| SP-458-BAB864D79BBE | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/malaysia) | Malaysia · D12 Infrastructure resilience | C11-128 · web · Context · Unvetted Candidate |
+| SP-462-EB688ADE9985 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/maldives) | Maldives · D29 Historical incident intelligence | C11-129 · web · Context · Unvetted Candidate |
+| SP-584-E29F0EAD4E17 | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/marshall-islands) | Marshall Islands · D28 Business continuity | C11-132 · web · Context · Unvetted Candidate |
+| SP-474-A4307A22E728 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/martinique) | Martinique · D12 Infrastructure resilience | C11-133 · web · Lead · Unvetted Candidate |
+| SP-478-6EBE7A3896C6 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/mauritania) | Mauritania · D15 Emergency management | C11-134 · web · Lead · Unvetted Candidate |
+| SP-175-FEA156B8DF09 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/mayotte) | Mayotte · D12 Infrastructure resilience | C11-136 · web · Lead · Unvetted Candidate |
+| SP-484-9975E8EB99CE | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/mexico) | Mexico · D12 Infrastructure resilience | C11-137 · web · Context · Unvetted Candidate |
+| SP-492-65C794D7A48E | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/monaco) | Monaco · D12 Infrastructure resilience | C11-140 · web · Lead · Unvetted Candidate |
+| SP-496-32347241B019 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/mongolia) | Mongolia · D26 Insurance and loss intelligence | C11-141 · web · Context · Unvetted Candidate |
+| SP-499-857B9C8C0B6E | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/montenegro) | Montenegro · D28 Business continuity | C11-142 · web · Context · Unvetted Candidate |
+| SP-500-A52489E388FA | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/montserrat) | Montserrat · D12 Infrastructure resilience | C11-143 · web · Lead · Unvetted Candidate |
+| SP-504-715714AA3BC9 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/morocco) | Morocco · D12 Infrastructure resilience | C11-144 · web · Lead · Unvetted Candidate |
+| SP-104-037AC96BA9D1 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/myanmar) | Myanmar · D12 Infrastructure resilience | C11-146 · web · Context · Unvetted Candidate |
+| SP-516-78005C73C704 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/namibia) | Namibia · D12 Infrastructure resilience | C11-147 · web · Lead · Unvetted Candidate |
+| SP-520-74209F65BCE6 | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/nauru) | Naoero · D12 Infrastructure resilience | C11-148 · web · Context · Unvetted Candidate |
+| SP-540-E6DA5EF2BC46 | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/new-caledonia) | New Caledonia · D12 Infrastructure resilience | C11-151 · web · Context · Unvetted Candidate |
+| SP-558-ADFD1E914B14 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/nicaragua) | Nicaragua · D28 Business continuity | C11-153 · web · Context · Unvetted Candidate |
+| SP-570-38336C219FA8 | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/niue) | Niue · D12 Infrastructure resilience | C11-156 · web · Context · Unvetted Candidate |
+| SP-574-D9F54751202C | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/norfolk-island) | Norfolk Island · D12 Infrastructure resilience | C11-157 · web · Context · Unvetted Candidate |
+| SP-578-AF08DE50252C | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/norway) | Norway · D12 Infrastructure resilience | C11-160 · web · Context · Unvetted Candidate |
+| SP-600-0A3AEB24A264 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/paraguay) | Paraguay · D26 Insurance and loss intelligence | C11-167 · web · Lead · Unvetted Candidate |
+| SP-604-5C2BADEC45D4 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/peru) | Peru · D12 Infrastructure resilience | C11-168 · web · Context · Unvetted Candidate |
+| SP-620-FCFD8F30EFF0 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/portugal) | Portugal · D26 Insurance and loss intelligence | C11-171 · web · Context · Unvetted Candidate |
+| SP-638-5EFD801535B1 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/reunion) | Réunion · D12 Infrastructure resilience | C11-174 · web · Lead · Unvetted Candidate |
+| SP-643-5D0892EA41EF | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/russian-federation) | Russian Federation · D26 Insurance and loss intelligence | C11-176 · web · Lead · Unvetted Candidate |
+| SP-652-8E2FECD0AAC0 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/saint-barthelemy) | Saint Barthélemy · D12 Infrastructure resilience | C11-178 · web · Lead · Unvetted Candidate |
+| SP-659-C7CCECF7810E | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/saint-kitts-and-nevis) | Saint Kitts and Nevis · D12 Infrastructure resilience | C11-179 · web · Lead · Unvetted Candidate |
+| SP-663-A766D28CF53E | [preventionweb.net](https://www.preventionweb.net/countries-and-regions/americas/saint-martin) | Saint Martin (French Part) · D26 Insurance and loss intelligence | C11-180 · web · Lead · Unvetted Candidate |
+| SP-662-B1526DA9D034 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/saint-lucia) | Saint Lucia · D12 Infrastructure resilience | C11-181 · web · Lead · Unvetted Candidate |
+| SP-670-D8EF6B47587C | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/saint-vincent-and-grenadines) | Saint Vincent and the Grenadines · D12 Infrastructure resilience | C11-183 · web · Lead · Unvetted Candidate |
+| SP-882-DDBBBFDEB47D | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/samoa) | Samoa · D28 Business continuity | C11-184 · web · Context · Unvetted Candidate |
+| SP-674-724A9BC29E28 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/san-marino) | San Marino · D12 Infrastructure resilience | C11-185 · web · Lead · Unvetted Candidate |
+| SP-686-19E9EB3BA566 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/senegal) | Senegal · D28 Business continuity | C11-188 · web · Context · Unvetted Candidate |
+| SP-688-4C8FA225B176 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/serbia) | Serbia · D26 Insurance and loss intelligence | C11-189 · web · Lead · Unvetted Candidate |
+| SP-690-3A37A409928E | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/seychelles) | Seychelles · D28 Business continuity | C11-190 · web · Context · Unvetted Candidate |
+| SP-694-A653BA85293D | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/sierra-leone) | Sierra Leone · D12 Infrastructure resilience | C11-191 · web · Context · Unvetted Candidate |
+| SP-702-1475EF14C38D | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/singapore) | Singapore · D26 Insurance and loss intelligence | C11-192 · web · Context · Unvetted Candidate |
+| SP-534-BDBA7DC34FEA | [preventionweb.net](https://www.preventionweb.net/countries-and-regions/americas/sint-maarten) | Sint Maarten (Dutch part) · D12 Infrastructure resilience | C11-193 · web · Context · Unvetted Candidate |
+| SP-090-10373D00203F | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/solomon-islands) | Solomon Islands · D28 Business continuity | C11-196 · web · Context · Unvetted Candidate |
+| SP-706-089C38A671E1 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/somalia) | Somalia · D12 Infrastructure resilience | C11-197 · web · Context · Unvetted Candidate |
+| SP-729-7BF379750AA4 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/sudan) | Sudan · D12 Infrastructure resilience | C11-202 · web · Lead · Unvetted Candidate |
+| SP-740-F5D68AFA0733 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/suriname) | Suriname · D28 Business continuity | C11-203 · web · Context · Unvetted Candidate |
+| SP-752-69EF7A4C6937 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/sweden) | Sweden · D12 Infrastructure resilience | C11-204 · web · Context · Unvetted Candidate |
+| SP-762-0447A2ABAF7A | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/tajikistan) | Tajikistan · D28 Business continuity | C11-208 · web · Context · Unvetted Candidate |
+| SP-626-39336E06E63F | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/timor-leste) | Timor-Leste · D26 Insurance and loss intelligence | C11-211 · web · Context · Unvetted Candidate |
+| SP-768-1FDA4F1AC1FA | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/togo) | Togo · D12 Infrastructure resilience | C11-212 · web · Lead · Unvetted Candidate |
+| SP-776-175AE2802AD1 | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/tonga) | Tonga · D28 Business continuity | C11-214 · web · Context · Unvetted Candidate |
+| SP-780-76FDF3EB3B72 | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/trinidad-and-tobago) | Trinidad and Tobago · D26 Insurance and loss intelligence | C11-215 · web · Context · Unvetted Candidate |
+| SP-796-988976BC0AAF | [preventionweb.net](https://www.preventionweb.net/countries-regions/americas/turks-and-caicos-islands) | Turks and Caicos Islands · D12 Infrastructure resilience | C11-219 · web · Context · Unvetted Candidate |
+| SP-798-47DD743D695E | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/tuvalu) | Tuvalu · D12 Infrastructure resilience | C11-220 · web · Context · Unvetted Candidate |
+| SP-784-C8D2F9C86346 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/united-arab-emirates) | United Arab Emirates · D12 Infrastructure resilience | C11-223 · web · Lead · Unvetted Candidate |
+| SP-826-CC68CD64A6B6 | [preventionweb.net](https://www.preventionweb.net/countries-regions/europe/united-kingdom-great-britain-and-northern-ireland) | United Kingdom of Great Britain and Northern Ireland · D26 Insurance and loss intelligence | C11-224 · web · Lead · Unvetted Candidate |
+| SP-860-A484B8F1EB21 | [preventionweb.net](https://www.preventionweb.net/countries-regions/asia/uzbekistan) | Uzbekistan · D28 Business continuity | C11-228 · web · Context · Unvetted Candidate |
+| SP-876-A9D04EA3342E | [preventionweb.net](https://www.preventionweb.net/countries-regions/oceania/wallis-and-futuna-islands) | Wallis and Futuna Islands · D26 Insurance and loss intelligence | C11-232 · web · Context · Unvetted Candidate |
+| SP-716-2D91C4717B91 | [preventionweb.net](https://www.preventionweb.net/countries-regions/africa/zimbabwe) | Zimbabwe · D12 Infrastructure resilience | C11-235 · web · Lead · Unvetted Candidate |
+| SP-132-373FC7CECE54 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-cabo-verde) | Cabo Verde · D26 Insurance and loss intelligence | C17-76 · web · Lead · Unvetted Candidate |
+| SP-174-1571DC5FD1E5 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-comoros-english-french) | Comoros · D26 Insurance and loss intelligence | C17-77 · web · Lead · Unvetted Candidate |
+| SP-466-3C943EA6EC7A | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-mali) | Mali · D26 Insurance and loss intelligence | C17-81 · web · Lead · Unvetted Candidate |
+| SP-480-A4344504F065 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-mauritius) | Mauritius · D12 Infrastructure resilience | C17-83 · web · Lead · Unvetted Candidate |
+| SP-508-86A74B8E2858 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-mozambique) | Mozambique · D12 Infrastructure resilience | C17-84 · web · Lead · Unvetted Candidate |
+| SP-562-5B694B25659D | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-niger) | Niger · D12 Infrastructure resilience | C17-85 · web · Lead · Unvetted Candidate |
+| SP-800-9D983FAB6C07 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-uganda) | Uganda · D12 Infrastructure resilience | C17-87 · web · Lead · Unvetted Candidate |
+| SP-008-5FF93A8F35DD | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-albania) | Albania · D26 Insurance and loss intelligence | C17-89 · web · Lead · Unvetted Candidate |
+| SP-031-1086EF7563A6 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-azerbaijan) | Azerbaijan · D12 Infrastructure resilience | C17-91 · web · Lead · Unvetted Candidate |
+| SP-112-A8961F10769E | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-belarus) | Belarus · D12 Infrastructure resilience | C17-92 · web · Lead · Unvetted Candidate |
+| SP-070-548A4F57C741 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-bosnia-and-herzegovina) | Bosnia and Herzegovina · D26 Insurance and loss intelligence | C17-93 · web · Lead · Unvetted Candidate |
+| SP-100-99C9EC027260 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-bulgaria) | Bulgaria · D12 Infrastructure resilience | C17-94 · web · Lead · Unvetted Candidate |
+| SP-191-D690F726DF75 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-croatia) | Croatia · D26 Insurance and loss intelligence | C17-95 · web · Lead · Unvetted Candidate |
+| SP-196-6673E8FB0545 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-cyprus) | Cyprus · D12 Infrastructure resilience | C17-96 · web · Lead · Unvetted Candidate |
+| SP-203-27F541C3B4D0 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-czech-republic) | Czechia · D26 Insurance and loss intelligence | C17-97 · web · Lead · Unvetted Candidate |
+| SP-233-13DDCC7AF5D0 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-estonia) | Estonia · D12 Infrastructure resilience | C17-98 · web · Lead · Unvetted Candidate |
+| SP-300-91E9AE9C26C6 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-greece) | Greece · D29 Historical incident intelligence | C17-100 · web · Context · Unvetted Candidate |
+| SP-348-AF2056B5C093 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-hungary) | Hungary · D12 Infrastructure resilience | C17-101 · web · Lead · Unvetted Candidate |
+| SP-428-E212786806DD | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-latvia) | Latvia · D12 Infrastructure resilience | C17-104 · web · Lead · Unvetted Candidate |
+| SP-440-2098610B8D20 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-lithuania) | Lithuania · D12 Infrastructure resilience | C17-105 · web · Lead · Unvetted Candidate |
+| SP-807-80396F4998F3 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-macedonia) | North Macedonia · D26 Insurance and loss intelligence | C17-106 · web · Lead · Unvetted Candidate |
+| SP-499-59C04E248A00 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-montenegro) | Montenegro · D29 Historical incident intelligence | C17-108 · web · Context · Unvetted Candidate |
+| SP-643-11A094D17198 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-russian-federation) | Russian Federation · D26 Insurance and loss intelligence | C17-111 · web · Lead · Unvetted Candidate |
+| SP-688-84732C52F232 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-serbia) | Serbia · D26 Insurance and loss intelligence | C17-112 · web · Lead · Unvetted Candidate |
+| SP-705-0EC7EB55500D | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-slovenia) | Slovenia · D12 Infrastructure resilience | C17-114 · web · Lead · Unvetted Candidate |
+| SP-795-79ED75F22735 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-turkmenistan) | Turkmenistan · D12 Infrastructure resilience | C17-117 · web · Lead · Unvetted Candidate |
+| SP-804-936D92B01B47 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-ukraine) | Ukraine · D29 Historical incident intelligence | C17-118 · web · Context · Unvetted Candidate |
+| SP-860-8022B2ED9A69 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-uzbekistan) | Uzbekistan · D29 Historical incident intelligence | C17-119 · web · Context · Unvetted Candidate |
+| SP-533-E69D32D3355A | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-aruba) | Aruba · D26 Insurance and loss intelligence | C17-120 · web · Lead · Unvetted Candidate |
+| SP-535-866E72140914 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-bonaire) | Bonaire, Sint Eustatius and Saba · D26 Insurance and loss intelligence | C17-121 · web · Lead · Unvetted Candidate |
+| SP-188-D94B001D96A4 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-costa-rica) | Costa Rica · D26 Insurance and loss intelligence | C17-123 · web · Lead · Unvetted Candidate |
+| SP-222-4FF5DFF949B8 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-el-salvador) | El Salvador · D12 Infrastructure resilience | C17-125 · web · Lead · Unvetted Candidate |
+| SP-320-AC1862F08999 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-guatemala) | Guatemala · D12 Infrastructure resilience | C17-127 · web · Lead · Unvetted Candidate |
+| SP-340-8AF9606911D8 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-honduras) | Honduras · D12 Infrastructure resilience | C17-128 · web · Lead · Unvetted Candidate |
+| SP-388-D46FB7D8BB02 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-jamaica) | Jamaica · D12 Infrastructure resilience | C17-129 · web · Lead · Unvetted Candidate |
+| SP-662-DF3024BF216C | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-saint-lucia) | Saint Lucia · D12 Infrastructure resilience | C17-132 · web · Lead · Unvetted Candidate |
+| SP-535-D4A9C59F4B0A | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-sint-eustatius) | Bonaire, Sint Eustatius and Saba · D26 Insurance and loss intelligence | C17-133 · web · Lead · Unvetted Candidate |
+| SP-534-B6048639BEF9 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-profile-sint-maarten) | Sint Maarten (Dutch part) · D12 Infrastructure resilience | C17-134 · web · Lead · Unvetted Candidate |
+| SP-535-EC08A95E934C | [bonairechamber.com](https://bonairechamber.com/handelsregister/) | Bonaire, Sint Eustatius and Saba · D05 Corporate intelligence | S6 · web · Lead · sampled · Unvetted Candidate |
+| SP-748-32B4B7D08589 | [swazigov.gov.sz](https://swazigov.gov.sz/index.php/departments-sp-1596706154?catid=79&id=522%3Aregistrar-of-companies&view=article) | Eswatini · D05 Corporate intelligence | S41 · web · Lead · Unvetted Candidate |
+| SP-748-618C79D075BF | [swazigov.gov.sz](https://swazigov.gov.sz/index.php/departments-sp-1596706154?catid=79%3Acommerce-industry-a-trade&id=1296%3Aprocess-a-requirements&view=article) | Eswatini · D05 Corporate intelligence | S41 · web · Lead · Unvetted Candidate |
+| SP-234-9A9137EFE3CD | [skraseting.fo](https://www.skraseting.fo/en/companies/search-companies) | Faroe Islands · D05 Corporate intelligence | S43 · web · Lead · Unvetted Candidate |
+| SP-234-AE0D3EADE1A5 | [skraseting.fo](https://www.skraseting.fo/en/companies/company-registration) | Faroe Islands · D05 Corporate intelligence | S43 · web · Lead · Unvetted Candidate |
+| SP-246-69F6F34DC43A | [prh.fi](https://www.prh.fi/en/companiesandorganisations/yhdistysrekisteri/business_id.html) | Finland · D05 Corporate intelligence | S44 · web · Lead · sampled · Unvetted Candidate |
+| SP-308-5186D2FD3031 | [gndembassyprc.mofa.gov.gd](https://gndembassyprc.mofa.gov.gd/companies-and-organization-registration-page/) | Grenada · D05 Corporate intelligence | S49 · web · Lead · Unvetted Candidate |
+| SP-831-B2E6DB46E409 | [portal.guernseyregistry.com](https://portal.guernseyregistry.com/e-commerce/company/search/107009) | Guernsey · D05 Corporate intelligence | S51 · web · Lead · Unvetted Candidate |
+| SP-516-9DF4A2D3AAF6 | [bipa.na](https://www.bipa.na/business-registration/) | Namibia · D05 Corporate intelligence | S73 · web · Lead · Unvetted Candidate |
+| SP-646-1AD2A2A0D7F2 | [org.rdb.rw](https://org.rdb.rw/business-registration/) | Rwanda · D05 Corporate intelligence | S82 · web · Lead · Unvetted Candidate |
+| SP-752-EE365D11DDE9 | [bolagsverket.se](https://bolagsverket.se/en/sokforetagsinformation/omsokforetagsinformation.3045.html) | Sweden · D05 Corporate intelligence | S89 · web · Lead · Unvetted Candidate |
+| SP-752-14A6642846B4 | [scb.se](https://www.scb.se/NV0101-en) | Sweden · D05 Corporate intelligence | S90 · web · Lead · sampled · Unvetted Candidate |
+| SP-796-0BDECA9F6A44 | [tcifsc.tc](https://www.tcifsc.tc/companies/) | Turks and Caicos Islands · D05 Corporate intelligence | S94 · web · Lead · Unvetted Candidate |
+| SP-826-9535EC74604A | [resources.companieshouse.gov.uk](https://resources.companieshouse.gov.uk/serviceInformation.shtml) | United Kingdom of Great Britain and Northern Ireland · D05 Corporate intelligence | S97 · web · Lead · Unvetted Candidate |
+| SP-826-9CD0A6037F32 | [resources.companieshouse.gov.uk](https://resources.companieshouse.gov.uk/about/miscellaneous/URI.shtml) | United Kingdom of Great Britain and Northern Ireland · D05 Corporate intelligence | S97 · web · Lead · Unvetted Candidate |
+| SP-548-755868767326 | [vfsc.vu](https://www.vfsc.vu/learn-about-companies-other-entities/) | Vanuatu · D05 Corporate intelligence | S101 · web · Lead · Unvetted Candidate |
+| SP-120-FF112EFE279F | [minfi.gov.cm](https://www.minfi.gov.cm/wp-content/uploads/2022/01/rapport_annuel_CTR_2020_nov_2021_FR.pdf) | Cameroon · D10 Maritime intelligence | L22 · PDF · 2022 · Lead · Unvetted Candidate |
+| SP-854-7F0E911195D0 | [transports.gov.bf](https://www.transports.gov.bf/fileadmin/user_upload/storages/fichier/Tableau_de_bord_statistique_2017.pdf) | Burkina Faso · D11 Rail transportation | L36 · PDF · 2017 · Lead · Unvetted Candidate |
+| SP-222-8FA336DE68C2 | [mop.gob.sv](https://www.mop.gob.sv/proyecto-de-transporte-e-infraestructura-resiliente-en-el-salvador-estrip/) | El Salvador · D12 Infrastructure resilience | L85 · web · Lead · Unvetted Candidate |
+| SP-222-C1F4EEF91D61 | [asamblea.gob.sv](https://www.asamblea.gob.sv/node/13812) | El Salvador · D12 Infrastructure resilience | L85 · web · Lead · Unvetted Candidate |
+| SP-484-265B8E77B783 | [proyectos.sedema.cdmx.gob.mx](https://proyectos.sedema.cdmx.gob.mx/circular/storage/app/media/publicaciones/EstrategiaNationalEconomiaCircularcostarica2023.pdf) | Mexico · D12 Infrastructure resilience | L90 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-484-DB21F206BB9F | [finanzaspublicas.hacienda.gob.mx](https://www.finanzaspublicas.hacienda.gob.mx/work/models/Finanzas_Publicas/docs/ori/Espanol/SDG/Mexico_SDG_Bond_Allocation-Impact_Report_2021.pdf) | Mexico · D12 Infrastructure resilience | L90 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-218-5373CCFFA864 | [apmtramites.puertodemanta.gob.ec](https://www.apmtramites.puertodemanta.gob.ec/app/) | Ecuador · D10 Maritime intelligence | L105 · web · Lead · Unvetted Candidate |
+| SP-724-3712520C2AD7 | [dsn.gob.es](https://www.dsn.gob.es/sites/default/files/2026-05/Trabajo%209%20FORO%20CAMPA%C3%91AS%20DE%20DESINFORMACI%C3%93N%202025.pdf) | Spain · D22 Media verification | L115 · PDF · 2026 · Lead · Unvetted Candidate |
+| SP-724-025374047E71 | [juventudeinfancia.gob.es](https://www.juventudeinfancia.gob.es/sites/default/files/infancia/comite_expertos/Informe%20Comit%C3%A9.pdf) | Spain · D22 Media verification | L115 · PDF · Lead · Unvetted Candidate |
+| SP-724-DDCA8D42615C | [spainaudiovisualhub.digital.gob.es](https://spainaudiovisualhub.digital.gob.es/es/actualidad/la-alfabetizacion-mediatica-en-la-nueva-ley-general-de-comunicac) | Spain · D22 Media verification | L115 · web · Lead · Unvetted Candidate |
+| SP-620-C0960C6C9DE3 | [portugal.gov.pt](https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/governo-apoia-transporte-ferroviario-de-mercadorias) | Portugal · D11 Rail transportation | L130 · web · Lead · Unvetted Candidate |
+| SP-620-1BD2DB4CC95B | [recuperarportugal.gov.pt](https://recuperarportugal.gov.pt/2023/12/12/contrato-de-financiamento-para-digitalizacao-do-transporte-ferroviario-estabelecido-entre-a-recuperar-portugal-e-infraestruturas-de-portugal/) | Portugal · D11 Rail transportation | L130 · web · 2023 · Lead · Unvetted Candidate |
+| SP-784-DFA790FA7FD9 | [uaelegislation.gov.ae](https://uaelegislation.gov.ae/ar/legislations/1458/download) | United Arab Emirates · D11 Rail transportation | L161 · web · Lead · Unvetted Candidate |
+| SP-528-2B97D2DB72E4 | [rijksoverheid.nl](https://www.rijksoverheid.nl/documenten/2026/03/23/kamerbrief-criminaliteitscijfers-cbs-naar-aanleiding-van-motie-wilders) | Netherlands (Kingdom of the) · D04 Criminal intelligence | L164 · web · 2026 · Lead · Unvetted Candidate |
+| SP-438-880B75DEF3F2 | [llv.li](https://www.llv.li/de/medienmitteilungen/erteilung-der-konzession-fuer-den-bau-und-betrieb-der-eisenbahninfrastruktur) | Liechtenstein · D11 Rail transportation | L178 · web · Lead · Unvetted Candidate |
+| SP-860-A6A55AE9D1B9 | [gov.uz](https://gov.uz/ru/karakalpakstan/sections/matbuot-kotibi) | Uzbekistan · D20 Event intelligence | L190 · web · Lead · Unvetted Candidate |
+| SP-410-D9274CB7D58D | [ggc.go.kr](https://www.ggc.go.kr/site/main/pdfvewer/uu/ed3fc4a049054cdcac5f3716f2865fa0) | Republic of Korea · D19 Facility intelligence | L218 · web · Lead · Unvetted Candidate |
+| SP-360-7A385CF3038E | [peraturan.bpk.go.id](https://peraturan.bpk.go.id/Details/128446/permendag-no-76-tahun-2018) | Indonesia · D05 Corporate intelligence | L223 · web · 2018 · Lead · Unvetted Candidate |
+| SP-360-EBAEB71CA3C3 | [jdih.lc.kemendag.go.id](https://jdih.lc.kemendag.go.id/peraturan/peraturan-menteri-perdagangan-nomor-37m-dagper92007-tentang-penyelenggaraan-pendaftaran-perusahaan) | Indonesia · D05 Corporate intelligence | L223 · web · 2007 · Lead · Unvetted Candidate |
+| SP-360-F7347EC8CF4B | [jdih.anri.go.id](https://jdih.anri.go.id/putusan) | Indonesia · D06 Investigative research | L224 · web · Lead · Unvetted Candidate |
+| SP-360-046CA0B99DB3 | [ptsp.pta-yogyakarta.go.id](https://ptsp.pta-yogyakarta.go.id/ppid/AKSES/DIREKTORI) | Indonesia · D06 Investigative research | L224 · web · Lead · Unvetted Candidate |
+| SP-418-099994CB94F9 | [laoofficialgazette.gov.la](https://laoofficialgazette.gov.la/kcfinder/upload/files/34%E0%BA%AA%E0%BA%9E%E0%BA%8A2022.pdf) | Lao People's Democratic Republic · D10 Maritime intelligence | L226 · PDF · 2022 · Lead · Unvetted Candidate |
+| SP-458-F7A06A872DEB | [cidb.gov.my](https://www.cidb.gov.my/membina-daya-tahan-penyesuaian-pembinaan-dalam-iklim-malaysia/) | Malaysia · D12 Infrastructure resilience | L228 · web · Lead · Unvetted Candidate |
+| SP-458-EE140D1F85EF | [cidb.gov.my](https://www.cidb.gov.my/infrastruktur-berdaya-tahan-sebagai-pemangkin-pertumbuhan-mampan/) | Malaysia · D12 Infrastructure resilience | L228 · web · Lead · Unvetted Candidate |
+| SP-458-11A856430D55 | [berita.rtm.gov.my](https://berita.rtm.gov.my/global/senarai-berita-global/senarai-artikel/daya-tahan-rangkaian-digital-penting-lindungi-kepentingan-rakyat/) | Malaysia · D12 Infrastructure resilience | L228 · web · Lead · Unvetted Candidate |
+| SP-104-184428F287C6 | [moi.gov.mm](https://www.moi.gov.mm/npe/renenng-akhmanaamuu) | Myanmar · D20 Event intelligence | L229 · web · Lead · Unvetted Candidate |
+| SP-704-4C16FBFFBA10 | [dangkykinhdoanh.gov.vn](https://dangkykinhdoanh.gov.vn/Portals/0/huongdan/03.Dang%20ky%20qua%20mang%20nguoi%20dung%20ben%20ngoai%20dang%20ky%20thay%20doi%20v3.pdf) | Viet Nam · D05 Corporate intelligence | L234 · PDF · Lead · Unvetted Candidate |
+| SP-050-0A2AC95A3E60 | [bdlaws.minlaw.gov.bd](https://bdlaws.minlaw.gov.bd/act-1238/section-46698.html) | Bangladesh · D20 Event intelligence | L237 · web · Lead · Unvetted Candidate |
+| SP-050-0361E470ED7D | [mor.gov.bd](https://mor.gov.bd/pages/static-pages/694032a935ce18e1c0560244) | Bangladesh · D11 Rail transportation | L238 · web · Lead · Unvetted Candidate |
+| SP-050-57ECC2709A70 | [mor.gov.bd](https://mor.gov.bd/pages/notification-circulars) | Bangladesh · D11 Rail transportation | L238 · web · Lead · Unvetted Candidate |
+| SP-524-380A66784A3C | [lawcommission.gov.np](https://lawcommission.gov.np/content/13332/rules-related-to-private-investment-related-to/) | Nepal · D12 Infrastructure resilience | L242 · web · Lead · Unvetted Candidate |
+| SP-031-4A3D9A57418B | [afsa.gov.az](https://afsa.gov.az/az/xeberler/kutlevi-tedbirler-zamani-qidalarin-dasinmasina-dair-teleblere-emel-olunmalidir) | Azerbaijan · D20 Event intelligence | L245 · web · Lead · Unvetted Candidate |
+| SP-031-3545ABE0C5F3 | [nculture.gov.az](https://nculture.gov.az/storage/pdf/Hesabatlar/2025_20_Hesabatlar/M%C9%99d%C9%99niyy%C9%99t%20hesabat%2012%20ay%20son%2007.01.2025.pdf) | Azerbaijan · D20 Event intelligence | L245 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-031-88B5A67E6F44 | [afsa.gov.az](https://afsa.gov.az/az/mobile-app/xeberler/kutlevi-tedbirler-zamani-qidalanma-ile-bagli-maariflendirme-islerinin-miqyasi-genislendirilib-t) | Azerbaijan · D20 Event intelligence | L245 · web · Lead · Unvetted Candidate |
+| SP-196-3E035EE96CD3 | [fundingprogrammesportal.gov.cy](https://www.fundingprogrammesportal.gov.cy/call/%CE%B7-%CF%80%CE%B1%CF%81%CE%B1%CF%80%CE%BB%CE%B7%CF%81%CE%BF%CF%86%CF%8C%CF%81%CE%B7%CF%83%CE%B7-%CE%BA%CE%B1%CE%B9-%CF%84%CE%B1-%CF%88%CE%B5%CF%8D%CF%84%CE%B9%CE%BA%CE%B1-%CE%BD%CE%AD%CE%B1-%CE%BA/) | Cyprus · D21 Reputation intelligence | L247 · web · Lead · Unvetted Candidate |
+| SP-196-BED5887B0D20 | [gov.cy](https://www.gov.cy/ombudsman/documents/ombudsman-ekstrateies-enimerosiseyaisthitopoiisis/archeio-ekstrateion-enimerosis-eyaisthitopoiisis/ekstrateies-enimerosis-eyaisthitopoiisis-2025/ombudsman-18062025ekstrateia-kata-tis-ritorikis-misoys-kai-tis-parapliroforisis/) | Cyprus · D21 Reputation intelligence | L247 · web · 2025 · Lead · Unvetted Candidate |
+| SP-268-78E25B0A82B9 | [matsne.gov.ge](https://www.matsne.gov.ge/ka/document/view/5522010) | Georgia · D10 Maritime intelligence | L250 · web · Lead · Unvetted Candidate |
+| SP-268-DC470B6FCA5D | [matsne.gov.ge](https://matsne.gov.ge/ka/document/view/1731938) | Georgia · D10 Maritime intelligence | L250 · web · Lead · Unvetted Candidate |
+| SP-268-637059778823 | [matsne.gov.ge](https://www.matsne.gov.ge/ka/document/view/84406) | Georgia · D10 Maritime intelligence | L250 · web · Lead · Unvetted Candidate |
+| SP-376-EA61297E03CF | [gov.il](https://www.gov.il/he/pages/infrastructure-2025) | Israel · D12 Infrastructure resilience | L251 · web · 2025 · Lead · Unvetted Candidate |
+| SP-203-07CBCCFFBC7C | [mze.gov.cz](https://mze.gov.cz/public/portal/mze/legislativa/vap51514-59784) | Czechia · D29 Historical incident intelligence | L258 · web · Lead · Unvetted Candidate |
+| SP-348-733C9F7A1B23 | [nki.gov.hu](https://nki.gov.hu/it-biztonsag-cimke/dezinformacio/) | Hungary · D21 Reputation intelligence | L260 · web · Lead · Unvetted Candidate |
+| SP-348-EB398FD1EBE5 | [nki.gov.hu](https://nki.gov.hu/it-biztonsag/hirek/nato-tanulmany-a-dezinformacios-kampanyok-mukodeserol/) | Hungary · D21 Reputation intelligence | L260 · web · Lead · Unvetted Candidate |
+| SP-616-F43F50AF6D98 | [lasy.gov.pl](https://www.lasy.gov.pl/pl/edukacja/slownik/m/monitoring-srodowiska) | Poland · D13 Environmental intelligence | L262 · web · Lead · Unvetted Candidate |
+| SP-616-3DF9475515A6 | [gov.pl](https://www.gov.pl/web/gios/czym-jest-panstwowy-monitoring-srodowiska) | Poland · D13 Environmental intelligence | L262 · web · Lead · Unvetted Candidate |
+| SP-616-1DDC57372B54 | [gov.pl](https://www.gov.pl/web/uw-mazowiecki/monitoring-srodowiska) | Poland · D13 Environmental intelligence | L262 · web · Lead · Unvetted Candidate |
+| SP-498-DE03B6D1B9E6 | [particip.gov.md](https://particip.gov.md/ro/document/stages/%2A/12447) | Republic of Moldova · D20 Event intelligence | L263 · web · 2025 · Lead · Unvetted Candidate |
+| SP-498-D5FFD475B2AD | [mc.gov.md](https://www.mc.gov.md/ro/node/15136) | Republic of Moldova · D20 Event intelligence | L263 · web · Lead · Unvetted Candidate |
+| SP-428-93ECA7DE0247 | [latvija.gov.lv](https://latvija.gov.lv/Services/12038) | Latvia · D20 Event intelligence | L273 · web · Lead · Unvetted Candidate |
+| SP-440-5B97FB0EC892 | [lrkm.lrv.lt](https://lrkm.lrv.lt/lt/naujienos/strata-tyrimas-lietuvos-kovos-su-dezinformacija-sistema-veikia-svarbu-daugiau-demesio-skirti-prevencijai-zEbJ/) | Lithuania · D21 Reputation intelligence | L275 · web · Lead · Unvetted Candidate |
+| SP-440-AAB502B8424D | [lrv.lt](https://lrv.lt/lt/naujienos/nacionalinis-dezinformacijos-rastingumo-egzaminas-per-3-tukst-moksleiviu-pasitikrino-gebejima-atpazinti-dezinformacija-internete-XT95/) | Lithuania · D21 Reputation intelligence | L275 · web · Lead · Unvetted Candidate |
+| SP-440-269DB2CD6246 | [pagd.lrv.lt](https://pagd.lrv.lt/lt/naujienos/ar-esame-atsparus-dezinformacijai-ir-pasirenge-nelaimems/) | Lithuania · D21 Reputation intelligence | L275 · web · Lead · Unvetted Candidate |
+| SP-440-466C6006305A | [lrv.lt](https://lrv.lt/lt/naujienos/dauguma-lietuvos-gyventoju-mano-kad-socialiniu-tinklu-valdytojai-netinkamai-reaguoja-i-dezinformacija/) | Lithuania · D21 Reputation intelligence | L275 · web · Lead · Unvetted Candidate |
+| SP-440-3DEB5813ECD5 | [lrkm.lrv.lt](https://lrkm.lrv.lt/uploads/lrkm/documents/files/Istorin%C4%97%20atmintis_galutin%C4%97%20vertinimo%20rezultat%C5%B3%20ataskaita_v3_3%281%29.pdf) | Lithuania · D21 Reputation intelligence | L275 · PDF · Lead · Unvetted Candidate |
+| SP-020-3DA3CDA9D4BD | [govern.ad](https://www.govern.ad/ca/tematiques/educacio-formacio-investigacio-i-divulgacio-del-coneixement/divulgacio-del-coneixement/universitat-d-estiu-i-tardor-d-andorra/2025/programa/la-desinformacio-a-la-unio-europea-regulacio-geopolitica-i-mitjans) | Andorra · D21 Reputation intelligence | L279 · web · 2025 · Lead · Unvetted Candidate |
+| SP-191-0842C4F34083 | [primorsko-goranska-policija.gov.hr](https://primorsko-goranska-policija.gov.hr/gradjani/moji-dokumenti/javna-okupljanja-23890/23890) | Croatia · D20 Event intelligence | L283 · web · Lead · Unvetted Candidate |
+| SP-705-5299D3964404 | [gov.si](https://www.gov.si/teme/zelezniska-infrastruktura/) | Slovenia · D12 Infrastructure resilience | L293 · web · Lead · Unvetted Candidate |
+| SP-232-79FA0F12BBB9 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_eritrea_2025.pdf) | Eritrea · D04 Criminal intelligence | R26 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-232-D9008E6A6109 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2023/english/ocindex_summary_eritrea.pdf) | Eritrea · D04 Criminal intelligence | R26 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-232-4065E488BE3A | [africa.ocindex.net](https://africa.ocindex.net/2023/country/eritrea) | Eritrea · D04 Criminal intelligence | R26 · web · 2023 · Lead · sampled · Unvetted Candidate |
+| SP-232-49A8D9409815 | [ocindex.net](https://ocindex.net/country/eritrea) | Eritrea · D04 Criminal intelligence | R26 · web · Lead · Unvetted Candidate |
+| SP-454-6B464D890409 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/ESAAMLG-Mutual-Evaluation-Report-Malawi-2019.pdf.coredownload.inline.pdf) | Malawi · D07 Financial intelligence | R40 · PDF · 2019 · Lead · Unvetted Candidate |
+| SP-454-FEC3B1C37940 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/malawi) | Malawi · D04 Criminal intelligence | R39 · web · 2023 · Lead · Unvetted Candidate |
+| SP-454-14B0A7262C02 | [ocindex.net](https://ocindex.net/country/malawi) | Malawi · D04 Criminal intelligence | R39 · web · Lead · Unvetted Candidate |
+| SP-454-99C5B843A78B | [imf.org](https://www.imf.org/en/publications/wp/issues/2016/12/30/financial-reforms-and-interest-rate-spreads-in-the-commercial-banking-system-in-malawi-15559) | Malawi · D07 Financial intelligence | R40 · web · 2016 · Lead · Unvetted Candidate |
+| SP-480-1A1A89AF96A0 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_mauritius_2025.pdf) | Mauritius · D04 Criminal intelligence | R43 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-480-732D0FFD5222 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/ESAAMLG-MER-Mauritius-2018.pdf.coredownload.inline.pdf) | Mauritius · D07 Financial intelligence | R44 · PDF · 2018 · Lead · Unvetted Candidate |
+| SP-480-BE9F1DAE6E70 | [ocindex.net](https://ocindex.net/country/mauritius) | Mauritius · D04 Criminal intelligence | R43 · web · Lead · sampled · Unvetted Candidate |
+| SP-480-6FB5ECD1495F | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2023/english/ocindex_summary_mauritius.pdf) | Mauritius · D04 Criminal intelligence | R43 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-646-F62DD8A23056 | [freedomhouse.org](https://freedomhouse.org/country/rwanda/freedom-net/2024) | Rwanda · D22 Media verification | R56 · web · 2024 · Context · Unvetted Candidate |
+| SP-728-B16B6B64946F | [unep.org](https://www.unep.org/gef/projects/national-biodiversity-planning-support-implementation-cbd-2011-2020-strategic-plan-south) | South Sudan · D13 Environmental intelligence | R67 · web · 2011 · Lead · Unvetted Candidate |
+| SP-728-7944FEA39CCF | [unep.org](https://www.unep.org/topics/disasters-and-conflicts/country-presence/south-sudan/environmental-governance) | South Sudan · D13 Environmental intelligence | R67 · web · Lead · Unvetted Candidate |
+| SP-800-A340F595CABE | [gfdrr.org](https://www.gfdrr.org/sites/default/files/2025-09/Uganda-CPGA-Briefing-Note.pdf) | Uganda · D12 Infrastructure resilience | R71 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-894-B8C9CFDBC25B | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_zambia_2023.pdf) | Zambia · D04 Criminal intelligence | R72 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-894-11AA80CC1538 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2023/english/ocindex_summary_zambia.pdf) | Zambia · D04 Criminal intelligence | R72 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-894-10405DC62BA6 | [guides.loc.gov](https://guides.loc.gov/law-zambia/judicial) | Zambia · D06 Investigative research | R73 · web · Lead · Unvetted Candidate |
+| SP-894-850EB8BB19C6 | [freedomhouse.org](https://freedomhouse.org/country/zambia/freedom-net/2024) | Zambia · D22 Media verification | R76 · web · 2024 · Context · sampled · Unvetted Candidate |
+| SP-716-55DC940D687D | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_zimbabwe.pdf) | Zimbabwe · D04 Criminal intelligence | R78 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-716-CA5A1A09A4A8 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2023/english/ocindex_summary_zimbabwe.pdf) | Zimbabwe · D04 Criminal intelligence | R78 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-716-BC30F6DCF0B5 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/zimbabwe) | Zimbabwe · D04 Criminal intelligence | R78 · web · 2023 · Lead · Unvetted Candidate |
+| SP-716-DC9D920F2E90 | [freedomhouse.org](https://freedomhouse.org/country/zimbabwe/freedom-net/2024) | Zimbabwe · D22 Media verification | R86 · web · 2024 · Context · Unvetted Candidate |
+| SP-072-B4BEA7E0E819 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/resilience/BW/) | Botswana · D16 Internet and communications | R93 · web · Lead · Unvetted Candidate |
+| SP-748-B4BF14D0A90E | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_eswatini_2025.pdf) | Eswatini · D04 Criminal intelligence | R97 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-748-30FBAB8C5BCB | [ocindex.net](https://ocindex.net/country/eswatini) | Eswatini · D04 Criminal intelligence | R97 · web · Lead · Unvetted Candidate |
+| SP-748-D88E3EFC8A62 | [africa.ocindex.net](https://africa.ocindex.net/country/eswatini) | Eswatini · D04 Criminal intelligence | R97 · web · Lead · sampled · Unvetted Candidate |
+| SP-426-B91253DF773B | [cbd.int](https://www.cbd.int/pa/doc/dossiers/lesotho-abt11-country-dossier2021.pdf) | Lesotho · D13 Environmental intelligence | R110 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-516-9964043BB6B9 | [judiciariesworldwide.fjc.gov](https://judiciariesworldwide.fjc.gov/namibia) | Namibia · D06 Investigative research | R113 · web · Lead · Unvetted Candidate |
+| SP-516-F72E7E78CDDB | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/resilience/na/) | Namibia · D16 Internet and communications | R118 · web · Lead · Unvetted Candidate |
+| SP-710-5303B70EF55F | [leap.unep.org](https://leap.unep.org/en/countries/za/national-legislation/south-africas-2nd-national-biodiversity-strategy-and-action-plan) | South Africa · D13 Environmental intelligence | R125 · web · Lead · Unvetted Candidate |
+| SP-710-3FC02D753B9B | [openownership.org](https://www.openownership.org/en/publications/beneficial-ownership-transparency-and-data-protection-in-south-africa/data-protection-and-beneficial-ownership-transparency/) | South Africa · D05 Corporate intelligence | R123 · web · Lead · Unvetted Candidate |
+| SP-270-04E931348225 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_gambia.pdf) | Gambia · D04 Criminal intelligence | R127 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-694-64BB86446F5D | [iaphworldports.org](https://www.iaphworldports.org/iaph-md/directory/port_details/142) | Sierra Leone · D10 Maritime intelligence | R158 · web · Lead · Unvetted Candidate |
+| SP-694-3E99ED759B1D | [unep.org](https://www.unep.org/en/news-and-stories/story/how-sierra-leone-taking-water-pollution) | Sierra Leone · D13 Environmental intelligence | R160 · web · Lead · Unvetted Candidate |
+| SP-660-F07B031304C8 | [natlex.ilo.org](https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/109061/GBR109061.pdf) | Anguilla · D03 Civil unrest and labor disruption | R162 · PDF · 2018 · Lead · Unvetted Candidate |
+| SP-660-46809924DDBC | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/anguilla/era5-historical) | Anguilla · D25 Weather and climate | R171 · web · Lead · Unvetted Candidate |
+| SP-660-A13575E9A014 | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/anguilla/sea-level-historical) | Anguilla · D25 Weather and climate | R171 · web · Lead · Unvetted Candidate |
+| SP-028-772FC84A206A | [ocindex.net](https://ocindex.net/country/antigua-and-barbuda) | Antigua and Barbuda · D04 Criminal intelligence | R178 · web · Lead · sampled · Unvetted Candidate |
+| SP-044-021613431CB7 | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-bahamas) | Bahamas · D13 Environmental intelligence | R188 · web · Lead · Unvetted Candidate |
+| SP-136-5C6A8083630B | [imf.org](https://www.imf.org/-/media/files/publications/ofca/english/cr0592.pdf) | Cayman Islands · D07 Financial intelligence | R218 · PDF · Lead · Unvetted Candidate |
+| SP-212-DFD6954BA92E | [ocindex.net](https://ocindex.net/country/dominica/) | Dominica · D04 Criminal intelligence | R228 · web · Lead · Unvetted Candidate |
+| SP-308-3930F4518F29 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_grenada_2025.pdf) | Grenada · D04 Criminal intelligence | R236 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-659-D2155A76BF6D | [wesr-search.unep.org](https://wesr-search.unep.org/ckan/dataset/doc-unep-other-rbb-st--christopher--st--kitts----nevis-national-biodiversity-strategy---action-plan) | Saint Kitts and Nevis · D13 Environmental intelligence | R261 · web · 2014 · Lead · Unvetted Candidate |
+| SP-659-1C7FB110DA73 | [unep.org](https://www.unep.org/gef/index.php/projects/improving-environmental-management-through-sustainable-land-management-st-kitts-and-nevis) | Saint Kitts and Nevis · D13 Environmental intelligence | R261 · web · Lead · Unvetted Candidate |
+| SP-796-46D386E51903 | [gov.uk](https://www.gov.uk/government/publications/the-turks-and-caicos-islands-sharing-beneficial-ownership-information) | Turks and Caicos Islands · D05 Corporate intelligence | R296 · web · Lead · sampled · Unvetted Candidate |
+| SP-010-7D1606964E0E | [guides.loc.gov](https://guides.loc.gov/law-antarctica/judicial) | Antarctica · D06 Investigative research | R380 · web · Lead · Unvetted Candidate |
+| SP-344-998B17C52BA8 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/344/MaritimeProfile344.pdf) | China, Hong Kong Special Administrative Region · D10 Maritime intelligence | R397 · PDF · Lead · Unvetted Candidate |
+| SP-608-F4A8BA2296CE | [unep.org](https://www.unep.org/en/news-and-stories/story/battling-pollution-philippines-largest-lake) | Philippines · D13 Environmental intelligence | R400 · web · Lead · Unvetted Candidate |
+| SP-608-D42B729B8259 | [cbd.int](https://www.cbd.int/doc/meetings/nbsap/nbsapcbw-seasi-01/other/nbsapcbw-seasi-01-ph-en.pdf) | Philippines · D13 Environmental intelligence | R400 · PDF · Lead · Unvetted Candidate |
+| SP-064-88DE0768711E | [natlex.ilo.org](https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=80218) | Bhutan · D03 Civil unrest and labor disruption | R405 · web · 2007 · Lead · Unvetted Candidate |
+| SP-586-F4A1F67CACC2 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/APG-Mutual-Evaluation-Report-Pakistan-October%202019.pdf.coredownload.inline.pdf) | Pakistan · D07 Financial intelligence | R416 · PDF · Lead · Unvetted Candidate |
+| SP-144-6877DAAC15C8 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_sri_lanka_2025.pdf) | Sri Lanka · D04 Criminal intelligence | R418 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-831-A8962C1FAE47 | [faolex.fao.org](https://faolex.fao.org/docs/pdf/gue101035.pdf) | Guernsey · D19 Facility intelligence | R435 · PDF · 2005 · Lead · Unvetted Candidate |
+| SP-831-48B84A5E6FDD | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/guernsey/trends-variability-projections) | Guernsey · D25 Weather and climate | R440 · web · Lead · Unvetted Candidate |
+| SP-831-AFE77B47EF0D | [unstats.un.org](https://unstats.un.org/unsd/demographic-social/products/dyb/documents/metadata/2026/Guernsey-2026-PE-Metadata.pdf) | Guernsey · D24 Community intelligence | R439 · PDF · 2026 · Lead · Unvetted Candidate |
+| SP-372-09DDEBB0DE4D | [ocindex.net](https://ocindex.net/country/ireland/) | Ireland · D04 Criminal intelligence | R445 · web · Lead · Unvetted Candidate |
+| SP-372-45F54962A06D | [cbd.int](https://www.cbd.int/doc/world/ie/ie-nbsap-01-p1-en.pdf) | Ireland · D13 Environmental intelligence | R448 · PDF · Lead · Unvetted Candidate |
+| SP-826-53B262119B7E | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/resilience/GB/) | United Kingdom of Great Britain and Northern Ireland · D16 Internet and communications | R474 · web · Lead · Unvetted Candidate |
+| SP-292-CA590FBBC7C3 | [imf.org](https://www.imf.org/-/media/files/publications/ofca/english/cr07154.pdf) | Gibraltar · D07 Financial intelligence | R477 · PDF · Lead · Unvetted Candidate |
+| SP-292-EF2FD97DDC03 | [imf.org](https://www.imf.org/external/np/ofca/2001/eng/gbr/103101.pdf) | Gibraltar · D07 Financial intelligence | R477 · PDF · 2001 · Lead · Unvetted Candidate |
+| SP-292-F902E490C1EB | [imf.org](https://www.imf.org/en/publications/policy-papers/issues/2016/12/31/gibraltar-overseas-territory-of-the-united-kingdom-assessment-of-the-regulation-and-pp191) | Gibraltar · D07 Financial intelligence | R477 · web · 2016 · Lead · Unvetted Candidate |
+| SP-090-02F62A51FF92 | [imf.org](https://www.imf.org/en/publications/technical-assistance-reports/issues/2024/08/09/solomon-islands-technical-assistance-report-central-bank-risk-management-553318) | Solomon Islands · D07 Financial intelligence | R578 · web · 2024 · Lead · Unvetted Candidate |
+| SP-548-30FB1A1F4256 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/en-GB/548/MaritimeProfile548.pdf) | Vanuatu · D10 Maritime intelligence | R584 · PDF · Lead · Unvetted Candidate |
+| SP-548-1E98BCF09B57 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_vanuatu_2025.pdf) | Vanuatu · D04 Criminal intelligence | R582 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-548-C7B12E3DADEC | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_vanuatu_2021.pdf) | Vanuatu · D04 Criminal intelligence | R582 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-548-3C555533EC65 | [ocindex.net](https://ocindex.net/country/vanuatu) | Vanuatu · D04 Criminal intelligence | R582 · web · Lead · sampled · Unvetted Candidate |
+| SP-548-81092B3FC031 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/resilience/vu/) | Vanuatu · D16 Internet and communications | R586 · web · Lead · Unvetted Candidate |
+| SP-548-AF33E895CF33 | [itu.int](https://www.itu.int/hub/2020/06/itu-and-kacific-join-forces-to-boost-emergency-telecoms-and-ict-development-in-vanuatu/) | Vanuatu · D16 Internet and communications | R586 · web · 2020 · Lead · Unvetted Candidate |
+| SP-584-7678922B185D | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_marshall_islands_2023.pdf) | Marshall Islands · D04 Criminal intelligence | R614 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-584-8C595C923028 | [ocindex.net](https://ocindex.net/country/marshall-islands) | Marshall Islands · D04 Criminal intelligence | R614 · web · Lead · Unvetted Candidate |
+| SP-583-A60EBFBEB9D8 | [ocindex.net](https://ocindex.net/country/micronesia-federated-states-of) | Micronesia (Federated States of) · D04 Criminal intelligence | R625 · web · Lead · Unvetted Candidate |
+| SP-583-21DE617FDE57 | [mfat.govt.nz](https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/federated-states-of-micronesia) | Micronesia (Federated States of) · D08 Diplomatic intelligence | R628 · web · Lead · sampled · Unvetted Candidate |
+| SP-583-1E060B80A52C | [dfat.gov.au](https://www.dfat.gov.au/about-us/our-locations/missions/australian-embassy-federated-states-of-micronesia) | Micronesia (Federated States of) · D08 Diplomatic intelligence | R628 · web · Lead · Unvetted Candidate |
+| SP-520-A946B6887165 | [unep.org](https://www.unep.org/gef/projects/ecosystem-restoration-and-sustainable-land-management-improve-livelihoods-and-protect) | Naoero · D13 Environmental intelligence | R642 · web · Lead · Unvetted Candidate |
+| SP-016-A3E115B1DF0C | [pipap.sprep.org](https://pipap.sprep.org/content/american-samoa-environmental-protection-agency) | American Samoa · D13 Environmental intelligence | R711 · web · Lead · Unvetted Candidate |
+| SP-184-C238CEFAD4FD | [imf.org](https://www.imf.org/-/media/files/publications/cr/2019/1cokea2019001.pdf) | Cook Islands · D07 Financial intelligence | R725 · PDF · 2019 · Lead · Unvetted Candidate |
+| SP-184-29E1ABF30DD5 | [imf.org](https://www.imf.org/-/media/files/publications/ofca/english/cr04414.pdf) | Cook Islands · D07 Financial intelligence | R725 · PDF · Lead · Unvetted Candidate |
+| SP-184-F37707057881 | [imf.org](https://www.imf.org/-/media/files/publications/ofca/english/cr04413.pdf) | Cook Islands · D07 Financial intelligence | R725 · PDF · Lead · Unvetted Candidate |
+| SP-184-5EA7B3CE9527 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/APG-Mutual-Evaluation-Report-Cook-Islands.pdf) | Cook Islands · D07 Financial intelligence | R725 · PDF · Lead · Unvetted Candidate |
+| SP-184-5C4717907CB8 | [imf.org](https://www.imf.org/en/publications/cr/issues/2016/12/31/cook-islands-assessment-of-the-supervision-and-regulation-of-the-financial-sector-volume-i-17935) | Cook Islands · D07 Financial intelligence | R725 · web · 2016 · Lead · Unvetted Candidate |
+| SP-882-674F1605A5E7 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_samoa_2023.pdf) | Samoa · D04 Criminal intelligence | R766 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-882-1B78BB7CE763 | [cbd.int](https://www.cbd.int/doc/world/ws/ws-nbsap-v2-en.pdf) | Samoa · D13 Environmental intelligence | R768 · PDF · 2015 · Lead · Unvetted Candidate |
+| SP-776-ED3C1B6C132B | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_tonga_2025.pdf) | Tonga · D04 Criminal intelligence | R787 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-776-38E2FD52AD97 | [pacific.unfpa.org](https://pacific.unfpa.org/sites/default/files/pub-pdf/tonga_policy_and_legislative_review_final.pdf) | Tonga · D01 Protective intelligence | R786 · PDF · Lead · Unvetted Candidate |
+| SP-776-59FE461168B3 | [ocindex.net](https://ocindex.net/country/tonga/) | Tonga · D04 Criminal intelligence | R787 · web · Lead · sampled · Unvetted Candidate |
+| SP-776-BBFE64DB3E99 | [ocindex.net](https://ocindex.net/2021/country/tonga) | Tonga · D04 Criminal intelligence | R787 · web · 2021 · Lead · Unvetted Candidate |
+| SP-776-676C41143D59 | [cbd.int](https://www.cbd.int/doc/world/to/to-nbsap-v2-en.pdf) | Tonga · D13 Environmental intelligence | R790 · PDF · Lead · Unvetted Candidate |
+| SP-776-685F809B5A71 | [tonga-data.sprep.org](https://tonga-data.sprep.org/system/files/Tongs%204th%20national%20report%20to%20CBD.pdf) | Tonga · D13 Environmental intelligence | R790 · PDF · Lead · Unvetted Candidate |
+| SP-776-12BAB368CB3D | [library.sprep.org](https://library.sprep.org/content/national-biodiversity-strategy-and-action-plan-nbsap-tonga) | Tonga · D13 Environmental intelligence | R790 · web · Lead · Unvetted Candidate |
+| SP-798-C92E51F1CBDF | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_tuvalu_2023.pdf) | Tuvalu · D04 Criminal intelligence | R797 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-798-60A9F8C7DF7E | [ocindex.net](https://ocindex.net/2021/country/tuvalu) | Tuvalu · D04 Criminal intelligence | R797 · web · 2021 · Lead · Unvetted Candidate |
+| SP-012-C52B8C67B453 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_algeria_2025.pdf) | Algeria · D04 Criminal intelligence | R809 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-012-F3A9D6E2EC0C | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2023/english/ocindex_summary_algeria.pdf) | Algeria · D04 Criminal intelligence | R809 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-012-A03404B0849A | [ocindex.net](https://ocindex.net/country/algeria) | Algeria · D04 Criminal intelligence | R809 · web · Lead · Unvetted Candidate |
+| SP-788-0B26937C93F3 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_tunisia_2023.pdf) | Tunisia · D04 Criminal intelligence | R822 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-788-4A9AF0B1DF1A | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_tunisia.pdf) | Tunisia · D04 Criminal intelligence | R822 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-788-9BE73FB8BB00 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2023/english/ocindex_summary_tunisia.pdf) | Tunisia · D04 Criminal intelligence | R822 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-788-CE20397A8D0B | [ocindex.net](https://ocindex.net/country/tunisia) | Tunisia · D04 Criminal intelligence | R822 · web · Lead · sampled · Unvetted Candidate |
+| SP-174-3745656EBE29 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_comoros_2023.pdf) | Comoros · D04 Criminal intelligence | R835 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-174-F60B195FF54A | [ocindex.net](https://ocindex.net/country/comoros) | Comoros · D04 Criminal intelligence | R835 · web · Lead · Unvetted Candidate |
+| SP-174-95CD9AAEC5C5 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/comoros) | Comoros · D04 Criminal intelligence | R835 · web · 2023 · Lead · Unvetted Candidate |
+| SP-174-6E1775E4788E | [ifrc.org](https://www.ifrc.org/evaluation/comoros-flash-floods-emergency-appeal-evaluation) | Comoros · D29 Historical incident intelligence | R845 · web · Lead · Unvetted Candidate |
+| SP-450-D25C60D89183 | [unep.org](https://www.unep.org/en/news-and-stories/story/can-network-eco-villages-save-madagascars-prehistoric-biodiversity) | Madagascar · D13 Environmental intelligence | R881 · web · Lead · Unvetted Candidate |
+| SP-120-190F56FB47B2 | [imf.org](https://www.imf.org/external/np/rosc/cmr/banking.htm) | Cameroon · D07 Financial intelligence | R921 · web · Lead · Unvetted Candidate |
+| SP-140-0C7B13747111 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/central_african_republic) | Central African Republic · D04 Criminal intelligence | R927 · web · 2023 · Lead · Unvetted Candidate |
+| SP-140-779F14F63166 | [ocindex.net](https://ocindex.net/country/central-african-republic) | Central African Republic · D04 Criminal intelligence | R927 · web · Lead · Unvetted Candidate |
+| SP-140-EAE4C6ED8027 | [wedocs.unep.org](https://wedocs.unep.org/bitstream/handle/20.500.11822/17164/CentralAfricanRepublic.pdf) | Central African Republic · D13 Environmental intelligence | R930 · PDF · Lead · Unvetted Candidate |
+| SP-140-D312E8ED3436 | [unep.org](https://www.unep.org/gef/index.php/projects/integrated-community-based-management-high-value-forest-ecosystems-southwestern-central) | Central African Republic · D13 Environmental intelligence | R930 · web · Lead · Unvetted Candidate |
+| SP-140-6EE3298ECA32 | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-central-african-republic) | Central African Republic · D13 Environmental intelligence | R930 · web · Lead · sampled · Unvetted Candidate |
+| SP-148-6D75B10D9F06 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_chad_2025.pdf) | Chad · D04 Criminal intelligence | R938 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-148-A5C56F116582 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_chad.pdf) | Chad · D04 Criminal intelligence | R938 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-086-EA05BD15633D | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/IO/) | British Indian Ocean Territory · D16 Internet and communications | R13 · web · Lead · Unvetted Candidate |
+| SP-232-D4F730D5F282 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_eritrea_2021.pdf) | Eritrea · D04 Criminal intelligence | R26 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-232-46F5139D81D8 | [rsf.org](https://rsf.org/en/country/eritrea) | Eritrea · D22 Media verification | R35 · web · Context · Unvetted Candidate |
+| SP-454-634C3C14F18C | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_malawi_2025.pdf) | Malawi · D04 Criminal intelligence | R39 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-480-6C710E7ADC2F | [rsf.org](https://rsf.org/en/country/mauritius) | Mauritius · D22 Media verification | R48 · web · Context · Unvetted Candidate |
+| SP-646-5EA3FE6CA941 | [rsf.org](https://rsf.org/en/country/rwanda) | Rwanda · D22 Media verification | R56 · web · Context · Unvetted Candidate |
+| SP-690-42892545DBA4 | [rsf.org](https://rsf.org/en/country/seychelles) | Seychelles · D22 Media verification | R60 · web · Context · sampled · Unvetted Candidate |
+| SP-894-6B24861EC336 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_zambia_2025.pdf) | Zambia · D04 Criminal intelligence | R72 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-894-2F3901CABEEB | [rsf.org](https://rsf.org/en/country/zambia) | Zambia · D22 Media verification | R76 · web · Context · Unvetted Candidate |
+| SP-716-56EA384885B9 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_zimbabwe_2021.pdf) | Zimbabwe · D04 Criminal intelligence | R78 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-716-4AF9344A607C | [cbd.int](https://www.cbd.int/doc/nr/nr-06/zw-nr-06-en.pdf) | Zimbabwe · D13 Environmental intelligence | R82 · PDF · Lead · Unvetted Candidate |
+| SP-716-FA0FDCBFCC0A | [cbd.int](https://www.cbd.int/doc/world/zw/zw-nbsap-v2-en.pdf) | Zimbabwe · D13 Environmental intelligence | R82 · PDF · Lead · Unvetted Candidate |
+| SP-716-28F912DF0368 | [cbd.int](https://www.cbd.int/doc/world/zw/zw-nr-05-en.pdf) | Zimbabwe · D13 Environmental intelligence | R82 · PDF · Lead · Unvetted Candidate |
+| SP-716-67BE86DFD1AB | [rsf.org](https://rsf.org/en/country/zimbabwe) | Zimbabwe · D22 Media verification | R86 · web · Context · Unvetted Candidate |
+| SP-072-20F74B742F42 | [cbd.int](https://www.cbd.int/doc/world/bw/bw-nbsap-v3-en.pdf) | Botswana · D13 Environmental intelligence | R92 · PDF · Lead · Unvetted Candidate |
+| SP-748-D1DF3EBCAD7F | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_eswatini.pdf) | Eswatini · D04 Criminal intelligence | R97 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-748-AB9026810D6F | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_eswatini_2021.pdf) | Eswatini · D04 Criminal intelligence | R97 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-748-50DA80846273 | [rsf.org](https://rsf.org/en/country/eswatini) | Eswatini · D22 Media verification | R104 · web · Context · Unvetted Candidate |
+| SP-426-3DEB546E487D | [cbd.int](https://www.cbd.int/doc/world/ls/ls-nr-04-en.pdf) | Lesotho · D13 Environmental intelligence | R110 · PDF · Lead · Unvetted Candidate |
+| SP-426-471105D7202F | [cbd.int](https://www.cbd.int/doc/world/ls/ls-nr-01-en.pdf) | Lesotho · D13 Environmental intelligence | R110 · PDF · Lead · Unvetted Candidate |
+| SP-516-B6EE1E406BF2 | [cbd.int](https://www.cbd.int/doc/nr/nr-06/na-nr-06-en.pdf) | Namibia · D13 Environmental intelligence | R117 · PDF · Lead · Unvetted Candidate |
+| SP-516-0C70E3171EB4 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/ixp-tracker/country/NA/) | Namibia · D16 Internet and communications | R118 · web · Lead · Unvetted Candidate |
+| SP-710-71728B8EE536 | [cbd.int](https://www.cbd.int/doc/world/za/za-nbsap-v2-en.pdf) | South Africa · D13 Environmental intelligence | R125 · PDF · Lead · Unvetted Candidate |
+| SP-710-0F966FBB104C | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/ZA/) | South Africa · D16 Internet and communications | R126 · web · Lead · sampled · Unvetted Candidate |
+| SP-270-04523C9CA193 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_gambia_2021.pdf) | Gambia · D04 Criminal intelligence | R127 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-694-13D152AB1E9B | [cbd.int](https://www.cbd.int/doc/world/sl/sl-nbsap-v2-en.pdf) | Sierra Leone · D13 Environmental intelligence | R160 · PDF · Lead · Unvetted Candidate |
+| SP-028-C2957F0F1CA3 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_antigua_and_barbuda_2025.pdf) | Antigua and Barbuda · D04 Criminal intelligence | R178 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-028-6DFC1146EAF2 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_antigua_and_barbuda_2023.pdf) | Antigua and Barbuda · D04 Criminal intelligence | R178 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-044-76FCF06E3760 | [cbd.int](https://www.cbd.int/doc/world/bs/bs-nbsap-01-en.pdf) | Bahamas · D13 Environmental intelligence | R188 · PDF · Lead · Unvetted Candidate |
+| SP-044-6167738B8BE5 | [cbd.int](https://www.cbd.int/doc/nbsap/nbsapcbw-car-01/nbsapcbw-car-01-bs-en.pdf) | Bahamas · D13 Environmental intelligence | R188 · PDF · Lead · Unvetted Candidate |
+| SP-136-A2F5184B113C | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/CFATF-Cayman-Islands-Mutual-Evaluation.pdf) | Cayman Islands · D07 Financial intelligence | R218 · PDF · Lead · Unvetted Candidate |
+| SP-136-3102C792ECB7 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/ky/) | Cayman Islands · D16 Internet and communications | R223 · web · Lead · Unvetted Candidate |
+| SP-212-2DA713943CD8 | [cbd.int](https://www.cbd.int/doc/world/dm/dm-nbsap-v2-en.pdf) | Dominica · D13 Environmental intelligence | R230 · PDF · Lead · Unvetted Candidate |
+| SP-212-5B66309E14B2 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_dominica_2025.pdf) | Dominica · D04 Criminal intelligence | R228 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-308-448F09F38FBC | [cbd.int](https://www.cbd.int/doc/world/gd/gd-nr-01-en.pdf) | Grenada · D13 Environmental intelligence | R241 · PDF · Lead · Unvetted Candidate |
+| SP-308-79C0DD2BC323 | [cbd.int](https://www.cbd.int/doc/world/gd/gd-nbsap-01-en.pdf) | Grenada · D13 Environmental intelligence | R241 · PDF · Lead · Unvetted Candidate |
+| SP-308-F527721B5F9F | [cbd.int](https://www.cbd.int/doc/world/gd/gd-nbsap-powpa-en.pdf) | Grenada · D13 Environmental intelligence | R241 · PDF · 2012 · Lead · Unvetted Candidate |
+| SP-388-5ADC854C6641 | [cbd.int](https://www.cbd.int/doc/world/jm/jm-nbsap-01-p1-en.pdf) | Jamaica · D13 Environmental intelligence | R247 · PDF · Lead · Unvetted Candidate |
+| SP-388-2E96B3A75A1F | [cbd.int](https://www.cbd.int/doc/world/jm/jm-nbsap-v2-en.pdf) | Jamaica · D13 Environmental intelligence | R247 · PDF · Lead · Unvetted Candidate |
+| SP-659-BF8DF187BAF1 | [data.unwomen.org](https://data.unwomen.org/global-database-on-violence-against-women/country-profile/Saint%20Kitts%20and%20Nevis/measures) | Saint Kitts and Nevis · D01 Protective intelligence | R257 · web · Lead · Unvetted Candidate |
+| SP-659-5DA54720BC6D | [cbd.int](https://www.cbd.int/doc/world/kn/kn-nbsap-v2-en.pdf) | Saint Kitts and Nevis · D13 Environmental intelligence | R261 · PDF · Lead · Unvetted Candidate |
+| SP-659-805A13C1ABC4 | [bch.cbd.int](https://bch.cbd.int/en/database/NR5/BCH-NR5-KN-300784-1) | Saint Kitts and Nevis · D13 Environmental intelligence | R261 · web · Lead · Unvetted Candidate |
+| SP-670-4718F6F7F604 | [cbd.int](https://www.cbd.int/doc/world/VC/vc-nbsap-01-en.pdf) | Saint Vincent and the Grenadines · D13 Environmental intelligence | R274 · PDF · Lead · Unvetted Candidate |
+| SP-670-3BBB060C77BC | [cbd.int](https://www.cbd.int/doc/world/vc/vc-nr-04-en.pdf) | Saint Vincent and the Grenadines · D13 Environmental intelligence | R274 · PDF · Lead · Unvetted Candidate |
+| SP-670-8A00FD54A977 | [cbd.int](https://www.cbd.int/doc/world/vc/vc-nr-03-en.pdf) | Saint Vincent and the Grenadines · D13 Environmental intelligence | R274 · PDF · Lead · Unvetted Candidate |
+| SP-534-2A45E9CEEDC2 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/sx/) | Sint Maarten (Dutch part) · D16 Internet and communications | R282 · web · Lead · Unvetted Candidate |
+| SP-780-60455C9682C5 | [rsf.org](https://rsf.org/en/country/trinidad-and-tobago) | Trinidad and Tobago · D22 Media verification | R292 · web · Context · sampled · Unvetted Candidate |
+| SP-084-077A95714FD7 | [rsf.org](https://rsf.org/en/country/belize) | Belize · D22 Media verification | R322 · web · Context · Unvetted Candidate |
+| SP-328-7AC867810299 | [cbd.int](https://www.cbd.int/doc/world/gy/gy-nbsap-v3-en.pdf) | Guyana · D13 Environmental intelligence | R339 · PDF · Lead · Unvetted Candidate |
+| SP-328-479AD736003A | [cbd.int](https://www.cbd.int/doc/world/gy/gy-nr-04-en.pdf) | Guyana · D13 Environmental intelligence | R339 · PDF · Lead · Unvetted Candidate |
+| SP-239-3C8F0DC40808 | [disasterlaw.ifrc.org](https://disasterlaw.ifrc.org/sites/default/files/media/disaster_law/2021-03/COVID-19%20Emergency%20Decree%20Research%20-%20South%20Georgia%20%26%20South%20Sandwich%20Islands.pdf) | South Georgia and the South Sandwich Islands · D15 Emergency management | R352 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-060-CB1AD1B2D678 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/BM/) | Bermuda · D16 Internet and communications | R365 · web · Lead · Unvetted Candidate |
+| SP-010-219A42787880 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/AQ/) | Antarctica · D16 Internet and communications | R386 · web · Lead · Unvetted Candidate |
+| SP-608-60B382409BF4 | [cbd.int](https://www.cbd.int/doc/world/ph/ph-nbsap-v3-en.pdf) | Philippines · D13 Environmental intelligence | R400 · PDF · Lead · Unvetted Candidate |
+| SP-462-3F6A1A011A6A | [cbd.int](https://www.cbd.int/doc/world/mv/mv-nbsap-v2-en.pdf) | Maldives · D13 Environmental intelligence | R414 · PDF · Lead · Unvetted Candidate |
+| SP-462-6C39DFC9E405 | [cbd.int](https://www.cbd.int/financial/doc/id386-Maldives-integration-en.pdf) | Maldives · D13 Environmental intelligence | R414 · PDF · Lead · Unvetted Candidate |
+| SP-144-D186BAF83026 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_sri_lanka_2021.pdf) | Sri Lanka · D04 Criminal intelligence | R418 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-144-352968562B0D | [cbd.int](https://www.cbd.int/doc/world/lk/lk-nbsap-v2-en.pdf) | Sri Lanka · D13 Environmental intelligence | R421 · PDF · Lead · Unvetted Candidate |
+| SP-144-5DD9ED725003 | [cbd.int](https://www.cbd.int/doc/world/lk/lk-nr-05-en.pdf) | Sri Lanka · D13 Environmental intelligence | R421 · PDF · Lead · Unvetted Candidate |
+| SP-144-9C49E21EF9A9 | [cbd.int](https://www.cbd.int/doc/world/lk/lk-nr-01-en.pdf) | Sri Lanka · D13 Environmental intelligence | R421 · PDF · Lead · Unvetted Candidate |
+| SP-144-025C46025F83 | [cbd.int](https://www.cbd.int/business/nri/srilanka.shtml) | Sri Lanka · D13 Environmental intelligence | R421 · web · Lead · Unvetted Candidate |
+| SP-831-572A83F3F837 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/gg/) | Guernsey · D16 Internet and communications | R432 · web · Lead · sampled · Unvetted Candidate |
+| SP-831-D7BB04A653AA | [unstats.un.org](https://unstats.un.org/unsd/demographic-social/products/dyb/documents/metadata/Europe/Census/Guernsey-1991-1990round-PC-Metadata.pdf) | Guernsey · D24 Community intelligence | R439 · PDF · Lead · Unvetted Candidate |
+| SP-372-5FFAE1B0DC3A | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_ireland_2021.pdf) | Ireland · D04 Criminal intelligence | R445 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-372-6C0F9AB8220E | [rsf.org](https://rsf.org/en/country/ireland) | Ireland · D22 Media verification | R450 · web · Context · Unvetted Candidate |
+| SP-292-653193A81EFC | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/Moneyval-Mutual-Evaluation-Report-Gibraltar.pdf.coredownload.inline.pdf) | Gibraltar · D07 Financial intelligence | R477 · PDF · Lead · Unvetted Candidate |
+| SP-036-99554CDB1C7C | [data.unwomen.org](https://data.unwomen.org/global-database-on-violence-against-women/country-profile/Australia/measures) | Australia · D01 Protective intelligence | R492 · web · Lead · Unvetted Candidate |
+| SP-166-471C67AF717E | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/CC/) | Cocos (Keeling) Islands · D16 Internet and communications | R520 · web · Lead · Unvetted Candidate |
+| SP-334-DDB5529DF4CA | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/HM/) | Heard Island and McDonald Islands · D16 Internet and communications | R540 · web · Lead · Unvetted Candidate |
+| SP-242-51AACD4C21C0 | [rsf.org](https://rsf.org/en/country/fiji) | Fiji · D22 Media verification | R572 · web · Context · sampled · Unvetted Candidate |
+| SP-598-2E895BF8AAC5 | [cbd.int](https://www.cbd.int/doc/world/pg/pg-nbsap-v2-en.pdf) | Papua New Guinea · D13 Environmental intelligence | R574 · PDF · Lead · Unvetted Candidate |
+| SP-090-83A3B26C2468 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/APG%20-Mutual-Evaluation-Report-Solomon-Islands%20-%20October%202019.pdf.coredownload.pdf) | Solomon Islands · D07 Financial intelligence | R578 · PDF · Lead · Unvetted Candidate |
+| SP-548-0B0EC54989A0 | [itu.int](https://www.itu.int/ITU-D/treg/broadband/Challenges%20Facing%20Vanuatu%20in%20Ensuring%20Universal%20Access%20to%20Communications%20Services%20080811.pdf) | Vanuatu · D16 Internet and communications | R586 · PDF · Lead · Unvetted Candidate |
+| SP-316-85D21A07DFF1 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/gu/) | Guam · D16 Internet and communications | R597 · web · Lead · Unvetted Candidate |
+| SP-296-155CBC76E2BF | [cbd.int](https://www.cbd.int/doc/world/ki/ki-nr-01-p2-en.pdf) | Kiribati · D13 Environmental intelligence | R607 · PDF · Lead · Unvetted Candidate |
+| SP-584-F0E0DDF193D6 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_marshall_islands_2025.pdf) | Marshall Islands · D04 Criminal intelligence | R614 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-583-7537FB829BA5 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_micronesia_federated_states_of_2021.pdf) | Micronesia (Federated States of) · D04 Criminal intelligence | R625 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-583-3B82EADB8A55 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_micronesia_federated_states_of_2023.pdf) | Micronesia (Federated States of) · D04 Criminal intelligence | R625 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-520-6E04F37C2B40 | [cbd.int](https://www.cbd.int/doc/nr/nr-06/nr-nr-06-en.pdf) | Naoero · D13 Environmental intelligence | R642 · PDF · Lead · Unvetted Candidate |
+| SP-016-05A8F975199A | [americansamoa-data.sprep.org](https://americansamoa-data.sprep.org/resource/developing-coral-conservation-strategy-global-warming-era-national-park-american-samoa) | American Samoa · D13 Environmental intelligence | R711 · web · Lead · Unvetted Candidate |
+| SP-016-4B415DD4D2FF | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/as/) | American Samoa · D16 Internet and communications | R712 · web · Lead · Unvetted Candidate |
+| SP-612-6A930E9554CC | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/PN/) | Pitcairn · D16 Internet and communications | R754 · web · Lead · Unvetted Candidate |
+| SP-882-48523F4F01D2 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_samoa_2025.pdf) | Samoa · D04 Criminal intelligence | R766 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-882-811A96B07D96 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_samoa_2021.pdf) | Samoa · D04 Criminal intelligence | R766 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-882-61907B068545 | [rsf.org](https://rsf.org/en/country/samoa) | Samoa · D22 Media verification | R769 · web · Context · sampled · Unvetted Candidate |
+| SP-882-0EB95240E83A | [cbd.int](https://www.cbd.int/doc/world/ws/ws-nbsap-01-en.pdf) | Samoa · D13 Environmental intelligence | R768 · PDF · Lead · Unvetted Candidate |
+| SP-776-A12D153F6E92 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/APG-Mutual-Evaluation-Tonga-2021.pdf) | Tonga · D07 Financial intelligence | R788 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-776-515F24AB7432 | [rsf.org](https://rsf.org/en/country/tonga) | Tonga · D22 Media verification | R793 · web · Context · Unvetted Candidate |
+| SP-798-90B202B3A30F | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_tuvalu_2025.pdf) | Tuvalu · D04 Criminal intelligence | R797 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-798-B84A595283A9 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_tuvalu_2021.pdf) | Tuvalu · D04 Criminal intelligence | R797 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-012-C69DFB7A83D6 | [cbd.int](https://www.cbd.int/doc/nr/nr-06/dz-nr-06-fr.pdf) | Algeria · D13 Environmental intelligence | R811 · PDF · Lead · Unvetted Candidate |
+| SP-012-2E1DD09C3D5F | [rsf.org](https://rsf.org/en/country/algeria) | Algeria · D22 Media verification | R815 · web · Context · Unvetted Candidate |
+| SP-174-4DDE0B80EBF0 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_comoros_2025.pdf) | Comoros · D04 Criminal intelligence | R835 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-174-477A53505021 | [cbd.int](https://www.cbd.int/doc/world/km/km-nbsap-01-fr.pdf) | Comoros · D13 Environmental intelligence | R837 · PDF · Lead · Unvetted Candidate |
+| SP-174-DF01E7A480F8 | [rsf.org](https://rsf.org/en/country/comoros) | Comoros · D22 Media verification | R841 · web · Context · Unvetted Candidate |
+| SP-262-7D55B7EB87C5 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_djibouti_2023.pdf) | Djibouti · D04 Criminal intelligence | R848 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-262-FDF00DB98EBA | [cbd.int](https://www.cbd.int/doc/world/dj/dj-nbsap-01-fr.pdf) | Djibouti · D13 Environmental intelligence | R850 · PDF · Lead · Unvetted Candidate |
+| SP-260-6F4F90C9F3A9 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/TF/) | French Southern Territories · D16 Internet and communications | R868 · web · Lead · Unvetted Candidate |
+| SP-450-822152335CDF | [cbd.int](https://www.cbd.int/doc/world/mg/mg-nbsap-v2-fr.pdf) | Madagascar · D13 Environmental intelligence | R881 · PDF · Lead · Unvetted Candidate |
+| SP-450-F81B4AEFD5F2 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_madagascar_2023.pdf) | Madagascar · D04 Criminal intelligence | R879 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-450-B92324A9E28A | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_madagascar_2025.pdf) | Madagascar · D04 Criminal intelligence | R879 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-450-807FE86ADAAF | [cbd.int](https://www.cbd.int/doc/world/mg/mg-nbsap-v2-en.pdf) | Madagascar · D13 Environmental intelligence | R881 · PDF · Lead · Unvetted Candidate |
+| SP-175-C18924820FA6 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/YT/) | Mayotte · D16 Internet and communications | R896 · web · Lead · sampled · Unvetted Candidate |
+| SP-120-0B32F9AA2EA4 | [cbd.int](https://www.cbd.int/doc/world/cm/cm-nbsap-01-p1-en.pdf) | Cameroon · D13 Environmental intelligence | R923 · PDF · Lead · Unvetted Candidate |
+| SP-120-EB41A165FE43 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/GABAC-Mutual-Evaluation-Report-Cameroon-2022.pdf) | Cameroon · D07 Financial intelligence | R921 · PDF · 2022 · Lead · Unvetted Candidate |
+| SP-120-D8D754A4CEC8 | [cbd.int](https://www.cbd.int/doc/world/cm/cm-nbsap-v2-en.pdf) | Cameroon · D13 Environmental intelligence | R923 · PDF · Lead · Unvetted Candidate |
+| SP-140-1AC31ED08F4A | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_central_african_republic.pdf) | Central African Republic · D04 Criminal intelligence | R927 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-140-5DA99BAC458B | [cbd.int](https://www.cbd.int/doc/world/cf/cf-nbsap-01-fr.pdf) | Central African Republic · D13 Environmental intelligence | R930 · PDF · Lead · Unvetted Candidate |
+| SP-140-D77E54070ECE | [absch.cbd.int](https://absch.cbd.int/pdf/documents/absNationalReport1/ABSCH-NR1-CF-284168/1) | Central African Republic · D13 Environmental intelligence | R930 · web · Lead · Unvetted Candidate |
+| SP-140-087C78FF3541 | [rsf.org](https://rsf.org/en/country/central-african-republic) | Central African Republic · D22 Media verification | R934 · web · Context · Unvetted Candidate |
+| SP-148-99F35B364232 | [cbd.int](https://www.cbd.int/doc/world/td/td-nr-04-fr.pdf) | Chad · D13 Environmental intelligence | R940 · PDF · Lead · Unvetted Candidate |
+| SP-178-39B4DD902D6E | [africa.ocindex.net](https://africa.ocindex.net/2023/country/republic_of_the_congo) | Congo · D04 Criminal intelligence | R949 · web · 2023 · Lead · Unvetted Candidate |
+| SP-178-11ECFF28D04C | [ocindex.net](https://ocindex.net/country/congo-rep) | Congo · D04 Criminal intelligence | R949 · web · Lead · Unvetted Candidate |
+| SP-178-018938902E8A | [unstats.un.org](https://unstats.un.org/unsd/demographic/meetings/wshops/1995_Rabat_CRVS/Docs/Doc.7_Republique_du_Congo.pdf) | Congo · D24 Community intelligence | R956 · PDF · Lead · Unvetted Candidate |
+| SP-180-EB1A950165FC | [africa.ocindex.net](https://africa.ocindex.net/2023/country/democratic_republic_of_the_congo) | Democratic Republic of the Congo · D04 Criminal intelligence | R961 · web · 2023 · Lead · Unvetted Candidate |
+| SP-266-44328F95C9BF | [ocindex.net](https://ocindex.net/country/gabon) | Gabon · D04 Criminal intelligence | R968 · web · Lead · sampled · Unvetted Candidate |
+| SP-266-ACCC3CA3B0ED | [africa.ocindex.net](https://africa.ocindex.net/2021/country/gabon) | Gabon · D04 Criminal intelligence | R968 · web · 2021 · Lead · Unvetted Candidate |
+| SP-266-43B4E9C1F2CB | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/GABAC-MER-Gabon-2023-Eng.pdf.coredownload.pdf) | Gabon · D07 Financial intelligence | R971 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-266-FEFCB3F01891 | [cbd.int](https://www.cbd.int/pa/doc/dossiers/gabon-abt11-country-dossier2021.pdf) | Gabon · D13 Environmental intelligence | R973 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-204-DAD04BDA0D2D | [africa.ocindex.net](https://africa.ocindex.net/country/benin) | Benin · D04 Criminal intelligence | R981 · web · Lead · Unvetted Candidate |
+| SP-854-F481DCF796A4 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/burkina_faso) | Burkina Faso · D04 Criminal intelligence | R991 · web · 2023 · Lead · Unvetted Candidate |
+| SP-854-D7FAA9ECDDD2 | [ocindex.net](https://ocindex.net/country/burkina-faso) | Burkina Faso · D04 Criminal intelligence | R991 · web · Lead · Unvetted Candidate |
+| SP-854-64E6B08DE7AD | [mfat.govt.nz](https://www.mfat.govt.nz/en/countries-and-regions/africa/burkina-faso) | Burkina Faso · D08 Diplomatic intelligence | R994 · web · Lead · sampled · Unvetted Candidate |
+| SP-854-62C7BA179980 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/fr-FR/854/MaritimeProfile854.pdf) | Burkina Faso · D10 Maritime intelligence | R995 · PDF · Lead · Unvetted Candidate |
+| SP-854-05719DC7757A | [pulse-dev.internetsociety.org](https://pulse-dev.internetsociety.org/fr/resilience/BF/) | Burkina Faso · D16 Internet and communications | R998 · web · Lead · Unvetted Candidate |
+| SP-324-E068B88AF1BA | [ocindex.net](https://ocindex.net/country/guinea) | Guinea · D04 Criminal intelligence | R1010 · web · Lead · Unvetted Candidate |
+| SP-324-E1A3EABB6F1B | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_guinea.pdf) | Guinea · D04 Criminal intelligence | R1010 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-324-A6554DAA838A | [africa.ocindex.net](https://africa.ocindex.net/country/guinea) | Guinea · D04 Criminal intelligence | R1010 · web · Lead · Unvetted Candidate |
+| SP-466-1EE7BCFFB0E1 | [unctadstat.unctad.org](https://unctadstat.unctad.org/CountryProfile/MaritimeProfile/fr-FR/466/MaritimeProfile466.pdf) | Mali · D10 Maritime intelligence | R1021 · PDF · Lead · Unvetted Candidate |
+| SP-562-E972A141F669 | [cbd.int](https://www.cbd.int/doc/nbsap/EIA/Niger%28EIA%29.pdf) | Niger · D13 Environmental intelligence | R1033 · PDF · Lead · Unvetted Candidate |
+| SP-686-AFB4884C0A5C | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_senegal.pdf) | Senegal · D04 Criminal intelligence | R1038 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-686-96F2B78B6988 | [ocindex.net](https://ocindex.net/country/senegal) | Senegal · D04 Criminal intelligence | R1038 · web · Lead · Unvetted Candidate |
+| SP-686-5978F8E4B656 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/senegal) | Senegal · D04 Criminal intelligence | R1038 · web · 2023 · Lead · Unvetted Candidate |
+| SP-768-FF70ACBA3F8A | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_togo_2025.pdf) | Togo · D04 Criminal intelligence | R1049 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-312-6816B53AE8FA | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/guadeloupe/enso) | Guadeloupe · D25 Weather and climate | R1069 · web · Lead · Unvetted Candidate |
+| SP-312-0FF8C3BD6A45 | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/guadeloupe/sea-level-projections) | Guadeloupe · D25 Weather and climate | R1069 · web · Lead · Unvetted Candidate |
+| SP-312-224DE6B43B80 | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/guadeloupe/tropical-cyclones-projections) | Guadeloupe · D25 Weather and climate | R1069 · web · Lead · Unvetted Candidate |
+| SP-332-6051A1C6A046 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_haiti_2025.pdf) | Haiti · D04 Criminal intelligence | R1074 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-332-8FDA3369F609 | [ocindex.net](https://ocindex.net/country/haiti) | Haiti · D04 Criminal intelligence | R1074 · web · Lead · Unvetted Candidate |
+| SP-332-28801C48C9A1 | [unesco.org](https://www.unesco.org/en/articles/stopinfodemic-unesco-launches-campaign-tackle-problem-disinformation-haiti) | Haiti · D21 Reputation intelligence | R1078 · web · Lead · sampled · Unvetted Candidate |
+| SP-442-1409E857968A | [pulse.internetsociety.org](https://pulse.internetsociety.org/fr/resilience/LU/) | Luxembourg · D16 Internet and communications | R1186 · web · Lead · Unvetted Candidate |
+| SP-492-F8778424B517 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_monaco_2023.pdf) | Monaco · D04 Criminal intelligence | R1191 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-492-B10AFD13A097 | [ocindex.net](https://ocindex.net/2023/country/monaco) | Monaco · D04 Criminal intelligence | R1191 · web · 2023 · Lead · Unvetted Candidate |
+| SP-492-13EA5FA9B286 | [wedocs.unep.org](https://wedocs.unep.org/items/7afedf9b-b640-427d-88e7-afce6ba66f39/full) | Monaco · D13 Environmental intelligence | R1197 · web · Lead · Unvetted Candidate |
+| SP-540-8C0C5EDE601B | [who.int](https://www.who.int/newcaledonia/publications-detail/WPR-2017-DPM-015) | New Caledonia · D14 Public health intelligence | R1210 · web · 2018 · Lead · Unvetted Candidate |
+| SP-226-7942FF7BFB17 | [ocindex.net](https://ocindex.net/country/equatorial-guinea) | Equatorial Guinea · D04 Criminal intelligence | R1248 · web · Lead · sampled · Unvetted Candidate |
+| SP-226-4C35CA3F1F64 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/equatorial_guinea) | Equatorial Guinea · D04 Criminal intelligence | R1248 · web · 2023 · Lead · Unvetted Candidate |
+| SP-192-0AD03E23D40F | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_cuba_2025.pdf) | Cuba · D04 Criminal intelligence | R1263 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-192-D8F58A9A9059 | [ocindex.net](https://ocindex.net/country/cuba/) | Cuba · D04 Criminal intelligence | R1263 · web · Lead · Unvetted Candidate |
+| SP-192-14E5C72C972C | [ifrc.org](https://www.ifrc.org/fr/docs?file=appeals%2F04%2F2004if.pdf) | Cuba · D29 Historical incident intelligence | R1276 · web · 2004 · Lead · Unvetted Candidate |
+| SP-320-721F7525C663 | [freedomhouse.org](https://freedomhouse.org/report/special-report/2023/freedom-press-and-expression-guatemala) | Guatemala · D22 Media verification | R1304 · web · 2023 · Context · Unvetted Candidate |
+| SP-558-F5CCB5105F99 | [unep.org](https://www.unep.org/cep/node/363) | Nicaragua · D13 Environmental intelligence | R1316 · web · Lead · Unvetted Candidate |
+| SP-032-57704DD3A069 | [openownership.org](https://www.openownership.org/en/publications/argentina-scoping-study/beneficial-ownership-regime-in-argentina/) | Argentina · D05 Corporate intelligence | R1324 · web · Lead · sampled · Unvetted Candidate |
+| SP-068-82F54E3EC98A | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_bolivia_2023.pdf) | Bolivia (Plurinational State of) · D04 Criminal intelligence | R1328 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-068-ADAF3A830BA5 | [ocindex.net](https://ocindex.net/2023/country/bolivia) | Bolivia (Plurinational State of) · D04 Criminal intelligence | R1328 · web · 2023 · Lead · Unvetted Candidate |
+| SP-068-C1598D6ECAB7 | [bolivia.unfpa.org](https://bolivia.unfpa.org/es/publications/resultados-bolivia-censo-de-poblaci%C3%B3n-y-vivienda-2024) | Bolivia (Plurinational State of) · D24 Community intelligence | R1333 · web · 2024 · Lead · Unvetted Candidate |
+| SP-600-B86DA11FEEEC | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_paraguay_2021.pdf) | Paraguay · D04 Criminal intelligence | R1344 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-600-12AD625C33BC | [ocindex.net](https://ocindex.net/country/paraguay) | Paraguay · D04 Criminal intelligence | R1344 · web · Lead · Unvetted Candidate |
+| SP-604-C7EC31455847 | [gfdrr.org](https://www.gfdrr.org/en/publication/peru-comprehensive-strategy-financial-protection-against-natural-disasters-2016) | Peru · D26 Insurance and loss intelligence | R1352 · web · 2016 · Lead · Unvetted Candidate |
+| SP-862-BAC4552837DA | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_venezuela_2023.pdf) | Venezuela (Bolivarian Republic of) · D04 Criminal intelligence | R1358 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-862-764E08AE0C78 | [ocindex.net](https://ocindex.net/2023/country/venezuela) | Venezuela (Bolivarian Republic of) · D04 Criminal intelligence | R1358 · web · 2023 · Lead · sampled · Unvetted Candidate |
+| SP-862-F53E8126DC7C | [venezuela.unfpa.org](https://venezuela.unfpa.org/es/publications/protocolo-nacional-para-el-manejo-cl%C3%ADnico-de-la-violencia-sexual) | Venezuela (Bolivarian Republic of) · D01 Protective intelligence | R1357 · web · Lead · Unvetted Candidate |
+| SP-862-2B7FE2281CA6 | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-venezuela-bolivarian-republic) | Venezuela (Bolivarian Republic of) · D13 Environmental intelligence | R1364 · web · Lead · Unvetted Candidate |
+| SP-508-2FE120B46C38 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/ESAAMLG-Mutual-Evaluation-Mozambique-June%202021.pdf) | Mozambique · D07 Financial intelligence | R1375 · PDF · Lead · Unvetted Candidate |
+| SP-508-590353806D06 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/mozambique) | Mozambique · D04 Criminal intelligence | R1374 · web · 2023 · Lead · Unvetted Candidate |
+| SP-508-A41B83EB99DF | [ituc-csi.org](https://www.ituc-csi.org/new-ituc-report-on-core-labour%2C3359.html) | Mozambique · D03 Civil unrest and labor disruption | R1373 · web · Lead · Unvetted Candidate |
+| SP-024-46DD0719259A | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/resilience/AO/) | Angola · D16 Internet and communications | R1386 · web · Lead · sampled · Unvetted Candidate |
+| SP-024-2AB026F78A4A | [freedomhouse.org](https://freedomhouse.org/si/node/7127) | Angola · D22 Media verification | R1388 · web · 2024 · Context · Unvetted Candidate |
+| SP-678-721C687BF80B | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_sao_tome_and_principe_2025.pdf) | Sao Tome and Principe · D04 Criminal intelligence | R1391 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-678-25C80849D777 | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-sao-tome-and-principe) | Sao Tome and Principe · D13 Environmental intelligence | R1394 · web · Lead · Unvetted Candidate |
+| SP-624-A51DDB7022EA | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_guinea-bissau.pdf) | Guinea-Bissau · D04 Criminal intelligence | R1411 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-624-6E52CA595658 | [ocindex.net](https://ocindex.net/country/guinea-bissau/) | Guinea-Bissau · D04 Criminal intelligence | R1411 · web · Lead · Unvetted Candidate |
+| SP-624-048BDE9BE26B | [africa.ocindex.net](https://africa.ocindex.net/2021/country/guinea-bissau) | Guinea-Bissau · D04 Criminal intelligence | R1411 · web · 2021 · Lead · Unvetted Candidate |
+| SP-624-896D64C387A1 | [preventionweb.net](https://www.preventionweb.net/publication/guinea-bissau-national-strategy-disaster-risk-management-2013) | Guinea-Bissau · D15 Emergency management | R1417 · web · 2013 · Lead · sampled · Unvetted Candidate |
+| SP-624-E14B0F79CD58 | [go.ifrc.org](https://go.ifrc.org/emergencies/385/details) | Guinea-Bissau · D15 Emergency management | R1417 · web · Lead · Unvetted Candidate |
+| SP-626-A3A5AA26221B | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/Timor-Leste-MER-APG-June-2024.pdf.coredownload.inline.pdf) | Timor-Leste · D07 Financial intelligence | R1428 · PDF · 2024 · Lead · Unvetted Candidate |
+| SP-626-1CAA8A5738F9 | [undrr.org](https://www.undrr.org/resource/case-study/disaster-loss-and-damage-data-assessment-multiple-stakeholders-timor-leste) | Timor-Leste · D26 Insurance and loss intelligence | R1432 · web · Lead · Unvetted Candidate |
+| SP-818-4DF4951764FA | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_egypt_2025.pdf) | Egypt · D04 Criminal intelligence | R1438 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-818-802591CE4C0B | [ocindex.net](https://ocindex.net/country/egypt) | Egypt · D04 Criminal intelligence | R1438 · web · Lead · Unvetted Candidate |
+| SP-818-9C56349F32A2 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/MENAFATF-MER-Egypt-2021-English.pdf) | Egypt · D07 Financial intelligence | R1439 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-818-F08C03AA0313 | [africa.ocindex.net](https://africa.ocindex.net/2021/country/egypt) | Egypt · D04 Criminal intelligence | R1438 · web · 2021 · Lead · Unvetted Candidate |
+| SP-434-1EAC030E7AB2 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_libya_2025.pdf) | Libya · D04 Criminal intelligence | R1441 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-434-E68672D394D8 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/libya) | Libya · D04 Criminal intelligence | R1441 · web · 2023 · Lead · sampled · Unvetted Candidate |
+| SP-434-E4D1E7199C8E | [ocindex.net](https://ocindex.net/2023/country/libya) | Libya · D04 Criminal intelligence | R1441 · web · 2023 · Lead · Unvetted Candidate |
+| SP-729-9F820DF70D3D | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_sudan.pdf) | Sudan · D04 Criminal intelligence | R1444 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-478-1752917B717A | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_mauritania_2023.pdf) | Mauritania · D04 Criminal intelligence | R1474 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-478-7FDA337708B4 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2023/english/ocindex_summary_mauritania.pdf) | Mauritania · D04 Criminal intelligence | R1474 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-478-9E47B1AF5BD6 | [africa.ocindex.net](https://africa.ocindex.net/2023/country/mauritania) | Mauritania · D04 Criminal intelligence | R1474 · web · 2023 · Lead · Unvetted Candidate |
+| SP-478-403E56A0CDC6 | [ocindex.net](https://ocindex.net/2021/country/mauritania) | Mauritania · D04 Criminal intelligence | R1474 · web · 2021 · Lead · Unvetted Candidate |
+| SP-048-A794258E129A | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_bahrain_2025.pdf) | Bahrain · D04 Criminal intelligence | R1482 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-048-0EFEF16376EE | [ocindex.net](https://ocindex.net/country/bahrain) | Bahrain · D04 Criminal intelligence | R1482 · web · Lead · Unvetted Candidate |
+| SP-048-4391C243437C | [unep.org](https://www.unep.org/en/news-and-stories/story/bahrain-shows-way-protect-biodiversity-its-region) | Bahrain · D13 Environmental intelligence | R1483 · web · Lead · sampled · Unvetted Candidate |
+| SP-048-BF39708DFA60 | [freedomhouse.org](https://freedomhouse.org/country/bahrain/freedom-net/2024) | Bahrain · D22 Media verification | R1485 · web · 2024 · Context · Unvetted Candidate |
+| SP-368-6AF1D9C7C168 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_iraq_2025.pdf) | Iraq · D04 Criminal intelligence | R1488 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-368-6606569124F0 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_iraq_2023.pdf) | Iraq · D04 Criminal intelligence | R1488 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-368-9F50C27F7CDD | [ocindex.net](https://ocindex.net/2023/country/iraq/) | Iraq · D04 Criminal intelligence | R1488 · web · 2023 · Lead · Unvetted Candidate |
+| SP-368-10AB0A03F93B | [guides.loc.gov](https://guides.loc.gov/law-iraq/judicial) | Iraq · D06 Investigative research | R1490 · web · Lead · Unvetted Candidate |
+| SP-368-3A8E051353AB | [ocindex.net](https://ocindex.net/country/iraq) | Iraq · D04 Criminal intelligence | R1488 · web · Lead · Unvetted Candidate |
+| SP-368-A977CDE830CD | [ifrc.org](https://www.ifrc.org/docs?file=appeals%2F06%2FMDRIQ001final.pdf) | Iraq · D29 Historical incident intelligence | R1493 · web · Lead · Unvetted Candidate |
+| SP-400-BA0F13B47A59 | [guides.loc.gov](https://guides.loc.gov/law-jordan/judicial) | Jordan · D06 Investigative research | R1494 · web · Lead · sampled · Unvetted Candidate |
+| SP-414-D344D759CC8C | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_kuwait_2025.pdf) | Kuwait · D04 Criminal intelligence | R1499 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-414-02D7E6526453 | [ocindex.net](https://ocindex.net/2023/country/kuwait) | Kuwait · D04 Criminal intelligence | R1499 · web · 2023 · Lead · Unvetted Candidate |
+| SP-422-5461EC459297 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_lebanon_2023.pdf) | Lebanon · D04 Criminal intelligence | R1509 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-422-11E1D9A316EB | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_lebanon_2025.pdf) | Lebanon · D04 Criminal intelligence | R1509 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-422-C69A37A55F8A | [cbd.int](https://www.cbd.int/doc/world/lb/lb-nbsap-v2-en.pdf) | Lebanon · D13 Environmental intelligence | R1512 · PDF · Lead · Unvetted Candidate |
+| SP-422-8C769383F6B9 | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-lebanon) | Lebanon · D13 Environmental intelligence | R1512 · web · Lead · Unvetted Candidate |
+| SP-634-5721AA02CD9A | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_qatar_2025.pdf) | Qatar · D04 Criminal intelligence | R1522 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-634-3D41822ABC91 | [ocindex.net](https://ocindex.net/country/qatar) | Qatar · D04 Criminal intelligence | R1522 · web · Lead · Unvetted Candidate |
+| SP-682-58952B8142C9 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_saudi_arabia_2025.pdf) | Saudi Arabia · D04 Criminal intelligence | R1530 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-682-30B40ED8B3DF | [ocindex.net](https://ocindex.net/country/saudi-arabia) | Saudi Arabia · D04 Criminal intelligence | R1530 · web · Lead · Unvetted Candidate |
+| SP-760-08900A11E4DC | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_syria_2025.pdf) | Syrian Arab Republic · D04 Criminal intelligence | R1544 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-760-CAB47443DC95 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_syria_2021.pdf) | Syrian Arab Republic · D04 Criminal intelligence | R1544 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-760-F6C09F11C06E | [ocindex.net](https://ocindex.net/country/syria) | Syrian Arab Republic · D04 Criminal intelligence | R1544 · web · Lead · sampled · Unvetted Candidate |
+| SP-760-182D3EFC50C8 | [cbd.int](https://www.cbd.int/pa/doc/dossiers/syrian-arab-republic-abt11-country-dossier2021.pdf) | Syrian Arab Republic · D13 Environmental intelligence | R1547 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-784-0F66CBFB0012 | [ocindex.net](https://ocindex.net/country/united-arab-emirates) | United Arab Emirates · D04 Criminal intelligence | R1553 · web · Lead · Unvetted Candidate |
+| SP-784-4818A50241D6 | [imf.org](https://www.imf.org/en/publications/cr/issues/2016/12/30/united-arab-emirates-financial-system-stability-assessment-including-reports-on-the-16306) | United Arab Emirates · D07 Financial intelligence | R1554 · web · 2016 · Lead · Unvetted Candidate |
+| SP-784-31491717ADA5 | [freedomhouse.org](https://freedomhouse.org/country/united-arab-emirates/freedom-net/2024) | United Arab Emirates · D22 Media verification | R1558 · web · 2024 · Context · Unvetted Candidate |
+| SP-887-277688B5BB57 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_yemen_2025.pdf) | Yemen · D04 Criminal intelligence | R1560 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-887-061E530411EA | [ocindex.net](https://ocindex.net/2023/country/yemen/) | Yemen · D04 Criminal intelligence | R1560 · web · 2023 · Lead · Unvetted Candidate |
+| SP-887-0BC965E813CA | [unep.org](https://www.unep.org/en/news-and-stories/story/yemen-protecting-socotras-dwindling-biodiversity) | Yemen · D13 Environmental intelligence | R1563 · web · Lead · sampled · Unvetted Candidate |
+| SP-528-A1EB37F624AF | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_netherlands_2025.pdf) | Netherlands (Kingdom of the) · D04 Criminal intelligence | R1569 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-535-61F084A34A07 | [ituc-csi.org](https://www.ituc-csi.org/bonaire.html) | Bonaire, Sint Eustatius and Saba · D03 Civil unrest and labor disruption | R1587 · web · Lead · Unvetted Candidate |
+| SP-535-7E48EB16C866 | [preventionweb.net](https://www.preventionweb.net/publication/disaster-risk-profile-bonaire) | Bonaire, Sint Eustatius and Saba · D15 Emergency management | R1595 · web · Lead · Unvetted Candidate |
+| SP-740-17943E770DEE | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-suriname) | Suriname · D13 Environmental intelligence | R1626 · web · Lead · Unvetted Candidate |
+| SP-040-C5EFA0E4D8AC | [sendaiframework-mtr.undrr.org](https://sendaiframework-mtr.undrr.org/publication/austria-voluntary-national-report-mtr-sf) | Austria · D10 Maritime intelligence | R1630 · web · Lead · Unvetted Candidate |
+| SP-276-2D9790A7CEE6 | [ocindex.net](https://ocindex.net/2023/country/germany) | Germany · D04 Criminal intelligence | R1634 · web · 2023 · Lead · sampled · Unvetted Candidate |
+| SP-276-12391C10B42B | [ocindex.net](https://ocindex.net/2021/country/germany/) | Germany · D04 Criminal intelligence | R1634 · web · 2021 · Lead · Unvetted Candidate |
+| SP-438-0C08FB26B2DB | [ocindex.net](https://ocindex.net/2021/country/liechtenstein) | Liechtenstein · D04 Criminal intelligence | R1637 · web · 2021 · Lead · Unvetted Candidate |
+| SP-438-151D3BA750EE | [wedocs.unep.org](https://wedocs.unep.org/items/ad4b28e0-c0e3-4c30-8fa9-4aa9b90f0fc7/full) | Liechtenstein · D13 Environmental intelligence | R1639 · web · Lead · Unvetted Candidate |
+| SP-398-74DD08FB2F5E | [unicef.org](https://www.unicef.org/kazakhstan/en/reports/dissemination-disinformation-about-vaccination-kazakhstan-2020-2021) | Kazakhstan · D21 Reputation intelligence | R1645 · web · 2020 · Lead · Unvetted Candidate |
+| SP-417-C00E40521451 | [natlex.ilo.org](https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=68675) | Kyrgyzstan · D27 Human factors | R1653 · web · 2003 · Lead · sampled · Unvetted Candidate |
+| SP-762-4FAD36712C5F | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_tajikistan_2025.pdf) | Tajikistan · D04 Criminal intelligence | R1656 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-795-9307FD6AA89C | [ocindex.net](https://ocindex.net/country/turkmenistan) | Turkmenistan · D04 Criminal intelligence | R1663 · web · Lead · Unvetted Candidate |
+| SP-112-82550AEE4763 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_belarus_2025.pdf) | Belarus · D04 Criminal intelligence | R1671 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-112-45B1F790C922 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_belarus_2023.pdf) | Belarus · D04 Criminal intelligence | R1671 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-112-6DDE1D2EE67E | [ocindex.net](https://ocindex.net/country/belarus) | Belarus · D04 Criminal intelligence | R1671 · web · Lead · Unvetted Candidate |
+| SP-112-7006B684A3F8 | [unstats.un.org](https://unstats.un.org/unsd/demographic-social/products/dyb/documents/metadata/2021/Europe/Belarus-2021-2020round-PC-Metadata.pdf) | Belarus · D24 Community intelligence | R1679 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-674-BDFE046346D7 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_san_marino_2025.pdf) | San Marino · D04 Criminal intelligence | R1699 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-674-801034FF848D | [ocindex.net](https://ocindex.net/country/san-marino) | San Marino · D04 Criminal intelligence | R1699 · web · Lead · Unvetted Candidate |
+| SP-674-77A2E3BEDE0A | [unstats.un.org](https://unstats.un.org/unsd/demographic-social/products/dyb/documents/metadata/Europe/PE/San-Marino-2017-PE-Metadata.pdf) | San Marino · D24 Community intelligence | R1710 · PDF · 2017 · Lead · Unvetted Candidate |
+| SP-578-EE97B2BDFB5C | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_norway_2025.pdf) | Norway · D04 Criminal intelligence | R1714 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-578-F72631F1B77B | [tile.loc.gov](https://tile.loc.gov/storage-services/service/ll/llglrd/2019670144/2019670144.pdf) | Norway · D06 Investigative research | R1716 · PDF · Lead · Unvetted Candidate |
+| SP-578-3CF86F32213A | [guides.loc.gov](https://guides.loc.gov/law-norway/judicial) | Norway · D06 Investigative research | R1716 · web · Lead · Unvetted Candidate |
+| SP-578-9F125809F30A | [ocindex.net](https://ocindex.net/2023/country/norway) | Norway · D04 Criminal intelligence | R1714 · web · 2023 · Lead · sampled · Unvetted Candidate |
+| SP-208-0262BC35D0F8 | [openownership.org](https://www.openownership.org/en/publications/use-and-impact-of-public-beneficial-ownership-registers-denmark/denmarks-comprehensive-approach-to-beneficial-ownership-transparency/) | Denmark · D05 Corporate intelligence | R1772 · web · Lead · Unvetted Candidate |
+| SP-208-EFF5993A9923 | [fao.org](https://www.fao.org/fileadmin/templates/ess/documents/food_security_statistics/country_profiles/eng/Denmark_E.pdf) | Denmark · D18 Food and water security | R1775 · PDF · Lead · Unvetted Candidate |
+| SP-304-C6F4A25457C6 | [wedocs.unep.org](https://wedocs.unep.org/server/api/core/bitstreams/5e0f8cc7-1388-468c-9276-064a1bab2eb2/content) | Greenland · D13 Environmental intelligence | R1789 · web · Lead · Unvetted Candidate |
+| SP-304-42CCAC694C91 | [wedocs.unep.org](https://wedocs.unep.org/items/0021a4b0-c918-471f-aa89-5be996ddc89d) | Greenland · D13 Environmental intelligence | R1789 · web · Lead · Unvetted Candidate |
+| SP-234-4175FD39E89F | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/faroe-islands/trends-variability-historical) | Faroe Islands · D25 Weather and climate | R1816 · web · Lead · Unvetted Candidate |
+| SP-234-05858E57C549 | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/faroe-islands/extremes) | Faroe Islands · D25 Weather and climate | R1816 · web · Lead · Unvetted Candidate |
+| SP-234-568D3C8ADC59 | [guides.loc.gov](https://guides.loc.gov/law-faroe-islands/constitution) | Faroe Islands · D23 Legal and regulatory intelligence | R1815 · web · Lead · Unvetted Candidate |
+| SP-234-C4601CAD431A | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/faroe-islands/sea-level-historical) | Faroe Islands · D25 Weather and climate | R1816 · web · Lead · Unvetted Candidate |
+| SP-234-48E312910254 | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/faroe-islands/glaciers-projections) | Faroe Islands · D25 Weather and climate | R1816 · web · Lead · Unvetted Candidate |
+| SP-752-872352C00B70 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_sweden_2025.pdf) | Sweden · D04 Criminal intelligence | R1822 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-752-A3BE91ADF10F | [ocindex.net](https://ocindex.net/country/sweden) | Sweden · D04 Criminal intelligence | R1822 · web · Lead · sampled · Unvetted Candidate |
+| SP-752-79554D3E247F | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-sweden) | Sweden · D13 Environmental intelligence | R1826 · web · Lead · Unvetted Candidate |
+| SP-752-56B21EE384E6 | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/sweden) | Sweden · D25 Weather and climate | R1828 · web · Lead · Unvetted Candidate |
+| SP-752-72A554A7E83A | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/sweden/trends-variability-historical) | Sweden · D25 Weather and climate | R1828 · web · Lead · Unvetted Candidate |
+| SP-156-3A592285C786 | [china.unfpa.org](https://china.unfpa.org/sites/default/files/pub-pdf/CP8%20Brochure%20English%20Final.pdf) | China · D01 Protective intelligence | R1864 · PDF · Lead · Unvetted Candidate |
+| SP-410-83D6F8C4757D | [sendaiframework-mtr.undrr.org](https://sendaiframework-mtr.undrr.org/publication/republic-korea-voluntary-national-report-mtr-sf) | Republic of Korea · D10 Maritime intelligence | R1897 · web · Lead · Unvetted Candidate |
+| SP-410-37B2037F8A8A | [freedomhouse.org](https://freedomhouse.org/country/south-korea/freedom-net/2024) | Republic of Korea · D22 Media verification | R1902 · web · 2024 · Context · sampled · Unvetted Candidate |
+| SP-116-5EDE8610E989 | [undrr.org](https://www.undrr.org/resource/case-study/planning-resilient-roads-cambodia) | Cambodia · D12 Infrastructure resilience | R1910 · web · Lead · Unvetted Candidate |
+| SP-418-7E769681D2E5 | [ocindex.net](https://ocindex.net/country/Laos) | Lao People's Democratic Republic · D04 Criminal intelligence | R1915 · web · Lead · Unvetted Candidate |
+| SP-104-99A6AF04FE03 | [cbd.int](https://www.cbd.int/pa/doc/dossiers/myanmar-abt11-country-dossier2021.pdf) | Myanmar · D13 Environmental intelligence | R1925 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-764-E18A97F2DE51 | [unep.org](https://www.unep.org/cobsea/node/277) | Thailand · D13 Environmental intelligence | R1929 · web · Lead · Unvetted Candidate |
+| SP-764-2567D5CF10E1 | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-thailand) | Thailand · D13 Environmental intelligence | R1929 · web · Lead · Unvetted Candidate |
+| SP-764-72EC34A86C48 | [wedocs.unep.org](https://wedocs.unep.org/items/ec749bf0-d268-46a9-a931-59906dc17e86) | Thailand · D13 Environmental intelligence | R1929 · web · Lead · sampled · Unvetted Candidate |
+| SP-004-E21AA79C4F18 | [ituc-csi.org](https://www.ituc-csi.org/afghanistan-government-blocks) | Afghanistan · D03 Civil unrest and labor disruption | R1932 · web · Lead · Unvetted Candidate |
+| SP-364-05FB55B51A6A | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_iran_2025.pdf) | Iran (Islamic Republic of) · D04 Criminal intelligence | R1943 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-364-76323404B764 | [ocindex.net](https://ocindex.net/country/iran) | Iran (Islamic Republic of) · D04 Criminal intelligence | R1943 · web · Lead · Unvetted Candidate |
+| SP-364-15794BFBC3FB | [unece.org](https://unece.org/fileadmin/DAM/trans/doc/2010/wp5/ECE-TRANS-WP5-GE2-05-pres12e.pdf) | Iran (Islamic Republic of) · D11 Rail transportation | R1946 · PDF · 2010 · Lead · Unvetted Candidate |
+| SP-524-5DB844592530 | [guides.loc.gov](https://guides.loc.gov/law-nepal/judicial) | Nepal · D06 Investigative research | R1951 · web · Lead · Unvetted Candidate |
+| SP-051-2AC731CB1899 | [openownership.org](https://www.openownership.org/en/publications/beneficial-ownership-transparency-in-armenia-scoping-study/armenias-bo-disclosure-regime/) | Armenia · D05 Corporate intelligence | R1956 · web · Lead · Unvetted Candidate |
+| SP-792-B08C29824479 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_turkiye_2025.pdf) | Türkiye · D04 Criminal intelligence | R1981 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-792-1D20C8D74912 | [ocindex.net](https://ocindex.net/2023/country/turkiye) | Türkiye · D04 Criminal intelligence | R1981 · web · 2023 · Lead · sampled · Unvetted Candidate |
+| SP-792-E9123252F4ED | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_turkiye_2023.pdf) | Türkiye · D04 Criminal intelligence | R1981 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-792-CF3C86F1FD48 | [guides.loc.gov](https://guides.loc.gov/law-turkey/judicial) | Türkiye · D06 Investigative research | R1982 · web · Lead · Unvetted Candidate |
+| SP-100-FF8CB59B0C09 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_bulgaria_2025.pdf) | Bulgaria · D04 Criminal intelligence | R1983 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-100-40709B9FB314 | [ocindex.net](https://ocindex.net/country/bulgaria) | Bulgaria · D04 Criminal intelligence | R1983 · web · Lead · Unvetted Candidate |
+| SP-100-B8D3608F785E | [worldbank.org](https://www.worldbank.org/content/dam/sites/b-ready/subnational/document/country/2024/bulgaria/Subnational-B-READY-in-Bulgaria-2024-FULL-REPORT-%28EN%29.pdf) | Bulgaria · D19 Facility intelligence | R1986 · PDF · 2024 · Lead · Unvetted Candidate |
+| SP-348-C12F22C9980F | [dsbb.imf.org](https://dsbb.imf.org/sddsplus/dqaf-base/country/HUN/category/FSI00) | Hungary · D07 Financial intelligence | R1996 · web · Lead · Unvetted Candidate |
+| SP-348-4EECF5B1501A | [ocindex.net](https://ocindex.net/country/hungary) | Hungary · D04 Criminal intelligence | R1995 · web · Lead · Unvetted Candidate |
+| SP-348-125214AD8A5D | [cbd.int](https://www.cbd.int/pa/doc/dossiers/hungary-abt11-country-dossier2021.pdf) | Hungary · D13 Environmental intelligence | R1998 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-348-643CBA11B434 | [freedomhouse.org](https://freedomhouse.org/country/hungary/freedom-net/2024) | Hungary · D22 Media verification | R2001 · web · 2024 · Context · sampled · Unvetted Candidate |
+| SP-642-6A2C60C4FC61 | [cbd.int](https://www.cbd.int/doc/nbsap/nbsapcbw-eur-02/nbsapcbw-eur-02-ro-02-en.pdf) | Romania · D13 Environmental intelligence | R2010 · PDF · Lead · Unvetted Candidate |
+| SP-642-7C0D13BC051D | [cbd.int](https://www.cbd.int/doc/nbsap/EIA/Romania%28EIA%29.pdf) | Romania · D13 Environmental intelligence | R2010 · PDF · Lead · Unvetted Candidate |
+| SP-703-60D90658E09D | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_slovakia_2023.pdf) | Slovakia · D04 Criminal intelligence | R2011 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-703-3A31E60B0211 | [ocindex.net](https://ocindex.net/2023/country/slovakia) | Slovakia · D04 Criminal intelligence | R2011 · web · 2023 · Lead · Unvetted Candidate |
+| SP-703-13E5830059C1 | [library.sprep.org](https://library.sprep.org/content/national-biodiversity-strategy-slovakia) | Slovakia · D13 Environmental intelligence | R2012 · web · Lead · Unvetted Candidate |
+| SP-804-BB9F4EAEEFB4 | [unctad.org](https://unctad.org/ukraine-in-focus/maritime-trade-disrupted) | Ukraine · D10 Maritime intelligence | R2019 · web · Lead · Unvetted Candidate |
+| SP-233-C3C748D745E6 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_estonia_2025.pdf) | Estonia · D04 Criminal intelligence | R2023 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-233-15F86AF577C8 | [ocindex.net](https://ocindex.net/country/estonia) | Estonia · D04 Criminal intelligence | R2023 · web · Lead · Unvetted Candidate |
+| SP-233-CB4D4636749C | [freedomhouse.org](https://freedomhouse.org/country/estonia/freedom-net/2024) | Estonia · D22 Media verification | R2031 · web · 2024 · Context · sampled · Unvetted Candidate |
+| SP-352-6205C485AA32 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_iceland_2025.pdf) | Iceland · D04 Criminal intelligence | R2041 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-352-20CE1567D054 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_iceland_2023.pdf) | Iceland · D04 Criminal intelligence | R2041 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-352-1B4B53D09A5C | [ocindex.net](https://ocindex.net/2021/country/iceland) | Iceland · D04 Criminal intelligence | R2041 · web · 2021 · Lead · Unvetted Candidate |
+| SP-352-6E1E6ABD0F57 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/resilience/IS/) | Iceland · D16 Internet and communications | R2046 · web · Lead · Unvetted Candidate |
+| SP-352-A9F89B09863F | [wedocs.unep.org](https://wedocs.unep.org/bitstream/handle/20.500.11822/17215/1/Iceland.pdf) | Iceland · D13 Environmental intelligence | R2045 · PDF · Lead · Unvetted Candidate |
+| SP-352-4D5FFB9099AE | [freedomhouse.org](https://freedomhouse.org/country/iceland/freedom-net/2024) | Iceland · D22 Media verification | R2049 · web · 2024 · Context · Unvetted Candidate |
+| SP-008-55AC75C7E65E | [undrr.org](https://www.undrr.org/publication/historical-collection-disaster-loss-data-albania) | Albania · D26 Insurance and loss intelligence | R2064 · web · Lead · Unvetted Candidate |
+| SP-008-E56ACA2F06A4 | [ifrc.org](https://www.ifrc.org/docs?file=appeals%2F02%2F2702final.pdf) | Albania · D29 Historical incident intelligence | R2065 · web · 2002 · Lead · Unvetted Candidate |
+| SP-020-6609E685C0F1 | [guides.loc.gov](https://guides.loc.gov/law-andorra/judicial) | Andorra · D06 Investigative research | R2066 · web · Lead · Unvetted Candidate |
+| SP-191-694097CCF36C | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/resilience/hr/) | Croatia · D16 Internet and communications | R2082 · web · Lead · Unvetted Candidate |
+| SP-191-766FD920CC8D | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_croatia_2025.pdf) | Croatia · D04 Criminal intelligence | R2081 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-300-33B780A27C06 | [climateknowledgeportal.worldbank.org](https://climateknowledgeportal.worldbank.org/country/greece/era5-historical) | Greece · D25 Weather and climate | R2089 · web · Lead · Unvetted Candidate |
+| SP-300-5CE7C20233B5 | [guides.loc.gov](https://guides.loc.gov/law-greece/judicial) | Greece · D06 Investigative research | R2087 · web · Lead · Unvetted Candidate |
+| SP-499-37C7914E065C | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_montenegro_2025.pdf) | Montenegro · D04 Criminal intelligence | R2091 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-499-004C87FDF00C | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_montenegro_2021.pdf) | Montenegro · D04 Criminal intelligence | R2091 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-499-8B19ECBD6C90 | [ocindex.net](https://ocindex.net/country/montenegro) | Montenegro · D04 Criminal intelligence | R2091 · web · Lead · Unvetted Candidate |
+| SP-499-B1C7B1FA91EB | [ocindex.net](https://ocindex.net/2023/country/montenegro/) | Montenegro · D04 Criminal intelligence | R2091 · web · 2023 · Lead · Unvetted Candidate |
+| SP-499-80E9B1C25B0D | [unep.org](https://www.unep.org/resources/policy-and-strategy/air-quality-policies-montenegro) | Montenegro · D13 Environmental intelligence | R2092 · web · Lead · Unvetted Candidate |
+| SP-807-FFDDDA229BBA | [unep.org](https://www.unep.org/gef/projects/biodiversity-conservation-sustainable-land-management-and-sustainable-tourism-development) | North Macedonia · D13 Environmental intelligence | R2098 · web · Lead · Unvetted Candidate |
+| SP-807-54D6405AADDD | [ituc-csi.org](https://www.ituc-csi.org/north-macedonia-government) | North Macedonia · D03 Civil unrest and labor disruption | R2096 · web · Lead · Unvetted Candidate |
+| SP-688-04416F822D9C | [fatf-gafi.org](https://www.fatf-gafi.org/en/publications/Mutualevaluations/mer-serbia-2025.html) | Serbia · D07 Financial intelligence | R2101 · web · 2025 · Lead · Unvetted Candidate |
+| SP-688-886FC30C89B3 | [imf.org](https://www.imf.org/en/Publications/CR/Issues/2016/12/31/Republic-of-Serbia-Financial-Sector-Assessment-Program-Update-Detailed-Assessment-of-Basel-23910) | Serbia · D07 Financial intelligence | R2101 · web · 2016 · Lead · Unvetted Candidate |
+| SP-688-DC6C10DF3616 | [gfdrr.org](https://www.gfdrr.org/en/publication/disaster-risk-finance-country-note-serbia) | Serbia · D26 Insurance and loss intelligence | R2105 · web · Lead · Unvetted Candidate |
+| SP-705-7FE8761BC222 | [fatf-gafi.org](https://www.fatf-gafi.org/en/publications/Mutualevaluations/slovenia-mer-2026.html) | Slovenia · D07 Financial intelligence | R2107 · web · 2026 · Lead · sampled · Unvetted Candidate |
+| SP-705-5455F02973F4 | [imf.org](https://www.imf.org/en/Publications/CR/Issues/2016/12/30/Republic-of-Slovenia-Financial-System-Stability-Assessment-including-Reports-on-the-15364) | Slovenia · D07 Financial intelligence | R2107 · web · 2016 · Lead · Unvetted Candidate |
+| SP-148-F568515B27CD | [rsf.org](https://rsf.org/en/country/chad) | Chad · D22 Media verification | R944 · web · Context · Unvetted Candidate |
+| SP-178-FA4F26B48931 | [rsf.org](https://rsf.org/en/country/congo-brazzaville) | Congo · D22 Media verification | R955 · web · Context · Unvetted Candidate |
+| SP-266-8A46A88C5C52 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_gabon.pdf) | Gabon · D04 Criminal intelligence | R968 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-266-507085751A80 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2023/english/ocindex_summary_gabon.pdf) | Gabon · D04 Criminal intelligence | R968 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-266-545F86A46E41 | [cbd.int](https://www.cbd.int/doc/world/ga/ga-nbsap-01-fr.pdf) | Gabon · D13 Environmental intelligence | R973 · PDF · Lead · Unvetted Candidate |
+| SP-266-DB0732BB168B | [pulse.internetsociety.org](https://pulse.internetsociety.org/es/reports/GA/) | Gabon · D16 Internet and communications | R975 · web · Lead · Unvetted Candidate |
+| SP-204-F19D35743EB0 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_benin.pdf) | Benin · D04 Criminal intelligence | R981 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-204-14ED9B679E26 | [rsf.org](https://rsf.org/en/country/benin) | Benin · D22 Media verification | R987 · web · Context · sampled · Unvetted Candidate |
+| SP-854-9B0232BDB7CD | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_burkina_faso_2023.pdf) | Burkina Faso · D04 Criminal intelligence | R991 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-854-98E6217E4485 | [data.unwomen.org](https://data.unwomen.org/global-database-on-violence-against-women/country-profile/Burkina%20Faso/measures) | Burkina Faso · D01 Protective intelligence | R990 · web · Lead · Unvetted Candidate |
+| SP-854-9F4F95D5CE08 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_burkina_faso_2025.pdf) | Burkina Faso · D04 Criminal intelligence | R991 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-854-FF3E46CCF1A9 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/GIABA-Mutual-Evaluation-Burkina-Faso-2019.pdf.coredownload.pdf) | Burkina Faso · D07 Financial intelligence | R993 · PDF · 2019 · Lead · Unvetted Candidate |
+| SP-854-5DE44C367C95 | [pulse.internetsociety.org](https://pulse.internetsociety.org/fr/reports/BF/) | Burkina Faso · D16 Internet and communications | R998 · web · Lead · Unvetted Candidate |
+| SP-854-65161536F4A5 | [cbd.int](https://www.cbd.int/doc/world/bf/bf-nbsap-01-fr.pdf) | Burkina Faso · D13 Environmental intelligence | R997 · PDF · Lead · Unvetted Candidate |
+| SP-854-D68F41330F03 | [bch.cbd.int](https://bch.cbd.int/mainstreaming/burkina%20faso-desk%20study.pdf) | Burkina Faso · D13 Environmental intelligence | R997 · PDF · Lead · Unvetted Candidate |
+| SP-854-0FE68AA12DB0 | [rsf.org](https://rsf.org/en/country/burkina-faso) | Burkina Faso · D22 Media verification | R1000 · web · Context · Unvetted Candidate |
+| SP-384-9BC28E3BEAF0 | [cbd.int](https://www.cbd.int/doc/world/ci/ci-nr-05-fr.pdf) | Côte d’Ivoire · D13 Environmental intelligence | R1004 · PDF · Lead · Unvetted Candidate |
+| SP-384-ECA3EDCC8942 | [rsf.org](https://rsf.org/en/country/ivory-coast) | Côte d’Ivoire · D22 Media verification | R1006 · web · Context · Unvetted Candidate |
+| SP-324-DB8F28BEA1B2 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_guinea_2023.pdf) | Guinea · D04 Criminal intelligence | R1010 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-324-247E91F7FBDC | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_guinea_2021.pdf) | Guinea · D04 Criminal intelligence | R1010 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-324-617FA8D2CE65 | [rsf.org](https://rsf.org/en/country/guinea) | Guinea · D22 Media verification | R1015 · web · Context · sampled · Unvetted Candidate |
+| SP-466-D9B53104966C | [cbd.int](https://www.cbd.int/doc/nbsap/forestry/mali_f.pdf) | Mali · D13 Environmental intelligence | R1022 · PDF · Lead · Unvetted Candidate |
+| SP-466-B6FD795B62AE | [rsf.org](https://rsf.org/en/country/mali) | Mali · D22 Media verification | R1025 · web · Context · Unvetted Candidate |
+| SP-562-750BC6DF462E | [cbd.int](https://www.cbd.int/doc/world/ne/ne-nbsap-v2-fr.pdf) | Niger · D13 Environmental intelligence | R1033 · PDF · Lead · Unvetted Candidate |
+| SP-562-EB682FD03809 | [bch.cbd.int](https://bch.cbd.int/about/countryprofile.shtml?country=ne) | Niger · D13 Environmental intelligence | R1033 · web · Lead · Unvetted Candidate |
+| SP-562-4B83480DEA15 | [absch.cbd.int](https://absch.cbd.int/en/database/NR1%7D/ABSCH-NR1-NE-299952-1) | Niger · D13 Environmental intelligence | R1033 · web · Lead · Unvetted Candidate |
+| SP-562-BFEC6F88A985 | [rsf.org](https://rsf.org/en/country/niger) | Niger · D22 Media verification | R1035 · web · Context · Unvetted Candidate |
+| SP-686-AD2EABFC261B | [rsf.org](https://rsf.org/en/country/senegal) | Senegal · D22 Media verification | R1044 · web · Context · sampled · Unvetted Candidate |
+| SP-768-27FD922803C4 | [rsf.org](https://rsf.org/en/country/togo) | Togo · D22 Media verification | R1055 · web · Context · Unvetted Candidate |
+| SP-312-BCEF8A15AE48 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/gp/) | Guadeloupe · D16 Internet and communications | R1065 · web · Lead · Unvetted Candidate |
+| SP-474-1A5C4DFA4EE3 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/mq/) | Martinique · D16 Internet and communications | R1090 · web · Lead · Unvetted Candidate |
+| SP-474-C6B8327E838B | [pulse.internetsociety.org](https://pulse.internetsociety.org/fr/ixp-tracker/country/MQ/) | Martinique · D16 Internet and communications | R1090 · web · Lead · Unvetted Candidate |
+| SP-652-BCFC3D47AAFE | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/bl/) | Saint Barthélemy · D16 Internet and communications | R1111 · web · Lead · sampled · Unvetted Candidate |
+| SP-652-5D66E9C47359 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/ixp-tracker/country/BL/) | Saint Barthélemy · D16 Internet and communications | R1111 · web · Lead · Unvetted Candidate |
+| SP-663-4EDD37407276 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/MF/) | Saint Martin (French Part) · D16 Internet and communications | R1133 · web · Lead · Unvetted Candidate |
+| SP-663-C0D1227AE841 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/ixp-tracker/country/mf/) | Saint Martin (French Part) · D16 Internet and communications | R1133 · web · Lead · Unvetted Candidate |
+| SP-663-77A4F35F3F8D | [unstats.un.org](https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/Notes06_2025f.pdf) | Saint Martin (French Part) · D24 Community intelligence | R1140 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-666-F6EEAF07A3A7 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/PM/) | Saint Pierre and Miquelon · D16 Internet and communications | R1169 · web · Lead · Unvetted Candidate |
+| SP-056-6340D8E6F9A0 | [rsf.org](https://rsf.org/en/country/belgium) | Belgium · D22 Media verification | R1180 · web · Context · sampled · Unvetted Candidate |
+| SP-442-444DE89640C0 | [rsf.org](https://rsf.org/en/country/luxembourg) | Luxembourg · D22 Media verification | R1187 · web · Context · Unvetted Candidate |
+| SP-492-C684165282F6 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/MONEYVAL-Monaco-Mutual-Evaluation-Report-2022.pdf.coredownload.inline.pdf) | Monaco · D07 Financial intelligence | R1193 · PDF · 2022 · Lead · Unvetted Candidate |
+| SP-492-16ACDB1F8BD0 | [cbd.int](https://www.cbd.int/doc/nr/nr-06/mc-nr-06-fr.pdf) | Monaco · D13 Environmental intelligence | R1197 · PDF · Lead · Unvetted Candidate |
+| SP-226-4E1BD7802AFD | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_equatorial_guinea_2023.pdf) | Equatorial Guinea · D04 Criminal intelligence | R1248 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-226-E78896E46A80 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_equatorial_guinea.pdf) | Equatorial Guinea · D04 Criminal intelligence | R1248 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-226-7F3867A11711 | [cbd.int](https://www.cbd.int/doc/world/gq/gq-nbsap-v2-es.pdf) | Equatorial Guinea · D13 Environmental intelligence | R1252 · PDF · Lead · Unvetted Candidate |
+| SP-226-BE80ED60AF34 | [rsf.org](https://rsf.org/en/country/equatorial-guinea) | Equatorial Guinea · D22 Media verification | R1257 · web · Context · Unvetted Candidate |
+| SP-192-132D391ADD5D | [rsf.org](https://rsf.org/en/country/cuba) | Cuba · D22 Media verification | R1272 · web · Context · Unvetted Candidate |
+| SP-222-506284A79853 | [rsf.org](https://rsf.org/en/country/el-salvador) | El Salvador · D22 Media verification | R1299 · web · Context · Unvetted Candidate |
+| SP-320-93B791477356 | [rsf.org](https://rsf.org/en/country/guatemala) | Guatemala · D22 Media verification | R1304 · web · Context · sampled · Unvetted Candidate |
+| SP-558-99FC28EDB130 | [cbd.int](https://www.cbd.int/doc/world/ni/ni-nr-02-es.pdf) | Nicaragua · D13 Environmental intelligence | R1316 · PDF · Lead · Unvetted Candidate |
+| SP-591-711D22BB2947 | [rsf.org](https://rsf.org/en/country/panama) | Panama · D22 Media verification | R1323 · web · Context · Unvetted Candidate |
+| SP-218-2A10411486BC | [cbd.int](https://www.cbd.int/doc/world/ec/ec-nbsap-v2-p09-es.pdf) | Ecuador · D13 Environmental intelligence | R1342 · PDF · Lead · Unvetted Candidate |
+| SP-218-5326AD580817 | [cbd.int](https://www.cbd.int/doc/world/ec/ec-nr-04-es.pdf) | Ecuador · D13 Environmental intelligence | R1342 · PDF · Lead · Unvetted Candidate |
+| SP-218-4C7637B31F45 | [absch.cbd.int](https://absch.cbd.int/en/database/MSR/ABSCH-MSR-EC-238050/1) | Ecuador · D13 Environmental intelligence | R1342 · web · Lead · Unvetted Candidate |
+| SP-862-1D92B91F1817 | [data.unwomen.org](https://data.unwomen.org/global-database-on-violence-against-women/country-profile/Venezuela%20%28Bolivarian%20Republic%20of%29/measures) | Venezuela (Bolivarian Republic of) · D01 Protective intelligence | R1357 · web · Lead · Unvetted Candidate |
+| SP-862-6869C90CD402 | [cbd.int](https://www.cbd.int/financial/pes/venezuela-pes.pdf) | Venezuela (Bolivarian Republic of) · D13 Environmental intelligence | R1364 · PDF · Lead · Unvetted Candidate |
+| SP-862-90901974C7B8 | [rsf.org](https://rsf.org/en/country/venezuela) | Venezuela (Bolivarian Republic of) · D22 Media verification | R1367 · web · Context · Unvetted Candidate |
+| SP-724-C30ADA126B6E | [rsf.org](https://rsf.org/en/country/spain) | Spain · D22 Media verification | R1372 · web · Context · sampled · Unvetted Candidate |
+| SP-508-49FDF396AC3A | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_mozambique.pdf) | Mozambique · D04 Criminal intelligence | R1374 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-508-1F06CCD451EF | [cbd.int](https://www.cbd.int/doc/nr/nr-06/mz-nr-06-en.pdf) | Mozambique · D13 Environmental intelligence | R1378 · PDF · Lead · Unvetted Candidate |
+| SP-508-B6F126A5E5F0 | [rsf.org](https://rsf.org/en/country/mozambique) | Mozambique · D22 Media verification | R1380 · web · Context · Unvetted Candidate |
+| SP-024-980C1462E9BA | [cbd.int](https://www.cbd.int/doc/world/ao/ao-nbsap-v2-en.pdf) | Angola · D13 Environmental intelligence | R1385 · PDF · Lead · Unvetted Candidate |
+| SP-024-B6E32A12A106 | [rsf.org](https://rsf.org/en/country/angola) | Angola · D22 Media verification | R1388 · web · Context · Unvetted Candidate |
+| SP-678-4A1B44682169 | [cbd.int](https://www.cbd.int/doc/world/st/st-nbsap-01-p1-pt.pdf) | Sao Tome and Principe · D13 Environmental intelligence | R1394 · PDF · Lead · Unvetted Candidate |
+| SP-678-F2A29F2D4E75 | [cbd.int](https://www.cbd.int/doc/nr/nr-06/st-nr-06-en.pdf) | Sao Tome and Principe · D13 Environmental intelligence | R1394 · PDF · Lead · Unvetted Candidate |
+| SP-132-32796ACC822F | [rsf.org](https://rsf.org/en/country/cabo-verde) | Cabo Verde · D22 Media verification | R1409 · web · Context · Unvetted Candidate |
+| SP-624-F6821A18566A | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_guinea-bissau_2025.pdf) | Guinea-Bissau · D04 Criminal intelligence | R1411 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-624-E60B817396DF | [cbd.int](https://www.cbd.int/doc/world/gw/gw-nr-05-en.pdf) | Guinea-Bissau · D13 Environmental intelligence | R1416 · PDF · Lead · Unvetted Candidate |
+| SP-624-9D00222F3C5D | [cbd.int](https://www.cbd.int/doc/world/gw/gw-nbsap-v2-en.pdf) | Guinea-Bissau · D13 Environmental intelligence | R1416 · PDF · Lead · Unvetted Candidate |
+| SP-624-B39BF11B50F7 | [rsf.org](https://rsf.org/en/country/guinea-bissau) | Guinea-Bissau · D22 Media verification | R1420 · web · Context · Unvetted Candidate |
+| SP-626-77DB1D0D1D39 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_timor-leste_2023.pdf) | Timor-Leste · D04 Criminal intelligence | R1427 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-620-A4A9A58437EC | [fao.org](https://www.fao.org/fileadmin/templates/ess/documents/food_security_statistics/country_profiles/en/Portugal_e.pdf) | Portugal · D18 Food and water security | R1435 · PDF · Lead · Unvetted Candidate |
+| SP-434-0F77AFE0BB13 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_libya.pdf) | Libya · D04 Criminal intelligence | R1441 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-434-DF6905ACF11E | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_libya_2023.pdf) | Libya · D04 Criminal intelligence | R1441 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-732-9AF0276BC8F9 | [rsf.org](https://rsf.org/en/country/morocco-western-sahara) | Western Sahara · D22 Media verification | R1468 · web · Context · sampled · Unvetted Candidate |
+| SP-478-554ABBB0D321 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_mauritania_2025.pdf) | Mauritania · D04 Criminal intelligence | R1474 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-478-BF3224CA55F3 | [africa.ocindex.net](https://africa.ocindex.net/assets/downloads/2025/english/ocindex_summary_mauritania.pdf) | Mauritania · D04 Criminal intelligence | R1474 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-048-1313D09D7265 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_bahrain_2023.pdf) | Bahrain · D04 Criminal intelligence | R1482 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-048-2372C783477E | [cbd.int](https://www.cbd.int/doc/world/bh/bh-nr-01-en.pdf) | Bahrain · D13 Environmental intelligence | R1483 · PDF · Lead · Unvetted Candidate |
+| SP-048-145CAFEC3007 | [cbd.int](https://www.cbd.int/doc/nbsap/nbsapcbw-mena-01/nbsapcbw-mena-01-bh-01-en.pdf) | Bahrain · D13 Environmental intelligence | R1483 · PDF · Lead · Unvetted Candidate |
+| SP-048-0D06649E11AC | [bch.cbd.int](https://bch.cbd.int/en/database/NR5%7D/BCH-NR5-BH-285385-3) | Bahrain · D13 Environmental intelligence | R1483 · web · Lead · Unvetted Candidate |
+| SP-048-498C61AEA768 | [rsf.org](https://rsf.org/en/country/bahrain) | Bahrain · D22 Media verification | R1485 · web · Context · Unvetted Candidate |
+| SP-414-7FB5C10C1E41 | [rsf.org](https://rsf.org/en/country/kuwait) | Kuwait · D22 Media verification | R1506 · web · Context · Unvetted Candidate |
+| SP-422-DCF2B93D985D | [cbd.int](https://www.cbd.int/doc/world/lb/lb-nbsap-01-en.pdf) | Lebanon · D13 Environmental intelligence | R1512 · PDF · Lead · Unvetted Candidate |
+| SP-422-10CAEF99BE3E | [cbd.int](https://www.cbd.int/doc/nr/nr-06/lb-nr-06-en.pdf) | Lebanon · D13 Environmental intelligence | R1512 · PDF · Lead · Unvetted Candidate |
+| SP-512-7E582CA53EB4 | [rsf.org](https://rsf.org/en/country/oman) | Oman · D22 Media verification | R1518 · web · Context · Unvetted Candidate |
+| SP-634-162C304ECD92 | [cbd.int](https://www.cbd.int/doc/world/qa/qa-nbsap-v2-en.pdf) | Qatar · D13 Environmental intelligence | R1525 · PDF · Lead · Unvetted Candidate |
+| SP-682-0CA3837DC46F | [rsf.org](https://rsf.org/en/country/saudi-arabia) | Saudi Arabia · D22 Media verification | R1532 · web · Context · sampled · Unvetted Candidate |
+| SP-784-DD2F88D5358E | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_united_arab_emirates_2023.pdf) | United Arab Emirates · D04 Criminal intelligence | R1553 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-784-7D66EBEEE321 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_united_arab_emirates_2021.pdf) | United Arab Emirates · D04 Criminal intelligence | R1553 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-784-6DB94E5D79B0 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/mer/Mutual-Evaluation-Report-United-Arab-Emirates-2020.pdf.coredownload.pdf) | United Arab Emirates · D07 Financial intelligence | R1554 · PDF · 2020 · Lead · Unvetted Candidate |
+| SP-784-4914B5A12448 | [rsf.org](https://rsf.org/en/country/united-arab-emirates) | United Arab Emirates · D22 Media verification | R1558 · web · Context · Unvetted Candidate |
+| SP-887-71F6EE9C092E | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_yemen_2021.pdf) | Yemen · D04 Criminal intelligence | R1560 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-887-1CAD901F03D1 | [absch.cbd.int](https://absch.cbd.int/pdf/documents/absNationalReport1/ABSCH-NR1-YE-300885/1) | Yemen · D13 Environmental intelligence | R1563 · web · Lead · Unvetted Candidate |
+| SP-528-63950F6610CD | [unstats.un.org](https://unstats.un.org/unsd/demographic/meetings/egm/Symposium2001/docs/symposium_37.htm) | Netherlands (Kingdom of the) · D24 Community intelligence | R1570 · web · 2001 · Lead · Unvetted Candidate |
+| SP-531-9CE3D096184C | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/CW/) | Curaçao · D16 Internet and communications | R1614 · web · Lead · Unvetted Candidate |
+| SP-740-AAE2905C7E24 | [cbd.int](https://www.cbd.int/doc/nbsap/nbsapcbw-car-01/nbsapcbw-car-01-sr-01-en.pdf) | Suriname · D13 Environmental intelligence | R1626 · PDF · Lead · Unvetted Candidate |
+| SP-740-7A2B5F0AD3BF | [cbd.int](https://www.cbd.int/pa/doc/ts64-case-studies/suriname-en.pdf) | Suriname · D13 Environmental intelligence | R1626 · PDF · Lead · Unvetted Candidate |
+| SP-438-01D382D35E83 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_liechtenstein_2021.pdf) | Liechtenstein · D04 Criminal intelligence | R1637 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-438-F563230A900D | [cbd.int](https://www.cbd.int/doc/world/li/li-nr-04-en.pdf) | Liechtenstein · D13 Environmental intelligence | R1639 · PDF · Lead · Unvetted Candidate |
+| SP-762-694A613B924C | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_tajikistan_2023.pdf) | Tajikistan · D04 Criminal intelligence | R1656 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-795-19D96C9530D5 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_turkmenistan_2023.pdf) | Turkmenistan · D04 Criminal intelligence | R1663 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-795-6D845AA02549 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_turkmenistan_2025.pdf) | Turkmenistan · D04 Criminal intelligence | R1663 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-643-D2AFDF3874F0 | [rsf.org](https://rsf.org/en/country/russia) | Russian Federation · D22 Media verification | R1682 · web · Context · Unvetted Candidate |
+| SP-336-6CF9B51076A5 | [fatf-gafi.org](https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-mer/Moneyval-Mutual-Evaluation-Holy-See-2021.pdf.coredownload.inline.pdf) | Holy See · D07 Financial intelligence | R1688 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-674-5B4D67096610 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_san_marino_2023.pdf) | San Marino · D04 Criminal intelligence | R1699 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-674-0BF8FCCEBDF3 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_san_marino_2021.pdf) | San Marino · D04 Criminal intelligence | R1699 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-674-CAC321B8B9C7 | [cbd.int](https://www.cbd.int/doc/world/sm/sm-nbsap-01-en.pdf) | San Marino · D13 Environmental intelligence | R1705 · PDF · Lead · Unvetted Candidate |
+| SP-674-B9036F87B8BA | [cbd.int](https://www.cbd.int/doc/nr/nr-06/sm-nr-06-en.pdf) | San Marino · D13 Environmental intelligence | R1705 · PDF · Lead · Unvetted Candidate |
+| SP-674-3D6D7520C2A4 | [cbd.int](https://www.cbd.int/doc/nr/nr-06/sm-nr-06-it.pdf) | San Marino · D13 Environmental intelligence | R1705 · PDF · Lead · Unvetted Candidate |
+| SP-578-8DADDB2DA9FB | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_norway_2023.pdf) | Norway · D04 Criminal intelligence | R1714 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-578-56262A2AFDD6 | [rsf.org](https://rsf.org/en/country/norway) | Norway · D22 Media verification | R1720 · web · Context · sampled · Unvetted Candidate |
+| SP-074-090ADE484007 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/BV/) | Bouvet Island · D16 Internet and communications | R1735 · web · Lead · Unvetted Candidate |
+| SP-208-5597EEA9C428 | [cbd.int](https://www.cbd.int/doc/world/dk/dk-nbsap-v2-en.pdf) | Denmark · D13 Environmental intelligence | R1774 · PDF · Lead · Unvetted Candidate |
+| SP-208-3965863D4E07 | [cbd.int](https://www.cbd.int/doc/world/dk/dk-nbsap-powpa-en.pdf) | Denmark · D13 Environmental intelligence | R1774 · PDF · Lead · Unvetted Candidate |
+| SP-208-0765C61B5D60 | [cbd.int](https://www.cbd.int/doc/world/dk/dk-nbsap-01-p8-en.pdf) | Denmark · D13 Environmental intelligence | R1774 · PDF · Lead · Unvetted Candidate |
+| SP-208-2A314BEB4939 | [rsf.org](https://rsf.org/en/country/denmark) | Denmark · D22 Media verification | R1777 · web · Context · Unvetted Candidate |
+| SP-304-E474DB1EA99F | [cbd.int](https://www.cbd.int/doc/nr/nr-06/dk-nr-06-p2-en.pdf) | Greenland · D13 Environmental intelligence | R1789 · PDF · Lead · Unvetted Candidate |
+| SP-304-B6DAF4D888BB | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/gl/) | Greenland · D16 Internet and communications | R1790 · web · Lead · Unvetted Candidate |
+| SP-752-5EE88FE900EB | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_sweden_2023.pdf) | Sweden · D04 Criminal intelligence | R1822 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-752-995C186EE0E3 | [cbd.int](https://www.cbd.int/doc/world/se/se-nbsap-v3-en.pdf) | Sweden · D13 Environmental intelligence | R1826 · PDF · Lead · Unvetted Candidate |
+| SP-248-10289F04281D | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/AX/) | Åland Islands · D16 Internet and communications | R1844 · web · Lead · Unvetted Candidate |
+| SP-706-5ED34755EDCA | [rsf.org](https://rsf.org/en/country/somalia) | Somalia · D22 Media verification | R1861 · web · Context · sampled · Unvetted Candidate |
+| SP-446-EA1E4EA8148C | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/reports/MO/) | China, Macao Special Administrative Region · D16 Internet and communications | R1870 · web · Lead · Unvetted Candidate |
+| SP-410-C1F4615D3030 | [cbd.int](https://www.cbd.int/business/nri/rkorea.shtml) | Republic of Korea · D13 Environmental intelligence | R1899 · web · Lead · Unvetted Candidate |
+| SP-410-D1E653E518C3 | [rsf.org](https://rsf.org/en/country/south-korea) | Republic of Korea · D22 Media verification | R1902 · web · Context · Unvetted Candidate |
+| SP-096-FFBA7B2B723D | [rsf.org](https://rsf.org/en/country/brunei) | Brunei Darussalam · D22 Media verification | R1907 · web · Context · Unvetted Candidate |
+| SP-418-B7BCCC5CA414 | [ocindex.net](https://ocindex.net/assets/downloads/2025/english/ocindex_profile_laos_2025.pdf) | Lao People's Democratic Republic · D04 Criminal intelligence | R1915 · PDF · 2025 · Lead · Unvetted Candidate |
+| SP-418-7988CAC8026E | [rsf.org](https://rsf.org/en/country/laos) | Lao People's Democratic Republic · D22 Media verification | R1918 · web · Context · sampled · Unvetted Candidate |
+| SP-104-B5703A407CA9 | [cbd.int](https://www.cbd.int/doc/world/mm/mm-nbsap-v2-en.pdf) | Myanmar · D13 Environmental intelligence | R1925 · PDF · Lead · Unvetted Candidate |
+| SP-104-81CB203AC326 | [cbd.int](https://www.cbd.int/doc/world/mm/mm-nr-vfe-en.pdf) | Myanmar · D13 Environmental intelligence | R1925 · PDF · Lead · Unvetted Candidate |
+| SP-764-555B109EE4FD | [cbd.int](https://www.cbd.int/doc/world/th/th-nbsap-v4-en.pdf) | Thailand · D13 Environmental intelligence | R1929 · PDF · Lead · Unvetted Candidate |
+| SP-764-EACAB8B11FA0 | [cbd.int](https://www.cbd.int/doc/posters/nbsap/post-thailand-01-en.pdf) | Thailand · D13 Environmental intelligence | R1929 · PDF · Lead · Unvetted Candidate |
+| SP-364-74392AA511D7 | [cbd.int](https://www.cbd.int/doc/world/ir/ir-nbsap-v2-en.pdf) | Iran (Islamic Republic of) · D13 Environmental intelligence | R1947 · PDF · Lead · Unvetted Candidate |
+| SP-364-13EDDF532B22 | [cbd.int](https://www.cbd.int/doc/nbsap/nbsapcbw-casi-01/M%20Tohidi-Iran.pdf) | Iran (Islamic Republic of) · D13 Environmental intelligence | R1947 · PDF · 2009 · Lead · Unvetted Candidate |
+| SP-364-A9918592288C | [rsf.org](https://rsf.org/en/country/iran) | Iran (Islamic Republic of) · D22 Media verification | R1950 · web · Context · Unvetted Candidate |
+| SP-196-CD13B11C7225 | [rsf.org](https://rsf.org/en/country/cyprus) | Cyprus · D22 Media verification | R1970 · web · Context · Unvetted Candidate |
+| SP-376-F8C8B782D652 | [rsf.org](https://rsf.org/en/country/israel) | Israel · D22 Media verification | R1980 · web · Context · Unvetted Candidate |
+| SP-100-58161E727FBE | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_bulgaria_2023.pdf) | Bulgaria · D04 Criminal intelligence | R1983 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-348-9D178FFFE465 | [cbd.int](https://www.cbd.int/financial/hungary.shtml) | Hungary · D13 Environmental intelligence | R1998 · web · Lead · Unvetted Candidate |
+| SP-348-72F6C0BECE5F | [cbd.int](https://www.cbd.int/doc/world/hu/hu-nbsap-v3-hu.pdf) | Hungary · D13 Environmental intelligence | R1998 · PDF · Lead · Unvetted Candidate |
+| SP-348-E1F52FC9F8E4 | [cbd.int](https://www.cbd.int/doc/world/hu/hu-nr-04-en.pdf) | Hungary · D13 Environmental intelligence | R1998 · PDF · Lead · Unvetted Candidate |
+| SP-348-B7CD9F4C32D4 | [rsf.org](https://rsf.org/en/country/hungary) | Hungary · D22 Media verification | R2001 · web · Context · sampled · Unvetted Candidate |
+| SP-642-7FF54C1F9650 | [bch.cbd.int](https://bch.cbd.int/en/database/NR5/BCH-NR5-RO-291408) | Romania · D13 Environmental intelligence | R2010 · web · Lead · Unvetted Candidate |
+| SP-642-F46A2A46E5C8 | [cbd.int](https://www.cbd.int/doc/world/ro/ro-nr-05-en.pdf) | Romania · D13 Environmental intelligence | R2010 · PDF · Lead · Unvetted Candidate |
+| SP-233-71FA51CF56DA | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_estonia_2021.pdf) | Estonia · D04 Criminal intelligence | R2023 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-233-386510F5B31C | [cbd.int](https://www.cbd.int/doc/world/ee/ee-nbsap-v2-en.pdf) | Estonia · D13 Environmental intelligence | R2027 · PDF · Lead · Unvetted Candidate |
+| SP-233-7A0065D366C8 | [cbd.int](https://www.cbd.int/cepa/cepafair/2016/presentations/postertool/ee-moe-web.pdf) | Estonia · D13 Environmental intelligence | R2027 · PDF · 2016 · Lead · Unvetted Candidate |
+| SP-233-755FC79E41B4 | [rsf.org](https://rsf.org/en/country/estonia) | Estonia · D22 Media verification | R2031 · web · Context · Unvetted Candidate |
+| SP-352-9252029F6F61 | [ocindex.net](https://ocindex.net/assets/downloads/2021/english/ocindex_profile_iceland_2021.pdf) | Iceland · D04 Criminal intelligence | R2041 · PDF · 2021 · Lead · Unvetted Candidate |
+| SP-352-5E761DCCC2F9 | [rsf.org](https://rsf.org/en/country/iceland) | Iceland · D22 Media verification | R2049 · web · Context · Unvetted Candidate |
+| SP-428-C093618F56E2 | [cbd.int](https://www.cbd.int/doc/world/lv/lv-nr-04-en.pdf) | Latvia · D13 Environmental intelligence | R2052 · PDF · Lead · Unvetted Candidate |
+| SP-428-B909A13BA453 | [cbd.int](https://www.cbd.int/doc/world/lv/lv-nbsap-v3-lv.pdf) | Latvia · D13 Environmental intelligence | R2052 · PDF · Lead · Unvetted Candidate |
+| SP-020-044E4C3C223F | [cbd.int](https://www.cbd.int/doc/world/ad/ad-nbsap-01-es.pdf) | Andorra · D13 Environmental intelligence | R2068 · PDF · Lead · Unvetted Candidate |
+| SP-020-94D9A39BCDBF | [cbd.int](https://www.cbd.int/doc/world/ad/ad-nr-05-fr.pdf) | Andorra · D13 Environmental intelligence | R2068 · PDF · Lead · Unvetted Candidate |
+| SP-191-94872A243A12 | [pulse.internetsociety.org](https://pulse.internetsociety.org/en/ixp-tracker/country/HR/) | Croatia · D16 Internet and communications | R2082 · web · Lead · Unvetted Candidate |
+| SP-191-6A917AD563B3 | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_croatia_2023.pdf) | Croatia · D04 Criminal intelligence | R2081 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-499-44147BF55D77 | [cbd.int](https://www.cbd.int/doc/world/me/me-nbsap-01-en.pdf) | Montenegro · D13 Environmental intelligence | R2092 · PDF · Lead · Unvetted Candidate |
+| SP-499-B7452CB7B8AB | [cbd.int](https://www.cbd.int/doc/nr/nr-06/me-nr-06-en.pdf) | Montenegro · D13 Environmental intelligence | R2092 · PDF · Lead · Unvetted Candidate |
+| SP-807-C523FDEAE2C0 | [cbd.int](https://www.cbd.int/doc/nr/nr-06/mk-nr-06-en.pdf) | North Macedonia · D13 Environmental intelligence | R2098 · PDF · Lead · Unvetted Candidate |
+| SP-807-ACC004B51B0C | [ocindex.net](https://ocindex.net/assets/downloads/2023/english/ocindex_profile_north_macedonia_2023.pdf) | North Macedonia · D04 Criminal intelligence | R2097 · PDF · 2023 · Lead · Unvetted Candidate |
+| SP-688-B1F82272001F | [gfdrr.org](https://www.gfdrr.org/sites/default/files/publication/disaster-risk-finance-country-note-2016-serbia.pdf) | Serbia · D26 Insurance and loss intelligence | R2105 · PDF · 2016 · Lead · Unvetted Candidate |
+
 ## Regional and specialist research W05
 
 1,191 new addresses across 284 hosts, including 81 used only for context. On merge the register grows from 9,311 to 10,502 unique addresses and from 9,269 to 10,460 IDs. No existing address changed, was superseded or was newly classified unavailable.
