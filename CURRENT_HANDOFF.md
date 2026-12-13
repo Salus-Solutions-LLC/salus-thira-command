@@ -1,3 +1,9 @@
+## 12 December 2026 12:00 CST — Combined staff dashboard v3.285 source candidate
+
+PR #1440 merged at 4370c3d0d8c2ee0911484e29da80b269a20e7ec5 from approved head f40cbce059245113788e159edccf7887d4948220. The updated OSINT register and prior handoff were retained. PR #1442 merged at 6f6400102d760d077b77d168bca184d479ce8fae from approved head 239278a732c434ce178bce92848ea8cdca090701. The combined search module matches the tested result. Twelve local checks passed with the four routes and 3,380 projected row shapes. My work, Public research and Knowledge Library use Codex. ADVON planning uses ChatGPT. Leave Review queue unlinked. No private conversation identifiers or assignment data belong in shared source.
+
+Keep release/v3.284 at 3a91024709b25f7c28bccf1215500a48dd89bf0d. Skip its image PR #1439 for this combined release. Live v3.283 remains the recovery baseline. Verify the successor freeze, immutable digest, guarded app and worker deployment, scanner promotion and screened Wix transfer. Verify the authenticated tenant, active staff user and assignment before configuring private destinations. Check each link and Web Links as staff and confirm anonymous denial. First genuine paid buyer acceptance, qualified review and issue remain open. No new charges, submissions or report releases.
+
 ## 12 December 2026 11:32 CST — ADVON planning destination and v3.284 freeze
 
 PR #1438 merged at 3a91024709b25f7c28bccf1215500a48dd89bf0d with no file differences from the approved revision. The release/v3.284 branch points to that merge. All 27 merge and release workflows passed, including guard 49003394519. Image activation #1439 passed four checks at 69806b2d80fcb058936e1565d99c61e9131c2870. Publication and deployment remain unverified. Live readback was v3.283 with OIDC, direct purchase closed and anonymous Web Links denied. Retain v3.283 rollback and verify the scanner and screened Wix transfer after deployment.
