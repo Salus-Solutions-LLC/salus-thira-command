@@ -4362,7 +4362,8 @@ def set_pilot_assessment_access(user_id:int,p:PilotAssessmentAccessIn,request:Re
             "INSERT INTO assessment_access(user_id,assessment_id,role_override,sensitivity_clearance,created_at) VALUES(?,?,?,?,?)",
             (user_id,assessment_id,p.role_override.strip(),p.sensitivity_clearance,ts),
         )
-    tenant_wide=not ids and user['role'] not in PROTECTED_MEMBER_ROLES
+    tenant_wide=(user['role']=='System Administrator' or
+                 (not ids and user['role'] not in PROTECTED_MEMBER_ROLES))
     scope=','.join(str(value) for value in ids) or ('tenant-wide' if tenant_wide else 'none')
     audit(conn,'PILOT_USER_ASSESSMENT_ACCESS','user',user_id,f'assessments={scope}',actor(request))
     conn.commit(); result={'user_id':user_id,'assessment_ids':ids,'tenant_wide':tenant_wide}

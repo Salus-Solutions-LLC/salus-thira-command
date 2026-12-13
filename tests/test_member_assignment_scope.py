@@ -156,6 +156,13 @@ class MemberAssignmentScope(unittest.TestCase):
     def test_staff_scope_unchanged(self):
         self._exercise("Assessment Director", False)
 
+    def test_administrator_readback_preserves_effective_scope(self):
+        self.app["AUTH_MODE"] = "oidc"
+        self.conn.execute("INSERT INTO users(id,tenant_id,username,role,created_at,updated_at) "
+                          "VALUES(1,1,'example','System Administrator','','')")
+        self.assertTrue(self._assign([11])["tenant_wide"])
+        self._check(_request("System Administrator", 1), [11, 12], [11], "organization", False)
+
     def test_read_only_scope_labels(self):
         subprocess.run(["node", str(Path(__file__).with_suffix(".cjs"))], check=True, timeout=30)
 
