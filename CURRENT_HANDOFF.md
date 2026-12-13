@@ -1,3 +1,13 @@
+## 12 December 2026 22:14 CST — v3.287 image verified, protected application deployment requested
+
+Marc authorized #1453 at 09ac89e7c679443dd223089266a38cae9b4e2743. Merge 0f43007e88889fd29631f09961b3c40840d2ccb2 retained #1454. Verified release/v3.287 at that exact merge. All 27 merge and release checks passed, including guard 49064065838. Keep #1452 on hold. Frozen v3.286 is superseded before publication.
+
+Marc authorized #1456 at 21b74f9a5522f496f56873fb266283ecba71f7b3 after five checks passed. Merge f4dcce8ae27f08dd8067d5adc444fc8b9fcedec3 retained #1455 and #1457. Protected image run 49065315527 completed at 22:13 CST. The published source tag and registry readback matched salcapadevb48224acr.azurecr.io/salcapa@sha256:fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716. The app, knowledge job and scanner baseline is v3.285, a62880c99c88af3f4685ab441932f57db91019e6. Retain salcapadevb48224acr.azurecr.io/salcapa@sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a for rollback.
+
+This request changes the app and scheduled knowledge worker only. Expect screened Wix transfer to pause. Verify the active revision, schedule and closed buyer controls, then separately update the scanner, observe a successful new-image execution and separately restore paid Wix transfer. Recheck the exact schedules and transfer after rollback too. Keep direct checkout closed. No new payment, upload, report issue or first genuine buyer journey is asserted.
+
+Recheck signed-in staff and anonymous Web Links access. The four routes and 25 guidance choices passed isolated checks. Verify active tenant, identity, role and assignment before setting private destinations. Restrict ADVON planning to authorized Salus personnel. Keep Review queue separate and private IDs out of shared links and source. Leave paid guidance off until the organization project credential, model and usage budget are verified. Preserve original task clocks and existing holds.
+
 ## 12 December 2026 21:23 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
 
 PR #1451 merged at 5d836ac4fb6ca5b834c340b65fa9181f7917f643 with the same tree as approved 1123509422b4977378fa5a89305896345936cecc. Verified release/v3.286 at that exact merge. Release guard 49060260097 and the frozen workflows passed. Keep image PR #1452 at fbdda873c85a4b826da8487ecefb7c6d2d31ab4e on hold. No image or deployment of this candidate.
