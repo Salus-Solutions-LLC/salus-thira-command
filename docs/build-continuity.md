@@ -1,33 +1,47 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 13 December 2026 08:43 CST
-current_frozen_release: v3.288
-current_frozen_commit: 6d605eead523b91b183bbf8f4a3409913bfa5e22
+last_verified_at: 13 December 2026 09:24 CST
+current_frozen_release: v3.289
+current_frozen_commit: 981691ca9ade0cec40b56f507a88e061815f9977
 active_development_branch: development/salcapa-platform
-current_development_head: dc64e1d0d3d1da28cfc016442836ccb46acf569e
+current_development_head: 981691ca9ade0cec40b56f507a88e061815f9977
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: wix_member_verification_and_staff_dashboard_v3289
-last_completed_increment: v3288_image_published_and_wix_member_fix_merged
+active_increment: wix_member_verification_and_staff_dashboard_v3289_immutable_image_publication
+last_completed_increment: v3289_frozen_source_and_release_guard_verified
 candidate_release: v3.289
-validation_pr: 1473
-validation_branch: codex/wix-level1a-member-fields-20261213
+validation_pr: 1474
+validation_branch: codex/wix-member-staff-dashboard-v3289-20261213
 validation_base: development/salcapa-platform
-validation_head: ee0d4def3c128a6762e4510ee46fabde623338e6
+validation_head: 4602f00e9369e0db96240e986c7f6b4248a5abb8
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: wix_default_public_fields_omit_verified_login_and_staff_shortcut_labels_outdated
-repair_head: ee0d4def3c128a6762e4510ee46fabde623338e6
-repair_summary: request_full_wix_member_fields_and_refresh_two_dashboard_titles
-genuine_blockers: v3288_held_for_member_fix_pending_v3289_source_review_private_activation_and_first_paid_buyer
-next_authorized_step: check_v3289_source_and_obtain_exact_merge_and_freeze_authorization
+repair_head: 4602f00e9369e0db96240e986c7f6b4248a5abb8
+repair_summary: retain_verified_member_lookup_and_correct_staff_shortcut_titles
+genuine_blockers: v3288_held_for_wix_member_fix_v3289_registry_deployment_transfer_staff_and_first_buyer_pending
+next_authorized_step: review_v3289_image_request_then_publish_and_verify_digest_on_approval
 deployed_demo_release: v3.287
 deployed_demo_state: v3287_app_both_workers_and_wix_screened_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 13 December 2026 09:24 CST — Request the v3.289 image for the Wix correction and staff dashboard
+
+Marc approved [#1474](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1474) at 4602f00e9369e0db96240e986c7f6b4248a5abb8 after all ten checks passed. Merge 981691ca9ade0cec40b56f507a88e061815f9977 matched the six reviewed files with no differences from that commit. The release/v3.289 branch points to the same merge. [Release guard 49127103582](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49127103582) passed. Preserve the v3.288 image at source 6d605eead523b91b183bbf8f4a3409913bfa5e22 on hold because it lacks the verified Wix member correction.
+
+The [v3.288 publication](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49071791498) succeeded before the hold. The first v3.289 preflight treated this as a skipped publication and stopped before Azure. The corrected check requires the exact prior publication, reviewed source, serving image and rollback evidence for this transition.
+
+```text
+v3288_image_published_held_before_deployment 6d605eead523b91b183bbf8f4a3409913bfa5e22 49071791498 salcapadevb48224acr.azurecr.io/salcapa@sha256:3ab3f0f336d3859b75ae3da03c2b168db8f694afe78d86f70d8e757ae19f9546
+```
+
+Require successful development and frozen checks and exact review of this image request before publication. Verify the source tag and immutable registry digest before requesting any deployment. The serving and rollback release is v3.287. The app, knowledge worker, scheduled scanner and screened Wix transfer require separate verification. Observe the next scheduled scanner execution before restoring transfer. Direct purchase remains closed.
+
+The offline routing checks confirmed the expected managed secret names and rejected mismatched accounts. Keep live routing and paid guidance disabled until their separate identity, assignment, private destination, credential and spending requirements are met. No protected staff access, customer transaction, provider request, report issue or end-to-end acceptance follows from this image request.
 
 ## 13 December 2026 08:43 CST — v3.289 candidate for Wix member verification and staff navigation
 
