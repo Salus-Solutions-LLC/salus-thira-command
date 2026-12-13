@@ -77,54 +77,74 @@ jobs:
               return json.loads(run("az", *args, "--only-show-errors", "--output", "json"))
 
 
-          def sha(text):
-              return hashlib.sha256(text.lower().encode("ascii")).hexdigest()
+          step = "start"
 
 
           def deployment(app):
+              global step
+              step = "revision"
               p = app["properties"]
               c = p["configuration"]
               container, = p["template"]["containers"]
-              observed = dict(source=SOURCE, image=container["image"], latest=p["latestRevisionName"],
-                              ready=p["latestReadyRevisionName"], mode=c["activeRevisionsMode"],
-                              provisioning=p["provisioningState"])
-              require(app["name"] == APP and observed["image"] == IMAGE and observed["mode"] == "Single"
-                      and observed["provisioning"] == "Succeeded" and observed["latest"] == observed["ready"]
-                      and re.fullmatch(APP + r"--[a-z0-9][a-z0-9-]*", observed["ready"])
+              revision = p["latestRevisionName"]
+              require(app["name"] == APP and container["image"] == IMAGE
+                      and c["activeRevisionsMode"] == "Single"
+                      and p["provisioningState"] == "Succeeded" and revision == p["latestReadyRevisionName"]
+                      and re.fullmatch(re.escape(APP) + r"--[a-z0-9][a-z0-9-]*", revision)
                       and c["ingress"]["external"] is True)
+              host = c["ingress"]["fqdn"]
+              require(re.fullmatch(re.escape(APP) + r"(?:\.[a-z0-9-]+)+\.azurecontainerapps\.io", host))
+              step = "settings"
               values = container["env"]
               settings = {v["name"]: v.get("value") for v in values}
               require(len(settings) == len(values))
-              require(settings["SALUS_WIX_LEVEL1A_TRANSFER_ENABLED"] == "1"
-                      and settings["SALUS_PACKAGE_SCAN_MODE"] == "defender"
-                      and settings["SALUS_PACKAGE_SCANNER_ACCEPTED"] == "1"
-                      and settings["SALUS_LEVEL1A_CHECKOUT_ENABLED"] == "0"
-                      and settings.get("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED", "0") in ("", "0")
-                      and settings["SALUS_CUSTOMER_OIDC_ENABLED"] == "0"
-                      and all(settings.get(k, "0") in ("", "0") for k in
-                              ("SALUS_STAFF_INTERNAL_ENABLED", "SALUS_STAFF_ASSISTANT_ENABLED",
-                               "SALUS_STAFF_CHAT_VAULT_ENABLED")))
-              return observed, container["name"]
+              controls = {
+                  "SALUS_WIX_LEVEL1A_TRANSFER_ENABLED": "1", "SALUS_PACKAGE_SCAN_MODE": "defender",
+                  "SALUS_PACKAGE_SCANNER_ACCEPTED": "1", "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0",
+                  "SALUS_CUSTOMER_OIDC_ENABLED": "0",
+              }
+              require(all(settings.get(k) == v for k, v in controls.items()))
+              expected = {
+                  "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc",
+                  "SALUS_OIDC_PROVIDER_NAME": "entra", "SALUS_OIDC_AUTO_PROVISION": "0",
+                  "SALUS_OIDC_CLIENT_AUTH_METHOD": "managed_identity", "SALUS_DB_BACKEND": "postgres",
+                  "SALUS_POSTGRES_AUTH": "entra", "SALUS_POSTGRES_DATABASE": "salcapa",
+                  "SALUS_POSTGRES_SSLMODE": "require", "SALUS_OIDC_TENANT_ID": TENANT,
+                  "SALUS_POSTGRES_HOST": APP + "-pg.postgres.database.azure.com",
+                  "SALUS_POSTGRES_USER": APP + "-identity",
+              }
+              require(settings.get("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED", "") in ("", "0"))
+              for key in ("SALUS_STAFF_INTERNAL_ENABLED",
+                          "SALUS_STAFF_CHAT_VAULT_ENABLED", "SALUS_STAFF_ASSISTANT_ENABLED"):
+                  require(settings.get(key, "") in ("", "0"))
+                  expected[key] = settings.get(key, "")
+              require(all(settings.get(k, "") == v for k, v in expected.items()))
+              return revision, container["name"], host, expected
 
 
           def read_app():
+              global step
+              step = "read_app"
               return deployment(azure("containerapp", "show", "-g", GROUP, "-n", APP))
 
 
-          def ready_replica(revision):
-              # The app can scale to zero. Warm only the public readiness endpoint.
-              # No redirect, no authentication and no retry of the database operation.
+          def ready_replica(revision, host):
+              global step
+              # The app can scale to zero. Use the verified Azure ingress, as in Wix activation.
+              # Retry readiness only. Never retry the protected command or database query.
               for attempt in range(4):
                   if attempt:
                       time.sleep(10)
+                  step = "readiness"
                   try:
                       status = run("curl", "--disable", "--silent", "--connect-timeout", "5",
                                    "--max-time", "25", "--output", "/dev/null", "--write-out", "%{http_code}",
-                                   "https://salcapa.salus.solutions/health/ready", timeout=30)
+                                   "https://" + host + "/health/ready", timeout=30)
                   except (ValueError, subprocess.TimeoutExpired):
                       continue
                   if status != "200":
                       continue
+                  step = "replica"
                   replicas = azure("containerapp", "replica", "list", "-g", GROUP, "-n", APP,
                                    "--revision", revision)
                   for row in replicas:
@@ -135,11 +155,13 @@ jobs:
                           return name
               raise ValueError("No ready replica")
 
+
           def parse(result):
-              # Do not forward the console transcript or tolerate duplicate results.
+              # Frame the single record explicitly and reject partial, ambiguous or failed output.
               prefix = "MEMBER_SCOPE_RESULT="
               matches = re.findall(r"(?m)^MEMBER_SCOPE_RESULT=([0-9,]{11,55})\r*$", result)
-              require(result.count(prefix) == 1 and len(matches) == 1 and "Traceback (" not in result)
+              require(result.count(prefix) == 1 and len(matches) == 1 and "Traceback (" not in result
+                      and "MEMBER_SCOPE_STOP=" not in result)
               tokens = matches[0].split(",")
               require(len(tokens) == len(FIELDS) and all(re.fullmatch(r"0|[1-9][0-9]{0,7}", t) for t in tokens))
               values = [int(t) for t in tokens]
@@ -148,74 +170,79 @@ jobs:
               require(not invalid or total > 0)
               return dict(zip(FIELDS, values))
 
+
+          def command_for(revision, expected):
+              # Verify the same fixed settings in the running revision. Pass keys and
+              # a fingerprint only. The pinned user stays local to the database check.
+              pins = dict(expected, CONTAINER_APP_NAME=APP, CONTAINER_APP_REVISION=revision)
+              fingerprint = hashlib.sha256("\0".join(pins.values()).encode()).hexdigest()
+              source = "keys, config = %r\n" % ((tuple(pins), fingerprint),)
+              source += "_SCOPE_FIELDS = %r\n" % list(FIELDS) + PROBE
+              encoded = base64.urlsafe_b64encode(zlib.compress(source.encode(), 9)).decode("ascii")
+              command = "python -c \"import base64,zlib;exec(zlib.decompress(base64.urlsafe_b64decode('" + encoded + "')))\""
+              require(len(command) < 3000)
+              return command
+
+
+          def console(env):
+              global step
+              step = "console"
+              child = subprocess.run(
+                  ["timeout", "-k", "5s", "90s", "script", "-q", "-e", "-c",
+                   'az containerapp exec -g "$RG" -n "$TARGET" --revision "$REVISION" '
+                   '--replica "$REPLICA" --container "$SLOT" --command "$COMMAND"', "/dev/null"],
+                  stdin=subprocess.DEVNULL, env=env, capture_output=True, timeout=105)
+              result = child.stdout.decode("utf-8", errors="replace")
+              # All diagnostics are constants. Never log content from either terminal stream.
+              if result.count("MEMBER_SCOPE_STARTED") == 1:
+                  step = "probe"
+                  for phase in ("environment", "connection", "target", "read_only", "query", "counts", "cleanup"):
+                      if "MEMBER_SCOPE_STOP=" + phase in result:
+                          step = phase
+                          raise ValueError("Held")
+                  require(child.returncode == 0)
+                  step = "receipt"
+                  return parse(result)
+              raise ValueError("No unique start")
+
+
           def check():
+              global step
+              step = "account"
               require(os.environ["GITHUB_RUN_ATTEMPT"] == "1" and os.environ["DEPLOY_GROUP"] == GROUP)
               account = azure("account", "show")
               require(account["id"] == os.environ["DEPLOY_SUBSCRIPTION"]
                       and account["id"] == os.environ["PINNED_SUBSCRIPTION"]
                       and account["tenantId"] == os.environ["DEPLOY_TENANT"] == TENANT)
-              pins = dict(directory=sha(TENANT), host=sha(APP + "-pg.postgres.database.azure.com"),
-                          principal=sha(APP + "-identity"))
               digest = IMAGE.split("@")[1]
+              step = "registry_digest"
               require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
                             "--name", "salcapa@" + digest)["digest"] == digest)
+              step = "registry_source"
               require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
                             "--name", "salcapa:source-" + SOURCE)["digest"] == digest)
-              observed, container = read_app()
-              revision = observed["latest"]
-              replica = ready_replica(revision)
-              require(read_app() == (observed, container))
-              source = "pins = %r\nobserved = %r\n" % (pins, observed) + PROBE
-              # Encode the fixed Python text so the console cannot reinterpret quotes or newlines.
-              encoded = base64.b64encode(zlib.compress(source.encode("utf-8"))).decode("ascii")
-              command = "python -c \"import base64,zlib;exec(zlib.decompress(base64.b64decode('" + encoded + "')))\""
-              require(len(command) < 6000)
-              env = dict(os.environ, TARGET=APP, RG=GROUP, REVISION=revision, SLOT=container,
-                         REPLICA=replica, COMMAND=command)
-              # Azure console requires a terminal. Suppress its transcript and accept only one fixed result.
-              result = run("timeout", "-k", "5s", "90s", "script", "-q", "-e", "-c",
-                           'az containerapp exec -g "$RG" -n "$TARGET" --revision "$REVISION" '
-                           '--replica "$REPLICA" --container "$SLOT" --command "$COMMAND"',
-                           "/dev/null", timeout=105, env=env)
-              counts = parse(result)
-              require(read_app() == (observed, container))
+              observed = read_app()
+              revision, container, host, expected = observed
+              replica = ready_replica(revision, host)
+              before = read_app()
+              step = "before"
+              require(before == observed)
+              step = "command"
+              command = command_for(revision, expected)
+              counts = console(dict(os.environ, TARGET=APP, RG=GROUP, REVISION=revision,
+                                    SLOT=container, REPLICA=replica, COMMAND=command))
+              after = read_app()
+              step = "after"
+              require(after == observed)
               for key, value in counts.items():
                   print(key + "=" + str(value))
               return counts
 
 
           PROBE = r'''from hashlib import sha256
-          from os import environ
-          from re import fullmatch
+          from os import environ as env
+          print("\nMEMBER_SCOPE_STARTED", flush=True)
 
-
-          _SOURCE = '0f4a69c7ac189a4bbd338aa85548b910086f6f97'
-          _IMAGE = 'salcapadevb48224acr.azurecr.io/salcapa@sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7'
-          _APP = 'salcapa-dev-b48224'
-
-
-          def _deployment_ok(observed):
-              """Reject missing, stale or ambiguous facts before running any SQL."""
-              if (type(observed) is not dict or set(observed) != {
-                      'source', 'image', 'latest', 'ready', 'mode', 'provisioning'}
-                      or any(type(v) is not str for v in observed.values())):
-                  return False
-              revision = observed['latest']
-              return (observed['source'] == _SOURCE and observed['image'] == _IMAGE
-                      and observed['mode'] == 'Single' and observed['provisioning'] == 'Succeeded'
-                      and fullmatch(_APP + r'--[a-z0-9][a-z0-9-]*', revision) is not None
-                      and observed['ready'] == revision == environ.get('CONTAINER_APP_REVISION')
-                      and environ.get('CONTAINER_APP_NAME') == _APP)
-
-
-          _HOST = pins["host"]
-          _DIRECTORY = pins["directory"]
-          _PRINCIPAL = pins["principal"]
-          _FIELDS = ("active_members", "assigned_members", "without_assignments",
-                     "unmapped_with_cases", "unmapped_multiple_cases", "invalid_mappings")
-
-          # Count existing explicit grants and accounts whose access would narrow.
-          # Do not select names, contacts, session records, assessment content or credentials.
           _SCOPE = """
           WITH members AS (
               SELECT u.id, u.tenant_id
@@ -246,76 +273,59 @@ jobs:
           _GUARD = """
           SELECT current_setting('transaction_read_only') = 'on'
              AND current_database() = 'salcapa'
-             AND encode(sha256(convert_to(current_user::text, 'UTF8')), 'hex') = ?
+             AND current_user::text = ?
              AS verified
           """
 
 
-          def _digest(value):
-              return sha256(value.lower().encode('utf-8')).hexdigest()
-
-
-          def _environment_ok():
-              required = {
-                  'SALUS_ENV': 'dev', 'SALUS_AUTH_MODE': 'oidc',
-                  'SALUS_OIDC_PROVIDER_NAME': 'entra', 'SALUS_OIDC_AUTO_PROVISION': '0',
-                  'SALUS_OIDC_CLIENT_AUTH_METHOD': 'managed_identity',
-                  'SALUS_DB_BACKEND': 'postgres', 'SALUS_POSTGRES_AUTH': 'entra',
-                  'SALUS_POSTGRES_DATABASE': 'salcapa', 'SALUS_POSTGRES_SSLMODE': 'require',
-              }
-              return (all(environ.get(k) == v for k, v in required.items())
-                      and all(environ.get(k, '') in ('', '0') for k in (
-                          'SALUS_STAFF_INTERNAL_ENABLED', 'SALUS_STAFF_CHAT_VAULT_ENABLED',
-                          'SALUS_STAFF_ASSISTANT_ENABLED'))
-                      and _digest(environ.get('SALUS_OIDC_TENANT_ID', '')) == _DIRECTORY
-                      and _digest(environ.get('SALUS_POSTGRES_HOST', '')) == _HOST
-                      and _digest(environ.get('SALUS_POSTGRES_USER', '')) == _PRINCIPAL)
-
-
-          def _read(conn, observed):
-              if not _deployment_ok(observed) or not _environment_ok() or conn.backend != 'postgres':
+          def require(value):
+              if not value:
                   raise ValueError
-              raw = conn.raw
-              if (raw.autocommit or raw.info.transaction_status != 0 or raw.info.port != 5432
-                      or _digest(raw.info.host) != _HOST or raw.info.dbname != 'salcapa'
-                      or _digest(raw.info.user) != _PRINCIPAL):
-                  raise ValueError
-              # psycopg sets this default before the first implicit BEGIN. Check the
-              # server's actual transaction mode before allowing any member count.
-              raw.read_only = True
-              conn.execute("SET TRANSACTION READ ONLY")
-              conn.execute("SET LOCAL statement_timeout = '5s'")
-              conn.execute("SET LOCAL lock_timeout = '1s'")
-              conn.execute("SET LOCAL idle_in_transaction_session_timeout = '10s'")
-              if conn.execute(_GUARD, (_PRINCIPAL,)).fetchone()['verified'] is not True:
-                  raise ValueError
-              rows = conn.execute(_SCOPE).fetchall()
-              if len(rows) != 1 or set(rows[0]) != set(_FIELDS):
-                  raise ValueError
-              counts = [rows[0][k] for k in _FIELDS]
-              if any(type(n) is not int or n < 0 or n > 99999999 for n in counts):
-                  raise ValueError
-              return counts
 
 
-          if not _deployment_ok(observed) or not _environment_ok():
-              raise SystemExit(1)
-          from database import connect_database
-          connection = connect_database()
+          phase = 'environment'
           try:
-              counts = _read(connection, observed)
-          finally:
+              require(sha256('\0'.join(env.get(k,'') for k in keys).encode()).hexdigest() == config)
+              phase = 'connection'
+              from database import connect_database
+              conn = connect_database()
               try:
-                  connection.rollback()
+                  phase = 'target'
+                  raw = conn.raw
+                  info = raw.info
+                  require(conn.backend == 'postgres' and not raw.autocommit and info.transaction_status == 0
+                          and info.port == 5432 and info.dbname == 'salcapa'
+                          and info.host == env['SALUS_POSTGRES_HOST'] and info.user == env['SALUS_POSTGRES_USER'])
+                  phase = 'read_only'
+                  raw.read_only = True
+                  conn.execute("SET TRANSACTION READ ONLY")
+                  conn.execute("SET LOCAL statement_timeout = '5s'")
+                  conn.execute("SET LOCAL lock_timeout = '1s'")
+                  conn.execute("SET LOCAL idle_in_transaction_session_timeout = '10s'")
+                  require(conn.execute(_GUARD, (info.user,)).fetchone()['verified'] is True)
+                  phase = 'query'
+                  rows = conn.execute(_SCOPE).fetchall()
+                  phase = 'counts'
+                  require(len(rows) == 1 and list(rows[0].keys()) == _SCOPE_FIELDS)
+                  counts = [rows[0][k] for k in _SCOPE_FIELDS]
+                  require(all(type(n) is int and 0 <= n <= 99999999 for n in counts))
+                  phase = 'cleanup'
               finally:
-                  connection.close()
-          print("MEMBER_SCOPE_RESULT=" + ",".join(str(n) for n in counts), flush=True)
+                  try:
+                      conn.rollback()
+                  finally:
+                      conn.close()
+          except Exception:
+              print("\nMEMBER_SCOPE_STOP=" + phase, flush=True)
+              raise SystemExit(1)
+          print("\nMEMBER_SCOPE_RESULT=" + ",".join(map(str, counts)), flush=True)
           '''
 
           if __name__ == "__main__":
               try:
                   result = check()
               except Exception:
+                  print("member_assignment_check_step=" + step)
                   print("member_assignment_check_complete=false")
                   sys.exit(1)
               print("member_assignment_check_complete=true")
