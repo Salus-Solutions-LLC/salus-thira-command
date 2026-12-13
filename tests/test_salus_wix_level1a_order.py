@@ -166,7 +166,9 @@ def test_wix_member_readback_uses_pinned_site_and_email():
     member_id = '2e61d6fa-2e39-4523-88e5-b97a46e850ac'
 
     def respond(request):
-        assert str(request.url) == f'https://www.wixapis.com/members/v1/members/{member_id}'
+        assert request.method == 'GET'
+        assert str(request.url) == (
+            f'https://www.wixapis.com/members/v1/members/{member_id}?fieldsets=FULL')
         assert request.headers['wix-site-id'] == '7cbbad7e-e0ae-43e1-8266-0140cff3e74e'
         assert request.headers['authorization'] == 'protected-key'
         return httpx.Response(200, json={'member': {
@@ -179,6 +181,44 @@ def test_wix_member_readback_uses_pinned_site_and_email():
                                        api_key='protected-key',
                                        client=client) == 'buyer@example.com'
 
+
+
+@pytest.mark.parametrize('profile', [
+    {'status': 'UNKNOWN'},
+    {'status': 'APPROVED', 'loginEmail': 'buyer@example.com'},
+    {'status': 'APPROVED', 'loginEmail': 'buyer@example.com', 'loginEmailVerified': False},
+    {'status': 'APPROVED', 'loginEmail': 'different@example.com', 'loginEmailVerified': True},
+])
+def test_member_readback_never_falls_back_to_contact_email(profile):
+    member_id = '2e61d6fa-2e39-4523-88e5-b97a46e850ac'
+    requests = []
+
+    def respond(request):
+        requests.append(request.url.path)
+        member = {'id': member_id, 'contact': {'emails': ['buyer@example.com']}, **profile}
+        return httpx.Response(200, json={'member': member})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        with pytest.raises(WixOrderVerificationError) as failure:
+            read_wix_member_binding(member_id=member_id, signed_in_email='buyer@example.com',
+                                    api_key='protected-key', client=client)
+    assert requests == [f'/members/v1/members/{member_id}']
+    assert str(failure.value) == 'The verified buyer sign-in does not match Wix.'
+
+
+def test_wix_default_member_fields_lack_login_proof():
+    member_id = '2e61d6fa-2e39-4523-88e5-b97a46e850ac'
+
+    def respond(request):
+        member = {'id': member_id, 'status': 'UNKNOWN'}
+        if request.url.params.get_list('fieldsets') == ['FULL']:
+            member.update(status='APPROVED', loginEmailVerified=True,
+                          loginEmail='buyer@example.com')
+        return httpx.Response(200, json={'member': member})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        assert read_wix_member_binding(member_id=member_id, signed_in_email='buyer@example.com',
+                                       api_key='protected-key', client=client) == 'buyer@example.com'
 
 
 @pytest.mark.parametrize('subtotal,total,tax,accept', [
