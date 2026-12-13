@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-12-W06` | On demand 12 December 2026, 21:44–21:57 CST | e01708cc8e3c1bfb9432431ab085ed423bc4c3b2 | W05 gaps, country profiles, local authorities and registry routes | 11564 on merge | 1062 | 0 | 0 | 0 | 1062 at submission, zero list additions pending on verified merge | See W06 PR checks and merge | 1654 remain open. Human qualification outstanding. |
 | `2026-12-12-W05` | On demand 12 December 2026, 21:20–21:36 CST | 16324ea0759f281227135bdfcd8d31103234af12 | W04 open combinations, specialist directories and regional authorities | 10502 on merge | 1191 | 0 | 0 | 0 | 1191 at submission, zero list additions pending on verified merge | See W05 PR checks and merge | 2110 remain open. Human qualification outstanding. |
 | `2026-12-12-W04` | On demand 12 December 2026, 20:36–20:51 CST | 8b28576f0f4099e3e374fe2e9e880a0c89e96537 | Local authority and language searches for all 3762 remaining cells | 9311 on merge | 2145 | 0 | 0 | 0 | 2145 at submission, zero list additions pending upon verified merge | See W04 PR checks and readback | 2723 remain without specific leads. Human review outstanding. |
 | `2026-12-12-W03` | On demand 12 December 2026, 11:37–11:57 CST | 8348dcf5e3ce00e9b350fd905219693cfd015fe5 | W02 gaps across 248 areas and 30 disciplines | 7166 on merge | 3789 | 0 | 0 | 0 | 3789 at submission, zero list additions pending upon verified merge | See W03 PR checks and readback | 3762 specific leads still needed. All unvetted. |
@@ -40,6 +41,2590 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Specialist discovery W06
+
+W06 screened the 2,110 W05 gaps across 247 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 456 combinations gained specific leads, including 456 with a new address and 0 using existing entries alone. 284 additional combinations received background only. 1,654 still need a specific lead. Overall, 5,786 of 7,440 combinations have a mapped lead pending verification.
+
+1,062 new addresses across 266 hosts, including 255 used only for context. On merge the register grows from 10,502 to 11,564 unique addresses and from 10,460 to 11,522 IDs. No existing address changed, was superseded or was newly classified unavailable. This on-demand continuation follows PR #1454. No schedule, production, connector, case, private query, reader or release change.
+
+R covers 2,110 targeted searches pooled into 787 single-area groups with one to three queries per group. The service returned 13,583 parsed result appearances before filtering. Rate-limited groups were retried. Ranking and pooling can suppress results. An empty match does not establish absence. L records 294 supplemental local-language or local-domain queries across 148 groups. S records 105 follow-ups seeking HTTPS alternatives to older registration routes. Grouped results are attributed by subject and geography. Search terms and directory names are leads only.
+
+G is the GLEIF Registration Authorities List v1.9 dated 30 September 2026. Screened 329 matching rows using public CSV metadata, including repeated codes. RA codes trace to the catalog. A listed URL may serve a sector only. No account, filing, payment, individual lookup or company verification was performed. C codes pair the directory below with the link number in the discovery session. Retained destinations and the country mapping are the durable route. Attempted 303 profile links. FJC covers court systems, CBD covers biodiversity, PreventionWeb covers disaster resilience and GFDRR covers risk profiles. General coverage alone cannot settle losses, historical incidents or continuity.
+
+Sampled 57 readable search destinations from 65 attempted page checks. Held ambiguous redirects and unavailable or unreadable samples out of intake. No register outage inferred. The remainder rely on directory or search metadata. No binary collection or full-text review claimed. Filtered for institutional hosts, geography and subject. Excluded apparent personal, transactional and incidental results. Compared normalized hosts, paths, parameters, title and edition signals and available redirects. Alternate formats, translations and different years may still overlap. Verify originals, authority, dates, licensing, safety, contradictions and applicability before use. Historical coverage is not live status. No inference about Protected Members.
+
+Follow the P reference for prior background. A dash means no retained result in that column this pass. Prioritize remaining gaps with local public bodies and confirm whether the service or infrastructure exists.
+
+| D | Discipline | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | 62 | 6 | 56 |
+| 2 | Geopolitical intelligence | 15 | 0 | 15 |
+| 3 | Civil unrest and labor disruption | 61 | 6 | 55 |
+| 4 | Criminal intelligence | 120 | 77 | 43 |
+| 5 | Corporate intelligence | 117 | 55 | 62 |
+| 6 | Investigative research | 71 | 13 | 58 |
+| 7 | Financial intelligence | 71 | 20 | 51 |
+| 8 | Diplomatic intelligence | 50 | 2 | 48 |
+| 9 | Travel intelligence | 0 | 0 | 0 |
+| 10 | Maritime intelligence | 62 | 12 | 50 |
+| 11 | Rail transportation | 132 | 6 | 126 |
+| 12 | Infrastructure resilience | 126 | 45 | 81 |
+| 13 | Environmental intelligence | 95 | 75 | 20 |
+| 14 | Public health intelligence | 22 | 1 | 21 |
+| 15 | Emergency management | 25 | 12 | 13 |
+| 16 | Internet and communications | 42 | 34 | 8 |
+| 17 | Supply chain intelligence | 23 | 0 | 23 |
+| 18 | Food and water security | 27 | 2 | 25 |
+| 19 | Facility intelligence | 80 | 3 | 77 |
+| 20 | Event intelligence | 156 | 7 | 149 |
+| 21 | Reputation intelligence | 111 | 6 | 105 |
+| 22 | Media verification | 125 | 1 | 124 |
+| 23 | Legal and regulatory intelligence | 8 | 1 | 7 |
+| 24 | Community intelligence | 31 | 7 | 24 |
+| 25 | Weather and climate | 11 | 6 | 5 |
+| 26 | Insurance and loss intelligence | 140 | 53 | 87 |
+| 27 | Human factors | 59 | 1 | 58 |
+| 28 | Business continuity | 119 | 0 | 119 |
+| 29 | Historical incident intelligence | 108 | 5 | 103 |
+| 30 | Emerging technology | 41 | 0 | 41 |
+
+| Directory | Search or route |
+| --- | --- |
+| G | https://www.gleif.org/lei-data/code-lists/gleif-registration-authorities-list/2026-09-30_ra-list-v1.9.csv |
+| RA | https://www.gleif.org/en/lei-data/code-lists/gleif-registration-authorities-list |
+| C3 | https://judiciariesworldwide.fjc.gov/country-profiles |
+| C5 | https://www.cbd.int/convention/parties/list |
+| C11 | https://www.preventionweb.net/countries |
+| C17 | https://www.gfdrr.org/en/disaster-risk-profiles |
+| Search 0 | site:gleif.org registration authorities list download csv registration website RA000 |
+| Search 1 | site:logcluster.org Logistics Capacity Assessment countries dlca ports assessments country list |
+| Search 2 | site:ocindex.net country profiles crime index countries |
+| Search 3 | site:judiciariesworldwide.fjc.gov country profiles courts countries |
+| Search 4 | site:undrr.org disaster risk profiles country risk data country profiles disaster losses |
+| Search 5 | site:cbd.int country profiles convention biological diversity parties country list reports |
+| Search 6 | site:freedomhouse.org countries freedom net reports country scores index |
+| Search 7 | site:ifrc.org GO API emergencies country final reports DREF API open data |
+| Search 8 | site:itu.int country regulatory tracker country profiles global ICT regulator country dashboard |
+
+#### Additional searches
+
+| Code | Area | D | Origin | Query |
+| --- | --- | --- | --- | --- |
+| S1 | AR | 5 | RA000009 | site:afip.gob.ar Federal Administration of Public Revenues (AFIP) business register |
+| S2 | BS | 5 | RA000020 | site:bahamas.gov.bs Companies Register Companies Register |
+| S3 | BB | 5 | RA000023 | site:caipo.gov.bb Corporate Affairs and Intellectual Property Office business register |
+| S4 | BY | 5 | RA000024 | site:egr.gov.by United State Register of Legal Entities and Individual Entrepreneurs Единый государственный регистр юридических лиц и индивидуальных предпринимателей |
+| S5 | BJ | 5 | RA000027 | site:ccibenin.org Chamber of Commerce and Industry of Benin business register |
+| S6 | BQ | 5 | RA000032 | site:bonairechamber.com Trade Register Handelsregister |
+| S7 | BQ | 5 | RA000033 | site:statiasabachamber.com Trade Register Handelsregister |
+| S8 | BA | 5 | RA000034 | site:bizreg.pravosudje.ba Registers of Business Entities in Bosnia and Herzegovina Registri poslovnih subjekata u Bosni i Hercegovini |
+| S9 | BR | 5 | RA000062 | site:juceac.acre.gov.br JUCEAC Board of Trade of State of Acre business register |
+| S10 | BR | 5 | RA000036 | site:juceal.al.gov.br JUCEAL Board of Trade of State of Alagoas business register |
+| S11 | BR | 5 | RA000037 | site:jucap.ap.gov.br JUCAP Board of Trade of State of Amapa business register |
+| S12 | BR | 5 | RA000038 | site:jucea.am.gov.br JUCEA Board of Trade of State of Amazon business register |
+| S13 | BR | 5 | RA000039 | site:certidaoonline.juceb.ba.gov.br JUCEB Board of Trade of State of Bahia business register |
+| S14 | BR | 5 | RA000681 | site:receita.economia.gov.br National Registry for Legal Entity Cadastro Nacional da Pessoa Jurídica |
+| S15 | BR | 5 | RA000040 | site:ceara.gov.br JUCEC Board of Trade of State of Ceara business register |
+| S16 | BR | 5 | RA000041 | site:jucis.df.gov.br JCDF Board of Trade of State of Federal District business register |
+| S17 | BR | 5 | RA000043 | site:juceg.go.gov.br JUCEG Board of Trade of State of Goias business register |
+| S18 | BR | 5 | RA000044 | site:jucema.ma.gov.br JUCEMA Board of Trade of State of Maranhao business register |
+| S19 | BR | 5 | RA000045 | site:jucemat.mt.gov.br JUCEMAT Board of Trade of State of Mato Grosso business register |
+| S20 | BR | 5 | RA000047 | site:jucemg.mg.gov.br JUCEMG Board of Trade of State of Minas Gerais business register |
+| S21 | BR | 5 | RA000048 | site:jucepa.pa.gov.br JUCEPA Board of Trade of State of Para business register |
+| S22 | BR | 5 | RA000049 | site:jucep.pb.gov.br JUCEP Board of Trade of State of Paraiba business register |
+| S23 | BR | 5 | RA000050 | site:juntacomercial.pr.gov.br JUCEPAR Board of Trade of State of Parana business register |
+| S24 | BR | 5 | RA000051 | site:jucepe.pe.gov.br JUCEPE Board of Trade of State of Pernambuco business register |
+| S25 | BR | 5 | RA000052 | site:jucepi.pi.gov.br JUCEPI Board of Trade of State of Piaui business register |
+| S26 | BR | 5 | RA000054 | site:jucern.rn.gov.br JUCERN Board of Trade of State of North Rio Grande business register |
+| S27 | BR | 5 | RA000055 | site:jucergs.rs.gov.br JUCERGC Board of Trade of State of South Rio Grande business register |
+| S28 | BR | 5 | RA000053 | site:jucerja.rj.gov.br JUCERJA Board of Trade of State of Rio de Janeiro business register |
+| S29 | BR | 5 | RA000056 | site:rondonia.ro.gov.br JUCER Board of Trade of State of Rondonia business register |
+| S30 | BR | 5 | RA000057 | site:jucerr.rr.gov.br JUCERR Board of Trade of State of Roraima business register |
+| S31 | BR | 5 | RA000059 | site:institucional.jucesp.sp.gov.br JUCESP Board of Trade of State of Sao Paulo business register |
+| S32 | BR | 5 | RA000058 | site:jucesc.sc.gov.br JUCESC Board of Trade of State of Santa Catarina business register |
+| S33 | BG | 5 | RA000065 | site:brra.bg Commercial Register Търговски регистър |
+| S34 | BG | 5 | RA000066 | site:fsc.bg Public register and filing cabinet Електронен регистър и картотека |
+| S35 | BF | 5 | RA000067 | site:me.bf House of Enterprises of Burkina Faso business register |
+| S36 | CV | 5 | RA000683 | site:bcv.cv Funds registration Organismos de investimento Coletivo |
+| S37 | CD | 5 | RA000169 | site:fr.guichetunique.cd Business Registry Registre du Commerce et du Crédit Mobilier (RCCM) |
+| S38 | CR | 5 | RA000154 | site:rnpdigital.com Register of Legal Persons Registro de Personas Jurídicas |
+| S39 | CU | 5 | RA000158 | site:one.cu Statistics and Information National Office Registro Estatal de Empresas y Unidades Presupuestadas |
+| S40 | SV | 5 | RA000180 | site:cnr.gob.sv National Registers Center Registro de Comercio |
+| S41 | SZ | 5 | RA000543 | site:gov.sz Company Register business register |
+| S42 | ET | 5 | RA000183 | site:mot.gov.et Commercial Registration business register |
+| S43 | FO | 5 | RA000185 | site:skraseting.fo Company Register business register |
+| S44 | FI | 5 | RA000188 | site:prh.fi The Business Information System (BIS) Yritys- ja yhteisötietojärjestelmä (YTJ) |
+| S45 | FR | 5 | RA000190 | site:amf-france.org Autorité des marchés financiers business register |
+| S46 | FR | 5 | RA000192 | site:infogreffe.com Register of Commerce and Companies Registre du Commerce et des Sociétés |
+| S47 | GA | 5 | RA000193 | site:cdegabon.com  Registre du Commerce et du Crédit Mobilier (RCCM) |
+| S48 | GL | 5 | RA000655 | site:aka.gl Tax Agency business register |
+| S49 | GD | 5 | RA000379 | site:gov.gd Registrar of Companies and Intellectual Property (Supreme Courty Registry) business register |
+| S50 | GG | 5 | RA000777 | site:courtofalderney.gg Company Registry Company Registry |
+| S51 | GG | 5 | RA000383 | site:guernseyregistry.com Limited Companies Register Limited Companies Register |
+| S52 | GN | 5 | RA000384 | site:apiguinee.gov.gn  business register |
+| S53 | IN | 5 | RA000394 | site:mca.gov.in Companies Register business register |
+| S54 | IN | 5 | RA000395 | site:sebi.gov.in Securities Commission business register |
+| S55 | IN | 5 | RA000396 | site:nhb.org.in Housing Finance Company Regulator business register |
+| S56 | IN | 5 | RA000399 | site:egazette.nic.in Government Gazette business register |
+| S57 | IN | 5 | RA000697 | site:nsdl.co.in Register of National Securities Depository Limited Register of National Securities Depository Limited |
+| S58 | IN | 5 | RA000709 | site:dgft.gov.in Database of Importer Exporter Code (IEC) Database of Importer Exporter Code (IEC) |
+| S59 | IQ | 5 | RA000401 | site:tasjeel.mot.gov.iq Registrar of Companies business register |
+| S60 | JE | 5 | RA000414 | site:jerseyfsc.org Company Registry Company Registry |
+| S61 | KR | 5 | RA000419 | site:iros.go.kr Corporation registration 등기 |
+| S62 | KR | 5 | RA000657 | site:nts.go.kr Business registration 사업자등록 |
+| S63 | KR | 5 | RA000658 | site:ksd.or.kr Funds Registration 펀드코드 |
+| S64 | KG | 5 | RA000421 | site:minjust.gov.kg United State Register of Legal Entities and Branches (Ministry of Justice of Kyrgyz Republic) Юридикалык жактардын, филиалдардын (өкүлчүлүктөрдүн) бирдиктүү мамлекеттик реестри |
+| S65 | MG | 5 | RA000679 | site:rcsmada.mg National Register of Commerce and Companies Registre National du Commerce et des Sociétés (RNCS) |
+| S66 | ML | 5 | RA000442 | site:apimali.gov.ml Investment Promotion Agency business register |
+| S67 | MR | 5 | RA000446 | site:tribunalcommerce.mr Commercial Registry business register |
+| S68 | MD | 5 | RA000451 | site:cis.gov.md State Register of Legal Entities business register |
+| S69 | MC | 5 | RA000452 | site:rci.gouv.mc Registry of Commerce and Industry Répertoire du Commerce et de l'Industrie |
+| S70 | MC | 5 | RA000453 | site:ccaf.mc Financial Activities Supervisory Commission business register |
+| S71 | MS | 5 | RA000456 | site:fscmontserrat.org Financial Services Commission Montserrat business register |
+| S72 | MM | 5 | RA000459 | site:dica.gov.mm.x-aas.net Directorate of Investment and Company Administration business register |
+| S73 | NA | 5 | RA000460 | site:bipa.na Business Register business register |
+| S74 | NI | 5 | RA000467 | site:registropublico.gob.ni  Registro Público de la Propiedad Inmueble y Mercantil |
+| S75 | NE | 5 | RA000468 | site:justice.gouv.ne  Registre du Commerce et du Crédit Mobilier (RCCM) |
+| S76 | PW | 5 | RA000476 | site:palaugov.org Corporate Registrar at the Office of the Attorney General business register |
+| S77 | PS | 5 | RA000477 | site:mne.gov.ps Companies Registry business register |
+| S78 | PA | 5 | RA000478 | site:registro-publico.gob.pa Public Registry of Panama Registro Público de Panamá |
+| S79 | PY | 5 | RA000480 | site:mic.gov.py Ministry of Industry and Commerce business register |
+| S80 | PY | 5 | RA000481 | site:suace.gov.py Unified Business Opening System business register |
+| S81 | PE | 5 | RA000689 | site:e-consultaruc.sunat.gob.pe  Registro Único de Contribuyentes (RUC) |
+| S82 | RW | 5 | RA000500 | site:org.rdb.rw Business Register business register |
+| S83 | VC | 5 | RA000508 | site:cipo.gov.vc St. Vincent & the Grenadines Commerce & Intellectual Property Office business register |
+| S84 | SN | 5 | RA000514 | site:obs-industrie.sn Observation Post of Industrial Activities in Senegal business register |
+| S85 | SN | 5 | RA000515 | site:servicepublic.gouv.sn  Registre du Commerce et du Crédit Mobilier (RCCM) |
+| S86 | ZA | 5 | RA000531 | site:cipc.co.za Corporate Registers business register |
+| S87 | LK | 5 | RA000540 | site:drc.gov.lk Department of Registrar of Companies business register |
+| S88 | SR | 5 | RA000542 | site:surinamechamber.com Trade Register Handelsregister |
+| S89 | SE | 5 | RA000544 | site:bolagsverket.se Companies Register business register |
+| S90 | SE | 5 | RA000545 | site:scb.se Statistics Sweden business register |
+| S91 | SE | 5 | RA000546 | site:skatteverket.se Swedish Tax Authority business register |
+| S92 | SE | 5 | RA000547 | site:fi.se Financial Supervisory Authority business register |
+| S93 | TH | 5 | RA000554 | site:dbd.go.th Business Register business register |
+| S94 | TC | 5 | RA000563 | site:tcifsc.tc Companies Registry Companies Registry |
+| S95 | TV | 5 | RA000564 | site:tuvaluislands.com Companies and Business Registration Register business register |
+| S96 | UA | 5 | RA000567 | site:irc.gov.ua United State Register of Legal Entities and Individual Entrepreneurs of Ukraine (State register service of Ukraine) Єдиний державний реєстр юридичних осіб та фізичних осіб - підприємців |
+| S97 | GB | 5 | RA000585 | site:companieshouse.gov.uk Companies Register Companies Register |
+| S98 | GB | 5 | RA000590 | site:oscr.org.uk Scottish Charity Register Scottish Charity Register |
+| S99 | GB | 5 | RA000591 | site:thepensionsregulator.gov.uk The Pensions Regulator business register |
+| S100 | GB | 5 | RA000790 | site:auditregister.org.uk Register Of Statutory Auditors Register Of Statutory Auditors |
+| S101 | VU | 5 | RA000647 | site:vfsc.vu Companies Registry business register |
+| S102 | VE | 5 | RA000648 | site:app.rnee.minpptrass.gob.ve National System Register of Enterprises and Business Sistema de Registro Nacional de Empresas y Establecimientos |
+| S103 | VE | 5 | RA001057 | site:contribuyente.seniat.gob.ve  El Servicio Nacional Integrado de Administración Aduanera y Tributaria (SENIAT) |
+| S104 | WF | 5 | RA000650 | site:wallis-et-futuna.pref.gouv.fr  business register |
+| S105 | ZW | 5 | RA000653 | site:dcip.gov.zw Companies Register business register |
+| L1 | DZ | 20 | R813 | site:gov.dz "autorisation manifestation" sécurité événements Algeria |
+| L2 | DZ | 21 | R814 | site:gov.dz "désinformation fausses" nouvelles Algeria |
+| L3 | MA | 20 | R820 | site:gov.ma "autorisation manifestation" sécurité événements Morocco |
+| L4 | MA | 12 | R819 | site:gov.ma "résilience infrastructures"  Morocco |
+| L5 | TN | 21 | R826 | site:gov.tn "désinformation fausses" nouvelles Tunisia |
+| L6 | TN | 12 | R825 | site:gov.tn "résilience infrastructures"  Tunisia |
+| L7 | BI | 20 | R832 | site:gov.bi "autorisation manifestation" sécurité événements Burundi |
+| L8 | BI | 3 | R830 | site:gov.bi "conflits collectifs" grèves travail Burundi |
+| L9 | KM | 20 | R839 | site:gouv.km "autorisation manifestation" sécurité événements Comoros |
+| L10 | KM | 21 | R840 | site:gouv.km "désinformation fausses" nouvelles Comoros |
+| L11 | DJ | 20 | R851 | site:gouv.dj "autorisation manifestation" sécurité événements Djibouti |
+| L12 | DJ | 21 | R852 | site:gouv.dj "désinformation fausses" nouvelles Djibouti |
+| L13 | TF | 20 | R871 | site:taaf.fr "autorisation manifestation" sécurité événements French Southern Territories |
+| L14 | TF | 21 | R872 | site:taaf.fr "désinformation fausses" nouvelles French Southern Territories |
+| L15 | MG | 20 | R883 | site:gov.mg "autorisation manifestation" sécurité événements Madagascar |
+| L16 | MG | 21 | R884 | site:gov.mg "désinformation fausses" nouvelles Madagascar |
+| L17 | YT | 19 | R898 | site:mayotte.gouv.fr "permis construire" réglementation bâtiment Mayotte |
+| L18 | YT | 12 | R893 | site:mayotte.gouv.fr "résilience infrastructures"  Mayotte |
+| L19 | RE | 21 | R914 | site:reunion.gouv.fr "désinformation fausses" nouvelles Réunion |
+| L20 | RE | 12 | R912 | site:reunion.gouv.fr "résilience infrastructures"  Réunion |
+| L21 | CM | 20 | R924 | site:gov.cm "autorisation manifestation" sécurité événements Cameroon |
+| L22 | CM | 10 | R922 | site:gov.cm "autorité portuaire" maritime Cameroon |
+| L23 | CF | 20 | R932 | site:gouv.cf "autorisation manifestation" sécurité événements Central African Republic |
+| L24 | CF | 21 | R933 | site:gouv.cf "désinformation fausses" nouvelles Central African Republic |
+| L25 | TD | 20 | R942 | site:gouv.td "autorisation manifestation" sécurité événements Chad |
+| L26 | TD | 21 | R943 | site:gouv.td "désinformation fausses" nouvelles Chad |
+| L27 | CG | 20 | R953 | site:gouv.cg "autorisation manifestation" sécurité événements Congo |
+| L28 | CG | 21 | R954 | site:gouv.cg "désinformation fausses" nouvelles Congo |
+| L29 | CD | 20 | R965 | site:gouv.cd "autorisation manifestation" sécurité événements Democratic Republic of the Congo |
+| L30 | CD | 12 | R964 | site:gouv.cd "résilience infrastructures"  Democratic Republic of the Congo |
+| L31 | GA | 20 | R977 | site:gouv.ga "autorisation manifestation" sécurité événements Gabon |
+| L32 | GA | 21 | R978 | site:gouv.ga "désinformation fausses" nouvelles Gabon |
+| L33 | BJ | 20 | R985 | site:gouv.bj "autorisation manifestation" sécurité événements Benin |
+| L34 | BJ | 21 | R986 | site:gouv.bj "désinformation fausses" nouvelles Benin |
+| L35 | BF | 20 | R999 | site:gov.bf "autorisation manifestation" sécurité événements Burkina Faso |
+| L36 | BF | 11 | R996 | site:gov.bf "transport ferroviaire" chemins de fer Burkina Faso |
+| L37 | CI | 20 | R1005 | site:gouv.ci "autorisation manifestation" sécurité événements Côte d'Ivoire |
+| L38 | CI | 4 | R1002 | site:gouv.ci "statistiques criminalité" police Côte d'Ivoire |
+| L39 | GN | 20 | R1014 | site:gov.gn "autorisation manifestation" sécurité événements Guinea |
+| L40 | GN | 29 | R1018 | site:gov.gn "retour expérience" catastrophes inondations Guinea |
+| L41 | ML | 20 | R1023 | site:gouv.ml "autorisation manifestation" sécurité événements Mali |
+| L42 | ML | 21 | R1024 | site:gouv.ml "désinformation fausses" nouvelles Mali |
+| L43 | NE | 20 | R1034 | site:gouv.ne "autorisation manifestation" sécurité événements Niger |
+| L44 | NE | 12 | R1032 | site:gouv.ne "résilience infrastructures"  Niger |
+| L45 | SN | 20 | R1042 | site:gouv.sn "autorisation manifestation" sécurité événements Senegal |
+| L46 | SN | 21 | R1043 | site:gouv.sn "désinformation fausses" nouvelles Senegal |
+| L47 | TG | 20 | R1053 | site:gouv.tg "autorisation manifestation" sécurité événements Togo |
+| L48 | TG | 21 | R1054 | site:gouv.tg "désinformation fausses" nouvelles Togo |
+| L49 | GP | 19 | R1067 | site:guadeloupe.gouv.fr "permis construire" réglementation bâtiment Guadeloupe |
+| L50 | GP | 12 | R1064 | site:guadeloupe.gouv.fr "résilience infrastructures"  Guadeloupe |
+| L51 | HT | 20 | R1077 | site:gouv.ht "autorisation manifestation" sécurité événements Haiti |
+| L52 | HT | 21 | R1078 | site:gouv.ht "désinformation fausses" nouvelles Haiti |
+| L53 | MQ | 20 | R1094 | site:martinique.gouv.fr "autorisation manifestation" sécurité événements Martinique |
+| L54 | MQ | 21 | R1095 | site:martinique.gouv.fr "désinformation fausses" nouvelles Martinique |
+| L55 | BL | 21 | R1115 | site:saint-barth-saint-martin.gouv.fr "désinformation fausses" nouvelles Saint Barthélemy |
+| L56 | BL | 19 | R1114 | site:saint-barth-saint-martin.gouv.fr "permis construire" réglementation bâtiment Saint Barthélemy |
+| L57 | MF | 21 | R1137 | site:saint-barth-saint-martin.gouv.fr "désinformation fausses" nouvelles Saint Martin |
+| L58 | MF | 19 | R1136 | site:saint-barth-saint-martin.gouv.fr "permis construire" réglementation bâtiment Saint Martin |
+| L59 | GF | 21 | R1153 | site:guyane.gouv.fr "désinformation fausses" nouvelles French Guiana |
+| L60 | GF | 19 | R1152 | site:guyane.gouv.fr "permis construire" réglementation bâtiment French Guiana |
+| L61 | PM | 21 | R1170 | site:saint-pierre-et-miquelon.gouv.fr "désinformation fausses" nouvelles Saint Pierre and Miquelon |
+| L62 | PM | 12 | R1166 | site:saint-pierre-et-miquelon.gouv.fr "résilience infrastructures"  Saint Pierre and Miquelon |
+| L63 | BE | 19 | R1179 | site:belgium.be "permis construire" réglementation bâtiment Belgium |
+| L64 | BE | 12 | R1178 | site:belgium.be "résilience infrastructures"  Belgium |
+| L65 | FR | 5 | R1184 | site:gouv.fr "registre commerce" sociétés France |
+| L66 | LU | 12 | R1185 | site:public.lu "résilience infrastructures"  Luxembourg |
+| L67 | LU | 29 | R1190 | site:public.lu "retour expérience" catastrophes inondations Luxembourg |
+| L68 | MC | 20 | R1201 | site:gouv.mc "autorisation manifestation" sécurité événements Monaco |
+| L69 | MC | 19 | R1200 | site:gouv.mc "permis construire" réglementation bâtiment Monaco |
+| L70 | NC | 21 | R1212 | site:gouv.nc "désinformation fausses" nouvelles New Caledonia |
+| L71 | NC | 19 | R1211 | site:gouv.nc "permis construire" réglementation bâtiment New Caledonia |
+| L72 | PF | 21 | R1225 | site:service-public.pf "désinformation fausses" nouvelles French Polynesia |
+| L73 | PF | 12 | R1223 | site:service-public.pf "résilience infrastructures"  French Polynesia |
+| L74 | WF | 20 | R1240 | site:wallis-et-futuna.gouv.fr "autorisation manifestation" sécurité événements Wallis and Futuna Islands |
+| L75 | WF | 21 | R1241 | site:wallis-et-futuna.gouv.fr "désinformation fausses" nouvelles Wallis and Futuna Islands |
+| L76 | CU | 20 | R1270 | site:gob.cu "permiso eventos" masivos seguridad Cuba |
+| L77 | CU | 21 | R1271 | site:gob.cu "desinformación noticias" falsas Cuba |
+| L78 | DO | 20 | R1279 | site:gob.do "permiso eventos" masivos seguridad Dominican Republic |
+| L79 | DO | 12 | R1278 | site:gob.do "infraestructura resiliente"  Dominican Republic |
+| L80 | PR | 20 | R1286 | site:pr.gov "permiso eventos" masivos seguridad Puerto Rico |
+| L81 | PR | 21 | R1287 | site:pr.gov "desinformación noticias" falsas Puerto Rico |
+| L82 | CR | 11 | R1291 | site:go.cr "transporte ferroviario" ferrocarril Costa Rica |
+| L83 | CR | 10 | R1290 | site:go.cr "autoridad portuaria" marítima Costa Rica |
+| L84 | SV | 21 | R1298 | site:gob.sv "desinformación noticias" falsas El Salvador |
+| L85 | SV | 12 | R1297 | site:gob.sv "infraestructura resiliente"  El Salvador |
+| L86 | GT | 12 | R1303 | site:gob.gt "infraestructura resiliente"  Guatemala |
+| L87 | GT | 11 | R1302 | site:gob.gt "transporte ferroviario" ferrocarril Guatemala |
+| L88 | HN | 20 | R1309 | site:gob.hn "permiso eventos" masivos seguridad Honduras |
+| L89 | HN | 19 | R1308 | site:gob.hn "licencia construcción" reglamento edificaciones Honduras |
+| L90 | MX | 12 | R1312 | site:gob.mx "infraestructura resiliente"  Mexico |
+| L91 | MX | 5 | R1311 | site:gob.mx "registro mercantil" empresas Mexico |
+| L92 | NI | 20 | R1318 | site:gob.ni "permiso eventos" masivos seguridad Nicaragua |
+| L93 | NI | 21 | R1319 | site:gob.ni "desinformación noticias" falsas Nicaragua |
+| L94 | PA | 19 | R1322 | site:gob.pa "licencia construcción" reglamento edificaciones Panama |
+| L95 | PA | 5 | R1321 | site:gob.pa "registro mercantil" empresas Panama |
+| L96 | AR | 26 | R1325 | site:gob.ar "seguros riesgos" desastres Argentina |
+| L97 | AR | 5 | R1324 | site:gob.ar "registro mercantil" empresas Argentina |
+| L98 | BO | 20 | R1332 | site:gob.bo "permiso eventos" masivos seguridad Bolivia |
+| L99 | BO | 19 | R1331 | site:gob.bo "licencia construcción" reglamento edificaciones Bolivia |
+| L100 | CL | 19 | R1337 | site:gob.cl "licencia construcción" reglamento edificaciones Chile |
+| L101 | CL | 26 | R1338 | site:gob.cl "seguros riesgos" desastres Chile |
+| L102 | CO | 10 | R1339 | site:gov.co "autoridad portuaria" marítima Colombia |
+| L103 | CO | 26 | R1340 | site:gov.co "seguros riesgos" desastres Colombia |
+| L104 | EC | 29 | R1343 | site:gob.ec "lecciones aprendidas" desastres inundaciones Ecuador |
+| L105 | EC | 10 | R1341 | site:gob.ec "autoridad portuaria" marítima Ecuador |
+| L106 | PY | 11 | R1347 | site:gov.py "transporte ferroviario" ferrocarril Paraguay |
+| L107 | PY | 10 | R1346 | site:gov.py "autoridad portuaria" marítima Paraguay |
+| L108 | PE | 12 | R1351 | site:gob.pe "infraestructura resiliente"  Peru |
+| L109 | PE | 26 | R1352 | site:gob.pe "seguros riesgos" desastres Peru |
+| L110 | UY | 19 | R1354 | site:gub.uy "licencia construcción" reglamento edificaciones Uruguay |
+| L111 | UY | 29 | R1356 | site:gub.uy "lecciones aprendidas" desastres inundaciones Uruguay |
+| L112 | VE | 20 | R1365 | site:gob.ve "permiso eventos" masivos seguridad Venezuela |
+| L113 | VE | 21 | R1366 | site:gob.ve "desinformación noticias" falsas Venezuela |
+| L114 | ES | 19 | R1371 | site:gob.es "licencia construcción" reglamento edificaciones Spain |
+| L115 | ES | 22 | R1372 | site:gob.es "alfabetización mediática" verificación información Spain |
+| L116 | MZ | 20 | R1379 | site:gov.mz "autorização eventos" segurança pública Mozambique |
+| L117 | MZ | 12 | R1377 | site:gov.mz "infraestruturas resilientes"  Mozambique |
+| L118 | AO | 20 | R1387 | site:gov.ao "autorização eventos" segurança pública Angola |
+| L119 | AO | 12 | R1384 | site:gov.ao "infraestruturas resilientes"  Angola |
+| L120 | ST | 20 | R1396 | site:gov.st "autorização eventos" segurança pública Sao Tome and Principe |
+| L121 | ST | 21 | R1397 | site:gov.st "desinformação notícias" falsas Sao Tome and Principe |
+| L122 | CV | 20 | R1408 | site:gov.cv "autorização eventos" segurança pública Cabo Verde |
+| L123 | CV | 19 | R1407 | site:gov.cv "licenciamento construção" edificações Cabo Verde |
+| L124 | GW | 20 | R1419 | site:gov.gw "autorização eventos" segurança pública Guinea-Bissau |
+| L125 | GW | 19 | R1418 | site:gov.gw "licenciamento construção" edificações Guinea-Bissau |
+| L126 | BR | 29 | R1426 | site:gov.br "lições aprendidas" desastres inundações Brazil |
+| L127 | BR | 5 | R1425 | site:gov.br "registo comercial" empresas Brazil |
+| L128 | TL | 20 | R1430 | site:gov.tl "autorização eventos" segurança pública Timor-Leste |
+| L129 | TL | 21 | R1431 | site:gov.tl "desinformação notícias" falsas Timor-Leste |
+| L130 | PT | 11 | R1434 | site:gov.pt "transporte ferroviário"  Portugal |
+| L131 | PT | 10 | R1433 | site:gov.pt "autoridade portuária" marítima Portugal |
+| L132 | EG | 29 | R1440 | site:gov.eg "الدروس المستفادة" الكوارث الفيضانات Egypt |
+| L133 | EG | 4 | R1438 | site:gov.eg "إحصائيات الجرائم" الشرطة Egypt |
+| L134 | LY | 20 | R1442 | site:gov.ly "ترخيص الفعاليات" تنظيم التجمعات Libya |
+| L135 | LY | 4 | R1441 | site:gov.ly "إحصائيات الجرائم" الشرطة Libya |
+| L136 | SD | 20 | R1447 | site:gov.sd "ترخيص الفعاليات" تنظيم التجمعات Sudan |
+| L137 | SD | 21 | R1448 | site:gov.sd "الأخبار الزائفة" التضليل الإعلامي Sudan |
+| L138 | MR | 20 | R1478 | site:gov.mr "ترخيص الفعاليات" تنظيم التجمعات Mauritania |
+| L139 | MR | 21 | R1479 | site:gov.mr "الأخبار الزائفة" التضليل الإعلامي Mauritania |
+| L140 | BH | 20 | R1484 | site:gov.bh "ترخيص الفعاليات" تنظيم التجمعات Bahrain |
+| L141 | BH | 4 | R1482 | site:gov.bh "إحصائيات الجرائم" الشرطة Bahrain |
+| L142 | IQ | 20 | R1492 | site:gov.iq "ترخيص الفعاليات" تنظيم التجمعات Iraq |
+| L143 | IQ | 12 | R1491 | site:gov.iq "مرونة البنية" التحتية Iraq |
+| L144 | JO | 20 | R1497 | site:gov.jo "ترخيص الفعاليات" تنظيم التجمعات Jordan |
+| L145 | JO | 19 | R1496 | site:gov.jo "رخص البناء" اشتراطات Jordan |
+| L146 | KW | 20 | R1504 | site:gov.kw "ترخيص الفعاليات" تنظيم التجمعات Kuwait |
+| L147 | KW | 21 | R1505 | site:gov.kw "الأخبار الزائفة" التضليل الإعلامي Kuwait |
+| L148 | LB | 20 | R1513 | site:gov.lb "ترخيص الفعاليات" تنظيم التجمعات Lebanon |
+| L149 | LB | 3 | R1508 | site:gov.lb "النزاعات العمالية" إضرابات Lebanon |
+| L150 | OM | 21 | R1517 | site:gov.om "الأخبار الزائفة" التضليل الإعلامي Oman |
+| L151 | OM | 12 | R1516 | site:gov.om "مرونة البنية" التحتية Oman |
+| L152 | QA | 21 | R1527 | site:gov.qa "الأخبار الزائفة" التضليل الإعلامي Qatar |
+| L153 | QA | 12 | R1524 | site:gov.qa "مرونة البنية" التحتية Qatar |
+| L154 | SA | 20 | R1531 | site:gov.sa "ترخيص الفعاليات" تنظيم التجمعات Saudi Arabia |
+| L155 | SA | 29 | R1533 | site:gov.sa "الدروس المستفادة" الكوارث الفيضانات Saudi Arabia |
+| L156 | PS | 20 | R1540 | site:gov.ps "ترخيص الفعاليات" تنظيم التجمعات Palestine |
+| L157 | PS | 19 | R1539 | site:gov.ps "رخص البناء" اشتراطات Palestine |
+| L158 | SY | 21 | R1549 | site:gov.sy "الأخبار الزائفة" التضليل الإعلامي Syria |
+| L159 | SY | 19 | R1548 | site:gov.sy "رخص البناء" اشتراطات Syria |
+| L160 | AE | 12 | R1557 | site:gov.ae "مرونة البنية" التحتية United Arab Emirates |
+| L161 | AE | 11 | R1556 | site:gov.ae "النقل السكك" الحديدية United Arab Emirates |
+| L162 | YE | 20 | R1565 | site:gov.ye "ترخيص الفعاليات" تنظيم التجمعات Yemen |
+| L163 | YE | 21 | R1566 | site:gov.ye "الأخبار الزائفة" التضليل الإعلامي Yemen |
+| L164 | NL | 4 | R1569 | site:rijksoverheid.nl "criminaliteitscijfers"  Netherlands |
+| L165 | NL | 24 | R1570 | site:rijksoverheid.nl "volkstelling"  Netherlands |
+| L166 | AW | 20 | R1580 | site:gobierno.aw "evenementenvergunning"  Aruba |
+| L167 | AW | 3 | R1574 | site:gobierno.aw "arbeidsconflicten"  Aruba |
+| L168 | BQ | 20 | R1598 | site:rijksdienstcn.com "evenementenvergunning"  Bonaire |
+| L169 | BQ | 21 | R1599 | site:rijksdienstcn.com "desinformatie"  Bonaire |
+| L170 | CW | 21 | R1617 | site:gobiernu.cw "desinformatie"  Curaçao |
+| L171 | CW | 19 | R1616 | site:gobiernu.cw "bouwvergunning"  Curaçao |
+| L172 | SR | 20 | R1627 | site:gov.sr "evenementenvergunning"  Suriname |
+| L173 | SR | 21 | R1628 | site:gov.sr "desinformatie"  Suriname |
+| L174 | AT | 19 | R1631 | site:gv.at "Baugenehmigung"  Austria |
+| L175 | AT | 29 | R1633 | site:gv.at "Katastrophen Auswertung"  Austria |
+| L176 | DE | 4 | R1634 | site:bund.de "Kriminalstatistik"  Germany |
+| L177 | DE | 26 | R1635 | site:bund.de "Elementarversicherung"  Germany |
+| L178 | LI | 11 | R1638 | site:llv.li "Eisenbahn"  Liechtenstein |
+| L179 | LI | 4 | R1637 | site:llv.li "Kriminalstatistik"  Liechtenstein |
+| L180 | CH | 19 | R1642 | site:admin.ch "Baugenehmigung"  Switzerland |
+| L181 | CH | 10 | R1641 | site:admin.ch "Hafenbehörde"  Switzerland |
+| L182 | KZ | 20 | R1644 | site:gov.kz "массовые мероприятия"  Kazakhstan |
+| L183 | KZ | 21 | R1645 | site:gov.kz "дезинформация"  Kazakhstan |
+| L184 | KG | 20 | R1650 | site:gov.kg "массовые мероприятия"  Kyrgyzstan |
+| L185 | KG | 21 | R1651 | site:gov.kg "дезинформация"  Kyrgyzstan |
+| L186 | TJ | 20 | R1660 | site:gov.tj "массовые мероприятия"  Tajikistan |
+| L187 | TJ | 21 | R1661 | site:gov.tj "дезинформация"  Tajikistan |
+| L188 | TM | 21 | R1666 | site:gov.tm "дезинформация"  Turkmenistan |
+| L189 | TM | 12 | R1665 | site:gov.tm "устойчивость инфраструктуры"  Turkmenistan |
+| L190 | UZ | 20 | R1668 | site:gov.uz "массовые мероприятия"  Uzbekistan |
+| L191 | UZ | 29 | R1670 | site:gov.uz "последствия наводнения"  Uzbekistan |
+| L192 | BY | 20 | R1677 | site:gov.by "массовые мероприятия"  Belarus |
+| L193 | BY | 21 | R1678 | site:gov.by "дезинформация"  Belarus |
+| L194 | RU | 26 | R1683 | site:gov.ru "страхование рисков"  Russia |
+| L195 | RU | 22 | R1682 | site:gov.ru "медиаграмотность"  Russia |
+| L196 | IT | 19 | R1685 | site:gov.it "permesso costruire"  Italy |
+| L197 | IT | 26 | R1686 | site:gov.it "assicurazione catastrofi"  Italy |
+| L198 | BV | 20 | R1738 | site:npolar.no "arrangement sikkerhet"  Bouvet Island |
+| L199 | BV | 21 | R1739 | site:npolar.no "desinformasjon"  Bouvet Island |
+| L200 | SJ | 20 | R1761 | site:sysselmesteren.no "arrangement sikkerhet"  Svalbard and Jan Mayen Islands |
+| L201 | SJ | 21 | R1762 | site:sysselmesteren.no "desinformasjon"  Svalbard and Jan Mayen Islands |
+| L202 | GL | 20 | R1792 | site:naalakkersuisut.gl "arrangement tilladelse"  Greenland |
+| L203 | GL | 21 | R1793 | site:naalakkersuisut.gl "desinformation"  Greenland |
+| L204 | ET | 20 | R1855 | site:gov.et "ሕዝባዊ ስብሰባ"  Ethiopia |
+| L205 | ET | 5 | R1854 | site:gov.et "ንግድ ምዝገባ"  Ethiopia |
+| L206 | SO | 20 | R1859 | site:gov.so "munaasabadaha"  Somalia |
+| L207 | SO | 21 | R1860 | site:gov.so "wararka been" abuurka Somalia |
+| L208 | TZ | 20 | R1863 | site:go.tz "usalama mikusanyiko"  Tanzania |
+| L209 | CN | 19 | R1867 | site:gov.cn "建筑施工许可"  China |
+| L210 | CN | 12 | R1866 | site:gov.cn "基础设施韧性"  China |
+| L211 | MO | 21 | R1872 | site:gov.mo "謠言"  Macao |
+| L212 | MO | 19 | R1871 | site:gov.mo "建築准照"  Macao |
+| L213 | JP | 20 | R1892 | site:go.jp "イベント安全対策"  Japan |
+| L214 | JP | 29 | R1893 | site:go.jp "災害検証"  Japan |
+| L215 | MN | 20 | R1894 | site:gov.mn "олон нийтийн" арга хэмжээ Mongolia |
+| L216 | MN | 26 | R1895 | site:gov.mn "гамшгийн даатгал"  Mongolia |
+| L217 | KR | 21 | R1901 | site:go.kr "허위정보"  Republic of Korea |
+| L218 | KR | 19 | R1900 | site:go.kr "건축허가"  Republic of Korea |
+| L219 | BN | 20 | R1906 | site:gov.bn "keselamatan acara"  Brunei |
+| L220 | BN | 11 | R1905 | site:gov.bn "kereta api"  Brunei |
+| L221 | KH | 20 | R1911 | site:gov.kh "ព្រឹត្តិការណ៍"  Cambodia |
+| L222 | KH | 12 | R1910 | site:gov.kh "ហេដ្ឋារចនាសម្ព័ន្ធ"  Cambodia |
+| L223 | ID | 5 | R1913 | site:go.id "pendaftaran perusahaan"  Indonesia |
+| L224 | ID | 6 | R1914 | site:go.id "putusan pengadilan"  Indonesia |
+| L225 | LA | 20 | R1917 | site:gov.la "ການຈັດງານ"  Laos |
+| L226 | LA | 10 | R1916 | site:gov.la "ທ່າເຮືອ"  Laos |
+| L227 | MY | 20 | R1921 | site:gov.my "permit acara"  Malaysia |
+| L228 | MY | 12 | R1920 | site:gov.my "daya tahan" infrastruktur Malaysia |
+| L229 | MM | 20 | R1926 | site:gov.mm "အခမ်းအနား"  Myanmar |
+| L230 | MM | 12 | R1924 | site:gov.mm "အခြေခံအဆောက်အအုံ"  Myanmar |
+| L231 | TH | 5 | R1928 | site:go.th "จดทะเบียนธุรกิจ"  Thailand |
+| L232 | TH | 13 | R1929 | site:go.th "มลพิษสิ่งแวดล้อม"  Thailand |
+| L233 | VN | 20 | R1931 | site:gov.vn "tổ chức" sự kiện Viet Nam |
+| L234 | VN | 5 | R1930 | site:gov.vn "đăng ký" doanh nghiệp Viet Nam |
+| L235 | AF | 20 | R1934 | site:gov.af "تجمعات"  Afghanistan |
+| L236 | AF | 21 | R1935 | site:gov.af "اخبار جعلی"  Afghanistan |
+| L237 | BD | 20 | R1941 | site:gov.bd "জনসমাবেশ"  Bangladesh |
+| L238 | BD | 11 | R1940 | site:gov.bd "রেলপথ"  Bangladesh |
+| L239 | IR | 21 | R1949 | site:gov.ir "اخبار جعلی"  Iran |
+| L240 | IR | 19 | R1948 | site:gov.ir "پروانه ساختمان"  Iran |
+| L241 | NP | 20 | R1955 | site:gov.np "कार्यक्रम अनुमति"  Nepal |
+| L242 | NP | 12 | R1954 | site:gov.np "पूर्वाधार"  Nepal |
+| L243 | AM | 20 | R1960 | site:gov.am "զանգվածային միջոցառումներ"  Armenia |
+| L244 | AM | 19 | R1959 | site:gov.am "շինարարության թույլտվություն"  Armenia |
+| L245 | AZ | 20 | R1964 | site:gov.az "kütləvi tədbirlər"  Azerbaijan |
+| L246 | AZ | 12 | R1963 | site:gov.az "infrastruktur"  Azerbaijan |
+| L247 | CY | 21 | R1969 | site:gov.cy "παραπληροφόρηση"  Cyprus |
+| L248 | CY | 12 | R1968 | site:gov.cy "ανθεκτικότητα υποδομών"  Cyprus |
+| L249 | GE | 20 | R1976 | site:gov.ge "მასობრივი ღონისძიებები"  Georgia |
+| L250 | GE | 10 | R1974 | site:gov.ge "ნავსადგური"  Georgia |
+| L251 | IL | 12 | R1979 | site:gov.il "תשתיות"  Israel |
+| L252 | IL | 11 | R1978 | site:gov.il "רכבת"  Israel |
+| L253 | TR | 4 | R1981 | site:gov.tr "suç istatistikleri"  Türkiye |
+| L254 | TR | 6 | R1982 | site:gov.tr "mahkeme kararları"  Türkiye |
+| L255 | BG | 19 | R1986 | site:government.bg "разрешение строеж"  Bulgaria |
+| L256 | BG | 12 | R1985 | site:government.bg "устойчивост инфраструктура"  Bulgaria |
+| L257 | CZ | 20 | R1991 | site:gov.cz "bezpečnost akcí"  Czechia |
+| L258 | CZ | 29 | R1993 | site:gov.cz "vyhodnocení povodní"  Czechia |
+| L259 | HU | 20 | R1999 | site:gov.hu "rendezvénybiztonság"  Hungary |
+| L260 | HU | 21 | R2000 | site:gov.hu "dezinformáció"  Hungary |
+| L261 | PL | 5 | R2004 | site:gov.pl "rejestr przedsiębiorców"  Poland |
+| L262 | PL | 13 | R2005 | site:gov.pl "monitoring środowiska"  Poland |
+| L263 | MD | 20 | R2008 | site:gov.md "evenimente publice"  Moldova |
+| L264 | MD | 3 | R2006 | site:gov.md "conflicte muncă"  Moldova |
+| L265 | RO | 10 | R2009 | site:gov.ro "autoritate portuară"  Romania |
+| L266 | RO | 13 | R2010 | site:gov.ro "poluare"  Romania |
+| L267 | SK | 20 | R2014 | site:gov.sk "verejné podujatia"  Slovakia |
+| L268 | SK | 19 | R2013 | site:gov.sk "stavebné povolenie"  Slovakia |
+| L269 | UA | 20 | R2020 | site:gov.ua "масові заходи"  Ukraine |
+| L270 | UA | 29 | R2021 | site:gov.ua "оцінка наслідків" повені Ukraine |
+| L271 | EE | 20 | R2029 | site:riik.ee "avalik üritus"  Estonia |
+| L272 | EE | 21 | R2030 | site:riik.ee "desinformatsioon"  Estonia |
+| L273 | LV | 20 | R2053 | site:gov.lv "publisku pasākumu"  Latvia |
+| L274 | LV | 12 | R2051 | site:gov.lv "infrastruktūra"  Latvia |
+| L275 | LT | 21 | R2059 | site:lrv.lt "dezinformacija"  Lithuania |
+| L276 | LT | 12 | R2058 | site:lrv.lt "infrastruktūra"  Lithuania |
+| L277 | AL | 20 | R2062 | site:gov.al "leje aktivitetesh"  Albania |
+| L278 | AL | 21 | R2063 | site:gov.al "dezinformimi"  Albania |
+| L279 | AD | 21 | R2070 | site:govern.ad "desinformació"  Andorra |
+| L280 | AD | 19 | R2069 | site:govern.ad "llicència obres"  Andorra |
+| L281 | BA | 20 | R2077 | site:gov.ba "javna okupljanja"  Bosnia and Herzegovina |
+| L282 | BA | 21 | R2078 | site:gov.ba "dezinformacije"  Bosnia and Herzegovina |
+| L283 | HR | 20 | R2083 | site:gov.hr "javna okupljanja"  Croatia |
+| L284 | HR | 21 | R2084 | site:gov.hr "dezinformacije"  Croatia |
+| L285 | GR | 20 | R2088 | site:gov.gr "άδεια εκδηλώσεων"  Greece |
+| L286 | GR | 29 | R2090 | site:gov.gr "αποτίμηση καταστροφών"  Greece |
+| L287 | ME | 20 | R2093 | site:gov.me "javna okupljanja"  Montenegro |
+| L288 | ME | 29 | R2095 | site:gov.me "procjena štete"  Montenegro |
+| L289 | MK | 20 | R2099 | site:gov.mk "јавни собири"  North Macedonia |
+| L290 | MK | 3 | R2096 | site:gov.mk "работни спорови"  North Macedonia |
+| L291 | RS | 20 | R2103 | site:gov.rs "јавна окупљања"  Serbia |
+| L292 | RS | 21 | R2104 | site:gov.rs "дезинформације"  Serbia |
+| L293 | SI | 12 | R2108 | site:gov.si "infrastruktura"  Slovenia |
+| L294 | SI | 26 | R2109 | site:gov.si "zavarovanje"  Slovenia |
+
+#### Primary queries and outcomes
+
+| Query | W05 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1 | P1 | IO | 1 | "British Indian Ocean Territory" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R2 | P2 | IO | 2 | "British Indian Ocean Territory" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R3 | P3 | IO | 3 | "British Indian Ocean Territory" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R4 | P4 | IO | 4 | "British Indian Ocean Territory" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R5 | P5 | IO | 5 | "British Indian Ocean Territory" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-086-8FE23AAA076A |
+| R6 | P6 | IO | 7 | "British Indian Ocean Territory" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R7 | P7 | IO | 8 | "British Indian Ocean Territory" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R8 | P8 | IO | 11 | "British Indian Ocean Territory" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R9 | P9 | IO | 12 | "British Indian Ocean Territory" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R10 | P10 | IO | 13 | "British Indian Ocean Territory" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R11 | P11 | IO | 14 | "British Indian Ocean Territory" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R12 | P12 | IO | 15 | "British Indian Ocean Territory" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R13 | P13 | IO | 16 | "British Indian Ocean Territory" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-086-EA05BD15633D | – |
+| R14 | P14 | IO | 17 | "British Indian Ocean Territory" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R15 | P15 | IO | 19 | "British Indian Ocean Territory" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R16 | P16 | IO | 20 | "British Indian Ocean Territory" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R17 | P17 | IO | 21 | "British Indian Ocean Territory" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R18 | P18 | IO | 22 | "British Indian Ocean Territory" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R19 | P19 | IO | 24 | "British Indian Ocean Territory" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R20 | P20 | IO | 26 | "British Indian Ocean Territory" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R21 | P21 | IO | 27 | "British Indian Ocean Territory" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R22 | P22 | IO | 28 | "British Indian Ocean Territory" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R23 | P23 | IO | 29 | "British Indian Ocean Territory" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R24 | P24 | IO | 30 | "British Indian Ocean Territory" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R25 | P25 | ER | 1 | "Eritrea" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R26 | P27 | ER | 4 | "Eritrea" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-232-4065E488BE3A SP-232-49A8D9409815 SP-232-79FA0F12BBB9 SP-232-D4F730D5F282 SP-232-D9008E6A6109 | – |
+| R27 | P28 | ER | 5 | "Eritrea" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R28 | P29 | ER | 6 | "Eritrea" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R29 | P30 | ER | 7 | "Eritrea" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R30 | P32 | ER | 11 | "Eritrea" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R31 | P33 | ER | 12 | "Eritrea" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R32 | P34 | ER | 15 | "Eritrea" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R33 | P35 | ER | 19 | "Eritrea" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R34 | P36 | ER | 20 | "Eritrea" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R35 | P37 | ER | 22 | "Eritrea" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-232-46F5139D81D8 |
+| R36 | P38 | ER | 26 | "Eritrea" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R37 | P39 | ER | 27 | "Eritrea" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R38 | P40 | ER | 28 | "Eritrea" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R39 | P44 | MW | 4 | "Malawi" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-454-14B0A7262C02 SP-454-634C3C14F18C SP-454-FEC3B1C37940 | – |
+| R40 | P45 | MW | 7 | "Malawi" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-454-6B464D890409 SP-454-99C5B843A78B | – |
+| R41 | P46 | MW | 20 | "Malawi" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R42 | P48 | MU | 1 | "Mauritius" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R43 | P49 | MU | 4 | "Mauritius" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-480-1A1A89AF96A0 SP-480-6FB5ECD1495F SP-480-BE9F1DAE6E70 | – |
+| R44 | P50 | MU | 7 | "Mauritius" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-480-732D0FFD5222 | – |
+| R45 | P52 | MU | 11 | "Mauritius" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R46 | P53 | MU | 12 | "Mauritius" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-480-A4344504F065 | – |
+| R47 | P56 | MU | 20 | "Mauritius" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R48 | P57 | MU | 22 | "Mauritius" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-480-6C710E7ADC2F |
+| R49 | P58 | MU | 26 | "Mauritius" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-480-A4344504F065 | – |
+| R50 | P59 | MU | 28 | "Mauritius" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R51 | P60 | MU | 29 | "Mauritius" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-480-A4344504F065 |
+| R52 | P61 | RW | 5 | "Rwanda" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-646-1AD2A2A0D7F2 | SP-646-96AA4DF687DA |
+| R53 | P62 | RW | 7 | "Rwanda" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R54 | P63 | RW | 11 | "Rwanda" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R55 | P64 | RW | 20 | "Rwanda" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R56 | P65 | RW | 22 | "Rwanda" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-646-5EA3FE6CA941 SP-646-F62DD8A23056 |
+| R57 | P66 | SC | 1 | "Seychelles" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R58 | P67 | SC | 11 | "Seychelles" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R59 | P69 | SC | 20 | "Seychelles" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R60 | P71 | SC | 22 | "Seychelles" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-690-42892545DBA4 |
+| R61 | P72 | SC | 28 | "Seychelles" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-690-3A37A409928E |
+| R62 | P73 | SC | 30 | "Seychelles" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R63 | P74 | SS | 6 | "South Sudan" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R64 | P75 | SS | 10 | "South Sudan" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R65 | P76 | SS | 11 | "South Sudan" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R66 | P77 | SS | 12 | "South Sudan" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R67 | P78 | SS | 13 | "South Sudan" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-728-70F811986655 SP-728-7944FEA39CCF SP-728-B16B6B64946F | – |
+| R68 | P79 | SS | 17 | "South Sudan" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R69 | P80 | SS | 20 | "South Sudan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R70 | P81 | SS | 28 | "South Sudan" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R71 | P84 | UG | 12 | "Uganda" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-800-9D983FAB6C07 SP-800-A340F595CABE | – |
+| R72 | P87 | ZM | 4 | "Zambia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-894-11AA80CC1538 SP-894-6B24861EC336 SP-894-B8C9CFDBC25B | – |
+| R73 | P89 | ZM | 6 | "Zambia" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-894-10405DC62BA6 | – |
+| R74 | P91 | ZM | 12 | "Zambia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R75 | P94 | ZM | 20 | "Zambia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R76 | P95 | ZM | 22 | "Zambia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-894-2F3901CABEEB SP-894-850EB8BB19C6 |
+| R77 | P97 | ZM | 29 | "Zambia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R78 | P99 | ZW | 4 | "Zimbabwe" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-716-55DC940D687D SP-716-56EA384885B9 SP-716-BC30F6DCF0B5 SP-716-CA5A1A09A4A8 | – |
+| R79 | P100 | ZW | 5 | "Zimbabwe" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-716-3057360A39CC SP-716-5B50F03AD190 |
+| R80 | P101 | ZW | 6 | "Zimbabwe" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R81 | P102 | ZW | 12 | "Zimbabwe" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-716-2D91C4717B91 | – |
+| R82 | P103 | ZW | 13 | "Zimbabwe" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-716-28F912DF0368 SP-716-4AF9344A607C SP-716-AFAD9DA0276B SP-716-FA0FDCBFCC0A | – |
+| R83 | P104 | ZW | 19 | "Zimbabwe" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R84 | P105 | ZW | 20 | "Zimbabwe" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R85 | P106 | ZW | 21 | "Zimbabwe" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R86 | P107 | ZW | 22 | "Zimbabwe" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-716-67BE86DFD1AB SP-716-DC9D920F2E90 |
+| R87 | P109 | ZW | 28 | "Zimbabwe" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-716-2D91C4717B91 |
+| R88 | P110 | BW | 5 | "Botswana" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-072-1A8A1DBB1579 | SP-072-5962463F0C98 SP-072-A219779ED930 |
+| R89 | P111 | BW | 6 | "Botswana" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R90 | P112 | BW | 11 | "Botswana" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R91 | P113 | BW | 12 | "Botswana" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-072-7351DCDCA0E3 |
+| R92 | P114 | BW | 13 | "Botswana" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-072-20F74B742F42 SP-072-E0A7C3582463 | – |
+| R93 | P115 | BW | 16 | "Botswana" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-072-B4BEA7E0E819 | – |
+| R94 | P117 | BW | 21 | "Botswana" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R95 | P119 | BW | 26 | "Botswana" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-072-7351DCDCA0E3 |
+| R96 | P120 | BW | 29 | "Botswana" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-072-7351DCDCA0E3 |
+| R97 | P123 | SZ | 4 | "Eswatini" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-748-30FBAB8C5BCB SP-748-AB9026810D6F SP-748-B4BF14D0A90E SP-748-D1DF3EBCAD7F SP-748-D88E3EFC8A62 | – |
+| R98 | P124 | SZ | 5 | "Eswatini" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-748-32B4B7D08589 SP-748-618C79D075BF | SP-748-DC72D5848665 SP-748-E18EF85C34D6 |
+| R99 | P125 | SZ | 11 | "Eswatini" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R100 | P126 | SZ | 12 | "Eswatini" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-748-B6ACE125CBF9 |
+| R101 | P127 | SZ | 13 | "Eswatini" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-748-A694B9DEF1E8 | – |
+| R102 | P128 | SZ | 19 | "Eswatini" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R103 | P129 | SZ | 20 | "Eswatini" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R104 | P130 | SZ | 22 | "Eswatini" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-748-50DA80846273 |
+| R105 | P131 | SZ | 24 | "Eswatini" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R106 | P132 | SZ | 28 | "Eswatini" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-748-B6ACE125CBF9 |
+| R107 | P133 | SZ | 29 | "Eswatini" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-748-B6ACE125CBF9 |
+| R108 | P136 | LS | 6 | "Lesotho" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R109 | P138 | LS | 12 | "Lesotho" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R110 | P139 | LS | 13 | "Lesotho" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-426-3DEB546E487D SP-426-471105D7202F SP-426-49B9E28FA268 SP-426-B91253DF773B | – |
+| R111 | P140 | LS | 20 | "Lesotho" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R112 | P146 | NA | 5 | "Namibia" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-516-9DF4A2D3AAF6 | SP-516-183F0F57CAA5 SP-516-399989FCE8D4 |
+| R113 | P147 | NA | 6 | "Namibia" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-516-48F302A4D0A9 SP-516-9964043BB6B9 | – |
+| R114 | P150 | NA | 10 | "Namibia" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R115 | P151 | NA | 11 | "Namibia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R116 | P152 | NA | 12 | "Namibia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-516-78005C73C704 | – |
+| R117 | P153 | NA | 13 | "Namibia" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-516-A58CA2DAA82E SP-516-B6EE1E406BF2 | – |
+| R118 | P155 | NA | 16 | "Namibia" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-516-0C70E3171EB4 SP-516-F72E7E78CDDB | – |
+| R119 | P156 | NA | 19 | "Namibia" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R120 | P157 | NA | 20 | "Namibia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R121 | P158 | NA | 21 | "Namibia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R122 | P160 | NA | 28 | "Namibia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-516-78005C73C704 |
+| R123 | P161 | ZA | 5 | "South Africa" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-710-3FC02D753B9B | SP-710-124DE2C9ED30 SP-710-8246A845B5CC |
+| R124 | P162 | ZA | 6 | "South Africa" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R125 | P163 | ZA | 13 | "South Africa" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-710-5303B70EF55F SP-710-71728B8EE536 SP-710-DFDD1700E74A | – |
+| R126 | P164 | ZA | 16 | "South Africa" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-710-0F966FBB104C | – |
+| R127 | P166 | GM | 4 | "Gambia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-270-04523C9CA193 SP-270-04E931348225 | – |
+| R128 | P167 | GM | 7 | "Gambia" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R129 | P168 | GM | 11 | "Gambia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R130 | P169 | GM | 12 | "Gambia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-270-FBF6804085E4 |
+| R131 | P170 | GM | 13 | "Gambia" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-270-CF09D4F51399 | – |
+| R132 | P171 | GM | 19 | "Gambia" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R133 | P172 | GM | 20 | "Gambia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R134 | P175 | GM | 29 | "Gambia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-270-FBF6804085E4 |
+| R135 | P177 | GH | 5 | "Ghana" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-288-275E07CD8D15 SP-288-A2FD8BD90F2B |
+| R136 | P179 | GH | 12 | "Ghana" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R137 | P180 | GH | 20 | "Ghana" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R138 | P181 | GH | 26 | "Ghana" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R139 | P182 | GH | 29 | "Ghana" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R140 | P184 | LR | 6 | "Liberia" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R141 | P186 | LR | 12 | "Liberia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R142 | P187 | LR | 20 | "Liberia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R143 | P188 | LR | 26 | "Liberia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R144 | P189 | LR | 29 | "Liberia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R145 | P190 | NG | 10 | "Nigeria" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R146 | P191 | NG | 12 | "Nigeria" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R147 | P194 | SH | 3 | "Saint Helena" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R148 | P195 | SH | 8 | "Saint Helena" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R149 | P196 | SH | 11 | "Saint Helena" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R150 | P198 | SH | 20 | "Saint Helena" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R151 | P199 | SH | 21 | "Saint Helena" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R152 | P200 | SH | 22 | "Saint Helena" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R153 | P201 | SH | 26 | "Saint Helena" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R154 | P202 | SH | 27 | "Saint Helena" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R155 | P204 | SH | 29 | "Saint Helena" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R156 | P205 | SH | 30 | "Saint Helena" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R157 | P207 | SL | 3 | "Sierra Leone" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R158 | P208 | SL | 10 | "Sierra Leone" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-694-64BB86446F5D | – |
+| R159 | P209 | SL | 12 | "Sierra Leone" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-694-A653BA85293D |
+| R160 | P210 | SL | 13 | "Sierra Leone" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-694-13D152AB1E9B SP-694-3E99ED759B1D SP-694-BBFF70DECF9A | – |
+| R161 | P211 | SL | 20 | "Sierra Leone" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R162 | P215 | AI | 3 | "Anguilla" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | SP-660-F07B031304C8 | – |
+| R163 | P216 | AI | 8 | "Anguilla" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R164 | P217 | AI | 11 | "Anguilla" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R165 | P218 | AI | 12 | "Anguilla" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-660-5226416BC0D8 | – |
+| R166 | P219 | AI | 13 | "Anguilla" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R167 | P220 | AI | 16 | "Anguilla" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | – | – |
+| R168 | P221 | AI | 18 | "Anguilla" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R169 | P223 | AI | 21 | "Anguilla" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R170 | P224 | AI | 22 | "Anguilla" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R171 | P225 | AI | 25 | "Anguilla" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | SP-660-46809924DDBC SP-660-A13575E9A014 | – |
+| R172 | P226 | AI | 26 | "Anguilla" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-660-5226416BC0D8 | – |
+| R173 | P227 | AI | 27 | "Anguilla" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R174 | P228 | AI | 28 | "Anguilla" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-660-5226416BC0D8 |
+| R175 | P229 | AI | 29 | "Anguilla" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-660-5226416BC0D8 |
+| R176 | P230 | AI | 30 | "Anguilla" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R177 | P231 | AG | 1 | "Antigua and Barbuda" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R178 | P232 | AG | 4 | "Antigua and Barbuda" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-028-6DFC1146EAF2 SP-028-772FC84A206A SP-028-C2957F0F1CA3 | – |
+| R179 | P234 | AG | 11 | "Antigua and Barbuda" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R180 | P235 | AG | 12 | "Antigua and Barbuda" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-028-FF82EF7344FF |
+| R181 | P238 | AG | 21 | "Antigua and Barbuda" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R182 | P239 | AG | 22 | "Antigua and Barbuda" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R183 | P240 | AG | 27 | "Antigua and Barbuda" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R184 | P244 | BS | 5 | "Bahamas" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-044-8817281F5236 SP-044-EBB9410BFC8D |
+| R185 | P245 | BS | 10 | "Bahamas" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R186 | P246 | BS | 11 | "Bahamas" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R187 | P247 | BS | 12 | "Bahamas" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R188 | P248 | BS | 13 | "Bahamas" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-044-021613431CB7 SP-044-6167738B8BE5 SP-044-76FCF06E3760 | – |
+| R189 | P250 | BS | 20 | "Bahamas" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R190 | P251 | BS | 21 | "Bahamas" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R191 | P252 | BS | 22 | "Bahamas" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R192 | P254 | BB | 1 | "Barbados" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R193 | P255 | BB | 5 | "Barbados" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R194 | P256 | BB | 11 | "Barbados" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R195 | P258 | BB | 22 | "Barbados" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R196 | P259 | BB | 26 | "Barbados" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-052-7508FEFD475D |
+| R197 | P260 | BB | 29 | "Barbados" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-052-7508FEFD475D |
+| R198 | P261 | BB | 30 | "Barbados" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R199 | P262 | VG | 2 | "British Virgin Islands" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R200 | P263 | VG | 3 | "British Virgin Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R201 | P264 | VG | 4 | "British Virgin Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R202 | P265 | VG | 5 | "British Virgin Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-092-2794AD683F44 | – |
+| R203 | P267 | VG | 8 | "British Virgin Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R204 | P269 | VG | 11 | "British Virgin Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R205 | P270 | VG | 12 | "British Virgin Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-092-359ACD0BA43F | – |
+| R206 | P271 | VG | 13 | "British Virgin Islands" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R207 | P272 | VG | 16 | "British Virgin Islands" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | – | – |
+| R208 | P274 | VG | 20 | "British Virgin Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R209 | P275 | VG | 21 | "British Virgin Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R210 | P276 | VG | 22 | "British Virgin Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R211 | P277 | VG | 26 | "British Virgin Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-092-359ACD0BA43F | – |
+| R212 | P278 | VG | 27 | "British Virgin Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R213 | P279 | VG | 28 | "British Virgin Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-092-359ACD0BA43F |
+| R214 | P280 | VG | 29 | "British Virgin Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-092-359ACD0BA43F |
+| R215 | P281 | VG | 30 | "British Virgin Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R216 | P282 | KY | 3 | "Cayman Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R217 | P283 | KY | 5 | "Cayman Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-136-CCE226D7EBF4 | SP-136-A38D4B9AFF4E |
+| R218 | P284 | KY | 7 | "Cayman Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-136-5C6A8083630B SP-136-A2F5184B113C | – |
+| R219 | P285 | KY | 8 | "Cayman Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R220 | P287 | KY | 11 | "Cayman Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R221 | P288 | KY | 12 | "Cayman Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-136-B4C412858F6E | – |
+| R222 | P289 | KY | 14 | "Cayman Islands" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R223 | P290 | KY | 16 | "Cayman Islands" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-136-3102C792ECB7 | – |
+| R224 | P291 | KY | 20 | "Cayman Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R225 | P292 | KY | 22 | "Cayman Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R226 | P293 | KY | 26 | "Cayman Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-136-B4C412858F6E | – |
+| R227 | P294 | KY | 27 | "Cayman Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R228 | P297 | DM | 4 | "Dominica" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-212-5B66309E14B2 SP-212-DFD6954BA92E | – |
+| R229 | P298 | DM | 11 | "Dominica" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R230 | P299 | DM | 13 | "Dominica" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-212-2DA713943CD8 SP-212-8CF98F5A08EE | – |
+| R231 | P300 | DM | 20 | "Dominica" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R232 | P301 | DM | 21 | "Dominica" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R233 | P302 | DM | 22 | "Dominica" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R234 | P303 | DM | 27 | "Dominica" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R235 | P304 | DM | 28 | "Dominica" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-212-8888D975B1A6 |
+| R236 | P306 | GD | 4 | "Grenada" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-308-3930F4518F29 | – |
+| R237 | P307 | GD | 5 | "Grenada" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-308-5186D2FD3031 | SP-308-8FF03529CFC7 |
+| R238 | P308 | GD | 8 | "Grenada" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R239 | P309 | GD | 10 | "Grenada" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R240 | P310 | GD | 11 | "Grenada" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R241 | P311 | GD | 13 | "Grenada" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-308-448F09F38FBC SP-308-79C0DD2BC323 SP-308-CA48FDC5E035 SP-308-F527721B5F9F | – |
+| R242 | P312 | GD | 20 | "Grenada" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R243 | P313 | GD | 21 | "Grenada" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R244 | P315 | GD | 28 | "Grenada" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-308-13A2AE796A4D |
+| R245 | P317 | JM | 5 | "Jamaica" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-388-B5D7DC9D2B6F | SP-388-615E92993534 |
+| R246 | P319 | JM | 12 | "Jamaica" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-388-D46FB7D8BB02 | SP-388-E59CB9BC7EC0 |
+| R247 | P320 | JM | 13 | "Jamaica" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-388-03EB6AD40E4C SP-388-2E96B3A75A1F SP-388-5ADC854C6641 | – |
+| R248 | P322 | MS | 5 | "Montserrat" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R249 | P323 | MS | 11 | "Montserrat" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R250 | P324 | MS | 12 | "Montserrat" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-500-A52489E388FA | – |
+| R251 | P325 | MS | 13 | "Montserrat" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R252 | P326 | MS | 16 | "Montserrat" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | – | – |
+| R253 | P328 | MS | 20 | "Montserrat" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R254 | P329 | MS | 21 | "Montserrat" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R255 | P330 | MS | 22 | "Montserrat" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R256 | P332 | MS | 30 | "Montserrat" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R257 | P333 | KN | 1 | "Saint Kitts and Nevis" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | SP-659-BF8DF187BAF1 | – |
+| R258 | P334 | KN | 3 | "Saint Kitts and Nevis" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R259 | P335 | KN | 11 | "Saint Kitts and Nevis" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R260 | P336 | KN | 12 | "Saint Kitts and Nevis" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-659-C7CCECF7810E | – |
+| R261 | P337 | KN | 13 | "Saint Kitts and Nevis" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-659-1C7FB110DA73 SP-659-378604F7E33E SP-659-5DA54720BC6D SP-659-805A13C1ABC4 SP-659-D2155A76BF6D | – |
+| R262 | P339 | KN | 26 | "Saint Kitts and Nevis" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-659-C7CCECF7810E | – |
+| R263 | P340 | KN | 27 | "Saint Kitts and Nevis" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R264 | P343 | LC | 6 | "Saint Lucia" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R265 | P344 | LC | 11 | "Saint Lucia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R266 | P345 | LC | 12 | "Saint Lucia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-662-B1526DA9D034 SP-662-DF3024BF216C | – |
+| R267 | P350 | LC | 22 | "Saint Lucia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R268 | P351 | VC | 1 | "Saint Vincent and the Grenadines" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R269 | P353 | VC | 5 | "Saint Vincent and the Grenadines" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-670-54D128C7594F |
+| R270 | P354 | VC | 6 | "Saint Vincent and the Grenadines" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R271 | P355 | VC | 8 | "Saint Vincent and the Grenadines" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R272 | P356 | VC | 11 | "Saint Vincent and the Grenadines" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R273 | P357 | VC | 12 | "Saint Vincent and the Grenadines" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-670-D8EF6B47587C | – |
+| R274 | P358 | VC | 13 | "Saint Vincent and the Grenadines" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-670-3BBB060C77BC SP-670-4718F6F7F604 SP-670-8A00FD54A977 SP-670-F8A7FE3AA78C | – |
+| R275 | P359 | VC | 21 | "Saint Vincent and the Grenadines" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R276 | P360 | VC | 22 | "Saint Vincent and the Grenadines" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R277 | P365 | SX | 4 | "Sint Maarten" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R278 | P367 | SX | 6 | "Sint Maarten" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R279 | P369 | SX | 11 | "Sint Maarten" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R280 | P370 | SX | 12 | "Sint Maarten" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-534-B6048639BEF9 | SP-534-BDBA7DC34FEA |
+| R281 | P371 | SX | 13 | "Sint Maarten" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R282 | P372 | SX | 16 | "Sint Maarten" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-534-2A45E9CEEDC2 | – |
+| R283 | P373 | SX | 20 | "Sint Maarten" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R284 | P374 | SX | 21 | "Sint Maarten" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R285 | P375 | SX | 22 | "Sint Maarten" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R286 | P377 | SX | 27 | "Sint Maarten" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R287 | P378 | SX | 28 | "Sint Maarten" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-534-BDBA7DC34FEA |
+| R288 | P382 | TT | 11 | "Trinidad and Tobago" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R289 | P385 | TT | 18 | "Trinidad and Tobago" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R290 | P386 | TT | 20 | "Trinidad and Tobago" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R291 | P387 | TT | 21 | "Trinidad and Tobago" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R292 | P388 | TT | 22 | "Trinidad and Tobago" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-780-60455C9682C5 |
+| R293 | P389 | TT | 26 | "Trinidad and Tobago" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-780-76FDF3EB3B72 |
+| R294 | P390 | TC | 1 | "Turks and Caicos Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R295 | P391 | TC | 3 | "Turks and Caicos Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R296 | P392 | TC | 5 | "Turks and Caicos Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-796-0BDECA9F6A44 SP-796-46D386E51903 | – |
+| R297 | P393 | TC | 6 | "Turks and Caicos Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R298 | P394 | TC | 8 | "Turks and Caicos Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R299 | P395 | TC | 11 | "Turks and Caicos Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R300 | P396 | TC | 12 | "Turks and Caicos Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-796-988976BC0AAF |
+| R301 | P399 | TC | 20 | "Turks and Caicos Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R302 | P400 | TC | 22 | "Turks and Caicos Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R303 | P401 | TC | 26 | "Turks and Caicos Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-796-988976BC0AAF |
+| R304 | P403 | TC | 30 | "Turks and Caicos Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R305 | P404 | VI | 2 | "United States Virgin Islands" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R306 | P406 | VI | 6 | "United States Virgin Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R307 | P407 | VI | 7 | "United States Virgin Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R308 | P408 | VI | 8 | "United States Virgin Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R309 | P409 | VI | 11 | "United States Virgin Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R310 | P410 | VI | 12 | "United States Virgin Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R311 | P411 | VI | 17 | "United States Virgin Islands" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R312 | P413 | VI | 22 | "United States Virgin Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R313 | P414 | VI | 23 | "United States Virgin Islands" law statutes jurisdiction legislation site:loc.gov OR site:worldlii.org OR site:faolex.fao.org | – | – |
+| R314 | P415 | VI | 26 | "United States Virgin Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R315 | P416 | VI | 27 | "United States Virgin Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R316 | P417 | VI | 28 | "United States Virgin Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R317 | P418 | VI | 29 | "United States Virgin Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R318 | P421 | BZ | 5 | "Belize" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-084-25155E7082D4 SP-084-6160622176A1 | SP-084-FA150A9D4FD1 |
+| R319 | P422 | BZ | 11 | "Belize" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R320 | P424 | BZ | 20 | "Belize" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R321 | P425 | BZ | 21 | "Belize" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R322 | P426 | BZ | 22 | "Belize" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-084-077A95714FD7 |
+| R323 | P427 | BZ | 28 | "Belize" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-084-D2CCC3F4C995 |
+| R324 | P428 | FK | 1 | "Falkland Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R325 | P430 | FK | 4 | "Falkland Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R326 | P431 | FK | 7 | "Falkland Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R327 | P433 | FK | 11 | "Falkland Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R328 | P434 | FK | 12 | "Falkland Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R329 | P436 | FK | 17 | "Falkland Islands" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R330 | P437 | FK | 20 | "Falkland Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R331 | P438 | FK | 21 | "Falkland Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R332 | P439 | FK | 22 | "Falkland Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R333 | P441 | FK | 26 | "Falkland Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R334 | P442 | FK | 28 | "Falkland Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R335 | P443 | FK | 29 | "Falkland Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R336 | P444 | FK | 30 | "Falkland Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R337 | P448 | GY | 11 | "Guyana" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R338 | P449 | GY | 12 | "Guyana" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R339 | P450 | GY | 13 | "Guyana" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-328-479AD736003A SP-328-7AC867810299 SP-328-C52052EE95B5 | – |
+| R340 | P454 | GY | 26 | "Guyana" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R341 | P455 | GY | 28 | "Guyana" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R342 | P457 | GS | 1 | "South Georgia and the South Sandwich Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R343 | P458 | GS | 2 | "South Georgia and the South Sandwich Islands" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R344 | P459 | GS | 3 | "South Georgia and the South Sandwich Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R345 | P460 | GS | 5 | "South Georgia and the South Sandwich Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R346 | P461 | GS | 6 | "South Georgia and the South Sandwich Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R347 | P462 | GS | 7 | "South Georgia and the South Sandwich Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R348 | P463 | GS | 8 | "South Georgia and the South Sandwich Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R349 | P464 | GS | 11 | "South Georgia and the South Sandwich Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R350 | P465 | GS | 12 | "South Georgia and the South Sandwich Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R351 | P466 | GS | 13 | "South Georgia and the South Sandwich Islands" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R352 | P467 | GS | 15 | "South Georgia and the South Sandwich Islands" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-239-3C8F0DC40808 | – |
+| R353 | P468 | GS | 19 | "South Georgia and the South Sandwich Islands" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R354 | P469 | GS | 20 | "South Georgia and the South Sandwich Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R355 | P470 | GS | 21 | "South Georgia and the South Sandwich Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R356 | P471 | GS | 22 | "South Georgia and the South Sandwich Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R357 | P472 | GS | 26 | "South Georgia and the South Sandwich Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R358 | P473 | GS | 27 | "South Georgia and the South Sandwich Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R359 | P474 | GS | 28 | "South Georgia and the South Sandwich Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R360 | P475 | GS | 29 | "South Georgia and the South Sandwich Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R361 | P476 | GS | 30 | "South Georgia and the South Sandwich Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R362 | P477 | BM | 8 | "Bermuda" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R363 | P478 | BM | 11 | "Bermuda" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R364 | P479 | BM | 12 | "Bermuda" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R365 | P480 | BM | 16 | "Bermuda" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-060-CB1AD1B2D678 | – |
+| R366 | P482 | BM | 22 | "Bermuda" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R367 | P484 | BM | 28 | "Bermuda" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R368 | P485 | BM | 29 | "Bermuda" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R369 | P486 | CA | 6 | "Canada" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-124-654C857E36F8 | – |
+| R370 | P487 | CA | 10 | "Canada" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R371 | P489 | CA | 12 | "Canada" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-124-470EF56C3DFA | – |
+| R372 | P490 | CA | 29 | "Canada" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-124-470EF56C3DFA |
+| R373 | P491 | US | 11 | "United States" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R374 | P492 | US | 13 | "United States" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R375 | P494 | AQ | 1 | "Antarctica" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R376 | P495 | AQ | 2 | "Antarctica" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R377 | P496 | AQ | 3 | "Antarctica" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R378 | P497 | AQ | 4 | "Antarctica" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R379 | P498 | AQ | 5 | "Antarctica" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R380 | P499 | AQ | 6 | "Antarctica" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-010-7D1606964E0E | – |
+| R381 | P500 | AQ | 7 | "Antarctica" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R382 | P502 | AQ | 10 | "Antarctica" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R383 | P503 | AQ | 11 | "Antarctica" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R384 | P504 | AQ | 12 | "Antarctica" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R385 | P505 | AQ | 14 | "Antarctica" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R386 | P507 | AQ | 16 | "Antarctica" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-010-219A42787880 | – |
+| R387 | P508 | AQ | 19 | "Antarctica" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R388 | P509 | AQ | 20 | "Antarctica" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R389 | P510 | AQ | 21 | "Antarctica" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R390 | P511 | AQ | 22 | "Antarctica" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R391 | P512 | AQ | 24 | "Antarctica" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R392 | P513 | AQ | 26 | "Antarctica" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R393 | P514 | AQ | 27 | "Antarctica" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R394 | P515 | AQ | 28 | "Antarctica" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R395 | P516 | AQ | 29 | "Antarctica" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R396 | P517 | AQ | 30 | "Antarctica" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R397 | P518 | HK | 10 | "Hong Kong" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-344-998B17C52BA8 | – |
+| R398 | P520 | HK | 29 | "Hong Kong" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R399 | P522 | PH | 10 | "Philippines" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R400 | P524 | PH | 13 | "Philippines" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-608-60B382409BF4 SP-608-BCC219791A3C SP-608-D42B729B8259 SP-608-F4A8BA2296CE | – |
+| R401 | P525 | PH | 20 | "Philippines" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R402 | P526 | SG | 1 | "Singapore" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R403 | P531 | SG | 26 | "Singapore" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-702-1475EF14C38D |
+| R404 | P532 | BT | 1 | "Bhutan" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R405 | P533 | BT | 3 | "Bhutan" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | SP-064-88DE0768711E | – |
+| R406 | P535 | BT | 20 | "Bhutan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R407 | P536 | BT | 21 | "Bhutan" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R408 | P537 | BT | 26 | "Bhutan" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R409 | P538 | IN | 5 | "India" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-356-5AC6ECC77F70 SP-356-C6431E84D034 | SP-356-2DFBFB29AA7C SP-356-2F264C46DB30 SP-356-3546959E17FC SP-356-4A533E2B6596 SP-356-4F0B1F9E0122 SP-356-85384F5DC781 SP-356-A4AD8EF280F0 SP-356-C2C139CBC407 |
+| R410 | P541 | IN | 12 | "India" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-356-8BB7837D6C8F | – |
+| R411 | P542 | MV | 3 | "Maldives" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R412 | P543 | MV | 6 | "Maldives" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-462-DD448D48F4A6 | – |
+| R413 | P545 | MV | 11 | "Maldives" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R414 | P546 | MV | 13 | "Maldives" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-462-3F6A1A011A6A SP-462-6C39DFC9E405 SP-462-E75316F29F62 | – |
+| R415 | P549 | MV | 29 | "Maldives" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-462-EB688ADE9985 |
+| R416 | P550 | PK | 7 | "Pakistan" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-586-F4A1F67CACC2 | – |
+| R417 | P553 | PK | 28 | "Pakistan" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R418 | P555 | LK | 4 | "Sri Lanka" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-144-6877DAAC15C8 SP-144-D186BAF83026 | – |
+| R419 | P556 | LK | 5 | "Sri Lanka" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-144-74B22CC8BC45 SP-144-F6A1C975B78C |
+| R420 | P558 | LK | 12 | "Sri Lanka" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R421 | P559 | LK | 13 | "Sri Lanka" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-144-025C46025F83 SP-144-225C52B80640 SP-144-352968562B0D SP-144-5DD9ED725003 SP-144-9C49E21EF9A9 | – |
+| R422 | P560 | LK | 20 | "Sri Lanka" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R423 | P561 | GG | 1 | "Guernsey" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R424 | P562 | GG | 3 | "Guernsey" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R425 | P563 | GG | 4 | "Guernsey" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R426 | P564 | GG | 5 | "Guernsey" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-831-B2E6DB46E409 | SP-831-D4E9FCF9B239 SP-831-F2788AA8BA5B |
+| R427 | P566 | GG | 8 | "Guernsey" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R428 | P567 | GG | 11 | "Guernsey" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R429 | P568 | GG | 12 | "Guernsey" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R430 | P569 | GG | 14 | "Guernsey" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R431 | P570 | GG | 15 | "Guernsey" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R432 | P571 | GG | 16 | "Guernsey" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-831-572A83F3F837 | – |
+| R433 | P572 | GG | 17 | "Guernsey" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R434 | P573 | GG | 18 | "Guernsey" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R435 | P574 | GG | 19 | "Guernsey" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | SP-831-A8962C1FAE47 | – |
+| R436 | P575 | GG | 20 | "Guernsey" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R437 | P576 | GG | 21 | "Guernsey" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R438 | P577 | GG | 22 | "Guernsey" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R439 | P578 | GG | 24 | "Guernsey" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | SP-831-AFE77B47EF0D SP-831-D7BB04A653AA | – |
+| R440 | P579 | GG | 25 | "Guernsey" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | SP-831-48B84A5E6FDD | – |
+| R441 | P580 | GG | 26 | "Guernsey" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R442 | P581 | GG | 28 | "Guernsey" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R443 | P582 | GG | 29 | "Guernsey" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R444 | P583 | GG | 30 | "Guernsey" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R445 | P584 | IE | 4 | "Ireland" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-372-09DDEBB0DE4D SP-372-5FFAE1B0DC3A | – |
+| R446 | P585 | IE | 6 | "Ireland" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R447 | P589 | IE | 12 | "Ireland" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-372-BABB66F1DC10 |
+| R448 | P590 | IE | 13 | "Ireland" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-372-3BD01803A9A6 SP-372-45F54962A06D | – |
+| R449 | P592 | IE | 19 | "Ireland" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R450 | P593 | IE | 22 | "Ireland" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-372-6C0F9AB8220E |
+| R451 | P596 | IE | 26 | "Ireland" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-372-BABB66F1DC10 |
+| R452 | P597 | IE | 29 | "Ireland" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-372-BABB66F1DC10 |
+| R453 | P598 | IM | 1 | "Isle of Man" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R454 | P600 | IM | 6 | "Isle of Man" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R455 | P601 | IM | 8 | "Isle of Man" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R456 | P603 | IM | 15 | "Isle of Man" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R457 | P604 | IM | 18 | "Isle of Man" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R458 | P605 | IM | 21 | "Isle of Man" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R459 | P606 | IM | 22 | "Isle of Man" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R460 | P608 | IM | 26 | "Isle of Man" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R461 | P609 | IM | 28 | "Isle of Man" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R462 | P610 | IM | 29 | "Isle of Man" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R463 | P611 | JE | 1 | "Jersey" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R464 | P612 | JE | 2 | "Jersey" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R465 | P613 | JE | 3 | "Jersey" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R466 | P614 | JE | 5 | "Jersey" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-832-1EF7A97CBE0D SP-832-E2FA9B612BC7 |
+| R467 | P615 | JE | 6 | "Jersey" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R468 | P616 | JE | 8 | "Jersey" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R469 | P617 | JE | 10 | "Jersey" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R470 | P623 | JE | 22 | "Jersey" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R471 | P624 | JE | 26 | "Jersey" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R472 | P627 | GB | 5 | "United Kingdom" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-826-9535EC74604A SP-826-9CD0A6037F32 | SP-826-306ED128BD9E SP-826-38B069A44C16 SP-826-40417E2878E2 SP-826-B531D814643A SP-826-BCAB0539CDB1 SP-826-F0485ADE7494 |
+| R473 | P628 | GB | 8 | "United Kingdom" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R474 | P629 | GB | 16 | "United Kingdom" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-826-53B262119B7E | – |
+| R475 | P632 | GB | 26 | "United Kingdom" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-826-CC68CD64A6B6 | – |
+| R476 | P635 | GI | 4 | "Gibraltar" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R477 | P636 | GI | 7 | "Gibraltar" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-292-653193A81EFC SP-292-CA590FBBC7C3 SP-292-EF2FD97DDC03 SP-292-F902E490C1EB | – |
+| R478 | P638 | GI | 11 | "Gibraltar" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R479 | P639 | GI | 12 | "Gibraltar" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R480 | P640 | GI | 15 | "Gibraltar" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R481 | P641 | GI | 17 | "Gibraltar" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R482 | P642 | GI | 20 | "Gibraltar" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R483 | P643 | GI | 22 | "Gibraltar" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R484 | P644 | GI | 26 | "Gibraltar" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R485 | P647 | GI | 29 | "Gibraltar" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R486 | P648 | GI | 30 | "Gibraltar" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R487 | P651 | MT | 10 | "Malta" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R488 | P652 | MT | 11 | "Malta" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R489 | P653 | MT | 12 | "Malta" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R490 | P654 | MT | 26 | "Malta" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R491 | P655 | MT | 29 | "Malta" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R492 | P656 | AU | 1 | "Australia" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | SP-036-99554CDB1C7C | – |
+| R493 | P657 | AU | 10 | "Australia" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R494 | P660 | AU | 26 | "Australia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R495 | P661 | AU | 29 | "Australia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R496 | P662 | CX | 1 | "Christmas Island" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R497 | P663 | CX | 4 | "Christmas Island" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R498 | P664 | CX | 5 | "Christmas Island" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R499 | P665 | CX | 6 | "Christmas Island" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R500 | P666 | CX | 7 | "Christmas Island" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R501 | P667 | CX | 8 | "Christmas Island" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R502 | P669 | CX | 11 | "Christmas Island" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R503 | P670 | CX | 12 | "Christmas Island" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R504 | P672 | CX | 14 | "Christmas Island" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R505 | P673 | CX | 20 | "Christmas Island" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R506 | P674 | CX | 21 | "Christmas Island" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R507 | P675 | CX | 22 | "Christmas Island" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R508 | P677 | CX | 26 | "Christmas Island" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R509 | P678 | CX | 27 | "Christmas Island" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R510 | P680 | CX | 30 | "Christmas Island" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R511 | P681 | CC | 4 | "Cocos (Keeling) Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R512 | P682 | CC | 5 | "Cocos (Keeling) Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R513 | P683 | CC | 6 | "Cocos (Keeling) Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R514 | P684 | CC | 7 | "Cocos (Keeling) Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R515 | P685 | CC | 8 | "Cocos (Keeling) Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R516 | P687 | CC | 11 | "Cocos (Keeling) Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R517 | P688 | CC | 12 | "Cocos (Keeling) Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R518 | P689 | CC | 13 | "Cocos (Keeling) Islands" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R519 | P690 | CC | 14 | "Cocos (Keeling) Islands" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R520 | P691 | CC | 16 | "Cocos (Keeling) Islands" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-166-471C67AF717E | – |
+| R521 | P692 | CC | 19 | "Cocos (Keeling) Islands" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R522 | P693 | CC | 20 | "Cocos (Keeling) Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R523 | P694 | CC | 21 | "Cocos (Keeling) Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R524 | P695 | CC | 22 | "Cocos (Keeling) Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R525 | P696 | CC | 26 | "Cocos (Keeling) Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R526 | P697 | CC | 27 | "Cocos (Keeling) Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R527 | P699 | CC | 30 | "Cocos (Keeling) Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R528 | P700 | HM | 1 | "Heard Island and McDonald Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R529 | P701 | HM | 2 | "Heard Island and McDonald Islands" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R530 | P702 | HM | 3 | "Heard Island and McDonald Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R531 | P703 | HM | 4 | "Heard Island and McDonald Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R532 | P704 | HM | 5 | "Heard Island and McDonald Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R533 | P705 | HM | 6 | "Heard Island and McDonald Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R534 | P706 | HM | 7 | "Heard Island and McDonald Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R535 | P707 | HM | 8 | "Heard Island and McDonald Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R536 | P708 | HM | 10 | "Heard Island and McDonald Islands" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R537 | P709 | HM | 11 | "Heard Island and McDonald Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R538 | P710 | HM | 12 | "Heard Island and McDonald Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R539 | P711 | HM | 15 | "Heard Island and McDonald Islands" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R540 | P712 | HM | 16 | "Heard Island and McDonald Islands" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-334-DDB5529DF4CA | – |
+| R541 | P713 | HM | 17 | "Heard Island and McDonald Islands" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R542 | P714 | HM | 18 | "Heard Island and McDonald Islands" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R543 | P715 | HM | 19 | "Heard Island and McDonald Islands" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R544 | P716 | HM | 20 | "Heard Island and McDonald Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R545 | P717 | HM | 21 | "Heard Island and McDonald Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R546 | P718 | HM | 22 | "Heard Island and McDonald Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R547 | P719 | HM | 24 | "Heard Island and McDonald Islands" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R548 | P720 | HM | 26 | "Heard Island and McDonald Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R549 | P721 | HM | 27 | "Heard Island and McDonald Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R550 | P722 | HM | 28 | "Heard Island and McDonald Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R551 | P723 | HM | 29 | "Heard Island and McDonald Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R552 | P724 | HM | 30 | "Heard Island and McDonald Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R553 | P725 | NZ | 5 | "New Zealand" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-554-154B90E8DA08 SP-554-32A067FEB43A SP-554-6912AC950352 SP-554-6C0E224A5A63 | SP-554-5A3219D89157 |
+| R554 | P726 | NZ | 10 | "New Zealand" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R555 | P727 | NZ | 11 | "New Zealand" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R556 | P729 | NF | 1 | "Norfolk Island" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R557 | P730 | NF | 3 | "Norfolk Island" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R558 | P731 | NF | 4 | "Norfolk Island" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R559 | P732 | NF | 5 | "Norfolk Island" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R560 | P733 | NF | 7 | "Norfolk Island" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R561 | P734 | NF | 8 | "Norfolk Island" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R562 | P736 | NF | 11 | "Norfolk Island" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R563 | P737 | NF | 12 | "Norfolk Island" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-574-D9F54751202C |
+| R564 | P738 | NF | 17 | "Norfolk Island" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R565 | P740 | NF | 21 | "Norfolk Island" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R566 | P741 | NF | 22 | "Norfolk Island" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R567 | P742 | NF | 26 | "Norfolk Island" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-574-D9F54751202C |
+| R568 | P743 | NF | 29 | "Norfolk Island" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-574-D9F54751202C |
+| R569 | P744 | NF | 30 | "Norfolk Island" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R570 | P747 | FJ | 11 | "Fiji" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R571 | P748 | FJ | 20 | "Fiji" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R572 | P749 | FJ | 22 | "Fiji" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-242-51AACD4C21C0 |
+| R573 | P751 | PG | 10 | "Papua New Guinea" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R574 | P752 | PG | 13 | "Papua New Guinea" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-598-2E895BF8AAC5 SP-598-62FB7ABBA645 | – |
+| R575 | P753 | PG | 19 | "Papua New Guinea" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R576 | P754 | PG | 20 | "Papua New Guinea" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R577 | P757 | SB | 6 | "Solomon Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R578 | P758 | SB | 7 | "Solomon Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-090-02F62A51FF92 SP-090-83A3B26C2468 | – |
+| R579 | P760 | SB | 11 | "Solomon Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R580 | P762 | SB | 20 | "Solomon Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R581 | P763 | SB | 28 | "Solomon Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-090-10373D00203F |
+| R582 | P766 | VU | 4 | "Vanuatu" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-548-1E98BCF09B57 SP-548-3C555533EC65 SP-548-C7B12E3DADEC | – |
+| R583 | P767 | VU | 5 | "Vanuatu" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-548-755868767326 | – |
+| R584 | P768 | VU | 10 | "Vanuatu" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-548-30FB1A1F4256 | – |
+| R585 | P769 | VU | 11 | "Vanuatu" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R586 | P770 | VU | 16 | "Vanuatu" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-548-0B0EC54989A0 SP-548-81092B3FC031 SP-548-AF33E895CF33 | – |
+| R587 | P771 | VU | 20 | "Vanuatu" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R588 | P772 | VU | 22 | "Vanuatu" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R589 | P773 | GU | 1 | "Guam" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R590 | P774 | GU | 3 | "Guam" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R591 | P775 | GU | 5 | "Guam" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-316-9296A95654DA | SP-316-352AA932EA9B SP-316-5E7DB93356C7 |
+| R592 | P776 | GU | 7 | "Guam" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R593 | P777 | GU | 8 | "Guam" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R594 | P778 | GU | 10 | "Guam" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R595 | P779 | GU | 11 | "Guam" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R596 | P780 | GU | 12 | "Guam" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-316-89BA03A9169E |
+| R597 | P781 | GU | 16 | "Guam" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-316-85D21A07DFF1 | – |
+| R598 | P782 | GU | 17 | "Guam" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R599 | P783 | GU | 20 | "Guam" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R600 | P784 | GU | 21 | "Guam" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R601 | P785 | GU | 22 | "Guam" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R602 | P786 | GU | 26 | "Guam" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-316-89BA03A9169E |
+| R603 | P787 | GU | 29 | "Guam" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-316-89BA03A9169E |
+| R604 | P788 | GU | 30 | "Guam" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R605 | P790 | KI | 7 | "Kiribati" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R606 | P791 | KI | 11 | "Kiribati" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R607 | P792 | KI | 13 | "Kiribati" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-296-155CBC76E2BF SP-296-210FE1A1E1AC | – |
+| R608 | P793 | KI | 17 | "Kiribati" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R609 | P794 | KI | 20 | "Kiribati" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R610 | P795 | KI | 21 | "Kiribati" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R611 | P796 | KI | 22 | "Kiribati" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R612 | P798 | KI | 28 | "Kiribati" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R613 | P799 | MH | 1 | "Marshall Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R614 | P801 | MH | 4 | "Marshall Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-584-7678922B185D SP-584-8C595C923028 SP-584-F0E0DDF193D6 | – |
+| R615 | P802 | MH | 5 | "Marshall Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-584-5D95FE4E7F86 | SP-584-1AA7E4D810EB |
+| R616 | P804 | MH | 11 | "Marshall Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R617 | P806 | MH | 17 | "Marshall Islands" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R618 | P807 | MH | 19 | "Marshall Islands" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R619 | P808 | MH | 20 | "Marshall Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R620 | P809 | MH | 21 | "Marshall Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R621 | P810 | MH | 22 | "Marshall Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R622 | P811 | MH | 27 | "Marshall Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R623 | P812 | MH | 28 | "Marshall Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-584-E29F0EAD4E17 |
+| R624 | P813 | FM | 3 | "Micronesia" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R625 | P814 | FM | 4 | "Micronesia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-583-3B82EADB8A55 SP-583-7537FB829BA5 SP-583-A60EBFBEB9D8 | – |
+| R626 | P815 | FM | 5 | "Micronesia" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-583-72986DDA2B73 | SP-583-8337CBE4F41C |
+| R627 | P816 | FM | 6 | "Micronesia" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R628 | P818 | FM | 8 | "Micronesia" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | SP-583-1E060B80A52C SP-583-21DE617FDE57 | – |
+| R629 | P819 | FM | 11 | "Micronesia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R630 | P820 | FM | 12 | "Micronesia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R631 | P821 | FM | 17 | "Micronesia" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R632 | P822 | FM | 19 | "Micronesia" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R633 | P823 | FM | 20 | "Micronesia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R634 | P824 | FM | 21 | "Micronesia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R635 | P825 | FM | 22 | "Micronesia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R636 | P826 | FM | 26 | "Micronesia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R637 | P827 | FM | 27 | "Micronesia" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R638 | P828 | FM | 28 | "Micronesia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R639 | P830 | NR | 3 | "Nauru" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R640 | P832 | NR | 11 | "Nauru" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R641 | P833 | NR | 12 | "Nauru" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-520-74209F65BCE6 |
+| R642 | P834 | NR | 13 | "Nauru" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-520-6E04F37C2B40 SP-520-A946B6887165 SP-520-AFDB579DF8C1 | – |
+| R643 | P835 | NR | 20 | "Nauru" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R644 | P836 | NR | 21 | "Nauru" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R645 | P837 | NR | 22 | "Nauru" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R646 | P838 | NR | 26 | "Nauru" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-520-74209F65BCE6 |
+| R647 | P839 | NR | 27 | "Nauru" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R648 | P840 | NR | 28 | "Nauru" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-520-74209F65BCE6 |
+| R649 | P841 | NR | 29 | "Nauru" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-520-74209F65BCE6 |
+| R650 | P843 | MP | 1 | "Northern Mariana Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R651 | P844 | MP | 3 | "Northern Mariana Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R652 | P845 | MP | 4 | "Northern Mariana Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R653 | P847 | MP | 7 | "Northern Mariana Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R654 | P848 | MP | 8 | "Northern Mariana Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R655 | P849 | MP | 11 | "Northern Mariana Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R656 | P850 | MP | 12 | "Northern Mariana Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R657 | P851 | MP | 14 | "Northern Mariana Islands" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R658 | P854 | MP | 20 | "Northern Mariana Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R659 | P855 | MP | 21 | "Northern Mariana Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R660 | P856 | MP | 22 | "Northern Mariana Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R661 | P858 | MP | 24 | "Northern Mariana Islands" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R662 | P859 | MP | 26 | "Northern Mariana Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R663 | P860 | MP | 27 | "Northern Mariana Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R664 | P861 | MP | 28 | "Northern Mariana Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R665 | P862 | MP | 30 | "Northern Mariana Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R666 | P863 | PW | 1 | "Palau" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R667 | P864 | PW | 3 | "Palau" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R668 | P865 | PW | 5 | "Palau" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R669 | P867 | PW | 11 | "Palau" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R670 | P868 | PW | 12 | "Palau" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R671 | P870 | PW | 19 | "Palau" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R672 | P871 | PW | 20 | "Palau" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R673 | P872 | PW | 21 | "Palau" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R674 | P873 | PW | 22 | "Palau" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R675 | P875 | PW | 26 | "Palau" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R676 | P876 | PW | 27 | "Palau" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R677 | P877 | PW | 28 | "Palau" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R678 | P879 | UM | 1 | "United States Minor Outlying Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R679 | P880 | UM | 2 | "United States Minor Outlying Islands" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R680 | P881 | UM | 3 | "United States Minor Outlying Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R681 | P882 | UM | 4 | "United States Minor Outlying Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R682 | P883 | UM | 5 | "United States Minor Outlying Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R683 | P884 | UM | 6 | "United States Minor Outlying Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R684 | P885 | UM | 7 | "United States Minor Outlying Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R685 | P886 | UM | 8 | "United States Minor Outlying Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R686 | P887 | UM | 11 | "United States Minor Outlying Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R687 | P888 | UM | 12 | "United States Minor Outlying Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R688 | P889 | UM | 14 | "United States Minor Outlying Islands" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R689 | P890 | UM | 15 | "United States Minor Outlying Islands" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R690 | P891 | UM | 16 | "United States Minor Outlying Islands" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | – | – |
+| R691 | P892 | UM | 18 | "United States Minor Outlying Islands" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R692 | P893 | UM | 19 | "United States Minor Outlying Islands" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R693 | P894 | UM | 20 | "United States Minor Outlying Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R694 | P895 | UM | 21 | "United States Minor Outlying Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R695 | P896 | UM | 22 | "United States Minor Outlying Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R696 | P897 | UM | 23 | "United States Minor Outlying Islands" law statutes jurisdiction legislation site:loc.gov OR site:worldlii.org OR site:faolex.fao.org | – | – |
+| R697 | P898 | UM | 24 | "United States Minor Outlying Islands" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R698 | P899 | UM | 25 | "United States Minor Outlying Islands" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | – | – |
+| R699 | P900 | UM | 26 | "United States Minor Outlying Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R700 | P901 | UM | 27 | "United States Minor Outlying Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R701 | P902 | UM | 28 | "United States Minor Outlying Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R702 | P903 | UM | 30 | "United States Minor Outlying Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R703 | P904 | AS | 1 | "American Samoa" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R704 | P906 | AS | 3 | "American Samoa" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R705 | P907 | AS | 4 | "American Samoa" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R706 | P908 | AS | 5 | "American Samoa" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R707 | P909 | AS | 7 | "American Samoa" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R708 | P910 | AS | 8 | "American Samoa" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R709 | P911 | AS | 11 | "American Samoa" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R710 | P912 | AS | 12 | "American Samoa" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R711 | P913 | AS | 13 | "American Samoa" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-016-05A8F975199A SP-016-A3E115B1DF0C | – |
+| R712 | P914 | AS | 16 | "American Samoa" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-016-4B415DD4D2FF | – |
+| R713 | P915 | AS | 17 | "American Samoa" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R714 | P916 | AS | 18 | "American Samoa" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R715 | P917 | AS | 19 | "American Samoa" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R716 | P918 | AS | 20 | "American Samoa" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R717 | P919 | AS | 21 | "American Samoa" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R718 | P920 | AS | 22 | "American Samoa" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R719 | P922 | AS | 26 | "American Samoa" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R720 | P923 | AS | 27 | "American Samoa" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R721 | P924 | AS | 28 | "American Samoa" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R722 | P926 | AS | 30 | "American Samoa" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R723 | P928 | CK | 3 | "Cook Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R724 | P929 | CK | 4 | "Cook Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R725 | P930 | CK | 7 | "Cook Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-184-29E1ABF30DD5 SP-184-5C4717907CB8 SP-184-5EA7B3CE9527 SP-184-C238CEFAD4FD SP-184-F37707057881 | – |
+| R726 | P931 | CK | 11 | "Cook Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R727 | P933 | CK | 20 | "Cook Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R728 | P934 | CK | 22 | "Cook Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R729 | P936 | CK | 29 | "Cook Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-184-1F84385C8945 |
+| R730 | P937 | NU | 1 | "Niue" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R731 | P938 | NU | 3 | "Niue" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R732 | P939 | NU | 4 | "Niue" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R733 | P940 | NU | 6 | "Niue" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R734 | P941 | NU | 11 | "Niue" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R735 | P942 | NU | 12 | "Niue" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-570-38336C219FA8 |
+| R736 | P944 | NU | 20 | "Niue" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R737 | P945 | NU | 21 | "Niue" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R738 | P946 | NU | 22 | "Niue" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R739 | P947 | NU | 26 | "Niue" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-570-38336C219FA8 |
+| R740 | P948 | NU | 27 | "Niue" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R741 | P949 | NU | 28 | "Niue" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-570-38336C219FA8 |
+| R742 | P950 | NU | 29 | "Niue" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-570-38336C219FA8 |
+| R743 | P951 | PN | 1 | "Pitcairn" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R744 | P952 | PN | 2 | "Pitcairn" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R745 | P953 | PN | 3 | "Pitcairn" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R746 | P954 | PN | 4 | "Pitcairn" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R747 | P955 | PN | 5 | "Pitcairn" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R748 | P956 | PN | 7 | "Pitcairn" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R749 | P957 | PN | 8 | "Pitcairn" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R750 | P958 | PN | 11 | "Pitcairn" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R751 | P959 | PN | 12 | "Pitcairn" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R752 | P960 | PN | 13 | "Pitcairn" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R753 | P961 | PN | 15 | "Pitcairn" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R754 | P962 | PN | 16 | "Pitcairn" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-612-6A930E9554CC | – |
+| R755 | P963 | PN | 18 | "Pitcairn" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R756 | P964 | PN | 19 | "Pitcairn" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R757 | P965 | PN | 20 | "Pitcairn" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R758 | P966 | PN | 21 | "Pitcairn" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R759 | P967 | PN | 22 | "Pitcairn" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R760 | P969 | PN | 26 | "Pitcairn" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R761 | P970 | PN | 27 | "Pitcairn" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R762 | P971 | PN | 28 | "Pitcairn" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R763 | P972 | PN | 29 | "Pitcairn" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R764 | P973 | PN | 30 | "Pitcairn" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R765 | P974 | WS | 3 | "Samoa" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R766 | P975 | WS | 4 | "Samoa" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-882-48523F4F01D2 SP-882-674F1605A5E7 SP-882-811A96B07D96 | – |
+| R767 | P976 | WS | 11 | "Samoa" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R768 | P978 | WS | 13 | "Samoa" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-882-0EB95240E83A SP-882-1B78BB7CE763 SP-882-394E61F5019C | – |
+| R769 | P980 | WS | 22 | "Samoa" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-882-61907B068545 |
+| R770 | P981 | WS | 28 | "Samoa" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-882-DDBBBFDEB47D |
+| R771 | P982 | TK | 3 | "Tokelau" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R772 | P983 | TK | 4 | "Tokelau" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R773 | P984 | TK | 5 | "Tokelau" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-554-5A3219D89157 |
+| R774 | P985 | TK | 7 | "Tokelau" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R775 | P986 | TK | 11 | "Tokelau" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R776 | P987 | TK | 12 | "Tokelau" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | DX-772-27EC8F1461B |
+| R777 | P988 | TK | 13 | "Tokelau" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R778 | P989 | TK | 20 | "Tokelau" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R779 | P990 | TK | 21 | "Tokelau" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R780 | P991 | TK | 22 | "Tokelau" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R781 | P992 | TK | 26 | "Tokelau" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | DX-772-27EC8F1461B |
+| R782 | P993 | TK | 27 | "Tokelau" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R783 | P994 | TK | 28 | "Tokelau" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | DX-772-27EC8F1461B |
+| R784 | P995 | TK | 29 | "Tokelau" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | DX-772-27EC8F1461B |
+| R785 | P996 | TK | 30 | "Tokelau" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R786 | P997 | TO | 1 | "Tonga" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | SP-776-38E2FD52AD97 | – |
+| R787 | P999 | TO | 4 | "Tonga" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-776-59FE461168B3 SP-776-BBFE64DB3E99 SP-776-ED3C1B6C132B | – |
+| R788 | P1000 | TO | 7 | "Tonga" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-776-A12D153F6E92 | – |
+| R789 | P1001 | TO | 11 | "Tonga" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R790 | P1002 | TO | 13 | "Tonga" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-776-0050D1D33F5B SP-776-12BAB368CB3D SP-776-676C41143D59 SP-776-685F809B5A71 | – |
+| R791 | P1003 | TO | 18 | "Tonga" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R792 | P1004 | TO | 20 | "Tonga" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R793 | P1006 | TO | 22 | "Tonga" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-776-515F24AB7432 |
+| R794 | P1007 | TO | 27 | "Tonga" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R795 | P1008 | TO | 28 | "Tonga" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-776-175AE2802AD1 |
+| R796 | P1009 | TV | 3 | "Tuvalu" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R797 | P1010 | TV | 4 | "Tuvalu" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-798-60A9F8C7DF7E SP-798-90B202B3A30F SP-798-B84A595283A9 SP-798-C92E51F1CBDF | – |
+| R798 | P1011 | TV | 5 | "Tuvalu" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R799 | P1013 | TV | 11 | "Tuvalu" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R800 | P1014 | TV | 12 | "Tuvalu" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-798-47DD743D695E |
+| R801 | P1015 | TV | 19 | "Tuvalu" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R802 | P1016 | TV | 20 | "Tuvalu" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R803 | P1017 | TV | 21 | "Tuvalu" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R804 | P1018 | TV | 22 | "Tuvalu" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R805 | P1019 | TV | 26 | "Tuvalu" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-798-47DD743D695E |
+| R806 | P1020 | TV | 27 | "Tuvalu" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R807 | P1021 | TV | 28 | "Tuvalu" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-798-47DD743D695E |
+| R808 | P1022 | TV | 29 | "Tuvalu" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-798-47DD743D695E |
+| R809 | P1025 | DZ | 4 | "Algeria" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-012-A03404B0849A SP-012-C52B8C67B453 SP-012-F3A9D6E2EC0C | – |
+| R810 | P1026 | DZ | 12 | "Algeria" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R811 | P1027 | DZ | 13 | "Algeria" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-012-65E781B88E43 SP-012-C69DFB7A83D6 | – |
+| R812 | P1028 | DZ | 19 | "Algeria" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R813 | P1029 | DZ | 20 | "Algeria" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R814 | P1030 | DZ | 21 | "Algeria" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R815 | P1031 | DZ | 22 | "Algeria" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-012-2E1DD09C3D5F |
+| R816 | P1033 | DZ | 28 | "Algeria" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R817 | P1034 | DZ | 29 | "Algeria" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R818 | P1038 | MA | 10 | "Morocco" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R819 | P1040 | MA | 12 | "Morocco" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-504-715714AA3BC9 | – |
+| R820 | P1041 | MA | 20 | "Morocco" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R821 | P1044 | MA | 29 | "Morocco" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-504-715714AA3BC9 |
+| R822 | P1045 | TN | 4 | "Tunisia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-788-0B26937C93F3 SP-788-4A9AF0B1DF1A SP-788-9BE73FB8BB00 SP-788-CE20397A8D0B | – |
+| R823 | P1046 | TN | 6 | "Tunisia" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R824 | P1048 | TN | 10 | "Tunisia" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R825 | P1050 | TN | 12 | "Tunisia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R826 | P1052 | TN | 21 | "Tunisia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R827 | P1054 | TN | 24 | "Tunisia" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R828 | P1055 | TN | 28 | "Tunisia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R829 | P1056 | TN | 29 | "Tunisia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R830 | P1057 | BI | 3 | "Burundi" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R831 | P1058 | BI | 5 | "Burundi" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-108-D02BC3B83D1F | SP-108-C7D7B0A73490 |
+| R832 | P1059 | BI | 20 | "Burundi" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R833 | P1061 | BI | 26 | "Burundi" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-108-A0BC8488583D | – |
+| R834 | P1062 | BI | 28 | "Burundi" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-108-A0BC8488583D |
+| R835 | P1064 | KM | 4 | "Comoros" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-174-3745656EBE29 SP-174-4DDE0B80EBF0 SP-174-95CD9AAEC5C5 SP-174-F60B195FF54A | – |
+| R836 | P1065 | KM | 11 | "Comoros" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R837 | P1066 | KM | 13 | "Comoros" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-174-477A53505021 SP-174-81D66DF3C47C | – |
+| R838 | P1068 | KM | 19 | "Comoros" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R839 | P1069 | KM | 20 | "Comoros" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R840 | P1070 | KM | 21 | "Comoros" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R841 | P1071 | KM | 22 | "Comoros" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-174-DF01E7A480F8 |
+| R842 | P1072 | KM | 26 | "Comoros" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-174-1571DC5FD1E5 | – |
+| R843 | P1073 | KM | 27 | "Comoros" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R844 | P1074 | KM | 28 | "Comoros" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R845 | P1075 | KM | 29 | "Comoros" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | SP-174-6E1775E4788E | SP-174-1571DC5FD1E5 |
+| R846 | P1077 | DJ | 1 | "Djibouti" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R847 | P1078 | DJ | 3 | "Djibouti" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R848 | P1079 | DJ | 4 | "Djibouti" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-262-7D55B7EB87C5 | – |
+| R849 | P1080 | DJ | 7 | "Djibouti" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R850 | P1082 | DJ | 13 | "Djibouti" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-262-E5CD148578E0 SP-262-FDF00DB98EBA | – |
+| R851 | P1083 | DJ | 20 | "Djibouti" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R852 | P1084 | DJ | 21 | "Djibouti" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R853 | P1085 | DJ | 22 | "Djibouti" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R854 | P1087 | DJ | 26 | "Djibouti" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-262-1DD873AC77CD | – |
+| R855 | P1088 | DJ | 28 | "Djibouti" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-262-1DD873AC77CD |
+| R856 | P1089 | TF | 1 | "French Southern Territories" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R857 | P1090 | TF | 2 | "French Southern Territories" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R858 | P1091 | TF | 3 | "French Southern Territories" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R859 | P1092 | TF | 4 | "French Southern Territories" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R860 | P1093 | TF | 5 | "French Southern Territories" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R861 | P1094 | TF | 6 | "French Southern Territories" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R862 | P1095 | TF | 7 | "French Southern Territories" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R863 | P1096 | TF | 8 | "French Southern Territories" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R864 | P1097 | TF | 11 | "French Southern Territories" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R865 | P1098 | TF | 12 | "French Southern Territories" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R866 | P1099 | TF | 13 | "French Southern Territories" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R867 | P1100 | TF | 14 | "French Southern Territories" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R868 | P1101 | TF | 16 | "French Southern Territories" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-260-6F4F90C9F3A9 | – |
+| R869 | P1102 | TF | 18 | "French Southern Territories" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R870 | P1103 | TF | 19 | "French Southern Territories" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R871 | P1104 | TF | 20 | "French Southern Territories" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R872 | P1105 | TF | 21 | "French Southern Territories" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R873 | P1106 | TF | 22 | "French Southern Territories" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R874 | P1107 | TF | 26 | "French Southern Territories" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R875 | P1108 | TF | 27 | "French Southern Territories" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R876 | P1109 | TF | 28 | "French Southern Territories" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R877 | P1110 | TF | 29 | "French Southern Territories" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R878 | P1111 | TF | 30 | "French Southern Territories" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R879 | P1113 | MG | 4 | "Madagascar" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-450-B92324A9E28A SP-450-F81B4AEFD5F2 | – |
+| R880 | P1114 | MG | 5 | "Madagascar" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-450-3C21944C719F |
+| R881 | P1117 | MG | 13 | "Madagascar" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-450-4F128FD2999D SP-450-807FE86ADAAF SP-450-822152335CDF SP-450-D25C60D89183 | – |
+| R882 | P1118 | MG | 19 | "Madagascar" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R883 | P1119 | MG | 20 | "Madagascar" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R884 | P1120 | MG | 21 | "Madagascar" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R885 | P1123 | YT | 1 | "Mayotte" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R886 | P1124 | YT | 3 | "Mayotte" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R887 | P1125 | YT | 4 | "Mayotte" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R888 | P1126 | YT | 5 | "Mayotte" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-250-B83C2ED7CC96 | – |
+| R889 | P1127 | YT | 6 | "Mayotte" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R890 | P1128 | YT | 7 | "Mayotte" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R891 | P1129 | YT | 8 | "Mayotte" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R892 | P1130 | YT | 11 | "Mayotte" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R893 | P1131 | YT | 12 | "Mayotte" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-175-FEA156B8DF09 | – |
+| R894 | P1132 | YT | 14 | "Mayotte" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R895 | P1133 | YT | 15 | "Mayotte" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-175-FEA156B8DF09 | – |
+| R896 | P1134 | YT | 16 | "Mayotte" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-175-C18924820FA6 | – |
+| R897 | P1135 | YT | 17 | "Mayotte" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R898 | P1136 | YT | 19 | "Mayotte" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R899 | P1138 | YT | 22 | "Mayotte" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R900 | P1141 | YT | 26 | "Mayotte" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-175-FEA156B8DF09 | – |
+| R901 | P1142 | YT | 27 | "Mayotte" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R902 | P1143 | YT | 28 | "Mayotte" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-175-FEA156B8DF09 |
+| R903 | P1144 | YT | 29 | "Mayotte" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-175-FEA156B8DF09 |
+| R904 | P1145 | YT | 30 | "Mayotte" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R905 | P1146 | RE | 3 | "Réunion" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R906 | P1147 | RE | 4 | "Réunion" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R907 | P1148 | RE | 5 | "Réunion" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-250-B83C2ED7CC96 | – |
+| R908 | P1149 | RE | 6 | "Réunion" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R909 | P1150 | RE | 7 | "Réunion" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R910 | P1151 | RE | 8 | "Réunion" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R911 | P1152 | RE | 11 | "Réunion" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R912 | P1153 | RE | 12 | "Réunion" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-638-5EFD801535B1 | – |
+| R913 | P1154 | RE | 14 | "Réunion" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R914 | P1156 | RE | 21 | "Réunion" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R915 | P1157 | RE | 22 | "Réunion" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R916 | P1158 | RE | 23 | "Réunion" law statutes jurisdiction legislation site:loc.gov OR site:worldlii.org OR site:faolex.fao.org | – | – |
+| R917 | P1159 | RE | 25 | "Réunion" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | – | – |
+| R918 | P1160 | RE | 26 | "Réunion" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-638-5EFD801535B1 | – |
+| R919 | P1161 | RE | 28 | "Réunion" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-638-5EFD801535B1 |
+| R920 | P1162 | RE | 29 | "Réunion" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-638-5EFD801535B1 |
+| R921 | P1165 | CM | 7 | "Cameroon" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-120-190F56FB47B2 SP-120-EB41A165FE43 | – |
+| R922 | P1167 | CM | 10 | "Cameroon" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-120-FF112EFE279F | – |
+| R923 | P1169 | CM | 13 | "Cameroon" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-120-0B32F9AA2EA4 SP-120-D8D754A4CEC8 SP-120-E0B44ABD42BC | – |
+| R924 | P1170 | CM | 20 | "Cameroon" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R925 | P1172 | CM | 27 | "Cameroon" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R926 | P1173 | CM | 28 | "Cameroon" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R927 | P1175 | CF | 4 | "Central African Republic" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-140-0C7B13747111 SP-140-1AC31ED08F4A SP-140-779F14F63166 | – |
+| R928 | P1176 | CF | 11 | "Central African Republic" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R929 | P1177 | CF | 12 | "Central African Republic" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-140-03B403B4DE1E |
+| R930 | P1178 | CF | 13 | "Central African Republic" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-140-4037B99A86BA SP-140-5DA99BAC458B SP-140-6EE3298ECA32 SP-140-D312E8ED3436 SP-140-D77E54070ECE SP-140-EAE4C6ED8027 | – |
+| R931 | P1179 | CF | 15 | "Central African Republic" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-140-03B403B4DE1E | – |
+| R932 | P1180 | CF | 20 | "Central African Republic" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R933 | P1181 | CF | 21 | "Central African Republic" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R934 | P1182 | CF | 22 | "Central African Republic" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-140-087C78FF3541 |
+| R935 | P1184 | CF | 26 | "Central African Republic" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-140-03B403B4DE1E | – |
+| R936 | P1185 | CF | 28 | "Central African Republic" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-140-03B403B4DE1E |
+| R937 | P1187 | TD | 3 | "Chad" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R938 | P1188 | TD | 4 | "Chad" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-148-6D75B10D9F06 SP-148-A5C56F116582 | – |
+| R939 | P1190 | TD | 11 | "Chad" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R940 | P1191 | TD | 13 | "Chad" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-148-33050AA292D1 SP-148-99F35B364232 | – |
+| R941 | P1192 | TD | 19 | "Chad" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R942 | P1193 | TD | 20 | "Chad" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R943 | P1194 | TD | 21 | "Chad" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R944 | P1195 | TD | 22 | "Chad" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-148-F568515B27CD |
+| R945 | P1196 | TD | 27 | "Chad" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R946 | P1197 | TD | 28 | "Chad" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-148-25427FB89C55 |
+| R947 | P1198 | TD | 29 | "Chad" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-148-25427FB89C55 |
+| R948 | P1199 | CG | 1 | "Congo" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R949 | P1201 | CG | 4 | "Congo" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-178-11ECFF28D04C SP-178-39B4DD902D6E | – |
+| R950 | P1202 | CG | 6 | "Congo" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R951 | P1203 | CG | 8 | "Congo" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R952 | P1204 | CG | 12 | "Congo" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R953 | P1205 | CG | 20 | "Congo" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R954 | P1206 | CG | 21 | "Congo" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R955 | P1207 | CG | 22 | "Congo" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-178-FA4F26B48931 |
+| R956 | P1208 | CG | 24 | "Congo" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | SP-178-018938902E8A | – |
+| R957 | P1209 | CG | 26 | "Congo" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R958 | P1210 | CG | 28 | "Congo" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R959 | P1211 | CG | 29 | "Congo" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R960 | P1212 | CD | 3 | "Democratic Republic of the Congo" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R961 | P1213 | CD | 4 | "Democratic Republic of the Congo" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-180-EB1A950165FC | – |
+| R962 | P1214 | CD | 5 | "Democratic Republic of the Congo" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-180-BB4C684B34A4 |
+| R963 | P1216 | CD | 10 | "Democratic Republic of the Congo" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R964 | P1217 | CD | 12 | "Democratic Republic of the Congo" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R965 | P1219 | CD | 20 | "Democratic Republic of the Congo" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R966 | P1221 | CD | 26 | "Democratic Republic of the Congo" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R967 | P1222 | CD | 28 | "Democratic Republic of the Congo" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R968 | P1223 | GA | 4 | "Gabon" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-266-44328F95C9BF SP-266-507085751A80 SP-266-8A46A88C5C52 SP-266-ACCC3CA3B0ED | – |
+| R969 | P1224 | GA | 5 | "Gabon" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-226-A60E5732A446 |
+| R970 | P1225 | GA | 6 | "Gabon" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R971 | P1226 | GA | 7 | "Gabon" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-266-43B4E9C1F2CB | – |
+| R972 | P1227 | GA | 8 | "Gabon" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R973 | P1228 | GA | 13 | "Gabon" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-266-545F86A46E41 SP-266-E626CCE94B3C SP-266-FEFCB3F01891 | – |
+| R974 | P1229 | GA | 15 | "Gabon" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-266-A6F94CDBFFCA | – |
+| R975 | P1230 | GA | 16 | "Gabon" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-266-DB0732BB168B | – |
+| R976 | P1231 | GA | 19 | "Gabon" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R977 | P1232 | GA | 20 | "Gabon" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R978 | P1233 | GA | 21 | "Gabon" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R979 | P1234 | GA | 26 | "Gabon" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-266-A6F94CDBFFCA | – |
+| R980 | P1235 | GA | 29 | "Gabon" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-266-A6F94CDBFFCA |
+| R981 | P1236 | BJ | 4 | "Benin" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-204-DAD04BDA0D2D SP-204-F19D35743EB0 | – |
+| R982 | P1237 | BJ | 5 | "Benin" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-204-130C3C149DC9 |
+| R983 | P1238 | BJ | 7 | "Benin" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R984 | P1239 | BJ | 11 | "Benin" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R985 | P1240 | BJ | 20 | "Benin" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R986 | P1241 | BJ | 21 | "Benin" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R987 | P1242 | BJ | 22 | "Benin" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-204-14ED9B679E26 |
+| R988 | P1243 | BJ | 26 | "Benin" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-204-4A9A9FA3D616 |
+| R989 | P1244 | BJ | 28 | "Benin" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-204-4A9A9FA3D616 |
+| R990 | P1246 | BF | 1 | "Burkina Faso" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | SP-854-98E6217E4485 | – |
+| R991 | P1247 | BF | 4 | "Burkina Faso" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-854-9B0232BDB7CD SP-854-9F4F95D5CE08 SP-854-D7FAA9ECDDD2 SP-854-F481DCF796A4 | – |
+| R992 | P1248 | BF | 5 | "Burkina Faso" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-204-130C3C149DC9 |
+| R993 | P1249 | BF | 7 | "Burkina Faso" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-854-FF3E46CCF1A9 | – |
+| R994 | P1250 | BF | 8 | "Burkina Faso" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | SP-854-64E6B08DE7AD | – |
+| R995 | P1251 | BF | 10 | "Burkina Faso" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-854-62C7BA179980 | – |
+| R996 | P1252 | BF | 11 | "Burkina Faso" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | SP-854-7F0E911195D0 | – |
+| R997 | P1253 | BF | 13 | "Burkina Faso" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-854-383DCFAF3FA0 SP-854-65161536F4A5 SP-854-D68F41330F03 | – |
+| R998 | P1254 | BF | 16 | "Burkina Faso" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-854-05719DC7757A SP-854-5DE44C367C95 | – |
+| R999 | P1255 | BF | 20 | "Burkina Faso" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1000 | P1256 | BF | 22 | "Burkina Faso" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-854-0FE68AA12DB0 |
+| R1001 | P1257 | BF | 26 | "Burkina Faso" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1002 | P1259 | CI | 4 | "Côte d'Ivoire" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1003 | P1261 | CI | 7 | "Côte d'Ivoire" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1004 | P1263 | CI | 13 | "Côte d'Ivoire" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-384-9BC28E3BEAF0 SP-384-ABD895112F39 | – |
+| R1005 | P1264 | CI | 20 | "Côte d'Ivoire" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1006 | P1265 | CI | 22 | "Côte d'Ivoire" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-384-ECA3EDCC8942 |
+| R1007 | P1266 | CI | 26 | "Côte d'Ivoire" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-384-60F74D8C0784 | – |
+| R1008 | P1267 | CI | 28 | "Côte d'Ivoire" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-384-60F74D8C0784 |
+| R1009 | P1269 | GN | 1 | "Guinea" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1010 | P1270 | GN | 4 | "Guinea" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-324-247E91F7FBDC SP-324-A6554DAA838A SP-324-DB8F28BEA1B2 SP-324-E068B88AF1BA SP-324-E1A3EABB6F1B | – |
+| R1011 | P1271 | GN | 5 | "Guinea" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-324-53A85DC32947 |
+| R1012 | P1272 | GN | 6 | "Guinea" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1013 | P1274 | GN | 11 | "Guinea" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1014 | P1275 | GN | 20 | "Guinea" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1015 | P1277 | GN | 22 | "Guinea" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-324-617FA8D2CE65 |
+| R1016 | P1278 | GN | 26 | "Guinea" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-324-43CD6BD2D634 | – |
+| R1017 | P1279 | GN | 28 | "Guinea" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-324-43CD6BD2D634 |
+| R1018 | P1280 | GN | 29 | "Guinea" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-324-43CD6BD2D634 |
+| R1019 | P1282 | ML | 5 | "Mali" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-204-130C3C149DC9 |
+| R1020 | P1283 | ML | 6 | "Mali" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1021 | P1285 | ML | 10 | "Mali" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-466-1EE7BCFFB0E1 | – |
+| R1022 | P1287 | ML | 13 | "Mali" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-466-75E05B0161C8 SP-466-D9B53104966C | – |
+| R1023 | P1288 | ML | 20 | "Mali" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1024 | P1289 | ML | 21 | "Mali" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1025 | P1290 | ML | 22 | "Mali" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-466-B6FD795B62AE |
+| R1026 | P1292 | ML | 26 | "Mali" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-466-3C943EA6EC7A | – |
+| R1027 | P1293 | ML | 28 | "Mali" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1028 | P1296 | NE | 5 | "Niger" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-204-130C3C149DC9 |
+| R1029 | P1297 | NE | 6 | "Niger" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1030 | P1298 | NE | 7 | "Niger" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1031 | P1299 | NE | 11 | "Niger" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1032 | P1300 | NE | 12 | "Niger" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-562-5B694B25659D | – |
+| R1033 | P1301 | NE | 13 | "Niger" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-562-4B83480DEA15 SP-562-750BC6DF462E SP-562-A2C8C90AF5D5 SP-562-E972A141F669 SP-562-EB682FD03809 | – |
+| R1034 | P1303 | NE | 20 | "Niger" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1035 | P1304 | NE | 22 | "Niger" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-562-BFEC6F88A985 |
+| R1036 | P1305 | NE | 28 | "Niger" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1037 | P1306 | NE | 29 | "Niger" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-562-5B694B25659D |
+| R1038 | P1307 | SN | 4 | "Senegal" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-686-5978F8E4B656 SP-686-96F2B78B6988 SP-686-AFB4884C0A5C | – |
+| R1039 | P1308 | SN | 5 | "Senegal" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-686-B517A61D21F5 | SP-204-130C3C149DC9 |
+| R1040 | P1311 | SN | 11 | "Senegal" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1041 | P1312 | SN | 19 | "Senegal" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1042 | P1313 | SN | 20 | "Senegal" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1043 | P1314 | SN | 21 | "Senegal" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1044 | P1315 | SN | 22 | "Senegal" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-686-AD2EABFC261B |
+| R1045 | P1316 | SN | 24 | "Senegal" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1046 | P1318 | SN | 28 | "Senegal" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-686-19E9EB3BA566 |
+| R1047 | P1320 | TG | 1 | "Togo" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1048 | P1321 | TG | 3 | "Togo" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1049 | P1322 | TG | 4 | "Togo" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-768-FF70ACBA3F8A | – |
+| R1050 | P1323 | TG | 5 | "Togo" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-768-C28C09D7655C | SP-204-130C3C149DC9 SP-768-1FFBFF1560E6 |
+| R1051 | P1324 | TG | 6 | "Togo" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1052 | P1325 | TG | 12 | "Togo" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-768-1FDA4F1AC1FA | – |
+| R1053 | P1326 | TG | 20 | "Togo" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1054 | P1327 | TG | 21 | "Togo" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1055 | P1328 | TG | 22 | "Togo" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-768-27FD922803C4 |
+| R1056 | P1329 | TG | 26 | "Togo" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-768-1FDA4F1AC1FA | – |
+| R1057 | P1330 | TG | 28 | "Togo" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-768-1FDA4F1AC1FA |
+| R1058 | P1332 | GP | 1 | "Guadeloupe" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1059 | P1333 | GP | 4 | "Guadeloupe" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1060 | P1334 | GP | 6 | "Guadeloupe" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1061 | P1335 | GP | 7 | "Guadeloupe" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1062 | P1336 | GP | 8 | "Guadeloupe" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1063 | P1337 | GP | 11 | "Guadeloupe" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1064 | P1338 | GP | 12 | "Guadeloupe" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-312-1190040D149E | – |
+| R1065 | P1339 | GP | 16 | "Guadeloupe" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-312-BCEF8A15AE48 | – |
+| R1066 | P1340 | GP | 18 | "Guadeloupe" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1067 | P1341 | GP | 19 | "Guadeloupe" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1068 | P1342 | GP | 22 | "Guadeloupe" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1069 | P1344 | GP | 25 | "Guadeloupe" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | SP-312-0FF8C3BD6A45 SP-312-224DE6B43B80 SP-312-6816B53AE8FA | – |
+| R1070 | P1345 | GP | 26 | "Guadeloupe" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-312-1190040D149E | – |
+| R1071 | P1346 | GP | 27 | "Guadeloupe" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1072 | P1348 | GP | 29 | "Guadeloupe" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-312-1190040D149E |
+| R1073 | P1349 | GP | 30 | "Guadeloupe" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1074 | P1352 | HT | 4 | "Haiti" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-332-6051A1C6A046 SP-332-8FDA3369F609 | – |
+| R1075 | P1353 | HT | 6 | "Haiti" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1076 | P1355 | HT | 11 | "Haiti" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1077 | P1356 | HT | 20 | "Haiti" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1078 | P1357 | HT | 21 | "Haiti" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | SP-332-28801C48C9A1 | – |
+| R1079 | P1358 | HT | 22 | "Haiti" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1080 | P1360 | HT | 27 | "Haiti" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1081 | P1361 | HT | 28 | "Haiti" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1082 | P1363 | MQ | 3 | "Martinique" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1083 | P1364 | MQ | 4 | "Martinique" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1084 | P1365 | MQ | 5 | "Martinique" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-250-B83C2ED7CC96 | – |
+| R1085 | P1366 | MQ | 6 | "Martinique" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1086 | P1367 | MQ | 7 | "Martinique" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1087 | P1368 | MQ | 8 | "Martinique" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1088 | P1369 | MQ | 11 | "Martinique" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1089 | P1370 | MQ | 12 | "Martinique" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-474-A4307A22E728 | – |
+| R1090 | P1372 | MQ | 16 | "Martinique" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-474-1A5C4DFA4EE3 SP-474-C6B8327E838B | – |
+| R1091 | P1373 | MQ | 17 | "Martinique" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1092 | P1374 | MQ | 18 | "Martinique" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1093 | P1375 | MQ | 19 | "Martinique" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1094 | P1376 | MQ | 20 | "Martinique" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1095 | P1377 | MQ | 21 | "Martinique" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1096 | P1378 | MQ | 22 | "Martinique" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1097 | P1380 | MQ | 26 | "Martinique" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-474-A4307A22E728 | – |
+| R1098 | P1381 | MQ | 27 | "Martinique" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1099 | P1382 | MQ | 28 | "Martinique" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-474-A4307A22E728 |
+| R1100 | P1383 | MQ | 29 | "Martinique" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-474-A4307A22E728 |
+| R1101 | P1384 | MQ | 30 | "Martinique" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1102 | P1385 | BL | 1 | "Saint Barthélemy" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1103 | P1387 | BL | 4 | "Saint Barthélemy" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1104 | P1388 | BL | 5 | "Saint Barthélemy" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-250-B83C2ED7CC96 | – |
+| R1105 | P1390 | BL | 7 | "Saint Barthélemy" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1106 | P1391 | BL | 8 | "Saint Barthélemy" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1107 | P1392 | BL | 11 | "Saint Barthélemy" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1108 | P1393 | BL | 12 | "Saint Barthélemy" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-652-8E2FECD0AAC0 | – |
+| R1109 | P1394 | BL | 13 | "Saint Barthélemy" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1110 | P1395 | BL | 14 | "Saint Barthélemy" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1111 | P1396 | BL | 16 | "Saint Barthélemy" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-652-5D66E9C47359 SP-652-BCFC3D47AAFE | – |
+| R1112 | P1397 | BL | 17 | "Saint Barthélemy" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1113 | P1398 | BL | 18 | "Saint Barthélemy" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1114 | P1399 | BL | 19 | "Saint Barthélemy" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1115 | P1401 | BL | 21 | "Saint Barthélemy" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1116 | P1402 | BL | 22 | "Saint Barthélemy" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1117 | P1403 | BL | 23 | "Saint Barthélemy" law statutes jurisdiction legislation site:loc.gov OR site:worldlii.org OR site:faolex.fao.org | – | – |
+| R1118 | P1404 | BL | 24 | "Saint Barthélemy" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1119 | P1406 | BL | 26 | "Saint Barthélemy" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-652-8E2FECD0AAC0 | – |
+| R1120 | P1407 | BL | 27 | "Saint Barthélemy" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1121 | P1408 | BL | 28 | "Saint Barthélemy" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-652-8E2FECD0AAC0 |
+| R1122 | P1409 | BL | 29 | "Saint Barthélemy" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-652-8E2FECD0AAC0 |
+| R1123 | P1410 | BL | 30 | "Saint Barthélemy" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1124 | P1411 | MF | 1 | "Saint Martin" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1125 | P1412 | MF | 3 | "Saint Martin" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1126 | P1413 | MF | 4 | "Saint Martin" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1127 | P1414 | MF | 5 | "Saint Martin" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-250-B83C2ED7CC96 | – |
+| R1128 | P1415 | MF | 6 | "Saint Martin" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1129 | P1416 | MF | 7 | "Saint Martin" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1130 | P1417 | MF | 8 | "Saint Martin" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1131 | P1418 | MF | 11 | "Saint Martin" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1132 | P1419 | MF | 14 | "Saint Martin" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1133 | P1420 | MF | 16 | "Saint Martin" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-663-4EDD37407276 SP-663-C0D1227AE841 | – |
+| R1134 | P1421 | MF | 17 | "Saint Martin" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1135 | P1422 | MF | 18 | "Saint Martin" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1136 | P1423 | MF | 19 | "Saint Martin" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1137 | P1425 | MF | 21 | "Saint Martin" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1138 | P1426 | MF | 22 | "Saint Martin" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1139 | P1427 | MF | 23 | "Saint Martin" law statutes jurisdiction legislation site:loc.gov OR site:worldlii.org OR site:faolex.fao.org | – | – |
+| R1140 | P1428 | MF | 24 | "Saint Martin" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | SP-663-77A4F35F3F8D | – |
+| R1141 | P1429 | MF | 26 | "Saint Martin" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-663-A766D28CF53E | – |
+| R1142 | P1430 | MF | 27 | "Saint Martin" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1143 | P1432 | MF | 30 | "Saint Martin" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1144 | P1433 | GF | 1 | "French Guiana" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1145 | P1434 | GF | 3 | "French Guiana" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1146 | P1435 | GF | 4 | "French Guiana" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1147 | P1436 | GF | 6 | "French Guiana" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1148 | P1437 | GF | 7 | "French Guiana" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1149 | P1438 | GF | 8 | "French Guiana" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1150 | P1439 | GF | 11 | "French Guiana" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1151 | P1440 | GF | 14 | "French Guiana" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1152 | P1442 | GF | 19 | "French Guiana" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1153 | P1444 | GF | 21 | "French Guiana" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1154 | P1445 | GF | 22 | "French Guiana" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1155 | P1447 | GF | 26 | "French Guiana" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-254-40B41AB188C7 | – |
+| R1156 | P1448 | GF | 27 | "French Guiana" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1157 | P1449 | GF | 28 | "French Guiana" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-254-40B41AB188C7 |
+| R1158 | P1450 | GF | 29 | "French Guiana" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-254-40B41AB188C7 |
+| R1159 | P1451 | PM | 3 | "Saint Pierre and Miquelon" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1160 | P1452 | PM | 4 | "Saint Pierre and Miquelon" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1161 | P1453 | PM | 5 | "Saint Pierre and Miquelon" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-250-B83C2ED7CC96 | – |
+| R1162 | P1454 | PM | 6 | "Saint Pierre and Miquelon" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1163 | P1455 | PM | 7 | "Saint Pierre and Miquelon" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1164 | P1456 | PM | 8 | "Saint Pierre and Miquelon" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1165 | P1457 | PM | 11 | "Saint Pierre and Miquelon" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1166 | P1458 | PM | 12 | "Saint Pierre and Miquelon" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1167 | P1459 | PM | 14 | "Saint Pierre and Miquelon" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1168 | P1460 | PM | 15 | "Saint Pierre and Miquelon" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R1169 | P1461 | PM | 16 | "Saint Pierre and Miquelon" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-666-F6EEAF07A3A7 | – |
+| R1170 | P1463 | PM | 21 | "Saint Pierre and Miquelon" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1171 | P1464 | PM | 22 | "Saint Pierre and Miquelon" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1172 | P1465 | PM | 23 | "Saint Pierre and Miquelon" law statutes jurisdiction legislation site:loc.gov OR site:worldlii.org OR site:faolex.fao.org | – | – |
+| R1173 | P1466 | PM | 25 | "Saint Pierre and Miquelon" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | – | – |
+| R1174 | P1467 | PM | 26 | "Saint Pierre and Miquelon" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1175 | P1468 | PM | 29 | "Saint Pierre and Miquelon" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1176 | P1469 | PM | 30 | "Saint Pierre and Miquelon" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1177 | P1472 | BE | 10 | "Belgium" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1178 | P1473 | BE | 12 | "Belgium" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-056-43ACED08EA4A |
+| R1179 | P1474 | BE | 19 | "Belgium" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1180 | P1475 | BE | 22 | "Belgium" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-056-6340D8E6F9A0 |
+| R1181 | P1476 | BE | 26 | "Belgium" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-056-43ACED08EA4A |
+| R1182 | P1477 | BE | 28 | "Belgium" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-056-43ACED08EA4A |
+| R1183 | P1478 | BE | 29 | "Belgium" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-056-43ACED08EA4A |
+| R1184 | P1479 | FR | 5 | "France" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-250-21A594067898 SP-250-B83C2ED7CC96 | SP-250-E3F0929495B0 |
+| R1185 | P1483 | LU | 12 | "Luxembourg" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-442-62D9FC5DD555 |
+| R1186 | P1484 | LU | 16 | "Luxembourg" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-442-1409E857968A | – |
+| R1187 | P1485 | LU | 22 | "Luxembourg" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-442-444DE89640C0 |
+| R1188 | P1486 | LU | 26 | "Luxembourg" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-442-62D9FC5DD555 |
+| R1189 | P1487 | LU | 28 | "Luxembourg" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-442-62D9FC5DD555 |
+| R1190 | P1488 | LU | 29 | "Luxembourg" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-442-62D9FC5DD555 |
+| R1191 | P1489 | MC | 4 | "Monaco" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-492-B10AFD13A097 SP-492-F8778424B517 | – |
+| R1192 | P1490 | MC | 5 | "Monaco" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-492-A5D074E92C84 |
+| R1193 | P1492 | MC | 7 | "Monaco" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-492-C684165282F6 | – |
+| R1194 | P1493 | MC | 8 | "Monaco" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1195 | P1494 | MC | 11 | "Monaco" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1196 | P1495 | MC | 12 | "Monaco" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-492-65C794D7A48E | – |
+| R1197 | P1496 | MC | 13 | "Monaco" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-492-13EA5FA9B286 SP-492-16ACDB1F8BD0 SP-492-D3276E318C08 | – |
+| R1198 | P1497 | MC | 15 | "Monaco" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-492-65C794D7A48E | – |
+| R1199 | P1498 | MC | 17 | "Monaco" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1200 | P1499 | MC | 19 | "Monaco" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1201 | P1500 | MC | 20 | "Monaco" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1202 | P1505 | MC | 26 | "Monaco" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-492-65C794D7A48E | – |
+| R1203 | P1506 | MC | 27 | "Monaco" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1204 | P1507 | MC | 28 | "Monaco" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-492-65C794D7A48E |
+| R1205 | P1508 | MC | 29 | "Monaco" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-492-65C794D7A48E |
+| R1206 | P1509 | NC | 4 | "New Caledonia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1207 | P1510 | NC | 7 | "New Caledonia" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1208 | P1512 | NC | 11 | "New Caledonia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1209 | P1513 | NC | 12 | "New Caledonia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-540-E6DA5EF2BC46 |
+| R1210 | P1514 | NC | 14 | "New Caledonia" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | SP-540-8C0C5EDE601B | – |
+| R1211 | P1515 | NC | 19 | "New Caledonia" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1212 | P1517 | NC | 21 | "New Caledonia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1213 | P1518 | NC | 22 | "New Caledonia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1214 | P1519 | NC | 24 | "New Caledonia" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1215 | P1520 | NC | 26 | "New Caledonia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-540-E6DA5EF2BC46 |
+| R1216 | P1521 | NC | 27 | "New Caledonia" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1217 | P1522 | NC | 29 | "New Caledonia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-540-E6DA5EF2BC46 |
+| R1218 | P1523 | NC | 30 | "New Caledonia" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1219 | P1526 | PF | 4 | "French Polynesia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1220 | P1527 | PF | 6 | "French Polynesia" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1221 | P1528 | PF | 7 | "French Polynesia" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1222 | P1530 | PF | 11 | "French Polynesia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1223 | P1531 | PF | 12 | "French Polynesia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-258-F92D0637F427 |
+| R1224 | P1532 | PF | 15 | "French Polynesia" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-258-F92D0637F427 | – |
+| R1225 | P1534 | PF | 21 | "French Polynesia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1226 | P1535 | PF | 22 | "French Polynesia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1227 | P1536 | PF | 26 | "French Polynesia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-258-F92D0637F427 |
+| R1228 | P1537 | PF | 28 | "French Polynesia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-258-F92D0637F427 |
+| R1229 | P1538 | PF | 29 | "French Polynesia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-258-F92D0637F427 |
+| R1230 | P1539 | PF | 30 | "French Polynesia" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1231 | P1540 | WF | 1 | "Wallis and Futuna Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1232 | P1541 | WF | 3 | "Wallis and Futuna Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1233 | P1542 | WF | 4 | "Wallis and Futuna Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1234 | P1543 | WF | 5 | "Wallis and Futuna Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-250-B83C2ED7CC96 | – |
+| R1235 | P1544 | WF | 6 | "Wallis and Futuna Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1236 | P1545 | WF | 7 | "Wallis and Futuna Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1237 | P1547 | WF | 11 | "Wallis and Futuna Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1238 | P1548 | WF | 13 | "Wallis and Futuna Islands" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1239 | P1549 | WF | 14 | "Wallis and Futuna Islands" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1240 | P1550 | WF | 20 | "Wallis and Futuna Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1241 | P1551 | WF | 21 | "Wallis and Futuna Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1242 | P1552 | WF | 22 | "Wallis and Futuna Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1243 | P1553 | WF | 26 | "Wallis and Futuna Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-876-A9D04EA3342E |
+| R1244 | P1554 | WF | 27 | "Wallis and Futuna Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1245 | P1555 | WF | 29 | "Wallis and Futuna Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-876-A9D04EA3342E |
+| R1246 | P1556 | WF | 30 | "Wallis and Futuna Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1247 | P1557 | GQ | 1 | "Equatorial Guinea" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1248 | P1558 | GQ | 4 | "Equatorial Guinea" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-226-4C35CA3F1F64 SP-226-4E1BD7802AFD SP-226-7942FF7BFB17 SP-226-E78896E46A80 | – |
+| R1249 | P1559 | GQ | 5 | "Equatorial Guinea" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-226-A60E5732A446 |
+| R1250 | P1560 | GQ | 11 | "Equatorial Guinea" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1251 | P1561 | GQ | 12 | "Equatorial Guinea" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1252 | P1562 | GQ | 13 | "Equatorial Guinea" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-226-305B0B3B1319 SP-226-7F3867A11711 | – |
+| R1253 | P1564 | GQ | 17 | "Equatorial Guinea" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1254 | P1565 | GQ | 19 | "Equatorial Guinea" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1255 | P1566 | GQ | 20 | "Equatorial Guinea" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1256 | P1567 | GQ | 21 | "Equatorial Guinea" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1257 | P1568 | GQ | 22 | "Equatorial Guinea" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-226-BE80ED60AF34 |
+| R1258 | P1570 | GQ | 26 | "Equatorial Guinea" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1259 | P1571 | GQ | 27 | "Equatorial Guinea" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1260 | P1572 | GQ | 28 | "Equatorial Guinea" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1261 | P1573 | GQ | 29 | "Equatorial Guinea" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1262 | P1576 | CU | 3 | "Cuba" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1263 | P1577 | CU | 4 | "Cuba" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-192-0AD03E23D40F SP-192-D8F58A9A9059 | – |
+| R1264 | P1578 | CU | 5 | "Cuba" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-192-7CF54ED9E6B4 | SP-192-1AD2FC5A141C |
+| R1265 | P1579 | CU | 6 | "Cuba" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1266 | P1580 | CU | 7 | "Cuba" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1267 | P1581 | CU | 10 | "Cuba" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1268 | P1582 | CU | 11 | "Cuba" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1269 | P1584 | CU | 19 | "Cuba" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1270 | P1585 | CU | 20 | "Cuba" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1271 | P1586 | CU | 21 | "Cuba" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1272 | P1587 | CU | 22 | "Cuba" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-192-132D391ADD5D |
+| R1273 | P1588 | CU | 26 | "Cuba" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-192-F76D613749CF |
+| R1274 | P1589 | CU | 27 | "Cuba" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1275 | P1590 | CU | 28 | "Cuba" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-192-F76D613749CF |
+| R1276 | P1591 | CU | 29 | "Cuba" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | SP-192-14E5C72C972C | SP-192-F76D613749CF |
+| R1277 | P1593 | DO | 11 | "Dominican Republic" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1278 | P1594 | DO | 12 | "Dominican Republic" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-214-D451D08B4E0A |
+| R1279 | P1595 | DO | 20 | "Dominican Republic" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1280 | P1596 | DO | 24 | "Dominican Republic" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1281 | P1598 | DO | 29 | "Dominican Republic" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-214-D451D08B4E0A |
+| R1282 | P1599 | PR | 5 | "Puerto Rico" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-316-352AA932EA9B SP-316-5E7DB93356C7 SP-630-49CE4AB262F3 |
+| R1283 | P1600 | PR | 7 | "Puerto Rico" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1284 | P1601 | PR | 8 | "Puerto Rico" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1285 | P1602 | PR | 11 | "Puerto Rico" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1286 | P1603 | PR | 20 | "Puerto Rico" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1287 | P1604 | PR | 21 | "Puerto Rico" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1288 | P1606 | CR | 1 | "Costa Rica" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1289 | P1607 | CR | 5 | "Costa Rica" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-188-4A841F6B36E8 SP-188-60DA5D83E17D |
+| R1290 | P1609 | CR | 10 | "Costa Rica" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1291 | P1610 | CR | 11 | "Costa Rica" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1292 | P1613 | CR | 26 | "Costa Rica" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-188-AFF0AC9B1E21 SP-188-D94B001D96A4 | – |
+| R1293 | P1614 | SV | 4 | "El Salvador" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1294 | P1615 | SV | 5 | "El Salvador" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-222-FB1E38DEBF77 |
+| R1295 | P1616 | SV | 7 | "El Salvador" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1296 | P1618 | SV | 11 | "El Salvador" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1297 | P1619 | SV | 12 | "El Salvador" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-222-4FF5DFF949B8 SP-222-8FA336DE68C2 SP-222-C1F4EEF91D61 | – |
+| R1298 | P1620 | SV | 21 | "El Salvador" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1299 | P1621 | SV | 22 | "El Salvador" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-222-506284A79853 |
+| R1300 | P1622 | SV | 27 | "El Salvador" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1301 | P1624 | GT | 10 | "Guatemala" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1302 | P1625 | GT | 11 | "Guatemala" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1303 | P1626 | GT | 12 | "Guatemala" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-320-AC1862F08999 | SP-320-25EBFFFFEF0F |
+| R1304 | P1628 | GT | 22 | "Guatemala" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-320-721F7525C663 SP-320-93B791477356 |
+| R1305 | P1629 | GT | 26 | "Guatemala" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-320-AC1862F08999 | SP-320-25EBFFFFEF0F |
+| R1306 | P1631 | HN | 10 | "Honduras" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1307 | P1632 | HN | 12 | "Honduras" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-340-8AF9606911D8 | SP-340-654E96CC8A73 |
+| R1308 | P1633 | HN | 19 | "Honduras" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1309 | P1634 | HN | 20 | "Honduras" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1310 | P1636 | HN | 29 | "Honduras" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-340-654E96CC8A73 SP-340-8AF9606911D8 |
+| R1311 | P1637 | MX | 5 | "Mexico" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-484-14FAF6997E19 | SP-484-111FB27D7CD0 SP-484-5A9C0A211F50 |
+| R1312 | P1638 | MX | 12 | "Mexico" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-484-265B8E77B783 SP-484-DB21F206BB9F | SP-484-9975E8EB99CE |
+| R1313 | P1641 | NI | 5 | "Nicaragua" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-558-46727A4311AD |
+| R1314 | P1643 | NI | 10 | "Nicaragua" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1315 | P1644 | NI | 11 | "Nicaragua" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1316 | P1645 | NI | 13 | "Nicaragua" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-558-99FC28EDB130 SP-558-BFA66BFE3A1D SP-558-F5CCB5105F99 | – |
+| R1317 | P1647 | NI | 19 | "Nicaragua" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1318 | P1648 | NI | 20 | "Nicaragua" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1319 | P1649 | NI | 21 | "Nicaragua" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1320 | P1651 | NI | 28 | "Nicaragua" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-558-ADFD1E914B14 |
+| R1321 | P1652 | PA | 5 | "Panama" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-591-4CEACA115243 |
+| R1322 | P1653 | PA | 19 | "Panama" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1323 | P1654 | PA | 22 | "Panama" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-591-711D22BB2947 |
+| R1324 | P1657 | AR | 5 | "Argentina" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-032-57704DD3A069 SP-032-77F65F41D5FB | SP-032-C1D9AE6DB539 |
+| R1325 | P1660 | AR | 26 | "Argentina" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-032-D438D9391FFB |
+| R1326 | P1661 | AR | 27 | "Argentina" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1327 | P1662 | AR | 28 | "Argentina" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-032-D438D9391FFB |
+| R1328 | P1663 | BO | 4 | "Bolivia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-068-82F54E3EC98A SP-068-ADAF3A830BA5 | – |
+| R1329 | P1664 | BO | 5 | "Bolivia" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-068-5759F0AEC9AF | SP-068-2FF0232FC931 SP-068-B1B7EB52F8D1 |
+| R1330 | P1666 | BO | 12 | "Bolivia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-068-EF4066307652 |
+| R1331 | P1667 | BO | 19 | "Bolivia" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1332 | P1668 | BO | 20 | "Bolivia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1333 | P1671 | BO | 24 | "Bolivia" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | SP-068-C1598D6ECAB7 | – |
+| R1334 | P1672 | BO | 26 | "Bolivia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-068-EF4066307652 | – |
+| R1335 | P1673 | BO | 27 | "Bolivia" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1336 | P1677 | CL | 15 | "Chile" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-152-02375A9F1892 | – |
+| R1337 | P1678 | CL | 19 | "Chile" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1338 | P1679 | CL | 26 | "Chile" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-152-02375A9F1892 | – |
+| R1339 | P1682 | CO | 10 | "Colombia" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1340 | P1683 | CO | 26 | "Colombia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-170-B5B94017FF23 |
+| R1341 | P1686 | EC | 10 | "Ecuador" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-218-5373CCFFA864 | – |
+| R1342 | P1687 | EC | 13 | "Ecuador" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-218-2A10411486BC SP-218-4C7637B31F45 SP-218-5326AD580817 SP-218-5A88B2E4C64D | – |
+| R1343 | P1691 | EC | 29 | "Ecuador" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1344 | P1693 | PY | 4 | "Paraguay" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-600-12AD625C33BC SP-600-B86DA11FEEEC | – |
+| R1345 | P1694 | PY | 5 | "Paraguay" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-600-53A4DC3545E3 SP-600-CA02DC5BE3EC |
+| R1346 | P1695 | PY | 10 | "Paraguay" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1347 | P1696 | PY | 11 | "Paraguay" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1348 | P1698 | PY | 26 | "Paraguay" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-600-0A3AEB24A264 | – |
+| R1349 | P1699 | PY | 28 | "Paraguay" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-600-0A3AEB24A264 |
+| R1350 | P1701 | PE | 5 | "Peru" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-604-5C79A8ED4DDC | SP-604-C642DF69E36E SP-604-E185E435D237 |
+| R1351 | P1703 | PE | 12 | "Peru" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-604-5C2BADEC45D4 |
+| R1352 | P1705 | PE | 26 | "Peru" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-604-C7EC31455847 | SP-604-5C2BADEC45D4 |
+| R1353 | P1706 | UY | 5 | "Uruguay" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-858-830950515400 SP-858-DE98C19C1CBD |
+| R1354 | P1708 | UY | 19 | "Uruguay" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1355 | P1711 | UY | 26 | "Uruguay" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1356 | P1712 | UY | 29 | "Uruguay" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1357 | P1713 | VE | 1 | "Venezuela" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | SP-862-1D92B91F1817 SP-862-F53E8126DC7C | – |
+| R1358 | P1714 | VE | 4 | "Venezuela" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-862-764E08AE0C78 SP-862-BAC4552837DA | – |
+| R1359 | P1715 | VE | 5 | "Venezuela" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-862-4610444AA32C | SP-862-1B96C6D20B11 |
+| R1360 | P1716 | VE | 6 | "Venezuela" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1361 | P1717 | VE | 7 | "Venezuela" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1362 | P1719 | VE | 10 | "Venezuela" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1363 | P1720 | VE | 11 | "Venezuela" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1364 | P1721 | VE | 13 | "Venezuela" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-862-2B7FE2281CA6 SP-862-6869C90CD402 SP-862-AA8654420C16 | – |
+| R1365 | P1724 | VE | 20 | "Venezuela" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1366 | P1725 | VE | 21 | "Venezuela" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1367 | P1726 | VE | 22 | "Venezuela" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-862-90901974C7B8 |
+| R1368 | P1727 | VE | 24 | "Venezuela" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1369 | P1729 | VE | 26 | "Venezuela" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1370 | P1730 | VE | 28 | "Venezuela" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1371 | P1732 | ES | 19 | "Spain" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1372 | P1733 | ES | 22 | "Spain" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | SP-724-025374047E71 SP-724-3712520C2AD7 SP-724-DDCA8D42615C | SP-724-C30ADA126B6E |
+| R1373 | P1734 | MZ | 3 | "Mozambique" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | SP-508-A41B83EB99DF | – |
+| R1374 | P1735 | MZ | 4 | "Mozambique" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-508-49FDF396AC3A SP-508-590353806D06 | – |
+| R1375 | P1736 | MZ | 7 | "Mozambique" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-508-2FE120B46C38 | – |
+| R1376 | P1738 | MZ | 10 | "Mozambique" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1377 | P1740 | MZ | 12 | "Mozambique" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-508-86A74B8E2858 | – |
+| R1378 | P1741 | MZ | 13 | "Mozambique" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-508-1F06CCD451EF SP-508-51E3B8260609 | – |
+| R1379 | P1742 | MZ | 20 | "Mozambique" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1380 | P1743 | MZ | 22 | "Mozambique" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-508-B6F126A5E5F0 |
+| R1381 | P1745 | MZ | 28 | "Mozambique" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1382 | P1748 | AO | 6 | "Angola" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1383 | P1750 | AO | 10 | "Angola" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1384 | P1751 | AO | 12 | "Angola" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-024-46088BE2FFB5 |
+| R1385 | P1752 | AO | 13 | "Angola" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-024-311F4EF29956 SP-024-980C1462E9BA | – |
+| R1386 | P1753 | AO | 16 | "Angola" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-024-46DD0719259A | – |
+| R1387 | P1754 | AO | 20 | "Angola" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1388 | P1755 | AO | 22 | "Angola" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-024-2AB026F78A4A SP-024-B6E32A12A106 |
+| R1389 | P1756 | AO | 28 | "Angola" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-024-46088BE2FFB5 |
+| R1390 | P1758 | ST | 3 | "Sao Tome and Principe" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1391 | P1759 | ST | 4 | "Sao Tome and Principe" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-678-721C687BF80B | – |
+| R1392 | P1760 | ST | 7 | "Sao Tome and Principe" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1393 | P1762 | ST | 11 | "Sao Tome and Principe" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1394 | P1763 | ST | 13 | "Sao Tome and Principe" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-678-25C80849D777 SP-678-4A1B44682169 SP-678-C1BCAACC4B62 SP-678-F2A29F2D4E75 | – |
+| R1395 | P1766 | ST | 19 | "Sao Tome and Principe" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1396 | P1767 | ST | 20 | "Sao Tome and Principe" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1397 | P1768 | ST | 21 | "Sao Tome and Principe" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1398 | P1769 | ST | 22 | "Sao Tome and Principe" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1399 | P1770 | ST | 26 | "Sao Tome and Principe" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1400 | P1771 | ST | 27 | "Sao Tome and Principe" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1401 | P1772 | ST | 28 | "Sao Tome and Principe" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1402 | P1773 | ST | 29 | "Sao Tome and Principe" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1403 | P1774 | CV | 3 | "Cabo Verde" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1404 | P1775 | CV | 5 | "Cabo Verde" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R1405 | P1776 | CV | 6 | "Cabo Verde" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1406 | P1778 | CV | 11 | "Cabo Verde" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1407 | P1779 | CV | 19 | "Cabo Verde" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1408 | P1780 | CV | 20 | "Cabo Verde" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1409 | P1782 | CV | 22 | "Cabo Verde" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-132-32796ACC822F |
+| R1410 | P1783 | CV | 26 | "Cabo Verde" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-132-373FC7CECE54 | SP-132-CF64A7BEF343 |
+| R1411 | P1785 | GW | 4 | "Guinea-Bissau" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-624-048BDE9BE26B SP-624-6E52CA595658 SP-624-A51DDB7022EA SP-624-F6821A18566A | – |
+| R1412 | P1786 | GW | 5 | "Guinea-Bissau" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-204-130C3C149DC9 SP-624-47D74D5BFB7E |
+| R1413 | P1788 | GW | 10 | "Guinea-Bissau" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1414 | P1789 | GW | 11 | "Guinea-Bissau" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1415 | P1790 | GW | 12 | "Guinea-Bissau" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-624-8F094DF24354 |
+| R1416 | P1791 | GW | 13 | "Guinea-Bissau" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-624-3D24F87BE752 SP-624-9D00222F3C5D SP-624-E60B817396DF | – |
+| R1417 | P1792 | GW | 15 | "Guinea-Bissau" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-624-896D64C387A1 SP-624-8F094DF24354 SP-624-E14B0F79CD58 | – |
+| R1418 | P1793 | GW | 19 | "Guinea-Bissau" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1419 | P1794 | GW | 20 | "Guinea-Bissau" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1420 | P1795 | GW | 22 | "Guinea-Bissau" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-624-B39BF11B50F7 |
+| R1421 | P1796 | GW | 26 | "Guinea-Bissau" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-624-8F094DF24354 | – |
+| R1422 | P1797 | GW | 27 | "Guinea-Bissau" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1423 | P1799 | GW | 29 | "Guinea-Bissau" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-624-8F094DF24354 |
+| R1424 | P1800 | GW | 30 | "Guinea-Bissau" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1425 | P1801 | BR | 5 | "Brazil" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-076-9646CF356DC4 SP-076-CB2C876AA9C7 SP-076-FD06481B7B2D | SP-076-1F76BD639C97 SP-076-893339797A32 |
+| R1426 | P1806 | BR | 29 | "Brazil" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1427 | P1809 | TL | 4 | "Timor-Leste" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-626-77DB1D0D1D39 | – |
+| R1428 | P1810 | TL | 7 | "Timor-Leste" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-626-A3A5AA26221B | – |
+| R1429 | P1811 | TL | 11 | "Timor-Leste" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1430 | P1813 | TL | 20 | "Timor-Leste" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1431 | P1814 | TL | 21 | "Timor-Leste" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1432 | P1817 | TL | 26 | "Timor-Leste" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-626-1CAA8A5738F9 | SP-626-39336E06E63F |
+| R1433 | P1819 | PT | 10 | "Portugal" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1434 | P1820 | PT | 11 | "Portugal" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | SP-620-1BD2DB4CC95B SP-620-C0960C6C9DE3 | – |
+| R1435 | P1821 | PT | 18 | "Portugal" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | SP-620-A4A9A58437EC | – |
+| R1436 | P1822 | PT | 26 | "Portugal" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-620-FCFD8F30EFF0 |
+| R1437 | P1823 | PT | 28 | "Portugal" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-620-FCFD8F30EFF0 |
+| R1438 | P1824 | EG | 4 | "Egypt" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-818-4DF4951764FA SP-818-802591CE4C0B SP-818-F08C03AA0313 | – |
+| R1439 | P1825 | EG | 7 | "Egypt" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-818-9C56349F32A2 | – |
+| R1440 | P1826 | EG | 29 | "Egypt" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-818-CFC764FA828D |
+| R1441 | P1828 | LY | 4 | "Libya" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-434-0F77AFE0BB13 SP-434-1EAC030E7AB2 SP-434-DF6905ACF11E SP-434-E4D1E7199C8E SP-434-E68672D394D8 | – |
+| R1442 | P1830 | LY | 20 | "Libya" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1443 | P1832 | LY | 26 | "Libya" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-434-64F7FE26DAB2 |
+| R1444 | P1834 | SD | 4 | "Sudan" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-729-9F820DF70D3D | – |
+| R1445 | P1836 | SD | 12 | "Sudan" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-729-7BF379750AA4 | – |
+| R1446 | P1839 | SD | 19 | "Sudan" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1447 | P1840 | SD | 20 | "Sudan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1448 | P1841 | SD | 21 | "Sudan" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1449 | P1843 | SD | 28 | "Sudan" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-729-7BF379750AA4 |
+| R1450 | P1845 | EH | 1 | "Western Sahara" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1451 | P1846 | EH | 2 | "Western Sahara" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R1452 | P1847 | EH | 3 | "Western Sahara" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1453 | P1848 | EH | 4 | "Western Sahara" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1454 | P1849 | EH | 5 | "Western Sahara" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R1455 | P1850 | EH | 6 | "Western Sahara" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1456 | P1851 | EH | 7 | "Western Sahara" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1457 | P1852 | EH | 8 | "Western Sahara" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1458 | P1853 | EH | 11 | "Western Sahara" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1459 | P1854 | EH | 12 | "Western Sahara" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1460 | P1855 | EH | 13 | "Western Sahara" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1461 | P1856 | EH | 14 | "Western Sahara" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1462 | P1857 | EH | 15 | "Western Sahara" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R1463 | P1858 | EH | 16 | "Western Sahara" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | – | – |
+| R1464 | P1859 | EH | 18 | "Western Sahara" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1465 | P1860 | EH | 19 | "Western Sahara" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1466 | P1861 | EH | 20 | "Western Sahara" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1467 | P1862 | EH | 21 | "Western Sahara" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1468 | P1863 | EH | 22 | "Western Sahara" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-732-9AF0276BC8F9 |
+| R1469 | P1864 | EH | 26 | "Western Sahara" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1470 | P1865 | EH | 27 | "Western Sahara" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1471 | P1866 | EH | 28 | "Western Sahara" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1472 | P1867 | EH | 29 | "Western Sahara" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1473 | P1868 | EH | 30 | "Western Sahara" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1474 | P1870 | MR | 4 | "Mauritania" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-478-1752917B717A SP-478-403E56A0CDC6 SP-478-554ABBB0D321 SP-478-7FDA337708B4 SP-478-9E47B1AF5BD6 SP-478-BF3224CA55F3 | – |
+| R1475 | P1871 | MR | 5 | "Mauritania" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-478-8E8157144CEE |
+| R1476 | P1872 | MR | 10 | "Mauritania" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1477 | P1875 | MR | 15 | "Mauritania" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-478-6EBE7A3896C6 | – |
+| R1478 | P1876 | MR | 20 | "Mauritania" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1479 | P1877 | MR | 21 | "Mauritania" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1480 | P1878 | MR | 28 | "Mauritania" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-478-6EBE7A3896C6 |
+| R1481 | P1879 | MR | 29 | "Mauritania" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-478-6EBE7A3896C6 |
+| R1482 | P1882 | BH | 4 | "Bahrain" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-048-0EFEF16376EE SP-048-1313D09D7265 SP-048-A794258E129A | – |
+| R1483 | P1883 | BH | 13 | "Bahrain" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-048-0D06649E11AC SP-048-145CAFEC3007 SP-048-2372C783477E SP-048-4391C243437C SP-048-B2FA8A68BDF2 | – |
+| R1484 | P1884 | BH | 20 | "Bahrain" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1485 | P1885 | BH | 22 | "Bahrain" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-048-498C61AEA768 SP-048-BF39708DFA60 |
+| R1486 | P1887 | BH | 26 | "Bahrain" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1487 | P1888 | BH | 28 | "Bahrain" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1488 | P1890 | IQ | 4 | "Iraq" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-368-3A8E051353AB SP-368-6606569124F0 SP-368-6AF1D9C7C168 SP-368-9F50C27F7CDD | – |
+| R1489 | P1891 | IQ | 5 | "Iraq" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-368-97A96FAAC637 SP-368-DDC4EEECFF9C |
+| R1490 | P1892 | IQ | 6 | "Iraq" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-368-10AB0A03F93B | – |
+| R1491 | P1894 | IQ | 12 | "Iraq" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-368-F57CC4C9DCFF |
+| R1492 | P1895 | IQ | 20 | "Iraq" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1493 | P1898 | IQ | 29 | "Iraq" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | SP-368-A977CDE830CD | SP-368-F57CC4C9DCFF |
+| R1494 | P1902 | JO | 6 | "Jordan" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-400-BA0F13B47A59 | – |
+| R1495 | P1904 | JO | 12 | "Jordan" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1496 | P1905 | JO | 19 | "Jordan" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1497 | P1906 | JO | 20 | "Jordan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1498 | P1908 | JO | 29 | "Jordan" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1499 | P1909 | KW | 4 | "Kuwait" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-414-02D7E6526453 SP-414-D344D759CC8C | – |
+| R1500 | P1910 | KW | 10 | "Kuwait" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1501 | P1911 | KW | 11 | "Kuwait" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1502 | P1912 | KW | 12 | "Kuwait" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1503 | P1913 | KW | 19 | "Kuwait" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1504 | P1914 | KW | 20 | "Kuwait" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1505 | P1915 | KW | 21 | "Kuwait" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1506 | P1916 | KW | 22 | "Kuwait" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-414-7FB5C10C1E41 |
+| R1507 | P1918 | KW | 29 | "Kuwait" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1508 | P1920 | LB | 3 | "Lebanon" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1509 | P1921 | LB | 4 | "Lebanon" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-422-11E1D9A316EB SP-422-5461EC459297 | – |
+| R1510 | P1922 | LB | 10 | "Lebanon" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1511 | P1923 | LB | 11 | "Lebanon" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1512 | P1924 | LB | 13 | "Lebanon" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-422-10CAEF99BE3E SP-422-8C769383F6B9 SP-422-915E05E76633 SP-422-C69A37A55F8A SP-422-DCF2B93D985D | – |
+| R1513 | P1925 | LB | 20 | "Lebanon" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1514 | P1926 | LB | 24 | "Lebanon" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1515 | P1927 | LB | 26 | "Lebanon" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-422-7F7F298DE6C5 |
+| R1516 | P1933 | OM | 12 | "Oman" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1517 | P1935 | OM | 21 | "Oman" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1518 | P1936 | OM | 22 | "Oman" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-512-7E582CA53EB4 |
+| R1519 | P1937 | OM | 26 | "Oman" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1520 | P1938 | OM | 29 | "Oman" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1521 | P1939 | QA | 1 | "Qatar" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1522 | P1940 | QA | 4 | "Qatar" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-634-3D41822ABC91 SP-634-5721AA02CD9A | – |
+| R1523 | P1941 | QA | 5 | "Qatar" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-634-20FBC0D2C485 | SP-634-125E278886B9 SP-634-4554415D9ECC |
+| R1524 | P1942 | QA | 12 | "Qatar" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1525 | P1943 | QA | 13 | "Qatar" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-634-162C304ECD92 SP-634-DB5C5376D9C2 | – |
+| R1526 | P1945 | QA | 18 | "Qatar" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1527 | P1946 | QA | 21 | "Qatar" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1528 | P1947 | QA | 24 | "Qatar" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1529 | P1948 | QA | 26 | "Qatar" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1530 | P1949 | SA | 4 | "Saudi Arabia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-682-30B40ED8B3DF SP-682-58952B8142C9 | – |
+| R1531 | P1951 | SA | 20 | "Saudi Arabia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1532 | P1952 | SA | 22 | "Saudi Arabia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-682-0CA3837DC46F |
+| R1533 | P1953 | SA | 29 | "Saudi Arabia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1534 | P1955 | PS | 3 | "Palestine" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1535 | P1956 | PS | 4 | "Palestine" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1536 | P1957 | PS | 5 | "Palestine" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-275-3D21B527F5C0 SP-275-82790A2D030A |
+| R1537 | P1958 | PS | 8 | "Palestine" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1538 | P1959 | PS | 11 | "Palestine" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1539 | P1961 | PS | 19 | "Palestine" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1540 | P1962 | PS | 20 | "Palestine" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1541 | P1963 | PS | 26 | "Palestine" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1542 | P1964 | PS | 28 | "Palestine" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1543 | P1965 | SY | 3 | "Syria" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1544 | P1966 | SY | 4 | "Syria" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-760-08900A11E4DC SP-760-CAB47443DC95 SP-760-F6C09F11C06E | – |
+| R1545 | P1967 | SY | 5 | "Syria" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R1546 | P1969 | SY | 10 | "Syria" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1547 | P1970 | SY | 13 | "Syria" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-760-182D3EFC50C8 SP-760-8374777B17F1 | – |
+| R1548 | P1971 | SY | 19 | "Syria" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1549 | P1972 | SY | 21 | "Syria" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1550 | P1975 | SY | 24 | "Syria" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1551 | P1977 | SY | 26 | "Syria" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1552 | P1978 | SY | 28 | "Syria" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1553 | P1979 | AE | 4 | "United Arab Emirates" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-784-0F66CBFB0012 SP-784-7D66EBEEE321 SP-784-DD2F88D5358E | – |
+| R1554 | P1980 | AE | 7 | "United Arab Emirates" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-784-4818A50241D6 SP-784-6DB94E5D79B0 | – |
+| R1555 | P1981 | AE | 10 | "United Arab Emirates" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1556 | P1982 | AE | 11 | "United Arab Emirates" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | SP-784-DFA790FA7FD9 | – |
+| R1557 | P1983 | AE | 12 | "United Arab Emirates" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-784-C8D2F9C86346 | – |
+| R1558 | P1985 | AE | 22 | "United Arab Emirates" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-784-31491717ADA5 SP-784-4914B5A12448 |
+| R1559 | P1987 | AE | 26 | "United Arab Emirates" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-784-C8D2F9C86346 |
+| R1560 | P1990 | YE | 4 | "Yemen" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-887-061E530411EA SP-887-277688B5BB57 SP-887-71F6EE9C092E | – |
+| R1561 | P1992 | YE | 10 | "Yemen" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1562 | P1993 | YE | 11 | "Yemen" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1563 | P1994 | YE | 13 | "Yemen" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-887-0BC965E813CA SP-887-126FD3FB22DD SP-887-1CAD901F03D1 | – |
+| R1564 | P1996 | YE | 19 | "Yemen" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1565 | P1997 | YE | 20 | "Yemen" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1566 | P1998 | YE | 21 | "Yemen" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1567 | P1999 | YE | 26 | "Yemen" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1568 | P2000 | YE | 28 | "Yemen" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1569 | P2002 | NL | 4 | "Netherlands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-528-2B97D2DB72E4 SP-528-A1EB37F624AF | – |
+| R1570 | P2006 | NL | 24 | "Netherlands" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | SP-528-63950F6610CD | – |
+| R1571 | P2008 | NL | 26 | "Netherlands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1572 | P2009 | NL | 28 | "Netherlands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1573 | P2011 | AW | 1 | "Aruba" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1574 | P2012 | AW | 3 | "Aruba" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1575 | P2013 | AW | 4 | "Aruba" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1576 | P2016 | AW | 8 | "Aruba" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1577 | P2017 | AW | 11 | "Aruba" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1578 | P2018 | AW | 13 | "Aruba" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1579 | P2019 | AW | 18 | "Aruba" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1580 | P2020 | AW | 20 | "Aruba" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1581 | P2022 | AW | 22 | "Aruba" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1582 | P2023 | AW | 24 | "Aruba" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1583 | P2024 | AW | 26 | "Aruba" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-533-E69D32D3355A | SP-533-FD0F54FDAD0D |
+| R1584 | P2025 | AW | 27 | "Aruba" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1585 | P2026 | AW | 28 | "Aruba" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-533-FD0F54FDAD0D |
+| R1586 | P2027 | BQ | 2 | "Bonaire" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R1587 | P2028 | BQ | 3 | "Bonaire" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | SP-535-61F084A34A07 | – |
+| R1588 | P2029 | BQ | 4 | "Bonaire" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1589 | P2030 | BQ | 5 | "Bonaire" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-535-EC08A95E934C | – |
+| R1590 | P2031 | BQ | 6 | "Bonaire" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1591 | P2032 | BQ | 7 | "Bonaire" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1592 | P2033 | BQ | 8 | "Bonaire" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1593 | P2034 | BQ | 11 | "Bonaire" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1594 | P2035 | BQ | 13 | "Bonaire" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1595 | P2036 | BQ | 15 | "Bonaire" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-535-7E48EB16C866 | – |
+| R1596 | P2037 | BQ | 17 | "Bonaire" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1597 | P2038 | BQ | 19 | "Bonaire" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1598 | P2039 | BQ | 20 | "Bonaire" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1599 | P2040 | BQ | 21 | "Bonaire" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1600 | P2041 | BQ | 22 | "Bonaire" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1601 | P2042 | BQ | 24 | "Bonaire" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1602 | P2043 | BQ | 26 | "Bonaire" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-535-866E72140914 SP-535-D4A9C59F4B0A | – |
+| R1603 | P2044 | BQ | 27 | "Bonaire" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1604 | P2045 | BQ | 28 | "Bonaire" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1605 | P2046 | BQ | 30 | "Bonaire" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1606 | P2047 | CW | 1 | "Curaçao" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1607 | P2048 | CW | 3 | "Curaçao" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1608 | P2049 | CW | 4 | "Curaçao" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1609 | P2050 | CW | 6 | "Curaçao" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1610 | P2051 | CW | 8 | "Curaçao" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1611 | P2052 | CW | 11 | "Curaçao" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1612 | P2053 | CW | 12 | "Curaçao" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1613 | P2054 | CW | 13 | "Curaçao" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1614 | P2055 | CW | 16 | "Curaçao" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-531-9CE3D096184C | – |
+| R1615 | P2056 | CW | 18 | "Curaçao" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1616 | P2057 | CW | 19 | "Curaçao" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1617 | P2058 | CW | 21 | "Curaçao" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1618 | P2060 | CW | 24 | "Curaçao" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1619 | P2061 | CW | 26 | "Curaçao" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1620 | P2062 | CW | 27 | "Curaçao" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1621 | P2063 | SR | 1 | "Suriname" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1622 | P2065 | SR | 5 | "Suriname" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-740-5411528E73D3 |
+| R1623 | P2066 | SR | 8 | "Suriname" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1624 | P2067 | SR | 10 | "Suriname" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1625 | P2068 | SR | 11 | "Suriname" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1626 | P2069 | SR | 13 | "Suriname" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-740-17943E770DEE SP-740-7A2B5F0AD3BF SP-740-AAE2905C7E24 SP-740-B91EA74784EF | – |
+| R1627 | P2071 | SR | 20 | "Suriname" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1628 | P2072 | SR | 21 | "Suriname" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1629 | P2073 | SR | 28 | "Suriname" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-740-F5D68AFA0733 |
+| R1630 | P2076 | AT | 10 | "Austria" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-040-C5EFA0E4D8AC | – |
+| R1631 | P2077 | AT | 19 | "Austria" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1632 | P2078 | AT | 26 | "Austria" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-040-E6C28E86E3BC |
+| R1633 | P2079 | AT | 29 | "Austria" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-040-E6C28E86E3BC |
+| R1634 | P2081 | DE | 4 | "Germany" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-276-12391C10B42B SP-276-2D9790A7CEE6 | – |
+| R1635 | P2085 | DE | 26 | "Germany" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-276-F151E1A99EAC | – |
+| R1636 | P2086 | DE | 28 | "Germany" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-276-F151E1A99EAC |
+| R1637 | P2088 | LI | 4 | "Liechtenstein" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-438-01D382D35E83 SP-438-0C08FB26B2DB | – |
+| R1638 | P2089 | LI | 11 | "Liechtenstein" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | SP-438-880B75DEF3F2 | – |
+| R1639 | P2090 | LI | 13 | "Liechtenstein" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-438-151D3BA750EE SP-438-4480B0FF9204 SP-438-F563230A900D | – |
+| R1640 | P2095 | LI | 26 | "Liechtenstein" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-438-00940CDA5E50 | – |
+| R1641 | P2097 | CH | 10 | "Switzerland" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1642 | P2098 | CH | 19 | "Switzerland" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1643 | P2103 | KZ | 6 | "Kazakhstan" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1644 | P2104 | KZ | 20 | "Kazakhstan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1645 | P2105 | KZ | 21 | "Kazakhstan" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | SP-398-74DD08FB2F5E | – |
+| R1646 | P2106 | KZ | 28 | "Kazakhstan" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-398-07FC5D0B7A7E |
+| R1647 | P2107 | KG | 5 | "Kyrgyzstan" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-417-C2E9CA81591C |
+| R1648 | P2108 | KG | 7 | "Kyrgyzstan" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1649 | P2110 | KG | 12 | "Kyrgyzstan" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1650 | P2112 | KG | 20 | "Kyrgyzstan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1651 | P2113 | KG | 21 | "Kyrgyzstan" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1652 | P2114 | KG | 26 | "Kyrgyzstan" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1653 | P2115 | KG | 27 | "Kyrgyzstan" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | SP-417-C00E40521451 | – |
+| R1654 | P2116 | KG | 28 | "Kyrgyzstan" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1655 | P2117 | KG | 29 | "Kyrgyzstan" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1656 | P2121 | TJ | 4 | "Tajikistan" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-762-4FAD36712C5F SP-762-694A613B924C | – |
+| R1657 | P2122 | TJ | 5 | "Tajikistan" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-762-95E1FBB4B652 | SP-762-6241F5E19CAC |
+| R1658 | P2123 | TJ | 11 | "Tajikistan" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1659 | P2124 | TJ | 19 | "Tajikistan" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1660 | P2125 | TJ | 20 | "Tajikistan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1661 | P2126 | TJ | 21 | "Tajikistan" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1662 | P2128 | TJ | 28 | "Tajikistan" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-762-0447A2ABAF7A |
+| R1663 | P2132 | TM | 4 | "Turkmenistan" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-795-19D96C9530D5 SP-795-6D845AA02549 SP-795-9307FD6AA89C | – |
+| R1664 | P2133 | TM | 5 | "Turkmenistan" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-795-DFC8FAA69B4D |
+| R1665 | P2134 | TM | 12 | "Turkmenistan" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-795-79ED75F22735 | – |
+| R1666 | P2135 | TM | 21 | "Turkmenistan" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1667 | P2138 | UZ | 10 | "Uzbekistan" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1668 | P2139 | UZ | 20 | "Uzbekistan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | SP-860-A6A55AE9D1B9 | – |
+| R1669 | P2141 | UZ | 28 | "Uzbekistan" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-860-A484B8F1EB21 |
+| R1670 | P2142 | UZ | 29 | "Uzbekistan" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-860-8022B2ED9A69 SP-860-A484B8F1EB21 |
+| R1671 | P2143 | BY | 4 | "Belarus" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-112-45B1F790C922 SP-112-6DDE1D2EE67E SP-112-82550AEE4763 | – |
+| R1672 | P2144 | BY | 5 | "Belarus" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-112-796EA069C413 |
+| R1673 | P2145 | BY | 6 | "Belarus" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1674 | P2148 | BY | 12 | "Belarus" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-112-A8961F10769E SP-112-F3923EF94242 | – |
+| R1675 | P2149 | BY | 13 | "Belarus" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-112-9EC4E53F01E8 | – |
+| R1676 | P2150 | BY | 19 | "Belarus" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1677 | P2151 | BY | 20 | "Belarus" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1678 | P2152 | BY | 21 | "Belarus" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1679 | P2155 | BY | 24 | "Belarus" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | SP-112-7006B684A3F8 | – |
+| R1680 | P2156 | BY | 26 | "Belarus" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-112-A8961F10769E SP-112-F3923EF94242 | – |
+| R1681 | P2157 | BY | 29 | "Belarus" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-112-A8961F10769E SP-112-F3923EF94242 |
+| R1682 | P2163 | RU | 22 | "Russia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-643-D2AFDF3874F0 |
+| R1683 | P2164 | RU | 26 | "Russia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-643-11A094D17198 SP-643-5D0892EA41EF | – |
+| R1684 | P2167 | IT | 13 | "Italy" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-380-E559E66A3AB5 | – |
+| R1685 | P2168 | IT | 19 | "Italy" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1686 | P2171 | IT | 26 | "Italy" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-380-76D58859374C | – |
+| R1687 | P2173 | VA | 5 | "Holy See" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-336-99F764D08206 |
+| R1688 | P2174 | VA | 7 | "Holy See" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-336-6CF9B51076A5 | – |
+| R1689 | P2176 | VA | 13 | "Holy See" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1690 | P2177 | VA | 15 | "Holy See" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-336-135C210A6F7B | – |
+| R1691 | P2178 | VA | 16 | "Holy See" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | – | – |
+| R1692 | P2179 | VA | 18 | "Holy See" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1693 | P2180 | VA | 19 | "Holy See" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1694 | P2181 | VA | 20 | "Holy See" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1695 | P2183 | VA | 26 | "Holy See" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-336-135C210A6F7B | – |
+| R1696 | P2184 | VA | 28 | "Holy See" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-336-135C210A6F7B |
+| R1697 | P2185 | VA | 29 | "Holy See" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-336-135C210A6F7B |
+| R1698 | P2186 | SM | 1 | "San Marino" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1699 | P2187 | SM | 4 | "San Marino" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-674-0BF8FCCEBDF3 SP-674-5B4D67096610 SP-674-801034FF848D SP-674-BDFE046346D7 | – |
+| R1700 | P2188 | SM | 5 | "San Marino" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-674-257B3CDA7755 | SP-674-F2928352D650 |
+| R1701 | P2189 | SM | 6 | "San Marino" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1702 | P2190 | SM | 8 | "San Marino" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1703 | P2191 | SM | 11 | "San Marino" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1704 | P2192 | SM | 12 | "San Marino" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-674-724A9BC29E28 |
+| R1705 | P2193 | SM | 13 | "San Marino" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-674-3D6D7520C2A4 SP-674-61D908553DF2 SP-674-B9036F87B8BA SP-674-CAC321B8B9C7 | – |
+| R1706 | P2194 | SM | 17 | "San Marino" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1707 | P2195 | SM | 19 | "San Marino" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1708 | P2196 | SM | 20 | "San Marino" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1709 | P2197 | SM | 22 | "San Marino" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1710 | P2199 | SM | 24 | "San Marino" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | SP-674-77A2E3BEDE0A | – |
+| R1711 | P2200 | SM | 26 | "San Marino" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-674-724A9BC29E28 | – |
+| R1712 | P2201 | SM | 28 | "San Marino" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-674-724A9BC29E28 |
+| R1713 | P2202 | SM | 29 | "San Marino" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-674-724A9BC29E28 |
+| R1714 | P2203 | NO | 4 | "Norway" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-578-8DADDB2DA9FB SP-578-9F125809F30A SP-578-EE97B2BDFB5C | – |
+| R1715 | P2204 | NO | 5 | "Norway" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-578-214957AC49ED | SP-578-912B4F074901 |
+| R1716 | P2205 | NO | 6 | "Norway" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-578-3CF86F32213A SP-578-F72631F1B77B | – |
+| R1717 | P2208 | NO | 10 | "Norway" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1718 | P2209 | NO | 12 | "Norway" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-578-AF08DE50252C |
+| R1719 | P2212 | NO | 21 | "Norway" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1720 | P2213 | NO | 22 | "Norway" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-578-56262A2AFDD6 |
+| R1721 | P2214 | NO | 26 | "Norway" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-578-AF08DE50252C |
+| R1722 | P2215 | NO | 29 | "Norway" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-578-AF08DE50252C |
+| R1723 | P2216 | BV | 1 | "Bouvet Island" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1724 | P2217 | BV | 2 | "Bouvet Island" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R1725 | P2218 | BV | 3 | "Bouvet Island" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1726 | P2219 | BV | 4 | "Bouvet Island" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1727 | P2220 | BV | 5 | "Bouvet Island" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R1728 | P2221 | BV | 6 | "Bouvet Island" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1729 | P2222 | BV | 7 | "Bouvet Island" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1730 | P2223 | BV | 8 | "Bouvet Island" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1731 | P2224 | BV | 11 | "Bouvet Island" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1732 | P2225 | BV | 12 | "Bouvet Island" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1733 | P2226 | BV | 14 | "Bouvet Island" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1734 | P2227 | BV | 15 | "Bouvet Island" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R1735 | P2228 | BV | 16 | "Bouvet Island" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-074-090ADE484007 | – |
+| R1736 | P2229 | BV | 18 | "Bouvet Island" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1737 | P2230 | BV | 19 | "Bouvet Island" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1738 | P2231 | BV | 20 | "Bouvet Island" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1739 | P2232 | BV | 21 | "Bouvet Island" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1740 | P2233 | BV | 22 | "Bouvet Island" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1741 | P2234 | BV | 24 | "Bouvet Island" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1742 | P2235 | BV | 26 | "Bouvet Island" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1743 | P2236 | BV | 27 | "Bouvet Island" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1744 | P2237 | BV | 28 | "Bouvet Island" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1745 | P2238 | BV | 29 | "Bouvet Island" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1746 | P2239 | BV | 30 | "Bouvet Island" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1747 | P2240 | SJ | 1 | "Svalbard and Jan Mayen Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1748 | P2241 | SJ | 2 | "Svalbard and Jan Mayen Islands" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R1749 | P2242 | SJ | 3 | "Svalbard and Jan Mayen Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1750 | P2243 | SJ | 4 | "Svalbard and Jan Mayen Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1751 | P2244 | SJ | 5 | "Svalbard and Jan Mayen Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R1752 | P2245 | SJ | 6 | "Svalbard and Jan Mayen Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1753 | P2246 | SJ | 7 | "Svalbard and Jan Mayen Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1754 | P2247 | SJ | 8 | "Svalbard and Jan Mayen Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1755 | P2248 | SJ | 11 | "Svalbard and Jan Mayen Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1756 | P2249 | SJ | 12 | "Svalbard and Jan Mayen Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1757 | P2250 | SJ | 14 | "Svalbard and Jan Mayen Islands" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1758 | P2251 | SJ | 16 | "Svalbard and Jan Mayen Islands" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | – | – |
+| R1759 | P2252 | SJ | 17 | "Svalbard and Jan Mayen Islands" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1760 | P2253 | SJ | 19 | "Svalbard and Jan Mayen Islands" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1761 | P2254 | SJ | 20 | "Svalbard and Jan Mayen Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1762 | P2255 | SJ | 21 | "Svalbard and Jan Mayen Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1763 | P2256 | SJ | 22 | "Svalbard and Jan Mayen Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1764 | P2257 | SJ | 23 | "Svalbard and Jan Mayen Islands" law statutes jurisdiction legislation site:loc.gov OR site:worldlii.org OR site:faolex.fao.org | – | – |
+| R1765 | P2258 | SJ | 25 | "Svalbard and Jan Mayen Islands" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | – | – |
+| R1766 | P2259 | SJ | 26 | "Svalbard and Jan Mayen Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1767 | P2260 | SJ | 27 | "Svalbard and Jan Mayen Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1768 | P2261 | SJ | 28 | "Svalbard and Jan Mayen Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1769 | P2262 | SJ | 29 | "Svalbard and Jan Mayen Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1770 | P2263 | SJ | 30 | "Svalbard and Jan Mayen Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1771 | P2264 | DK | 1 | "Denmark" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1772 | P2265 | DK | 5 | "Denmark" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-208-0262BC35D0F8 SP-208-BDDBB232FCDC | SP-208-B322DEE8DE6B |
+| R1773 | P2268 | DK | 11 | "Denmark" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1774 | P2269 | DK | 13 | "Denmark" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-208-0765C61B5D60 SP-208-3965863D4E07 SP-208-5597EEA9C428 SP-208-FF81A4EE39E2 | – |
+| R1775 | P2272 | DK | 18 | "Denmark" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | SP-208-EFF5993A9923 | – |
+| R1776 | P2273 | DK | 21 | "Denmark" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1777 | P2274 | DK | 22 | "Denmark" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-208-2A314BEB4939 |
+| R1778 | P2275 | DK | 26 | "Denmark" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-208-5DCE6371FAF8 |
+| R1779 | P2276 | DK | 28 | "Denmark" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-208-5DCE6371FAF8 |
+| R1780 | P2277 | DK | 29 | "Denmark" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-208-5DCE6371FAF8 |
+| R1781 | P2279 | GL | 3 | "Greenland" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1782 | P2280 | GL | 5 | "Greenland" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-208-BDDBB232FCDC | – |
+| R1783 | P2281 | GL | 6 | "Greenland" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1784 | P2282 | GL | 7 | "Greenland" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1785 | P2283 | GL | 8 | "Greenland" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1786 | P2284 | GL | 10 | "Greenland" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1787 | P2285 | GL | 11 | "Greenland" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1788 | P2286 | GL | 12 | "Greenland" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1789 | P2287 | GL | 13 | "Greenland" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-304-42CCAC694C91 SP-304-C6F4A25457C6 SP-304-E474DB1EA99F | – |
+| R1790 | P2290 | GL | 16 | "Greenland" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-304-B6DAF4D888BB | – |
+| R1791 | P2291 | GL | 19 | "Greenland" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1792 | P2292 | GL | 20 | "Greenland" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1793 | P2293 | GL | 21 | "Greenland" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1794 | P2294 | GL | 22 | "Greenland" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1795 | P2295 | GL | 24 | "Greenland" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1796 | P2296 | GL | 26 | "Greenland" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1797 | P2297 | GL | 28 | "Greenland" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1798 | P2298 | GL | 29 | "Greenland" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1799 | P2299 | GL | 30 | "Greenland" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1800 | P2300 | FO | 1 | "Faroe Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1801 | P2302 | FO | 4 | "Faroe Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1802 | P2303 | FO | 5 | "Faroe Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-234-9A9137EFE3CD SP-234-AE0D3EADE1A5 | SP-234-1A4D2381689C |
+| R1803 | P2304 | FO | 7 | "Faroe Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1804 | P2306 | FO | 11 | "Faroe Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1805 | P2307 | FO | 12 | "Faroe Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1806 | P2308 | FO | 13 | "Faroe Islands" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1807 | P2309 | FO | 14 | "Faroe Islands" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1808 | P2310 | FO | 15 | "Faroe Islands" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R1809 | P2311 | FO | 16 | "Faroe Islands" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | – | – |
+| R1810 | P2312 | FO | 18 | "Faroe Islands" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1811 | P2313 | FO | 19 | "Faroe Islands" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1812 | P2314 | FO | 20 | "Faroe Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1813 | P2315 | FO | 21 | "Faroe Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1814 | P2316 | FO | 22 | "Faroe Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1815 | P2317 | FO | 23 | "Faroe Islands" law statutes jurisdiction legislation site:loc.gov OR site:worldlii.org OR site:faolex.fao.org | DX-234-CC13208CE8A SP-234-568D3C8ADC59 | – |
+| R1816 | P2318 | FO | 25 | "Faroe Islands" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | SP-234-05858E57C549 SP-234-4175FD39E89F SP-234-48E312910254 SP-234-C4601CAD431A | – |
+| R1817 | P2319 | FO | 26 | "Faroe Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1818 | P2320 | FO | 27 | "Faroe Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1819 | P2321 | FO | 28 | "Faroe Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1820 | P2322 | FO | 29 | "Faroe Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1821 | P2323 | FO | 30 | "Faroe Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1822 | P2324 | SE | 4 | "Sweden" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-752-5EE88FE900EB SP-752-872352C00B70 SP-752-A3BE91ADF10F | – |
+| R1823 | P2325 | SE | 5 | "Sweden" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-752-14A6642846B4 SP-752-EE365D11DDE9 | SP-752-CAE76796D73B |
+| R1824 | P2326 | SE | 11 | "Sweden" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1825 | P2327 | SE | 12 | "Sweden" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-752-69EF7A4C6937 |
+| R1826 | P2328 | SE | 13 | "Sweden" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-752-4786EE0939DD SP-752-79554D3E247F SP-752-995C186EE0E3 | – |
+| R1827 | P2329 | SE | 18 | "Sweden" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1828 | P2330 | SE | 25 | "Sweden" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | SP-752-56B21EE384E6 SP-752-72A554A7E83A | – |
+| R1829 | P2331 | SE | 26 | "Sweden" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-752-69EF7A4C6937 |
+| R1830 | P2332 | SE | 29 | "Sweden" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-752-69EF7A4C6937 |
+| R1831 | P2333 | AX | 1 | "Åland Islands" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1832 | P2334 | AX | 2 | "Åland Islands" elections parliament government constitution site:ipu.org OR site:idea.int OR site:commonslibrary.parliament.uk | – | – |
+| R1833 | P2335 | AX | 3 | "Åland Islands" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1834 | P2336 | AX | 4 | "Åland Islands" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1835 | P2337 | AX | 5 | "Åland Islands" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R1836 | P2338 | AX | 6 | "Åland Islands" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1837 | P2339 | AX | 7 | "Åland Islands" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1838 | P2340 | AX | 8 | "Åland Islands" diplomatic representation foreign relations site:dfat.gov.au OR site:international.gc.ca OR site:mfat.govt.nz | – | – |
+| R1839 | P2341 | AX | 11 | "Åland Islands" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1840 | P2342 | AX | 12 | "Åland Islands" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1841 | P2343 | AX | 13 | "Åland Islands" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | – | – |
+| R1842 | P2344 | AX | 14 | "Åland Islands" health systems health indicators profile site:paho.org OR site:who.int OR site:spc.int | – | – |
+| R1843 | P2345 | AX | 15 | "Åland Islands" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | – | – |
+| R1844 | P2346 | AX | 16 | "Åland Islands" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-248-10289F04281D | – |
+| R1845 | P2347 | AX | 19 | "Åland Islands" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1846 | P2348 | AX | 20 | "Åland Islands" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1847 | P2349 | AX | 21 | "Åland Islands" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1848 | P2350 | AX | 22 | "Åland Islands" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1849 | P2352 | AX | 26 | "Åland Islands" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1850 | P2353 | AX | 27 | "Åland Islands" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1851 | P2354 | AX | 28 | "Åland Islands" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1852 | P2355 | AX | 29 | "Åland Islands" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1853 | P2356 | AX | 30 | "Åland Islands" AI ethics digital readiness assessment site:unesco.org OR site:oecd.ai OR site:itu.int | – | – |
+| R1854 | P2359 | ET | 5 | "Ethiopia" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-231-E05ABCEA72EA |
+| R1855 | P2361 | ET | 20 | "Ethiopia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1856 | P2364 | ET | 28 | "Ethiopia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-231-A86171DA3D6D |
+| R1857 | P2368 | SO | 11 | "Somalia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1858 | P2369 | SO | 12 | "Somalia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-706-089C38A671E1 |
+| R1859 | P2370 | SO | 20 | "Somalia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1860 | P2371 | SO | 21 | "Somalia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1861 | P2372 | SO | 22 | "Somalia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-706-5ED34755EDCA |
+| R1862 | P2374 | SO | 28 | "Somalia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-706-089C38A671E1 |
+| R1863 | P2376 | TZ | 20 | "Tanzania" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1864 | P2377 | CN | 1 | "China" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | SP-156-3A592285C786 | – |
+| R1865 | P2378 | CN | 4 | "China" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1866 | P2379 | CN | 12 | "China" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-156-486942732915 |
+| R1867 | P2380 | CN | 19 | "China" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1868 | P2383 | MO | 1 | "Macao" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1869 | P2384 | MO | 6 | "Macao" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1870 | P2386 | MO | 16 | "Macao" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-446-EA1E4EA8148C | – |
+| R1871 | P2387 | MO | 19 | "Macao" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1872 | P2388 | MO | 21 | "Macao" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1873 | P2389 | MO | 22 | "Macao" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1874 | P2390 | MO | 26 | "Macao" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1875 | P2391 | MO | 29 | "Macao" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1876 | P2392 | KP | 1 | "Democratic People's Republic of Korea" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1877 | P2393 | KP | 3 | "Democratic People's Republic of Korea" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R1878 | P2394 | KP | 4 | "Democratic People's Republic of Korea" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | – | – |
+| R1879 | P2395 | KP | 5 | "Democratic People's Republic of Korea" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | – |
+| R1880 | P2396 | KP | 7 | "Democratic People's Republic of Korea" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1881 | P2397 | KP | 11 | "Democratic People's Republic of Korea" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1882 | P2398 | KP | 12 | "Democratic People's Republic of Korea" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1883 | P2400 | KP | 17 | "Democratic People's Republic of Korea" customs logistics assessment supply chain site:logcluster.org OR site:wcoomd.org OR site:intracen.org | – | – |
+| R1884 | P2401 | KP | 19 | "Democratic People's Republic of Korea" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1885 | P2402 | KP | 20 | "Democratic People's Republic of Korea" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1886 | P2403 | KP | 21 | "Democratic People's Republic of Korea" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1887 | P2404 | KP | 22 | "Democratic People's Republic of Korea" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | – |
+| R1888 | P2406 | KP | 26 | "Democratic People's Republic of Korea" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1889 | P2407 | KP | 27 | "Democratic People's Republic of Korea" occupational safety health laws site:ilo.org OR site:osha.europa.eu OR site:who.int | – | – |
+| R1890 | P2408 | KP | 28 | "Democratic People's Republic of Korea" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1891 | P2409 | KP | 29 | "Democratic People's Republic of Korea" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1892 | P2411 | JP | 20 | "Japan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1893 | P2412 | JP | 29 | "Japan" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R1894 | P2414 | MN | 20 | "Mongolia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1895 | P2415 | MN | 26 | "Mongolia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-496-32347241B019 |
+| R1896 | P2416 | KR | 5 | "Republic of Korea" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-410-6D955F8D15EA SP-410-D140B8FE69D5 | SP-410-42A431EA90BD |
+| R1897 | P2417 | KR | 10 | "Republic of Korea" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-410-83D6F8C4757D | – |
+| R1898 | P2419 | KR | 12 | "Republic of Korea" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R1899 | P2420 | KR | 13 | "Republic of Korea" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-410-A2C1FA5EE0A6 SP-410-C1F4615D3030 | – |
+| R1900 | P2421 | KR | 19 | "Republic of Korea" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | SP-410-D9274CB7D58D | – |
+| R1901 | P2422 | KR | 21 | "Republic of Korea" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1902 | P2423 | KR | 22 | "Republic of Korea" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-410-37B2037F8A8A SP-410-D1E653E518C3 |
+| R1903 | P2425 | KR | 26 | "Republic of Korea" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R1904 | P2426 | KR | 28 | "Republic of Korea" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1905 | P2430 | BN | 11 | "Brunei" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1906 | P2432 | BN | 20 | "Brunei" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1907 | P2433 | BN | 22 | "Brunei" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-096-FFBA7B2B723D |
+| R1908 | P2434 | BN | 26 | "Brunei" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-096-7ACF2C82A1FA |
+| R1909 | P2436 | KH | 10 | "Cambodia" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1910 | P2437 | KH | 12 | "Cambodia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-116-5EDE8610E989 | – |
+| R1911 | P2438 | KH | 20 | "Cambodia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1912 | P2440 | KH | 28 | "Cambodia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1913 | P2442 | ID | 5 | "Indonesia" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-360-091371F7529E SP-360-7A385CF3038E SP-360-7EC15929F7D1 SP-360-B19612F3B157 SP-360-EBAEB71CA3C3 | SP-360-6D0D18334F71 |
+| R1914 | P2443 | ID | 6 | "Indonesia" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-360-046CA0B99DB3 SP-360-F7347EC8CF4B | – |
+| R1915 | P2447 | LA | 4 | "Laos" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-418-7E769681D2E5 SP-418-B7BCCC5CA414 | – |
+| R1916 | P2449 | LA | 10 | "Laos" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-418-099994CB94F9 | – |
+| R1917 | P2451 | LA | 20 | "Laos" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1918 | P2452 | LA | 22 | "Laos" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-418-7988CAC8026E |
+| R1919 | P2456 | MY | 11 | "Malaysia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1920 | P2457 | MY | 12 | "Malaysia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-458-11A856430D55 SP-458-EE140D1F85EF SP-458-F7A06A872DEB | SP-458-BAB864D79BBE |
+| R1921 | P2459 | MY | 20 | "Malaysia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1922 | P2464 | MM | 5 | "Myanmar" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-104-37352585619D SP-104-E81EF5C0EC5C |
+| R1923 | P2465 | MM | 6 | "Myanmar" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R1924 | P2466 | MM | 12 | "Myanmar" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-104-037AC96BA9D1 |
+| R1925 | P2467 | MM | 13 | "Myanmar" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-104-3DD4D18A6111 SP-104-81CB203AC326 SP-104-99A6AF04FE03 SP-104-B5703A407CA9 | – |
+| R1926 | P2468 | MM | 20 | "Myanmar" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | SP-104-184428F287C6 | – |
+| R1927 | P2470 | MM | 28 | "Myanmar" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-104-037AC96BA9D1 |
+| R1928 | P2471 | TH | 5 | "Thailand" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-764-1612DA969C4E |
+| R1929 | P2473 | TH | 13 | "Thailand" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-764-2567D5CF10E1 SP-764-555B109EE4FD SP-764-6ED467AF86FA SP-764-72EC34A86C48 SP-764-E18A97F2DE51 SP-764-EACAB8B11FA0 | – |
+| R1930 | P2474 | VN | 5 | "Viet Nam" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-704-06645BD1EC55 SP-704-4C16FBFFBA10 | – |
+| R1931 | P2475 | VN | 20 | "Viet Nam" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1932 | P2477 | AF | 3 | "Afghanistan" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | SP-004-E21AA79C4F18 | – |
+| R1933 | P2481 | AF | 12 | "Afghanistan" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | SP-004-8C957C40B8F6 |
+| R1934 | P2482 | AF | 20 | "Afghanistan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1935 | P2483 | AF | 21 | "Afghanistan" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1936 | P2484 | AF | 24 | "Afghanistan" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1937 | P2485 | AF | 26 | "Afghanistan" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | SP-004-8C957C40B8F6 |
+| R1938 | P2486 | AF | 28 | "Afghanistan" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-004-8C957C40B8F6 |
+| R1939 | P2488 | BD | 7 | "Bangladesh" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R1940 | P2490 | BD | 11 | "Bangladesh" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | SP-050-0361E470ED7D SP-050-57ECC2709A70 | – |
+| R1941 | P2492 | BD | 20 | "Bangladesh" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | SP-050-0A2AC95A3E60 | – |
+| R1942 | P2494 | BD | 28 | "Bangladesh" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-050-88E5C284F31D |
+| R1943 | P2496 | IR | 4 | "Iran" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-364-05FB55B51A6A SP-364-76323404B764 | – |
+| R1944 | P2497 | IR | 5 | "Iran" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-364-D3109F1A6CB1 |
+| R1945 | P2500 | IR | 10 | "Iran" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1946 | P2501 | IR | 11 | "Iran" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | SP-364-15794BFBC3FB | – |
+| R1947 | P2502 | IR | 13 | "Iran" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-364-13EDDF532B22 SP-364-74392AA511D7 SP-364-CDE6D1CCE3C9 | – |
+| R1948 | P2503 | IR | 19 | "Iran" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1949 | P2504 | IR | 21 | "Iran" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R1950 | P2505 | IR | 22 | "Iran" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-364-A9918592288C |
+| R1951 | P2508 | NP | 6 | "Nepal" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-524-5DB844592530 | – |
+| R1952 | P2509 | NP | 10 | "Nepal" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1953 | P2510 | NP | 11 | "Nepal" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1954 | P2511 | NP | 12 | "Nepal" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-524-380A66784A3C | – |
+| R1955 | P2512 | NP | 20 | "Nepal" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1956 | P2515 | AM | 5 | "Armenia" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-051-2AC731CB1899 SP-051-88D6B3E83B69 | SP-051-894D85861C86 |
+| R1957 | P2517 | AM | 10 | "Armenia" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R1958 | P2518 | AM | 11 | "Armenia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1959 | P2519 | AM | 19 | "Armenia" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R1960 | P2520 | AM | 20 | "Armenia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1961 | P2522 | AM | 28 | "Armenia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
+| R1962 | P2523 | AZ | 1 | "Azerbaijan" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1963 | P2525 | AZ | 12 | "Azerbaijan" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-031-1086EF7563A6 | – |
+| R1964 | P2526 | AZ | 20 | "Azerbaijan" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | SP-031-3545ABE0C5F3 SP-031-4A3D9A57418B SP-031-88B5A67E6F44 | – |
+| R1965 | P2527 | AZ | 26 | "Azerbaijan" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-031-1086EF7563A6 | – |
+| R1966 | P2528 | AZ | 29 | "Azerbaijan" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-031-1086EF7563A6 |
+| R1967 | P2529 | CY | 11 | "Cyprus" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1968 | P2530 | CY | 12 | "Cyprus" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-196-6673E8FB0545 SP-196-917905D0DDC8 | – |
+| R1969 | P2533 | CY | 21 | "Cyprus" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | SP-196-3E035EE96CD3 SP-196-BED5887B0D20 | – |
+| R1970 | P2534 | CY | 22 | "Cyprus" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-196-CD13B11C7225 |
+| R1971 | P2535 | CY | 26 | "Cyprus" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-196-6673E8FB0545 SP-196-917905D0DDC8 | – |
+| R1972 | P2536 | CY | 28 | "Cyprus" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-196-917905D0DDC8 |
+| R1973 | P2537 | CY | 29 | "Cyprus" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-196-6673E8FB0545 SP-196-917905D0DDC8 |
+| R1974 | P2540 | GE | 10 | "Georgia" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-268-637059778823 SP-268-78E25B0A82B9 SP-268-DC470B6FCA5D | – |
+| R1975 | P2541 | GE | 15 | "Georgia" emergency response disaster management site:preventionweb.net OR site:ifrc.org OR site:reliefweb.int | SP-268-03DF68D0DEC0 | – |
+| R1976 | P2542 | GE | 20 | "Georgia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1977 | P2543 | GE | 28 | "Georgia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-268-03DF68D0DEC0 |
+| R1978 | P2545 | IL | 11 | "Israel" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R1979 | P2546 | IL | 12 | "Israel" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-376-EA61297E03CF | – |
+| R1980 | P2549 | IL | 22 | "Israel" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-376-F8C8B782D652 |
+| R1981 | P2551 | TR | 4 | "Türkiye" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-792-1D20C8D74912 SP-792-B08C29824479 SP-792-E9123252F4ED | – |
+| R1982 | P2552 | TR | 6 | "Türkiye" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-792-CF3C86F1FD48 SP-792-D61F33F6615E | – |
+| R1983 | P2555 | BG | 4 | "Bulgaria" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-100-40709B9FB314 SP-100-58161E727FBE SP-100-FF8CB59B0C09 | – |
+| R1984 | P2556 | BG | 5 | "Bulgaria" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-100-2937F180B87B | – |
+| R1985 | P2557 | BG | 12 | "Bulgaria" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-100-99C9EC027260 | SP-100-D038C0042311 |
+| R1986 | P2558 | BG | 19 | "Bulgaria" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | SP-100-B8D3608F785E | – |
+| R1987 | P2559 | BG | 24 | "Bulgaria" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R1988 | P2560 | BG | 28 | "Bulgaria" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-100-D038C0042311 |
+| R1989 | P2562 | CZ | 13 | "Czechia" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-203-217AE2350AB7 | – |
+| R1990 | P2563 | CZ | 18 | "Czechia" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R1991 | P2564 | CZ | 20 | "Czechia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R1992 | P2565 | CZ | 26 | "Czechia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-203-1DB4909E53B7 SP-203-27F541C3B4D0 | – |
+| R1993 | P2566 | CZ | 29 | "Czechia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | SP-203-07CBCCFFBC7C | SP-203-1DB4909E53B7 SP-203-27F541C3B4D0 |
+| R1994 | P2567 | HU | 1 | "Hungary" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R1995 | P2568 | HU | 4 | "Hungary" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-348-4EECF5B1501A | – |
+| R1996 | P2569 | HU | 7 | "Hungary" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-348-C12F22C9980F | – |
+| R1997 | P2572 | HU | 12 | "Hungary" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-348-AF2056B5C093 | – |
+| R1998 | P2573 | HU | 13 | "Hungary" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-348-125214AD8A5D SP-348-72F6C0BECE5F SP-348-9D178FFFE465 SP-348-B425A80148A7 SP-348-E1F52FC9F8E4 | – |
+| R1999 | P2575 | HU | 20 | "Hungary" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2000 | P2576 | HU | 21 | "Hungary" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | SP-348-733C9F7A1B23 SP-348-EB398FD1EBE5 | – |
+| R2001 | P2577 | HU | 22 | "Hungary" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-348-643CBA11B434 SP-348-B7CD9F4C32D4 |
+| R2002 | P2579 | HU | 26 | "Hungary" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-348-AF2056B5C093 | – |
+| R2003 | P2580 | HU | 29 | "Hungary" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-348-AF2056B5C093 |
+| R2004 | P2581 | PL | 5 | "Poland" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-616-4323375B9666 SP-616-75C72EFE2D6C SP-616-8FB0842D0488 | SP-616-2255ED102B17 |
+| R2005 | P2583 | PL | 13 | "Poland" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-616-16EABEC7BC4C SP-616-1DDC57372B54 SP-616-3DF9475515A6 SP-616-F43F50AF6D98 | – |
+| R2006 | P2587 | MD | 3 | "Moldova" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | – | – |
+| R2007 | P2588 | MD | 5 | "Moldova" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-498-BACB9EC1A9FE |
+| R2008 | P2590 | MD | 20 | "Moldova" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | SP-498-D5FFD475B2AD SP-498-DE03B6D1B9E6 | – |
+| R2009 | P2592 | RO | 10 | "Romania" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R2010 | P2593 | RO | 13 | "Romania" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-642-6A2C60C4FC61 SP-642-7C0D13BC051D SP-642-7FF54C1F9650 SP-642-E19E75F25150 SP-642-F46A2A46E5C8 | – |
+| R2011 | P2594 | SK | 4 | "Slovakia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-703-3A31E60B0211 SP-703-60D90658E09D | – |
+| R2012 | P2596 | SK | 13 | "Slovakia" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-703-13E5830059C1 SP-703-BDFDF1CB6FDA | – |
+| R2013 | P2598 | SK | 19 | "Slovakia" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R2014 | P2599 | SK | 20 | "Slovakia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2015 | P2600 | SK | 25 | "Slovakia" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | – | – |
+| R2016 | P2601 | SK | 26 | "Slovakia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R2017 | P2602 | SK | 29 | "Slovakia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R2018 | P2604 | UA | 5 | "Ukraine" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | – | SP-804-5DD5BB92A99D SP-804-7FFF37E454F7 |
+| R2019 | P2605 | UA | 10 | "Ukraine" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | SP-804-BB9F4EAEEFB4 | – |
+| R2020 | P2606 | UA | 20 | "Ukraine" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2021 | P2607 | UA | 29 | "Ukraine" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-804-936D92B01B47 |
+| R2022 | P2608 | EE | 1 | "Estonia" "violence against women" services prevention site:unwomen.org OR site:who.int OR site:unfpa.org | – | – |
+| R2023 | P2609 | EE | 4 | "Estonia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-233-15F86AF577C8 SP-233-71FA51CF56DA SP-233-C3C748D745E6 | – |
+| R2024 | P2611 | EE | 10 | "Estonia" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R2025 | P2612 | EE | 11 | "Estonia" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R2026 | P2613 | EE | 12 | "Estonia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-233-13DDCC7AF5D0 SP-233-29EC49891287 | – |
+| R2027 | P2614 | EE | 13 | "Estonia" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-233-386510F5B31C SP-233-7342E7BD4326 SP-233-7A0065D366C8 | – |
+| R2028 | P2616 | EE | 19 | "Estonia" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R2029 | P2617 | EE | 20 | "Estonia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2030 | P2618 | EE | 21 | "Estonia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R2031 | P2619 | EE | 22 | "Estonia" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-233-755FC79E41B4 SP-233-CB4D4636749C |
+| R2032 | P2620 | EE | 28 | "Estonia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-233-29EC49891287 |
+| R2033 | P2621 | EE | 29 | "Estonia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-233-13DDCC7AF5D0 SP-233-29EC49891287 |
+| R2034 | P2622 | FI | 5 | "Finland" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-246-69F6F34DC43A | SP-246-DCF231DCF944 |
+| R2035 | P2625 | FI | 12 | "Finland" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | – | – |
+| R2036 | P2627 | FI | 18 | "Finland" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R2037 | P2628 | FI | 21 | "Finland" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R2038 | P2630 | FI | 24 | "Finland" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R2039 | P2631 | FI | 26 | "Finland" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | – | – |
+| R2040 | P2632 | FI | 29 | "Finland" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R2041 | P2634 | IS | 4 | "Iceland" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-352-1B4B53D09A5C SP-352-20CE1567D054 SP-352-6205C485AA32 SP-352-9252029F6F61 | – |
+| R2042 | P2635 | IS | 5 | "Iceland" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-352-B08D87575D02 | SP-352-3A14A88E7700 |
+| R2043 | P2636 | IS | 6 | "Iceland" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | – | – |
+| R2044 | P2638 | IS | 11 | "Iceland" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R2045 | P2639 | IS | 13 | "Iceland" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-352-A9F89B09863F SP-352-F7AE41404FA9 | – |
+| R2046 | P2640 | IS | 16 | "Iceland" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-352-6E1E6ABD0F57 | – |
+| R2047 | P2641 | IS | 20 | "Iceland" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2048 | P2642 | IS | 21 | "Iceland" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R2049 | P2643 | IS | 22 | "Iceland" press freedom news media country profile site:rsf.org OR site:ifj.org OR site:freedomhouse.org | – | SP-352-4D5FFB9099AE SP-352-5E761DCCC2F9 |
+| R2050 | P2645 | IS | 29 | "Iceland" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | – |
+| R2051 | P2646 | LV | 12 | "Latvia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-428-E212786806DD | SP-428-F774B7F43503 |
+| R2052 | P2647 | LV | 13 | "Latvia" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-428-B909A13BA453 SP-428-C093618F56E2 SP-428-EC17FAF54770 | – |
+| R2053 | P2648 | LV | 20 | "Latvia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | SP-428-93ECA7DE0247 | – |
+| R2054 | P2649 | LV | 26 | "Latvia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-428-E212786806DD SP-428-F774B7F43503 | – |
+| R2055 | P2650 | LV | 29 | "Latvia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-428-E212786806DD SP-428-F774B7F43503 |
+| R2056 | P2652 | LT | 7 | "Lithuania" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | – | – |
+| R2057 | P2653 | LT | 10 | "Lithuania" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R2058 | P2654 | LT | 12 | "Lithuania" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-440-2098610B8D20 SP-440-A5855800D988 | – |
+| R2059 | P2657 | LT | 21 | "Lithuania" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | SP-440-269DB2CD6246 SP-440-3DEB5813ECD5 SP-440-466C6006305A SP-440-5B97FB0EC892 SP-440-AAB502B8424D | – |
+| R2060 | P2658 | LT | 28 | "Lithuania" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-440-A5855800D988 |
+| R2061 | P2659 | LT | 29 | "Lithuania" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-440-2098610B8D20 SP-440-A5855800D988 |
+| R2062 | P2661 | AL | 20 | "Albania" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2063 | P2662 | AL | 21 | "Albania" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R2064 | P2663 | AL | 26 | "Albania" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-008-55AC75C7E65E SP-008-5FF93A8F35DD | SP-008-E42C70AE8953 |
+| R2065 | P2664 | AL | 29 | "Albania" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | SP-008-E56ACA2F06A4 | SP-008-5FF93A8F35DD SP-008-E42C70AE8953 |
+| R2066 | P2667 | AD | 6 | "Andorra" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-020-6609E685C0F1 | – |
+| R2067 | P2668 | AD | 11 | "Andorra" "railways" rail network logistics assessment site:logcluster.org OR site:unece.org OR site:uic.org | – | – |
+| R2068 | P2669 | AD | 13 | "Andorra" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-020-044E4C3C223F SP-020-5B60307FDFB1 SP-020-94D9A39BCDBF | – |
+| R2069 | P2671 | AD | 19 | "Andorra" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R2070 | P2672 | AD | 21 | "Andorra" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | SP-020-3DA3CDA9D4BD | – |
+| R2071 | P2674 | AD | 26 | "Andorra" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-020-B81759D3452B | – |
+| R2072 | P2675 | AD | 28 | "Andorra" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-020-B81759D3452B |
+| R2073 | P2676 | AD | 29 | "Andorra" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-020-B81759D3452B |
+| R2074 | P2678 | BA | 5 | "Bosnia and Herzegovina" companies incorporation "register" company registry site:gleif.org OR site:gov.uk OR site:openownership.org | SP-070-40FB2411D363 | – |
+| R2075 | P2679 | BA | 10 | "Bosnia and Herzegovina" seaports port profile shipping logistics site:logcluster.org OR site:unctad.org OR site:iaphworldports.org | – | – |
+| R2076 | P2680 | BA | 19 | "Bosnia and Herzegovina" building code land planning construction law site:faolex.fao.org OR site:worldbank.org OR site:legislation.gov.uk | – | – |
+| R2077 | P2681 | BA | 20 | "Bosnia and Herzegovina" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2078 | P2682 | BA | 21 | "Bosnia and Herzegovina" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R2079 | P2683 | BA | 24 | "Bosnia and Herzegovina" population housing census demographics site:unstats.un.org OR site:spc.int OR site:unfpa.org | – | – |
+| R2080 | P2684 | BA | 26 | "Bosnia and Herzegovina" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-070-548A4F57C741 SP-070-A9E23566E7B2 | – |
+| R2081 | P2686 | HR | 4 | "Croatia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-191-6A917AD563B3 SP-191-766FD920CC8D | – |
+| R2082 | P2687 | HR | 16 | "Croatia" internet governance resilience country site:internetsociety.org OR site:itu.int OR site:apnic.net | SP-191-694097CCF36C SP-191-94872A243A12 | – |
+| R2083 | P2688 | HR | 20 | "Croatia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | SP-191-0842C4F34083 | – |
+| R2084 | P2689 | HR | 21 | "Croatia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R2085 | P2690 | HR | 26 | "Croatia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-191-D690F726DF75 | SP-191-46DF37F35434 |
+| R2086 | P2691 | HR | 29 | "Croatia" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-191-46DF37F35434 SP-191-D690F726DF75 |
+| R2087 | P2692 | GR | 6 | "Greece" courts legal information jurisdiction site:judiciariesworldwide.fjc.gov OR site:commonlii.org OR site:loc.gov | SP-300-5CE7C20233B5 | – |
+| R2088 | P2695 | GR | 20 | "Greece" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2089 | P2697 | GR | 25 | "Greece" climate trends temperature precipitation site:worldbank.org OR site:metoffice.gov.uk OR site:wmo.int | SP-300-33B780A27C06 | – |
+| R2090 | P2698 | GR | 29 | "Greece" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-300-91E9AE9C26C6 |
+| R2091 | P2700 | ME | 4 | "Montenegro" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-499-004C87FDF00C SP-499-37C7914E065C SP-499-8B19ECBD6C90 SP-499-B1C7B1FA91EB | – |
+| R2092 | P2701 | ME | 13 | "Montenegro" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-499-44147BF55D77 SP-499-80E9B1C25B0D SP-499-B7452CB7B8AB SP-499-C5259B6B6BC4 | – |
+| R2093 | P2702 | ME | 20 | "Montenegro" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2094 | P2703 | ME | 28 | "Montenegro" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-499-857B9C8C0B6E |
+| R2095 | P2704 | ME | 29 | "Montenegro" emergency appeal final report disaster flood hurricane earthquake site:ifrc.org OR site:reliefweb.int OR site:undp.org | – | SP-499-59C04E248A00 SP-499-857B9C8C0B6E |
+| R2096 | P2705 | MK | 3 | "North Macedonia" "workers" freedom of association site:ilo.org OR site:ituc-csi.org OR site:state.gov | SP-807-54D6405AADDD | – |
+| R2097 | P2706 | MK | 4 | "North Macedonia" police crime rates security country profile site:ocindex.net OR site:unodc.org OR site:osac.gov | SP-807-ACC004B51B0C | – |
+| R2098 | P2708 | MK | 13 | "North Macedonia" biodiversity environment pollution national strategy site:cbd.int OR site:unep.org OR site:sprep.org | SP-807-0D39543C0840 SP-807-C523FDEAE2C0 SP-807-FFDDDA229BBA | – |
+| R2099 | P2709 | MK | 20 | "North Macedonia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2100 | P2710 | MK | 26 | "North Macedonia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-807-80396F4998F3 | – |
+| R2101 | P2711 | RS | 7 | "Serbia" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-688-04416F822D9C SP-688-886FC30C89B3 | – |
+| R2102 | P2712 | RS | 18 | "Serbia" drinking water food security site:fao.org OR site:unicef.org OR site:wfp.org | – | – |
+| R2103 | P2713 | RS | 20 | "Serbia" festival "public gatherings" mass events public health site:who.int OR site:ecdc.europa.eu OR site:gov.uk | – | – |
+| R2104 | P2714 | RS | 21 | "Serbia" disinformation fact-checking digital misinformation site:unesco.org OR site:undp.org OR site:unicef.org | – | – |
+| R2105 | P2716 | RS | 26 | "Serbia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-688-4C8FA225B176 SP-688-84732C52F232 SP-688-B1F82272001F SP-688-DC6C10DF3616 | – |
+| R2106 | P2717 | RS | 28 | "Serbia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | SP-688-4C8FA225B176 |
+| R2107 | P2718 | SI | 7 | "Slovenia" banking supervision financial regulation site:imf.org OR site:bis.org OR site:fatf-gafi.org | SP-705-5455F02973F4 SP-705-7FE8761BC222 | – |
+| R2108 | P2719 | SI | 12 | "Slovenia" infrastructure resilience lifelines hazard sites site:gfdrr.org OR site:undrr.org OR site:worldbank.org | SP-705-0EC7EB55500D SP-705-5299D3964404 | – |
+| R2109 | P2721 | SI | 26 | "Slovenia" risk financing natural catastrophe losses country profile site:undrr.org OR site:gfdrr.org OR site:financialprotectionforum.org | SP-705-0EC7EB55500D | – |
+| R2110 | P2722 | SI | 28 | "Slovenia" private sector business continuity planning disaster resilience site:preventionweb.net OR site:undrr.org OR site:ilo.org | – | – |
 
 ### Regional and specialist research W05
 
