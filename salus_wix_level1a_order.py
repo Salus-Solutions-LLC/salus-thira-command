@@ -163,7 +163,9 @@ def read_wix_member_binding(*, member_id: str, signed_in_email: str,
         raise WixOrderVerificationError('The Wix buyer reference is invalid.')
     if not isinstance(api_key, str) or not api_key.strip():
         raise WixOrderVerificationError('Wix buyer verification is unavailable.')
-    url = f'https://www.wixapis.com/members/v1/members/{member_id}'
+    # PUBLIC returns UNKNOWN status. Only FULL documents the verification flag.
+    # Use the verified login email only. Do not store or log the returned profile.
+    url = f'https://www.wixapis.com/members/v1/members/{member_id}?fieldsets=FULL'
     headers = {
         'Authorization': api_key,
         'wix-site-id': LEVEL1A_WIX_SITE_ID,
