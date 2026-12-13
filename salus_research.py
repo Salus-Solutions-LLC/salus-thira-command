@@ -42,7 +42,7 @@ def assigned(db, ctx, assessment_id=None):
         FROM users u JOIN assessment_access m ON m.user_id=u.id
         JOIN assessments a ON a.id=m.assessment_id AND a.tenant_id=u.tenant_id
         WHERE u.id=? AND u.tenant_id=? AND u.status='Active' AND u.role=?
-          AND u.sensitivity_clearance=? AND (? IS NULL OR a.id=?)
+          AND u.sensitivity_clearance=? AND (CAST(? AS BIGINT) IS NULL OR a.id=?)
         ORDER BY a.target_completion,a.id
     """, (ctx['user_id'], ctx['tenant_id'], ctx['role'], ctx['clearance'],
           assessment_id, assessment_id))

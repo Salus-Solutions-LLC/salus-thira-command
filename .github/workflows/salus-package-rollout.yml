@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - app.py
+      - salus_research.py
+      - salus_staff_assistant.py
       - public_protection_advisor.py
       - protection_advisor_readonly.py
       - salcapa_runtime.py
@@ -77,6 +79,8 @@ on:
       - development/salcapa-platform
     paths:
       - app.py
+      - salus_research.py
+      - salus_staff_assistant.py
       - public_protection_advisor.py
       - protection_advisor_readonly.py
       - salcapa_runtime.py
@@ -333,6 +337,10 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt pytest==8.4.2
       - run: python -m pytest -q -p no:cacheprovider tests/test_package_quote_workflow.py
+      - name: Verify staff assignments against PostgreSQL 16
+        env:
+          SALUS_RESEARCH_PG_FIXTURE: '1'
+        run: python -m pytest -q -p no:cacheprovider -s tests/test_research_assignment_database.py
       - name: Verify Protection Advisor reader against real PostgreSQL
         env:
           SALUS_ADVISOR_MCP_TEST_POSTGRES: '1'
