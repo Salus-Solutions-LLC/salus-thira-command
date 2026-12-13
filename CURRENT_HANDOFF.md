@@ -1,3 +1,9 @@
+## 12 December 2026 19:20 CST — Combined v3.285 image verified
+
+PR #1445 merged at ec241cbe59626cf3a0a6d308c11f1532a95db4b9 with no differences from approved head 6bb160ced3503ad586686f5c28360529618fd974. Protected run 49050313026 published release/v3.285 at a62880c99c88af3f4685ab441932f57db91019e6. The registry returned sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a, identical to the pushed digest. No v3.284 image is required. Pre-deployment readback showed v3.283, OIDC, direct purchase disabled and anonymous Web Links HTTP 401. Keep v3.283 rollback.
+
+Require verified app and knowledge worker promotion before scanner promotion, then verify the scanner before restoring screened Wix paid-order transfer. Verify the intended staff tenant, active user and assignment before private chat configuration. Verify Web Links, all four destinations, and anonymous and Protected Member denial. No private chat IDs in shared source. The first genuine paid buyer, report qualification, issue and delivery remain separate.
+
 ## 12 December 2026 12:00 CST — Combined staff dashboard v3.285 source candidate
 
 PR #1440 merged at 4370c3d0d8c2ee0911484e29da80b269a20e7ec5 from approved head f40cbce059245113788e159edccf7887d4948220. The updated OSINT register and prior handoff were retained. PR #1442 merged at 6f6400102d760d077b77d168bca184d479ce8fae from approved head 239278a732c434ce178bce92848ea8cdca090701. The combined search module matches the tested result. Twelve local checks passed with the four routes and 3,380 projected row shapes. My work, Public research and Knowledge Library use Codex. ADVON planning uses ChatGPT. Leave Review queue unlinked. No private conversation identifiers or assignment data belong in shared source.
