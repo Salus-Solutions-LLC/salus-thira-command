@@ -41,7 +41,18 @@ def configuration(ctx):
         return None
     if os.getenv(f"SALUS_STAFF_ASSISTANT_{ctx['tenant_id']}_{ctx['user_id']}") != "1":
         return None
-    key = os.getenv("SALUS_STAFF_OPENAI_KEY", "").strip()
+    # Production uses the existing managed identity, never a browser credential.
+    if os.getenv("SALUS_SECRET_BACKEND", "").strip().lower() in ("azure", "azure_keyvault", "keyvault"):
+        if (os.getenv("SALUS_STAFF_OPENAI_KEY") is not None
+                or os.getenv("SALUS_STAFF_OPENAI_KEY_KEYVAULT_NAME", "salus-staff-openai-key") != "salus-staff-openai-key"):
+            return None
+        from secret_provider import secret, SecretProviderError
+        try:
+            key = secret("SALUS_STAFF_OPENAI_KEY").strip()
+        except SecretProviderError:
+            return None
+    else:
+        key = os.getenv("SALUS_STAFF_OPENAI_KEY", "").strip()
     model = os.getenv("SALUS_STAFF_OPENAI_MODEL", "")
     limit = os.getenv("SALUS_STAFF_AI_DAILY_REQUESTS", "")
     if not key or not re.fullmatch(r"[a-zA-Z0-9._-]{1,96}", model):
