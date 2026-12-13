@@ -3479,9 +3479,12 @@ def require_protected_member_authority(request: Request, action: str):
 def accessible_assessment_ids(request:Request):
     tid=tenant_id(request); conn=db(); ctx=auth_context(request)
     all_ids=[r['id'] for r in conn.execute('SELECT id FROM assessments WHERE tenant_id=? ORDER BY id',(tid,))]
-    if AUTH_MODE in ('session','oidc') and ctx.get('user_id') and role(request)!='System Administrator':
-        mapped=[r['assessment_id'] for r in conn.execute('SELECT assessment_id FROM assessment_access WHERE user_id=?',(ctx['user_id'],))]
-        if mapped: all_ids=[x for x in all_ids if x in set(mapped)]
+    if AUTH_MODE in ('session','oidc') and ctx['role']!='System Administrator':
+        # A member needs an explicit grant, even after the final grant is removed.
+        mapped={r['assessment_id'] for r in conn.execute(
+            'SELECT assessment_id FROM assessment_access WHERE user_id=?',(ctx.get('user_id'),))}
+        if mapped or ctx['role'] in PROTECTED_MEMBER_ROLES:
+            all_ids=[x for x in all_ids if x in mapped]
     conn.close(); return all_ids
 
 def assessment_row_for_request(request:Request, assessment_id:int):
@@ -3490,12 +3493,14 @@ def assessment_row_for_request(request:Request, assessment_id:int):
     if int(a['tenant_id'])!=tenant_id(request):
         conn.close(); security_event(request,'TENANT_BOUNDARY_VIOLATION','High',f'assessment_id={assessment_id}'); raise HTTPException(403,'Tenant boundary violation')
     ctx=auth_context(request)
-    if AUTH_MODE in ('session','oidc') and ctx.get('user_id') and role(request)!='System Administrator':
-        mappings=conn.execute('SELECT COUNT(*) c FROM assessment_access WHERE user_id=?',(ctx['user_id'],)).fetchone()['c']
-        if mappings:
-            m=conn.execute('SELECT * FROM assessment_access WHERE user_id=? AND assessment_id=?',(ctx['user_id'],assessment_id)).fetchone()
-            if not m:
-                conn.close(); security_event(request,'ASSESSMENT_ACCESS_DENIED','Medium',f'assessment_id={assessment_id}'); raise HTTPException(403,'No access to this assessment')
+    if AUTH_MODE in ('session','oidc') and ctx['role']!='System Administrator':
+        grants=conn.execute(
+            'SELECT COUNT(*) AS total, COUNT(CASE WHEN assessment_id=? THEN 1 END) AS matches '
+            'FROM assessment_access WHERE user_id=?',(assessment_id,ctx.get('user_id'))).fetchone()
+        if (ctx['role'] in PROTECTED_MEMBER_ROLES or grants['total']) and not grants['matches']:
+            conn.close()
+            security_event(request,'ASSESSMENT_ACCESS_DENIED','Medium',f'assessment_id={assessment_id}')
+            raise HTTPException(403,'No access to this assessment')
     conn.close(); return dict(a)
 
 
@@ -4280,8 +4285,26 @@ def list_pilot_users(request:Request):
                   CASE WHEN u.external_subject<>'' THEN 1 ELSE 0 END identity_bound
              FROM users u JOIN tenants t ON t.id=u.tenant_id ORDER BY t.name,u.display_name,u.id"""
     )]
-    for row in rows: row.pop('username',None)
-    conn.close(); return rows
+    # The administrator sees identifiers only, with no report or customer content.
+    grants={}
+    for item in conn.execute(
+        """SELECT m.user_id, a.id AS assessment_id
+           FROM assessment_access m JOIN users u ON u.id=m.user_id
+           LEFT JOIN assessments a ON a.id=m.assessment_id AND a.tenant_id=u.tenant_id
+           ORDER BY m.user_id,a.id"""
+    ):
+        ids=grants.setdefault(item['user_id'],[])
+        if item['assessment_id'] is not None:
+            ids.append(item['assessment_id'])
+    conn.close()
+    for row in rows:
+        row.pop('username',None)
+        ids=grants.get(row['id'],[])
+        unrestricted=(row['role']=='System Administrator' or
+                      (row['role'] not in PROTECTED_MEMBER_ROLES and row['id'] not in grants))
+        row['assessment_ids']=ids
+        row['assessment_scope']='organization' if unrestricted else ('assigned' if ids else 'none')
+    return rows
 
 @app.post('/api/admin/pilot/users')
 def preauthorize_pilot_user(p:PilotUserIn,request:Request):
@@ -4324,7 +4347,7 @@ def set_pilot_user_status(user_id:int,p:PilotUserStatusIn,request:Request):
 @app.post('/api/admin/pilot/users/{user_id}/assessment-access')
 def set_pilot_assessment_access(user_id:int,p:PilotAssessmentAccessIn,request:Request):
     require(request,'admin'); conn=db()
-    user=conn.execute("SELECT id,tenant_id FROM users WHERE id=?",(user_id,)).fetchone()
+    user=conn.execute("SELECT id,tenant_id,role FROM users WHERE id=?",(user_id,)).fetchone()
     if not user: conn.close(); raise HTTPException(404,'User not found.')
     ids=sorted(set(int(value) for value in p.assessment_ids if int(value)>0))
     if ids:
@@ -4339,9 +4362,11 @@ def set_pilot_assessment_access(user_id:int,p:PilotAssessmentAccessIn,request:Re
             "INSERT INTO assessment_access(user_id,assessment_id,role_override,sensitivity_clearance,created_at) VALUES(?,?,?,?,?)",
             (user_id,assessment_id,p.role_override.strip(),p.sensitivity_clearance,ts),
         )
-    audit(conn,'PILOT_USER_ASSESSMENT_ACCESS','user',user_id,
-          f'assessments={",".join(str(value) for value in ids) or "tenant-wide"}',actor(request))
-    conn.commit(); result={'user_id':user_id,'assessment_ids':ids,'tenant_wide':not bool(ids)}
+    tenant_wide=(user['role']=='System Administrator' or
+                 (not ids and user['role'] not in PROTECTED_MEMBER_ROLES))
+    scope=','.join(str(value) for value in ids) or ('tenant-wide' if tenant_wide else 'none')
+    audit(conn,'PILOT_USER_ASSESSMENT_ACCESS','user',user_id,f'assessments={scope}',actor(request))
+    conn.commit(); result={'user_id':user_id,'assessment_ids':ids,'tenant_wide':tenant_wide}
     conn.close(); return result
 
 @app.post('/api/auth/login')
@@ -4791,7 +4816,7 @@ def update_shared_web_link(link_id:int,p:SharedWebLinkUpdateIn,request:Request):
     result=dict(conn.execute('SELECT id,url,description,version,created_by,created_at,updated_by,updated_at FROM shared_web_links WHERE id=? AND tenant_id=?',(link_id,tid)).fetchone())
     conn.close(); return result
 
-def _protective_readiness_summary(conn, assessment_ids:list[int], tenant:int):
+def _protective_readiness_summary(conn, assessment_ids:list[int], tenant:int, *, visible_threads=None):
     promise='See, Decide, Coordinate, Act, and Prove progress from an unverified condition toward demonstrated protective assurance.'
     lifecycle='Signal or observation -> qualification -> assessment -> capability priority -> executive decision -> coordination -> responsible owner -> authorized action -> completion evidence -> testing or verification -> result -> reassessment.'
     trace={
@@ -4859,9 +4884,12 @@ def _protective_readiness_summary(conn, assessment_ids:list[int], tenant:int):
         trace['reassessment_triggers']=conn.execute(
             f"SELECT COUNT(*) c FROM reassessment_triggers WHERE assessment_id IN ({marks})",params
         ).fetchone()['c']
-    trace['coordination_threads']=conn.execute(
-        "SELECT COUNT(*) c FROM cop_coordination_threads WHERE tenant_id=?",(tenant,)
-    ).fetchone()['c']
+    if visible_threads is not None:
+        trace['coordination_threads']=len(visible_threads)
+    else:
+        trace['coordination_threads']=conn.execute(
+            "SELECT COUNT(*) c FROM cop_coordination_threads WHERE tenant_id=?",(tenant,)
+        ).fetchone()['c']
     stages=[
         {'key':'see','label':'See','count':trace['qualified_signals']+trace['assessed_capability_gaps'],'description':'Red: an unverified condition requires understanding; this is not a conclusion that the organization is unsafe.'},
         {'key':'decide','label':'Decide','count':trace['executive_decisions'],'description':'Orange: authorized people evaluate risk and priorities and decide what should happen.'},
@@ -4904,7 +4932,8 @@ def salcapa_common_operating_picture(request:Request):
         if role(request)=='Contributor': sql+=' AND created_by=?'; p.append(actor(request))
         observations=[dict(r) for r in conn.execute(sql+' ORDER BY id DESC LIMIT 20',tuple(p))]
     decisions=_list_cop_decisions(conn,request); threads=_list_cop_threads(conn,request)
-    readiness=_protective_readiness_summary(conn,ids,tid)
+    readiness=_protective_readiness_summary(
+        conn,ids,tid,visible_threads=threads if protected_member_request(request) else None)
     conn.close()
     pending=sum(1 for item in decisions if item['status']=='Awaiting Decision')
     active_operations=sum(1 for item in ops if item['status'] in {'Requested','Authorized','In Progress'})

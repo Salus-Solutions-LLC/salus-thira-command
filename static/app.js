@@ -747,8 +747,17 @@ async function securityReadiness(){
   ]);
   const db=ready.managed_database_target||{}; const runtime=ready.runtime_database||{}; const secrets=ready.secret_provider||{}; const rate=ready.rate_limit||{}; const tel=ready.telemetry||{};
   const tenantOptions=tenants.filter(t=>t.status==='Active').map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  const assessmentScope = user => {
+    if (user.assessment_scope === 'organization') return 'All in organization';
+    if (user.assessment_scope === 'none') return 'None assigned';
+    if (user.assessment_scope === 'assigned' && Array.isArray(user.assessment_ids) &&
+        user.assessment_ids.length && user.assessment_ids.every(id => Number.isSafeInteger(id) && id > 0)) {
+      return user.assessment_ids.map(id => '#' + id).join(', ');
+    }
+    return 'Scope unavailable';
+  };
   const userRows=users.map(u=>[
-    esc(u.display_name),esc(u.email),esc(u.tenant_name),esc(u.role),esc(u.sensitivity_clearance),
+    esc(u.display_name),esc(u.email),esc(u.tenant_name),esc(u.role),esc(assessmentScope(u)),esc(u.sensitivity_clearance),
     u.identity_bound?badge('Identity Bound'):badge('Invitation Pending'),badge(u.status),
     `<button class="btn secondary" onclick="setPilotUserStatus(${u.id},'${u.status==='Active'?'Disabled':'Active'}')">${u.status==='Active'?'Disable':'Enable'}</button>`
   ]);
@@ -770,9 +779,14 @@ async function securityReadiness(){
       </div>
     </div>
     <div class="section-title"><h2>Authorized users</h2><span class="subtle">${users.length} governed accounts</span></div>
-    ${table(['Name','Email','Organization','Role','Clearance','Entra identity','Status','Action'],userRows)}
+    <p class="subtle">Protected Members see only assigned assessments. None assigned means no assessment access. Disabled accounts cannot sign in.</p>
+    <div class="table-wrap" role="region" aria-label="Authorized users and assessment assignments" tabindex="0">
+      ${table(['Name','Email','Organization','Role','Assessments','Clearance','Entra identity','Status','Action'],userRows)}
+    </div>
     <div class="section-title"><h2>Security Event Register</h2><span class="subtle">${events.length} recent events</span></div>
-    ${table(['Time','Severity','Event','User','Source IP','Request ID','Detail'],events.map(e=>[esc(e.ts),badge(e.severity),esc(e.event_type),esc(e.user_name),esc(e.source_ip),`<code>${esc((e.request_id||'').slice(0,12))}</code>`,esc(e.detail)]))}
+    <div class="table-wrap" role="region" aria-label="Security events" tabindex="0">
+      ${table(['Time','Severity','Event','User','Source IP','Request ID','Detail'],events.map(e=>[esc(e.ts),badge(e.severity),esc(e.event_type),esc(e.user_name),esc(e.source_ip),`<code>${esc((e.request_id||'').slice(0,12))}</code>`,esc(e.detail)]))}
+    </div>
   `;
   $('#pilot-tenant-form').onsubmit=async e=>{e.preventDefault();const data={};new FormData(e.target).forEach((v,k)=>data[k]=v);await api('/api/admin/pilot/tenants',{method:'POST',body:JSON.stringify(data)});render();};
   $('#pilot-user-form').onsubmit=async e=>{e.preventDefault();const data={};new FormData(e.target).forEach((v,k)=>data[k]=k==='tenant_id'?Number(v):v);await api('/api/admin/pilot/users',{method:'POST',body:JSON.stringify(data)});render();};
