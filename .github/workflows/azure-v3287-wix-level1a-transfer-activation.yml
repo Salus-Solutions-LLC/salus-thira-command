@@ -117,15 +117,51 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          COMMAND="python -c \"from secret_provider import secret; key=secret('SALUS_WIX_READ_API_KEY'); assert key and len(key)>=20; print('managed_wix_key_access=verified')\""
-          # Azure CLI containerapp exec requires a TTY; GitHub Actions has no
-          # attached terminal. Allocate one only for this non-secret result.
+          umask 077
+          log="$RUNNER_TEMP/wix-probe.log"
+          trap 'rm -f -- "$log"' EXIT
           command -v script >/dev/null
-          export RESOURCE_GROUP APP_NAME COMMAND
-          script -q -e -c 'az containerapp exec -g "$RESOURCE_GROUP" -n "$APP_NAME" --container salcapa --command "$COMMAND" --only-show-errors' \
-            "$RUNNER_TEMP/key-check.log" >/dev/null
-          grep -Fq 'managed_wix_key_access=verified' "$RUNNER_TEMP/key-check.log"
-          echo 'managed_wix_key_access=verified'
+          revision="$(jq -er '.properties.latestRevisionName | select(length>0)' "$RUNNER_TEMP/app-before.json")"
+          container="$(jq -er --arg image "$IMAGE" '.properties.template.containers | map(select(.image==$image)) | select(length==1) | .[0].name | select(length>0)' "$RUNNER_TEMP/app-before.json")"
+          fqdn="$(jq -er '.properties.configuration.ingress.fqdn | select(length>0)' "$RUNNER_TEMP/app-before.json")"
+          # Only the in-app provider can resolve the key. A command echo cannot form a result marker.
+          COMMAND="python -c \"print('wix_probe_'+'started',flush=True); from secret_provider import secret; k=secret('SALUS_WIX_READ_API_KEY').strip(); print('wix_probe_'+('passed' if len(k)>=20 else 'invalid'),flush=True)\""
+          export RESOURCE_GROUP APP_NAME revision container COMMAND
+          for attempt in 1 2 3 4; do
+            if test "$attempt" -gt 1; then sleep 15; fi
+            if ! curl --connect-timeout 5 --max-time 20 -fsS -o /dev/null "https://$fqdn/health/ready"; then
+              echo 'wix_probe=app_not_ready'
+              continue
+            fi
+            if ! replica="$(az containerapp replica list -g "$RESOURCE_GROUP" -n "$APP_NAME" --revision "$revision" --query '[0].name' -o tsv --only-show-errors)" || test -z "$replica"; then
+              echo 'wix_probe=replica_unavailable'
+              continue
+            fi
+            export replica
+            : > "$log"
+            rc=0
+            timeout -k 5s 80s script -q -e -c 'az containerapp exec -g "$RESOURCE_GROUP" -n "$APP_NAME" --revision "$revision" --replica "$replica" --container "$container" --command "$COMMAND"' \
+              "$log" >/dev/null 2>&1 || rc=$?
+            # Keep the private terminal transcript out of logs, artifacts and summaries.
+            if grep -Fq 'wix_probe_invalid' "$log"; then
+              echo 'wix_probe=invalid_key'
+              exit 1
+            elif test "$rc" = 0 && grep -Fq 'wix_probe_started' "$log" && grep -Fq 'wix_probe_passed' "$log"; then
+              test "$(az containerapp show -g "$RESOURCE_GROUP" -n "$APP_NAME" --query properties.latestRevisionName -o tsv)" = "$revision"
+              echo 'managed_wix_key_access=verified'
+              exit 0
+            elif grep -Fq 'SecretProviderError' "$log"; then
+              echo 'wix_probe=vault_read_failed'
+            elif grep -Fq 'wix_probe_started' "$log"; then
+              echo 'wix_probe=app_probe_incomplete'
+            elif grep -Eqi 'AuthorizationFailed|Forbidden' "$log"; then
+              echo 'wix_probe=console_access_denied'
+              exit 1
+            else
+              echo "wix_probe=console_unconfirmed exit_code=$rc"
+            fi
+          done
+          exit 1
 
       - name: Enable only the separately screened Wix transfer
         id: change
