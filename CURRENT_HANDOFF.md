@@ -1,3 +1,9 @@
+## 12 December 2026 — Intelligence and Research Library jurisdiction research W11
+
+PR #1468 merged at 2c322aa0f1166a704522f9010c39a9636f64329f. W11 ran on demand from 23:38 to 23:49 CST. W11 screened the 712 W10 gaps across 144 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 120 combinations gained specific leads, including 117 with a new address and 3 using existing entries alone. 73 additional combinations received background only. 592 still need a specific lead. Overall, 6,848 of 7,440 combinations have a mapped lead pending verification.
+
+281 new addresses across 214 hosts, including 79 used only for context. On merge the register grows from 13,885 to 14,166 unique addresses and from 13,843 to 14,124 IDs. No existing address changed, was superseded or was newly classified unavailable. See [W11 evidence](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#jurisdiction-research-w11). Preserve the weekly clock, concurrent work and deployment holds. Verify the PR against current development and recount after merge under SAL-D140. Continue the open combinations using competent local authorities. Check applicability on islands and territories before assuming a service exists. No activation, release or qualification.
+
 ## 12 December 2026 — Intelligence and Research Library local coverage research W10
 
 PR #1466 merged at e662fcd2a2584aa9d02018bf28c6b9744288ef85. The source baseline remained unchanged after PR #1465 at 6d605eead523b91b183bbf8f4a3409913bfa5e22. W10 ran on demand from 23:16 to 23:29 CST. W10 screened the 824 W09 gaps across 170 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 112 combinations gained specific leads, including 109 with a new address and 3 using existing entries alone. 47 additional combinations received background only. 712 still need a specific lead. Overall, 6,728 of 7,440 combinations have a mapped lead pending verification.
