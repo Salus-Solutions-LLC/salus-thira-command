@@ -30,6 +30,7 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 
 | Run ID | Scheduled / actual Central time | Exact source commit | Search boundary and routes | Total addresses | Added | Changed | Superseded | Unavailable | Pending review | Candidate PR / validation | Limitations and next proof |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| `2026-12-13-W13` | On demand 13 December 2026, 11:28–11:37 CST | 407faf4d076a6b23d72a328d0bad300100e9149a | W12 gaps, local authorities and individual searches | 14665 on merge | 163 | 0 | 0 | 0 | 163 at submission, zero list additions pending on verified merge | See W13 PR checks and merge | 386 remain open. Human qualification outstanding. |
 | `2026-12-13-W12` | On demand 13 December 2026, 08:34–08:49 CST | 636e9824672baeaa5eaa1901890b5445afb5a3f5 | W11 gaps, local authorities and individual searches | 14502 on merge | 336 | 0 | 0 | 0 | 336 at submission, zero list additions pending on verified merge | See W12 PR checks and merge | 454 remain open. Human qualification outstanding. |
 | `2026-12-12-W11` | On demand 12 December 2026, 23:38–23:49 CST | 2c322aa0f1166a704522f9010c39a9636f64329f | W10 gaps, local authorities and specialist searches | 14166 on merge | 281 | 0 | 0 | 0 | 281 at submission, zero list additions pending on verified merge | See W11 PR checks and merge | 592 remain open. Human qualification outstanding. |
 | `2026-12-12-W10` | On demand 12 December 2026, 23:16–23:29 CST | e662fcd2a2584aa9d02018bf28c6b9744288ef85 | W09 gaps, local authorities and specialist searches | 13885 on merge | 213 | 0 | 0 | 0 | 213 at submission, zero list additions pending on verified merge | See W10 PR checks and merge | 712 remain open. Human qualification outstanding. |
@@ -47,6 +48,971 @@ For each run, add one row and supporting notes. Use `YYYY-MM-DD-WNN` as the run 
 | `2026-11-23-W01` | Scheduled 23 November 2026 09:00; actual discovery 08:59–09:05 CST; governed completion 09:14 CST | `44521a45d19669d1470e2f796f789d98dc0ea02b` | UN Member State and UN M49 baseline screened at worldwide directory/API level plus new-work governance, review, evaluation, evidence-quality and editorial-method routes; details below. | 222 | 21 | 0 | 0 | 0 | 0 | [PR #1306](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1306); all eight repository workflows passed at exact head `17305ca9c0631c06d484ab89d20decb7fb49ab0d`; SAL-D140 automatic squash merge `33709568436d413a0a24f3192d397df832db74c7`; governed readback confirmed 194 first-occurrence endpoint records and 222 unique addresses. | No sampled endpoint was classified unavailable. All 21 new addresses are authoritative register entries but remain Unvetted Candidate pending separate human source qualification. Country-level expansion, terms/rate qualification and full availability testing remain bounded follow-up. |
 | `2026-11-16-W01` | Scheduled 16 November 2026 09:00; actual discovery 10:21–10:42 CST; governed completion 11:06 CST | `4803f00e1dc44aecacc6c511a67f3d0cd868d29b` | UN Member State and UN M49 baseline screened through global alert/feed, humanitarian-risk, official-statistics, displacement, Microsoft 365 change-tracking, accessibility and new-work topic routes; details below. | 126 | 13 | 1 | 0 | 0 | 0 | [PR #1275](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1275); all six checks passed at head `292ffc22400b9467cba3def309313238cef0aa38`; SAL-D140 automatic squash merge `a8ff1fa5343706ba46de278e399520d022a8b772`; readback confirmed 105 endpoint records and 126 unique addresses. | GDELT data address changed from `www` to canonical non-`www`; no sampled endpoint was unavailable. All 13 new addresses are authoritative register entries but remain `Unvetted Candidate` pending separate source qualification. Country-level originals, exact API/rights/rate qualification and complete availability testing remain bounded follow-up. |
 | `2026-11-09-W01` | Scheduled 9 November 2026 09:00; actual discovery 10:21–10:55 CST | `3f089616b8c7736cbf4d0add2964d33afb9f05b9` | UN Member State and UN M49 baseline screened through worldwide authority/data directories; hazard/alert/feed, health, cyber/digital, law/governance, finance/economy, research/method and work-triggered payment/OIDC routes; details below. | 93 | 0 | 0 | 0 | 0 | 20 | [PR #1183](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1183); 98 endpoint rows/IDs, 113 candidate-state unique addresses, table checks and `git diff --check` passed; repository checks pending. | Candidate merge would raise the total to 113. WMO XML feeds were confirmed from the register but not parsed by the browser extractor; UN Data Commons and some IAEA content require JavaScript or may require sign-in. Country-level linked artifacts remain a bounded follow-up queue. |
+
+### Territorial coverage W13
+
+W13 screened the 454 W12 gaps across 100 countries and areas and 28 disciplines. Travel intelligence and Internet and communications already had mapped leads throughout. 68 combinations gained specific leads, including 68 with a new address and 0 using existing entries alone. 46 additional combinations received background only. 386 still need a specific lead. Overall, 7,054 of 7,440 combinations have a mapped lead pending verification.
+
+163 new addresses across 133 hosts, including 71 used only for context. On merge the register grows from 14,502 to 14,665 unique addresses and from 14,460 to 14,623 IDs. No existing address changed, was superseded or was newly classified unavailable. On-demand continuation of PR #1472. No schedule, production, activation, protected execution or release change.
+
+Each AA entry links to its W12 Z row. AA covers 454 individually submitted searches, including document searches. L uses local terms, alternate place names and subnational jurisdictions in 192 single-area groups of up to three. For remote territories, check the administrative authority and the actual geographic scope of service. Results were ranked and can be pooled within a group. The 15,061 parsed appearances include repeats. A query with no useful return does not establish absence. Indexing, local terminology, historic editions and authority coverage can limit discovery. Verify competence for each territory. Secondary accounts remain leads only.
+
+Check territorial scope and dates independently. A historic rail reference need not indicate an operating railway. Media profiles do not prove verification practice, and infrastructure projects do not establish continuity arrangements. Secondary sources are leads only. Use independent local or contrary sources before relying on an apparent match.
+
+Compared normalized addresses, hosts, paths, parameters, title and edition signals, available redirects and existing IDs. Excluded apparent personal, transaction, recruitment, unrelated and unsafe results. Some duplicates by content or language may remain. Page checks returned 124 readable results from 180 sampled search destinations. Held inconclusive samples without changing existing availability status. Other leads rely on public metadata. No full-site availability test was performed. No binary archiving, credentialed collection, personal dossiers or Protected Member queries. Human qualification, contrary evidence, publisher, rights, version, cost and local authority checks are outstanding.
+
+Follow prior rows for earlier context. A dash means no retained match for that column in this pass. Continue locally with the unresolved combinations.
+
+| D | Discipline | Searched | Gained lead | Still open |
+| --- | --- | --- | --- | --- |
+| 1 | Protective intelligence | 11 | 2 | 9 |
+| 2 | Geopolitical intelligence | 7 | 1 | 6 |
+| 3 | Civil unrest and labor disruption | 13 | 1 | 12 |
+| 4 | Criminal intelligence | 18 | 2 | 16 |
+| 5 | Corporate intelligence | 18 | 2 | 16 |
+| 6 | Investigative research | 10 | 3 | 7 |
+| 7 | Financial intelligence | 18 | 3 | 15 |
+| 8 | Diplomatic intelligence | 26 | 8 | 18 |
+| 9 | Travel intelligence | 0 | 0 | 0 |
+| 10 | Maritime intelligence | 4 | 1 | 3 |
+| 11 | Rail transportation | 32 | 0 | 32 |
+| 12 | Infrastructure resilience | 23 | 11 | 12 |
+| 13 | Environmental intelligence | 3 | 1 | 2 |
+| 14 | Public health intelligence | 9 | 3 | 6 |
+| 15 | Emergency management | 7 | 1 | 6 |
+| 16 | Internet and communications | 0 | 0 | 0 |
+| 17 | Supply chain intelligence | 3 | 1 | 2 |
+| 18 | Food and water security | 6 | 0 | 6 |
+| 19 | Facility intelligence | 18 | 4 | 14 |
+| 20 | Event intelligence | 20 | 4 | 16 |
+| 21 | Reputation intelligence | 37 | 4 | 33 |
+| 22 | Media verification | 43 | 1 | 42 |
+| 23 | Legal and regulatory intelligence | 3 | 0 | 3 |
+| 24 | Community intelligence | 5 | 1 | 4 |
+| 25 | Weather and climate | 3 | 1 | 2 |
+| 26 | Insurance and loss intelligence | 30 | 5 | 25 |
+| 27 | Human factors | 19 | 4 | 15 |
+| 28 | Business continuity | 50 | 3 | 47 |
+| 29 | Historical incident intelligence | 7 | 0 | 7 |
+| 30 | Emerging technology | 11 | 1 | 10 |
+
+#### Additional searches
+
+| Code | Area | D | Origin | Query |
+| --- | --- | --- | --- | --- |
+| L1 | IO | 1 | AA1 | Chagos Archipelago BIOT community violence prevention welfare code of conduct |
+| L2 | IO | 4 | AA2 | Chagos Archipelago BIOT crime statistics police justice annual report |
+| L3 | IO | 5 | AA3 | Chagos Archipelago BIOT company registry incorporation commercial code |
+| L4 | IO | 11 | AA4 | Chagos Archipelago BIOT railway transport plan industrial heritage train history |
+| L5 | IO | 12 | AA5 | Chagos Archipelago BIOT infrastructure resilience climate adaptation transport |
+| L6 | IO | 19 | AA6 | Chagos Archipelago BIOT building code construction permits development planning rules |
+| L7 | IO | 20 | AA7 | Chagos Archipelago BIOT event permit public gatherings safety calendar cultural festival |
+| L8 | IO | 21 | AA8 | Chagos Archipelago BIOT disinformation false information media rumours fact check |
+| L9 | IO | 22 | AA9 | Chagos Archipelago BIOT media literacy fact checking journalism digital literacy curriculum |
+| L10 | IO | 24 | AA10 | Chagos Archipelago BIOT population census population census residents |
+| L11 | IO | 26 | AA11 | Chagos Archipelago BIOT disaster risk insurance damage disaster insurance claims |
+| L12 | IO | 27 | AA12 | Chagos Archipelago BIOT occupational health safety work conditions safety |
+| L13 | IO | 28 | AA13 | Chagos Archipelago BIOT business continuity plan business recovery business continuity planning |
+| L14 | IO | 30 | AA14 | Chagos Archipelago BIOT artificial intelligence strategy digital services government |
+| L15 | ER | 7 | AA15 | Eritrea financial stability report financial services institutions |
+| L16 | ER | 28 | AA16 | Eritrea business continuity plan business recovery business continuity planning |
+| L17 | SC | 11 | AA17 | Seychelles railway transport plan industrial heritage train history |
+| L18 | SC | 22 | AA18 | Seychelles media literacy fact checking journalism digital literacy curriculum |
+| L19 | BW | 12 | AA19 | Botswana infrastructure resilience climate adaptation transport |
+| L20 | SZ | 12 | AA20 | Eswatini infrastructure resilience climate adaptation transport |
+| L21 | NA | 28 | AA21 | Namibia business continuity plan business recovery business continuity planning |
+| L22 | SH | 8 | AA22 | St Helena Island foreign affairs diplomatic protocol treaties cooperation representation |
+| L23 | SH | 26 | AA23 | St Helena Island disaster risk insurance damage disaster insurance claims |
+| L24 | SH | 27 | AA24 | St Helena Island occupational health safety work conditions safety |
+| L25 | AI | 8 | AA25 | Anguilla BWI foreign affairs diplomatic protocol treaties cooperation representation |
+| L26 | AI | 21 | AA26 | Anguilla BWI disinformation false information media rumours fact check |
+| L27 | AI | 22 | AA27 | Anguilla BWI media literacy fact checking journalism digital literacy curriculum |
+| L28 | AI | 28 | AA28 | Anguilla BWI business continuity plan business recovery business continuity planning |
+| L29 | AG | 11 | AA29 | Antigua and Barbuda railway transport plan industrial heritage train history |
+| L30 | VG | 2 | AA30 | BVI Tortola election results commission political status |
+| L31 | VG | 11 | AA31 | BVI Tortola railway transport plan industrial heritage train history |
+| L32 | VG | 20 | AA32 | BVI Tortola event permit public gatherings safety calendar cultural festival |
+| L33 | VG | 21 | AA33 | BVI Tortola disinformation false information media rumours fact check |
+| L34 | VG | 22 | AA34 | BVI Tortola media literacy fact checking journalism digital literacy curriculum |
+| L35 | VG | 27 | AA35 | BVI Tortola occupational health safety work conditions safety |
+| L36 | KY | 11 | AA36 | Cayman Islands railway transport plan industrial heritage train history |
+| L37 | KY | 22 | AA37 | Cayman Islands media literacy fact checking journalism digital literacy curriculum |
+| L38 | DM | 11 | AA38 | Dominica railway transport plan industrial heritage train history |
+| L39 | DM | 21 | AA39 | Dominica disinformation false information media rumours fact check |
+| L40 | DM | 22 | AA40 | Dominica media literacy fact checking journalism digital literacy curriculum |
+| L41 | GD | 11 | AA41 | Grenada railway transport plan industrial heritage train history |
+| L42 | MS | 11 | AA42 | Montserrat railway transport plan industrial heritage train history |
+| L43 | MS | 21 | AA43 | Montserrat disinformation false information media rumours fact check |
+| L44 | MS | 22 | AA44 | Montserrat media literacy fact checking journalism digital literacy curriculum |
+| L45 | VC | 11 | AA45 | Saint Vincent and the Grenadines railway transport plan industrial heritage train history |
+| L46 | VC | 21 | AA46 | Saint Vincent and the Grenadines disinformation false information media rumours fact check |
+| L47 | TC | 22 | AA47 | Turks and Caicos Islands media literacy fact checking journalism digital literacy curriculum |
+| L48 | TC | 30 | AA48 | Turks and Caicos Islands artificial intelligence strategy digital services government |
+| L49 | VI | 2 | AA49 | USVI election results commission political status |
+| L50 | VI | 8 | AA50 | USVI foreign affairs diplomatic protocol treaties cooperation representation |
+| L51 | VI | 11 | AA51 | USVI railway transport plan industrial heritage train history |
+| L52 | VI | 12 | AA52 | USVI infrastructure resilience climate adaptation transport |
+| L53 | VI | 17 | AA53 | USVI customs trade statistics freight statistics |
+| L54 | VI | 22 | AA54 | USVI media literacy fact checking journalism digital literacy curriculum |
+| L55 | VI | 23 | AA55 | USVI laws legislation gazette legislation legal database |
+| L56 | VI | 28 | AA56 | USVI business continuity plan business recovery business continuity planning |
+| L57 | FK | 12 | AA57 | Falkland Islands Stanley infrastructure resilience climate adaptation transport |
+| L58 | FK | 21 | AA58 | Falkland Islands Stanley disinformation false information media rumours fact check |
+| L59 | FK | 22 | AA59 | Falkland Islands Stanley media literacy fact checking journalism digital literacy curriculum |
+| L60 | FK | 26 | AA60 | Falkland Islands Stanley disaster risk insurance damage disaster insurance claims |
+| L61 | GS | 1 | AA61 | South Georgia South Sandwich Islands community violence prevention welfare code of conduct |
+| L62 | GS | 3 | AA62 | South Georgia South Sandwich Islands labour disputes strikes industrial relations |
+| L63 | GS | 5 | AA63 | South Georgia South Sandwich Islands company registry incorporation commercial code |
+| L64 | GS | 7 | AA64 | South Georgia South Sandwich Islands financial stability report financial services institutions |
+| L65 | GS | 8 | AA65 | South Georgia South Sandwich Islands foreign affairs diplomatic protocol treaties cooperation representation |
+| L66 | GS | 12 | AA66 | South Georgia South Sandwich Islands infrastructure resilience climate adaptation transport |
+| L67 | GS | 19 | AA67 | South Georgia South Sandwich Islands building code construction permits development planning rules |
+| L68 | GS | 20 | AA68 | South Georgia South Sandwich Islands event permit public gatherings safety calendar cultural festival |
+| L69 | GS | 21 | AA69 | South Georgia South Sandwich Islands disinformation false information media rumours fact check |
+| L70 | GS | 22 | AA70 | South Georgia South Sandwich Islands media literacy fact checking journalism digital literacy curriculum |
+| L71 | GS | 26 | AA71 | South Georgia South Sandwich Islands disaster risk insurance damage disaster insurance claims |
+| L72 | GS | 28 | AA72 | South Georgia South Sandwich Islands business continuity plan business recovery business continuity planning |
+| L73 | GS | 30 | AA73 | South Georgia South Sandwich Islands artificial intelligence strategy digital services government |
+| L74 | BM | 8 | AA74 | Bermuda foreign affairs diplomatic protocol treaties cooperation representation |
+| L75 | BM | 12 | AA75 | Bermuda infrastructure resilience climate adaptation transport |
+| L76 | BM | 22 | AA76 | Bermuda media literacy fact checking journalism digital literacy curriculum |
+| L77 | AQ | 1 | AA77 | Antarctic stations community violence prevention welfare code of conduct |
+| L78 | AQ | 3 | AA78 | Antarctic stations labour disputes strikes industrial relations |
+| L79 | AQ | 5 | AA79 | Antarctic stations company registry incorporation commercial code |
+| L80 | AQ | 7 | AA80 | Antarctic stations financial stability report financial services institutions |
+| L81 | AQ | 19 | AA81 | Antarctic stations building code construction permits development planning rules |
+| L82 | AQ | 20 | AA82 | Antarctic stations event permit public gatherings safety calendar cultural festival |
+| L83 | AQ | 26 | AA83 | Antarctic stations disaster risk insurance damage disaster insurance claims |
+| L84 | AQ | 28 | AA84 | Antarctic stations business continuity plan business recovery business continuity planning |
+| L85 | GG | 8 | AA85 | Guernsey foreign affairs diplomatic protocol treaties cooperation representation |
+| L86 | GG | 12 | AA86 | Guernsey infrastructure resilience climate adaptation transport |
+| L87 | IM | 15 | AA87 | Isle of Man disaster emergency management disaster response |
+| L88 | JE | 22 | AA88 | Jersey media literacy fact checking journalism digital literacy curriculum |
+| L89 | GI | 30 | AA89 | Gibraltar artificial intelligence strategy digital services government |
+| L90 | MT | 12 | AA90 | Malta infrastructure resilience climate adaptation transport |
+| L91 | CX | 1 | AA91 | Christmas Island Australia community violence prevention welfare code of conduct |
+| L92 | CX | 4 | AA92 | Christmas Island Australia crime statistics police justice annual report |
+| L93 | CX | 5 | AA93 | Christmas Island Australia company registry incorporation commercial code |
+| L94 | CX | 7 | AA94 | Christmas Island Australia financial stability report financial services institutions |
+| L95 | CX | 8 | AA95 | Christmas Island Australia foreign affairs diplomatic protocol treaties cooperation representation |
+| L96 | CX | 21 | AA96 | Christmas Island Australia disinformation false information media rumours fact check |
+| L97 | CX | 22 | AA97 | Christmas Island Australia media literacy fact checking journalism digital literacy curriculum |
+| L98 | CX | 26 | AA98 | Christmas Island Australia disaster risk insurance damage disaster insurance claims |
+| L99 | CX | 27 | AA99 | Christmas Island Australia occupational health safety work conditions safety |
+| L100 | CC | 4 | AA100 | Cocos Keeling Islands crime statistics police justice annual report |
+| L101 | CC | 8 | AA101 | Cocos Keeling Islands foreign affairs diplomatic protocol treaties cooperation representation |
+| L102 | CC | 11 | AA102 | Cocos Keeling Islands railway transport plan industrial heritage train history |
+| L103 | CC | 20 | AA103 | Cocos Keeling Islands event permit public gatherings safety calendar cultural festival |
+| L104 | CC | 21 | AA104 | Cocos Keeling Islands disinformation false information media rumours fact check |
+| L105 | CC | 22 | AA105 | Cocos Keeling Islands media literacy fact checking journalism digital literacy curriculum |
+| L106 | HM | 1 | AA106 | Heard Island McDonald Islands HIMI community violence prevention welfare code of conduct |
+| L107 | HM | 2 | AA107 | Heard Island McDonald Islands HIMI election results commission political status |
+| L108 | HM | 3 | AA108 | Heard Island McDonald Islands HIMI labour disputes strikes industrial relations |
+| L109 | HM | 4 | AA109 | Heard Island McDonald Islands HIMI crime statistics police justice annual report |
+| L110 | HM | 5 | AA110 | Heard Island McDonald Islands HIMI company registry incorporation commercial code |
+| L111 | HM | 6 | AA111 | Heard Island McDonald Islands HIMI court judgments database judiciary local courts |
+| L112 | HM | 7 | AA112 | Heard Island McDonald Islands HIMI financial stability report financial services institutions |
+| L113 | HM | 8 | AA113 | Heard Island McDonald Islands HIMI foreign affairs diplomatic protocol treaties cooperation representation |
+| L114 | HM | 11 | AA114 | Heard Island McDonald Islands HIMI railway transport plan industrial heritage train history |
+| L115 | HM | 12 | AA115 | Heard Island McDonald Islands HIMI infrastructure resilience climate adaptation transport |
+| L116 | HM | 15 | AA116 | Heard Island McDonald Islands HIMI disaster emergency management disaster response |
+| L117 | HM | 18 | AA117 | Heard Island McDonald Islands HIMI water quality drinking sanitation water supply |
+| L118 | HM | 19 | AA118 | Heard Island McDonald Islands HIMI building code construction permits development planning rules |
+| L119 | HM | 20 | AA119 | Heard Island McDonald Islands HIMI event permit public gatherings safety calendar cultural festival |
+| L120 | HM | 21 | AA120 | Heard Island McDonald Islands HIMI disinformation false information media rumours fact check |
+| L121 | HM | 22 | AA121 | Heard Island McDonald Islands HIMI media literacy fact checking journalism digital literacy curriculum |
+| L122 | HM | 24 | AA122 | Heard Island McDonald Islands HIMI population census population census residents |
+| L123 | HM | 26 | AA123 | Heard Island McDonald Islands HIMI disaster risk insurance damage disaster insurance claims |
+| L124 | HM | 27 | AA124 | Heard Island McDonald Islands HIMI occupational health safety work conditions safety |
+| L125 | HM | 28 | AA125 | Heard Island McDonald Islands HIMI business continuity plan business recovery business continuity planning |
+| L126 | HM | 29 | AA126 | Heard Island McDonald Islands HIMI disaster evaluation lessons learned historical disaster damage |
+| L127 | HM | 30 | AA127 | Heard Island McDonald Islands HIMI artificial intelligence strategy digital services government |
+| L128 | NF | 4 | AA128 | Norfolk Island Australia crime statistics police justice annual report |
+| L129 | NF | 8 | AA129 | Norfolk Island Australia foreign affairs diplomatic protocol treaties cooperation representation |
+| L130 | NF | 11 | AA130 | Norfolk Island Australia railway transport plan industrial heritage train history |
+| L131 | NF | 12 | AA131 | Norfolk Island Australia infrastructure resilience climate adaptation transport |
+| L132 | NF | 21 | AA132 | Norfolk Island Australia disinformation false information media rumours fact check |
+| L133 | NF | 22 | AA133 | Norfolk Island Australia media literacy fact checking journalism digital literacy curriculum |
+| L134 | NF | 26 | AA134 | Norfolk Island Australia disaster risk insurance damage disaster insurance claims |
+| L135 | VU | 11 | AA135 | Vanuatu railway transport plan industrial heritage train history |
+| L136 | GU | 8 | AA136 | Guam foreign affairs diplomatic protocol treaties cooperation representation |
+| L137 | GU | 22 | AA137 | Guam media literacy fact checking journalism digital literacy curriculum |
+| L138 | GU | 26 | AA138 | Guam disaster risk insurance damage disaster insurance claims |
+| L139 | KI | 20 | AA139 | Kiribati Tarawa event permit public gatherings safety calendar cultural festival |
+| L140 | KI | 21 | AA140 | Kiribati Tarawa disinformation false information media rumours fact check |
+| L141 | KI | 22 | AA141 | Kiribati Tarawa media literacy fact checking journalism digital literacy curriculum |
+| L142 | MH | 11 | AA142 | Marshall Islands railway transport plan industrial heritage train history |
+| L143 | MH | 22 | AA143 | Marshall Islands media literacy fact checking journalism digital literacy curriculum |
+| L144 | FM | 3 | AA144 | Micronesia labour disputes strikes industrial relations |
+| L145 | FM | 21 | AA145 | Micronesia disinformation false information media rumours fact check |
+| L146 | FM | 22 | AA146 | Micronesia media literacy fact checking journalism digital literacy curriculum |
+| L147 | NR | 22 | AA147 | Nauru media literacy fact checking journalism digital literacy curriculum |
+| L148 | NR | 28 | AA148 | Nauru business continuity plan business recovery business continuity planning |
+| L149 | NR | 29 | AA149 | Nauru disaster evaluation lessons learned historical disaster damage |
+| L150 | MP | 8 | AA150 | CNMI Saipan foreign affairs diplomatic protocol treaties cooperation representation |
+| L151 | MP | 20 | AA151 | CNMI Saipan event permit public gatherings safety calendar cultural festival |
+| L152 | MP | 21 | AA152 | CNMI Saipan disinformation false information media rumours fact check |
+| L153 | MP | 28 | AA153 | CNMI Saipan business continuity plan business recovery business continuity planning |
+| L154 | PW | 20 | AA154 | Palau Koror event permit public gatherings safety calendar cultural festival |
+| L155 | PW | 28 | AA155 | Palau Koror business continuity plan business recovery business continuity planning |
+| L156 | UM | 1 | AA156 | Pacific Remote Island refuges Wake Midway Atoll community violence prevention welfare code of conduct |
+| L157 | UM | 3 | AA157 | Pacific Remote Island refuges Wake Midway Atoll labour disputes strikes industrial relations |
+| L158 | UM | 4 | AA158 | Pacific Remote Island refuges Wake Midway Atoll crime statistics police justice annual report |
+| L159 | UM | 5 | AA159 | Pacific Remote Island refuges Wake Midway Atoll company registry incorporation commercial code |
+| L160 | UM | 6 | AA160 | Pacific Remote Island refuges Wake Midway Atoll court judgments database judiciary local courts |
+| L161 | UM | 7 | AA161 | Pacific Remote Island refuges Wake Midway Atoll financial stability report financial services institutions |
+| L162 | UM | 8 | AA162 | Pacific Remote Island refuges Wake Midway Atoll foreign affairs diplomatic protocol treaties cooperation representation |
+| L163 | UM | 11 | AA163 | Pacific Remote Island refuges Wake Midway Atoll railway transport plan industrial heritage train history |
+| L164 | UM | 12 | AA164 | Pacific Remote Island refuges Wake Midway Atoll infrastructure resilience climate adaptation transport |
+| L165 | UM | 14 | AA165 | Pacific Remote Island refuges Wake Midway Atoll public health surveillance health services care |
+| L166 | UM | 15 | AA166 | Pacific Remote Island refuges Wake Midway Atoll disaster emergency management disaster response |
+| L167 | UM | 18 | AA167 | Pacific Remote Island refuges Wake Midway Atoll water quality drinking sanitation water supply |
+| L168 | UM | 19 | AA168 | Pacific Remote Island refuges Wake Midway Atoll building code construction permits development planning rules |
+| L169 | UM | 20 | AA169 | Pacific Remote Island refuges Wake Midway Atoll event permit public gatherings safety calendar cultural festival |
+| L170 | UM | 21 | AA170 | Pacific Remote Island refuges Wake Midway Atoll disinformation false information media rumours fact check |
+| L171 | UM | 22 | AA171 | Pacific Remote Island refuges Wake Midway Atoll media literacy fact checking journalism digital literacy curriculum |
+| L172 | UM | 23 | AA172 | Pacific Remote Island refuges Wake Midway Atoll laws legislation gazette legislation legal database |
+| L173 | UM | 24 | AA173 | Pacific Remote Island refuges Wake Midway Atoll population census population census residents |
+| L174 | UM | 25 | AA174 | Pacific Remote Island refuges Wake Midway Atoll meteorological climate climate station |
+| L175 | UM | 26 | AA175 | Pacific Remote Island refuges Wake Midway Atoll disaster risk insurance damage disaster insurance claims |
+| L176 | UM | 27 | AA176 | Pacific Remote Island refuges Wake Midway Atoll occupational health safety work conditions safety |
+| L177 | UM | 28 | AA177 | Pacific Remote Island refuges Wake Midway Atoll business continuity plan business recovery business continuity planning |
+| L178 | UM | 30 | AA178 | Pacific Remote Island refuges Wake Midway Atoll artificial intelligence strategy digital services government |
+| L179 | AS | 4 | AA179 | American Samoa Pago Pago crime statistics police justice annual report |
+| L180 | AS | 8 | AA180 | American Samoa Pago Pago foreign affairs diplomatic protocol treaties cooperation representation |
+| L181 | AS | 19 | AA181 | American Samoa Pago Pago building code construction permits development planning rules |
+| L182 | AS | 20 | AA182 | American Samoa Pago Pago event permit public gatherings safety calendar cultural festival |
+| L183 | AS | 21 | AA183 | American Samoa Pago Pago disinformation false information media rumours fact check |
+| L184 | AS | 22 | AA184 | American Samoa Pago Pago media literacy fact checking journalism digital literacy curriculum |
+| L185 | AS | 28 | AA185 | American Samoa Pago Pago business continuity plan business recovery business continuity planning |
+| L186 | NU | 3 | AA186 | Niue labour disputes strikes industrial relations |
+| L187 | NU | 4 | AA187 | Niue crime statistics police justice annual report |
+| L188 | NU | 11 | AA188 | Niue railway transport plan industrial heritage train history |
+| L189 | NU | 26 | AA189 | Niue disaster risk insurance damage disaster insurance claims |
+| L190 | NU | 28 | AA190 | Niue business continuity plan business recovery business continuity planning |
+| L191 | PN | 4 | AA191 | Pitcairn crime statistics police justice annual report |
+| L192 | PN | 5 | AA192 | Pitcairn company registry incorporation commercial code |
+| L193 | PN | 7 | AA193 | Pitcairn financial stability report financial services institutions |
+| L194 | PN | 8 | AA194 | Pitcairn foreign affairs diplomatic protocol treaties cooperation representation |
+| L195 | PN | 11 | AA195 | Pitcairn railway transport plan industrial heritage train history |
+| L196 | PN | 12 | AA196 | Pitcairn infrastructure resilience climate adaptation transport |
+| L197 | PN | 18 | AA197 | Pitcairn water quality drinking sanitation water supply |
+| L198 | PN | 21 | AA198 | Pitcairn disinformation false information media rumours fact check |
+| L199 | PN | 22 | AA199 | Pitcairn media literacy fact checking journalism digital literacy curriculum |
+| L200 | PN | 26 | AA200 | Pitcairn disaster risk insurance damage disaster insurance claims |
+| L201 | PN | 27 | AA201 | Pitcairn occupational health safety work conditions safety |
+| L202 | PN | 28 | AA202 | Pitcairn business continuity plan business recovery business continuity planning |
+| L203 | WS | 22 | AA203 | Samoa media literacy fact checking journalism digital literacy curriculum |
+| L204 | TK | 4 | AA204 | Tokelau crime statistics police justice annual report |
+| L205 | TK | 5 | AA205 | Tokelau company registry incorporation commercial code |
+| L206 | TK | 7 | AA206 | Tokelau financial stability report financial services institutions |
+| L207 | TK | 11 | AA207 | Tokelau railway transport plan industrial heritage train history |
+| L208 | TK | 20 | AA208 | Tokelau event permit public gatherings safety calendar cultural festival |
+| L209 | TK | 21 | AA209 | Tokelau disinformation false information media rumours fact check |
+| L210 | TK | 22 | AA210 | Tokelau media literacy fact checking journalism digital literacy curriculum |
+| L211 | TK | 26 | AA211 | Tokelau disaster risk insurance damage disaster insurance claims |
+| L212 | TK | 28 | AA212 | Tokelau business continuity plan business recovery business continuity planning |
+| L213 | TV | 11 | AA213 | Tuvalu railway transport plan industrial heritage train history |
+| L214 | TV | 21 | AA214 | Tuvalu disinformation false information media rumours fact check |
+| L215 | TV | 22 | AA215 | Tuvalu media literacy fact checking journalism digital literacy curriculum |
+| L216 | TV | 28 | AA216 | Tuvalu business continuity plan business recovery business continuity planning |
+| L217 | DZ | 12 | AA217 | Algérie adaptation changement climatique routes ouvrages aménagement |
+| L218 | DZ | 28 | AA218 | Algérie entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L219 | KM | 28 | AA219 | Comores entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L220 | TF | 2 | AA220 | TAAF Kerguelen Crozet statut élections législatives |
+| L221 | TF | 3 | AA221 | TAAF Kerguelen Crozet conflits sociaux grèves salariés |
+| L222 | TF | 4 | AA222 | TAAF Kerguelen Crozet bilan de la délinquance chiffres préfecture |
+| L223 | TF | 5 | AA223 | TAAF Kerguelen Crozet registre du commerce sociétés greffe |
+| L224 | TF | 6 | AA224 | TAAF Kerguelen Crozet organisation judiciaire tribunal de première instance |
+| L225 | TF | 7 | AA225 | TAAF Kerguelen Crozet IEOM IEDOM banque crédit financement |
+| L226 | TF | 8 | AA226 | TAAF Kerguelen Crozet relations extérieures coopération régionale diplomatie |
+| L227 | TF | 11 | AA227 | TAAF Kerguelen Crozet histoire voie ferrée rails tramway petit train |
+| L228 | TF | 12 | AA228 | TAAF Kerguelen Crozet adaptation changement climatique routes ouvrages aménagement |
+| L229 | TF | 14 | AA229 | TAAF Kerguelen Crozet hôpital offre soins centre médical |
+| L230 | TF | 18 | AA230 | TAAF Kerguelen Crozet alimentation eau potable |
+| L231 | TF | 19 | AA231 | TAAF Kerguelen Crozet permis de construire règles urbanisme |
+| L232 | TF | 20 | AA232 | TAAF Kerguelen Crozet agenda fêtes festivals manifestations |
+| L233 | TF | 21 | AA233 | TAAF Kerguelen Crozet démenti rumeur fausses informations désinformation |
+| L234 | TF | 22 | AA234 | TAAF Kerguelen Crozet CLEMI semaine de la presse éducation aux médias EMI |
+| L235 | TF | 26 | AA235 | TAAF Kerguelen Crozet assurance risques naturels indemnisation catastrophe |
+| L236 | TF | 27 | AA236 | TAAF Kerguelen Crozet inspection du travail hygiène et sécurité |
+| L237 | TF | 28 | AA237 | TAAF Kerguelen Crozet entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L238 | TF | 30 | AA238 | TAAF Kerguelen Crozet aménagement numérique haut débit fibre |
+| L239 | YT | 8 | AA239 | Mayotte relations extérieures coopération régionale diplomatie |
+| L240 | YT | 11 | AA240 | Mayotte histoire voie ferrée rails tramway petit train |
+| L241 | YT | 28 | AA241 | Mayotte entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L242 | RE | 8 | AA242 | La Réunion relations extérieures coopération régionale diplomatie |
+| L243 | RE | 28 | AA243 | La Réunion entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L244 | CF | 20 | AA244 | République centrafricaine agenda fêtes festivals manifestations |
+| L245 | CF | 28 | AA245 | République centrafricaine entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L246 | CG | 28 | AA246 | Congo Brazzaville entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L247 | CD | 26 | AA247 | RDC assurance risques naturels indemnisation catastrophe |
+| L248 | ML | 5 | AA248 | Bamako Mali registre du commerce sociétés greffe |
+| L249 | NE | 5 | AA249 | Niamey Niger registre du commerce sociétés greffe |
+| L250 | GP | 8 | AA250 | Guadeloupe relations extérieures coopération régionale diplomatie |
+| L251 | MQ | 3 | AA251 | Martinique conflits sociaux grèves salariés |
+| L252 | MQ | 30 | AA252 | Martinique aménagement numérique haut débit fibre |
+| L253 | BL | 1 | AA253 | Saint-Barthélemy Antilles protection enfance aide sociale |
+| L254 | BL | 4 | AA254 | Saint-Barthélemy Antilles bilan de la délinquance chiffres préfecture |
+| L255 | BL | 8 | AA255 | Saint-Barthélemy Antilles relations extérieures coopération régionale diplomatie |
+| L256 | BL | 11 | AA256 | Saint-Barthélemy Antilles histoire voie ferrée rails tramway petit train |
+| L257 | BL | 14 | AA257 | Saint-Barthélemy Antilles hôpital offre soins centre médical |
+| L258 | BL | 21 | AA258 | Saint-Barthélemy Antilles démenti rumeur fausses informations désinformation |
+| L259 | BL | 22 | AA259 | Saint-Barthélemy Antilles CLEMI semaine de la presse éducation aux médias EMI |
+| L260 | BL | 28 | AA260 | Saint-Barthélemy Antilles entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L261 | MF | 8 | AA261 | Saint-Martin Antilles françaises relations extérieures coopération régionale diplomatie |
+| L262 | MF | 11 | AA262 | Saint-Martin Antilles françaises histoire voie ferrée rails tramway petit train |
+| L263 | MF | 14 | AA263 | Saint-Martin Antilles françaises hôpital offre soins centre médical |
+| L264 | MF | 21 | AA264 | Saint-Martin Antilles françaises démenti rumeur fausses informations désinformation |
+| L265 | MF | 22 | AA265 | Saint-Martin Antilles françaises CLEMI semaine de la presse éducation aux médias EMI |
+| L266 | MF | 30 | AA266 | Saint-Martin Antilles françaises aménagement numérique haut débit fibre |
+| L267 | GF | 3 | AA267 | Guyane française Cayenne conflits sociaux grèves salariés |
+| L268 | GF | 4 | AA268 | Guyane française Cayenne bilan de la délinquance chiffres préfecture |
+| L269 | GF | 6 | AA269 | Guyane française Cayenne organisation judiciaire tribunal de première instance |
+| L270 | GF | 7 | AA270 | Guyane française Cayenne IEOM IEDOM banque crédit financement |
+| L271 | GF | 8 | AA271 | Guyane française Cayenne relations extérieures coopération régionale diplomatie |
+| L272 | GF | 19 | AA272 | Guyane française Cayenne permis de construire règles urbanisme |
+| L273 | GF | 21 | AA273 | Guyane française Cayenne démenti rumeur fausses informations désinformation |
+| L274 | GF | 28 | AA274 | Guyane française Cayenne entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L275 | PM | 6 | AA275 | Saint-Pierre-et-Miquelon organisation judiciaire tribunal de première instance |
+| L276 | PM | 8 | AA276 | Saint-Pierre-et-Miquelon relations extérieures coopération régionale diplomatie |
+| L277 | PM | 11 | AA277 | Saint-Pierre-et-Miquelon histoire voie ferrée rails tramway petit train |
+| L278 | PM | 14 | AA278 | Saint-Pierre-et-Miquelon hôpital offre soins centre médical |
+| L279 | PM | 21 | AA279 | Saint-Pierre-et-Miquelon démenti rumeur fausses informations désinformation |
+| L280 | PM | 22 | AA280 | Saint-Pierre-et-Miquelon CLEMI semaine de la presse éducation aux médias EMI |
+| L281 | PM | 23 | AA281 | Saint-Pierre-et-Miquelon recueil des actes administratifs arrêtés |
+| L282 | PM | 25 | AA282 | Saint-Pierre-et-Miquelon Météo France fiche climatologique station normales |
+| L283 | PM | 26 | AA283 | Saint-Pierre-et-Miquelon assurance risques naturels indemnisation catastrophe |
+| L284 | BE | 19 | AA284 | Belgique permis construire réglementation bâtiment |
+| L285 | MC | 28 | AA285 | Monaco entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L286 | NC | 7 | AA286 | Nouvelle-Calédonie IEOM IEDOM banque crédit financement |
+| L287 | NC | 12 | AA287 | Nouvelle-Calédonie adaptation changement climatique routes ouvrages aménagement |
+| L288 | NC | 26 | AA288 | Nouvelle-Calédonie assurance risques naturels indemnisation catastrophe |
+| L289 | PF | 6 | AA289 | Polynésie française Tahiti organisation judiciaire tribunal de première instance |
+| L290 | PF | 7 | AA290 | Polynésie française Tahiti IEOM IEDOM banque crédit financement |
+| L291 | PF | 28 | AA291 | Polynésie française Tahiti entreprises plan de reprise continuité d'activité PCA chambre commerce |
+| L292 | WF | 4 | AA292 | Wallis et Futuna bilan de la délinquance chiffres préfecture |
+| L293 | WF | 6 | AA293 | Wallis et Futuna organisation judiciaire tribunal de première instance |
+| L294 | WF | 7 | AA294 | Wallis et Futuna IEOM IEDOM banque crédit financement |
+| L295 | WF | 11 | AA295 | Wallis et Futuna histoire voie ferrée rails tramway petit train |
+| L296 | WF | 14 | AA296 | Wallis et Futuna hôpital offre soins centre médical |
+| L297 | WF | 20 | AA297 | Wallis et Futuna agenda fêtes festivals manifestations |
+| L298 | WF | 21 | AA298 | Wallis et Futuna démenti rumeur fausses informations désinformation |
+| L299 | WF | 22 | AA299 | Wallis et Futuna CLEMI semaine de la presse éducation aux médias EMI |
+| L300 | WF | 26 | AA300 | Wallis et Futuna assurance risques naturels indemnisation catastrophe |
+| L301 | WF | 27 | AA301 | Wallis et Futuna inspection du travail hygiène et sécurité |
+| L302 | GQ | 12 | AA302 | Guinea Ecuatorial infraestructura resiliente |
+| L303 | GQ | 21 | AA303 | Guinea Ecuatorial desinformación noticias falsas |
+| L304 | GQ | 22 | AA304 | Guinea Ecuatorial alfabetización mediática verificación información fact-checking |
+| L305 | GQ | 26 | AA305 | Guinea Ecuatorial seguros riesgos desastres |
+| L306 | GQ | 27 | AA306 | Guinea Ecuatorial seguridad salud laboral |
+| L307 | CU | 26 | AA307 | Cuba seguros riesgos desastres |
+| L308 | CU | 27 | AA308 | Cuba seguridad salud laboral |
+| L309 | CU | 28 | AA309 | Cuba plan continuidad operativa BCP |
+| L310 | SV | 4 | AA310 | El Salvador estadísticas delitos policía |
+| L311 | SV | 21 | AA311 | El Salvador desinformación noticias falsas |
+| L312 | PY | 28 | AA312 | Paraguay plan continuidad operativa BCP |
+| L313 | UY | 26 | AA313 | Uruguay seguros riesgos desastres |
+| L314 | VE | 26 | AA314 | Venezuela seguros riesgos desastres |
+| L315 | MZ | 28 | AA315 | Moçambique plano continuidade negócios BCP |
+| L316 | ST | 21 | AA316 | São Tomé e Príncipe desinformação notícias falsas |
+| L317 | ST | 22 | AA317 | São Tomé e Príncipe literacia mediática verificação fatos fact-checking |
+| L318 | ST | 26 | AA318 | São Tomé e Príncipe seguros riscos desastres |
+| L319 | ST | 27 | AA319 | São Tomé e Príncipe segurança saúde trabalho |
+| L320 | ST | 28 | AA320 | São Tomé e Príncipe plano continuidade negócios BCP |
+| L321 | ST | 29 | AA321 | São Tomé e Príncipe lições aprendidas desastres inundações |
+| L322 | CV | 5 | AA322 | Cabo Verde registo comercial empresas |
+| L323 | CV | 19 | AA323 | Cabo Verde licenciamento construção edificações |
+| L324 | CV | 20 | AA324 | Cabo Verde autorização eventos segurança pública |
+| L325 | GW | 27 | AA325 | Guiné-Bissau segurança saúde trabalho |
+| L326 | SD | 28 | AA326 | السودان خطة استمرارية الأعمال BCP |
+| L327 | EH | 2 | AA327 | الصحراء الغربية نتائج الانتخابات |
+| L328 | EH | 4 | AA328 | الصحراء الغربية إحصائيات الجرائم الشرطة |
+| L329 | EH | 5 | AA329 | الصحراء الغربية السجل التجاري الشركات |
+| L330 | EH | 6 | AA330 | الصحراء الغربية الأحكام القضائية |
+| L331 | EH | 7 | AA331 | الصحراء الغربية الاستقرار المالي البنوك |
+| L332 | EH | 11 | AA332 | الصحراء الغربية النقل السكك الحديدية |
+| L333 | EH | 12 | AA333 | الصحراء الغربية مرونة البنية التحتية |
+| L334 | EH | 14 | AA334 | الصحراء الغربية ترصد الصحة العامة |
+| L335 | EH | 15 | AA335 | الصحراء الغربية الدفاع المدني الكوارث |
+| L336 | EH | 18 | AA336 | الصحراء الغربية جودة مياه الشرب |
+| L337 | EH | 19 | AA337 | الصحراء الغربية رخص البناء اشتراطات |
+| L338 | EH | 20 | AA338 | الصحراء الغربية ترخيص الفعاليات تنظيم التجمعات |
+| L339 | EH | 21 | AA339 | الصحراء الغربية الأخبار الزائفة التضليل الإعلامي |
+| L340 | EH | 22 | AA340 | الصحراء الغربية التربية الإعلامية التحقق من الأخبار fact-checking |
+| L341 | EH | 26 | AA341 | الصحراء الغربية التأمين مخاطر الكوارث |
+| L342 | EH | 27 | AA342 | الصحراء الغربية السلامة والصحة المهنية |
+| L343 | EH | 28 | AA343 | الصحراء الغربية خطة استمرارية الأعمال BCP |
+| L344 | SY | 10 | AA344 | سوريا هيئة الموانئ البحرية |
+| L345 | SY | 24 | AA345 | سوريا تعداد السكان |
+| L346 | SY | 28 | AA346 | سوريا خطة استمرارية الأعمال BCP |
+| L347 | AW | 22 | AA347 | Aruba mediawijsheid fact-checking |
+| L348 | AW | 27 | AA348 | Aruba arbeidsveiligheid |
+| L349 | AW | 28 | AA349 | Aruba bedrijfscontinuïteit BCP |
+| L350 | BQ | 8 | AA350 | Bonaire Saba Sint Eustatius diplomatiek protocol |
+| L351 | BQ | 11 | AA351 | Bonaire Saba Sint Eustatius spoorwegen |
+| L352 | BQ | 21 | AA352 | Bonaire Saba Sint Eustatius desinformatie |
+| L353 | BQ | 28 | AA353 | Bonaire Saba Sint Eustatius bedrijfscontinuïteit BCP |
+| L354 | CW | 6 | AA354 | Curaçao rechtspraak |
+| L355 | CW | 8 | AA355 | Curaçao diplomatiek protocol |
+| L356 | CW | 19 | AA356 | Curaçao bouwvergunning |
+| L357 | CW | 21 | AA357 | Curaçao desinformatie |
+| L358 | CW | 27 | AA358 | Curaçao arbeidsveiligheid |
+| L359 | KG | 28 | AA359 | Кыргызстан непрерывность деятельности BCP |
+| L360 | TM | 5 | AA360 | Туркменистан реестр предприятий |
+| L361 | TM | 21 | AA361 | Туркменистан дезинформация |
+| L362 | UZ | 10 | AA362 | Узбекистан морской порт |
+| L363 | VA | 5 | AA363 | Stato della Città del Vaticano registro imprese |
+| L364 | VA | 13 | AA364 | Stato della Città del Vaticano inquinamento |
+| L365 | VA | 19 | AA365 | Stato della Città del Vaticano permesso costruire |
+| L366 | VA | 28 | AA366 | Stato della Città del Vaticano continuità operativa BCP |
+| L367 | VA | 29 | AA367 | Stato della Città del Vaticano valutazione alluvioni |
+| L368 | SM | 12 | AA368 | San Marino resilienza infrastrutture |
+| L369 | SM | 19 | AA369 | San Marino permesso costruire |
+| L370 | SM | 28 | AA370 | San Marino continuità operativa BCP |
+| L371 | SM | 29 | AA371 | San Marino valutazione alluvioni |
+| L372 | BV | 1 | AA372 | Bouvetøya voldsforebygging |
+| L373 | BV | 3 | AA373 | Bouvetøya arbeidskonflikter |
+| L374 | BV | 4 | AA374 | Bouvetøya kriminalstatistikk |
+| L375 | BV | 5 | AA375 | Bouvetøya foretaksregister |
+| L376 | BV | 7 | AA376 | Bouvetøya finansiell stabilitet |
+| L377 | BV | 11 | AA377 | Bouvetøya jernbane |
+| L378 | BV | 12 | AA378 | Bouvetøya infrastruktur beredskap |
+| L379 | BV | 14 | AA379 | Bouvetøya folkehelse |
+| L380 | BV | 15 | AA380 | Bouvetøya samfunnssikkerhet |
+| L381 | BV | 18 | AA381 | Bouvetøya drikkevann |
+| L382 | BV | 19 | AA382 | Bouvetøya byggetillatelse |
+| L383 | BV | 20 | AA383 | Bouvetøya arrangement sikkerhet |
+| L384 | BV | 21 | AA384 | Bouvetøya desinformasjon |
+| L385 | BV | 22 | AA385 | Bouvetøya kildekritikk fact-checking |
+| L386 | BV | 24 | AA386 | Bouvetøya folketelling |
+| L387 | BV | 26 | AA387 | Bouvetøya naturskadeforsikring |
+| L388 | BV | 27 | AA388 | Bouvetøya arbeidsmiljø |
+| L389 | BV | 28 | AA389 | Bouvetøya kontinuitetsplanlegging BCP |
+| L390 | BV | 30 | AA390 | Bouvetøya kunstig intelligens |
+| L391 | SJ | 1 | AA391 | Longyearbyen Svalbard voldsforebygging |
+| L392 | SJ | 2 | AA392 | Longyearbyen Svalbard valgresultater |
+| L393 | SJ | 3 | AA393 | Longyearbyen Svalbard arbeidskonflikter |
+| L394 | SJ | 5 | AA394 | Longyearbyen Svalbard foretaksregister |
+| L395 | SJ | 6 | AA395 | Longyearbyen Svalbard domstol |
+| L396 | SJ | 7 | AA396 | Longyearbyen Svalbard finansiell stabilitet |
+| L397 | SJ | 8 | AA397 | Longyearbyen Svalbard diplomatisk protokoll |
+| L398 | SJ | 11 | AA398 | Longyearbyen Svalbard jernbane |
+| L399 | SJ | 14 | AA399 | Longyearbyen Svalbard folkehelse |
+| L400 | SJ | 17 | AA400 | Longyearbyen Svalbard utenrikshandel |
+| L401 | SJ | 20 | AA401 | Longyearbyen Svalbard arrangement sikkerhet |
+| L402 | SJ | 21 | AA402 | Longyearbyen Svalbard desinformasjon |
+| L403 | SJ | 22 | AA403 | Longyearbyen Svalbard kildekritikk fact-checking |
+| L404 | SJ | 25 | AA404 | Longyearbyen Svalbard vær |
+| L405 | SJ | 26 | AA405 | Longyearbyen Svalbard naturskadeforsikring |
+| L406 | SJ | 27 | AA406 | Longyearbyen Svalbard arbeidsmiljø |
+| L407 | SJ | 28 | AA407 | Longyearbyen Svalbard kontinuitetsplanlegging BCP |
+| L408 | SJ | 29 | AA408 | Longyearbyen Svalbard evaluering flom |
+| L409 | SJ | 30 | AA409 | Longyearbyen Svalbard kunstig intelligens |
+| L410 | GL | 12 | AA410 | Kalaallit Nunaat Grønland infrastruktur beredskab |
+| L411 | GL | 19 | AA411 | Kalaallit Nunaat Grønland byggetilladelse |
+| L412 | GL | 26 | AA412 | Kalaallit Nunaat Grønland naturskadeforsikring |
+| L413 | GL | 28 | AA413 | Kalaallit Nunaat Grønland kontinuitetsplanlægning BCP |
+| L414 | FO | 7 | AA414 | Føroyar finansiel stabilitet |
+| L415 | FO | 13 | AA415 | Føroyar miljøovervågning |
+| L416 | FO | 15 | AA416 | Føroyar beredskab |
+| L417 | FO | 22 | AA417 | Føroyar kildekritik fact-checking |
+| L418 | FO | 26 | AA418 | Føroyar naturskadeforsikring |
+| L419 | FO | 28 | AA419 | Føroyar kontinuitetsplanlægning BCP |
+| L420 | AX | 1 | AA420 | Åland Mariehamn våldsprevention |
+| L421 | AX | 2 | AA421 | Åland Mariehamn valresultat |
+| L422 | AX | 3 | AA422 | Åland Mariehamn arbetskonflikter |
+| L423 | AX | 11 | AA423 | Åland Mariehamn järnväg |
+| L424 | AX | 12 | AA424 | Åland Mariehamn infrastruktur beredskap |
+| L425 | AX | 13 | AA425 | Åland Mariehamn miljöövervakning |
+| L426 | AX | 15 | AA426 | Åland Mariehamn krisberedskap |
+| L427 | AX | 21 | AA427 | Åland Mariehamn desinformation |
+| L428 | AX | 22 | AA428 | Åland Mariehamn källkritik fact-checking |
+| L429 | AX | 26 | AA429 | Åland Mariehamn naturskador försäkring |
+| L430 | AX | 27 | AA430 | Åland Mariehamn arbetsmiljö |
+| L431 | AX | 28 | AA431 | Åland Mariehamn kontinuitetshantering BCP |
+| L432 | AX | 29 | AA432 | Åland Mariehamn utvärdering översvämning |
+| L433 | MO | 1 | AA433 | 澳門 預防暴力 |
+| L434 | MO | 19 | AA434 | 澳門 建築准照 |
+| L435 | MO | 22 | AA435 | 澳門 媒體素養 fact-checking |
+| L436 | KP | 3 | AA436 | 조선민주주의인민공화국 로동쟁의 |
+| L437 | KP | 4 | AA437 | 조선민주주의인민공화국 범죄통계 |
+| L438 | KP | 5 | AA438 | 조선민주주의인민공화국 기업등록 |
+| L439 | KP | 7 | AA439 | 조선민주주의인민공화국 금융안정 |
+| L440 | KP | 11 | AA440 | 조선민주주의인민공화국 철도운수 |
+| L441 | KP | 12 | AA441 | 조선민주주의인민공화국 하부구조 |
+| L442 | KP | 17 | AA442 | 조선민주주의인민공화국 무역통계 |
+| L443 | KP | 19 | AA443 | 조선민주주의인민공화국 건설허가 |
+| L444 | KP | 20 | AA444 | 조선민주주의인민공화국 대중행사 |
+| L445 | KP | 22 | AA445 | 조선민주주의인민공화국 미디어교육 fact-checking |
+| L446 | KP | 26 | AA446 | 조선민주주의인민공화국 재해보험 |
+| L447 | KP | 28 | AA447 | 조선민주주의인민공화국 업무연속성 BCP |
+| L448 | KR | 21 | AA448 | 대한민국 허위정보 |
+| L449 | KR | 28 | AA449 | 대한민국 업무연속성 BCP |
+| L450 | AM | 10 | AA450 | Հայաստան նավահանգիստ |
+| L451 | EE | 28 | AA451 | Eesti toimepidevus BCP |
+| L452 | LT | 28 | AA452 | Lietuva veiklos tęstinumas BCP |
+| L453 | AD | 28 | AA453 | Andorra continuïtat activitat BCP |
+| L454 | BA | 10 | AA454 | Bosna i Hercegovina luka |
+
+#### Primary queries and outcomes
+
+| Query | W12 | Area | D | Exact search | Specific leads | Background |
+| --- | --- | --- | --- | --- | --- | --- |
+| AA1 | Z1 | IO | 1 | "British Indian Ocean Territory" safeguarding policies sexual harassment prevention child protection services | – | DA13-086-CE1818CF1754 |
+| AA2 | Z2 | IO | 4 | "British Indian Ocean Territory" police annual crime reports law enforcement offences statistics criminal code | DA13-086-AEDC0B6C3622 | – |
+| AA3 | Z3 | IO | 5 | "British Indian Ocean Territory" incorporation ordinance commercial entities companies registry business registration law | DA13-086-4BF630452AB9 | – |
+| AA4 | Z5 | IO | 11 | "British Indian Ocean Territory" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA5 | Z6 | IO | 12 | "British Indian Ocean Territory" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | DA13-086-2A0B66064D85 DA13-086-9C588ED1D88B |
+| AA6 | Z9 | IO | 19 | "British Indian Ocean Territory" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA7 | Z10 | IO | 20 | "British Indian Ocean Territory" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA8 | Z11 | IO | 21 | "British Indian Ocean Territory" fake news false information misinformation disinformation government response public communication | – | – |
+| AA9 | Z12 | IO | 22 | "British Indian Ocean Territory" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA10 | Z13 | IO | 24 | "British Indian Ocean Territory" number of inhabitants population census demographics resident statistics | – | DA13-086-D1FB2EC9FB6A |
+| AA11 | Z14 | IO | 26 | "British Indian Ocean Territory" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA12 | Z15 | IO | 27 | "British Indian Ocean Territory" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA13 | Z16 | IO | 28 | "British Indian Ocean Territory" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA14 | Z17 | IO | 30 | "British Indian Ocean Territory" digital strategy public sector digital services technology innovation strategy | – | – |
+| AA15 | Z19 | ER | 7 | "Eritrea" banking financial system currency financial institutions regulator banking law | – | – |
+| AA16 | Z23 | ER | 28 | "Eritrea" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA17 | Z24 | SC | 11 | "Seychelles" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA18 | Z25 | SC | 22 | "Seychelles" fact checking news literacy critical thinking media education media training verification | DA13-690-80A024EA4BAC | DA13-690-3691DD784DF8 DA13-690-385FE611765A |
+| AA19 | Z26 | BW | 12 | "Botswana" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-072-8C663F07357C | – |
+| AA20 | Z27 | SZ | 12 | "Eswatini" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-748-DE9060F83F27 | – |
+| AA21 | Z28 | NA | 28 | "Namibia" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA22 | Z30 | SH | 8 | "Saint Helena" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA23 | Z31 | SH | 26 | "Saint Helena" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA24 | Z32 | SH | 27 | "Saint Helena" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA25 | Z33 | AI | 8 | "Anguilla" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA26 | Z35 | AI | 21 | "Anguilla" fake news false information misinformation disinformation government response public communication | – | – |
+| AA27 | Z36 | AI | 22 | "Anguilla" fact checking news literacy critical thinking media education media training verification | – | DA13-660-6EE59FDD469E |
+| AA28 | Z37 | AI | 28 | "Anguilla" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | DA13-660-1C11716050DD | – |
+| AA29 | Z38 | AG | 11 | "Antigua and Barbuda" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA30 | Z39 | VG | 2 | "British Virgin Islands" electoral system constitutional law territory voting eligibility governance | – | – |
+| AA31 | Z40 | VG | 11 | "British Virgin Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA32 | Z41 | VG | 20 | "British Virgin Islands" festival programme public events tourism cultural calendar annual festivities | DA13-092-568653750598 | – |
+| AA33 | Z42 | VG | 21 | "British Virgin Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA34 | Z43 | VG | 22 | "British Virgin Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA35 | Z44 | VG | 27 | "British Virgin Islands" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA36 | Z45 | KY | 11 | "Cayman Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA37 | Z46 | KY | 22 | "Cayman Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA38 | Z47 | DM | 11 | "Dominica" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA39 | Z48 | DM | 21 | "Dominica" fake news false information misinformation disinformation government response public communication | – | – |
+| AA40 | Z49 | DM | 22 | "Dominica" fact checking news literacy critical thinking media education media training verification | – | DA13-212-55DFB954E82F DA13-212-C6F7E42026A2 |
+| AA41 | Z50 | GD | 11 | "Grenada" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA42 | Z52 | MS | 11 | "Montserrat" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA43 | Z53 | MS | 21 | "Montserrat" fake news false information misinformation disinformation government response public communication | – | – |
+| AA44 | Z54 | MS | 22 | "Montserrat" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA45 | Z55 | VC | 11 | "Saint Vincent and the Grenadines" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA46 | Z56 | VC | 21 | "Saint Vincent and the Grenadines" fake news false information misinformation disinformation government response public communication | – | – |
+| AA47 | Z61 | TC | 22 | "Turks and Caicos Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA48 | Z62 | TC | 30 | "Turks and Caicos Islands" digital strategy public sector digital services technology innovation strategy | – | – |
+| AA49 | Z63 | VI | 2 | "United States Virgin Islands" electoral system constitutional law territory voting eligibility governance | DA13-850-FB67841F26EF | – |
+| AA50 | Z64 | VI | 8 | "United States Virgin Islands" regional cooperation international agreements external relations diplomatic representation filetype:pdf | DA13-850-8EA5C0614625 | – |
+| AA51 | Z65 | VI | 11 | "United States Virgin Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA52 | Z66 | VI | 12 | "United States Virgin Islands" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-850-44E980406A4B DA13-850-45054670BC0A DA13-850-74FDD1767BE4 DA13-850-7A243D225B01 DA13-850-9A6769D3E750 DA13-850-D83ECD0F168C | DA13-850-E8692CF45A15 |
+| AA53 | Z67 | VI | 17 | "United States Virgin Islands" freight cargo statistics port imports exports seaborne trade | – | – |
+| AA54 | Z68 | VI | 22 | "United States Virgin Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA55 | Z69 | VI | 23 | "United States Virgin Islands" statutes legislation laws official legal codes government | – | DA13-850-B76D2AE5703A |
+| AA56 | Z70 | VI | 28 | "United States Virgin Islands" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA57 | Z72 | FK | 12 | "Falkland Islands" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | DA13-238-26F8EE1FB70F |
+| AA58 | Z73 | FK | 21 | "Falkland Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA59 | Z74 | FK | 22 | "Falkland Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA60 | Z75 | FK | 26 | "Falkland Islands" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA61 | Z77 | GS | 1 | "South Georgia and the South Sandwich Islands" safeguarding policies sexual harassment prevention child protection services | – | – |
+| AA62 | Z78 | GS | 3 | "South Georgia and the South Sandwich Islands" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA63 | Z79 | GS | 5 | "South Georgia and the South Sandwich Islands" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA64 | Z80 | GS | 7 | "South Georgia and the South Sandwich Islands" banking financial system currency financial institutions regulator banking law | – | – |
+| AA65 | Z81 | GS | 8 | "South Georgia and the South Sandwich Islands" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA66 | Z82 | GS | 12 | "South Georgia and the South Sandwich Islands" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | DA13-239-E5BF52E19C8F |
+| AA67 | Z83 | GS | 19 | "South Georgia and the South Sandwich Islands" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA68 | Z84 | GS | 20 | "South Georgia and the South Sandwich Islands" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA69 | Z85 | GS | 21 | "South Georgia and the South Sandwich Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA70 | Z86 | GS | 22 | "South Georgia and the South Sandwich Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA71 | Z87 | GS | 26 | "South Georgia and the South Sandwich Islands" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | DA13-239-F3D2934F7687 | – |
+| AA72 | Z88 | GS | 28 | "South Georgia and the South Sandwich Islands" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA73 | Z89 | GS | 30 | "South Georgia and the South Sandwich Islands" digital strategy public sector digital services technology innovation strategy | – | – |
+| AA74 | Z90 | BM | 8 | "Bermuda" regional cooperation international agreements external relations diplomatic representation filetype:pdf | DA13-060-181D370636FF DA13-060-F56555FE7E7B | – |
+| AA75 | Z91 | BM | 12 | "Bermuda" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-060-1649F02591D5 DA13-060-24A776D58167 DA13-060-8F5AA53CC44F DA13-060-A9BFC0BF6D1A | DA13-060-177FAC7DD46F DA13-060-536D349C6645 |
+| AA76 | Z92 | BM | 22 | "Bermuda" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA77 | Z93 | AQ | 1 | "Antarctica" safeguarding policies sexual harassment prevention child protection services | – | – |
+| AA78 | Z94 | AQ | 3 | "Antarctica" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA79 | Z96 | AQ | 5 | "Antarctica" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA80 | Z97 | AQ | 7 | "Antarctica" banking financial system currency financial institutions regulator banking law | – | – |
+| AA81 | Z100 | AQ | 19 | "Antarctica" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA82 | Z101 | AQ | 20 | "Antarctica" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA83 | Z103 | AQ | 26 | "Antarctica" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | DA13-010-881A78FF61A0 | – |
+| AA84 | Z104 | AQ | 28 | "Antarctica" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA85 | Z107 | GG | 8 | "Guernsey" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA86 | Z108 | GG | 12 | "Guernsey" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | – |
+| AA87 | Z113 | IM | 15 | "Isle of Man" natural hazards disaster preparedness contingency evacuation emergency plan | – | – |
+| AA88 | Z114 | JE | 22 | "Jersey" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA89 | Z119 | GI | 30 | "Gibraltar" digital strategy public sector digital services technology innovation strategy | – | DA13-292-2377535DE58A |
+| AA90 | Z120 | MT | 12 | "Malta" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-470-327B6ED07FF8 | – |
+| AA91 | Z121 | CX | 1 | "Christmas Island" safeguarding policies sexual harassment prevention child protection services | DA13-162-69A55D628D6A | DA13-162-C4E1AE0C1486 |
+| AA92 | Z122 | CX | 4 | "Christmas Island" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA93 | Z123 | CX | 5 | "Christmas Island" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA94 | Z125 | CX | 7 | "Christmas Island" banking financial system currency financial institutions regulator banking law | – | – |
+| AA95 | Z126 | CX | 8 | "Christmas Island" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA96 | Z127 | CX | 21 | "Christmas Island" fake news false information misinformation disinformation government response public communication | – | – |
+| AA97 | Z128 | CX | 22 | "Christmas Island" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA98 | Z129 | CX | 26 | "Christmas Island" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA99 | Z130 | CX | 27 | "Christmas Island" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA100 | Z132 | CC | 4 | "Cocos (Keeling) Islands" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA101 | Z134 | CC | 8 | "Cocos (Keeling) Islands" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA102 | Z135 | CC | 11 | "Cocos (Keeling) Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | DA13-166-CFAC44E25F82 |
+| AA103 | Z136 | CC | 20 | "Cocos (Keeling) Islands" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA104 | Z137 | CC | 21 | "Cocos (Keeling) Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA105 | Z138 | CC | 22 | "Cocos (Keeling) Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA106 | Z140 | HM | 1 | "Heard Island and McDonald Islands" safeguarding policies sexual harassment prevention child protection services | – | – |
+| AA107 | Z141 | HM | 2 | "Heard Island and McDonald Islands" electoral system constitutional law territory voting eligibility governance | – | – |
+| AA108 | Z142 | HM | 3 | "Heard Island and McDonald Islands" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA109 | Z143 | HM | 4 | "Heard Island and McDonald Islands" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA110 | Z144 | HM | 5 | "Heard Island and McDonald Islands" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA111 | Z145 | HM | 6 | "Heard Island and McDonald Islands" territorial jurisdiction courts judicial administration applicable laws | – | – |
+| AA112 | Z146 | HM | 7 | "Heard Island and McDonald Islands" banking financial system currency financial institutions regulator banking law | – | – |
+| AA113 | Z147 | HM | 8 | "Heard Island and McDonald Islands" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA114 | Z148 | HM | 11 | "Heard Island and McDonald Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA115 | Z149 | HM | 12 | "Heard Island and McDonald Islands" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | DA13-334-5193BBFF587A DA13-334-AD33695BC322 DA13-334-F340AE43C88F |
+| AA116 | Z150 | HM | 15 | "Heard Island and McDonald Islands" natural hazards disaster preparedness contingency evacuation emergency plan | – | – |
+| AA117 | Z151 | HM | 18 | "Heard Island and McDonald Islands" fresh water supply sanitation drinking water sources treatment | – | – |
+| AA118 | Z152 | HM | 19 | "Heard Island and McDonald Islands" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA119 | Z153 | HM | 20 | "Heard Island and McDonald Islands" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA120 | Z154 | HM | 21 | "Heard Island and McDonald Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA121 | Z155 | HM | 22 | "Heard Island and McDonald Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA122 | Z156 | HM | 24 | "Heard Island and McDonald Islands" number of inhabitants population census demographics resident statistics | – | – |
+| AA123 | Z157 | HM | 26 | "Heard Island and McDonald Islands" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA124 | Z158 | HM | 27 | "Heard Island and McDonald Islands" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA125 | Z159 | HM | 28 | "Heard Island and McDonald Islands" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA126 | Z160 | HM | 29 | "Heard Island and McDonald Islands" historical natural disaster impacts cyclone disaster damage flooding timeline | – | DA13-334-FD822C8FE332 |
+| AA127 | Z161 | HM | 30 | "Heard Island and McDonald Islands" digital strategy public sector digital services technology innovation strategy | – | – |
+| AA128 | Z164 | NF | 4 | "Norfolk Island" police annual crime reports law enforcement offences statistics criminal code | – | DA13-574-D53B032B9DF1 |
+| AA129 | Z165 | NF | 8 | "Norfolk Island" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA130 | Z166 | NF | 11 | "Norfolk Island" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA131 | Z167 | NF | 12 | "Norfolk Island" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-574-43EF3F0C0331 DA13-574-CF608216F132 | – |
+| AA132 | Z168 | NF | 21 | "Norfolk Island" fake news false information misinformation disinformation government response public communication | – | – |
+| AA133 | Z169 | NF | 22 | "Norfolk Island" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA134 | Z170 | NF | 26 | "Norfolk Island" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA135 | Z172 | VU | 11 | "Vanuatu" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA136 | Z174 | GU | 8 | "Guam" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA137 | Z177 | GU | 22 | "Guam" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA138 | Z178 | GU | 26 | "Guam" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA139 | Z180 | KI | 20 | "Kiribati" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA140 | Z181 | KI | 21 | "Kiribati" fake news false information misinformation disinformation government response public communication | – | – |
+| AA141 | Z182 | KI | 22 | "Kiribati" fact checking news literacy critical thinking media education media training verification | – | DA13-296-738931CBED37 DA13-296-AFBE1E386757 |
+| AA142 | Z183 | MH | 11 | "Marshall Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA143 | Z184 | MH | 22 | "Marshall Islands" fact checking news literacy critical thinking media education media training verification | – | DA13-584-3FBBD3100EA3 |
+| AA144 | Z185 | FM | 3 | "Micronesia" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA145 | Z187 | FM | 21 | "Micronesia" fake news false information misinformation disinformation government response public communication | – | – |
+| AA146 | Z188 | FM | 22 | "Micronesia" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA147 | Z190 | NR | 22 | "Nauru" fact checking news literacy critical thinking media education media training verification | – | DA13-520-29F1DCD746EE |
+| AA148 | Z191 | NR | 28 | "Nauru" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA149 | Z192 | NR | 29 | "Nauru" historical natural disaster impacts cyclone disaster damage flooding timeline | – | DA13-520-8A71C4D8DE9D |
+| AA150 | Z196 | MP | 8 | "Northern Mariana Islands" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA151 | Z198 | MP | 20 | "Northern Mariana Islands" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA152 | Z199 | MP | 21 | "Northern Mariana Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA153 | Z201 | MP | 28 | "Northern Mariana Islands" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA154 | Z203 | PW | 20 | "Palau" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA155 | Z205 | PW | 28 | "Palau" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA156 | Z206 | UM | 1 | "United States Minor Outlying Islands" safeguarding policies sexual harassment prevention child protection services | – | – |
+| AA157 | Z207 | UM | 3 | "United States Minor Outlying Islands" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA158 | Z208 | UM | 4 | "United States Minor Outlying Islands" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA159 | Z209 | UM | 5 | "United States Minor Outlying Islands" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA160 | Z210 | UM | 6 | "United States Minor Outlying Islands" territorial jurisdiction courts judicial administration applicable laws | – | – |
+| AA161 | Z211 | UM | 7 | "United States Minor Outlying Islands" banking financial system currency financial institutions regulator banking law | – | – |
+| AA162 | Z212 | UM | 8 | "United States Minor Outlying Islands" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA163 | Z213 | UM | 11 | "United States Minor Outlying Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA164 | Z214 | UM | 12 | "United States Minor Outlying Islands" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | – |
+| AA165 | Z215 | UM | 14 | "United States Minor Outlying Islands" health centre emergency care medical facilities healthcare access | – | – |
+| AA166 | Z216 | UM | 15 | "United States Minor Outlying Islands" natural hazards disaster preparedness contingency evacuation emergency plan | – | – |
+| AA167 | Z217 | UM | 18 | "United States Minor Outlying Islands" fresh water supply sanitation drinking water sources treatment | – | – |
+| AA168 | Z218 | UM | 19 | "United States Minor Outlying Islands" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA169 | Z219 | UM | 20 | "United States Minor Outlying Islands" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA170 | Z220 | UM | 21 | "United States Minor Outlying Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA171 | Z221 | UM | 22 | "United States Minor Outlying Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA172 | Z222 | UM | 23 | "United States Minor Outlying Islands" statutes legislation laws official legal codes government | – | – |
+| AA173 | Z223 | UM | 24 | "United States Minor Outlying Islands" number of inhabitants population census demographics resident statistics | – | – |
+| AA174 | Z224 | UM | 25 | "United States Minor Outlying Islands" meteorological data climate records weather station climatology | – | – |
+| AA175 | Z225 | UM | 26 | "United States Minor Outlying Islands" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA176 | Z226 | UM | 27 | "United States Minor Outlying Islands" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA177 | Z227 | UM | 28 | "United States Minor Outlying Islands" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA178 | Z228 | UM | 30 | "United States Minor Outlying Islands" digital strategy public sector digital services technology innovation strategy | – | – |
+| AA179 | Z229 | AS | 4 | "American Samoa" police annual crime reports law enforcement offences statistics criminal code | – | DA13-016-CF09AD7C816D |
+| AA180 | Z232 | AS | 8 | "American Samoa" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | DA13-016-B4A1A4046E7F |
+| AA181 | Z234 | AS | 19 | "American Samoa" land use zoning building construction rules planning law permits filetype:pdf | DA13-016-A7D7CA1E020A | – |
+| AA182 | Z235 | AS | 20 | "American Samoa" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA183 | Z236 | AS | 21 | "American Samoa" fake news false information misinformation disinformation government response public communication | – | – |
+| AA184 | Z237 | AS | 22 | "American Samoa" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA185 | Z238 | AS | 28 | "American Samoa" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | DA13-016-168016F57E19 DA13-016-5C24DE5DA907 |
+| AA186 | Z240 | NU | 3 | "Niue" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA187 | Z241 | NU | 4 | "Niue" police annual crime reports law enforcement offences statistics criminal code | DA13-570-F65F9FA80BA1 | DA13-570-122EB15B3FC1 |
+| AA188 | Z242 | NU | 11 | "Niue" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA189 | Z243 | NU | 26 | "Niue" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | DA13-570-90A558AFF8E0 | DA13-570-0BCD8841471A |
+| AA190 | Z244 | NU | 28 | "Niue" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA191 | Z246 | PN | 4 | "Pitcairn" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA192 | Z247 | PN | 5 | "Pitcairn" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA193 | Z248 | PN | 7 | "Pitcairn" banking financial system currency financial institutions regulator banking law | – | – |
+| AA194 | Z249 | PN | 8 | "Pitcairn" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA195 | Z250 | PN | 11 | "Pitcairn" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA196 | Z251 | PN | 12 | "Pitcairn" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-612-69C06E7F0FC9 | – |
+| AA197 | Z252 | PN | 18 | "Pitcairn" fresh water supply sanitation drinking water sources treatment | – | – |
+| AA198 | Z253 | PN | 21 | "Pitcairn" fake news false information misinformation disinformation government response public communication | – | – |
+| AA199 | Z254 | PN | 22 | "Pitcairn" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA200 | Z255 | PN | 26 | "Pitcairn" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA201 | Z256 | PN | 27 | "Pitcairn" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA202 | Z257 | PN | 28 | "Pitcairn" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA203 | Z258 | WS | 22 | "Samoa" fact checking news literacy critical thinking media education media training verification | – | DA13-882-69808346DEB3 |
+| AA204 | Z259 | TK | 4 | "Tokelau" police annual crime reports law enforcement offences statistics criminal code | – | DA13-772-7BF28164A917 |
+| AA205 | Z260 | TK | 5 | "Tokelau" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA206 | Z261 | TK | 7 | "Tokelau" banking financial system currency financial institutions regulator banking law | – | – |
+| AA207 | Z262 | TK | 11 | "Tokelau" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA208 | Z264 | TK | 20 | "Tokelau" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA209 | Z265 | TK | 21 | "Tokelau" fake news false information misinformation disinformation government response public communication | – | – |
+| AA210 | Z266 | TK | 22 | "Tokelau" fact checking news literacy critical thinking media education media training verification | – | DA13-772-BE6B73B65B80 |
+| AA211 | Z267 | TK | 26 | "Tokelau" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA212 | Z268 | TK | 28 | "Tokelau" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA213 | Z270 | TV | 11 | "Tuvalu" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA214 | Z271 | TV | 21 | "Tuvalu" fake news false information misinformation disinformation government response public communication | – | – |
+| AA215 | Z272 | TV | 22 | "Tuvalu" fact checking news literacy critical thinking media education media training verification | – | DA13-798-04E0EE1B2D0F |
+| AA216 | Z273 | TV | 28 | "Tuvalu" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA217 | Z274 | DZ | 12 | "Algeria" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-012-4ACE3D4ABCFF DA13-012-BBE6CC42492D | – |
+| AA218 | Z275 | DZ | 28 | "Algeria" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA219 | Z277 | KM | 28 | "Comoros" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA220 | Z278 | TF | 2 | "French Southern Territories" electoral system constitutional law territory voting eligibility governance | – | – |
+| AA221 | Z279 | TF | 3 | "French Southern Territories" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA222 | Z280 | TF | 4 | "French Southern Territories" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA223 | Z281 | TF | 5 | "French Southern Territories" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA224 | Z282 | TF | 6 | "French Southern Territories" territorial jurisdiction courts judicial administration applicable laws | – | – |
+| AA225 | Z283 | TF | 7 | "French Southern Territories" banking financial system currency financial institutions regulator banking law | – | – |
+| AA226 | Z284 | TF | 8 | "French Southern Territories" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA227 | Z285 | TF | 11 | "French Southern Territories" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA228 | Z286 | TF | 12 | "French Southern Territories" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | – |
+| AA229 | Z287 | TF | 14 | "French Southern Territories" health centre emergency care medical facilities healthcare access | – | – |
+| AA230 | Z288 | TF | 18 | "French Southern Territories" fresh water supply sanitation drinking water sources treatment | – | – |
+| AA231 | Z289 | TF | 19 | "French Southern Territories" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA232 | Z290 | TF | 20 | "French Southern Territories" festival programme public events tourism cultural calendar annual festivities | DA13-260-1F45A22DDDD7 | – |
+| AA233 | Z291 | TF | 21 | "French Southern Territories" fake news false information misinformation disinformation government response public communication | – | – |
+| AA234 | Z292 | TF | 22 | "French Southern Territories" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA235 | Z293 | TF | 26 | "French Southern Territories" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA236 | Z294 | TF | 27 | "French Southern Territories" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA237 | Z295 | TF | 28 | "French Southern Territories" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA238 | Z296 | TF | 30 | "French Southern Territories" digital strategy public sector digital services technology innovation strategy | – | – |
+| AA239 | Z298 | YT | 8 | "Mayotte" regional cooperation international agreements external relations diplomatic representation filetype:pdf | DA13-175-70B55A2F8CF5 | DA13-175-002FD489A1FC DA13-175-385DF8C6C1BF |
+| AA240 | Z299 | YT | 11 | "Mayotte" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA241 | Z300 | YT | 28 | "Mayotte" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA242 | Z303 | RE | 8 | "Réunion" regional cooperation international agreements external relations diplomatic representation filetype:pdf | DA13-638-79CCCFB1066B DA13-638-9573D1C7943C | – |
+| AA243 | Z304 | RE | 28 | "Réunion" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA244 | Z305 | CF | 20 | "Central African Republic" festival programme public events tourism cultural calendar annual festivities | DA13-140-96B58CFFBDF4 | – |
+| AA245 | Z306 | CF | 28 | "Central African Republic" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA246 | Z308 | CG | 28 | "Congo" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA247 | Z310 | CD | 26 | "Democratic Republic of the Congo" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | DA13-180-792363DCA8D8 |
+| AA248 | Z312 | ML | 5 | "Mali" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA249 | Z313 | NE | 5 | "Niger" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA250 | Z316 | GP | 8 | "Guadeloupe" regional cooperation international agreements external relations diplomatic representation filetype:pdf | DA13-312-61FAE03FDF69 DA13-312-6D1101805593 | – |
+| AA251 | Z317 | MQ | 3 | "Martinique" industrial disputes workers conditions labour standards law trade unions filetype:pdf | DA13-474-52BDE13E1E35 DA13-474-D9BE298DF282 DA13-474-E00209EC7A81 | – |
+| AA252 | Z320 | MQ | 30 | "Martinique" digital strategy public sector digital services technology innovation strategy | DA13-474-0DEC37F1EF1C | – |
+| AA253 | Z321 | BL | 1 | "Saint Barthélemy" safeguarding policies sexual harassment prevention child protection services | – | – |
+| AA254 | Z322 | BL | 4 | "Saint Barthélemy" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA255 | Z323 | BL | 8 | "Saint Barthélemy" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA256 | Z324 | BL | 11 | "Saint Barthélemy" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA257 | Z326 | BL | 14 | "Saint Barthélemy" health centre emergency care medical facilities healthcare access | – | – |
+| AA258 | Z329 | BL | 21 | "Saint Barthélemy" fake news false information misinformation disinformation government response public communication | – | – |
+| AA259 | Z330 | BL | 22 | "Saint Barthélemy" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA260 | Z332 | BL | 28 | "Saint Barthélemy" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA261 | Z336 | MF | 8 | "Saint Martin" regional cooperation international agreements external relations diplomatic representation filetype:pdf | DA13-663-0B9BE6A84EAF | DA13-663-B9A54DFD1981 |
+| AA262 | Z337 | MF | 11 | "Saint Martin" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA263 | Z338 | MF | 14 | "Saint Martin" health centre emergency care medical facilities healthcare access | – | DA13-663-3BA67164A95D |
+| AA264 | Z339 | MF | 21 | "Saint Martin" fake news false information misinformation disinformation government response public communication | DA13-663-4C75F09D6F8C | – |
+| AA265 | Z340 | MF | 22 | "Saint Martin" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA266 | Z342 | MF | 30 | "Saint Martin" digital strategy public sector digital services technology innovation strategy | – | DA13-663-7A7A83F11A99 DA13-663-87021296CED2 |
+| AA267 | Z343 | GF | 3 | "French Guiana" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA268 | Z344 | GF | 4 | "French Guiana" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA269 | Z345 | GF | 6 | "French Guiana" territorial jurisdiction courts judicial administration applicable laws | – | – |
+| AA270 | Z346 | GF | 7 | "French Guiana" banking financial system currency financial institutions regulator banking law | – | – |
+| AA271 | Z347 | GF | 8 | "French Guiana" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA272 | Z348 | GF | 19 | "French Guiana" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA273 | Z349 | GF | 21 | "French Guiana" fake news false information misinformation disinformation government response public communication | – | DA13-254-BCE285329AEF |
+| AA274 | Z351 | GF | 28 | "French Guiana" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA275 | Z354 | PM | 6 | "Saint Pierre and Miquelon" territorial jurisdiction courts judicial administration applicable laws | DA13-666-9875A507ABF3 | DA13-666-A2CE66692241 |
+| AA276 | Z355 | PM | 8 | "Saint Pierre and Miquelon" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA277 | Z356 | PM | 11 | "Saint Pierre and Miquelon" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA278 | Z358 | PM | 14 | "Saint Pierre and Miquelon" health centre emergency care medical facilities healthcare access | DA13-666-6342092DF212 DA13-666-AB1FC57536B6 | – |
+| AA279 | Z359 | PM | 21 | "Saint Pierre and Miquelon" fake news false information misinformation disinformation government response public communication | – | – |
+| AA280 | Z360 | PM | 22 | "Saint Pierre and Miquelon" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA281 | Z361 | PM | 23 | "Saint Pierre and Miquelon" statutes legislation laws official legal codes government | – | DA13-666-79AC1EABD476 |
+| AA282 | Z362 | PM | 25 | "Saint Pierre and Miquelon" meteorological data climate records weather station climatology | – | – |
+| AA283 | Z363 | PM | 26 | "Saint Pierre and Miquelon" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA284 | Z366 | BE | 19 | "Belgium" land use zoning building construction rules planning law permits filetype:pdf | DA13-056-A7A1081A47BE | – |
+| AA285 | Z369 | MC | 28 | "Monaco" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA286 | Z371 | NC | 7 | "New Caledonia" banking financial system currency financial institutions regulator banking law | – | – |
+| AA287 | Z372 | NC | 12 | "New Caledonia" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-540-D8FFC9316398 DA13-540-DFA6BECF59EE | – |
+| AA288 | Z373 | NC | 26 | "New Caledonia" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | DA13-540-370562352CCE |
+| AA289 | Z375 | PF | 6 | "French Polynesia" territorial jurisdiction courts judicial administration applicable laws | DA13-258-3A63FBE3F718 | – |
+| AA290 | Z376 | PF | 7 | "French Polynesia" banking financial system currency financial institutions regulator banking law | DA13-258-5A324A745CBA | DA13-258-BFEDEED0FEB1 |
+| AA291 | Z379 | PF | 28 | "French Polynesia" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA292 | Z380 | WF | 4 | "Wallis and Futuna Islands" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA293 | Z381 | WF | 6 | "Wallis and Futuna Islands" territorial jurisdiction courts judicial administration applicable laws | DA13-876-3138B0CAB243 | – |
+| AA294 | Z382 | WF | 7 | "Wallis and Futuna Islands" banking financial system currency financial institutions regulator banking law | DA13-876-C8B9FE94C0CC | – |
+| AA295 | Z383 | WF | 11 | "Wallis and Futuna Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA296 | Z384 | WF | 14 | "Wallis and Futuna Islands" health centre emergency care medical facilities healthcare access | DA13-876-49CC52734C59 | – |
+| AA297 | Z385 | WF | 20 | "Wallis and Futuna Islands" festival programme public events tourism cultural calendar annual festivities | DA13-876-5F1B64146E69 | – |
+| AA298 | Z386 | WF | 21 | "Wallis and Futuna Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA299 | Z387 | WF | 22 | "Wallis and Futuna Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA300 | Z388 | WF | 26 | "Wallis and Futuna Islands" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA301 | Z389 | WF | 27 | "Wallis and Futuna Islands" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA302 | Z390 | GQ | 12 | "Equatorial Guinea" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | DA13-226-8250988E3D60 |
+| AA303 | Z391 | GQ | 21 | "Equatorial Guinea" fake news false information misinformation disinformation government response public communication | – | – |
+| AA304 | Z392 | GQ | 22 | "Equatorial Guinea" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA305 | Z393 | GQ | 26 | "Equatorial Guinea" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | DA13-226-718FB3D679D0 |
+| AA306 | Z394 | GQ | 27 | "Equatorial Guinea" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA307 | Z395 | CU | 26 | "Cuba" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA308 | Z396 | CU | 27 | "Cuba" work safety regulations occupational health workplace safety employment law filetype:pdf | DA13-192-42E576DAE33E | – |
+| AA309 | Z397 | CU | 28 | "Cuba" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA310 | Z399 | SV | 4 | "El Salvador" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA311 | Z400 | SV | 21 | "El Salvador" fake news false information misinformation disinformation government response public communication | DA13-222-C52C10FB8CB1 | – |
+| AA312 | Z403 | PY | 28 | "Paraguay" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | DA13-600-44BC395F2971 | DA13-600-FCB6CAB7F45F |
+| AA313 | Z404 | UY | 26 | "Uruguay" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | DA13-858-7F4536747D00 DA13-858-C955A10819B9 | – |
+| AA314 | Z406 | VE | 26 | "Venezuela" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | DA13-862-10F338BD43E3 DA13-862-BFA7A18C42CB | – |
+| AA315 | Z407 | MZ | 28 | "Mozambique" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA316 | Z409 | ST | 21 | "Sao Tome and Principe" fake news false information misinformation disinformation government response public communication | DA13-678-C9633169CF6C | – |
+| AA317 | Z410 | ST | 22 | "Sao Tome and Principe" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA318 | Z411 | ST | 26 | "Sao Tome and Principe" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | DA13-678-C6418F7E98EF |
+| AA319 | Z412 | ST | 27 | "Sao Tome and Principe" work safety regulations occupational health workplace safety employment law filetype:pdf | DA13-678-F0D90A2049C7 | – |
+| AA320 | Z413 | ST | 28 | "Sao Tome and Principe" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA321 | Z414 | ST | 29 | "Sao Tome and Principe" historical natural disaster impacts cyclone disaster damage flooding timeline | – | DA13-678-C87F8F1D6C84 |
+| AA322 | Z415 | CV | 5 | "Cabo Verde" incorporation ordinance commercial entities companies registry business registration law | DA13-132-DCA6AC55E57E | DA13-132-15D4A58B19AF |
+| AA323 | Z416 | CV | 19 | "Cabo Verde" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA324 | Z417 | CV | 20 | "Cabo Verde" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA325 | Z418 | GW | 27 | "Guinea-Bissau" work safety regulations occupational health workplace safety employment law filetype:pdf | DA13-624-42AB926D82B4 | – |
+| AA326 | Z419 | SD | 28 | "Sudan" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | DA13-729-02311C9712F6 |
+| AA327 | Z420 | EH | 2 | "Western Sahara" electoral system constitutional law territory voting eligibility governance | – | – |
+| AA328 | Z421 | EH | 4 | "Western Sahara" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA329 | Z422 | EH | 5 | "Western Sahara" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA330 | Z423 | EH | 6 | "Western Sahara" territorial jurisdiction courts judicial administration applicable laws | – | DA13-732-3DD8A2A6C8DD |
+| AA331 | Z424 | EH | 7 | "Western Sahara" banking financial system currency financial institutions regulator banking law | – | – |
+| AA332 | Z425 | EH | 11 | "Western Sahara" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA333 | Z426 | EH | 12 | "Western Sahara" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-732-C33B41315349 | – |
+| AA334 | Z427 | EH | 14 | "Western Sahara" health centre emergency care medical facilities healthcare access | DA13-732-B932CAC2ECCB | – |
+| AA335 | Z428 | EH | 15 | "Western Sahara" natural hazards disaster preparedness contingency evacuation emergency plan | – | – |
+| AA336 | Z429 | EH | 18 | "Western Sahara" fresh water supply sanitation drinking water sources treatment | – | – |
+| AA337 | Z430 | EH | 19 | "Western Sahara" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA338 | Z431 | EH | 20 | "Western Sahara" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA339 | Z432 | EH | 21 | "Western Sahara" fake news false information misinformation disinformation government response public communication | – | – |
+| AA340 | Z433 | EH | 22 | "Western Sahara" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA341 | Z434 | EH | 26 | "Western Sahara" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA342 | Z435 | EH | 27 | "Western Sahara" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA343 | Z436 | EH | 28 | "Western Sahara" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | DA13-732-CF878B2BC956 |
+| AA344 | Z446 | SY | 10 | "Syria" water transport river navigation ports maritime convention transport ministry | DA13-760-DB164D93FE1A DA13-760-FBD1EF33547C | – |
+| AA345 | Z447 | SY | 24 | "Syria" number of inhabitants population census demographics resident statistics | DA13-760-63759498DD20 DA13-760-CCD773DD1395 | – |
+| AA346 | Z449 | SY | 28 | "Syria" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | DA13-760-B53E53B5BC79 | – |
+| AA347 | Z452 | AW | 22 | "Aruba" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA348 | Z453 | AW | 27 | "Aruba" work safety regulations occupational health workplace safety employment law filetype:pdf | DA13-533-A45FDF40EFCC | – |
+| AA349 | Z454 | AW | 28 | "Aruba" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA350 | Z457 | BQ | 8 | "Bonaire" regional cooperation international agreements external relations diplomatic representation filetype:pdf | DA13-535-55AB8DDC8C51 | – |
+| AA351 | Z458 | BQ | 11 | "Bonaire" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA352 | Z460 | BQ | 21 | "Bonaire" fake news false information misinformation disinformation government response public communication | – | – |
+| AA353 | Z463 | BQ | 28 | "Bonaire" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA354 | Z465 | CW | 6 | "Curaçao" territorial jurisdiction courts judicial administration applicable laws | – | – |
+| AA355 | Z466 | CW | 8 | "Curaçao" regional cooperation international agreements external relations diplomatic representation filetype:pdf | DA13-531-B6A947B13838 | – |
+| AA356 | Z468 | CW | 19 | "Curaçao" land use zoning building construction rules planning law permits filetype:pdf | DA13-531-CEEF3B7FC2FA DA13-531-F0EE45B1081E | – |
+| AA357 | Z469 | CW | 21 | "Curaçao" fake news false information misinformation disinformation government response public communication | DA13-531-D88F53E8C0B2 | – |
+| AA358 | Z470 | CW | 27 | "Curaçao" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA359 | Z473 | KG | 28 | "Kyrgyzstan" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA360 | Z475 | TM | 5 | "Turkmenistan" incorporation ordinance commercial entities companies registry business registration law | – | DA13-795-65460350D76B |
+| AA361 | Z476 | TM | 21 | "Turkmenistan" fake news false information misinformation disinformation government response public communication | – | – |
+| AA362 | Z477 | UZ | 10 | "Uzbekistan" water transport river navigation ports maritime convention transport ministry | – | – |
+| AA363 | Z479 | VA | 5 | "Holy See" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA364 | Z480 | VA | 13 | "Holy See" ecology biodiversity protection environmental policy protected areas | – | – |
+| AA365 | Z481 | VA | 19 | "Holy See" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA366 | Z482 | VA | 28 | "Holy See" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA367 | Z483 | VA | 29 | "Holy See" historical natural disaster impacts cyclone disaster damage flooding timeline | – | – |
+| AA368 | Z484 | SM | 12 | "San Marino" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | DA13-674-003381EDD9B0 |
+| AA369 | Z485 | SM | 19 | "San Marino" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA370 | Z486 | SM | 28 | "San Marino" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA371 | Z487 | SM | 29 | "San Marino" historical natural disaster impacts cyclone disaster damage flooding timeline | – | DA13-674-64F1B19AD06F DA13-674-72BC4A8B92BC |
+| AA372 | Z489 | BV | 1 | "Bouvet Island" safeguarding policies sexual harassment prevention child protection services | – | – |
+| AA373 | Z490 | BV | 3 | "Bouvet Island" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA374 | Z491 | BV | 4 | "Bouvet Island" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA375 | Z492 | BV | 5 | "Bouvet Island" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA376 | Z493 | BV | 7 | "Bouvet Island" banking financial system currency financial institutions regulator banking law | – | – |
+| AA377 | Z494 | BV | 11 | "Bouvet Island" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA378 | Z495 | BV | 12 | "Bouvet Island" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | – |
+| AA379 | Z496 | BV | 14 | "Bouvet Island" health centre emergency care medical facilities healthcare access | – | – |
+| AA380 | Z497 | BV | 15 | "Bouvet Island" natural hazards disaster preparedness contingency evacuation emergency plan | – | – |
+| AA381 | Z498 | BV | 18 | "Bouvet Island" fresh water supply sanitation drinking water sources treatment | – | – |
+| AA382 | Z499 | BV | 19 | "Bouvet Island" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA383 | Z500 | BV | 20 | "Bouvet Island" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA384 | Z501 | BV | 21 | "Bouvet Island" fake news false information misinformation disinformation government response public communication | – | – |
+| AA385 | Z502 | BV | 22 | "Bouvet Island" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA386 | Z503 | BV | 24 | "Bouvet Island" number of inhabitants population census demographics resident statistics | – | – |
+| AA387 | Z504 | BV | 26 | "Bouvet Island" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA388 | Z505 | BV | 27 | "Bouvet Island" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA389 | Z506 | BV | 28 | "Bouvet Island" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA390 | Z507 | BV | 30 | "Bouvet Island" digital strategy public sector digital services technology innovation strategy | – | – |
+| AA391 | Z508 | SJ | 1 | "Svalbard and Jan Mayen Islands" safeguarding policies sexual harassment prevention child protection services | – | – |
+| AA392 | Z509 | SJ | 2 | "Svalbard and Jan Mayen Islands" electoral system constitutional law territory voting eligibility governance | – | – |
+| AA393 | Z510 | SJ | 3 | "Svalbard and Jan Mayen Islands" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA394 | Z511 | SJ | 5 | "Svalbard and Jan Mayen Islands" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA395 | Z512 | SJ | 6 | "Svalbard and Jan Mayen Islands" territorial jurisdiction courts judicial administration applicable laws | – | – |
+| AA396 | Z513 | SJ | 7 | "Svalbard and Jan Mayen Islands" banking financial system currency financial institutions regulator banking law | – | – |
+| AA397 | Z514 | SJ | 8 | "Svalbard and Jan Mayen Islands" regional cooperation international agreements external relations diplomatic representation filetype:pdf | – | – |
+| AA398 | Z515 | SJ | 11 | "Svalbard and Jan Mayen Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA399 | Z516 | SJ | 14 | "Svalbard and Jan Mayen Islands" health centre emergency care medical facilities healthcare access | – | DA13-744-BB66CA09A8D7 |
+| AA400 | Z518 | SJ | 17 | "Svalbard and Jan Mayen Islands" freight cargo statistics port imports exports seaborne trade | – | DA13-744-C8AE0F8C56EA |
+| AA401 | Z519 | SJ | 20 | "Svalbard and Jan Mayen Islands" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA402 | Z520 | SJ | 21 | "Svalbard and Jan Mayen Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA403 | Z521 | SJ | 22 | "Svalbard and Jan Mayen Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA404 | Z523 | SJ | 25 | "Svalbard and Jan Mayen Islands" meteorological data climate records weather station climatology | DA13-744-7C6DEC8CC384 | – |
+| AA405 | Z524 | SJ | 26 | "Svalbard and Jan Mayen Islands" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA406 | Z525 | SJ | 27 | "Svalbard and Jan Mayen Islands" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA407 | Z526 | SJ | 28 | "Svalbard and Jan Mayen Islands" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA408 | Z527 | SJ | 29 | "Svalbard and Jan Mayen Islands" historical natural disaster impacts cyclone disaster damage flooding timeline | – | DA13-744-C6EE7F92A4D3 |
+| AA409 | Z528 | SJ | 30 | "Svalbard and Jan Mayen Islands" digital strategy public sector digital services technology innovation strategy | – | – |
+| AA410 | Z530 | GL | 12 | "Greenland" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | DA13-304-0D80AD8C479E DA13-304-C2F7C43B7441 | – |
+| AA411 | Z531 | GL | 19 | "Greenland" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA412 | Z533 | GL | 26 | "Greenland" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA413 | Z534 | GL | 28 | "Greenland" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA414 | Z535 | FO | 7 | "Faroe Islands" banking financial system currency financial institutions regulator banking law | DA13-234-7A5E2A92467B | – |
+| AA415 | Z537 | FO | 13 | "Faroe Islands" ecology biodiversity protection environmental policy protected areas | – | – |
+| AA416 | Z539 | FO | 15 | "Faroe Islands" natural hazards disaster preparedness contingency evacuation emergency plan | DA13-234-0993C1BBE833 | DA13-234-FC406FFF8604 |
+| AA417 | Z542 | FO | 22 | "Faroe Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA418 | Z543 | FO | 26 | "Faroe Islands" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA419 | Z544 | FO | 28 | "Faroe Islands" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA420 | Z546 | AX | 1 | "Åland Islands" safeguarding policies sexual harassment prevention child protection services | – | – |
+| AA421 | Z547 | AX | 2 | "Åland Islands" electoral system constitutional law territory voting eligibility governance | – | – |
+| AA422 | Z548 | AX | 3 | "Åland Islands" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA423 | Z552 | AX | 11 | "Åland Islands" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA424 | Z553 | AX | 12 | "Åland Islands" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | DA13-248-BA0053263D6F |
+| AA425 | Z554 | AX | 13 | "Åland Islands" ecology biodiversity protection environmental policy protected areas | DA13-248-CBED6427FF40 | – |
+| AA426 | Z555 | AX | 15 | "Åland Islands" natural hazards disaster preparedness contingency evacuation emergency plan | – | – |
+| AA427 | Z556 | AX | 21 | "Åland Islands" fake news false information misinformation disinformation government response public communication | – | – |
+| AA428 | Z557 | AX | 22 | "Åland Islands" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA429 | Z558 | AX | 26 | "Åland Islands" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | – |
+| AA430 | Z559 | AX | 27 | "Åland Islands" work safety regulations occupational health workplace safety employment law filetype:pdf | – | – |
+| AA431 | Z560 | AX | 28 | "Åland Islands" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA432 | Z561 | AX | 29 | "Åland Islands" historical natural disaster impacts cyclone disaster damage flooding timeline | – | – |
+| AA433 | Z563 | MO | 1 | "Macao" safeguarding policies sexual harassment prevention child protection services | DA13-446-8DF26FD540D3 DA13-446-DF05250CFEA8 | – |
+| AA434 | Z564 | MO | 19 | "Macao" land use zoning building construction rules planning law permits filetype:pdf | DA13-446-7DC23C356796 | – |
+| AA435 | Z566 | MO | 22 | "Macao" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA436 | Z567 | KP | 3 | "Democratic People's Republic of Korea" industrial disputes workers conditions labour standards law trade unions filetype:pdf | – | – |
+| AA437 | Z568 | KP | 4 | "Democratic People's Republic of Korea" police annual crime reports law enforcement offences statistics criminal code | – | – |
+| AA438 | Z569 | KP | 5 | "Democratic People's Republic of Korea" incorporation ordinance commercial entities companies registry business registration law | – | – |
+| AA439 | Z570 | KP | 7 | "Democratic People's Republic of Korea" banking financial system currency financial institutions regulator banking law | – | – |
+| AA440 | Z571 | KP | 11 | "Democratic People's Republic of Korea" industrial railway railway heritage historical tramways narrow gauge rail lines | – | – |
+| AA441 | Z572 | KP | 12 | "Democratic People's Republic of Korea" infrastructure sector vulnerability climate change resilient transport development plan roads filetype:pdf | – | – |
+| AA442 | Z573 | KP | 17 | "Democratic People's Republic of Korea" freight cargo statistics port imports exports seaborne trade | DA13-408-38E61E8BF941 | – |
+| AA443 | Z574 | KP | 19 | "Democratic People's Republic of Korea" land use zoning building construction rules planning law permits filetype:pdf | – | – |
+| AA444 | Z575 | KP | 20 | "Democratic People's Republic of Korea" festival programme public events tourism cultural calendar annual festivities | – | – |
+| AA445 | Z576 | KP | 22 | "Democratic People's Republic of Korea" fact checking news literacy critical thinking media education media training verification | – | – |
+| AA446 | Z577 | KP | 26 | "Democratic People's Republic of Korea" disaster damage costs economic losses insurance catastrophe funding filetype:pdf | – | DA13-408-899E969E9137 |
+| AA447 | Z578 | KP | 28 | "Democratic People's Republic of Korea" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA448 | Z579 | KR | 21 | "Republic of Korea" fake news false information misinformation disinformation government response public communication | – | DA13-410-A8DD30AF11E1 DA13-410-F575C1F5E68B |
+| AA449 | Z581 | KR | 28 | "Republic of Korea" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA450 | Z584 | AM | 10 | "Armenia" water transport river navigation ports maritime convention transport ministry | – | – |
+| AA451 | Z587 | EE | 28 | "Estonia" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA452 | Z588 | LT | 28 | "Lithuania" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA453 | Z590 | AD | 28 | "Andorra" business continuity management continuity planning disaster recovery operational resilience banking filetype:pdf | – | – |
+| AA454 | Z591 | BA | 10 | "Bosnia and Herzegovina" water transport river navigation ports maritime convention transport ministry | – | – |
 
 ### Regional sources W12
 
