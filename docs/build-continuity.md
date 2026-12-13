@@ -1,33 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 21:59 CST
+last_verified_at: 12 December 2026 23:06 CST
 current_frozen_release: v3.287
 current_frozen_commit: 0f43007e88889fd29631f09961b3c40840d2ccb2
 active_development_branch: development/salcapa-platform
-current_development_head: 0f43007e88889fd29631f09961b3c40840d2ccb2
+current_development_head: 95815dae59ae7338919aa25c9f9971f0e51c62d8
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: staff_assignment_v3287_immutable_image_publication
-last_completed_increment: v3287_frozen_release_guard_passed
-candidate_release: v3.287
-validation_pr: 1453
-validation_branch: codex/staff-assignment-postgres-v3287-20261212
+active_increment: salus_internal_staff_work_v3288
+last_completed_increment: v3287_scheduled_scanner_and_wix_transfer_verified_internal_work_source_merged
+candidate_release: v3.288
+validation_pr: 1464
+validation_branch: codex/salus-internal-staff-work-20261212
 validation_base: development/salcapa-platform
-validation_head: 09ac89e7c679443dd223089266a38cae9b4e2743
+validation_head: 243620a65662e2d409572e81ac33280990b1b811
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: untyped_optional_id_in_null_test
-repair_head: 09ac89e7c679443dd223089266a38cae9b4e2743
-repair_summary: type_optional_id_add_postgres_coverage_and_distinguish_access_from_load_failure
-genuine_blockers: v3286_superseded_v3287_image_and_runtime_readback_assignment_staff_destinations_provider_configuration_and_genuine_buyer_journey
-next_authorized_step: validate_v3287_image_request_before_separate_protected_publication
-deployed_demo_release: v3.285
-deployed_demo_state: v3285_app_and_both_workers_verified_wix_transfer_enabled
+root_cause: general_staff_work_blocked_without_customer_assessment
+repair_head: 243620a65662e2d409572e81ac33280990b1b811
+repair_summary: separate_explicit_internal_assignment_and_guide_without_customer_access
+genuine_blockers: v3288_release_image_promotion_personal_routes_and_provider_approval_first_buyer_pending
+next_authorized_step: validate_v3288_candidate_before_exact_freeze
+deployed_demo_release: v3.287
+deployed_demo_state: v3287_app_both_workers_and_wix_screened_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 12 December 2026 23:06 CST — Wix transfer restored on v3.287 and internal staff workspace in source
+
+Marc approved #1463 at 1f503f56093224c78365ea8bb3d36fcc96decf80. Merge e2e92274fbe4bea21e90bdb623eeb227f4bf33ed retained #1462. [Azure run 49069710782](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49069710782) verified the existing managed key, active scanner, quarantine, Defender and alerts. The new revision reached readiness at 23:04 CST with screened Wix paid-order transfer enabled and direct SalCAPA purchase closed. This supersedes the #1458 hold. No key rotation, purchased order, upload, scanner replay or report issue occurred. Verify the first genuine $1,495 Wix buyer separately through intake, screened files, qualification, one integrated report and receipt. The protected public readback matched v3.287 and the frozen dashboard assets. Both signed-out session and Web Links requests returned HTTP 401.
+
+Marc approved #1464 at 243620a65662e2d409572e81ac33280990b1b811 after nine checks. Merge 95815dae59ae7338919aa25c9f9971f0e51c62d8 preserved the transfer repair and matched all eight files under review. The v3.288 candidate applies that source and refreshes the dashboard script version. A separately assigned internal staff account can use the five work areas and 25 written entries without an assigned customer case. Customer access remains independent. Test with synthetic data and preserve the original task clock.
+
+Require exact source review, frozen checks, immutable image publication, protected app and worker verification, scheduled scanner proof and screened Wix transfer readback. Retain v3.287 for the next promotion's rollback. Keep internal assignments, managed private shortcuts and paid guidance off until their respective identity, authorization and activation checks. Do not store private identifiers in shared links, repository files or action logs. Verify all four destinations only with the intended staff identity, keep Review queue unlinked and restrict ADVON to personnel with a need to know. Require a dedicated organization project, approved model, budget, managed credential and quota before any provider request. Preserve existing holds and separate approval gates.
 
 ## 12 December 2026 21:59 CST — Request the v3.287 image for the staff workspace
 
