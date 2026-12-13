@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 12 December 2026 21:19 CST
+last_verified_at: 12 December 2026 21:23 CST
 environment: azure_development_demonstration
 deployed_release: v3.285
 deployed_commit: a62880c99c88af3f4685ab441932f57db91019e6
@@ -27,13 +27,15 @@ genuine_blocker: v3285_staff_assignment_and_first_paid_journey_unverified
 
 # SalCAPA development demonstration continuity
 
-## 12 December 2026 21:19 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
+## 12 December 2026 21:23 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
 
 PR #1451 merged at 5d836ac4fb6ca5b834c340b65fa9181f7917f643 with the same tree as approved 1123509422b4977378fa5a89305896345936cecc. Verified release/v3.286 at that exact merge. Release guard 49060260097 and the frozen workflows passed. Keep image PR #1452 at fbdda873c85a4b826da8487ecefb7c6d2d31ab4e on hold. No image or deployment of this candidate.
 
 v3286_superseded_before_publication: Frozen release/v3.286 remains immutable. Supersede it only after approval and verification of the v3.287 source freeze. The original unselected staff assignment query reproduced PostgreSQL 42P18 in an isolated database. SQLite accepted the same statement. This identifies a source defect, without establishing any live user's assignment or the cause of the missing navigation. The candidate types the nullable ID, differentiates sign-in, access and service failures, and adds a PostgreSQL 16 regression to package checks. Local synthetic PostgreSQL, SQLite and dashboard checks passed. No permissions expanded.
 
 Keep the v3.285 app, knowledge worker and scanner with Wix paid-order transfer as the live baseline. Verify exact source, freeze, immutable image and rollback before protected promotion. Recheck authenticated staff navigation, assignment scope, Web Links and anonymous denial. Only map the four verified staff destinations for the intended identity with an explicit assignment. Keep Review queue separate. Staff AI remains off pending verified scope, a project credential, model and request budget. No new payment, file, report issue, or evidence of the first genuine buyer journey.
+
+PR #1453 preserves the OSINT update at 16324ea0759f281227135bdfcd8d31103234af12. The PostgreSQL 16 package fixture verified the corrected assignment list, selection, isolation and revocation. The first continuity run required an explicit v3286_held marker. An offline rehearsal using simulated credentials and model responses verified all four destination mappings, 25 fixed guidance choices, the daily request ceiling and assignment withdrawal. This provides no evidence of live chat or paid assistant activation.
 
 ## 12 December 2026 21:04 CST — v3.285 protected deployment and optional v3.286 staff guidance candidate
 

@@ -1,10 +1,12 @@
-## 12 December 2026 21:19 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
+## 12 December 2026 21:23 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
 
 PR #1451 merged at 5d836ac4fb6ca5b834c340b65fa9181f7917f643 with the same tree as approved 1123509422b4977378fa5a89305896345936cecc. Verified release/v3.286 at that exact merge. Release guard 49060260097 and the frozen workflows passed. Keep image PR #1452 at fbdda873c85a4b826da8487ecefb7c6d2d31ab4e on hold. No image or deployment of this candidate.
 
 v3286_superseded_before_publication: Frozen release/v3.286 remains immutable. Supersede it only after approval and verification of the v3.287 source freeze. The original unselected staff assignment query reproduced PostgreSQL 42P18 in an isolated database. SQLite accepted the same statement. This identifies a source defect, without establishing any live user's assignment or the cause of the missing navigation. The candidate types the nullable ID, differentiates sign-in, access and service failures, and adds a PostgreSQL 16 regression to package checks. Local synthetic PostgreSQL, SQLite and dashboard checks passed. No permissions expanded.
 
 Keep the v3.285 app, knowledge worker and scanner with Wix paid-order transfer as the live baseline. Verify exact source, freeze, immutable image and rollback before protected promotion. Recheck authenticated staff navigation, assignment scope, Web Links and anonymous denial. Only map the four verified staff destinations for the intended identity with an explicit assignment. Keep Review queue separate. Staff AI remains off pending verified scope, a project credential, model and request budget. No new payment, file, report issue, or evidence of the first genuine buyer journey.
+
+PR #1453 preserves the OSINT update at 16324ea0759f281227135bdfcd8d31103234af12. The PostgreSQL 16 package fixture verified the corrected assignment list, selection, isolation and revocation. The first continuity run required an explicit v3286_held marker. An offline rehearsal using simulated credentials and model responses verified all four destination mappings, 25 fixed guidance choices, the daily request ceiling and assignment withdrawal. This provides no evidence of live chat or paid assistant activation.
 
 ## 12 December 2026 21:04 CST — v3.285 protected deployment and optional v3.286 staff guidance candidate
 
@@ -254,6 +256,12 @@ One proposed temporary development job, existing identity/roles/network, 0.25 CP
 Owner direction authorizes preparing a concrete next step. Public publication, exact-revision promotion and one protected execution remain pending explicit authority. The draft historical-marker read in PR #1323 remains separate and unexecuted. Existing historical control proof does not establish current state; the current private export folder is empty. Compass-specific plan population stays on hold until the rewritten assessment is complete AND accepted. The original task clock and all seven assurance gates remain recorded in the existing restricted task account.
 
 # Salus Solutions — Current Handoff
+
+## 12 December 2026 — Intelligence and Research Library local authority discovery W04
+
+PR #1443 merged at 8b28576f0f4099e3e374fe2e9e880a0c89e96537. W04 ran on demand from 20:36 to 20:51 CST. W04 searched all 3,762 remaining combinations in 248 countries and areas. These span 29 disciplines. D09 Travel intelligence already had mapped leads throughout. 1,039 combinations gained a specific lead, including 1,038 with a new address and one with an existing entry only. 2,723 still need a specific lead. Overall, 4,717 of 7,440 combinations now have a mapped lead, subject to verification.
+
+2,145 distinct new addresses across 1,346 hosts. On merge the register grows from 7,166 to 9,311 unique addresses and from 7,124 to 9,269 IDs. No previous entry changed, superseded or newly classified unavailable. See [W04 evidence](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#local-authority-discovery-w04). Retain the original weekly clock and all deployment holds. No release, production change, connector activation or source qualification. Verify the PR and final count under SAL-D140. Prioritize the remaining no-lead cells using competent local directories, alternate spellings and regional sources. Keep sampled access barriers distinct from confirmed disappearances.
 
 ## 12 December 2026 — Intelligence and Research Library country follow-up W03
 
