@@ -1,31 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 12 December 2026 23:06 CST
+last_verified_at: 13 December 2026 13:16 CST
 environment: azure_development_demonstration
-deployed_release: v3.287
-deployed_commit: 0f43007e88889fd29631f09961b3c40840d2ccb2
-image_digest: sha256:fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716
-deployed_at: 12 December 2026 22:37 CST
-deployment_workflow_run: 49066732426
+deployed_release: v3.289
+deployed_commit: 981691ca9ade0cec40b56f507a88e061815f9977
+image_digest: sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9
+deployed_at: 13 December 2026 11:20 CST
+deployment_workflow_run: 49137579586
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.287
-current_stable_commit: 0f43007e88889fd29631f09961b3c40840d2ccb2
-promotion_candidate: v3.287
-promotion_candidate_image_commit: 0f43007e88889fd29631f09961b3c40840d2ccb2
-promotion_candidate_image_digest: sha256:fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716
-promotion_candidate_image_published_at: 12 December 2026 22:13 CST
-promotion_candidate_image_workflow_run: 49065315527
+current_stable_release: v3.289
+current_stable_commit: 981691ca9ade0cec40b56f507a88e061815f9977
+promotion_candidate: v3.289
+promotion_candidate_image_commit: 981691ca9ade0cec40b56f507a88e061815f9977
+promotion_candidate_image_digest: sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9
+promotion_candidate_image_published_at: 13 December 2026 09:45 CST
+promotion_candidate_image_workflow_run: 49129426903
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.285
-genuine_blocker: v3287_staff_assignment_and_first_genuine_buyer_journey_pending
+rollback_baseline: v3.287
+genuine_blocker: v3289_staff_eligibility_and_first_genuine_buyer_journey_pending
 ---
 
 # SalCAPA development demonstration continuity
+
+## 13 December 2026 13:16 CST — v3.289 deployment and screened Wix transfer verified
+
+[Publication 49129426903](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49129426903) produced the immutable image for frozen source 981691ca9ade0cec40b56f507a88e061815f9977. [Deployment 49137579586](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49137579586) verified the application and scheduled knowledge worker. [Scanner promotion 49139909703](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49139909703) verified the scheduled scanner. [Wix activation 49140428765](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49140428765) restored screened transfer for verified paid orders and confirmed direct purchase stayed closed.
+
+The v3.289 activation retains v3.287 for rollback. Preserve the held v3.288 release. Staff eligibility, assistant activation and the first genuine paid buyer journey through delivery remain unverified. The proposed v3.290 dashboard has no deployment authority from this record.
 
 ## 12 December 2026 23:06 CST — v3.287 app, workers and Wix paid-order transfer verified
 

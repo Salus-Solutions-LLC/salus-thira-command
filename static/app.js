@@ -26,6 +26,7 @@ function fmtPackageDate(value){if(!value)return 'set in the written scope';const
 function badge(v){return `<span class="badge ${String(v||'').toLowerCase()}">${esc(v)}</span>`}
 function setView(v){
   currentView=v;
+  if(v!=='overview')$('#content').innerHTML='<p class="home-message" role="status">Loading…</p>';
   const buttons=[...document.querySelectorAll('#nav button')];
   buttons.forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   const activeButton=buttons.find(b=>b.dataset.view===v);
@@ -33,6 +34,7 @@ function setView(v){
   if(workAreaDisclosure) workAreaDisclosure.open=true;
   $('#page-title').textContent=viewTitles[v]||v.replace(/\b\w/g,c=>c.toUpperCase());
   $('#page-subtitle').textContent=subtitles[v]||'';
+  SalusHome.changed(v);
   render();
 }
 [...document.querySelectorAll('#nav button')].forEach(b=>b.onclick=()=>setView(b.dataset.view));
@@ -70,51 +72,27 @@ function applyWorkspaceNavigation(){
 async function render(){syncStaffResearchNavigation();if(currentView==='research_planning')return staffResearch();if(currentView==='level1a')return level1aView();try{if(currentView==='level1a_staff') return level1aStaffView(); if(currentView==='overview') return overview(); if(currentView==='dashboard'||currentView==='common_operating_picture') return dashboard(); if(currentView==='salintel') return salintel(); if(currentView==='salintel_domains') return salintelDomains(); if(currentView==='salops') return salops(); if(currentView==='salthira') return entityView('assessments'); if(currentView==='risk') return riskAnalytics(); if(currentView==='priorities') return prioritization(); if(currentView==='reassessment') return entityView('reassessment_triggers'); if(currentView==='trace') return trace(); if(currentView==='attachments') return attachments(); if(currentView==='governance') return governance(); if(currentView==='audit') return audit(); if(currentView==='backups') return backups(); if(currentView==='security') return securityReadiness(); if(currentView==='shared_web_links') return sharedWebLinks(); if(currentView==='implementation') return implementation(); if(currentView==='reports') return reports(); if(currentView==='configuration') return configuration(); return entityView(currentView);}catch(e){$('#content').innerHTML=`<div class="notice"><strong>Error</strong><br>${esc(e.message)}</div>`}}
 
 async function overview(){
-  const d=await api('/api/salcapa/common-operating-picture'),m=d.metrics,w=d.workspace,threads=d.coordinate?.threads||[],requests=d.act?.decision_requests||[];
-  workspaceState=w;applyWorkspaceNavigation();
-  const protectedMember=isProtectedMember();
-  const openThreads=threads.filter(t=>t.status==='Open').length;
-  const pendingDecisions=requests.filter(r=>r.status==='Awaiting Decision').length;
-  const primaryView=protectedMember?'common_operating_picture':'dashboard';
-  const primaryPurpose=protectedMember
-    ?'Start with the Common Operating Picture to see what is happening, what matters, and what has changed.'
-    :'Start with the Command Center to coordinate decisions, assignments, approvals, and action.';
-  const roleLabel=protectedMember?'Protected Member workspace':'Salus workspace';
-
-  $('#content').innerHTML=`
-    <div class="card cop-hero"><span>${PRODUCT_TERMS.salcapa.name} Overview · ${esc(roleLabel)}</span><h2>Understand the situation. Coordinate the work.</h2><p>SalCAPA keeps the facts and the work connected so you can see what matters, move authorized work forward, and preserve the evidence behind it.</p></div>
-    <div class="two-col grid">
-      <article class="card">
-        <span class="subtle">Understand the Situation</span>
-        <h2>Common Operating Picture</h2>
-        <p>See what is happening, what matters, and what has changed.</p>
-        <div class="grid stats">${metric('Qualified Intelligence',m.qualified_intelligence)}${metric('Needs Attention',m.priority_actions)}</div>
-        <button class="${primaryView==='common_operating_picture'?'btn':'action-link'}" onclick="setView('common_operating_picture')">View the situation &gt;</button>
-      </article>
-      <article class="card">
-        <span class="subtle">Coordinate the Work</span>
-        <h2>Command Center</h2>
-        <p>Coordinate decisions, assignments, approvals, and action.</p>
-        <div class="grid stats">${metric('Decisions Waiting',pendingDecisions)}${metric('Open Coordination',openThreads)}</div>
-        <button class="${primaryView==='dashboard'?'btn':'action-link'}" onclick="setView('dashboard')">Coordinate the work &gt;</button>
-      </article>
-    </div>
-    <div class="notice" style="margin-top:16px"><strong>Recommended next step:</strong> ${esc(primaryPurpose)} Authorized people retain decision, approval, and operational authority.</div>`;
+  return SalusHome.renderHome(`<p><strong>Recommended next step:</strong> Open the item shown above. Review the details before taking action.</p>
+    <p><strong>Understand the Situation</strong> shows updates and the evidence behind them.</p>
+    <p><strong>Coordinate the Work</strong> brings conversations and decisions together. Authorized people retain decision, approval, and operational authority.</p>`);
 }
 
 async function dashboard(){
-  const d=await api('/api/salcapa/common-operating-picture'),m=d.metrics,w=d.workspace,readiness=d.protective_readiness,see=d.see,threads=d.coordinate.threads,requests=d.act.decision_requests;copDecisionRequests=requests;
+  const view=currentView, session=accessState;
+  const d=await api('/api/salcapa/common-operating-picture');
+  if(view!==currentView || session!==accessState || !SalusHome.valid(d.workspace,session))return;
+  const m=d.metrics,w=d.workspace,readiness=d.protective_readiness,see=d.see,threads=d.coordinate.threads,requests=d.act.decision_requests;copDecisionRequests=requests;
   copDecisionSources=[...see.intelligence.map(x=>({source_type:'intel_finding',source_id:x.id,title:x.title,member_summary:x.operational_significance||'',allowed_actions:['Set Priority','Request Action']})),...see.alerts.map(x=>({source_type:'reassessment_trigger',source_id:x.id,title:x.title,member_summary:'',allowed_actions:['Set Priority','Request Action']})),...see.accepted_risks.map(x=>({source_type:'accepted_risk',source_id:x.id,title:x.title,member_summary:x.residual_exposure||'',allowed_actions:['Risk Decision']})),...see.operations.map(x=>({source_type:'ops_request',source_id:x.id,title:x.title,member_summary:x.result_summary||'',allowed_actions:['Set Priority']}))];
-  workspaceState=w;applyWorkspaceNavigation();
+  workspaceState=w;applyWorkspaceNavigation();SalusHome.shell(currentView);
   const isCop=currentView==='common_operating_picture';
-  const canWrite=(accessState?.permissions||[]).includes('write'),memberAuthority=w.role==='Client Executive',salus=!isProtectedMember()&&w.role!=='Auditor';
+  const canWrite=w.can_coordinate===true,memberAuthority=w.role==='Client Executive',salus=!isProtectedMember()&&w.role!=='Auditor';
   const intelligence=see.intelligence.map(x=>[esc(x.title),badge(x.credibility),esc(x.operational_significance),badge(x.status),salus?`<button class="btn secondary" onclick="createCopDecisionRequest('intel_finding',${x.id})">Prepare decision</button>`:'']);
-  const alerts=see.alerts.map(x=>[esc(x.title),badge(x.priority),badge(x.status),esc(x.due_at),salus?`<button class="btn secondary" onclick="createCopDecisionRequest('reassessment_trigger',${x.id})">Prepare decision</button>`:'']);
+  const alerts=see.alerts.map(x=>[`<span id="home-alert-${Number(x.id)}">${esc(x.title)}</span>`,badge(x.priority),badge(x.status),esc(x.due_at),salus?`<button class="btn secondary" onclick="createCopDecisionRequest('reassessment_trigger',${x.id})">Prepare decision</button>`:'']);
   const operations=[...see.operations.map(x=>[esc(x.title),badge(x.priority),badge(x.status),esc(x.result_summary),salus?`<button class="btn secondary" onclick="createCopDecisionRequest('ops_request',${x.id})">Prepare decision</button>`:'']),...see.engagements.map(x=>[esc(x.title),badge(x.service_type),badge(x.status),esc(x.member_status_summary),''])];
   const risks=see.accepted_risks.map(x=>[esc(x.title),esc(x.residual_exposure),badge(x.status),esc(x.review_date),salus?`<button class="btn secondary" onclick="createCopDecisionRequest('accepted_risk',${x.id})">Prepare decision</button>`:'']);
-  const threadCards=threads.map(t=>`<article class="card coordination-thread"><div class="section-title"><div><h3>${esc(t.subject)}</h3><span class="subtle">${badge(t.status)} ${t.assigned_contact?`· ${esc(t.assigned_contact_summary||t.assigned_contact)}`:'· Awaiting Salus assignment'}</span></div><div class="row-actions">${t.status==='Open'&&canWrite?`<button class="btn secondary" onclick="addCopMessage(${t.id})">Reply</button>`:''}${t.status==='Open'&&salus?`<button class="btn secondary" onclick="assignCopThread(${t.id})">Assign</button><button class="btn secondary" onclick="closeCopThread(${t.id})">Close</button>`:''}</div></div><div class="message-list">${t.messages.map(msg=>`<div class="message ${msg.author_role==='Client Executive'||msg.author_role==='Contributor'?'member':'salus'}"><strong>${esc(msg.author)}</strong><span>${esc(msg.author_role)} · ${esc(msg.created_at)}</span><p>${esc(msg.body)}</p>${msg.audience==='Internal'?'<em>Internal</em>':''}</div>`).join('')}</div></article>`).join('');
+  const threadCards=threads.map(t=>`<article class="card coordination-thread" id="home-thread-${Number(t.id)}"><div class="section-title"><div><h3>${esc(t.subject)}</h3><span class="subtle">${badge(t.status)} ${t.assigned_contact?`· ${esc(t.assigned_contact_summary||t.assigned_contact)}`:'· Awaiting Salus assignment'}</span></div><div class="row-actions">${t.status==='Open'&&canWrite?`<button class="btn secondary" onclick="addCopMessage(${t.id})">Reply</button>`:''}${t.status==='Open'&&salus?`<button class="btn secondary" onclick="assignCopThread(${t.id})">Assign</button><button class="btn secondary" onclick="closeCopThread(${t.id})">Close</button>`:''}</div></div><div class="message-list">${t.messages.map(msg=>`<div class="message ${msg.author_role==='Client Executive'||msg.author_role==='Contributor'?'member':'salus'}"><strong>${esc(msg.author)}</strong><span>${esc(msg.author_role)} · ${esc(msg.created_at)}</span><p>${esc(msg.body)}</p>${msg.audience==='Internal'?'<em>Internal</em>':''}</div>`).join('')}</div></article>`).join('');
   const readinessCards=(readiness?.stages||[]).map((stage,index)=>`<article class="readiness-stage ${esc(stage.key)}"><span>${index+1}</span><div><h3>${esc(stage.label)}</h3><p>${esc(stage.description)}</p></div><strong>${stage.count}</strong></article>`).join('');
-  const actionRows=requests.map(x=>[esc(x.action_type),esc(x.title),esc(x.member_summary),esc(x.due_at),badge(x.status),x.status==='Awaiting Decision'&&memberAuthority?`<button class="btn" onclick="decideCopRequest(${x.id})">Decide</button>`:x.status==='Awaiting Decision'&&salus?`<button class="btn secondary" onclick="withdrawCopRequest(${x.id})">Withdraw</button>`:esc(x.decision||'Awaiting authority')]);
+  const actionRows=requests.map(x=>[`<span id="home-decision-${Number(x.id)}">${esc(x.action_type)}</span>`,esc(x.title),esc(x.member_summary),esc(x.due_at),badge(x.status),x.status==='Awaiting Decision'&&memberAuthority?`<button class="btn" onclick="decideCopRequest(${x.id})">Decide</button>`:x.status==='Awaiting Decision'&&salus?`<button class="btn secondary" onclick="withdrawCopRequest(${x.id})">Withdraw</button>`:esc(x.decision||'Awaiting authority')]);
 
   const situation=`
     <div class="card cop-hero"><span>Common Operating Picture · See and understand</span><h2>What is happening now</h2><p>${esc(readiness?.promise||"See what matters, what has changed, and what may need attention.")}</p></div>
@@ -129,7 +107,7 @@ async function dashboard(){
       <div class="section-title"><h3>Released work and observations</h3></div>${table(['Type','Reference','Status','Updated'],[...see.deliverables.map(x=>[esc(x.report_type),`Assessment #${x.assessment_id}`,badge(x.status),esc(x.released_at)]),...see.observations.map(x=>['Observation',esc(x.record_key),badge(x.status),esc(x.updated_at)])])}
     </details>
     <div class="notice" style="margin-top:16px"><strong>What happens next:</strong> This picture presents saved information and evidence. Authorized people decide priorities, approvals, and operational action.</div>
-    <section class="workspace-handoff"><div><h2>Does something need action?</h2><p>Move to the Command Center to coordinate decisions, assignments, and approvals.</p></div><button class="action-link" onclick="setView('dashboard')">Coordinate action &gt;</button></section>`;
+    <section class="workspace-handoff"><div><h2>Does something need action?</h2><p>${isProtectedMember()?'Open Messages and decisions to see requests and conversations.':'Move to the Command Center to coordinate decisions, assignments, and approvals.'}</p></div><button class="action-link" onclick="setView('dashboard')">Coordinate action &gt;</button></section>`;
 
   const primaryAction=salus?'<p class="stage-guidance">Prepare a decision from its governed source in the Common Operating Picture.</p>':'';
   const activeAssessmentReference=`<input type="hidden" name="assessment_id" value="${activeAssessmentId||''}"><p class="subtle">${activeAssessmentId?'The active assessment is linked automatically. Change the active assessment above before starting this thread if the context should be different.':'No assessment is currently selected, so this thread will remain at the Protected Member workspace level.'}</p>`;
@@ -139,9 +117,11 @@ async function dashboard(){
     <div class="grid stats command-stats">${metric('Needs Attention',m.priority_actions)}${metric('Decisions Waiting',m.pending_member_decisions)}${metric('Active Operations',m.active_operations)}</div>
     <section class="page-section"><div class="stage-heading"><span>1</span><div><h2>Needs Your Attention</h2><p>Decisions and requests that need an authorized person.</p></div></div>${primaryAction}${table(['Decision type','Subject','Why it matters','Due','Status','Next step'],actionRows)}</section>
     <section class="page-section"><div class="stage-heading"><span>2</span><div><h2>Current Work</h2><p>Open coordination, ownership, messages, and next steps.</p></div></div>${coordinateForm}<div class="thread-grid">${threadCards||'<div class="card subtle">No coordination work is open.</div>'}</div></section>
-    <section class="workspace-handoff"><div><h2>Need the facts behind the work?</h2><p>Return to the Common Operating Picture to see what is happening and why it matters.</p></div><button class="action-link" onclick="setView('common_operating_picture')">View the situation &gt;</button></section>`;
+    <section class="workspace-handoff"><div><h2>Need the facts behind the work?</h2><p>${isProtectedMember()?'Open Situation and updates for the latest assessment details.':'Return to the Common Operating Picture to see what is happening and why it matters.'}</p></div><button class="action-link" onclick="setView('common_operating_picture')">View the situation &gt;</button></section>`;
 
   $('#content').innerHTML=isCop?situation:command;
+  SalusHome.prepareTables($('#content'));
+  SalusHome.anchor(currentView);
   const form=$('#cop-thread-form');if(form)form.onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),assessment=fd.get('assessment_id');await api('/api/salcapa/coordination/threads',{method:'POST',body:JSON.stringify({subject:fd.get('subject'),message:fd.get('message'),assessment_id:assessment?Number(assessment):null})});render();};
 }
 function metric(label,value){return `<div class="card metric"><span>${label}</span><strong>${value}</strong></div>`}
@@ -687,7 +667,8 @@ async function renderAssessmentSelector(){
   const host=document.querySelector('.topbar'); if(!host)return; const rows=await api('/api/assessments');
   let sel=document.querySelector('#assessment-select'); if(!sel){sel=document.createElement('select');sel.id='assessment-select';sel.setAttribute('aria-label','Active assessment'); const box=document.querySelector('#identity-box'); if(box)box.insertBefore(sel,box.firstChild);}
   if(rows.length&&!rows.some(x=>x.id===activeAssessmentId)){activeAssessmentId=rows[0].id;localStorage.setItem('salus_assessment_id',String(activeAssessmentId));}
-  sel.innerHTML=rows.length?rows.map(a=>`<option value="${a.id}" ${a.id===activeAssessmentId?'selected':''}>${esc(a.organization)} — ${esc(a.name)}</option>`).join(''):'<option>No assessments</option>';
+  if(!rows.length)activeAssessmentId=null;
+  sel.innerHTML=rows.length?rows.map(a=>`<option value="${a.id}" data-status="${esc(a.status)}" ${a.id===activeAssessmentId?'selected':''}>${esc(a.organization)} — ${esc(a.name)}</option>`).join(''):'<option>No assessments</option>';
   sel.disabled=!rows.length; sel.onchange=e=>{activeAssessmentId=Number(e.target.value);localStorage.setItem('salus_assessment_id',String(activeAssessmentId));editingRecord=null;render();};
 }
 
@@ -701,13 +682,14 @@ function renderIdentity(){
   }else{
     box.innerHTML=`<input id="user-name" value="${esc(currentUser)}" aria-label="User name"/><select id="role-select" aria-label="Role">${['System Administrator','Assessment Director','Lead Assessor','SME Assessor','Client Executive','Program Owner','Contributor','Auditor'].map(r=>`<option ${r===currentRole?'selected':''}>${r}</option>`).join('')}</select><div class="status-pill">Private workspace</div>`;
     const oldPill=host.querySelector(':scope > .status-pill'); if(oldPill)oldPill.remove(); host.appendChild(box);
-    $('#user-name').onchange=e=>{currentUser=e.target.value||'Local Operator';localStorage.setItem('salus_user',currentUser)};
-    $('#role-select').onchange=e=>{currentRole=e.target.value;localStorage.setItem('salus_role',currentRole);render();window.SalusIntakeCapture?.sync()};
+    $('#user-name').onchange=e=>{currentUser=e.target.value||'Local Operator';localStorage.setItem('salus_user',currentUser);initialize()};
+    $('#role-select').onchange=e=>{currentRole=e.target.value;localStorage.setItem('salus_role',currentRole);currentView='overview';initialize()};
   }
   window.SalusIntakeCapture?.sync();
 }
 
 function showLogin(message=''){
+  SalusHome.reset();
   if(systemMode.auth_mode==='oidc'){
     const customerLogin=systemMode.customer_signin_available&&(systemMode.level1a_draft_available||systemMode.level1a_purchase_available)
       ? `<a class="btn secondary" id="customer-oidc-login" href="/api/auth/customer/start">${systemMode.level1a_purchase_available?'Buy Level 1A Assessment':'Review Level 1A Assessment pilot'}</a>` : '';
@@ -717,7 +699,7 @@ function showLogin(message=''){
   $('#content').innerHTML=`<div class="card" style="max-width:520px;margin:60px auto"><h2>SalCAPA</h2><p class="subtle">Authenticated session required.</p>${message?`<div class="notice">${esc(message)}</div>`:''}<form id="login-form"><label>Username<input name="username" autocomplete="username" required></label><label style="margin-top:12px">Password<input name="password" type="password" autocomplete="current-password" required></label><div class="form-actions"><button class="btn">Sign In</button></div></form></div>`;
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
-async function logoutSession(){await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();showLogin('Signed out.');}
+async function logoutSession(){await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');}
 
 async function sharedWebLinks(){
   if(isProtectedMember()){
@@ -822,7 +804,11 @@ async function initialize(){
     const r=await fetch('/api/auth/session'); if(!r.ok){showLogin();return;} accessState=await r.json(); currentUser=accessState.user; currentRole=accessState.role;
   }else{ try{accessState=await api('/api/system/access');}catch(e){} }
   try{workspaceState=await api('/api/salcapa/workspace');applyWorkspaceNavigation();}catch(e){}
-  renderIdentity(); await renderAssessmentSelector(); render();
+  renderIdentity();
+  SalusHome.shell(currentView);
+  try { await renderAssessmentSelector(); }
+  catch { activeAssessmentId=null; }
+  render();
 }
 initialize();
 

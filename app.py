@@ -4647,6 +4647,14 @@ def salcapa_workspace_contract(request:Request):
     return {
         'platform':'SalCAPA',
         'experience':'Protected Member' if protected_member else 'Salus Personnel',
+        'can_coordinate': 'write' in ROLE_PERMISSIONS.get(current_role, set()),
+        # Standard destinations have no tokens or sharing grants. Microsoft checks site access.
+        **({'workspace_links': [
+            {'description': 'SharePoint', 'url': 'https://salussolutions.sharepoint.com/'},
+            {'description': 'Salus Knowledge Sources', 'url': 'https://salussolutions.sharepoint.com/sites/SalusKnowledgeSources'},
+            {'description': 'Outlook', 'url': 'https://outlook.office.com/'},
+            {'description': 'Teams', 'url': 'https://teams.microsoft.com/'},
+        ]} if AUTH_MODE in ('oidc', 'session') and current_role in ROLE_PERMISSIONS and not protected_member else {}),
         'user':actor(request),'role':current_role,'workspaces':workspaces,
         'navigation':['Command Center','Common Operating Picture','Intelligence','Assessments','Requests & Operations','Reports','Messages'],
         'component_authority':{
