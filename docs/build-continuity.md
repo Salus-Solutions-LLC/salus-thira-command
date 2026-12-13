@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 13 December 2026 09:24 CST
+last_verified_at: 13 December 2026 13:16 CST
 current_frozen_release: v3.289
 current_frozen_commit: 981691ca9ade0cec40b56f507a88e061815f9977
 active_development_branch: development/salcapa-platform
-current_development_head: 981691ca9ade0cec40b56f507a88e061815f9977
+current_development_head: 596b65f40d4ea8cf74f3707802e320f78f6d7475
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: wix_member_verification_and_staff_dashboard_v3289_immutable_image_publication
-last_completed_increment: v3289_frozen_source_and_release_guard_verified
-candidate_release: v3.289
-validation_pr: 1474
-validation_branch: codex/wix-member-staff-dashboard-v3289-20261213
+active_increment: protected_member_and_salus_personnel_dashboard_v3290
+last_completed_increment: v3289_application_knowledge_worker_scanner_and_wix_transfer_verified
+candidate_release: v3.290
+validation_pr: pending
+validation_branch: codex/dashboard-workspaces-v3290-20261213
 validation_base: development/salcapa-platform
-validation_head: 4602f00e9369e0db96240e986c7f6b4248a5abb8
-validation_gate_state: controlled_validation_in_progress
+validation_head: pending
+validation_gate_state: local_verified_github_pending
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: wix_default_public_fields_omit_verified_login_and_staff_shortcut_labels_outdated
-repair_head: 4602f00e9369e0db96240e986c7f6b4248a5abb8
-repair_summary: retain_verified_member_lookup_and_correct_staff_shortcut_titles
-genuine_blockers: v3288_held_for_wix_member_fix_v3289_registry_deployment_transfer_staff_and_first_buyer_pending
-next_authorized_step: review_v3289_image_request_then_publish_and_verify_digest_on_approval
-deployed_demo_release: v3.287
-deployed_demo_state: v3287_app_both_workers_and_wix_screened_transfer_verified
+root_cause: multiple_starting_points_hide_each_roles_next_action_and_staff_workspaces
+repair_head: pending
+repair_summary: one_role_specific_home_with_next_action_and_existing_staff_workspace_links
+genuine_blockers: v3290_source_review_and_release_pending_staff_eligibility_and_first_paid_buyer_unverified
+next_authorized_step: validate_dashboard_isolation_and_submit_exact_source_for_review
+deployed_demo_release: v3.289
+deployed_demo_state: v3289_app_both_workers_and_wix_screened_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 13 December 2026 13:16 CST — v3.290 dashboard candidate for Protected Members and Salus personnel
+
+Marc requested a simpler dashboard for both audiences after finding the existing navigation confusing. The candidate starts from development commit 596b65f40d4ea8cf74f3707802e320f78f6d7475, including the W14 Library work. It gives each role a clear starting point and a next action. Staff shortcuts reuse the existing shared Web Links list and destination permissions. Keep private chat identifiers and access credentials out of shared links. The preview's role switch and sample assignments are for design review only.
+
+The last verified deployment is v3.289. Preserve the pending staff eligibility check in [#1480](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1480) separately. Before promotion, verify both experiences, permission boundaries, navigation and return paths. Require exact revision review, a matching frozen source, immutable image verification, protected app and worker checks, and Wix screened transfer readback. Retain v3.289 as the rollback target for the next deployment. The live buyer journey, staff assignments and assistant activation remain separate.
 
 ## 13 December 2026 09:24 CST — Request the v3.289 image for the Wix correction and staff dashboard
 

@@ -31,7 +31,7 @@
     "SALUS_ORGANIZATIONAL_HEALTH_PRODUCT_INTEGRATION.md": "b11d27e9885f0490f8ea4e21a049d46ab874daab5f77ee2d2334332199b3dab5",
     "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md": "93f78830735f380dbae453cbc2bdbb131a82d62aa2b42f0503c938f0ff2cfe5f",
     "SALUS_OSINT_SOURCES_LIBRARY.md": "14ad3f25ef46a723bb22d6376275058c1d1ec76835c503b766e481ba85f45cf9",
-    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "702f877be103c23bb6f5ada9ad6af03509ef5a7f7d31e6cb038ad6aba07c816d",
+    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "c080cb4e754c66b83d7264a138e5e947528c4ba1d3b140a97e4951b84e91f1d6",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "74ccf2597f2433314a15a5b90f3f68d84c3c31e0659c76c975833d11d5fb8d45",
     "SALUS_PROGRAM_CHARTER.md": "50e7123ea0ff51ff251a6ae484f35859acff1ca3d792cd1edbc3c782f1f2d0e6",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
@@ -135060,11 +135060,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-3a0fb607567e94ea4b8bea98",
+      "id": "REQ-d4e72339445f232fe40c25de",
       "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
       "line": 33,
       "section": "Salus OSINT Weekly Discovery Log / Weekly run entries",
-      "text_sha256": "41c9d3faab52819c85b6646b46f84d17f43f8fb3f6d8fa6eb91d27936a6d65a6",
+      "text_sha256": "d359208c535eca51ae0dee1ce09f039fc5b07d274d283de2c591fc4a9b89371e",
       "decision_ids": []
     },
     {
@@ -408690,5 +408690,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "63b04cb1e4557d18e1c231d69d77f6bddeb60a04335e5ff571ed1255606fbde3"
+  "register_sha256": "8568c4e79da8748e98f82ea80e7a84ba72b3a23f44786b795e871e16975bcff0"
 }

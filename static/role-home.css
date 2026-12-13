@@ -1,0 +1,118 @@
+/* SalCAPA dashboard only. Leave governed print styles in control of printed reports. */
+.home-field {display:none}
+@media screen {
+  body[data-shell] { --deep:#123e60; --copy:#435d6e; --edge:#d8e2e8; --action:#a13f16; }
+  body[data-shell] [hidden] { display:none !important; }
+  body[data-shell] .main { min-width:0; padding:0 clamp(20px,3vw,52px) 42px; }
+  body[data-shell] .topbar { display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap;
+    padding:18px 0; margin:0 auto 20px; max-width:1440px; border-bottom:1px solid var(--edge); }
+  body[data-shell] .topbar h1 { font-size:clamp(23px,2.1vw,32px); line-height:1.2; color:var(--deep); }
+  body[data-shell] .topbar h1:focus { outline:none; }
+  body[data-shell] .topbar #page-subtitle { max-width:64ch; }
+  body[data-shell] .salus-motto { color:var(--deep); font-weight:600; font-size:15px; margin-right:auto; }
+  body[data-shell] .topbar .status-pill, body[data-shell] .topbar .identity-box .status-pill { display:none; }
+  body[data-shell] .topbar .identity-box { display:flex; width:auto; flex:0 1 auto; gap:10px; align-items:center; min-width:0; margin:0; flex-wrap:wrap; }
+  body[data-shell] .topbar #assessment-select { width:auto; min-width:0; max-width:min(280px,100%); font-size:14px; margin:0; }
+  body[data-shell] .topbar .identity-box .status-pill { padding:0; border:0; color:var(--copy); white-space:normal; font-size:14px; background:transparent; }
+  body[data-shell] .topbar #logout-btn,body[data-shell] .topbar #guidance-trigger {
+    padding:7px 10px; min-height:40px; color:var(--deep); background:white; border:1px solid var(--edge); font-size:14px; border-radius:7px; margin:0; }
+  body[data-shell] .topbar .topbar-actions { width:auto; margin:0; }
+  body[data-shell] #nav button, body[data-shell] #nav summary { font-size:15px; text-align:left; min-height:44px; color:var(--deep); padding:10px 12px; border-radius:7px; }
+  body[data-shell] #nav button:hover,body[data-shell] #nav summary:hover { background:#eef4f8; }
+  body[data-shell] #nav button[aria-current="page"] { background:#e8f2f7; color:var(--deep); font-weight:700; box-shadow:inset 3px 0 var(--action); }
+  body[data-shell] #nav .nav-view-description,body[data-shell] #nav .nav-section-label,
+  body[data-shell] #nav .nav-product-description,body[data-shell] #nav .guidance-nav-help,
+  body[data-shell] #nav .nav-work-areas summary small,
+  body[data-shell] #nav .nav-product-group:not(:has(button:not([hidden]))) { display:none; }
+  body[data-shell] #nav .nav-product-title { font-size:13px; color:var(--copy); }
+  body[data-shell] .sidebar .brand { flex-wrap:wrap; padding-bottom:16px; gap:7px; }
+  body[data-shell] .sidebar .brand-logo { width:180px; max-width:100%; }
+  body[data-shell] .sidebar .brand-product { color:var(--deep); }
+  body[data-shell] .sidebar-footer-note { margin-top:auto; padding-top:22px; }
+  body[data-page="overview"] .topbar>div:first-of-type, body[data-page="overview"] #guidance-orientation,
+  body[data-page="overview"] #salcapa-page-guidance, body[data-page="overview"] .home-help+aside { display:none; }
+  body[data-shell="signedout"] .sidebar #nav,body[data-shell="signedout"] .sidebar-footer-note,
+  body[data-shell="signedout"] .topbar,body[data-shell="signedout"] #guidance-orientation,
+  body[data-shell="signedout"] .mobile-nav-backdrop { display:none!important; }
+  body[data-shell="signedout"] .app-shell { display:block; }
+  body[data-shell="signedout"] .sidebar { position:static; height:auto; width:100%; padding:0; transform:none; border:none; box-shadow:none; }
+  body[data-shell="signedout"] .sidebar .brand { justify-content:center; padding:32px 12px 22px; }
+  body[data-shell="signedout"] #content .card { border:1px solid var(--edge); box-shadow:none; border-radius:12px; padding:clamp(20px,4vw,36px); }
+  body[data-shell="signedout"] #oidc-login { color:white; background:var(--action); border-color:var(--action); padding:12px 16px; }
+  body[data-shell] #content { min-width:0; }
+  body[data-page="overview"] .main { background:#f5f8fa; }
+  .role-home { max-width:1180px; margin:0 auto; min-width:0; color:var(--ink); overflow-wrap:anywhere; }
+  .role-home .home-heading,.role-home .home-link-head { display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+  .role-home .home-heading { margin:26px 0 20px; }
+  .role-home .home-kicker { color:var(--copy); font-size:13px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+  .role-home h1 { color:var(--deep); margin:3px 0 0; font-size:clamp(29px,3vw,40px); letter-spacing:-.025em; line-height:1.2; }
+  .role-home h2 { color:var(--deep); margin:0; font-size:19px; font-weight:650; line-height:1.3; }
+  .role-home .home-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(248px,1fr); gap:20px; align-items:start; }
+  .role-home .home-stack { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; min-width:0; }
+  .role-home .home-panel,.role-home .home-next { padding:clamp(16px,2vw,26px); border:1px solid var(--edge);
+    border-radius:12px; background:white; min-width:0; }
+  .role-home .home-next { border-top:4px solid var(--deep); padding-top:22px; }
+  .role-home .home-next .home-kicker { color:#973c14; }
+  .role-home .home-context { margin-top:14px; color:var(--copy); font-size:15px; }
+  .role-home .home-next h2 { margin:7px 0; font-size:clamp(23px,2.5vw,30px); line-height:1.23; letter-spacing:-.015em; }
+  .role-home p,.home-message { font-size:16px; line-height:1.5; margin:10px 0 0; color:var(--copy); }
+  .role-home button,.role-home a,.role-home summary,.home-message button { font:inherit; cursor:pointer; min-height:44px; overflow-wrap:anywhere; }
+  .role-home button,.role-home a,.home-message button { border:0; margin:0; background:none; font-size:15px; font-weight:600; color:#174e74;
+    display:inline-flex; align-items:center; gap:10px; justify-content:space-between; padding:8px 0; text-align:left; border-radius:4px; line-height:1.35; text-decoration:none; }
+  .role-home .home-primary { background:var(--action); color:white; padding:12px 19px; border-radius:7px; margin-top:20px; font-size:16px; }
+  .role-home .home-primary:hover { background:#803112; }
+  .role-home .home-refresh { padding:7px 13px; border:1px solid var(--edge); background:white; border-radius:7px; }
+  .role-home .home-refresh span { display:none; }
+  .role-home .home-text:hover,.role-home .home-tool:hover,.role-home summary:hover,.role-home .home-refresh:hover { text-decoration:underline; text-underline-offset:4px; }
+  .role-home ul { padding:0; margin:12px 0 0; list-style:none; }
+  .role-home li { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; padding:12px 0; border-top:1px solid var(--edge); }
+  .role-home li:last-child { padding-bottom:0; }
+  .role-home li>div { flex:1 1 195px; min-width:0; }
+  .role-home small { display:block; font-size:14px; line-height:1.5; color:var(--copy); margin-top:4px; font-weight:400; }
+  .role-home .home-user { font-size:14px; color:var(--copy); }
+  .role-home h1:focus { outline:none; }
+  .role-home summary { display:list-item; color:#174e74; padding:10px 0; }
+  .role-home .home-help { margin:18px 0; font-size:15px; }
+  .role-home #staff-links .home-panel { padding-top:12px; }
+  .role-home .home-sites { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:12px; margin-top:10px; }
+  .role-home .home-sites a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; gap:0 6px;
+     border-radius:8px; border:1px solid var(--edge); padding:14px; }
+  .role-home .home-sites small { grid-column:1/-1; font-size:13px; }
+  .role-home .home-sites a:hover { border-color:#174e74; background:#f2f7fa; }
+  .role-home :is(a,button,summary):focus-visible,.home-message button:focus-visible,body[data-shell] #nav button:focus-visible,
+  body[data-shell] #nav summary:focus-visible,.home-destination:focus { outline:3px solid #146393; outline-offset:3px; }
+  .home-destination { scroll-margin-block:24px; background-color:#f0f7fc!important; }
+  @media (max-width:1060px) {
+    .role-home .home-layout { grid-template-columns:minmax(0,1fr); }
+  }
+  body:is([data-page="dashboard"],[data-page="common_operating_picture"]) :is(.cop-hero,#lifecycle-strip) {display:none;}
+  body:is([data-page="dashboard"],[data-page="common_operating_picture"]) :is(.thread-grid,.page-section,.two-col>div) {min-width:0;overflow-wrap:anywhere;}
+  @media (max-width:1080px) {
+    #content table.home-records { display:block; position:relative; width:100%; min-width:0; max-width:100%; overflow:visible; }
+    #content .home-records thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+    #content .home-records tbody { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+    #content .home-records tbody tr { display:block; padding:12px 16px; border:1px solid var(--edge); background:white; border-radius:8px; }
+    #content .home-records tbody td { display:block; padding:7px 0; min-width:0; white-space:normal; overflow-wrap:anywhere; border:0; font-size:16px; }
+    #content .home-records td:empty { display:none; }
+    #content .home-records .home-field {display:block;font-size:14px;color:var(--copy);font-weight:600;margin-bottom:3px;}
+    #content .home-records .btn { min-height:44px; }
+  }
+  @media (max-width:760px) {
+    body:is([data-page="dashboard"],[data-page="common_operating_picture"]) :is(.command-stats,.cop-stats,#page-subtitle) {display:none;}
+    body[data-shell] .topbar .identity-box #logout-btn {width:auto;}
+    body[data-shell] .topbar #assessment-select {flex:1 1 160px;}
+    body[data-shell] .topbar .topbar-actions {order:-1;}
+    body[data-shell] .topbar .identity-box {width:100%;}
+    body[data-shell] .main { padding-inline:16px; }
+    body[data-shell] .topbar { gap:8px; padding:12px 0; }
+    body[data-shell] .salus-motto { order:-2; width:100%; font-size:14px; }
+    body[data-shell] .topbar .mobile-nav-toggle { order:-1; }
+    body[data-shell] .topbar .identity-box { flex:1 1 auto; justify-content:flex-end; }
+    body[data-shell] .topbar #assessment-select { max-width:100%; }
+    body[data-shell] .topbar #guidance-trigger { max-width:100%; }
+    .role-home .home-heading { margin:18px 0; }
+    .role-home .home-primary { width:100%; }
+    .role-home .home-layout,.role-home .home-stack { gap:14px; }
+  }
+}
+@media print { .role-home #staff-links,.role-home button,.role-home .home-help {display:none!important} }
