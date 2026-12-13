@@ -267,6 +267,12 @@ Owner direction authorizes preparing a concrete next step. Public publication, e
 
 # Salus Solutions — Current Handoff
 
+## 12 December 2026 — Intelligence and Research Library public authority and sector research W08
+
+PR #1461 merged at 04fd8a8aab9a9a394ee9a37b154beeecace4dbd8. W08 ran on demand from 22:27 to 22:39 CST. W08 screened the 1,314 W07 gaps across 219 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 243 combinations gained specific leads, including 229 with a new address and 14 using existing entries alone. 149 additional combinations received background only. 1,071 still need a specific lead. Overall, 6,369 of 7,440 combinations have a mapped lead pending verification.
+
+844 new addresses across 103 hosts, including 335 used only for context. On merge the register grows from 12,283 to 13,127 unique addresses and from 12,241 to 13,085 IDs. No existing address changed, was superseded or was newly classified unavailable. See [W08 evidence](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#public-authority-and-sector-research-w08). Preserve the weekly clock, concurrent work and deployment holds. Verify the PR against current development and recount after merge under SAL-D140. Continue the open combinations using competent local authorities. Check applicability on islands and territories before assuming a service exists. No activation, release or qualification.
+
 ## 12 December 2026 — Intelligence and Research Library local and institutional research W07
 
 PR #1455 merged at 4c8743f2b121652289e3f8b85c1454dc674b9d5f. W07 ran on demand from 22:07 to 22:19 CST. W07 screened the 1,654 W06 gaps across 238 countries and areas and 29 disciplines. Travel intelligence already had mapped leads throughout. 340 combinations gained specific leads, including 330 with a new address and 10 using existing entries alone. 99 additional combinations received background only. 1,314 still need a specific lead. Overall, 6,126 of 7,440 combinations have a mapped lead pending verification.
