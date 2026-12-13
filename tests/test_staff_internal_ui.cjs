@@ -25,6 +25,7 @@ class Element{
 const all=e=>[e,...e.children.flatMap(all)];
 const keys=['work','public','library','advance','review'];
 const routes=['ROLLOUT','OSINT','LIBRARY','ADVON'];
+const titles=['SalCAPA Level 1A Roll-out','Salus Intelligence & Research Library','Knowledge Library Build','ADVON Planning'];
 const chats=Object.fromEntries(routes.map((key,i)=>[key,(i===3?'https://chatgpt.com/c/':'codex://threads/')+'00000000-0000-0000-0000-00000000000'+i]));
 const reference=Object.fromEntries(keys.map(k=>[k,Object.fromEntries(
   ['start','check','gaps','example','handoff'].map(q=>[q,k+' '+q+' <b>text</b>']))]));
@@ -97,6 +98,7 @@ function fixture(status=403,role='System Administrator',member=false){
       assert.equal(f.links().length,i===4?0:1);
       if(i<4){
         assert.equal(f.links()[0].href,chats[routes[i]]);
+        assert.equal(f.links()[0].text,'Open '+titles[i]+' in '+(i===3?'ChatGPT':'Codex'));
         assert.equal(f.links()[0].rel,'noreferrer noopener');
       }
     }
@@ -105,6 +107,17 @@ function fixture(status=403,role='System Administrator',member=false){
     assert.equal(f.ctx.activeAssessmentId,11);
     await f.root().querySelector('button').onclick();
     assert.ok(f.find('Salus internal work'));
+  }
+  const offline=fixture();
+  offline.state.internal=async()=>({reference,chats:{},assistant:null});
+  await offline.ctx.staffResearch();
+  await offline.open();
+  for(let i=0;i<keys.length;i++){
+    if(i)await offline.nav().children[i].onclick();
+    assert.equal(offline.links().length,0);
+    const hints=all(offline.body()).filter(e=>e.text?.startsWith('No private shortcut configured.'));
+    assert.equal(hints.length,i===4?0:1);
+    if(i<4)assert.equal(hints[0].text,'No private shortcut configured. In '+(i===3?'ChatGPT':'Codex')+', select '+titles[i]+'.');
   }
   const f=fixture();
   f.state.internal=async()=>({reference,chats:{...chats,ROLLOUT:chats.ROLLOUT+'?data=x',ADVON:chats.ROLLOUT},assistant});
