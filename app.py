@@ -12058,9 +12058,15 @@ def research_planning(query: ResearchQuery, request: Request):
     conn = db()
     try:
         data = research_workspace(conn, ctx, query.assessment_id, query.term, query.offset, audit, search=query.search)
+        if query.assessment_id is not None:
+            data['assistant'] = staff_guidance_catalog(ctx)
         return JSONResponse(data, headers={'Cache-Control': 'private, no-store'})
     except PermissionError:
         security_event(request, 'RESEARCH_DENIED', 'Medium', 'scope')
         raise HTTPException(403, 'Staff assignment required')
     finally:
         conn.close()
+
+from salus_staff_assistant import register_staff_assistant
+
+staff_guidance_catalog = register_staff_assistant(app, globals())
