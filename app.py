@@ -8286,6 +8286,33 @@ def reconcile_stale_level1a_scans(*, cutoff:str, limit:int):
             conn.rollback();conn.close()
     return held
 
+def _wix_inventory_rows(conn, account_url):
+    """Check Wix custody without reading files or assigning an organization."""
+    query = """SELECT w.request_id,w.wix_order_id,w.blob_name,w.blob_uri,
+        w.blob_version_id,w.size_bytes,w.legal_hold,w.content_sha256,
+        EXISTS (SELECT 1 FROM wix_level1a_file_requests r
+                WHERE r.request_id=w.request_id AND r.wix_order_id=w.wix_order_id
+                  AND r.wix_member_id=w.wix_member_id AND TRIM(r.wix_member_id)<>''
+                  AND r.status = CASE w.status
+                      WHEN 'Pending' THEN 'Staged'
+                      WHEN 'Clean' THEN 'Clean'
+                      WHEN 'Malicious' THEN 'Held'
+                      WHEN 'Unscanned' THEN 'Held'
+                      WHEN 'Reconcile' THEN 'Reconcile'
+                  END) AS bound
+        FROM wix_level1a_pending_scans w"""
+    for row in conn.execute(query):
+        prefix = AzureWixLevel1AQuarantine._prefix(row['wix_order_id'], row['request_id'])
+        name, digest = row['blob_name'], row['content_sha256']
+        if (not row['bound'] or not name.startswith(prefix)
+                or not re.fullmatch(r'[0-9a-f]{32}_[0-9a-f]{16}', name[len(prefix):])
+                or not re.fullmatch(r'[0-9a-f]{64}', digest) or not name.endswith('_' + digest[:16])
+                or row['blob_uri'] != f'{account_url}/quarantine/{name}'
+                or row['legal_hold'] not in (0, 1)):
+            raise QuarantineError('Wix inventory scope or hold is invalid.')
+        yield {key: row[key] for key in ('blob_name', 'blob_version_id', 'size_bytes', 'legal_hold')}
+
+
 def inspect_package_quarantine_inventory(*, quarantine=None, max_versions:int=10000):
     """Record restricted discrepancies; do not release or delete originals.
 
@@ -8298,21 +8325,26 @@ def inspect_package_quarantine_inventory(*, quarantine=None, max_versions:int=10
     reader=quarantine or package_quarantine(for_worker=True)
     conn=db()
     try:
-        ledger=[dict(row) for row in conn.execute('''SELECT tenant_id,blob_name,
+        tenant_ledger=[dict(row) for row in conn.execute('''SELECT tenant_id,blob_name,
             blob_version_id,size_bytes,legal_hold FROM package_intake_pending_scans''')]
-        ledger.extend(dict(row) for row in conn.execute('''SELECT tenant_id,blob_name,
+        tenant_ledger.extend(dict(row) for row in conn.execute('''SELECT tenant_id,blob_name,
             blob_version_id,size_bytes,0 AS legal_hold FROM level1a_pending_scans'''))
-        ledger.extend(dict(row) for row in conn.execute('''SELECT tenant_id,blob_name,
+        tenant_ledger.extend(dict(row) for row in conn.execute('''SELECT tenant_id,blob_name,
             blob_version_id,size_bytes,0 AS legal_hold
             FROM level1a_staff_pending_scans'''))
+        # Wix evidence belongs to the verified order and request. Include all
+        # statuses and exact holds, but never infer a tenant from a staff user.
+        ledger = tenant_ledger + list(_wix_inventory_rows(conn, reader.account_url))
     finally:
         conn.close()
     result=compare_quarantine_versions(
         ledger,list_azure_quarantine_versions(reader.container),max_versions=max_versions)
     conn=db()
     try:
+        # Record the complete comparison. Only tenant-scoped records can
+        # populate candidate_tenant_id. Wix mismatches remain restricted and NULL.
         recorded=record_inventory_exceptions(
-            conn,reader.account_url,ledger,result,detected_at=now())
+            conn,reader.account_url,tenant_ledger,result,detected_at=now())
         conn.commit()
     finally:
         conn.rollback();conn.close()

@@ -138,6 +138,7 @@ def test_internal_inventory_records_orphan_without_member_attribution(tmp_path, 
 
     path = tmp_path / 'inventory.db'
     conn = sqlite3.connect(path)
+    conn.executescript(app.WIX_TRANSFER_SQL)
     conn.execute('''CREATE TABLE package_intake_pending_scans (
         tenant_id INTEGER,blob_name TEXT,blob_version_id TEXT,
         size_bytes INTEGER,legal_hold INTEGER)''')
