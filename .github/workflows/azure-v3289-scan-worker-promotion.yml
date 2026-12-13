@@ -1,0 +1,272 @@
+name: SalCAPA v3.289 scanner-result worker promotion
+
+on:
+  push:
+    branches:
+      - development/salcapa-platform
+    paths:
+      - '.github/workflows/azure-v3289-scan-worker-promotion.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-scanner-worker-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected scanner-result worker image promotion approved.'
+
+  deploy:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: release/v3.289
+          path: frozen-release
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify frozen source and trusted Level 1A dispatch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C frozen-release rev-parse HEAD)" = '981691ca9ade0cec40b56f507a88e061815f9977'
+          git merge-base --is-ancestor 981691ca9ade0cec40b56f507a88e061815f9977 "$GITHUB_SHA"
+          grep -Fq 'SALCAPA_RELEASE_VERSION = "3.289"' frozen-release/salcapa_runtime.py
+          grep -Fq 'from app import process_trusted_scan_result' frozen-release/salus_scan_worker.py
+          grep -Fq "getattr(exc, 'sqlstate', None) != '40P01' or attempt == 2" frozen-release/salus_scan_worker.py
+          grep -Fq 'def process_level1a_scan_result(' frozen-release/app.py
+          grep -Fq 'def process_trusted_scan_result(' frozen-release/app.py
+          echo 'frozen_level1a_worker_source=verified'
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify exact registry images and existing scheduled job
+        env:
+          EXPECTED_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          EXPECTED_TENANT: ${{ vars.AZURE_TENANT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$EXPECTED_SUBSCRIPTION" = '076f90cd-cc6a-4547-a4ff-de3fc1825472'
+          test "$EXPECTED_TENANT" = 'e06fd260-a201-44da-b03b-9cde7e119d04'
+          test "$(az account show --query id -o tsv)" = "$EXPECTED_SUBSCRIPTION"
+          test "$(az account show --query tenantId -o tsv)" = "$EXPECTED_TENANT"
+          test "$(az group show -n rg-salcapa-dev --query location -o tsv)" = 'southcentralus'
+          for digest in fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716 dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9; do
+            test "$(az acr manifest show-metadata --registry salcapadevb48224acr --name "salcapa@sha256:$digest" --query digest -o tsv)" = "sha256:$digest"
+          done
+          test "$(az acr manifest show-metadata --registry salcapadevb48224acr --name salcapa:source-981691ca9ade0cec40b56f507a88e061815f9977 --query digest -o tsv)" = 'sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9'
+          az containerapp job show -g rg-salcapa-dev -n salcapa-dev-b48224-scan-worker -o json > "$RUNNER_TEMP/worker-before.json"
+          python - "$RUNNER_TEMP/worker-before.json" <<'PY'
+          import json,sys
+          job=json.load(open(sys.argv[1],encoding='utf-8'))
+          p=job.get('properties') or {}; c=p.get('configuration') or {}; t=p.get('template') or {}
+          xs=t.get('containers') or []
+          old='salcapadevb48224acr.azurecr.io/salcapa@sha256:fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716'
+          if not (p.get('provisioningState')=='Succeeded'
+                  and len(xs)==1 and xs[0].get('name')=='scan-results'
+                  and xs[0].get('image')==old
+                  and xs[0].get('command')==['python','-m','salus_scan_worker']
+                  and float((xs[0].get('resources') or {}).get('cpu',0))==0.25
+                  and (xs[0].get('resources') or {}).get('memory')=='0.5Gi'
+                  and c.get('triggerType')=='Schedule'
+                  and (c.get('scheduleTriggerConfig') or {}).get('cronExpression')=='*/5 * * * *'
+                  and c.get('replicaTimeout')==60 and c.get('replicaRetryLimit')==0
+                  and len((job.get('identity') or {}).get('userAssignedIdentities') or {})==2
+                  and len(c.get('registries') or [])==1):
+              raise SystemExit('Exact scanner worker preflight failed')
+          env={x.get('name'):x.get('value') for x in xs[0].get('env',[])}
+          if not (env.get('SALUS_ENV')=='dev'
+                  and env.get('SALUS_DB_BACKEND')=='postgres'
+                  and env.get('SALUS_PACKAGE_SCAN_MODE')=='defender'
+                  and env.get('SALUS_SCAN_RESULTS_QUEUE_URL','').endswith('/scan-results')
+                  and env.get('SALUS_SCAN_MANAGED_IDENTITY_CLIENT_ID')
+                  and env.get('SALUS_SCAN_QUARANTINE_URL')=='https://salcapadevb48224scan.blob.core.windows.net/'):
+              raise SystemExit('Scanner worker environment preflight failed')
+          print('existing_v3287_worker=verified')
+          PY
+          az containerapp show -g rg-salcapa-dev -n salcapa-dev-b48224 -o json > "$RUNNER_TEMP/app-before.json"
+          python - "$RUNNER_TEMP/app-before.json" "salcapadevb48224acr.azurecr.io/salcapa@sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as stream:
+              app = json.load(stream)
+          p = app.get("properties") or {}
+          latest = p.get("latestRevisionName")
+          c = p.get("configuration") or {}
+          ingress = c.get("ingress") or {}
+          slots = (p.get("template") or {}).get("containers") or []
+          if not (isinstance(latest, str) and latest.strip() and latest == p.get("latestReadyRevisionName")
+                  and p.get("provisioningState") == "Succeeded"
+                  and c.get("activeRevisionsMode") == "Single" and ingress.get("external") is True
+                  and ingress.get("fqdn") and len(slots) == 1 and slots[0].get("image") == sys.argv[2]):
+              raise SystemExit("Current application revision not confirmed")
+          values = slots[0].get("env") or []
+          names = [row.get("name") for row in values]
+          if len(set(names)) != len(names) or not all(isinstance(n, str) and n for n in names):
+              raise SystemExit("Ambiguous app settings")
+          for row in values:
+              name = row["name"]
+              if name in ("SALUS_STAFF_INTERNAL_ENABLED", "SALUS_STAFF_ASSISTANT_ENABLED", "SALUS_STAFF_CHAT_VAULT_ENABLED"):
+                  if row.get("value") not in ("", "0") or row.get("secretRef"):
+                      raise SystemExit("Unexpected staff activation")
+              elif name.startswith(("SALUS_STAFF_INTERNAL_", "SALUS_STAFF_ASSISTANT_", "SALUS_STAFF_CHAT_", "SALUS_STAFF_OPENAI_", "SALUS_STAFF_AI_")):
+                  raise SystemExit("Staff settings require separate authorization")
+          PY
+          python - "$RUNNER_TEMP/app-before.json" <<'PY'
+          import json,sys
+          app=json.load(open(sys.argv[1],encoding='utf-8'))
+          containers=((app.get('properties') or {}).get('template') or {}).get('containers') or []
+          image='salcapadevb48224acr.azurecr.io/salcapa@sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9'
+          if len(containers)!=1 or containers[0].get('image')!=image:
+              raise SystemExit('Application image changed')
+          env={x.get('name'):x.get('value') for x in containers[0].get('env',[])}
+          required={'SALUS_CUSTOMER_OIDC_ENABLED':'0',
+                    'SALUS_LEVEL1A_ORDER_DRAFT_ENABLED':'0',
+                    'SALUS_LEVEL1A_CHECKOUT_ENABLED':'0',
+                    'SALUS_LEVEL1A_INTAKE_ENABLED':'0',
+                    'SALUS_LEVEL1A_UPLOAD_ENABLED':'0',
+                    'SALUS_PACKAGE_SCAN_MODE':'off',
+                    'SALUS_PACKAGE_SCANNER_ACCEPTED':'0'}
+          if (any(env.get(k)!=v for k,v in required.items())
+                  or env.get('SALUS_LEVEL1A_PILOT_EMAIL','')
+                  or env.get('SALUS_LEVEL1A_PILOT_OBJECT_ID','')
+                  or env.get('SALUS_LEVEL1A_TEST_CHECKOUT_ONLY','')
+                  or env.get('SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED','') not in ('','0')
+                  or env.get('SALUS_WIX_LEVEL1A_TRANSFER_ENABLED','') not in ('','0')):
+              raise SystemExit('Closed buyer boundary changed')
+          print('closed_buyer_boundary=verified')
+          if (env.get('SALUS_SECRET_BACKEND') != 'azure_keyvault'
+                  or env.get('SALUS_AUTH_MODE') != 'oidc'
+                  or env.get('SALUS_STAFF_CHAT_VAULT_ENABLED','') not in ('','0')
+                  or env.get('SALUS_STAFF_ASSISTANT_ENABLED','') not in ('','0')
+                  or env.get('SALUS_STAFF_INTERNAL_ENABLED','') not in ('','0')
+                  or any(k.startswith('SALUS_STAFF_INTERNAL_') and k != 'SALUS_STAFF_INTERNAL_ENABLED'
+                         for k in env)
+                  or 'SALUS_STAFF_OPENAI_KEY' in env
+                  or 'SALUS_STAFF_OPENAI_KEY_KEYVAULT_NAME' in env
+                  or any(k.startswith('SALUS_STAFF_CHAT_') and k != 'SALUS_STAFF_CHAT_VAULT_ENABLED'
+                         for k in env)):
+              raise SystemExit('Staff configuration needs separate review')
+          print('staff_activation_closed=verified')
+          PY
+          test "$(az containerapp job show -g rg-salcapa-dev -n salcapa-dev-b48224-kb-scan --query 'properties.template.containers[0].image' -o tsv)" = 'salcapadevb48224acr.azurecr.io/salcapa@sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9'
+          test "$(az containerapp job show -g rg-salcapa-dev -n salcapa-dev-b48224-kb-scan --query 'properties.configuration.scheduleTriggerConfig.cronExpression' -o tsv)" = '*/2 * * * *'
+          echo 'v3289_application_and_knowledge_worker=verified'
+      - name: Change only the worker image and verify rollback conditions
+        shell: bash
+        run: |
+          set -euo pipefail
+          group=rg-salcapa-dev
+          job=salcapa-dev-b48224-scan-worker
+          old=salcapadevb48224acr.azurecr.io/salcapa@sha256:fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716
+          new=salcapadevb48224acr.azurecr.io/salcapa@sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9
+          rollback() {
+            echo 'Scanner-result worker verification failed; restoring the recorded prior image.' >&2
+            az containerapp job update -g "$group" -n "$job" --image "$old" --output none || echo 'rollback_update_failed=true' >&2
+          }
+          trap rollback ERR
+          az containerapp job update -g "$group" -n "$job" --image "$new" --output none
+          az containerapp job show -g "$group" -n "$job" -o json > "$RUNNER_TEMP/worker-after.json"
+          python - "$RUNNER_TEMP/worker-before.json" "$RUNNER_TEMP/worker-after.json" "$new" <<'PY'
+          import json,sys
+          before=json.load(open(sys.argv[1],encoding='utf-8'))
+          after=json.load(open(sys.argv[2],encoding='utf-8'))
+          expected=sys.argv[3]
+          b=before['properties']; a=after['properties']
+          bc=b['template']['containers']; ac=a['template']['containers']
+          if not (a.get('provisioningState')=='Succeeded'
+                  and len(ac)==1 and ac[0].get('image')==expected
+                  and a.get('configuration')==b.get('configuration')
+                  and a.get('environmentId')==b.get('environmentId')
+                  and after.get('identity')==before.get('identity')):
+              raise SystemExit('Scanner worker image or protection readback failed')
+          left=dict(bc[0]); right=dict(ac[0])
+          left.pop('image',None); right.pop('image',None)
+          if left!=right or b['template'].get('initContainers')!=a['template'].get('initContainers'):
+              raise SystemExit('Scanner worker command, resources or environment changed')
+          print('scanner_worker_v3289_image=verified')
+          print('scanner_worker_protected_definition=unchanged')
+          PY
+          trap - ERR
+      - name: Observe the next scheduled scanner execution without starting a job
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - 'salcapadevb48224acr.azurecr.io/salcapa@sha256:dafc4cbf3579c67092ae4715efd3d3d9fb64c69ac86bb81581033555889e33b9' <<'PY'
+          """Read only. Verify the first normal scanner execution after the image update."""
+          import json
+          import subprocess
+          import sys
+          import time
+          from datetime import datetime, timezone
+
+
+          def observe(image, started, fetch, wait=time.sleep, attempts=25):
+              for attempt in range(attempts):
+                  if attempt:
+                      wait(20)
+                  recent = []
+                  for item in fetch():
+                      if item.get('start'):
+                          timestamp = datetime.fromisoformat(item['start'].replace('Z', '+00:00'))
+                          if timestamp >= started:
+                              recent.append((timestamp, item['name']))
+                  if not recent:
+                      continue
+                  # Never accept a previous success in place of the first new result.
+                  if len({stamp for stamp, _ in recent}) != len(recent):
+                      raise ValueError('ambiguous execution')
+                  name = min(recent)[1]
+                  if not name.startswith('salcapa-dev-b48224-scan-worker-'):
+                      raise ValueError('unexpected execution')
+                  detail = fetch(name)
+                  if detail.get('name') != name:
+                      raise ValueError('unexpected execution')
+                  state = detail.get('status')
+                  if state in ('Running', 'Pending', 'Processing', 'Starting', 'Queued'):
+                      continue
+                  if (state != 'Succeeded' or detail.get('images') != [image]
+                          or detail.get('command') != ['python', '-m', 'salus_scan_worker']):
+                      raise ValueError('unverified scanner execution')
+                  return
+              raise ValueError('scheduled result timeout')
+
+
+          def read_job(name=None):
+              args = ['az', 'containerapp', 'job', 'execution', 'show' if name else 'list',
+                      '--resource-group', 'rg-salcapa-dev', '--name', 'salcapa-dev-b48224-scan-worker',
+                      '--only-show-errors', '--output', 'json']
+              if name:
+                  args.extend(['--job-execution-name', name, '--query',
+                               '{name:name,status:properties.status,images:properties.template.containers[].image,command:properties.template.containers[0].command}'])
+              else:
+                  args.extend(['--query', '[].{name:name,start:properties.startTime}'])
+              return json.loads(subprocess.run(args, check=True, capture_output=True, timeout=30).stdout)
+
+
+          if __name__ == '__main__':
+              try:
+                  observe(sys.argv[1], datetime.now(timezone.utc), read_job)
+              except Exception:
+                  raise SystemExit('Scheduled scanner execution not verified. Hold Wix transfer.') from None
+              print('scheduled_scanner_new_image_succeeded=true')
+          PY
