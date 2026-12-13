@@ -50,7 +50,7 @@ function syncStaffResearchNavigation(){
 }
 function researchLoadMessage(error){
   if(error?.status===401)return 'Your session has ended. Sign in again to see assigned work.';
-  if(error?.status===403)return 'No assigned work is available for this sign-in. Private chats and staff guidance require an active assignment and staff access.';
+  if(error?.status===403)return 'No assigned work is available for this sign-in. Salus internal work requires separate staff access.';
   return 'SalCAPA could not load assigned work. Reopen Research & Planning to try again.';
 }
 function applyWorkspaceNavigation(){
@@ -837,9 +837,11 @@ async function staffResearch(){
   root.style.cssText='max-width:70rem;overflow-wrap:anywhere';
   host.append(root);
   let seq=0;
-  const valid=n=>n===seq && root.isConnected && currentView==='research_planning' && !isProtectedMember();
+  const role=currentRole;
+  const valid=n=>n===seq && root.isConnected && currentView==='research_planning' && currentRole===role && !isProtectedMember();
   const post=data=>api('/api/staff/research-planning',{method:'POST',body:JSON.stringify(data)});
   const areas=['My work','Public research','Knowledge Library','ADVON planning','Review queue'];
+  const areaCodes=['work','public','library','advance','review'];
   const links=[['dashboard','salintel_domains'],['salintel','shared_web_links'],['salintel_domains'],[],['salthira','reports']];
   const guidance=[
     'Check the assignment, due date and next action in Command Center. Record the work type, neutral topic and scope changes.',
@@ -848,10 +850,77 @@ async function staffResearch(){
     'Use authorized operations to record events, source, local time zone, status, effect, alternatives, owner and next verification. Explain any immaterial horizon.',
     'Compare historical decisions, outcomes and limits. Document contrary findings, source dependence, corrections, uncertainty and what would change the decision. Human qualification and report issue are separate.'
   ];
+  function shortcut(body,result,i){
+    const route=['ROLLOUT','OSINT','LIBRARY','ADVON'][i],url=result.chats?.[route];
+    const title=['SalCAPA Level 1A Roll-out','OSINT Links and Connectors','Knowledge Library Build','ADVON Capability Planning'][i];
+    const provider=route==='ADVON'?'ChatGPT':'Codex';
+    const prefix=route==='ADVON'?'https://chatgpt.com/c/':'codex://threads/';
+    if(route && typeof url==='string' && url.startsWith(prefix) && url.length===prefix.length+36 &&
+       /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(url.slice(prefix.length))){
+      const link=document.createElement('a');
+      link.href=url;link.rel='noreferrer noopener';
+      if(route==='ADVON')link.target='_blank';
+      link.textContent='Open '+title+' in '+provider;
+      body.append(link);
+      body.insertAdjacentHTML('beforeend','<p>No assignment data is sent.</p>');
+    }else if(route){
+      const fallback=document.createElement('p');
+      fallback.textContent='No private shortcut configured. In '+provider+', select '+title+'.';
+      body.append(fallback);
+    }
+  }
+  function internalButton(container){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent='Salus internal work';
+    container.append(button);
+    button.onclick=async()=>{
+      if(!valid(seq)||!button.isConnected)return;
+      root.innerHTML='<button type="button">Back to assigned work</button><h2>Salus internal work</h2><nav aria-label="Internal work areas" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0"></nav><article></article>';
+      const nav=root.querySelector('nav'),body=root.querySelector('article');
+      root.querySelector('button').onclick=()=>{if(valid(seq))return staffResearch()};
+      function unavailable(status){
+        ++seq;
+        nav.replaceChildren();
+        body.setAttribute('role','status');
+        body.textContent=status===403?'Salus internal work is unavailable for this sign-in. An active internal assignment is required.':
+          status===401?'Your session has ended. Sign in again.':'Salus internal work could not load. Reopen Research & Planning to try again.';
+      }
+      async function showInternal(i){
+        if(!valid(seq)||!body.isConnected)return;
+        const n=++seq;
+        body.textContent='Checking internal work access…';
+        try{
+          const result=await api('/api/staff/internal-work',{method:'POST',body:'{}',cache:'no-store',redirect:'error'});
+          if(!valid(n))return;
+          const area=areaCodes[i],answers=result.reference?.[area];
+          if(!answers)throw Error();
+          if(!nav.children.length)areas.forEach((name,k)=>{
+            const b=document.createElement('button');
+            b.type='button';b.textContent=name;b.onclick=()=>showInternal(k);nav.append(b);
+          });
+          Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+          body.innerHTML='<h3 tabindex="-1">'+areas[i]+'</h3>';
+          shortcut(body,result,i);
+          body.insertAdjacentHTML('beforeend','<h4>Quick guide</h4><p>Open a topic for written guidance. This guide makes no AI request.</p>');
+          for(const [key,label] of Object.entries({start:'First steps',check:'Assumptions to check',gaps:'Missing evidence',example:'Fictional example',handoff:'Handoff checklist'})){
+            if(typeof answers[key]!=='string')continue;
+            const detail=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p');
+            summary.textContent=label;answer.textContent=answers[key];
+            detail.append(summary,answer);body.append(detail);
+          }
+          staffGuidance(body,result.assistant,area,null,()=>valid(n),unavailable);
+          body.querySelector('h3').focus();
+        }catch(error){if(valid(n))unavailable(error?.status)}
+      }
+      await showInternal(0);
+    };
+  }
   try {
     const data=await post({});
     if(!valid(0))return;
-    root.innerHTML='<label>Assigned work <select style="max-width:100%"></select></label><nav aria-label="Research areas" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0"></nav><article></article>';
+    root.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:.5rem"><label>Assigned work <select style="max-width:100%"></select></label></div><nav aria-label="Research areas" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0"></nav><article></article>';
+    internalButton(root.querySelector('div'));
     const select=root.querySelector('select'),body=root.querySelector('article'),nav=root.querySelector('nav');
     data.assignments.forEach(a=>select.add(new Option(a.name,a.id)));
     if(data.assignments.some(a=>a.id===activeAssessmentId))select.value=String(activeAssessmentId);
@@ -865,24 +934,8 @@ async function staffResearch(){
         if(a.id!==id)throw Error();
         Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
         body.innerHTML='<h2 tabindex="-1">'+areas[i]+'</h2><p>'+esc(a.name)+' · '+esc(a.status)+' · Target date '+esc(fmtPackageDate(a.target_completion))+'</p><p>'+guidance[i]+'</p>';
-        staffGuidance(body,result.assistant,['work','public','library','advance','review'][i],id,()=>valid(n));
-        const route=['ROLLOUT','OSINT','LIBRARY','ADVON'][i],url=result.chats?.[route];
-        const title=['SalCAPA Level 1A Roll-out','OSINT Links and Connectors','Knowledge Library Build','ADVON Capability Planning'][i];
-        const provider=route==='ADVON'?'ChatGPT':'Codex';
-        const prefix=route==='ADVON'?'https://chatgpt.com/c/':'codex://threads/';
-        if(route && typeof url==='string' && url.startsWith(prefix) && url.length===prefix.length+36 &&
-           /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(url.slice(prefix.length))){
-          const link=document.createElement('a');
-          link.href=url;link.rel='noreferrer noopener';
-          if(route==='ADVON')link.target='_blank';
-          link.textContent='Open '+title+' in '+provider;
-          body.append(link);
-          body.insertAdjacentHTML('beforeend','<p>No assignment data is sent.</p>');
-        }else if(route){
-          const fallback=document.createElement('p');
-          fallback.textContent='No private shortcut configured. In '+provider+', select '+title+'.';
-          body.append(fallback);
-        }
+        staffGuidance(body,result.assistant,areaCodes[i],id,()=>valid(n));
+        shortcut(body,result,i);
         if(i===3)body.insertAdjacentHTML('beforeend','<p>Review 24 hours, 72 hours, 7 days, 30 days, 90 days, 12 months and beyond 12 months.</p><p>Restricted SalOPS™ assignments stay in Operations &amp; Requests. No engagement data is shown here.</p>');
         if(i===1){
           const r=result.research;
@@ -913,10 +966,13 @@ async function staffResearch(){
     }
     areas.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b)});
     select.onchange=()=>show(0);await show(0);
-  }catch(error){if(valid(0))root.textContent=researchLoadMessage(error)}
+  }catch(error){
+    if(valid(0))root.textContent=researchLoadMessage(error);
+    if(valid(0)&&error?.status===403)internalButton(root);
+  }
 }
 
-function staffGuidance(body, catalog, area, id, valid) {
+function staffGuidance(body, catalog, area, id, valid, onDenied) {
   const choices=catalog?.questions?.[area];
   if(!choices)return;
   const add=(tag,parent,text)=>{
@@ -960,9 +1016,12 @@ function staffGuidance(body, catalog, area, id, valid) {
       const res=await fetch('/api/staff/assistant',{
         method:'POST',credentials:'same-origin',cache:'no-store',
         headers:{'Content-Type':'application/json','X-Salus-Guidance':'1'},
-        body:JSON.stringify({assessment_id:id,area,question})
+        body:JSON.stringify(id===null?{internal:true,area,question}:{assessment_id:id,area,question})
       });
-      if(!valid()||generation!==ticket)return;
+      if(!valid())return;
+      // Clearing a pending answer must not hide a loss of internal access.
+      if(onDenied&&[401,403].includes(res.status))return onDenied(res.status);
+      if(generation!==ticket)return;
       if(!res.ok){
         if([401,403].includes(res.status))history.replaceChildren();
         status.textContent=res.status===429?'Daily limit reached.':'Guidance unavailable. Check your assignment or try later.';

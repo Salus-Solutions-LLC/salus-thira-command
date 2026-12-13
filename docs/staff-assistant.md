@@ -19,3 +19,17 @@ The private links are independent of assistant activation. Confirm the authentic
 ## Offline verification
 
 Run python -m unittest discover -s tests -p test_staff_assistant.py with the repository dependencies. The provider is mocked.
+
+## Optional internal assignment
+
+An explicitly assigned Salus staff member may choose **Salus internal work** under Research & Planning before there is a customer assessment. This area offers five written guides with 25 entries. It does not list assessments or provide customer data, searches, operations records, report access or issue controls. Review queue has no chat. Private conversations still require the intended account. The guide works with paid guidance and private routing switched off.
+
+Keep internal work disabled until separate approval of the staff scope and deployment. Verify the staff tenant, user, role, clearance and Microsoft identity through a protected review. Only an active System Administrator or Assessment Director in an active tenant can qualify. Use the exact Entra staff sign-in recorded by the server. A buyer session, an email match, a role by itself or a past session cannot qualify.
+
+1. For each approved staff assignment, set `SALUS_STAFF_INTERNAL_<tenant_id>_<user_id>` to the lowercase SHA-256 of the ASCII string `salus-internal-v1|<tenant_id>|<user_id>|<issuer_hash>|<subject_hash>`. Use positive decimal IDs without leading zeros and the two lowercase hashes of the approved sign-in from the identity acceptance record. Keep this binding and all live IDs outside source and shared logs. Never assign a customer assessment to turn this on.
+2. Set `SALUS_STAFF_INTERNAL_ENABLED=1` after checking the individual binding. Confirm the five areas are visible and access to customer records is unchanged. An absent or ambiguous sign-in record denies access. Each area change rechecks the current session and assignment.
+3. If separately authorized, follow the managed private routing steps above for that staff account. Include ADVON only after its planning assignment and need to know have been confirmed. Keep credentials and conversations private. Check all intended links and confirm an account outside the assignment cannot see them.
+4. Paid guidance additionally requires the approved managed project, model, budget and original per-user and global settings, plus `SALUS_STAFF_INTERNAL_AI_<tenant_id>_<user_id>=1`. The same daily tenant quota covers internal and assessment requests. The paid endpoint accepts exactly one scope. Internal calls use `internal: true` and omit all assessment data. No assessment-based authority is conferred by either internal switch.
+5. To withdraw access, remove the approved binding and the internal AI flag or disable internal work globally. Refresh and verify denial. Revoke private routing independently if needed. Never change an assessment mapping to repair an internal assignment.
+
+Run `python -m unittest discover -s tests -p test_staff_internal.py` with Node available to include the dashboard harness. Use synthetic assignments only in tests.
