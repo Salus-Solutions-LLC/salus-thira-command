@@ -1,3 +1,19 @@
+## 14 December 2026 — Intelligence & Research Library weekly W17
+
+14 December 2026, 09:10 CST weekly start. All 30 disciplines searched. Of 248 areas, 248 have tentative links and none meets the full review standard. Of 7,440 combinations, 2,373 have partial leads and 5,067 await attributable results. Zero complete, zero classified solely blocked, zero justified exclusions. W16’s 203 open items received individual follow-ups. 14 now have possible links across routes. Keep all 203 open until relevance checks. This fresh matrix is separate from cumulative coverage.
+
+At 416c8359e911909e23b989bcf42a925d58c4908b the register has 15,028 unique addresses. W17 proposes 2,336 additional Unvetted Candidate addresses (17,364 combined). Zero recorded changes, supersessions or confirmed losses. Publication and human qualification are separate.
+
+[W17 evidence and continuation](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#authority-records-w17). Preserve W16 and earlier evidence. Reconcile the 203 outstanding items first, then unresolved local, language, regional and independent comparisons without skipping the next weekly pass. SAL-D140 requires a stable base, allowlisted changes, clean checks and merge readback before counting additions as merged. No protected execution, change to readers or holds, connector activation, release or deployment.
+
+## 14 December 2026 09:35 CST — Reconcile dashboard and weekly research records
+
+Retain the weekly W17 research record above and the rollout entries below. All nine non-handoff files in the v3.291 change remain byte-identical to the prior checked revision. Repeat checks on the combined revision and verify its exact tree before freeze. The prior review request is superseded.
+
+Azure showed v3.290 revision 0000259 with 100 percent of traffic. At 02:00 UTC on 14 December the daily inventory job failed on the original v3.252 image. The console summary showed 27 versions, 5 ledger entries and 22 exceptions. Retain all unresolved items for restricted review. The four sampled executions of each separate scanner and knowledge job succeeded. No job was replayed.
+
+The isolated browser loaded the corrected dashboard at desktop and phone widths with fictional identities. Removal, replacement, failed refresh, retry and staff workspace link visibility passed. An unassigned member saw an empty updates view. An already open v3.290 tab needs a normal new page load to receive the new scripts. Verify the new version, both authorized live views and the in-page Refresh separately. No new grant, customer action, payment or change to production.
+
 ## 14 December 2026 09:17 CST — Refresh assessment access on an open Protected Member dashboard
 
 The first isolated tests opened a fresh page after each assignment change. A continuous session exposed a separate defect in the earlier #1496 draft. The server denied every removed assessment, but the home page still showed its name, status and selection on all eight refreshes after removal or replacement. The earlier draft at b545ee7026da2e552ca6fd4e776d70b6a87df901 is superseded for review.
