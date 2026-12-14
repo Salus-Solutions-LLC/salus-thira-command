@@ -25,7 +25,7 @@
 
   function ensureSurface(){
     const existing=document.getElementById('salcapa-intake-launch');
-    if(!canCaptureInformation()){
+    if(!accessState || !canCaptureInformation()){
       if(existing) existing.remove();
       const open=document.getElementById('salcapa-intake-root');
       if(open) closeDialog();
@@ -37,7 +37,7 @@
     let actions=topbar.querySelector('.intake-topbar-actions');
     if(!actions){
       actions=el('div',{class:'intake-topbar-actions'});
-      const status=topbar.querySelector('.status-pill');
+      const status=topbar.querySelector(':scope > .status-pill');
       if(status){ topbar.insertBefore(actions,status); actions.appendChild(status); }
       else topbar.appendChild(actions);
     }

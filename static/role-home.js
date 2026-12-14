@@ -15,57 +15,143 @@ window.SalusHome = (() => {
   let focusTarget = null;
   let ticket = 0;
 
+  // Numbered destinations guide navigation. They never certify a completed step.
+  function navigation(role, levelAvailable) {
+    if (members.has(role)) return {
+      audience: 'Protected Member',
+      steps: [
+        ['overview','My assessment','Start here · Check status'],
+        ...(levelAvailable ? [['level1a','Level 1A Assessment','Review your intake']] : []),
+        ['dashboard','Messages and decisions',role === 'Client Executive' ? 'Review requests' : 'Coordinate with Salus'],
+        ['common_operating_picture','Updates and results','Finish here · See released work']
+      ],
+      shortcuts: [['salintel','Observations'],['salops','Support requests']],
+      groups: [
+        ['Assessment details',['salthira','mission_map','reports','prove']],
+        ['Operations and plans',['salops_preparedness','analytical_actions']]
+      ]
+    };
+    if (!staff.has(role)) return null;
+    return {
+      audience: 'Salus personnel',
+      steps: [
+        ['overview','My work','Start here · Check priorities'],
+        ['salthira','Risk assessments','Choose an assessment'],
+        ['dashboard','Command Center',role === 'Auditor' ? 'View decisions' : 'Coordinate decisions'],
+        ['reports','Reports','Finish here · Review results']
+      ],
+      shortcuts: [['level1a_staff','Level 1A report work'],['research_planning','Research & Planning'],
+                  ['shared_web_links','Web Links']],
+      groups: [
+        ['Research and evidence',['common_operating_picture','material_review','salintel','salintel_domains',
+          'personnel_assessments','facility_assessments','mission_map']],
+        ['Operations and plans',['salops','salops_preparedness','salops_plan_assembly','analytical_actions','prove']],
+        ['Administration',['security','knowledge_status','demo_environments']]
+      ]
+    };
+  }
+
+  function buildNavigation(root, role, levelAvailable) {
+    const plan = navigation(role, levelAvailable);
+    const controls = new Map([...root.querySelectorAll('button[data-view]')].map(b=>[b.dataset.view,b]));
+    const help = root.querySelector('.guidance-nav-help');
+    const make = (tag, cls, text) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    };
+    // Reuse the bound controls, including those inserted by the runtime. Restore
+    // original labels on role changes and retain the staff gate on Web Links.
+    const take = (view, label) => {
+      const b = controls.get(view);
+      if (!b) return null;
+      controls.delete(view);
+      if (view === 'shared_web_links') b.dataset.salusOnly = 'true';
+      if (!b.dataset.originalLabel) b.dataset.originalLabel = b.textContent;
+      b.textContent = label || b.dataset.originalLabel;
+      b.dataset.navLabel = b.textContent;
+      b.removeAttribute('title');
+      b.removeAttribute('aria-label');
+      return b;
+    };
+    const identity = make('div','nav-audience');
+    identity.append(make('strong','',plan.audience),make('span','',role === 'Auditor' ? 'Auditor · Read only' : role));
+    const primary = make('ol','nav-primary');
+    primary.setAttribute('aria-label','Assessment steps');
+    for (const [view, label, hint] of plan.steps) {
+      const b = take(view, label);
+      if (!b) continue;
+      const item = make('li');
+      const number = make('span','nav-number',String(primary.children.length + 1));
+      number.setAttribute('aria-hidden','true');
+      const copy = make('span','nav-copy',label);
+      copy.append(make('span','nav-hint',hint));
+      b.replaceChildren(number, copy);
+      b.setAttribute('aria-label',label + '. ' + hint);
+      item.append(b);
+      primary.append(item);
+    }
+    const quick = make('div','nav-shortcuts');
+    quick.append(make('div','nav-divider',members.has(role) ? 'Member tools' : 'Staff shortcuts'));
+    for (const [view, label] of plan.shortcuts) {
+      const b = take(view, label);
+      if (b) quick.append(b);
+    }
+    const tools = make('div','nav-tools');
+    for (const [name, views] of plan.groups) {
+      const section = make('details','nav-work-areas');
+      const links = make('div','nav-work-area-list');
+      for (const view of views) {
+        const b = take(view);
+        if (b) links.append(b);
+      }
+      section.append(make('summary','',name),links);
+      tools.append(section);
+    }
+    // An unknown or out-of-scope control cannot become a visible shortcut.
+    const parked = make('div','nav-inactive');
+    parked.hidden = true;
+    parked.append(...controls.values());
+    root.setAttribute('aria-label',plan.audience + ' navigation');
+    root.replaceChildren(identity,make('div','nav-divider','Assessment steps'),primary,quick,tools,parked);
+    if (help) root.append(help);
+  }
+
   function shell(view) {
     const body = document.body;
     body.dataset.page = view;
     const w = workspaceState;
-    const loggedIn = valid(w, accessState) && currentRole === w.role && currentUser === w.user;
-    if (!loggedIn) return;
+    if (!valid(w, accessState) || currentRole !== w.role || currentUser !== w.user) {
+      body.dataset.shell = 'signedout';
+      return;
+    }
     const member = members.has(w.role);
     body.dataset.shell = member ? 'member' : 'staff';
-    const primary = document.querySelector('#nav .nav-primary');
-    const others = document.querySelector('#nav .nav-work-area-list');
-    if (!primary || !others) return;
-    // Move the real controls, keeping their individual visibility rules and event handlers.
-    const home = nav('overview');
-    home.textContent = member ? 'My assessment' : 'My work';
-    const panels = member ? ['overview','level1a','dashboard','common_operating_picture'] :
-      ['overview','salthira','research_planning','salops','level1a_staff','reports','dashboard'];
-    if (body.dataset.navRole !== w.role) {
-      const extras = document.createElement('div');
-      extras.className = 'home-extra';
-      others.prepend(extras);
-      for (const b of primary.querySelectorAll('button[data-view]')) {
-        if (!panels.includes(b.dataset.view)) extras.append(b);
-      }
-      for (const key of panels) {
-        const b = nav(key);
-        if (!b) continue;
-        if (key === 'research_planning') b.dataset.homeStaff = 'true';
-        primary.append(b);
-      }
-      for (const node of others.querySelectorAll('.home-extra:empty')) node.remove();
-      body.dataset.navRole = w.role;
-    }
     const level = nav('level1a_staff');
     if (level) level.hidden = member || !reports.has(w.role);
-    const command = nav('dashboard');
-    command.textContent = member ? 'Messages and decisions' : 'Command Center';
-    command.removeAttribute('aria-label');
-    command.removeAttribute('title');
-    const picture = nav('common_operating_picture');
-    picture.textContent = member ? 'Situation and updates' : 'Common Operating Picture';
-    picture.removeAttribute('aria-label');
-    picture.removeAttribute('title');
+    const entry = nav('level1a');
+    const enabled = member && entry?.hidden === false && entry.style.display !== 'none';
+    const root = document.getElementById('nav');
+    if (!root) return;
+    if (body.dataset.navRole !== w.role || body.dataset.navIntake !== String(enabled)) {
+      buildNavigation(root,w.role,enabled);
+      body.dataset.navRole = w.role;
+      body.dataset.navIntake = String(enabled);
+    }
     for (const b of document.querySelectorAll('#nav button[data-view]')) {
-      if (b.dataset.view === view) b.setAttribute('aria-current','page');
+      const selected = b.dataset.view === view && !b.closest('[hidden]');
+      b.classList.toggle('active',selected);
+      if (selected) b.setAttribute('aria-current','page');
       else b.removeAttribute('aria-current');
     }
-    if (view === 'overview') {
-      document.getElementById('page-title').textContent = home.textContent;
-      document.querySelector('#nav .nav-work-areas').open = false;
-    } else if (member && (view === 'dashboard' || view === 'common_operating_picture')) {
-      document.getElementById('page-title').textContent = nav(view).textContent;
+    for (const section of document.querySelectorAll('#nav .nav-work-areas')) {
+      if (view === 'overview') section.open = false;
+      else if (section.querySelector('[aria-current="page"]')) section.open = true;
+    }
+    if (view === 'overview' || (member && ['dashboard','common_operating_picture','salintel','salops'].includes(view))) {
+      const b = nav(view);
+      if (b) document.getElementById('page-title').textContent = b.dataset?.navLabel || b.textContent;
     }
   }
 
@@ -188,23 +274,41 @@ window.SalusHome = (() => {
     return b && !b.closest('[hidden]') && !b.disabled;
   };
 
+  // Never reuse a previous page's assessment labels. One authorized response
+  // supplies both the selector and the home cards, including an empty scope.
+  function applyMemberAssessments(data, preferred) {
+    const rows = data.see.member_assessments;
+    if (!Array.isArray(rows) || rows.some(row=>!id(row?.id) ||
+        typeof row.name !== 'string' || typeof row.organization !== 'string' ||
+        typeof row.status !== 'string')) throw Error();
+    const allowed = new Set(rows.map(row=>row.id));
+    const items = [...data.act.decision_requests, ...data.coordinate.threads,
+      ...data.see.alerts, ...data.see.deliverables];
+    if (allowed.size !== rows.length ||
+        items.some(x=>x.assessment_id != null && !allowed.has(x.assessment_id))) throw Error();
+    applyAssessmentOptions(rows, preferred);
+  }
+
   async function renderHome(help) {
     const host = document.getElementById('content');
     const session = accessState, role = currentRole, user = currentUser, turn = ++ticket;
     const current = () => currentView === 'overview' && turn === ticket && session === accessState &&
       user === currentUser && role === currentRole;
     host.innerHTML = '<p role="status" class="home-message">Checking your work…</p>';
+    const member = members.has(role);
+    const preferred = member ? activeAssessmentId : null;
     try {
-      const d = await api('/api/salcapa/common-operating-picture');
+      if (member) clearMemberAssessment();
+      const d = await api('/api/salcapa/common-operating-picture', {cache:'no-store'});
       if (!current()) return;
       const w = d.workspace;
       if (!valid(w,session) || w.role !== role || w.user !== user ||
           !Array.isArray(d.act?.decision_requests) || !Array.isArray(d.coordinate?.threads) ||
           !Array.isArray(d.see?.alerts) || !Array.isArray(d.see?.deliverables)) throw Error();
+      if (member) applyMemberAssessments(d, preferred);
       workspaceState = w;
       applyWorkspaceNavigation();
       shell('overview');
-      const member = members.has(role);
       const {tasks,waiting,released} = workload(d,role);
       const picker = document.getElementById('assessment-select');
       const options = [...(picker?.options || [])].filter(o=>id(Number(o.value)));
@@ -219,16 +323,17 @@ window.SalusHome = (() => {
       }
       const route = member ? (canGo('level1a') && role==='Client Executive' ? 'level1a' : 'common_operating_picture') :
         (canGo('research_planning') ? 'research_planning' : 'dashboard');
-      const empty = member ? 'No new requests' : 'No items need review';
+      const unassigned = member && !assessment && !tasks.length && !waiting.length && !released.length;
+      const empty = unassigned ? 'No assessment assigned' : member ? 'No new requests' : 'No items need review';
       const waitingOnly = !tasks.length && waiting.length > 0;
       const next = tasks.shift() || waiting.shift();
-      const sub = next ? next.description : (member ? 'You can check your assessment and see recent updates.' :
+      const sub = unassigned ? 'When Salus links your assessment, its status and next steps will appear here.' : next ? next.description : (member ? 'Check your assessment status and review any released work.' :
         'Use the menu to open an assessment, review reports or coordinate work.');
       const hero = `<section class="home-next" aria-labelledby="home-title">
         <div class="home-kicker">${waitingOnly ? 'Waiting for a decision' : next ? 'Next for you' : member ? 'Your status' : 'Work status'}</div>
         <h2 id="home-title">${esc(next ? next.title : empty)}</h2>
         <p>${esc(sub)}</p>
-        ${next ? open(next,'home-primary') : button(({level1a:'Open Level 1A',common_operating_picture:'View updates',research_planning:'Open research and planning',dashboard:'Open Command Center'})[route],route,'home-primary')}
+        ${unassigned && route !== 'level1a' ? '' : next ? open(next,'home-primary') : button(({level1a:'Open Level 1A',common_operating_picture:'Updates and results',research_planning:'Open research and planning',dashboard:'Open Command Center'})[route],route,'home-primary')}
         </section>`;
       const row = x => `<li><div><strong>${esc(x.title)}</strong><small>${esc(name(x))} · ${esc(x.description)}</small></div>${open(x,'home-text')}</li>`;
       const group = (label,items) => items.length ? `<section class="home-panel"><h2>${label}</h2><ul>${items.slice(0,3).map(row).join('')}</ul>
@@ -287,10 +392,11 @@ window.SalusHome = (() => {
       staffLinks.hidden=false;
     } catch(error) {
       if (!current()) return;
+      if (member) clearMemberAssessment();
       if(error?.status===401){accessState=null;workspaceState=null;showLogin('Please sign in again.');return;}
       host.innerHTML='<div role="alert" class="home-message">Your work could not be loaded. <button type="button" class="home-text">Try again</button></div>';
       host.querySelector('button').onclick=()=>setView('overview');
     }
   }
-  return {renderHome,changed,shell,reset,anchor,prepareTables,workload,shortcuts,valid};
+  return {navigation,renderHome,changed,shell,reset,anchor,prepareTables,workload,shortcuts,valid};
 })();
