@@ -1340,3 +1340,28 @@ The assistant verifies the ordered evidence before claiming completion. Existing
 Review relevant originals across the four SAL-D075 streams. Search explicitly for the Member by name, relevant aliases, official domains and locality. Search responsible partners under their own names and jurisdictions. Inspect current, earlier, contrary and superseding material and the particular original, edition and portion of each expressly required source. Verify the correct organization and authority. Record the actual searches, source versions, portions, findings and effects on the decision, including defensible exclusions and access limits. General guidance, a high count of links, or a similarly titled work cannot satisfy a Member-specific or expressly named source requirement. Follow the research entry procedure in `SALUS_RESEARCH_COVERAGE_AND_GAP_CLOSURE_STANDARD.md`.
 
 Retain a private, dated research checkpoint before substantive assessment. If the evidence needed for a decision is unavailable or the checkpoint cannot be verified, identify the affected decision, alternate lawful attempts, owner and next proof. Keep the affected conclusions and reports as internal candidates and continue authorized research. When material new information arrives, preserve the historical record, reopen affected conclusions across all four reports and establish a new research checkpoint before reassessment. The assistant verifies routine compliance. Source qualification, consequential decisions and external release retain their existing authorities.
+
+
+## Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]
+
+This requirement applies across all Salus chats and projects, including Work/Codex, at creation, resumption, revision and transfer. Apply it to speaking engagements, conference sessions, panels, presentations, lunch-and-learns, workshops, tabletop exercises and their proposals and materials, regardless of workstream or delivery format. Screen every task for applicability. Use the existing task record, preserving the original clock, permissions, holds and independent approval requirements.
+
+Before drafting proposal language, complete and record both research steps in order. For each, record sources, dates, findings, evidence limits and how the findings affect the proposed session. Separate verified facts from inference. A host profile does not establish who attends. Do not represent sample organizations as clients or infer motives as facts. Where the buyer, host and beneficiaries differ, distinguish them. Use authorized evidence and protect private information.
+
+1. Research the client organization first. Establish its mission, services, leadership, priorities, existing offerings, challenges and partnerships.
+2. Research the client's customers and participants next. Identify occupations, represented organizations, responsibilities, needs, motivations and reasons experienced or successful participants return. Record uncertainty explicitly.
+3. Research the operating environment. Identify relevant industry threats, hazards, vulnerabilities, trends and consequences.
+4. Identify unmet needs and explain how Salus complements existing programs. Distinguish gaps in public information from confirmed service gaps.
+5. Match needs to Salus capabilities, methods and multidisciplinary specialists. Confirm availability before promising named presenters.
+6. Translate specialist techniques into civilian applications using familiar workplace decisions and plain language.
+7. Explain the value to the host and participants, including what they can protect, improve or accomplish.
+8. Design realistic scenarios grounded in the audience's responsibilities. Identify fictional cases and protect sensitive details.
+9. Design practical exercises for decisions participants can influence, with an observable way to check performance.
+10. Set measurable learning objectives for each topic, including core capabilities, performance expectations, priorities and necessary timelines.
+11. Define practical takeaways participants can use at work.
+12. Identify relevant follow-on assessment, planning, training and support options without implying authorization.
+13. Write the tailored proposal only after recording steps 1–12. Connect recommendations to findings about the client and audience.
+14. Perform and record the existing editorial and format review on the exact deliverables. Check headings, hierarchy, spacing, clarity, accuracy, value, every rendered page or slide and consistency across speaker notes, guides, handouts and exercises.
+15. Record lessons and verified improvements for reuse through the governed Knowledge and Intelligence & Research Library processes, preserving provenance, qualification and disclosure boundaries.
+
+At handoff and closeout, retain step dispositions and evidence. For a narrower request, complete the applicable stages without creating unrequested deliverables. Both research steps remain mandatory for any proposal, including revisions. Reuse current verified research and refresh material changes. If material evidence is missing, record the gap, continue independent work and defer dependent drafting until resolved. Do not reopen held or completed work. Apply the existing 24-hour quality requirement and all other applicable reviews and release controls.

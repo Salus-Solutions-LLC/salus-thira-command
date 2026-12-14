@@ -1,3 +1,7 @@
+## 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]
+
+The Charter, startup checklist, agent instructions and decision register specify the same speaker requirement. Check the generated register and exact revision before promotion. At the next applicable task verify separate evidence for both audiences before drafting and carry all 15 dispositions through handoff. Prior work stays held where directed. No runtime rollout, historical backfill or proof of universal execution is claimed.
+
 ## 14 December 2026 — Intelligence & Research Library weekly W17
 
 14 December 2026, 09:10 CST weekly start. All 30 disciplines searched. Of 248 areas, 248 have tentative links and none meets the full review standard. Of 7,440 combinations, 2,373 have partial leads and 5,067 await attributable results. Zero complete, zero classified solely blocked, zero justified exclusions. W16’s 203 open items received individual follow-ups. 14 now have possible links across routes. Keep all 203 open until relevance checks. This fresh matrix is separate from cumulative coverage.
