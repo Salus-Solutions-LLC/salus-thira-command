@@ -6,6 +6,36 @@ At 416c8359e911909e23b989bcf42a925d58c4908b the register has 15,028 unique addre
 
 [W17 evidence and continuation](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#authority-records-w17). Preserve W16 and earlier evidence. Reconcile the 203 outstanding items first, then unresolved local, language, regional and independent comparisons without skipping the next weekly pass. SAL-D140 requires a stable base, allowlisted changes, clean checks and merge readback before counting additions as merged. No protected execution, change to readers or holds, connector activation, release or deployment.
 
+## 14 December 2026 09:35 CST — Reconcile dashboard and weekly research records
+
+Retain the weekly W17 research record above and the rollout entries below. All nine non-handoff files in the v3.291 change remain byte-identical to the prior checked revision. Repeat checks on the combined revision and verify its exact tree before freeze. The prior review request is superseded.
+
+Azure showed v3.290 revision 0000259 with 100 percent of traffic. At 02:00 UTC on 14 December the daily inventory job failed on the original v3.252 image. The console summary showed 27 versions, 5 ledger entries and 22 exceptions. Retain all unresolved items for restricted review. The four sampled executions of each separate scanner and knowledge job succeeded. No job was replayed.
+
+The isolated browser loaded the corrected dashboard at desktop and phone widths with fictional identities. Removal, replacement, failed refresh, retry and staff workspace link visibility passed. An unassigned member saw an empty updates view. An already open v3.290 tab needs a normal new page load to receive the new scripts. Verify the new version, both authorized live views and the in-page Refresh separately. No new grant, customer action, payment or change to production.
+
+## 14 December 2026 09:17 CST — Refresh assessment access on an open Protected Member dashboard
+
+The first isolated tests opened a fresh page after each assignment change. A continuous session exposed a separate defect in the earlier #1496 draft. The server denied every removed assessment, but the home page still showed its name, status and selection on all eight refreshes after removal or replacement. The earlier draft at b545ee7026da2e552ca6fd4e776d70b6a87df901 is superseded for review.
+
+The revised v3.291 candidate uses the same permitted assessment IDs as the current operating picture. It returns only ID, organization, name and status for the member selector. Refresh clears the old selection and saved ID before awaiting the result. Only the current user, role, session, view and request can restore the selection. A failed or inconsistent result leaves the details cleared and offers a retry. This avoids a second assessment listing and its overdue lifecycle sweep. The role home script has a new cache reference. An idle tab requires a refresh or reload.
+
+The corrected code passed 52 isolated dashboard scenarios, all eight continuous changes, eight denials and 48 additional timing, identity and error tests. Checks on 64 operating pictures found no writes or lifecycle sweeps. Keep all ten assigned accounts and deny implicit access to both unassigned accounts. The public v3.290 site still matches its verified release. These tests do not establish signed-in acceptance or a live access change.
+
+Verify this exact revision before freeze and protected promotion. Retain the separate daily inventory rollback and all restricted exceptions. On 14 December at 09:12 CST the active USD 1,495 Wix plan and attached unchecked required agreement matched the approved policy. No orders, confirmations, intake submissions or connected live Stripe payment intents since 8 December were observed. No payment, access change, file disposition, report issue or customer contact occurred.
+
+## 13 December 2026 17:31 CST — SalCAPA™ v3.291 combined source candidate
+
+Marc directed removal of implicit assessment access for both unassigned Protected Members. Preserve the ten explicitly assigned accounts and their existing mappings. The recovered result from the original #1494 execution showed 12 active accounts, ten assigned, two unassigned and zero invalid mappings. One unassigned account belongs to an organization with one assessment. The counts establish possible visibility only. The final job comparison failed in [run 49171360521](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49171360521). Retain that failure separately from the matched Azure result recorded below. Do not repeat the query.
+
+Marc approved both exact revisions. Each passed all ten PR checks. [#1491](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1491) at `62ae586e834a6ec2909e947e25fab339e174ec73` merged as `4b89d00977452af677342394ed4104da5011f9a8`. [#1495](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1495) at `7082706c806ce34815d7c2cb4048f37da66c75d1` merged as `416c8359e911909e23b989bcf42a925d58c4908b`. All nine combined files match the verified union. Four earlier push checks were cancelled when the combined revision arrived. Verify the combined checks directly. This candidate changes the version, application script cache reference and continuity records only.
+
+The combined code requires explicit assignments for Protected Member assessment access, counts only visible threads and reconciles retained Wix originals in quarantine inventory. Preserve staff scope, organization-wide communications, individual holds and restricted exceptions. Never infer a malware result or an assignment from inventory totals.
+
+The live baseline remains v3.290 at `0f4a69c7ac189a4bbd338aa85548b910086f6f97`, image `salcapadevb48224acr.azurecr.io/salcapa@sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7`. Keep this image for application and five-minute worker rollback. Freeze the verified candidate only after exact review, publish one immutable image and verify the registry digest. Check the app and knowledge worker, five-minute scanner and screened transfer for paid Wix orders. Check for paid orders before and after the transition. For the separate daily inventory job preserve its own rollback image `sha256:715a9e3b74d981226749af04589e2730f3c44359066392cc8fcf16f78e477b44`. Verify its next scheduled comparison and retain any unexplained exceptions.
+
+Verify My work and staff workspace links, My assessment in an authorized Protected Member session, exclusion of staff links, assigned and unassigned scope, and anonymous denial. The first genuine paid journey remains a separate acceptance step. Retain the original rollout clock, #1480 and other holds, L1A-10 and the closed direct SalCAPA™ checkout. No production setting, assignment, upload, payment or report issue changes in this source step.
+
 ## 13 December 2026 15:16 CST — Protected Member assignment and dashboard check
 
 Marc approved #1490 at `35bfd50a309a75127612665a9cafe56406953ada`. It merged at `29953fb62d350ea735fae6aa4ed57653fdca5bdb` with the reviewed handoff as the only changed file. All nine review and five post-merge workflows passed. v3.290 and the verified Wix transfer remain live. Preserve the image and v3.289 rollback identities below. No new production or access change is included in this record.

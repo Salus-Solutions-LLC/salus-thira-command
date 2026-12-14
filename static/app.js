@@ -664,10 +664,29 @@ async function governance(){
 async function scopeDecision(id,decision){const reason=prompt(`${decision} scope change — optional decision note:`)||'';await api(`/api/scope-changes/${id}/decision`,{method:'POST',body:JSON.stringify({decision,reason})});render();}
 
 async function renderAssessmentSelector(){
-  const host=document.querySelector('.topbar'); if(!host)return; const rows=await api('/api/assessments');
+  if(!document.querySelector('.topbar'))return;
+  const session=accessState, view=currentView, user=currentUser, role=currentRole;
+  const rows=await api('/api/assessments');
+  if(session!==accessState || view!==currentView || role!==currentRole || user!==currentUser)return;
+  applyAssessmentOptions(rows);
+}
+
+function clearMemberAssessment(){
+  const picker=document.getElementById('assessment-select');
+  if(picker){
+    picker.disabled=true;
+    picker.innerHTML='';
+    picker.onchange=null;
+  }
+  activeAssessmentId=null;
+  localStorage.removeItem('salus_assessment_id');
+}
+
+function applyAssessmentOptions(rows, preferred=activeAssessmentId){
   let sel=document.querySelector('#assessment-select'); if(!sel){sel=document.createElement('select');sel.id='assessment-select';sel.setAttribute('aria-label','Active assessment'); const box=document.querySelector('#identity-box'); if(box)box.insertBefore(sel,box.firstChild);}
-  if(rows.length&&!rows.some(x=>x.id===activeAssessmentId)){activeAssessmentId=rows[0].id;localStorage.setItem('salus_assessment_id',String(activeAssessmentId));}
-  if(!rows.length)activeAssessmentId=null;
+  activeAssessmentId=rows.some(x=>x.id===preferred)?preferred:(rows[0]?.id??null);
+  if(activeAssessmentId!==null)localStorage.setItem('salus_assessment_id',String(activeAssessmentId));
+  else localStorage.removeItem('salus_assessment_id');
   sel.innerHTML=rows.length?rows.map(a=>`<option value="${a.id}" data-status="${esc(a.status)}" ${a.id===activeAssessmentId?'selected':''}>${esc(a.organization)} — ${esc(a.name)}</option>`).join(''):'<option>No assessments</option>';
   sel.disabled=!rows.length; sel.onchange=e=>{activeAssessmentId=Number(e.target.value);localStorage.setItem('salus_assessment_id',String(activeAssessmentId));editingRecord=null;render();};
 }

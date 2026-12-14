@@ -1,33 +1,55 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 13 December 2026 13:47 CST
+last_verified_at: 14 December 2026 09:17 CST
 current_frozen_release: v3.290
 current_frozen_commit: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
 active_development_branch: development/salcapa-platform
-current_development_head: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
+current_development_head: 416c8359e911909e23b989bcf42a925d58c4908b
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: protected_member_and_salus_personnel_dashboard_v3290_immutable_image_publication
-last_completed_increment: v3290_source_merged_and_release_guard_verified
-candidate_release: v3.290
-validation_pr: 1484
-validation_branch: codex/dashboard-workspaces-v3290-20261213
+active_increment: member_assignment_refresh_and_wix_inventory_v3291
+last_completed_increment: member_scope_and_quarantine_inventory_merged_and_combined_files_verified
+candidate_release: v3.291
+validation_pr: 1496
+validation_branch: codex/member-assignments-wix-inventory-v3291-20261213
 validation_base: development/salcapa-platform
-validation_head: 33549744a00b1f3746fd53096578308c5b9bfeb0
-validation_gate_state: controlled_validation_in_progress
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: multiple_starting_points_hide_each_roles_next_action_and_staff_workspaces
-repair_head: 33549744a00b1f3746fd53096578308c5b9bfeb0
-repair_summary: one_role_specific_home_with_next_action_and_existing_staff_workspace_links
-genuine_blockers: v3290_registry_deployment_transfer_signed_in_dashboard_and_first_paid_buyer_unverified
-next_authorized_step: verify_source_checks_and_exact_image_approval_then_publish_and_read_back_registry_digest
-deployed_demo_release: v3.289
-deployed_demo_state: v3289_app_both_workers_and_wix_screened_transfer_verified
+validation_head: pending
+validation_gate_state: local_verified_github_pending
+failed_workflows: protected_assignment_check_49171360521_final_comparison_failed_counts_recovered
+first_root_failing_gate: member_assignment_check_job_after
+root_cause: unassigned_access_stale_member_selector_and_missing_wix_inventory_rows
+repair_head: 416c8359e911909e23b989bcf42a925d58c4908b
+repair_summary: use_explicit_assignments_refresh_visible_assessments_with_their_cards_and_reconcile_wix_inventory
+genuine_blockers: v3291_freeze_image_app_workers_wix_transfer_daily_inventory_member_and_first_paid_journey_pending
+next_authorized_step: verify_combined_checks_and_obtain_exact_source_review_before_release
+deployed_demo_release: v3.290
+deployed_demo_state: v3290_app_knowledge_worker_scan_worker_and_wix_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 14 December 2026 09:17 CST — Refresh assessment access on an open Protected Member dashboard
+
+The first isolated tests opened a fresh page after each assignment change. A continuous session exposed a separate defect in the earlier #1496 draft. The server denied every removed assessment, but the home page still showed its name, status and selection on all eight refreshes after removal or replacement. The earlier draft at b545ee7026da2e552ca6fd4e776d70b6a87df901 is superseded for review.
+
+The revised v3.291 candidate uses the same permitted assessment IDs as the current operating picture. It returns only ID, organization, name and status for the member selector. Refresh clears the old selection and saved ID before awaiting the result. Only the current user, role, session, view and request can restore the selection. A failed or inconsistent result leaves the details cleared and offers a retry. This avoids a second assessment listing and its overdue lifecycle sweep. The role home script has a new cache reference. An idle tab requires a refresh or reload.
+
+The corrected code passed 52 isolated dashboard scenarios, all eight continuous changes, eight denials and 48 additional timing, identity and error tests. Checks on 64 operating pictures found no writes or lifecycle sweeps. Keep all ten assigned accounts and deny implicit access to both unassigned accounts. The public v3.290 site still matches its verified release. These tests do not establish signed-in acceptance or a live access change.
+
+Verify this exact revision before freeze and protected promotion. Retain the separate daily inventory rollback and all restricted exceptions. On 14 December at 09:12 CST the active USD 1,495 Wix plan and attached unchecked required agreement matched the approved policy. No orders, confirmations, intake submissions or connected live Stripe payment intents since 8 December were observed. No payment, access change, file disposition, report issue or customer contact occurred.
+
+## 13 December 2026 17:31 CST — SalCAPA™ v3.291 combined source candidate
+
+Marc directed removal of implicit assessment access for both unassigned Protected Members. Preserve the ten explicitly assigned accounts and their existing mappings. The recovered result from the original #1494 execution showed 12 active accounts, ten assigned, two unassigned and zero invalid mappings. One unassigned account belongs to an organization with one assessment. The counts establish possible visibility only. The final job comparison failed in [run 49171360521](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49171360521). Retain that failure separately from the matched Azure result recorded below. Do not repeat the query.
+
+Marc approved both exact revisions. Each passed all ten PR checks. [#1491](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1491) at `62ae586e834a6ec2909e947e25fab339e174ec73` merged as `4b89d00977452af677342394ed4104da5011f9a8`. [#1495](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1495) at `7082706c806ce34815d7c2cb4048f37da66c75d1` merged as `416c8359e911909e23b989bcf42a925d58c4908b`. All nine combined files match the verified union. Four earlier push checks were cancelled when the combined revision arrived. Verify the combined checks directly. This candidate changes the version, application script cache reference and continuity records only.
+
+The combined code requires explicit assignments for Protected Member assessment access, counts only visible threads and reconciles retained Wix originals in quarantine inventory. Preserve staff scope, organization-wide communications, individual holds and restricted exceptions. Never infer a malware result or an assignment from inventory totals.
+
+The live baseline remains v3.290 at `0f4a69c7ac189a4bbd338aa85548b910086f6f97`, image `salcapadevb48224acr.azurecr.io/salcapa@sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7`. Keep this image for application and five-minute worker rollback. Freeze the verified candidate only after exact review, publish one immutable image and verify the registry digest. Check the app and knowledge worker, five-minute scanner and screened transfer for paid Wix orders. Check for paid orders before and after the transition. For the separate daily inventory job preserve its own rollback image `sha256:715a9e3b74d981226749af04589e2730f3c44359066392cc8fcf16f78e477b44`. Verify its next scheduled comparison and retain any unexplained exceptions.
+
+Verify My work and staff workspace links, My assessment in an authorized Protected Member session, exclusion of staff links, assigned and unassigned scope, and anonymous denial. The first genuine paid journey remains a separate acceptance step. Retain the original rollout clock, #1480 and other holds, L1A-10 and the closed direct SalCAPA™ checkout. No production setting, assignment, upload, payment or report issue changes in this source step.
 
 ## 13 December 2026 13:47 CST — Dashboard v3.290 image candidate
 

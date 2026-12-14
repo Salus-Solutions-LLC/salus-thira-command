@@ -113,6 +113,11 @@ class MemberAssignmentScope(unittest.TestCase):
                 self.assertEqual(err.exception.args[0], 403)
         home = self.app["salcapa_common_operating_picture"](user)
         self.assertEqual("workspace_links" in home["workspace"], not member)
+        if member:
+            summary = [{k: row[k] for k in ("id", "organization", "name", "status")} for row in rows]
+            self.assertEqual(home["see"]["member_assessments"], summary)
+        else:
+            self.assertNotIn("member_assessments", home["see"])
         threads = home["coordinate"]["threads"]
         for block in (threads, home["see"]["deliverables"]):
             self.assertEqual(sorted(row["assessment_id"] for row in block), expected)
