@@ -1,3 +1,11 @@
+## 14 December 2026 — Intelligence & Research Library weekly W17
+
+14 December 2026, 09:10 CST weekly start. All 30 disciplines searched. Of 248 areas, 248 have tentative links and none meets the full review standard. Of 7,440 combinations, 2,373 have partial leads and 5,067 await attributable results. Zero complete, zero classified solely blocked, zero justified exclusions. W16’s 203 open items received individual follow-ups. 14 now have possible links across routes. Keep all 203 open until relevance checks. This fresh matrix is separate from cumulative coverage.
+
+At 416c8359e911909e23b989bcf42a925d58c4908b the register has 15,028 unique addresses. W17 proposes 2,336 additional Unvetted Candidate addresses (17,364 combined). Zero recorded changes, supersessions or confirmed losses. Publication and human qualification are separate.
+
+[W17 evidence and continuation](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#authority-records-w17). Preserve W16 and earlier evidence. Reconcile the 203 outstanding items first, then unresolved local, language, regional and independent comparisons without skipping the next weekly pass. SAL-D140 requires a stable base, allowlisted changes, clean checks and merge readback before counting additions as merged. No protected execution, change to readers or holds, connector activation, release or deployment.
+
 ## 13 December 2026 15:16 CST — Protected Member assignment and dashboard check
 
 Marc approved #1490 at `35bfd50a309a75127612665a9cafe56406953ada`. It merged at `29953fb62d350ea735fae6aa4ed57653fdca5bdb` with the reviewed handoff as the only changed file. All nine review and five post-merge workflows passed. v3.290 and the verified Wix transfer remain live. Preserve the image and v3.289 rollback identities below. No new production or access change is included in this record.
