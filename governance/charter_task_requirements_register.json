@@ -9,7 +9,7 @@
     "AGENTS.md"
   ],
   "sources": {
-    "AGENTS.md": "ac28d5aaeeec6a87795172c69a1bdd7ffa9579845e7c7a6421ece6429c4ce6b1",
+    "AGENTS.md": "600234d51735c9420653b31b747a3371afe5959a358009bcf0e72b5f3fe80035",
     "APPROVED_ARTIFACTS.md": "01ccc3e6faf59db1600af1194bb625c1295c540adb58ab1b2c9605fe00b3d065",
     "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "c68d4f5b36b675431574332cdf519d8025188945cd4f778c1a12d79c7aca8641",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
@@ -17,9 +17,9 @@
     "SALUS_ASSESSMENT_REPORT_PURPOSE_AND_EDITORIAL_STANDARD.md": "918967ad5bf2a7c3657631ec175ace57f7ad28f7c1dc84ed37a17387acd997aa",
     "SALUS_ASSESSMENT_REVIEW_HISTORY_STANDARD.md": "647b6dbf3bf03242c3dcad648989bd4bf9627d1acea282557f8ce87773b55961",
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
-    "SALUS_CHAT_STARTUP_PROTOCOL.md": "8f8c9c6377652e8bd802b06943858cc27afb2c0d2057bc89209f402f6e89c4da",
+    "SALUS_CHAT_STARTUP_PROTOCOL.md": "f28dcfcfa77547a2d96642e4e734e5da3a6025e5c1373463a3545f037b96b052",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "8752a8a1f1dc5a13514d0da8992fb8241bb964e40c98f3a34ff0eca1d4078b85",
-    "SALUS_DECISION_REGISTER.md": "d55f428dd26b67bc4c200d8db361caf4e86809843b71c5a7d2d1ce290d024ac6",
+    "SALUS_DECISION_REGISTER.md": "2f3eb983cbb85e724bcf664265dd22fa79b7260eff113c0ba5c948e752b6fa79",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "93c306729dffe3d18d19157be16c8dfb82b4963caa1c84b1012e1da07f04a917",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -33,7 +33,7 @@
     "SALUS_OSINT_SOURCES_LIBRARY.md": "edc4e5f91889aa8dc668a4a87a2f4e1f54d17b0448798ae665f6802c57c204e2",
     "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "a2b9a6fb3aefaa90cb8c64802cb17bf142a7c86c550b8e412e596b3186e09b6b",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "74ccf2597f2433314a15a5b90f3f68d84c3c31e0659c76c975833d11d5fb8d45",
-    "SALUS_PROGRAM_CHARTER.md": "50e7123ea0ff51ff251a6ae484f35859acff1ca3d792cd1edbc3c782f1f2d0e6",
+    "SALUS_PROGRAM_CHARTER.md": "24c8f5f21bca8e808b8dbd8e865daadeea1f6758bdabab83a02cd410925d3bff",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
     "SALUS_REQUIRED_INFORMATION_AND_LENS_CROSSWALK.md": "e2a6c9f76dd33e291305fec43548ad0021a1cf44d0acaaa87f075bea57eb9409",
     "SALUS_RESEARCH_CAPTURE_AND_KNOWLEDGE_TRANSFER_STANDARD.md": "aa0ae006af695af39c14a5194e3a0568dcc3481eab4ffbf1b2d487c12ef9df19",
@@ -100,11 +100,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-5ac9dc704d5f391d74aedc54",
+      "id": "REQ-89607c691491dfc9eb722487",
       "source": "AGENTS.md",
       "line": 9,
       "section": "Salus agent execution requirements / Required every-task startup checklist",
-      "text_sha256": "c5e6c27404223eb809314e2fa22f3545a229a17d0bad7509441e10b2a4ecdc23",
+      "text_sha256": "c2be9eb59bedd18d0534bee47b7bae92752a839949f5167b630e9db5bcb9f6dd",
       "decision_ids": [
         "SAL-D071",
         "SAL-D079"
@@ -3991,11 +3991,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-b88dc508ce86a0165f978090",
+      "id": "REQ-8ceddc8ac05f6181e0eb4f05",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
       "line": 20,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
-      "text_sha256": "a735838953615f46220117f6b43f59830c909d75ad9fe8ed28ddd38a65e07ea9",
+      "text_sha256": "86fb956651a75bede299d57b703a3d0cb1d86e86cb8c2c60aaf8018f7b017bdf",
       "decision_ids": []
     },
     {
@@ -8421,6 +8421,22 @@
       "line": 415,
       "section": "Salus Solutions — Decision Register / Every-task startup checklist implements PR #1373 — 1 December 2026",
       "text_sha256": "61233cadfd054e0a89c8c24833667ed1eb1a0ac7c6578ef321a7424f32db81ee",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-bfee4d94ba58a66f9ff8b90e",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 418,
+      "section": "Salus Solutions — Decision Register / 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "0a380d653fda55748027057964a3c866f84d0f64bcdeb0e6207707cc7f65a385",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-33ae9a3deda2168fcc44602d",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 420,
+      "section": "Salus Solutions — Decision Register / 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "e66f0e7b99697579b62d3c467fe7f4ce4c821dde8d1342dbff97d890e6215a5a",
       "decision_ids": []
     },
     {
@@ -415583,6 +415599,158 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-88e6302e697c134fa31d0da8",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1345,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "92502f34be1ac593eed9118af799ebe5904213fe3c934b79502bd0ea17bfc9d2",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-4388f7207a068d8cd9d97135",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1347,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "cd1139d85fb32cc83b66d5a20765d3f9ff51c3f17c0e375a0cd05534acb8858b",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-330de19d64e524404936f96b",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1349,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "ef1b8b199eebae024d3297dc10ab5d12fe107b93e2bba0ee2f3d2c3fc8b561e5",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-a6a61f088ff079aa183be738",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1351,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "f937a30aed97ff36f8e571e8edd67f9d045b72ffeef5010bdc9d9682b4bca886",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-3bb83bf21d020fece43bf22a",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1352,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "6faa20174d96c20b1d917737ee4d39e83a5bd0c9a4f92c674385d88cbf90126d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-84453f28b31fbd577f6dd2f3",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1353,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "8a2ded33ce3d5a04c848fddfc42a66d271ddd83c64d5c07816baf8c75851f865",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-60ed1fa57eb15581999477ac",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1354,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "85f1aea90f73c0794854fce2e85756a9be8966fe49f0ee99e04d6ef77e9fd0cc",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-d6aa66bdd61998ef03ea4cbe",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1355,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "53d5c227f46c710af761277c545ec1bc1af6f1d1566773aee576f8e3fe6e86d6",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-13c7e712409fc0f3f3ae51c0",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1356,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "3f6f593141539073c7e92bdc05f63e8a96652eaeb05062f78c79a96a64e563d3",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c659d646970589f15f2245ab",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1357,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "9fc616b9f00d39b85ad7456a18a35e8e594fae941cef20a962620242a7825445",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-ab7bf38828ea07a9bfee0656",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1358,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "f765cc93d178d96b4464c11d8463d1b37ffd73f51e140914bf7de1f7bd9ac405",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-04965eb798a659fa85d1c05a",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1359,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "6448f94d0ab25c816358bbc560739f6e7e0dff850f247823473694612e87f97f",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-a3a7d8e196805a16312e5dfa",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1360,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "1ded7b67b80f213a65537153117d6c780589af75d7d6f7f882949a0cb212a0db",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9caea16ea7e127cd90f342dc",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1361,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "a47fec25948c4358f2c91f259b02d998f7c117810d6d7bdec0f0fd52b76b3aa1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-47d43ea94451fd66bf136efb",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1362,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "17ad6f5b104ac1ce59b4fded2d12020f53820f73d8f29fdb2b883eae55a51d83",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-274a6c164c0e133784511d83",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1363,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "7e2c48557ae90c8e60c3ed141532b74b0c9692d8037ecb3ddfdb312353945f63",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-2152b61fdd320ee2c1498cfc",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1364,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "d85627b1a3a99c7d8af252e8929ad8890a647ba65df964df96512644b524c298",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-f8da6fdc98b6537a7b37df92",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1365,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "c93fefd5939987daf0182f5b86d0fc71ba3bcf76461441525119855569a8d0fd",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-68f2db3a33e67b48d90f96c6",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1367,
+      "section": "Salus Solutions — Master Program Charter / Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
+      "text_sha256": "a8ed67e02dc5d1169d8b61eb84f3a5fd9350e2ae4c7ed76abb2221049dd97fe1",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-e2d28fbef04e7a472669c345",
       "source": "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md",
       "line": 1,
@@ -432164,5 +432332,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "6acf057289d4ca1687e44f8476f97a0728871d99d6c73eb63f81f2d0d6f79830"
+  "register_sha256": "296cab3b1121b1f1b7a739a60e665cff3949b65627a1a832b68119ad67dd4bf9"
 }
