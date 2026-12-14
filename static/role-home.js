@@ -188,23 +188,41 @@ window.SalusHome = (() => {
     return b && !b.closest('[hidden]') && !b.disabled;
   };
 
+  // Never reuse a previous page's assessment labels. One authorized response
+  // supplies both the selector and the home cards, including an empty scope.
+  function applyMemberAssessments(data, preferred) {
+    const rows = data.see.member_assessments;
+    if (!Array.isArray(rows) || rows.some(row=>!id(row?.id) ||
+        typeof row.name !== 'string' || typeof row.organization !== 'string' ||
+        typeof row.status !== 'string')) throw Error();
+    const allowed = new Set(rows.map(row=>row.id));
+    const items = [...data.act.decision_requests, ...data.coordinate.threads,
+      ...data.see.alerts, ...data.see.deliverables];
+    if (allowed.size !== rows.length ||
+        items.some(x=>x.assessment_id != null && !allowed.has(x.assessment_id))) throw Error();
+    applyAssessmentOptions(rows, preferred);
+  }
+
   async function renderHome(help) {
     const host = document.getElementById('content');
     const session = accessState, role = currentRole, user = currentUser, turn = ++ticket;
     const current = () => currentView === 'overview' && turn === ticket && session === accessState &&
       user === currentUser && role === currentRole;
     host.innerHTML = '<p role="status" class="home-message">Checking your work…</p>';
+    const member = members.has(role);
+    const preferred = member ? activeAssessmentId : null;
     try {
-      const d = await api('/api/salcapa/common-operating-picture');
+      if (member) clearMemberAssessment();
+      const d = await api('/api/salcapa/common-operating-picture', {cache:'no-store'});
       if (!current()) return;
       const w = d.workspace;
       if (!valid(w,session) || w.role !== role || w.user !== user ||
           !Array.isArray(d.act?.decision_requests) || !Array.isArray(d.coordinate?.threads) ||
           !Array.isArray(d.see?.alerts) || !Array.isArray(d.see?.deliverables)) throw Error();
+      if (member) applyMemberAssessments(d, preferred);
       workspaceState = w;
       applyWorkspaceNavigation();
       shell('overview');
-      const member = members.has(role);
       const {tasks,waiting,released} = workload(d,role);
       const picker = document.getElementById('assessment-select');
       const options = [...(picker?.options || [])].filter(o=>id(Number(o.value)));
@@ -287,6 +305,7 @@ window.SalusHome = (() => {
       staffLinks.hidden=false;
     } catch(error) {
       if (!current()) return;
+      if (member) clearMemberAssessment();
       if(error?.status===401){accessState=null;workspaceState=null;showLogin('Please sign in again.');return;}
       host.innerHTML='<div role="alert" class="home-message">Your work could not be loaded. <button type="button" class="home-text">Try again</button></div>';
       host.querySelector('button').onclick=()=>setView('overview');

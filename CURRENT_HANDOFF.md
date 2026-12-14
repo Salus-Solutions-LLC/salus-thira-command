@@ -1,3 +1,13 @@
+## 14 December 2026 09:17 CST — Refresh assessment access on an open Protected Member dashboard
+
+The first isolated tests opened a fresh page after each assignment change. A continuous session exposed a separate defect in the earlier #1496 draft. The server denied every removed assessment, but the home page still showed its name, status and selection on all eight refreshes after removal or replacement. The earlier draft at b545ee7026da2e552ca6fd4e776d70b6a87df901 is superseded for review.
+
+The revised v3.291 candidate uses the same permitted assessment IDs as the current operating picture. It returns only ID, organization, name and status for the member selector. Refresh clears the old selection and saved ID before awaiting the result. Only the current user, role, session, view and request can restore the selection. A failed or inconsistent result leaves the details cleared and offers a retry. This avoids a second assessment listing and its overdue lifecycle sweep. The role home script has a new cache reference. An idle tab requires a refresh or reload.
+
+The corrected code passed 52 isolated dashboard scenarios, all eight continuous changes, eight denials and 48 additional timing, identity and error tests. Checks on 64 operating pictures found no writes or lifecycle sweeps. Keep all ten assigned accounts and deny implicit access to both unassigned accounts. The public v3.290 site still matches its verified release. These tests do not establish signed-in acceptance or a live access change.
+
+Verify this exact revision before freeze and protected promotion. Retain the separate daily inventory rollback and all restricted exceptions. On 14 December at 09:12 CST the active USD 1,495 Wix plan and attached unchecked required agreement matched the approved policy. No orders, confirmations, intake submissions or connected live Stripe payment intents since 8 December were observed. No payment, access change, file disposition, report issue or customer contact occurred.
+
 ## 13 December 2026 17:31 CST — SalCAPA™ v3.291 combined source candidate
 
 Marc directed removal of implicit assessment access for both unassigned Protected Members. Preserve the ten explicitly assigned accounts and their existing mappings. The recovered result from the original #1494 execution showed 12 active accounts, ten assigned, two unassigned and zero invalid mappings. One unassigned account belongs to an organization with one assessment. The counts establish possible visibility only. The final job comparison failed in [run 49171360521](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49171360521). Retain that failure separately from the matched Azure result recorded below. Do not repeat the query.

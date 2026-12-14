@@ -4926,7 +4926,15 @@ def salcapa_common_operating_picture(request:Request):
         ops=[dict(r) for r in conn.execute("SELECT * FROM ops_requests WHERE tenant_id=? ORDER BY id DESC LIMIT 20",(tid,))]
         engagements=[dict(r) for r in conn.execute("SELECT * FROM ops_engagements WHERE tenant_id=? ORDER BY id DESC LIMIT 20",(tid,))]
     observations=[]
+    member_display={}
     if protected_member_request(request):
+        # Use the same permitted IDs as the alerts and reports. Listing the
+        # full assessments again would also run the overdue lifecycle sweep.
+        member_display['member_assessments']=[
+            dict(r) for r in conn.execute(
+                f"SELECT id,organization,name,status FROM assessments WHERE tenant_id=? AND id IN ({marks}) ORDER BY id DESC",
+                (tid,)+params)
+        ] if ids else []
         sql="SELECT id,record_key,title,reported_urgency,status,disposition,created_at,updated_at FROM observations WHERE tenant_id=? AND intake_type='Authenticated'"
         p=[tid]
         if role(request)=='Contributor': sql+=' AND created_by=?'; p.append(actor(request))
@@ -4937,7 +4945,7 @@ def salcapa_common_operating_picture(request:Request):
     conn.close()
     pending=sum(1 for item in decisions if item['status']=='Awaiting Decision')
     active_operations=sum(1 for item in ops if item['status'] in {'Requested','Authorized','In Progress'})
-    return {'workspace':salcapa_workspace_contract(request),'protective_readiness':readiness,'metrics':{'qualified_intelligence':len(intel),'priority_actions':len(open_triggers),'pending_member_decisions':pending,'active_operations':active_operations,'stale_evidence':stale,'active_accepted_risks':len(risks)},'see':{'intelligence':intel,'alerts':open_triggers,'accepted_risks':risks,'operations':ops,'engagements':engagements,'deliverables':report_rows,'observations':observations},'coordinate':{'threads':threads},'act':{'decision_requests':decisions},'attention':{'intelligence':intel,'reassessment':open_triggers,'operations':ops}}
+    return {'workspace':salcapa_workspace_contract(request),'protective_readiness':readiness,'metrics':{'qualified_intelligence':len(intel),'priority_actions':len(open_triggers),'pending_member_decisions':pending,'active_operations':active_operations,'stale_evidence':stale,'active_accepted_risks':len(risks)},'see':{**member_display,'intelligence':intel,'alerts':open_triggers,'accepted_risks':risks,'operations':ops,'engagements':engagements,'deliverables':report_rows,'observations':observations},'coordinate':{'threads':threads},'act':{'decision_requests':decisions},'attention':{'intelligence':intel,'reassessment':open_triggers,'operations':ops}}
 
 @app.post('/api/salcapa/coordination/threads')
 def create_cop_thread(p:CopThreadIn,request:Request):
