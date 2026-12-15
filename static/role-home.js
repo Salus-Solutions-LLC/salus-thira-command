@@ -313,7 +313,7 @@ window.SalusHome = (() => {
   }
   function mountWorkChats(host, w, session, current) {
     if (w.work_chats_available !== true || systemMode.auth_mode !== 'oidc' ||
-        !['Assessment Director','System Administrator'].includes(session.role) ||
+        !['Assessment Director','System Administrator','Program Owner'].includes(session.role) ||
         !id(session.tenant_id) || !id(session.user_id)) return;
     const panel = document.createElement('details');
     panel.className = 'home-panel home-chats';

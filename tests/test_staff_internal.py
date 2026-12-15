@@ -172,6 +172,77 @@ class InternalWork(unittest.TestCase):
         self.assertFalse(any(value in log for value in [*keys.values(), self.pin]))
         self.guidance.assert_not_called()
 
+    def configure_owner(self):
+        self.ctx["role"] = "Program Owner"
+        self.con.execute("UPDATE users SET role='Program Owner'")
+        self.con.execute("UPDATE identity_acceptance_events SET mapped_role='Program Owner'")
+        self.con.commit()
+        issuer, subject = digest("test-issuer"), digest("test-subject")
+        pin = digest(f"salus-work-chats-owner-v1|3|5|{issuer}|{subject}")
+        os.environ.update(SALUS_STAFF_CHAT_VAULT_ENABLED="1", SALUS_SECRET_BACKEND="azure_keyvault",
+                          SALUS_STAFF_CHAT_OWNER_3_5=pin)
+        return pin
+
+    def test_owner_only_gets_six_own_shortcuts(self):
+        pin = self.configure_owner()
+        del os.environ["SALUS_STAFF_INTERNAL_3_5"]
+        areas = ("ADVON", "OSINT", "WHITE_PAPERS", "CRISIS_COMMUNICATIONS", "LIBRARY", "ROLLOUT")
+        keys = {f"SALUS_STAFF_CHAT_3_5_{area}": f"00000000-0000-4000-8000-{i:012d}"
+                for i, area in enumerate(areas, 1)}
+        self.secret.side_effect = keys.__getitem__
+        response = self.dashboard()
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("no-store", response.headers["cache-control"])
+        data = response.json()
+        self.assertEqual(set(data), {"tenant_id", "user_id", "chats"})
+        self.assertEqual((data["tenant_id"], data["user_id"]), (3, 5))
+        self.assertEqual(set(data["chats"]), set(areas))
+        for area, url in data["chats"].items():
+            prefix = "https://chatgpt.com/c/" if area == "ADVON" else "codex://threads/"
+            self.assertEqual(url, prefix + keys[f"SALUS_STAFF_CHAT_3_5_{area}"])
+        self.assertEqual(self.secret.call_count, 6)
+        log = str(list(map(tuple, self.con.execute("SELECT * FROM audit_log"))))
+        self.assertIn("work_chats", log)
+        self.assertFalse(any(value in log for value in [*keys.values(), pin]))
+        self.secret.reset_mock()
+        self.enable_ai()
+        os.environ.update(SALUS_STAFF_INTERNAL_AI_3_5="1", SALUS_STAFF_INTERNAL_3_5=self.pin)
+        self.assertEqual(self.load().status_code, 403)
+        self.assertEqual(self.ask().status_code, 403)
+        self.assertEqual(self.dashboard(user_id=7).status_code, 422)
+        self.secret.assert_not_called()
+        self.guidance.assert_not_called()
+
+    def test_owner_requires_separate_pin_and_current_role(self):
+        pin = self.configure_owner()
+        for other in ("", self.pin, "0"*64):
+            with patch.dict(os.environ, SALUS_STAFF_CHAT_OWNER_3_5=other):
+                self.assertEqual(self.dashboard().status_code, 403)
+        for attr in ("report", "member"):
+            with patch.object(self, attr, True):
+                self.assertEqual(self.dashboard().status_code, 403)
+        for key in ("SALUS_STAFF_INTERNAL_ENABLED", "SALUS_STAFF_CHAT_VAULT_ENABLED"):
+            with patch.dict(os.environ, {key: "0"}):
+                self.assertEqual(self.dashboard().status_code, 403)
+        with patch.dict(os.environ, SALUS_STAFF_CHAT_OWNER_3_6=pin):
+            with patch.dict(self.ctx, user_id=6):
+                self.assertEqual(self.dashboard().status_code, 403)
+        self.con.execute("UPDATE identity_acceptance_events SET mapped_role='Assessment Director'")
+        self.con.commit()
+        self.assertEqual(self.dashboard().status_code, 403)
+        self.secret.assert_not_called()
+
+    def test_owner_withdrawal_during_lookup_blocks_all_links(self):
+        self.configure_owner()
+        def revoke(key):
+            os.environ.pop("SALUS_STAFF_CHAT_OWNER_3_5", None)
+            return "00000000-0000-4000-8000-000000000001"
+        self.secret.side_effect = revoke
+        response = self.dashboard()
+        self.assertEqual(response.status_code, 403)
+        self.assertNotIn("codex://", response.text)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM audit_log").fetchone()[0], 0)
+
     def test_dashboard_assignment_and_input_limits(self):
         self.assertEqual(self.dashboard().status_code, 403)
         os.environ.update(SALUS_STAFF_CHAT_VAULT_ENABLED="1", SALUS_SECRET_BACKEND="azure_keyvault")

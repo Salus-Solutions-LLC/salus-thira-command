@@ -4673,7 +4673,7 @@ def salcapa_workspace_contract(request:Request):
     protected_member=current_role in PROTECTED_MEMBER_ROLES
     # The menu hint confers no access and carries no private destinations.
     chat_menu = False
-    if (AUTH_MODE == 'oidc' and current_role in ('Assessment Director', 'System Administrator')
+    if (AUTH_MODE == 'oidc' and current_role in ('Assessment Director', 'System Administrator', 'Program Owner')
             and auth_context(request).get('auth_mode') == 'oidc'):
         from salus_staff_internal import chat_menu_configured
         chat_menu = chat_menu_configured(auth_context(request), request, globals())

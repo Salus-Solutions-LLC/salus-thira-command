@@ -7,11 +7,17 @@ import re
 from salus_research import LEVELS, STAFF
 
 
+def _pin_name(tid, uid, owner):
+    scope = "SALUS_STAFF_CHAT_OWNER" if owner else "SALUS_STAFF_INTERNAL"
+    return f"{scope}_{tid}_{uid}"
+
+
 def chat_menu_configured(ctx, request, env):
     """Present the menu only to an eligible sign-in with a configured binding."""
     tid, uid = ctx.get("tenant_id"), ctx.get("user_id")
+    owner = ctx.get("role") == "Program Owner"
     return (env.get("AUTH_MODE") == "oidc" and env.get("OIDC_PROVIDER_NAME") == "entra"
-            and ctx.get("auth_mode") == "oidc" and ctx.get("role") in STAFF
+            and ctx.get("auth_mode") == "oidc" and (owner or ctx.get("role") in STAFF)
             and ctx.get("clearance") in LEVELS
             and getattr(request.state, "level1a_report_tenant_id", None) is None
             and all(type(v) is int and v > 0 for v in (tid, uid))
@@ -19,7 +25,7 @@ def chat_menu_configured(ctx, request, env):
             and os.getenv("SALUS_STAFF_CHAT_VAULT_ENABLED") == "1"
             and os.getenv("SALUS_SECRET_BACKEND", "").strip().lower()
             in ("azure", "azure_keyvault", "keyvault")
-            and bool(re.fullmatch(r"[0-9a-f]{64}", os.getenv(f"SALUS_STAFF_INTERNAL_{tid}_{uid}", ""))))
+            and bool(re.fullmatch(r"[0-9a-f]{64}", os.getenv(_pin_name(tid, uid, owner), ""))))
 
 
 def internal_ai_enabled(ctx):
@@ -29,14 +35,30 @@ def internal_ai_enabled(ctx):
 
 
 def internal_assignment(conn, ctx, request, env):
+    if ctx.get("role") not in STAFF:
+        raise PermissionError
+    _verify_assignment(conn, ctx, request, env, owner=False)
+
+
+def dashboard_assignment(conn, ctx, request, env):
+    """A named Program Owner can open only their own dashboard shortcuts."""
+    if not chat_menu_configured(ctx, request, env):
+        raise PermissionError
+    if ctx.get("role") == "Program Owner":
+        _verify_assignment(conn, ctx, request, env, owner=True)
+    else:
+        internal_assignment(conn, ctx, request, env)
+
+
+def _verify_assignment(conn, ctx, request, env, *, owner):
     tid, uid = ctx.get("tenant_id"), ctx.get("user_id")
     if (os.getenv("SALUS_STAFF_INTERNAL_ENABLED") != "1"
             or env.get("AUTH_MODE") != "oidc" or ctx.get("auth_mode") != "oidc"
             or env.get("OIDC_PROVIDER_NAME") != "entra"
             or any(type(v) is not int or v <= 0 for v in (tid, uid))
-            or ctx.get("role") not in STAFF or ctx.get("clearance") not in LEVELS):
+            or ctx.get("clearance") not in LEVELS):
         raise PermissionError
-    pin = os.getenv(f"SALUS_STAFF_INTERNAL_{tid}_{uid}", "")
+    pin = os.getenv(_pin_name(tid, uid, owner), "")
     token = request.cookies.get("salus_session", "")
     if not token or not re.fullmatch(r"[0-9a-f]{64}", pin):
         raise PermissionError
@@ -65,6 +87,7 @@ def internal_assignment(conn, ctx, request, env):
     if (not row["external_subject"] or not re.fullmatch(r"[0-9a-f]{64}", issuer or "")
             or env["_hash_token"](row["external_subject"]) != subject):
         raise PermissionError
-    binding = f"salus-internal-v1|{tid}|{uid}|{issuer}|{subject}"
+    purpose = "salus-work-chats-owner-v1" if owner else "salus-internal-v1"
+    binding = f"{purpose}|{tid}|{uid}|{issuer}|{subject}"
     if not hmac.compare_digest(pin, hashlib.sha256(binding.encode("ascii")).hexdigest()):
         raise PermissionError

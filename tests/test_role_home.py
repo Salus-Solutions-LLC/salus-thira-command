@@ -97,6 +97,16 @@ def test_private_chat_menu_is_a_hint_for_the_configured_account_only(monkeypatch
         assert "codex://" not in str(home) and "chatgpt.com" not in str(home)
     for change in [{"user_id":6},{"tenant_id":4},{"clearance":"Unknown"},{"auth_mode":"session"}]:
         assert "work_chats_available" not in workspace(Identity(identity, **change))
+    monkeypatch.delenv("SALUS_STAFF_INTERNAL_3_5")
+    monkeypatch.setenv("SALUS_STAFF_CHAT_OWNER_3_5", "a" * 64)
+    for role in STAFF | MEMBERS:
+        home = workspace(Identity(identity, role=role))
+        assert ("work_chats_available" in home) == (role == "Program Owner")
+        assert "codex://" not in str(home) and "chatgpt.com" not in str(home)
+    for change in [{"user_id": 6}, {"tenant_id": 4}, {"auth_mode": "session"}]:
+        assert "work_chats_available" not in workspace(Identity(identity, role="Program Owner", **change))
+    monkeypatch.delenv("SALUS_STAFF_CHAT_OWNER_3_5")
+    monkeypatch.setenv("SALUS_STAFF_INTERNAL_3_5", "0" * 64)
     identity.state = SimpleNamespace(level1a_report_tenant_id=99)
     assert "work_chats_available" not in workspace(identity)
     identity.state = SimpleNamespace()

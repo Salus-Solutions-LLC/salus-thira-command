@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from salus_research import assigned, chat_links
 from salus_staff_reference import REFERENCE
-from salus_staff_internal import internal_assignment, internal_ai_enabled, chat_menu_configured
+from salus_staff_internal import internal_assignment, internal_ai_enabled, dashboard_assignment
 
 AREAS = {
     "work": "organizing a professional assessment task",
@@ -109,11 +109,10 @@ def register_staff_assistant(app, env):
         conn = env["db"]()
         try:
             ctx = identity(request)
-            internal_assignment(conn, ctx, request, env)
             dashboard = request.headers.get("x-salus-work-chats") == "1"
+            authorize = dashboard_assignment if dashboard else internal_assignment
+            authorize(conn, ctx, request, env)
             if dashboard:
-                if not chat_menu_configured(ctx, request, env):
-                    raise PermissionError
                 # A dashboard request has no case scope or AI dependency.
                 links = chat_links(ctx, dashboard=True)
             else:
@@ -121,9 +120,7 @@ def register_staff_assistant(app, env):
                          if os.getenv("SALUS_STAFF_CHAT_VAULT_ENABLED") == "1" else {})
                 assistant = catalog(ctx) if internal_ai_enabled(ctx) else None
             # Vault calls can take time. Recheck the assignment before disclosing any route.
-            internal_assignment(conn, ctx, request, env)
-            if dashboard and not chat_menu_configured(ctx, request, env):
-                raise PermissionError
+            authorize(conn, ctx, request, env)
             env["audit"](conn, "STAFF_INTERNAL_VIEW", "staff_internal", ctx["user_id"],
                          "work_chats" if dashboard else "general", ctx["username"], tenant_override=ctx["tenant_id"])
             conn.commit()

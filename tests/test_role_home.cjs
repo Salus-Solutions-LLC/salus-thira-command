@@ -298,6 +298,20 @@ function testWorkChats(){
   assert.equal(read({OSINT:desktop,LIBRARY:desktop}).length,0);
   assert.equal(read({ADVON:web,LIBRARY:desktop}).length,2);
 }
+function testChatVisibility() {
+  const ctx={window:{}, URL, systemMode:{auth_mode:'oidc'}, document:{
+    createElement:()=>({querySelector:()=>({}),addEventListener:()=>{}})
+  }};
+  const marker='return {navigation,renderHome,';
+  vm.runInNewContext(source.replace(marker,'return {mountWorkChats,navigation,renderHome,'),ctx);
+  for(const role of [...members,...staff])for(const flag of [false,true]) {
+    const session={user_id:5,tenant_id:3,role};
+    let shown=false;
+    ctx.window.SalusHome.mountWorkChats({prepend(){shown=true;}},{work_chats_available:flag},session,()=>true);
+    assert.equal(shown,flag && ['Assessment Director','System Administrator','Program Owner'].includes(role));
+  }
+}
+testChatVisibility();
 testWorkChats();
 
 testRoles();
