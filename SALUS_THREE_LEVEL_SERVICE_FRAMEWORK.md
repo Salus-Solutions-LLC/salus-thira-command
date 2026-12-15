@@ -5,7 +5,7 @@
 
 ## Continuous strategic alignment at all levels [SALUS-ALIGN-001]
 
-Screen all six Countershift themes at each level within authorized scope. At Level 1 record dependencies, reported practices, evidence limits and priorities. At Level 2 corroborate material gaps with the responsible staff and provider records. At Level 3 verify critical dependencies and performance through authorized observation or equivalent current evidence. Never promise a test or assurance beyond the engagement. Carry unknowns and unresolved exposure into the single integrated SalCAPA™ assessment. Earlier four-report language describes internal analytical work only where consistent with SALUS-ASSESSMENT-SINGLE-REPORT-001.
+At each level select guidance for the actual risk within authorized scope. Apply relevant Countershift themes only to a material cyber dependency. Keep other hazards under their own methods. At Level 1 record dependencies, reported practices, evidence limits and priorities. At Level 2 corroborate material gaps with the responsible staff and provider records. At Level 3 verify critical dependencies and performance through authorized observation or equivalent current evidence. Never promise a test or assurance beyond the engagement. Carry unknowns and unresolved exposure into the single integrated SalCAPA™ assessment. Earlier four-report language describes internal analytical work only where consistent with SALUS-ASSESSMENT-SINGLE-REPORT-001.
 
 ## Governing distinction
 

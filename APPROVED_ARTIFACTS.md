@@ -2,7 +2,7 @@
 
 ## SALUS-ALIGN-001 — Portfolio review controls
 
-On governed promotion the Program Charter controls. Apply the Countershift section of SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md through SALUS_DECISION_RECORD_WORKSHEET.md, the startup protocol and research coverage standard. These are internal process controls. No customer master, software release, security designation or live implementation is approved by this entry.
+On governed promotion the Program Charter controls. For material cyber exposure only, apply the Countershift section of SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md through SALUS_DECISION_RECORD_WORKSHEET.md, the startup protocol and research coverage standard. These are internal process controls. No customer master, software release, security designation or live implementation is approved by this entry.
 
 
 ## 8 December 2026 — Published Wix Level 1A offer; acceptance pending

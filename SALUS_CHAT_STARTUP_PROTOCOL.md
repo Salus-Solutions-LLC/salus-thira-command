@@ -2,7 +2,7 @@
 
 ## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
 
-At startup and resumption check the current Charter, scope, last alignment decision, relevant new guidance and previously open actions. Assign affected portfolio rows from SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record the essential task, source version, owner, deadline and applicability of all six Countershift themes in the existing task record. For unchanged work reference current evidence and verify it still applies. For unrelated work record a brief scoped reason. Do not reopen held projects.
+At startup and resumption check the current Charter, scope, last alignment decision, relevant new guidance and previously open actions. Assign affected portfolio rows from SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record the essential task, source version, owner, deadline and discipline and material exposure in the existing task record. For unchanged work reference current evidence and verify it still applies. Use Countershift only for identified cyber dependencies. Separate mixed work. For no cyber link record one reason and skip the themes. For uncertain links assign a follow-up without claiming coverage. Do not reopen held projects.
 
 At change, handoff and closeout use SALUS_DECISION_RECORD_WORKSHEET.md. Reconcile related product versions, staff and customer materials, provider dependencies and operational proof. Carry open gaps, contrary evidence, dates and next owner forward. Verify both outcomes before claiming success. Preserve the original clock, acceptance gates and SAL-D155 lesson.
 

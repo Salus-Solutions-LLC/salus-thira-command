@@ -9,7 +9,7 @@ Salus adds value by actively finding decision-changing information the Protected
 
 ## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
 
-In the existing weekly discovery and task-specific reviews, compare the last reviewed publication with the issuing authority's current edition. Start with the FBI campaign and linked implementation guides in SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record change or no change, access limits, source date, affected decisions and next review. A failed retrieval is unknown. Assess regional and sector fit, contrary guidance and professional duties. Send material warnings promptly through the existing authorized escalation route. Track receipt and reassessment. Update superseded advice and identify affected versions without modifying issued originals. Discovery never grants source qualification or execution authority.
+In the existing weekly discovery and task-specific reviews, compare the last reviewed publication with the issuing authority's current edition. Choose guidance for the actual hazard. For applicable cyber exposures start with the FBI campaign and linked implementation guides in SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record change or no change, access limits, source date, affected decisions and next review. A failed retrieval is unknown. Assess regional and sector fit, contrary guidance and professional duties. Send material warnings promptly through the existing authorized escalation route. Track receipt and reassessment. Update superseded advice and identify affected versions without modifying issued originals. Discovery never grants source qualification or execution authority.
 
 ## Research design and coverage record
 

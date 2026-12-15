@@ -2,7 +2,7 @@
 
 ## SALUS-ALIGN-001 — Anticipatory security and continuous strategic alignment
 
-Directed by Marc on 14 December 2026. Effective upon governed promotion. Apply the Charter requirement across every Salus product, service and internal operation, beginning with FBI Countershift. Use existing research, decision, assurance and learning records. Verify protection and essential service performance separately. Product adoption, source qualification, release, risk acceptance and public claims require their own evidence and authority.
+Directed by Marc on 14 December 2026. Effective upon governed promotion. Apply the Charter requirement across every Salus product, service and internal operation, using discipline-specific guidance. Marc clarified that FBI Countershift applies only to material cyber exposure. Separate mixed work and omit unrelated themes. Use existing research, decision, assurance and learning records. Verify protection and essential service performance separately. Product adoption, source qualification, release, risk acceptance and public claims require their own evidence and authority.
 
 
 ## SALUS-RESEARCH-30-001 — Intelligence and research coverage

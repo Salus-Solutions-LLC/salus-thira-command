@@ -47,7 +47,7 @@ class StrategicAlignment(unittest.TestCase):
             self.assertEqual(len(row), 3)
             self.assertTrue(all(row))
         form = read("SALUS_DECISION_RECORD_WORKSHEET.md")
-        for term in ("Six dispositions", "protection verified", "ordinary task repeated",
+        for term in ("Cyber themes only", "protection verified", "ordinary task repeated",
                      "Protection target", "Essential task target", "residual risk"):
             self.assertIn(term, form)
 
@@ -58,3 +58,21 @@ class StrategicAlignment(unittest.TestCase):
                      "SALUS_THREE_LEVEL_SERVICE_FRAMEWORK", "SALUS_DECISION_RECORD_WORKSHEET",
                      "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK"):
             self.assertIn("SALUS-ALIGN-001", read(name + ".md"), name)
+
+    def test_countershift_scope(self):
+        charter = read("SALUS_PROGRAM_CHARTER.md")
+        self.assertIn("only to a material cyber exposure", charter)
+        self.assertIn("without a Countershift checklist", charter)
+        form = read("SALUS_DECISION_RECORD_WORKSHEET.md")
+        self.assertIn("skip the cyber row", form)
+        self.assertIn("Separate the noncyber portion", form)
+        for name in ("SALUS_CHAT_STARTUP_PROTOCOL", "SALUS_THREE_LEVEL_SERVICE_FRAMEWORK"):
+            self.assertNotIn("all six Countershift themes", read(name + ".md"))
+        for row in self.rows:
+            self.assertFalse(row[1][0].isdigit(), row[0])
+
+    def test_coverage_boundaries(self):
+        crosswalk = read("SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md")
+        self.assertIn("applicable cyber cases only", crosswalk)
+        self.assertIn("no applicable cases without a percentage", crosswalk)
+        self.assertIn("Do not infer a cyber incident", crosswalk)

@@ -86,9 +86,10 @@ Use the existing decision ID. Reference shared evidence once. Omit sensitive det
 |---|---|
 | Scope and change | Portfolio rows, exact editions and locations, normal essential task, service owner, alternate, providers, dependency limits, change since prior review and next check date |
 | Evidence and fit | Issuer, title, link, date/version, portion, qualification, contrary evidence, applicable duties and actual local consequence |
-| Six dispositions | For each of 1 speed, 2 machine access, 3 software, 4 AI, 5 people and 6 continuity record adopt/adapt/defer/reject/inapplicable or pending. Give the reason, proof, reviewer and trigger to reconsider. |
+| Applicability | Identify discipline and guidance. For cyber or mixed work trace technology → cyber event → operational consequence. Separate the noncyber portion. For no cyber link give one reason and skip the cyber row. For uncertainty record missing proof, owner and review date. |
+| Cyber themes only | For relevant themes only (speed, machine identities, software, AI, digital access and cyber continuity) record adopt/adapt/defer/reject or pending. Give the reason, proof, reviewer and trigger to reconsider. |
 | Open action | Condition, immediate safe alternative, options, expected benefit, cost, authority, accountable owner, due date, escalation, reversal and retest |
-| Timed observation | Warning, capable responder reached, decision, protection applied, protection verified and ordinary task repeated. Record actual dates, times, zone and elapsed intervals. Identify simulation versus observation and explain missing times. |
+| Timed observation where relevant | Warning, capable responder reached, decision, protection applied, protection verified and ordinary task repeated. Record actual dates, times, zone and elapsed intervals. Identify simulation versus observation and explain missing times. |
 | Independent outcomes | Protection target, observed result and evidence. Essential task target, observed result and evidence. Identify every untested dependency, affected group and residual risk. |
 | Disposition | Reviewer, decision authority, scope accepted, remaining limits, linked corrections, next review, verified lesson reuse and downstream editions reconciled |
 
