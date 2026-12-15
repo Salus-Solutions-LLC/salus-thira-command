@@ -146,6 +146,76 @@ class InternalWork(unittest.TestCase):
         self.assertNotIn(self.pin, str(data))
         self.guidance.assert_not_called()
 
+    def dashboard(self, **body):
+        return self.client.post("/api/staff/internal-work", json=body, headers={"X-Salus-Work-Chats":"1"})
+
+    def test_dashboard_six_private_links_only(self):
+        self.enable_ai()
+        os.environ.update(SALUS_STAFF_CHAT_VAULT_ENABLED="1", SALUS_STAFF_INTERNAL_AI_3_5="1")
+        areas = ["ROLLOUT", "OSINT", "LIBRARY", "ADVON", "WHITE_PAPERS", "CRISIS_COMMUNICATIONS"]
+        keys = {f"SALUS_STAFF_CHAT_3_5_{area}": f"00000000-0000-4000-8000-{i:012d}"
+                for i, area in enumerate(areas, 1)}
+        self.secret.side_effect = keys.__getitem__
+        response = self.dashboard()
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("no-store", response.headers["cache-control"])
+        data = response.json()
+        self.assertEqual(set(data), {"tenant_id","user_id","chats"})
+        self.assertEqual((data["tenant_id"],data["user_id"]),(3,5))
+        self.assertEqual(set(data["chats"]), set(areas))
+        for name, url in data["chats"].items():
+            prefix = "https://chatgpt.com/c/" if name == "ADVON" else "codex://threads/"
+            self.assertEqual(url, prefix + keys["SALUS_STAFF_CHAT_3_5_" + name])
+        self.assertEqual(self.secret.call_count, 6)
+        log = str(list(map(tuple, self.con.execute("SELECT * FROM audit_log"))))
+        self.assertIn("work_chats", log)
+        self.assertFalse(any(value in log for value in [*keys.values(), self.pin]))
+        self.guidance.assert_not_called()
+
+    def test_dashboard_assignment_and_input_limits(self):
+        self.assertEqual(self.dashboard().status_code, 403)
+        os.environ.update(SALUS_STAFF_CHAT_VAULT_ENABLED="1", SALUS_SECRET_BACKEND="azure_keyvault")
+        for body in [{"tenant_id":3},{"user_id":5},{"assessment_id":1},{"url":"https://example.invalid/"}]:
+            self.assertEqual(self.dashboard(**body).status_code, 422)
+        for attr in ["member","report"]:
+            with patch.object(self, attr, True):
+                self.assertEqual(self.dashboard().status_code, 403)
+        with patch.dict(self.ctx, role="Program Owner"):
+            self.assertEqual(self.dashboard().status_code, 403)
+        with patch.dict(self.ctx, tenant_id=1):
+            self.assertEqual(self.dashboard().status_code, 403)
+        with patch.dict(os.environ, SALUS_SECRET_BACKEND="env"):
+            self.assertEqual(self.dashboard().status_code, 403)
+        self.client.cookies.clear()
+        self.assertEqual(self.dashboard().status_code, 403)
+        self.secret.assert_not_called()
+
+    def test_dashboard_refuses_invalid_or_unavailable_links(self):
+        os.environ.update(SALUS_STAFF_CHAT_VAULT_ENABLED="1", SALUS_SECRET_BACKEND="azure_keyvault",
+                          SALUS_STAFF_CHAT_3_5_WHITE_PAPERS="00000000-0000-4000-8000-000000000001",
+                          SALUS_STAFF_CHAT_3_5_CRISIS_COMMUNICATIONS_KEYVAULT_NAME="different")
+        def read(key):
+            if key.endswith("ADVON"):
+                raise secret_provider.SecretProviderError("synthetic outage")
+            return "https://example.invalid/redirect"
+        self.secret.side_effect = read
+        self.assertEqual(self.dashboard().json()["chats"], {})
+        self.assertEqual(self.secret.call_count, 4)
+
+    def test_dashboard_withdrawal_while_reading(self):
+        os.environ.update(SALUS_STAFF_CHAT_VAULT_ENABLED="1", SALUS_SECRET_BACKEND="azure_keyvault")
+        def revoke(key):
+            con = self.db()
+            con.execute("DELETE FROM auth_sessions")
+            con.commit()
+            con.close()
+            return "00000000-0000-4000-8000-000000000001"
+        self.secret.side_effect = revoke
+        response = self.dashboard()
+        self.assertEqual(response.status_code, 403)
+        self.assertNotIn("codex://", response.text)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM audit_log").fetchone()[0],0)
+
     def test_scope_confusion_is_denied(self):
         for body in ({"assessment_id": 1}, {"user_id": 3}, {"tenant_id": 8}, {"term": "private"}):
             self.assertEqual(self.load(**body).status_code, 422)

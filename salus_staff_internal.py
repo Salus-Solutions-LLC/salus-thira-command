@@ -7,6 +7,21 @@ import re
 from salus_research import LEVELS, STAFF
 
 
+def chat_menu_configured(ctx, request, env):
+    """Present the menu only to an eligible sign-in with a configured binding."""
+    tid, uid = ctx.get("tenant_id"), ctx.get("user_id")
+    return (env.get("AUTH_MODE") == "oidc" and env.get("OIDC_PROVIDER_NAME") == "entra"
+            and ctx.get("auth_mode") == "oidc" and ctx.get("role") in STAFF
+            and ctx.get("clearance") in LEVELS
+            and getattr(request.state, "level1a_report_tenant_id", None) is None
+            and all(type(v) is int and v > 0 for v in (tid, uid))
+            and os.getenv("SALUS_STAFF_INTERNAL_ENABLED") == "1"
+            and os.getenv("SALUS_STAFF_CHAT_VAULT_ENABLED") == "1"
+            and os.getenv("SALUS_SECRET_BACKEND", "").strip().lower()
+            in ("azure", "azure_keyvault", "keyvault")
+            and bool(re.fullmatch(r"[0-9a-f]{64}", os.getenv(f"SALUS_STAFF_INTERNAL_{tid}_{uid}", ""))))
+
+
 def internal_ai_enabled(ctx):
     return (os.getenv(f"SALUS_STAFF_INTERNAL_AI_{ctx['tenant_id']}_{ctx['user_id']}") == "1"
             and os.getenv("SALUS_SECRET_BACKEND", "").strip().lower()

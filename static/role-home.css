@@ -171,6 +171,10 @@
   body[data-shell] .sidebar .brand {gap:6px 10px; margin-bottom:14px; padding:0 4px 13px;}
   body[data-shell] .sidebar .brand-logo {width:150px; max-width:100%;}
   body[data-shell] .sidebar .brand-product {font-size:16px; letter-spacing:0;}
+  body[data-shell] .sidebar .brand-meaning {
+    max-width:100%; color:var(--copy); font-size:.8125rem; line-height:1.4;
+    text-wrap:balance; overflow-wrap:anywhere;
+  }
   body[data-shell] .sidebar-footer-note {padding:12px 8px 0;}
   body[data-shell] .sidebar-footer-note > div:has(#workspace-kind) {display:none;}
   @media (max-width:760px) {
@@ -180,4 +184,16 @@
   @media (forced-colors:active) {
     body[data-shell] #nav button[aria-current="page"] {outline:2px solid Highlight; outline-offset:-2px;}
   }
+}
+
+@media screen {
+  .role-home .home-chats { border-top:3px solid #174e74; padding-bottom:12px; }
+  .role-home .home-chats summary { font:inherit; font-size:1.18rem; font-weight:700; cursor:pointer; min-height:44px; }
+  .role-home .home-chats [role="status"] { color:var(--copy); font-size:0.94rem; margin:8px 0 12px; }
+  .role-home .home-chat-list a { display:flex; align-items:center; justify-content:space-between; gap:8px;
+    color:var(--deep); padding:12px 2px; line-height:1.4; border-top:1px solid var(--edge); min-height:44px; }
+  .role-home .home-chat-list strong { min-width:0; overflow-wrap:anywhere; }
+  .role-home .home-chat-list span { white-space:nowrap; color:var(--copy); font-size:0.9rem; }
+  .role-home .home-chat-list a:hover strong { text-decoration:underline; text-underline-offset:4px; }
+  #staff-links:has(.home-chats) { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
 }

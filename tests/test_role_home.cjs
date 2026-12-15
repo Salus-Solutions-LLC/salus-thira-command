@@ -281,6 +281,25 @@ async function testRefresh() {
   for(const role of members)for(const mode of ['session','oidc'])await testMemberRefresh(role,mode);
 }
 
+function testWorkChats(){
+  const session={tenant_id:3,user_id:5};
+  const fixture='00000000-0000-4000-8000-000000000001';
+  const web='https://chatgpt.com/c/'+fixture, desktop='codex://threads/'+fixture;
+  const read=(values,who=session)=>home.workChatLinks({...who,chats:values},session);
+  assert.equal(read({ADVON:web})[0].label,'ADVON');
+  assert.equal(read({WHITE_PAPERS:desktop})[0].label,'White Papers');
+  assert.equal(read({CRISIS_COMMUNICATIONS:desktop})[0].label,'Crisis Communications Planning');
+  for(const other of [{tenant_id:4,user_id:5},{tenant_id:3,user_id:7},{}])
+    assert.equal(read({ADVON:web},other).length,0);
+  for(const bad of [desktop,web+'?a=b',web+'#copy',web+'\n',web.toUpperCase(),web+'/',null,
+    'javascript:alert(1)','https://chatgpt.com.example.invalid/c/'+fixture])
+    assert.equal(read({ADVON:bad}).length,0);
+  assert.equal(read({OTHER:web,ROLLOUT:web}).length,0);
+  assert.equal(read({OSINT:desktop,LIBRARY:desktop}).length,0);
+  assert.equal(read({ADVON:web,LIBRARY:desktop}).length,2);
+}
+testWorkChats();
+
 testRoles();
 testLinks();
 testNavigation();

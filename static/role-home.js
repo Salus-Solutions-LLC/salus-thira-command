@@ -289,6 +289,85 @@ window.SalusHome = (() => {
     applyAssessmentOptions(rows, preferred);
   }
 
+  // Only open a private list on request. The server checks the current assignment
+  // before and after looking up destinations. No assessment data goes to the chats.
+  const chatAreas = [
+    ['ADVON','ADVON'], ['WHITE_PAPERS','White Papers'],
+    ['CRISIS_COMMUNICATIONS','Crisis Communications Planning'],
+    ['OSINT','Intelligence & Research'], ['LIBRARY','Knowledge Library'],
+    ['ROLLOUT','Level 1A Roll-out']
+  ];
+  function workChatLinks(result, session) {
+    if (!result || !id(session?.tenant_id) || !id(session?.user_id) ||
+        result.tenant_id !== session.tenant_id || result.user_id !== session.user_id) return [];
+    const links = [];
+    for (const [key,label] of chatAreas) {
+      const web = key === 'ADVON';
+      const prefix = web ? 'https://chatgpt.com/c/' : 'codex://threads/';
+      const url = result.chats?.[key];
+      if (typeof url !== 'string' || !url.startsWith(prefix) || url.length !== prefix.length + 36 ||
+          !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(url.slice(prefix.length))) continue;
+      links.push({url,label,web});
+    }
+    return links.filter(x=>links.filter(y=>y.url===x.url).length===1);
+  }
+  function mountWorkChats(host, w, session, current) {
+    if (w.work_chats_available !== true || systemMode.auth_mode !== 'oidc' ||
+        !['Assessment Director','System Administrator'].includes(session.role) ||
+        !id(session.tenant_id) || !id(session.user_id)) return;
+    const panel = document.createElement('details');
+    panel.className = 'home-panel home-chats';
+    panel.innerHTML = '<summary>Work chats</summary><div role="status"></div><div class="home-chat-list"></div>';
+    const status = panel.querySelector('[role="status"]');
+    const list = panel.querySelector('.home-chat-list');
+    let generation = 0;
+    const ready = () => current() && w===workspaceState && valid(w,session) && panel.open && panel.isConnected;
+    const clear = () => {
+      generation++;
+      list.replaceChildren();
+      status.textContent = '';
+    };
+    panel.addEventListener('toggle', async () => {
+      clear();
+      if (!ready()) return;
+      const request = generation;
+      status.textContent = 'Checking your access…';
+      try {
+        const data = await api('/api/staff/internal-work', {
+          method:'POST', body:'{}', cache:'no-store', redirect:'error',
+          headers:{'Content-Type':'application/json', 'X-Salus-Work-Chats':'1'}
+        });
+        if (!ready() || request!==generation) return;
+        const links = workChatLinks(data,session);
+        status.textContent = links.length ? 'Only your shortcuts appear here. Use your own sign-in.' :
+          'No private chats are linked to this account.';
+        for (const {url,label,web} of links) {
+          const link = document.createElement('a');
+          link.href = url;
+          link.rel = 'noopener noreferrer';
+          link.referrerPolicy = 'no-referrer';
+          if (web) link.target = '_blank';
+          const name = document.createElement('strong'), app = document.createElement('span');
+          name.textContent = label;
+          app.textContent = web ? 'ChatGPT ↗' : 'Codex ↗';
+          link.append(name,app);
+          link.addEventListener('click', event=>{
+            if (!ready() || request!==generation) event.preventDefault();
+          });
+          list.append(link);
+        }
+      } catch (error) {
+        if (!ready() || request!==generation) return;
+        if (error?.status===401) {
+          accessState=null;workspaceState=null;showLogin('Please sign in again.');return;
+        }
+        status.textContent = error?.status===403 ? 'Work chats are unavailable for this sign-in.' :
+          'Could not load work chats. Close and reopen this section to try again.';
+      }
+    });
+    host.prepend(panel);
+  }
+
   async function renderHome(help) {
     const host = document.getElementById('content');
     const session = accessState, role = currentRole, user = currentUser, turn = ++ticket;
@@ -389,6 +468,7 @@ window.SalusHome = (() => {
         ${button('All web links','shared_web_links')}</div><div class="home-sites">${sites.map(x=>
         `<a target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="${esc(x.href)}">
         <strong>${esc(x.label)}</strong><span aria-label="Opens in a new tab">↗</span><small>${esc(x.host)}</small></a>`).join('')}</div></section>`;
+      mountWorkChats(staffLinks,w,session,current);
       staffLinks.hidden=false;
     } catch(error) {
       if (!current()) return;
@@ -398,5 +478,5 @@ window.SalusHome = (() => {
       host.querySelector('button').onclick=()=>setView('overview');
     }
   }
-  return {navigation,renderHome,changed,shell,reset,anchor,prepareTables,workload,shortcuts,valid};
+  return {navigation,renderHome,changed,shell,reset,anchor,prepareTables,workload,shortcuts,valid,workChatLinks};
 })();

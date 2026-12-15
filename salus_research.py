@@ -8,10 +8,15 @@ LEVELS = {'Standard': 1, 'Restricted': 2, 'Sensitive': 3, 'Highly Sensitive': 4}
 REGISTER = Path(__file__).with_name('SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md')
 
 
-def chat_links(ctx):
+def chat_links(ctx, *, dashboard=False):
     # Resolve only after the active user and assignment have been checked.
     result = {}
-    for area in ('ROLLOUT', 'OSINT', 'LIBRARY', 'ADVON'):
+    areas = ('ROLLOUT', 'OSINT', 'LIBRARY', 'ADVON')
+    if dashboard:
+        if os.getenv('SALUS_STAFF_CHAT_VAULT_ENABLED') != '1':
+            return {}
+        areas += ('WHITE_PAPERS', 'CRISIS_COMMUNICATIONS')
+    for area in areas:
         key = f"SALUS_STAFF_CHAT_{ctx['tenant_id']}_{ctx['user_id']}_{area}"
         if os.getenv('SALUS_STAFF_CHAT_VAULT_ENABLED') == '1':
             if os.getenv('SALUS_SECRET_BACKEND', '').strip().lower() not in ('azure', 'azure_keyvault', 'keyvault'):
@@ -24,6 +29,8 @@ def chat_links(ctx):
                 token = secret(key)
             except SecretProviderError:
                 continue
+        elif dashboard:
+            continue
         else:
             token = os.environ.get(key, '')
         if re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', token):
