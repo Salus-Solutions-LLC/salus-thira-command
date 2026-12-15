@@ -34,6 +34,7 @@
     "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "a2b9a6fb3aefaa90cb8c64802cb17bf142a7c86c550b8e412e596b3186e09b6b",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "74ccf2597f2433314a15a5b90f3f68d84c3c31e0659c76c975833d11d5fb8d45",
     "SALUS_PROGRAM_CHARTER.md": "b53b9259f311f7e215720d0fef73b6834227e6589189fb3a9d64a4acfe8426d5",
+    "SALUS_PROJECT_INSTRUCTIONS.md": "4970813620ddaeb24241e273def365a8645c6cb3786f374899e1c10d4b4a21be",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
     "SALUS_REQUIRED_INFORMATION_AND_LENS_CROSSWALK.md": "e2a6c9f76dd33e291305fec43548ad0021a1cf44d0acaaa87f075bea57eb9409",
     "SALUS_RESEARCH_CAPTURE_AND_KNOWLEDGE_TRANSFER_STANDARD.md": "aa0ae006af695af39c14a5194e3a0568dcc3481eab4ffbf1b2d487c12ef9df19",
@@ -416443,6 +416444,350 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-b433e274e0487c4f3ad76c2e",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 1,
+      "section": "",
+      "text_sha256": "54f315fd2e18aa9ccc87a44f9c6473dd85c93a502f656898426037300a5baef7",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8a002f28e51677c995810441",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 3,
+      "section": "",
+      "text_sha256": "6aca32b7791229f8468e1a55e110fbb0fac7f64c042d6083495a9508acf23a09",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-94505ba21ca7438761ba850c",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 5,
+      "section": "",
+      "text_sha256": "2c824211ef59fbe1c4bb106c57bebd640ba775be326d200234b118ecc7841590",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c1fbfd454bcd512c2bd6db93",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 7,
+      "section": "",
+      "text_sha256": "9c51e05237e7886e77bbfbe0269d3227d1e03aa8186ace7bd4274b6936c9938f",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-4c190d91081a39316e819e1b",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 9,
+      "section": "",
+      "text_sha256": "ebb7e383a9cea150b76ab03bdcbda27ac3e804c79337d1fe6ea5422245676f3a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-15e9578361e753830dd6bfc5",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 11,
+      "section": "",
+      "text_sha256": "4dd4b99ebc4b790b59cc5bea049332799550c3afb7970f04f6adf8339f04f9ec",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e7784316bc7a37647b7091a0",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 13,
+      "section": "",
+      "text_sha256": "bf3968d5dbda74588d95e75cf60e89749f7d4cf6a73a55fc4fa2ec20823dabbd",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0325adf64ed21216a69e4b78",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 15,
+      "section": "",
+      "text_sha256": "0089d30b7d5821ee581403e43900cc0f69e00692cd05e79088265defd02b9fa5",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-2becccda5d1ff8e62ade1277",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 17,
+      "section": "",
+      "text_sha256": "925d15f70d561a3d25d6e171d6ece05d93fcadbc14afe36a51a3a9656cd41c9d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-35182ecc7e555447671f87ec",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 19,
+      "section": "",
+      "text_sha256": "33679f66ea04a7c3d2bba71d82b66f4346bd13c50c153c36d198f2e15be8f54a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9e459f932edccadaecc5c3e8",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 21,
+      "section": "",
+      "text_sha256": "2e9c33239e24e91421f36a35baab9a7acaffe351f03cdc383f48b11ad54eb79d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-be7320cf42b46f8efd7642f9",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 23,
+      "section": "",
+      "text_sha256": "36689175d8de7aae93623e8fe9994ff5384a4dcc5a0ac2cd42d6b7b144d59906",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c1211dc68b13a1e6626f1bdf",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 25,
+      "section": "",
+      "text_sha256": "ef08678b471768988b82c7f6a8c11621aa71b4029832793e0d1d90478d7123d2",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c80460370057e055a7decc11",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 27,
+      "section": "",
+      "text_sha256": "8b4c2b19ea9bb7c5508e3b7f2609bb0afd91f7068c4168a8cbd4a43823adf24b",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-bc525d6e6c5d20230e5b21ed",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 29,
+      "section": "",
+      "text_sha256": "ab6ea25e168e86ecd5da89ddc3135b668aed3174f07d9cdf3a18b5b0986b4b13",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1bf5483ffa2fb0c49353efa2",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 31,
+      "section": "",
+      "text_sha256": "82f88c3e16945f9b200772ab8de8d6b82bccfc4ef4bd386ed59279ab736030c3",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-28e423c70d9e1d187368453d",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 33,
+      "section": "",
+      "text_sha256": "221fe73227fbcc709702f6298d48bfb91325720642042228740ee55278ae49ed",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-da482d52734b406f5531e851",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 35,
+      "section": "",
+      "text_sha256": "d6eb52a03beee5bf5a509bec9e61ae5f3a9c4bb62a58c84279f3773c851346d8",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-67b30bb87b93d89556df1d68",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 37,
+      "section": "",
+      "text_sha256": "3dd054061cf09e0639dfd45341701c8f3c57c63e4215515cb45f481f684ced9e",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1fa9ae5e86e0f9adde423fd1",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 39,
+      "section": "",
+      "text_sha256": "66eff27edfffc2b151252beb1347566d23e2ef614eed90fdfa00629f33215129",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8aeb562b57ea898841960711",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 41,
+      "section": "",
+      "text_sha256": "141211ad43d97c50dc97dbc8c811d53e00c7cffcc64a674cb5dba1cf6a9f3d17",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-a2e91bb9631acd615c035e99",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 43,
+      "section": "",
+      "text_sha256": "fe7e41a858123be29c8c5285b44ac457587012e0bdfcc917fa89e6c3487c2c3a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-04594ffa63b3e1b2cd95b60d",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 45,
+      "section": "",
+      "text_sha256": "dfb0932798b214dd0eea7c1d2c926bd3154851d45619a41ecfdd5fb7125339c9",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-864fc7c40e7d18ef09c73d8f",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 47,
+      "section": "",
+      "text_sha256": "603a3b7475912e9d0d9d20792b7d1d50a9e9ae3093da19377531f39b1aa669dd",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-1f5ff1c1fdf9333cca82bc63",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 49,
+      "section": "",
+      "text_sha256": "767dbb5d0aa4c1263ae35b0773e6ebe371c725fbf44d04866edf9cf39be118f9",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-57755ddac7b7eac0fc0bba20",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 51,
+      "section": "",
+      "text_sha256": "1ac86e08a1da6714ebdf0cd70bad43d1701a39ca41fa060ec30a963772f142de",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-c89f3a27e6f460d25b3dbf0e",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 53,
+      "section": "",
+      "text_sha256": "46106393277e2f7c62092a401b0e9b2f8f65b42bee962a387f6ce395be742f03",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-48f5d3fb74f19770f2ade708",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 55,
+      "section": "",
+      "text_sha256": "8390c9c7e8371553f7ce1340928ca00b531e7a2676182328296164a5b8a19ac3",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-397d960df9caf663298b4c48",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 57,
+      "section": "",
+      "text_sha256": "1dc99fb4b15077fa55de2fc7408a5f01cbc2e475f127a307d8f0a2f0145cce6c",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-bcc962ad4715980c36b82e7e",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 59,
+      "section": "",
+      "text_sha256": "93b527031dfb6f381ccecf0ef084042e07fae175ad13211ae5c71d49001665ab",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-82a81ded099c75c3bdd402e4",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 61,
+      "section": "",
+      "text_sha256": "7a2cb8cdddd1656e45179b06c1f4ab4508e9711116542078b411b15e6bbf86b3",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-21983b01f54295345f9827fd",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 63,
+      "section": "",
+      "text_sha256": "65b953e8f9a7b7f5484f1448ae0275f587e0decba492b4a7c39d2e9ef9672eb7",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9636789aa9aa1969a04d600d",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 65,
+      "section": "",
+      "text_sha256": "ddcadc9e3e624117327c7a5e782eb8fc693d059c2ace067acbdbe8976bbb851c",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-472f30a349f8ee4c2c803954",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 67,
+      "section": "",
+      "text_sha256": "118a8ce2f57bed68ca0882b847058f5b9e0b9f699c24ba4bd3f44dacf0cf3f9d",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-14d5cf18356d838db41aab3a",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 69,
+      "section": "",
+      "text_sha256": "cf4b318af15b4c691127582a57e064cff07eaaa11d882d478d82131e91e5ab54",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-308d0098fc4dd1f5edc1d1f6",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 71,
+      "section": "",
+      "text_sha256": "d8a945012015d9f4ca5723f3392beb77de8c5900663fef31d616eb099685fa60",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-3c4b7f3c3bbbb2430fdf1d96",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 73,
+      "section": "",
+      "text_sha256": "bf0e07955f1002fabf43051f826cecc3b9ec1609180f867fbf7f0cb9253408f2",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-e712f2ef5b69044b37ce324c",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 75,
+      "section": "",
+      "text_sha256": "3981a2b9c1ef7fce8dbf5e3d44fefc58746dee11b3de35655e166c25142612ba",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-7978d4c0ee245e774570037e",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 77,
+      "section": "",
+      "text_sha256": "0a87ddc760a9fd726973d23d0ac7b915e53254c24cf885eca9ada613df6fa30e",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-2c91b75cde65ca41b2729380",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 79,
+      "section": "",
+      "text_sha256": "9a14a64c1f3628e01f97d102a313a1601ab115802e12a096efe72918f11aa62a",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-ee0c29b20d1b0b2c1f141433",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 81,
+      "section": "",
+      "text_sha256": "6c1b1e1e4d56b0d218ed1fab44629d80e956da4f7df9fe03b53c2e230fd25766",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-eaf31101803a8f352be567ec",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 83,
+      "section": "",
+      "text_sha256": "00bab9a593deba74eaa42c636601438855c22af368293077ae4a4a5f547fc8fe",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-8383e930aa06745445581eb5",
+      "source": "SALUS_PROJECT_INSTRUCTIONS.md",
+      "line": 85,
+      "section": "",
+      "text_sha256": "2562bed80f903bb86cfba29a205296afc66eb57900d686130412b7fab7af51d8",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-e2d28fbef04e7a472669c345",
       "source": "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md",
       "line": 1,
@@ -432769,7 +433114,7 @@
       "cited_by": [
         "APPROVED_ARTIFACTS.md"
       ],
-      "state": "unexpanded"
+      "state": "indexed"
     },
     {
       "reference": "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md",
@@ -433056,5 +433401,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "44c4a2b0d40c251498ab9b3ec06d78986dc0f36bf97712d193170564aeffb030"
+  "register_sha256": "ed3a310347cf375a548a32a4a88f51eeed59ab06a8b5f49ca9dbc12cccda442b"
 }
