@@ -136,7 +136,16 @@ def main():
     receipt = public_response['receipt_token']; public_key = public_response['record_key']
     public_rows = client.get('/api/observations', headers=analyst).json()
     public_row = next(x for x in public_rows if x['record_key'] == public_key); public_id = public_row['id']
-    assert public_row['source_protection'] == 'Salus Restricted' and public_row['reporter_name'] == ''
+    assert public_row['source_protection'] == 'Salus Restricted'
+    assert not {'reporter_name', 'reporter_contact', 'narrative', 'context', 'location'} & set(public_row)
+    # The restricted queue omits source fields. Verify anonymous storage separately.
+    conn = app.db()
+    try:
+        stored = conn.execute('SELECT reporter_choice, reporter_name, reporter_contact FROM observations WHERE id=? AND tenant_id=?',
+                              (public_id, 1)).fetchone()
+        assert stored['reporter_choice'] == 'Anonymous' and stored['reporter_name'] == '' and stored['reporter_contact'] == ''
+    finally:
+        conn.close()
     assert 'receipt_hash' not in public_row and all(x['record_key'] != public_key for x in client.get('/api/observations', headers=executive).json())
     bad_upload = client.post(f'/api/public/observations/{public_key}/attachments', headers={**public_headers, 'X-Salus-Observation-Receipt': 'wrong'}, files={'file': ('public.txt', b'public observation', 'text/plain')})
     assert bad_upload.status_code == 404
@@ -171,7 +180,16 @@ def main():
         'target': 'External Escalation', 'assessment_id': None, 'member_summary': 'Recorded referral.',
         'reason': 'External authority determined by reviewer', 'external_reference': 'CASE-EXT-2026-001',
     })
-    assert external_routed['routed_record_id'] is None and external_routed['disposition'] == 'CASE-EXT-2026-001'
+    assert external_routed['routed_record_id'] is None and external_routed['disposition'] == 'External reference recorded'
+    assert 'CASE-EXT-2026-001' not in json.dumps(external_routed)
+    assert 'CASE-EXT-2026-001' not in client.get('/api/observations', headers=coordinator).text
+    conn = app.db()
+    try:
+        stored = conn.execute('SELECT disposition FROM observations WHERE id=? AND tenant_id=?',
+                              (external['id'], 1)).fetchone()
+        assert stored['disposition'] == 'CASE-EXT-2026-001'
+    finally:
+        conn.close()
 
     governed = client.patch(f'/api/observations/{public_id}/governance', headers=coordinator, json={'legal_hold': True, 'retention_until': '2030-01-01T00:00:00Z'})
     assert governed.status_code == 200 and governed.json()['legal_hold'] == 1
