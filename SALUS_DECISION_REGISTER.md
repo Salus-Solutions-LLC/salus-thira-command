@@ -1,5 +1,10 @@
 # Salus Solutions — Decision Register
 
+## SALUS-ALIGN-001 — Anticipatory security and continuous strategic alignment
+
+Directed by Marc on 14 December 2026. Effective upon governed promotion. Apply the Charter requirement across every Salus product, service and internal operation, beginning with FBI Countershift. Use existing research, decision, assurance and learning records. Verify protection and essential service performance separately. Product adoption, source qualification, release, risk acceptance and public claims require their own evidence and authority.
+
+
 ## SALUS-RESEARCH-30-001 — Intelligence and research coverage
 
 Marc approved the direction on 12 December 2026. Effective on governed promotion, use Salus Intelligence & Research Library as the display title and OSINT Sources & Connectors as its public-source section. Require worldwide development, assignment-driven expansion, historical learning, contrary research, forward planning and source lifecycle controls across the Charter's 30 disciplines. Preserve separate Knowledge Library rights and task-specific consideration, human qualification and issue controls. SAL-D140 remains confined to routine list changes. No runtime activation, new cost or deployment.

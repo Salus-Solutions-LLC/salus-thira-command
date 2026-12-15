@@ -6,6 +6,11 @@
 
 Salus adds value by actively finding decision-changing information the Protected Member did not know to request or could not readily locate. Analysts shall search across relevant disciplines and geographic scales, reconcile discoveries with Member records and Salus knowledge, explain what changed, and leave a usable route to resolve what cannot yet be established. This is a duty of diligent discovery within the authorized scope, not a claim to have searched the entire internet or found every possible fact.
 
+
+## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+In the existing weekly discovery and task-specific reviews, compare the last reviewed publication with the issuing authority's current edition. Start with the FBI campaign and linked implementation guides in SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record change or no change, access limits, source date, affected decisions and next review. A failed retrieval is unknown. Assess regional and sector fit, contrary guidance and professional duties. Send material warnings promptly through the existing authorized escalation route. Track receipt and reassessment. Update superseded advice and identify affected versions without modifying issued originals. Discovery never grants source qualification or execution authority.
+
 ## Research design and coverage record
 
 Before searching, name the Member or enterprise decision, level, essential functions, time horizon, affected people in aggregate, jurisdiction, sensitivity, responsible analyst and reviewer. Build a topic-by-source coverage matrix from the applicable Salus professional lenses, five mission areas, 32 core capabilities, sector capabilities and Member priorities. Include geographic layers and local-to-global dependencies when location or external systems could change the decision. Do not assume a source class is irrelevant without recording why.

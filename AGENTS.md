@@ -1,5 +1,10 @@
 # Salus agent execution requirements
 
+## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+Follow the startup protocol for all work. Use the existing decision worksheet and portfolio crosswalk to check material changes and Countershift applicability. Carry unresolved actions forward. Verify protective results and essential work separately before claiming implementation. Respect holds and separate approvals.
+
+
 ## Finish every accepted project [SAL-D071 and SAL-D079]
 
 Carry actionable authorized work through acceptance without repeated prompting. Keep the original clock, durable queue and owner across interruptions. Record blocked work and its resumption trigger, continue independent work and preserve explicit holds and human gates. Verify the exact evidence before calling a project 100% complete.

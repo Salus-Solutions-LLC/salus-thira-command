@@ -1,5 +1,12 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+At startup and resumption check the current Charter, scope, last alignment decision, relevant new guidance and previously open actions. Assign affected portfolio rows from SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record the essential task, source version, owner, deadline and applicability of all six Countershift themes in the existing task record. For unchanged work reference current evidence and verify it still applies. For unrelated work record a brief scoped reason. Do not reopen held projects.
+
+At change, handoff and closeout use SALUS_DECISION_RECORD_WORKSHEET.md. Reconcile related product versions, staff and customer materials, provider dependencies and operational proof. Carry open gaps, contrary evidence, dates and next owner forward. Verify both outcomes before claiming success. Preserve the original clock, acceptance gates and SAL-D155 lesson.
+
+
 ## Protected Member specificity and authorized product use [SALUS-MEMBER-SPECIFIC-USE-001]
 
 At startup for an assessment, plan or training program, record the named Protected Member, purchased scope, evidence needed to tailor the product and material gaps. At the applicable review, trace how verified Member circumstances shape findings, procedures or training objectives. Before release of any customer-specific product, verify the exact edition in every released format carries the approved customer-use notice and that its recipient scope agrees with the governing terms. Record both results in the existing task or release record and retain the original clock and release authorities.

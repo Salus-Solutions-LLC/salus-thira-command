@@ -77,6 +77,23 @@ Fresh relevant research check under SAL-D060: [date; selected and excluded lense
 
 **Enterprise lesson disposition:** [Candidate/approved/rejected/superseded; generalized member-neutral statement, restricted source pointer, reviewer, rights, where-used and refresh trigger.]
 
+
+### Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+Use the existing decision ID. Reference shared evidence once. Omit sensitive details from the enterprise record.
+
+| Record | Required entry |
+|---|---|
+| Scope and change | Portfolio rows, exact editions and locations, normal essential task, service owner, alternate, providers, dependency limits, change since prior review and next check date |
+| Evidence and fit | Issuer, title, link, date/version, portion, qualification, contrary evidence, applicable duties and actual local consequence |
+| Six dispositions | For each of 1 speed, 2 machine access, 3 software, 4 AI, 5 people and 6 continuity record adopt/adapt/defer/reject/inapplicable or pending. Give the reason, proof, reviewer and trigger to reconsider. |
+| Open action | Condition, immediate safe alternative, options, expected benefit, cost, authority, accountable owner, due date, escalation, reversal and retest |
+| Timed observation | Warning, capable responder reached, decision, protection applied, protection verified and ordinary task repeated. Record actual dates, times, zone and elapsed intervals. Identify simulation versus observation and explain missing times. |
+| Independent outcomes | Protection target, observed result and evidence. Essential task target, observed result and evidence. Identify every untested dependency, affected group and residual risk. |
+| Disposition | Reviewer, decision authority, scope accepted, remaining limits, linked corrections, next review, verified lesson reuse and downstream editions reconciled |
+
+- [ ] Check current evidence for each relevant service. Keep any failed, partial, stale or untested outcome open. Never infer acceptance from a policy, a completed test run or an aggregate score.
+
 ### Reviewer gate
 
 - [ ] Source IDs, status, dates, rights, contradiction and search boundary support the conclusion.
