@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 14 December 2026 22:30 CST
-current_frozen_release: v3.290
-current_frozen_commit: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
+last_verified_at: 14 December 2026 22:48 CST
+current_frozen_release: v3.291
+current_frozen_commit: 4018ba0fe87706279695deac0a34299584931e47
 active_development_branch: development/salcapa-platform
-current_development_head: 3ebb8d38bbb10eb6fe0b55be5b0e70e23fedcbdc
+current_development_head: 4018ba0fe87706279695deac0a34299584931e47
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: runtime_dashboard_assignment_counts_v3291
-last_completed_increment: role_navigation_merged_followup_runtime_smoke_failure_reproduced
+active_increment: runtime_scope_repair_role_navigation_member_scope_and_wix_inventory_v3291_immutable_image_publication
+last_completed_increment: v3291_runtime_scope_repair_source_monitoring_and_release_guard_verified
 candidate_release: v3.291
-validation_pr: pending
+validation_pr: 1500
 validation_branch: codex/runtime-coordination-scope-v3291-20261214
 validation_base: development/salcapa-platform
-validation_head: pending
-validation_gate_state: local_verified_github_pending
-failed_workflows: salintel_recurring_monitoring_49461944961
-first_root_failing_gate: common_operating_picture_runtime_summary
+validation_head: a007844ff1778b4e21a70657993d36ffbc4fa7b7
+validation_gate_state: controlled_validation_in_progress
+failed_workflows: none
+first_root_failing_gate: none
 root_cause: runtime_wrapper_missing_visible_threads_and_recounting_tenant_records
-repair_head: pending
+repair_head: a007844ff1778b4e21a70657993d36ffbc4fa7b7
 repair_summary: pass_scoped_threads_to_base_summary_and_reuse_coordinate_count
-genuine_blockers: v3291_freeze_image_app_workers_wix_transfer_daily_inventory_member_and_first_paid_journey_pending
-next_authorized_step: verify_source_checks_exact_revision_and_monitoring_before_freeze
+genuine_blockers: v3291_image_deployment_transfer_scheduled_inventory_and_live_member_acceptance_pending
+next_authorized_step: verify_exact_image_request_and_registry_readback_before_deployment
 deployed_demo_release: v3.290
 deployed_demo_state: v3290_app_knowledge_worker_scan_worker_and_wix_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 14 December 2026 22:48 CST — SalCAPA™ v3.291 immutable image candidate
+
+PR #1500 merged as `4018ba0fe87706279695deac0a34299584931e47`. Its tree matches the approved repair. All 24 development workflows passed, including SalINTEL™ recurring monitoring run 49464689383 on SQLite, PostgreSQL and the production container. The repair carries the permitted records through the runtime summary and uses that count for Coordinate. It retains the separate role menus from #1499.
+
+The frozen branch `release/v3.291` resolves to that merge. Release Branch Guard 49465517676, Contextual Intake 49465517668 and CI 49465517642 passed. This request prepares one image publication and registry verification. No v3.291 image or deployment is claimed. Keep v3.290 available for rollback, preserve the current Wix transfer and retain the 22 inventory restrictions. Check the application, both workers, transfer, scheduled inventory and signed-in menus separately after their respective promotions. No change to payment, intake, report issue or access settings is requested.
 
 ## 14 December 2026 22:30 CST — SalCAPA™ dashboard access and release check
 
