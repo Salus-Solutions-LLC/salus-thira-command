@@ -1,3 +1,9 @@
+## 14 December 2026 — Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+Marc directed portfolio-wide anticipatory review. His clarification limits Countershift to the cyber component of applicable work. This supersedes the broader draft cff975a. Original research clock 14 December 2026 22:46 CST, deadline 15 December 2026 22:46 CST. Reviewed the five governing records at 4018ba0fe87706279695deac0a34299584931e47. Policy effective only on governed promotion. Reuse the existing decision worksheet, enterprise crosswalk, research review and startup protocol. Preserve SalTHIRA™ and one integrated SalCAPA™ customer report.
+
+The six themes are mapped, with detailed guide review for theme 1. Portfolio rows are review prompts. Determine applicability before counting a gap. No general alignment claim is authorized. The program owner reconciles active services and assigns owners and dates. Research lead checks the next publication and qualification. Service owners supply existing evidence or arrange separately approved validation, beginning with the internal briefing scenario. Lesson from the first guide and release history: verify protection and the ordinary task independently. No deployment, customer change, public alignment, held task resumption, live test or source approval follows from this record.
+
 ## 14 December 2026 22:30 CST — SalCAPA™ dashboard access and release check
 
 PR #1499 merged as `3ebb8d38bbb10eb6fe0b55be5b0e70e23fedcbdc` after eleven checks passed. The subsequent SalINTEL™ recurring monitoring run 49461944961 failed in SQLite, PostgreSQL and the production container. The dashboard called the runtime summary with a list of permitted threads, but the runtime replacement accepted only the old arguments. It also counted every thread in the organization a second time.

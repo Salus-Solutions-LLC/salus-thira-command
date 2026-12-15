@@ -17,6 +17,78 @@
 
 **Acceptance rule:** A row is complete only when the exact artifact or live workflow has been changed, reviewed and accepted through its own gate. A Charter entry or branch merge proves method incorporation only. The accountable owner records version/hash, tests, reviewer, approval, release location and remaining defects at each transition. Do not create duplicate Member submissions or infer that an unissued template is a final report.
 
+
+## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+### Choose the right guidance first
+
+Review every activity under its own discipline. The following cases illustrate the boundary.
+
+| Case | Decision |
+|---|---|
+| In-person instruction on communicating clearly | Evaluate comprehension and instructional quality. Slide software alone creates no Countershift requirement. |
+| A training platform exposes participant records through compromised access | Apply the relevant digital identity and access guidance to the platform. Assess teaching quality separately. |
+| A storm interrupts ordinary operations | Use emergency management and continuity evidence for the storm. A power failure alone does not establish a cyber event. |
+| The cause of an outage is unknown | Keep the cause open, assign verification and continue the continuity review. Do not infer a cyber incident. |
+
+### Countershift baseline reviewed 14 December 2026
+
+Use the [FBI campaign](https://www.fbi.gov/investigate/cyber/countershift) for all six themes and the [8 December first guide](https://www.ic3.gov/CSA/2026/261208.pdf) for the service test, response timing and decision authority. Review the [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) for broader risk outcomes and the [FBI attribution restrictions](https://www.fbi.gov/privacy-policy) before public use. These are external references for human qualification. The following are Salus applications. Only theme 1 received detailed FBI guide review in this baseline. Recheck for additions or corrections at each scheduled review. Use ordinary language for customers, explain AI, and distinguish software identities from people. Preserve official terms when citing a source.
+
+| Theme | Question for the service owner | Minimum evidence to resolve a material gap |
+|---|---|---|
+| 1 Speed | Who can act after hours, what can act automatically and who can reverse it? | For one essential service choose two existing protections. Time each in an authorized exercise or examine actual records. Verify notification, alternate authority, coverage of each affected dependency, reversal and ordinary use. |
+| 2 Machine access | Which integrations and automated services have access, and who can withdraw it? | Reconcile owner, purpose, scope and lifecycle with provider records. Verify withdrawal and continued legitimate use in an approved environment. Retain no secrets. |
+| 3 Software trust | What depends on this supplier or release? | Check provenance, approved change and recovery arrangements. Verify previous safe version or equivalent recovery, data integrity and representative task. |
+| 4 AI oversight | What data and actions are permitted, and who makes consequential decisions? | Review permissions and a de-identified example. Demonstrate restricted data stays in scope, forbidden action is withheld and a human can correct an error. |
+| 5 Human access | How are staff, volunteers, suppliers and account recovery requests independently verified? | Trace an approved role change and a rejected invalid request. Check former access ends, including existing sessions, while authorized work continues. |
+| 6 Continuity | What must continue when a provider, sign-in or communications service fails? | Document minimum safe service, dependencies, fallback duration and recovery target. Exercise the fallback and reconcile records after safe restoration. |
+
+### Evidence already available and remaining limits
+
+- The approved operating method already links decisions to proof. The worksheet now separates protection from continuity and records how long each took. No target is imposed on a Member without its operating owner.
+- The commercial inventory in salcapa_commercial.py provides ten product lines. The remaining rows cover cross-cutting work. Check the live catalog and contractual commitments for local additions before claiming completeness.
+- tests/test_member_assignment_scope.py and tests/test_customer_identity_binding.py cover assigned visibility and identity matching in fixtures. They cannot establish provider revocation or current staff access. Obtain a scoped lifecycle review.
+- tests/test_salus_wix_level1a_order.py and tests/test_salus_wix_level1a_transfer.py cover purchase matching, expiry and separation of transfers. Verify ordinary use and continuity separately without creating a purchase.
+- tests/test_task_knowledge_consideration.py checks source drift and holds. It cannot prove current source review, isolation of every AI tool or approval of an automated decision.
+- tests/test_demo_promotion_continuity.py distinguishes candidate images from accepted releases. It cannot prove actual recovery. Use the identity and recovery boundaries in docs/AZURE_IDENTITY_AND_DELIVERY.md. Verify safe restoration with the service owner.
+
+### Portfolio coverage and corrective work
+
+Each row identifies a possible dependency to investigate, not an assumed cyber exposure. Existing capabilities may satisfy a row when the owner verifies their exact scope and current performance. Use the last two columns as prompts tailored to actual scope. Apply only relevant Countershift themes after tracing a credible cyber event to a material consequence. Without that link, use the applicable domain method. Keep uncertain cases separate from verified coverage. The program owner must reconcile this list with current product lines, commissioned services, suppliers, internal functions and active editions on change. Add omitted work to its existing record before use. Name the actual owner and due date at assignment. Resolve before the affected release or claim, or report limits and route the residual decision to its authority. Hold restricted work until authorized.
+
+| Product or operation | Possible technology dependency | Review prompt if applicable | Responsible role and completion evidence |
+|---|---|---|---|
+| SalINTEL Investigation | Digital evidence store | Separate a new advisory from a verified local exposure. Compare contrary evidence and personal, facility, geographic and technology dependencies. | Analyst traces a finding to qualified sources and records what could disprove it. |
+| SalINTEL Ongoing Monitoring | Advisory delivery platform | Check source revisions, failed collections, warning routing and backup coverage. | Monitoring lead traces an advisory to a timely owner decision and next check. |
+| SalTHIRA Assessment | Connected service in the scenario | Trace consequences through the six steps at each authorized level. Evaluate competing resources and recovery targets. | Assessment lead verifies scenario, capability gap, alternatives, target and residual decision in the integrated report. |
+| SalOPS Preparedness | Electronic notification system | Reconcile emergency, continuity and crisis communications plans with delegated authority, supplier loss and alternatives. | Planner verifies dated exercise results, corrective actions and retest. |
+| SalOPS Protective Services | Digital assignment roster | Check assignment changes, trusted contact verification and communication continuity within scope. | Service lead verifies authorized handoff and backup communication in a controlled rehearsal. |
+| SalOPS Incident Support | Incident coordination platform | Distinguish who advises, who authorizes interruption and who declares restoration. | Incident lead reconciles a timeline, decision log and service owner confirmation. |
+| Report / Briefing | Restricted briefing portal | Prevent obsolete advice and unsupported claims across Word, PDF, print, dashboards and briefings. | Editor compares exact editions, approved usage language, limits and human review. |
+| Special Project | Temporary cloud account | Identify temporary suppliers, automation and end-of-work obligations. | Project owner verifies access expiry and return or approved disposition of records. |
+| Protected Membership | Membership portal | Check promised response, monitoring scope, provider availability and renewal changes. | Account lead reconciles agreement, actual capacity and tested contact path. |
+| Other | Determine from scope | Classify new or uncatalogued work before commitment. | Program owner records scope, applicable guidance and rationale and named accountable lead. |
+| Protection Advisor and intake | Online intake form | Ask which essential task would suffer first and what alternative exists. Avoid collecting credentials or unnecessary details. | Intake owner checks clarity, consent and transfer to a scoped question without a readiness rating. |
+| SalCAPA™ coordination and assurance | Assessment access controls | Trace one decision through source, assessment, plan and integrated customer output. | Review lead reconciles IDs, permissions, evidence, unknowns and actual Member choice. |
+| Training, exercises and speaking | Learning platform | Adapt examples to the audience. Exercise an unavailable approver and an interrupted service. | Instructor verifies observable learner decisions, fallback, feedback, correction and retest. |
+| Salus Insights, white papers and research | Digital source archive | Check publication date, independent challenge, revision history and source rights. | Research lead verifies current citations, human qualification, uncertainty and correction notices. |
+| Marketing, website, proposals and sales | Website publishing account | Compare claims to approved scope, demonstrated outcomes and actual availability. | Commercial lead reconciles staff scripts and exact public copy. Remove unsupported affiliation, certification and universal claims. |
+| Wix, payments and customer onboarding | Buyer identity integration | Verify buyer linkage, isolated access, interrupted transfer and duplicate handling. | Commerce owner checks approved test records through the full journey. A simulated order cannot prove live payment. |
+| Personnel, contractors and facilities | Staff directory | Reconcile staffing, onboarding, role changes, departure and alternate responsibilities. | Operations lead verifies role records and a representative handoff with no residual unauthorized access. |
+| Finance, contracting and suppliers | Payment approval system | Identify payment dependencies, verification authority and supplier obligations during interruption. | Finance lead tests independent confirmation and reconciliation with simulated transactions. |
+| Microsoft 365, SharePoint, records and communications | Shared document permissions | Identify delegated access, retention limits and alternate communication arrangements. | Records owner verifies an authorized recipient, an excluded role and restored access to a permitted record. |
+| Azure, GitHub, application and release operations | Deployment identity | Reconcile service identities, version provenance, supplier changes and rollback readiness. | Release owner verifies approved build, rollback evidence and representative task on the actual target version. |
+| AI, assistants, automation and knowledge processing | Connected AI tools | Review connected tools, source trust, permitted data, human gates and duplicate work after interruption. | Automation owner demonstrates a held action stays held, no cross-Member disclosure and safe resumption on synthetic inputs. |
+| Backup, recovery and internal continuity | Backup service | Test recovery without relying on the failed provider. | Continuity lead checks time, integrity, safe return, backlog reconciliation and ordinary task performance. |
+| Governance, legal, insurance and quality | Digital approval workflow | Reconcile obligations, jurisdictions, exclusions, open exceptions and downstream versions. | Program owner obtains appropriate specialist decisions and verifies exception closure or dated escalation. |
+
+### First internal application
+
+Use a fictional organization and an isolated practice account. Choose delivery of an approved internal briefing to the correct reviewer. Agree on success criteria and a maximum interruption with the service owner before testing. In an authorized environment, evaluate two existing protections separately, such as withdrawal of a former reviewer's access and refusal of an unapproved release. Record the worksheet timeline for each. Check that the intended reviewer can still open the correct edition and that the audit history remains intact. If only a tabletop is authorized, label it a tabletop and leave technical performance open. Never exercise a real account, send a message, process payment or interrupt operations under this example.
+
+An owner may reuse current evidence if its version, scope and assumptions match. Keep a failed protection, failed normal task, unverified provider, missing authorization or expired review open. Report verified cyber cases against applicable cyber cases only. List unknowns and justified exclusions separately. If none apply, report no applicable cases without a percentage. Do not present counts as a security score. Transfer only de-identified, qualified lessons.
+
 ## Exact-artifact coherence audit — 28 September 2026
 
 **Boundary and finding.** This pass read the governing Charter, Decision Register, handoff, artifact register, startup protocol, approved seven-slide presentation, four controlling product methods, level and analysis standards, the current Protection Advisor questionnaire and PDF/DOCX generation logic, two approved Word templates, two draft templates, four v2 candidate templates, the four existing Tierra Linda Level 1 working reports, and the intake/information-request drafts. The 19 relevant Word files were inspected for title, headings and content terms; their exact paths and SHA-256 values are retained in the local audit inventory under `work/method_audit_inventory_20260928.json`. This was a structural and targeted content audit, not a fresh source-by-source review of all 64 Ranch uploads, all prior chats, every internet source, or every rendered page. It establishes defects and release tasks; it does not issue or supersede a Member report.
