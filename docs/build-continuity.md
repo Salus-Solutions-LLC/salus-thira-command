@@ -1,33 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 14 December 2026 22:30 CST
-current_frozen_release: v3.290
-current_frozen_commit: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
+last_verified_at: 14 December 2026 23:16 CST
+current_frozen_release: v3.291
+current_frozen_commit: 4018ba0fe87706279695deac0a34299584931e47
 active_development_branch: development/salcapa-platform
-current_development_head: 3ebb8d38bbb10eb6fe0b55be5b0e70e23fedcbdc
+current_development_head: 4018ba0fe87706279695deac0a34299584931e47
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: runtime_dashboard_assignment_counts_v3291
-last_completed_increment: role_navigation_merged_followup_runtime_smoke_failure_reproduced
-candidate_release: v3.291
-validation_pr: pending
-validation_branch: codex/runtime-coordination-scope-v3291-20261214
+active_increment: staff_work_chats_restricted_observations_and_operations_assignment_scope_v3292
+last_completed_increment: v3291_frozen_image_request_held_pending_operations_scope_repair
+candidate_release: v3.292
+validation_pr: 1502
+validation_branch: codex/staff-work-chats-20261214
 validation_base: development/salcapa-platform
 validation_head: pending
 validation_gate_state: local_verified_github_pending
-failed_workflows: salintel_recurring_monitoring_49461944961
-first_root_failing_gate: common_operating_picture_runtime_summary
-root_cause: runtime_wrapper_missing_visible_threads_and_recounting_tenant_records
+failed_workflows: none
+first_root_failing_gate: none
+root_cause: assessment_linked_operation_access_was_tenant_only
 repair_head: pending
-repair_summary: pass_scoped_threads_to_base_summary_and_reuse_coordinate_count
-genuine_blockers: v3291_freeze_image_app_workers_wix_transfer_daily_inventory_member_and_first_paid_journey_pending
-next_authorized_step: verify_source_checks_exact_revision_and_monitoring_before_freeze
+repair_summary: check_current_assessment_grants_for_operation_reads_and_decisions
+genuine_blockers: v3291_held_v3292_source_approval_promotion_and_account_verification_pending
+next_authorized_step: check_combined_revision_before_exact_review_and_freeze
 deployed_demo_release: v3.290
 deployed_demo_state: v3290_app_knowledge_worker_scan_worker_and_wix_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 14 December 2026 23:16 CST — SalCAPA™ v3.292 assignment repair, work chats and restricted observation review
+
+The v3.291 source remains frozen at `4018ba0fe87706279695deac0a34299584931e47`. Keep #1501 on hold. A synthetic full-application comparison found a SalOPS™ assignment issue on that source after the freeze. An organization match alone allowed reassigned accounts to see or decide on assessment-linked operational requests. No live customer activity was used. The candidate checks assigned assessments for listings, linked audit entries, decisions and completion. A decision now checks the grant when it records the change. Unlinked organization requests retain their existing rules. Both simulated session and Microsoft sign-in modes rejected reassigned, revoked and cross-organization access, retained authorized decisions and recorded no denied decision.
+
+The staff home includes the account-specific Work chats panel and the approved SalCAPA™ caption described below. The observation collector is disabled. A designated, restricted reviewer may acknowledge, triage or close an unverified Wix item. Forwarding remains blocked. Preserve restricted reasons in private history and withhold the dedicated reporter contact fields. Free text may still be sensitive. Prove the form binding, approved facility and reviewer scope, dedicated read-only access, database behavior and controlled delivery before any activation. Do not reuse a payment credential or infer emergency acknowledgment.
+
+This is a source candidate only. Retain v3.290 as the serving and rollback baseline. Require exact review, successful checks, matching freeze, immutable publication, registry confirmation, app, worker, screened transfer and scheduled inventory readback. Verify actual signed-in chat access separately. Keep personal identifiers outside the repository. The paid-order to personal dashboard handoff is reserved for 19–20 December. No payment, customer files, report issue or access change is part of this candidate.
 
 ## 14 December 2026 22:30 CST — SalCAPA™ dashboard access and release check
 
