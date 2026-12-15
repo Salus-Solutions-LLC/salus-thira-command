@@ -1,5 +1,10 @@
 # Salus Solutions — Approved Artifact Register
 
+## SALUS-ALIGN-001 — Portfolio review controls
+
+On governed promotion the Program Charter controls. For material cyber exposure only, apply the Countershift section of SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md through SALUS_DECISION_RECORD_WORKSHEET.md, the startup protocol and research coverage standard. These are internal process controls. No customer master, software release, security designation or live implementation is approved by this entry.
+
+
 ## 8 December 2026 — Published Wix Level 1A offer; acceptance pending
 
 The current $1,495 Wix offer is governed by [SALUS-LEVEL1A-WIX-1495-20261208](SALUS_PROGRAM_CHARTER.md#current-level-1a-assessment-wix-offer-salus-level1a-wix-1495-20261208) upon checked promotion. Published operational artifacts are the [Level 1A Assessment page](https://www.salus.solutions/level-1a-assessment), Wix Pricing Plan `4553d0b0-1e87-43dd-95b5-b02bbe079e94`, purchaser-restricted [Level 1A Paid Intake page](https://www.salus.solutions/level-1a-paid-intake), and embedded Wix Form `8449e1a7-c393-4093-864e-127c1e0aaaab`. The plan and form were read back on 8 December; no paid order or submission existed then. These artifacts are published and scoped, **not yet accepted as an end-to-end paid-buyer process**. Exact first paid order, entitlement, authorized-file handling, qualified report issue and buyer delivery are pending.
