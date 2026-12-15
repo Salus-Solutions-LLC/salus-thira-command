@@ -111,13 +111,12 @@ core.production_readiness = _production_readiness_with_knowledge_processor
 _base_protective_readiness_summary = core._protective_readiness_summary
 
 
-def _salcapa_operating_model_summary(conn, assessment_ids: list[int], tenant: int):
+def _salcapa_operating_model_summary(conn, assessment_ids: list[int], tenant: int, *, visible_threads=None):
     """Present the approved functional architecture without assigning human authority to software."""
-    result = _base_protective_readiness_summary(conn, assessment_ids, tenant)
+    result = _base_protective_readiness_summary(
+        conn, assessment_ids, tenant, visible_threads=visible_threads
+    )
     trace = result["trace"]
-    coordination_count = int(conn.execute(
-        "SELECT COUNT(*) c FROM cop_coordination_threads WHERE tenant_id=?", (tenant,)
-    ).fetchone()["c"])
     result["promise"] = (
         "See with qualified intelligence. Decide with an assessed risk picture. "
         "Coordinate people, information, decisions, and action. Act through protective capability."
@@ -130,7 +129,7 @@ def _salcapa_operating_model_summary(conn, assessment_ids: list[int], tenant: in
          "count": trace["prioritized_improvements"] + trace["executive_decisions"],
          "description": "Orange: authorized people evaluate risk and priorities and decide what should happen."},
         {"key": "coordinate", "label": "Coordinate — SalCAPA™",
-         "count": coordination_count,
+         "count": trace["coordination_threads"],
          "description": "Yellow: people, authority, resources, dependencies, and timing are being aligned."},
         {"key": "act", "label": "Act — SalOPS™",
          "count": trace["authorized_actions"],

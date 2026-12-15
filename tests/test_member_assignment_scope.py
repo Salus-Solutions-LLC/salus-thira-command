@@ -47,6 +47,16 @@ def _isolated_app(conn):
             node.decorator_list = []
             exec(compile(ast.Module(body=[node], type_ignores=[]), str(APP), "exec"), scope)
 
+    # The service replaces this helper when it starts. Exercise the deployed
+    # call path without running startup jobs or touching a live database.
+    runtime = APP.with_name("salcapa_runtime.py")
+    runtime_tree = ast.parse(runtime.read_text(encoding="utf-8-sig"), filename=str(runtime))
+    wrapper = next(n for n in runtime_tree.body if isinstance(n, ast.FunctionDef)
+                   and n.name == "_salcapa_operating_model_summary")
+    scope["_base_protective_readiness_summary"] = scope["_protective_readiness_summary"]
+    exec(compile(ast.Module(body=[wrapper], type_ignores=[]), str(runtime), "exec"), scope)
+    scope["_protective_readiness_summary"] = scope[wrapper.name]
+
     # Use only literal schema blocks and the matching in-memory column migrations.
     init = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "init_db")
     schema = {"conn": conn}
@@ -122,6 +132,7 @@ class MemberAssignmentScope(unittest.TestCase):
         for block in (threads, home["see"]["deliverables"]):
             self.assertEqual(sorted(row["assessment_id"] for row in block), expected)
         readiness = home["protective_readiness"]
+        self.assertEqual(readiness["functional_ownership"]["coordinate"], "SalCAPA™")
         stage = next(s for s in readiness["stages"] if s["key"] == "coordinate")
         count = len(threads) if member else 2
         self.assertEqual(readiness["trace"]["coordination_threads"], count)

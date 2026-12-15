@@ -1,3 +1,11 @@
+## 14 December 2026 22:30 CST — SalCAPA™ dashboard access and release check
+
+PR #1499 merged as `3ebb8d38bbb10eb6fe0b55be5b0e70e23fedcbdc` after eleven checks passed. The subsequent SalINTEL™ recurring monitoring run 49461944961 failed in SQLite, PostgreSQL and the production container. The dashboard called the runtime summary with a list of permitted threads, but the runtime replacement accepted only the old arguments. It also counted every thread in the organization a second time.
+
+The proposed v3.291 correction passes the permitted list through to the original calculation and uses the resulting count for Coordinate. An empty list stays empty. The staff path retains its existing scope. Exercising the runtime replacement in the assignment fixture reproduced seven errors before the fix. All six assignment tests passed locally after the change. Future dashboard access tests must cover the runtime replacement as well as the underlying function.
+
+Keep v3.290 live and available for rollback. Wait for exact revision review, all repository checks and successful monitoring verification before freezing v3.291. Image publication and protected promotions remain separate. Keep the existing Wix screened transfer and the 22 inventory exceptions under their current controls. No new orders, payments, files or report decisions were created in this check.
+
 ## 14 December 2026 16:43 CST — SalCAPA™ navigation for Protected Members and Salus personnel
 
 Marc requested separate, recognizable routes through the left menu, with a clear beginning and end. The previous menu mixed process steps, supporting tools and administration. Its start label was hidden. This v3.291 candidate preserves the assignment, refresh and Wix inventory corrections in draft #1496 at `87dd8590b718ff180a7d20c6d58051bd9ef7a602` alongside the weekly research and speaker governance updates. Review the combined revision as a single release candidate. Keep the prior draft intact for comparison.
