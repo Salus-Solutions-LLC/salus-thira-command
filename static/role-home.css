@@ -116,3 +116,68 @@
   }
 }
 @media print { .role-home #staff-links,.role-home button,.role-home .home-help {display:none!important} }
+
+/* Keep the assessment path separate from tools available at any time. */
+@media screen {
+  body:is([data-shell="staff"],[data-shell="member"]) .sidebar {
+    padding:18px 15px; padding-bottom:max(16px,env(safe-area-inset-bottom)); scrollbar-gutter:auto;
+  }
+  body[data-shell] #nav {display:flex; flex-direction:column; gap:0; padding:0; min-width:0;}
+  body[data-shell] #nav .nav-audience {
+    margin:0 0 18px; padding:12px 14px; border-radius:9px; background:var(--deep);
+    color:white; display:grid; gap:2px; line-height:1.3;
+  }
+  body[data-shell] #nav .nav-audience strong {font-size:17px; font-weight:650; color:white;}
+  body[data-shell] #nav .nav-audience span {font-size:14px; color:#daebf5;}
+  body[data-shell] #nav .nav-divider {
+    font-size:13px; letter-spacing:.07em; text-transform:uppercase; color:var(--copy);
+    line-height:1.35; font-weight:700; margin:0 10px 6px;
+  }
+  body[data-shell] #nav button {position:relative; margin:0; line-height:1.3; overflow-wrap:anywhere;}
+  body[data-shell] #nav button::before {display:none;}
+  body[data-shell] #nav button[aria-current="page"] {background:#eaf3f9; box-shadow:inset 3px 0 var(--action);}
+  body[data-shell] #nav .nav-primary {display:grid; align-items:start; gap:3px; padding:0; margin:0; list-style:none;}
+  body[data-shell] #nav .nav-primary li {position:relative; margin:0; padding:0; list-style:none;}
+  body[data-shell] #nav .nav-primary button {
+    display:grid; grid-template-columns:28px minmax(0,1fr); align-items:center;
+    gap:10px; padding:10px; width:100%; font-weight:650;
+  }
+  body[data-shell] #nav .nav-number {
+    display:grid; place-items:center; width:28px; height:28px; border-radius:50%;
+    background:white; color:var(--deep); border:1px solid #8faabd; font:inherit; font-size:14px;
+  }
+  body[data-shell] #nav [aria-current="page"] .nav-number {color:white; background:var(--deep); border-color:var(--deep);}
+  body[data-shell] #nav .nav-copy {display:block; font-size:15px; line-height:1.35;}
+  body[data-shell] #nav .nav-hint {display:block; margin-top:2px; color:var(--copy); font-size:13px; font-weight:400; line-height:1.4;}
+  body[data-shell] #nav .nav-primary li:is(:first-child,:last-child) .nav-hint {color:#834019; font-weight:500;}
+  body[data-shell] #nav .nav-shortcuts {border-top:1px solid var(--edge); margin-top:13px; padding:15px 0 6px;}
+  body[data-shell] #nav .nav-shortcuts .nav-divider {margin-bottom:3px;}
+  body[data-shell] #nav .nav-shortcuts button {display:flex; width:100%; justify-content:space-between; align-items:center; padding:9px 10px; font-weight:550;}
+  body[data-shell] #nav .nav-shortcuts button::after {
+    content:''; flex:none; width:7px; height:7px; transform:rotate(-45deg);
+    border:solid #536f84; border-width:0 1.5px 1.5px 0; margin-right:4px;
+  }
+  body[data-shell] #nav .nav-work-areas {padding:0; margin:0; border-top:1px solid var(--edge);}
+  body[data-shell] #nav .nav-work-areas:not(:has(button:not([hidden]))) {display:none;}
+  body[data-shell] #nav .nav-work-areas summary {
+    padding:10px; line-height:1.4; display:flex; align-items:center; justify-content:space-between; gap:6px;
+    font-size:14px; font-weight:600; color:var(--deep);
+  }
+  body[data-shell] #nav .nav-work-areas summary::after {font-weight:400; font-size:20px; color:var(--deep);}
+  body[data-shell] #nav .nav-work-areas:has([aria-current="page"]) summary {color:var(--action);}
+  body[data-shell] #nav .nav-work-area-list {display:grid; gap:2px; margin:0 0 10px 12px; padding:0 0 0 6px; border-left:1px solid var(--edge);}
+  body[data-shell] #nav .nav-work-area-list button {padding:8px 10px; font-size:14px;}
+  body[data-shell] #nav .nav-inactive {display:none!important;}
+  body[data-shell] .sidebar .brand {gap:6px 10px; margin-bottom:14px; padding:0 4px 13px;}
+  body[data-shell] .sidebar .brand-logo {width:150px; max-width:100%;}
+  body[data-shell] .sidebar .brand-product {font-size:16px; letter-spacing:0;}
+  body[data-shell] .sidebar-footer-note {padding:12px 8px 0;}
+  body[data-shell] .sidebar-footer-note > div:has(#workspace-kind) {display:none;}
+  @media (max-width:760px) {
+    body:is([data-shell="staff"],[data-shell="member"]) .sidebar {padding-top:calc(16px + env(safe-area-inset-top));}
+    body:is([data-shell="staff"],[data-shell="member"]) .sidebar[aria-hidden="true"] {visibility:hidden;}
+  }
+  @media (forced-colors:active) {
+    body[data-shell] #nav button[aria-current="page"] {outline:2px solid Highlight; outline-offset:-2px;}
+  }
+}

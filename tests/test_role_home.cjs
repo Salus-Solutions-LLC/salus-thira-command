@@ -87,6 +87,38 @@ function testLinks() {
     (_, i) => entry('https://example.org/' + i))).length, 6);
 }
 
+function testSidebarPlan() {
+  for (const role of [...members, ...staff]) for (const enabled of [true,false]) {
+    const member = members.includes(role);
+    const plan = home.navigation(role,enabled);
+    const steps = Array.from(plan.steps, x=>x[0]);
+    const expected = member
+      ? ['overview',...(enabled ? ['level1a'] : []),'dashboard','common_operating_picture']
+      : ['overview','salthira','dashboard','reports'];
+    assert.deepEqual(steps,expected);
+    assert.match(plan.steps[0][2],/^Start here/);
+    assert.match(plan.steps.at(-1)[2],/^Finish here/);
+    assert.equal(plan.audience, member?'Protected Member':'Salus personnel');
+    const shortcuts = Array.from(plan.shortcuts,x=>x[0]);
+    const all = [...steps,...shortcuts,...plan.groups.flatMap(x=>x[1])];
+    assert.equal(new Set(all).size,all.length);
+    assert.equal(shortcuts.includes('shared_web_links'),!member);
+    if (member) {
+      const memberViews = ['overview','dashboard','salintel','common_operating_picture',
+        'salthira','reports','salops','mission_map','prove','salops_preparedness','analytical_actions'];
+      if (enabled) memberViews.push('level1a');
+      assert.deepEqual(all.sort(),memberViews.sort());
+    } else {
+      assert.equal(all.length,22);
+      assert(!all.includes('level1a'));
+      assert(shortcuts.includes('level1a_staff'));
+      assert(shortcuts.includes('research_planning'));
+    }
+  }
+  assert.equal(home.navigation('Unknown',true),null);
+}
+testSidebarPlan();
+
 function testNavigation() {
   const reportingRoles = ['System Administrator', 'Assessment Director', 'Lead Assessor'];
   const staffButton = {hidden: false};
@@ -101,6 +133,7 @@ function testNavigation() {
     const experience = member ? 'Protected Member' : 'Salus Personnel';
     Object.assign(scope, {currentRole: role, currentUser: user,
       workspaceState: {role, user, experience}, accessState: {role, user}});
+    body.dataset.navIntake = 'false';
     body.dataset.navRole = role; // Check an existing navigation after a new response.
     staffButton.hidden = false;
     home.shell('overview');
@@ -138,8 +171,118 @@ async function testStaleResponse() {
   }
 }
 
+// Keep one page open across assignment changes and delayed responses.
+async function testMemberRefresh(role, mode) {
+  const app = fs.readFileSync(path.join(__dirname, '../static/app.js'), 'utf8');
+  const start = app.indexOf('async function renderAssessmentSelector(');
+  const end = app.indexOf('function renderIdentity(', start);
+  assert.ok(start > 0 && end > start);
+  let click;
+  const node = {removeAttribute() {}, closest() {return null;},
+    addEventListener(_, fn) {click = fn;}, querySelector() {return {before() {}};}};
+  const host = {innerHTML:'', querySelector:()=>node};
+  const picker = {
+    options:[],
+    set innerHTML(value) {
+      this.options = Array.from(value.matchAll(/<option value="(\d+)" data-status="([^"]*)"[^>]*>([^<]+)<\/option>/g),
+        m=>({value:m[1], dataset:{status:m[2]}, textContent:m[3]}));
+    }
+  };
+  const pending = [];
+  const stored = new Map();
+  const context = {
+    window:{}, URL, currentView:'overview', currentUser:user, currentRole:role,
+    accessState:{user,role}, workspaceState:null, activeAssessmentId:10,
+    systemMode:{auth_mode:mode}, esc:String, applyWorkspaceNavigation() {},
+    localStorage:{setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)},
+    document:{body:{dataset:{navRole:role,navIntake:'false'}},createElement:()=>({}),
+      getElementById:key=>key==='content'?host:key==='assessment-select'?picker:node,
+      querySelector:key=>key==='#assessment-select'?picker:node, querySelectorAll:()=>[]},
+    api:(url, options)=>{
+      assert.equal(url,'/api/salcapa/common-operating-picture');
+      assert.equal(options.cache,'no-store');
+      return new Promise((resolve,reject)=>pending.push({resolve,reject}));
+    }
+  };
+  vm.createContext(context);
+  vm.runInContext(app.slice(start,end),context);
+  vm.runInContext(source,context);
+  const refresh=()=>context.window.SalusHome.renderHome('');
+  const rows = ids=>({
+    workspace:{user,role,experience:'Protected Member'},
+    act:{decision_requests:[]},coordinate:{threads:[]},
+    see:{alerts:[],deliverables:ids.map(assessment_id=>({assessment_id,status:'Released'})),
+      member_assessments:ids.map(id=>({id,name:'Case '+id,organization:'Example',status:'Phase '+id}))}
+  });
+  function cleared() {
+    assert.equal(context.activeAssessmentId,null);
+    assert.equal(stored.has('salus_assessment_id'),false);
+    assert.equal(picker.disabled,true);
+    assert.equal(picker.options.length,0);
+    assert.doesNotMatch(host.innerHTML,/Case \d|Phase \d|\/api\/report\/|staff-links/);
+  }
+  function assigned(id) {
+    assert.equal(context.activeAssessmentId,id);
+    assert.equal(stored.get('salus_assessment_id'),String(id));
+    assert.equal(picker.disabled,false);
+    assert.match(host.innerHTML,new RegExp('Phase '+id));
+  }
+  const first=refresh();
+  pending.shift().resolve(rows([11,10]));
+  await first;
+  assigned(10);
+  let updated;
+  context.setView=view=>{assert.equal(view,'overview');updated=refresh();};
+  click({target:{closest:()=>({dataset:{homeGo:'overview'}})}});
+  cleared();
+  pending.shift().resolve(rows([]));
+  await updated;
+  cleared();
+  assert.match(host.innerHTML,/No assessment is linked/);
+
+  const old=refresh(), newer=refresh();
+  const [slow,fast]=pending.splice(0);
+  fast.resolve(rows([12]));
+  await newer;
+  slow.resolve(rows([10]));
+  await old;
+  assigned(12);
+  assert.deepEqual(picker.options.map(o=>o.value),['12']);
+  assert.doesNotMatch(host.innerHTML,/Case 10|Phase 10|\/api\/report\/10\//);
+
+  const lateError=refresh(), latest=refresh();
+  const [err,ok]=pending.splice(0);
+  ok.resolve(rows([12]));
+  await latest;
+  err.reject(Error('Network failure'));
+  await lateError;
+  assigned(12);
+  for (const bad of [null, rows([1,1]), rows(['10']), {...rows([10]),workspace:{user:'Other',role}},
+      {...rows([]),see:{...rows([10]).see,member_assessments:[]}},
+      {...rows([]),see:{alerts:[],deliverables:[]}}]) {
+    const request=refresh();
+    const p=pending.shift();
+    if(bad)p.resolve(bad);
+    else p.reject(Error('Network failure'));
+    await request;
+    cleared();
+    assert.match(host.innerHTML,/Try again/);
+  }
+  const obsolete=refresh();
+  context.accessState={role,user};
+  pending.shift().resolve(rows([10]));
+  await obsolete;
+  cleared();
+  assert.equal(pending.length,0);
+}
+
+async function testRefresh() {
+  await testStaleResponse();
+  for(const role of members)for(const mode of ['session','oidc'])await testMemberRefresh(role,mode);
+}
+
 testRoles();
 testLinks();
 testNavigation();
-testStaleResponse().then(() => console.log('Role home browser contract passed.'))
+testRefresh().then(() => console.log('Role home browser contract passed.'))
   .catch(error => { console.error(error); process.exitCode = 1; });

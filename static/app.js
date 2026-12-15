@@ -104,7 +104,7 @@ async function dashboard(){
     </section>
     <details class="card progressive-panel"><summary>Accepted risk, released work, and observations</summary><p class="subtle">Supporting records remain available for review without crowding the current picture.</p>
       <div class="section-title"><h3>Accepted risk</h3><span class="subtle">Protected Member review</span></div>${table(['Risk','What remains','Status','Review','Next step'],risks)}
-      <div class="section-title"><h3>Released work and observations</h3></div>${table(['Type','Reference','Status','Updated'],[...see.deliverables.map(x=>[esc(x.report_type),`Assessment #${x.assessment_id}`,badge(x.status),esc(x.released_at)]),...see.observations.map(x=>['Observation',esc(x.record_key),badge(x.status),esc(x.updated_at)])])}
+      <div class="section-title"><h3 id="member-results">Released work and observations</h3></div>${table(['Type','Reference','Status','Updated'],[...see.deliverables.map(x=>[esc(x.report_type),`Assessment #${x.assessment_id}`,badge(x.status),esc(x.released_at)]),...see.observations.map(x=>['Observation',esc(x.record_key),badge(x.status),esc(x.updated_at)])])}
     </details>
     <div class="notice" style="margin-top:16px"><strong>What happens next:</strong> This picture presents saved information and evidence. Authorized people decide priorities, approvals, and operational action.</div>
     <section class="workspace-handoff"><div><h2>Does something need action?</h2><p>${isProtectedMember()?'Open Messages and decisions to see requests and conversations.':'Move to the Command Center to coordinate decisions, assignments, and approvals.'}</p></div><button class="action-link" onclick="setView('dashboard')">Coordinate action &gt;</button></section>`;
@@ -117,9 +117,36 @@ async function dashboard(){
     <div class="grid stats command-stats">${metric('Needs Attention',m.priority_actions)}${metric('Decisions Waiting',m.pending_member_decisions)}${metric('Active Operations',m.active_operations)}</div>
     <section class="page-section"><div class="stage-heading"><span>1</span><div><h2>Needs Your Attention</h2><p>Decisions and requests that need an authorized person.</p></div></div>${primaryAction}${table(['Decision type','Subject','Why it matters','Due','Status','Next step'],actionRows)}</section>
     <section class="page-section"><div class="stage-heading"><span>2</span><div><h2>Current Work</h2><p>Open coordination, ownership, messages, and next steps.</p></div></div>${coordinateForm}<div class="thread-grid">${threadCards||'<div class="card subtle">No coordination work is open.</div>'}</div></section>
-    <section class="workspace-handoff"><div><h2>Need the facts behind the work?</h2><p>${isProtectedMember()?'Open Situation and updates for the latest assessment details.':'Return to the Common Operating Picture to see what is happening and why it matters.'}</p></div><button class="action-link" onclick="setView('common_operating_picture')">View the situation &gt;</button></section>`;
+    <section class="workspace-handoff"><div><h2>Need the facts behind the work?</h2><p>${isProtectedMember()?'Open Updates and results for the latest assessment details.':'Return to the Common Operating Picture to see what is happening and why it matters.'}</p></div><button class="action-link" onclick="setView('common_operating_picture')">View the situation &gt;</button></section>`;
 
   $('#content').innerHTML=isCop?situation:command;
+  if (isCop && isProtectedMember()) {
+    // Keep the final destination useful before and after a release. No issue action.
+    const released = see.deliverables.filter(x=>x.status==='Released');
+    const results = document.createElement('section');
+    results.className = 'card';
+    results.innerHTML = '<h2>Assessment results</h2>';
+    if (released.length) {
+      const link = document.createElement('button');
+      link.className = 'btn secondary';
+      link.type = 'button';
+      link.textContent = 'View released work';
+      link.onclick = () => {
+        const panel = document.getElementById('member-results');
+        if (!panel) return;
+        panel.closest('details').open = true;
+        panel.tabIndex = -1;
+        panel.focus();
+        panel.scrollIntoView({block:'center'});
+      };
+      results.append(link);
+    } else {
+      const message = document.createElement('p');
+      message.textContent = 'No work has been released yet.';
+      results.append(message);
+    }
+    $('#content').prepend(results);
+  }
   SalusHome.prepareTables($('#content'));
   SalusHome.anchor(currentView);
   const form=$('#cop-thread-form');if(form)form.onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),assessment=fd.get('assessment_id');await api('/api/salcapa/coordination/threads',{method:'POST',body:JSON.stringify({subject:fd.get('subject'),message:fd.get('message'),assessment_id:assessment?Number(assessment):null})});render();};
@@ -664,10 +691,29 @@ async function governance(){
 async function scopeDecision(id,decision){const reason=prompt(`${decision} scope change — optional decision note:`)||'';await api(`/api/scope-changes/${id}/decision`,{method:'POST',body:JSON.stringify({decision,reason})});render();}
 
 async function renderAssessmentSelector(){
-  const host=document.querySelector('.topbar'); if(!host)return; const rows=await api('/api/assessments');
+  if(!document.querySelector('.topbar'))return;
+  const session=accessState, view=currentView, user=currentUser, role=currentRole;
+  const rows=await api('/api/assessments');
+  if(session!==accessState || view!==currentView || role!==currentRole || user!==currentUser)return;
+  applyAssessmentOptions(rows);
+}
+
+function clearMemberAssessment(){
+  const picker=document.getElementById('assessment-select');
+  if(picker){
+    picker.disabled=true;
+    picker.innerHTML='';
+    picker.onchange=null;
+  }
+  activeAssessmentId=null;
+  localStorage.removeItem('salus_assessment_id');
+}
+
+function applyAssessmentOptions(rows, preferred=activeAssessmentId){
   let sel=document.querySelector('#assessment-select'); if(!sel){sel=document.createElement('select');sel.id='assessment-select';sel.setAttribute('aria-label','Active assessment'); const box=document.querySelector('#identity-box'); if(box)box.insertBefore(sel,box.firstChild);}
-  if(rows.length&&!rows.some(x=>x.id===activeAssessmentId)){activeAssessmentId=rows[0].id;localStorage.setItem('salus_assessment_id',String(activeAssessmentId));}
-  if(!rows.length)activeAssessmentId=null;
+  activeAssessmentId=rows.some(x=>x.id===preferred)?preferred:(rows[0]?.id??null);
+  if(activeAssessmentId!==null)localStorage.setItem('salus_assessment_id',String(activeAssessmentId));
+  else localStorage.removeItem('salus_assessment_id');
   sel.innerHTML=rows.length?rows.map(a=>`<option value="${a.id}" data-status="${esc(a.status)}" ${a.id===activeAssessmentId?'selected':''}>${esc(a.organization)} — ${esc(a.name)}</option>`).join(''):'<option>No assessments</option>';
   sel.disabled=!rows.length; sel.onchange=e=>{activeAssessmentId=Number(e.target.value);localStorage.setItem('salus_assessment_id',String(activeAssessmentId));editingRecord=null;render();};
 }
