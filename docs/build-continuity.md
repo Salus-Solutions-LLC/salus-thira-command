@@ -1,33 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 14 December 2026 16:43 CST
+last_verified_at: 14 December 2026 22:30 CST
 current_frozen_release: v3.290
 current_frozen_commit: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
 active_development_branch: development/salcapa-platform
-current_development_head: 09b7e0db516fb1458b17d596d48525e7fe4c8f2a
+current_development_head: 3ebb8d38bbb10eb6fe0b55be5b0e70e23fedcbdc
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: role_navigation_assignment_refresh_and_wix_inventory_v3291
-last_completed_increment: member_scope_and_quarantine_inventory_merged_and_combined_files_verified
+active_increment: runtime_dashboard_assignment_counts_v3291
+last_completed_increment: role_navigation_merged_followup_runtime_smoke_failure_reproduced
 candidate_release: v3.291
 validation_pr: pending
-validation_branch: codex/role-navigation-v3291-20261214
+validation_branch: codex/runtime-coordination-scope-v3291-20261214
 validation_base: development/salcapa-platform
 validation_head: pending
 validation_gate_state: local_verified_github_pending
-failed_workflows: protected_assignment_check_49171360521_final_comparison_failed_counts_recovered
-first_root_failing_gate: member_assignment_check_job_after
-root_cause: mixed_menu_unassigned_access_stale_member_selector_and_missing_wix_inventory_rows
-repair_head: 416c8359e911909e23b989bcf42a925d58c4908b
-repair_summary: separate_role_navigation_apply_explicit_assignments_refresh_member_data_and_reconcile_wix_inventory
+failed_workflows: salintel_recurring_monitoring_49461944961
+first_root_failing_gate: common_operating_picture_runtime_summary
+root_cause: runtime_wrapper_missing_visible_threads_and_recounting_tenant_records
+repair_head: pending
+repair_summary: pass_scoped_threads_to_base_summary_and_reuse_coordinate_count
 genuine_blockers: v3291_freeze_image_app_workers_wix_transfer_daily_inventory_member_and_first_paid_journey_pending
-next_authorized_step: verify_combined_checks_and_obtain_exact_source_review_before_release
+next_authorized_step: verify_source_checks_exact_revision_and_monitoring_before_freeze
 deployed_demo_release: v3.290
 deployed_demo_state: v3290_app_knowledge_worker_scan_worker_and_wix_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 14 December 2026 22:30 CST — SalCAPA™ dashboard access and release check
+
+PR #1499 merged as `3ebb8d38bbb10eb6fe0b55be5b0e70e23fedcbdc` after eleven checks passed. The subsequent SalINTEL™ recurring monitoring run 49461944961 failed in SQLite, PostgreSQL and the production container. The dashboard called the runtime summary with a list of permitted threads, but the runtime replacement accepted only the old arguments. It also counted every thread in the organization a second time.
+
+The proposed v3.291 correction passes the permitted list through to the original calculation and uses the resulting count for Coordinate. An empty list stays empty. The staff path retains its existing scope. Exercising the runtime replacement in the assignment fixture reproduced seven errors before the fix. All six assignment tests passed locally after the change. Future dashboard access tests must cover the runtime replacement as well as the underlying function.
+
+Keep v3.290 live and available for rollback. Wait for exact revision review, all repository checks and successful monitoring verification before freezing v3.291. Image publication and protected promotions remain separate. Keep the existing Wix screened transfer and the 22 inventory exceptions under their current controls. No new orders, payments, files or report decisions were created in this check.
 
 ## 14 December 2026 16:43 CST — SalCAPA™ navigation for Protected Members and Salus personnel
 
