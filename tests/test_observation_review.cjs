@@ -236,6 +236,22 @@ async function followUpTests(){
   t.identity('Assessment Director','Standard');
   await t.ctx.salintel();
   assert.doesNotMatch(t.content.innerHTML,/data-wix-follow-up|OBS-WX-|routeObservation/);
+  // Simulate a response containing restricted open and closed rows alongside normal rows.
+  const mixed=[...visible,...items,{...items[0],id:50,status:'Closed'},
+    {...items[0],id:51,status:'Closed',record_key:'SOURCE-TYPE-ONLY'},
+    {...items[0],id:52,status:'Submitted',intake_type:undefined}];
+  t.ctx.api=async url=>url==='/api/observations'?mixed:[];
+  for(const [role,clearance] of [['Client Executive','Highly Sensitive'],['Contributor','Restricted'],
+      ['Assessment Director','Standard'],['Auditor','Highly Sensitive'],['Unknown','Highly Sensitive']]){
+    t.identity(role,clearance);
+    await t.ctx.salintel();
+    assert.doesNotMatch(t.content.innerHTML,/OBS-WX-|SOURCE-TYPE-ONLY|data-wix-follow-up|Wix observations awaiting/);
+    assert.match(t.content.innerHTML,/OBS-1/);
+    assert.match(t.content.innerHTML,/OBS-5/);
+  }
+  t.identity('Assessment Director','Restricted');
+  await t.ctx.salintel();
+  assert.match(t.content.innerHTML,/OBS-WX-FIXTURE-0/);
   console.log('Wix triage and closure, no forwarding, lost authority and session changes passed.');
 }
 (async()=>{

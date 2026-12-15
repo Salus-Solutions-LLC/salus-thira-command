@@ -664,8 +664,13 @@ async function salintel(){
   const session=accessState, space=workspaceState, user=currentUser, account=currentRole;
   const current=()=>currentView==='salintel' && session===accessState && space===workspaceState &&
     user===currentUser && account===currentRole;
-  const [rows,observations]=await Promise.all([api('/api/salintel/findings'),api('/api/observations')]);
+  const [rows,received]=await Promise.all([api('/api/salintel/findings'),api('/api/observations')]);
   if(!current())return;
+  // The server checks the reviewer assignment. Also guard both history and active lists here.
+  const showWix=mayReadObservation() && !isProtectedMember() &&
+    ['System Administrator','Program Owner','Lead Assessor','SME Assessor','Assessment Director'].includes(currentRole);
+  const observations=received.filter(x=>x && (showWix ||
+    (x.intake_type!=='Wix' && !String(x.record_key||'').startsWith('OBS-WX-'))));
   if(isProtectedMember()){
     const canSubmit=(accessState?.permissions||[]).includes('write');
     const form=canSubmit?`<div class="card"><div class="section-title"><h2>Report an observation or concern</h2></div><div class="notice"><strong>Immediate danger?</strong> This form is not monitored as an emergency-response channel. Call emergency services or the appropriate emergency number now.</div><p class="subtle">A submission is unverified source information. It does not automatically become intelligence, evidence, a threat finding, or an operational order.</p><form id="observation-form"><div class="form-grid"><label>Title<input name="title" required maxlength="500"></label><label>Observed time<input name="observed_at" type="datetime-local" required></label><label>Location<input name="location" maxlength="1000"></label><label>Reported urgency<select name="reported_urgency"><option>Routine</option><option>Priority</option><option>Urgent</option><option>Critical</option></select></label><label>Contact choice<select name="reporter_choice"><option>Identified</option><option>Confidential Contact</option><option>Anonymous</option></select></label><label>Your name<input name="reporter_name" maxlength="500"></label><label>Contact information<input name="reporter_contact" maxlength="1000"></label><label>Reporting on behalf of<input name="report_on_behalf_of" maxlength="500"></label></div><label>Narrative<textarea name="narrative" required maxlength="12000"></textarea></label><label>Context<textarea name="context" maxlength="4000"></textarea></label><label>Optional attachment<input name="file" type="file"></label><label><input name="emergency_acknowledged" type="checkbox" required> I understand this is not an emergency-response channel.</label><div class="form-actions"><button class="btn">Submit governed observation</button></div></form></div>`:'';
