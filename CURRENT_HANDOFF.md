@@ -1,3 +1,11 @@
+## 16 December 2026 13:44 CST — Shared chat references saved, activation held
+
+Azure confirmed creation of the enabled six-destination project record for the named Program Owner. Azure confirmed removal of the temporary vault-only Secrets Officer assignment. Refresh showed six baseline assignments and zero Secrets Officer rows. Do not repeat vault setup or the account query.
+
+Approved #1519 at 4b928515273a253f2d12250eea22c4a57c0cae1a passed all three PR checks and merged as 59af5d00b5aa11e00d791c44d4fd7c7dcd977781. [Run 49887156481](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49887156481) confirmed the original four checks and the saved inventory job. It held at settings, a stage also covering readiness and stability. Live v3.292 revision ending 0000262 still served 100% with the two original switches and administrator binding only.
+
+[Draft #1522](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1522) at f5020ebc78cb47acd0a1d92d121acecb30d36e97 isolates failure stages and retries only readiness reads before the same guarded update. Local scope, receipt, combined settings, cold startup, timeout, drift, rollback and rejection tests passed. Require exact approval and checks. Clean up GitHub numeric inputs and verify removal. Confirm recipient links after activation. Preserve the existing private administrator routes.
+
 ## 16 December 2026 12:57 CST — Program Owner assignment evidence and hold
 
 Approved #1518 at 261dfa19d8dd0e91ea6dc65715a0b6ee039d24ab passed three checks and merged as ed776e945e36ba724a10fb0c715dc210786d4593. [Run 49877131744](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49877131744) verified the unique binding, active Standard Program Owner, single session and matching login. The execution succeeded. The final job comparison failed on template only. Do not repeat the query or assume no job change.
