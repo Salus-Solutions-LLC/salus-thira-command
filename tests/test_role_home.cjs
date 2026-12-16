@@ -281,6 +281,58 @@ async function testRefresh() {
   for(const role of members)for(const mode of ['session','oidc'])await testMemberRefresh(role,mode);
 }
 
+function testWorkChats(){
+  const session={tenant_id:3,user_id:5};
+  const fixture='00000000-0000-4000-8000-000000000001';
+  const web='https://chatgpt.com/c/'+fixture, desktop='codex://threads/'+fixture;
+  const read=(values,who=session)=>home.workChatLinks({...who,chats:values},session);
+  assert.equal(read({ADVON:web})[0].label,'ADVON');
+  assert.equal(read({WHITE_PAPERS:desktop})[0].label,'White Papers');
+  assert.equal(read({CRISIS_COMMUNICATIONS:desktop})[0].label,'Crisis Communications Planning');
+  for(const other of [{tenant_id:4,user_id:5},{tenant_id:3,user_id:7},{}])
+    assert.equal(read({ADVON:web},other).length,0);
+  for(const bad of [desktop,web+'?a=b',web+'#copy',web+'\n',web.toUpperCase(),web+'/',null,
+    'javascript:alert(1)','https://chatgpt.com.example.invalid/c/'+fixture])
+    assert.equal(read({ADVON:bad}).length,0);
+  assert.equal(read({OTHER:web,ROLLOUT:web}).length,0);
+  assert.equal(read({OSINT:desktop,LIBRARY:desktop}).length,0);
+  assert.equal(read({ADVON:web,LIBRARY:desktop}).length,2);
+}
+function testSharedProject() {
+  const owner={user_id:5,tenant_id:3,role:'Program Owner'};
+  const areas=['ADVON','WHITE_PAPERS','CRISIS_COMMUNICATIONS','OSINT','LIBRARY','ROLLOUT'];
+  const base='https://chatgpt.com/g/g-p-'+'a'.repeat(32)+'/c/';
+  const chats=Object.fromEntries(areas.map((k,i)=>[k,base+'00000000-0000-4000-8000-00000000000'+i]));
+  const read=(values,who=owner)=>home.workChatLinks({...who,chats:values},owner);
+  const links=read(chats);
+  assert.equal(links.length,6);
+  links.forEach((row,i)=>{assert.equal(row.url,chats[areas[i]]);assert.equal(row.web,true);});
+  for(const bad of [chats.ADVON,chats.OSINT+'?q',chats.OSINT+'\n',null,
+    chats.OSINT.replace('a'.repeat(32),'b'.repeat(32)),chats.OSINT.replace(base,'codex://threads/'),
+    chats.OSINT.replace(base,'https://chatgpt.com/c/'),chats.OSINT.replace('.com/','.com.example.invalid/')])
+    assert.equal(read({...chats,OSINT:bad}).length,0);
+  assert.equal(read({...chats,OTHER:chats.OSINT}).length,0);
+  assert.equal(read(chats,{...owner,user_id:6}).length,0);
+  assert.equal(read(chats,{...owner,tenant_id:2}).length,0);
+  assert.equal(home.workChatLinks({...owner,chats},{...owner,role:'Assessment Director'}).length,0);
+}
+testSharedProject();
+function testChatVisibility() {
+  const ctx={window:{}, URL, systemMode:{auth_mode:'oidc'}, document:{
+    createElement:()=>({querySelector:()=>({}),addEventListener:()=>{}})
+  }};
+  const marker='return {navigation,renderHome,';
+  vm.runInNewContext(source.replace(marker,'return {mountWorkChats,navigation,renderHome,'),ctx);
+  for(const role of [...members,...staff])for(const flag of [false,true]) {
+    const session={user_id:5,tenant_id:3,role};
+    let shown=false;
+    ctx.window.SalusHome.mountWorkChats({prepend(){shown=true;}},{work_chats_available:flag},session,()=>true);
+    assert.equal(shown,flag && ['Assessment Director','System Administrator','Program Owner'].includes(role));
+  }
+}
+testChatVisibility();
+testWorkChats();
+
 testRoles();
 testLinks();
 testNavigation();

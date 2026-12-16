@@ -12,6 +12,7 @@ from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 from storage import build_storage, StorageError
 from security_controls import scan_bytes, retention_active, scanner_configuration, AV_MODE, AV_REQUIRED
+import salus_wix_observations as wix_inbox
 from secret_provider import secret, readiness as secret_readiness
 from salus_stripe_checkout import (CheckoutBinding, CheckoutVerificationError,
     create_checkout_session, retrieve_checkout_session, verify_webhook_signature)
@@ -2818,6 +2819,12 @@ class ObservationChannelDisableIn(BaseModel):
     model_config = ConfigDict(extra='forbid')
     reason: str = Field(min_length=1, max_length=2000)
 
+class WixObservationReviewIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    decision: Literal["Acknowledge", "Close"]
+    reason: str = Field(min_length=10, max_length=1500)
+    staff_reviewed: bool = Field(strict=True)
+
 class ObservationAcknowledgeIn(BaseModel):
     model_config = ConfigDict(extra='forbid')
     reason: str = Field(min_length=1, max_length=4000)
@@ -4664,6 +4671,12 @@ def require_ops_authority(request:Request):
 def salcapa_workspace_contract(request:Request):
     current_role=role(request)
     protected_member=current_role in PROTECTED_MEMBER_ROLES
+    # The menu hint confers no access and carries no private destinations.
+    chat_menu = False
+    if (AUTH_MODE == 'oidc' and current_role in ('Assessment Director', 'System Administrator', 'Program Owner')
+            and auth_context(request).get('auth_mode') == 'oidc'):
+        from salus_staff_internal import chat_menu_configured
+        chat_menu = chat_menu_configured(auth_context(request), request, globals())
     workspaces=['SalCAPA']
     if not protected_member:
         workspaces.extend(['SalINTEL','SalTHIRA','SalOPS'])
@@ -4673,6 +4686,7 @@ def salcapa_workspace_contract(request:Request):
         'platform':'SalCAPA',
         'experience':'Protected Member' if protected_member else 'Salus Personnel',
         'can_coordinate': 'write' in ROLE_PERMISSIONS.get(current_role, set()),
+        **({'work_chats_available': True} if chat_menu else {}),
         # Standard destinations have no tokens or sharing grants. Microsoft checks site access.
         **({'workspace_links': [
             {'description': 'SharePoint', 'url': 'https://salussolutions.sharepoint.com/'},
@@ -4922,9 +4936,11 @@ def salcapa_common_operating_picture(request:Request):
             ops=[dict(r) for r in conn.execute("SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND assessment_id IS NULL ORDER BY id DESC LIMIT 20",(tid,))]
             engagements=[]
     else:
-        intel=[dict(r) for r in conn.execute("SELECT * FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC LIMIT 20",(tid,))]
-        ops=[dict(r) for r in conn.execute("SELECT * FROM ops_requests WHERE tenant_id=? ORDER BY id DESC LIMIT 20",(tid,))]
-        engagements=[dict(r) for r in conn.execute("SELECT * FROM ops_engagements WHERE tenant_id=? ORDER BY id DESC LIMIT 20",(tid,))]
+        intel=[_observation_route_summary(r) for r in conn.execute("SELECT * FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC LIMIT 20",(tid,))]
+        eligible = ','.join('?' * len(ids)) or 'NULL'
+        args = (tid, *ids)
+        ops=[_observation_route_summary(r) for r in conn.execute(f"SELECT * FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({eligible})) ORDER BY id DESC LIMIT 20",args)]
+        engagements=[dict(r) for r in conn.execute(f"SELECT * FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({eligible}) ORDER BY id DESC LIMIT 20",args)]
     observations=[]
     member_display={}
     if protected_member_request(request):
@@ -4935,7 +4951,10 @@ def salcapa_common_operating_picture(request:Request):
                 f"SELECT id,organization,name,status FROM assessments WHERE tenant_id=? AND id IN ({marks}) ORDER BY id DESC",
                 (tid,)+params)
         ] if ids else []
-        sql="SELECT id,record_key,title,reported_urgency,status,disposition,created_at,updated_at FROM observations WHERE tenant_id=? AND intake_type='Authenticated'"
+        sql="""SELECT id,record_key,title,reported_urgency,status,
+            CASE WHEN route_target='External Escalation' AND status='Routed'
+                THEN 'External reference recorded' ELSE disposition END AS disposition,
+            created_at,updated_at FROM observations WHERE tenant_id=? AND intake_type='Authenticated'"""
         p=[tid]
         if role(request)=='Contributor': sql+=' AND created_by=?'; p.append(actor(request))
         observations=[dict(r) for r in conn.execute(sql+' ORDER BY id DESC LIMIT 20',tuple(p))]
@@ -5018,7 +5037,7 @@ def list_intel_findings(request:Request):
     require(request,'read'); conn=db()
     if protected_member_request(request):
         rows=[dict(r) for r in conn.execute("SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC",(tenant_id(request),))]
-    else: rows=[dict(r) for r in conn.execute('SELECT * FROM intel_findings WHERE tenant_id=? ORDER BY id DESC',(tenant_id(request),))]
+    else: rows=[_observation_route_summary(r) for r in conn.execute('SELECT * FROM intel_findings WHERE tenant_id=? ORDER BY id DESC',(tenant_id(request),))]
     conn.close(); return rows
 
 @app.post('/api/salintel/findings')
@@ -5034,7 +5053,7 @@ def qualify_intel_finding(finding_id:int,p:IntelQualificationIn,request:Request)
     if not row: conn.close(); raise HTTPException(404,'Intelligence finding not found')
     if row['status'] not in ('Collected','Qualified'): conn.close(); raise HTTPException(409,'This intelligence lifecycle state cannot be qualified.')
     status='Qualified' if p.validation_status=='Qualified' and p.relevance!='Not Relevant' else p.validation_status; ts=now()
-    conn.execute('UPDATE intel_findings SET relevance=?,credibility=?,validation_status=?,operational_significance=?,status=?,qualified_by=?,qualified_at=?,updated_at=? WHERE id=?',(p.relevance,p.credibility,p.validation_status,p.operational_significance,status,who,ts,ts,finding_id)); audit(conn,'SALINTEL_QUALIFY','intel_finding',finding_id,f'{p.validation_status}; relevance={p.relevance}; credibility={p.credibility}',who); conn.commit(); result=dict(conn.execute('SELECT * FROM intel_findings WHERE id=?',(finding_id,)).fetchone()); conn.close(); return result
+    conn.execute('UPDATE intel_findings SET relevance=?,credibility=?,validation_status=?,operational_significance=?,status=?,qualified_by=?,qualified_at=?,updated_at=? WHERE id=?',(p.relevance,p.credibility,p.validation_status,p.operational_significance,status,who,ts,ts,finding_id)); audit(conn,'SALINTEL_QUALIFY','intel_finding',finding_id,f'{p.validation_status}; relevance={p.relevance}; credibility={p.credibility}',who); conn.commit(); result=dict(conn.execute('SELECT * FROM intel_findings WHERE id=?',(finding_id,)).fetchone()); conn.close(); return _observation_route_summary(result)
 
 @app.post('/api/salintel/findings/{finding_id}/send-to-salthira')
 def send_intel_to_salthira(finding_id:int,request:Request):
@@ -5063,11 +5082,30 @@ def _observation_event(conn,observation_id:int,event_type:str,reason:str,who:str
     version=conn.execute('SELECT COALESCE(MAX(version_no),0)+1 n FROM observation_events WHERE observation_id=?',(observation_id,)).fetchone()['n']
     conn.execute('INSERT INTO observation_events(tenant_id,observation_id,version_no,event_type,reason,snapshot_json,changed_by,created_at) VALUES(?,?,?,?,?,?,?,?)',(row['tenant_id'],observation_id,version,event_type,reason,json.dumps(dict(row),sort_keys=True,default=str),who,now()))
 
+def _observation_route_summary(row):
+    # Older routed records may retain the original observation. Keep that text
+    # out of downstream queues and decision receipts without rewriting evidence.
+    result=dict(row)
+    if result.get('source')=='Observation':
+        result.pop('details',None)
+    if result.get('source_type')=='Observation':
+        result.pop('description',None)
+    return result
+
 def _observation_internal_view(row):
-    result=dict(row); result.pop('receipt_hash',None); return result
+    # Queue entries and action receipts should never hold the restricted source.
+    # A separate read checks current authority before returning its substance.
+    result=_observation_member_view(row)
+    result.update({k:row[k] for k in (
+        'intake_type','source_protection','triage_category','triage_priority',
+        'assigned_to','triaged_at','routed_record_type','routed_record_id',
+        'routed_at','closed_at','retention_until','legal_hold')})
+    return result
 
 def _observation_member_view(row):
     r=dict(row)
+    if r.get('route_target')=='External Escalation' and r.get('status')=='Routed':
+        r['disposition']='External reference recorded'
     return {k:r.get(k) for k in ('id','record_key','title','observed_at','reported_urgency','status','acknowledged_at','route_target','disposition','created_at','updated_at')}
 
 def _validate_observation_payload(p:ObservationIn):
@@ -5081,7 +5119,7 @@ def _create_observation(conn,p:ObservationIn,tenant:int,intake_type:str,who:str,
     observed=_validate_observation_payload(p); ts=now(); key=f'OBS-{secrets.token_hex(10).upper()}'
     name='' if p.reporter_choice=='Anonymous' else p.reporter_name.strip()
     contact='' if p.reporter_choice=='Anonymous' else p.reporter_contact.strip()
-    protection='Salus Restricted' if intake_type=='Public' or p.reporter_choice in {'Confidential Contact','Anonymous'} else 'Member Restricted'
+    protection='Salus Restricted' if intake_type in {'Public','Wix'} or p.reporter_choice in {'Confidential Contact','Anonymous'} else 'Member Restricted'
     cur=conn.execute('''INSERT INTO observations(tenant_id,record_key,intake_type,channel_id,receipt_hash,reporter_choice,reporter_name,reporter_contact,report_on_behalf_of,title,narrative,location,observed_at,context,reported_urgency,source_protection,status,retention_until,legal_hold,created_by,created_at,updated_at)
       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',(tenant,key,intake_type,channel_id,receipt_hash,p.reporter_choice,name,contact,p.report_on_behalf_of.strip(),p.title.strip(),p.narrative.strip(),p.location.strip(),observed,p.context.strip(),p.reported_urgency,protection,'Submitted',_observation_retention(),0,who,ts,ts))
     oid=cur.lastrowid; _observation_event(conn,oid,'Submitted','Observation captured as unverified source information.',who)
@@ -5129,6 +5167,47 @@ def public_observation(p:ObservationIn,request:Request):
 def create_observation(p:ObservationIn,request:Request):
     require(request,'write'); tid=tenant_id(request); who=actor(request); conn=db(); oid,key=_create_observation(conn,p,tid,'Authenticated',who); conn.commit(); row=conn.execute('SELECT * FROM observations WHERE id=?',(oid,)).fetchone(); conn.close(); return _observation_member_view(row) if protected_member_request(request) else _observation_internal_view(row)
 
+def _wix_reviewer(conn, request:Request):
+    ctx=auth_context(request)
+    token=request.cookies.get('salus_session','')
+    return bool(token and ctx.get('auth_mode')==AUTH_MODE and
+                wix_inbox.permitted(conn,ctx,_hash_token(token),_iso_now_dt()))
+
+
+@app.post('/api/observations/{observation_id}/wix-review')
+def review_wix_observation(observation_id:int,p:WixObservationReviewIn,request:Request):
+    _require_observation_authority(request)
+    reason=p.reason.strip()
+    if p.staff_reviewed is not True or not 10<=len(reason)<=1500 or p.decision not in ('Acknowledge','Close'):
+        raise HTTPException(422,'Review the source and record a reason for this decision.')
+    conn=db()
+    try:
+        if not _wix_reviewer(conn,request):
+            raise HTTPException(403,'Restricted observation review unavailable')
+        who=actor(request)
+        ts=now()
+        # Keep the staff decision distinct from any declaration by the original reporter.
+        if p.decision=='Acknowledge':
+            values=("Acknowledged",who,ts,reason,'','','')
+        else:
+            values=("Closed",'','','',who,ts,"Closed at source review")
+        row=conn.execute("""UPDATE observations SET status=?,acknowledged_by=?,acknowledged_at=?,
+            acknowledgement_reason=?,closed_by=?,closed_at=?,disposition=?,updated_at=?
+            WHERE id=? AND tenant_id=? AND status='Awaiting review' AND intake_type='Wix'
+              AND record_key LIKE 'OBS-WX-%' AND source_protection='Salus Restricted'
+              AND route_target='' AND routed_record_type='' AND routed_record_id IS NULL
+            RETURNING id,record_key,status""", values+(ts,observation_id,tenant_id(request))).fetchone()
+        if not row:
+            raise HTTPException(409,'Review is unavailable or another reviewer has already acted.')
+        _observation_event(conn,observation_id,row['status'],reason,who)
+        audit(conn,'OBSERVATION_WIX_REVIEW','observation',observation_id,row['status'],who)
+        result=dict(row)
+        conn.commit()
+        return result
+    finally:
+        conn.close()
+
+
 @app.get('/api/observations')
 def list_observations(request:Request):
     require(request,'read'); tid=tenant_id(request); conn=db()
@@ -5136,8 +5215,27 @@ def list_observations(request:Request):
         if role(request)=='Contributor': rows=conn.execute("SELECT * FROM observations WHERE tenant_id=? AND intake_type='Authenticated' AND created_by=? ORDER BY id DESC",(tid,actor(request)))
         else: rows=conn.execute("SELECT * FROM observations WHERE tenant_id=? AND intake_type='Authenticated' ORDER BY id DESC",(tid,))
         result=[_observation_member_view(r) for r in rows]
-    elif role(request)=='Auditor': result=[_observation_member_view(r) for r in conn.execute('SELECT * FROM observations WHERE tenant_id=? ORDER BY id DESC',(tid,))]
-    else: result=[_observation_internal_view(r) for r in conn.execute('SELECT * FROM observations WHERE tenant_id=? ORDER BY id DESC',(tid,))]
+    else:
+        viewer=_observation_member_view if role(request)=='Auditor' else _observation_internal_view
+        sql="SELECT * FROM observations WHERE tenant_id=?"
+        if not _wix_reviewer(conn,request):
+            sql+=" AND intake_type<>'Wix'"
+        result=[]
+        for item in conn.execute(sql+" ORDER BY id DESC",(tid,)):
+            if item['intake_type']=='Wix':
+                if item['source_protection']!='Salus Restricted':
+                    continue
+                # An existing link must satisfy the same checks as the detail view.
+                try:
+                    _check_observation_route_scope(conn,request,item)
+                except HTTPException as exc:
+                    if exc.status_code in (403,404):
+                        continue
+                    conn.close()
+                    raise
+            result.append(viewer(item))
+        if any(r.get('intake_type')=='Wix' for r in result) and not _wix_reviewer(conn,request):
+            result=[r for r in result if r.get('intake_type')!='Wix']
     conn.close(); return result
 
 def _observation_for_request(conn,observation_id:int,request:Request,internal=False):
@@ -5145,6 +5243,11 @@ def _observation_for_request(conn,observation_id:int,request:Request,internal=Fa
     if not row: conn.close(); raise HTTPException(404,'Observation not found')
     if int(row['tenant_id'])!=tenant_id(request):
         conn.close(); security_event(request,'OBSERVATION_TENANT_BOUNDARY_VIOLATION','High',f'observation_id={observation_id}'); raise HTTPException(403,'Tenant boundary violation')
+    if row['intake_type']=='Wix':
+        if not internal or not _wix_reviewer(conn,request) or row['source_protection']!='Salus Restricted':
+            conn.close()
+            raise HTTPException(403,'Restricted observation unavailable')
+        _check_observation_route_scope(conn,request,row)
     if protected_member_request(request):
         if internal or row['intake_type']!='Authenticated' or (role(request)=='Contributor' and row['created_by']!=actor(request)): conn.close(); raise HTTPException(403,'Observation access denied')
     return row
@@ -5152,9 +5255,83 @@ def _observation_for_request(conn,observation_id:int,request:Request,internal=Fa
 def _require_observation_authority(request:Request):
     require(request,'write'); require_salus_component_authority(request,'Observation triage')
 
+def _check_observation_route_scope(conn, request:Request, row):
+    # Free-text assignee labels never grant access. Resolve only the links
+    # created by route_observation and retain the linked assessment's scope.
+    target,kind,linked=row['route_target'],row['routed_record_type'],row['routed_record_id']
+    if not target and not kind and linked is None and row['status']!='Routed':
+        return
+    if (target,kind,linked)==('External Escalation','external_reference',None):
+        return
+    if (target,kind)==('SalINTEL','intel_finding'):
+        source=conn.execute("""SELECT assessment_id FROM intel_findings
+            WHERE tenant_id=? AND id=? AND source='Observation' AND source_locator=?""",
+            (row['tenant_id'],linked,row['record_key'])).fetchone()
+    elif (target,kind)==('SalOPS','ops_request'):
+        source=conn.execute("""SELECT assessment_id FROM ops_requests
+            WHERE tenant_id=? AND id=? AND source_type='Observation' AND source_id=?""",
+            (row['tenant_id'],linked,row['id'])).fetchone()
+    elif (target,kind)==('SalTHIRA','reassessment_trigger'):
+        source=conn.execute("""SELECT assessment_id FROM reassessment_triggers
+            WHERE id=? AND source='Observation' AND affected_record_type='observation'
+            AND affected_record_id=?""",(linked,row['id'])).fetchone()
+    else:
+        raise HTTPException(403,'Observation detail unavailable')
+    if not source or (source['assessment_id'] is None and target!='SalINTEL'):
+        raise HTTPException(403,'Observation detail unavailable')
+    if source['assessment_id'] is not None:
+        assessment=assessment_row_for_request(request,source['assessment_id'])
+        if assessment['classification'] not in SENSITIVITY_LEVELS:
+            raise HTTPException(403,'Observation detail unavailable')
+        require_sensitivity(request,assessment['classification'])
+
+@app.get('/api/observations/{observation_id}/detail')
+def observation_detail(observation_id:int,request:Request):
+    require(request,'read')
+    _require_observation_authority(request)
+    ctx=auth_context(request)
+    token=request.cookies.get('salus_session','')
+    if (AUTH_MODE not in ('session','oidc') or ctx.get('auth_mode')!=AUTH_MODE or
+            not token or not ctx.get('user_id') or ctx['tenant_id']!=tenant_id(request)):
+        raise HTTPException(403,'Observation detail unavailable')
+    require_sensitivity(request,'Restricted')
+    conn=db()
+    try:
+        row=conn.execute("""SELECT id,tenant_id,record_key,intake_type,title,narrative,location,
+            observed_at,context,reported_urgency,source_protection,status,created_at,
+            route_target,routed_record_type,routed_record_id
+            FROM observations WHERE id=? AND tenant_id=?""",(observation_id,ctx['tenant_id'])).fetchone()
+        if not row:
+            raise HTTPException(404,'Observation detail unavailable')
+        if row['intake_type']=='Wix' and (not _wix_reviewer(conn,request) or row['source_protection']!='Salus Restricted'):
+            raise HTTPException(403,'Restricted observation unavailable')
+        if row['source_protection'] not in ('Member Restricted','Salus Restricted'):
+            raise HTTPException(403,'Observation detail unavailable')
+        _check_observation_route_scope(conn,request,row)
+        # Recheck the actual session, role and clearance at readback. The
+        # authentication context can have been cached earlier in this request.
+        active=conn.execute("""SELECT s.expires_at FROM auth_sessions s JOIN users u ON u.id=s.user_id
+            WHERE s.token_hash=? AND u.id=? AND u.tenant_id=? AND u.status='Active'
+              AND u.role=? AND u.sensitivity_clearance=?""",
+            (_hash_token(token),ctx['user_id'],ctx['tenant_id'],ctx['role'],ctx['clearance'])).fetchone()
+        try:
+            valid=active and datetime.fromisoformat(str(active['expires_at']).replace('Z','+00:00'))>_iso_now_dt()
+        except (ValueError,TypeError,OverflowError):
+            valid=False
+        if not valid:
+            raise HTTPException(403,'Observation detail unavailable')
+        result={k:row[k] for k in ('id','record_key','title','narrative','location',
+            'observed_at','context','reported_urgency','source_protection','status','created_at')}
+        return JSONResponse(result,headers={'Cache-Control':'private, no-store','Vary':'Cookie'})
+    finally:
+        conn.close()
+
 @app.post('/api/observations/{observation_id}/acknowledge')
 def acknowledge_observation(observation_id:int,p:ObservationAcknowledgeIn,request:Request):
     _require_observation_authority(request); conn=db(); row=_observation_for_request(conn,observation_id,request,True)
+    if row['intake_type']=='Wix':
+        conn.close()
+        raise HTTPException(409,'Use the restricted staff review to acknowledge or close this observation.')
     if row['status']!='Submitted': conn.close(); raise HTTPException(409,'Only Submitted observations can be acknowledged.')
     who=actor(request); ts=now(); conn.execute("UPDATE observations SET status='Acknowledged',acknowledged_by=?,acknowledged_at=?,acknowledgement_reason=?,updated_at=? WHERE id=?",(who,ts,p.reason,ts,observation_id)); _observation_event(conn,observation_id,'Acknowledged',p.reason,who); audit(conn,'OBSERVATION_ACKNOWLEDGED','observation',observation_id,p.reason,who); conn.commit(); result=_observation_internal_view(conn.execute('SELECT * FROM observations WHERE id=?',(observation_id,)).fetchone()); conn.close(); return result
 
@@ -5162,22 +5339,31 @@ def acknowledge_observation(observation_id:int,p:ObservationAcknowledgeIn,reques
 def triage_observation(observation_id:int,p:ObservationTriageIn,request:Request):
     _require_observation_authority(request); conn=db(); row=_observation_for_request(conn,observation_id,request,True)
     if row['status']!='Acknowledged': conn.close(); raise HTTPException(409,'Only Acknowledged observations can be triaged.')
-    who=actor(request); ts=now(); conn.execute("UPDATE observations SET status='Triaged',triage_category=?,triage_priority=?,triage_notes=?,assigned_to=?,triaged_by=?,triaged_at=?,updated_at=? WHERE id=?",(p.category,p.priority,p.notes,p.assigned_to,who,ts,ts,observation_id)); _observation_event(conn,observation_id,'Triaged',p.notes,who); audit(conn,'OBSERVATION_TRIAGED','observation',observation_id,f'{p.category}; priority={p.priority}; assigned={p.assigned_to}',who); conn.commit(); result=_observation_internal_view(conn.execute('SELECT * FROM observations WHERE id=?',(observation_id,)).fetchone()); conn.close(); return result
+    who=actor(request); ts=now(); conn.execute("UPDATE observations SET status='Triaged',triage_category=?,triage_priority=?,triage_notes=?,assigned_to=?,triaged_by=?,triaged_at=?,updated_at=? WHERE id=?",(p.category,p.priority,p.notes,p.assigned_to,who,ts,ts,observation_id)); _observation_event(conn,observation_id,'Triaged',p.notes,who)
+    audit_detail='Restricted observation triaged.' if row['intake_type']=='Wix' else f'{p.category}; priority={p.priority}; assigned={p.assigned_to}'
+    audit(conn,'OBSERVATION_TRIAGED','observation',observation_id,audit_detail,who)
+    conn.commit(); result=_observation_internal_view(conn.execute('SELECT * FROM observations WHERE id=?',(observation_id,)).fetchone()); conn.close(); return result
 
 @app.post('/api/observations/{observation_id}/route')
 def route_observation(observation_id:int,p:ObservationRouteIn,request:Request):
     _require_observation_authority(request); tid=tenant_id(request); who=actor(request); conn=db(); row=_observation_for_request(conn,observation_id,request,True)
+    if row['intake_type']=='Wix':
+        conn.close()
+        raise HTTPException(409,'Wix observations stay in restricted staff review. You can close this observation after review. Forwarding requires separate qualification and assignment.')
     if row['status']!='Triaged': conn.close(); raise HTTPException(409,'Only Triaged observations can be routed.')
     assessment_id=p.assessment_id
     if p.target in {'SalTHIRA','SalOPS'} and not assessment_id: conn.close(); raise HTTPException(422,f'{p.target} routing requires an assessment.')
     if assessment_id: assessment_row_for_request(request,assessment_id)
     ts=now(); routed_type=''; routed_id=None
+    intel_title=row['title']
+    intel_text=f"{row['narrative']}\n\nContext: {row['context']}\nLocation: {row['location']}"
+    ops_text=f"Authorized observation routing: {row['narrative']}"
     if p.target=='SalINTEL':
-        cur=conn.execute('INSERT INTO intel_findings(tenant_id,assessment_id,title,details,source,source_locator,relevance,credibility,validation_status,operational_significance,status,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(tid,assessment_id,row['title'],f"{row['narrative']}\n\nContext: {row['context']}\nLocation: {row['location']}",'Observation',row['record_key'],'Pending','Unrated','Unvalidated','','Collected',who,ts,ts)); routed_type='intel_finding'; routed_id=cur.lastrowid; audit(conn,'SALINTEL_COLLECT','intel_finding',routed_id,f'Created by authorized routing of {row["record_key"]}',who)
+        cur=conn.execute('INSERT INTO intel_findings(tenant_id,assessment_id,title,details,source,source_locator,relevance,credibility,validation_status,operational_significance,status,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(tid,assessment_id,intel_title,intel_text,'Observation',row['record_key'],'Pending','Unrated','Unvalidated','','Collected',who,ts,ts)); routed_type='intel_finding'; routed_id=cur.lastrowid; audit(conn,'SALINTEL_COLLECT','intel_finding',routed_id,f'Created by authorized routing of {row["record_key"]}',who)
     elif p.target=='SalTHIRA':
         cur=conn.execute('INSERT INTO reassessment_triggers(assessment_id,source,trigger_type,description,severity,affected_record_type,affected_record_id,status,assigned_to,due_date,resolution,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(assessment_id,'Observation','Observation Requiring Assessment',p.member_summary,row['triage_priority'],'observation',observation_id,'Open','','','',ts,ts)); routed_type='reassessment_trigger'; routed_id=cur.lastrowid; audit(conn,'CREATE','reassessment_trigger',routed_id,f'Created by authorized routing of {row["record_key"]}',who)
     elif p.target=='SalOPS':
-        cur=conn.execute('INSERT INTO ops_requests(tenant_id,assessment_id,source_type,source_id,title,description,priority,status,requested_by,requested_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)',(tid,assessment_id,'Observation',observation_id,p.member_summary,f"Authorized observation routing: {row['narrative']}",row['triage_priority'],'Requested',who,ts,ts)); routed_type='ops_request'; routed_id=cur.lastrowid; audit(conn,'SALOPS_REQUEST','ops_request',routed_id,f'Created by authorized routing of {row["record_key"]}',who)
+        cur=conn.execute('INSERT INTO ops_requests(tenant_id,assessment_id,source_type,source_id,title,description,priority,status,requested_by,requested_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)',(tid,assessment_id,'Observation',observation_id,p.member_summary,ops_text,row['triage_priority'],'Requested',who,ts,ts)); routed_type='ops_request'; routed_id=cur.lastrowid; audit(conn,'SALOPS_REQUEST','ops_request',routed_id,f'Created by authorized routing of {row["record_key"]}',who)
     else:
         if not p.external_reference.strip(): conn.close(); raise HTTPException(422,'A recorded external reference is required. SalCAPA does not transmit the observation.')
         routed_type='external_reference'
@@ -5187,7 +5373,10 @@ def route_observation(observation_id:int,p:ObservationRouteIn,request:Request):
 def close_observation(observation_id:int,p:ObservationCloseIn,request:Request):
     _require_observation_authority(request); conn=db(); row=_observation_for_request(conn,observation_id,request,True)
     if row['status'] not in {'Triaged','Routed'}: conn.close(); raise HTTPException(409,'Only Triaged or Routed observations can be closed.')
-    who=actor(request); ts=now(); conn.execute("UPDATE observations SET status='Closed',disposition=?,closed_by=?,closed_at=?,updated_at=? WHERE id=?",(p.disposition,who,ts,ts,observation_id)); _observation_event(conn,observation_id,'Closed',p.reason,who); audit(conn,'OBSERVATION_CLOSED','observation',observation_id,f'{p.disposition}: {p.reason}',who); conn.commit(); result=_observation_internal_view(conn.execute('SELECT * FROM observations WHERE id=?',(observation_id,)).fetchone()); conn.close(); return result
+    who=actor(request); ts=now(); conn.execute("UPDATE observations SET status='Closed',disposition=?,closed_by=?,closed_at=?,updated_at=? WHERE id=?",(p.disposition,who,ts,ts,observation_id)); _observation_event(conn,observation_id,'Closed',p.reason,who)
+    audit_detail='Restricted observation closed.' if row['intake_type']=='Wix' else f'{p.disposition}: {p.reason}'
+    audit(conn,'OBSERVATION_CLOSED','observation',observation_id,audit_detail,who)
+    conn.commit(); result=_observation_internal_view(conn.execute('SELECT * FROM observations WHERE id=?',(observation_id,)).fetchone()); conn.close(); return result
 
 @app.get('/api/observations/{observation_id}/history')
 def observation_history(observation_id:int,request:Request):
@@ -5656,12 +5845,21 @@ def transition_engagement_expert(assignment_id:int,p:ExpertAssignmentTransitionI
 
 @app.get('/api/salops/requests')
 def list_ops_requests(request:Request):
-    require(request,'read'); conn=db()
+    require(request,'read')
+    ids = accessible_assessment_ids(request)
+    eligible = ','.join('?' * len(ids)) or 'NULL'
+    fields = '*'
     if protected_member_request(request):
-        rows=[dict(r) for r in conn.execute('SELECT id,assessment_id,source_type,source_id,service_catalog_id,service_key_snapshot,service_version_snapshot,service_name_snapshot,service_member_description_snapshot,service_deliverables_snapshot,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? ORDER BY id DESC',(tenant_id(request),))]
-    else:
-        rows=[dict(r) for r in conn.execute('SELECT * FROM ops_requests WHERE tenant_id=? ORDER BY id DESC',(tenant_id(request),))]
-    conn.close(); return rows
+        fields = ('id,assessment_id,source_type,source_id,service_catalog_id,service_key_snapshot,'
+                  'service_version_snapshot,service_name_snapshot,service_member_description_snapshot,'
+                  'service_deliverables_snapshot,title,priority,status,result_summary,completed_at,updated_at')
+    sql = (f'SELECT {fields} FROM ops_requests WHERE tenant_id=? '
+           f'AND (assessment_id IS NULL OR assessment_id IN ({eligible})) ORDER BY id DESC')
+    conn = db()
+    try:
+        return [_observation_route_summary(r) for r in conn.execute(sql,(tenant_id(request),*ids))]
+    finally:
+        conn.close()
 
 @app.post('/api/salops/requests')
 def create_ops_request(p:OpsRequestIn,request:Request):
@@ -5685,19 +5883,48 @@ def send_improvement_to_salops(improvement_id:int,request:Request):
 
 @app.post('/api/salops/requests/{request_id}/decision')
 def decide_ops_request(request_id:int,p:OpsRequestDecisionIn,request:Request):
-    require_protected_member_authority(request,'salops_request_decision'); tid=tenant_id(request); who=actor(request); conn=db(); row=conn.execute("SELECT * FROM ops_requests WHERE id=? AND tenant_id=? AND status='Requested'",(request_id,tid)).fetchone()
-    if not row: conn.close(); raise HTTPException(404,'Requested operation not found')
-    ts=now(); conn.execute('UPDATE ops_requests SET status=?,authorized_by=?,authorized_at=?,assigned_to=?,description=description||?,updated_at=? WHERE id=?',(p.decision,who,ts,p.assigned_to,f'\nAuthority basis: {p.reason}',ts,request_id)); audit(conn,'SALOPS_DECISION','ops_request',request_id,f'{p.decision}: {p.reason}',who); conn.commit(); result=dict(conn.execute('SELECT * FROM ops_requests WHERE id=?',(request_id,)).fetchone()); conn.close(); return result
+    require_protected_member_authority(request,'salops_request_decision')
+    tid, who, ts = tenant_id(request), actor(request), now()
+    args = [p.decision,who,ts,p.assigned_to,f'\nAuthority basis: {p.reason}',ts,request_id,tid]
+    sql = """UPDATE ops_requests SET status=?,authorized_by=?,authorized_at=?,assigned_to=?,
+             description=description||?,updated_at=? WHERE id=? AND tenant_id=? AND status='Requested'"""
+    if AUTH_MODE in ('session','oidc'):
+        # Check the current grant in the same statement that records the decision.
+        sql += """ AND (assessment_id IS NULL OR EXISTS (
+            SELECT 1 FROM assessment_access g JOIN assessments a ON a.id=g.assessment_id
+            WHERE g.user_id=? AND a.tenant_id=ops_requests.tenant_id AND a.id=ops_requests.assessment_id))"""
+        args.append(auth_context(request).get('user_id'))
+    conn = db()
+    try:
+        row = conn.execute(sql + ' RETURNING *',tuple(args)).fetchone()
+        if not row:
+            raise HTTPException(404,'Requested operation not found')
+        audit(conn,'SALOPS_DECISION','ops_request',request_id,f'{p.decision}: {p.reason}',who,tenant_override=tid)
+        conn.commit()
+        return _observation_route_summary(row)
+    finally:
+        conn.close()
 
 @app.post('/api/salops/requests/{request_id}/complete')
 def complete_ops_request(request_id:int,p:OpsResultIn,request:Request):
     require(request,'write'); require_salus_component_authority(request,'SalOPS'); tid=tenant_id(request); who=actor(request); conn=db(); row=conn.execute("SELECT * FROM ops_requests WHERE id=? AND tenant_id=? AND status IN ('Authorized','In Progress')",(request_id,tid)).fetchone()
     if not row: conn.close(); raise HTTPException(404,'Active authorized operation not found')
-    ts=now(); conn.execute("UPDATE ops_requests SET status='Completed',result_summary=?,completed_by=?,completed_at=?,updated_at=? WHERE id=?",(p.result_summary,who,ts,ts,request_id)); audit(conn,'SALOPS_COMPLETE','ops_request',request_id,p.result_summary[:1000],who)
+    if row['assessment_id'] is not None and row['assessment_id'] not in accessible_assessment_ids(request):
+        conn.close()
+        raise HTTPException(404,'Active authorized operation not found')
+    ts=now()
+    updated=conn.execute('''UPDATE ops_requests SET status='Completed',result_summary=?,completed_by=?,completed_at=?,updated_at=?
+        WHERE id=? AND tenant_id=? AND status IN ('Authorized','In Progress')
+        AND (assessment_id=? OR (assessment_id IS NULL AND ?=1)) RETURNING id''',
+        (p.result_summary,who,ts,ts,request_id,tid,row['assessment_id'],int(row['assessment_id'] is None))).fetchone()
+    if not updated:
+        conn.close()
+        raise HTTPException(404,'Active authorized operation not found')
+    audit(conn,'SALOPS_COMPLETE','ops_request',request_id,p.result_summary[:1000],who,tenant_override=tid)
     trigger_id=None
     if row['assessment_id']:
         cur=conn.execute("INSERT INTO reassessment_triggers(assessment_id,source,trigger_type,description,severity,affected_record_type,affected_record_id,status,assigned_to,due_date,resolution,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",(row['assessment_id'],'SalOPS','Operational Result',f"Operational result available for assessment review: {row['title']}",'Moderate','ops_request',request_id,'Open','','','',ts,ts)); trigger_id=cur.lastrowid; audit(conn,'SALOPS_TO_SALTHIRA','ops_request',request_id,f'reassessment_trigger={trigger_id}',who)
-    conn.commit(); result=dict(conn.execute('SELECT * FROM ops_requests WHERE id=?',(request_id,)).fetchone()); conn.close(); return {'operation':result,'reassessment_trigger_id':trigger_id}
+    conn.commit(); result=dict(conn.execute('SELECT * FROM ops_requests WHERE id=?',(request_id,)).fetchone()); conn.close(); return {'operation':_observation_route_summary(result),'reassessment_trigger_id':trigger_id}
 
 def _ops_time(value:str,label:str):
     text=str(value or '').strip()
@@ -6082,7 +6309,17 @@ def list_table(table: str, request:Request, assessment_id: Optional[int]=None):
     if table=='decisions' and ids: sweep_overdue_decisions(ids)
     conn=db()
     if table=='audit_log':
-        rows=[dict(r) for r in conn.execute('SELECT * FROM audit_log WHERE tenant_id=? ORDER BY id DESC',(tenant_id(request),))]; conn.close(); return rows
+        # Resolve request details against the current assignment, including after revocation.
+        eligible = ','.join('?' * len(ids)) or 'NULL'
+        sql = f"""SELECT a.* FROM audit_log a WHERE a.tenant_id=?
+            AND (a.entity_type <> 'ops_request' OR EXISTS (
+                SELECT 1 FROM ops_requests o WHERE o.tenant_id=a.tenant_id AND o.id=a.entity_id
+                AND (o.assessment_id IS NULL OR o.assessment_id IN ({eligible}))))
+            ORDER BY a.id DESC"""
+        try:
+            return [dict(r) for r in conn.execute(sql,(tenant_id(request),*ids))]
+        finally:
+            conn.close()
     if not ids: conn.close(); return []
     marks=','.join('?'*len(ids)); P=tuple(ids)
     if table=='assessments':

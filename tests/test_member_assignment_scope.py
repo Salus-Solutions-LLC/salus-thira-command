@@ -13,6 +13,8 @@ from typing import Optional
 APP = Path(__file__).resolve().parents[1] / "app.py"
 FUNCTIONS = set("""
 actor role tenant_id require protected_member_request accessible_assessment_ids
+require_protected_member_authority require_salus_component_authority _observation_route_summary
+list_ops_requests decide_ops_request complete_ops_request
 assessment_row_for_request set_pilot_assessment_access list_pilot_users
 sql_table_name _member_assessment_view list_table salcapa_workspace_contract
 _cop_member_thread _list_cop_threads _money _decision_request_view
@@ -33,10 +35,10 @@ class MemoryDB(sqlite3.Connection):
 def _isolated_app(conn):
     """Skip startup and routing. Keep the application's own role and scope rules."""
     tree = ast.parse(APP.read_text(encoding="utf-8-sig"), filename=str(APP))
-    scope = dict(Request=object, PilotAssessmentAccessIn=object, Optional=Optional,
+    scope = dict(Request=object, OpsResultIn=object, OpsRequestDecisionIn=object, PilotAssessmentAccessIn=object, Optional=Optional,
                  db=lambda: conn, auth_context=lambda req: req.ctx, HTTPException=Rejected,
                  now=lambda: "2026-12-13T12:00:00Z", security_event=lambda *args: None,
-                 audit=lambda *args: None, sweep_overdue_assessments=lambda ids: None,
+                 audit=lambda *args, **kwargs: None, sweep_overdue_assessments=lambda ids: None,
                  json=json, Decimal=Decimal)
     for node in tree.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1:
@@ -162,6 +164,72 @@ class MemberAssignmentScope(unittest.TestCase):
                 self._check(user, [11, 12], [11, 12], "assigned", member)
                 self.assertEqual(self._assign([])["tenant_wide"], not member)
                 self._check(user, initial, [], default, member)
+
+    def _setup_operations(self, role):
+        self.app["AUTH_MODE"] = "oidc"
+        self.conn.execute("INSERT INTO users(id,tenant_id,username,role,created_at,updated_at) "
+                          "VALUES(1,1,'example',?,'','')", (role,))
+        self.conn.executemany("INSERT INTO ops_requests(id,tenant_id,assessment_id,source_type,title,"
+                              "description,status,requested_by,requested_at,updated_at) "
+                              "VALUES(?,?,?,'Manual','Fixture','Private','Requested','Staff','','')",
+                              [(111,1,11), (112,1,12), (121,2,21), (130,1,None)])
+        if "tenant_id" not in [r["name"] for r in self.conn.execute("PRAGMA table_info(audit_log)")]:
+            self.conn.execute("ALTER TABLE audit_log ADD COLUMN tenant_id INTEGER")
+        self.conn.execute("INSERT INTO audit_log(tenant_id,entity_type,entity_id,action,user_name,ts)"
+                          " SELECT tenant_id,'ops_request',id,'Request','Staff','' FROM ops_requests")
+        self.conn.commit()
+        return _request(role,1)
+
+    def _verify_operations(self, user, wanted):
+        rows = self.app["list_ops_requests"](user)
+        self.assertEqual(sorted(x["id"] for x in rows), wanted)
+        if user.ctx["role"] in self.app["PROTECTED_MEMBER_ROLES"]:
+            self.assertTrue(all("description" not in row for row in rows))
+        history = self.app["list_table"]("audit_log",user)
+        self.assertEqual(sorted(x["entity_id"] for x in history), wanted)
+        home = self.app["salcapa_common_operating_picture"](user)
+        self.assertEqual(sorted(x["id"] for x in home["see"]["operations"]), wanted)
+
+    def test_operations_reassignment_and_decisions(self):
+        user = self._setup_operations("Client Executive")
+        decide = self.app["decide_ops_request"]
+        data = SimpleNamespace(decision="Authorized", reason="Fixture", assigned_to="Team")
+        self._verify_operations(user,[130])
+        self._assign([11])
+        self._verify_operations(user,[111,130])
+        self._assign([12])
+        self._verify_operations(user,[112,130])
+        for denied in [111,121]:
+            with self.assertRaises(Rejected):
+                decide(denied,data,user)
+        self.assertEqual(self.conn.execute("SELECT status FROM ops_requests WHERE id=111").fetchone()[0],"Requested")
+        self.assertEqual(decide(112,data,user)["status"],"Authorized")
+        with self.assertRaises(Rejected):
+            decide(112,data,user)
+        self._assign([])
+        self._verify_operations(user,[130])
+        self.assertEqual(decide(130,data,user)["status"],"Authorized")
+
+    def test_contributor_cannot_authorize_assigned_operation(self):
+        user = self._setup_operations("Contributor")
+        self._assign([12])
+        self._verify_operations(user,[112,130])
+        with self.assertRaises(Rejected):
+            self.app["decide_ops_request"](112,SimpleNamespace(),user)
+
+    def test_operations_staff_completion_is_scoped(self):
+        staff = self._setup_operations("Assessment Director")
+        self._verify_operations(staff,[111,112,130])
+        self._assign([12])
+        self._verify_operations(staff,[112,130])
+        self.conn.execute("UPDATE ops_requests SET status='Authorized'")
+        self.conn.commit()
+        complete = self.app["complete_ops_request"]
+        data = SimpleNamespace(result_summary="Synthetic result")
+        with self.assertRaises(Rejected):
+            complete(111,data,staff)
+        self.assertEqual(complete(112,data,staff)["operation"]["status"],"Completed")
+        self.assertEqual([r[0] for r in self.conn.execute("SELECT assessment_id FROM reassessment_triggers")],[12])
 
     def test_client_executive(self):
         self._exercise("Client Executive", True)

@@ -74,3 +74,41 @@ def test_role_home_server_contract():
 
 def test_role_home_browser_contract():
     subprocess.run(["node", "tests/test_role_home.cjs"], cwd=ROOT, check=True, timeout=60)
+
+
+def test_private_chat_menu_is_a_hint_for_the_configured_account_only(monkeypatch):
+    from types import SimpleNamespace
+
+    class Identity(dict):
+        state = SimpleNamespace()
+
+    scope = _isolated_app()
+    scope.update(AUTH_MODE="oidc", OIDC_PROVIDER_NAME="entra")
+    monkeypatch.setenv("SALUS_STAFF_INTERNAL_ENABLED", "1")
+    monkeypatch.setenv("SALUS_STAFF_CHAT_VAULT_ENABLED", "1")
+    monkeypatch.setenv("SALUS_SECRET_BACKEND", "azure_keyvault")
+    monkeypatch.setenv("SALUS_STAFF_INTERNAL_3_5", "0" * 64)
+    identity = Identity(user="Fixture", role="Assessment Director", user_id=5,
+                        tenant_id=3, auth_mode="oidc", clearance="Standard")
+    workspace = scope["salcapa_workspace_contract"]
+    for role in STAFF | MEMBERS:
+        home = workspace(Identity(identity, role=role))
+        assert ("work_chats_available" in home) == (role in {"Assessment Director","System Administrator"})
+        assert "codex://" not in str(home) and "chatgpt.com" not in str(home)
+    for change in [{"user_id":6},{"tenant_id":4},{"clearance":"Unknown"},{"auth_mode":"session"}]:
+        assert "work_chats_available" not in workspace(Identity(identity, **change))
+    monkeypatch.delenv("SALUS_STAFF_INTERNAL_3_5")
+    monkeypatch.setenv("SALUS_STAFF_CHAT_OWNER_3_5", "a" * 64)
+    for role in STAFF | MEMBERS:
+        home = workspace(Identity(identity, role=role))
+        assert ("work_chats_available" in home) == (role == "Program Owner")
+        assert "codex://" not in str(home) and "chatgpt.com" not in str(home)
+    for change in [{"user_id": 6}, {"tenant_id": 4}, {"auth_mode": "session"}]:
+        assert "work_chats_available" not in workspace(Identity(identity, role="Program Owner", **change))
+    monkeypatch.delenv("SALUS_STAFF_CHAT_OWNER_3_5")
+    monkeypatch.setenv("SALUS_STAFF_INTERNAL_3_5", "0" * 64)
+    identity.state = SimpleNamespace(level1a_report_tenant_id=99)
+    assert "work_chats_available" not in workspace(identity)
+    identity.state = SimpleNamespace()
+    monkeypatch.setenv("SALUS_STAFF_CHAT_VAULT_ENABLED", "0")
+    assert "work_chats_available" not in workspace(identity)
