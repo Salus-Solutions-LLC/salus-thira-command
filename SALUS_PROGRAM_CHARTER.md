@@ -1,5 +1,21 @@
 # Salus Solutions — Master Program Charter
 
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+This permanent requirement applies to every Salus chat and project. At startup, handoff and closeout, reconcile the private chat register with current conversations. During scheduled reviews, automatically flag inactive, completed or superseded conversations for individual review. Age, a title, an idle period, a completed response or a successor link alone never establishes eligibility.
+
+**Preserve every pinned chat.** Never unpin, move, archive or delete a pinned chat during this process. Treat unknown or conflicting pin status as protected. Leave active work, unresolved holds, paused work, retention obligations, pending approvals and live dashboard or automation dependencies in place. Do not restart stopped work.
+
+Before archiving an authorized, unpinned candidate, the responsible reviewer shall complete and record these checks in the existing private task record.
+
+1. Read the actual instructions and results. Identify the source and active receiving chat by stable identifiers. Reconcile the original scope, decisions and rationale, research and provenance, methods, qualified lessons, corrections, superseded material and every unresolved item. Keep a searchable reference to the original.
+2. Preserve necessary knowledge independently of the source chat in authorized records. Register exact approved artifacts, versions, locations and applicable hashes. Distinguish drafts from approvals. Preserve access boundaries, Protected Member separation, confidentiality and retention requirements. Never publish private conversation contents or identifiers.
+3. Transfer every unfinished task to an accountable active owner with its original acceptance time, 24-hour deadline under SAL-D155, evidence, dependencies, restrictions, remaining approvals, next action and acceptance test. Preserve missed deadlines. Explicitly record when no work remains.
+4. In the receiving chat, retrieve the retained material without relying on the source conversation or chat memory. Verify each required artifact opens at the correct version. Demonstrate accurate reuse of the relevant knowledge and a safe continuation step for every open item. Compare the result with the original and record the evidence, reviewer and time. A filename, link or unsupported acknowledgement is insufficient.
+5. Immediately recheck identity, authorization, pin status, new activity and dependencies. If anything is uncertain or changed, keep the chat open and resolve the gap. Archive individually using a reversible control. Never bulk archive or delete. Verify archive search, retained access, receiving-chat continuity and affected routes afterward. If verification fails, restore the conversation promptly, record the failure and suspend further affected archiving until corrected.
+
+Record each disposition, exception, next owner and review trigger. Archiving never constitutes task completion, release approval or authority to change access.
+
 ## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
 
 Salus shall anticipate changes that can harm people, essential services or organizational objectives. Every product, service and internal operation must be reviewed against emerging threats, technology, incidents, exercises, changing obligations and relevant guidance. Select guidance appropriate to the hazard, discipline, jurisdiction and operating context.

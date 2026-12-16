@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+The Charter is the controlling source for this procedure upon governed promotion. Apply the startup protocol and record evidence in the existing private handoff. Keep approved versions and their original locations. The private inventory and chat records remain outside this public register.
+
 ## SALUS-ALIGN-001 — Portfolio review controls
 
 On governed promotion the Program Charter controls. For material cyber exposure only, apply the Countershift section of SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md through SALUS_DECISION_RECORD_WORKSHEET.md, the startup protocol and research coverage standard. These are internal process controls. No customer master, software release, security designation or live implementation is approved by this entry.
