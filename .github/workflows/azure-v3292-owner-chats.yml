@@ -114,24 +114,29 @@ jobs:
               values = container["env"]
               settings = {v["name"]: v.get("value") for v in values}
               require(len(settings) == len(values))
+              step = "staff_switches"
               active = {k:v for k,v in settings.items() if k.startswith("SALUS_STAFF_") and v not in ("","0")}
               for switch in ("SALUS_STAFF_INTERNAL_ENABLED","SALUS_STAFF_CHAT_VAULT_ENABLED"):
                   require(active.pop(switch, None) == "1")
               for key,value in allowed.items():
                   require(active.pop(key, None) == value)
+              step = "prior_assignment"
               (key,value), = active.items()
               require(key.startswith("SALUS_STAFF_INTERNAL_") and
                       hashlib.sha256((key+"|"+value).encode("ascii")).hexdigest() ==
                       "2aaf88fe045b95c3392ab704ede54bb7c372ccf644fe71a7ae0fa42f53d05445")
+              step = "vault_source"
               require(not any(k.startswith("SALUS_STAFF_CHAT_TEAM_") for k in settings))
               require(settings.get("SALUS_SECRET_BACKEND") in ("azure", "azure_keyvault", "keyvault"))
               require(settings.get("SALUS_KEY_VAULT_URL","").rstrip("/") == "https://salcapa-dev-b48224-kv.vault.azure.net")
+              step = "transfer_and_payment"
               controls = {
                   "SALUS_WIX_LEVEL1A_TRANSFER_ENABLED": "1", "SALUS_PACKAGE_SCAN_MODE": "defender",
                   "SALUS_PACKAGE_SCANNER_ACCEPTED": "1", "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0",
                   "SALUS_CUSTOMER_OIDC_ENABLED": "0",
               }
               require(all(settings.get(k) == v for k, v in controls.items()))
+              step = "identity_and_database"
               expected = {
                   "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc",
                   "SALUS_OIDC_PROVIDER_NAME": "entra", "SALUS_OIDC_AUTO_PROVISION": "0",
@@ -185,8 +190,22 @@ jobs:
           def activate(changes):
               global step
               before = deployment(show(), {})
+              step = "owner_absence"
               require(all(k not in before[3] or before[3][k].get("value") == "0" for k in changes))
-              require(ready(before[2]) and deployment(show(), {}) == before)
+              # The app may have zero replicas. Retry only the read-only readiness request.
+              step = "preflight_readiness"
+              for delay in (0, 10, 15, 20):
+                  time.sleep(delay)
+                  try:
+                      if ready(before[2]):
+                          break
+                  except (ValueError, OSError, subprocess.TimeoutExpired):
+                      pass
+              else:
+                  raise ValueError("Readiness held")
+              observed = deployment(show(), {})
+              step = "preflight_stability"
+              require(observed == before)
               try:
                   step = "update"
                   update("--set-env-vars", [k+"="+v for k,v in changes.items()])
