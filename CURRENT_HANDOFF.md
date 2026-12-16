@@ -1,3 +1,9 @@
+## 16 December 2026 — Secure Community Network resource review
+
+16 December 2026. Follow-up to SCN-20261216-01 under OSINT-026. The existing homepage stays in place. The 575 additional Unvetted Candidate addresses comprise 324 SCN pages, 99 SCN PDF links, nine SCN Word links, 107 external web or social links and 36 video or channel links. Counts describe addresses, not independent publications.
+
+[Search record and access limits](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#secure-community-network-follow-up). Verify the SAL-D140 merge and 17,940 addresses on readback. Blocked sitemap and unconfirmed resources remain open for future public checks. SCN reuse restrictions apply. No qualification, production action, rights change or alteration to existing holds.
+
 ## 16 December 2026 — Community safety research source
 
 OSINT-026 and SCN-20261216-01 add the Secure Community Network homepage as one Unvetted Candidate. See the [intake record](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#work-triggered-community-safety-source--16-december-2026). Verify the SAL-D140 merge and 17,365 unique addresses on readback. No deployment, connector activation or change to existing holds.
