@@ -1,3 +1,9 @@
+## 15 December 2026 — Project instruction authority and SALUS-ALIGN-001 assurance
+
+The Approved Artifact Register names SALUS_PROJECT_INSTRUCTIONS.md. The governed file was missing at 9f1b7e0. This candidate supplies the current Salus Solutions Master project instruction block, preserving its wording. It excludes the local mirror wrapper. No historical file equivalence is asserted. On promotion, use the registered source and reconcile any future project instruction change before treating the versions as interchangeable.
+
+The 23-area review separated ten digital components, eight domain-only reviews and five unresolved dependencies. These are scope decisions, not accepted operational outcomes. Public source and OSINT checks passed within their recorded boundaries. The existing restricted task retains the original 15 December 2026 22:46 CST deadline, missing Library and internal evidence, and pending requirement dispositions. After promotion, reconcile authority coverage and rerun the same task verification. No live service change, source promotion, customer communication or reader activation is authorized.
+
 ## 14 December 2026 — Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
 
 Marc directed portfolio-wide anticipatory review. His clarification limits Countershift to the cyber component of applicable work. This supersedes the broader draft cff975a. Original research clock 14 December 2026 22:46 CST, deadline 15 December 2026 22:46 CST. Reviewed the five governing records at 4018ba0fe87706279695deac0a34299584931e47. Policy effective only on governed promotion. Reuse the existing decision worksheet, enterprise crosswalk, research review and startup protocol. Preserve SalTHIRA™ and one integrated SalCAPA™ customer report.
