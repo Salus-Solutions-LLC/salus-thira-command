@@ -1,3 +1,7 @@
+## 16 December 2026 — Community safety research source
+
+OSINT-026 and SCN-20261216-01 add the Secure Community Network homepage as one Unvetted Candidate. See the [intake record](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#work-triggered-community-safety-source--16-december-2026). Verify the SAL-D140 merge and 17,365 unique addresses on readback. No deployment, connector activation or change to existing holds.
+
 ## 15 December 2026 21:22 CST — Verified SalCAPA™ v3.292 image and ordered deployment review
 
 Marc authorized the exact image request in [PR #1505](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1505) at 0db0e408650499eb45ccce6611c5f95ecd08df78. All five checks passed. Its merge 50743eeca073259582a7c8b4213cbc52acaec8f9 has zero file differences from that revision. The [protected publication](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49708944580) passed for release/v3.292 at 143fa6f9c02b189e7af7249f5e43bac748134dc4. The source tag and registry readback both returned sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48. Preserve the original rollout clock, #1501 hold and all 22 restrictions.

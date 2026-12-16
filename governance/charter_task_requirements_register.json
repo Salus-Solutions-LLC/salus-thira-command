@@ -29,9 +29,9 @@
     "SALUS_INTEGRATED_OPERATIONAL_LEGAL_FINANCIAL_REVIEW_STANDARD.md": "9b83cf6177e1c54a530aa005a0da0dbddb1fc1fd17ed99c9f24ee1ab3ae35f56",
     "SALUS_LEVEL_BAND_IMPLEMENTATION_CROSSWALK_20260929.md": "bb828e2ad5ce9c9d6aefbb0498660da1f22f3ae5703bc114d0c2274f4a28c914",
     "SALUS_ORGANIZATIONAL_HEALTH_PRODUCT_INTEGRATION.md": "b11d27e9885f0490f8ea4e21a049d46ab874daab5f77ee2d2334332199b3dab5",
-    "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md": "7cf759f2ed76ce886354cdfa2294c88ae70c0742da2a8ff052fd69ec9a2aa995",
-    "SALUS_OSINT_SOURCES_LIBRARY.md": "edc4e5f91889aa8dc668a4a87a2f4e1f54d17b0448798ae665f6802c57c204e2",
-    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "a2b9a6fb3aefaa90cb8c64802cb17bf142a7c86c550b8e412e596b3186e09b6b",
+    "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md": "536d989b001a8814b312a7ca686ab024de4230e00981932811edb8af8ea0b7aa",
+    "SALUS_OSINT_SOURCES_LIBRARY.md": "570b4102a5a14a42e400984e3cfa5f8944b8ca24d30c75b893389809df70f76c",
+    "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "a2ff3115e323a024d146715642d5f95dff1af8e2b24726a2fcbcdba943694dee",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "74ccf2597f2433314a15a5b90f3f68d84c3c31e0659c76c975833d11d5fb8d45",
     "SALUS_PROGRAM_CHARTER.md": "b53b9259f311f7e215720d0fef73b6834227e6589189fb3a9d64a4acfe8426d5",
     "SALUS_PROJECT_INSTRUCTIONS.md": "4970813620ddaeb24241e273def365a8645c6cb3786f374899e1c10d4b4a21be",
@@ -153127,6 +153127,38 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-06475847af2dd59df4bf313b",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 17710,
+      "section": "Salus OSINT Global Endpoint Register / Community safety source — 16 December 2026",
+      "text_sha256": "62367c7f7f1f47bafbbbf777fb55fec140923ac0dc02d667a8836f7926a773a1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-913b9c51fbf0c658c73695bd",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 17712,
+      "section": "Salus OSINT Global Endpoint Register / Community safety source — 16 December 2026",
+      "text_sha256": "0000febb5a9fbcd543994a1b5daa5afdf91f29d33de06b73d5da15baaa2589bf",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9a3aeca1ab839e6065c64ea5",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 17713,
+      "section": "Salus OSINT Global Endpoint Register / Community safety source — 16 December 2026",
+      "text_sha256": "f1a346b3c63ca7ac887076df3f598cbd2f85f0c97e31d43fb3803be524f20102",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-22a851ab427cc6e330713011",
+      "source": "SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md",
+      "line": 17714,
+      "section": "Salus OSINT Global Endpoint Register / Community safety source — 16 December 2026",
+      "text_sha256": "1218a475155fb84c87f9c129039becbfd216907b0f1b1b68feaeaa2d03ac2575",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-e8f2aefb73aa7642480f4f7d",
       "source": "SALUS_OSINT_SOURCES_LIBRARY.md",
       "line": 1,
@@ -153552,11 +153584,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-b2dae2ecaba388383bacfd7e",
+      "id": "REQ-47f6e6cde58bbc5bd007e7f5",
       "source": "SALUS_OSINT_SOURCES_LIBRARY.md",
       "line": 76,
       "section": "Salus Intelligence & Research Library / OSINT Sources & Connectors / Public-source families and entry points",
-      "text_sha256": "cbff5b52229e2cb5112bf14933a8777f5eb72206579d98266859a2815383eb57",
+      "text_sha256": "413f53fdf35e3a75e9568c17571fc3720f8ccc015339a7c2bee7a91a29450fcd",
       "decision_ids": []
     },
     {
@@ -408837,6 +408869,22 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-5830d0d6c239cf326e421670",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 32102,
+      "section": "Salus OSINT Weekly Discovery Log / Work-triggered community safety source — 16 December 2026",
+      "text_sha256": "f8aba74560304cd8cc20aa9fc5beeddb13652e47e47d7542257871154b1f69d7",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b4da96ed4e5d5cd14bd5cd49",
+      "source": "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md",
+      "line": 32104,
+      "section": "Salus OSINT Weekly Discovery Log / Work-triggered community safety source — 16 December 2026",
+      "text_sha256": "c3489ad2a24e6cfe287e81a468643ace05dc7e51c28581b503369d27cc7e28b0",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-20437102cecee7c7e772f4b2",
       "source": "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md",
       "line": 1,
@@ -433401,5 +433449,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "ed3a310347cf375a548a32a4a88f51eeed59ab06a8b5f49ca9dbc12cccda442b"
+  "register_sha256": "0203a8442628104bea711d7c84471d6719300adeca477e96420d559beaa34287"
 }
