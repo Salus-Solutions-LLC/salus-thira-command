@@ -1,3 +1,9 @@
+## 16 December 2026 14:12 CST — Program Owner assignment activated
+
+Approved [#1522](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1522) at f5020ebc78cb47acd0a1d92d121acecb30d36e97 passed all three checks. Merge 9f5d407596e6696bf5678ffbcf9ca2787ee267a1 matched the reviewed workflow. [Protected run 49893391934](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49893391934) verified the original account result and saved job, then confirmed v3.292 configuration and readiness for the six shared shortcuts with the existing administrator assignment preserved. No repeat activation. Recipient sign-in and all six destination checks remain outstanding. Temporary Azure role removal was already verified. GitHub still lists both temporary numeric inputs and requires owner verification for cleanup.
+
+Wix plan revision 9 remains public at USD 1,495 for one billing cycle. Both policy copies matched the approved text. Native acceptance is off and the attached form requires a checkbox starting unchecked. Zero orders, acknowledgments and intake submissions. Stripe authentication did not return fresh payment data. No end-to-end acceptance claimed. Preserve the 19 December 09:00 CST handoff start.
+
 ## 16 December 2026 13:44 CST — Shared chat references saved, activation held
 
 Azure confirmed creation of the enabled six-destination project record for the named Program Owner. Azure confirmed removal of the temporary vault-only Secrets Officer assignment. Refresh showed six baseline assignments and zero Secrets Officer rows. Do not repeat vault setup or the account query.
