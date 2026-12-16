@@ -1,3 +1,7 @@
+## 16 December 2026 14:25 CST — Work chats recipient verification requested
+
+Marc authorized direct outreach. Outlook confirmed a single sent message to the designated Program Owner at 14:24 CST on 16 December 2026 asking her to launch all six shortcuts from My work → Quick access → Work chats and identify missing, incorrect or blocked destinations. No duplicate request. During rollout follow-up check the Outlook conversation “Please check all six Work chats from your SalCAPA dashboard” for her response. Record each result, isolate and repair any failed route under current change controls, and confirm corrected launches from her dashboard. Keep owner-side checks distinct from recipient confirmation. No configuration change.
+
 ## 16 December 2026 14:23 CST — Shared Work chats verification
 
 The intended Program Owner appears as a Standard seat Member with Can chat access to Salus Work Chats. A recipient-authored Knowledge Library branch confirms activity in that project. The six distinct shared conversations opened as project owner with matching titles and conversation IDs. All six project links matched the dashboard route format. Expanding Work chats on the administrator dashboard loaded six personal shortcuts. The v3.292 dashboard script matched the tested file. All ten offline check groups passed, including Program Owner routing, missing links and account isolation. No defect reproduced or access change made.
