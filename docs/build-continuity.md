@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 14 December 2026 23:16 CST
-current_frozen_release: v3.291
-current_frozen_commit: 4018ba0fe87706279695deac0a34299584931e47
+last_verified_at: 15 December 2026 18:36 CST
+current_frozen_release: v3.292
+current_frozen_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
 active_development_branch: development/salcapa-platform
-current_development_head: 4018ba0fe87706279695deac0a34299584931e47
+current_development_head: 143fa6f9c02b189e7af7249f5e43bac748134dc4
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: staff_work_chats_restricted_observations_and_operations_assignment_scope_v3292
-last_completed_increment: v3291_frozen_image_request_held_pending_operations_scope_repair
+active_increment: staff_work_chats_observation_review_and_operations_scope_v3292_immutable_image_publication
+last_completed_increment: v3292_assignment_repair_source_and_release_guard_verified
 candidate_release: v3.292
 validation_pr: 1502
 validation_branch: codex/staff-work-chats-20261214
 validation_base: development/salcapa-platform
-validation_head: pending
-validation_gate_state: local_verified_github_pending
+validation_head: 0b506d122fe41897f40287976f17eac237fbd19d
+validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: assessment_linked_operation_access_was_tenant_only
-repair_head: pending
+repair_head: 0b506d122fe41897f40287976f17eac237fbd19d
 repair_summary: check_current_assessment_grants_for_operation_reads_and_decisions
-genuine_blockers: v3291_held_v3292_source_approval_promotion_and_account_verification_pending
-next_authorized_step: check_combined_revision_before_exact_review_and_freeze
+genuine_blockers: v3291_held_v3292_image_deployment_transfer_inventory_and_signed_in_verification_pending
+next_authorized_step: verify_exact_image_request_and_registry_readback_before_deployment
 deployed_demo_release: v3.290
 deployed_demo_state: v3290_app_knowledge_worker_scan_worker_and_wix_transfer_verified
 ---
 
 # SalCAPA build continuity
+
+## 15 December 2026 18:36 CST — SalCAPA™ v3.292 immutable image candidate
+
+PR #1502 at 0b506d122fe41897f40287976f17eac237fbd19d merged as 143fa6f9c02b189e7af7249f5e43bac748134dc4 over the project instruction update at c5ce8f39a77dfefe4f9bdb57af835c749715282b. Its tree matches 150019a053e0c7b9aa3c562ed38563955c8d1fa2. The release/v3.292 source points to that merge. The release guard, both CI and contextual intake runs, container preflight and recurring monitoring passed. All 31 verified files match the release. Require every source and image review check to pass before promotion. The private team project has six conversations. Recipient membership, a verified Microsoft sign-in and account-specific activation remain pending.
+
+This request covers one immutable image and registry verification. Keep #1501 on hold. The serving application and rollback baseline remain v3.290. Verify the app, scheduled knowledge worker, scanner, Wix transfer, inventory and signed-in dashboards separately. Retain the 22 restrictions. The private chat bindings require separate verification. Wix observation collection stays disabled. No change to payment settings, authorized access, report issue or the deferred paid-order handoff is requested.
 
 ## 14 December 2026 23:16 CST — SalCAPA™ v3.292 assignment repair, work chats and restricted observation review
 
