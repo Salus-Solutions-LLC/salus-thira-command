@@ -1,3 +1,9 @@
+## 16 December 2026 12:41 CST — Six private Work chats verified on My work
+
+The v3.292 app revision ending 0000262 serves 100% of traffic after [#1516](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49863462277) at 5252cbcec6bea1f3a16949fccbb3699717914e2a. Edge sign-in through the explicit Microsoft work account chooser displayed the authorized staff dashboard. Expanding Work chats returned six links. All six destination fingerprints matched in order for ADVON, White Papers, Crisis Communications Planning, Intelligence & Research, Knowledge Library and Level 1A Roll-out. Individual app launches and other users' access were not tested. Chrome automatic sign-in used the separate Owner identity and did not show the panel. Use the work account chooser before diagnosing missing shortcuts. Do not broaden access or repeat activation.
+
+Azure temporary vault access removal was verified. GitHub still listed the temporary numeric scope input and requested identity confirmation for deletion. Verify absence after confirmation. No private destinations or credentials are recorded here.
+
 ## 16 December 2026 11:50 CST — Staff activation readback and open verification
 
 Marc approved #1516 at e2036df46c5a28ba3e794e8cae83a9c2f283037b. Three PR checks passed. The merged workflow at 5252cbcec6bea1f3a16949fccbb3699717914e2a matched the approved source. [Protected activation](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49863462277) verified v3.292 configuration, preserved Wix transfer and closed direct payment controls, and passed readiness. The existing Marc Duncan System Administrator session still omitted Work chats after refresh and denied internal work. Do not repeat activation. Verify the active account and serving revision before any further change. Six destinations remain unverified on the dashboard. No automatic replacement was enabled.
