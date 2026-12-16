@@ -1,5 +1,6 @@
 """Offline, synthetic checks. An internal assignment cannot grant case access."""
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import shutil
@@ -183,24 +184,26 @@ class InternalWork(unittest.TestCase):
                           SALUS_STAFF_CHAT_OWNER_3_5=pin)
         return pin
 
-    def test_owner_only_gets_six_own_shortcuts(self):
-        pin = self.configure_owner()
-        del os.environ["SALUS_STAFF_INTERNAL_3_5"]
+    def owner_project(self):
         areas = ("ADVON", "OSINT", "WHITE_PAPERS", "CRISIS_COMMUNICATIONS", "LIBRARY", "ROLLOUT")
-        keys = {f"SALUS_STAFF_CHAT_3_5_{area}": f"00000000-0000-4000-8000-{i:012d}"
-                for i, area in enumerate(areas, 1)}
-        self.secret.side_effect = keys.__getitem__
+        return {"binding": self.configure_owner(), "project": "g-p-" + "a" * 32,
+                "chats": {area: f"00000000-0000-4000-8000-{i:012d}" for i, area in enumerate(areas, 1)}}
+
+    def test_owner_only_gets_six_own_shortcuts(self):
+        record = self.owner_project()
+        pin, keys = record["binding"], record["chats"]
+        del os.environ["SALUS_STAFF_INTERNAL_3_5"]
+        self.secret.return_value = json.dumps(record)
         response = self.dashboard()
         self.assertEqual(response.status_code, 200)
         self.assertIn("no-store", response.headers["cache-control"])
         data = response.json()
         self.assertEqual(set(data), {"tenant_id", "user_id", "chats"})
         self.assertEqual((data["tenant_id"], data["user_id"]), (3, 5))
-        self.assertEqual(set(data["chats"]), set(areas))
-        for area, url in data["chats"].items():
-            prefix = "https://chatgpt.com/c/" if area == "ADVON" else "codex://threads/"
-            self.assertEqual(url, prefix + keys[f"SALUS_STAFF_CHAT_3_5_{area}"])
-        self.assertEqual(self.secret.call_count, 6)
+        prefix = "https://chatgpt.com/g/" + record["project"] + "/c/"
+        self.assertEqual(data["chats"], {area: prefix + value for area, value in keys.items()})
+        self.secret.assert_called_once_with("SALUS_STAFF_CHAT_TEAM_3_5")
+        self.assertNotIn(pin, response.text)
         log = str(list(map(tuple, self.con.execute("SELECT * FROM audit_log"))))
         self.assertIn("work_chats", log)
         self.assertFalse(any(value in log for value in [*keys.values(), pin]))
@@ -212,6 +215,39 @@ class InternalWork(unittest.TestCase):
         self.assertEqual(self.dashboard(user_id=7).status_code, 422)
         self.secret.assert_not_called()
         self.guidance.assert_not_called()
+
+    def test_owner_project_is_atomic_and_identity_bound(self):
+        record = self.owner_project()
+        chats = record["chats"]
+        for bad in ({"binding": self.pin}, {"binding": "0" * 64}, {"binding": None},
+                    {"project": "g-p-" + "A"*32}, {"project": record["project"]+"/c/other"},
+                    {"extra": True}, {"chats": []}, {"chats": {**chats, "OTHER": chats["ADVON"]}},
+                    {"chats": {k: v for k, v in chats.items() if k != "OSINT"}}):
+            with self.subTest(changed=list(bad)):
+                self.secret.return_value = json.dumps({**record, **bad})
+                self.assertEqual(self.dashboard().json()["chats"], {})
+        for value in ([], None, chats["OSINT"], "codex://threads/" + chats["LIBRARY"],
+                      "https://example.invalid/", chats["LIBRARY"] + "?test", chats["LIBRARY"] + "\n"):
+            with self.subTest(value=value):
+                self.secret.return_value = json.dumps({**record, "chats": {**chats, "LIBRARY": value}})
+                self.assertEqual(self.dashboard().json()["chats"], {})
+        serialized = json.dumps(record)
+        for raw in ("", None, "x"*2049, "[]", serialized.replace('"ADVON":', '"ADVON":0,"ADVON":')):
+            self.secret.return_value = raw
+            self.assertEqual(self.dashboard().json()["chats"], {})
+        self.guidance.assert_not_called()
+
+    def test_owner_rejects_managed_overrides_and_personal_fallback(self):
+        record = self.owner_project()
+        key = "SALUS_STAFF_CHAT_TEAM_3_5"
+        for suffix in ("", "_KEYVAULT_NAME"):
+            with patch.dict(os.environ, {key + suffix: json.dumps(record)}):
+                self.assertEqual(self.dashboard().json()["chats"], {})
+        self.secret.assert_not_called()
+        self.secret.side_effect = secret_provider.SecretProviderError("synthetic outage")
+        self.assertEqual(self.dashboard().json()["chats"], {})
+        self.secret.assert_called_once_with(key)
+        self.assertNotIn(record["project"], str(list(map(tuple, self.con.execute("SELECT * FROM audit_log")))))
 
     def test_owner_requires_separate_pin_and_current_role(self):
         pin = self.configure_owner()

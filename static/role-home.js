@@ -297,9 +297,26 @@ window.SalusHome = (() => {
     ['OSINT','Intelligence & Research'], ['LIBRARY','Knowledge Library'],
     ['ROLLOUT','Level 1A Roll-out']
   ];
+  function projectChatLinks(chats) {
+    if (!chats || typeof chats !== 'object' || Array.isArray(chats) ||
+        Object.keys(chats).length !== chatAreas.length) return [];
+    const route = /^https:\/\/chatgpt\.com\/g\/(g-p-[0-9a-f]{32})\/c\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+    let project;
+    const links = [];
+    for (const [key,label] of chatAreas) {
+      const url = chats[key];
+      const match = typeof url === 'string' && route.exec(url);
+      if (!match || match[0] !== url || (project && project !== match[1]) ||
+          links.some(item => item.url === url)) return [];
+      project = match[1];
+      links.push({url,label,web:true});
+    }
+    return links;
+  }
   function workChatLinks(result, session) {
     if (!result || !id(session?.tenant_id) || !id(session?.user_id) ||
         result.tenant_id !== session.tenant_id || result.user_id !== session.user_id) return [];
+    if (session.role === 'Program Owner') return projectChatLinks(result.chats);
     const links = [];
     for (const [key,label] of chatAreas) {
       const web = key === 'ADVON';
@@ -339,8 +356,13 @@ window.SalusHome = (() => {
         });
         if (!ready() || request!==generation) return;
         const links = workChatLinks(data,session);
-        status.textContent = links.length ? 'Only your shortcuts appear here. Use your own sign-in.' :
-          'No private chats are linked to this account.';
+        if (session.role === 'Program Owner') {
+          status.textContent = links.length ? 'Open a shared chat with your Salus ChatGPT account.' :
+            'Shared chats are unavailable. Check your invitation or contact your Salus administrator.';
+        } else {
+          status.textContent = links.length ? 'Only your shortcuts appear here. Use your own sign-in.' :
+            'No private chats are linked to this account.';
+        }
         for (const {url,label,web} of links) {
           const link = document.createElement('a');
           link.href = url;

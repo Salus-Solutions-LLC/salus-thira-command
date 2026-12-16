@@ -1,4 +1,6 @@
 """Read-only staff workspace. No external requests or client-supplied identity."""
+import hmac
+import json
 import re
 import os
 from pathlib import Path
@@ -6,6 +8,47 @@ from pathlib import Path
 STAFF = frozenset(('Assessment Director', 'System Administrator'))
 LEVELS = {'Standard': 1, 'Restricted': 2, 'Sensitive': 3, 'Highly Sensitive': 4}
 REGISTER = Path(__file__).with_name('SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md')
+
+
+def _unique_fields(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("Duplicate field")
+    return data
+
+
+def _project_chats(ctx, areas):
+    """Resolve one complete, identity-bound set. Never reuse personal shortcuts."""
+    from secret_provider import secret, SecretProviderError
+
+    scope = f"{ctx['tenant_id']}_{ctx['user_id']}"
+    key = f"SALUS_STAFF_CHAT_TEAM_{scope}"
+    binding = os.getenv(f"SALUS_STAFF_CHAT_OWNER_{scope}", "")
+    if (not re.fullmatch(r"[0-9a-f]{64}", binding)
+            or os.getenv("SALUS_SECRET_BACKEND", "").strip().lower()
+            not in ("azure", "azure_keyvault", "keyvault")
+            or key in os.environ or key + "_KEYVAULT_NAME" in os.environ):
+        return {}
+    try:
+        raw = secret(key)
+        if not isinstance(raw, str) or len(raw) > 2048:
+            return {}
+        record = json.loads(raw, object_pairs_hook=_unique_fields)
+    except (SecretProviderError, ValueError, RecursionError):
+        return {}
+    if not isinstance(record, dict) or record.keys() != {"binding", "project", "chats"}:
+        return {}
+    owner, project, chats = record["binding"], record["project"], record["chats"]
+    if (not isinstance(owner, str) or not owner.isascii() or not hmac.compare_digest(owner, binding)
+            or not isinstance(project, str) or not re.fullmatch(r"g-p-[0-9a-f]{32}", project)
+            or not isinstance(chats, dict) or chats.keys() != set(areas)):
+        return {}
+    if any(not isinstance(v, str) or not re.fullmatch(
+            r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", v) for v in chats.values()):
+        return {}
+    if len(set(chats.values())) != len(areas):
+        return {}
+    return {area: f"https://chatgpt.com/g/{project}/c/{chats[area]}" for area in areas}
 
 
 def chat_links(ctx, *, dashboard=False):
@@ -16,6 +59,8 @@ def chat_links(ctx, *, dashboard=False):
         if os.getenv('SALUS_STAFF_CHAT_VAULT_ENABLED') != '1':
             return {}
         areas += ('WHITE_PAPERS', 'CRISIS_COMMUNICATIONS')
+    if ctx.get('role') == 'Program Owner':
+        return _project_chats(ctx, areas) if dashboard else {}
     for area in areas:
         key = f"SALUS_STAFF_CHAT_{ctx['tenant_id']}_{ctx['user_id']}_{area}"
         if os.getenv('SALUS_STAFF_CHAT_VAULT_ENABLED') == '1':
