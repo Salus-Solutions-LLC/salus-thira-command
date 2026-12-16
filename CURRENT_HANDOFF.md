@@ -4,6 +4,10 @@
 
 [Search record and access limits](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#secure-community-network-follow-up). Verify the SAL-D140 merge and 17,940 addresses on readback. Blocked sitemap and unconfirmed resources remain open for future public checks. SCN reuse restrictions apply. No qualification, production action, rights change or alteration to existing holds.
 
+## 16 December 2026 — Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+The Charter, startup protocol, agent instructions and registers define the preservation and verification requirements. Keep all pinned chats intact. Use the existing private register for individual checks and exceptions. A merged policy does not prove that a chat was reviewed or archived. Verify governed wording after promotion and retain all existing holds and original deadlines.
+
 ## 16 December 2026 — Community safety research source
 
 OSINT-026 and SCN-20261216-01 add the Secure Community Network homepage as one Unvetted Candidate. See the [intake record](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#work-triggered-community-safety-source--16-december-2026). Verify the SAL-D140 merge and 17,365 unique addresses on readback. No deployment, connector activation or change to existing holds.

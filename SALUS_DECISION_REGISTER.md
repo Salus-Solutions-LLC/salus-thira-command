@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+The owner directed permanent preservation of pinned chats and verified continuity before any individual archive on 16 December 2026. Apply the Charter checks across all Salus projects. Require demonstrated retrieval, reuse and accountable transfer of every open task. Preserve the original SAL-D155 clock and every approval boundary. Keep evidence private. Approval of this rule does not certify an individual archive.
+
 ## SALUS-ALIGN-001 — Anticipatory security and continuous strategic alignment
 
 Directed by Marc on 14 December 2026. Effective upon governed promotion. Apply the Charter requirement across every Salus product, service and internal operation, using discipline-specific guidance. Marc clarified that FBI Countershift applies only to material cyber exposure. Separate mixed work and omit unrelated themes. Use existing research, decision, assurance and learning records. Verify protection and essential service performance separately. Product adoption, source qualification, release, risk acceptance and public claims require their own evidence and authority.

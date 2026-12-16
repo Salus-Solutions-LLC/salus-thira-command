@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+Apply the Charter at every chat review. Preserve every pinned chat. Block unknown pin states and incomplete handoffs. Require a receiving-chat demonstration of retrieval, reuse and continuity for every unfinished item. Recheck immediately before individual archiving and verify afterward. Restore on failure. Never delete or bulk archive.
+
 ## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
 
 Follow the startup protocol for all work. Use the existing decision worksheet and portfolio crosswalk to review material changes under the relevant discipline. Limit Countershift to demonstrated cyber dependencies and separate mixed work. Carry unresolved actions forward. Verify protective results and essential work separately before claiming implementation. Respect holds and separate approvals.

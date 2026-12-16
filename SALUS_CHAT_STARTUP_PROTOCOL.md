@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+At startup, review the private register and confirm the active owner, predecessor, holds, pin status and original SAL-D155 clock. At handoff and closeout, test retrieval and reuse from the receiving chat before considering an archive. Preserve every pinned chat and protect unknown pin states. Recheck live status and record the outcome and restoration evidence under the Charter.
+
 ## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
 
 At startup and resumption check the current Charter, scope, last alignment decision, relevant new guidance and previously open actions. Assign affected portfolio rows from SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record the essential task, source version, owner, deadline and discipline and material exposure in the existing task record. For unchanged work reference current evidence and verify it still applies. Use Countershift only for identified cyber dependencies. Separate mixed work. For no cyber link record one reason and skip the themes. For uncertain links assign a follow-up without claiming coverage. Do not reopen held projects.
