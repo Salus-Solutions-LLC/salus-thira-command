@@ -1,3 +1,9 @@
+## 16 December 2026 11:50 CST — Staff activation readback and open verification
+
+Marc approved #1516 at e2036df46c5a28ba3e794e8cae83a9c2f283037b. Three PR checks passed. The merged workflow at 5252cbcec6bea1f3a16949fccbb3699717914e2a matched the approved source. [Protected activation](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49863462277) verified v3.292 configuration, preserved Wix transfer and closed direct payment controls, and passed readiness. The existing Marc Duncan System Administrator session still omitted Work chats after refresh and denied internal work. Do not repeat activation. Verify the active account and serving revision before any further change. Six destinations remain unverified on the dashboard. No automatic replacement was enabled.
+
+Temporary GitHub Actions numeric scope removal reached Confirm access. Pending owner verification and fresh absence check. Temporary Azure vault access was already removed. No customer access, invitation, file, payment or issue changes.
+
 ## 16 December 2026 11:40 CST — Private Work chats for one Salus staff account
 
 The original v3.292 staff check in #1514 merged as 3d73475e8dd5472f9cfc70fe085f685fcf126a4c and stopped at its final job comparison. The approved [#1515 recovery](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49857743038) at 183704728070e3555b56ad2a3b78d4ee1cf2ba8a recovered the original encrypted eligibility receipt. The binding matched the designated staff sign-in. Do not repeat the eligibility job.
