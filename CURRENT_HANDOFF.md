@@ -1,3 +1,9 @@
+## 16 December 2026 12:57 CST — Program Owner assignment evidence and hold
+
+Approved #1518 at 261dfa19d8dd0e91ea6dc65715a0b6ee039d24ab passed three checks and merged as ed776e945e36ba724a10fb0c715dc210786d4593. [Run 49877131744](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49877131744) verified the unique binding, active Standard Program Owner, single session and matching login. The execution succeeded. The final job comparison failed on template only. Do not repeat the query or assume no job change.
+
+[Draft #1519](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1519) at 4b928515273a253f2d12250eea22c4a57c0cae1a checks the saved job and original receipt before adding one account assignment with rollback. Offline scope, receipt and rollback tests passed. Hold for exact approval, required checks, vault setup and temporary scope. The earlier temporary administrator scope remained listed on GitHub. Verify cleanup of temporary inputs and permissions. No new dashboard activation yet. Preserve the six private administrator links and verify the collaborative set separately from the recipient account.
+
 ## 16 December 2026 12:49 CST — Shared Work chats for the designated Program Owner
 
 The intended recipient now appears in the Business workspace as Member with a Standard seat. After named sharing, the invite-only Salus Work Chats project lists the recipient with Can chat. Verified all six distinct project destinations, separate from the administrator's private originals. SalCAPA shows the intended Program Owner at Standard clearance and a successful Microsoft login. No recipient impersonation or other seat change.
