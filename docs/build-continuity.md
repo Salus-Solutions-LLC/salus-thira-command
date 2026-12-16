@@ -35,6 +35,20 @@ PR #1502 at 0b506d122fe41897f40287976f17eac237fbd19d merged as 143fa6f9c02b189e7
 
 This request covers one immutable image and registry verification. Keep #1501 on hold. The serving application and rollback baseline remain v3.290. Verify the app, scheduled knowledge worker, scanner, Wix transfer, inventory and signed-in dashboards separately. Retain the 22 restrictions. The private chat bindings require separate verification. Wix observation collection stays disabled. No change to payment settings, authorized access, report issue or the deferred paid-order handoff is requested.
 
+### Release history for the held v3.291 image
+
+v3291_superseded_before_publication: The frozen v3.291 source remains unchanged. Its proposed image in PR #1501 at 14283a6e973c1328a99fd509121db2366f17024f remains an unmerged draft. A check with fictional records showed that a reassigned user could still act on an assessment-linked operation. The reviewed v3.292 repair in #1502 supersedes that image request. The live app remains v3.290.
+
+The historical fields below identify the freeze recorded in #1501. The current v3.292 freeze is at the top of this record.
+
+```text
+last_verified_at: 14 December 2026 22:48 CST
+current_frozen_release: v3.291
+current_frozen_commit: 4018ba0fe87706279695deac0a34299584931e47
+candidate_release: v3.291
+validation_pr: 1500
+```
+
 ## 14 December 2026 23:16 CST — SalCAPA™ v3.292 assignment repair, work chats and restricted observation review
 
 The v3.291 source remains frozen at `4018ba0fe87706279695deac0a34299584931e47`. Keep #1501 on hold. A synthetic full-application comparison found a SalOPS™ assignment issue on that source after the freeze. An organization match alone allowed reassigned accounts to see or decide on assessment-linked operational requests. No live customer activity was used. The candidate checks assigned assessments for listings, linked audit entries, decisions and completion. A decision now checks the grant when it records the change. Unlinked organization requests retain their existing rules. Both simulated session and Microsoft sign-in modes rejected reassigned, revoked and cross-organization access, retained authorized decisions and recorded no denied decision.
