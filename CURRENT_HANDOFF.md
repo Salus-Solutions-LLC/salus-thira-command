@@ -1,3 +1,11 @@
+## 16 December 2026 11:40 CST — Private Work chats for one Salus staff account
+
+The original v3.292 staff check in #1514 merged as 3d73475e8dd5472f9cfc70fe085f685fcf126a4c and stopped at its final job comparison. The approved [#1515 recovery](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49857743038) at 183704728070e3555b56ad2a3b78d4ee1cf2ba8a recovered the original encrypted eligibility receipt. The binding matched the designated staff sign-in. Do not repeat the eligibility job.
+
+Marc authorized temporary vault access, storage and removal. Azure listed six enabled references for ADVON, White Papers, Crisis Communications, OSINT, Knowledge Library and Roll-out. Azure confirmed removal of the temporary Secrets Officer role. The refreshed vault role list contained the original six assignments and no Secrets Officer. No private references belong in shared records.
+
+[Draft #1516](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1516) at e2036df46c5a28ba3e794e8cae83a9c2f283037b proposes activating only this account on the same v3.292 image. Eleven local staff tests and simulated activation, rollback and denial checks passed. Pending exact review, temporary encrypted numeric scope input, protected execution, input cleanup and signed-in verification of each destination. Verify no other account gains these links. A continuation needs verified provenance and an authorized vault version update. Automatic replacement is off. Preserve the original rollout clock, independent invited-user work, all holds and existing payment and report controls.
+
 ## 15 December 2026 22:47 CST — Protected Work chats eligibility and job comparison
 
 The designated administrator's personal setup is independent of the invited Program Owner. Preserve the original rollout clock and all existing holds. The v3.292 app and both workers remain the baseline. Keep customer mappings, restricted inventory, paid guidance, direct checkout and issue controls unchanged.
