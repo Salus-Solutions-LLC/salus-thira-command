@@ -1,3 +1,7 @@
+## 15 December 2026 22:19 CST — Work chats still unavailable
+
+On the live System Administrator dashboard, Research & Planning > Salus internal work reported that an active internal assignment was required. No six-link list was visible there. Check the existing staff assignment and protected link configuration without broadening access. The intended second user's workspace invitation remained in Pending invites. No invitation was repeated or role changed.
+
 ## 15 December 2026 22:18 CST — SalCAPA™ v3.292 live and private Observation Report notices
 
 The three approved changes passed their checks and ran in sequence. [#1506](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49713613293) merged as 9d0e314a9d9cff292813d952f72527a88aab393c and deployed the app and knowledge worker. [#1507](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49715090739) merged as 62fd54f98649e261fed1cb4167b191e757d6ee16 and verified scheduled scanner execution. [#1508](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49715741691) merged as 98659b645584ca198265b064529157bbe49cb592 and restored Wix paid-order screened transfer. All 19 post-merge workflows passed. Retain the source, image and v3.290 rollback references below. Recheck transfer separately after rollback. Preserve the original clock, #1501 hold and 22 restrictions.
