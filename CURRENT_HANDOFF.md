@@ -1,3 +1,9 @@
+## 16 December 2026 21:00 CST — Restricted Observation Report activation candidate
+
+Wix lists the existing paid-order key. The separate Wix Data permission allows site collection management. Do not repurpose the buyer key. [Draft #1523](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1523) at 82b311697417394efb2c105b75dc11f66974ab13 proposes a separate v3.292 Azure job, Marc-only review and existing retention. Approval, dedicated credential and protected execution are pending. No job, key, vault role or production app change in this step.
+
+The proposed worker passed the local PostgreSQL 19 harness in work/research-planning-20261212/dashboard290/combined292/pg-observation/verify-observation-job.py. One saved test imported once and was unchanged on two repeats with simulated transport. A mismatched subject was rejected. Verify the live restricted queue, subsequent scheduled execution and failure monitoring before acceptance. Do not resubmit the form.
+
 ## 16 December 2026 19:28 CST — Observation Report delivery and intake
 
 Marc selected Salus Solutions only, Marc Duncan only and the existing SalCAPA™ retention policy. One authorized TEST ONLY — NO INCIDENT submission at 19:21 CST on 16 December 2026 confirmed the live form comp-llgvmmrl writes to Forms/contact032 (one matching record). Forms/contact03 stayed empty. Outlook confirmed receipt at 19:21:59 CST of one private Wix notification linking to the dashboard. It contained no report body or attachment. Do not repeat the submission. Treat the automatically populated noon value as unverified.
