@@ -45,7 +45,7 @@ async function run(browser,width){
   assert.match(await p.locator('#geo12Results button:focus').innerText(),/Paris.*France/)
   await p.keyboard.press('Enter')
   assert.equal(await launch.count(),0)
-  assert.equal(await links.count(),5)
+  assert.equal(await links.count(),6)
   await p.keyboard.press('Tab')
   assert.equal(await p.locator('a:focus').getAttribute('data-geo12'),'earth')
   const info=await links.evaluateAll(items=>items.map(a=>[a.dataset.geo12,a.href,a.target,a.rel,a.referrerPolicy]))
@@ -54,6 +54,7 @@ async function run(browser,width){
    assert.equal(target,'_blank');assert.equal(ref,'no-referrer')
    assert.match(rel,/noopener/);assert.match(rel,/noreferrer/)
    if(key==='earth')assert.equal(decodeURIComponent(href),'https://earth.google.com/web/search/48.86,2.35')
+   else if(key==='esri')assert.equal(href,'https://www.arcgis.com/apps/mapviewer/index.html?center=2.35,48.86&level=13&marker=2.35,48.86')
    else{
     assert.equal(u.origin,'https://www.google.com')
     assert.equal(u.searchParams.get(key==='street'?'viewpoint':'center'),'48.86,2.35')
