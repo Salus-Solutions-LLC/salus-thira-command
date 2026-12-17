@@ -4,6 +4,14 @@
 
 [Search record and access limits](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#secure-community-network-follow-up). Verify the SAL-D140 merge and 17,940 addresses on readback. Blocked sitemap and unconfirmed resources remain open for future public checks. SCN reuse restrictions apply. No qualification, production action, rights change or alteration to existing holds.
 
+## 17 December 2026 — SalCAPA™ dashboard preview review
+
+UX-17P, preview 0.11.1, reviewed against development at c58357fdc3530adeca1479938f5aa2c7faee28cf. SalCAPA™ is the common dashboard for authorized work. SalINTEL™, SalTHIRA™ and SalOPS™ support intelligence, risk assessment and operations within it. The operational picture is one view within SalOPS™. Public entry begins with the visitor's need. Protection Advisor is optional.
+
+Fictional project, evidence, user administration, routing and research examples passed responsive interaction checks at four widths. The website examples were checked at five widths. Keep the 12 organizational health domains separate from capability targets and the five mission areas. Preserve the 32-capability applicability screen, additional relevant capabilities, confidence, evidence limits and material exceptions. No new release, assessment finding, permission, account, report, monitoring service or publication is established by these examples.
+
+Next action for the implementation owner is to verify authenticated role and project boundaries, retention, retrieval and authorized integrations before packaging any governed release for review. Keep existing production and rollback controls, owner approval and all prior holds. Review the existing restricted task record for the evidence and remaining dependencies. No private links or operational records are included here.
+
 ## 16 December 2026 — Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
 
 The Charter, startup protocol, agent instructions and registers define the preservation and verification requirements. Keep all pinned chats intact. Use the existing private register for individual checks and exceptions. A merged policy does not prove that a chat was reviewed or archived. Verify governed wording after promotion and retain all existing holds and original deadlines.
