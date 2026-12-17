@@ -1,3 +1,12 @@
+## 17 December 2026 10:21 CST — Observation intake failure alerts enabled and tested
+
+Marc approved recurring Azure charges, deployment and test mail. Azure deployment CustomDeployment-20261217101628 succeeded in rg-salcapa-dev. The v3.292 app, Wix form, job schedule, reviewer scope and prior scanner alert groups were unchanged. Governed source at verification c58357fdc3530adeca1479938f5aa2c7faee28cf. The new dedicated SalusObs action group salcapa-dev-b48224-obs-alerts has one verified Marc Duncan email receiver. Both Azure rule pages confirmed enabled status, one email action and the expected thresholds.
+
+- salcapa-dev-b48224-obs-failed monitors the observation job Executions metric with state Failed. Total above zero over five minutes, evaluated each minute.
+- salcapa-dev-b48224-obs-missed checks for fewer than one clean completion over 25 minutes, evaluated every five minutes. A missing log or held record can require investigation. Alert emails contain no form responses. Check job history and log ingestion, reconcile privately with Wix and do not resubmit a form.
+- Live Azure count query returned one. Simulating absent results returned zero. Six local simulations and routing checks passed. Outlook confirmed the group notice at 10:16:44 CST, static metric delivery at 10:17:27 and log alert delivery at 10:19:55 to Marc. Azure sample notifications tested the route without an actual outage. No form submission, live failure injection or review action. Estimated monitoring rule cost USD 1.60/month before allowances, tax and usage.
+- Configuration and checks are in work/research-planning-20261212/observations/observation-alerts.json and check-alerts.py. For authorized rollback disable only the two named rules and verify no additional bindings before retiring their dedicated group. Preserve intake, logs and scanner notifications.
+
 ## 17 December 2026 10:09 CST — Automatic Wix Observation Report intake live
 
 Marc approved #1524 at 7f06c9696b25c2b5d77da73331945da48bffe978. Three PR checks passed. Merge c58357fdc3530adeca1479938f5aa2c7faee28cf matched the reviewed workflow. All five push workflows passed, including [protected run 49968853276](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49968853276). SalCAPA™ v3.292 retained the existing image. Initial import and replay succeeded. Azure job salcapa-dev-b48224-obs is scheduled every 15 minutes. All 20 visible scheduled starts from 05:15 through 10:00 CST on 17 December succeeded.
