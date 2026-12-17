@@ -172,8 +172,10 @@ const styles="\n.sg12{container:sg12 / inline-size;min-width:0;overflow-wrap:any
   if(!valid(p))throw new RangeError('Use a public latitude and longitude.')
   const coord=encodeURIComponent(fmt(p.lat)+','+fmt(p.lon))
   const zoom=p.km?Math.max(3,Math.min(11,Math.round(Math.log2(50000/p.km)))):p.point?17:13
+  const xy=fmt(p.lon)+','+fmt(p.lat)
   const base='https://www.google.com/maps/@?api=1&map_action=map&center='+coord+'&zoom='+zoom
   return {
+   esri:'https://www.arcgis.com/apps/mapviewer/index.html?center='+xy+'&level='+zoom+'&marker='+xy,
    earth:'https://earth.google.com/web/search/'+coord,
    street:'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+coord,
    roads:base+'&basemap=roadmap',
@@ -182,6 +184,7 @@ const styles="\n.sg12{container:sg12 / inline-size;min-width:0;overflow-wrap:any
   }
  }
  const paths={
+  esri:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
   earth:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3C6 8 6 16 12 21 18 16 18 8 12 3',
   street:'M16 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6 21l3-7 1-3h6l1 4 3 1m-8-3 2 4 1 4M4 14l2-3h4',
   roads:'M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6-12v15',
@@ -190,7 +193,7 @@ const styles="\n.sg12{container:sg12 / inline-size;min-width:0;overflow-wrap:any
   arrow:'M5 19 19 5M7 5h12v12',save:'M12 3v12M6 9l6 6 6-6M3 15v5h18v-5'
  }
  const ico=n=>'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'
- const types=[['earth','Google Earth','Terrain and 3D context'],['street','Street View','Nearest available panorama'],['roads','Road map','Streets and access'],['traffic','Traffic','Google traffic layer'],['satellite','Satellite','Overhead imagery']]
+ const types=[['earth','Google Earth','Terrain and 3D context'],['street','Street View','Nearest available panorama'],['roads','Road map','Streets and access'],['traffic','Traffic','Google traffic layer'],['satellite','Satellite','Overhead imagery'],['esri','Esri ArcGIS','Map Viewer and layers']]
  const normalize=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,'’ -]+/g,' ').trim()
  const label=p=>[...new Set(p.slice(0,3).filter(Boolean))].join(' · ')
 
@@ -275,7 +278,7 @@ function mount(element,{authorized,viewerOrigin}={}){
 
    const center=fmt(point.lat)+', '+fmt(point.lon)
    find('Views').innerHTML=`<div class="sgPin" role="status" tabindex="-1"><small>${note}</small><strong>${xmlEscape(p.label||'Public reference point')}</strong><span>${center}</span></div>
-    <p>Opening a Google view shares the displayed coordinates with Google.</p><div class="sgLaunch">${types.map(([k,title,hint])=>'<a href="'+xmlEscape(urls[k])+'" data-geo12="'+k+'" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank" aria-label="'+title+' · opens in a new tab">'+ico(k)+'<span><strong>'+title+'</strong><small>'+hint+'</small></span>'+ico('arrow')+'</a>').join('')}</div>
+    <p>Opening a map sends the displayed coordinates to your chosen provider, Google or Esri.</p><div class="sgLaunch">${types.map(([k,title,hint])=>'<a href="'+xmlEscape(urls[k])+'" data-geo12="'+k+'" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank" aria-label="'+title+' · opens in a new tab">'+ico(k)+'<span><strong>'+title+'</strong><small>'+hint+'</small></span>'+ico('arrow')+'</a>').join('')}</div>
     <p class="sgFine">Check the imagery date and actual location. Street View can open at a nearby road or be unavailable. Images cannot confirm present access.</p>
     <div id="geo12Embedded"></div>
     <details class="sgExport" open><summary>Use this point in Google Earth</summary>
@@ -302,7 +305,7 @@ function mount(element,{authorized,viewerOrigin}={}){
      find('Start').disabled=true
      try{layer=embedded(target,{...point},()=>id===epoch&&ready())}
      catch{
-      if(ready()){target.textContent='Map unavailable. Use the Google links above.';find('Start').disabled=false}
+      if(ready()){target.textContent='Map unavailable. Use the public links above.';find('Start').disabled=false}
      }
     }
    }
