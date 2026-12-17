@@ -1,3 +1,9 @@
+## 16 December 2026 19:28 CST — Observation Report delivery and intake
+
+Marc selected Salus Solutions only, Marc Duncan only and the existing SalCAPA™ retention policy. One authorized TEST ONLY — NO INCIDENT submission at 19:21 CST on 16 December 2026 confirmed the live form comp-llgvmmrl writes to Forms/contact032 (one matching record). Forms/contact03 stayed empty. Outlook confirmed receipt at 19:21:59 CST of one private Wix notification linking to the dashboard. It contained no report body or attachment. Do not repeat the submission. Treat the automatically populated noon value as unverified.
+
+The active, identity-bound Salus administrator meets the required clearance in the staff view. The projected test passed isolated PostgreSQL checks against v3.292, including replay without duplication, changed-content hold, scope and disabled-reviewer rejection and rollback. The local evidence is in work/research-planning-20261212/observations/EVIDENCE.md. Live import remains unverified. Confirm the dedicated site reader, protected reviewer identity and retention, then verify the same record once in the restricted review queue and verify repeat collection without duplication. No live intake activation or access change in this check.
+
 ## 16 December 2026 19:19 CST — Observation Report source and email checks
 
 The live incident form contains Incident Details, What are your Concerns and Security Probing or Exploring. Its component ID matches the active private Wix notice filter. The second page form contains none of those labels. Wix returned one matching automation among 104. Its sole selected contact includes Marc’s address. Delivery is unverified. No matching notice found in Outlook.
