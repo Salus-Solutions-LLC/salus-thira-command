@@ -119,8 +119,10 @@ jobs:
                   require(active.pop(switch, None) == "1")
               owner, = [k for k in active if k.startswith("SALUS_STAFF_CHAT_OWNER_")]
               require(re.fullmatch(r"[0-9a-f]{64}",active.pop(owner)))
-              for key,value in allowed.items():
-                  require(active.pop(key, None) == value)
+              step = "observation_scope"
+              scope = {k:v for k,v in settings.items()
+                       if k.startswith(("SALUS_OBSERVATION_", "SALUS_WIX_OBSERVATION_"))}
+              require(scope == allowed)
               step = "prior_assignment"
               (key,value), = active.items()
               require(key.startswith("SALUS_STAFF_INTERNAL_") and
@@ -215,6 +217,7 @@ jobs:
                   run_once()
                   provision(True)
               except Exception:
+                  print("Observation failure before rollback at", step, flush=True)
                   step = "rollback"
                   current = show()["properties"]["template"]["containers"]
                   container, = current
