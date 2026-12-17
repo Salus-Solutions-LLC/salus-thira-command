@@ -1,3 +1,9 @@
+## 16 December 2026 19:19 CST — Observation Report source and email checks
+
+The live incident form contains Incident Details, What are your Concerns and Security Probing or Exploring. Its component ID matches the active private Wix notice filter. The second page form contains none of those labels. Wix returned one matching automation among 104. Its sole selected contact includes Marc’s address. Delivery is unverified. No matching notice found in Outlook.
+
+Among 39 Wix collections, Forms/contact032 (ThreatHub Observation Report, 47 fields) matches the deployed reader’s 15 selected incident fields. Both that collection and Forms/contact03 (60 fields) had zero records. The modern Wix Forms query did not identify the legacy form. The page does not expose the destination collection ID. Preserve the source hold until a Wix binding record or explicitly authorized controlled test confirms the destination. Keep intake off pending scope, restricted reviewer, retention, separate read credential and protected activation checks. No submission, notification or settings change made.
+
 ## 16 December 2026 14:25 CST — Work chats recipient verification requested
 
 Marc authorized direct outreach. Outlook confirmed a single sent message to the designated Program Owner at 14:24 CST on 16 December 2026 asking her to launch all six shortcuts from My work → Quick access → Work chats and identify missing, incorrect or blocked destinations. No duplicate request. During rollout follow-up check the Outlook conversation “Please check all six Work chats from your SalCAPA dashboard” for her response. Record each result, isolate and repair any failed route under current change controls, and confirm corrected launches from her dashboard. Keep owner-side checks distinct from recipient confirmation. No configuration change.
