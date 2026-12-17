@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 17 December 2026 — Public Wix redesign [SALUS-WIX-UX17]
+
+The reviewed visual reference is the public Home, Protection Advisor and SalOPS™ portion of the owner's approved 17 December design example, SHA-256 `2212103ae6a6fe883cb3409d302f8abe2e4a92ffc8c8d0699844335847fe1810`. The reference's preview controls and sample member workspace are excluded from public use. The published pages are [Home](https://www.salus.solutions/), [Protection Advisor](https://www.salus.solutions/protection-advisor) and [SalOPS™](https://www.salus.solutions/salops). The seven-part public Wix code package, with display revision 4 and the other six parts at revision 1, has source package SHA-256 `f938c708dd4ea43be7c71bcfbbd783edee5c6a52d65d2d0660e26fa832454c56`. Preserve the original Wix pages as the fallback. Future updates must retain the original media, process diagrams, member access and existing purchase routes. No acceptance of private dashboard software or transactions is implied.
+
 ## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
 
 The Charter is the controlling source for this procedure upon governed promotion. Apply the startup protocol and record evidence in the existing private handoff. Keep approved versions and their original locations. The private inventory and chat records remain outside this public register.
