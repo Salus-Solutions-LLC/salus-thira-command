@@ -9,7 +9,7 @@
     "AGENTS.md"
   ],
   "sources": {
-    "AGENTS.md": "cae7e8af76957de66cffac178141f447aabf2f9a160ac8c3b80f06737b49810d",
+    "AGENTS.md": "85cbc069e3a31c635b7698eaf0a93c9f1da97e75b059961877af569531ee1f61",
     "APPROVED_ARTIFACTS.md": "3704f7ee4dc44fa7f852d1ed63272d3fbb9434b970fcddc599013e9902a1fac8",
     "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "c68d4f5b36b675431574332cdf519d8025188945cd4f778c1a12d79c7aca8641",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
@@ -17,9 +17,9 @@
     "SALUS_ASSESSMENT_REPORT_PURPOSE_AND_EDITORIAL_STANDARD.md": "918967ad5bf2a7c3657631ec175ace57f7ad28f7c1dc84ed37a17387acd997aa",
     "SALUS_ASSESSMENT_REVIEW_HISTORY_STANDARD.md": "647b6dbf3bf03242c3dcad648989bd4bf9627d1acea282557f8ce87773b55961",
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
-    "SALUS_CHAT_STARTUP_PROTOCOL.md": "8ca80f8d02ba4b5fb3abcbaee154297dd610cc8345bccf83986426c5cf6af76e",
+    "SALUS_CHAT_STARTUP_PROTOCOL.md": "18e5b495bf0c4946e2786fb6b83a614b87dfe2f0d0ebb4bf6900a46156cc1117",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "988c6dde3c977897a890ebbb75e7a83186ba41fa6f720ec69c9a2fdc62140fd0",
-    "SALUS_DECISION_REGISTER.md": "5de4e542f13c93a8620ec6b3992e63a7ba10c05731ef35a2a157084a565ac964",
+    "SALUS_DECISION_REGISTER.md": "673e4ab93b77a33132cb1e5b73ddf06b1eaa2c8a1d5323a5c6ddf6c57b625276",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "bd3c876b19b6ac076c028818a0a096520734c87a993f478b9e65bb1ed8286c60",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -33,7 +33,7 @@
     "SALUS_OSINT_SOURCES_LIBRARY.md": "f4d68d19752f5ca1a076cf1ae62f1eb6d99aec6ecd16ae06932740342fe8b281",
     "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "0daade3cfc803fa49884fb257498605bc33ed2f6aaa9a7c837a28e10df7604d0",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "74ccf2597f2433314a15a5b90f3f68d84c3c31e0659c76c975833d11d5fb8d45",
-    "SALUS_PROGRAM_CHARTER.md": "c60431d2b89b7635992a16df4d8d069550d110bc08aabe50bbf99474d7e9df7b",
+    "SALUS_PROGRAM_CHARTER.md": "f26baf750037abae22473410e5ff4476838561c58a63ab9f29eb91d919ae05be",
     "SALUS_PROJECT_INSTRUCTIONS.md": "4970813620ddaeb24241e273def365a8645c6cb3786f374899e1c10d4b4a21be",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
     "SALUS_REQUIRED_INFORMATION_AND_LENS_CROSSWALK.md": "e2a6c9f76dd33e291305fec43548ad0021a1cf44d0acaaa87f075bea57eb9409",
@@ -133,11 +133,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-89607c691491dfc9eb722487",
+      "id": "REQ-be630d4337efc230da99dae4",
       "source": "AGENTS.md",
       "line": 18,
       "section": "Salus agent execution requirements / Required every-task startup checklist",
-      "text_sha256": "c2be9eb59bedd18d0534bee47b7bae92752a839949f5167b630e9db5bcb9f6dd",
+      "text_sha256": "b72f5dcc70cc9756156fa8684fe082a6ec47811a63243c512489ecdfb2bd86c3",
       "decision_ids": [
         "SAL-D071",
         "SAL-D079"
@@ -4116,11 +4116,11 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-8ceddc8ac05f6181e0eb4f05",
+      "id": "REQ-f2127d9ff721c2d162dd92e1",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
       "line": 31,
       "section": "Salus Solutions — Chat Startup and Handoff Protocol / Every-task startup, continuation and completion checklist [SAL-D071 and SAL-D079] / Startup and resumption",
-      "text_sha256": "86fb956651a75bede299d57b703a3d0cb1d86e86cb8c2c60aaf8018f7b017bdf",
+      "text_sha256": "5e7820899b1939793f94c031ea78285a64cc92039bc2480b2fbbac7161879d51",
       "decision_ids": []
     },
     {
@@ -8717,6 +8717,25 @@
       "section": "Salus Solutions — Decision Register / 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]",
       "text_sha256": "e66f0e7b99697579b62d3c467fe7f4ce4c821dde8d1342dbff97d890e6215a5a",
       "decision_ids": []
+    },
+    {
+      "id": "REQ-08831506b0216ff13a185dfb",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 436,
+      "section": "Salus Solutions — Decision Register / SALUS-SPEAKER-LEARNING-001 — Continuous speaker improvement",
+      "text_sha256": "0a5cc3f98e477303ede422ee04010d0423408da2709a9e4e5bf26d15d87d1d48",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-6d5c75c09904cc7586b398c1",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 438,
+      "section": "Salus Solutions — Decision Register / SALUS-SPEAKER-LEARNING-001 — Continuous speaker improvement",
+      "text_sha256": "36cb0ef36083c98f2252f4ae331691f466fdff98beec5aa0b99bae4d2bb9a1f4",
+      "decision_ids": [
+        "SAL-D025",
+        "SAL-D155"
+      ]
     },
     {
       "id": "REQ-8e1812c5f668edcd3db28d5a",
@@ -424538,6 +424557,41 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-e0975766b074f155bd6381d8",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1403,
+      "section": "Salus Solutions — Master Program Charter / Continuous improvement for every speaker-event stage [SALUS-SPEAKER-LEARNING-001]",
+      "text_sha256": "a264502930dd28f9d64232db0a5ed98223ba18020560d650b4f2aa5e8940c328",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-9051c47815be1c30181f047a",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1405,
+      "section": "Salus Solutions — Master Program Charter / Continuous improvement for every speaker-event stage [SALUS-SPEAKER-LEARNING-001]",
+      "text_sha256": "7d8b47b74066daaf79f7d8fd52699d327e36c2a92c7abf1ec5c81b2ea0465608",
+      "decision_ids": [
+        "SAL-D025",
+        "SAL-D155"
+      ]
+    },
+    {
+      "id": "REQ-3cb6a24734eb639ae64b1523",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1407,
+      "section": "Salus Solutions — Master Program Charter / Continuous improvement for every speaker-event stage [SALUS-SPEAKER-LEARNING-001]",
+      "text_sha256": "0a89b665c9bff159eed182b4630675f31499af7091b42dbe47a6eb8f3b453c2c",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-48597598bf0cc7247b292cb1",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1409,
+      "section": "Salus Solutions — Master Program Charter / Continuous improvement for every speaker-event stage [SALUS-SPEAKER-LEARNING-001]",
+      "text_sha256": "b8842173ade9d7ed07420aff334fa544d440cbfb4e522bbb48b7bc82d294b0ec",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-b433e274e0487c4f3ad76c2e",
       "source": "SALUS_PROJECT_INSTRUCTIONS.md",
       "line": 1,
@@ -441495,5 +441549,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "d0df53ebed9a6ec48b07d095a6ed7fe3676c354cad9665c85e203239c18a86dc"
+  "register_sha256": "8f8690c0c7063fd87eb60177a99adcd923117b4d8e58aa5587172071979b4b06"
 }
