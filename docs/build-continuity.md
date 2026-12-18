@@ -1,28 +1,28 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 12:41 CST
-current_frozen_release: v3.299
-current_frozen_commit: 9c88557e53660856383cb032a2e581dcffd53397
+last_verified_at: 18 December 2026 17:12 CST
+current_frozen_release: v3.300
+current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
 active_development_branch: development/salcapa-platform
-current_development_head: caa9b74a85198e562a412e5f1c93721fa8268a21
+current_development_head: b15bd9aaf3ab22583780850ea667f8ea1f496408
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: material_review_learning_v3300
-last_completed_increment: v3299_frozen_and_learning_component_source_merged
-candidate_release: v3.300
+active_increment: material_review_learning_v3301_archive_correction
+last_completed_increment: v3300_image_pushed_and_content_check_rejected
+candidate_release: v3.301
 validation_pr: pending
-validation_branch: candidate/material-review-learning-v3300
-validation_base: release/v3.299
+validation_branch: candidate/material-review-learning-v3301-image-fix
+validation_base: release/v3.300
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: learning_observer_not_in_frozen_application
-repair_head: 987dbd02c3949d85fcc38dfa338594d3efc6dbe3
-repair_summary: preserve_v3299_and_add_atomic_learning_observations
-genuine_blockers: v3299_held_before_publication_and_v3300_source_validation_freeze_image_live_evidence_pending
-next_authorized_step: validate_v3300_then_freeze_and_publish_exact_immutable_image
+failed_workflows: v3300_image_content_verification_failed
+first_root_failing_gate: material_review_module_image_sha256
+root_cause: reconstruction_archive_overwrote_reviewed_material_module
+repair_head: pending
+repair_summary: bind_archive_to_reviewed_source_and_verify_post_reconstruction_learning_before_push
+genuine_blockers: v3300_held_after_image_content_mismatch_and_v3301_source_image_recovery_live_proof_pending
+next_authorized_step: validate_corrected_archive_and_actual_reconstructed_app_then_freeze_and_publish_v3301
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
@@ -1123,3 +1123,8 @@ This isolated successor starts from frozen v3.299 at 9c88557e53660856383cb032a2e
 The exact-base verification uses the application prototype policy and disposable SQLite. Focused SQLite, PostgreSQL and HTTP boundaries remain required. These checks do not establish Microsoft sign-in, a published image or live operation. Validate this exact successor before freezing a new branch. The image must be built from that frozen source, with its embedded learning-module hashes and immutable registry digest read back. Existing image and application activation requests name other sources and must not be reused.
 
 The owner directed completion and publication of PR #1556 in the current workstream. Preserve all independent recovery, access, signed-in verification, human review and release controls. No research restart, source qualification, report issue, reader activation or gate waiver follows. Charter promotion remains a separate held action. Record actual image and operational evidence before claiming completion.
+
+
+## 18 December 2026 — Image reconstruction correction
+
+Protected v3.300 run50407276753 pushed sha256:0531ca86475b10a44ca70fccb2aead02185b6127cc8083a61c1282e2add2b66a but failed its post-pull material-review source hash check. Keep that image held. Its legacy reconstruction archive overwrote the reviewed module. Candidate v3.301 preserves the frozen v3.300 source, refreshes only that archive and its exact digest manifest, and checks both source identities plus actual learning capture after reconstruction during the image build. The serving application remains v3.292. No recovery replay or live acceptance is authorized by this source correction.

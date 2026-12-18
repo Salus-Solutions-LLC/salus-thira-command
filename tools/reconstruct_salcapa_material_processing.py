@@ -10,9 +10,9 @@ ARTIFACTS = (
     (
         ROOT / "source_archives/development/salcapa_material_processing.py.gz",
         ROOT / "salcapa_material_processing.py",
-        "3db71f989850c69a5a157474eee6562b2fdc9556228f41626ff9342253c8366f",
-        "257fe0196b7f4661b2e7df75829394cc278aeae1decd0f0ca677a2e900afa653",
-        29332,
+        "a773f950975752a5e7823872716ff07ee5a900d45e0de576046d04838b0ceeab",
+        "6bccdf4490beef77ca65a26a71c585088f1346fb2e63cbe9afd4b7808344187a",
+        29938,
     ),
     (
         ROOT / "source_archives/development/salcapa-material-review.js.gz",
