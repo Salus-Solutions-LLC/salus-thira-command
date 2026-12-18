@@ -872,7 +872,12 @@ class ComplianceGateTests(unittest.TestCase):
             return gate.read_journal(ledger, self.task['task_id'])
 
         requirement['state'] = 'pending'
-        cid, = record()['corrections']
+        initial = record()
+        cid, = initial['corrections']
+        self.assertEqual(initial['events'][-1]['learning']['checks'][0]['status'], 'new')
+        same = record()
+        self.assertEqual(same['events'][-1]['learning']['checks'][0]['status'], 'repeated')
+        self.assertEqual(same['corrections'][cid]['occurrences'], 1)
         requirement['state'] = 'met'
         action = {'id': cid, 'cause': 'Missing disposition', 'affected_work': 'Fixture',
                   'correction': 'Restored the disposition', 'evidence': ['proof']}
@@ -880,7 +885,11 @@ class ComplianceGateTests(unittest.TestCase):
         first = record()
         self.assertEqual(first['corrections'][cid]['state'], 'corrected_and_rechecked')
         requirement['state'] = 'pending'
-        reopened = record()['corrections'][cid]
+        returned = record()
+        feedback = returned['events'][-1]['learning']
+        self.assertEqual(feedback['checks'][0]['status'], 'returned')
+        self.assertEqual(feedback['changes']['reopened'], ['startup'])
+        reopened = returned['corrections'][cid]
         key = reopened['retest_key']
         self.assertTrue(key)
         self.assertEqual(reopened['occurrences'], 2)
@@ -900,12 +909,24 @@ class ComplianceGateTests(unittest.TestCase):
                 state = record()
                 self.assertEqual(state['corrections'][cid]['state'], 'open')
                 self.assertEqual(state['events'][-1]['result']['result'], 'incomplete')
+                self.assertFalse(state['events'][-1]['learning']['verified_retest'])
+                self.assertEqual(state['events'][-1]['learning']['eligible'], [])
         self.add_evidence('new-retest', receipt)
         action['evidence'] = ['new-retest']
         final = record()
         self.assertEqual(final['corrections'][cid]['state'], 'corrected_and_rechecked')
         self.assertEqual(final['events'][-1]['result']['result'], 'verified_record')
+        self.assertTrue(final['events'][-1]['learning']['verified_retest'])
+        self.assertEqual(final['events'][-1]['learning']['eligible'], ['startup'])
         self.assertEqual(final['events'][:len(first['events'])], first['events'])
+
+    def test_legacy_reconcile_keeps_stage_plan_and_restores_governed_checks(self):
+        self.task.pop('prevention_review')
+        renewed = gate.reconcile(self.task, self.catalog, priorities=['delivery'])
+        self.assertEqual(renewed['prevention_review'], gate.prevention_review(self.catalog))
+        self.assertEqual(renewed['prevention']['checks'][0]['stage'], 'delivery')
+        self.assertEqual(renewed['started_at'], self.task['started_at'])
+        self.assertEqual(renewed['requirements'], self.task['requirements'])
 
 
     def test_rehearsal_stays_private_until_scoped_and_does_not_teach_from_empty_templates(self):

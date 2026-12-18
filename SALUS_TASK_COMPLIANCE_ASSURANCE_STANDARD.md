@@ -94,6 +94,10 @@ The assistant checks the current record, corrects deficiencies and reports unres
 
 For assessment work, retain the private task start, scope and commissioning evidence, the four-stream research account, source-specific execution and original-reading records, the dated entry receipt, and the first subsequent substantive analysis. Apply `SALUS_RESEARCH_COVERAGE_AND_GAP_CLOSURE_STANDARD.md`. Run the research-entry check while the assessment has no new substantive output and record its result in the same private task journal. Verify the current assessment and its first substantive output against the exact successful checkpoint. Preserve a candidate-only status when the prerequisite is missing, late, stale or unverified. Material new source versions, commissioning requirements or scope changes require a new checkpoint and affected reanalysis; never recreate a missing historical checkpoint from a final report. The checker verifies recorded bytes and order. Humans assess meaning and qualification, and protected release requires its own authority.
 
+## Automatic feedback and verification [SALUS-LEARN-001]
+
+Each new assurance journal event records feedback under SALUS-LEARN-001. Compare like stages and register revisions only. Retain prior history when the baseline changes. Apply the indicated evidence check, record verified corrective work and test for recurrence. An absent error alone cannot close a corrective action. Review successful changes for transfer in the existing lesson queue. The verifier cannot observe unconnected chats, judge human decisions or authorize operational actions.
+
 ## Automatic application of prevention checks (SAL-D025 and SAL-D155)
 
 Prioritize checks from the current prevention standard at startup and when the work changes. Capture verified feedback, existing check failures, corrections, recurrences and observed results in the same restricted journal. Separate a continuing problem from a recurrence after correction. A recurring problem or reported defect needs a fresh task-specific retest tied to that occurrence. Preserve previous dispositions and evidence. The assistant owns routine diagnosis and verification.

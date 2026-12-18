@@ -395,6 +395,11 @@ Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in `SALUS_PROGRAM_CHARTER.md` for ever
 
 At any entry or proposed resumption of this program, read the Charter requirement `SALUS-KD-AUTO-LEARN-001`, the current handoff and the actual SalCAPA rollout acceptance record. Preserve the explicit pause until verified rollout completion or Marc's explicit restart; do not infer either from a documentation request or partial rollout. Do not enable follow-ups or monitoring through this requirement. After authorized resumption, apply the learning loop across every component, reuse existing governed records and test actual improvement. Keep evidence capture, candidate qualification, approved change, implementation, deployment and verified outcome distinct. Retain privacy, rights, costs, version/rollback history and consequential human-review gates.
 
+
+## Automatic learning at startup and handoff [SALUS-LEARN-001]
+
+Consult SAL-D155 and SALUS-LEARN-001 in the current Charter. Reuse the existing private task and journal. Check the latest applicable approved lesson, its evidence and limitations before work. Run the assurance verifier at progress, handoff and closeout. Inspect the latest journal learning entry, test the correction and record its outcome. If the runtime or record is unavailable, record the exception, responsible owner and resumption condition. Verify cross-project reuse from the receiving record.
+
 ## Automatic prevention checks during Salus work (SAL-D025 and SAL-D155)
 
 Use the existing task checker at entry, resumption, research entry, verification and handoff. Read the prevention priorities first and apply every relevant control. Document actual use or reasoned exclusion in the same task record. For assessments use the existing lessons_reuse fields in the controlled startup record. Preserve the original clock, evidence, independent reviews, protected holds and release decisions.

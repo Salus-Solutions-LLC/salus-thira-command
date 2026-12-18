@@ -4,11 +4,15 @@ Local candidate against development revision `59996372d69c06d3e020d115619e7e48b1
 
 The integration preserves the 15 dedicated speaker checks in PR #1549. Use the existing compliance workflow and its fictional tests for release review. Preserve actual source qualification, the original 24-hour clock, the controlled assessment bundle, human judgments, reader restrictions and separate release authority. Exclude customer material and task evidence from the repository. No live activation, worker change, distribution or assurance of effectiveness follows from local checks. The next verification is an observed outcome in an authorized workstream after adoption.
 
-PR #1555 reconciliation on 18 December 2026 preserves the Knowledge & Discovery pause in PR #1552 and the existing automatic prevention checks. The requirements register is rebuilt from both sets of instructions. This draft authorizes no restart, deployment or distribution.
+PR #1555 reconciliation on 18 December 2026 preserves the Knowledge & Discovery pause from PR #1552 and the task feedback rules from PR #1554. One journal entry records the comparison with earlier observations and the evidence needed to close a recurring defect. The register includes both startup instructions and the prevention checks. This draft authorizes no restart, deployment or distribution.
 
 ## SALUS-SPEAKER-LEARNING-001 — Speaker improvement checks
 
 The task checker adds evidence and repeat checks across the 15 stages. Use --speaker-event with existing task commands. Test next-use effectiveness within the authorized directory. Wider use requires governed qualification. No proof of universal adoption, external release or reactivation of held work.
+
+## 18 December 2026 — Automatic learning implementation [SALUS-LEARN-001]
+
+The owner approved the requirement. This change adds continuous improvement to the existing SAL-D155 controls and automatic feedback to the task assurance journal. Verify the generated register and offline regression tests before promotion. After promotion, reconcile active work against private receiving records and retain exceptions. No operational deployment, protected retry, release, archive or hold change follows from this update.
 
 ## 18 December 2026 — SalCAPA™ Discovery Library Add topic backport
 

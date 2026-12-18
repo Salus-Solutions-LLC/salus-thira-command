@@ -262,6 +262,7 @@ def new_task(catalog, task_id, objective, task_type='unclassified', *, prioritie
             'prevention': learning.plan(catalog, priorities), 'feedback': [],
             'task_type': task_type, 'started_at': datetime.now(timezone.utc).isoformat(),
             **({'assessment_research': {}} if task_type == 'assessment' else {}),
+            'prevention_review': prevention_review(catalog),
             'model_reminder': {}, 'analytical_review': {}, 'review_passes': [],
             'register_sha256': catalog['register_sha256'],
             'scope': {'authorization': '', 'boundary': '', 'limitations': []},
@@ -741,6 +742,7 @@ def reconcile(task, catalog, *, priorities=None):
     # Reconciliation of an older open task starts its new ledger empty.
     result = dict(task)
     result.setdefault('feedback', [])
+    result.setdefault('prevention_review', prevention_review(catalog))
     result['prevention'] = (prevention(task, catalog) if priorities is None
                             else learning.plan(catalog, priorities))
     result.setdefault('review_passes', [])
@@ -753,7 +755,8 @@ def reconcile(task, catalog, *, priorities=None):
         'register_sha256': task['register_sha256'],
         'requirements': task['requirements'], 'references': task['references'],
         'task_sha256': fingerprint(task)}]
-    result.update(register_sha256=updated['register_sha256'],
+    result.update(prevention_review=updated['prevention_review'],
+                  register_sha256=updated['register_sha256'],
                   requirements=updated['requirements'], references=updated['references'])
     return result
 
@@ -773,6 +776,58 @@ def read_journal(path, task_id):
             raise ValueError('journal history changed')
         previous = event['event_sha256']
     return state
+
+
+# Reviewed, fixed checks only. Never execute or transfer private journal text.
+PREVENTION = {
+    'CAPTURE_NOT_RECONCILED': 'Compare original membership and hashes with destination readback.',
+    'HOLD_STATE_PROOF_MISSING': 'Locate contemporaneous control evidence for both boundaries.',
+    'LOCATION_OPEN:knowledge': 'Match versions to task-specific consideration and unavailable content.',
+    'LOCATION_OPEN:other_authorized_locations': 'Reconcile authorized locations and access exceptions.',
+    'REQUIREMENTS_OPEN': 'Review remaining source units and test each applicable obligation.',
+    'REFERENCED_AUTHORITY_OPEN': 'Check current registration and supersession history.',
+    'COVERAGE_NOT_VERIFIED:internet': 'Refresh primary evidence and material linked records.',
+    'COVERAGE_NOT_VERIFIED:osint': 'Compare catalog versions and screen plain and Markdown links.',
+}
+
+
+def prevention_review(catalog):
+    """Carry only governed checks into new work. Human and evidence gates stay open."""
+    return {'rule': 'SALUS-LEARN-001', 'version': 1,
+            'register_sha256': catalog['register_sha256'],
+            'checks': dict(PREVENTION), 'state': 'review_required'}
+
+
+def learning_feedback(events, result):
+    """Compare consecutive observations in the same stage and authority epoch."""
+    def stage(row):
+        return 'research-entry' if row['result'] in {'candidate_only', 'entry_verified'} else 'verify'
+
+    revision = result.get('register_sha256')
+    phase = stage(result)
+    history = []
+    for event in reversed(events):
+        prior = event['result']
+        if not revision or prior.get('register_sha256') != revision:
+            break
+        if stage(prior) == phase:
+            history.append(set(prior['errors']))
+    previous = history[0] if history else set()
+    observed = set(result['errors'])
+    checks = []
+    for code in sorted(observed):
+        count = sum(code in row for row in history)
+        status = 'repeated' if code in previous else 'returned' if count else 'new'
+        checks.append({
+            'code': code, 'status': status, 'prior_observations': count,
+            'next_check': PREVENTION.get(code, 'Review scoped evidence and retest the affected requirement.'),
+            'review_prior_correction': bool(count),
+        })
+    return {'rule': 'SALUS-LEARN-001', 'version': 1, 'stage': phase,
+            'comparable_events': len(history), 'checks': checks,
+            'no_longer_observed': sorted(previous - observed),
+            'verified_retest': bool(previous) and not observed and result['result'] == 'verified_record',
+            'scope': 'Local observations only. Review applicability before reuse.'}
 
 
 def correction_id(task_id, code):
@@ -821,8 +876,13 @@ def _journal_unlocked(path, result):
         result['result'] = 'incomplete'
         result['errors'] = sorted(set(result['errors']) | {'CORRECTIVE_ACTION_DETAIL_OR_RETEST_OPEN'})
     outstanding = [r['code'] for r in state['corrections'].values() if r['state'] == 'open']
+    # Seal both views of this event after all retest decisions. Keep raw codes private.
+    comparison = learning_feedback(state['events'], result)
+    summary = learning.summarize(result, changes, last, outstanding)
+    if comparison.keys() & summary.keys():
+        raise ValueError('overlapping journal learning fields')
     payload = {'previous_sha256': previous, 'result': result,
-               'learning': learning.summarize(result, changes, last, outstanding),
+               'learning': {**comparison, **summary},
                'corrections_sha256': fingerprint(state['corrections'])}
     state['events'].append({**payload, 'event_sha256': fingerprint(payload)})
     save(path, state)
