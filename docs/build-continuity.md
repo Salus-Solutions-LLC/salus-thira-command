@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 17 December 2026 22:18 CST
+last_verified_at: 17 December 2026 22:26 CST
 current_frozen_release: v3.292
 current_frozen_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
 active_development_branch: development/salcapa-platform
@@ -11,16 +11,16 @@ active_build_system_issue: 368
 active_increment: controlled_administrator_access_and_shared_project_retention_v3293
 last_completed_increment: v3292_account_bindings_and_observation_receipts_verified
 candidate_release: v3.293
-validation_pr: pending
+validation_pr: 1527
 validation_branch: candidate/controlled-staff-access-v3293
 validation_base: development/salcapa-platform
-validation_head: pending
-validation_gate_state: local_verified_github_pending
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: existing_staff_account_access_could_not_be_changed_in_place
+validation_head: 9a983edceccc2470e448d20f1e27dafd152fb20d
+validation_gate_state: repair_validation_pending
+failed_workflows: salus_package_rollout_50223894647
+first_root_failing_gate: demo_deployment_continuity
+root_cause: live_v3292_confirmed_while_deployment_record_still_listed_v3290
 repair_head: pending
-repair_summary: confirm_one_scoped_access_change_and_preserve_private_project_assignments
+repair_summary: reconcile_verified_deployment_workflows_and_preserve_current_service
 genuine_blockers: exact_source_review_immutable_publication_protected_rollout_and_signed_in_acceptance_pending
 next_authorized_step: validate_and_review_source_without_enabling_a_live_grant
 deployed_demo_release: v3.292
@@ -28,6 +28,10 @@ deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted
 ---
 
 # SalCAPA build continuity
+
+## 17 December 2026 22:26 CST — Deployment history correction
+
+Review #1527 passed the application tests before run 50223894647 detected an outdated deployed release in the demonstration record. The serving release and verification evidence are now recorded in [deployment continuity](demo-deployment-continuity.md). Both continuity checks apply unchanged. The application and test code in the access review remain unchanged. The separately reviewed #1526 adds public map references with the provider viewer disabled. Keep paid providers off.
 
 ## 17 December 2026 22:18 CST — SalCAPA™ v3.293 access review
 
