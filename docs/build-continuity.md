@@ -1,33 +1,40 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 17 December 2026 22:26 CST
-current_frozen_release: v3.292
-current_frozen_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
+last_verified_at: 17 December 2026 23:00 CST
+current_frozen_release: v3.293
+current_frozen_commit: 11212349175ccec892d58a77194b3afd659e9b7e
 active_development_branch: development/salcapa-platform
-current_development_head: c58357fdc3530adeca1479938f5aa2c7faee28cf
+current_development_head: 11212349175ccec892d58a77194b3afd659e9b7e
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: controlled_administrator_access_and_shared_project_retention_v3293
-last_completed_increment: v3292_account_bindings_and_observation_receipts_verified
+active_increment: approved_staff_access_and_public_map_selection_v3293_immutable_image_publication
+last_completed_increment: v3293_source_and_release_guard_verified
 candidate_release: v3.293
 validation_pr: 1527
 validation_branch: candidate/controlled-staff-access-v3293
 validation_base: development/salcapa-platform
-validation_head: 9a983edceccc2470e448d20f1e27dafd152fb20d
-validation_gate_state: repair_validation_pending
-failed_workflows: salus_package_rollout_50223894647
-first_root_failing_gate: demo_deployment_continuity
+validation_head: 3a84e9852ad7126dc3651264ba201d67579bbd87
+validation_gate_state: controlled_validation_in_progress
+failed_workflows: none
+first_root_failing_gate: none
 root_cause: live_v3292_confirmed_while_deployment_record_still_listed_v3290
-repair_head: pending
-repair_summary: reconcile_verified_deployment_workflows_and_preserve_current_service
-genuine_blockers: exact_source_review_immutable_publication_protected_rollout_and_signed_in_acceptance_pending
-next_authorized_step: validate_and_review_source_without_enabling_a_live_grant
+repair_head: 3a84e9852ad7126dc3651264ba201d67579bbd87
+repair_summary: reconcile_verified_v3292_history_and_preserve_the_reviewed_access_and_public_map_controls
+genuine_blockers: v3293_held_pending_exact_image_authorization_publication_readback_and_separate_protected_deployment
+next_authorized_step: review_exact_publication_request_before_registry_write_and_verify_immutable_digest
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 # SalCAPA build continuity
+
+## 17 December 2026 23:00 CST — SalCAPA™ v3.293 image review
+
+Reviews #1525, #1526 and #1527 are combined at `11212349175ccec892d58a77194b3afd659e9b7e` on `release/v3.293`. The governing checks and branch guard passed. The exact image request binds that frozen source to `source-11212349175ccec892d58a77194b3afd659e9b7e`. Keep #1501 held. Record the immutable digest after publication. An image request changes neither the live application nor any account.
+
+The live recovery reference is v3.292 at `143fa6f9c02b189e7af7249f5e43bac748134dc4`, digest `sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48`. Before a separate rollout, verify the exact image, ensure no active paid transfer is disrupted and preserve sign-in, staff and project bindings, restricted observations, screening, transfer availability and existing schedules. Verify recovery of each setting independently. Keep checkout, new providers and the temporary account authorization closed. Verify the signed-in experience after any separately approved change.
+
 
 ## 17 December 2026 22:26 CST — Deployment history correction
 
