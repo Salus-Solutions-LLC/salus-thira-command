@@ -322,15 +322,28 @@ else:
         assert accepted_application["rollback_image_digest"] == rollback
         assert accepted_application["previous_application_image_digest"] == rollback
         assert accepted_application["previous_worker_image_digest"] == rollback
-    elif (accepted_version, published_version) == ((3, 292), (3, 294)):
-        # v3.293 was published and held. Bind this image request to the
-        # isolated Discovery Library source and the unchanged v3.292 activation.
+    elif accepted_version == (3, 292) and published_version in ((3, 294), (3, 295)):
+        # Both held-image sequences start from the exact live v3.292 activation.
         build = front_matter(BUILD_CONTINUITY)
-        frozen = "64e673fde4152885e7394881642a7cfc5230ec14"
-        assert build["current_frozen_release"] == build["candidate_release"] == "v3.294"
+        if published_version == (3, 294):
+            frozen = "64e673fde4152885e7394881642a7cfc5230ec14"
+            assert build["current_frozen_release"] == build["candidate_release"] == "v3.294"
+            assert build["validation_pr"] == "1532"
+            assert build["validation_head"] == frozen
+        else:
+            # The alert-only maintenance commit is distinct from its review merge.
+            frozen = "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+            assert build["current_frozen_release"] == build["candidate_release"] == "v3.295"
+            assert build["validation_pr"] == "1535"
+            assert build["validation_head"] == "e0192957976d4ecc195b95800fe5130f41959269"
+            assert build["validation_branch"] == "candidate/review-alert-only-v3295"
+            prefix = "v3294_image_published_held_before_deployment "
+            lines = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+            assert [line for line in lines if line.startswith(prefix)] == [
+                prefix + "64e673fde4152885e7394881642a7cfc5230ec14 50237608755 "
+                "salcapadevb48224acr.azurecr.io/salcapa@sha256:95069d29d1038336271d234cbff94a973402cdeb925a5fe57af8bbb48e772de7"
+            ]
         assert build["current_frozen_commit"] == image_publication["source_commit"] == frozen
-        assert build["validation_pr"] == "1532"
-        assert build["validation_head"] == frozen
         assert build["deployed_demo_release"] == "v3.292"
         held_prefix = "v3293_image_published_held_before_deployment "
         records = [line for line in BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
