@@ -246,7 +246,7 @@ def main() -> None:
             and (build["current_frozen_release"], build["current_frozen_commit"]) in {
                 ("v3.298", "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"),
                 ("v3.299", "9c88557e53660856383cb032a2e581dcffd53397"),
-                ("v3.300", "b8cf88dce030c06a6ec1ffa8c529141e04eb140b"),
+                ("v3.300", "18940fe21eb860df8620fcbfd7cef454647bc335"),
             }
         )
         assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_observation_publication

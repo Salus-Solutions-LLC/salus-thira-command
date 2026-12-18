@@ -3,7 +3,7 @@ schema_version: 1
 record_kind: salcapa_build_continuity
 last_verified_at: 18 December 2026 12:46 CST
 current_frozen_release: v3.300
-current_frozen_commit: b8cf88dce030c06a6ec1ffa8c529141e04eb140b
+current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
 active_development_branch: development/salcapa-platform
 current_development_head: caa9b74a85198e562a412e5f1c93721fa8268a21
 active_product_milestone: level1a_integrated_paid_launch
@@ -14,12 +14,12 @@ candidate_release: v3.300
 validation_pr: 1561
 validation_branch: candidate/material-review-learning-v3300
 validation_base: release/v3.299
-validation_head: b8cf88dce030c06a6ec1ffa8c529141e04eb140b
+validation_head: 18940fe21eb860df8620fcbfd7cef454647bc335
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: learning_observer_not_in_previous_frozen_application
-repair_head: b8cf88dce030c06a6ec1ffa8c529141e04eb140b
+repair_head: 18940fe21eb860df8620fcbfd7cef454647bc335
 repair_summary: publish_exact_v3300_learning_image_and_verify_embedded_source
 genuine_blockers: immutable_image_and_independent_recovery_live_acceptance_pending
 next_authorized_step: publish_exact_v3300_image_then_preserve_recovery_and_live_review_gates
@@ -1116,7 +1116,7 @@ shared_web_links_merged_v3273_freeze_candidate_20261112: Marc approved PR #1209 
 
 ## 18 December 2026 — v3.300 atomic review-learning image request
 
-The checked successor source is b8cf88dce030c06a6ec1ffa8c529141e04eb140b, based only on frozen v3.299 at 9c88557e53660856383cb032a2e581dcffd53397 plus the reviewed PR #1556 runtime files, source verification and version metadata. Source review #1561 is closed without merge after creating the new immutable branch. Preserve both earlier frozen releases and all independent recovery, reviewer, staff, transfer, source and report holds. Development's version marker is continuity metadata only; build exclusively from the exact release/v3.300 source.
+The checked successor source is 18940fe21eb860df8620fcbfd7cef454647bc335, based only on frozen v3.299 at 9c88557e53660856383cb032a2e581dcffd53397 plus the reviewed PR #1556 runtime files, source verification and version metadata. Source review #1561 is closed without merge after creating the new immutable branch. Preserve both earlier frozen releases and all independent recovery, reviewer, staff, transfer, source and report holds. Development's version marker is continuity metadata only; build exclusively from the exact release/v3.300 source.
 
 v3300_learning_source_lineage 9c88557e53660856383cb032a2e581dcffd53397 1556 caa9b74a85198e562a412e5f1c93721fa8268a21
 

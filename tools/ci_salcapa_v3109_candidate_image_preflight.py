@@ -432,7 +432,7 @@ else:
     elif (accepted_version, published_version) == ((3, 295), (3, 300)):
         build = front_matter(BUILD_CONTINUITY)
         assert build["current_frozen_release"] == build["candidate_release"] == "v3.300"
-        assert build["current_frozen_commit"] == image_publication["source_commit"] == "b8cf88dce030c06a6ec1ffa8c529141e04eb140b"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "18940fe21eb860df8620fcbfd7cef454647bc335"
         assert build["validation_head"] == image_publication["source_commit"]
         assert build["validation_pr"] == "1561"
         assert build["validation_base"] == "release/v3.299"
