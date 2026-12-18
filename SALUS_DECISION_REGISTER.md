@@ -431,3 +431,9 @@ The assessment-specific checklist, startup form, required guide and all seven bu
 ## 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]
 
 Marc directed enterprise application across all Salus chats and projects. On governed promotion, apply the Charter’s 15-step framework to speaker work. Document client research first and customer and participant research second before proposal drafting. Preserve existing task evidence, deadlines, review, confidentiality, hold and approval controls. Repository coverage does not demonstrate execution in individual chats.
+
+
+## Standing program requirement — SALUS-KD-AUTO-LEARN-001
+
+Marc explicitly directed this Work chat to document automatic learning and improvement as a standing requirement across the entire Salus Knowledge & Discovery Program and keep it paused until the SalCAPA rollout is finished or he asks for restart. Apply the Charter section `SALUS-KD-AUTO-LEARN-001` alongside SAL-D025, SAL-D127, SAL-D141 and SAL-D155. Scope covers all program components and governed evidence/feedback-to-improvement loops; consequential human controls and Member isolation remain. Owner direction is approved by this request; this exact repository amendment is a documentation candidate until checked, protected promotion. It proves no implementation, deployment, effective learning or completed SalCAPA rollout. Preserve the pause and do not reactivate scheduled work.
+
