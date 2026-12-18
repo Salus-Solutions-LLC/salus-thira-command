@@ -4,6 +4,10 @@ on:
     paths:
       - application_learning_observer.py
       - salcapa_material_processing.py
+      - source_archives/development/salcapa_material_processing.py.gz
+      - tools/reconstruct_salcapa_material_processing.py
+      - tools/ci_application_learning_image_smoke.py
+      - Dockerfile
       - database.py
       - tests/test_application_learning_observer.py
       - tests/test_application_learning_postgres.py
@@ -78,3 +82,8 @@ jobs:
         run: pip install -r successor-fixture/requirements.txt
       - name: Verify exact overlay with actual application review and audit path
         run: python tools/ci_learning_successor_overlay.py
+
+      - name: Reconstruct the exact image material-review source
+        run: python tools/reconstruct_salcapa_material_processing.py
+      - name: Verify reconstructed application learning with actual review and audit path
+        run: python tools/ci_application_learning_image_smoke.py

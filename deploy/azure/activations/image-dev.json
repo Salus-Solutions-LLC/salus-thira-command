@@ -1,12 +1,12 @@
 {
-    "schema_version": 1,
-    "operation": "publish_image",
-    "target_environment": "dev",
-    "repository": "salcapa",
-    "location": "southcentralus",
-    "unique_suffix": "b48224",
-    "approval_record": "MD-APPROVAL-AZURE-LEAN-20260904",
-    "source_release": "release/v3.300",
-    "source_commit": "18940fe21eb860df8620fcbfd7cef454647bc335",
-    "activation_key": "salcapa-v3.300-image-18940fe2"
+  "schema_version": 1,
+  "operation": "publish_image",
+  "target_environment": "dev",
+  "repository": "salcapa",
+  "location": "southcentralus",
+  "unique_suffix": "b48224",
+  "approval_record": "MD-APPROVAL-AZURE-LEAN-20260904",
+  "source_release": "release/v3.302",
+  "source_commit": "1c2c8613a791b67d3f10d2ce505825b6d706ae61",
+  "activation_key": "salcapa-v3.302-image-1c2c8613"
 }
