@@ -2,6 +2,10 @@
 
 The task checker adds evidence and repeat checks across the 15 stages. Use --speaker-event with existing task commands. Test next-use effectiveness within the authorized directory. Wider use requires governed qualification. No proof of universal adoption, external release or reactivation of held work.
 
+## 18 December 2026 — Automatic learning implementation [SALUS-LEARN-001]
+
+The owner approved the requirement. This change adds continuous improvement to the existing SAL-D155 controls and automatic feedback to the task assurance journal. Verify the generated register and offline regression tests before promotion. After promotion, reconcile active work against private receiving records and retain exceptions. No operational deployment, protected retry, release, archive or hold change follows from this update.
+
 ## 18 December 2026 — SalCAPA™ Discovery Library Add topic backport
 
 Marc approved the exact successor source after the required checks in [PR #1538](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1538). Candidate v3.296 at `2a736bf676a48dd59ab281a8bc858441fb18713a` is based directly on serving v3.292 at `143fa6f9c02b189e7af7249f5e43bac748134dc4`. The candidate updates two continuity records and includes 11 feature and test files. The backport excludes the held staff-account and public-map source inherited by v3.294 and the separate v3.295 Observation Report alert. This reconciliation adds the backport to development history while preserving the development runtime and unrelated work.

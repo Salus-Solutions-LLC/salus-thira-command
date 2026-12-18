@@ -233,3 +233,7 @@ The assessment-specific checklist, startup form, required guide and all seven bu
 
 Marc approved the standing program-wide requirement and continued pause in this Work chat. The matching Charter, Decision Register and startup entries record the direction. This documentation candidate is not an approved exact software artifact, automatic learning implementation, resumed workflow, model-training authorization, public release or evidence of rollout completion. Existing approved artifacts retain their identities and authorities; preserve separate exact-revision promotion and operational acceptance.
 
+
+## 18 December 2026 — Continuous improvement controls [SALUS-LEARN-001]
+
+On governed promotion, the Charter section SALUS-LEARN-001 controls automatic feedback under SAL-D155. The startup protocol and task assurance standard apply it through the existing task journal. The approved requirement does not establish adoption in any individual chat.
