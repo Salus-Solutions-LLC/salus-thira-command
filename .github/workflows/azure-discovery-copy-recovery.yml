@@ -68,12 +68,12 @@ jobs:
             (.source_server == "salcapa-dev-b48224-pg") and
             (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261218") and
             (.restore_lag_minutes == 15) and
-            (.window_start_utc == "2026-12-18T15:00:00Z") and
-            (.window_end_utc == "2026-12-18T17:00:00Z") and
+            (.window_start_utc == "2026-12-18T16:20:00Z") and
+            (.window_end_utc == "2026-12-18T18:20:00Z") and
             (.max_cost_usd == 2) and
             (.verified_estimate_usd | type == "number" and . > 0 and . <= 2) and
-            (.acceptance_revision | type == "number" and . >= 1) and
-            (.activation_key | test("^salcapa-v3[.]298-live-copy-[0-9]{8}-r[0-9]+$")) and
+            (.acceptance_revision == 3) and
+            (.activation_key == "salcapa-v3.298-live-copy-20261218-r3") and
             ((keys - [
               "acceptance_revision", "accepted_commit", "accepted_image_digest",
               "accepted_release", "activation_key", "approval_record",
@@ -181,6 +181,41 @@ jobs:
           exact_id() {
             jq -e --arg id "$1" '(.id | ascii_downcase) == ($id | ascii_downcase)' "$2" >/dev/null
           }
+          resource_tags() {
+            timeout 10s az rest --method get \
+              --url "https://management.azure.com$1/providers/Microsoft.Resources/tags/default?api-version=2021-04-01" \
+              --only-show-errors --output json
+          }
+          check_run_owner() {
+            local resource="$1" id="$2" started_epoch="$3"
+            local provider_marker tag_resource tags_marker created_at created_epoch latest_epoch
+            if ! jq -e --arg id "$id" '(.id | ascii_downcase) == ($id | ascii_downcase)' <<< "$resource" >/dev/null; then
+              return 2
+            fi
+            provider_marker="$(jq -r '.tags.discoveryRecoveryRun // empty' <<< "$resource")" || return 1
+            if [ -n "$provider_marker" ] && [ "$provider_marker" != "$OWNER_MARKER" ]; then
+              return 2
+            fi
+            created_at="$(jq -er '.systemData.createdAt | select(type == "string" and length > 0)' <<< "$resource")" || return 1
+            created_epoch="$(date -u -d "$created_at" +%s)" || return 1
+            latest_epoch="$(date -u -d '30 seconds' +%s)" || return 1
+            if [ "$created_epoch" -lt "$started_epoch" ] || [ "$created_epoch" -gt "$latest_epoch" ]; then
+              return 2
+            fi
+            tag_resource="$(resource_tags "$id" 2>/dev/null)" || return 1
+            jq -e 'type == "object"' <<< "$tag_resource" >/dev/null || return 1
+            if ! jq -e --arg scope "$id/providers/Microsoft.Resources/tags/default" '
+              (has("id") | not) or ((.id | ascii_downcase) == ($scope | ascii_downcase))
+            ' <<< "$tag_resource" >/dev/null; then
+              return 2
+            fi
+            tags_marker="$(jq -r '.properties.tags.discoveryRecoveryRun // empty' <<< "$tag_resource")" || return 1
+            [ -n "$tags_marker" ] || return 1
+            if [ "$tags_marker" != "$OWNER_MARKER" ]; then
+              return 2
+            fi
+            return 0
+          }
           verify_application() {
             exact_id "$GROUP_ID/providers/Microsoft.App/containerApps/salcapa-dev-b48224" "$1" &&
               jq -e '
@@ -190,23 +225,27 @@ jobs:
               ' "$1" >/dev/null
           }
           own_and_remove() {
-            local kind="$1" name="$2" id="$3" resource inventory attempt url
+            local kind="$1" name="$2" id="$3" resource inventory attempt url owner_status started_epoch
             local saw_resource=0
             if [ "$kind" = "app" ]; then
               url="$APP_ARM_SCOPE/jobs/$name?api-version=2025-07-01"
+              started_epoch="$JOB_STARTED_EPOCH"
             else
               url="$PG_ARM_SCOPE/$name?api-version=2024-08-01"
+              started_epoch="$RESTORE_STARTED_EPOCH"
             fi
             for attempt in $(seq 1 18); do
               if resource="$(timeout 10s az rest --method get --url "$url" --only-show-errors --output json 2>/dev/null)"; then
-                if ! jq -e --arg id "$id" --arg owner "$OWNER_MARKER" '
-                  (.id | ascii_downcase) == ($id | ascii_downcase) and .tags.discoveryRecoveryRun == $owner
-                ' <<< "$resource" >/dev/null; then
+                owner_status=0
+                check_run_owner "$resource" "$id" "$started_epoch" || owner_status=$?
+                if [ "$owner_status" = 2 ]; then
                   echo "::error::Refusing removal of a temporary resource without the exact run ownership marker." >&2
                   return 1
                 fi
-                saw_resource=1
-                break
+                if [ "$owner_status" = 0 ]; then
+                  saw_resource=1
+                  break
+                fi
               fi
               sleep 5
             done
@@ -355,8 +394,12 @@ jobs:
           WORKSPACE="$(az monitor log-analytics workspace show --resource-group "$RESOURCE_GROUP" \
             --workspace-name salcapa-dev-b48224-logs --query customerId --output tsv)"
           [[ "$WORKSPACE" =~ ^[a-fA-F0-9-]{36}$ ]]
+          resource_tags "$PG_ARM_ROOT/$SOURCE_SERVER" | jq -e '.properties.tags | type == "object"' >/dev/null
+          resource_tags "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-kb-scan" |
+            jq -e '.properties.tags | type == "object"' >/dev/null
           az bicep build --file infra/azure/discovery-copy-recovery.bicep --stdout >/tmp/live-copy-migration-acceptance-arm.json
           test "$GITHUB_RUN_ATTEMPT" = "1"
+          test "$(date -u -d '60 minutes' +%s)" -le "$END_EPOCH"
           RESTORE_STARTED_EPOCH="$(date -u +%s)"
           jq -n --arg owner "$OWNER_MARKER" --arg source "$PG_ARM_ROOT/$SOURCE_SERVER" \
             --arg time "$RESTORE_POINT" --arg subnet "$SOURCE_SUBNET" --arg dns "$SOURCE_PRIVATE_DNS" \
@@ -376,8 +419,13 @@ jobs:
           restore_ready=false
           for attempt in $(seq 1 120); do
             if pg_resource "$RESTORE_SERVER" > /tmp/discovery-restore-state.json 2>/dev/null; then
-              jq -e --arg owner "$OWNER_MARKER" '.tags.discoveryRecoveryRun == $owner' /tmp/discovery-restore-state.json >/dev/null
-              if jq -e '.properties.state == "Ready"' /tmp/discovery-restore-state.json >/dev/null; then
+              owner_status=0
+              check_run_owner "$(cat /tmp/discovery-restore-state.json)" "$RESTORE_ID" "$RESTORE_STARTED_EPOCH" || owner_status=$?
+              if [ "$owner_status" = 2 ]; then
+                echo "::error::The temporary restore did not match the expected owner or creation time." >&2
+                exit 1
+              fi
+              if [ "$owner_status" = 0 ] && jq -e '.properties.state == "Ready"' /tmp/discovery-restore-state.json >/dev/null; then
                 restore_ready=true
                 break
               fi
@@ -406,6 +454,7 @@ jobs:
           inventory="$(listed_resources)"
           absent "$JOB_ID" "$inventory"
           exact_not_found "$JOB_URL"
+          JOB_STARTED_EPOCH="$(date -u +%s)"
           JOB_ATTEMPTED=1
           timeout 5m az deployment group create \
             --name "$DEPLOYMENT_NAME" \
@@ -420,10 +469,24 @@ jobs:
               receiptMarker="$RECEIPT_MARKER" recoveryRun="$OWNER_MARKER" \
               exerciseScript="$(cat tools/verify_discovery_copy.py)" \
             --output none
-          app_resource "jobs/$JOB_NAME" > /tmp/discovery-job.json
-          exact_id "$JOB_ID" /tmp/discovery-job.json
-          jq -e --arg image "$CANDIDATE_IMAGE" --arg owner "$OWNER_MARKER" '
-            .tags.discoveryRecoveryRun == $owner and
+          job_owned=false
+          for attempt in $(seq 1 12); do
+            if app_resource "jobs/$JOB_NAME" > /tmp/discovery-job.json 2>/dev/null; then
+              owner_status=0
+              check_run_owner "$(cat /tmp/discovery-job.json)" "$JOB_ID" "$JOB_STARTED_EPOCH" || owner_status=$?
+              if [ "$owner_status" = 2 ]; then
+                echo "::error::The temporary job did not match the expected owner or creation time." >&2
+                exit 1
+              fi
+              if [ "$owner_status" = 0 ]; then
+                job_owned=true
+                break
+              fi
+            fi
+            sleep 5
+          done
+          test "$job_owned" = true
+          jq -e --arg image "$CANDIDATE_IMAGE" '
             .properties.template.containers[0].image == $image and
             (.identity.userAssignedIdentities | length == 1)
           ' /tmp/discovery-job.json >/dev/null

@@ -14,10 +14,10 @@
   "source_server": "salcapa-dev-b48224-pg",
   "temporary_restore_server": "salcapa-dev-b48224-dl-pitr-20261218",
   "restore_lag_minutes": 15,
-  "window_start_utc": "2026-12-18T15:00:00Z",
-  "window_end_utc": "2026-12-18T17:00:00Z",
+  "window_start_utc": "2026-12-18T16:20:00Z",
+  "window_end_utc": "2026-12-18T18:20:00Z",
   "max_cost_usd": 2,
   "verified_estimate_usd": 0.25,
-  "acceptance_revision": 2,
-  "activation_key": "salcapa-v3.298-live-copy-20261218-r2"
+  "acceptance_revision": 3,
+  "activation_key": "salcapa-v3.298-live-copy-20261218-r3"
 }
