@@ -303,10 +303,17 @@ def register_salcapa_material_processing(fastapi_app, core: dict) -> None:
         fastapi_app.state.salcapa_material_processing_backup_registered = True
 
     def audit(conn, request: Request, action: str, entity_type: str, entity_id: int, detail: str) -> None:
-        conn.execute(
+        audit_row = conn.execute(
             "INSERT INTO audit_log(ts,user_name,action,entity_type,entity_id,detail,tenant_id) VALUES(?,?,?,?,?,?,?)",
             (now(), actor(request), action, entity_type, entity_id, detail[:2000], tenant_id(request)),
         )
+        if action == "MATERIAL_DERIVATIVE_REVIEWED":
+            from application_learning_observer import append_review_observation
+            append_review_observation(
+                conn, tenant_id=tenant_id(request), actor=actor(request),
+                source_audit_id=int(audit_row.lastrowid), observed_at=now(),
+                dialect=database_support.DB_BACKEND,
+            )
 
     def material_event(conn, request: Request, material, event_type: str, reason: str, before: str, after: str) -> None:
         conn.execute(
@@ -550,8 +557,13 @@ def register_salcapa_material_processing(fastapi_app, core: dict) -> None:
             "INSERT INTO material_derivative_events(tenant_id,derivative_id,event_type,from_status,to_status,reason,changed_by,changed_by_role,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
             (tenant_id(request), derivative_id, "HUMAN_REVIEW_RECORDED", "Awaiting Human Review", payload.status, payload.reason, actor(request), role(request), reviewed),
         )
-        audit(conn, request, "MATERIAL_DERIVATIVE_REVIEWED", "material_derivative", derivative_id, f"status={payload.status}; does_not_promote_source=true")
-        conn.commit()
+        try:
+            audit(conn, request, "MATERIAL_DERIVATIVE_REVIEWED", "material_derivative", derivative_id, f"status={payload.status}; does_not_promote_source=true")
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            conn.close()
+            raise
         result = conn.execute("SELECT * FROM material_derivatives WHERE id=?", (derivative_id,)).fetchone()
         conn.close()
         return public_derivative(result)
