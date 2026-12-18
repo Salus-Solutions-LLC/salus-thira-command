@@ -1,3 +1,9 @@
+## 18 December 2026 — Security and LLM demo source review
+
+[PR #1540](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1540) compares isolated v3.297 candidate 2ad6ed072d11ade6d951c036a0aa509c1bdc90f0 with v3.292. It includes the restricted Administration view from #1528 and the Knowledge review and withheld guidance audit corrections from #1531. This history change preserves development code and configuration. Keep the comparison branch out of the existing immutable release. Use only the isolated candidate for any separately authorized freeze.
+
+Offline checks covered role separation, withdrawal, synthetic receipts, display and audit recovery. The v3.292 assignment rules remain unchanged. No paid guidance, new privileges, live data exercise, image publication or deployment is authorized by this record. Preserve all separate work and holds. Reconcile a changed application or worker baseline before proceeding. Verify an exact image, the scoped recovery exercise, settings preservation, rollback and signed-in allowed, denied, withdrawn and restored access before acceptance.
+
 ## 18 December 2026 06:08 UTC — Observation notice maintenance source review
 
 Marc directed a release limited to the signed-in Observation Report notice from the live SalCAPA™ v3.292 baseline. [PR #1533](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1533) merged at 95516f29a8da61991e56fad1a2e16d0e7a50c46f. The application to review for freezing is [the isolated source change](https://github.com/Salus-Solutions-LLC/salus-thira-command/compare/143fa6f9c02b189e7af7249f5e43bac748134dc4...a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e), commit a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Use that maintenance commit only for the proposed release/v3.295. The reconciliation commit preserves the current development application and connects the separately reviewed source to its history. Do not freeze the reconciliation or development head for this rollout.
