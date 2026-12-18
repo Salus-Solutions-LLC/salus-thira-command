@@ -407,3 +407,9 @@ At any entry or proposed resumption of this program, read the Charter requiremen
 ## Automatic learning at startup and handoff [SALUS-LEARN-001]
 
 Consult SAL-D155 and SALUS-LEARN-001 in the current Charter. Reuse the existing private task and journal. Check the latest applicable approved lesson, its evidence and limitations before work. Run the assurance verifier at progress, handoff and closeout. Inspect the latest journal learning entry, test the correction and record its outcome. If the runtime or record is unavailable, record the exception, responsible owner and resumption condition. Verify cross-project reuse from the receiving record.
+
+## Automatic prevention checks during Salus work (SAL-D025 and SAL-D155)
+
+Use the existing task checker at entry, resumption, research entry, verification and handoff. Read the prevention priorities first and apply every relevant control. Document actual use or reasoned exclusion in the same task record. For assessments use the existing lessons_reuse fields in the controlled startup record. Preserve the original clock, evidence, independent reviews, protected holds and release decisions.
+
+Record material user corrections, successes and proposed improvements as task-bound feedback with supporting evidence. On the next relevant use, record the observed result, including any contrary evidence. An unmeasured effect stays open. Follow `docs/charter-task-compliance.md` for restricted reuse, fresh retest proof and transfer limits. Keep cross-task history off wherever the authorized boundary is uncertain.

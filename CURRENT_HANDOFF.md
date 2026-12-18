@@ -6,6 +6,14 @@ The task owner verified a bounded SCN retrieval example against 575 records. A p
 
 Require current checks and Marc's exact revision approval for this policy change outside SAL-D140. After merge verify the authoritative records. Only after authorized resumption check the next scheduled run and an unscheduled research task for recorded reuse, measured results, exceptions and next action. Keep existing holds. No production, reader, model, connector or release change.
 
+## 18 December 2026 — Automatic prevention checks for Salus tasks
+
+Draft PR #1555 preserves the research checklist from PR #1551 at development revision `56f3024`. The task checker records evidence-backed feedback and requires fresh proof for a recurring or reported defect. Explicit function tags keep observations and next-use effects separate. An unobserved function remains unmeasured. The private cache retains only the order of existing checks for the current authority and task type.
+
+The draft retains the speaker checks, source qualification, original task clocks, reader restrictions and human release decisions. Paid LLM use remains off. Demonstrated effectiveness requires a measured result in an authorized receiving workstream.
+
+PR #1555 reconciliation on 18 December 2026 preserves the Knowledge & Discovery pause from PR #1552 and the task feedback rules from PR #1554. One journal entry records the comparison with earlier observations and the evidence needed to close a recurring defect. The register includes both startup instructions and the prevention checks. This draft authorizes no restart, deployment or distribution.
+
 ## SALUS-SPEAKER-LEARNING-001 — Speaker improvement checks
 
 The task checker adds evidence and repeat checks across the 15 stages. Use --speaker-event with existing task commands. Test next-use effectiveness within the authorized directory. Wider use requires governed qualification. No proof of universal adoption, external release or reactivation of held work.
