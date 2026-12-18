@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "operation": "verify_discovery_copy_recovery",
+  "target_environment": "dev",
+  "location": "southcentralus",
+  "unique_suffix": "b48224",
+  "approval_record": "SALCAPA-DISCOVERY-RECOVERY-20261218",
+  "accepted_release": "release/v3.292",
+  "accepted_commit": "143fa6f9c02b189e7af7249f5e43bac748134dc4",
+  "accepted_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48",
+  "candidate_release": "release/v3.294",
+  "candidate_commit": "64e673fde4152885e7394881642a7cfc5230ec14",
+  "candidate_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:95069d29d1038336271d234cbff94a973402cdeb925a5fe57af8bbb48e772de7",
+  "source_server": "salcapa-dev-b48224-pg",
+  "temporary_restore_server": "salcapa-dev-b48224-dl-pitr-20261218",
+  "restore_lag_minutes": 15,
+  "window_start_utc": "2026-12-18T07:00:00Z",
+  "window_end_utc": "2026-12-18T09:00:00Z",
+  "max_cost_usd": 2,
+  "verified_estimate_usd": 0.25,
+  "acceptance_revision": 1,
+  "activation_key": "salcapa-v3.294-live-copy-20261218-r1"
+}
