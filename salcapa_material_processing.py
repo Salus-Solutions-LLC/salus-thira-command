@@ -540,7 +540,11 @@ def register_salcapa_material_processing(fastapi_app, core: dict) -> None:
             conn.close()
             security_event(request, "MATERIAL_DERIVATIVE_REVIEW_BOUNDARY_VIOLATION", "High", f"derivative_id={derivative_id}")
             raise HTTPException(403, "Tenant boundary violation")
-        require_sensitivity(request, row["sensitivity"])
+        try:
+            require_sensitivity(request, row["sensitivity"])
+        except Exception:
+            conn.close()
+            raise
         if row["review_status"] != "Awaiting Human Review":
             conn.close()
             raise HTTPException(409, "This derived representation already has a recorded review state")

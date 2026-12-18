@@ -7,6 +7,7 @@ on:
       - database.py
       - tests/test_application_learning_observer.py
       - tests/test_application_learning_postgres.py
+      - tests/test_application_learning_http.py
       - .github/workflows/learning-observer.yml
 permissions:
   contents: read
@@ -40,9 +41,11 @@ jobs:
           python-version: '3.12'
       - name: Record exact tested checkout
         run: git rev-parse HEAD
-      - name: Install repository-pinned PostgreSQL test dependency
-        run: pip install 'psycopg[binary]==3.3.4'
+      - name: Install repository-pinned database and HTTP test dependencies
+        run: pip install 'psycopg[binary]==3.3.4' 'fastapi==0.141.1' 'pydantic==2.13.5' 'httpx==0.28.1'
       - name: Verify SQLite transaction and review boundaries
         run: python -m unittest discover -s tests -p test_application_learning_observer.py -v
       - name: Verify actual PostgreSQL adapter transactions and rollback
         run: python -m unittest discover -s tests -p test_application_learning_postgres.py -v
+      - name: Verify registered HTTP route and denial cleanup with synthetic sessions
+        run: python -m unittest discover -s tests -p test_application_learning_http.py -v
