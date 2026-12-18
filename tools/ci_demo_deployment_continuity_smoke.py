@@ -238,18 +238,21 @@ def main() -> None:
             and values["promotion_readiness"] == "not_ready"
             and "v3277_held" in build["genuine_blockers"]
         )
-        parallel_v3298_publication = (
+        parallel_observation_publication = (
             values["promotion_candidate"] == "v3.295"
             and values["promotion_candidate_image_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
             and values["promotion_candidate_image_digest"] == "sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
-            and build["current_frozen_release"] == build["candidate_release"] == "v3.298"
-            and build["current_frozen_commit"] == "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"
+            and build["current_frozen_release"] == build["candidate_release"]
+            and (build["current_frozen_release"], build["current_frozen_commit"]) in {
+                ("v3.298", "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"),
+                ("v3.299", "9c88557e53660856383cb032a2e581dcffd53397"),
+            }
         )
-        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_v3298_publication
-        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request and not parallel_v3298_publication:
+        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_observation_publication
+        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request and not parallel_observation_publication:
             assert build["validation_pr"] == "pending"
             assert build["validation_gate_state"] == "controlled_validation_in_progress"
-        if not held_source_candidate and not held_image_request and not parallel_v3298_publication:
+        if not held_source_candidate and not held_image_request and not parallel_observation_publication:
             assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
         assert values["promotion_candidate_image_acceptance"] == "immutable_image_published_not_deployed"
         assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
@@ -264,8 +267,8 @@ def main() -> None:
             assert publication["source_commit"] == build["current_frozen_commit"]
             assert application["source_release"] == "release/v3.276"
             assert application["source_commit"] == values["promotion_candidate_image_commit"]
-        elif parallel_v3298_publication:
-            assert publication["source_release"] == "release/v3.298"
+        elif parallel_observation_publication:
+            assert publication["source_release"] == "release/" + build["current_frozen_release"]
             assert publication["source_commit"] == build["current_frozen_commit"]
             assert application["source_release"] == "release/v3.295"
             assert application["source_commit"] == values["promotion_candidate_image_commit"]
