@@ -118,6 +118,138 @@ def register(root):
     return result
 
 
+# SALUS-SPEAKER-LEARNING-001. Only fixed prompts and stage numbers can transfer.
+SPEAKER_STEPS = (
+    'Identify the host, buyer and their mandate from dated sources.',
+    'Verify who benefits, their jobs and needs. Write for the customer if the host is an intermediary.',
+    'Recheck local risks, dependencies and assumptions.',
+    'Separate confirmed needs from gaps in public information.',
+    'Match services and available expertise to each need.',
+    'Explain the service through a familiar civilian decision.',
+    'State what improves for the participants and the host.',
+    'Use a fictional scenario relevant to the people in the room.',
+    'Test a decision and an observable handoff under changed conditions.',
+    'Specify the capability, priority, timeline and success measure per topic.',
+    'Give participants a tool and a date to try it.',
+    'Separate optional services from authorized work.',
+    'Verify research precedes drafting. Match service labels and titles in every list.',
+    'Check every page, slide, note, exercise, contact and recipient-facing draft together.',
+    'Record feedback, results, limitations and a next test. Keep distribution separately authorized.',
+)
+
+
+SPEAKER_RETESTS = (
+    'Compare the invitation with current host materials. Flag changed priorities.',
+    'Read the opening and closing as an attendee. Verify who receives each service.',
+    'Test the scenario against a different local condition or resource limit.',
+    'Find a counterexample to the claimed gap and revise unsupported claims.',
+    'Check each service and proposed speaker against current approved offerings.',
+    'Have a civilian reader describe the decision in their own words.',
+    'Ask what each audience can do differently after this session.',
+    'Check the scenario for identifiable details and unsupported assumptions.',
+    'Remove the usual decision maker and verify the backup accepts the task.',
+    'Measure performance against the promised time and capability for every topic.',
+    'Try the takeaway without facilitator guidance and record any missing step.',
+    'Check that separate services, charges and approvals are clear.',
+    'Compare the brief, proposal, service labels and outreach draft for audience drift.',
+    'Render again and compare every changed page, reference, slide and timing cue.',
+    'Compare this outcome with prior feedback and document any recurring defect.',
+)
+
+
+
+def speaker_scope(task):
+    return 'speaker_learning' in task or bool(re.search(
+        r'\b(speaker[- ](?:event|proposal|session|engagement)s?|speaking engagement[s]?|'
+        r'lunch[- ](?:and|n)[- ]learn[s]?|tabletop exercise[s]?)\b',
+        str(task.get('objective', '')), flags=re.I))
+
+
+def speaker_path(task_path):
+    # One authorized private task directory is one reuse boundary.
+    path = task_path.resolve().parent / '.salus-speaker-learning-v1'
+    if path.is_symlink() or path.resolve() != path:
+        raise ValueError('unsafe speaker history')
+    return path
+
+
+def speaker_priorities(task_path):
+    path = speaker_path(task_path)
+    if not path.exists():
+        return set()
+    if not path.is_dir():
+        raise ValueError('invalid speaker history')
+    priorities = set()
+    for item in path.glob('*.json'):
+        if item.is_symlink() or not item.is_file() or item.stat().st_size > 1024:
+            raise ValueError('unsafe speaker signal')
+        stages = load(item)
+        if (not isinstance(stages, list) or not stages or
+                any(type(i) is not int or not 1 <= i <= len(SPEAKER_STEPS) for i in stages)
+                or stages != sorted(set(stages)) or item.stem != fingerprint(stages)):
+            raise ValueError('invalid speaker signal')
+        priorities.update(stages)
+    return priorities
+
+
+def prepare_speaker(task, path, explicit=False):
+    if not (explicit or speaker_scope(task)):
+        return task
+    prior = speaker_priorities(path)
+    if not isinstance(task.get('speaker_learning', {}), dict):
+        raise ValueError('invalid speaker steps')
+    rows = task.setdefault('speaker_learning', {})
+    for i, prompt in enumerate(SPEAKER_STEPS, 1):
+        row = rows.setdefault(str(i), {'outcome': 'pending', 'reason': '', 'evidence': []})
+        if not isinstance(row, dict):
+            raise ValueError('invalid speaker step')
+        if row.get('check', prompt) != prompt:
+            raise ValueError('speaker check changed')
+        row['check'] = prompt
+        if i in prior:
+            row['retest'] = SPEAKER_RETESTS[i-1]
+            row.setdefault('retest_evidence', [])
+    return task
+
+
+def speaker_checks(task, proof):
+    if not speaker_scope(task):
+        return set()
+    rows = task.get('speaker_learning')
+    if not isinstance(rows, dict) or set(rows) != set(map(str, range(1, 16))):
+        return {'SPEAKER_STEPS_MISSING'}
+    errors = set()
+    for i, prompt in enumerate(SPEAKER_STEPS, 1):
+        row = rows[str(i)]
+        if (not isinstance(row, dict) or row.get('check') != prompt or
+                row.get('outcome') not in ('confirmed', 'corrected', 'not_applicable') or
+                not isinstance(row.get('reason'), str) or not row['reason'].strip() or
+                not proof(row.get('evidence'))):
+            errors.add('SPEAKER_STEP_UNVERIFIED_%02d' % i)
+            continue
+        if row['outcome'] == 'not_applicable':
+            if i == 15 or (i in (1, 2) and (not isinstance(rows['13'], dict) or rows['13'].get('outcome') != 'not_applicable')):
+                errors.add('SPEAKER_REQUIRED_STEP_%02d' % i)
+        elif ('retest_evidence' in row or row['outcome'] == 'corrected') and not proof(row.get('retest_evidence')):
+            errors.add('SPEAKER_RETEST_MISSING_%02d' % i)
+    return errors
+
+
+def record_speaker_signal(task, path, result):
+    # Called only after the journal and receipt are saved. No task text or identity.
+    if result['result'] != 'verified_record' or not speaker_scope(task):
+        return
+    stages = sorted(int(i) for i, row in task['speaker_learning'].items()
+                    if row['outcome'] == 'corrected')
+    if stages:
+        target = speaker_path(path) / (fingerprint(stages) + '.json')
+        try:
+            save(target, stages, exclusive=True)
+        except FileExistsError:
+            if target.is_symlink() or load(target) != stages:
+                raise ValueError('speaker signal conflict')
+
+
 def new_task(catalog, task_id, objective, task_type='unclassified'):
     if not task_id.strip() or not objective.strip():
         raise ValueError('task identity and objective required')
@@ -391,6 +523,7 @@ def check(root, catalog, task, evidence_root, now=None, *, journal_path=None):
     errors.update(proof_errors)
     def proof(ids):
         return isinstance(ids, list) and bool(ids) and all(isinstance(i, str) and i in verified for i in ids)
+    errors.update(speaker_checks(task, proof))
     review_errors, review_counts = review_pass_checks(task, verified)
     errors.update(review_errors)
     # A reminder is evidence of a request, never evidence of a model switch.
@@ -646,6 +779,7 @@ def main(argv=None):
     parser.add_argument('--task', type=Path)
     parser.add_argument('--task-id')
     parser.add_argument('--objective')
+    parser.add_argument('--speaker-event', action='store_true', help='Apply all 15 speaker checks, including for a presentation or revision with a generic title.')
     parser.add_argument('--task-type', choices=['assessment', 'other'])
     parser.add_argument('--evidence-root', type=Path)
     parser.add_argument('--receipt', type=Path)
@@ -665,10 +799,11 @@ def main(argv=None):
             if catalog != register(args.root):
                 raise ValueError('stale register')
             if args.command == 'init':
-                save(args.task, new_task(catalog, args.task_id, args.objective,
-                                        args.task_type or 'unclassified'), exclusive=True)
+                task = new_task(catalog, args.task_id, args.objective, args.task_type or 'unclassified')
             else:
-                save(args.task, reconcile(load(args.task), catalog))
+                task = reconcile(load(args.task), catalog)
+            prepare_speaker(task, args.task, args.speaker_event)
+            save(args.task, task, exclusive=args.command == 'init')
         else:
             if not all([args.task, args.evidence_root, args.receipt, args.journal]):
                 raise ValueError('verification arguments required')
@@ -688,9 +823,18 @@ def main(argv=None):
                 journal(args.journal, result)
                 print(json.dumps({'result': result['result'], 'errors': result['errors']}))
                 return 0 if result['result'] == 'entry_verified' else 2
+            if args.speaker_event or speaker_scope(task):
+                # Never manufacture or rewrite a task during verification.
+                if 'speaker_learning' not in task:
+                    raise ValueError('reconcile speaker task before verification')
+                for i in speaker_priorities(args.task):
+                    row = task['speaker_learning'].get(str(i), {}) if isinstance(task['speaker_learning'], dict) else {}
+                    if not isinstance(row, dict) or 'retest_evidence' not in row:
+                        raise ValueError('reconcile speaker history before verification')
             result = check(args.root, catalog, task, args.evidence_root, journal_path=args.journal)
             journal(args.journal, result)
             save(args.receipt, result)
+            record_speaker_signal(task, args.task, result)
             print(json.dumps({'task_id': result['task_id'], 'result': result['result'],
                               'error_count': len(result['errors']), 'counts': result['counts']}))
             return 0 if result['result'] == 'verified_record' else 2
