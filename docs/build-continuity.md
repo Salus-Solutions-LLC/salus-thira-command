@@ -1,34 +1,40 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 12:41 CST
-current_frozen_release: v3.299
-current_frozen_commit: 9c88557e53660856383cb032a2e581dcffd53397
+last_verified_at: 18 December 2026 16:57 CST
+current_frozen_release: v3.300
+current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
 active_development_branch: development/salcapa-platform
-current_development_head: caa9b74a85198e562a412e5f1c93721fa8268a21
+current_development_head: 850593be7454b001d3edd07e612159c97494820f
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: material_review_learning_v3300
-last_completed_increment: v3299_frozen_and_learning_component_source_merged
-candidate_release: v3.300
+active_increment: program_newsletter_integration_v3301
+last_completed_increment: v3300_frozen_and_program_source_reviewed
+candidate_release: v3.301
 validation_pr: pending
-validation_branch: candidate/material-review-learning-v3300
-validation_base: release/v3.299
+validation_branch: candidate/program-newsletters-v3301
+validation_base: release/v3.300
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: learning_observer_not_in_frozen_application
-repair_head: 987dbd02c3949d85fcc38dfa338594d3efc6dbe3
-repair_summary: preserve_v3299_and_add_atomic_learning_observations
-genuine_blockers: v3299_held_before_publication_and_v3300_source_validation_freeze_image_live_evidence_pending
-next_authorized_step: validate_v3300_then_freeze_and_publish_exact_immutable_image
+root_cause: program_workspace_absent_from_frozen_application
+repair_head: 6e7802398bc4bee96a39765f0bc7c94b27d5f305
+repair_summary: preserve_v3300_and_integrate_staff_programs_and_unsent_editions
+genuine_blockers: v3300_held_for_release_proof_and_v3301_validation_freeze_image_recovery_and_live_checks_pending
+next_authorized_step: validate_v3301_and_request_exact_source_freeze_approval
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 
 # SalCAPA build continuity
+
+## 18 December 2026 — Programs and newsletters
+
+Review only. The candidate uses the exact frozen v3.300 tree and the bounded program module from #1547. Preserve the existing learning implementation, Discovery Library and Observation safeguards. Keep unrelated development changes out. Maintain the v3.292 rollback target pending a verified release decision. This candidate does not replace the separate v3.300 image request or authorize application promotion.
+
+Check the administrator navigation and denial cases, PostgreSQL transaction behavior, source availability, sender-controlled blind-copy handoff and unsent export. Keep background acquisition off by default. Require separate exact source, ancestry, immutable image, candidate recovery, configuration preservation, protected deployment and signed-in verification evidence. No recipient records or chapter content belong in source control.
 
 ## 18 December 2026 — Observation reviewer access correction
 
