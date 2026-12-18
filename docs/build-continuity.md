@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 14 December 2026 23:16 CST
-current_frozen_release: v3.291
-current_frozen_commit: 4018ba0fe87706279695deac0a34299584931e47
+last_verified_at: 18 December 2026 00:06 CST
+current_frozen_release: v3.294
+current_frozen_commit: 64e673fde4152885e7394881642a7cfc5230ec14
 active_development_branch: development/salcapa-platform
-current_development_head: 4018ba0fe87706279695deac0a34299584931e47
+current_development_head: 95516f29a8da61991e56fad1a2e16d0e7a50c46f
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: staff_work_chats_restricted_observations_and_operations_assignment_scope_v3292
-last_completed_increment: v3291_frozen_image_request_held_pending_operations_scope_repair
-candidate_release: v3.292
-validation_pr: 1502
-validation_branch: codex/staff-work-chats-20261214
+active_increment: staff_observation_notice_v3295_scoped_source_review
+last_completed_increment: v3294_frozen_source_and_v3292_restricted_collector_verified
+candidate_release: v3.295
+validation_pr: pending
+validation_branch: candidate/observation-only-v3295
 validation_base: development/salcapa-platform
 validation_head: pending
-validation_gate_state: local_verified_github_pending
+validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: assessment_linked_operation_access_was_tenant_only
+root_cause: none
 repair_head: pending
-repair_summary: check_current_assessment_grants_for_operation_reads_and_decisions
-genuine_blockers: v3291_held_v3292_source_approval_promotion_and_account_verification_pending
-next_authorized_step: check_combined_revision_before_exact_review_and_freeze
-deployed_demo_release: v3.290
-deployed_demo_state: v3290_app_knowledge_worker_scan_worker_and_wix_transfer_verified
+repair_summary: apply_only_the_approved_observation_notice_to_the_accepted_application
+genuine_blockers: v3294_held_separately_v3295_exact_freeze_protected_image_and_preserving_live_rollout_pending
+next_authorized_step: verify_maintenance_source_and_application_only_settings_preservation_before_promotion
+deployed_demo_release: v3.292
+deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 # SalCAPA build continuity
+
+## 18 December 2026 06:06 UTC — Observation-only application candidate
+
+Marc Duncan authorized merging #1533 at 1b178965aefc8a1ee0ea5dfa8e06e2c7b1e3fce4 and selected a separate maintenance release based on the live v3.292 application. Development merge 95516f29a8da61991e56fad1a2e16d0e7a50c46f includes unrelated work. Only the observation change is carried onto 143fa6f9c02b189e7af7249f5e43bac748134dc4. The notification endpoint, new scripts, styling and two tests retain the reviewed behavior. Integration retains the v3.292 sign-out logic and refreshes the static script version. No migration, change in assignment, outbound notification, map location, new service or privileged role is introduced.
+
+Preserve v3.294 at 64e673fde4152885e7394881642a7cfc5230ec14 as a separate release. Keep the v3.292 image, jobs, sign-in, reviewer scope, staff bindings, payment limits and screened transfer settings through release and rollback. Before activation verify the deployed baseline, settings preservation, fallback and protected approval. Follow up with signed-in staff and reviewer checks, negative access checks and a representative receipt. The earlier activation exercise must never trigger a notification. Do not resubmit the form. The 18 December 05:32 UTC task retains its 19 December 05:32 UTC deadline.
 
 ## 14 December 2026 23:16 CST — SalCAPA™ v3.292 assignment repair, work chats and restricted observation review
 

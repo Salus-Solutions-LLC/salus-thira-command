@@ -1,3 +1,9 @@
+## 18 December 2026 06:06 UTC — Observation-only application candidate
+
+Marc Duncan authorized merging #1533 at 1b178965aefc8a1ee0ea5dfa8e06e2c7b1e3fce4 and selected a separate maintenance release based on the live v3.292 application. Development merge 95516f29a8da61991e56fad1a2e16d0e7a50c46f includes unrelated work. Only the observation change is carried onto 143fa6f9c02b189e7af7249f5e43bac748134dc4. The notification endpoint, new scripts, styling and two tests retain the reviewed behavior. Integration retains the v3.292 sign-out logic and refreshes the static script version. No migration, change in assignment, outbound notification, map location, new service or privileged role is introduced.
+
+Preserve v3.294 at 64e673fde4152885e7394881642a7cfc5230ec14 as a separate release. Keep the v3.292 image, jobs, sign-in, reviewer scope, staff bindings, payment limits and screened transfer settings through release and rollback. Before activation verify the deployed baseline, settings preservation, fallback and protected approval. Follow up with signed-in staff and reviewer checks, negative access checks and a representative receipt. The earlier activation exercise must never trigger a notification. Do not resubmit the form. The 18 December 05:32 UTC task retains its 19 December 05:32 UTC deadline.
+
 ## 15 December 2026 — Project instruction authority and SALUS-ALIGN-001 assurance
 
 The Approved Artifact Register names SALUS_PROJECT_INSTRUCTIONS.md. The governed file was missing at 9f1b7e0. This candidate supplies the current Salus Solutions Master project instruction block, preserving its wording. It excludes the local mirror wrapper. No historical file equivalence is asserted. On promotion, use the registered source and reconcile any future project instruction change before treating the versions as interchangeable.
