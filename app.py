@@ -4673,10 +4673,14 @@ def salcapa_workspace_contract(request:Request):
     protected_member=current_role in PROTECTED_MEMBER_ROLES
     # The menu hint confers no access and carries no private destinations.
     chat_menu = False
+    security_review = False
     if (AUTH_MODE == 'oidc' and current_role in ('Assessment Director', 'System Administrator', 'Program Owner')
             and auth_context(request).get('auth_mode') == 'oidc'):
         from salus_staff_internal import chat_menu_configured
         chat_menu = chat_menu_configured(auth_context(request), request, globals())
+        if current_role == 'System Administrator':
+            from salus_security_review import review_available
+            security_review = review_available(request, globals())
     workspaces=['SalCAPA']
     if not protected_member:
         workspaces.extend(['SalINTEL','SalTHIRA','SalOPS'])
@@ -4687,6 +4691,7 @@ def salcapa_workspace_contract(request:Request):
         'experience':'Protected Member' if protected_member else 'Salus Personnel',
         'can_coordinate': 'write' in ROLE_PERMISSIONS.get(current_role, set()),
         **({'work_chats_available': True} if chat_menu else {}),
+        **({'security_review_available': True} if security_review else {}),
         # Standard destinations have no tokens or sharing grants. Microsoft checks site access.
         **({'workspace_links': [
             {'description': 'SharePoint', 'url': 'https://salussolutions.sharepoint.com/'},
@@ -12382,5 +12387,7 @@ def research_planning(query: ResearchQuery, request: Request):
         conn.close()
 
 from salus_staff_assistant import register_staff_assistant
+from salus_security_review import register_security_review
 
 staff_guidance_catalog = register_staff_assistant(app, globals())
+register_security_review(app, globals())
