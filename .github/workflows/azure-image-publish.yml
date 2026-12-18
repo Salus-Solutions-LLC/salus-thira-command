@@ -240,6 +240,19 @@ jobs:
             --query digest --output tsv)"
           [[ "$IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
           IMMUTABLE_REFERENCE="$REGISTRY_LOGIN_SERVER/salcapa@$IMAGE_DIGEST"
+          if [ "$RELEASE_VERSION" = "3.300" ] || [ -f frozen-release/application_learning_observer.py ]; then
+            az acr login --name "$REGISTRY_NAME"
+            docker pull "$IMMUTABLE_REFERENCE"
+            test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$SOURCE_COMMIT"
+            test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.version"}}')" = "$RELEASE_VERSION"
+            for LEARNING_FILE in application_learning_observer.py salcapa_material_processing.py; do
+              test -f "frozen-release/$LEARNING_FILE"
+              EXPECTED_LEARNING_SHA="$(sha256sum "frozen-release/$LEARNING_FILE" | cut -d ' ' -f 1)"
+              ACTUAL_LEARNING_SHA="$(docker run --rm --entrypoint python "$IMMUTABLE_REFERENCE" -c 'import hashlib,pathlib,sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' "$LEARNING_FILE")"
+              test "$ACTUAL_LEARNING_SHA" = "$EXPECTED_LEARNING_SHA"
+              echo "LEARNING_IMAGE_SOURCE_MATCH $LEARNING_FILE $ACTUAL_LEARNING_SHA"
+            done
+          fi
           echo "SALCAPA_IMAGE_DIGEST=$IMMUTABLE_REFERENCE"
           {
             echo "### SalCAPA immutable development image"

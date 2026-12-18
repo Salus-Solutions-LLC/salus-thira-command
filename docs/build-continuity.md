@@ -1,28 +1,28 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 08:42 CST
-current_frozen_release: v3.298
-current_frozen_commit: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+last_verified_at: 18 December 2026 12:46 CST
+current_frozen_release: v3.300
+current_frozen_commit: b8cf88dce030c06a6ec1ffa8c529141e04eb140b
 active_development_branch: development/salcapa-platform
-current_development_head: 610f7cc2a87b69cb04aab057731db8fc982e6167
+current_development_head: caa9b74a85198e562a412e5f1c93721fa8268a21
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: discovery_and_observation_v3298_immutable_image_publication
-last_completed_increment: v3298_exact_source_and_release_branch_guard_verified
-candidate_release: v3.298
-validation_pr: 1545
-validation_branch: candidate/discovery-observation-v3298
-validation_base: release/v3.295
-validation_head: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+active_increment: material_review_learning_v3300_immutable_image_publication
+last_completed_increment: v3300_exact_source_validation_and_frozen_branch_guard_verified
+candidate_release: v3.300
+validation_pr: 1561
+validation_branch: candidate/material-review-learning-v3300
+validation_base: release/v3.299
+validation_head: b8cf88dce030c06a6ec1ffa8c529141e04eb140b
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: v3296_superseded_combining_observation_and_discovery
-repair_head: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
-repair_summary: preserve_observation_while_adding_discovery_library_to_live_successor
-genuine_blockers: immutable_image_and_isolated_recovery_independent_acceptance_and_live_rollout_pending
-next_authorized_step: publish_exact_v3298_image_before_scoped_recovery
+root_cause: learning_observer_not_in_previous_frozen_application
+repair_head: b8cf88dce030c06a6ec1ffa8c529141e04eb140b
+repair_summary: publish_exact_v3300_learning_image_and_verify_embedded_source
+genuine_blockers: immutable_image_and_independent_recovery_live_acceptance_pending
+next_authorized_step: publish_exact_v3300_image_then_preserve_recovery_and_live_review_gates
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
@@ -173,7 +173,7 @@ The [v3.288 publication](https://github.com/Salus-Solutions-LLC/salus-thira-comm
 v3288_image_published_held_before_deployment 6d605eead523b91b183bbf8f4a3409913bfa5e22 49071791498 salcapadevb48224acr.azurecr.io/salcapa@sha256:3ab3f0f336d3859b75ae3da03c2b168db8f694afe78d86f70d8e757ae19f9546
 ```
 
-Require successful development and frozen checks and exact review of this image request before publication. Verify the source tag and immutable registry digest before requesting any deployment. The serving and rollback release is v3.287. The app, knowledge worker, scheduled scanner and screened Wix transfer require separate verification. Observe the next scheduled scanner execution before restoring transfer. Direct purchase remains closed.
+Require successful development and frozen checks and exact review of this image request from the registry image by immutable digest. Verify the source tag and immutable registry digest before requesting any deployment. The serving and rollback release is v3.287. The app, knowledge worker, scheduled scanner and screened Wix transfer require separate verification. Observe the next scheduled scanner execution before restoring transfer. Direct purchase remains closed.
 
 The offline routing checks confirmed the expected managed secret names and rejected mismatched accounts. Keep live routing and paid guidance disabled until their separate identity, assignment, private destination, credential and spending requirements are met. No protected staff access, customer transaction, provider request, report issue or end-to-end acceptance follows from this image request.
 
@@ -189,7 +189,7 @@ Validate the exact candidate, obtain merge and freeze approval, then verify the 
 
 Marc approved #1465 at aaabc3d3f4d66a68bb9e5649d8143fcca36b771e after all ten check groups passed. Merge 6d605eead523b91b183bbf8f4a3409913bfa5e22 retained the five files from #1466 at e662fcd2a2584aa9d02018bf28c6b9744288ef85. Verification against both parents found exactly the intended changes. The combined handoff preserved the prior record and the Library entry. The release/v3.288 branch resolved to that verified merge and [release guard 49070978744](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49070978744) passed.
 
-Require successful combined and frozen checks and exact authorization before publication. Verify the source tag and immutable registry digest before any app, knowledge worker or scanner change. The live baseline remains v3.287 with paid Wix screened transfer enabled. Keep that digest for the next rollback. Observe a natural scheduled scanner run before restoring screened transfers after deployment. Private staff bindings, managed routes, paid provider configuration and actual buyer acceptance remain separate. No real case assignment is needed for the new internal scope.
+Require successful combined and frozen checks and exact authorization from the registry image by immutable digest. Verify the source tag and immutable registry digest before any app, knowledge worker or scanner change. The live baseline remains v3.287 with paid Wix screened transfer enabled. Keep that digest for the next rollback. Observe a natural scheduled scanner run before restoring screened transfers after deployment. Private staff bindings, managed routes, paid provider configuration and actual buyer acceptance remain separate. No real case assignment is needed for the new internal scope.
 
 ## 12 December 2026 23:06 CST — Wix transfer restored on v3.287 and internal staff workspace in source
 
@@ -203,7 +203,7 @@ Require exact source review, frozen checks, immutable image publication, protect
 
 PR #1453 passed ten checks at 09ac89e7c679443dd223089266a38cae9b4e2743. The merge at 0f43007e88889fd29631f09961b3c40840d2ccb2 preserved the newer #1454 research records. The frozen release/v3.287 branch points to that merge. Release Branch Guard run 49064065838 passed. The validation fields above identify the reviewed source. The image request still needs its own checks and review.
 
-Frozen v3.286 remains immutable and is superseded before publication. Keep #1452 on hold. Build only v3.287 and verify the registry digest before proposing deployment. The v3.285 app and both workers remain the live baseline. Keep its image for rollback. This request leaves Wix paid transfer, direct checkout, report issuance and staff assistant settings unchanged.
+Frozen v3.286 remains immutable and is superseded from the registry image by immutable digest. Keep #1452 on hold. Build only v3.287 and verify the registry digest before proposing deployment. The v3.285 app and both workers remain the live baseline. Keep its image for rollback. This request leaves Wix paid transfer, direct checkout, report issuance and staff assistant settings unchanged.
 
 ### Previous freeze and successor recorded at [the source merge](https://github.com/Salus-Solutions-LLC/salus-thira-command/blob/0f43007e88889fd29631f09961b3c40840d2ccb2/docs/build-continuity.md)
 
@@ -217,7 +217,7 @@ candidate_release: v3.287
 validation_pr: 1453
 ```
 
-## 12 December 2026 21:23 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
+## 12 December 2026 21:23 CST — Hold v3.286 from the registry image by immutable digest and test the PostgreSQL assignment repair
 
 PR #1451 merged at 5d836ac4fb6ca5b834c340b65fa9181f7917f643 with the same tree as approved 1123509422b4977378fa5a89305896345936cecc. Verified release/v3.286 at that exact merge. Release guard 49060260097 and the frozen workflows passed. Keep image PR #1452 at fbdda873c85a4b826da8487ecefb7c6d2d31ab4e on hold. No image or deployment of this candidate.
 
@@ -521,7 +521,7 @@ v3255_app_deployed_scan_result_worker_candidate: Marc approved PR #1001 exact he
 
 v3255_image_published_deployment_candidate: Marc approved PR #1000 exact head `eac01033a13a2bf1073ea3df62dfa711ea417050` after all required checks passed. Merge `8c5bec4e6737138242f9d20fca848e180d4c75eb` triggered protected image run `40023320033`, which succeeded and read back frozen source `d19d7a8cc0a233c8982761a121083cf29e1f22d7` as immutable registry digest `sha256:7127c45b2d6eef55bda04f3dbacf25436debd4de65373c7a86dcd167e66b1241`. This candidate pins that image for guarded application and scheduled knowledge-worker deployment from v3.254, with v3.223 rollback. It does not promote the separate five-minute scan-result worker, reopen the named-buyer sandbox pilot, change both alert groups, or open public payment/intake. Required PR checks, exact-head approval, protected Azure run and readback remain. Do not repeat `L1A-10` payment or upload.
 
-v3255_paid_assessment_image_candidate: Marc approved PR #999 exact head `5311d9b6f877eec6dfad9268c5a68571af433a4d` after required checks passed. Squash merge `d19d7a8cc0a233c8982761a121083cf29e1f22d7` and new immutable `release/v3.255` branch contain the paid buyer file-status refresh and bounded scan-result same-event deadlock retry. This candidate pins that exact frozen source for one protected image publication and registry readback; it does not deploy the image or alter either alert action group. Frozen and candidate checks plus Marc's exact-head image activation review are required before publication. The protected app and scanner worker still run v3.254, so recurring worker failure emails and duplicate delivery remain live blockers. Public payment and intake stay closed; do not repeat `L1A-10` payment or upload.
+v3255_paid_assessment_image_candidate: Marc approved PR #999 exact head `5311d9b6f877eec6dfad9268c5a68571af433a4d` after required checks passed. Squash merge `d19d7a8cc0a233c8982761a121083cf29e1f22d7` and new immutable `release/v3.255` branch contain the paid buyer file-status refresh and bounded scan-result same-event deadlock retry. This candidate pins that exact frozen source for one protected image publication and registry readback; it does not deploy the image or alter either alert action group. Frozen and candidate checks plus Marc's exact-head image activation review are required from the registry image by immutable digest. The protected app and scanner worker still run v3.254, so recurring worker failure emails and duplicate delivery remain live blockers. Public payment and intake stay closed; do not repeat `L1A-10` payment or upload.
 
 v3255_scan_result_alert_repair_candidate: Marc reported repeated Sev2 worker failure emails on 23 October. Azure showed five `DeadlockDetected` poll failures in the last 24 hours, including a failed 19:20 UTC execution followed by successful 19:25 and 19:30 UTC executions. The same 19:24 UTC alert reached Outlook twice through both scan-alert action groups. A source-only retry of the same received event on SQLSTATE `40P01` is staged; persistent failures still leave the queue message unacknowledged and alertable. Fresh CI, exact-head review, immutable publication, protected worker deployment, and measured failure and notification recovery remain. Do not mute the remaining real alert route. Public payment and intake remain closed.
 
@@ -693,7 +693,7 @@ The v3.197 candidate routes the existing Salus pending folder through the durabl
 
 Accepted v3.196 is frozen at `17f9bf4638371e0a21910fada6e8b195cfb0558f`, published at immutable digest `sha256:49f1d1c32124c4af672b1f8a2300c0435a43bb68672aff66d2d28193390c3588`, and passed governed Azure deployment run `36099965934` with accepted v3.195 retained as rollback. Validation PR #538 passed exact-head candidate gates and closed without merge; all 44 development and 45 frozen checks passed. The bounded scheduled worker, isolated Microsoft 365 intake, live identity/sign-in, and cleanup gates passed. This does not complete issue #520's 10,000-file nested drain, ZIP/member/customer routing, or recovery acceptance. Wix all-page desktop/mobile UX and Advisor DOCX-to-SharePoint acceptance remain open.
 
-Accepted v3.195 is frozen at `9c88ae561d498b53d126863fe1c9ced52f8c276b`, published at immutable digest `sha256:035ef8684d2092fc6eb1f2b51769c6e7e30b443b2e28dd571e6edecf54b32ecd`, and passed governed Azure deployment run `36093814271` with v3.193 retained as rollback. The scheduled worker observed 20 discovered files, five promotions, 34 retry-required records, three oversized holds, and zero exception reviews. This accepted bounded pass does not complete issue #520's fair 10,000-file nested drain, ZIP/member routing, or recovery acceptance. The empty `20 Salus Enterprise Knowledge` folder inside `10 Pending Classification` has item ID `01DBTAFUOMR2BU2SRKGBAY3INJKHT6TB74`; it is not enabled as a bulk route and holds no source files. Frozen v3.194 was superseded before publication because its runtime marker was 3.193. Exact frozen branches and workflow results remain authoritative.
+Accepted v3.195 is frozen at `9c88ae561d498b53d126863fe1c9ced52f8c276b`, published at immutable digest `sha256:035ef8684d2092fc6eb1f2b51769c6e7e30b443b2e28dd571e6edecf54b32ecd`, and passed governed Azure deployment run `36093814271` with v3.193 retained as rollback. The scheduled worker observed 20 discovered files, five promotions, 34 retry-required records, three oversized holds, and zero exception reviews. This accepted bounded pass does not complete issue #520's fair 10,000-file nested drain, ZIP/member routing, or recovery acceptance. The empty `20 Salus Enterprise Knowledge` folder inside `10 Pending Classification` has item ID `01DBTAFUOMR2BU2SRKGBAY3INJKHT6TB74`; it is not enabled as a bulk route and holds no source files. Frozen v3.194 was superseded from the registry image by immutable digest because its runtime marker was 3.193. Exact frozen branches and workflow results remain authoritative.
 
 Frozen `release/v3.194` at `8667fbe7776b7109338d638abf152f40d95f2a7c` passed source CI but declares runtime version 3.193. Its immutable image publication was not attempted because the protected workflow requires the runtime identity to equal the release branch. Validation PR #537 passed all candidate workflows and closed without merge; exact head `9c88ae561d498b53d126863fe1c9ced52f8c276b` advanced non-force to development with runtime identity 3.195. Accepted v3.193 remains live, v3.192 is its rollback, and the corrected successor awaits development/frozen gates and separate release-specific authorization before image publication. The v3.194 oversize-ledger source change is retained in the successor. Issue #520 still requires enterprise-only routing and live 10,000-file acceptance.
 
@@ -1112,3 +1112,12 @@ dashboard_resume_merged_v3272_freeze_candidate_20261111: Marc approved PR #1192 
 
 
 shared_web_links_merged_v3273_freeze_candidate_20261112: Marc approved PR #1209 exact head `d28c13abbaa746ec39a152bcc63f2d84622572e0` after the package-and-handoff, PostgreSQL, Windows professional-report and public Protection Advisor suites passed. Squash merge `86b69752db3d590b4a79a96fbfce407998cebb6d` makes the credential-free shared Web Links source authoritative. The Administration navigation, HTTPS link and description fields, Salus-only access, Auditor read-only role, Protected Member denial, tenant isolation, edit-conflict guard, attribution and portable recovery were covered. This v3.273 candidate labels that exact merged source only; it does not create a release branch, publish an image or change Azure. The open v3.272 scanner-worker promotion remains separate and its v3.272 application precondition will fail closed after v3.273 deployment unless separately reconciled.
+
+
+## 18 December 2026 — v3.300 atomic review-learning image request
+
+The checked successor source is b8cf88dce030c06a6ec1ffa8c529141e04eb140b, based only on frozen v3.299 at 9c88557e53660856383cb032a2e581dcffd53397 plus the reviewed PR #1556 runtime files, source verification and version metadata. Source review #1561 is closed without merge after creating the new immutable branch. Preserve both earlier frozen releases and all independent recovery, reviewer, staff, transfer, source and report holds. Development's version marker is continuity metadata only; build exclusively from the exact release/v3.300 source.
+
+v3300_learning_source_lineage 9c88557e53660856383cb032a2e581dcffd53397 1556 caa9b74a85198e562a412e5f1c93721fa8268a21
+
+The image request includes embedded hash checks for application_learning_observer.py and salcapa_material_processing.py from the registry image by immutable digest. The standard v3.109 reference preflight remains a separate historical check. Record the immutable registry digest and actual image outcome after the protected run. Image publication does not switch the application or authorize a repeated recovery exercise, real reviewer action, source promotion or report issue. Existing v3.295/v3.299 rollout and recovery controls remain separate; do not replay consumed runs or the expired recovery window. No Charter promotion, reader activation or pause waiver follows.
