@@ -1,3 +1,9 @@
+## 18 December 2026 — SalCAPA v3.299 source review and recovery disposition
+
+Source review #1558 passed all 22 applicable GitHub workflows. Frozen release/v3.299 is 9c88557e53660856383cb032a2e581dcffd53397. Release Branch Guard 50361580646 passed. The successor keeps Discovery Library Add topic and closes stale restricted Observation details when the app cannot confirm continued access. Serving v3.292 was verified ready. Keep the v3.298 deployment held.
+
+The v3.298 isolated recovery run 50336745065 failed formal acceptance. Design recovered a delayed technical success receipt and Azure verified successful removal of the temporary database at 18:24:21 UTC. The v3.292 source database remained Ready. The expired run challenge and final configuration comparison remain unverified. An immutable v3.299 build, candidate-bound recovery acceptance and separate live release remain pending. Preserve original clocks and existing holds.
+
 ## 18 December 2026 — Research learning requirement [SALUS-RESEARCH-LEARNING-001]
 
 Charter amendment work began at 08:59 Central on 18 December. Track 19 December 08:59 Central as the 24-hour limit for this amendment. Preserve any earlier controlling deadline. Base 54a3ee66da921f32b4556e0cd59df0711bbc23d9. Proposed policy covers every Library function and all research. PRs #1552 and #1554 established SALUS-KD-AUTO-LEARN-001 and SALUS-LEARN-001. Use existing journal feedback and review records. Preserve the Knowledge & Discovery pause. A previously active weekly schedule does not authorize execution. Verify the recorded resumption condition and reconcile schedule status before activity.
