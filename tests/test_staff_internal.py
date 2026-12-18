@@ -389,6 +389,31 @@ class InternalWork(unittest.TestCase):
         self.assertEqual(r.status_code, 403)
         self.assertNotIn("withheld", r.text)
         self.assertEqual(self.load().status_code, 403)
+        events = list(map(tuple, self.con.execute(
+            "SELECT tenant_id, action, kind, target FROM audit_log ORDER BY rowid")))
+        self.assertEqual(events, [(3, "STAFF_AI_REQUEST", "staff_internal", 5),
+                                  (3, "STAFF_AI_WITHHELD", "staff_internal", 5)])
+
+    def test_switch_withdrawal_records_outcome_and_preserves_quota(self):
+        self.enable_ai()
+        os.environ["SALUS_STAFF_INTERNAL_AI_3_5"] = "1"
+
+        def disable(*args):
+            os.environ["SALUS_STAFF_ASSISTANT_ENABLED"] = "0"
+            return "private draft"
+
+        self.guidance.side_effect = disable
+        reply = self.ask()
+        self.assertEqual(reply.status_code, 403)
+        self.assertNotIn("private draft", reply.text)
+        self.assertEqual(self.ask().status_code, 403)
+        os.environ["SALUS_STAFF_ASSISTANT_ENABLED"] = "1"
+        self.assertEqual(self.ask().status_code, 429)
+        self.assertEqual(self.guidance.call_count, 1)
+        events = list(map(tuple, self.con.execute(
+            "SELECT action, detail FROM audit_log ORDER BY rowid")))
+        self.assertEqual([a for a, _ in events], ["STAFF_AI_REQUEST", "STAFF_AI_WITHHELD"])
+        self.assertNotIn("private draft", str(events))
 
 
 class InternalInterface(unittest.TestCase):
