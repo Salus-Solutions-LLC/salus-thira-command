@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 APP = "salcapa-dev-b48224"
@@ -113,16 +114,64 @@ def check_release(a):
             a["rollback_image_digest"] == ROLLBACK, "release or rollback identity")
 
 
+def observed_application(phase):
+    # A healthy HTTP response can precede the new revision receiving traffic.
+    # Retry only the read while rollback is converging, never a deployment or an email.
+    for attempt in range(13):
+        app = az("show", "-n", APP)
+        props = app["properties"]
+        if phase != "rollback":
+            return app
+        image = props["template"]["containers"][0]["image"]
+        require(image in (IMAGE, ROLLBACK), "active application revision")
+        if (image == ROLLBACK and props.get("latestRevisionName")
+                and props["latestRevisionName"] == props.get("latestReadyRevisionName")
+                and props.get("provisioningState") == "Succeeded"):
+            return app
+        require(props.get("provisioningState") not in ("Failed", "Canceled"), "active application revision")
+        if attempt < 12:
+            time.sleep(5)
+    raise ValueError("active application revision")
+
+
+def fingerprints(config):
+    # Retain the original exact comparison of the whole record. Component checks
+    # are additional diagnostics only. No values, field names or hashes in logs.
+    def digest(value):
+        return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+    identity, managed, cfg, template, collector, scanner = config
+    container, = template["containers"]
+    groups = {
+        "complete": config,
+        "app identity": [identity, managed],
+        "routing": cfg.get("ingress"),
+        "app policy": {k: v for k, v in cfg.items() if k != "ingress"},
+        "app template": {k: v for k, v in template.items() if k != "containers"},
+        "app container": {k: v for k, v in container.items() if k != "env"},
+        "app settings": container["env"],
+        "Wix intake": collector,
+        "scanner": scanner,
+    }
+    return {key: digest(value) for key, value in groups.items()}
+
+
+def compare_settings(baseline, current):
+    if baseline != current:
+        changed = [key for key in current if key != "complete" and current[key] != baseline.get(key)]
+        print("Configuration change in " + (", ".join(changed) or "unclassified component") + ".")
+        raise ValueError("configuration changed")
+
+
 def main(phase):
     require(phase in ("preview", "verify", "rollback"), "invalid phase")
     require(os.environ["RESOURCE_GROUP"] == GROUP, "resource group")
     check_release(json.loads(Path("deploy/azure/activations/application-dev.json").read_text()))
     path = Path(os.environ["RUNNER_TEMP"]) / "salcapa-observation-configuration.sha256"
-    app = az("show", "-n", APP)
+    app = observed_application(phase)
     config, scope = checked_application(app, IMAGE if phase == "verify" else ROLLBACK)
     for suffix, cron in (("-obs", "*/15 * * * *"), ("-scan-worker", "*/5 * * * *")):
         config.append(checked_job(az("job", "show", "-n", APP + suffix), suffix, cron, ROLLBACK, scope))
-    fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
+    fingerprint = fingerprints(config)
     if phase == "preview":
         latest_success(az("job", "execution", "list", "--name", APP + "-obs"), datetime.now(timezone.utc))
         from v3295_observation_preflight import check
@@ -132,9 +181,9 @@ def main(phase):
         require(checked_application(az("show", "-n", APP), ROLLBACK)[0] == config[0:-2],
                 "configuration changed")
         with path.open("x", encoding="ascii") as handle:
-            handle.write(fingerprint)
+            json.dump(fingerprint, handle, sort_keys=True)
     else:
-        require(path.read_text(encoding="ascii") == fingerprint, "configuration changed")
+        compare_settings(json.loads(path.read_text(encoding="ascii")), fingerprint)
     print("Alert-only " + phase + " verified. Staff, reviewer, intake, scanner and checkout controls preserved.")
 
 

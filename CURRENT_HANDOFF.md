@@ -1,5 +1,9 @@
 ## SALUS-SPEAKER-LEARNING-001 — Speaker improvement checks
 
+## 18 December 2026 — Automatic learning implementation [SALUS-LEARN-001]
+
+The owner approved the requirement. This change adds continuous improvement to the existing SAL-D155 controls and automatic feedback to the task assurance journal. Verify the generated register and offline regression tests before promotion. After promotion, reconcile active work against private receiving records and retain exceptions. No operational deployment, protected retry, release, archive or hold change follows from this update.
+
 The task checker adds evidence and repeat checks across the 15 stages. Use --speaker-event with existing task commands. Test next-use effectiveness within the authorized directory. Wider use requires governed qualification. No proof of universal adoption, external release or reactivation of held work.
 
 ## 18 December 2026 — SalCAPA™ Discovery Library Add topic backport
@@ -6888,6 +6892,12 @@ Marc chose to carry the reviewed Discovery Library Add topic feature forward wit
 
 The previous v3.295 application run 50312176814 stopped before switching. The most recent public readback showed serving v3.292. Recheck the actual serving image and the disposition of any separately reviewed Observation retry before the combined image and recovery request. Keep #1542 and #1536 as superseded drafts. Complete exact checks, immutable freeze and image publication, isolated PostgreSQL recovery and independent evidence review before a live activation. Verify both signed-in journeys within the approved identity and fictional draft scope.
 
-## 18 December 2026 — Automatic learning implementation [SALUS-LEARN-001]
+## 18 December 2026 — SalCAPA™ v3.295 restored to v3.292, review before any further activation
 
-The owner approved the requirement. This change adds continuous improvement to the existing SAL-D155 controls and automatic feedback to the task assurance journal. Verify the generated register and offline regression tests before promotion. After promotion, reconcile active work against private receiving records and retain exceptions. No operational deployment, protected retry, release, archive or hold change follows from this update.
+Marc approved #1544 at fa6c09a38f32a4a1b981f2c829c5854c66a196ff, one protected retry and the standard fictional Protection Advisor test emails. [Run 50318257779](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50318257779) used merge 166d76157de6fead9a4d4e358e38ed6c720f9279. The structured receipt, early configuration checks, sign-in, temporary intake test and cleanup, fictional test and worker promotion passed. The final configuration fingerprint changed. The rollback check stopped while validating the active revision. Never replay the run or the emails.
+
+At 14:55 UTC the public service returned v3.292, Microsoft sign-in and readiness HTTP 200. Azure subsequently showed one healthy active revision 0000268 receiving 100 percent of traffic. Application and scheduled worker matched the accepted v3.292 digest. Worker scheduling was restored to every two minutes. Selected reviewer, staff, transfer, scanning and checkout settings were present. The prior comparison did not record the differing component. Complete equivalence and the cause of the mismatch remain unverified. The additional guard and test in this review are diagnostic only. They preserve the full comparison and add bounded readback of a converging rollback. No activation, configuration change, authorization or email is requested.
+
+The temporary v3.295 page and 65 assets matched the frozen runtime and reconstruction manifests. All 18 phone and desktop tests with synthetic accounts passed. No live Observation Report or real-account delivery test was performed. Keep the 18 December 05:32 UTC to 19 December 05:32 UTC alert clock. Reconcile with the combined v3.298 source and its isolated recovery gates. Require independent verification of configuration, serving release, authorized reviewer, signed-in staff and denial cases. Keep v3.292 as the last verified live version until an authorized successor is independently confirmed.
+
+The shared Wix header was published separately with five categories and the original 31 destinations. Thirteen public menu cases across five routes passed after cache refresh. No account, checkout, questionnaire, footer or media changes. The automatic improvement request was received 18 December at 14:55 UTC, due 19 December at 14:55 UTC. The local Design checks prioritize recurring failures and incomplete evidence. Keep simulated results separate from operational outcomes. Transfer only member-neutral lessons through existing review. Never infer promotion or deployment from test passes.
