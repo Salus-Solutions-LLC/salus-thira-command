@@ -75,8 +75,55 @@ window.SalusPrograms = (() => {
           next.map(t=>button('to:'+t,({Active:'Activate',Paused:r.status==='Archived'?'Restore paused':'Pause',Archived:'Archive',Inbox:'Return to inbox',Review:'Send to review',Approved:'Approve',Scheduled:'Schedule',Delivered:'Mark delivered'})[t],k)).join('')+'</div></article>';
       }).join('')||'<p>No matching records. Start with a profile, then add an idea or run a scan.</p>');
     }
+    const departments=[
+  [
+    "Chapter news and upcoming events",
+    "What changed? Give the host, date, time zone, venue or online format, cost, eligibility, deadline and official link when confirmed. If no dates are confirmed, link the calendar."
+  ],
+  [
+    "Training and credentials",
+    "Name a course, webinar or recording, who benefits and one skill to practice. Verify fees, access and credit before claiming them."
+  ],
+  [
+    "Member resource of the week",
+    "Link an association benefit, library, guide or tool and explain one task it helps a member complete."
+  ],
+  [
+    "In the field",
+    "Open with a local decision, industry change or case. Explain what members can do differently. Label fictional exercises."
+  ],
+  [
+    "Try it with your team",
+    "Give a short exercise, a decision and a debrief. Include a useful map, video or checklist with a text alternative."
+  ],
+  [
+    "From the chapter",
+    "Invite a member question, speaker or volunteer. Ask for a direct reply and explain what to leave out."
+  ],
+  [
+    "Member spotlight",
+    "With permission, show a challenge, a member action and a result others can use."
+  ],
+  [
+    "What we learned",
+    "Recap a past session with one action, an approved recording or a follow-up answer."
+  ],
+  [
+    "Career and mentoring opportunities",
+    "Share a verified opening, mentoring invitation or scholarship with its deadline."
+  ],
+  [
+    "Chapter business",
+    "Include verified elections, nominations, renewal dates, committee openings or decisions."
+  ],
+  [
+    "Member poll and next issue",
+    "Ask one specific question, invite a private reply and report previous results only when verified."
+  ]
+];
     function sectionEditor(x={}){
-      return '<fieldset data-section><legend>Story</legend>'+['heading','body','link','label'].map(k=>
+      const hint=departments.find(([heading])=>heading===x.heading)?.[1];
+      return '<fieldset data-section><legend>Story</legend>'+(hint?'<p>'+esc(hint)+'</p>':'')+['heading','body','link','label'].map(k=>
         '<label>'+({heading:'Heading',body:'Story text',link:'Source, map or video URL',label:'Link text'})[k]+
         (k==='body'?'<textarea data-part="body" maxlength="3000">'+esc(x.body)+'</textarea>':
         '<input data-part="'+k+'" value="'+esc(x[k])+'">')+'</label>').join('')+
@@ -85,11 +132,11 @@ window.SalusPrograms = (() => {
     function issueEditor(r){
       const x=r.issue||{};
       return '<fieldset data-issue '+(r.category==='Newsletter'?'':'hidden')+'><legend>Newsletter studio</legend>'+
-        '<p>The title is the subject line. The program date is the issue date. Verify photo rights and test every link. Preview blocks remote images.</p>'+
+        '<p>The title is the subject line. The program date is the issue date. Verify photo rights and test every link. Preview blocks remote images. Keep only useful sections. Remove unused stories. Up to 12 per issue.</p>'+
         ['masthead','preheader','photo','credit','origin'].map(k=>'<label>'+({masthead:'Publication and chapter',preheader:'Inbox preview',photo:'Public photo URL',credit:'Description and credit',origin:'Photo source URL'})[k]+
         '<input data-meta="'+k+'" value="'+esc(x[k])+'"></label>').join('')+
-        '<div data-stories>'+(x.sections||[{heading:r.title,body:r.pitch,link:r.source}]).map(sectionEditor).join('')+'</div>'+
-        button('add','Add story')+'</fieldset>';
+        '<div data-stories>'+(x.sections||departments.slice(0,6).map(([heading],i)=>i===3?{heading,body:r.pitch,link:r.source}:{heading})).map(sectionEditor).join('')+'</div>'+
+        '<label>Additional section<select data-choice><option value="">Custom story</option>'+departments.map(([heading])=>opt(heading,heading,'')).join('')+'</select></label>'+button('add','Add story')+'</fieldset>';
     }
     function form(r){
       editing=r;
@@ -146,7 +193,7 @@ window.SalusPrograms = (() => {
       const b=e.target.closest('[data-act]');if(!b||busy||!active())return;
       const {act:a,key}=b.dataset;
       try{
-        if(a==='add'){box.querySelector('[data-stories]').insertAdjacentHTML('beforeend',sectionEditor());dirty=true}
+        if(a==='add'){if(box.querySelectorAll('[data-section]').length>=12){box.querySelector('[role=alert]').textContent='Limit of 12 stories per issue.';return}box.querySelector('[data-stories]').insertAdjacentHTML('beforeend',sectionEditor({heading:box.querySelector('[data-choice]').value}));dirty=true}
         if(a==='remove'){b.closest('[data-section]').remove();dirty=true}
         if(a==='up'){const s=b.closest('[data-section]');s.previousElementSibling?.before(s);dirty=true}
         if(a==='preview'||a==='eml'){
