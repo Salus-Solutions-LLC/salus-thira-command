@@ -42,6 +42,18 @@ Fictional project, evidence, user administration, routing and research examples 
 
 Next action for the implementation owner is to verify authenticated role and project boundaries, retention, retrieval and authorized integrations before packaging any governed release for review. Keep existing production and rollback controls, owner approval and all prior holds. Review the existing restricted task record for the evidence and remaining dependencies. No private links or operational records are included here.
 
+## 17 December 2026 - Security and LLM review candidate
+
+Approved direction for a read-only review under Administration. Keep the existing account-management workflow. The four views summarize decisions, cyber safeguards, staff guidance and evidence. Use the existing assigned internal administrator check on each request. No new account rights, model calls, Member or public website surfaces. The program owner retains the evidence, release and paid activation decisions. Only the access audit is recorded.
+
+The protected per-tenant review is optional. It expires after seven days. A missing review or unavailable service cannot establish clearance. Match both access and ordinary work to the same revision. Recheck administrator and non-administrator sessions, tenant isolation, revocation during use, review refresh, PostgreSQL counts, audit, mobile navigation and rollback before release. Keep the current deployment, configuration and other work unchanged until the exact revision and release are approved. To reverse this candidate, revert the isolated change and verify the prior Administration menu. No schema migration.
+
+## 17 December 2026 — Recurring portfolio review under SALUS-ALIGN-001
+
+The internal review covers all product, service and operations areas. Include the language model program at every review. Reconcile new work with the existing crosswalk and keep the original deadline and all holds. Evidence must establish both the protective result and continued ordinary work. A result observed before an interruption does not establish the outcome after recovery. Keep operational proof and case records private. No release, access or risk acceptance follows from scheduling a review.
+
+Follow-up on 17 December 2026. Keep application deployment, offline test results and authorization for optional staff guidance separate. Verify that equivalent record formats produce equivalent counts. Check for an existing receipt before any repeat operation. The internal review record retains the supporting evidence and the remaining decisions. No change to runtime, access, spending, dashboard scope or release status.
+
 ## 16 December 2026 — Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
 
 The Charter, startup protocol, agent instructions and registers define the preservation and verification requirements. Keep all pinned chats intact. Use the existing private register for individual checks and exceptions. A merged policy does not prove that a chat was reviewed or archived. Verify governed wording after promotion and retain all existing holds and original deadlines.
