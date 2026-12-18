@@ -67,6 +67,7 @@ jobs:
             (.image_digest != .previous_worker_image_digest) and
             ((has("activation_retry_attempt") | not) or (
               .activation_retry_attempt == 2 and (
+                (.source_release == "release/v3.295" and .source_commit == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e") or
                 (.source_release == "release/v3.228" and .source_commit == "56524b7591526f90a75953cbcf70d47164a23bc0") or
                 (.source_release == "release/v3.230" and .source_commit == "1157a071c5c2daed864783737e5b84543671cd9c") or
                 (.source_release == "release/v3.273" and .source_commit == "3572f2b4cf7c2cb65c772d0a848db7d9e6951944")
@@ -98,7 +99,9 @@ jobs:
           ROLLBACK_COMMIT="$(jq -r '.rollback_commit' "$ACTIVATION_FILE")"
           if [[ "$SOURCE_RELEASE" == "release/v3.295" || "$SOURCE_COMMIT" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
             test "$SOURCE_COMMIT" = "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+            python tools/ci_v3295_receipt_check.py
             test "$SOURCE_RELEASE" = release/v3.295
+            test "$(jq -r '.activation_retry_attempt' "$ACTIVATION_FILE")" = 2
             test "$ROLLBACK_RELEASE" = release/v3.292
             test "$ROLLBACK_COMMIT" = "143fa6f9c02b189e7af7249f5e43bac748134dc4"
           fi
