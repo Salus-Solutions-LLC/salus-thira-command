@@ -4,7 +4,7 @@ import hmac
 import os
 import re
 
-from salus_research import LEVELS, STAFF
+from salus_research import LEVELS, STAFF, project_chat_assignment
 
 
 def _pin_name(tid, uid, owner):
@@ -15,7 +15,7 @@ def _pin_name(tid, uid, owner):
 def chat_menu_configured(ctx, request, env):
     """Present the menu only to an eligible sign-in with a configured binding."""
     tid, uid = ctx.get("tenant_id"), ctx.get("user_id")
-    owner = ctx.get("role") == "Program Owner"
+    owner = project_chat_assignment(ctx)
     return (env.get("AUTH_MODE") == "oidc" and env.get("OIDC_PROVIDER_NAME") == "entra"
             and ctx.get("auth_mode") == "oidc" and (owner or ctx.get("role") in STAFF)
             and ctx.get("clearance") in LEVELS
@@ -41,13 +41,15 @@ def internal_assignment(conn, ctx, request, env):
 
 
 def dashboard_assignment(conn, ctx, request, env):
-    """A named Program Owner can open only their own dashboard shortcuts."""
+    """Project pins are always checked separately from internal work authority."""
     if not chat_menu_configured(ctx, request, env):
         raise PermissionError
-    if ctx.get("role") == "Program Owner":
+    if project_chat_assignment(ctx):
         _verify_assignment(conn, ctx, request, env, owner=True)
+        return "project"
     else:
         internal_assignment(conn, ctx, request, env)
+        return "personal"
 
 
 def _verify_assignment(conn, ctx, request, env, *, owner):

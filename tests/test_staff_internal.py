@@ -216,6 +216,35 @@ class InternalWork(unittest.TestCase):
         self.secret.assert_not_called()
         self.guidance.assert_not_called()
 
+    def test_promoted_account_retains_only_its_own_project(self):
+        record = self.owner_project()
+        del os.environ["SALUS_STAFF_INTERNAL_3_5"]
+        self.secret.return_value = json.dumps(record)
+        self.ctx.update(role="System Administrator", clearance="Highly Sensitive")
+        self.con.execute("UPDATE users SET role='System Administrator', sensitivity_clearance='Highly Sensitive'")
+        self.con.commit()
+        self.assertEqual(self.dashboard().status_code, 403)
+        self.secret.assert_not_called()
+        self.con.execute("UPDATE identity_acceptance_events SET mapped_role='System Administrator', "
+                         "mapped_clearance='Highly Sensitive'")
+        self.con.commit()
+        data = self.dashboard().json()
+        self.assertIs(data['project_only'], True)
+        self.assertEqual(len(data['chats']), 6)
+        self.assertTrue(all('/g/'+record['project']+'/c/' in v for v in data['chats'].values()))
+        self.secret.assert_called_once_with('SALUS_STAFF_CHAT_TEAM_3_5')
+        self.assertEqual(self.load().status_code, 403)
+        with patch.dict(os.environ, SALUS_STAFF_CHAT_OWNER_3_5='0'*64):
+            self.assertEqual(self.dashboard().status_code, 403)
+        # If the project is withdrawn during the vault request, a separate staff
+        # assignment must not release the earlier set of project links.
+        def withdraw(key):
+            os.environ.pop("SALUS_STAFF_CHAT_OWNER_3_5")
+            os.environ['SALUS_STAFF_INTERNAL_3_5'] = self.pin
+            return json.dumps(record)
+        self.secret.side_effect = withdraw
+        self.assertEqual(self.dashboard().status_code, 403)
+
     def test_owner_project_is_atomic_and_identity_bound(self):
         record = self.owner_project()
         chats = record["chats"]
