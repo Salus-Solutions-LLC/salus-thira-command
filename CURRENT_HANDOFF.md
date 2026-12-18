@@ -1,3 +1,9 @@
+## 18 December 2026 — Automatic prevention checks for Salus tasks
+
+Local candidate against development revision `59996372d69c06d3e020d115619e7e48b1bdeb78`. The existing task checker prioritizes current controls, records evidence-backed feedback, distinguishes repeated checks from a new occurrence, and requires fresh proof for a recurring or reported defect. A scoped private cache carries only fixed stage priorities for the current authority and task type. A suggestion cannot change policy. The lesson from testing was that an earlier correction could otherwise close a recurrence. Retest with a relabeled receipt and a genuinely new observation.
+
+The integration preserves the 15 dedicated speaker checks in PR #1549. Use the existing compliance workflow and its fictional tests for release review. Preserve actual source qualification, the original 24-hour clock, the controlled assessment bundle, human judgments, reader restrictions and separate release authority. Exclude customer material and task evidence from the repository. No live activation, worker change, distribution or assurance of effectiveness follows from local checks. The next verification is an observed outcome in an authorized workstream after adoption.
+
 ## SALUS-SPEAKER-LEARNING-001 — Speaker improvement checks
 
 The task checker adds evidence and repeat checks across the 15 stages. Use --speaker-event with existing task commands. Test next-use effectiveness within the authorized directory. Wider use requires governed qualification. No proof of universal adoption, external release or reactivation of held work.

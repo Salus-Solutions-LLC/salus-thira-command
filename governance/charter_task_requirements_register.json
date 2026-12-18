@@ -17,7 +17,7 @@
     "SALUS_ASSESSMENT_REPORT_PURPOSE_AND_EDITORIAL_STANDARD.md": "918967ad5bf2a7c3657631ec175ace57f7ad28f7c1dc84ed37a17387acd997aa",
     "SALUS_ASSESSMENT_REVIEW_HISTORY_STANDARD.md": "647b6dbf3bf03242c3dcad648989bd4bf9627d1acea282557f8ce87773b55961",
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
-    "SALUS_CHAT_STARTUP_PROTOCOL.md": "18e5b495bf0c4946e2786fb6b83a614b87dfe2f0d0ebb4bf6900a46156cc1117",
+    "SALUS_CHAT_STARTUP_PROTOCOL.md": "aec46066cb0f716e80f11d9e3f023beae1405f2b81b3e615ea9649586c3f951d",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "988c6dde3c977897a890ebbb75e7a83186ba41fa6f720ec69c9a2fdc62140fd0",
     "SALUS_DECISION_REGISTER.md": "673e4ab93b77a33132cb1e5b73ddf06b1eaa2c8a1d5323a5c6ddf6c57b625276",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "bd3c876b19b6ac076c028818a0a096520734c87a993f478b9e65bb1ed8286c60",
@@ -43,14 +43,14 @@
     "SALUS_SALINTEL_SALTHIRA_METHOD_STANDARD.md": "af1d6f89f5e97d048e73f4effc7745fd113aae7968a627c9e58dc13dc9496298",
     "SALUS_SALOPS_METHOD_REPORT_STANDARD.md": "c4825a7bad98bd30a3e3311ce196bca9b175a35c3eee91191996042d621ba339",
     "SALUS_SUPPLY_CHAIN_RESILIENCE_ASSESSMENT_STANDARD.md": "11b3aac031669018382549983e7aca26f71231dd5e858aeb43490c8410cd7d90",
-    "SALUS_TASK_COMPLIANCE_ASSURANCE_STANDARD.md": "a228d85cb8619f67ae34256072e7b541270421ac4b18d018e7d0deebe478666a",
+    "SALUS_TASK_COMPLIANCE_ASSURANCE_STANDARD.md": "fd5f820b2857fb8158dd2455cb0a3a5a4ecad0ceb1ff1df5e2f63a16fd9a18de",
     "SALUS_THOUGHT_LEADER_RECONCILIATION_20260928.md": "679104ec368fcac96e81f0fec62b41b372e97ccac71dfd0a803fa523705e79e3",
     "SALUS_THOUGHT_LEADER_RESEARCH_STANDARD.md": "1df625d444ef47560a3c5794b8625f8e6497026c5c4fe2f2db5f6357f3fb415e",
     "SALUS_THREE_LEVEL_SERVICE_FRAMEWORK.md": "4ca8e2a6b5ac09ee87ab413aec19a7f5d00200740f0df265ec47341957898cf3",
     "SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md": "cc122d131e377f22dafa87f8801937058bf0483f4e9df70f84b0abe39b3dc6b9",
     "Salus_Knowledge_and_Records_Architecture.md": "f8a73392a0183fdb823681b00b37e170b7eae0e9bbe01591d4ecd1c4008133a1",
     "docs/AZURE_DEFENDER_STORAGE_SCANNER.md": "ad38b2ad10f49d5b2d1d51c5dbb5ccfba309bc5b714c80ef83274b5ab1ac8f32",
-    "docs/charter-task-compliance.md": "142f303e8a16cdfa82bb9121e0b757d200c4aa1656f491954d1d5708b696ffeb",
+    "docs/charter-task-compliance.md": "e558556ad58b0964a2e7264ff03234dde2009050ffcf8c813a43d8fab0550c2d",
     "docs/package_quote_authorization_contract.md": "fc9e9d11e3f07afb2857793608aeceae2e13316db9416c9797b3a48242d24410",
     "docs/persistent-assessment-worker.md": "601dc1a7e598b20b417fcaeeccd88776fee7ccca7b537738cf7ae020eecbe87f",
     "docs/private-knowledge-source-manifest-20261123.md": "720ff79ab4a5ed07722deed17b041dc6173fb9bea252cd1bd3a4c84bf0223d15",
@@ -5837,6 +5837,33 @@
       "line": 391,
       "section": "SAL-D056 spatial-source startup check / Charter requirement for controlled assessment startup",
       "text_sha256": "44658b7220c137333cc3e074af54c68b5b6667abf3ae752ebdefb8b66cc59485",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-d2b14d496714c4c9774ed3c3",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 393,
+      "section": "SAL-D056 spatial-source startup check / Automatic prevention checks during Salus work (SAL-D025 and SAL-D155)",
+      "text_sha256": "33656017de41281ac3e2b3380036ed3ed2ac7861698fa8f13d8356e9586f426c",
+      "decision_ids": [
+        "SAL-D025",
+        "SAL-D155"
+      ]
+    },
+    {
+      "id": "REQ-92617223f59270521b081447",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 395,
+      "section": "SAL-D056 spatial-source startup check / Automatic prevention checks during Salus work (SAL-D025 and SAL-D155)",
+      "text_sha256": "d01db442787f0baa949c120bd072d98e00276a6f4c925dab687cc05ec51c316e",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0b9f174402c6365a4a71ef27",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 397,
+      "section": "SAL-D056 spatial-source startup check / Automatic prevention checks during Salus work (SAL-D025 and SAL-D155)",
+      "text_sha256": "aa8eb46fa5047e3f31e8d35f25988f7c3382b665566b9dc01427fac7546d89df",
       "decision_ids": []
     },
     {
@@ -430009,6 +430036,33 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-a067d63e9b9dbb2a4a981106",
+      "source": "SALUS_TASK_COMPLIANCE_ASSURANCE_STANDARD.md",
+      "line": 97,
+      "section": "Salus Task Compliance and Assurance Standard / Automatic application of prevention checks (SAL-D025 and SAL-D155)",
+      "text_sha256": "2628aefba18deb8297319fe083e488450439d356ebbabb243d487f45121beed9",
+      "decision_ids": [
+        "SAL-D025",
+        "SAL-D155"
+      ]
+    },
+    {
+      "id": "REQ-961458ef633b7f9ae6601357",
+      "source": "SALUS_TASK_COMPLIANCE_ASSURANCE_STANDARD.md",
+      "line": 99,
+      "section": "Salus Task Compliance and Assurance Standard / Automatic application of prevention checks (SAL-D025 and SAL-D155)",
+      "text_sha256": "4a7db44dd86131de395a6e781902298ef232f837868c70d202402df7dc9df4ef",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-ab154a49267c71927ffdf3bc",
+      "source": "SALUS_TASK_COMPLIANCE_ASSURANCE_STANDARD.md",
+      "line": 101,
+      "section": "Salus Task Compliance and Assurance Standard / Automatic application of prevention checks (SAL-D025 and SAL-D155)",
+      "text_sha256": "602880272661e96b0c8fbdbbe73a92392cdc5fa55e51cc4edd743c355b7890d1",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-2551e4f013c3b2050e9da1f5",
       "source": "SALUS_THOUGHT_LEADER_RECONCILIATION_20260928.md",
       "line": 1,
@@ -434212,6 +434266,94 @@
       "line": 207,
       "section": "Every-task compliance assurance runbook / Recording re-passes and the final editorial pass [SAL-D144]",
       "text_sha256": "6bdc2e3b46ff9e70d892d6825d6c5e22943bc4a97ba172861762d458f4bb2577",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-b86ab8ccf37b59a179bcc688",
+      "source": "docs/charter-task-compliance.md",
+      "line": 209,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints",
+      "text_sha256": "358ffc33e669b2664bcb30c349faf23f7da26aa24b08df8f6fa586bfeab578cc",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-60df841d05cf347612cd45c3",
+      "source": "docs/charter-task-compliance.md",
+      "line": 211,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints",
+      "text_sha256": "ad1b01b140cfc78b92f415863ba544bb0277103b77952af906c5592659986814",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-f99fa7d84973b759eaae11fc",
+      "source": "docs/charter-task-compliance.md",
+      "line": 213,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints",
+      "text_sha256": "19f05cbf98f24ecefcfa6d28def26d85bb1b4d60cd7753c57bd3cad632e40724",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-fcb0d9ded7201c6d6f418926",
+      "source": "docs/charter-task-compliance.md",
+      "line": 214,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints",
+      "text_sha256": "eb46f2f57c8861030c955a2940ce1b8a3bfa9e90cdab596949e08d8fb52b0c94",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-25671b99c7fe9d81d98d4132",
+      "source": "docs/charter-task-compliance.md",
+      "line": 215,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints",
+      "text_sha256": "348447239f93883f8cefa4b1f3e9b53a4ba29f06a7b3dd3222fe3a0196d87143",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-77fc6b849607adfd75d06e7f",
+      "source": "docs/charter-task-compliance.md",
+      "line": 216,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints",
+      "text_sha256": "ca4d766096229176b55836160949542cf33c1a22387b5b11792d58d8ab4540df",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-bd7512c23efbeb552f921f4b",
+      "source": "docs/charter-task-compliance.md",
+      "line": 217,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints",
+      "text_sha256": "5773d0cdfaea488db892209eaa9424a4756de0d6d422e10c764dc658b8636365",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0f8ada98ba8e015a6435c8e2",
+      "source": "docs/charter-task-compliance.md",
+      "line": 219,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints / Optional reuse inside one authorized scope",
+      "text_sha256": "2577cd745efd8a67c53dff8a1f0d3728869c920da56f23866143f11203e7c6f1",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-aa23dc57278d7c6cd6b9ce25",
+      "source": "docs/charter-task-compliance.md",
+      "line": 221,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints / Optional reuse inside one authorized scope",
+      "text_sha256": "41159d491e7336aecb91e423275efcfaa4291823cf59c29b1f4fd961ebba666c",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-92b81f72255fea6938e6c194",
+      "source": "docs/charter-task-compliance.md",
+      "line": 223,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints / Optional reuse inside one authorized scope",
+      "text_sha256": "3745d75b9fa4166b7a09e7b22e917129ed5d10fd56d37d4ed161768ea8056536",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0a1f06837c62cdadd5f1b365",
+      "source": "docs/charter-task-compliance.md",
+      "line": 225,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints / Optional reuse inside one authorized scope",
+      "text_sha256": "311efb68a5bfe56d0186c493bc583581d970c8652d0f4711b4582a493ca21491",
       "decision_ids": []
     },
     {
@@ -441023,7 +441165,8 @@
         "SALUS_DECISION_REGISTER.md",
         "APPROVED_ARTIFACTS.md",
         "SALUS_CHAT_STARTUP_PROTOCOL.md",
-        "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md"
+        "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md",
+        "docs/charter-task-compliance.md"
       ],
       "state": "indexed"
     },
@@ -441549,5 +441692,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "8f8690c0c7063fd87eb60177a99adcd923117b4d8e58aa5587172071979b4b06"
+  "register_sha256": "2cb02d5fb8d5642b8fcc8be98248410d4503cc9994717bd5c66e8a5e614b0d7a"
 }

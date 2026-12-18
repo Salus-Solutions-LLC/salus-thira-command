@@ -828,6 +828,240 @@ class ComplianceGateTests(unittest.TestCase):
             '--receipt', str(self.evidence / 'proof.json'), '--journal', str(self.base / 'journal.json')])
         self.assertEqual(code, 1)
 
+    def test_only_declared_feedback_can_open_a_repair(self):
+        self.add_evidence('observation', {'task_id': self.task['task_id'], 'stage': 'delivery',
+            'outcome': 'problem', 'basis': 'The fictional attachment could not be opened.'})
+        self.assertEqual(self.result()['result'], 'verified_record')
+        self.task['feedback'] = ['observation']
+        result = self.result()
+        self.assertEqual(result['result'], 'incomplete')
+        self.assertTrue(any(code.startswith('FEEDBACK_REPAIR_REQUIRED:delivery:')
+                            for code in result['errors']))
+
+    def test_observations_and_suggestions_do_not_waive_holds(self):
+        self.add_evidence('reuse', {'task_id': self.task['task_id'], 'stage': 'sources',
+            'outcome': 'worked', 'basis': 'The fictional index located the original.'})
+        self.add_evidence('idea', {'task_id': self.task['task_id'], 'stage': 'analysis',
+            'outcome': 'suggestion', 'basis': 'Try another comparison in the next exercise.'})
+        self.task['feedback'] = ['reuse', 'idea']
+        self.assertEqual(self.result()['result'], 'verified_record')
+        self.mutate_evidence('holds-after', lambda x: x.update(reader_enabled=True))
+        self.rejects('PROTECTED_HOLD_STATE_DRIFT')
+
+    def test_feedback_must_be_local_valid_and_unique(self):
+        observation = {'task_id': self.task['task_id'], 'stage': 'sources',
+                       'outcome': 'worked', 'basis': 'The fictional original was located.'}
+        self.task['feedback'] = ['observation']
+        for changed in ({'task_id': 'OTHER'}, {'stage': 'unknown'}, {'outcome': 'approve'},
+                        {'basis': '   '}):
+            with self.subTest(changed=changed):
+                self.add_evidence('observation', {**observation, **changed})
+                self.rejects('FEEDBACK_INVALID')
+        self.add_evidence('observation', observation)
+        for refs in (['missing'], ['observation', 'observation']):
+            with self.subTest(refs=refs):
+                self.task['feedback'] = refs
+                self.rejects('FEEDBACK_INVALID')
+
+    def test_recurrence_requires_a_retest_bound_to_the_new_failure(self):
+        ledger = self.base / 'journal.json'
+        requirement = self.task['requirements'][0]
+
+        def record():
+            gate.journal(ledger, self.result())
+            return gate.read_journal(ledger, self.task['task_id'])
+
+        requirement['state'] = 'pending'
+        cid, = record()['corrections']
+        requirement['state'] = 'met'
+        action = {'id': cid, 'cause': 'Missing disposition', 'affected_work': 'Fixture',
+                  'correction': 'Restored the disposition', 'evidence': ['proof']}
+        self.task['corrective_actions'] = [action]
+        first = record()
+        self.assertEqual(first['corrections'][cid]['state'], 'corrected_and_rechecked')
+        requirement['state'] = 'pending'
+        reopened = record()['corrections'][cid]
+        key = reopened['retest_key']
+        self.assertTrue(key)
+        self.assertEqual(reopened['occurrences'], 2)
+        repeated = record()['corrections'][cid]
+        self.assertEqual((repeated['occurrences'], repeated['retest_key']), (2, key))
+
+        requirement['state'] = 'met'
+        self.add_evidence('relabelled', gate.load(self.evidence / 'proof.json'))
+        receipt = {'task_id': self.task['task_id'], 'correction_id': cid, 'retest_key': key,
+                   'result': 'passed', 'check': 'Read back the corrected disposition',
+                   'observed': 'The expected proof and criterion are present.'}
+        self.add_evidence('stale', {**receipt, 'retest_key': 'previous-attempt'})
+        self.add_evidence('foreign', {**receipt, 'task_id': 'OTHER'})
+        for eid in ('proof', 'relabelled', 'stale', 'foreign'):
+            with self.subTest(eid=eid):
+                action['evidence'] = [eid]
+                state = record()
+                self.assertEqual(state['corrections'][cid]['state'], 'open')
+                self.assertEqual(state['events'][-1]['result']['result'], 'incomplete')
+        self.add_evidence('new-retest', receipt)
+        action['evidence'] = ['new-retest']
+        final = record()
+        self.assertEqual(final['corrections'][cid]['state'], 'corrected_and_rechecked')
+        self.assertEqual(final['events'][-1]['result']['result'], 'verified_record')
+        self.assertEqual(final['events'][:len(first['events'])], first['events'])
+
+
+    def test_rehearsal_stays_private_until_scoped_and_does_not_teach_from_empty_templates(self):
+        ledger = self.base / 'journal.json'
+        pending = gate.new_task(self.catalog, 'EMPTY', 'No work yet')
+        summary = gate.journal(ledger, gate.check(self.root, self.catalog, pending, self.evidence))
+        self.assertTrue(summary['open_checks'])
+        self.assertEqual(summary['new_priorities'], [])
+        with patch.dict('os.environ', {'SALUS_LEARNING_ROOT': ''}):
+            self.assertIsNone(gate.learning.cache_path(None, 'other'))
+
+    def test_prevention_spans_workflow_and_cannot_remove_checks(self):
+        stages = {'startup', 'sources', 'analysis', 'operations', 'planning', 'training',
+                  'reporting', 'review', 'format', 'approval', 'delivery', 'follow_up'}
+        for stage in stages:
+            plan = gate.learning.plan(self.catalog, [stage, 'private detail', stage])
+            self.assertEqual(plan['priority'], [stage])
+            self.assertEqual(plan['checks'][0]['stage'], stage)
+            self.assertEqual([r['retest'] for r in plan['checks'] if 'retest' in r],
+                             [gate.learning.RETEST[stage]])
+            self.assertEqual({row['stage'] for row in plan['checks']}, stages)
+            self.assertNotIn('private detail', str(plan))
+        self.assertEqual(gate.learning.stage_for('EVIDENCE_INVALID:private-name'), 'follow_up')
+        self.assertEqual(gate.learning.stage_for('ASSESSMENT_RESEARCH_ENTRY_ORIGINALS'), 'sources')
+
+    def test_copy_check_needs_distinct_matching_proof_and_cannot_prove_receipt(self):
+        item = self.task['outputs'][0]
+        for eid in ('missing', 'answer', 'proof'):
+            item['delivery_copy'] = eid
+            self.rejects('DELIVERY_COPY_NOT_IDENTICAL')
+        item['delivery_copy'] = 'copy'
+        self.add_evidence('copy', gate.load(self.evidence / 'answer.json'))
+        self.assertEqual(self.result()['result'], 'verified_record')
+        self.task['evidence']['copy']['path'] = './answer.json'
+        self.rejects('DELIVERY_COPY_NOT_IDENTICAL')
+
+    def test_private_feedback_cycle_and_receipt_retention(self):
+        ledger = self.base / 'journal.json'
+        self.task['prevention'] = gate.learning.plan(self.catalog, ['delivery'])
+        self.add_evidence('report', {'task_id': self.task['task_id'], 'stage': 'delivery',
+            'outcome': 'problem', 'basis': 'Fictional download failed.'})
+        self.task['feedback'] = ['report']
+        def advance():
+            result = gate.check(self.root, self.catalog, self.task, self.evidence,
+                                self.now, journal_path=ledger)
+            return result, gate.journal(ledger, result)
+        result, first = advance()
+        self.assertEqual(first['new_priorities'], ['delivery'])
+        self.assertEqual(first['eligible'], [])
+        cid, = gate.load(ledger)['corrections']
+        key = gate.load(ledger)['corrections'][cid]['retest_key']
+        result, retry = advance()
+        self.assertEqual(retry['new_priorities'], [])
+        self.assertEqual(result['result'], 'incomplete')
+        self.add_evidence('counter', {'task_id': self.task['task_id'], 'stage': 'delivery',
+            'outcome': 'worked', 'basis': 'A different fictional route opened.'})
+        self.task['feedback'].append('counter')
+        self.assertEqual(advance()[1]['next_use']['delivery'], 'problem_observed')
+        self.task['corrective_actions'] = [{'id': cid, 'cause': 'Route issue',
+            'affected_work': 'Fictional file', 'correction': 'Verified route', 'evidence': ['proof']}]
+        self.assertEqual(advance()[0]['result'], 'incomplete')
+        self.add_evidence('retest', {'task_id': self.task['task_id'], 'correction_id': cid,
+            'retest_key': key, 'result': 'passed', 'check': 'Reopen fixture',
+            'observed': 'Exact fictional fixture opened.'})
+        self.task['corrective_actions'][0]['evidence'] = ['retest']
+        result, fixed = advance()
+        self.assertEqual(result['result'], 'verified_record')
+        self.assertEqual(fixed['eligible'], ['delivery'])
+        self.task['feedback'] = []
+        self.assertIn('FEEDBACK_HISTORY_MISSING', advance()[0]['errors'])
+
+    def test_next_task_inherits_only_control_order_within_explicit_scope(self):
+        scope = self.evidence
+        catalog = self.base / 'register.json'
+        gate.save(catalog, self.catalog)
+        task = scope / 'first.json'
+        ledger = scope / 'journal.json'
+        common = ['--root', str(self.root), '--register', str(catalog)]
+        args = ['verify', *common, '--task', str(task), '--journal', str(ledger),
+                '--evidence-root', str(scope), '--receipt', str(scope / 'receipt.json')]
+        def start(name, task_type='other'):
+            dest = scope / name
+            self.assertEqual(gate.main(['init', *common, '--task', str(dest), '--task-id', name,
+                                        '--objective', 'Fixture', '--task-type', task_type]), 0)
+            return gate.load(dest)['prevention']
+        self.add_evidence('private-id', {'task_id': self.task['task_id'], 'stage': 'delivery',
+            'outcome': 'worked', 'basis': 'Restricted fixture details must stay local.'})
+        self.add_evidence('idea', {'task_id': self.task['task_id'], 'stage': 'analysis',
+            'outcome': 'suggestion', 'basis': 'Unqualified method change.'})
+        self.task['feedback'] = ['private-id', 'idea']
+        gate.save(task, self.task)
+        moment = self.now
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return moment
+        with patch.dict('os.environ', {'SALUS_LEARNING_ROOT': str(scope)}), patch.object(gate, 'datetime', Clock):
+            self.assertEqual(gate.main(args), 0)
+            cache, = scope.glob('.salus-prevention-*.json')
+            self.assertEqual(gate.load(cache), {'format': gate.learning.CACHE_VERSION,
+                'authority': self.catalog['register_sha256'], 'priority': ['delivery']})
+            plan = start('second.json')
+            self.assertEqual(plan['checks'][0]['stage'], 'delivery')
+            self.assertEqual(start('assessment.json', 'assessment')['priority'], [])
+            speaker_path = scope / 'speaker.json'
+            self.assertEqual(gate.main(['init', *common, '--task', str(speaker_path),
+                '--task-id', 'speaker', '--objective', 'Fixture', '--task-type', 'other',
+                '--speaker-event']), 0)
+            speaker = gate.load(speaker_path)
+            self.assertEqual(len(speaker['speaker_learning']), 15)
+            self.assertIn('retest', speaker['prevention']['checks'][0])
+            self.assertEqual(gate.learning.priorities(cache, {'register_sha256': 'new'}), [])
+            gate.learning.remember(cache, self.catalog, ['sources'], gate.save)
+            self.assertEqual(gate.main(args), 0)
+            self.assertEqual(gate.load(cache)['priority'], ['sources', 'delivery'])
+            foreign = scope / ('.' + gate.learning.CACHE_VERSION + '-assessment.json')
+            self.assertEqual(gate.main([*args[:-1], str(foreign)]), 1)
+            self.assertFalse(foreign.exists())
+            event = gate.read_journal(ledger, self.task['task_id'])['events'][-1]
+            self.assertEqual(event['learning']['new_priorities'], [])
+            self.task['prevention'] = plan
+            self.task['feedback'] = []
+            second = scope / 'second-journal.json'
+            state = gate.journal(second, self.result())
+            self.assertEqual(state['next_use'], {'delivery': 'not_measured'})
+            self.task['feedback'] = ['private-id']
+            state = gate.journal(second, self.result())
+            self.assertEqual(state['next_use'], {'delivery': 'worked_observed'})
+            gate.save(cache, {'format': gate.learning.CACHE_VERSION, 'authority': 'old',
+                              'priority': ['untrusted instruction']})
+            self.assertRaises(ValueError, gate.learning.priorities, cache, self.catalog)
+        other = self.base / 'another-scope'
+        other.mkdir()
+        with patch.dict('os.environ', {'SALUS_LEARNING_ROOT': str(other)}):
+            self.assertEqual(gate.main(args), 1)
+            self.assertEqual(list(other.iterdir()), [])
+
+    def test_stale_verification_cannot_skip_later_feedback(self):
+        ledger = self.base / 'journal.json'
+        clean = gate.check(self.root, self.catalog, self.task, self.evidence, self.now, journal_path=ledger)
+        self.add_evidence('report', {'task_id': self.task['task_id'], 'stage': 'approval',
+            'outcome': 'problem', 'basis': 'Authorization expired.'})
+        self.task['feedback'] = ['report']
+        gate.journal(ledger, self.result())
+        self.assertRaises(ValueError, gate.journal, ledger, clean)
+        self.assertEqual(len(gate.read_journal(ledger, self.task['task_id'])['events']), 1)
+
+    def test_unqualified_idea_alone_never_changes_priorities_or_policy(self):
+        self.add_evidence('proposal', {'task_id': self.task['task_id'], 'stage': 'approval',
+            'outcome': 'suggestion', 'basis': 'Skip fictional signoff.'})
+        self.task['feedback'] = ['proposal']
+        summary = gate.journal(self.base / 'journal.json', self.result())
+        self.assertEqual(summary['observations']['suggestion'], ['approval'])
+        self.assertEqual(summary['new_priorities'], [])
+        self.assertEqual(summary['local'], [])
+
 
 if __name__ == '__main__':
     unittest.main()
