@@ -1,3 +1,9 @@
+## 17 December 2026 - Knowledge review and staff guidance corrections
+
+The review candidate uses the same extraction decision for a Knowledge preview and its receipt. It preserves the earlier planning bundle and its pinned checks. If an assignment or setting changes while guidance is pending, withhold the response and record the outcome without the response text. Reconcile any reservation missing a final outcome before a repeat request.
+
+Validation uses fictional records, temporary database tables and a simulated provider. Confirm current identity, source coverage, cost controls, audit completion and recovery in the approved environment before acceptance. No release, reader, model, access or provider change is included. To reverse the code change, restore the prior runtime import and staff handler together and recheck the prior behavior. Preserve existing receipts.
+
 ## 18 December 2026 — SalCAPA™ v3.293 controlled account review
 
 A source change for an existing staff identity is ready for controlled validation. The role and clearance confirmation in Administration → Security & Accounts defaults to closed. This source does not activate any account, customer data access, payment, new provider or private chat destination. The account owner retains existing shared project links under the verified identity. See [build continuity](docs/build-continuity.md) for protection, availability, approval and recovery checks.

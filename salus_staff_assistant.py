@@ -189,9 +189,14 @@ def register_staff_assistant(app, env):
             except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
                 record("STAFF_AI_UNAVAILABLE")
                 raise HTTPException(503, "Guidance unavailable") from None
-            authorize()
-            if configuration(ctx) != config:
-                raise PermissionError
+            try:
+                authorize()
+                if configuration(ctx) != config:
+                    raise PermissionError
+            except PermissionError:
+                # The request consumed quota, but the reply must not be released.
+                record("STAFF_AI_WITHHELD")
+                raise
             record("STAFF_AI_ANSWER")
             return JSONResponse({"answer": answer}, headers=HEADERS)
         except PermissionError:
