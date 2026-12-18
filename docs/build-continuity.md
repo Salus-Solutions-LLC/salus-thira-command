@@ -1,28 +1,28 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 08:42 CST
-current_frozen_release: v3.298
-current_frozen_commit: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+last_verified_at: 18 December 2026 13:27 CST
+current_frozen_release: v3.300
+current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
 active_development_branch: development/salcapa-platform
-current_development_head: 610f7cc2a87b69cb04aab057731db8fc982e6167
+current_development_head: b8fc0ec09fd708f6dfaff8520512a19f3408a75f
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: discovery_and_observation_v3298_immutable_image_publication
-last_completed_increment: v3298_exact_source_and_release_branch_guard_verified
-candidate_release: v3.298
-validation_pr: 1545
-validation_branch: candidate/discovery-observation-v3298
-validation_base: release/v3.295
-validation_head: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+active_increment: material_review_learning_v3300_immutable_image_publication
+last_completed_increment: v3300_exact_source_validation_and_frozen_branch_guard_verified
+candidate_release: v3.300
+validation_pr: 1561
+validation_branch: candidate/material-review-learning-v3300
+validation_base: release/v3.299
+validation_head: 18940fe21eb860df8620fcbfd7cef454647bc335
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: v3296_superseded_combining_observation_and_discovery
-repair_head: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
-repair_summary: preserve_observation_while_adding_discovery_library_to_live_successor
-genuine_blockers: immutable_image_and_isolated_recovery_independent_acceptance_and_live_rollout_pending
-next_authorized_step: publish_exact_v3298_image_before_scoped_recovery
+root_cause: learning_observer_not_in_previous_frozen_application
+repair_head: 18940fe21eb860df8620fcbfd7cef454647bc335
+repair_summary: publish_exact_v3300_learning_image_and_verify_embedded_source
+genuine_blockers: immutable_image_and_independent_recovery_live_acceptance_pending
+next_authorized_step: publish_exact_v3300_image_then_preserve_recovery_and_live_review_gates
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
@@ -1112,3 +1112,12 @@ dashboard_resume_merged_v3272_freeze_candidate_20261111: Marc approved PR #1192 
 
 
 shared_web_links_merged_v3273_freeze_candidate_20261112: Marc approved PR #1209 exact head `d28c13abbaa746ec39a152bcc63f2d84622572e0` after the package-and-handoff, PostgreSQL, Windows professional-report and public Protection Advisor suites passed. Squash merge `86b69752db3d590b4a79a96fbfce407998cebb6d` makes the credential-free shared Web Links source authoritative. The Administration navigation, HTTPS link and description fields, Salus-only access, Auditor read-only role, Protected Member denial, tenant isolation, edit-conflict guard, attribution and portable recovery were covered. This v3.273 candidate labels that exact merged source only; it does not create a release branch, publish an image or change Azure. The open v3.272 scanner-worker promotion remains separate and its v3.272 application precondition will fail closed after v3.273 deployment unless separately reconciled.
+
+
+## 18 December 2026 — v3.300 atomic review-learning image request
+
+The checked successor source is 18940fe21eb860df8620fcbfd7cef454647bc335, based only on frozen v3.299 at 9c88557e53660856383cb032a2e581dcffd53397 plus the reviewed PR #1556 runtime files, source verification and version metadata. Source review #1561 is closed without merge after creating the new immutable branch. Preserve both earlier frozen releases and all independent recovery, reviewer, staff, transfer, source and report holds. Development's version marker is continuity metadata only; build exclusively from the exact release/v3.300 source.
+
+v3300_learning_source_lineage 9c88557e53660856383cb032a2e581dcffd53397 1556 caa9b74a85198e562a412e5f1c93721fa8268a21
+
+The image request includes embedded hash checks for application_learning_observer.py and salcapa_material_processing.py from the registry image by immutable digest. The standard v3.109 reference preflight remains a separate historical check. Record the immutable registry digest and actual image outcome after the protected run. Image publication does not switch the application or authorize a repeated recovery exercise, real reviewer action, source promotion or report issue. Existing v3.295/v3.299 rollout and recovery controls remain separate; do not replay consumed runs or the expired recovery window. No Charter promotion, reader activation or pause waiver follows.
