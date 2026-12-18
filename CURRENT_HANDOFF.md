@@ -1,3 +1,9 @@
+## 18 December 2026 — Program fixture repair and release hold
+
+Development #1547 merged as b146e7b8bc9bbc4aa4f4b7270c210ac031851d82 after all 11 pull-request workflows passed. Separate push checks failed repository hygiene. The isolated #1564 candidate had four passing pull-request workflows. Release/v3.301 at 52f518e4831794baa2920dde2a613a84a9dfe7a8 passed branch guard 50407347262 but is held. The earlier source push CI 50406181636 and frozen CI 50407347204 both failed. The initial check omitted the explicit push event query. Check both event sets before any new freeze.
+
+The test-only local PostgreSQL connection URL reproduced the violation. Moving the disposable service password to the fixture job environment passed the unchanged scanner locally. Run the full tracked-file check during program pull requests as well. No operational credential or product logic changed. Preserve the frozen source and separate v3.300 publication. Require development repair, reviewed successor, fresh checks, image verification, recovery, protected approval and live validation. No email delivery or worker activation.
+
 ## 18 December 2026 — Program and newsletter review #1547
 
 The [integration handoff](docs/program-newsletter-review.md) records scope, tests, baseline and outstanding approval and recovery checks. The candidate adds Programs & newsletters to Administration and verifies that other roles retain their existing navigation. The prior application tests passed 14 database cases but found an outdated sidebar expectation on Linux and Windows. The corrected test checks the administrator entry by name and excludes it from the member plan. Confirm both suites and the remaining checks on the exact revision before promotion. Development review only. Preserve existing release holds, separate sender authority and the serving application.
