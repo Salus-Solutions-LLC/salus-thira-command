@@ -1,34 +1,40 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 08:42 CST
-current_frozen_release: v3.298
-current_frozen_commit: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+last_verified_at: 18 December 2026 12:33 CST
+current_frozen_release: v3.299
+current_frozen_commit: 9c88557e53660856383cb032a2e581dcffd53397
 active_development_branch: development/salcapa-platform
-current_development_head: 610f7cc2a87b69cb04aab057731db8fc982e6167
+current_development_head: 836f9a9ebd5e309e64d2d3e50d93d6a7e8e3698d
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: discovery_and_observation_v3298_immutable_image_publication
-last_completed_increment: v3298_exact_source_and_release_branch_guard_verified
-candidate_release: v3.298
-validation_pr: 1545
-validation_branch: candidate/discovery-observation-v3298
-validation_base: release/v3.295
-validation_head: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+active_increment: discovery_and_observation_v3299_immutable_image_publication
+last_completed_increment: v3299_exact_source_and_release_branch_guard_verified
+candidate_release: v3.299
+validation_pr: 1558
+validation_branch: candidate/discovery-observation-v3299
+validation_base: release/v3.298
+validation_head: 9c88557e53660856383cb032a2e581dcffd53397
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: v3296_superseded_combining_observation_and_discovery
-repair_head: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
-repair_summary: preserve_observation_while_adding_discovery_library_to_live_successor
-genuine_blockers: immutable_image_and_isolated_recovery_independent_acceptance_and_live_rollout_pending
-next_authorized_step: publish_exact_v3298_image_before_scoped_recovery
+root_cause: v3298_stale_wix_observation_dialog_after_access_loss
+repair_head: 9c88557e53660856383cb032a2e581dcffd53397
+repair_summary: recheck_and_close_restricted_wix_observation_details_when_access_unconfirmed
+genuine_blockers: v3299_immutable_image_recovery_acceptance_and_signed_in_validation_pending
+next_authorized_step: publish_exact_v3299_image_only_after_separate_approval
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 
 # SalCAPA build continuity
+
+## 18 December 2026 — SalCAPA v3.299 immutable image review
+
+Source review #1558 passed its 22 checks and Release Branch Guard 50361580646 verified the exact source 9c88557e53660856383cb032a2e581dcffd53397. The existing v3.298 image is held after the restricted Observation dialog review. Serving v3.292 remains the verified rollback reference. This review requests only publication of the v3.299 immutable image under separate approval. Live application activation and recovery remain separately governed.
+
+v3298_image_published_held_before_deployment 2a38796cf62bfe0a3671684f59ecc29cfc25c1af 50320332557 salcapadevb48224acr.azurecr.io/salcapa@sha256:f5b5d690fb0806090f54ff634863e894daae9937a0669cffd6651035ea6d2030
 
 ## 18 December 2026 — Combined v3.298 immutable image
 
