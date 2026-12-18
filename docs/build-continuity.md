@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 17 December 2026 23:00 CST
+last_verified_at: 17 December 2026 23:43 CST
 current_frozen_release: v3.293
 current_frozen_commit: 11212349175ccec892d58a77194b3afd659e9b7e
 active_development_branch: development/salcapa-platform
-current_development_head: 11212349175ccec892d58a77194b3afd659e9b7e
+current_development_head: 0ecdaae5af1344ec64489eabb8d599388125a00f
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: approved_staff_access_and_public_map_selection_v3293_immutable_image_publication
+active_increment: discovery_library_topic_creation_v3294_source_review
 last_completed_increment: v3293_source_and_release_guard_verified
-candidate_release: v3.293
-validation_pr: 1527
-validation_branch: candidate/controlled-staff-access-v3293
+candidate_release: v3.294
+validation_pr: pending
+validation_branch: pending
 validation_base: development/salcapa-platform
-validation_head: 3a84e9852ad7126dc3651264ba201d67579bbd87
+validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: live_v3292_confirmed_while_deployment_record_still_listed_v3290
-repair_head: 3a84e9852ad7126dc3651264ba201d67579bbd87
-repair_summary: reconcile_verified_v3292_history_and_preserve_the_reviewed_access_and_public_map_controls
-genuine_blockers: v3293_held_pending_exact_image_authorization_publication_readback_and_separate_protected_deployment
-next_authorized_step: review_exact_publication_request_before_registry_write_and_verify_immutable_digest
+root_cause: none
+repair_head: pending
+repair_summary: label_merged_discovery_library_source_for_governed_recovery_and_review
+genuine_blockers: v3293_held_for_separate_application_rollout_and_v3294_azure_recovery_exact_source_image_and_live_acceptance_pending
+next_authorized_step: validate_source_and_review_isolated_recovery_before_protected_promotion
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 # SalCAPA build continuity
+
+## 18 December 2026 05:43 UTC — Discovery Library source candidate
+
+The merged Add topic source is PR #1530 at 0ecdaae5af1344ec64489eabb8d599388125a00f. This successor proposes v3.294 for exact source review. Keep the v3.293 application rollout separate and use the verified live image as the rollback reference. Validate an isolated Azure database restore and the additive migration before requesting protected promotion. Confirm the signed-in administrator path with one fictional draft after deployment. The publishing and application activation files are outside this change.
 
 ## 17 December 2026 23:00 CST — SalCAPA™ v3.293 image review
 
