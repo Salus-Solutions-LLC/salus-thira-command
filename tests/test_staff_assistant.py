@@ -111,7 +111,17 @@ class StaffAssistantTest(unittest.TestCase):
             db.close()
             return self.post.return_value
         self.post.side_effect = revoke
-        self.assertEqual(self.ask().status_code, 403)
+        reply = self.ask()
+        self.assertEqual(reply.status_code, 403)
+        self.assertNotIn("draft only", reply.text)
+        db = self.connect()
+        self.addCleanup(db.close)
+        events = list(map(tuple, db.execute(
+            "SELECT tenant_id, action, detail FROM audit_log ORDER BY rowid")))
+        self.assertEqual([(tid, action) for tid, action, _ in events],
+                         [(1, "STAFF_AI_REQUEST"), (1, "STAFF_AI_WITHHELD")])
+        self.assertNotIn("draft only", str(events))
+        self.assertNotIn("fixture", str(events))
 
     def test_errors_are_private(self):
         self.post.side_effect = httpx.TimeoutException("private provider detail")
