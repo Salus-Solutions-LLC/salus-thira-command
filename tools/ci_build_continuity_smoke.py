@@ -121,6 +121,11 @@ def main() -> None:
             if increment == 2:
                 approved_skips = {
                     (
+                        "v3.297_reserved_for_separate_security_demo",
+                        "discovery_library_and_observation_v3298",
+                        "v3.295_application_stopped_before_switch",
+                    ),
+                    (
                         "v3.164_abandoned_before_image_publication_after_release_identity_mismatch",
                         "knowledge_promotion_v3165",
                         "immutable_image_publication_and_build_continuity",

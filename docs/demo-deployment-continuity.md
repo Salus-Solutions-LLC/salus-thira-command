@@ -25,7 +25,21 @@ rollback_baseline: v3.290
 genuine_blocker: named_staff_tool_acceptance_daily_inventory_and_first_genuine_paid_journey_pending
 ---
 
+
 # SalCAPA development demonstration continuity
+
+## 18 December 2026 — Observation application switch stopped
+
+Protected run 50312176814 stopped in the settings guard before switching the application image. The runner confirmed that it issued no rollback write. The serving v3.292 application and rollback image were verified. The v3.295 immutable image remains available. The consumed application activation still records the v3.295 attempt. No signed-in alert acceptance has occurred. The combined successor requires separate approval and recovery.
+
+## 18 December 2026 — Observation Report alert deployment review
+
+Marc requested live deployment and signed-in checks for the isolated SalCAPA™ v3.295 application. PR #1537 merged at d91fa01447c29a23bdec3b35650058fc560fc460 with all 26 subsequent checks passed. Protected run 50240734067 published the exact release/v3.295 source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Source tag and registry digest agree. The last serving readback was v3.292 with Microsoft sign-in and readiness HTTP 200. The candidate below is pending, and no application acceptance is claimed.
+
+Keep the v3.292 application and worker digest as rollback. The alert-only branch of the protected workflow updates the application image in place because the infrastructure template lacks the active reviewer, staff and screened transfer settings. Require a single read-only assignment, active transfer and session-role preflight with the existing inventory execution pattern. Verify the existing collector, five-minute scanner, unchanged configuration, public assets and anonymous denial. Retain the standard Microsoft 365, fictional Protection Advisor and knowledge worker checks. These include the standard verification and notification messages for the fictional acceptance case. Use only the existing scoped test and approval controls. Do not submit a new Observation Report.
+
+Verify signed-in SalOPS™ COP access and restricted detail after rollout. Preserve the 18 December 05:32 UTC request and 19 December 05:32 UTC deadline. The designated reviewer remains the only authorized recipient of restricted report content. No additional roles, account grants or paid services are included. Future versions must preserve the alert and its settings.
+
 
 ## 17 December 2026 22:26 CST — Live v3.292 and recovery baseline
 
