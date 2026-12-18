@@ -49,6 +49,9 @@ class Record(BaseModel):
     planned: date | None = None
     checked: bool = False
     issue: Issue | None = None
+    learn: bool = True
+    response: Literal["Unknown","Useful","Needs work"] = "Unknown"
+    highlight: str = Field(default="", max_length=155)
     attendance: int | None = Field(default=None, ge=0, le=1000000)
 
     @field_validator("source")
@@ -96,9 +99,42 @@ def collect(source):
             yield item["vulnerabilityName"], url + "#" + item["cveID"], item["dateAdded"]
 
 
+def lessons(p, rows):
+    """One current rating per delivered item. Never compare raw attendance across programs."""
+    result = dict(count=0, preferred="", section="", terms=[], enabled=p.get("learn",True))
+    if not result["enabled"]:
+        return result
+    import collections
+    from collections import Counter
+    votes = collections.defaultdict(Counter)
+    recent = sorted((r for r in rows.values() if r["kind"] == "idea" and
+                     r["profile"] == p["key"] and r["status"] == "Delivered" and
+                     r.get("response","Unknown") != "Unknown"),
+                    key=lambda r:r["revision"], reverse=True)[:24]
+    result["count"] = len(recent)
+    for r in recent:
+        value = r["response"]
+        votes["preferred"][r["category"],value] += 1
+        if r.get("highlight") and r["category"]=="Newsletter":
+            votes["section"][r["highlight"],value] += 1
+        for term in set(t.strip().casefold() for t in p["focus"].split(",") if t.strip()):
+            if term in r["title"].casefold():
+                votes["terms"][term,value] += 1
+    for field, tally in votes.items():
+        scores = [(n-tally[k,"Needs work"],k) for (k,v),n in tally.items()
+                  if v=="Useful" and n>=3 and n>=3*tally[k,"Needs work"]]
+        scores.sort(reverse=True)
+        if field=="terms":
+            result[field]=[k for _,k in scores[:3]]
+        elif scores and (len(scores)==1 or scores[0][0]>scores[1][0]):
+            result[field]=scores[0][1]
+    return result
+
+
 def scan(p, rows, read):
     terms = [t.strip().casefold() for t in p["focus"].split(",") if t.strip()]
     seen = {x["source"] for x in rows.values() if x["kind"] == "idea" and x["profile"] == p["key"]}
+    learned = lessons(p, rows)
     batch, coverage = {}, {}
     for name in p["sources"]:
         count = 0
@@ -112,7 +148,7 @@ def scan(p, rows, read):
                 key = identity("idea", p["key"], " ".join(title.split()).casefold()[:160])
                 if key in rows or key in batch:
                     continue
-                idea = Record(title=" ".join(title.split())[:160], owner=p["owner"], profile=p["key"],
+                idea = Record(category=learned["preferred"] or "Talk", title=" ".join(title.split())[:160], owner=p["owner"], profile=p["key"],
                               source=link, notes=(name+" • "+detail)[:1100])
                 batch[key] = dict(idea.model_dump(mode="json"), status="Inbox")
                 seen.add(link)
@@ -125,6 +161,9 @@ def scan(p, rows, read):
             break
     for name in p["sources"]:
         coverage.setdefault(name, "Deferred at batch limit")
+    # Prioritize matches without removing novel topics or changing approval status.
+    batch = dict(sorted(batch.items(), key=lambda item: not any(
+        t in item[1]["title"].casefold() for t in learned["terms"])))
     return batch, coverage
 
 
@@ -136,6 +175,10 @@ def state(db, tid, history=""):
                     revision=seq, actor=r["actor_id"])
         if history and history == r["item"]:
             changes.append(data)
+        if r["kind"] != "run":
+            data.setdefault("learn",True)
+            data.setdefault("response","Unknown")
+            data.setdefault("highlight","")
         if r["kind"] == "run":
             runs.append(data)
         else:
@@ -202,7 +245,8 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
             if old["kind"] == "idea" and target not in ("Archived","Delivered") and rows[old["profile"]]["status"] == "Archived":
                 fail("Restore the profile first.")
             append(old["kind"], key, dict(Record.model_validate({k:old[k] for k in Record.model_fields}).model_dump(mode="json"),
-                                           status=target, checked=False if target in ("Inbox","Review") else old["checked"]))
+                                           status=target, response="Unknown" if target=="Inbox" else old["response"],
+                                           highlight="" if target=="Inbox" else old["highlight"], checked=False if target in ("Inbox","Review") else old["checked"]))
         else:
             if not change.data or (old and (old["kind"] != action or old["status"] == "Archived")):
                 fail("Select an editable record.", 422)
@@ -211,6 +255,12 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
                 fail("Use a single-line title.", 422)
             if data["issue"] and (action!="idea" or data["category"]!="Newsletter"):
                 fail("Select newsletter format.", 422)
+            if data["response"]!="Unknown" or data["highlight"]:
+                if not old or old["status"]!="Delivered" or not data["notes"]:
+                    fail("Record evidence on a delivered item before rating it.",422)
+                if data["highlight"] and (data["response"]=="Unknown" or not data["issue"] or
+                        data["highlight"] not in [x["heading"] for x in data["issue"]["sections"]]):
+                    fail("Choose a section from the rated issue.",422)
             if action == "profile":
                 if data["profile"] or not data["focus"].strip(" ,") or not data["sources"]:
                     fail("Choose sources and comma-separated terms.", 422)
@@ -222,8 +272,8 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
                 status = old["status"] if old else "Inbox"
                 if old and old["profile"] != data["profile"]:
                     fail("Profile cannot change.")
-                if status == "Delivered" and any(old[k]!=data[k] for k in data if k not in ("notes","attendance")):
-                    fail("Only outcome notes and attendance may change after delivery.")
+                if status == "Delivered" and any(old[k]!=data[k] for k in data if k not in ("notes","attendance","response","highlight")):
+                    fail("Only outcomes and feedback may change after delivery.")
                 if status in ("Approved", "Scheduled"):
                     status, data["checked"] = "Review", False
             norm = lambda s:" ".join(s.split()).casefold()
@@ -287,7 +337,8 @@ def register_programs(core):
     def get_programs(request: Request, response: Response, history: str=""):
         ctx = access(request, response)
         rows, runs, changes, version = snapshot(core, ctx["tenant_id"], history)
-        return dict(rows=list(rows.values()), runs=runs[-100:][::-1], changes=changes,
+        return dict(lessons={k:lessons(p,rows) for k,p in rows.items() if p["kind"]=="profile"},
+                    rows=list(rows.values()), runs=runs[-100:][::-1], changes=changes,
                     version=version, steps=STEPS, formats=FORMATS, sources=SOURCES,
                     enabled=os.getenv("SALUS_PROGRAM_WORKER")=="1")
 
