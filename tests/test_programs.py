@@ -179,3 +179,26 @@ class Programs(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_envelope(msg,handoff=False)
             del msg[header]
+
+    def test_learning(self):
+        profile=dict(key="sample",focus="planning, training",learn=True, sources=["Discovery"])
+        rows={}
+        for n in range(3):
+            rows[str(n)] = dict(kind="idea",profile="sample",status="Delivered",response="Useful",
+                 title=f"Planning {n}",category="Newsletter",highlight="Training and credentials",
+                 revision=n,source=f"https://example.org/{n}")
+        rows["other"]=dict(rows["0"],profile="different",revision=5,response="Needs work")
+        rows["unknown"]=dict(rows["0"],revision=6,response="Unknown")
+        rows["draft"]=dict(rows["0"],status="Inbox",revision=7)
+        result=pm.lessons(profile,rows)
+        self.assertEqual(result["count"],3)
+        self.assertEqual(result["terms"],["planning"])
+        self.assertEqual(result["section"],"Training and credentials")
+        self.assertEqual(pm.lessons(dict(profile,learn=False),rows)["preferred"],"")
+        batch,_=pm.scan(dict(profile,owner="Editor"),rows,fixture)
+        item=next(iter(batch.values()))
+        self.assertEqual(item["category"],"Newsletter")
+        self.assertEqual(item["status"],"Inbox")
+        rows["1"]["response"]="Needs work"
+        self.assertEqual(pm.lessons(profile,rows)["preferred"],"")
+        self.assertFalse(pm.lessons(profile,rows)["terms"])
