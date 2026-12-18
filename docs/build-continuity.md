@@ -1,28 +1,28 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 10:01 CST
-current_frozen_release: v3.298
-current_frozen_commit: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+last_verified_at: 18 December 2026 12:41 CST
+current_frozen_release: v3.299
+current_frozen_commit: 9c88557e53660856383cb032a2e581dcffd53397
 active_development_branch: development/salcapa-platform
-current_development_head: 56f302441e50492373d59270b48e70b9552068a8
+current_development_head: caa9b74a85198e562a412e5f1c93721fa8268a21
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: discovery_and_observation_review_access_v3299
-last_completed_increment: v3298_image_published_and_offline_review_defect_reproduced
-candidate_release: v3.299
+active_increment: material_review_learning_v3300
+last_completed_increment: v3299_frozen_and_learning_component_source_merged
+candidate_release: v3.300
 validation_pr: pending
-validation_branch: candidate/discovery-observation-v3299
-validation_base: release/v3.298
+validation_branch: candidate/material-review-learning-v3300
+validation_base: release/v3.299
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3298_reviewer_dialog_offline_recheck_failed
-first_root_failing_gate: previously_open_restricted_dialog_access_check
-root_cause: cleared_or_unavailable_alert_left_open_restricted_detail_visible
-repair_head: pending
-repair_summary: scope_reviewer_access_removal_to_previously_open_wix_details
-genuine_blockers: v3298_held_for_reviewer_access_and_v3299_exact_source_review_pending
-next_authorized_step: validate_exact_v3299_source_without_cloud_activation
+failed_workflows: none
+first_root_failing_gate: none
+root_cause: learning_observer_not_in_frozen_application
+repair_head: 987dbd02c3949d85fcc38dfa338594d3efc6dbe3
+repair_summary: preserve_v3299_and_add_atomic_learning_observations
+genuine_blockers: successor_validation_freeze_image_and_live_evidence_pending
+next_authorized_step: validate_v3300_then_freeze_and_publish_exact_immutable_image
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
@@ -1114,3 +1114,12 @@ dashboard_resume_merged_v3272_freeze_candidate_20261111: Marc approved PR #1192 
 
 
 shared_web_links_merged_v3273_freeze_candidate_20261112: Marc approved PR #1209 exact head `d28c13abbaa746ec39a152bcc63f2d84622572e0` after the package-and-handoff, PostgreSQL, Windows professional-report and public Protection Advisor suites passed. Squash merge `86b69752db3d590b4a79a96fbfce407998cebb6d` makes the credential-free shared Web Links source authoritative. The Administration navigation, HTTPS link and description fields, Salus-only access, Auditor read-only role, Protected Member denial, tenant isolation, edit-conflict guard, attribution and portable recovery were covered. This v3.273 candidate labels that exact merged source only; it does not create a release branch, publish an image or change Azure. The open v3.272 scanner-worker promotion remains separate and its v3.272 application precondition will fail closed after v3.273 deployment unless separately reconciled.
+
+
+## 18 December 2026 — Atomic review-learning v3.300 successor candidate
+
+This isolated successor starts from frozen v3.299 at 9c88557e53660856383cb032a2e581dcffd53397. It preserves that release's Discovery and Observation access correction and adds the two exact runtime files from checked PR #1556, merged as caa9b74a85198e562a412e5f1c93721fa8268a21. The runtime identifies this new candidate as v3.300. No earlier frozen release is rewritten, and unrelated held staff, map and Security/LLM work is excluded by retaining the frozen base.
+
+The exact-base verification uses the application prototype policy and disposable SQLite. Focused SQLite, PostgreSQL and HTTP boundaries remain required. These checks do not establish Microsoft sign-in, a published image or live operation. Validate this exact successor before freezing a new branch. The image must be built from that frozen source, with its embedded learning-module hashes and immutable registry digest read back. Existing image and application activation requests name other sources and must not be reused.
+
+The owner directed completion and publication of PR #1556 in the current workstream. Preserve all independent recovery, access, signed-in verification, human review and release controls. No research restart, source qualification, report issue, reader activation or gate waiver follows. Charter promotion remains a separate held action. Record actual image and operational evidence before claiming completion.
