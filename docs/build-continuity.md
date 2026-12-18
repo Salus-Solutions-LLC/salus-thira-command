@@ -1,33 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 17 December 2026 23:56 CST
-current_frozen_release: v3.294
-current_frozen_commit: 64e673fde4152885e7394881642a7cfc5230ec14
+last_verified_at: 18 December 2026 00:21 CST
+current_frozen_release: v3.295
+current_frozen_commit: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
 active_development_branch: development/salcapa-platform
-current_development_head: ace8f5ff3333f5943f90433776a0a0af446848e4
+current_development_head: 154bdef7c6daa8c8fdd6ca2ef88862a7e77c824c
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: discovery_library_v3294_immutable_image_publication
-last_completed_increment: v3294_isolated_source_and_release_guard_verified
-candidate_release: v3.294
-validation_pr: 1532
-validation_branch: candidate/discovery-library-v3294
+active_increment: observation_alert_only_v3295_immutable_image_publication
+last_completed_increment: v3295_isolated_alert_source_and_release_guard_verified
+candidate_release: v3.295
+validation_pr: 1535
+validation_branch: candidate/review-alert-only-v3295
 validation_base: development/salcapa-platform
-validation_head: 64e673fde4152885e7394881642a7cfc5230ec14
+validation_head: e0192957976d4ecc195b95800fe5130f41959269
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: none
-repair_head: 64e673fde4152885e7394881642a7cfc5230ec14
-repair_summary: label_merged_discovery_library_source_for_governed_recovery_and_review
-genuine_blockers: protected_immutable_image_publication_isolated_database_recovery_and_live_rollout_acceptance_pending
-next_authorized_step: verify_immutable_discovery_library_image_before_isolated_recovery
+repair_head: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
+repair_summary: isolate_generic_staff_observation_alert_on_live_v3292
+genuine_blockers: protected_image_publication_and_configuration_preserving_promotion_pending
+next_authorized_step: verify_immutable_alert_only_image_and_preserve_v3292_live_settings
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 # SalCAPA build continuity
+
+## 18 December 2026 — SalCAPA™ v3.295 alert-only image request
+
+PR #1535 at e0192957976d4ecc195b95800fe5130f41959269 links the separately reviewed maintenance source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e to development. Release Branch Guard run 50239333651 passed on creation. Build only from release/v3.295 at that maintenance commit. Its sole parent is the live v3.292 source, 143fa6f9c02b189e7af7249f5e43bac748134dc4. The development version marker is for continuity checks only. Development includes unrelated changes and must never supply this image.
+
+v3294_image_published_held_before_deployment 64e673fde4152885e7394881642a7cfc5230ec14 50237608755 salcapadevb48224acr.azurecr.io/salcapa@sha256:95069d29d1038336271d234cbff94a973402cdeb925a5fe57af8bbb48e772de7
+
+Keep v3.293 and v3.294 separate. Preserve the existing v3.292 application and worker, Wix transfer, assigned reviewer and staff settings. Publication grants no application promotion, access change, paid activation or live test. Marc Duncan owns the next decision. The alert request retains its 18 December 05:32 UTC start and 19 December 05:32 UTC deadline.
 
 ## 18 December 2026 05:56 UTC — SalCAPA™ v3.294 image request
 
