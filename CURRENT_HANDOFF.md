@@ -1,10 +1,10 @@
 ## SALUS-SPEAKER-LEARNING-001 — Speaker improvement checks
 
+The task checker adds evidence and repeat checks across the 15 stages. Use --speaker-event with existing task commands. Test next-use effectiveness within the authorized directory. Wider use requires governed qualification. No proof of universal adoption, external release or reactivation of held work.
+
 ## 18 December 2026 — Automatic learning implementation [SALUS-LEARN-001]
 
 The owner approved the requirement. This change adds continuous improvement to the existing SAL-D155 controls and automatic feedback to the task assurance journal. Verify the generated register and offline regression tests before promotion. After promotion, reconcile active work against private receiving records and retain exceptions. No operational deployment, protected retry, release, archive or hold change follows from this update.
-
-The task checker adds evidence and repeat checks across the 15 stages. Use --speaker-event with existing task commands. Test next-use effectiveness within the authorized directory. Wider use requires governed qualification. No proof of universal adoption, external release or reactivation of held work.
 
 ## 18 December 2026 — SalCAPA™ Discovery Library Add topic backport
 
