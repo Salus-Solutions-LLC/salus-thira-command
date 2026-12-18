@@ -1,3 +1,11 @@
+## 18 December 2026 — Restricted Observation Report alerts in SalCAPA™
+
+Private review candidate for the staffed SalOPS™ Common Operating Picture and SalCAPA™ dashboard. Marc Duncan owns the decision. The 18 December 05:32 UTC request retains its 19 December 05:32 UTC deadline. Keep the earlier intake and release clocks. Marc selected a generic in-app alert for signed-in Salus personnel. Only the existing designated reviewers may enter restricted source review through the notice. No new reviewer, Protected Member disclosure, downstream forwarding, map pin, email rule or operational finding.
+
+The existing v3.292 scheduled collector remains the only Wix reader. All 20 Azure job entries inspected from 00:45 to 05:30 UTC on 18 December succeeded. The approved activation test stays in the review queue and is excluded from notices. A visible authenticated staff window checks the existing database on entry, return and every minute. Display one notice while a qualifying report awaits review. Existing Wix collection is scheduled every 15 minutes. The notice makes no immediate-response promise. If checks fail, show unavailability and retry. Reconcile a missing report with job history and the existing Wix record. Do not resubmit.
+
+Local synthetic checks covered receipt, duplicate delivery, changed and held records, failed audit, role and tenant exclusion, reviewer changes, active session checks, browser focus, service interruption, recovery and mobile layout. Embedded PostgreSQL tested one session. Preserve existing deployment, staff access, worker settings, alerts and rollback controls. Approval covers private review and checks only. Before promotion verify the exact release, protected rollout, effective staff accounts, separation from Protected Members, scheduled receipt and recovery. For rollback restore the previous approved application and preserve all review records and schedules.
+
 ## 17 December 2026 - Knowledge review and staff guidance corrections
 
 The review candidate uses the same extraction decision for a Knowledge preview and its receipt. It preserves the earlier planning bundle and its pinned checks. If an assignment or setting changes while guidance is pending, withhold the response and record the outcome without the response text. Reconcile any reservation missing a final outcome before a repeat request.

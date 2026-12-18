@@ -38,7 +38,7 @@ function setView(v){
   $('#page-title').textContent=viewTitles[v]||v.replace(/\b\w/g,c=>c.toUpperCase());
   $('#page-subtitle').textContent=subtitles[v]||'';
   SalusHome.changed(v);
-  render();
+  return render();
 }
 [...document.querySelectorAll('#nav button')].forEach(b=>b.onclick=()=>setView(b.dataset.view));
 function isProtectedMember(){return workspaceState?.experience==='Protected Member';}
@@ -677,7 +677,10 @@ function wixObservationReview(modal,row,current){
       const confirmed=result?.id===row.id && result.record_key===row.record_key && result.status===expected;
       finish(!confirmed?unknown:decision==='Acknowledge'?'Observation acknowledged for triage.':'Observation closed without triage.');
     }catch{finish(unknown);}
-    finally{pendingWixReviews.delete(row.record_key);}
+    finally{
+      pendingWixReviews.delete(row.record_key);
+      globalThis.SalusObservationAlert?.refresh();
+    }
   };
   modal.append(form);
   if(pendingWixReviews.has(row.record_key)){
@@ -1015,6 +1018,7 @@ function renderIdentity(){
 }
 
 function showLogin(message=''){
+  globalThis.SalusObservationAlert?.stop();
   closePublicMaps();
   window.SalusReview?.reset();
 
@@ -1030,10 +1034,13 @@ function showLogin(message=''){
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
 async function logoutSession(){
-  if(currentView==='discovery')$('#content').replaceChildren();
-  closePublicMaps();
+  globalThis.SalusObservationAlert?.stop();
   window.SalusReview?.reset();
-dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');}
+  if(currentView==='discovery')$('#content').replaceChildren();
+  closePublicMaps();dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});
+  accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';
+  copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');
+}
 
 async function sharedWebLinks(){
   if(isProtectedMember()){
@@ -1204,8 +1211,8 @@ async function decideRestore(id,decision){const reason=prompt(`Document the ${de
 async function executeRestore(backupId,requestId){if(!confirm('Execute this authorized restore? A pre-restore safety backup will be created first.'))return;await api(`/api/admin/backups/${backupId}/restore?restore_request_id=${requestId}`,{method:'POST'});alert('Authorized restore completed.');location.reload();}
 
 async function initialize(){
+  globalThis.SalusObservationAlert?.stop();
   window.SalusReview?.reset();
-
   if(new URLSearchParams(window.location.search).get('view')==='level1a')currentView='level1a';
   try{systemMode=await fetch('/api/system/mode',{cache:'no-store'}).then(r=>r.json());}catch(e){systemMode={auth_mode:'prototype',restore_enabled:false};}
   if(['session','oidc'].includes(systemMode.auth_mode)){
@@ -1215,6 +1222,7 @@ async function initialize(){
   try{workspaceState=await api('/api/salcapa/workspace');applyWorkspaceNavigation();}catch(e){}
   renderIdentity();
   SalusHome.shell(currentView);
+  globalThis.SalusObservationAlert?.start();
   try { await renderAssessmentSelector(); }
   catch { activeAssessmentId=null; }
   render();
