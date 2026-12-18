@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 14 December 2026 23:16 CST
-current_frozen_release: v3.291
-current_frozen_commit: 4018ba0fe87706279695deac0a34299584931e47
+last_verified_at: 18 December 2026 00:34 CST
+current_frozen_release: v3.295
+current_frozen_commit: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
 active_development_branch: development/salcapa-platform
-current_development_head: 4018ba0fe87706279695deac0a34299584931e47
+current_development_head: 154bdef7c6daa8c8fdd6ca2ef88862a7e77c824c
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: staff_work_chats_restricted_observations_and_operations_assignment_scope_v3292
-last_completed_increment: v3291_frozen_image_request_held_pending_operations_scope_repair
-candidate_release: v3.292
-validation_pr: 1502
-validation_branch: codex/staff-work-chats-20261214
-validation_base: development/salcapa-platform
+active_increment: discovery_library_v3296_add_topic_only_backport
+last_completed_increment: v3295_frozen_observation_source_isolated
+candidate_release: v3.296
+validation_pr: 1538
+validation_branch: candidate/discovery-library-v3296-backport
+validation_base: release/v3.292
 validation_head: pending
 validation_gate_state: local_verified_github_pending
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: assessment_linked_operation_access_was_tenant_only
+root_cause: v3294_inherited_held_v3293_source
 repair_head: pending
-repair_summary: check_current_assessment_grants_for_operation_reads_and_decisions
-genuine_blockers: v3291_held_v3292_source_approval_promotion_and_account_verification_pending
-next_authorized_step: check_combined_revision_before_exact_review_and_freeze
-deployed_demo_release: v3.290
-deployed_demo_state: v3290_app_knowledge_worker_scan_worker_and_wix_transfer_verified
+repair_summary: backport_only_discovery_library_add_topic_to_serving_v3292_source
+genuine_blockers: v3294_superseded_v3295_separate_image_request_v3296_source_and_recovery_pending
+next_authorized_step: verify_exact_v3296_source_checks_before_release_freeze
+deployed_demo_release: v3.292
+deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 # SalCAPA build continuity
+
+## 18 December 2026 00:34 CST — Discovery Library Add topic-only v3.296 candidate
+
+Review [PR #1538](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1538) directly against the serving v3.292 source. v3.294 included inherited v3.293 changes and remains held. The v3.295 Observation Report alert freeze is separate. This source draft records current deployment evidence and leaves the approved live activation unchanged. Require the exact source checks before freezing, then obtain an immutable image and independent recovery acceptance before live promotion.
 
 ## 14 December 2026 23:16 CST — SalCAPA™ v3.292 assignment repair, work chats and restricted observation review
 
