@@ -2,7 +2,7 @@
 
 ## 18 December 2026 — Automatic learning and continuous improvement in research [SALUS-RESEARCH-LEARNING-001]
 
-Marc directed automatic learning and continuous improvement across every Library function and all Salus research. Effective upon governed promotion, apply SALUS-KD-AUTO-LEARN-001 without changing its pause and extend SAL-D025, SAL-D127 and SAL-D155 to require automatic retrieval and reuse, evidence capture, comparative testing, correction, rollback and verification on subsequent use. Apply the Charter and linked research standards to scheduled and unscheduled work. Use existing records. Preserve human qualification, Protected Member segregation and separate approval for controlled changes. No expansion of SAL-D140 or production authority.
+Marc directed automatic learning and continuous improvement across every Library function and all Salus research. Effective upon governed promotion, apply SALUS-LEARN-001 and SALUS-KD-AUTO-LEARN-001 under SAL-D025, SAL-D127 and SAL-D155 without changing the program pause to require automatic retrieval and reuse, evidence capture, comparative testing, correction, rollback and verification on subsequent use. Apply the Charter and linked research standards to scheduled and unscheduled work. Use existing records. Preserve human qualification, Protected Member segregation and separate approval for controlled changes. No expansion of SAL-D140 or production authority.
 
 ## 17 December 2026 — Public website design and common dashboard [SALUS-WIX-UX17]
 
@@ -446,3 +446,7 @@ Marc directed automatic learning throughout speaker work. Upon governed promotio
 
 Marc explicitly directed this Work chat to document automatic learning and improvement as a standing requirement across the entire Salus Knowledge & Discovery Program and keep it paused until the SalCAPA rollout is finished or he asks for restart. Apply the Charter section `SALUS-KD-AUTO-LEARN-001` alongside SAL-D025, SAL-D127, SAL-D141 and SAL-D155. Scope covers all program components and governed evidence/feedback-to-improvement loops; consequential human controls and Member isolation remain. Owner direction is approved by this request; this exact repository amendment is a documentation candidate until checked, protected promotion. It proves no implementation, deployment, effective learning or completed SalCAPA rollout. Preserve the pause and do not reactivate scheduled work.
 
+
+## 18 December 2026 — Automatic learning across Salus work [SALUS-LEARN-001]
+
+The owner approved automatic learning and continuous improvement across all active Salus chats and projects. Extend SAL-D155 with comparable journal observations, tested corrections and verified reuse. Preserve existing controls and project isolation. Activation requires governed promotion. Each workstream must demonstrate use separately.

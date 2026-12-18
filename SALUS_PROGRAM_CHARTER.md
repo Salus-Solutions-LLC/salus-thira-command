@@ -422,7 +422,7 @@ The learning loop is: capture source-bound observations and results; generalize 
 
 ### Automatic learning and continuous improvement in research [SALUS-RESEARCH-LEARNING-001]
 
-This section applies SALUS-KD-AUTO-LEARN-001 to the entire Library and extends its requirements to all Salus research. Respect the Knowledge & Discovery pause before taking any action. Resume affected work only after verified SalCAPA rollout completion or Marc’s explicit restart, as recorded under that control. This amendment does not restart work or enable monitoring.
+Apply SALUS-LEARN-001 and SALUS-KD-AUTO-LEARN-001 through the existing task assurance journal and research records. This section specifies their use across the Library and all research. Respect the Knowledge & Discovery pause before taking any action. Resume affected work only after verified SalCAPA rollout completion or Marc’s explicit restart, as recorded under that control. This amendment does not restart work or enable monitoring.
 
 Salus shall automatically learn from results and continuously improve every function of the Salus Intelligence & Research Library and every Salus research activity. This duty applies without a separate request across all products, services, disciplines, countries, languages, formats, chats and projects. It covers staff, assistants and authorized automated work, including brief inquiries, one-time and scheduled searches, white papers, assessments, investigations, protection planning and follow-up after delivery.
 
@@ -1436,3 +1436,13 @@ Consequential changes to approved methods, findings, recommendations, risk accep
 
 **Pause remains in force.** Keep this program's build, implementation, research workflows and scheduled follow-ups paused until the SalCAPA rollout is verified finished in the governing rollout records, or Marc explicitly requests a restart. Record the satisfied resumption condition and authorized next action before resuming; elapsed time, a component release, partial rollout success or this documentation update does not establish rollout completion. Do not enable monitoring or schedules to detect that condition through this amendment. The pause does not pause the SalCAPA rollout itself or supersede separately recorded, unrelated rollout authority. This administrative recording is the only newly authorized action; it is not a restart.
 
+
+## Automatic learning and continuous improvement under SAL-D155 [SALUS-LEARN-001]
+
+Every active Salus chat and project must learn from successful work, mistakes, near misses, delays and failed corrections. Apply this rule to intake, research, recovery, analysis, production, review, delivery, maintenance and handoff. Keep the original clock, owner, holds and acceptance criteria. The assistant owns routine checks. Preserve the existing task record and governed lesson and methodology queue.
+
+At startup and resumption, retrieve applicable approved lessons, confirm their scope and version, and apply authorized preventive checks. At each verification, automatically compare the current observation with the same task, authority version and stage in the verified journal. Identify new, repeated, returned and no longer observed issues. Record the evidence, cause or uncertainty, corrective action, accountable owner and next test. A repeated observation may describe one unresolved incident. Stop ineffective retries and identify the changed condition needed to resume. Record coverage gaps when automation cannot run.
+
+Test a routine correction against the original defect and an adverse case. Retain the result and compare outcomes in the next applicable task. Reopen failures and retire or reverse ineffective guidance through change control. Share only qualified, de-identified lessons with provenance, limits and review disposition. Never automatically execute recorded text, change permissions, repeat protected actions, promote sources, authorize releases or waive a gate. Consequential changes require the existing human approval and release process.
+
+At handoff and closeout reconcile the current private inventory of chats and projects to their task records. Verify actual retrieval, application and retest evidence for each applicable workstream, with an owner and next action for every exception. Preserve holds and mark unobserved coverage open. Report policy adoption, technical availability and demonstrated use separately.

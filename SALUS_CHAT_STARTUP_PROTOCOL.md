@@ -64,7 +64,7 @@ Use `proposals/assessment_delivery_templates/build_candidates.py` and its `propo
 
 ## Research learning checklist [SALUS-RESEARCH-LEARNING-001]
 
-Check authority and holds first, including SALUS-KD-AUTO-LEARN-001. For every authorized Library or research task, perform these checks without waiting for a prompt. Use the same task record and preserve the original deadline and holds.
+Check authority and holds first, including SALUS-KD-AUTO-LEARN-001. For every authorized Library or research task, perform these checks without waiting for a prompt. Inspect SALUS-LEARN-001 journal feedback in the same task record and preserve the original deadline and holds.
 
 - [ ] At entry or resumption, recover the last verified evidence, open gaps and applicable approved lessons. Record their application or exclusion.
 - [ ] During work, capture corrections, failures, contrary evidence and feedback. Trace affected outputs, test permitted improvements and record results or the reason a test remains open.
@@ -403,3 +403,7 @@ Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in `SALUS_PROGRAM_CHARTER.md` for ever
 
 At any entry or proposed resumption of this program, read the Charter requirement `SALUS-KD-AUTO-LEARN-001`, the current handoff and the actual SalCAPA rollout acceptance record. Preserve the explicit pause until verified rollout completion or Marc's explicit restart; do not infer either from a documentation request or partial rollout. Do not enable follow-ups or monitoring through this requirement. After authorized resumption, apply the learning loop across every component, reuse existing governed records and test actual improvement. Keep evidence capture, candidate qualification, approved change, implementation, deployment and verified outcome distinct. Retain privacy, rights, costs, version/rollback history and consequential human-review gates.
 
+
+## Automatic learning at startup and handoff [SALUS-LEARN-001]
+
+Consult SAL-D155 and SALUS-LEARN-001 in the current Charter. Reuse the existing private task and journal. Check the latest applicable approved lesson, its evidence and limitations before work. Run the assurance verifier at progress, handoff and closeout. Inspect the latest journal learning entry, test the correction and record its outcome. If the runtime or record is unavailable, record the exception, responsible owner and resumption condition. Verify cross-project reuse from the receiving record.
