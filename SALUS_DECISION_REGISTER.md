@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 17 December 2026 — Public website design and common dashboard [SALUS-WIX-UX17]
+
+The owner approved publication of the reviewed Wix design and directed continued use of existing photography, video and recordings. The public site starts with the visitor's concern. Protection Advisor is optional. The member entry point is SalCAPA™. SalOPS™ supports operations within SalCAPA™ and includes the Common Operating Picture. Preserve the existing artwork, audio players, video destinations, service content and contact paths. This decision does not authorize public access to private workspaces or operational positions, a new commercial offer, billing or a SalCAPA™ software deployment.
+
 ## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
 
 The owner directed permanent preservation of pinned chats and verified continuity before any individual archive on 16 December 2026. Apply the Charter checks across all Salus projects. Require demonstrated retrieval, reuse and accountable transfer of every open task. Preserve the original SAL-D155 clock and every approval boundary. Keep evidence private. Approval of this rule does not certify an individual archive.
