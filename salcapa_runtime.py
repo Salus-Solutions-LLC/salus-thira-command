@@ -37,6 +37,7 @@ from salthira_material_evidence_routing import register_salthira_material_eviden
 from salcapa_demo_fixtures import register_demo_fixture_contract
 from salcapa_demo_evaluator import register_demo_evaluator
 from mission_map import register_mission_map
+from salcapa_discovery import register_discovery
 from salcapa_analytical_actions import register_analytical_actions
 try:
     from salops_plan_assembly import register_salops_plan_assembly
@@ -83,9 +84,10 @@ register_salthira_material_evidence_routing(core.app, core.__dict__)
 register_demo_fixture_contract(core)
 register_demo_evaluator(core)
 register_mission_map(core.app, core.__dict__)
+register_discovery(core)
 register_analytical_actions(core.app, core.__dict__)
 
-SALCAPA_RELEASE_VERSION = "3.292"
+SALCAPA_RELEASE_VERSION = "3.296"
 core.app.state.salcapa_release_version = SALCAPA_RELEASE_VERSION
 
 _base_production_readiness = core.production_readiness
