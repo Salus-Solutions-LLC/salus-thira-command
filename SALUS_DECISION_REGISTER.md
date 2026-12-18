@@ -435,3 +435,8 @@ The assessment-specific checklist, startup form, required guide and all seven bu
 ## 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]
 
 Marc directed enterprise application across all Salus chats and projects. On governed promotion, apply the Charter’s 15-step framework to speaker work. Document client research first and customer and participant research second before proposal drafting. Preserve existing task evidence, deadlines, review, confidentiality, hold and approval controls. Repository coverage does not demonstrate execution in individual chats.
+
+
+## SALUS-SPEAKER-LEARNING-001 — Continuous speaker improvement
+
+Marc directed automatic learning throughout speaker work. Upon governed promotion add stage-specific evidence and automatic retests in the task checker. Preserve SAL-D025 qualification and SAL-D155 continuity. Local stage signals have no independent authority to change policy or disclose client material.

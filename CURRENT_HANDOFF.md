@@ -1,10 +1,14 @@
 ## 18 December 2026 — Research learning requirement [SALUS-RESEARCH-LEARNING-001]
 
-Charter amendment work began at 08:59 Central on 18 December. Track 19 December 08:59 Central as the 24-hour limit for this amendment. Preserve any earlier controlling deadline. Base 53b86d8dd7cd7cc6351e185372bfc6ea1689515b. Proposed policy covers every Library function and all research. The existing weekly automation is active. Its configuration alone does not demonstrate adoption elsewhere.
+Charter amendment work began at 08:59 Central on 18 December. Track 19 December 08:59 Central as the 24-hour limit for this amendment. Preserve any earlier controlling deadline. Base 59996372d69c06d3e020d115619e7e48b1bdeb78. Proposed policy covers every Library function and all research. The existing weekly automation is active. Its configuration alone does not demonstrate adoption elsewhere.
 
 The task owner verified a bounded SCN retrieval example against 575 records. A pointer-only filter missed 46 index leads. Matching both statuses returned 135 distinct leads, including 89 pointers, without selecting any of the 440 page or link records. Reversing input and appending 20 duplicate rows preserved the same ID set. This checks classification only. Source quality and field performance remain unverified.
 
 Require current checks and Marc's exact revision approval for this policy change outside SAL-D140. After merge verify the authoritative records, then check the next scheduled run and an unscheduled research task for recorded reuse, measured results, exceptions and next action. Keep existing holds. No production, reader, model, connector or release change.
+
+## SALUS-SPEAKER-LEARNING-001 — Speaker improvement checks
+
+The task checker adds evidence and repeat checks across the 15 stages. Use --speaker-event with existing task commands. Test next-use effectiveness within the authorized directory. Wider use requires governed qualification. No proof of universal adoption, external release or reactivation of held work.
 
 ## 18 December 2026 — SalCAPA™ Discovery Library Add topic backport
 
