@@ -1,3 +1,7 @@
+## 18 December 2026 — Program and newsletter module candidate
+
+Generic modules only. No runtime registration or navigation changes in this review. No live sending, deployment, or external schedule control. Staff profiles, reviewed ideas, calendar, acquisition receipts, issue assembly, sandboxed preview, approved unsent email export and outcome history. Six isolated checks including Bcc-only envelope validation passed with synthetic records, plus desktop and mobile program checks using a stub shell. Before integration, review the application shell separately, validate PostgreSQL schema, signed-in navigation, source providers, approved scheduler and email-client behavior. The optional tenant job is disabled by default. Preserve existing release holds and current serving baseline. No recipients or private configuration included.
+
 ## 18 December 2026 — SalCAPA™ Discovery Library Add topic backport
 
 Marc approved the exact successor source after the required checks in [PR #1538](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1538). Candidate v3.296 at `2a736bf676a48dd59ab281a8bc858441fb18713a` is based directly on serving v3.292 at `143fa6f9c02b189e7af7249f5e43bac748134dc4`. The candidate updates two continuity records and includes 11 feature and test files. The backport excludes the held staff-account and public-map source inherited by v3.294 and the separate v3.295 Observation Report alert. This reconciliation adds the backport to development history while preserving the development runtime and unrelated work.
