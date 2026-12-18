@@ -4,6 +4,10 @@
 
 **Authority:** SAL-D120–SAL-D124 and SAL-D127, Marc's 2–3 November 2026 directions. **Handling:** Salus Internal Confidential. **Scope:** source discovery, weekly and work-triggered expansion, worldwide endpoint registration, pre-review candidate collection and research support across authorized Salus strategy, methods, assessments, services, Protection Advisor, SalINTEL™, SalTHIRA™, SalOPS™, SalCAPA™, reports, operations and governed learning. This library is a member-neutral navigation, applicability and candidate-handling standard. It is not proof that a source was searched, a linked page was read, a finding was verified, a monitor was deployed or a Protected Member report was released.
 
+## Continuous improvement across the Library [SALUS-RESEARCH-LEARNING-001]
+
+Subject to the SALUS-KD-AUTO-LEARN-001 pause, apply the Charter research learning requirement to every Library function, including manual intake, connector operations, source monitoring, retrieval, use, review and retirement. At each run and work-triggered update, reconcile open IDs, corrections and prior tests against the current register. Test retrieval with relevant results and near misses. Distinguish aliases, editions, partial access and contrary evidence. Record verified changes, failures, counts, coverage gaps and next tests in existing records. Preserve the full weekly search and all qualification and merge controls. Route policy or system changes separately.
+
 ## Required use
 
 For every material question, assessment, inquiry or work item, screen this library and its current source families for relevance. Record each family as **searched**, **search pending**, **access blocked**, **excluded with reason** or **not applicable with reason** in the source index or research ledger. Search applicable sources deeply enough to support the authorized decision and follow material subpages, linked records, attachments, datasets, revisions, cited authorities and contrary evidence under SAL-D065–SAL-D070. Do not query every service mechanically when it cannot affect the decision, and do not call the work complete merely because every family received a status.
