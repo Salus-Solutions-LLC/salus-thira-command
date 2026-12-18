@@ -158,14 +158,7 @@ def main() -> None:
                 and build["root_cause"] == "v3.186_abandoned_before_publication_after_release_identity_mismatch"
                 and build["failed_workflows"] == "v3.186_image_publication_failed_release_identity"
             )
-            combined_v3298 = (
-                frozen == (3, 296)
-                and candidate == (3, 298)
-                and build["current_frozen_commit"] == "2a736bf676a48dd59ab281a8bc858441fb18713a"
-                and build["root_cause"] == "v3.297_reserved_for_separate_security_demo"
-                and version(values["deployed_release"]) == (3, 292)
-            )
-            assert candidate in {frozen, (frozen[0], frozen[1] + 1)} or abandoned_gap or failed_job_rollout or failed_release_identity or combined_v3298
+            assert candidate in {frozen, (frozen[0], frozen[1] + 1)} or abandoned_gap or failed_job_rollout or failed_release_identity
             if candidate != frozen and not abandoned_gap and not failed_job_rollout and not failed_release_identity:
                 # A new source candidate does not supersede a held frozen image
                 # until its own freeze, publication and acceptance are proved.
@@ -234,6 +227,18 @@ def main() -> None:
             and values["promotion_readiness"] == "not_ready"
             and "v3277_held_image_withheld" in build["genuine_blockers"]
         )
+        held_learning_source_candidate = (
+            values["promotion_candidate"] == "v3.295"
+            and values["promotion_candidate_image_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+            and values["promotion_candidate_image_digest"] == "sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
+            and build["current_frozen_release"] == "v3.299"
+            and build["current_frozen_commit"] == "9c88557e53660856383cb032a2e581dcffd53397"
+            and build["candidate_release"] == "v3.300"
+            and build["validation_base"] == "release/v3.299"
+            and build["validation_branch"] == "candidate/material-review-learning-v3300"
+            and "v3299_held_before_publication" in build["genuine_blockers"]
+        )
+        held_source_candidate = held_source_candidate or held_learning_source_candidate
         held_image_request = (
             values["promotion_candidate"] == "v3.276"
             and values["promotion_candidate_image_commit"] == "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
@@ -245,11 +250,18 @@ def main() -> None:
             and values["promotion_readiness"] == "not_ready"
             and "v3277_held" in build["genuine_blockers"]
         )
-        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request
-        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request:
+        parallel_v3298_publication = (
+            values["promotion_candidate"] == "v3.295"
+            and values["promotion_candidate_image_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+            and values["promotion_candidate_image_digest"] == "sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.298"
+            and build["current_frozen_commit"] == "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"
+        )
+        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_v3298_publication
+        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request and not parallel_v3298_publication:
             assert build["validation_pr"] == "pending"
             assert build["validation_gate_state"] == "controlled_validation_in_progress"
-        if not held_source_candidate and not held_image_request:
+        if not held_source_candidate and not held_image_request and not parallel_v3298_publication:
             assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
         assert values["promotion_candidate_image_acceptance"] == "immutable_image_published_not_deployed"
         assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
@@ -259,10 +271,20 @@ def main() -> None:
         assert publication["operation"] == "publish_image"
         assert application["operation"] == "deploy_application"
         assert publication["target_environment"] == application["target_environment"] == "dev"
-        if held_image_request:
+        if held_learning_source_candidate:
+            assert publication["source_release"] == "release/v3.298"
+            assert publication["source_commit"] == "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"
+            assert application["source_release"] == "release/v3.295"
+            assert application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif held_image_request:
             assert publication["source_release"] == "release/v3.278"
             assert publication["source_commit"] == build["current_frozen_commit"]
             assert application["source_release"] == "release/v3.276"
+            assert application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif parallel_v3298_publication:
+            assert publication["source_release"] == "release/v3.298"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert application["source_release"] == "release/v3.295"
             assert application["source_commit"] == values["promotion_candidate_image_commit"]
         else:
             assert publication["source_release"] == application["source_release"] == "release/" + values["promotion_candidate"]
