@@ -25,12 +25,11 @@ window.SalusObservationAlert = (() => {
     // A role or reviewer assignment can change while the list or a dialog is open.
     if(currentView!=='salintel')return;
     const items=document.querySelectorAll('#content [data-review-observation][aria-label*="OBS-WX-"]');
-    if(items.length){
+    if(document.querySelector('#observation-review[data-wix-observation="true"]'))
       dismissObservationReview();
-      for(const item of items)item.closest('tr')?.remove();
-      for(const id of ['pending-wix-title','wix-follow-up-title'])
-        document.getElementById(id)?.closest('section')?.remove();
-    }
+    for(const item of items)item.closest('tr')?.remove();
+    for(const id of ['pending-wix-title','wix-follow-up-title'])
+      document.getElementById(id)?.closest('section')?.remove();
   }
   function display(key,title,note,label,action){
     if(key===rendered)return;
@@ -68,10 +67,11 @@ window.SalusObservationAlert = (() => {
     }
   }
   function unavailable(){
+    loseAccess();
     display('offline','Observation alerts unavailable','Checking again in one minute.','Check now',refresh);
   }
   async function refresh(){
-    if(!eligible()){stop();return}
+    if(!eligible()){loseAccess();stop();return}
     if(document.hidden){clear();return}
     clearTimeout(timer);
     controller?.abort();
@@ -80,6 +80,7 @@ window.SalusObservationAlert = (() => {
     const limit=setTimeout(()=>request.abort(),10000);
     try{
       const response=await fetch('/api/salcapa/observation-alert',{
+        headers:currentView==='salintel'?{'X-Salus-Review-Check':'1'}:{},
         credentials:'same-origin',cache:'no-store',redirect:'error',signal:request.signal
       });
       if(check!==generation)return;
@@ -87,13 +88,17 @@ window.SalusObservationAlert = (() => {
       if(!response.ok)throw Error();
       const data=await response.json();
       if(check!==generation || document.hidden)return;
-      if(!eligible()){stop();return}
+      if(!eligible()){loseAccess();stop();return}
+      const review=data?.review===true && workspaceState.can_coordinate===true &&
+        currentRole!=='Auditor' && ['Restricted','Sensitive','Highly Sensitive'].includes(session.clearance);
+      if(!review)loseAccess();
+      else for(const item of document.querySelectorAll('#content [data-wix-paused]')){
+        item.style.removeProperty('display');
+        item.removeAttribute('data-wix-paused');
+      }
       if(data?.pending===false){rendered='';host.replaceChildren();return}
       if(data?.pending!==true || typeof data.review!=='boolean' ||
           typeof data.revision!=='string' || !/^[a-f0-9]{24}$/.test(data.revision))throw Error();
-      const review=data.review && workspaceState.can_coordinate===true &&
-        currentRole!=='Auditor' && ['Restricted','Sensitive','Highly Sensitive'].includes(session.clearance);
-      if(!review)loseAccess();
       display(data.revision+String(review),'Observation report received',
         'Unverified · Awaiting restricted review',review?'Open review queue':'Open SalOPS™ COP',
         review?openQueue:()=>setView('common_operating_picture'));
@@ -108,7 +113,20 @@ window.SalusObservationAlert = (() => {
     }
   }
   function start(){stop();session=accessState;refresh()}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();else if(session)refresh()});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden){if(session)refresh();return}
+    clear();
+    // Keep unfinished work out of view until the returning tab has confirmed access.
+    if(currentView!=='salintel')return;
+    for(const node of document.querySelectorAll(
+      '#observation-review[data-wix-observation="true"],#pending-wix-title,#wix-follow-up-title,'+
+      '#content [data-review-observation][aria-label*="OBS-WX-"]')){
+      const item=node.closest('dialog,tr,section');
+      if(!item || item.style.display)continue;
+      item.setAttribute('data-wix-paused','');
+      item.style.display='none';
+    }
+  });
   window.addEventListener('pagehide',clear);
   window.addEventListener('pageshow',e=>{if(e.persisted && session)refresh()});
   return {start,stop,refresh};

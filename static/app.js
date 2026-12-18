@@ -616,6 +616,8 @@ async function readObservation(item){
   const session=accessState, space=workspaceState;
   const modal=document.createElement('dialog');
   modal.id='observation-review';
+  if(item.intake_type==='Wix' || item.record_key?.startsWith('OBS-WX-'))
+    modal.setAttribute('data-wix-observation','true');
   modal.setAttribute('aria-labelledby','observation-review-title');
   modal.style.cssText='width:min(42rem,94vw);max-height:85vh;box-sizing:border-box;overflow:auto;overflow-wrap:anywhere;color:#123e60;background:white;border:1px solid #8ba9bc;border-radius:10px;padding:1.25rem;box-shadow:0 10px 40px #112e4450';
   modal.innerHTML='<div class="section-title"><h2 id="observation-review-title">Observation details</h2><button class="btn secondary" type="button" autofocus>Close</button></div>'+
