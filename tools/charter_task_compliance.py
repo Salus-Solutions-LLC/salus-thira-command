@@ -255,11 +255,14 @@ def record_speaker_signal(task, path, result):
                 raise ValueError('speaker signal conflict')
 
 
-def new_task(catalog, task_id, objective, task_type='unclassified', *, priorities=()):
+def new_task(catalog, task_id, objective, task_type='unclassified', *, priorities=(),
+             learning_functions=()):
     if not task_id.strip() or not objective.strip():
         raise ValueError('task identity and objective required')
+    functions = learning.function_ids(learning_functions)
     return {'schema_version': VERSION, 'task_id': task_id, 'objective': objective,
-            'prevention': learning.plan(catalog, priorities), 'feedback': [],
+            'learning_functions': functions,
+            'prevention': learning.plan(catalog, priorities, functions), 'feedback': [],
             'task_type': task_type, 'started_at': datetime.now(timezone.utc).isoformat(),
             **({'assessment_research': {}} if task_type == 'assessment' else {}),
             'prevention_review': prevention_review(catalog),
@@ -456,7 +459,7 @@ def entry_bindings(task, verified):
 def prevention(task, catalog):
     current = task.get('prevention', {})
     priorities = current.get('priority', []) if current.get('authority') == catalog['register_sha256'] else []
-    return learning.plan(catalog, priorities)
+    return learning.plan(catalog, priorities, task.get('learning_functions', []))
 
 
 def make_entry_checkpoint(root, catalog, task, evidence_root, now=None):
@@ -702,6 +705,7 @@ def check(root, catalog, task, evidence_root, now=None, *, journal_path=None):
             if prior.get(cid, {}).get('retest_key') not in retests.get(cid, []):
                 fail(code)
     return {'schema_version': VERSION, 'task_id': task.get('task_id'),
+            'learning_functions': learning.function_ids(task.get('learning_functions', [])),
             'prevention': prevention(task, catalog), 'feedback': observations,
             'retest_keys': retests, 'journal_head': head,
             'checked_at': now.isoformat(), 'register_sha256': catalog.get('register_sha256'),
@@ -737,14 +741,24 @@ def save(path, value, exclusive=False):
         raise OSError('durable readback failed')
 
 
-def reconcile(task, catalog, *, priorities=None):
+def reconcile(task, catalog, *, priorities=None, learning_functions=None):
     """Preserve prior applicability/proof; reopen all checks after authority drift."""
     # Reconciliation of an older open task starts its new ledger empty.
     result = dict(task)
     result.setdefault('feedback', [])
     result.setdefault('prevention_review', prevention_review(catalog))
-    result['prevention'] = (prevention(task, catalog) if priorities is None
-                            else learning.plan(catalog, priorities))
+    current_functions = learning.function_ids(result.get('learning_functions', []))
+    if learning_functions:
+        requested = learning.function_ids(learning_functions)
+        if current_functions and current_functions != requested:
+            raise ValueError('learning functions do not match the existing task')
+        current_functions = requested
+    result['learning_functions'] = current_functions
+    if priorities is None:
+        current = task.get('prevention', {})
+        priorities = (current.get('priority', [])
+                      if current.get('authority') == catalog['register_sha256'] else [])
+    result['prevention'] = learning.plan(catalog, priorities, current_functions)
     result.setdefault('review_passes', [])
     if task.get('task_type') == 'assessment':
         result.setdefault('assessment_research', {})
@@ -912,6 +926,8 @@ def main(argv=None):
     parser.add_argument('--objective')
     parser.add_argument('--speaker-event', action='store_true', help='Apply all 15 speaker checks, including for a presentation or revision with a generic title.')
     parser.add_argument('--task-type', choices=['assessment', 'other'])
+    parser.add_argument('--learning-function', action='append', default=[],
+                        help='Explicit non-sensitive function tag for separate learning evidence.')
     parser.add_argument('--evidence-root', type=Path)
     parser.add_argument('--receipt', type=Path)
     parser.add_argument('--journal', type=Path)
@@ -932,12 +948,14 @@ def main(argv=None):
             if args.command == 'init':
                 cache = learning.cache_path(args, args.task_type or 'unclassified')
                 task = new_task(catalog, args.task_id, args.objective, args.task_type or 'unclassified',
-                                priorities=learning.priorities(cache, catalog))
+                                priorities=learning.priorities(cache, catalog),
+                                learning_functions=args.learning_function)
             else:
                 task = load(args.task)
                 cache = learning.cache_path(args, task.get('task_type', 'unclassified'))
                 task = reconcile(task, catalog, priorities=(
-                    learning.priorities(cache, catalog) if cache else None))
+                    learning.priorities(cache, catalog) if cache else None),
+                    learning_functions=args.learning_function)
             prepare_speaker(task, args.task, args.speaker_event)
             save(args.task, task, exclusive=args.command == 'init')
         else:

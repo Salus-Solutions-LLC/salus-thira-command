@@ -50,7 +50,7 @@
     "SALUS_WHITE_PAPER_LEARNING_AND_24H_STANDARD.md": "cc122d131e377f22dafa87f8801937058bf0483f4e9df70f84b0abe39b3dc6b9",
     "Salus_Knowledge_and_Records_Architecture.md": "f8a73392a0183fdb823681b00b37e170b7eae0e9bbe01591d4ecd1c4008133a1",
     "docs/AZURE_DEFENDER_STORAGE_SCANNER.md": "ad38b2ad10f49d5b2d1d51c5dbb5ccfba309bc5b714c80ef83274b5ab1ac8f32",
-    "docs/charter-task-compliance.md": "e558556ad58b0964a2e7264ff03234dde2009050ffcf8c813a43d8fab0550c2d",
+    "docs/charter-task-compliance.md": "49faab72184781962c7b6fa2a2eb27001113d283fb21f19901d33cb622ff9241",
     "docs/package_quote_authorization_contract.md": "fc9e9d11e3f07afb2857793608aeceae2e13316db9416c9797b3a48242d24410",
     "docs/persistent-assessment-worker.md": "601dc1a7e598b20b417fcaeeccd88776fee7ccca7b537738cf7ae020eecbe87f",
     "docs/private-knowledge-source-manifest-20261123.md": "720ff79ab4a5ed07722deed17b041dc6173fb9bea252cd1bd3a4c84bf0223d15",
@@ -434553,9 +434553,17 @@
       "decision_ids": []
     },
     {
-      "id": "REQ-0f8ada98ba8e015a6435c8e2",
+      "id": "REQ-7b468157fe4ac53beeb9ed25",
       "source": "docs/charter-task-compliance.md",
       "line": 219,
+      "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints",
+      "text_sha256": "52cc6c9fac9f45ecc1e5ac41810d915f83dad337e34bc8e3f3fb93a9279329a4",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-0f8ada98ba8e015a6435c8e2",
+      "source": "docs/charter-task-compliance.md",
+      "line": 221,
       "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints / Optional reuse inside one authorized scope",
       "text_sha256": "2577cd745efd8a67c53dff8a1f0d3728869c920da56f23866143f11203e7c6f1",
       "decision_ids": []
@@ -434563,7 +434571,7 @@
     {
       "id": "REQ-aa23dc57278d7c6cd6b9ce25",
       "source": "docs/charter-task-compliance.md",
-      "line": 221,
+      "line": 223,
       "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints / Optional reuse inside one authorized scope",
       "text_sha256": "41159d491e7336aecb91e423275efcfaa4291823cf59c29b1f4fd961ebba666c",
       "decision_ids": []
@@ -434571,7 +434579,7 @@
     {
       "id": "REQ-92b81f72255fea6938e6c194",
       "source": "docs/charter-task-compliance.md",
-      "line": 223,
+      "line": 225,
       "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints / Optional reuse inside one authorized scope",
       "text_sha256": "3745d75b9fa4166b7a09e7b22e917129ed5d10fd56d37d4ed161768ea8056536",
       "decision_ids": []
@@ -434579,7 +434587,7 @@
     {
       "id": "REQ-0a1f06837c62cdadd5f1b365",
       "source": "docs/charter-task-compliance.md",
-      "line": 225,
+      "line": 227,
       "section": "Every-task compliance assurance runbook / Automatic learning at existing checkpoints / Optional reuse inside one authorized scope",
       "text_sha256": "311efb68a5bfe56d0186c493bc583581d970c8652d0f4711b4582a493ca21491",
       "decision_ids": []
@@ -441920,5 +441928,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "aee1e8d16d1969797b770fa16786ee5a9698a50842db82cc00006e5b4e0315b0"
+  "register_sha256": "53cfcec58986fcd4189366275c2e18fd079b965abaa2f2104818c6209f8818f5"
 }

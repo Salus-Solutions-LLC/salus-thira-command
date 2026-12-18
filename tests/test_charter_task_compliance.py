@@ -863,6 +863,66 @@ class ComplianceGateTests(unittest.TestCase):
                 self.task['feedback'] = refs
                 self.rejects('FEEDBACK_INVALID')
 
+    def test_each_declared_function_learns_separately(self):
+        ledger = self.base / 'journal.json'
+        self.task['learning_functions'] = ['executive_overview', 'llm_program',
+                                           'evidence_compliance', 'security_countershift']
+        self.task['prevention'] = gate.learning.plan(
+            self.catalog, functions=self.task['learning_functions'])
+        self.add_evidence('llm-problem', {'task_id': self.task['task_id'],
+            'function_id': 'llm_program', 'stage': 'approval', 'outcome': 'problem',
+            'basis': 'The fictional provider lacked approved spending authority.'})
+        self.add_evidence('evidence-worked', {'task_id': self.task['task_id'],
+            'function_id': 'evidence_compliance', 'stage': 'approval', 'outcome': 'worked',
+            'basis': 'The fictional receipt matched its source.'})
+        self.task['feedback'] = ['llm-problem', 'evidence-worked']
+        result = self.result()
+        summary = gate.journal(ledger, result)
+        self.assertEqual(summary['by_function']['llm_program']['effect'], 'problem_observed')
+        self.assertEqual(summary['by_function']['evidence_compliance']['effect'], 'worked_observed')
+        self.assertEqual(summary['by_function']['executive_overview']['effect'], 'not_measured')
+        self.assertEqual(summary['by_function']['security_countershift']['effect'], 'not_measured')
+        self.assertEqual(summary['by_function']['llm_program']['focus'], ['approval'])
+        self.assertEqual(summary['by_function']['evidence_compliance']['focus'], ['approval'])
+        self.assertEqual([row['id'] for row in result['prevention']['functions']],
+                         self.task['learning_functions'])
+        self.assertNotEqual(summary['by_function']['llm_program'],
+                            summary['by_function']['evidence_compliance'])
+        self.add_evidence('llm-worked', {'task_id': self.task['task_id'],
+            'function_id': 'llm_program', 'stage': 'approval', 'outcome': 'worked',
+            'basis': 'A separate fictional provider check passed.'})
+        self.task['feedback'].append('llm-worked')
+        later = gate.journal(ledger, self.result())
+        self.assertEqual(later['by_function']['llm_program']['effect'], 'problem_observed')
+        self.assertEqual(later['by_function']['llm_program']['next_use']['approval'],
+                         'problem_observed')
+
+    def test_function_feedback_must_match_declared_scope(self):
+        self.task['learning_functions'] = ['llm_program']
+        self.task['prevention'] = gate.learning.plan(
+            self.catalog, functions=self.task['learning_functions'])
+        base = {'task_id': self.task['task_id'], 'stage': 'approval', 'outcome': 'worked',
+                'basis': 'Fictional approval remained closed.'}
+        self.task['feedback'] = ['observation']
+        for changed in ({}, {'function_id': 'security_countershift'},
+                        {'function_id': 'LLM Program'}):
+            with self.subTest(changed=changed):
+                self.add_evidence('observation', {**base, **changed})
+                self.rejects('FEEDBACK_INVALID')
+        self.add_evidence('observation', {**base, 'function_id': 'llm_program'})
+        self.assertEqual(self.result()['result'], 'verified_record')
+
+    def test_function_configuration_is_explicit_and_stable(self):
+        self.assertRaises(ValueError, gate.learning.function_ids, ['good', 'good'])
+        self.assertRaises(ValueError, gate.learning.function_ids, ['private member name'])
+        configured = gate.new_task(self.catalog, 'FUNCTIONS', 'Fixture', 'other',
+                                   learning_functions=['llm_program'])
+        self.assertEqual(configured['learning_functions'], ['llm_program'])
+        self.assertEqual(gate.reconcile(configured, self.catalog,
+            learning_functions=['llm_program'])['learning_functions'], ['llm_program'])
+        self.assertRaises(ValueError, gate.reconcile, configured, self.catalog,
+                          learning_functions=['security_countershift'])
+
     def test_recurrence_requires_a_retest_bound_to_the_new_failure(self):
         ledger = self.base / 'journal.json'
         requirement = self.task['requirements'][0]

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 # Keep IDs for the approved standard rather than copying an engagement or its lessons.
@@ -22,6 +23,7 @@ CONTROLS = {
     'follow_up': ('L25', 'Record outcomes and contrary feedback. Reopen affected work and verify the correction.'),
 }
 CACHE_VERSION = 'salus-prevention-order-v1'
+FUNCTION_ID = re.compile(r'^[a-z][a-z0-9_]{0,63}$')
 
 # Follow up on an observed issue without recirculating the original incident.
 RETEST = {
@@ -70,9 +72,23 @@ def order(*groups):
                               if isinstance(s, str) and s in CONTROLS))
 
 
-def plan(catalog, priorities=()):
+def function_ids(values):
+    """Function labels are explicit non-sensitive tags, never inferred from records."""
+    if not isinstance(values, (list, tuple)):
+        raise ValueError('learning functions must be a list')
+    result = list(dict.fromkeys(values))
+    if len(result) != len(values) or any(
+            not isinstance(value, str) or not FUNCTION_ID.fullmatch(value)
+            for value in result):
+        raise ValueError('invalid learning function')
+    return result
+
+
+def plan(catalog, priorities=(), functions=()):
     priorities = order(priorities)
     return {'authority': catalog['register_sha256'], 'priority': priorities,
+            'functions': [{'id': function, 'effect': 'not_measured'}
+                          for function in function_ids(functions)],
             'checks': [{'stage': s, 'control': CONTROLS[s][0], 'check': CONTROLS[s][1],
                         **({'retest': RETEST[s]} if s in priorities else {})}
                        for s in order(priorities, CONTROLS)]}
@@ -85,6 +101,7 @@ def feedback(task, verified, digest):
     try:
         if not isinstance(ids, list):
             raise ValueError
+        declared = function_ids(task.get('learning_functions', []))
         for eid in ids:
             raw = verified[eid]
             info = json.loads(raw)
@@ -92,9 +109,12 @@ def feedback(task, verified, digest):
             if (key in observations or info['task_id'] != task['task_id']
                     or info['stage'] not in CONTROLS
                     or info['outcome'] not in ('worked', 'problem', 'suggestion')
-                    or not isinstance(info['basis'], str) or not info['basis'].strip()):
+                    or not isinstance(info['basis'], str) or not info['basis'].strip()
+                    or (declared and info.get('function_id') not in declared)
+                    or (not declared and 'function_id' in info)):
                 raise ValueError
-            observations[key] = {'stage': info['stage'], 'outcome': info['outcome']}
+            observations[key] = {'stage': info['stage'], 'outcome': info['outcome'],
+                                 **({'function_id': info['function_id']} if declared else {})}
     except (KeyError, TypeError, ValueError):
         return {}, {'FEEDBACK_INVALID'}
     return observations, set()
@@ -147,11 +167,37 @@ def summarize(result, changes, previous, outstanding):
             effects[stage] = 'worked_observed'
         else:
             effects.setdefault(stage, 'not_measured')
+    functions = {}
+    for function in function_ids(result.get('learning_functions', [])):
+        prior_function = carry.get('by_function', {}).get(function, {})
+        rows = [value for key, value in observations.items()
+                if key not in earlier and value.get('function_id') == function]
+        function_outcomes = {name: order(row['stage'] for row in rows
+                                         if row['outcome'] == name)
+                             for name in ('problem', 'worked', 'suggestion')}
+        function_signal = order(function_outcomes['problem'], function_outcomes['worked'])
+        next_use = dict(prior_function.get('next_use', {}))
+        for stage in function_outcomes['problem']:
+            next_use[stage] = 'problem_observed'
+        for stage in function_outcomes['worked']:
+            if (stage not in function_outcomes['problem']
+                    and next_use.get(stage) != 'problem_observed'):
+                next_use[stage] = 'worked_observed'
+        prior_effect = prior_function.get('effect', 'not_measured')
+        functions[function] = {
+            'observations': function_outcomes,
+            'focus': order(function_signal, prior_function.get('focus', [])),
+            'next_use': next_use,
+            'effect': ('problem_observed' if function_outcomes['problem']
+                       or prior_effect == 'problem_observed' else
+                       'worked_observed' if function_outcomes['worked'] else
+                       prior_effect),
+        }
     return {'seen': sorted(set(earlier).union(observations)), 'observations': outcomes,
             'authority': authority, 'next_use': effects, 'local': local,
             'changes': changes, 'focus': focus, 'new_priorities': signal,
             'pending': [] if verified else pending, 'eligible': pending if verified else [],
-            'open_checks': unresolved,
+            'open_checks': unresolved, 'by_function': functions,
             'disposition': 'private_observations_only'}
 
 
