@@ -322,7 +322,7 @@ else:
         assert accepted_application["rollback_image_digest"] == rollback
         assert accepted_application["previous_application_image_digest"] == rollback
         assert accepted_application["previous_worker_image_digest"] == rollback
-    elif accepted_version == (3, 292) and published_version in ((3, 294), (3, 295)):
+    elif accepted_version == (3, 292) and published_version in ((3, 294), (3, 295), (3, 296)):
         # Both held-image sequences start from the exact live v3.292 activation.
         build = front_matter(BUILD_CONTINUITY)
         if published_version == (3, 294):
@@ -330,7 +330,7 @@ else:
             assert build["current_frozen_release"] == build["candidate_release"] == "v3.294"
             assert build["validation_pr"] == "1532"
             assert build["validation_head"] == frozen
-        else:
+        elif published_version == (3, 295):
             # The alert-only maintenance commit is distinct from its review merge.
             frozen = "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
             assert build["current_frozen_release"] == build["candidate_release"] == "v3.295"
@@ -343,6 +343,27 @@ else:
                 prefix + "64e673fde4152885e7394881642a7cfc5230ec14 50237608755 "
                 "salcapadevb48224acr.azurecr.io/salcapa@sha256:95069d29d1038336271d234cbff94a973402cdeb925a5fe57af8bbb48e772de7"
             ]
+        else:
+            frozen = "2a736bf676a48dd59ab281a8bc858441fb18713a"
+            assert build["current_frozen_release"] == build["candidate_release"] == "v3.296"
+            assert build["validation_pr"] == "1538"
+            assert build["validation_head"] == frozen
+            assert build["validation_base"] == "release/v3.292"
+            assert build["validation_branch"] == "candidate/discovery-library-v3296-backport"
+            lines = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+            records = {
+                "v3294_image_published_held_before_deployment ": (
+                    "64e673fde4152885e7394881642a7cfc5230ec14 50237608755 "
+                    "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+                    "95069d29d1038336271d234cbff94a973402cdeb925a5fe57af8bbb48e772de7"
+                ),
+                "v3295_observation_image_published_separately ": (
+                    "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e 50240734067 "
+                    "salcapadevb48224acr.azurecr.io/salcapa@sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
+                ),
+            }
+            for prefix, receipt in records.items():
+                assert [line for line in lines if line.startswith(prefix)] == [prefix + receipt]
         assert build["current_frozen_commit"] == image_publication["source_commit"] == frozen
         assert build["deployed_demo_release"] == "v3.292"
         held_prefix = "v3293_image_published_held_before_deployment "
