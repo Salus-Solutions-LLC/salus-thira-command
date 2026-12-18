@@ -1,14 +1,18 @@
-## 18 December 2026 — Weekly Library continuity [SALUS-LIBRARY-EXEMPT-001]
+## 18 December 2026 — Program and newsletter review #1547
 
-Marc expressly authorized the five Library functions during the Knowledge & Discovery pause. This supersedes the earlier scheduling restriction only for those functions. Original task start 18 December 2026 at 17:01 Central, 24-hour limit 19 December at 17:01 Central. Base 850593be7454b001d3edd07e612159c97494820f. The existing weekly task was updated in place and read back active, Monday 09:00 America/Chicago. Its previous worldwide scope, checks and reporting remain. The separate Discovery Conversations follow-up was paused. No general restart, rollout monitoring or production change.
-
-The 14 December W17 record was partial. At this checkpoint the register contains 17,940 unique addresses after subsequent SCN intake. No new discovery run is claimed. Owner approval of the exact amendment and successful checks precede policy merge. At the next scheduled run on 21 December, the assistant must verify the five outcomes, unresolved W17 and SCN items, actual counts and exclusions in the log. Report exceptions to Marc. Preserve the original wider restart gate.
+The [integration handoff](docs/program-newsletter-review.md) records scope, tests, baseline and outstanding approval and recovery checks. The candidate adds Programs & newsletters to Administration and verifies that other roles retain their existing navigation. The prior application tests passed 14 database cases but found an outdated sidebar expectation on Linux and Windows. The corrected test checks the administrator entry by name and excludes it from the member plan. Confirm both suites and the remaining checks on the exact revision before promotion. Development review only. Preserve existing release holds, separate sender authority and the serving application.
 
 ## 18 December 2026 — SalCAPA v3.299 source review and recovery disposition
 
 Source review #1558 passed all 22 applicable GitHub workflows. Frozen release/v3.299 is 9c88557e53660856383cb032a2e581dcffd53397. Release Branch Guard 50361580646 passed. The successor keeps Discovery Library Add topic and closes stale restricted Observation details when the app cannot confirm continued access. Serving v3.292 was verified ready. Keep the v3.298 deployment held.
 
 The v3.298 isolated recovery run 50336745065 failed formal acceptance. Design recovered a delayed technical success receipt and Azure verified successful removal of the temporary database at 18:24:21 UTC. The v3.292 source database remained Ready. The expired run challenge and final configuration comparison remain unverified. An immutable v3.299 build, candidate-bound recovery acceptance and separate live release remain pending. Preserve original clocks and existing holds.
+
+## 18 December 2026 — Weekly Library continuity [SALUS-LIBRARY-EXEMPT-001]
+
+Marc expressly authorized the five Library functions during the Knowledge & Discovery pause. This supersedes the earlier scheduling restriction only for those functions. Original task start 18 December 2026 at 17:01 Central, 24-hour limit 19 December at 17:01 Central. Base 0973965659ea96816ef0980c4392e14bca6af043. The existing weekly task was updated in place and read back active, Monday 09:00 America/Chicago. Its previous worldwide scope, checks and reporting remain. The separate Discovery Conversations follow-up was paused. No general restart, rollout monitoring or production change.
+
+The 14 December W17 record was partial. At this checkpoint the register contains 17,940 unique addresses after subsequent SCN intake. No new discovery run is claimed. Owner approval of the exact amendment and successful checks precede policy merge. At the next scheduled run on 21 December, the assistant must verify the five outcomes, unresolved W17 and SCN items, actual counts and exclusions in the log. Report exceptions to Marc. Preserve the original wider restart gate.
 
 ## 18 December 2026 — Research learning requirement [SALUS-RESEARCH-LEARNING-001]
 
@@ -6946,3 +6950,10 @@ Next action/owner: engineering completes documentation-source/coverage checks an
 Owner-directed completion and publication continues from exact component987dbd02c3949d85fcc38dfa338594d3efc6dbe3, merged as caa9b74a85198e562a412e5f1c93721fa8268a21. Both runtime file identities were independently read back. The v3.300 successor source 18940fe21eb860df8620fcbfd7cef454647bc335 starts from frozen v3.299 9c88557e53660856383cb032a2e581dcffd53397, preserving its Observation access correction and Discovery scope. Review #1561 validates the source before the new immutable release; earlier release branches must never be rewritten or merged into.
 
 This image request publishes only the exact frozen successor and checks both learning-module hashes inside the built container from the registry image by immutable digest. Development is not the image source. Retain actual source, branch-guard, image and registry receipts; no live activation, schema/role/access change, source qualification or report issue is included. The isolated application prototype/SQLite check is not Entra or operational acceptance. Existing recovery and signed-in reviewer gates remain open; the expired recovery window and consumed runs are not rearmed. Charter promotion and report/reader restrictions remain separate holds.
+
+
+## 18 December 2026 — v3.300 source lineage and corrective image attempt
+
+Frozen release/v3.300 remains 18940fe21eb860df8620fcbfd7cef454647bc335. Its original source, branch guard and frozen CI passed. Source review#1561 closed without merge. PR#1562 merged as850593be7454b001d3edd07e612159c97494820f, but image run50375976642 stopped before Azure login because the frozen source was not an ancestor of that controller commit. No registry write, build, application switch, access change or protected database/recovery operation occurred.
+
+The corrective branch retains the exact current development file tree except this receipt, build-continuity metadata and a formatting-only activation touch. It names the frozen source as an additional parent. Merge with parents preserved, never squash, and verify the frozen source is an ancestor before and after merge. This requests one new controlled image execution with the same parsed source/release/activation identity; it does not replay the old run. Retain all prior failures and actual receipts. No Charter promotion, report issue, reader activation or held-review/recovery restart follows.
