@@ -1,34 +1,40 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 00:44 CST
-current_frozen_release: v3.295
-current_frozen_commit: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
+last_verified_at: 18 December 2026 08:42 CST
+current_frozen_release: v3.298
+current_frozen_commit: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
 active_development_branch: development/salcapa-platform
-current_development_head: d91fa01447c29a23bdec3b35650058fc560fc460
+current_development_head: 610f7cc2a87b69cb04aab057731db8fc982e6167
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: observation_alert_only_v3295_application_promotion
-last_completed_increment: v3295_immutable_image_verified
-candidate_release: v3.295
-validation_pr: 1537
-validation_branch: candidate/observation-alert-v3295-image
-validation_base: development/salcapa-platform
-validation_head: 5637d462af4410e0103787920a6d8fd393316562
+active_increment: discovery_and_observation_v3298_immutable_image_publication
+last_completed_increment: v3298_exact_source_and_release_branch_guard_verified
+candidate_release: v3.298
+validation_pr: 1545
+validation_branch: candidate/discovery-observation-v3298
+validation_base: release/v3.295
+validation_head: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: none
-repair_head: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
-repair_summary: isolate_generic_staff_observation_alert_on_live_v3292
-genuine_blockers: active_transfer_review_recovery_coordination_and_live_authorization_required
-next_authorized_step: verify_approved_application_deployment_and_signed_in_role_boundaries
+root_cause: v3296_superseded_combining_observation_and_discovery
+repair_head: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+repair_summary: preserve_observation_while_adding_discovery_library_to_live_successor
+genuine_blockers: immutable_image_and_isolated_recovery_independent_acceptance_and_live_rollout_pending
+next_authorized_step: publish_exact_v3298_image_before_scoped_recovery
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 
 # SalCAPA build continuity
+
+## 18 December 2026 — Combined v3.298 immutable image
+
+Source [PR #1545](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1545) passed its required checks. Frozen release/v3.298 is 2a38796cf62bfe0a3671684f59ecc29cfc25c1af. Release Branch Guard run 50318044327 succeeded. Handoff #1546 merged at 610f7cc2a87b69cb04aab057731db8fc982e6167. This source retains the exact reviewed v3.295 Observation alert and adds the Discovery editor. The proposed v3.296 image request is held. v3.297 is reserved for separate Security and LLM review. Preserve the scoped v3.295 application record and reconcile the actual serving version before the protected recovery exercise.
+
+v3296_frozen_source_image_request_held 2a736bf676a48dd59ab281a8bc858441fb18713a 50310380029 1542
 
 ## 18 December 2026 — Observation Report alert deployment review
 
