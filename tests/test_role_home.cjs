@@ -109,7 +109,11 @@ function testSidebarPlan() {
       if (enabled) memberViews.push('level1a');
       assert.deepEqual(all.sort(),memberViews.sort());
     } else {
-      assert.equal(all.length,22);
+      assert.equal(all.length,23);
+      const administration = plan.groups.find(([name]) => name === 'Administration');
+      assert(administration[1].includes('discovery'));
+      assert(!steps.includes('discovery'));
+      assert(!shortcuts.includes('discovery'));
       assert(!all.includes('level1a'));
       assert(shortcuts.includes('level1a_staff'));
       assert(shortcuts.includes('research_planning'));
