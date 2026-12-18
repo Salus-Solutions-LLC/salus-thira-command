@@ -14,7 +14,7 @@ class ProgramsPostgres(suite.Programs):
         import psycopg
         from psycopg import sql
 
-        dsn = "postgresql://postgres:disposable_fixture_only@127.0.0.1:5432/program_fixture"
+        dsn = "postgresql://postgres@127.0.0.1:5432/program_fixture"
         schema = "program_" + uuid.uuid4().hex
 
         def execute(statement):

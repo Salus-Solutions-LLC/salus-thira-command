@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 16:57 CST
-current_frozen_release: v3.300
-current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
+last_verified_at: 18 December 2026 17:08 CST
+current_frozen_release: v3.301
+current_frozen_commit: 52f518e4831794baa2920dde2a613a84a9dfe7a8
 active_development_branch: development/salcapa-platform
-current_development_head: 850593be7454b001d3edd07e612159c97494820f
+current_development_head: b15bd9aaf3ab22583780850ea667f8ea1f496408
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: program_newsletter_integration_v3301
-last_completed_increment: v3300_frozen_and_program_source_reviewed
-candidate_release: v3.301
+active_increment: program_newsletter_fixture_repair_v3302
+last_completed_increment: v3301_frozen_branch_guard_passed_but_repository_hygiene_failed
+candidate_release: v3.302
 validation_pr: pending
-validation_branch: candidate/program-newsletters-v3301
-validation_base: release/v3.300
+validation_branch: candidate/program-newsletters-v3302
+validation_base: release/v3.301
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: program_workspace_absent_from_frozen_application
-repair_head: 6e7802398bc4bee96a39765f0bc7c94b27d5f305
-repair_summary: preserve_v3300_and_integrate_staff_programs_and_unsent_editions
-genuine_blockers: v3300_held_for_release_proof_and_v3301_validation_freeze_image_recovery_and_live_checks_pending
-next_authorized_step: validate_v3301_and_request_exact_source_freeze_approval
+failed_workflows: v3301_push_ci_50406181636_and_frozen_ci_50407347204
+first_root_failing_gate: repository_hygiene
+root_cause: fixture_included_credentials_in_local_test_url
+repair_head: 52f518e4831794baa2920dde2a613a84a9dfe7a8
+repair_summary: move_fixture_password_to_job_environment_and_scan_at_review
+genuine_blockers: v3301_held_after_hygiene_failure_and_v3302_validation_freeze_image_recovery_and_live_checks_pending
+next_authorized_step: validate_both_push_and_pull_request_checks_before_new_freeze_approval
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 
 # SalCAPA build continuity
+
+## 18 December 2026 — Program test correction
+
+Keep v3.301 immutable and held. The successor preserves application behavior and changes only the runtime version, test connection, early hygiene check and this record. Test both the disposable PostgreSQL service and SQLite. Require the complete push and review results before a new freeze. The prior image and deployment controls remain in force.
 
 ## 18 December 2026 — Programs and newsletters
 
