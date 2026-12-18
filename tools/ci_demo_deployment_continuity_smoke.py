@@ -165,7 +165,16 @@ def main() -> None:
                 and build["root_cause"] == "v3.297_reserved_for_separate_security_demo"
                 and version(values["deployed_release"]) == (3, 292)
             )
-            assert candidate in {frozen, (frozen[0], frozen[1] + 1)} or abandoned_gap or failed_job_rollout or failed_release_identity or combined_v3298
+            separately_reserved_v3301 = (
+                frozen == (3, 300) and candidate == (3, 302)
+                and build["current_frozen_commit"] == "18940fe21eb860df8620fcbfd7cef454647bc335"
+                and [line for line in BUILD_RECORD.read_text(encoding="utf-8").splitlines()
+                     if line.startswith("v3301_separate_program_source ")] == [
+                         "v3301_separate_program_source 52f518e4831794baa2920dde2a613a84a9dfe7a8"]
+                and build["root_cause"] == "v3300_image_reconstruction_failed_with_v3301_reserved_for_program_newsletters"
+                and version(values["deployed_release"]) == (3, 292)
+            )
+            assert candidate in {frozen, (frozen[0], frozen[1] + 1)} or abandoned_gap or failed_job_rollout or failed_release_identity or combined_v3298 or separately_reserved_v3301
             if candidate != frozen and not abandoned_gap and not failed_job_rollout and not failed_release_identity:
                 # A new source candidate does not supersede a held frozen image
                 # until its own freeze, publication and acceptance are proved.

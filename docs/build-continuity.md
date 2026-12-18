@@ -8,9 +8,9 @@ active_development_branch: development/salcapa-platform
 current_development_head: b15bd9aaf3ab22583780850ea667f8ea1f496408
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: material_review_learning_v3301_archive_correction
+active_increment: material_review_learning_v3302_archive_correction
 last_completed_increment: v3300_image_pushed_and_content_check_rejected
-candidate_release: v3.301
+candidate_release: v3.302
 validation_pr: pending
 validation_branch: candidate/material-review-learning-v3301-image-fix
 validation_base: release/v3.300
@@ -18,11 +18,11 @@ validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: v3300_image_content_verification_failed
 first_root_failing_gate: material_review_module_image_sha256
-root_cause: reconstruction_archive_overwrote_reviewed_material_module
+root_cause: v3300_image_reconstruction_failed_with_v3301_reserved_for_program_newsletters
 repair_head: pending
 repair_summary: bind_archive_to_reviewed_source_and_verify_post_reconstruction_learning_before_push
-genuine_blockers: v3300_held_after_image_content_mismatch_and_v3301_source_image_recovery_live_proof_pending
-next_authorized_step: validate_corrected_archive_and_actual_reconstructed_app_then_freeze_and_publish_v3301
+genuine_blockers: v3300_held_after_image_content_mismatch_and_v3302_source_image_recovery_live_proof_pending
+next_authorized_step: validate_corrected_archive_and_actual_reconstructed_app_then_freeze_and_publish_v3302
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
@@ -1127,4 +1127,8 @@ The owner directed completion and publication of PR #1556 in the current workstr
 
 ## 18 December 2026 — Image reconstruction correction
 
-Protected v3.300 run50407276753 pushed sha256:0531ca86475b10a44ca70fccb2aead02185b6127cc8083a61c1282e2add2b66a but failed its post-pull material-review source hash check. Keep that image held. Its legacy reconstruction archive overwrote the reviewed module. Candidate v3.301 preserves the frozen v3.300 source, refreshes only that archive and its exact digest manifest, and checks both source identities plus actual learning capture after reconstruction during the image build. The serving application remains v3.292. No recovery replay or live acceptance is authorized by this source correction.
+Protected v3.300 run50407276753 pushed sha256:0531ca86475b10a44ca70fccb2aead02185b6127cc8083a61c1282e2add2b66a but failed its post-pull material-review source hash check. Keep that image held. Its legacy reconstruction archive overwrote the reviewed module. Candidate v3.302 preserves the frozen v3.300 source, refreshes only that archive and its exact digest manifest, and checks both source identities plus actual learning capture after reconstruction during the image build. The serving application remains v3.292. No recovery replay or live acceptance is authorized by this source correction.
+
+Version v3.301 is already frozen separately at52f518e4831794baa2920dde2a613a84a9dfe7a8 for Programs and newsletters. Preserve that branch and exclude its additional features from this correction. The historical review branch name retains v3301; runtime and intended new immutable release are v3.302.
+
+v3301_separate_program_source 52f518e4831794baa2920dde2a613a84a9dfe7a8

@@ -119,7 +119,17 @@ def main() -> None:
             assert candidate_version[0] == frozen_version[0]
             increment = candidate_version[1] - frozen_version[1]
             if increment == 2:
+                if values["root_cause"] == "v3300_image_reconstruction_failed_with_v3301_reserved_for_program_newsletters":
+                    assert frozen_version == (3, 300) and candidate_version == (3, 302)
+                    assert values["current_frozen_commit"] == "18940fe21eb860df8620fcbfd7cef454647bc335"
+                    assert [line for line in text.splitlines() if line.startswith("v3301_separate_program_source ")] == [
+                        "v3301_separate_program_source 52f518e4831794baa2920dde2a613a84a9dfe7a8"]
                 approved_skips = {
+                    (
+                        "v3300_image_reconstruction_failed_with_v3301_reserved_for_program_newsletters",
+                        "material_review_learning_v3302_archive_correction",
+                        "v3300_image_content_verification_failed",
+                    ),
                     (
                         "v3.297_reserved_for_separate_security_demo",
                         "discovery_library_and_observation_v3298",

@@ -87,7 +87,7 @@ register_mission_map(core.app, core.__dict__)
 register_discovery(core)
 register_analytical_actions(core.app, core.__dict__)
 
-SALCAPA_RELEASE_VERSION = "3.301"
+SALCAPA_RELEASE_VERSION = "3.302"
 core.app.state.salcapa_release_version = SALCAPA_RELEASE_VERSION
 
 _base_production_readiness = core.production_readiness
