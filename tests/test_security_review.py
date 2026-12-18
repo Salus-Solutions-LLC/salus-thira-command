@@ -116,7 +116,7 @@ def test_scoped_counts_audit_and_no_provider(setup):
     assert response.status_code == 200 and "no-store" in response.headers["cache-control"]
     assert response.json() == dict(
         as_of=NOW, tenant_id=3, user_id=5, security=dict(events_today=3, alerts_today=2),
-        llm=dict(enabled=False, requests_today=2, answers_today=1, unavailable_today=1,
+        llm=dict(enabled=False, requests_today=2, answers_today=1, unavailable_today=1, withheld_today=0,
                  daily_limit=None),
         review={k: v for k, v in REVIEW.items() if k != "tenant_id"})
     assert "private" not in response.text
@@ -124,6 +124,21 @@ def test_scoped_counts_audit_and_no_provider(setup):
     assert len(rows) == 1 and rows[0]["tenant_id"] == 3 and rows[0]["detail"] == "summary"
     assert conn.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0] == 8
     assert conn.execute("SELECT COUNT(*) FROM security_events").fetchone()[0] == 7
+
+
+def test_withheld_counts_use_event_time_and_tenant(setup):
+    client, conn, _, _ = setup
+    # A reply can be withheld after midnight for an earlier reservation.
+    conn.executemany("INSERT INTO audit_log VALUES(?, 'STAFF_AI_WITHHELD', ?, 'private')", [
+        (3, '2026-12-17T23:59:59Z'), (3, '2026-12-18T00:00:00Z'),
+        (4, '2026-12-18T00:00:01Z'), (3, NOW), (3, '2026-12-18T03:55:01Z'),
+    ])
+    conn.commit()
+    response = client.get(ROUTE, headers=HEADERS)
+    assert response.status_code == 200 and "private" not in response.text
+    assert response.json()["llm"] == dict(
+        enabled=False, requests_today=2, answers_today=1, unavailable_today=1,
+        withheld_today=2, daily_limit=None)
 
 
 def test_unlinked_review_and_switch_are_not_clearance(setup):

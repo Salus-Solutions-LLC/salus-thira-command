@@ -25,7 +25,7 @@ window.SalusReviewPanel = (() => {
   const heading = title => '<h2 tabindex="-1">'+title+'</h2>';
   const validSnapshot = data => stamp(data?.as_of) && count(data.security?.events_today) &&
     count(data.security?.alerts_today) && data.security.alerts_today <= data.security.events_today &&
-    typeof data.llm?.enabled === 'boolean' && ['requests_today','answers_today','unavailable_today'].every(k=>count(data.llm[k])) &&
+    typeof data.llm?.enabled === 'boolean' && ['requests_today','answers_today','unavailable_today','withheld_today'].every(k=>count(data.llm[k])) &&
     (data.llm.daily_limit === null || count(data.llm.daily_limit));
   function acceptedRecord(r,now) {
     if (!r || !stamp(r.reviewed_at) || !stamp(now)) return null;
@@ -76,10 +76,10 @@ window.SalusReviewPanel = (() => {
         action('Test service continuity','Operations lead','Confirm that authorized work still succeeds. After an interruption, verify recovery without a duplicate.',link(3,'See evidence'))+'</div>';
       if(n===2) return heading('LLM program')+
         grid(metric('Paid staff guidance',active,'Feature switch only'),metric('Requests today',num(llm.requests_today),'Daily limit · '+num(llm.daily_limit)),
-          metric('Answers today',num(llm.answers_today),'Unavailable · '+num(llm.unavailable_today)),metric('Production readiness',ready,'Latest review'))+
+          metric('Answers today',num(llm.answers_today),'Unavailable · '+num(llm.unavailable_today)+' · Withheld · '+num(llm.withheld_today)),metric('Production readiness',ready,'Latest review'))+
         heading('Quality and cost')+
         grid(metric('Tests passed',cases,'Reviewed tests'),metric('Verified accuracy',pct,'Evaluated responses'),metric('Reported spend',cost,'Review period'))+
-        '<div class="sr-list">'+action('Access and data use','Application owner','Verify staff assignments, permitted sources, retention and the approved model. This page cannot grant access or run a model.')+
+        '<div class="sr-list">'+action('Access and data use','Application owner','Withheld replies were blocked after an access or configuration change. Check the audit record before repeating a request. Verify assignments, permitted sources, retention and the approved model.')+
         action('Release decision','Program owner','Check the budget and tenant limit. Require authorized live verification of quality, denial, recovery and rollback. Test results alone do not establish accuracy.',link(3,'See evidence'))+'</div>';
       return heading('Evidence & compliance')+
         grid(metric('Checks passed',r?passed+' / 5':'Unknown','Current review'),metric('Overdue reviews',num(overdue),'Owner follow-up'),

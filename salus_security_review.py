@@ -107,9 +107,10 @@ def _summary(conn, ctx, now):
     usage = conn.execute("""
         SELECT COUNT(CASE WHEN action='STAFF_AI_REQUEST' THEN 1 END) AS requests_today,
                COUNT(CASE WHEN action='STAFF_AI_ANSWER' THEN 1 END) AS answers_today,
-               COUNT(CASE WHEN action='STAFF_AI_UNAVAILABLE' THEN 1 END) AS unavailable_today
+               COUNT(CASE WHEN action='STAFF_AI_UNAVAILABLE' THEN 1 END) AS unavailable_today,
+               COUNT(CASE WHEN action='STAFF_AI_WITHHELD' THEN 1 END) AS withheld_today
           FROM audit_log WHERE tenant_id=? AND ts>=? AND ts<=?
-           AND action IN ('STAFF_AI_REQUEST','STAFF_AI_ANSWER','STAFF_AI_UNAVAILABLE')
+           AND action IN ('STAFF_AI_REQUEST','STAFF_AI_ANSWER','STAFF_AI_UNAVAILABLE','STAFF_AI_WITHHELD')
     """, interval).fetchone()
     limit = os.getenv("SALUS_STAFF_AI_DAILY_REQUESTS", "")
     return {

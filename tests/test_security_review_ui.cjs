@@ -17,7 +17,7 @@ const host = {
 const base = {
   as_of:'2026-11-07T20:00:00Z',
   security:{events_today:3,alerts_today:1},
-  llm:{enabled:false,requests_today:2,answers_today:1,unavailable_today:1,daily_limit:10},
+  llm:{enabled:false,requests_today:2,answers_today:1,unavailable_today:1,withheld_today:2,daily_limit:10},
   review:{
     reviewed_at:'2026-11-07T19:00:00Z',pending:2,findings:null,overdue:null,corrective_actions:null,
     tests_run:5,tests_passed:5,accuracy_percent:null,cost_usd_cents:null,readiness:'held',status:'orange',
@@ -34,6 +34,7 @@ controls[1].click();
 assert.match(host.innerHTML,/Test service continuity/);
 controls[2].click();
 assert.match(host.innerHTML,/5 \/ 5/);
+assert.match(host.innerHTML,/Unavailable · 1 · Withheld · 2/);
 assert.match(host.innerHTML,/Verified accuracy<\/dt><dd>Unknown/);
 assert.match(host.innerHTML,/Reported spend<\/dt><dd>Unknown/);
 controls[3].click();
@@ -66,5 +67,14 @@ assert.match(host.innerHTML,/5 \/ 5/);
 controls[2].click();
 assert.match(host.innerHTML,/\$1\.85/);
 assert.match(host.innerHTML,/96%/);
+base.llm.withheld_today=0;
+mount(null);
+controls[2].click();
+assert.match(host.innerHTML,/Unavailable · 1 · Withheld · 0/);
+for (const value of [undefined,null,-1,0.5,'2']) {
+  const llm={...base.llm,withheld_today:value};
+  if (value===undefined) delete llm.withheld_today;
+  assert.throws(()=>window.SalusReviewPanel.mount(host,{...base,llm},{stillAllowed:()=>true}));
+}
 assert.throws(()=>window.SalusReviewPanel.mount(host,{...base,security:null},{stillAllowed:()=>true}));
 console.log('Review display, expiry, status integrity and access withdrawal passed.');
