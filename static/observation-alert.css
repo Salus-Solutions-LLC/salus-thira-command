@@ -1,0 +1,11 @@
+#observation-alert:empty{display:none}
+body[data-page="common_operating_picture"] #observation-alert [data-destination="cop"]{display:none}
+#observation-alert .staff-observation-notice{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px 20px;border-left:5px solid #bf531b;padding:14px 18px;margin:12px 0 16px;
+  background:#fff8ec;color:#143954;overflow-wrap:anywhere
+}
+#observation-alert .staff-observation-notice .subtle{margin-top:4px;color:#43596c}
+#observation-alert button{min-height:44px;white-space:normal}
+#observation-alert button:focus-visible,#pending-wix-title:focus-visible{outline:3px solid #174a73;outline-offset:3px}
+@media print{#observation-alert{display:none!important}}

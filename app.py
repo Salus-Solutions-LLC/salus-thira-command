@@ -5300,6 +5300,52 @@ def _wix_reviewer(conn, request:Request):
                 wix_inbox.permitted(conn,ctx,_hash_token(token),_iso_now_dt()))
 
 
+@app.get('/api/salcapa/observation-alert')
+def observation_alert(request:Request):
+    """Salus staff may see a signal. The existing reviewer check alone enables the queue."""
+    require(request,'read')
+    ctx=auth_context(request)
+    token=request.cookies.get('salus_session','')
+    try:
+        tenant,_=wix_inbox.scope()
+    except wix_inbox.IntakeError:
+        raise HTTPException(503,'Observation alerts unavailable') from None
+    if (AUTH_MODE not in ('oidc','session') or ctx.get('auth_mode')!=AUTH_MODE
+            or not token or not ctx.get('user_id') or ctx.get('tenant_id')!=tenant
+            or protected_member_request(request) or ctx.get('role') not in wix_inbox.ROLES | {'Auditor'}):
+        raise HTTPException(403,'Observation alerts unavailable')
+    conn=db()
+    try:
+        # A stable, opaque revision prevents repeat announcements during replay or triage.
+        # Never promote the activation exercise to a staff alert. Keep it in private review.
+        sql="""SELECT MAX(id) AS latest,
+            MAX(CASE WHEN status='Awaiting review' THEN 1 ELSE 0 END) AS pending
+            FROM observations WHERE tenant_id=? AND intake_type='Wix'
+            AND source_protection='Salus Restricted' AND record_key LIKE 'OBS-WX-%'
+            AND record_key<>? AND route_target='' AND routed_record_type=''
+            AND routed_record_id IS NULL"""
+        queue=conn.execute(sql,(tenant,'OBS-WX-B805F9E5D10EBC3EF63B444F')).fetchone()
+        review=_wix_reviewer(conn,request)
+        active=conn.execute("""SELECT s.expires_at FROM auth_sessions s JOIN users u ON u.id=s.user_id
+            WHERE s.token_hash=? AND u.id=? AND u.tenant_id=? AND u.status='Active'
+              AND u.role=? AND u.sensitivity_clearance=?""",
+            (_hash_token(token),ctx['user_id'],tenant,ctx['role'],ctx['clearance'])).fetchone()
+        try:
+            valid=active and datetime.fromisoformat(str(active['expires_at']).replace('Z','+00:00'))>_iso_now_dt()
+        except (ValueError,TypeError,OverflowError):
+            valid=False
+        if not valid:
+            raise HTTPException(403,'Observation alerts unavailable')
+        result={'pending':bool(queue['pending'])}
+        if result['pending']:
+            result['revision']=hashlib.sha256(
+                f"observation-alert/{tenant}/{queue['latest']}/{token}".encode()).hexdigest()[:24]
+            result['review']=review
+        return JSONResponse(result,headers={'Cache-Control':'private, no-store','Vary':'Cookie'})
+    finally:
+        conn.close()
+
+
 @app.post('/api/observations/{observation_id}/wix-review')
 def review_wix_observation(observation_id:int,p:WixObservationReviewIn,request:Request):
     _require_observation_authority(request)
