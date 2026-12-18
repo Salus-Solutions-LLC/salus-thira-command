@@ -49,6 +49,14 @@ window.SalusPrograms = (() => {
       box.querySelector('[data-key="'+tab+'"]').setAttribute('aria-pressed','true');
       list();
     }
+    function signals(r){
+      const x=db.lessons?.[r.key];
+      if(!x)return '';
+      if(!x.enabled)return '<p>Learning paused for this profile.</p>';
+      const tips=[x.preferred&&'Suggested format — '+x.preferred,x.section&&'Feature earlier — '+x.section,
+                  x.terms.length&&'Promising topics — '+x.terms.join(', ')].filter(Boolean);
+      return '<p>Learning from '+x.count+' rated programs · '+esc(tips.join(' · ')||'Waiting for repeated evidence')+'</p>';
+    }
     function list(){
       let rows=tab==='Runs'?db.runs:tab==='Profiles'?profiles():db.rows.filter(r=>r.kind==='idea');
       rows=rows.filter(r=>(!filter||tab==='Profiles'||r.profile===filter)&&
@@ -67,7 +75,7 @@ window.SalusPrograms = (() => {
           (r.cadence==='Weekly'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][r.weekday]+' ':'')+r.clock+' CT':'',r.focus]:
           [by(r.profile)?.title,r.category,r.priority,r.owner,date(r.planned),r.speaker];
         return '<article><small>'+esc(r.status)+'</small><h3>'+esc(r.title)+'</h3><p>'+detail.filter(Boolean).map(esc).join(' · ')+'</p>'+
-          (!p?'<p>'+esc(r.pitch||r.notes)+'</p><p>'+esc(r.benefit)+'</p>':'')+
+          (p?signals(r):'')+(!p?'<p>'+esc(r.pitch||r.notes)+'</p><p>'+esc(r.benefit)+'</p>':'')+
           '<div class="pg-bar">'+(r.status!=='Archived'?button('edit',r.status==='Delivered'?'Record outcome':'Edit',k):'')+
           (p&&r.status==='Active'?button('scan','Run now',k):'')+button('history','History',k)+
           (r.issue&&r.status!=='Archived'?button('preview','Preview',k):'')+
@@ -129,13 +137,20 @@ window.SalusPrograms = (() => {
         '<input data-part="'+k+'" value="'+esc(x[k])+'">')+'</label>').join('')+
         button('up','Move up')+button('remove','Remove')+'</fieldset>';
     }
+    function starter(key){
+      const list=departments.slice(0,6).map(([heading])=>({heading}));
+      const focus=db.lessons?.[key]?.section;
+      const i=list.findIndex(x=>x.heading===focus);
+      if(i>0)list.unshift(...list.splice(i,1));
+      return list;
+    }
     function issueEditor(r){
       const x=r.issue||{};
       return '<fieldset data-issue '+(r.category==='Newsletter'?'':'hidden')+'><legend>Newsletter studio</legend>'+
         '<p>The title is the subject line. The program date is the issue date. Verify photo rights and test every link. Preview blocks remote images. Keep only useful sections. Remove unused stories. Up to 12 per issue.</p>'+
         ['masthead','preheader','photo','credit','origin'].map(k=>'<label>'+({masthead:'Publication and chapter',preheader:'Inbox preview',photo:'Public photo URL',credit:'Description and credit',origin:'Photo source URL'})[k]+
         '<input data-meta="'+k+'" value="'+esc(x[k])+'"></label>').join('')+
-        '<div data-stories>'+(x.sections||departments.slice(0,6).map(([heading],i)=>i===3?{heading,body:r.pitch,link:r.source}:{heading})).map(sectionEditor).join('')+'</div>'+
+        '<div data-stories>'+(x.sections||starter(r.profile||filter||profiles().find(p=>p.status!=='Archived')?.key).map(({heading})=>heading==='In the field'?{heading,body:r.pitch,link:r.source}:{heading})).map(sectionEditor).join('')+'</div>'+
         '<label>Additional section<select data-choice><option value="">Custom story</option>'+departments.map(([heading])=>opt(heading,heading,'')).join('')+'</select></label>'+button('add','Add story')+'</fieldset>';
     }
     function form(r){
@@ -147,7 +162,7 @@ window.SalusPrograms = (() => {
       const select=(k,t,values)=>'<label>'+t+'<select name="'+k+'">'+values.map(v=>opt(v,v,r[k])).join('')+'</select></label>';
       box.innerHTML='<h3>'+(r.key?'Edit ':'New ')+r.kind+'</h3><p role="alert"></p><form>'+
         input('title','Title','text',true)+input('owner','Responsible person or team','text',true)+
-        (profile?area('focus','Match any keyword or phrase, separated by commas')+
+        (profile?'<label><input name="learn" type="checkbox" '+(r.learn===false?'':'checked')+'>Adapt suggestions using this profile’s feedback</label><p>Uses up to 24 recently rated, delivered items. A preference needs at least three useful ratings and at least three times as many positive as negative ratings. Existing drafts stay unchanged.</p>'+area('focus','Match any keyword or phrase, separated by commas')+
           '<fieldset><legend>Sources</legend>'+db.sources.map(s=>'<label><input name="sources" type="checkbox" value="'+s+'" '+(r.sources?.includes(s)?'checked':'')+'>'+s+'</label>').join('')+
           '<p>Discovery uses the public catalog. FTC uses press releases. CISA uses recent vulnerability notices. Add other research manually.</p></fieldset>'+
           select('cadence','Frequency',['Manual','Daily','Weekly'])+input('clock','Central time','time',true)+
@@ -159,7 +174,7 @@ window.SalusPrograms = (() => {
           issueEditor(r)+input('planned','Program date','date')+input('attendance','Attendance or readership','number')+
           '<label><input type="checkbox" name="checked" '+(r.checked?'checked':'')+'>I verified the source and reviewed suitability and confidentiality.</label>'+
           (['Scheduled','Approved'].includes(r.status)?'<p>Saving sends this idea back to review.</p>':'')+
-          (r.status==='Delivered'?'<p>Only attendance and notes can change after delivery.</p>':''))+
+          (r.status==='Delivered'?select('response','Verified member feedback',['Unknown','Useful','Needs work'])+(r.issue?select('highlight','Section mentioned in feedback',['',...r.issue.sections.map(s=>s.heading)]):'')+'<p>Record aggregate evidence in notes. Omit addresses and personal details. Leave unknown if feedback is missing.</p>':''))+
         area('notes','Notes, next step or feedback')+'<div class="pg-bar"><button type="submit">Save</button>'+button('cancel','Back')+'</div></form>';
       box.querySelector('input').focus();
     }
@@ -176,12 +191,18 @@ window.SalusPrograms = (() => {
     }
     box.oninput=e=>{if(e.target.matches('[data-search]')){query=e.target.value;list()}else if(editing)dirty=true};
     box.onchange=e=>{
+      if(e.target.name==='profile'&&!editing?.key){
+        const area=box.querySelector('[data-stories]');
+        if(![...area.querySelectorAll('[data-part]')].some(el=>el.dataset.part!=='heading'&&el.value)
+           &&area.children.length===6&&departments.slice(0,6).every(([h])=>[...area.querySelectorAll('[data-part=heading]')].some(el=>el.value===h)))
+          area.innerHTML=starter(e.target.value).map(sectionEditor).join('');
+      }
       if(e.target.name==='category')box.querySelector('[data-issue]').hidden=e.target.value!=='Newsletter';
       if(e.target.matches('[data-profile]'))filter=e.target.value;else if(e.target.matches('[data-stage]'))stage=e.target.value;else return;list()};
     box.onsubmit=e=>{
       e.preventDefault();
       const f=new FormData(e.target), data=Object.fromEntries(f);
-      if(editing.kind==='profile'){data.sources=f.getAll('sources');data.weekday=Number(data.weekday)}
+      if(editing.kind==='profile'){data.learn=f.has('learn');data.sources=f.getAll('sources');data.weekday=Number(data.weekday)}
       else{data.planned=data.planned||null;data.checked=f.has('checked');data.attendance=data.attendance===''?null:Number(data.attendance)}
       if(data.category==='Newsletter'){
         const fields=(root,attr)=>Object.fromEntries([...root.querySelectorAll('[data-'+attr+']')].map(x=>[x.dataset[attr],x.value]));
