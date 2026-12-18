@@ -1,3 +1,27 @@
+## 17 December 2026 — Published public Wix design and separate staff map candidate [SALUS-WIX-UX17]
+
+The owner approved publication of the public Home, Protection Advisor and SalOPS™ design and retention of existing media. The public Wix release is active at www.salus.solutions on those three routes. Read back display revision 4 and the six supporting parts at revision 1. The existing Protection Advisor loader remains enabled at revision 3. The public release package is [SALUS_WIX_UX17_20261217.json](artifacts/wix/SALUS_WIX_UX17_20261217.json) at commit `60452018bbc731c8cce15dbd90382eb20e86e642`. The approval and artifact registers are recorded on the same review branch. The layout uses Wix Custom Code. The original editor pages remain available through Full page or `?view=full`. Roll back by disabling the display control, then verify the three original URLs. Recheck media, route identifiers, menu destinations and mobile widths after editor changes.
+
+Live checks covered desktop and narrow screens, the home concern selector, photographs and recording artwork, both process diagrams, audio metadata, video and podcast links, sign-in destination, the anonymous review entry, contact and payment pages, and the published Level 1A offer. The public pages do not include the sample workspace. No form submission, payment, private access, or end-to-end purchase acceptance was tested. The three original routes linked to the video channel without separate embedded video players.
+
+SalCAPA™ remains the common dashboard. UX-17R working preview 0.12.1 was checked at 320, 390, 768 and 1366 pixels for public map links and local KML export. The separate staff code candidate is draft #1526, commit `333f07a8a9281ae1ef410d9dd5703a6a81857014`, based on `c58357fdc3530adeca1479938f5aa2c7faee28cf`. A public test point opened Google Earth, Street View, traffic, roads, satellite and Esri ArcGIS Map Viewer with a marker. Offline checks exercised city search, permission changes, removal, isolation and provider controls. Exercise placement is illustrative. No private data feed or personal tracking was enabled.
+
+No change to the v3.292 SalCAPA™ runtime is claimed. Before any promotion, verify authenticated roles and tenant isolation in staging, external host policies, billing and quotas, browser key restrictions, map ID, imagery limitations and actual provider access. Keep embedded Google disabled pending approved configuration. Saving a shared ArcGIS map or connecting private layers requires approved organizational access. Retain the established release, rollback and owner controls.
+
+## 16 December 2026 — Secure Community Network resource review
+
+16 December 2026. Follow-up to SCN-20261216-01 under OSINT-026. The existing homepage stays in place. The 575 additional Unvetted Candidate addresses comprise 324 SCN pages, 99 SCN PDF links, nine SCN Word links, 107 external web or social links and 36 video or channel links. Counts describe addresses, not independent publications.
+
+[Search record and access limits](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#secure-community-network-follow-up). Verify the SAL-D140 merge and 17,940 addresses on readback. Blocked sitemap and unconfirmed resources remain open for future public checks. SCN reuse restrictions apply. No qualification, production action, rights change or alteration to existing holds.
+
+## 17 December 2026 — SalCAPA™ dashboard preview review
+
+UX-17P, preview 0.11.1, reviewed against development at c58357fdc3530adeca1479938f5aa2c7faee28cf. SalCAPA™ is the common dashboard for authorized work. SalINTEL™, SalTHIRA™ and SalOPS™ support intelligence, risk assessment and operations within it. The operational picture is one view within SalOPS™. Public entry begins with the visitor's need. Protection Advisor is optional.
+
+Fictional project, evidence, user administration, routing and research examples passed responsive interaction checks at four widths. The website examples were checked at five widths. Keep the 12 organizational health domains separate from capability targets and the five mission areas. Preserve the 32-capability applicability screen, additional relevant capabilities, confidence, evidence limits and material exceptions. No new release, assessment finding, permission, account, report, monitoring service or publication is established by these examples.
+
+Next action for the implementation owner is to verify authenticated role and project boundaries, retention, retrieval and authorized integrations before packaging any governed release for review. Keep existing production and rollback controls, owner approval and all prior holds. Review the existing restricted task record for the evidence and remaining dependencies. No private links or operational records are included here.
+
 ## 17 December 2026 - Security and LLM review candidate
 
 Approved direction for a read-only review under Administration. Keep the existing account-management workflow. The four views summarize decisions, cyber safeguards, staff guidance and evidence. Use the existing assigned internal administrator check on each request. No new account rights, model calls, Member or public website surfaces. The program owner retains the evidence, release and paid activation decisions. Only the access audit is recorded.
@@ -9,12 +33,6 @@ The protected per-tenant review is optional. It expires after seven days. A miss
 The internal review covers all product, service and operations areas. Include the language model program at every review. Reconcile new work with the existing crosswalk and keep the original deadline and all holds. Evidence must establish both the protective result and continued ordinary work. A result observed before an interruption does not establish the outcome after recovery. Keep operational proof and case records private. No release, access or risk acceptance follows from scheduling a review.
 
 Follow-up on 17 December 2026. Keep application deployment, offline test results and authorization for optional staff guidance separate. Verify that equivalent record formats produce equivalent counts. Check for an existing receipt before any repeat operation. The internal review record retains the supporting evidence and the remaining decisions. No change to runtime, access, spending, dashboard scope or release status.
-
-## 16 December 2026 — Secure Community Network resource review
-
-16 December 2026. Follow-up to SCN-20261216-01 under OSINT-026. The existing homepage stays in place. The 575 additional Unvetted Candidate addresses comprise 324 SCN pages, 99 SCN PDF links, nine SCN Word links, 107 external web or social links and 36 video or channel links. Counts describe addresses, not independent publications.
-
-[Search record and access limits](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#secure-community-network-follow-up). Verify the SAL-D140 merge and 17,940 addresses on readback. Blocked sitemap and unconfirmed resources remain open for future public checks. SCN reuse restrictions apply. No qualification, production action, rights change or alteration to existing holds.
 
 ## 16 December 2026 — Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
 
