@@ -436,3 +436,9 @@ Marc directed enterprise application across all Salus chats and projects. On gov
 ## SALUS-SPEAKER-LEARNING-001 — Continuous speaker improvement
 
 Marc directed automatic learning throughout speaker work. Upon governed promotion add stage-specific evidence and automatic retests in the task checker. Preserve SAL-D025 qualification and SAL-D155 continuity. Local stage signals have no independent authority to change policy or disclose client material.
+
+
+## Standing program requirement — SALUS-KD-AUTO-LEARN-001
+
+Marc explicitly directed this Work chat to document automatic learning and improvement as a standing requirement across the entire Salus Knowledge & Discovery Program and keep it paused until the SalCAPA rollout is finished or he asks for restart. Apply the Charter section `SALUS-KD-AUTO-LEARN-001` alongside SAL-D025, SAL-D127, SAL-D141 and SAL-D155. Scope covers all program components and governed evidence/feedback-to-improvement loops; consequential human controls and Member isolation remain. Owner direction is approved by this request; this exact repository amendment is a documentation candidate until checked, protected promotion. It proves no implementation, deployment, effective learning or completed SalCAPA rollout. Preserve the pause and do not reactivate scheduled work.
+
