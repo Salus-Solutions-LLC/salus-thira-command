@@ -5214,6 +5214,8 @@ def observation_alert(request:Request):
         if result['pending']:
             result['revision']=hashlib.sha256(
                 f"observation-alert/{tenant}/{queue['latest']}/{token}".encode()).hexdigest()[:24]
+        # Only the review screen needs to check access when the queue is empty.
+        if result['pending'] or getattr(request,'headers',{}).get('X-Salus-Review-Check')=='1':
             result['review']=review
         return JSONResponse(result,headers={'Cache-Control':'private, no-store','Vary':'Cookie'})
     finally:

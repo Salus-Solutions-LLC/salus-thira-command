@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 08:30 CST
-current_frozen_release: v3.296
-current_frozen_commit: 2a736bf676a48dd59ab281a8bc858441fb18713a
+last_verified_at: 18 December 2026 10:01 CST
+current_frozen_release: v3.298
+current_frozen_commit: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
 active_development_branch: development/salcapa-platform
-current_development_head: aef006bf415c2cda940bd6d20b14b3765ca9c74d
+current_development_head: 56f302441e50492373d59270b48e70b9552068a8
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: discovery_library_and_observation_v3298
-last_completed_increment: v3296_frozen_add_topic_review
-candidate_release: v3.298
+active_increment: discovery_and_observation_review_access_v3299
+last_completed_increment: v3298_image_published_and_offline_review_defect_reproduced
+candidate_release: v3.299
 validation_pr: pending
-validation_branch: candidate/discovery-observation-v3298
-validation_base: release/v3.295
+validation_branch: candidate/discovery-observation-v3299
+validation_base: release/v3.298
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3.295_application_stopped_before_switch
-first_root_failing_gate: observation_live_settings_preflight
-root_cause: v3.297_reserved_for_separate_security_demo
+failed_workflows: v3298_reviewer_dialog_offline_recheck_failed
+first_root_failing_gate: previously_open_restricted_dialog_access_check
+root_cause: cleared_or_unavailable_alert_left_open_restricted_detail_visible
 repair_head: pending
-repair_summary: combine_exact_discovery_feature_with_reviewed_observation_source
-genuine_blockers: v3296_superseded_combined_source_review_recovery_and_live_acceptance_pending
-next_authorized_step: verify_v3298_combined_source_before_freeze
+repair_summary: scope_reviewer_access_removal_to_previously_open_wix_details
+genuine_blockers: v3298_held_for_reviewer_access_and_v3299_exact_source_review_pending
+next_authorized_step: validate_exact_v3299_source_without_cloud_activation
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 
 # SalCAPA build continuity
+
+## 18 December 2026 — Observation reviewer access correction
+
+The frozen v3.298 release is held after phone and desktop testing showed that an already open restricted Wix Observation report could remain visible if the pending alert cleared or its status became unavailable. Proposed v3.299 keeps Add topic and applies the scoped Observation correction to the exact v3.298 tree. Serving SalCAPA remains v3.292. The separately authorized v3.298 recovery remains scoped to its own exercise. Require exact source review, immutable image verification, recovery evidence admissible for the new candidate, protected approval and both signed-in checks before promotion acceptance.
 
 ## 18 December 2026 — Discovery Library and Observation alerts
 
