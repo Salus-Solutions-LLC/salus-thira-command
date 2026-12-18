@@ -6,7 +6,7 @@
 
 ## Continuous improvement across the Library [SALUS-RESEARCH-LEARNING-001]
 
-Apply the Charter research learning requirement to every Library function, including manual intake, connector operations, source monitoring, retrieval, use, review and retirement. At each run and work-triggered update, reconcile open IDs, corrections and prior tests against the current register. Test retrieval with relevant results and near misses. Distinguish aliases, editions, partial access and contrary evidence. Record verified changes, failures, counts, coverage gaps and next tests in existing records. Preserve the full weekly search and all qualification and merge controls. Route policy or system changes separately.
+Subject to the SALUS-KD-AUTO-LEARN-001 pause, apply the Charter research learning requirement to every Library function, including manual intake, connector operations, source monitoring, retrieval, use, review and retirement. At each run and work-triggered update, reconcile open IDs, corrections and prior tests against the current register. Test retrieval with relevant results and near misses. Distinguish aliases, editions, partial access and contrary evidence. Record verified changes, failures, counts, coverage gaps and next tests in existing records. Preserve the full weekly search and all qualification and merge controls. Route policy or system changes separately.
 
 ## Required use
 
