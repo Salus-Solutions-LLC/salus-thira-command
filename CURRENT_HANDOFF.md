@@ -1,6 +1,14 @@
+## 18 December 2026 — Research learning requirement [SALUS-RESEARCH-LEARNING-001]
+
+Charter amendment work began at 08:59 Central on 18 December. Track 19 December 08:59 Central as the 24-hour limit for this amendment. Preserve any earlier controlling deadline. Base 54a3ee66da921f32b4556e0cd59df0711bbc23d9. Proposed policy covers every Library function and all research. PRs #1552 and #1554 established SALUS-KD-AUTO-LEARN-001 and SALUS-LEARN-001. Use existing journal feedback and review records. Preserve the Knowledge & Discovery pause. A previously active weekly schedule does not authorize execution. Verify the recorded resumption condition and reconcile schedule status before activity.
+
+The task owner verified a bounded SCN retrieval example against 575 records. A pointer-only filter missed 46 index leads. Matching both statuses returned 135 distinct leads, including 89 pointers, without selecting any of the 440 page or link records. Reversing input and appending 20 duplicate rows preserved the same ID set. This checks classification only. Source quality and field performance remain unverified.
+
+Require current checks and Marc's exact revision approval for this policy change outside SAL-D140. After merge verify the authoritative records. Only after authorized resumption check the next scheduled run and an unscheduled research task for recorded reuse, measured results, exceptions and next action. Keep existing holds. No production, reader, model, connector or release change.
+
 ## 18 December 2026 — Automatic prevention checks for Salus tasks
 
-Draft PR #1555 is based on development revision `54a3ee6`. The task checker records evidence-backed feedback and requires fresh proof for a recurring or reported defect. Explicit function tags keep observations and next-use effects separate. An unobserved function remains unmeasured. The private cache retains only the order of existing checks for the current authority and task type.
+Draft PR #1555 preserves the research checklist from PR #1551 at development revision `56f3024`. The task checker records evidence-backed feedback and requires fresh proof for a recurring or reported defect. Explicit function tags keep observations and next-use effects separate. An unobserved function remains unmeasured. The private cache retains only the order of existing checks for the current authority and task type.
 
 The draft retains the speaker checks, source qualification, original task clocks, reader restrictions and human release decisions. Paid LLM use remains off. Demonstrated effectiveness requires a measured result in an authorized receiving workstream.
 

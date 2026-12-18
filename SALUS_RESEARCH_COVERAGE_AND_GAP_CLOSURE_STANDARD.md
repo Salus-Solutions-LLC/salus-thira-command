@@ -72,6 +72,12 @@ Apply SAL-D070 to every material indexed source: read the relevant original page
 
 A completion statement names the actual engagement, level, report versions, source boundary, open gates and qualified reviewer. It requires original-source sampling and challenged exclusions, evidence-to-recommendation trace, exact report versions and rendered/native/accessibility checks, and governed human release. State a narrower completed question when other domains remain bounded. Never equate a Charter amendment, a count of files or findings, a draft report, or a large amount of effort with completion of the Protected Member application.
 
+## Testing research improvements [SALUS-RESEARCH-LEARNING-001]
+
+At each material change compare like cases against the last verified baseline. With no baseline, establish one and defer any claim of improvement. Use known relevant items and misleading matches where available. For example, a retrieval test should recover both indexed and linked but unconfirmed items once per stable ID, exclude reviewed items outside the test and give the same answer after reordering and duplicating inputs. Test that access is never mistaken for qualification.
+
+Record the population, numerator, denominator, unknowns, missed results, false matches, verified closures and time or cost where applicable. Check independent sources and underrepresented languages for losses. Preserve negative evidence. Repeat before retaining a change, reverse regressions and check again on the next comparable task. Track untested stages and assign a next action. Preserve human review and all existing completion gates.
+
 ## Quality and learning gate
 
 Before handoff or issue, a human reviewer checks the coverage matrix against the authorized scope, samples original sources, challenges important assumptions and excluded domains, confirms volatile dates, verifies privacy and permissions, and checks that every material gap has an owner or documented reason for deferral. Run the SAL-D063 coherence check and SAL-D064 source-to-release integrity check; then record the exact artifact/version, search boundary, gaps, reviewer, corrections and release status. Feed reviewed member-neutral discoveries into SAL-D025 governed learning while keeping Protected Member evidence segregated. A methodology rule does not establish that a particular Member's research is complete.

@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 18 December 2026 — Automatic learning and continuous improvement in research [SALUS-RESEARCH-LEARNING-001]
+
+Marc directed automatic learning and continuous improvement across every Library function and all Salus research. Effective upon governed promotion, apply SALUS-LEARN-001 and SALUS-KD-AUTO-LEARN-001 under SAL-D025, SAL-D127 and SAL-D155 without changing the program pause to require automatic retrieval and reuse, evidence capture, comparative testing, correction, rollback and verification on subsequent use. Apply the Charter and linked research standards to scheduled and unscheduled work. Use existing records. Preserve human qualification, Protected Member segregation and separate approval for controlled changes. No expansion of SAL-D140 or production authority.
+
 ## 17 December 2026 — Public website design and common dashboard [SALUS-WIX-UX17]
 
 The owner approved publication of the reviewed Wix design and directed continued use of existing photography, video and recordings. The public site starts with the visitor's concern. Protection Advisor is optional. The member entry point is SalCAPA™. SalOPS™ supports operations within SalCAPA™ and includes the Common Operating Picture. Preserve the existing artwork, audio players, video destinations, service content and contact paths. This decision does not authorize public access to private workspaces or operational positions, a new commercial offer, billing or a SalCAPA™ software deployment.
