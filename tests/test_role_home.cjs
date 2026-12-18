@@ -306,6 +306,12 @@ function testSharedProject() {
   const read=(values,who=owner)=>home.workChatLinks({...who,chats:values},owner);
   const links=read(chats);
   assert.equal(links.length,6);
+  const promoted={...owner,role:'System Administrator',clearance:'Highly Sensitive'};
+  const flagged={...owner,chats,project_only:true};
+  assert.equal(home.workChatLinks(flagged,promoted).length,6);
+  assert.equal(home.workChatLinks({...flagged,user_id:6},promoted).length,0);
+  assert.equal(home.workChatLinks({...flagged,project_only:false},promoted).length,0);
+  assert.equal(home.workChatLinks({...flagged,chats:{...chats,ADVON:'codex://threads/fake'}},promoted).length,0);
   links.forEach((row,i)=>{assert.equal(row.url,chats[areas[i]]);assert.equal(row.web,true);});
   for(const bad of [chats.ADVON,chats.OSINT+'?q',chats.OSINT+'\n',null,
     chats.OSINT.replace('a'.repeat(32),'b'.repeat(32)),chats.OSINT.replace(base,'codex://threads/'),

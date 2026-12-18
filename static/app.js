@@ -987,6 +987,59 @@ async function sharedWebLinks(){
 
 function editSharedWebLink(id){editingSharedWebLinkId=id;sharedWebLinks();}
 
+function approvedAccessButton(u) {
+  const next = u.approved_access;
+  if (!next || !Number.isSafeInteger(u.id) || u.id === accessState?.user_id ||
+      accessState?.auth_mode !== 'oidc' || accessState?.role !== 'System Administrator' ||
+      accessState?.clearance !== 'Highly Sensitive' || accessState?.tenant_id !== u.tenant_id ||
+      u.status !== 'Active' || !u.identity_bound || u.assessment_scope !== 'organization') return '';
+  return `<button type="button" class="btn secondary" data-review-access="${u.id}" aria-label="Review access for ${esc(u.display_name)}">Review access</button> `;
+}
+
+async function reviewApprovedAccess(button, user) {
+  const next = user.approved_access;
+  const message = [
+    user.display_name + ' · ' + user.email, user.tenant_name,
+    'Current access — ' + user.role + ' · ' + user.sensitivity_clearance,
+    'New access — ' + next.role + ' · ' + next.clearance,
+    next.role === 'System Administrator'
+      ? 'This grants account administration, decision authority and access to highly sensitive records.'
+      : 'This removes administrator and decision authority and restores Standard clearance.',
+    'All assessments in this organization remain assigned. The user must sign in again.',
+    'Apply this change to the existing account?'
+  ].join('\n');
+  if (button.disabled || !window.confirm(message)) return;
+  button.disabled = true;
+  const status = document.getElementById('approved-access-status');
+  status.textContent = 'Checking authorization and saving access…';
+  try {
+    const saved = await api('/api/admin/pilot/users/' + user.id + '/approved-access', {
+      method:'POST', body:JSON.stringify({review:next.review, confirm:true})
+    });
+    const users = await api('/api/admin/pilot/users');
+    const matching = users.filter(x => x.id === user.id);
+    const actual = matching[0];
+    if (matching.length !== 1 || saved.id !== user.id || actual.updated_at !== saved.updated_at ||
+        actual.tenant_id !== user.tenant_id || actual.email !== user.email || actual.status !== 'Active' ||
+        !actual.identity_bound || actual.assessment_scope !== 'organization' ||
+        actual.role !== next.role || actual.sensitivity_clearance !== next.clearance) {
+      throw new Error('Readback mismatch');
+    }
+    if (status.isConnected && currentView === 'security') {
+      await securityReadiness();
+      const receipt = document.getElementById('approved-access-status');
+      if (receipt) {
+        receipt.textContent = 'Verified ' + actual.display_name + ' · ' + actual.role + ' · ' +
+          actual.sensitivity_clearance + '. Please have the user sign in again.';
+        receipt.focus();
+      }
+    }
+  } catch {
+    status.textContent = 'Change unverified. Refresh Security & Accounts and check this account before taking another action.';
+    status.focus();
+  }
+}
+
 async function securityReadiness(){
   if(currentRole!=='System Administrator'){ $('#content').innerHTML='<div class="notice">Security and readiness controls require the System Administrator role.</div>'; return; }
   const [ready,events,tenants,users]=await Promise.all([
@@ -1007,7 +1060,7 @@ async function securityReadiness(){
   const userRows=users.map(u=>[
     esc(u.display_name),esc(u.email),esc(u.tenant_name),esc(u.role),esc(assessmentScope(u)),esc(u.sensitivity_clearance),
     u.identity_bound?badge('Identity Bound'):badge('Invitation Pending'),badge(u.status),
-    `<button class="btn secondary" onclick="setPilotUserStatus(${u.id},'${u.status==='Active'?'Disabled':'Active'}')">${u.status==='Active'?'Disable':'Enable'}</button>`
+    (u.approved_access ? approvedAccessButton(u) : '') + `<button class="btn secondary" onclick="setPilotUserStatus(${u.id},'${u.status==='Active'?'Disabled':'Active'}')">${u.status==='Active'?'Disable':'Enable'}</button>`
   ]);
   $('#content').innerHTML=`
     <div class="grid two-col">
@@ -1028,6 +1081,7 @@ async function securityReadiness(){
     </div>
     <div class="section-title"><h2>Authorized users</h2><span class="subtle">${users.length} governed accounts</span></div>
     <p class="subtle">Protected Members see only assigned assessments. None assigned means no assessment access. Disabled accounts cannot sign in.</p>
+    <div id="approved-access-status" role="status" tabindex="-1"></div>
     <div class="table-wrap" role="region" aria-label="Authorized users and assessment assignments" tabindex="0">
       ${table(['Name','Email','Organization','Role','Assessments','Clearance','Entra identity','Status','Action'],userRows)}
     </div>
@@ -1036,6 +1090,10 @@ async function securityReadiness(){
       ${table(['Time','Severity','Event','User','Source IP','Request ID','Detail'],events.map(e=>[esc(e.ts),badge(e.severity),esc(e.event_type),esc(e.user_name),esc(e.source_ip),`<code>${esc((e.request_id||'').slice(0,12))}</code>`,esc(e.detail)]))}
     </div>
   `;
+  for (const user of users.filter(u => u.approved_access && Number.isSafeInteger(u.id))) {
+    const button = $(`[data-review-access="${user.id}"]`);
+    if (button) button.onclick = () => reviewApprovedAccess(button, user);
+  }
   $('#pilot-tenant-form').onsubmit=async e=>{e.preventDefault();const data={};new FormData(e.target).forEach((v,k)=>data[k]=v);await api('/api/admin/pilot/tenants',{method:'POST',body:JSON.stringify(data)});render();};
   $('#pilot-user-form').onsubmit=async e=>{e.preventDefault();const data={};new FormData(e.target).forEach((v,k)=>data[k]=k==='tenant_id'?Number(v):v);await api('/api/admin/pilot/users',{method:'POST',body:JSON.stringify(data)});render();};
 }

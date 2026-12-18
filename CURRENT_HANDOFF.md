@@ -1,3 +1,9 @@
+## 18 December 2026 — SalCAPA™ v3.293 controlled account review
+
+A source change for an existing staff identity is ready for controlled validation. The role and clearance confirmation in Administration → Security & Accounts defaults to closed. This source does not activate any account, customer data access, payment, new provider or private chat destination. The account owner retains existing shared project links under the verified identity. See [build continuity](docs/build-continuity.md) for protection, availability, approval and recovery checks.
+
+Local fictional tests exercised concurrent confirmation, identity and tenant isolation, audit failure, session expiry, access restoration, COP scope, map authority and project links. Confirm PostgreSQL behavior, protected rollout, a new sign-in and management tool access before accepting. The serving application remains v3.292. The public website passed a separate publication check with eight matching design components and six private boards. Retain existing media, member access, questionnaire and payment paths. No release of simulated dashboard workflows is claimed.
+
 ## 16 December 2026 — Secure Community Network resource review
 
 16 December 2026. Follow-up to SCN-20261216-01 under OSINT-026. The existing homepage stays in place. The 575 additional Unvetted Candidate addresses comprise 324 SCN pages, 99 SCN PDF links, nine SCN Word links, 107 external web or social links and 36 video or channel links. Counts describe addresses, not independent publications.
