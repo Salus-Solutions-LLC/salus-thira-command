@@ -1,3 +1,11 @@
+## 18 December 2026 — Research learning requirement [SALUS-RESEARCH-LEARNING-001]
+
+Charter amendment work began at 08:59 Central on 18 December. Track 19 December 08:59 Central as the 24-hour limit for this amendment. Preserve any earlier controlling deadline. Base 53b86d8dd7cd7cc6351e185372bfc6ea1689515b. Proposed policy covers every Library function and all research. The existing weekly automation is active. Its configuration alone does not demonstrate adoption elsewhere.
+
+The task owner verified a bounded SCN retrieval example against 575 records. A pointer-only filter missed 46 index leads. Matching both statuses returned 135 distinct leads, including 89 pointers, without selecting any of the 440 page or link records. Reversing input and appending 20 duplicate rows preserved the same ID set. This checks classification only. Source quality and field performance remain unverified.
+
+Require current checks and Marc's exact revision approval for this policy change outside SAL-D140. After merge verify the authoritative records, then check the next scheduled run and an unscheduled research task for recorded reuse, measured results, exceptions and next action. Keep existing holds. No production, reader, model, connector or release change.
+
 ## 18 December 2026 — SalCAPA™ Discovery Library Add topic backport
 
 Marc approved the exact successor source after the required checks in [PR #1538](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1538). Candidate v3.296 at `2a736bf676a48dd59ab281a8bc858441fb18713a` is based directly on serving v3.292 at `143fa6f9c02b189e7af7249f5e43bac748134dc4`. The candidate updates two continuity records and includes 11 feature and test files. The backport excludes the held staff-account and public-map source inherited by v3.294 and the separate v3.295 Observation Report alert. This reconciliation adds the backport to development history while preserving the development runtime and unrelated work.

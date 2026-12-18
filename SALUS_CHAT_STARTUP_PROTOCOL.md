@@ -62,6 +62,14 @@ Use `proposals/assessment_delivery_templates/build_candidates.py` and its `propo
 
 
 
+## Research learning checklist [SALUS-RESEARCH-LEARNING-001]
+
+For every Library or research task, perform these checks without waiting for a prompt. Use the same task record and preserve the original deadline and holds.
+
+- [ ] At entry or resumption, recover the last verified evidence, open gaps and applicable approved lessons. Record their application or exclusion.
+- [ ] During work, capture corrections, failures, contrary evidence and feedback. Trace affected outputs, test permitted improvements and record results or the reason a test remains open.
+- [ ] At handoff or closeout, record the decision, evidence, fallback, owner and next verification under the research capture standard. Carry forward unresolved items and recheck the outcome at next use. Record unavailable automation and perform the check within authority.
+
 ## Every-task lessons and 24-hour delivery [SAL-D155]
 
 At startup, use the SAL-D063 coherence and handoff standard to identify the current shared authorities and the related outputs, workflows and environments this task could affect. Record the versions and the approved product-specific differences in the existing task record. At handoff, delivery and closeout, reconcile those items against the exact output or observed behavior, correct authorized mismatches, verify the fixes, and log open gaps and reusable lessons under SAL-D155. Identify the current approved visual and format standards for every applicable component, including drafts.

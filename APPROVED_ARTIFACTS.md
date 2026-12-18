@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## Research learning controls [SALUS-RESEARCH-LEARNING-001]
+
+On governed promotion, the Program Charter and Decision Register govern this requirement. Apply it through the existing chat startup protocol, [Library](SALUS_OSINT_SOURCES_LIBRARY.md), [research coverage standard](SALUS_RESEARCH_COVERAGE_AND_GAP_CLOSURE_STANDARD.md) and [capture standard](SALUS_RESEARCH_CAPTURE_AND_KNOWLEDGE_TRANSFER_STANDARD.md). No new repository of lessons, approved source, client template, software deployment or evidence of universal adoption is created by this entry.
+
 ## 17 December 2026 — Public Wix redesign [SALUS-WIX-UX17]
 
 The reviewed visual reference is the public Home, Protection Advisor and SalOPS™ portion of the owner's approved 17 December design example, SHA-256 `2212103ae6a6fe883cb3409d302f8abe2e4a92ffc8c8d0699844335847fe1810`. The reference's preview controls and sample member workspace are excluded from public use. The published pages are [Home](https://www.salus.solutions/), [Protection Advisor](https://www.salus.solutions/protection-advisor) and [SalOPS™](https://www.salus.solutions/salops). The seven-part public Wix code package, with display revision 4 and the other six parts at revision 1, has source package SHA-256 `f938c708dd4ea43be7c71bcfbbd783edee5c6a52d65d2d0660e26fa832454c56`. Preserve the original Wix pages as the fallback. Future updates must retain the original media, process diagrams, member access and existing purchase routes. No acceptance of private dashboard software or transactions is implied.
