@@ -142,47 +142,133 @@ jobs:
           RESTORE_SERVER="$(jq -r '.temporary_restore_server' "$ACTIVATION_FILE")"
           RESTORE_LAG_MINUTES="$(jq -r '.restore_lag_minutes' "$ACTIVATION_FILE")"
           JOB_NAME="salcapa-dev-b48224-dl-job"
-          CLEANUP_REQUIRED=0
-          JOB_CREATED=0
-
-          cleanup() {
-            exit_code=$?
-            trap - EXIT
-            set +e
-            if [ "$JOB_CREATED" = "1" ]; then
-              timeout 3m az containerapp job delete --resource-group "$RESOURCE_GROUP" --name "$JOB_NAME" --yes --only-show-errors >/dev/null 2>&1
-            fi
-            if [ "$CLEANUP_REQUIRED" = "1" ]; then
-              timeout 5m az postgres flexible-server delete --resource-group "$RESOURCE_GROUP" --name "$RESTORE_SERVER" --yes --only-show-errors >/dev/null 2>&1
-            fi
-            if [ "$JOB_CREATED" = "0" ] && [ "$CLEANUP_REQUIRED" = "0" ]; then
-              exit "$exit_code"
-            fi
-            for attempt in $(seq 1 24); do
-              if remaining="$(timeout 10s az resource list --resource-group "$RESOURCE_GROUP" --query '[].name' --output json)" &&
-                 jq -e --arg restore "$RESTORE_SERVER" --arg job "$JOB_NAME" 'index($restore) == null and index($job) == null' <<< "$remaining" >/dev/null; then
-                echo "DISCOVERY_TEMPORARY_RESOURCES_REMOVED" >> "$GITHUB_STEP_SUMMARY"
-                exit "$exit_code"
-              fi
-              sleep 5
-            done
-            echo "::error::Temporary resource removal could not be verified. Inspect the approved temporary target and job in Azure." >&2
-            exit 1
-          }
-          trap cleanup EXIT
+          RESTORE_ATTEMPTED=0
+          JOB_ATTEMPTED=0
+          OWNER_MARKER="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$(openssl rand -hex 16)"
 
           test "$(az account show --query id --output tsv)" = "$EXPECTED_SUBSCRIPTION_ID"
           test "$(az account show --query tenantId --output tsv)" = "$EXPECTED_TENANT_ID"
           test "$(az group show --name "$RESOURCE_GROUP" --query location --output tsv)" = "southcentralus"
-          if az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$RESTORE_SERVER" >/dev/null 2>&1 ||
-             az containerapp job show --resource-group "$RESOURCE_GROUP" --name "$JOB_NAME" >/dev/null 2>&1; then
-            echo "Fail closed: a temporary live-copy acceptance resource already exists." >&2
+          GROUP_ID="/subscriptions/$EXPECTED_SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP"
+          APP_ARM_SCOPE="https://management.azure.com$GROUP_ID/providers/Microsoft.App"
+          PG_ARM_ROOT="$GROUP_ID/providers/Microsoft.DBforPostgreSQL/flexibleServers"
+          PG_ARM_SCOPE="https://management.azure.com$PG_ARM_ROOT"
+          RESTORE_ID="$PG_ARM_ROOT/$RESTORE_SERVER"
+          JOB_ID="$GROUP_ID/providers/Microsoft.App/jobs/$JOB_NAME"
+          app_resource() {
+            az rest --method get --url "$APP_ARM_SCOPE/$1?api-version=2025-07-01" --only-show-errors --output json
+          }
+          pg_resource() {
+            az rest --method get --url "$PG_ARM_SCOPE/$1?api-version=2024-08-01" --only-show-errors --output json
+          }
+          listed_resources() {
+            az resource list --resource-group "$RESOURCE_GROUP" --query '[].id' --only-show-errors --output json
+          }
+          absent() {
+            jq -e --arg id "$1" '
+              type == "array" and all(.[]; type == "string") and
+              all(.[]; ascii_downcase != ($id | ascii_downcase))
+            ' <<< "$2" >/dev/null
+          }
+          exact_not_found() {
+            local response missing_pattern
+            if response="$(timeout 15s az rest --method get --url "$1" --only-show-errors --output json 2>&1)"; then
+              return 1
+            fi
+            missing_pattern='"code"[[:space:]]*:[[:space:]]*"(ResourceNotFound|ServerNotFound)"|Code:[[:space:]]*(ResourceNotFound|ServerNotFound)([[:space:]]|$)'
+            [[ "$response" =~ $missing_pattern ]]
+          }
+          exact_id() {
+            jq -e --arg id "$1" '(.id | ascii_downcase) == ($id | ascii_downcase)' "$2" >/dev/null
+          }
+          verify_application() {
+            exact_id "$GROUP_ID/providers/Microsoft.App/containerApps/salcapa-dev-b48224" "$1" &&
+              jq -e '
+                .properties.provisioningState == "Succeeded" and
+                (.properties.latestReadyRevisionName | type == "string" and length > 0) and
+                .properties.latestRevisionName == .properties.latestReadyRevisionName
+              ' "$1" >/dev/null
+          }
+          own_and_remove() {
+            local kind="$1" name="$2" id="$3" resource inventory attempt url
+            local saw_resource=0
+            if [ "$kind" = "app" ]; then
+              url="$APP_ARM_SCOPE/jobs/$name?api-version=2025-07-01"
+            else
+              url="$PG_ARM_SCOPE/$name?api-version=2024-08-01"
+            fi
+            for attempt in $(seq 1 18); do
+              if resource="$(timeout 10s az rest --method get --url "$url" --only-show-errors --output json 2>/dev/null)"; then
+                if ! jq -e --arg id "$id" --arg owner "$OWNER_MARKER" '
+                  (.id | ascii_downcase) == ($id | ascii_downcase) and .tags.discoveryRecoveryRun == $owner
+                ' <<< "$resource" >/dev/null; then
+                  echo "::error::Refusing removal of a temporary resource without the exact run ownership marker." >&2
+                  return 1
+                fi
+                saw_resource=1
+                break
+              fi
+              sleep 5
+            done
+            if [ "$saw_resource" != 1 ]; then
+              echo "::error::No owned resource was observable after the create attempt. Check its operation status before cleanup." >&2
+              return 1
+            fi
+            if [ "$kind" = "app" ]; then
+              timeout 3m az containerapp job delete --resource-group "$RESOURCE_GROUP" --name "$name" --yes --only-show-errors >/dev/null 2>&1
+            else
+              timeout 5m az postgres flexible-server delete --resource-group "$RESOURCE_GROUP" --name "$name" --yes --only-show-errors >/dev/null 2>&1
+            fi
+            for attempt in $(seq 1 24); do
+              if inventory="$(listed_resources)" && absent "$id" "$inventory" && exact_not_found "$url"; then
+                return 0
+              fi
+              sleep 5
+            done
+            echo "::error::Removal of the verified temporary resource did not converge." >&2
+            return 1
+          }
+          cleanup() {
+            exit_code=$?
+            trap - EXIT
+            set +e
+            cleanup_failed=0
+            if [ "$JOB_ATTEMPTED" = 1 ]; then
+              own_and_remove app "$JOB_NAME" "$JOB_ID" || cleanup_failed=1
+            fi
+            if [ "$RESTORE_ATTEMPTED" = 1 ]; then
+              own_and_remove pg "$RESTORE_SERVER" "$RESTORE_ID" || cleanup_failed=1
+            fi
+            if [ "$cleanup_failed" = 1 ]; then
+              exit 1
+            fi
+            if [ "$JOB_ATTEMPTED" = 1 ] || [ "$RESTORE_ATTEMPTED" = 1 ]; then
+              echo "DISCOVERY_TEMPORARY_RESOURCES_REMOVED" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            exit "$exit_code"
+          }
+          trap cleanup EXIT
+
+          inventory="$(listed_resources)"
+          RESTORE_URL="$PG_ARM_SCOPE/$RESTORE_SERVER?api-version=2024-08-01"
+          JOB_URL="$APP_ARM_SCOPE/jobs/$JOB_NAME?api-version=2025-07-01"
+          { absent "$RESTORE_ID" "$inventory" && absent "$JOB_ID" "$inventory" &&
+            exact_not_found "$RESTORE_URL" && exact_not_found "$JOB_URL"; } || {
+            echo "Fail closed: temporary resources were present or their absence could not be verified." >&2
             exit 1
-          fi
+          }
 
           az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$SOURCE_SERVER" --output json > /tmp/source-before.json
-          az containerapp show --resource-group "$RESOURCE_GROUP" --name salcapa-dev-b48224 --output json > /tmp/application-before.json
-          az containerapp job show --resource-group "$RESOURCE_GROUP" --name salcapa-dev-b48224-kb-scan --output json > /tmp/knowledge-worker-before.json
+          app_resource "containerApps/salcapa-dev-b48224" > /tmp/application-before.json
+          app_resource "jobs/salcapa-dev-b48224-kb-scan" > /tmp/knowledge-worker-before.json
+          app_resource "jobs/salcapa-dev-b48224-obs" > /tmp/observation-collector-before.json
+          app_resource "jobs/salcapa-dev-b48224-scan-worker" > /tmp/scanner-before.json
+          app_resource "jobs/salcapa-dev-b48224-obs/executions" > /tmp/observation-executions.json
+          exact_id "$PG_ARM_ROOT/$SOURCE_SERVER" /tmp/source-before.json
+          verify_application /tmp/application-before.json
+          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-kb-scan" /tmp/knowledge-worker-before.json
+          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-obs" /tmp/observation-collector-before.json
+          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-scan-worker" /tmp/scanner-before.json
           jq -e --arg baseline "$ACCEPTED_IMAGE" '
             .properties.provisioningState == "Succeeded" and
             .properties.configuration.triggerType == "Schedule" and
@@ -190,18 +276,21 @@ jobs:
             .properties.template.containers[0].image == $baseline
           ' /tmp/knowledge-worker-before.json >/dev/null
           python - "$ACCEPTED_IMAGE" <<'PY'
+          import json
           import sys
           from datetime import datetime, timezone
+          from pathlib import Path
           from tools import verify_v3295_alert_settings as guard
+
+          def observed(name):
+              return json.loads((Path("/tmp") / (name + ".json")).read_text(encoding="utf-8"))
 
           try:
               image = sys.argv[1]
-              _, scope = guard.checked_application(guard.az("show", "-n", guard.APP), image)
-              for suffix, cron in (("-obs", "*/15 * * * *"), ("-scan-worker", "*/5 * * * *")):
-                  guard.checked_job(guard.az("job", "show", "-n", guard.APP + suffix),
-                                    suffix, cron, image, scope)
-              guard.latest_success(guard.az("job", "execution", "list", "--name", guard.APP + "-obs"),
-                                   datetime.now(timezone.utc))
+              _, scope = guard.checked_application(observed("application-before"), image)
+              guard.checked_job(observed("observation-collector-before"), "-obs", "*/15 * * * *", image, scope)
+              guard.checked_job(observed("scanner-before"), "-scan-worker", "*/5 * * * *", image, scope)
+              guard.latest_success(observed("observation-executions")["value"], datetime.now(timezone.utc))
           except Exception:
               raise SystemExit("Governed rollback app, assignment or scheduled job verification failed.") from None
           print("DISCOVERY_ROLLBACK_CONTROL_READBACK_PASSED")
@@ -225,28 +314,15 @@ jobs:
             ((.properties.configuration.secrets // []) | length == 0)
           ' /tmp/application-before.json >/dev/null
           jq -S '{id,state,version,authConfig,network,backupRetentionDays:.backup.backupRetentionDays,geoRedundantBackup:.backup.geoRedundantBackup,fullyQualifiedDomainName}' /tmp/source-before.json | sha256sum | cut -d ' ' -f 1 > /tmp/source-before.sha
-          jq -S '{
-            id:.id,
-            lastModifiedAt:.systemData.lastModifiedAt,
-            lastModifiedByType:.systemData.lastModifiedByType,
-            image:.properties.template.containers[0].image,
-            env:([.properties.template.containers[0].env[] | {name,value,secretRef}] | sort_by(.name)),
-            ingress:{
-              external:.properties.configuration.ingress.external,
-              allowInsecure:.properties.configuration.ingress.allowInsecure,
-              targetPort:.properties.configuration.ingress.targetPort,
-              transport:.properties.configuration.ingress.transport,
-              fqdn:.properties.configuration.ingress.fqdn,
-              clientCertificateMode:.properties.configuration.ingress.clientCertificateMode,
-              traffic:([.properties.configuration.ingress.traffic[] | {revisionName,label,latestRevision,weight}] | sort_by(.revisionName,.label))
-            },
-            identity:{
-              type:.identity.type,
-              userAssignedIdentities:(.identity.userAssignedIdentities | to_entries | sort_by(.key))
-            },
-            scale:.properties.template.scale,
-            secretsCount:((.properties.configuration.secrets // []) | length)
-          }' /tmp/application-before.json | sha256sum | cut -d ' ' -f 1 > /tmp/application-before.sha
+          app_fingerprint() {
+            jq -S '{
+              id, identity, managedEnvironmentId:.properties.managedEnvironmentId,
+              configuration:.properties.configuration, template:.properties.template,
+              readyRevision:.properties.latestReadyRevisionName,
+              lastModifiedAt:.systemData.lastModifiedAt, lastModifiedByType:.systemData.lastModifiedByType
+            }' "$1" | sha256sum | cut -d ' ' -f 1
+          }
+          app_fingerprint /tmp/application-before.json > /tmp/application-before.sha
 
           EARLIEST_RESTORE="$(jq -r '.backup.earliestRestoreDate' /tmp/source-before.json)"
           RESTORE_POINT="$(date -u -d "$RESTORE_LAG_MINUTES minutes ago" '+%Y-%m-%dT%H:%M:%SZ')"
@@ -257,9 +333,11 @@ jobs:
           test "$NOW_EPOCH" -ge "$START_EPOCH"
           MINIMUM_END_EPOCH="$(date -u -d '60 minutes' +%s)"
           test "$MINIMUM_END_EPOCH" -le "$END_EPOCH"
-          CURRENT_RESOURCES="$(az resource list --resource-group "$RESOURCE_GROUP" --query '[].name' --output json)"
-          jq -e --arg restore "$RESTORE_SERVER" --arg job "$JOB_NAME" \
-            'index($restore) == null and index($job) == null' <<< "$CURRENT_RESOURCES" >/dev/null
+          inventory="$(listed_resources)"
+          absent "$RESTORE_ID" "$inventory"
+          absent "$JOB_ID" "$inventory"
+          exact_not_found "$RESTORE_URL"
+          exact_not_found "$JOB_URL"
           SOURCE_SUBNET="$(jq -er '.network.delegatedSubnetResourceId | select(type == "string" and length > 0)' /tmp/source-before.json)"
           SOURCE_PRIVATE_DNS="$(jq -er '.network.privateDnsZoneArmResourceId | select(type == "string" and length > 0)' /tmp/source-before.json)"
           jq -e '.sku.name == "Standard_B1ms" and .storage.storageSizeGb == 32' /tmp/source-before.json >/dev/null
@@ -280,18 +358,34 @@ jobs:
           az bicep build --file infra/azure/discovery-copy-recovery.bicep --stdout >/tmp/live-copy-migration-acceptance-arm.json
           test "$GITHUB_RUN_ATTEMPT" = "1"
           RESTORE_STARTED_EPOCH="$(date -u +%s)"
-          CLEANUP_REQUIRED=1
-          timeout 22m az postgres flexible-server restore \
-            --resource-group "$RESOURCE_GROUP" \
-            --name "$RESTORE_SERVER" \
-            --source-server "$SOURCE_SERVER" \
-            --restore-time "$RESTORE_POINT" \
-            --tier Burstable \
-            --sku-name Standard_B1ms \
-            --subnet "$SOURCE_SUBNET" \
-            --private-dns-zone "$SOURCE_PRIVATE_DNS" \
-            --yes \
-            --output none
+          jq -n --arg owner "$OWNER_MARKER" --arg source "$PG_ARM_ROOT/$SOURCE_SERVER" \
+            --arg time "$RESTORE_POINT" --arg subnet "$SOURCE_SUBNET" --arg dns "$SOURCE_PRIVATE_DNS" \
+            --arg tenant "$EXPECTED_TENANT_ID" '{
+              location:"southcentralus",sku:{name:"Standard_B1ms",tier:"Burstable"},
+              tags:{discoveryRecoveryRun:$owner},
+              properties:{
+                createMode:"PointInTimeRestore",sourceServerResourceId:$source,pointInTimeUTC:$time,
+                storage:{storageSizeGB:32},
+                network:{delegatedSubnetResourceId:$subnet,privateDnsZoneArmResourceId:$dns,publicNetworkAccess:"Disabled"},
+                authConfig:{activeDirectoryAuth:"Enabled",passwordAuth:"Disabled",tenantId:$tenant}
+              }
+            }' > /tmp/discovery-restore-request.json
+          RESTORE_ATTEMPTED=1
+          timeout 90s az rest --method put --url "$RESTORE_URL" \
+            --headers 'If-None-Match=*' --body @/tmp/discovery-restore-request.json --only-show-errors --output none
+          restore_ready=false
+          for attempt in $(seq 1 120); do
+            if pg_resource "$RESTORE_SERVER" > /tmp/discovery-restore-state.json 2>/dev/null; then
+              jq -e --arg owner "$OWNER_MARKER" '.tags.discoveryRecoveryRun == $owner' /tmp/discovery-restore-state.json >/dev/null
+              if jq -e '.properties.state == "Ready"' /tmp/discovery-restore-state.json >/dev/null; then
+                restore_ready=true
+                break
+              fi
+            fi
+            sleep 10
+          done
+          test "$restore_ready" = true
+          exact_id "$RESTORE_ID" /tmp/discovery-restore-state.json
           az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$RESTORE_SERVER" --output json > /tmp/restored.json
           RESTORE_FQDN="$(jq -r '.fullyQualifiedDomainName' /tmp/restored.json)"
           jq -e --arg subnet "$SOURCE_SUBNET" --arg dns "$SOURCE_PRIVATE_DNS" '
@@ -309,7 +403,10 @@ jobs:
 
           DEPLOYMENT_NAME="salcapa-discovery-copy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           RECEIPT_MARKER="salus_discovery_recovery_$(openssl rand -hex 16)="
-          JOB_CREATED=1
+          inventory="$(listed_resources)"
+          absent "$JOB_ID" "$inventory"
+          exact_not_found "$JOB_URL"
+          JOB_ATTEMPTED=1
           timeout 5m az deployment group create \
             --name "$DEPLOYMENT_NAME" \
             --resource-group "$RESOURCE_GROUP" \
@@ -320,17 +417,23 @@ jobs:
               acceptedCommit=143fa6f9c02b189e7af7249f5e43bac748134dc4 \
               approvalRecord=SALCAPA-DISCOVERY-RECOVERY-20261218 \
               restoredPostgresHost="$RESTORE_FQDN" \
-              receiptMarker="$RECEIPT_MARKER" \
+              receiptMarker="$RECEIPT_MARKER" recoveryRun="$OWNER_MARKER" \
               exerciseScript="$(cat tools/verify_discovery_copy.py)" \
             --output none
-          test "$(az containerapp job show --resource-group "$RESOURCE_GROUP" --name "$JOB_NAME" --query properties.template.containers[0].image --output tsv)" = "$CANDIDATE_IMAGE"
-          test "$(az containerapp job show --resource-group "$RESOURCE_GROUP" --name "$JOB_NAME" --query identity.userAssignedIdentities --output json | jq 'length')" = "1"
+          app_resource "jobs/$JOB_NAME" > /tmp/discovery-job.json
+          exact_id "$JOB_ID" /tmp/discovery-job.json
+          jq -e --arg image "$CANDIDATE_IMAGE" --arg owner "$OWNER_MARKER" '
+            .tags.discoveryRecoveryRun == $owner and
+            .properties.template.containers[0].image == $image and
+            (.identity.userAssignedIdentities | length == 1)
+          ' /tmp/discovery-job.json >/dev/null
 
           EXECUTION_NAME="$(az containerapp job start --resource-group "$RESOURCE_GROUP" --name "$JOB_NAME" --query name --output tsv)"
           [[ "$EXECUTION_NAME" =~ ^salcapa-dev-b48224-dl-job-[a-z0-9]+$ ]]
           STATE=""
           for attempt in $(seq 1 90); do
-            STATE="$(az containerapp job execution show --resource-group "$RESOURCE_GROUP" --name "$JOB_NAME" --job-execution-name "$EXECUTION_NAME" --query properties.status --output tsv 2>/dev/null || true)"
+            STATE="$(app_resource "jobs/$JOB_NAME/executions" 2>/dev/null |
+              jq -er --arg name "$EXECUTION_NAME" '.value[] | select(.name == $name) | .properties.status' || true)"
             case "$STATE" in
               Succeeded) break ;;
               Failed|Degraded|Stopped)
@@ -361,32 +464,26 @@ jobs:
           test "$receipt_verified" = true
 
           az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$SOURCE_SERVER" --output json > /tmp/source-after.json
-          az containerapp show --resource-group "$RESOURCE_GROUP" --name salcapa-dev-b48224 --output json > /tmp/application-after.json
+          app_resource "containerApps/salcapa-dev-b48224" > /tmp/application-after.json
+          app_resource "jobs/salcapa-dev-b48224-kb-scan" > /tmp/knowledge-worker-after.json
+          app_resource "jobs/salcapa-dev-b48224-obs" > /tmp/observation-collector-after.json
+          app_resource "jobs/salcapa-dev-b48224-scan-worker" > /tmp/scanner-after.json
           jq -S '{id,state,version,authConfig,network,backupRetentionDays:.backup.backupRetentionDays,geoRedundantBackup:.backup.geoRedundantBackup,fullyQualifiedDomainName}' /tmp/source-after.json | sha256sum | cut -d ' ' -f 1 > /tmp/source-after.sha
-          jq -S '{
-            id:.id,
-            lastModifiedAt:.systemData.lastModifiedAt,
-            lastModifiedByType:.systemData.lastModifiedByType,
-            image:.properties.template.containers[0].image,
-            env:([.properties.template.containers[0].env[] | {name,value,secretRef}] | sort_by(.name)),
-            ingress:{
-              external:.properties.configuration.ingress.external,
-              allowInsecure:.properties.configuration.ingress.allowInsecure,
-              targetPort:.properties.configuration.ingress.targetPort,
-              transport:.properties.configuration.ingress.transport,
-              fqdn:.properties.configuration.ingress.fqdn,
-              clientCertificateMode:.properties.configuration.ingress.clientCertificateMode,
-              traffic:([.properties.configuration.ingress.traffic[] | {revisionName,label,latestRevision,weight}] | sort_by(.revisionName,.label))
-            },
-            identity:{
-              type:.identity.type,
-              userAssignedIdentities:(.identity.userAssignedIdentities | to_entries | sort_by(.key))
-            },
-            scale:.properties.template.scale,
-            secretsCount:((.properties.configuration.secrets // []) | length)
-          }' /tmp/application-after.json | sha256sum | cut -d ' ' -f 1 > /tmp/application-after.sha
+          exact_id "$PG_ARM_ROOT/$SOURCE_SERVER" /tmp/source-after.json
+          verify_application /tmp/application-after.json
+          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-kb-scan" /tmp/knowledge-worker-after.json
+          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-obs" /tmp/observation-collector-after.json
+          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-scan-worker" /tmp/scanner-after.json
+          app_fingerprint /tmp/application-after.json > /tmp/application-after.sha
           cmp /tmp/source-before.sha /tmp/source-after.sha
           cmp /tmp/application-before.sha /tmp/application-after.sha
+          for role in knowledge-worker observation-collector scanner; do
+            for phase in before after; do
+              jq -S '{id,identity,configuration:.properties.configuration,template:.properties.template}' "/tmp/$role-$phase.json" |
+                sha256sum | cut -d ' ' -f 1 > "/tmp/$role-$phase.sha"
+            done
+            cmp "/tmp/$role-before.sha" "/tmp/$role-after.sha"
+          done
 
           {
             echo "### SalCAPA v3.298 isolated database recovery"

@@ -10,6 +10,7 @@ param approvalRecord string
 param restoredPostgresHost string
 param exerciseScript string
 param receiptMarker string
+param recoveryRun string
 
 var stem = 'salcapa-${environmentName}-${uniqueSuffix}'
 var registryName = replace('${stem}acr', '-', '')
@@ -37,6 +38,7 @@ resource acceptanceJob 'Microsoft.App/jobs@2025-01-01' = {
     environment: environmentName
     purpose: 'temporary-live-copy-migration-acceptance'
     approvalRecord: approvalRecord
+    discoveryRecoveryRun: recoveryRun
     acceptedCommit: acceptedCommit
     candidateCommit: sourceCommit
   }
