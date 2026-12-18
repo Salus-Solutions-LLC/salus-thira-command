@@ -197,7 +197,18 @@ const styles="\n.sg12{container:sg12 / inline-size;min-width:0;overflow-wrap:any
  const normalize=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,'’ -]+/g,' ').trim()
  const label=p=>[...new Set(p.slice(0,3).filter(Boolean))].join(' · ')
 
-const index=aoPlaces.map((p,i)=>[i,normalize(p[0]),normalize(p.slice(0,4).join(' '))])
+// Keep the catalog and provider coordinates unchanged when resolving common spellings.
+const aliases=new Map([['washington dc','washington d c'],['new york city','new york'],['nyc','new york']])
+const labelCounts=new Map()
+const index=aoPlaces.map((p,i)=>{
+ const name=label(p)
+ labelCounts.set(name,(labelCounts.get(name)||0)+1)
+ return [i,normalize(p[0]),normalize(p.slice(0,4).join(' '))]
+})
+function choiceLabel(i){
+ const row=aoPlaces[i],name=label(row)
+ return labelCounts.get(name)>1?name+' · '+row[5].toFixed(2)+', '+row[4].toFixed(2):name
+}
 function mount(element,{authorized,viewerOrigin}={}){
  if(!(element instanceof window.HTMLElement))throw new TypeError('A map container is required.')
  owners.get(element)?.destroy()
@@ -252,19 +263,19 @@ function mount(element,{authorized,viewerOrigin}={}){
  for(const event of ['click','auxclick','contextmenu','pointerdown','keydown','input','dragstart','focusin'])host.addEventListener(event,guard,true)
  window.addEventListener('pagehide',destroy)
  timer=window.setInterval(()=>{if(!ready())destroy()},500)
- const matches=text=>{
-  const q=normalize(text),parts=q.split(' ')
+ const matches=q=>{
+  const parts=q.split(' ')
   if(q.length<2)return []
   return index.filter(x=>parts.every(t=>x[2].includes(t))).sort((a,b)=>Number(b[1]===q)-Number(a[1]===q)||Number(b[1].startsWith(q))-Number(a[1].startsWith(q))).slice(0,9)
  }
  function clear(){stop();find('Views').replaceChildren()}
  const quick=['San Antonio','Austin'].map(t=>aoPlaces.findIndex(p=>p[0]===t&&p[1]==='Texas'))
- const button=i=>'<button type="button" data-act="geo12Pick:'+i+'">'+xmlEscape(label(aoPlaces[i]))+'</button>'
+ const button=i=>'<button type="button" data-act="geo12Pick:'+i+'">'+xmlEscape(choiceLabel(i))+'</button>'
  host.innerHTML='<section class="sg12" aria-label="Public maps"><label for="geo12Search">Find a public city or region</label>'+
   '<input id="geo12Search" type="search" placeholder="City, region or country" autocomplete="off" spellcheck="false" aria-describedby="geo12Hint" aria-controls="geo12Results" maxlength="90">'+
   '<p id="geo12Hint">Search stays on this device. Choose a public city only. Do not enter a person’s location, address or itinerary.</p>'+
   '<div id="geo12Results" aria-live="polite"></div>'+
-  '<div class="sgShortcuts">'+quick.filter(i=>i>=0).map(i=>'<button type="button" data-act="geo12Pick:'+i+'">'+xmlEscape(aoPlaces[i][0])+'</button>').join('')+'</div>'+
+  '<div class="sgShortcuts" role="group" aria-label="Texas shortcuts">'+quick.filter(i=>i>=0).map(i=>'<button type="button" data-act="geo12Pick:'+i+'">'+xmlEscape(aoPlaces[i][0])+', Texas</button>').join('')+'</div>'+
   '<div id="geo12Views"></div><div class="sgNote sgSource">Made with Natural Earth · 7,342 public city centers · naturalearthdata.com. Coordinates are approximate.</div></section>'
  function select(i){
   const row=aoPlaces[i]
@@ -312,12 +323,16 @@ function mount(element,{authorized,viewerOrigin}={}){
    find('Views').querySelector('.sgPin').focus()
  }
  const search=find('Search'),results=find('Results')
+ let needsChoice=false
  search.addEventListener('input',()=>{
   if(!ready())return
-  const text=search.value.trim()
+  const text=normalize(search.value),q=aliases.get(text)||text
   clear()
-  const hits=matches(text)
-  results.innerHTML=hits.length?hits.map(([i])=>button(i)).join(''):text.length>1?'<p>No matching city. Try a nearby city or region.</p>':'<small>Type at least two letters.</small>'
+  const hits=matches(q)
+  // Exact city names sort first. Only a single match or unique exact city can be chosen directly.
+  needsChoice=hits.length>1&&(hits[0][1]!==q||hits[1][1]===q)
+  const prompt=needsChoice?'<p>Several places match. Choose a location or add a region or country.</p>':''
+  results.innerHTML=hits.length?prompt+hits.map(([i])=>button(i)).join(''):text.length>1?'<p>No matching city. Try a nearby city or region.</p>':'<small>Type at least two letters.</small>'
  })
  host.addEventListener('click',event=>{
   if(!ready())return
@@ -330,7 +345,13 @@ function mount(element,{authorized,viewerOrigin}={}){
   const items=Array.from(results.querySelectorAll('button'))
   if(!items.length)return
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();results.replaceChildren();search.focus();return}
-  if(e.key==='Enter'&&e.target===search){e.preventDefault();items[0].click();return}
+  if(e.key==='Enter'&&e.repeat){e.preventDefault();return}
+  if(e.key==='Enter'&&e.target===search){
+   e.preventDefault()
+   if(needsChoice)items[0].focus()
+   else items[0].click()
+   return
+  }
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
    e.preventDefault()
    const next=items.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)

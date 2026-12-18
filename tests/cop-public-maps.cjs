@@ -69,11 +69,53 @@ async function run(browser,width){
   await dl.delete()
   assert.match(xml,/<coordinates>2\.35000000,48\.86000000,0<\/coordinates>/)
   assert.doesNotMatch(xml,/Paris|NetworkLink|<href|<ExtendedData/i)
+
+  // No pin, provider link or export until a person chooses between namesakes.
+  const results=p.locator('#geo12Results button'),pin=p.locator('.sgPin')
+  for(const name of ['London','Bandar Lampung','San Antonio']){
+   await search.fill(name)
+   await search.focus()
+   await p.keyboard.down('Enter')
+   await p.keyboard.down('Enter')
+   await p.keyboard.up('Enter')
+   assert.ok(await results.count()>1)
+   assert.ok(await results.first().evaluate(el=>el.matches(':focus')))
+   assert.equal(await pin.count(),0)
+   assert.equal(await links.count(),0)
+   assert.equal(await p.locator('#geo12Kml').count(),0)
+   if(name==='Bandar Lampung'){
+    const choices=await results.allInnerTexts()
+    assert.equal(choices.length,2)
+    assert.ok(choices.some(t=>t.includes('-5.45, 105.30')))
+    assert.ok(choices.some(t=>t.includes('-5.43, 105.27')))
+   }
+   if(name!=='San Antonio'){
+    await p.keyboard.press('Escape')
+    assert.ok(await search.evaluate(el=>el.matches(':focus')))
+    assert.equal(await results.count(),0)
+   }
+  }
+  assert.match(await results.first().innerText(),/San Antonio.*Chile/)
+  await p.keyboard.press('ArrowDown')
+  assert.match(await p.locator('#geo12Results button:focus').innerText(),/San Antonio.*Texas/)
+  await p.keyboard.press('Enter')
+  assert.match(await pin.innerText(),/San Antonio.*Texas/)
+  assert.equal(new URL(await links.first().getAttribute('href')).pathname.split('/').pop(),'29.42%2C-98.49')
+  const [texas]=await Promise.all([p.waitForEvent('download'),p.locator('#geo12Kml').press('Enter')])
+  assert.match(fs.readFileSync(await texas.path(),'utf8'),/<coordinates>-98\.49000000,29\.42000000,0<\/coordinates>/)
+  await texas.delete()
+  for(const [name,coords] of [['Washington DC','38.9, -77.01'],['Washington, D.C.','38.9, -77.01'],
+    ['New York City','40.72, -74'],['NYC','40.72, -74'],['San Antonio Texas','29.42, -98.49']]){
+   await search.fill(name)
+   await search.press('Enter')
+   assert.equal(await pin.locator('span').innerText(),coords)
+  }
+  assert.equal(viewerLoads,0)
   await p.evaluate(()=>{maps.destroy();maps.destroy()})
   assert.equal(await search.count(),0)
   for(const invalid of [app,viewer+'/path','http://public-map.invalid']){
    await p.evaluate(v=>{start(v)},invalid)
-   await p.getByRole('button',{name:'Austin',exact:true}).click()
+   await p.getByRole('button',{name:'Austin, Texas',exact:true}).click()
    assert.equal(await launch.count(),0)
   }
   await p.evaluate(v=>{start(v)},viewer)
@@ -94,12 +136,12 @@ async function run(browser,width){
   await search.waitFor({state:'detached'})
   assert.equal(await p.locator('iframe').count(),0)
   await p.evaluate(()=>{window.allow=true;start()})
-  await p.getByRole('button',{name:'San Antonio',exact:true}).click()
+  await p.getByRole('button',{name:'San Antonio, Texas',exact:true}).click()
   await links.first().evaluate(a=>{window.allow=false;a.click()})
   assert.equal(await links.count(),0)
   assert.equal(viewerLoads,1)
   assert.deepEqual(errors,[])
-  console.log('PASS',width,'catalog, keyboard, URLs, KML, remount, isolated viewer and revoked access')
+  console.log('PASS',width,'catalog, keyboard, disambiguation, aliases, URLs, KML, remount, isolated viewer and revoked access')
  }finally{await ctx.close()}
 }
 ;(async()=>{

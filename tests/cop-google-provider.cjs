@@ -75,10 +75,16 @@ async function test() {
   window.location.protocol = 'https:'
   const api = await mount(panel, opts)
   assert.equal(scriptCount, 1)
+  assert.equal(map.options.center.lat, center.lat)
+  assert.equal(map.options.center.lng, center.lng)
   assert.equal(new URL(script.src).origin, 'https://maps.googleapis.com')
   assert.equal(script.nonce, opts.nonce)
   assert.equal(script.referrerPolicy, 'origin')
   assert.equal(api.setItems([item, crossing]), 2)
+  assert.equal(pins[0].options.position.lat, item.lat)
+  assert.equal(pins[0].options.position.lng, item.lng)
+  assert.equal(pins[1].options.position.lat, crossing.lat)
+  assert.equal(pins[1].options.position.lng, crossing.lng)
   for (const bad of [{person: 'x'}, {title: '<img>'}, {source: 'private'}, {id: 'phone-2'},
     {lat: 91}, {lng: Infinity}, {status: 'bad'}, {accuracy: 'password'}, {stamp: '2026-02-31T10:00:00Z'}]) {
     assert.throws(() => api.setItems([item, {...crossing, ...bad}]))
