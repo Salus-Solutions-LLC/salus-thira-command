@@ -432,6 +432,11 @@ The assessment-specific checklist, startup form, required guide and all seven bu
 
 Marc directed enterprise application across all Salus chats and projects. On governed promotion, apply the Charter’s 15-step framework to speaker work. Document client research first and customer and participant research second before proposal drafting. Preserve existing task evidence, deadlines, review, confidentiality, hold and approval controls. Repository coverage does not demonstrate execution in individual chats.
 
+
+## SALUS-SPEAKER-LEARNING-001 — Continuous speaker improvement
+
+Marc directed automatic learning throughout speaker work. Upon governed promotion add stage-specific evidence and automatic retests in the task checker. Preserve SAL-D025 qualification and SAL-D155 continuity. Local stage signals have no independent authority to change policy or disclose client material.
+
 ## 18 December 2026 — Automatic learning across Salus work [SALUS-LEARN-001]
 
 The owner approved automatic learning and continuous improvement across all active Salus chats and projects. Extend SAL-D155 with comparable journal observations, tested corrections and verified reuse. Preserve existing controls and project isolation. Activation requires governed promotion. Each workstream must demonstrate use separately.
