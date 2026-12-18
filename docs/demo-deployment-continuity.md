@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 18 December 2026 00:44 CST
+last_verified_at: 18 December 2026 08:13 CST
 environment: azure_development_demonstration
 deployed_release: v3.292
 deployed_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
@@ -27,6 +27,14 @@ genuine_blocker: exact_rollout_approval_and_signed_in_validation_pending
 
 
 # SalCAPA development demonstration continuity
+
+## 18 December 2026 — Observation Report alert activation held before promotion
+
+The approved revision 072aedf387c2a08338ada5d6bc1feaa9a16c0c04 merged through #1543 as aef006bf415c2cda940bd6d20b14b3765ca9c74d. [Deployment 50312176814](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50312176814) stopped during preflight. No application or worker switch, rollback write, Microsoft 365 test or Protection Advisor message occurred. The public site was still v3.292 with Microsoft sign-in and readiness HTTP 200 at 14:13 UTC. The active assignment and transfer checks must pass again before a switch.
+
+Azure recorded one successful read-only job at 14:10:58 to 14:11:32 UTC. Its execution-specific console log contained exactly one strictly formatted passing receipt. The earlier reader combined console text and analytics across two schemas and its generic failure did not identify the failing substep. Use one structured result from the specific execution in ContainerAppConsoleLogs. Hold on delay beyond the read window, malformed or duplicate receipts, unexpected roles, unverified assignment, active transfers or configuration changes. Report only the stage if held. Do not print business data. Keep the accepted application, worker and rollback identities unchanged.
+
+The activation retry requires separate exact approval and a new protected run. Never replay the earlier run. No test Observation Report. The Discovery Library remains separate. Keep the original 18 December 05:32 UTC to 19 December 05:32 UTC clock and obtain signed-in evidence after healthy activation.
 
 ## 18 December 2026 — Observation Report alert deployment review
 
