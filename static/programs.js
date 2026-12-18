@@ -1,10 +1,14 @@
 window.SalusPrograms = (() => {
   let epoch = 0;
   const allowed = () => window.SalusDiscovery?.allowed() === true;
+  function clear(){
+    epoch++;
+    document.querySelector('#content > .pgm')?.remove();
+  }
   function navigation(){
     const b = document.querySelector('#nav [data-view="programs"]');
     if(b){b.hidden=!allowed();b.style.display=b.hidden?'none':''}
-    if(!allowed() && currentView==='programs'){epoch++;document.getElementById('content').replaceChildren()}
+    if(!allowed())clear();
   }
   async function open(){
     const token=++epoch, session=accessState, root=document.getElementById('content');
@@ -23,7 +27,7 @@ window.SalusPrograms = (() => {
     const by=k=>db.rows.find(r=>r.key===k);
     function showError(e){
       if(!active())return;
-      if([401,403].includes(e.status)){box.textContent='Access ended. Sign in again.';return}
+      if([401,403].includes(e.status)){clear();root.textContent='Access ended. Sign in again.';return}
       let msg='Unable to refresh. Check the connection before retrying.';
       try{const d=JSON.parse(e.message).detail;msg=typeof d==='string'?d:'Check all required fields, dates and HTTPS links.'}catch{}
       let area=box.querySelector('[role=alert]');
@@ -75,7 +79,7 @@ window.SalusPrograms = (() => {
           (r.cadence==='Weekly'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][r.weekday]+' ':'')+r.clock+' CT':'',r.focus]:
           [by(r.profile)?.title,r.category,r.priority,r.owner,date(r.planned),r.speaker];
         return '<article><small>'+esc(r.status)+'</small><h3>'+esc(r.title)+'</h3><p>'+detail.filter(Boolean).map(esc).join(' · ')+'</p>'+
-          (p?signals(r):'')+(!p?'<p>'+esc(r.pitch||r.notes)+'</p><p>'+esc(r.benefit)+'</p>':'')+
+          (p?signals(r):'')+(r.delivery_evidence?'<p>Delivery record · '+esc(r.delivery_evidence)+'</p>':'')+(!p?'<p>'+esc(r.pitch||r.notes)+'</p><p>'+esc(r.benefit)+'</p>':'')+
           '<div class="pg-bar">'+(r.status!=='Archived'?button('edit',r.status==='Delivered'?'Record outcome':'Edit',k):'')+
           (p&&r.status==='Active'?button('scan','Run now',k):'')+button('history','History',k)+
           (r.issue&&r.status!=='Archived'?button('preview','Preview',k):'')+
@@ -220,12 +224,12 @@ window.SalusPrograms = (() => {
         if(a==='preview'||a==='eml'){
           if(a==='eml'&&!confirm('Bcc only. This draft has no recipients. Put the chapter list only in Bcc. Leave To and Cc empty and verify the fields before sending. Continue?'))return;
           const r=by(key);
-          const result=await fetch(url+'/issue?key='+encodeURIComponent(key)+'&revision='+r.revision+'&draft='+(a==='eml'),{headers:authHeaders()});
-          if(!result.ok)throw new Error(await result.text());
+          const result=await fetch(url+'/issue?key='+encodeURIComponent(key)+'&revision='+r.revision+'&draft='+(a==='eml'),{headers:{...authHeaders(),'X-Program-Export':'1'},cache:'no-store'});
+          if(!result.ok)throw Object.assign(new Error(await result.text()),{status:result.status});
           const data=await result.blob();
           if(!active())return;
           if(a==='eml'){
-            const link=document.createElement('a');link.href=URL.createObjectURL(data);link.download='Issue-'+r.planned+'.eml';link.click();
+            const link=document.createElement('a');link.href=URL.createObjectURL(data);link.download='Issue-'+r.planned+'-'+r.key.slice(0,8)+'.eml';link.click();
             setTimeout(()=>URL.revokeObjectURL(link.href),30000);
           }else{
             const html=await data.text();
@@ -244,7 +248,12 @@ window.SalusPrograms = (() => {
         }
         if(a==='edit')form(by(key));
         if(a==='scan')await save({action:a,key});
-        if(a.startsWith('to:')&&confirm(b.textContent+' — '+by(key).title+'?'))await save({action:'transition',key,target:a.slice(3)});
+        if(a.startsWith('to:')&&confirm(b.textContent+' — '+by(key).title+'?')){
+          const target=a.slice(3);
+          const evidence=target==='Delivered'?prompt('Enter the delivery date and evidence reference. Omit addresses and personal details.')?.trim():'';
+          if(target==='Delivered'&&!evidence)return;
+          await save({action:'transition',key,target,evidence});
+        }
         if(a==='history'){
           const result=await api(url+'?history='+key);
           if(!active()||editing)return;
@@ -255,5 +264,5 @@ window.SalusPrograms = (() => {
     };
     try{await load()}catch(err){showError(err)}
   }
-  return {navigation,open};
+  return {allowed,clear,navigation,open};
 })();

@@ -1,0 +1,78 @@
+name: Learning observation transaction checks
+on:
+  pull_request:
+    paths:
+      - application_learning_observer.py
+      - salcapa_material_processing.py
+      - database.py
+      - tests/test_application_learning_observer.py
+      - tests/test_application_learning_postgres.py
+      - tests/test_application_learning_http.py
+      - tools/ci_learning_successor_overlay.py
+      - .github/workflows/learning-observer.yml
+permissions:
+  contents: read
+jobs:
+  transaction-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable_fixture_only
+          POSTGRES_DB: learning_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      SALUS_SECRET_BACKEND: env
+      SALUS_POSTGRES_AUTH: dsn
+      SALUS_LEARNING_TEST_DSN: postgresql://postgres:disposable_fixture_only@127.0.0.1:5432/learning_fixture
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Record exact tested checkout
+        run: git rev-parse HEAD
+      - name: Install repository-pinned database and HTTP test dependencies
+        run: pip install 'psycopg[binary]==3.3.4' 'fastapi==0.141.1' 'pydantic==2.13.5' 'httpx==0.28.1'
+      - name: Verify SQLite transaction and review boundaries
+        run: python -m unittest discover -s tests -p test_application_learning_observer.py -v
+      - name: Verify actual PostgreSQL adapter transactions and rollback
+        run: python -m unittest discover -s tests -p test_application_learning_postgres.py -v
+      - name: Verify registered HTTP route and denial cleanup with synthetic sessions
+        run: python -m unittest discover -s tests -p test_application_learning_http.py -v
+
+  successor-application-overlay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SALUS_SECRET_BACKEND: env
+      SALUS_DB_BACKEND: sqlite
+      SALUS_AUTH_MODE: prototype
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+          path: successor-fixture
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Record exact candidate checkout
+        run: git rev-parse HEAD
+      - name: Install successor repository-pinned application dependencies
+        run: pip install -r successor-fixture/requirements.txt
+      - name: Verify exact overlay with actual application review and audit path
+        run: python tools/ci_learning_successor_overlay.py

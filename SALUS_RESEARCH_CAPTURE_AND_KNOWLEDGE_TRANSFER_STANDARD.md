@@ -44,6 +44,10 @@ A Salus document may not be represented as research-complete or released as a fi
 
 Urgent work may proceed when delay would create greater harm, but the document must disclose the bounded limitation and create a durable pending-capture queue with an accountable owner and due date. Urgency does not convert an unvetted candidate into qualified evidence or authorize disclosure.
 
+## Research learning record [SALUS-RESEARCH-LEARNING-001]
+
+Use the existing research entry for each task, batch or follow-up. Link the prior lesson and version, applicability, observation and evidence locator, affected outputs, cause, test and comparator, result and uncertainty, disposition, fallback, owner and next verification. State what changed or why no change was warranted. Record later feedback and verified reuse against the same history. Where applicable use the performance and learning section of the decision worksheet. Keep unreviewed proposals separate from approved knowledge and withhold identifying details from shared records.
+
 ## Minimum closeout statement
 
 Every completed Salus document record must state:

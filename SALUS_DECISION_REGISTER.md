@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 18 December 2026 — Automatic learning and continuous improvement in research [SALUS-RESEARCH-LEARNING-001]
+
+Marc directed automatic learning and continuous improvement across every Library function and all Salus research. Effective upon governed promotion, apply SALUS-LEARN-001 and SALUS-KD-AUTO-LEARN-001 under SAL-D025, SAL-D127 and SAL-D155 without changing the program pause to require automatic retrieval and reuse, evidence capture, comparative testing, correction, rollback and verification on subsequent use. Apply the Charter and linked research standards to scheduled and unscheduled work. Use existing records. Preserve human qualification, Protected Member segregation and separate approval for controlled changes. No expansion of SAL-D140 or production authority.
+
 ## 17 December 2026 — Public website design and common dashboard [SALUS-WIX-UX17]
 
 The owner approved publication of the reviewed Wix design and directed continued use of existing photography, video and recordings. The public site starts with the visitor's concern. Protection Advisor is optional. The member entry point is SalCAPA™. SalOPS™ supports operations within SalCAPA™ and includes the Common Operating Picture. Preserve the existing artwork, audio players, video destinations, service content and contact paths. This decision does not authorize public access to private workspaces or operational positions, a new commercial offer, billing or a SalCAPA™ software deployment.
@@ -431,3 +435,18 @@ The assessment-specific checklist, startup form, required guide and all seven bu
 ## 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]
 
 Marc directed enterprise application across all Salus chats and projects. On governed promotion, apply the Charter’s 15-step framework to speaker work. Document client research first and customer and participant research second before proposal drafting. Preserve existing task evidence, deadlines, review, confidentiality, hold and approval controls. Repository coverage does not demonstrate execution in individual chats.
+
+
+## SALUS-SPEAKER-LEARNING-001 — Continuous speaker improvement
+
+Marc directed automatic learning throughout speaker work. Upon governed promotion add stage-specific evidence and automatic retests in the task checker. Preserve SAL-D025 qualification and SAL-D155 continuity. Local stage signals have no independent authority to change policy or disclose client material.
+
+
+## Standing program requirement — SALUS-KD-AUTO-LEARN-001
+
+Marc explicitly directed this Work chat to document automatic learning and improvement as a standing requirement across the entire Salus Knowledge & Discovery Program and keep it paused until the SalCAPA rollout is finished or he asks for restart. Apply the Charter section `SALUS-KD-AUTO-LEARN-001` alongside SAL-D025, SAL-D127, SAL-D141 and SAL-D155. Scope covers all program components and governed evidence/feedback-to-improvement loops; consequential human controls and Member isolation remain. Owner direction is approved by this request; this exact repository amendment is a documentation candidate until checked, protected promotion. It proves no implementation, deployment, effective learning or completed SalCAPA rollout. Preserve the pause and do not reactivate scheduled work.
+
+
+## 18 December 2026 — Automatic learning across Salus work [SALUS-LEARN-001]
+
+The owner approved automatic learning and continuous improvement across all active Salus chats and projects. Extend SAL-D155 with comparable journal observations, tested corrections and verified reuse. Preserve existing controls and project isolation. Activation requires governed promotion. Each workstream must demonstrate use separately.

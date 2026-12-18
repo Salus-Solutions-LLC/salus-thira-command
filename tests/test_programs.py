@@ -101,14 +101,19 @@ class Programs(unittest.TestCase):
         self.send("idea",i,data=idea)
         self.assertEqual(self.get()["rows"][1]["status"],"Review")
         self.send("idea",i,data=idea)
-        for stage in ["Approved","Scheduled","Delivered"]:
+        for stage in ["Approved","Scheduled"]:
             self.send("transition",i,target=stage)
+        for ref in ("", "test@example.org","a"):
+            self.send("transition",i,target="Delivered",code=422,evidence=ref)
+        self.send("transition",i,target="Delivered",evidence="2027-03-12 receipt 42")
         self.send("idea",i,data=dict(idea,attendance=25))
         self.send("transition",i,target="Archived")
         self.send("transition",i,target="Inbox")
         history = self.client.get(self.url+"?history="+i).json()["changes"]
         self.assertEqual(history[-1]["status"],"Inbox")
         self.assertEqual(history[0]["attendance"],25)
+        self.assertEqual(history[1]["delivery_evidence"],"2027-03-12 receipt 42")
+        self.assertEqual(history[0]["delivery_evidence"],"")
         with closing(self.core.db()) as conn:
             self.assertEqual(conn.execute("SELECT count(*) FROM checks WHERE tenant=7").fetchone()[0], self.v)
 
@@ -147,12 +152,17 @@ class Programs(unittest.TestCase):
                                sections=[dict(heading="Example",body="<script>bad</script>",link="https://example.org/map")]))
         i = self.send("idea",data=data)
         def get(draft=True):
-            return self.client.get(self.url+"/issue",params=dict(key=i,revision=self.v,draft=draft))
+            return self.client.get(self.url+"/issue",params=dict(key=i,revision=self.v,draft=draft),
+                                   headers={"sec-fetch-site":"same-origin","x-program-export":"1"})
         self.assertEqual(get().status_code,409)
         self.assertIn("&lt;script&gt;",get(False).text)
         self.send("transition",i,target="Review")
         self.send("idea",i,data=dict(data,checked=True))
         self.send("transition",i,target="Approved")
+        for site in ("cross-site","same-origin"):
+            denied=self.client.get(self.url+"/issue",params=dict(key=i,revision=self.v,draft=True),
+                                   headers={"sec-fetch-site":site})
+            self.assertEqual(denied.status_code,403)
         r = get()
         self.assertEqual(r.status_code,200)
         msg=BytesParser(policy=policy.default).parsebytes(r.content)

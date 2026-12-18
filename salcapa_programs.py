@@ -71,6 +71,7 @@ class Change(BaseModel):
     key: str = Field(default="", pattern=r"^[a-f0-9]{0,24}$")
     target: str = Field(default="", max_length=24)
     data: Record | None = None
+    evidence: str = Field(default="", max_length=240)
 
 
 def identity(*parts):
@@ -193,6 +194,7 @@ def fail(message="Records changed. Refresh and try again.", code=409):
 def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
     db = core.db()
     try:
+        db.execute(TABLE)
         rows, runs, _, seq = state(db, tid)
         if change.version != seq:
             fail()
@@ -214,6 +216,8 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
             core.audit(db, "PROGRAM_"+kind.upper(), "program_event", None,
                        f"item={item} revision={seq} action={action}", actor, tenant_override=tid)
 
+        if change.evidence and (action != "transition" or change.target != "Delivered"):
+            fail("Only record evidence at delivery.", 422)
         if action == "scan":
             if not old or old["kind"] != "profile" or old["status"] != "Active":
                 fail("Select an active profile.")
@@ -237,6 +241,9 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
                 render(old["title"], Issue.model_validate(old["issue"]), date.fromisoformat(old["planned"]))
             if target == "Approved" and not all(old[k] for k in ("pitch","benefit","source","checked")):
                 fail("Add a pitch, benefit, reference and human review first.", 422)
+            if target == "Delivered" and (len(change.evidence.strip()) < 5 or "@" in change.evidence
+                                          or any(ord(c) < 32 for c in change.evidence)):
+                fail("Enter a delivery record reference without addresses.", 422)
             if target == "Scheduled" and not old["planned"]:
                 fail("Set the event date before scheduling.", 422)
             if target == "Archived" and old["kind"] == "profile" and any(
@@ -245,7 +252,8 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
             if old["kind"] == "idea" and target not in ("Archived","Delivered") and rows[old["profile"]]["status"] == "Archived":
                 fail("Restore the profile first.")
             append(old["kind"], key, dict(Record.model_validate({k:old[k] for k in Record.model_fields}).model_dump(mode="json"),
-                                           status=target, response="Unknown" if target=="Inbox" else old["response"],
+                                           status=target, delivery_evidence=(change.evidence.strip() if target=="Delivered"
+                                           else "" if target=="Inbox" else old.get("delivery_evidence","")), response="Unknown" if target=="Inbox" else old["response"],
                                            highlight="" if target=="Inbox" else old["highlight"], checked=False if target in ("Inbox","Review") else old["checked"]))
         else:
             if not change.data or (old and (old["kind"] != action or old["status"] == "Archived")):
@@ -256,7 +264,7 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
             if data["issue"] and (action!="idea" or data["category"]!="Newsletter"):
                 fail("Select newsletter format.", 422)
             if data["response"]!="Unknown" or data["highlight"]:
-                if not old or old["status"]!="Delivered" or not data["notes"]:
+                if not old or old["status"]!="Delivered" or not old.get("delivery_evidence") or not data["notes"]:
                     fail("Record evidence on a delivered item before rating it.",422)
                 if data["highlight"] and (data["response"]=="Unknown" or not data["issue"] or
                         data["highlight"] not in [x["heading"] for x in data["issue"]["sections"]]):
@@ -283,7 +291,7 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
             key = key or identity(action, data["profile"], norm(data["title"]))
             if key in rows and not old:
                 fail("Title is reserved. Edit the existing record.")
-            append(action, key, dict(data, status=status))
+            append(action, key, dict(data, status=status, delivery_evidence=old.get("delivery_evidence","") if old else ""))
         db.commit()
         return {"key":key, "version":seq}
     except Exception:
@@ -351,6 +359,9 @@ def register_programs(core):
             fail("Unknown newsletter.", 404)
         if row["revision"]!=revision:
             fail()
+        if draft and (request.headers.get("sec-fetch-site") != "same-origin" or
+                      request.headers.get("x-program-export") != "1"):
+            fail("Export from the signed-in workspace.", 403)
         if draft and row["status"] not in ("Approved","Scheduled"):
             fail("Approve this edition before exporting.", 409)
         html, eml = render(row["title"], Issue.model_validate(row["issue"]),

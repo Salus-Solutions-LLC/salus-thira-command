@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## Research learning controls [SALUS-RESEARCH-LEARNING-001]
+
+On governed promotion, the Program Charter and Decision Register govern this requirement. Apply it through the existing chat startup protocol, [Library](SALUS_OSINT_SOURCES_LIBRARY.md), [research coverage standard](SALUS_RESEARCH_COVERAGE_AND_GAP_CLOSURE_STANDARD.md) and [capture standard](SALUS_RESEARCH_CAPTURE_AND_KNOWLEDGE_TRANSFER_STANDARD.md). No new repository of lessons, approved source, client template, software deployment or evidence of universal adoption is created by this entry.
+
 ## 17 December 2026 — Public Wix redesign [SALUS-WIX-UX17]
 
 The reviewed visual reference is the public Home, Protection Advisor and SalOPS™ portion of the owner's approved 17 December design example, SHA-256 `2212103ae6a6fe883cb3409d302f8abe2e4a92ffc8c8d0699844335847fe1810`. The reference's preview controls and sample member workspace are excluded from public use. The published pages are [Home](https://www.salus.solutions/), [Protection Advisor](https://www.salus.solutions/protection-advisor) and [SalOPS™](https://www.salus.solutions/salops). The seven-part public Wix code package, with display revision 4 and the other six parts at revision 1, has source package SHA-256 `f938c708dd4ea43be7c71bcfbbd783edee5c6a52d65d2d0660e26fa832454c56`. Preserve the original Wix pages as the fallback. Future updates must retain the original media, process diagrams, member access and existing purchase routes. No acceptance of private dashboard software or transactions is implied.
@@ -227,3 +231,13 @@ Preserve the original 24-hour clock, eight substantive re-passes and separate ed
 Owner directed applying the promoted PR #1373 completion requirement to the startup checklist for every Salus task. Add one common checklist to the existing Chat Startup Protocol, with agent and assurance-runbook references. Require full-objective/acceptance recovery, the original 24-hour clock, continued useful authorized work without repeated prompts, concrete preparation before necessary decisions, independent work during blockers, precise owner/next proof/resumption records and evidence-backed completion. Preserve eight actual substantive reviews and terminal editorial/format acceptance, all task-specific quality/source/qualification/issue controls, explicit stops and cost limits. Record actual events in the existing task account; no extra approval form, task queue or execution service is created.
 
 The assessment-specific checklist, startup form, required guide and all seven bundle 1.3 files remain unchanged; assessments use the common startup route in addition to their controlled materials. No new bundle or reactivation is needed. This member-neutral checklist implementation is local pending exact publication and checked promotion; PR #1373 remains the already-authoritative completion policy. No reader, issued-report, runtime, access, sending or other workstream change follows.
+
+
+## Knowledge & Discovery automatic learning direction [SALUS-KD-AUTO-LEARN-001]
+
+Marc approved the standing program-wide requirement and continued pause in this Work chat. The matching Charter, Decision Register and startup entries record the direction. This documentation candidate is not an approved exact software artifact, automatic learning implementation, resumed workflow, model-training authorization, public release or evidence of rollout completion. Existing approved artifacts retain their identities and authorities; preserve separate exact-revision promotion and operational acceptance.
+
+
+## 18 December 2026 — Continuous improvement controls [SALUS-LEARN-001]
+
+On governed promotion, the Charter section SALUS-LEARN-001 controls automatic feedback under SAL-D155. The startup protocol and task assurance standard apply it through the existing task journal. The approved requirement does not establish adoption in any individual chat.

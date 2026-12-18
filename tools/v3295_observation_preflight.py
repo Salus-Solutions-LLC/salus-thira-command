@@ -44,7 +44,6 @@ def parse(result):
 JOB = APP + "-scan-inv"
 INVENTORY_IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:715a9e3b74d981226749af04589e2730f3c44359066392cc8fcf16f78e477b44"
 TARGET = ("-g", GROUP, "-n", JOB)
-FAILURES = ("environment", "connection", "target", "read_only", "query", "counts", "cleanup")
 
 
 def job_snapshot():
@@ -167,43 +166,42 @@ def log_rows(raw):
         yield from data.get("value", [])
 
 
-def collect(name, marker):
-    step = "receipt"
-    workspace = optional("monitor", "log-analytics", "workspace", "show", "-g", GROUP,
-                         "-n", APP + "-logs", "--query", "customerId", "-o", "tsv")
-    for attempt in range(20):
-        lines = []
-        if attempt < 2 or not workspace:
-            direct = optional("containerapp", "job", "logs", "show", *TARGET, "--execution", name,
-                              "--container", "scan-inventory", "--tail", "200", "--format", "text")
-            lines.extend(direct.splitlines())
-        if re.fullmatch(r"[a-fA-F0-9-]{36}", workspace):
-            for table in ("ContainerAppConsoleLogs", "ContainerAppConsoleLogs_CL"):
-                query = (table + " | where TimeGenerated > ago(30m)"
-                         " | extend SafeLog=tostring(column_ifexists('Log','')),"
-                         " LegacyLog=tostring(column_ifexists('Log_s',''))"
-                         " | where SafeLog contains '" + marker + "' or LegacyLog contains '" + marker + "'"
-                         " | project SafeLog,LegacyLog | take 10")
-                raw = optional("monitor", "log-analytics", "query", "--workspace", workspace,
-                               "--analytics-query", query, "-o", "json")
-                for row in log_rows(raw):
-                    lines.extend([str(row.get(k) or "") for k in ("SafeLog", "LegacyLog")])
-        # Two sinks can contain copies of the same one-time receipt. Reject any disagreement.
-        found = set()
-        for line in lines:
-            if marker in line:
-                require(line.count(marker) == 1)
-                found.add(line.split(marker, 1)[1].strip())
-        if found:
-            require(len(found) == 1)
-            value, = found
-            for phase in FAILURES:
-                if value == "STOP:" + phase:
-                    raise ValueError("Held")
-            return parse(value)
-        time.sleep(10)
-    raise ValueError("No receipt")
+def read_receipt(name, marker, workspace):
+    # The structured service log is the evidence, not the az console's presentation.
+    # The execution name and the cryptographic nonce must both match the one Start.
+    require(re.fullmatch(re.escape(JOB) + r"-[a-z0-9]+", name))
+    require(re.fullmatch(r"salus_v3295_[0-9a-f]{32}=", marker))
+    require(re.fullmatch(r"[a-fA-F0-9-]{36}", workspace))
+    query = ("ContainerAppConsoleLogs | where TimeGenerated > ago(30m)"
+             " | where ContainerGroupName startswith '" + name + "-' or ContainerGroupName == '" + name + "'"
+             " | where Log contains_cs '" + marker + "' | project Receipt=tostring(Log) | take 2")
+    raw = optional("monitor", "log-analytics", "query", "--workspace", workspace,
+                   "--analytics-query", query, "-o", "json")
+    if not raw:
+        return None
+    data = json.loads(raw)
+    require(isinstance(data, list) or (isinstance(data, dict) and not data.get("error") and
+            (len(data.get("tables", [])) == 1 or isinstance(data.get("value"), list))))
+    result = list(log_rows(raw))
+    if not result:
+        return None
+    require(len(result) == 1)
+    line = result[0]["Receipt"]
+    require(isinstance(line, str) and line.startswith(marker))
+    return parse(line[len(marker):])
 
+
+def collect(name, marker):
+    workspace = run("az", "monitor", "log-analytics", "workspace", "show", "-g", GROUP,
+                    "-n", APP + "-logs", "--query", "customerId", "-o", "tsv", "--only-show-errors")
+    # Ingestion can trail a successful execution. Retry only the same bounded log read.
+    deadline = time.monotonic() + 480
+    while time.monotonic() < deadline:
+        counts = read_receipt(name, marker, workspace)
+        if counts is not None:
+            return counts
+        time.sleep(20)
+    raise ValueError("No receipt")
 
 
 def check(app, scope):
@@ -217,13 +215,30 @@ def check(app, scope):
     marker = "salus_v3295_" + secrets.token_hex(16) + "="
     template = template_for(before[3], environment(app["properties"]["template"]["containers"][0]), marker, scope)
     require(job_snapshot() == before)
+    print("Verified original inventory configuration. Requesting one read-only check.", flush=True)
+    step = "start"
     try:
         execution = execute_once(template)
+        step = "execution"
         require(await_terminal(execution) == "Succeeded")
+        print("Read-only execution succeeded. Checking its structured receipt.", flush=True)
+        step = "receipt"
         counts = collect(execution, marker)
+        step = "transfer"
+        require(counts["transfers_idle"])
+        step = "reviewer"
+        require(counts["assigned_reviewer_valid"])
+        step = "roles"
+        require(counts["session_roles_known"])
+    except Exception:
+        print("Observation preflight held at " + step + ".", flush=True)
+        raise
     finally:
-        require(job_snapshot() == before)
-    require(counts["transfers_idle"] and counts["assigned_reviewer_valid"] and counts["session_roles_known"])
+        try:
+            require(job_snapshot() == before)
+        except Exception:
+            print("Observation preflight held at inventory configuration readback.", flush=True)
+            raise
     print("Read-only assignment, role and transfer readiness passed. Scheduled configuration preserved.")
 
 
