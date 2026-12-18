@@ -6933,3 +6933,10 @@ No software edit, research restart, source collection, schedule activation, roll
 
 Next action/owner: engineering completes documentation-source/coverage checks and prepares the exact promotion review. The program owner verifies the rollout-complete record or Marc explicitly requests restart before any program resumption; then engineering identifies component-specific learning implementation and outcome acceptance. Documentation records the requirement, not its execution. Current authority inspected at base 53b86d8dd7cd7cc6351e185372bfc6ea1689515b: five continuity records, AGENTS, task compliance standard, existing learning/white-paper standard and Knowledge/Records Architecture. No new incident, Member finding, public research or paid work was required for this administrative recording.
 
+
+
+## 18 December 2026 — PR #1556 component merged; v3.300 learning image successor
+
+Owner-directed completion and publication continues from exact component987dbd02c3949d85fcc38dfa338594d3efc6dbe3, merged as caa9b74a85198e562a412e5f1c93721fa8268a21. Both runtime file identities were independently read back. The v3.300 successor source 18940fe21eb860df8620fcbfd7cef454647bc335 starts from frozen v3.299 9c88557e53660856383cb032a2e581dcffd53397, preserving its Observation access correction and Discovery scope. Review #1561 validates the source before the new immutable release; earlier release branches must never be rewritten or merged into.
+
+This image request publishes only the exact frozen successor and checks both learning-module hashes inside the built container from the registry image by immutable digest. Development is not the image source. Retain actual source, branch-guard, image and registry receipts; no live activation, schema/role/access change, source qualification or report issue is included. The isolated application prototype/SQLite check is not Entra or operational acceptance. Existing recovery and signed-in reviewer gates remain open; the expired recovery window and consumed runs are not rearmed. Charter promotion and report/reader restrictions remain separate holds.
