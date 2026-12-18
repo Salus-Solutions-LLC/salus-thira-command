@@ -1,33 +1,40 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 17 December 2026 23:43 CST
-current_frozen_release: v3.293
-current_frozen_commit: 11212349175ccec892d58a77194b3afd659e9b7e
+last_verified_at: 17 December 2026 23:56 CST
+current_frozen_release: v3.294
+current_frozen_commit: 64e673fde4152885e7394881642a7cfc5230ec14
 active_development_branch: development/salcapa-platform
-current_development_head: 0ecdaae5af1344ec64489eabb8d599388125a00f
+current_development_head: ace8f5ff3333f5943f90433776a0a0af446848e4
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: discovery_library_topic_creation_v3294_source_review
-last_completed_increment: v3293_source_and_release_guard_verified
+active_increment: discovery_library_v3294_immutable_image_publication
+last_completed_increment: v3294_isolated_source_and_release_guard_verified
 candidate_release: v3.294
-validation_pr: pending
-validation_branch: pending
+validation_pr: 1532
+validation_branch: candidate/discovery-library-v3294
 validation_base: development/salcapa-platform
-validation_head: pending
+validation_head: 64e673fde4152885e7394881642a7cfc5230ec14
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: none
-repair_head: pending
+repair_head: 64e673fde4152885e7394881642a7cfc5230ec14
 repair_summary: label_merged_discovery_library_source_for_governed_recovery_and_review
-genuine_blockers: v3293_held_for_separate_application_rollout_and_v3294_azure_recovery_exact_source_image_and_live_acceptance_pending
-next_authorized_step: validate_source_and_review_isolated_recovery_before_protected_promotion
+genuine_blockers: protected_immutable_image_publication_isolated_database_recovery_and_live_rollout_acceptance_pending
+next_authorized_step: verify_immutable_discovery_library_image_before_isolated_recovery
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 # SalCAPA build continuity
+
+## 18 December 2026 05:56 UTC — SalCAPA™ v3.294 image request
+
+PR #1532 merged after 23 checks passed. The frozen release points to the exact reviewed source at 64e673fde4152885e7394881642a7cfc5230ec14. Release Branch Guard run 50235935833 passed. The frozen tree excludes unrelated Knowledge review and staff guidance changes from development.
+
+This request covers the immutable v3.294 image and registry digest readback. The governed deployment record continues to point to v3.292. Isolated database recovery, application promotion and signed-in acceptance remain open.
+
 
 ## 18 December 2026 05:43 UTC — Discovery Library source candidate
 
