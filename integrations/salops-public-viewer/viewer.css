@@ -1,0 +1,21 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: #fff; color: #1e242e; font: 15px/1.45 Helvetica, Arial, sans-serif }
+main { max-width: 1240px; min-height: 100vh; margin: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px }
+header, form > div, #choices { display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+header { justify-content: space-between; border-top: 3px solid #cf5626; padding-top: 8px }
+h1, p { margin: 0 }
+h1 { font-size: 23px; line-height: 1.1; color: #245776; font-weight: 500 }
+small, footer, form p, #status { color: #425d6d; font-size: 14px }
+small, label { font-weight: 600 }
+button, select { color: #235678; border: 1px solid #a2bbc9; border-radius: 6px; padding: 8px 11px; min-height: 40px; background: white; font: 600 14px/1.25 Helvetica, Arial, sans-serif; cursor: pointer }
+button:hover { background: #edf7fc }
+button:focus-visible, select:focus-visible { outline: 3px solid #b54920; outline-offset: 2px }
+button[aria-pressed=true], button[type=submit] { color: white; border-color: #245776; background: #245776 }
+button:disabled { opacity: .7; cursor: wait }
+select { max-width: 100%; font-size: 16px }
+form > div { margin: 5px 0 }
+#position { font-variant-numeric: tabular-nums; margin-bottom: 7px }
+#status:empty { display: none }
+#panel { flex: 1 1 360px; min-height: 280px; background: #eff5f8; border: 1px solid #c8d8e1; border-radius: 8px; overflow: hidden }
+@media (max-width: 540px) { main { padding: 8px; gap: 8px } #choices button { flex: 1 1 auto; padding: 8px } #panel { flex-basis: 280px } }

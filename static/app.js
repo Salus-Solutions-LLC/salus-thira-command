@@ -25,6 +25,7 @@ function fmtMoney(v){return new Intl.NumberFormat('en-US',{style:'currency',curr
 function fmtPackageDate(value){if(!value)return 'set in the written scope';const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);if(!match)return String(value);return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3]))));}
 function badge(v){return `<span class="badge ${String(v||'').toLowerCase()}">${esc(v)}</span>`}
 function setView(v){
+  closePublicMaps();
   window.SalusReview?.clear();
   dismissObservationReview();
   currentView=v;
@@ -84,6 +85,75 @@ async function overview(){
     <p><strong>Coordinate the Work</strong> brings conversations and decisions together. Authorized people retain decision, approval, and operational authority.</p>`);
 }
 
+// Public references are optional. The external SDK runs only on a separate,
+// approved viewer origin. Empty until the governed deployment supplies one.
+const copViewerOrigin = '';
+let disposePublicMaps = null;
+let publicMapsModule = null;
+
+function closePublicMaps(){
+  const dispose = disposePublicMaps;
+  disposePublicMaps = null;
+  if(dispose) dispose();
+}
+
+function configurePublicMaps(content, workspace, session){
+  const permitted = () => Boolean(
+    currentView === 'common_operating_picture' &&
+    workspaceState === workspace && session && accessState === session &&
+    workspace.experience === 'Salus Personnel' && currentRole !== 'Auditor' &&
+    workspace.role === currentRole && session.role === currentRole &&
+    workspace.user === currentUser && session.user === currentUser &&
+    session.auth_mode === systemMode.auth_mode &&
+    ['oidc','session'].includes(systemMode.auth_mode)
+  );
+  if(!permitted()) return;
+  const hero = content.querySelector('.cop-hero');
+  if(!hero) return;
+  const panel = document.createElement('details');
+  panel.className = 'card progressive-panel';
+  panel.innerHTML = '<summary>Public maps · Google Earth, Street View and Esri</summary><p class="subtle">Choose a public city center. Leave private locations, routes and member details out of this tool.</p><div role="status"></div><div class="cop-public-map"></div>';
+  hero.after(panel);
+  const message = panel.querySelector('[role=status]');
+  const host = panel.querySelector('.cop-public-map');
+  let desk, check, request = 0;
+  function allowed(){return permitted() && panel.isConnected && panel.open}
+  function reset(){
+    ++request;
+    clearInterval(check);
+    if(desk) desk.destroy();
+    desk = null;
+    message.textContent = '';
+  }
+  disposePublicMaps = () => {reset();panel.remove()};
+  panel.ontoggle = async () => {
+    reset();
+    if(!allowed()) return;
+    const opening = request;
+    message.textContent = 'Opening public maps…';
+    try{
+      if(!publicMapsModule) publicMapsModule = new Promise((resolve,reject)=>{
+        const library = document.createElement('script');
+        library.src = '/static/cop-public-maps.js';
+        library.onload = () => window.SalusCopPublicMaps ? resolve(window.SalusCopPublicMaps) : reject();
+        library.onerror = () => reject();
+        document.head.append(library);
+      }).catch(error=>{publicMapsModule=null;throw error});
+      const maps = await publicMapsModule;
+      if(opening !== request || !allowed()) return;
+      message.textContent = '';
+      desk = maps.mount(host,{authorized:allowed,viewerOrigin:copViewerOrigin});
+      check = setInterval(()=>{
+        if(!allowed()){reset();panel.remove()}
+      },1000);
+    }catch{
+      if(opening === request && allowed())
+        message.textContent = 'Public maps are unavailable. Close and reopen this section to retry.';
+    }
+  };
+}
+window.addEventListener('pagehide',closePublicMaps);
+
 async function dashboard(){
   const view=currentView, session=accessState;
   const d=await api('/api/salcapa/common-operating-picture');
@@ -126,7 +196,9 @@ async function dashboard(){
     <section class="page-section"><div class="stage-heading"><span>2</span><div><h2>Current Work</h2><p>Open coordination, ownership, messages, and next steps.</p></div></div>${coordinateForm}<div class="thread-grid">${threadCards||'<div class="card subtle">No coordination work is open.</div>'}</div></section>
     <section class="workspace-handoff"><div><h2>Need the facts behind the work?</h2><p>${isProtectedMember()?'Open Updates and results for the latest assessment details.':'Return to the Common Operating Picture to see what is happening and why it matters.'}</p></div><button class="action-link" onclick="setView('common_operating_picture')">View the situation &gt;</button></section>`;
 
+  closePublicMaps();
   $('#content').innerHTML=isCop?situation:command;
+  if(isCop && salus) configurePublicMaps($('#content'),w,session);
   if (isCop && isProtectedMember()) {
     // Keep the final destination useful before and after a release. No issue action.
     const released = see.deliverables.filter(x=>x.status==='Released');
@@ -942,6 +1014,7 @@ function renderIdentity(){
 }
 
 function showLogin(message=''){
+  closePublicMaps();
   window.SalusReview?.reset();
 
   dismissObservationReview();
@@ -956,6 +1029,7 @@ function showLogin(message=''){
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
 async function logoutSession(){
+  closePublicMaps();
   window.SalusReview?.reset();
 dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');}
 
