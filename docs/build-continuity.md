@@ -1,11 +1,11 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 12:46 CST
+last_verified_at: 18 December 2026 13:27 CST
 current_frozen_release: v3.300
 current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
 active_development_branch: development/salcapa-platform
-current_development_head: caa9b74a85198e562a412e5f1c93721fa8268a21
+current_development_head: b8fc0ec09fd708f6dfaff8520512a19f3408a75f
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
 active_increment: material_review_learning_v3300_immutable_image_publication
