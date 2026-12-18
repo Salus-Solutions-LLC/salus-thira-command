@@ -1,28 +1,28 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 13:27 CST
+last_verified_at: 18 December 2026 13:56 CST
 current_frozen_release: v3.300
 current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
 active_development_branch: development/salcapa-platform
-current_development_head: b8fc0ec09fd708f6dfaff8520512a19f3408a75f
+current_development_head: 850593be7454b001d3edd07e612159c97494820f
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
 active_increment: material_review_learning_v3300_immutable_image_publication
-last_completed_increment: v3300_exact_source_validation_and_frozen_branch_guard_verified
+last_completed_increment: v3300_frozen_source_and_image_guard_stop_before_azure_verified
 candidate_release: v3.300
 validation_pr: 1561
 validation_branch: candidate/material-review-learning-v3300
 validation_base: release/v3.299
 validation_head: 18940fe21eb860df8620fcbfd7cef454647bc335
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: learning_observer_not_in_previous_frozen_application
+failed_workflows: v3300_image_publication_source_ancestry_failed
+first_root_failing_gate: frozen_source_ancestor_of_publication_commit
+root_cause: isolated_frozen_source_missing_from_controller_ancestry
 repair_head: 18940fe21eb860df8620fcbfd7cef454647bc335
-repair_summary: publish_exact_v3300_learning_image_and_verify_embedded_source
-genuine_blockers: immutable_image_and_independent_recovery_live_acceptance_pending
-next_authorized_step: publish_exact_v3300_image_then_preserve_recovery_and_live_review_gates
+repair_summary: record_exact_source_ancestry_without_runtime_replacement_then_publish_same_image
+genuine_blockers: corrected_image_execution_and_independent_recovery_live_acceptance_pending
+next_authorized_step: merge_lineage_preserving_parents_then_one_corrected_image_publication
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
@@ -1121,3 +1121,12 @@ The checked successor source is 18940fe21eb860df8620fcbfd7cef454647bc335, based 
 v3300_learning_source_lineage 9c88557e53660856383cb032a2e581dcffd53397 1556 caa9b74a85198e562a412e5f1c93721fa8268a21
 
 The image request includes embedded hash checks for application_learning_observer.py and salcapa_material_processing.py from the registry image by immutable digest. The standard v3.109 reference preflight remains a separate historical check. Record the immutable registry digest and actual image outcome after the protected run. Image publication does not switch the application or authorize a repeated recovery exercise, real reviewer action, source promotion or report issue. Existing v3.295/v3.299 rollout and recovery controls remain separate; do not replay consumed runs or the expired recovery window. No Charter promotion, reader activation or pause waiver follows.
+
+
+## 18 December 2026 — v3.300 publication source-ancestry correction
+
+The first protected image attempt, run50375976642, stopped at the unchanged source-ancestry guard before Azure sign-in. Azure login, registry authority verification, build and push were all skipped. No image was created and no application was changed. The tested PR #1562 tree and merge850593be7454b001d3edd07e612159c97494820f tree both equal3e1d6b337feb901ab99c643162badb4a165554a7; a three-dot comparison is not a direct tree comparison.
+
+This correction preserves the current development runtime/file tree while adding frozen 18940fe21eb860df8620fcbfd7cef454647bc335 as an explicit additional commit parent. Preserve the merge commit; a squash would discard the required ancestry. The image activation is reserialized only to request one separately checked corrective execution for the same release/source/key. Its parsed values, registry, authority, resource limits and target are unchanged. Do not rerun the old workflow with its original controller SHA. Verify source ancestry before the new publication merge and again on the resulting merge commit. The existing guard must pass unmodified.
+
+The independent recovery and live reviewer gates remain open. The expired recovery operation is not restarted. Charter, report, reader and other review holds remain.
