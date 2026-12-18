@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 17 December 2026 22:26 CST
+last_verified_at: 18 December 2026 00:44 CST
 environment: azure_development_demonstration
 deployed_release: v3.292
 deployed_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
@@ -11,21 +11,31 @@ deployment_workflow_run: 49713613293
 deployment_acceptance: live_runtime_readiness_accepted
 current_stable_release: v3.292
 current_stable_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
-promotion_candidate: v3.292
-promotion_candidate_image_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
-promotion_candidate_image_digest: sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48
-promotion_candidate_image_published_at: 15 December 2026 21:21 CST
-promotion_candidate_image_workflow_run: 49708944580
-promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
-promotion_readiness: deployed_awaiting_live_acceptance
+promotion_candidate: v3.295
+promotion_candidate_image_commit: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
+promotion_candidate_image_digest: sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea
+promotion_candidate_image_published_at: 18 December 2026 00:34 CST
+promotion_candidate_image_workflow_run: 50240734067
+promotion_candidate_image_acceptance: immutable_image_published_not_deployed
+promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.290
-genuine_blocker: named_staff_tool_acceptance_daily_inventory_and_first_genuine_paid_journey_pending
+rollback_baseline: v3.292
+genuine_blocker: exact_rollout_approval_and_signed_in_validation_pending
 ---
 
+
 # SalCAPA development demonstration continuity
+
+## 18 December 2026 — Observation Report alert deployment review
+
+Marc requested live deployment and signed-in checks for the isolated SalCAPA™ v3.295 application. PR #1537 merged at d91fa01447c29a23bdec3b35650058fc560fc460 with all 26 subsequent checks passed. Protected run 50240734067 published the exact release/v3.295 source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Source tag and registry digest agree. The last serving readback was v3.292 with Microsoft sign-in and readiness HTTP 200. The candidate below is pending, and no application acceptance is claimed.
+
+Keep the v3.292 application and worker digest as rollback. The alert-only branch of the protected workflow updates the application image in place because the infrastructure template lacks the active reviewer, staff and screened transfer settings. Require a single read-only assignment, active transfer and session-role preflight with the existing inventory execution pattern. Verify the existing collector, five-minute scanner, unchanged configuration, public assets and anonymous denial. Retain the standard Microsoft 365, fictional Protection Advisor and knowledge worker checks. These include the standard verification and notification messages for the fictional acceptance case. Use only the existing scoped test and approval controls. Do not submit a new Observation Report.
+
+Verify signed-in SalOPS™ COP access and restricted detail after rollout. Preserve the 18 December 05:32 UTC request and 19 December 05:32 UTC deadline. The designated reviewer remains the only authorized recipient of restricted report content. No additional roles, account grants or paid services are included. Future versions must preserve the alert and its settings.
+
 
 ## 17 December 2026 22:26 CST — Live v3.292 and recovery baseline
 
