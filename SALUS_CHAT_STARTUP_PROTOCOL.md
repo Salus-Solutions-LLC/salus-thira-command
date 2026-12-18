@@ -389,3 +389,7 @@ For every future Salus assessment, read the current registered Salus 24 Hour Ass
 ## Charter requirement for controlled assessment startup
 
 Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in `SALUS_PROGRAM_CHARTER.md` for every future Salus assessment after its governed promotion. Use activated bundle 1.3 and its required registered Salus 24 Hour Assessment Guide v1.0 unless a later controlled successor has separately completed approval/promotion/activation. Preserve actual guide-reading evidence, the original 24-hour clock, prerequisite/source/quality controls and all human release and reader holds. Bundle 1.3 is already promoted by PR #1350 and locally active; this explicit Charter crosswalk does not require regeneration or reactivation. One integrated SalCAPA client report is delivered; SalINTEL, SalTHIRA and SalOPS remain internal analytical records.
+
+## Automatic learning at startup and handoff [SALUS-LEARN-001]
+
+Consult SAL-D155 and SALUS-LEARN-001 in the current Charter. Reuse the existing private task and journal. Check the latest applicable approved lesson, its evidence and limitations before work. Run the assurance verifier at progress, handoff and closeout. Inspect the latest journal learning entry, test the correction and record its outcome. If the runtime or record is unavailable, record the exception, responsible owner and resumption condition. Verify cross-project reuse from the receiving record.

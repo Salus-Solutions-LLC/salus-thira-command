@@ -431,3 +431,7 @@ The assessment-specific checklist, startup form, required guide and all seven bu
 ## 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]
 
 Marc directed enterprise application across all Salus chats and projects. On governed promotion, apply the Charter’s 15-step framework to speaker work. Document client research first and customer and participant research second before proposal drafting. Preserve existing task evidence, deadlines, review, confidentiality, hold and approval controls. Repository coverage does not demonstrate execution in individual chats.
+
+## 18 December 2026 — Automatic learning across Salus work [SALUS-LEARN-001]
+
+The owner approved automatic learning and continuous improvement across all active Salus chats and projects. Extend SAL-D155 with comparable journal observations, tested corrections and verified reuse. Preserve existing controls and project isolation. Activation requires governed promotion. Each workstream must demonstrate use separately.

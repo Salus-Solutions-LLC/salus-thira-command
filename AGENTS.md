@@ -84,3 +84,7 @@ Apply the required assessment walkthrough guide route in `SALUS_CHAT_STARTUP_PRO
 ## Charter assessment startup crosswalk
 
 Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in the Charter and its startup protocol crosswalk after governed promotion. Require the activated bundle and exact required guide, real read/applicability evidence, original clock and unchanged quality/qualification/release gates. Reuse verified unchanged assets; do not count reading as review or silently substitute an unpromoted successor.
+
+## Continuous improvement for every task [SALUS-LEARN-001]
+
+Apply SALUS-LEARN-001 and SAL-D155 at startup, verification and handoff. Use the existing assurance journal, inspect automatic feedback, correct routine issues within authority and retest. Reuse qualified lessons within scope. Keep unresolved coverage explicit and protected actions under their existing controls.
