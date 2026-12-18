@@ -34,3 +34,28 @@ class PostgresApplicationHookTests(fixtures.ApplicationHookTests):
         assert re.fullmatch(r'learning_fixture_[0-9a-f]{32}',self.schema)
         with psycopg.connect(self.dsn,autocommit=True)as conn:
             conn.execute('DROP SCHEMA '+self.schema+' CASCADE')
+
+    def test_append_only_audit_role_can_capture_without_update_rights(self):
+        from application_learning_observer import append_review_observation
+        role='learning_role_'+uuid.uuid4().hex
+        admin=self.db()
+        try:
+            admin.execute('CREATE ROLE '+role+' NOLOGIN')
+            admin.execute('GRANT USAGE ON SCHEMA '+self.schema+' TO '+role)
+            admin.execute('GRANT SELECT,INSERT ON '+self.schema+'.audit_log TO '+role)
+            admin.execute('GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA '+self.schema+' TO '+role)
+            admin.commit()
+            conn=self.db()
+            try:
+                conn.execute('SET LOCAL ROLE '+role)
+                self.assertFalse(conn.execute("SELECT has_table_privilege(current_user,'audit_log','UPDATE') AS allowed").fetchone()['allowed'])
+                row=conn.execute("INSERT INTO audit_log(ts,user_name,action,entity_type,entity_id,detail,tenant_id)VALUES('time',?,'MATERIAL_DERIVATIVE_REVIEWED','material_derivative',1,'',1)",(self.actor,))
+                append_review_observation(conn,tenant_id=1,actor=self.actor,source_audit_id=row.lastrowid,observed_at='time',dialect='postgres')
+                self.assertEqual(conn.execute("SELECT COUNT(*) AS n FROM audit_log WHERE action='LEARNING_OBSERVATION'").fetchone()['n'],1)
+                conn.rollback()
+            finally:conn.close()
+        finally:
+            admin.rollback()
+            admin.execute('DROP OWNED BY '+role)
+            admin.execute('DROP ROLE '+role)
+            admin.commit();admin.close()
