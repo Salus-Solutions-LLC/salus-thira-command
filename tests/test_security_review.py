@@ -158,6 +158,27 @@ def test_other_roles_and_identity_mismatch_hide_review(setup):
     assert client.get(ROUTE, headers=HEADERS).status_code == 403
 
 
+def test_project_shortcuts_do_not_grant_review_access(setup):
+    client, conn, ctx, _ = setup
+    conn.execute("UPDATE users SET sensitivity_clearance='Highly Sensitive'")
+    conn.execute("UPDATE identity_acceptance_events SET mapped_clearance='Highly Sensitive'")
+    conn.commit()
+    ctx["clearance"] = "Highly Sensitive"
+    independent = os.environ.pop("SALUS_STAFF_INTERNAL_3_5")
+    owner = digest(f"salus-work-chats-owner-v1|3|5|{digest('test-issuer')}|{digest('fixture')}")
+    os.environ.update(SALUS_STAFF_CHAT_OWNER_3_5=owner, SALUS_STAFF_CHAT_VAULT_ENABLED="1",
+                      SALUS_SECRET_BACKEND="azure")
+    menu = client.get("/menu").json()
+    assert menu["work_chats_available"] is True
+    assert "security_review_available" not in menu
+    assert client.get(ROUTE, headers=HEADERS).status_code == 403
+    os.environ["SALUS_STAFF_INTERNAL_3_5"] = independent
+    assert client.get(ROUTE, headers=HEADERS).status_code == 200
+    del os.environ["SALUS_STAFF_INTERNAL_3_5"]
+    assert client.get(ROUTE, headers=HEADERS).status_code == 403
+    assert client.get("/menu").json()["work_chats_available"] is True
+
+
 def test_origin_session_permission_and_revocation(setup):
     client, conn, _, env = setup
     assert client.get(ROUTE).status_code == 403

@@ -4283,6 +4283,122 @@ def create_pilot_tenant(p:PilotTenantIn,request:Request):
         raise
     conn.close(); return row
 
+class PilotAccessApproval(BaseModel):
+    """Private release configuration. Never accept the approval from a client."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    change_id: str = Field(pattern=r'^[A-Za-z0-9_-]{8,64}$')
+    operation: Literal['grant', 'restore']
+    tenant_id: int = Field(gt=0)
+    actor_id: int = Field(gt=0)
+    target_id: int = Field(gt=0)
+    actor_subject_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
+    target_subject_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
+    expected_updated_at: str = Field(min_length=1, max_length=50)
+    starts_utc: int = Field(gt=0)
+    expires_utc: int = Field(gt=0)
+
+
+class PilotAccessConfirmation(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    review: str = Field(pattern=r'^[a-f0-9]{64}$')
+    confirm: bool
+
+
+def _pilot_review_digest(raw, row):
+    fields = ('id', 'tenant_name', 'display_name', 'email', 'role', 'sensitivity_clearance', 'updated_at')
+    return _hash_token(json.dumps([raw] + [row[k] for k in fields]))
+
+
+def _pilot_access_plan(conn, ctx, *, lock=False):
+    raw = os.getenv('SALUS_PILOT_ACCESS_APPROVAL', '')
+    if not raw or ctx.get('auth_mode') != 'oidc' or OIDC_PROVIDER_NAME != 'entra':
+        return None
+    try:
+        plan = PilotAccessApproval.model_validate_json(raw)
+    except ValidationError:
+        return None
+    admin = ('System Administrator', 'Highly Sensitive')
+    previous = ('Program Owner', 'Standard')
+    before, after = (previous, admin) if plan.operation == 'grant' else (admin, previous)
+    if (ctx.get('user_id') != plan.actor_id or ctx.get('tenant_id') != plan.tenant_id
+            or (ctx.get('role'), ctx.get('clearance')) != admin
+            or plan.actor_id == plan.target_id or plan.actor_subject_sha256 == plan.target_subject_sha256
+            or plan.expires_utc - plan.starts_utc > 1800):
+        return None
+    suffix = ' FOR UPDATE' if lock and getattr(conn, 'backend', '') == 'postgres' else ''
+    rows = {r['id']: r for r in conn.execute(
+        """SELECT u.id,u.display_name,u.email,u.external_subject,u.updated_at,u.role,
+                  u.sensitivity_clearance,t.name tenant_name
+             FROM users u JOIN tenants t ON t.id=u.tenant_id
+            WHERE u.id IN (?,?) AND u.tenant_id=? AND u.status='Active' AND t.status='Active'
+              AND u.identity_provider='entra' AND u.external_subject<>''
+            ORDER BY u.id""" + suffix, (plan.actor_id, plan.target_id, plan.tenant_id))}
+    if len(rows) != 2:
+        return None
+    who, target = rows[plan.actor_id], rows[plan.target_id]
+    if (not plan.starts_utc <= _iso_now_dt().timestamp() < plan.expires_utc
+            or (who['role'], who['sensitivity_clearance']) != admin
+            or _hash_token(who['external_subject']) != plan.actor_subject_sha256
+            or _hash_token(target['external_subject']) != plan.target_subject_sha256
+            or (target['role'], target['sensitivity_clearance']) != before
+            or target['updated_at'] != plan.expected_updated_at
+            or not target['email'].strip() or not target['display_name'].strip()):
+        return None
+    for row in (who, target):
+        if conn.execute("""SELECT 1 FROM users WHERE identity_provider='entra'
+                          AND external_subject=? AND id<>? AND status='Active'""",
+                        (row['external_subject'], row['id'])).fetchone():
+            return None
+    if conn.execute('SELECT 1 FROM assessment_access WHERE user_id=?', (plan.target_id,)).fetchone():
+        return None
+    # Only undo a grant issued through this workflow, against the exact approved version.
+    prior = list(conn.execute(
+        """SELECT action,detail FROM audit_log WHERE tenant_id=? AND entity_type='user'
+           AND entity_id=? AND action IN ('PILOT_ADMIN_GRANT','PILOT_ADMIN_RESTORE')
+           ORDER BY id DESC""", (plan.tenant_id, plan.target_id)))
+    prefix = f'change={plan.change_id} '
+    if plan.operation == 'grant' and any(r['detail'].startswith(prefix) for r in prior):
+        return None
+    if plan.operation == 'restore' and (not prior or prior[0]['action'] != 'PILOT_ADMIN_GRANT'
+            or not prior[0]['detail'].startswith(prefix + f'version={plan.expected_updated_at} ')):
+        return None
+    return plan, before, after, _pilot_review_digest(raw, target)
+
+
+@app.post('/api/admin/pilot/users/{user_id}/approved-access')
+def apply_pilot_access(user_id: int, p: PilotAccessConfirmation, request: Request):
+    require(request, 'admin')
+    ctx = auth_context(request)
+    if (not p.confirm or request.headers.get('sec-fetch-site') != 'same-origin'
+            or request.headers.get('content-type','').split(';')[0].strip().lower() != 'application/json'):
+        raise HTTPException(403, 'Confirm this change in Security & Accounts.')
+    conn = db()
+    try:
+        if getattr(conn, 'backend', '') != 'postgres':
+            conn.execute('BEGIN IMMEDIATE')
+        proposal = _pilot_access_plan(conn, ctx, lock=True)
+        if not proposal or user_id != proposal[0].target_id or not secrets.compare_digest(p.review, proposal[3]):
+            raise HTTPException(409, 'Approval or account changed. Refresh Security & Accounts.')
+        plan, before, after, _ = proposal
+        stamp = _iso_now_dt().isoformat(timespec='microseconds').replace('+00:00','Z')
+        result = conn.execute("""UPDATE users SET role=?,sensitivity_clearance=?,updated_at=?
+            WHERE id=? AND tenant_id=? AND status='Active' AND role=? AND sensitivity_clearance=?
+              AND updated_at=?""", (*after, stamp, user_id, plan.tenant_id, *before, plan.expected_updated_at))
+        if result.rowcount != 1:
+            raise HTTPException(409, 'Account changed. Refresh Security & Accounts.')
+        conn.execute('DELETE FROM auth_sessions WHERE user_id=?', (user_id,))
+        audit(conn, 'PILOT_ADMIN_' + plan.operation.upper(), 'user', user_id,
+              f'change={plan.change_id} version={stamp} actor={plan.actor_id} {before} to {after} sessions revoked',
+              actor(request), tenant_override=plan.tenant_id)
+        conn.commit()
+        return {'id': user_id, 'role': after[0], 'sensitivity_clearance': after[1], 'updated_at': stamp}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
 @app.get('/api/admin/pilot/users')
 def list_pilot_users(request:Request):
     require(request,'admin'); conn=db()
@@ -4303,8 +4419,18 @@ def list_pilot_users(request:Request):
         ids=grants.setdefault(item['user_id'],[])
         if item['assessment_id'] is not None:
             ids.append(item['assessment_id'])
-    conn.close()
+    try:
+        ctx = auth_context(request)
+        approved = _pilot_access_plan(conn, ctx) if ctx.get('auth_mode') == 'oidc' else None
+    finally:
+        conn.close()
     for row in rows:
+        if (approved and row['id'] == approved[0].target_id and row['status'] == 'Active'
+                and row['tenant_id'] == approved[0].tenant_id and row['identity_bound']
+                and row['id'] not in grants
+                and approved[3] == _pilot_review_digest(os.getenv('SALUS_PILOT_ACCESS_APPROVAL', ''), row)):
+            row['approved_access'] = {'role': approved[2][0], 'clearance': approved[2][1],
+                                      'review': approved[3]}
         row.pop('username',None)
         ids=grants.get(row['id'],[])
         unrestricted=(row['role']=='System Administrator' or
