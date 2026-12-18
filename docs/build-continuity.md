@@ -1,33 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 00:21 CST
-current_frozen_release: v3.295
-current_frozen_commit: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
+last_verified_at: 18 December 2026 08:00 CST
+current_frozen_release: v3.296
+current_frozen_commit: 2a736bf676a48dd59ab281a8bc858441fb18713a
 active_development_branch: development/salcapa-platform
-current_development_head: 154bdef7c6daa8c8fdd6ca2ef88862a7e77c824c
+current_development_head: 831957dae622d61c65fc188e35a343d2a83d6241
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: observation_alert_only_v3295_immutable_image_publication
-last_completed_increment: v3295_isolated_alert_source_and_release_guard_verified
-candidate_release: v3.295
-validation_pr: 1535
-validation_branch: candidate/review-alert-only-v3295
-validation_base: development/salcapa-platform
-validation_head: e0192957976d4ecc195b95800fe5130f41959269
+active_increment: discovery_library_v3296_immutable_image_publication
+last_completed_increment: v3296_exact_source_and_release_branch_guard_verified
+candidate_release: v3.296
+validation_pr: 1538
+validation_branch: candidate/discovery-library-v3296-backport
+validation_base: release/v3.292
+validation_head: 2a736bf676a48dd59ab281a8bc858441fb18713a
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: none
-repair_head: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
-repair_summary: isolate_generic_staff_observation_alert_on_live_v3292
-genuine_blockers: protected_image_publication_and_configuration_preserving_promotion_pending
-next_authorized_step: verify_immutable_alert_only_image_and_preserve_v3292_live_settings
+root_cause: v3294_inherited_held_v3293_source
+repair_head: 2a736bf676a48dd59ab281a8bc858441fb18713a
+repair_summary: backport_only_discovery_library_add_topic_to_serving_v3292_source
+genuine_blockers: protected_immutable_image_publication_isolated_database_recovery_and_live_rollout_acceptance_pending
+next_authorized_step: verify_immutable_discovery_library_image_before_isolated_recovery
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 # SalCAPA build continuity
+
+## 18 December 2026 — SalCAPA™ v3.296 Add topic image request
+
+Release Branch Guard run 50310380029 passed. This request covers only the corrected Add topic backport at 2a736bf676a48dd59ab281a8bc858441fb18713a. The source is based on the serving v3.292 tree. Held v3.293 and v3.294 application content and the independently published v3.295 Observation Report alert are outside this backport. Keep the live application activation and existing controls unchanged.
+
+v3295_observation_image_published_separately a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e 50240734067 salcapadevb48224acr.azurecr.io/salcapa@sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea
+
+Use the verified v3.296 digest for one isolated Azure PostgreSQL recovery exercise. Review recovery and cleanup evidence independently before any live migration or image activation.
 
 ## 18 December 2026 — SalCAPA™ v3.295 alert-only image request
 
