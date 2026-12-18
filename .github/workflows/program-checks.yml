@@ -1,0 +1,43 @@
+name: Program and newsletter integration tests
+on:
+  pull_request:
+    paths:
+      - salcapa_programs.py
+      - salcapa_newsletter.py
+      - static/programs.js
+      - tests/test_programs*.py
+      - .github/workflows/program-checks.yml
+permissions:
+  contents: read
+jobs:
+  transaction-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable_fixture_only
+          POSTGRES_DB: program_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      SALUS_SECRET_BACKEND: env
+      SALUS_POSTGRES_AUTH: dsn
+      SALUS_PROGRAM_TEST_DB: fixture
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - run: git rev-parse HEAD
+      - run: pip install 'psycopg[binary]==3.3.4' 'fastapi==0.141.1' 'pydantic==2.13.5' 'httpx==0.28.1' 'defusedxml==0.7.1'
+      - run: python -m unittest discover -s tests -p 'test_programs*.py' -v
+      - run: python -m py_compile salcapa_runtime.py && node --check static/programs.js && node --check static/app.js && node --check static/role-home.js

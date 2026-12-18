@@ -104,17 +104,19 @@ function testSidebarPlan() {
     assert.equal(new Set(all).size,all.length);
     assert.equal(shortcuts.includes('shared_web_links'),!member);
     if (member) {
+      assert(!all.includes('programs'));
       const memberViews = ['overview','dashboard','salintel','common_operating_picture',
         'salthira','reports','salops','mission_map','prove','salops_preparedness','analytical_actions'];
       if (enabled) memberViews.push('level1a');
       assert.deepEqual(all.sort(),memberViews.sort());
     } else {
       const admin = role === 'System Administrator';
-      assert.equal(all.length,admin ? 24 : 23);
+      assert.equal(all.length,admin ? 25 : 23);
       assert.equal(all.includes('security_review'),admin);
+      assert.equal(all.includes('programs'),admin);
       const adminViews = plan.groups.find(([name]) => name === 'Administration')[1];
       assert.deepEqual(Array.from(adminViews),admin
-        ? ['security','discovery','security_review','knowledge_status','demo_environments']
+        ? ['security','discovery','programs','security_review','knowledge_status','demo_environments']
         : ['security','discovery','knowledge_status','demo_environments']);
       assert(!steps.includes('discovery'));
       assert(!shortcuts.includes('discovery'));

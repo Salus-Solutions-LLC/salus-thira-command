@@ -1,3 +1,7 @@
+## 18 December 2026 — Program and newsletter review #1547
+
+The [integration handoff](docs/program-newsletter-review.md) records scope, tests, baseline and outstanding approval and recovery checks. The candidate adds Programs & newsletters to Administration and verifies that other roles retain their existing navigation. The prior application tests passed 14 database cases but found an outdated sidebar expectation on Linux and Windows. The corrected test checks the administrator entry by name and excludes it from the member plan. Confirm both suites and the remaining checks on the exact revision before promotion. Development review only. Preserve existing release holds, separate sender authority and the serving application.
+
 ## 18 December 2026 — SalCAPA v3.299 source review and recovery disposition
 
 Source review #1558 passed all 22 applicable GitHub workflows. Frozen release/v3.299 is 9c88557e53660856383cb032a2e581dcffd53397. Release Branch Guard 50361580646 passed. The successor keeps Discovery Library Add topic and closes stale restricted Observation details when the app cannot confirm continued access. Serving v3.292 was verified ready. Keep the v3.298 deployment held.
