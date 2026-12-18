@@ -96,6 +96,12 @@ jobs:
           SOURCE_COMMIT="$(jq -r '.source_commit' "$ACTIVATION_FILE")"
           ROLLBACK_RELEASE="$(jq -r '.rollback_release' "$ACTIVATION_FILE")"
           ROLLBACK_COMMIT="$(jq -r '.rollback_commit' "$ACTIVATION_FILE")"
+          if [[ "$SOURCE_RELEASE" == "release/v3.295" || "$SOURCE_COMMIT" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
+            test "$SOURCE_COMMIT" = "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+            test "$SOURCE_RELEASE" = release/v3.295
+            test "$ROLLBACK_RELEASE" = release/v3.292
+            test "$ROLLBACK_COMMIT" = "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+          fi
           test "$(jq -r '.activation_key' "$ACTIVATION_FILE")" = "salcapa-${SOURCE_RELEASE#release/}-application-${SOURCE_COMMIT:0:8}"
           python - "$SOURCE_RELEASE" "$ROLLBACK_RELEASE" <<'PY'
           import sys
@@ -280,6 +286,25 @@ jobs:
               echo "The frozen release cannot preserve the approved scanner budget alert." >&2
               exit 1
             }
+          fi
+          # Preserve previously activated controls missing from main.bicep.
+          # This maintenance path can only change the application image.
+          if [[ "$SOURCE_COMMIT" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(az containerapp job list -g "$RESOURCE_GROUP" --query "[?name=='salcapa-m365-acceptance-b48224'] | length(@)" -o tsv)" = 0
+            python tools/verify_v3295_alert_settings.py preview
+            test "$(az containerapp show -g "$RESOURCE_GROUP" -n salcapa-dev-b48224 --query 'properties.template.containers[0].image' -o tsv)" = "$PREVIOUS_WORKER_IMAGE"
+            echo "Image-only change verified against the accepted application. No infrastructure deployment."
+            touch "$RUNNER_TEMP/salcapa-alert-switch-started"
+            az containerapp update --name salcapa-dev-b48224 --resource-group "$RESOURCE_GROUP" \
+              --image "$IMAGE_DIGEST" --output none --only-show-errors
+            for attempt in $(seq 1 24); do
+              if az containerapp show -g "$RESOURCE_GROUP" -n salcapa-dev-b48224 -o json --only-show-errors |
+                 jq -e --arg image "$IMAGE_DIGEST" '.properties | .latestRevisionName == .latestReadyRevisionName and .template.containers[0].image == $image and .provisioningState == "Succeeded"' >/dev/null; then break; fi
+              sleep 5
+            done
+            python tools/verify_v3295_alert_settings.py verify
+            exit 0
           fi
           PARAMETERS=(
             uniqueSuffix="$UNIQUE_SUFFIX"
@@ -471,6 +496,7 @@ jobs:
           test "$(jq -r '.properties.configuration.scheduleTriggerConfig.cronExpression' /tmp/salcapa-knowledge-job.json)" = "*/2 * * * *"
 
       - name: Create and run isolated Microsoft 365 intake acceptance job
+        id: intake_acceptance
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           EXPECTED_IMAGE: ${{ steps.activation.outputs.image_digest }}
@@ -537,7 +563,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Remove temporary Microsoft 365 Azure test job
-        if: always()
+        if: always() && (steps.activation.outputs.source_commit != 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e' || steps.intake_acceptance.outcome == 'success' || steps.intake_acceptance.outcome == 'failure')
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
         run: |
@@ -690,16 +716,41 @@ jobs:
           ' /tmp/salcapa-knowledge-job.json >/dev/null
           echo "SALCAPA_KNOWLEDGE_WORKER_EXECUTION=$EXECUTION_NAME" >> "$GITHUB_ENV"
 
+      - name: Verify v3.295 alert delivery assets and retained access boundaries
+        if: steps.activation.outputs.source_commit == 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e'
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: |
+          set -euo pipefail
+          python tools/verify_v3295_alert_settings.py verify
+          HOST=https://salcapa.salus.solutions
+          for asset in observation-alert.js observation-alert.css; do
+            curl --fail --silent --show-error --max-time 30 "$HOST/static/$asset?v=1" -o "$RUNNER_TEMP/$asset"
+            cmp "frozen-release/static/$asset" "$RUNNER_TEMP/$asset"
+          done
+          test "$(curl --silent --show-error --max-time 20 -o /dev/null --write-out '%{http_code}' "$HOST/api/salcapa/observation-alert")" = 401
+          echo "Exact alert assets and unauthenticated denial verified. Signed-in checks are separate."
+
       - name: Restore accepted rollback release if promotion verification fails
         if: failure() && (steps.deployment.outcome == 'success' || steps.deployment.outcome == 'failure')
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          ALERT_SOURCE: ${{ steps.activation.outputs.source_commit }}
+          ALERT_IMAGE: ${{ steps.activation.outputs.image_digest }}
           ROLLBACK_RELEASE: ${{ steps.activation.outputs.rollback_release }}
         run: |
           set -euo pipefail
           APP_NAME=salcapa-dev-b48224
           JOB_NAME=salcapa-dev-b48224-kb-scan
+          if [[ "$ALERT_SOURCE" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
+            if ! test -f "$RUNNER_TEMP/salcapa-alert-switch-started"; then
+              echo "Stopped before the alert deployment. No rollback write required."
+              exit 0
+            fi
+            CURRENT="$(az containerapp show -g "$RESOURCE_GROUP" -n "$APP_NAME" --query 'properties.template.containers[0].image' -o tsv)"
+            [[ "$CURRENT" == "$ALERT_IMAGE" || "$CURRENT" == "$ROLLBACK_IMAGE" ]]
+          fi
           # Restore both independently. A failure in either resource must not
           # prevent an attempt to restore the other.
           WORKER_RESTORED=false
@@ -750,6 +801,9 @@ jobs:
             fi
             sleep 10
           done
+          if [[ "$ALERT_SOURCE" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
+            python tools/verify_v3295_alert_settings.py rollback
+          fi
           if [ "$WORKER_RESTORED" = true ] && [ "$APP_RESTORED" = true ] && [ "$HOST_RESTORED" = true ]; then
             {
               echo "### SalCAPA failed promotion rollback"

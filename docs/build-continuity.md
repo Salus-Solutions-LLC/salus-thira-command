@@ -1,33 +1,43 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 00:21 CST
+last_verified_at: 18 December 2026 00:44 CST
 current_frozen_release: v3.295
 current_frozen_commit: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
 active_development_branch: development/salcapa-platform
-current_development_head: 154bdef7c6daa8c8fdd6ca2ef88862a7e77c824c
+current_development_head: d91fa01447c29a23bdec3b35650058fc560fc460
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: observation_alert_only_v3295_immutable_image_publication
-last_completed_increment: v3295_isolated_alert_source_and_release_guard_verified
+active_increment: observation_alert_only_v3295_application_promotion
+last_completed_increment: v3295_immutable_image_verified
 candidate_release: v3.295
-validation_pr: 1535
-validation_branch: candidate/review-alert-only-v3295
+validation_pr: 1537
+validation_branch: candidate/observation-alert-v3295-image
 validation_base: development/salcapa-platform
-validation_head: e0192957976d4ecc195b95800fe5130f41959269
+validation_head: 5637d462af4410e0103787920a6d8fd393316562
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: none
 repair_head: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
 repair_summary: isolate_generic_staff_observation_alert_on_live_v3292
-genuine_blockers: protected_image_publication_and_configuration_preserving_promotion_pending
-next_authorized_step: verify_immutable_alert_only_image_and_preserve_v3292_live_settings
+genuine_blockers: active_transfer_review_recovery_coordination_and_live_authorization_required
+next_authorized_step: verify_approved_application_deployment_and_signed_in_role_boundaries
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
+
 # SalCAPA build continuity
+
+## 18 December 2026 — Observation Report alert deployment review
+
+Marc requested live deployment and signed-in checks for the isolated SalCAPA™ v3.295 application. PR #1537 merged at d91fa01447c29a23bdec3b35650058fc560fc460 with all 26 subsequent checks passed. Protected run 50240734067 published the exact release/v3.295 source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Source tag and registry digest agree. The last serving readback was v3.292 with Microsoft sign-in and readiness HTTP 200. The candidate below is pending, and no application acceptance is claimed.
+
+Keep the v3.292 application and worker digest as rollback. The alert-only branch of the protected workflow updates the application image in place because the infrastructure template lacks the active reviewer, staff and screened transfer settings. Require a single read-only assignment, active transfer and session-role preflight with the existing inventory execution pattern. Verify the existing collector, five-minute scanner, unchanged configuration, public assets and anonymous denial. Retain the standard Microsoft 365, fictional Protection Advisor and knowledge worker checks. These include the standard verification and notification messages for the fictional acceptance case. Use only the existing scoped test and approval controls. Do not submit a new Observation Report.
+
+Verify signed-in SalOPS™ COP access and restricted detail after rollout. Preserve the 18 December 05:32 UTC request and 19 December 05:32 UTC deadline. The designated reviewer remains the only authorized recipient of restricted report content. No additional roles, account grants or paid services are included. Future versions must preserve the alert and its settings.
+
 
 ## 18 December 2026 — SalCAPA™ v3.295 alert-only image request
 
