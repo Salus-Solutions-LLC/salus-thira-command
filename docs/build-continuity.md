@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 17:08 CST
+last_verified_at: 18 December 2026 17:09 CST
 current_frozen_release: v3.301
 current_frozen_commit: 52f518e4831794baa2920dde2a613a84a9dfe7a8
 active_development_branch: development/salcapa-platform
@@ -20,7 +20,7 @@ failed_workflows: v3301_push_ci_50406181636_and_frozen_ci_50407347204
 first_root_failing_gate: repository_hygiene
 root_cause: fixture_included_credentials_in_local_test_url
 repair_head: 52f518e4831794baa2920dde2a613a84a9dfe7a8
-repair_summary: move_fixture_password_to_job_environment_and_scan_at_review
+repair_summary: correct_fixture_and_preserve_reviewed_runtime_after_archive_verification
 genuine_blockers: v3301_held_after_hygiene_failure_and_v3302_validation_freeze_image_recovery_and_live_checks_pending
 next_authorized_step: validate_both_push_and_pull_request_checks_before_new_freeze_approval
 deployed_demo_release: v3.292
@@ -29,6 +29,10 @@ deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted
 
 
 # SalCAPA build continuity
+
+## 18 December 2026 — Container source verification
+
+The earlier image run 50407276753 stopped after publication and before verifying both learning files. The material archive reconstruction writes the older module into the application directory. Restore the reviewed module after reconstruction, retain the archived verification and compare the built image directly against all twelve relevant source files. Preserve the failed image evidence. Require independent registry checks by digest, exact release approval and fresh recovery before any live activation.
 
 ## 18 December 2026 — Program test correction
 

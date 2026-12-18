@@ -291,6 +291,14 @@ jobs:
           persist-credentials: false
       - name: Build production container
         run: docker build --tag salcapa:ci .
+      - name: Compare program and learning files with the checked out source
+        run: |
+          set -euo pipefail
+          for file in salcapa_material_processing.py application_learning_observer.py salcapa_runtime.py salcapa_programs.py salcapa_newsletter.py static/app.js static/index.html static/role-home.js static/programs.js static/programs.css static/discovery-manager.js discovery_catalog.json; do
+            test -s "$file"
+            docker run --rm --entrypoint cat salcapa:ci "/app/$file" | cmp "$file" -
+            echo "Image source verified $file"
+          done
       - name: Verify non-root runtime and archived source
         run: |
           test "$(docker run --rm salcapa:ci id -u)" = "10001"
