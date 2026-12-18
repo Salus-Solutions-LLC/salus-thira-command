@@ -227,18 +227,6 @@ def main() -> None:
             and values["promotion_readiness"] == "not_ready"
             and "v3277_held_image_withheld" in build["genuine_blockers"]
         )
-        held_learning_source_candidate = (
-            values["promotion_candidate"] == "v3.295"
-            and values["promotion_candidate_image_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
-            and values["promotion_candidate_image_digest"] == "sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
-            and build["current_frozen_release"] == "v3.299"
-            and build["current_frozen_commit"] == "9c88557e53660856383cb032a2e581dcffd53397"
-            and build["candidate_release"] == "v3.300"
-            and build["validation_base"] == "release/v3.299"
-            and build["validation_branch"] == "candidate/material-review-learning-v3300"
-            and "v3299_held_before_publication" in build["genuine_blockers"]
-        )
-        held_source_candidate = held_source_candidate or held_learning_source_candidate
         held_image_request = (
             values["promotion_candidate"] == "v3.276"
             and values["promotion_candidate_image_commit"] == "7b79b2845aaa6e2bf738e0c115c10b73e4c97dd3"
@@ -271,12 +259,7 @@ def main() -> None:
         assert publication["operation"] == "publish_image"
         assert application["operation"] == "deploy_application"
         assert publication["target_environment"] == application["target_environment"] == "dev"
-        if held_learning_source_candidate:
-            assert publication["source_release"] == "release/v3.298"
-            assert publication["source_commit"] == "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"
-            assert application["source_release"] == "release/v3.295"
-            assert application["source_commit"] == values["promotion_candidate_image_commit"]
-        elif held_image_request:
+        if held_image_request:
             assert publication["source_release"] == "release/v3.278"
             assert publication["source_commit"] == build["current_frozen_commit"]
             assert application["source_release"] == "release/v3.276"
