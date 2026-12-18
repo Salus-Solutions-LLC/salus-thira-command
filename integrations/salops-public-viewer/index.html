@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <title>SalOPS™ · Public map</title>
+  <link rel="stylesheet" href="./viewer.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./gmap12.js"></script>
+  <script defer src="./viewer.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><small>SalOPS™</small><h1>Public map</h1></div>
+      <button type="button" id="close" hidden>Close view</button>
+    </header>
+    <form id="picker" hidden>
+      <label for="point">Choose a public center</label>
+      <div><select id="point"></select><button type="submit" id="open">Show point</button></div>
+      <p>Opening this view shares the chosen public center with Google. Use public locations only.</p>
+    </form>
+    <div id="controls" hidden>
+      <p id="position"></p>
+      <div role="group" aria-label="Map views" id="choices">
+        <button type="button" data-mode="roads">Roads</button>
+        <button type="button" data-mode="satellite">Satellite</button>
+        <button type="button" data-mode="traffic">Traffic</button>
+        <button type="button" data-mode="terrain">Terrain</button>
+        <button type="button" data-mode="street">Street View</button>
+      </div>
+    </div>
+    <p id="status" role="status" aria-live="polite">Checking map availability…</p>
+    <div id="panel" hidden></div>
+    <footer>Approximate public center from Natural Earth. Imagery can be dated. Check road conditions with the local authority before travel.</footer>
+    <noscript>JavaScript is required for this public map.</noscript>
+  </main>
+</body>
+</html>
