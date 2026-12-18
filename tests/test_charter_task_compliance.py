@@ -378,6 +378,87 @@ class ComplianceGateTests(unittest.TestCase):
         self.rejects('ANALYTICAL_REVIEW_NOT_VERIFIED:assumptions')
 
 
+    def test_speaker_feedback_loop(self):
+        path = self.base / 'current.json'
+        gate.prepare_speaker(self.task, path, explicit=True)
+        rows = self.task['speaker_learning']
+        self.assertEqual(len(rows), 15)
+        self.rejects('SPEAKER_STEP_UNVERIFIED_02')
+        gate.record_speaker_signal(self.task, path, self.result())
+        self.assertFalse(gate.speaker_path(path).exists())
+        for key, row in rows.items():
+            row.update(outcome='confirmed', reason='Fictional private case', evidence=['answer'])
+        rows['2']['outcome'] = 'not_applicable'
+        self.rejects('SPEAKER_REQUIRED_STEP_02')
+        rows['2']['outcome'] = 'corrected'
+        self.rejects('SPEAKER_RETEST_MISSING_02')
+        rows['2']['retest_evidence'] = ['answer']
+        result = self.result()
+        self.assertEqual(result['errors'], [])
+        for _ in range(2):
+            gate.record_speaker_signal(self.task, path, result)
+        files = list(gate.speaker_path(path).glob('*.json'))
+        self.assertEqual(len(files), 1)
+        self.assertEqual(gate.load(files[0]), [2])
+        for objective in ['Speaker proposal', 'Lunch-and-learn', 'Tabletop exercise']:
+            other = gate.prepare_speaker({'objective': objective}, self.base / 'next.json')
+            self.assertEqual([i for i, r in other['speaker_learning'].items()
+                              if 'retest_evidence' in r], ['2'])
+        self.assertEqual(gate.speaker_priorities(self.base / 'other' / 'task.json'), set())
+        rows['2'].update(outcome='confirmed', retest_evidence=['missing'])
+        self.rejects('SPEAKER_RETEST_MISSING_02')
+        rows['13'] = None
+        rows['1']['outcome'] = 'not_applicable'
+        self.rejects('SPEAKER_STEP_UNVERIFIED_13')
+        files[0].write_text('[3]')
+        with self.assertRaises(ValueError):
+            gate.prepare_speaker(self.task, path)
+
+    def test_speaker_scope_and_reconciliation(self):
+        path = self.base / 'current.json'
+        original = copy.deepcopy(self.task)
+        gate.prepare_speaker(self.task, path)
+        self.assertEqual(self.task, original)
+        self.task['objective'] = 'Prepare a speaker event'
+        self.rejects('SPEAKER_STEPS_MISSING')
+        gate.prepare_speaker(self.task, path)
+        rows = self.task['speaker_learning']
+        rows['6']['reason'] = 'Local evidence'
+        refreshed = gate.prepare_speaker(gate.reconcile(self.task, self.catalog), path)
+        self.assertEqual(refreshed['started_at'], original['started_at'])
+        self.assertEqual(refreshed['speaker_learning']['6']['reason'], 'Local evidence')
+        for stage in range(1, 16):
+            gate.save(gate.speaker_path(path) / (gate.fingerprint([stage]) + '.json'), [stage])
+        gate.prepare_speaker(refreshed, path)
+        self.assertTrue(all('retest_evidence' in row for row in refreshed['speaker_learning'].values()))
+
+
+    def test_speaker_cli_reuses_only_verified_corrections(self):
+        task = self.base / 'task.json'
+        reg = self.base / 'register.json'
+        gate.save(reg, self.catalog)
+        gate.save(task, self.task)
+        common = ['--root', str(self.root), '--register', str(reg), '--speaker-event']
+        self.assertEqual(gate.main(['reconcile', *common, '--task', str(task)]), 0)
+        data = gate.load(task)
+        for row in data['speaker_learning'].values():
+            row.update(outcome='confirmed', reason='Fictional only', evidence=['answer'])
+        data['speaker_learning']['2'].update(outcome='corrected', retest_evidence=['proof'])
+        gate.save(task, data)
+        with patch.object(gate, 'datetime', wraps=datetime) as clock:
+            clock.now.return_value = self.now
+            self.assertEqual(gate.main(['verify', *common, '--task', str(task),
+                '--evidence-root', str(self.evidence), '--receipt', str(self.base / 'receipt.json'),
+                '--journal', str(self.base / 'journal.json')]), 0)
+        next_task = self.base / 'next.json'
+        self.assertEqual(gate.main(['init', *common, '--task', str(next_task),
+            '--task-id', 'second', '--objective', 'Prepare a briefing', '--task-type', 'other']), 0)
+        rows = gate.load(next_task)['speaker_learning']
+        self.assertEqual(rows['2']['retest'], gate.SPEAKER_RETESTS[1])
+        self.assertNotIn('retest', rows['1'])
+        self.assertNotIn('Fictional only', json.dumps(rows))
+
+
     def test_complete_record_needs_no_routine_human_attestation(self):
         self.assertEqual(self.result()['errors'], [])
         self.assertEqual(self.result()['result'], 'verified_record')
