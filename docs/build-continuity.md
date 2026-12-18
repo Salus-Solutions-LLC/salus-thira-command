@@ -33,6 +33,8 @@ deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted
 
 PR #1532 merged after 23 checks passed. The frozen release points to the exact reviewed source at 64e673fde4152885e7394881642a7cfc5230ec14. Release Branch Guard run 50235935833 passed. The frozen tree excludes unrelated Knowledge review and staff guidance changes from development.
 
+v3293_image_published_held_before_deployment 11212349175ccec892d58a77194b3afd659e9b7e 50230664388 salcapadevb48224acr.azurecr.io/salcapa@sha256:4fdd36f8df269184af713520b74681f76cb5a7f72b10ea993d075dd8b1cfeae8
+
 This request covers the immutable v3.294 image and registry digest readback. The governed deployment record continues to point to v3.292. Isolated database recovery, application promotion and signed-in acceptance remain open.
 
 
