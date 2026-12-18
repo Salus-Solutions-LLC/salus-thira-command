@@ -1,3 +1,9 @@
+## 18 December 2026 — Weekly Library continuity [SALUS-LIBRARY-EXEMPT-001]
+
+Marc expressly authorized the five Library functions during the Knowledge & Discovery pause. This supersedes the earlier scheduling restriction only for those functions. Original task start 18 December 2026 at 17:01 Central, 24-hour limit 19 December at 17:01 Central. Base 850593be7454b001d3edd07e612159c97494820f. The existing weekly task was updated in place and read back active, Monday 09:00 America/Chicago. Its previous worldwide scope, checks and reporting remain. The separate Discovery Conversations follow-up was paused. No general restart, rollout monitoring or production change.
+
+The 14 December W17 record was partial. At this checkpoint the register contains 17,940 unique addresses after subsequent SCN intake. No new discovery run is claimed. Owner approval of the exact amendment and successful checks precede policy merge. At the next scheduled run on 21 December, the assistant must verify the five outcomes, unresolved W17 and SCN items, actual counts and exclusions in the log. Report exceptions to Marc. Preserve the original wider restart gate.
+
 ## 18 December 2026 — SalCAPA v3.299 source review and recovery disposition
 
 Source review #1558 passed all 22 applicable GitHub workflows. Frozen release/v3.299 is 9c88557e53660856383cb032a2e581dcffd53397. Release Branch Guard 50361580646 passed. The successor keeps Discovery Library Add topic and closes stale restricted Observation details when the app cannot confirm continued access. Serving v3.292 was verified ready. Keep the v3.298 deployment held.

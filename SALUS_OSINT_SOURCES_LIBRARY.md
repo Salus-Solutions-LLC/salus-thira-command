@@ -6,7 +6,7 @@
 
 ## Continuous improvement across the Library [SALUS-RESEARCH-LEARNING-001]
 
-Subject to the SALUS-KD-AUTO-LEARN-001 pause, apply the Charter research learning requirement to every Library function, including manual intake, connector operations, source monitoring, retrieval, use, review and retirement. At each run and work-triggered update, reconcile open IDs, corrections and prior tests against the current register. Test retrieval with relevant results and near misses. Distinguish aliases, editions, partial access and contrary evidence. Record verified changes, failures, counts, coverage gaps and next tests in existing records. Preserve the full weekly search and all qualification and merge controls. Route policy or system changes separately.
+Subject to SALUS-KD-AUTO-LEARN-001 and its five required exceptions under SALUS-LIBRARY-EXEMPT-001, apply the Charter research learning requirement to every Library function, including manual intake, connector operations, source monitoring, retrieval, use, review and retirement. At each run and work-triggered update, reconcile open IDs, corrections and prior tests against the current register. Test retrieval with relevant results and near misses. Distinguish aliases, editions, partial access and contrary evidence. Record verified changes, failures, counts, coverage gaps and next tests in existing records. Preserve the full weekly search and all qualification and merge controls. Route policy or system changes separately.
 
 ## Required use
 
@@ -33,6 +33,10 @@ Capture potentially useful material encountered within the authorized boundary; 
 ## Required worldwide endpoint register
 
 Open `SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md` for every material research item. Resolve the applicable country or area against its UN/UN M49 baseline; screen the applicable global directories and competent national/subnational sources; and record the actual jurisdiction, source-family, page and artifact boundary. Follow material APIs, feeds, datasets, subpages, PDFs, Word documents, presentations, photographs, maps, imagery and archives as separate source records. New endpoints and artifacts remain `Unvetted Candidate` until qualified. The register is mandatory navigation but is never proof of substantive review or exhaustive Internet coverage. [SAL-D122]
+
+## Continuity during the program pause [SALUS-LIBRARY-EXEMPT-001]
+
+Keep the Monday 09:00 America/Chicago task active for all 30 disciplines worldwide. Continue public resource discovery, source checks and deduplication, automatic improvement of these research processes, governed Library updates and weekly counts. Use existing authorized topic records only. Defer work that would restart another program component. Record the actual search boundary, failures and carryover even when there are no additions. An active schedule alone cannot establish a successful run.
 
 ## Required weekly expansion and reporting
 
