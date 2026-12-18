@@ -10,16 +10,16 @@
   ],
   "sources": {
     "AGENTS.md": "6f95b0ecac2381fac151cec439822e09df1a167e5eebdd4c01bfbfe0293b902c",
-    "APPROVED_ARTIFACTS.md": "02d1d371df8dcfe871d18a4b40f37c1dd8dd9e937fe69a3e36548d5205792abb",
+    "APPROVED_ARTIFACTS.md": "429c88f718d1c70d32bb4514cf8b336b7d27cb37189e3a7efdae0a30469a2112",
     "SALUS_24_HOUR_ASSESSMENT_DELIVERY_STANDARD.md": "c68d4f5b36b675431574332cdf519d8025188945cd4f778c1a12d79c7aca8641",
     "SALUS_ANALYTICAL_ASSUMPTIONS_TO_ACTION_STANDARD.md": "e10ad8bbf42c6af6d2e701c886a9ba03b8a3c947610d737990b42931a7a4e3c8",
     "SALUS_ASSESSMENT_LESSONS_AND_PREVENTION_STANDARD.md": "a79c7eee5c871516d8c255430256d6db1fa95927be23953589d820386df88879",
     "SALUS_ASSESSMENT_REPORT_PURPOSE_AND_EDITORIAL_STANDARD.md": "918967ad5bf2a7c3657631ec175ace57f7ad28f7c1dc84ed37a17387acd997aa",
     "SALUS_ASSESSMENT_REVIEW_HISTORY_STANDARD.md": "647b6dbf3bf03242c3dcad648989bd4bf9627d1acea282557f8ce87773b55961",
     "SALUS_ASSUMPTIONS_TO_ACTION_IMPLEMENTATION_CROSSWALK.md": "e1c08668dfec2b175d6730f105980c07e9e96484223df82d1edad92d9d3af804",
-    "SALUS_CHAT_STARTUP_PROTOCOL.md": "00bcf421e708351e7b3fe42b0b1efdd00a4fad78e97098b399175f3454aa7fb0",
+    "SALUS_CHAT_STARTUP_PROTOCOL.md": "28e432606e17875aa47f23b1bc4343c04a406785d8c4a4a318c5895a6103b7e6",
     "SALUS_DECISION_RECORD_WORKSHEET.md": "988c6dde3c977897a890ebbb75e7a83186ba41fa6f720ec69c9a2fdc62140fd0",
-    "SALUS_DECISION_REGISTER.md": "3a96cd00400b8c868450d5e07af4800897954b0176fe5d438128994f3b369126",
+    "SALUS_DECISION_REGISTER.md": "d71d4da2a5bb63cb082cce02a845b1d1c0b528894368ea1bc5261d39beda0051",
     "SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md": "bd3c876b19b6ac076c028818a0a096520734c87a993f478b9e65bb1ed8286c60",
     "SALUS_DOCUMENT_DESIGN_AND_PRINT_LEGIBILITY_STANDARD.md": "16a70fc9bc8a63069edd3bf017c7479a6b6560bdc4639f320d39d11b4e3877ad",
     "SALUS_ENTERPRISE_DECISION_TO_PROOF_OPERATING_STANDARD.md": "1560e28807b65b78d7998623fa64e088369fd437e0b04212894ccf08d3003aae",
@@ -33,7 +33,7 @@
     "SALUS_OSINT_SOURCES_LIBRARY.md": "f4d68d19752f5ca1a076cf1ae62f1eb6d99aec6ecd16ae06932740342fe8b281",
     "SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md": "0daade3cfc803fa49884fb257498605bc33ed2f6aaa9a7c837a28e10df7604d0",
     "SALUS_PORTFOLIO_COHERENCE_AND_HANDOFF_STANDARD.md": "74ccf2597f2433314a15a5b90f3f68d84c3c31e0659c76c975833d11d5fb8d45",
-    "SALUS_PROGRAM_CHARTER.md": "4f0f1b46b97aa48a2cd9a2595f60f5eae10628ac73dd252daf436b2b9463b034",
+    "SALUS_PROGRAM_CHARTER.md": "9b0ec3f743998e89ad0707653d9cacbf8a5ac3545683167eefa6e95fb5639e99",
     "SALUS_PROJECT_INSTRUCTIONS.md": "4970813620ddaeb24241e273def365a8645c6cb3786f374899e1c10d4b4a21be",
     "SALUS_REPORT_COMPREHENSION_AND_PRESENTATION_STANDARD.md": "eae8197bf57b7a8a561b7ddbe1d68b70d55167738dbb260255281e1f23fc89fc",
     "SALUS_REQUIRED_INFORMATION_AND_LENS_CROSSWALK.md": "e2a6c9f76dd33e291305fec43548ad0021a1cf44d0acaaa87f075bea57eb9409",
@@ -1831,9 +1831,25 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-4f256e1a1137718f50f9ac74",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 232,
+      "section": "Salus Solutions — Approved Artifact Register / Knowledge & Discovery automatic learning direction [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "a27ba4d1f04576f81c279706e0a0de17e7727e792e87874b833a7c78fd124c38",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-ca6dc2dcc4fa38355922f020",
+      "source": "APPROVED_ARTIFACTS.md",
+      "line": 234,
+      "section": "Salus Solutions — Approved Artifact Register / Knowledge & Discovery automatic learning direction [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "3a67e0dc18a6f1ae2132d8386842b22605e32a1155a4244a3b2640519296cce9",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-b1d44b62e3c2c432b1a2bf52",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 231,
+      "line": 237,
       "section": "Salus Solutions — Approved Artifact Register / 18 December 2026 — Continuous improvement controls [SALUS-LEARN-001]",
       "text_sha256": "970c1e39bc4ce2db4d0dbfca375a87ed66b96ba58ed1347274bdc4f28ccd84e2",
       "decision_ids": []
@@ -1841,7 +1857,7 @@
     {
       "id": "REQ-146dd170d95595493b14d356",
       "source": "APPROVED_ARTIFACTS.md",
-      "line": 233,
+      "line": 239,
       "section": "Salus Solutions — Approved Artifact Register / 18 December 2026 — Continuous improvement controls [SALUS-LEARN-001]",
       "text_sha256": "0a23d2428db16785ab0c21b7081d8a288132c8f0a9b51f8f6197639a264f7c4c",
       "decision_ids": [
@@ -5876,9 +5892,25 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-7477acd3da442993d39c40e6",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 394,
+      "section": "SAL-D056 spatial-source startup check / Knowledge & Discovery pause and automatic learning [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "60f4d5904394516f0182e507d9636b90ab9b9946be075b2efd36854e0e4a23da",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-80b9dea95db68509ef26271f",
+      "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
+      "line": 396,
+      "section": "SAL-D056 spatial-source startup check / Knowledge & Discovery pause and automatic learning [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "6d9ba9e7d440dc2a560305cb29561f09d98520ac57cb2bc27d37bb40534c3cd0",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-af6ef04873902f629e9dbe21",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 393,
+      "line": 399,
       "section": "SAL-D056 spatial-source startup check / Automatic learning at startup and handoff [SALUS-LEARN-001]",
       "text_sha256": "5dfd57068bea368fabdc50b98840d3fd06f25af08757996407530aa26babef8c",
       "decision_ids": []
@@ -5886,7 +5918,7 @@
     {
       "id": "REQ-34b5f7db08a0cda683b72b7c",
       "source": "SALUS_CHAT_STARTUP_PROTOCOL.md",
-      "line": 395,
+      "line": 401,
       "section": "SAL-D056 spatial-source startup check / Automatic learning at startup and handoff [SALUS-LEARN-001]",
       "text_sha256": "17150c86bf800c4cd6d812de3a08da29e83b9f9d29e36370beea3e0fa52e03cb",
       "decision_ids": [
@@ -8792,9 +8824,30 @@
       ]
     },
     {
+      "id": "REQ-6547e04a315ca77e978fb316",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 441,
+      "section": "Salus Solutions — Decision Register / Standing program requirement — SALUS-KD-AUTO-LEARN-001",
+      "text_sha256": "d8aeb5fe4463f38dc657dc068fdb89831d36aa6b82b5f368ae1bef2b3fd33df8",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-74425aed88de277aec7a69fa",
+      "source": "SALUS_DECISION_REGISTER.md",
+      "line": 443,
+      "section": "Salus Solutions — Decision Register / Standing program requirement — SALUS-KD-AUTO-LEARN-001",
+      "text_sha256": "6caa40d8a7c884f92c297ae659160d9b795b91cdca076972b5003cf11c8e75bb",
+      "decision_ids": [
+        "SAL-D025",
+        "SAL-D127",
+        "SAL-D141",
+        "SAL-D155"
+      ]
+    },
+    {
       "id": "REQ-9eb21cdfc8ba793da0ccdde8",
       "source": "SALUS_DECISION_REGISTER.md",
-      "line": 440,
+      "line": 446,
       "section": "Salus Solutions — Decision Register / 18 December 2026 — Automatic learning across Salus work [SALUS-LEARN-001]",
       "text_sha256": "31f9cf3009a4d406229ccd653779b6b66c27920bcbb5c4ce787a454dfaa78e7a",
       "decision_ids": []
@@ -8802,7 +8855,7 @@
     {
       "id": "REQ-67b087f7709bff8dcfe5d19e",
       "source": "SALUS_DECISION_REGISTER.md",
-      "line": 442,
+      "line": 448,
       "section": "Salus Solutions — Decision Register / 18 December 2026 — Automatic learning across Salus work [SALUS-LEARN-001]",
       "text_sha256": "8c709ba1e5f05c8cf034cd7f30132dc8932555908b4d234f99591c09e7f53b9e",
       "decision_ids": [
@@ -424664,9 +424717,54 @@
       "decision_ids": []
     },
     {
+      "id": "REQ-2fd1b5ed7b18bd10ed94ea42",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1412,
+      "section": "Salus Solutions — Master Program Charter / Standing automatic learning and improvement requirement [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "cd3147371014982c0aded2294c3db993f3afd3fe9df9e6e2df10ad6287690057",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-43eee46aa537fa081a653b9f",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1414,
+      "section": "Salus Solutions — Master Program Charter / Standing automatic learning and improvement requirement [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "e9efddea4adaaf239f6a3617967e7dd4cc6c78418c4ba94df3afc939eeb0630e",
+      "decision_ids": [
+        "SAL-D025",
+        "SAL-D127",
+        "SAL-D141",
+        "SAL-D155"
+      ]
+    },
+    {
+      "id": "REQ-ee5ba1336d905af0671ef787",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1416,
+      "section": "Salus Solutions — Master Program Charter / Standing automatic learning and improvement requirement [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "ae1bc818896d185a41b723df4e827a001a9950e27ae49ea3c503bb713be833ec",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-5a1a12a9795d85d525f327de",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1418,
+      "section": "Salus Solutions — Master Program Charter / Standing automatic learning and improvement requirement [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "8fddd6e19e8d1e09bdd5c187624ba8e7d5459951a117079fcc51b8f72163aa11",
+      "decision_ids": []
+    },
+    {
+      "id": "REQ-16b9cf0e1135fe413633ed95",
+      "source": "SALUS_PROGRAM_CHARTER.md",
+      "line": 1420,
+      "section": "Salus Solutions — Master Program Charter / Standing automatic learning and improvement requirement [SALUS-KD-AUTO-LEARN-001]",
+      "text_sha256": "b97bcc8d54fc261d4b9328c65b019cb2f5f68b00e3be0e6efa4f61238e51f24f",
+      "decision_ids": []
+    },
+    {
       "id": "REQ-63ec28c7aaac3ac1f3b24e1f",
       "source": "SALUS_PROGRAM_CHARTER.md",
-      "line": 1411,
+      "line": 1423,
       "section": "Salus Solutions — Master Program Charter / Automatic learning and continuous improvement under SAL-D155 [SALUS-LEARN-001]",
       "text_sha256": "ba0521212f16f19679077f26fe3b5ac2c0a4eb73d4ea752e7c1ee946a07c3580",
       "decision_ids": [
@@ -424676,7 +424774,7 @@
     {
       "id": "REQ-eccc5f0e78bab1dfce81682c",
       "source": "SALUS_PROGRAM_CHARTER.md",
-      "line": 1413,
+      "line": 1425,
       "section": "Salus Solutions — Master Program Charter / Automatic learning and continuous improvement under SAL-D155 [SALUS-LEARN-001]",
       "text_sha256": "7830f248d70c7627584759d85872dd3f23fbf5025d41c4fa4dfb96e9cc45b08b",
       "decision_ids": []
@@ -424684,7 +424782,7 @@
     {
       "id": "REQ-2c226a23b3eaa5289ade4322",
       "source": "SALUS_PROGRAM_CHARTER.md",
-      "line": 1415,
+      "line": 1427,
       "section": "Salus Solutions — Master Program Charter / Automatic learning and continuous improvement under SAL-D155 [SALUS-LEARN-001]",
       "text_sha256": "7b4057d2c726bde21ca5195554446a4680ec2ce525cb85f7ea57e620d40e4ea0",
       "decision_ids": []
@@ -424692,7 +424790,7 @@
     {
       "id": "REQ-4e7f4792fa83a375407eafb4",
       "source": "SALUS_PROGRAM_CHARTER.md",
-      "line": 1417,
+      "line": 1429,
       "section": "Salus Solutions — Master Program Charter / Automatic learning and continuous improvement under SAL-D155 [SALUS-LEARN-001]",
       "text_sha256": "03404a0fb2ace24341d8a324a0b106107f1c132e1041c261ab85bbb6b96de203",
       "decision_ids": []
@@ -424700,7 +424798,7 @@
     {
       "id": "REQ-88b579fbe40adc2dc25fefba",
       "source": "SALUS_PROGRAM_CHARTER.md",
-      "line": 1419,
+      "line": 1431,
       "section": "Salus Solutions — Master Program Charter / Automatic learning and continuous improvement under SAL-D155 [SALUS-LEARN-001]",
       "text_sha256": "adba5cb0bc2878f33a70042d66e8bb049c849c9aa12cf520af172531bd80c5ac",
       "decision_ids": []
@@ -441679,5 +441777,5 @@
   ],
   "coverage_rule": "Every nonblank line; no automated applicability or truth claim",
   "newline_rule": "UTF-8, LF canonical source fingerprints",
-  "register_sha256": "487c3aeb80d742555ae959feb5ae319ae5c43c9dffb2d5945e6eeb3e677a4509"
+  "register_sha256": "f152d763234cc5498d5ad4a4b329123602b3daa2f831a7a5153401fabdbcf77b"
 }

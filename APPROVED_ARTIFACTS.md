@@ -228,6 +228,12 @@ Owner directed applying the promoted PR #1373 completion requirement to the star
 
 The assessment-specific checklist, startup form, required guide and all seven bundle 1.3 files remain unchanged; assessments use the common startup route in addition to their controlled materials. No new bundle or reactivation is needed. This member-neutral checklist implementation is local pending exact publication and checked promotion; PR #1373 remains the already-authoritative completion policy. No reader, issued-report, runtime, access, sending or other workstream change follows.
 
+
+## Knowledge & Discovery automatic learning direction [SALUS-KD-AUTO-LEARN-001]
+
+Marc approved the standing program-wide requirement and continued pause in this Work chat. The matching Charter, Decision Register and startup entries record the direction. This documentation candidate is not an approved exact software artifact, automatic learning implementation, resumed workflow, model-training authorization, public release or evidence of rollout completion. Existing approved artifacts retain their identities and authorities; preserve separate exact-revision promotion and operational acceptance.
+
+
 ## 18 December 2026 — Continuous improvement controls [SALUS-LEARN-001]
 
 On governed promotion, the Charter section SALUS-LEARN-001 controls automatic feedback under SAL-D155. The startup protocol and task assurance standard apply it through the existing task journal. The approved requirement does not establish adoption in any individual chat.
