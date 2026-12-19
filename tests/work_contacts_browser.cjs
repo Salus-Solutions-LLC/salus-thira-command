@@ -1,0 +1,73 @@
+const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),url='http://127.0.0.1:'+process.argv[2],dir=process.env.SALUS_CONTACT_TEST_IMAGES;
+(async()=>{const b=await chromium.launch({executablePath:process.env.SALUS_TEST_CHROMIUM||undefined});
+try{for(const w of [1366,412,360]){
+ const p=await b.newPage(w===1366?{viewport:{width:w,height:900}}:{...devices['Pixel 7'],viewport:{width:w,height:830},deviceScaleFactor:1});
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ p.setDefaultTimeout(5500);
+ await p.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort());
+ await p.goto(url);
+ const click=async name=>p.getByRole('button',{name,exact:true}).first().click();
+ await p.locator('#work-contact-launch').click();
+ await click('Paste text or QR data');
+ await p.locator('#work-contacts textarea').fill('BEGIN:VCARD\nFN:Avery '+w+'\nORG:Example Company\nEMAIL:fixture'+w+'@example.org\nEND:VCARD');
+ await click('Read text');
+ const form=p.locator('#work-contacts form');
+ await form.waitFor();
+ assert.equal(await form.locator('[name=name]').inputValue(),'Avery '+w);
+ await form.locator('[name=followup]').fill('2020-01-01');
+ await p.getByLabel(/I verified/).check();
+ await click('Save contact');
+ await p.getByText('Saved.',{exact:true}).waitFor();
+ await click('Refresh');
+ await p.locator('#work-contacts article').first().waitFor();
+ if(dir)await p.screenshot({path:dir+'contacts'+w+'.png'});
+ const overflow=()=>p.locator('#work-contacts').evaluate(e=>e.scrollWidth-e.clientWidth);
+ assert.equal(await overflow(),0);
+ await click('Open');
+ await form.waitFor();
+ assert.equal(await overflow(),0);
+ if(dir)await p.screenshot({path:dir+'edit'+w+'.png'});
+ await click('Back to list');
+ const picker=p.waitForEvent('filechooser');
+ await click('Scan contact');const f=await picker;
+ assert.equal(await f.element().getAttribute('capture'),'environment');
+ await f.setFiles([]);
+ await click('New contact');
+ await form.locator('[name=name]').fill('Avery '+w);
+ await form.locator('[name=email]').fill('fixture'+w+'@example.org');
+ await p.getByLabel(/I verified/).check();
+ await click('Save contact');
+ await p.getByText('Compare with existing contacts').waitFor();
+ await p.getByRole('button',{name:/Review update/}).first().click();
+ await form.locator('[name=title]').fill('Example Director');
+ await p.getByLabel(/I verified/).check();
+ await click('Save contact');
+ await p.getByText('Saved.',{exact:true}).waitFor();
+ await p.getByText(/Example Director/).first().waitFor();
+ await p.evaluate(()=>{
+   window.BarcodeDetector=class {
+     async detect(file){
+       return [{rawValue:'BEGIN:VCARD\nFN:QR '+file.name+'\nEMAIL:'+file.name+'@example.org\nEND:VCARD'}];
+     }
+   };
+ });
+ const choice=p.waitForEvent('filechooser');
+ await click('Import photos');
+ const batch=await choice;
+ assert(batch.isMultiple());
+ await batch.setFiles(['first','second'].map(part=>({name:part+w+'.png',mimeType:'image/png',buffer:Buffer.from('QR fixture')})));
+ await form.waitFor();
+ assert.equal(await form.locator('[name=name]').inputValue(),'QR first'+w+'.png');
+ await click('Skip to next');
+ await p.waitForFunction(w=>document.querySelector('#work-contacts input[name=name]')?.value==='QR second'+w+'.png',w);
+ await p.getByLabel(/I verified/).check();
+ await click('Save contact');
+ await p.getByText('Saved.',{exact:true}).waitFor();
+ assert.equal(await p.locator('article strong').filter({hasText:'QR first'+w}).count(),0);
+ assert.equal(await p.locator('article strong').filter({hasText:'QR second'+w}).count(),1);
+ await click('Close');await p.waitForTimeout(80);
+ assert.equal(await p.locator('#work-contacts').count(),0);assert.deepEqual(errors,[]);
+ console.log('PASS',w);
+ await p.close();
+}}finally{await b.close()}})()

@@ -12563,3 +12563,6 @@ from salus_security_review import register_security_review
 
 staff_guidance_catalog = register_staff_assistant(app, globals())
 register_security_review(app, globals())
+
+from salus_contacts import install as install_work_contacts
+install_work_contacts(app, globals())

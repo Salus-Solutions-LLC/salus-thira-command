@@ -1,3 +1,11 @@
+## 19 December 2026 — Business contacts and Android candidate
+
+The owner requested image and QR capture, review, contact management and two-way Microsoft 365 synchronization on Android. Include authorized Knowledge Library, OSINT, Outlook and other eligible source records. Preserve private and Protected Member boundaries. The dashboard, intake adapters and worker are opt-in. No mailbox, personal address book, production data, deployment, public posting, notification or marketing authority follows from this entry.
+
+Use docs/work-contacts-android.md and the original restricted activity record. Preserve the intake clock and the existing register. Reuse the Wix visual reference and phone profile checks. Test projections separately from actual provider connections. A changed folder, conflicting update or ambiguous write requires reconciliation. Do not replay an uncertain operation. Verify the source authorization, mailbox boundary, provisional identity mappings and absence of personal contact transfers before enrollment.
+
+Local evidence covers simulated staff roles, a synthetic work mailbox, bounded source projections, duplicate review and responsive layouts. Operational acceptance requires controlled deployment, isolated OCR and camera checks, source-owner release and reconciliation, backup and restore, real managed Android verification, Microsoft access scoping and ordinary release gates. Keep disabled until those prerequisites are addressed in the appropriate test and production stages.
+
 ## 19 December 2026 — Wix and SalCAPA™ style [SALUS-WIX-STYLE-001]
 
 Apply the approved Wix website style to every request and edit across both platforms. Use SALUS-WIX-UX17 or its approved successor and the Charter checks at intake, preview and live verification. Keep evidence private. This governance change does not deploy software or certify existing pages. Verify affected views on desktop and mobile before acceptance.
