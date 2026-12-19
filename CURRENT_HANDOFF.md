@@ -1,3 +1,9 @@
+## 19 December 2026 17:20 CST — Level 1A checkout and intake evidence
+
+Development a6386511e541f8c9f33b3b8c5564f52b2a6fc982. Runtime v3.304 ready. Wix orders schema 17949597-fe3a-4ddc-a11d-fdf3f8ba606a exposes formData.formId, submissionId and submissionData for the checkout form. Revision 1 of the attached agreement requires form_field_1d6d. The separate revision 4 intake requires wix_order_reference as buyer-entered text and authorized_submission. Use the reference only for lookup. Match the authoritative order, payment and member to the intake submitter and distinguish the checkout submission from the intake. Never infer organization or assignment from typed details.
+
+The offline model now checks the agreement record and lookup before allowing a simulated permit. One synthetic match passed, 17 inconsistent checkout or mapping cases were held and four invalid intake lookups were denied. Previous session and concurrent claim checks still passed. The example used an exact order ID. Actual receipt reference format, returned agreement field representation, session binding and provisioning remain unconfirmed. No qualifying payment, order, intake or relevant recipient response. No checkout or production change justified. Keep existing access and delivery holds.
+
 ## 19 December 2026 14:55 CST — Level 1A intake identity evidence
 
 Continued the same weekend handoff. Live v3.304 and development 3b5d79607a930dd754c89e3c634a3b30e2ec2fc4 unchanged. Wix Form Submissions schema 2fa9ac9c-fbfa-4abc-876d-c823cf485d97 marks submitter read-only and permits memberId, visitorId or userId. Only a Wix server readback with an unambiguous matching memberId can support purchaser matching. It does not identify a specific purchase by itself. No submission exists to verify the actual variant or reader permission. No additional permissions requested.
