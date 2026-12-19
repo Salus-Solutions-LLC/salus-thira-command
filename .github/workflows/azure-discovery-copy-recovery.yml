@@ -58,7 +58,7 @@ jobs:
             (.target_environment == "dev") and
             (.location == "southcentralus") and
             (.unique_suffix == "b48224") and
-            (.approval_record == "SALCAPA-DISCOVERY-RECOVERY-R5-20261219") and
+            (.approval_record == "SALCAPA-DISCOVERY-RECOVERY-R6-20261219") and
             (.accepted_release == "release/v3.292") and
             (.accepted_commit == "143fa6f9c02b189e7af7249f5e43bac748134dc4") and
             (.accepted_image_digest == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48") and
@@ -66,17 +66,19 @@ jobs:
             (.candidate_commit == "9c88557e53660856383cb032a2e581dcffd53397") and
             (.candidate_image_digest == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14") and
             (.source_server == "salcapa-dev-b48224-pg") and
-            (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261219-r5") and
+            (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261219-r6") and
             (.restore_lag_minutes == 15) and
-            (.window_start_utc == "2026-12-19T01:30:00Z") and
-            (.window_end_utc == "2026-12-19T03:30:00Z") and
+            (.window_start_utc == "2026-12-19T02:30:00Z") and
+            (.window_end_utc == "2026-12-19T04:30:00Z") and
             (.max_cost_usd == 2) and
             (.verified_estimate_usd == 0.45) and
             (.temporary_restore_sku == "Standard_B2s") and
             (.temporary_restore_tier == "Burstable") and
             (.temporary_restore_zone == "1") and
-            (.acceptance_revision == 5) and
-            (.activation_key == "salcapa-v3.299-live-copy-20261219-r5") and
+            (.prior_recovery_run == 50425619174) and
+            (.prior_receipt_challenge_sha256 == "449cb5b8624d61e0e60269f7445b8c9b101667dd27dd20d9321c9fd886860430") and
+            (.acceptance_revision == 6) and
+            (.activation_key == "salcapa-v3.299-live-copy-20261219-r6") and
             ((keys - [
               "acceptance_revision", "accepted_commit", "accepted_image_digest",
               "accepted_release", "activation_key", "approval_record",
@@ -84,6 +86,7 @@ jobs:
               "location", "operation", "restore_lag_minutes", "schema_version",
               "source_server", "target_environment", "temporary_restore_server",
               "temporary_restore_sku", "temporary_restore_tier", "temporary_restore_zone",
+              "prior_recovery_run", "prior_receipt_challenge_sha256",
               "window_start_utc",
               "window_end_utc",
               "verified_estimate_usd",
@@ -395,7 +398,14 @@ jobs:
             .properties.configuration.ingress.allowInsecure == false and
             ((.properties.configuration.secrets // []) | length == 0)
           ' /tmp/application-before.json >/dev/null
-          jq -S '{id,state,version,authConfig,network,backupRetentionDays:.backup.backupRetentionDays,geoRedundantBackup:.backup.geoRedundantBackup,fullyQualifiedDomainName}' /tmp/source-before.json | sha256sum | cut -d ' ' -f 1 > /tmp/source-before.sha
+          source_fingerprint() {
+            jq -S '{
+              id,state,version,minorVersion,sku,storage,availabilityZone,highAvailability,
+              authConfig,network,backupRetentionDays:.backup.backupRetentionDays,
+              geoRedundantBackup:.backup.geoRedundantBackup,fullyQualifiedDomainName
+            }' "$1" | sha256sum | cut -d ' ' -f 1
+          }
+          source_fingerprint /tmp/source-before.json > /tmp/source-before.sha
           app_fingerprint() {
             jq -S '{
               id, identity, managedEnvironmentId:.properties.managedEnvironmentId,
@@ -405,6 +415,39 @@ jobs:
             }' "$1" | sha256sum | cut -d ' ' -f 1
           }
           app_fingerprint /tmp/application-before.json > /tmp/application-before.sha
+          job_fingerprint() {
+            jq -S '{id,identity,configuration:.properties.configuration,template:.properties.template}' "$1" |
+              sha256sum | cut -d ' ' -f 1
+          }
+          baseline_digest() {
+            cat "/tmp/source-$1.sha" "/tmp/application-$1.sha" "/tmp/knowledge-worker-$1.sha" \
+              "/tmp/observation-collector-$1.sha" "/tmp/scanner-$1.sha" |
+              sha256sum | cut -d ' ' -f 1
+          }
+          for role in knowledge-worker observation-collector scanner; do
+            job_fingerprint "/tmp/$role-before.json" > "/tmp/$role-before.sha"
+          done
+          echo "DISCOVERY_SCOPED_LIVE_BEFORE_SHA256=$(baseline_digest before)"
+          verify_live_after() {
+            az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$SOURCE_SERVER" --output json > /tmp/source-after.json
+            app_resource "containerApps/salcapa-dev-b48224" > /tmp/application-after.json
+            app_resource "jobs/salcapa-dev-b48224-kb-scan" > /tmp/knowledge-worker-after.json
+            app_resource "jobs/salcapa-dev-b48224-obs" > /tmp/observation-collector-after.json
+            app_resource "jobs/salcapa-dev-b48224-scan-worker" > /tmp/scanner-after.json
+            source_fingerprint /tmp/source-after.json > /tmp/source-after.sha
+            exact_id "$PG_ARM_ROOT/$SOURCE_SERVER" /tmp/source-after.json
+            verify_application /tmp/application-after.json
+            exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-kb-scan" /tmp/knowledge-worker-after.json
+            exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-obs" /tmp/observation-collector-after.json
+            exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-scan-worker" /tmp/scanner-after.json
+            app_fingerprint /tmp/application-after.json > /tmp/application-after.sha
+            cmp /tmp/source-before.sha /tmp/source-after.sha
+            cmp /tmp/application-before.sha /tmp/application-after.sha
+            for role in knowledge-worker observation-collector scanner; do
+              job_fingerprint "/tmp/$role-after.json" > "/tmp/$role-after.sha"
+              cmp "/tmp/$role-before.sha" "/tmp/$role-after.sha"
+            done
+          }
 
           EARLIEST_RESTORE="$(jq -r '.backup.earliestRestoreDate' /tmp/source-before.json)"
           RESTORE_POINT="$(date -u -d "$RESTORE_LAG_MINUTES minutes ago" '+%Y-%m-%dT%H:%M:%SZ')"
@@ -416,9 +459,11 @@ jobs:
           MINIMUM_END_EPOCH="$(date -u -d '60 minutes' +%s)"
           test "$MINIMUM_END_EPOCH" -le "$END_EPOCH"
           inventory="$(listed_resources)"
-          PRIOR_RESTORE_ID="$PG_ARM_ROOT/salcapa-dev-b48224-dl-pitr-20261219-r4"
-          absent "$PRIOR_RESTORE_ID" "$inventory"
-          exact_not_found "https://management.azure.com$PRIOR_RESTORE_ID?api-version=2024-08-01"
+          for earlier in r4 r5; do
+            PRIOR_RESTORE_ID="$PG_ARM_ROOT/salcapa-dev-b48224-dl-pitr-20261219-$earlier"
+            absent "$PRIOR_RESTORE_ID" "$inventory"
+            exact_not_found "https://management.azure.com$PRIOR_RESTORE_ID?api-version=2024-08-01"
+          done
           absent "$RESTORE_ID" "$inventory"
           absent "$JOB_ID" "$inventory"
           exact_not_found "$RESTORE_URL"
@@ -471,10 +516,54 @@ jobs:
           WORKSPACE="$(az monitor log-analytics workspace show --resource-group "$RESOURCE_GROUP" \
             --workspace-name salcapa-dev-b48224-logs --query customerId --output tsv)"
           [[ "$WORKSPACE" =~ ^[a-fA-F0-9-]{36}$ ]]
+          LOGS_RESOURCE="https://api.loganalytics.azure.com"
+          LOGS_ENDPOINT="$LOGS_RESOURCE/v1/workspaces/$WORKSPACE/query"
+          query_matches() {
+            local query="$1"
+            jq -n --arg query "$query" '{query:$query}' > "$RUNNER_TEMP/discovery-logs-request.json"
+            timeout 45s az rest --method post --resource "$LOGS_RESOURCE" --url "$LOGS_ENDPOINT" \
+              --headers Content-Type=application/json --body @"$RUNNER_TEMP/discovery-logs-request.json" \
+              --only-show-errors --output json > "$RUNNER_TEMP/discovery-logs-response.json" 2>/dev/null || return 2
+            jq -er '
+              select(.error == null and (.tables | type == "array" and length == 1)) |
+              .tables[0] |
+              select(.name == "PrimaryResult" and .columns == [{name:"Matches",type:"long"}] and
+                     (.rows | type == "array" and length == 1 and (.[0] | type == "array" and length == 1))) |
+              .rows[0][0] |
+              select(type == "number" and . >= 0 and floor == .)
+            ' "$RUNNER_TEMP/discovery-logs-response.json" || return 3
+          }
+          receipt_query() {
+            local start="$1" end="$2" execution="$3" challenge="$4"
+            local scope=""
+            if [ -n "$execution" ]; then
+              scope="| where ContainerGroupName == '$execution' or ContainerGroupName startswith_cs '${execution}-'"
+            fi
+            cat <<KQL
+          ContainerAppConsoleLogs
+          | where TimeGenerated between (datetime($start) .. datetime($end))
+          | where JobName == '$JOB_NAME' and ContainerName == 'migration-acceptance'
+          $scope
+          | where Log matches regex "^salus_discovery_recovery_[0-9a-f]{32}=DISCOVERY_TEMPORARY_COPY_SCHEMA_DRAFT_AUDIT_AND_ROLLBACK_PASSED$"
+          | extend Challenge=extract("^(salus_discovery_recovery_[0-9a-f]{32}=)",1,Log)
+          | where hash_sha256(Challenge) == '$challenge'
+          | summarize Matches=count()
+          KQL
+          }
+          PRIOR_CHALLENGE="$(jq -r '.prior_receipt_challenge_sha256' "$ACTIVATION_FILE")"
+          PRIOR_QUERY="$(receipt_query 2026-12-19T01:39:00Z 2026-12-19T01:41:00Z "" "$PRIOR_CHALLENGE")"
+          if ! PRIOR_MATCHES="$(query_matches "$PRIOR_QUERY")" || [ "$PRIOR_MATCHES" != 1 ]; then
+            echo "::error::The deployment identity could not recover the one known prior receipt before any restore." >&2
+            exit 1
+          fi
+          echo "DISCOVERY_EXISTING_RECEIPT_PREFLIGHT_PASSED"
+
           resource_tags "$PG_ARM_ROOT/$SOURCE_SERVER" | jq -e '.properties.tags | type == "object"' >/dev/null
           resource_tags "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-kb-scan" |
             jq -e '.properties.tags | type == "object"' >/dev/null
           az bicep build --file infra/azure/discovery-copy-recovery.bicep --stdout >/tmp/live-copy-migration-acceptance-arm.json
+          verify_live_after
+          echo "DISCOVERY_SCOPED_LIVE_PRECREATE_SHA256=$(baseline_digest after)"
           test "$GITHUB_RUN_ATTEMPT" = "1"
           test "$(date -u -d '60 minutes' +%s)" -le "$END_EPOCH"
           RESTORE_STARTED_EPOCH="$(date -u +%s)"
@@ -553,7 +642,7 @@ jobs:
               imageDigest="$CANDIDATE_IMAGE" \
               sourceCommit=9c88557e53660856383cb032a2e581dcffd53397 \
               acceptedCommit=143fa6f9c02b189e7af7249f5e43bac748134dc4 \
-              approvalRecord=SALCAPA-DISCOVERY-RECOVERY-R5-20261219 \
+              approvalRecord=SALCAPA-DISCOVERY-RECOVERY-R6-20261219 \
               restoredPostgresHost="$RESTORE_FQDN" \
               receiptMarker="$RECEIPT_MARKER" recoveryRun="$OWNER_MARKER" \
               exerciseScript="$(cat tools/verify_discovery_copy.py)" \
@@ -605,48 +694,38 @@ jobs:
           RESTORE_ATTEMPTED=0
           echo "DISCOVERY_TEMPORARY_RESOURCES_REMOVED" | tee -a "$GITHUB_STEP_SUMMARY"
 
-          RECEIPT="${RECEIPT_MARKER}DISCOVERY_TEMPORARY_COPY_SCHEMA_DRAFT_AUDIT_AND_ROLLBACK_PASSED"
-          QUERY="ContainerAppConsoleLogs | where TimeGenerated > ago(30m) | where ContainerGroupName startswith '${EXECUTION_NAME}-' or ContainerGroupName == '${EXECUTION_NAME}' | where Log contains_cs '$RECEIPT_MARKER' | project Receipt=tostring(Log) | take 2"
+          verify_live_after
+          echo "DISCOVERY_SCOPED_LIVE_AFTER_CLEANUP_SHA256=$(baseline_digest after)"
+
+          QUERY_START="$(date -u -d "@$JOB_STARTED_EPOCH" '+%Y-%m-%dT%H:%M:%SZ')"
+          QUERY_END="$(date -u -d '1 minute' '+%Y-%m-%dT%H:%M:%SZ')"
+          QUERY="$(receipt_query "$QUERY_START" "$QUERY_END" "$EXECUTION_NAME" "$RECEIPT_CHALLENGE_HASH")"
           receipt_verified=false
-          RECEIPT_DEADLINE="$(( $(date -u +%s) + 720 ))"
+          last_query_state="pending"
+          RECEIPT_DEADLINE="$(( $(date -u +%s) + 900 ))"
           while [ "$(date -u +%s)" -lt "$RECEIPT_DEADLINE" ]; do
-            if timeout 10s az monitor log-analytics query --workspace "$WORKSPACE" \
-              --analytics-query "$QUERY" --output json --only-show-errors > /tmp/discovery-receipt.json 2>/dev/null &&
-              jq -e --arg expected "$RECEIPT" '
-                (if type == "array" then map(.Receipt)
-                 elif (.tables | type) == "array" and (.tables | length) == 1 then [.tables[0].rows[] | .[0]]
-                 elif (.value | type) == "array" then [.value[] | .Receipt]
-                 else [] end) == [$expected]
-              ' /tmp/discovery-receipt.json >/dev/null; then
-              receipt_verified=true
-              break
+            if matches="$(query_matches "$QUERY")"; then
+              case "$matches" in
+                1) receipt_verified=true; break ;;
+                0) last_query_state="no_matching_receipt" ;;
+                *) echo "::error::Multiple receipts match this exercise." >&2; exit 1 ;;
+              esac
+            else
+              query_status=$?
+              case "$query_status" in
+                2) last_query_state="logs_api_unavailable" ;;
+                *) last_query_state="unexpected_logs_response" ;;
+              esac
             fi
             sleep 10
           done
-          test "$receipt_verified" = true
+          if [ "$receipt_verified" != true ]; then
+            echo "::error::The isolated receipt could not be verified: $last_query_state." >&2
+            exit 1
+          fi
           echo "DISCOVERY_EXACT_ISOLATED_RECEIPT_VERIFIED"
-
-          az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$SOURCE_SERVER" --output json > /tmp/source-after.json
-          app_resource "containerApps/salcapa-dev-b48224" > /tmp/application-after.json
-          app_resource "jobs/salcapa-dev-b48224-kb-scan" > /tmp/knowledge-worker-after.json
-          app_resource "jobs/salcapa-dev-b48224-obs" > /tmp/observation-collector-after.json
-          app_resource "jobs/salcapa-dev-b48224-scan-worker" > /tmp/scanner-after.json
-          jq -S '{id,state,version,authConfig,network,backupRetentionDays:.backup.backupRetentionDays,geoRedundantBackup:.backup.geoRedundantBackup,fullyQualifiedDomainName}' /tmp/source-after.json | sha256sum | cut -d ' ' -f 1 > /tmp/source-after.sha
-          exact_id "$PG_ARM_ROOT/$SOURCE_SERVER" /tmp/source-after.json
-          verify_application /tmp/application-after.json
-          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-kb-scan" /tmp/knowledge-worker-after.json
-          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-obs" /tmp/observation-collector-after.json
-          exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-scan-worker" /tmp/scanner-after.json
-          app_fingerprint /tmp/application-after.json > /tmp/application-after.sha
-          cmp /tmp/source-before.sha /tmp/source-after.sha
-          cmp /tmp/application-before.sha /tmp/application-after.sha
-          for role in knowledge-worker observation-collector scanner; do
-            for phase in before after; do
-              jq -S '{id,identity,configuration:.properties.configuration,template:.properties.template}' "/tmp/$role-$phase.json" |
-                sha256sum | cut -d ' ' -f 1 > "/tmp/$role-$phase.sha"
-            done
-            cmp "/tmp/$role-before.sha" "/tmp/$role-after.sha"
-          done
+          verify_live_after
+          echo "DISCOVERY_SCOPED_LIVE_FINAL_SHA256=$(baseline_digest after)"
           echo "DISCOVERY_FINAL_LIVE_CONFIGURATION_READBACK_PASSED"
 
           {
