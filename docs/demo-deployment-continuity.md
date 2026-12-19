@@ -1,33 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 11:28 CST
+last_verified_at: 19 December 2026 15:23 CST
 environment: azure_development_demonstration
-deployed_release: v3.299
-deployed_commit: 9c88557e53660856383cb032a2e581dcffd53397
-image_digest: sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
-deployed_at: 19 December 2026 10:08 CST
-deployment_workflow_run: 50508238179
+deployed_release: v3.304
+deployed_commit: 55a46960f972a058be4390fa045298a4f310530e
+image_digest: sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
+deployed_at: 19 December 2026 12:17 CST
+deployment_workflow_run: 50522365273
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.299
-current_stable_commit: 9c88557e53660856383cb032a2e581dcffd53397
-promotion_candidate: v3.304
-promotion_candidate_image_commit: 55a46960f972a058be4390fa045298a4f310530e
-promotion_candidate_image_digest: sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
-promotion_candidate_image_published_at: 19 December 2026 11:26 CST
-promotion_candidate_image_workflow_run: 50516965064
+current_stable_release: v3.304
+current_stable_commit: 55a46960f972a058be4390fa045298a4f310530e
+promotion_candidate: v3.305
+promotion_candidate_image_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
+promotion_candidate_image_digest: sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
+promotion_candidate_image_published_at: 19 December 2026 15:23 CST
+promotion_candidate_image_workflow_run: 50541258106
 promotion_candidate_image_acceptance: immutable_image_published_not_deployed
 promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.299
-genuine_blocker: v3304_exact_receiver_rollout_and_wix_event_approval_pending
+rollback_baseline: v3.304
+genuine_blocker: v3305_app_only_switch_and_signed_in_acceptance_pending
 ---
 
 
 # SalCAPA development demonstration continuity
 
+
+## 19 December 2026 — Preparedness guidance for v3.305
+
+Run 50522365273 verified the v3.304 urgent Observation receiver. The protected [image run 50541258106](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50541258106) published the v3.305 image from the frozen source. Verify the current application, source tag and previous worker before the switch. Keep the urgent receiver enabled and private Flywheel access disabled. Preserve the collector, worker, identity and access settings through the switch and any initial recovery to v3.304.
+
+The public route checks do not establish signed-in acceptance. Confirm actual member and staff behavior under the applicable permissions. Do not infer campaign adoption or delivery from this release.
 
 ## 19 December 2026 — v3.304 receiver activation request
 

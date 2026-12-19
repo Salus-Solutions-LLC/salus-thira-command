@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "activation_key": "salcapa-v3.304-application-55a46960",
+  "activation_key": "salcapa-v3.305-application-0a434ac2",
   "operation": "deploy_application",
   "target_environment": "dev",
   "location": "southcentralus",
   "unique_suffix": "b48224",
   "approval_record": "MD-APPROVAL-AZURE-LEAN-20260904",
-  "source_release": "release/v3.304",
-  "source_commit": "55a46960f972a058be4390fa045298a4f310530e",
-  "image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2",
-  "previous_application_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14",
+  "source_release": "release/v3.305",
+  "source_commit": "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e",
+  "image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8",
+  "previous_application_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2",
   "previous_worker_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48",
-  "rollback_release": "release/v3.299",
-  "rollback_commit": "9c88557e53660856383cb032a2e581dcffd53397",
-  "rollback_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14"
+  "rollback_release": "release/v3.304",
+  "rollback_commit": "55a46960f972a058be4390fa045298a4f310530e",
+  "rollback_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
 }
