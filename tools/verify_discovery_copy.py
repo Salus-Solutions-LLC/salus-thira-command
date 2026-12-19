@@ -9,7 +9,7 @@ from database import connect_database
 from salcapa_discovery import NAMES, SCHEMA
 
 
-EXPECTED_HOST = "salcapa-dev-b48224-dl-pitr-20261219-r9.postgres.database.azure.com"
+EXPECTED_HOST = "salcapa-dev-b48224-dl-pitr-20261219-r10.postgres.database.azure.com"
 SYNTHETIC_TENANT = 2_000_000_111
 OTHER_SYNTHETIC_TENANT = 2_000_000_112
 
