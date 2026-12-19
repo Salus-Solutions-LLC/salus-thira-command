@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 19 December 2026 — Apple browser support for work contacts
+
+Continue from #1602. Keep the frozen v3.306 source unchanged. Track image publication separately under #1604. This follow-up adds iPhone and iPad photo handling and Exchange guidance to the dashboard. No mobile enrollment or source permission changes.
+
+Local evidence includes 26 passing contact tests, three Chromium profiles and six WebKit profiles. Test both successful local JPEG conversion with synthetic pixels and rejection without upload. Allow same-origin blob URLs in the isolated test browser. Keep real camera, HEIC codec, scoped source delivery and managed-device two-way verification open. The administrator must first confirm a dedicated work-only mailbox and managed access. Preserve the original task clock and existing holds.
+
 ## 19 December 2026 — Preparedness release v3.305
 
 Governance #1590 merged at 1ae6b6153d442f36c395cfe6bc28a461ee169944. The application changes in #1593 followed at 52baf4195ed6e683d0d651abb1d0b24acde0d68c. All five and six post-merge workflows respectively passed. The public Wix education example and Home correction remain as recorded below.
