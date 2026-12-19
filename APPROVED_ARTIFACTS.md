@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## Wix and SalCAPA™ style authority [SALUS-WIX-STYLE-001]
+
+Use the approved Wix website and the SALUS-WIX-UX17 entry below or its approved successor for every Wix and SalCAPA™ change. Use Home, Protection Advisor and SalOPS™ as visual references where applicable. Match the corresponding approved pattern for other views. Exclude preview controls and demonstration data. This extends the scope of the existing reference without approving a new design or replacing controlled report masters.
+
 ## Weekly Library verification [SALUS-LIBRARY-VERIFY-001]
 
 Upon promotion the Charter and Decision Register govern the recurring verification. Apply the existing startup protocol, Library, Global Endpoint Register and [weekly discovery log](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md). Use the existing reporting channel and run evidence. No new data store or authority to release research is created.

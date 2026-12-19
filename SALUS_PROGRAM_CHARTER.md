@@ -1,5 +1,14 @@
 # Salus Solutions — Master Program Charter
 
+## Wix and SalCAPA™ visual consistency [SALUS-WIX-STYLE-001]
+
+All Wix and SalCAPA™ work must match the established style of the approved Salus Wix website. This applies to every requester, contributor, automated process and channel, from a single edit to a redesign. It covers public and restricted pages, embedded content, dashboards, tools, forms, checkout, dialogs and every module, including SalINTEL™, SalTHIRA™ and SalOPS™. A request to change content or functionality never waives this requirement.
+
+1. Before design or editing, inspect the corresponding approved Wix page and the registered design authority in APPROVED_ARTIFACTS.md, starting with SALUS-WIX-UX17 or its approved successor. Record the page, version and affected surfaces in the existing task. Resolve conflicts before release. A live defect or unapproved variation cannot set a new precedent.
+2. Reuse approved styles and components. Match typography, heading hierarchy and colors at every level, palette, imagery, icons, spacing, alignment, responsive layout, navigation, headers, footers, links, tables, fields, buttons and interaction states. Preserve accessible contrast, keyboard focus, status meaning, operational controls, role boundaries, privacy and controlled document standards. Never expose restricted content to reproduce a public layout.
+3. Before release, compare rendered desktop and mobile previews with the reference for each affected view and applicable role. Check normal, empty, loading, error, disabled and success states where applicable. Record private, redacted evidence and results. For purely internal work, document why there is no visible impact. Correct and retest differences. Keep unresolved conflicts, vendor limitations and missing evidence open for review.
+4. After authorized publication, repeat the comparison on the live surfaces before acceptance. Record the version, results, remaining gaps and reusable lessons. For an approved change to the Wix style itself, assess both platforms and reconcile affected surfaces before closing the change. Existing approval and release controls remain in force.
+
 ## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
 
 This permanent requirement applies to every Salus chat and project. At startup, handoff and closeout, reconcile the private chat register with current conversations. During scheduled reviews, automatically flag inactive, completed or superseded conversations for individual review. Age, a title, an idle period, a completed response or a successor link alone never establishes eligibility.

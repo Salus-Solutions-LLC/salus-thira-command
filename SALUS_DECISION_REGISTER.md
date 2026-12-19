@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 19 December 2026 — Wix style across both platforms [SALUS-WIX-STYLE-001]
+
+The owner directed that every Wix and SalCAPA™ change must follow the approved Wix website style, regardless of who requests or performs it. This includes minor edits and automated work. On governed promotion the Charter requires visual verification before release and after publication. This decision grants no release or access authority.
+
 ## 18 December 2026 — Recurring Library verification [SALUS-LIBRARY-VERIFY-001]
 
 Marc directed verification and reporting after every weekly automated search. Extend SAL-D123 and the reporting function of SALUS-LIBRARY-EXEMPT-001 to require evidence for all 30 disciplines, additions attributable to the run, a verified current total and outstanding gaps. Replace the single-date follow-up with recurring read-only verification. Retain SAL-D140 limits and the rest of the Knowledge & Discovery pause.

@@ -1,3 +1,7 @@
+## 19 December 2026 — Wix and SalCAPA™ style [SALUS-WIX-STYLE-001]
+
+Apply the approved Wix website style to every request and edit across both platforms. Use SALUS-WIX-UX17 or its approved successor and the Charter checks at intake, preview and live verification. Keep evidence private. This governance change does not deploy software or certify existing pages. Verify affected views on desktop and mobile before acceptance.
+
 ## 18 December 2026 — Programs reconciliation after image review #1571
 
 Development #1571 merged as e4262bde892d1f99813a65f1aeba026492cd1e12. Its one-line fixture exception cleared CI, with all 26 push checks passing. Resolve the resulting #1568 conflict by retaining the two tested #1568 file versions from 2ee94b64b12d2aa73a55e36774064faa81623e12. The URL no longer needs an exception. Keep the separate image controls, archive correction and development history. Recheck the combined revision before merge.

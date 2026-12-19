@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Wix and SalCAPA™ style checks [SALUS-WIX-STYLE-001]
+
+At intake, identify the approved Wix counterpart, registered version, affected views, roles and prior lessons for every request and edit. Carry them through handoffs. Follow the Charter's visual checks before release and after publication. At closeout, require desktop and mobile evidence or a documented reason for no visible impact. Preserve unresolved differences and the original deadline.
+
 ## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
 
 At startup, review the private register and confirm the active owner, predecessor, holds, pin status and original SAL-D155 clock. At handoff and closeout, test retrieval and reuse from the receiving chat before considering an archive. Preserve every pinned chat and protect unknown pin states. Recheck live status and record the outcome and restoration evidence under the Charter.
