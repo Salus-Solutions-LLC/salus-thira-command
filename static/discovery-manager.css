@@ -48,4 +48,24 @@
 .dlDesk a{color:#12577b;font:600 16px/1.5 var(--dl-ui);text-decoration:underline;text-underline-offset:3px}
 .dlDesk .dlSave{margin-top:18px}
 .dlDesk #dl-title{scroll-margin-top:95px}
+.dlDesk .dlCampaign h2{margin-top:14px}
+.dlDesk .dlCampaign .dlLine{gap:8px}
+.dlDesk .dlCampaign button[aria-pressed=true]{background:#325873;color:#fff;border-color:#325873}
+.dlDesk .dlCampaign button.dlPrimary{background:#b1461b;color:#fff;font-size:16px}
+.dlDesk .dlCampaign button:not(.dlPrimary):not([aria-pressed=true]){color:#325873}
+.dlDesk .dlCampaign p.dlFine{color:#41596b}
+.dlDesk .dlCampaign :is(dd,dt){font:16px/1.45 var(--dl-ui);margin:4px 0}
+.dlDesk .dlCampaign dt{font-weight:600;margin-top:12px}
+.dlDesk .dlCampaign legend{max-width:100%;font-size:1.1rem}
+.dlDesk .dlCampaign textarea{min-height:70px;resize:vertical}
+.dlDesk #dl-wheel{margin:16px 0 12px}
+.dlDesk .dlCycle{display:grid;grid-template-columns:minmax(100px,25%) 1fr;align-items:center;gap:22px;background:#f3f8fb;border-radius:8px;padding:14px 18px;margin:12px 0}
+.dlDesk .dlCycle svg{width:100%;height:auto;max-width:165px;margin:auto}
+.dlDesk .dlCycle ol{margin:0;padding:0 0 0 23px;color:#325873;font:16px/1.5 var(--dl-ui)}
+.dlDesk .dlCycle [aria-current=step]{color:#913813;font-weight:700}
+@container dl (max-width:540px){
+  .dlDesk .dlCycle{display:block;padding:12px}
+  .dlDesk .dlCycle svg{display:block;max-width:104px;margin:0 auto 8px}
+  .dlDesk .dlCampaign .dlLine button{flex:1 1 100%}
+}
 @container dl (max-width:730px){.dlDesk .dlGrid,.dlDesk .dlPair{grid-template-columns:minmax(0,1fr);gap:14px}.dlDesk .dlHeader h1{font-size:28px}.dlDesk .dlGrid{margin-top:14px}.dlDesk .dlNotice,.dlDesk .dlOverview,.dlDesk .dlSubhead,.dlDesk form,.dlDesk ul.dlResources,.dlDesk .dlHistory{padding:13px}.dlDesk #dl-list{display:flex;max-height:none;overflow:auto}.dlDesk #dl-list button{flex:0 0 55%;border-right:1px solid #dce5ec;padding:12px}.dlDesk #dl-list button[aria-pressed=true]{box-shadow:inset 0 -4px #23729b}.dlDesk fieldset{padding:8px}.dlDesk .dlPair{gap:0}.dlDesk p{font-size:18px}.dlDesk .dlLine{gap:6px}.dlDesk button{padding:9px 12px}.dlDesk .dlRail{display:grid;grid-template-columns:1fr 1fr}.dlDesk .dlRail h2,.dlDesk #dl-list{grid-column:1/-1}.dlDesk .dlRail label{margin:0 9px 12px}.dlDesk .dlRail label:nth-child(3){margin-left:0}.dlDesk .dlRail label{font-size:14px}.dlDesk .dlRail input,.dlDesk .dlRail select{font-size:14px}.dlDesk .dlResources li{display:block}}

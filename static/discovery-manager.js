@@ -22,6 +22,19 @@ window.SalusDiscovery = (function(){
     const button=(a,title,primary=false)=>`<button type="button" data-dl="${esc(a)}" class="${primary?"dlPrimary":""}">${a==="new"||a==="add"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>':""}${esc(title)}</button>`;
     const mark=s=>`<span class="dlTag dl-${s}">${labels[s]}</span>`;
     let rows=[],row,mode="read",history=[],filter="",query="",busy=false,dirty=false,newIdea=false;
+    let campaign,view=0,intent=0;
+    // Re-selecting a topic can produce the same object and mode. Only the latest
+    // navigation may replace the current view, and never after a new edit.
+    async function currentRead(url){
+      const sequence=++intent,selected=row,startedIn=mode;
+      const current=()=>active()&&intent===sequence&&row===selected&&mode===startedIn&&!dirty;
+      try{
+        const result=await api(url);
+        if(current())return result;
+      }catch(err){
+        if(current()||[401,403].includes(err.status))throw err;
+      }
+    }
     const get=id=>root.querySelector("#dl-"+id);
     const note=(msg,warn=false)=>{if(!active())return;const n=get("msg");if(n){n.textContent=msg;n.classList.toggle("dlWarning",warn);if(warn)n.scrollIntoView({block:"nearest"})}};
     function error(e){
@@ -48,8 +61,9 @@ window.SalusDiscovery = (function(){
           ${r.status==="review"?button("ready","Mark ready for Wix")+button("draft","Return to draft"):""}
           ${r.status==="ready"?button("draft","Return to draft"):""}
           ${r.revision?button("history","Version history"):""}
-          ${r.revision&&r.status!=="archived"?button("archived","Archive draft"):""}</div>
-          ${r.revision?`<p class="dlFine">Checks complete · ${["rights","accessible","privacy"].filter(k=>t[k]).length} of 3${r.status==="ready"?" · Awaiting separate publication approval.":""}</p>`:""}
+          ${r.revision&&!["archived","public"].includes(r.status)?button("archived","Archive draft"):""}
+          ${r.status!=="archived"?button("campaign","Campaign Flywheel"):""}</div>
+          ${r.revision&&r.status!=="public"?`<p class="dlFine">Checks complete · ${["rights","accessible","privacy"].filter(k=>t[k]).length} of 3${r.status==="ready"?" · Awaiting separate publication approval.":""}</p>`:""}
           ${r.live?`<div class="dlLinks">${link(r.live,"View public topic")} ${link(r.board,"Open private board")}</div>`:"<p class='dlFine'>No Wix page or private board has been created.</p>"}`}
         </div><div class="dlSubhead"><h3>Media and resources <span>${t.resources.length}</span></h3></div><ul class="dlResources">${resources(t.resources)}</ul>`;
     }
@@ -64,11 +78,87 @@ window.SalusDiscovery = (function(){
       const t=row?.content||{title:"",category:"",summary:"",question:"",resources:[]};
       return `<form id="dl-form"><h2 id="dl-title" tabindex="-1">${newIdea?"Record a suggestion":row?"Edit a private revision":"Add topic"}</h2>
         <p>Use public information only. Keep member details and operational information out of this library.</p>
+        ${row?'<p class="dlFine">Changing or restoring the source starts a fresh campaign review. Previous revisions remain on record.</p>':""}
         ${field("title","Topic title",t.title,120,true)}${field("category","Category",t.category,65,true)}
         ${field("summary","Short summary",t.summary,400,false,true)}${field("question","Discussion question",t.question,260,newIdea,true)}
         ${newIdea?"":`<div class="dlLine"><h3>Media and resources</h3>${button("add","Add resource")}</div><div id="dl-media">${t.resources.map(media).join("")}</div>
           <fieldset class="dlChecks"><legend>Before review</legend>${[["rights","Rights and sources verified"],["accessible","Captions and accessible alternatives checked"],["privacy","Public content and privacy reviewed"]].map(([k,v])=>`<label><input name="${k}" type="checkbox" ${t[k]?"checked":""}> ${v}</label>`).join("")}</fieldset>`}
         <div class="dlLine dlSave"><button type="submit" class="dlPrimary">${newIdea?"Save suggestion":"Save draft"}</button>${button("cancel","Cancel")}</div></form>`;
+    }
+    const stageName={brief:"Audience and decision",conversation:"Evidence for a deeper look",format:"One optional format",
+      podcast:"Podcast review",perspectives:"Other perspectives",research:"Check the evidence",service:"Voluntary next step",
+      lessons:"Results and contrary evidence",next:"Evidence for another turn"};
+    function wheel(){
+      const {review,steps,views}=campaign;
+      const labels=Object.values(views)[view],current=steps[review.step][view],count=labels.length;
+      const size=100/count;
+      const arcs=labels.map((label,i)=>`<circle cx="60" cy="60" r="49" pathLength="100" fill="none"
+        stroke="${i===current?"#b1461b":i<current?"#427799":"#d2e2ec"}" stroke-width="15"
+        stroke-dasharray="${size-1} ${101-size}" stroke-dashoffset="${-i*size}" transform="rotate(-90 60 60)"/>`).join("");
+      const ring=`<svg aria-hidden="true" viewBox="0 0 120 120">${arcs}
+        <text x="60" y="54" text-anchor="middle" font-size="12" fill="#325873">Stage</text>
+        <text x="60" y="73" text-anchor="middle" font-size="15" fill="#143d60">${current+1} of ${count}</text></svg>`;
+      const buttons=Object.keys(views).map((name,i)=>`<button type="button" data-dl="wheel:${i}" aria-pressed="${view===i}">${esc(name)}</button>`).join("");
+      const stages=labels.map((label,i)=>{
+        const skipped=view===1&&i===2&&review.notes.format&&review.notes.format.format!=="Podcast / expert interview"&&current>2;
+        return `<li${current===i?' aria-current="step"':""}>${esc(label)}${skipped?" · skipped":current===i?" · current":""}</li>`;
+      }).join("");
+      return `<div class="dlLine" role="group" aria-label="Flywheel views">${buttons}</div><div class="dlCycle">${ring}<ol>${stages}</ol></div>`;
+    }
+    function privateNotes(review,title){
+      const notes=Object.entries(review.notes).map(([step,fields])=>{
+        const answers=Object.entries(fields).filter(([,answer])=>answer).map(([key,answer])=>
+          `<dt>${esc(campaign.steps[step][2][key])}</dt><dd>${esc(answer)}</dd>`).join("");
+        return answers?`<h3>${esc(stageName[step])}</h3><dl>${answers}</dl>`:"";
+      }).join("");
+      return notes?`<details><summary>${esc(title)}</summary>${notes}</details>`:"";
+    }
+    function campaignPanel(){
+      const {review,steps,options,prior}=campaign;
+      const step=review.step,answers=review.notes[step]||{};
+      const inputs=Object.entries(steps[step][2]).map(([key,label])=>{
+        const value=answers[key]||"";
+        if(!options[key])return field(key,label,value,420,false,true);
+        const choices=options[key].map(o=>`<option${o===value?" selected":""}>${esc(o)}</option>`).join("");
+        return `<label>${esc(label)}<select name="${key}"><option value="">Select an option</option>${choices}</select></label>`;
+      }).join("");
+      const action=(op,text,primary=false)=>`<button type="submit" name="operation" value="${op}" class="${primary?"dlPrimary":""}">${text}</button>`;
+      const controls=review.closed?`<p>Turn complete. The next question is saved for separate consideration.</p>${action("new_turn","Start next campaign review")}`
+        :review.parked?`<p>Parked · ${esc(review.parked)}</p>${action("resume","Resume this review")}`
+        :`<fieldset><legend>${esc(stageName[step])}</legend>
+          ${["conversation","next"].includes(step)?"<p>Give evidence for all five reasons. Park the topic if any reason is missing.</p>":""}
+          ${step==="format"?"<p>A podcast uses the single deeper treatment. You can also choose no deep dive.</p>":""}
+          ${inputs}</fieldset><div class="dlLine">${action("save","Save progress")}${action("advance",step==="next"?"Complete this turn":"Advance review",true)}</div>
+          <details><summary>Park this topic</summary>${field("parkReason","Reason for pausing", "",260)}${action("park","Save and park")}</details>`;
+      return `<form id="dl-campaign" class="dlCampaign">
+        <div class="dlLine"><small>Private campaign · Turn ${review.turn} · Revision ${row.revision}</small>${button("cancel","Back to topic")}</div>
+        <h2 id="dl-title" tabindex="-1">${esc(row.content.title)}</h2>
+        <p>${esc(review.question||"Campaign Flywheel")}</p>
+        <div id="dl-wheel">${wheel()}</div>
+        <p class="dlFine">Both views follow one review. Use non-identifying evidence only. Nothing here publishes, contacts anyone, authorizes services or starts other research.</p>
+        ${controls}${privateNotes(review,"Saved evidence for this turn")}
+        ${prior.map(r=>privateNotes(r.review,"Earlier turn · revision "+r.revision)).join("")}
+      </form>`;
+    }
+    async function openCampaign(message=""){
+      if(mode!=="read"||dirty||!row)return;
+      const selected=row;
+      const result=await currentRead(endpoint+"/campaign?key="+encodeURIComponent(selected.key)+"&revision="+selected.revision);
+      if(!result||!active()||row!==selected||mode!=="read"||dirty)return;
+      campaign=result;mode="campaign";dirty=false;
+      draw(message,true);
+    }
+    async function submitCampaign(e){
+      e.preventDefault();
+      if(!e.submitter||!active()||busy)return;
+      const operation=e.submitter.value,form=new FormData(e.target),reason=(form.get("parkReason")||"").trim();
+      const step=campaign.review.step,fields={};
+      if(operation==="park"&&!reason){note("Give a reason for parking the topic.",true);return}
+      if(operation!=="park"&&reason){note("Clear the reason or choose Save and park.",true);return}
+      if(!["resume","new_turn"].includes(operation)){
+        for(const key of Object.keys(campaign.steps[step][2]))fields[key]=form.get(key).trim();
+      }
+      await save("campaign",{campaign:{operation,step,fields,reason}});
     }
     function draw(message="",focus=false){
       if(!active())return;
@@ -79,6 +169,11 @@ window.SalusDiscovery = (function(){
         <div class="dlGrid"><div class="dlRail"><h2>Library topics</h2><label>Search<input id="dl-search" type="search" placeholder="Topics or resources" value="${esc(query)}"></label>
         <label>Stage<select id="dl-filter"><option value="">All topics (${rows.length})</option>${Object.entries(labels).map(([v,l])=>`<option value="${v}" ${v===filter?"selected":""}>${l} (${rows.filter(t=>t.status===v).length})</option>`).join("")}</select></label>
         <div id="dl-list">${cards()}</div></div><section class="dlDetail">${mode==="edit"?editor():mode==="history"?`<div class="dlHistory"><h2 id="dl-title" tabindex="-1">Version history</h2>${button("cancel","Back to topic")} ${history.map((r,i)=>`<details><summary>${r.revision?"Version "+r.revision+" · "+fmt(r.recorded_at):"Original Wix reference"} · ${labels[r.status]}</summary>${i?button("restore:"+r.revision,"Restore as a draft"):""}${read(r,true).replace('id="dl-title"','')}</details>`).join("")}</div>`:read(row)}</section></div></div>`;
+      if(mode==="campaign"){
+        root.querySelector(".dlDetail").innerHTML=campaignPanel();
+        get("campaign").oninput=()=>{dirty=true};
+        get("campaign").onsubmit=submitCampaign;
+      }else campaign=null;
       get("search").oninput=e=>{query=e.target.value;get("list").innerHTML=cards()};
       get("filter").onchange=e=>{filter=e.target.value;get("list").innerHTML=cards()};
       const selected=get("list").querySelector('button[aria-pressed="true"]');if(selected&&get("list").scrollWidth>get("list").clientWidth)get("list").scrollLeft=selected.offsetLeft-get("list").offsetLeft;
@@ -90,24 +185,36 @@ window.SalusDiscovery = (function(){
       if(focus){get("title").focus({preventScroll:true});if(innerWidth<800)get("title").scrollIntoView({block:"start"})}
     }
     function clearChecks(){root.querySelectorAll(".dlChecks input").forEach(x=>x.checked=false)}
-    async function refresh(key,message){
-      const result=await api(endpoint);
-      if(!active())return;
+    async function refresh(key,message,keepCampaign=false){
+      const result=await currentRead(endpoint);
+      if(!result||!active()||dirty)return;
       rows=result.topics;
       row=rows.find(r=>r.key===key)||rows[0];
       mode="read";dirty=false;newIdea=false;history=[];
+      if(keepCampaign&&row?.key===key)return openCampaign(message);
       draw(message,!!key);
     }
     async function save(action,extra={}){
       if(!active()||busy)return;
       busy=true;
+      ++intent;
       const buttons=[...root.querySelectorAll("button, input, select, textarea")];buttons.forEach(x=>x.disabled=true);
+      let saved;
       try{
         const result=await api(endpoint,{method:"POST",body:JSON.stringify({key:row?.key||"",revision:row?.revision||0,action,...extra})});
         if(!active())return;
-        filter="";query="";
-        await refresh(result.key,labels[result.status]+" saved · Version "+result.revision+". Wix is unchanged.");
-      }catch(e){error(e)}finally{buttons.forEach(x=>x.disabled=false);busy=false}
+        saved=result;
+        filter="";query="";dirty=false;
+        const receipt=action==="campaign"?"Private review saved":labels[result.status]+" saved";
+        await refresh(result.key,receipt+" · Version "+result.revision+". Wix is unchanged.",action==="campaign");
+      }catch(e){
+        if(!saved||!active()||[401,403].includes(e.status))error(e);
+        else{
+          // A confirmed write followed by a failed read must never invite a second write.
+          root.innerHTML=`<div class="dlDesk"><p role="status">Version ${esc(saved.revision)} saved. Reload to see the current review.</p>${button("retry","Reload")}</div>`;
+          root.querySelector('[data-dl="retry"]').onclick=()=>{if(active())open()};
+        }
+      }finally{buttons.forEach(x=>x.disabled=false);busy=false}
     }
     async function submit(e){
       e.preventDefault();
@@ -120,6 +227,12 @@ window.SalusDiscovery = (function(){
     async function act(e){
       const b=e.target.closest("[data-dl]");if(!b||busy||!active())return;
       const [a,k]=b.dataset.dl.split(":");
+      if(a==="wheel"){
+        view=Number(k);
+        get("wheel").innerHTML=wheel();
+        get("wheel").querySelector('[aria-pressed="true"]').focus();
+        return;
+      }
       if(["up","down","remove","add"].includes(a)){
         const fs=b.closest("fieldset");
         if(a==="add"){get("media").insertAdjacentHTML("afterbegin",media({kind:"Video",url:"",label:"",description:""}));get("media").querySelector("select").focus()}
@@ -129,13 +242,14 @@ window.SalusDiscovery = (function(){
         clearChecks();dirty=true;return;
       }
       if(dirty&&!confirm("Discard unsaved edits?"))return;
-      dirty=false;
+      ++intent;dirty=false;
       try{
         if(a==="reload")return await refresh(row?.key,"Library refreshed.");
+        if(a==="campaign")return await openCampaign();
         if(a==="pick"){row=rows.find(r=>r.key===k);mode="read"}
         else if(["edit","new","suggest"].includes(a)){if(a!=="edit")row=null;newIdea=a==="suggest";mode="edit"}
         else if(a==="cancel"){mode="read";row=row||rows[0]}
-        else if(a==="history"){const requested=row.key;const r=await api(endpoint+"?key="+encodeURIComponent(requested));if(!active()||requested!==row?.key||mode!=="read")return;history=r.history;mode="history"}
+        else if(a==="history"){const requested=row.key;const r=await currentRead(endpoint+"?key="+encodeURIComponent(requested));if(!r||!active()||requested!==row?.key||mode!=="read"||dirty)return;history=r.history;mode="history"}
         else if(a==="restore")return await save(a,{previous:Number(k)});
         else if(["draft","review","ready","archived"].includes(a))return await save(a);
         draw("",true);

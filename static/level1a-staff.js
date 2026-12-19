@@ -29,6 +29,30 @@ const LEVEL1A_PAGE_CHECKS=[
   ['member_isolation','Protected Member isolation checked']
 ];
 
+// These prompts help reviewers use the existing record. No new readiness
+// finding, approval, storage, contact or export follows from opening them.
+const LEVEL1A_DECISION_PROMPTS={
+  SalINTEL:'Which authorized source supports the concern? What is already working, and what evidence could contradict the initial account?',
+  SalTHIRA:'Across the six steps, what consequence and capability target matter to this decision? Distinguish missing evidence from a demonstrated gap.',
+  SalOPS:'Compare keeping current arrangements, a smaller correction and proposed work. Who can authorize a test, what would count as success and what might the remedy disrupt?',
+  SalCAPA:'Can the decision owner explain the agreed boundary, exclusions, alternatives and tradeoffs? Identify the owner, timing, proof and remaining uncertainty for the chosen action.'
+};
+
+function level1aDecisionGuide(workspace){
+  const messages=LEVEL1A_STAFF_PRODUCTS.map(([key,label])=>
+    `<li><strong>${label}</strong> ${LEVEL1A_DECISION_PROMPTS[key]}</li>`).join('');
+  const question=workspace.issue
+    ? 'What outcome still needs verification?'
+    : 'What decision should this assessment support?';
+  const lead=workspace.issue
+    ? 'Check the released scope and any authorized follow-up. Receipt and task completion alone cannot demonstrate improvement. Reopen a failed check for review.'
+    : 'Start with the decision in the agreed scope. Challenge both the concern and the proposed remedy. Record your reasoning in the existing assessment.';
+  return `<details class="card" data-decision-guide="staff"><summary>${question}</summary>
+    <p>${lead}</p><ul>${messages}</ul>
+    <p>Keep Protected Member records within this assignment. Participation, purchase and report receipt give no permission for marketing or reuse of a case.</p>
+  </details>`;
+}
+
 async function level1aStaffMultipart(url,body){
   const response=await fetch(url,{method:'POST',headers:authHeaders(),body});
   if(!response.ok) throw new Error(await response.text());
@@ -299,6 +323,7 @@ async function level1aStaffView(){
       ${selector}
       <div class="notice"><strong>Paid source verified:</strong> order L1A-${Number(workspace.order_id)} · assessment ${Number(workspace.assessment_id)} · source SHA-256 <code>${esc(workspace.source_record_sha256)}</code></div>
       ${integratedStatus}
+      ${level1aDecisionGuide(workspace)}
       <p id="level1a-staff-message" role="status" aria-live="polite"></p>
       <div class="grid two-col">${cards[3]}</div>
       <details><summary>Internal analytical records: SalINTEL™, SalTHIRA™ and SalOPS™</summary>
