@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 12:17 CST
+last_verified_at: 19 December 2026 15:00 CST
 environment: azure_development_demonstration
 deployed_release: v3.304
 deployed_commit: 55a46960f972a058be4390fa045298a4f310530e
@@ -22,11 +22,17 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.299
-genuine_blocker: full_signed_in_acceptance_pending_and_v3305_not_frozen_or_activated
+genuine_blocker: v3306_review_only_protected_release_and_work_account_verification_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 19 December 2026 — Work contacts candidate v3.306
+
+The public version check returned v3.304 with OIDC and the readiness endpoint returned HTTP 200. The source for v3.305 exists separately. Verify the serving image, configuration and recovery point again before any promotion. Preserve the 15-minute collector, existing roles and private feature settings.
+
+The candidate starts no synchronization schedule. Keep contacts and feeds disabled until the applicable checks in [Android work contacts](work-contacts-android.md) pass. Test with synthetic business data in a dedicated work profile and an isolated mailbox. Never infer work-only status from an account name or folder count.
 
 ## 19 December 2026 — Verified v3.304 receiver and the v3.305 source review
 

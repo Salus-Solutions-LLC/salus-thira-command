@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 19 December 2026 12:17 CST
-current_frozen_release: v3.304
-current_frozen_commit: 55a46960f972a058be4390fa045298a4f310530e
+last_verified_at: 19 December 2026 15:00 CST
+current_frozen_release: v3.305
+current_frozen_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
 active_development_branch: development/salcapa-platform
-current_development_head: 3b5d79607a930dd754c89e3c634a3b30e2ec2fc4
+current_development_head: 552c684e274f8da29d5bcef91734b93e110237a8
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3305_preparedness_guidance_and_private_flywheel_review
-last_completed_increment: v3304_receiver_deployed_and_public_boundaries_verified
-candidate_release: v3.305
+active_increment: v3306_work_contacts_android_source_review
+last_completed_increment: v3305_preparedness_source_preserved
+candidate_release: v3.306
 validation_pr: pending
-validation_branch: candidate/v3305-preparedness-guidance
-validation_base: release/v3.304
+validation_branch: candidate/v3306-work-contacts
+validation_base: release/v3.305
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,7 +21,7 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3305_exact_freeze_image_recovery_and_app_only_promotion_require_separate_proof_and_approval
+genuine_blockers: v3305_held_separate_from_v3306_source_review_freeze_image_and_activation_approvals_pending
 next_authorized_step: test_isolated_source_and_review_without_deployment
 deployed_demo_release: v3.304
 deployed_demo_state: v3304_runtime_ready_and_urgent_receiver_boundaries_verified
@@ -29,6 +29,12 @@ deployed_demo_state: v3304_runtime_ready_and_urgent_receiver_boundaries_verified
 
 
 # SalCAPA build continuity
+
+## 19 December 2026 — Work contacts source review for v3.306
+
+Review the contact changes from #1594 on the exact v3.305 source. Preserve the existing preparedness controls, Observation receiver and collector. The app installs the same contact routes at the staff registration point on this release line. The dashboard loads versioned contact assets. Contact access remains off by default.
+
+Keep this a checks-only review. Do not merge it into the frozen branch. Require separate verification and approval for source freeze, image publication and activation. See [Android work contacts](work-contacts-android.md) for the account, recovery, access and physical device tests.
 
 ## 19 December 2026 — Preparedness guidance for v3.305
 

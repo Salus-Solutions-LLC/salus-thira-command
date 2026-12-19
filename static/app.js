@@ -942,6 +942,7 @@ function renderIdentity(){
 }
 
 function showLogin(message=''){
+  globalThis.SalusContacts?.clear();
   globalThis.SalusObservationAlert?.stop();
   dismissObservationReview();
   SalusHome.reset();
@@ -1076,6 +1077,7 @@ async function initialize(){
   try{workspaceState=await api('/api/salcapa/workspace');applyWorkspaceNavigation();}catch(e){}
   renderIdentity();
   SalusHome.shell(currentView);
+  globalThis.SalusContacts?.start();
   globalThis.SalusObservationAlert?.start();
   try { await renderAssessmentSelector(); }
   catch { activeAssessmentId=null; }

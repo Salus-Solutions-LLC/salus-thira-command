@@ -12456,3 +12456,6 @@ def research_planning(query: ResearchQuery, request: Request):
 from salus_staff_assistant import register_staff_assistant
 
 staff_guidance_catalog = register_staff_assistant(app, globals())
+
+from salus_contacts import install as install_work_contacts
+install_work_contacts(app, globals())
