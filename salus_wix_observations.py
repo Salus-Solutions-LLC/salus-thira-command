@@ -91,7 +91,7 @@ def project(item):
     return TAG + ref[:24].upper(), details, location, text_value(context, 4000)
 
 
-def persist(conn, tenant, item, core):
+def persist(conn, tenant, item, core, *, urgent=False):
     # A new external inbox item is never an assertion of public API consent, a
     # verified finding, or a member submission. Leave unknown times unpopulated.
     key, details, location, context = project(item)
@@ -101,9 +101,9 @@ def persist(conn, tenant, item, core):
             """INSERT INTO observations (tenant_id,record_key,intake_type,reporter_choice,
                title,narrative,location,observed_at,context,reported_urgency,source_protection,
                status,retention_until,created_by,created_at,updated_at)
-               VALUES(?,?,'Wix','Withheld','Wix observation',?,?,'',?,'Unspecified',
+               VALUES(?,?,'Wix','Withheld','Wix observation',?,?,'',?,?,
                'Salus Restricted',?,?,?,?,?) ON CONFLICT(record_key) DO NOTHING RETURNING id""",
-            (tenant, key, details, location, context, REVIEW, core._observation_retention(),
+            (tenant, key, details, location, context, "Urgent" if urgent else "Unspecified", REVIEW, core._observation_retention(),
              SOURCE, ts, ts)).fetchone()
         if row is None:
             known = conn.execute(
@@ -118,6 +118,8 @@ def persist(conn, tenant, item, core):
         core._observation_event(conn, row["id"], "Received", "Pending restricted human review.", SOURCE)
         core.audit(conn, "OBSERVATION_WIX_RECEIVED", "observation", row["id"],
                    "Unverified observation received for review.", SOURCE)
+        if urgent:
+            conn.execute("SELECT pg_notify('salus_urgent','')")
         conn.commit()
         return "received"
     except Exception:
@@ -125,7 +127,7 @@ def persist(conn, tenant, item, core):
         raise
 
 
-def collect(conn, core, fetch):
+def active_tenant(conn):
     tenant, reviewers = scope()
     active = conn.execute("""SELECT id,role,sensitivity_clearance FROM users
         WHERE tenant_id=? AND status='Active'""", (tenant,)).fetchall()
@@ -133,6 +135,11 @@ def collect(conn, core, fetch):
                in ("Restricted", "Sensitive", "Highly Sensitive") for r in active):
         raise IntakeError("No authorized reviewer")
     conn.rollback()
+    return tenant
+
+
+def collect(conn, core, fetch):
+    tenant = active_tenant(conn)
     counts = {"received": 0, "unchanged": 0, "held": 0}
     # Reconcile from the start so a delayed row cannot be skipped by a timestamp cursor.
     offset, seen = 0, set()
