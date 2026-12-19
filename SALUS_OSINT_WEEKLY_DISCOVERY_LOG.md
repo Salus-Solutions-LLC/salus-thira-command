@@ -18,6 +18,15 @@ Every completed run tells Marc:
 - candidate addresses pending governed review and merge; and
 - material access, cost, rights, security or unresolved-search limits.
 
+## Weekly verification evidence
+
+Apply SALUS-LIBRARY-VERIFY-001 in each dated entry. The search owner maintains the record. The follow-up is read-only. Reconcile later evidence in the same run history without creating an empty pull request.
+
+- Match scheduled week, run ID, actual times, scope, source commit and outcome. Record gaps in proof.
+- Link the named 30-discipline table and country-by-discipline matrix. For each row show status, jurisdictions, queries, publisher and contrary evidence, dates, source IDs, dispositions and limits. Give the number substantively searched and separate geographic coverage.
+- Record approved merge evidence and first-parent comparisons, globally deduplicated run additions, intervening changes, authoritative commit and total. Separate pending merge and qualification counts. Distinguish unknowns from verified zeros.
+- Link the outstanding gaps, causes, owners, next tests and deadlines. Preserve missed or partial status. Include the dated report reference, later corrections and next verification. Avoid duplicate reports.
+
 ## Initial inventory and schedule activation
 
 | Record | Authoritative commit | Address total | Added | Changed | Superseded | Unavailable | Pending review | Evidence and status |
