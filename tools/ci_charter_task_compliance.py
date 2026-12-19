@@ -1,12 +1,16 @@
 """Check committed authority coverage without operational records or network."""
 import sys
 from pathlib import Path
-from charter_task_compliance import load, register
+from charter_task_compliance import REPOSITORY_REGISTER, load_register, register
 
 def main():
     root = Path(__file__).resolve().parents[1]
     actual = register(root)
-    recorded = load(root / 'governance/charter_task_requirements_register.json')
+    try:
+        recorded = load_register(root / REPOSITORY_REGISTER)
+    except (OSError, ValueError):
+        print('FAIL: missing, corrupt or unsupported authority register')
+        return 1
     if actual != recorded:
         print('FAIL: regenerate authority coverage after policy/reference changes')
         return 1

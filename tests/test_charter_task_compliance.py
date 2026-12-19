@@ -1144,5 +1144,126 @@ class ComplianceGateTests(unittest.TestCase):
         self.assertEqual(summary['local'], [])
 
 
+class RegisterStorageTests(unittest.TestCase):
+    """Small, isolated fixtures exercise both storage forms against real sources."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.base = Path(temp.name)
+        self.root = self.base / 'repo'
+        self.root.mkdir()
+        for src in gate.ROOTS:
+            (self.root / src).write_bytes(
+                '# Scope ™\r\n\nHold SAL-D025.\nHold SAL-D025.\n## Evidence\n\N{EM DASH} refs\n'.encode())
+        self.target = self.root / gate.REPOSITORY_REGISTER
+        self.flags = ['--root', str(self.root), '--register', str(self.target)]
+        self.catalog = gate.register(self.root)
+        self.assertEqual(gate.main(['register', *self.flags]), 0)
+        self.raw = self.target.read_bytes()
+        self.payload = json.loads(self.raw)
+
+    def test_generated_register_is_deterministic_and_lossless(self):
+        self.assertEqual(self.payload['storage'], gate.REGISTER_STORAGE)
+        self.assertLess(len(self.payload['sections']), len(self.catalog['units']))
+        self.assertEqual(gate.load_register(self.target), self.catalog)
+        self.assertEqual(gate.main(['register', *self.flags]), 0)
+        self.assertEqual(self.target.read_bytes(), self.raw)
+        self.target.write_bytes(self.raw.replace(b'\n', b'\r\n'))
+        self.assertEqual(gate.load_register(self.target), self.catalog)
+
+    def test_legacy_export_and_default_private_generation_are_identical(self):
+        dest = self.base / self.target.name
+        legacy = self.base / 'expected.json'
+        full = self.base / 'full.json'
+        gate.save(legacy, self.catalog)
+        self.assertEqual(gate.main(['register', '--root', str(self.root), '--register', str(dest)]), 0)
+        self.assertEqual(dest.read_bytes(), legacy.read_bytes())
+        self.assertEqual(gate.main(['export-register', *self.flags, '--output', str(full)]), 0)
+        self.assertEqual(full.read_bytes(), legacy.read_bytes())
+        self.assertEqual(gate.load_register(legacy), self.catalog)
+        self.target.write_bytes(legacy.read_bytes())
+        self.assertEqual(gate.load_register(self.target), self.catalog)
+
+    def test_compact_init_and_legacy_reconcile_preserve_task_identity(self):
+        task = self.base / 'private.json'
+        args = [*self.flags, '--task', str(task)]
+        self.assertEqual(gate.main(['init', *args, '--objective', 'Check format',
+                                    '--task-id', 'FICTIONAL-INDEX']), 0)
+        before = gate.load(task)
+        gate.save(self.target, self.catalog)
+        self.assertEqual(gate.main(['reconcile', *args]), 0)
+        self.assertEqual(gate.load(task), before)
+        self.assertEqual(before['register_sha256'], self.catalog['register_sha256'])
+
+    def test_rejects_changed_rows_sections_headers_and_noncanonical_storage(self):
+        def modify(doc, field, value):
+            doc['rows'][0][field] = value
+
+        edits = [
+            lambda d: d.update(storage='unknown'),
+            lambda d: d.update(ignored='extra'),
+            lambda d: d['header'].update(unchecked='field'),
+            lambda d: d['header'].pop('roots'),
+            lambda d: d['header'].update(references=[None]),
+            lambda d: d['header'].update(register_sha256='f' * 64),
+            lambda d: d['sections'].append(d['sections'][0]),
+            lambda d: d['sections'][0].append('extra'),
+            lambda d: d['rows'][0].append('extra'),
+            lambda d: d['rows'].append(d['rows'][0]),
+            lambda d: d['rows'].pop(),
+            lambda d: d['rows'].reverse(),
+            lambda d: modify(d, 0, 'forged'),
+            lambda d: modify(d, 1, -1),
+            lambda d: modify(d, 1, False),
+            lambda d: modify(d, 1, len(d['sections'])),
+            lambda d: modify(d, 2, True),
+            lambda d: modify(d, 3, '0' * 64),
+            lambda d: modify(d, 4, ['SAL-D999']),
+        ]
+        for index, edit in enumerate(edits):
+            with self.subTest(index=index):
+                doc = copy.deepcopy(self.payload)
+                edit(doc)
+                def enc(v):
+                    return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+                doc_bytes = ('{\n"storage":' + enc(doc['storage']) + ',\n"header":' + enc(doc['header'])
+                             + ',\n"sections":[\n' + ',\n'.join(map(enc, doc['sections']))
+                             + '\n],\n"rows":[\n' + ',\n'.join(map(enc, doc['rows'])) + '\n]\n}\n')
+                if 'ignored' in doc:
+                    doc_bytes = json.dumps(doc)
+                self.target.write_bytes(doc_bytes.encode())
+                with self.assertRaises(ValueError):
+                    gate.load_register(self.target)
+        for raw in [self.raw + b' ', self.raw[:-4], self.raw.replace(
+                b'"storage":', b'"storage":"legacy","storage":')]:
+            self.target.write_bytes(raw)
+            with self.assertRaises(ValueError):
+                gate.load_register(self.target)
+
+    def test_even_a_valid_digest_cannot_replace_the_fresh_source_comparison(self):
+        changed = copy.deepcopy(self.catalog)
+        changed['units'].pop()
+        del changed['register_sha256']
+        changed['register_sha256'] = gate.fingerprint(changed)
+        self.target.write_bytes(gate._index_bytes(changed))
+        self.assertEqual(gate.load_register(self.target), changed)
+        dest = self.base / 'full.json'
+        self.assertEqual(gate.main(['export-register', *self.flags, '--output', str(dest)]), 1)
+        self.assertFalse(dest.exists())
+        self.target.write_bytes(self.raw)
+        (self.root / gate.ROOTS[0]).write_text('Changed authority', encoding='utf-8')
+        self.assertEqual(gate.main(['export-register', *self.flags, '--output', str(dest)]), 1)
+        self.assertFalse(dest.exists())
+
+    def test_export_refuses_overwrite_or_in_place_conversion(self):
+        existing = self.base / 'existing.json'
+        existing.write_text('private evidence', encoding='utf-8')
+        for dest in [existing, self.target, self.root / 'other.json', self.base / 'other.md']:
+            self.assertEqual(gate.main(['export-register', *self.flags, '--output', str(dest)]), 1)
+        self.assertEqual(existing.read_text(encoding='utf-8'), 'private evidence')
+        self.assertEqual(self.target.read_bytes(), self.raw)
+
+
 if __name__ == '__main__':
     unittest.main()

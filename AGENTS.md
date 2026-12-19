@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+## Preparedness education [SALUS-PREPAREDNESS-EDU-001]
+
+Apply the Charter and startup checks to business development, education and applicable delivery work. Keep learning, contact consent, scoped services and evidence of improvement separate. Respect the Knowledge & Discovery pause and independent release decisions.
+
 ## Wix and SalCAPA™ work [SALUS-WIX-STYLE-001]
 
 Apply the Charter's Wix style requirement to every change regardless of requester, channel or size. Inspect the approved Wix reference first. Verify desktop and mobile previews before release and live results after publication. Record evidence or a supported finding of no visible impact in the existing task. Keep mismatches open.
