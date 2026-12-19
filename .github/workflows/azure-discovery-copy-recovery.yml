@@ -58,7 +58,7 @@ jobs:
             (.target_environment == "dev") and
             (.location == "southcentralus") and
             (.unique_suffix == "b48224") and
-            (.approval_record == "SALCAPA-DISCOVERY-RECOVERY-R9-20261219") and
+            (.approval_record == "SALCAPA-DISCOVERY-RECOVERY-R10-20261219") and
             (.accepted_release == "release/v3.292") and
             (.accepted_commit == "143fa6f9c02b189e7af7249f5e43bac748134dc4") and
             (.accepted_image_digest == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48") and
@@ -66,10 +66,10 @@ jobs:
             (.candidate_commit == "9c88557e53660856383cb032a2e581dcffd53397") and
             (.candidate_image_digest == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14") and
             (.source_server == "salcapa-dev-b48224-pg") and
-            (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261219-r9") and
+            (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261219-r10") and
             (.restore_lag_minutes == 15) and
-            (.window_start_utc == "2026-12-19T03:45:00Z") and
-            (.window_end_utc == "2026-12-19T05:00:00Z") and
+            (.window_start_utc == "2026-12-19T15:04:00Z") and
+            (.window_end_utc == "2026-12-19T16:24:00Z") and
             (.max_cost_usd == 2) and
             (.verified_estimate_usd == 0.45) and
             (.temporary_restore_sku == "Standard_B2s") and
@@ -78,8 +78,8 @@ jobs:
             (.prior_recovery_run == 50425619174) and
             (.prior_receipt_probe_run == 50433516110) and
             (.prior_receipt_challenge_sha256 == "449cb5b8624d61e0e60269f7445b8c9b101667dd27dd20d9321c9fd886860430") and
-            (.acceptance_revision == 9) and
-            (.activation_key == "salcapa-v3.299-live-copy-20261219-r9") and
+            (.acceptance_revision == 10) and
+            (.activation_key == "salcapa-v3.299-live-copy-20261219-r10") and
             ((keys - [
               "acceptance_revision", "accepted_commit", "accepted_image_digest",
               "accepted_release", "activation_key", "approval_record",
@@ -168,6 +168,23 @@ jobs:
           JOB_ID="$GROUP_ID/providers/Microsoft.App/jobs/$JOB_NAME"
           app_resource() {
             timeout 10s az rest --method get --url "$APP_ARM_SCOPE/$1?api-version=2025-07-01" --only-show-errors --output json
+          }
+          snapshot_app_resource() {
+            local label="$1" path="$2" output="$3" attempt status
+            for attempt in 1 2 3; do
+              if app_resource "$path" > "$output" 2>/dev/null; then
+                printf 'DISCOVERY_CONTROL_READBACK_%s=read\n' "$label"
+                return 0
+              else
+                status=$?
+              fi
+              if [ "$status" != 124 ] || [ "$attempt" = 3 ]; then
+                printf '::error::DISCOVERY_CONTROL_READBACK_%s failed (status %s).\n' "$label" "$status" >&2
+                return "$status"
+              fi
+              printf 'DISCOVERY_CONTROL_READBACK_%s=timeout_retry\n' "$label"
+              sleep 3
+            done
           }
           pg_resource() {
             timeout 10s az rest --method get --url "$PG_ARM_SCOPE/$1?api-version=2024-08-01" --only-show-errors --output json
@@ -349,11 +366,11 @@ jobs:
           }
 
           az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$SOURCE_SERVER" --output json > /tmp/source-before.json
-          app_resource "containerApps/salcapa-dev-b48224" > /tmp/application-before.json
-          app_resource "jobs/salcapa-dev-b48224-kb-scan" > /tmp/knowledge-worker-before.json
-          app_resource "jobs/salcapa-dev-b48224-obs" > /tmp/observation-collector-before.json
-          app_resource "jobs/salcapa-dev-b48224-scan-worker" > /tmp/scanner-before.json
-          app_resource "jobs/salcapa-dev-b48224-obs/executions" > /tmp/observation-executions.json
+          snapshot_app_resource APPLICATION_BEFORE "containerApps/salcapa-dev-b48224" /tmp/application-before.json
+          snapshot_app_resource KNOWLEDGE_WORKER_BEFORE "jobs/salcapa-dev-b48224-kb-scan" /tmp/knowledge-worker-before.json
+          snapshot_app_resource OBSERVATION_COLLECTOR_BEFORE "jobs/salcapa-dev-b48224-obs" /tmp/observation-collector-before.json
+          snapshot_app_resource SCANNER_BEFORE "jobs/salcapa-dev-b48224-scan-worker" /tmp/scanner-before.json
+          snapshot_app_resource OBSERVATION_EXECUTIONS "jobs/salcapa-dev-b48224-obs/executions" /tmp/observation-executions.json
           exact_id "$PG_ARM_ROOT/$SOURCE_SERVER" /tmp/source-before.json
           verify_application /tmp/application-before.json
           exact_id "$GROUP_ID/providers/Microsoft.App/jobs/salcapa-dev-b48224-kb-scan" /tmp/knowledge-worker-before.json
@@ -435,10 +452,10 @@ jobs:
           echo "DISCOVERY_SCOPED_LIVE_BEFORE_SHA256=$(baseline_digest before)"
           verify_live_after() {
             az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$SOURCE_SERVER" --output json > /tmp/source-after.json
-            app_resource "containerApps/salcapa-dev-b48224" > /tmp/application-after.json
-            app_resource "jobs/salcapa-dev-b48224-kb-scan" > /tmp/knowledge-worker-after.json
-            app_resource "jobs/salcapa-dev-b48224-obs" > /tmp/observation-collector-after.json
-            app_resource "jobs/salcapa-dev-b48224-scan-worker" > /tmp/scanner-after.json
+            snapshot_app_resource APPLICATION_AFTER "containerApps/salcapa-dev-b48224" /tmp/application-after.json
+            snapshot_app_resource KNOWLEDGE_WORKER_AFTER "jobs/salcapa-dev-b48224-kb-scan" /tmp/knowledge-worker-after.json
+            snapshot_app_resource OBSERVATION_COLLECTOR_AFTER "jobs/salcapa-dev-b48224-obs" /tmp/observation-collector-after.json
+            snapshot_app_resource SCANNER_AFTER "jobs/salcapa-dev-b48224-scan-worker" /tmp/scanner-after.json
             source_fingerprint /tmp/source-after.json > /tmp/source-after.sha
             exact_id "$PG_ARM_ROOT/$SOURCE_SERVER" /tmp/source-after.json
             verify_application /tmp/application-after.json
@@ -464,7 +481,7 @@ jobs:
           MINIMUM_END_EPOCH="$(date -u -d '60 minutes' +%s)"
           test "$MINIMUM_END_EPOCH" -le "$END_EPOCH"
           inventory="$(listed_resources)"
-          for earlier in r4 r5 r6 r7 r8; do
+          for earlier in r4 r5 r6 r7 r8 r9; do
             PRIOR_RESTORE_ID="$PG_ARM_ROOT/salcapa-dev-b48224-dl-pitr-20261219-$earlier"
             absent "$PRIOR_RESTORE_ID" "$inventory"
             exact_not_found "https://management.azure.com$PRIOR_RESTORE_ID?api-version=2024-08-01"
@@ -700,7 +717,7 @@ jobs:
               imageDigest="$CANDIDATE_IMAGE" \
               sourceCommit=9c88557e53660856383cb032a2e581dcffd53397 \
               acceptedCommit=143fa6f9c02b189e7af7249f5e43bac748134dc4 \
-              approvalRecord=SALCAPA-DISCOVERY-RECOVERY-R9-20261219 \
+              approvalRecord=SALCAPA-DISCOVERY-RECOVERY-R10-20261219 \
               restoredPostgresHost="$RESTORE_FQDN" \
               receiptMarker="$RECEIPT_MARKER" recoveryRun="$OWNER_MARKER" \
               exerciseScript="$(cat tools/verify_discovery_copy.py)" \
