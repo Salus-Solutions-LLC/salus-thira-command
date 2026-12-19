@@ -58,7 +58,7 @@ jobs:
             (.target_environment == "dev") and
             (.location == "southcentralus") and
             (.unique_suffix == "b48224") and
-            (.approval_record == "SALCAPA-DISCOVERY-RECOVERY-R6-20261219") and
+            (.approval_record == "SALCAPA-DISCOVERY-RECOVERY-R7-20261219") and
             (.accepted_release == "release/v3.292") and
             (.accepted_commit == "143fa6f9c02b189e7af7249f5e43bac748134dc4") and
             (.accepted_image_digest == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48") and
@@ -66,19 +66,20 @@ jobs:
             (.candidate_commit == "9c88557e53660856383cb032a2e581dcffd53397") and
             (.candidate_image_digest == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14") and
             (.source_server == "salcapa-dev-b48224-pg") and
-            (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261219-r6") and
+            (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261219-r7") and
             (.restore_lag_minutes == 15) and
-            (.window_start_utc == "2026-12-19T02:30:00Z") and
-            (.window_end_utc == "2026-12-19T04:30:00Z") and
+            (.window_start_utc == "2026-12-19T03:05:00Z") and
+            (.window_end_utc == "2026-12-19T04:35:00Z") and
             (.max_cost_usd == 2) and
             (.verified_estimate_usd == 0.45) and
             (.temporary_restore_sku == "Standard_B2s") and
             (.temporary_restore_tier == "Burstable") and
             (.temporary_restore_zone == "1") and
             (.prior_recovery_run == 50425619174) and
+            (.prior_receipt_probe_run == 50433516110) and
             (.prior_receipt_challenge_sha256 == "449cb5b8624d61e0e60269f7445b8c9b101667dd27dd20d9321c9fd886860430") and
-            (.acceptance_revision == 6) and
-            (.activation_key == "salcapa-v3.299-live-copy-20261219-r6") and
+            (.acceptance_revision == 7) and
+            (.activation_key == "salcapa-v3.299-live-copy-20261219-r7") and
             ((keys - [
               "acceptance_revision", "accepted_commit", "accepted_image_digest",
               "accepted_release", "activation_key", "approval_record",
@@ -86,7 +87,7 @@ jobs:
               "location", "operation", "restore_lag_minutes", "schema_version",
               "source_server", "target_environment", "temporary_restore_server",
               "temporary_restore_sku", "temporary_restore_tier", "temporary_restore_zone",
-              "prior_recovery_run", "prior_receipt_challenge_sha256",
+              "prior_recovery_run", "prior_receipt_challenge_sha256", "prior_receipt_probe_run",
               "window_start_utc",
               "window_end_utc",
               "verified_estimate_usd",
@@ -459,7 +460,7 @@ jobs:
           MINIMUM_END_EPOCH="$(date -u -d '60 minutes' +%s)"
           test "$MINIMUM_END_EPOCH" -le "$END_EPOCH"
           inventory="$(listed_resources)"
-          for earlier in r4 r5; do
+          for earlier in r4 r5 r6; do
             PRIOR_RESTORE_ID="$PG_ARM_ROOT/salcapa-dev-b48224-dl-pitr-20261219-$earlier"
             absent "$PRIOR_RESTORE_ID" "$inventory"
             exact_not_found "https://management.azure.com$PRIOR_RESTORE_ID?api-version=2024-08-01"
@@ -516,11 +517,12 @@ jobs:
           WORKSPACE="$(az monitor log-analytics workspace show --resource-group "$RESOURCE_GROUP" \
             --workspace-name salcapa-dev-b48224-logs --query customerId --output tsv)"
           [[ "$WORKSPACE" =~ ^[a-fA-F0-9-]{36}$ ]]
-          LOGS_RESOURCE="https://api.loganalytics.azure.com"
+          LOGS_RESOURCE="https://api.loganalytics.io"
           LOGS_ENDPOINT="$LOGS_RESOURCE/v1/workspaces/$WORKSPACE/query"
           query_matches() {
-            local query="$1"
-            jq -n --arg query "$query" '{query:$query}' > "$RUNNER_TEMP/discovery-logs-request.json"
+            local query="$1" start="$2" end="$3"
+            jq -n --arg query "$query" --arg timespan "$start/$end" '{query:$query,timespan:$timespan}' \
+              > "$RUNNER_TEMP/discovery-logs-request.json"
             timeout 45s az rest --method post --resource "$LOGS_RESOURCE" --url "$LOGS_ENDPOINT" \
               --headers Content-Type=application/json --body @"$RUNNER_TEMP/discovery-logs-request.json" \
               --only-show-errors --output json > "$RUNNER_TEMP/discovery-logs-response.json" 2>/dev/null || return 2
@@ -551,9 +553,21 @@ jobs:
           KQL
           }
           PRIOR_CHALLENGE="$(jq -r '.prior_receipt_challenge_sha256' "$ACTIVATION_FILE")"
-          PRIOR_QUERY="$(receipt_query 2026-12-19T01:39:00Z 2026-12-19T01:41:00Z "" "$PRIOR_CHALLENGE")"
-          if ! PRIOR_MATCHES="$(query_matches "$PRIOR_QUERY")" || [ "$PRIOR_MATCHES" != 1 ]; then
-            echo "::error::The deployment identity could not recover the one known prior receipt before any restore." >&2
+          PRIOR_START=2026-12-19T01:39:00Z
+          PRIOR_END=2026-12-19T01:41:00Z
+          PRIOR_QUERY="$(receipt_query "$PRIOR_START" "$PRIOR_END" "" "$PRIOR_CHALLENGE")"
+          if PRIOR_MATCHES="$(query_matches "$PRIOR_QUERY" "$PRIOR_START" "$PRIOR_END")"; then
+            if [ "$PRIOR_MATCHES" != 1 ]; then
+              echo "::error::The verified telemetry path did not find exactly one prior receipt before restore." >&2
+              exit 1
+            fi
+          else
+            query_status=$?
+            case "$query_status" in
+              2) reason="logs_api_unavailable" ;;
+              *) reason="unexpected_logs_response" ;;
+            esac
+            echo "::error::The known prior receipt could not be read before restore: $reason." >&2
             exit 1
           fi
           echo "DISCOVERY_EXISTING_RECEIPT_PREFLIGHT_PASSED"
@@ -642,7 +656,7 @@ jobs:
               imageDigest="$CANDIDATE_IMAGE" \
               sourceCommit=9c88557e53660856383cb032a2e581dcffd53397 \
               acceptedCommit=143fa6f9c02b189e7af7249f5e43bac748134dc4 \
-              approvalRecord=SALCAPA-DISCOVERY-RECOVERY-R6-20261219 \
+              approvalRecord=SALCAPA-DISCOVERY-RECOVERY-R7-20261219 \
               restoredPostgresHost="$RESTORE_FQDN" \
               receiptMarker="$RECEIPT_MARKER" recoveryRun="$OWNER_MARKER" \
               exerciseScript="$(cat tools/verify_discovery_copy.py)" \
@@ -704,7 +718,7 @@ jobs:
           last_query_state="pending"
           RECEIPT_DEADLINE="$(( $(date -u +%s) + 900 ))"
           while [ "$(date -u +%s)" -lt "$RECEIPT_DEADLINE" ]; do
-            if matches="$(query_matches "$QUERY")"; then
+            if matches="$(query_matches "$QUERY" "$QUERY_START" "$QUERY_END")"; then
               case "$matches" in
                 1) receipt_verified=true; break ;;
                 0) last_query_state="no_matching_receipt" ;;
