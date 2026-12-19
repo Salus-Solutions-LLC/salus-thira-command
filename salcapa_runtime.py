@@ -39,6 +39,7 @@ from salcapa_demo_evaluator import register_demo_evaluator
 from mission_map import register_mission_map
 from salcapa_discovery import register_discovery
 from salcapa_programs import register_programs
+from salcapa_feeds import register_feeds
 from salcapa_analytical_actions import register_analytical_actions
 try:
     from salops_plan_assembly import register_salops_plan_assembly
@@ -87,6 +88,7 @@ register_demo_evaluator(core)
 register_mission_map(core.app, core.__dict__)
 register_discovery(core)
 register_programs(core)
+register_feeds(core)
 register_analytical_actions(core.app, core.__dict__)
 
 SALCAPA_RELEASE_VERSION = "3.302"
