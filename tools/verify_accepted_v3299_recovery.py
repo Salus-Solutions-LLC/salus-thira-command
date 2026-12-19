@@ -1,5 +1,6 @@
 """Verify the exact isolated v3.299 recovery record before application activation."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,8 @@ IMAGE = (
 RECOVERY_MERGE = "a342a42c964029e8bbff7074c4501f545ee953df"
 RECOVERY_RUN = 50502518221
 REVIEW_RECORD_SHA256 = "90700a5f8d6364ca65e496c6deb207ceb610aeb8725cbf817983e5fc0b45114a"
+PROOF_SHA256 = "b2d9e3bd9993529f78cffbba5bce4ea653857e9d129af99708b35abdcbaf559e"
+ACCEPTANCE_JOB = 155828849444
 MARKERS = (
     "DISCOVERY_EXISTING_RECEIPT_PREFLIGHT_PASSED",
     "DISCOVERY_SOURCE_PROVIDER_READBACK_PASSED",
@@ -63,6 +66,7 @@ def verify(receipt):
         raise ValueError("The exact v3.299 recovery and independent review receipt is required.")
 
     run_id = receipt["recovery_run"]
+    print("DISCOVERY_RECOVERY_REVIEW_RECEIPT_MATCHED", flush=True)
     run = json.loads(actions(f"runs/{run_id}"))
     if (
         run["head_sha"] != receipt["recovery_merge"] or run["status"] != "completed"
@@ -73,9 +77,22 @@ def verify(receipt):
         raise ValueError("The governed GitHub recovery run did not match the receipt.")
     jobs = json.loads(actions(f"runs/{run_id}/attempts/1/jobs"))["jobs"]
     acceptance = [job for job in jobs if job["name"] == "accept"]
-    if len(acceptance) != 1 or acceptance[0]["conclusion"] != "success":
+    if (len(acceptance) != 1 or acceptance[0]["conclusion"] != "success"
+        or acceptance[0]["id"] != ACCEPTANCE_JOB):
         raise ValueError("The exact isolated acceptance job is required.")
-    log = actions(f"jobs/{acceptance[0]['id']}/logs").decode()
+    print("DISCOVERY_RECOVERY_EXACT_RUN_AND_JOB_MATCHED", flush=True)
+    proof_bytes = Path("deploy/azure/recovery-evidence/v3299-recovery-proof.json").read_bytes()
+    if hashlib.sha256(proof_bytes).hexdigest() != PROOF_SHA256:
+        raise ValueError("The reviewed recovery proof does not match the governed snapshot.")
+    proof = json.loads(proof_bytes)
+    if (
+        set(proof) != {"capture", "recovery_run", "recovery_attempt", "acceptance_job", "recovery_merge", "records"}
+        or proof["recovery_run"] != RECOVERY_RUN or proof["recovery_attempt"] != 1
+        or proof["acceptance_job"] != ACCEPTANCE_JOB or proof["recovery_merge"] != RECOVERY_MERGE
+        or type(proof["records"]) is not list or len(proof["records"]) != len(MARKERS) + len(FINGERPRINTS)
+    ):
+        raise ValueError("The reviewed proof does not identify the exact accepted job.")
+    log = "\n".join(proof["records"]) + "\n"
     allowed = "|".join(map(re.escape, MARKERS))
     rendered = tuple(re.findall(rf"(?m)^\d{{4}}-\d\d-\d\dT\S+Z ({allowed})\s*$", log))
     if rendered != MARKERS:
