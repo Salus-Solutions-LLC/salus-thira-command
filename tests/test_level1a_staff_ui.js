@@ -47,6 +47,11 @@ async function render({member=false,noAssignment=false,blockers=[],withQa=false,
 
 async function main(){
   const blocked=await render({blockers:['SalOPS: qualified human review missing']});
+  assert.match(blocked,/What decision should this assessment support/);
+  assert.match(blocked,/Challenge both the concern and the proposed remedy/);
+  const guide=blocked.match(/<details class="card" data-decision-guide="staff">([\s\S]*?)<\/details>/)[1];
+  for(const name of Object.keys(products)) assert.ok(guide.includes(name+'™'));
+  assert.doesNotMatch(guide,/<(?:input|button|form|a |textarea)|onclick=|href=/i);
   assert.match(blocked,/qualified human review missing/);
   assert.match(blocked,/Wix paid-order file transfer/);
   assert.match(blocked,/Verify paid order and create one-file link/);
@@ -82,16 +87,19 @@ async function main(){
   assert.match(cleared,/data-finalize-scan="31"/);
   assert.match(cleared,/Register cleared Word draft/);
   const successor=await render({priorIssue:true});
+  assert.match(successor,/What outcome still needs verification/);
   assert.match(successor,/Latest issued packet/);
   assert.match(successor,/id="level1a-staff-issue"/);
   const priorVersions=await render({issuedReports:true,blockers:['Current report versions are issued']});
   assert.match(priorVersions,/Stage revised Word draft for screening/);
   assert.doesNotMatch(priorVersions,/id="level1a-staff-issue"/);
   const buyer=await render({member:true});
+  assert.doesNotMatch(buyer,/data-decision-guide/);
   assert.match(buyer,/limited to assigned Salus staff/);
   assert.doesNotMatch(buyer,/id="level1a-staff-issue"/);
   assert.doesNotMatch(buyer,/id="level1a-wix-transfer"/);
   const wrongAccount=await render({noAssignment:true});
+  assert.doesNotMatch(wrongAccount,/data-decision-guide/);
   assert.match(wrongAccount,/Signed in as old-staff@example\.test/);
   assert.match(wrongAccount,/id="level1a-wix-transfer"/);
   assert.match(wrongAccount,/\/api\/auth\/oidc\/start\?choose=1/);

@@ -112,11 +112,23 @@ with tempfile.TemporaryDirectory() as td:
 
     embedded=client.get("/protection-advisor/embed")
     assert embedded.status_code==200
+    for surface in (shell_html, embedded.text):
+        example = surface.split('id="privateDecisionCheck">', 1)[1].split('<label for="orgType">', 1)[0]
+        assert 'what decision are you facing?' in example
+        assert example.count('<summary>') == 4
+        assert 'collect no answers' in example and 'You can stop here' in example
+        follow_up = surface.split('id="decisionAfterReview">', 1)[1].split('</details>', 1)[0]
+        assert 'Keep names, contact lists' in follow_up
+        for term in ('<input', '<form', '<script', '<button', '<select', 'href=', 'onclick=', 'data-', 'src=', 'fetch('):
+            assert term not in example + follow_up
+        assert 'Do not place another order' in surface
+        assert 'separate from the Wix intake' in surface
+        assert 'use your existing Wix intake and leave this box unchecked' in surface
     assert '<input type="checkbox" name="operationTag" value="House of Worship"> House of Worship' in embedded.text
     assert "Primary outcomes sought (choose any that apply)" in embedded.text
     assert 'id="accessScopeGuide"' in embedded.text
     assert 'id="accessScopeAcknowledged"' in embedded.text
-    assert "Required first assessment for every customer" in embedded.text
+    assert "Required first assessment for the separate Level 1A Access path" in embedded.text
     assert "Everyone begins with one Level 1A Access assessment." in embedded.text
     assert "Several facilities — additional sites are later work" in embedded.text
     assert "Two named sites or operations — second unit is later work" in embedded.text

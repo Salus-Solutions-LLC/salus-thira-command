@@ -14,7 +14,7 @@ async function level1aView(){
     return;
   }
   const saved=level1aState();
-  host.innerHTML='<div class="card"><h2>Level 1A Assessment</h2><p>For one defined site or function. The $1,500 assessment includes a baseline review, benchmark, priorities and decision support. Additional sites, investigations and SalOPS services have separate scope and prices.</p><p id="level1a-status" role="status" aria-live="polite"></p></div><div id="level1a-step"></div>';
+  host.innerHTML='<div class="card"><h2>Level 1A Assessment</h2><p>For a Wix order, use the restricted intake for your existing order. This separate Level 1A Access path does not replace that order. Do not pay twice.</p><p>For one defined site or function. The $1,500 assessment includes a baseline review, benchmark, priorities and decision support. Additional sites, investigations and SalOPS services have separate scope and prices.</p><p id="level1a-status" role="status" aria-live="polite"></p></div><div id="level1a-step"></div>';
   try{
     const recovered=await api('/api/level1a/orders/recoverable');
     const orders=recovered.orders||[];
@@ -63,7 +63,12 @@ async function level1aView(){
 
 function level1aStart(){
   const host=document.querySelector('#level1a-step');
-  host.innerHTML=`<div class="card"><h2>Define the covered unit</h2><p>Choose one site or one function. Name its boundary and exclusions so the fixed price stays clear. Enter the U.S. state where you will use the assessment. Salus conducts Level 1A assessments remotely for clients in every U.S. state, and the approved buyer total is $1,500.</p><form id="level1a-order-form">
+  host.innerHTML=`<div class="card"><h2>Define the covered unit</h2><p>Choose one site or one function. Name its boundary and exclusions so the fixed price stays clear. Enter the U.S. state where you will use the assessment. Salus conducts Level 1A assessments remotely for clients in every U.S. state, and the approved buyer total is $1,500.</p>
+    <details data-decision-guide="scope"><summary>What decision should this review help you make?</summary>
+      <p>Choose one decision that can be made within this site or function. What already works? Which assumption could change your choice? Which authorized record could help you check it?</p>
+      <p>Compare keeping current arrangements, making a small correction and considering a larger change. What would justify each choice?</p>
+      <p>Describe the boundary and exclusions below. Keep records and sensitive information out of this form. Any work beyond the agreed review needs separate approval.</p>
+    </details><form id="level1a-order-form">
     <label>Organization legal name<input name="buyer_legal_name" required maxlength="500"></label>
     <label>Covered unit type<select name="unit_kind" required><option value="">Select one</option><option value="Site">One site</option><option value="Function">One function</option></select></label>
     <label>Site or function name<input name="unit_name" required maxlength="500"></label>
@@ -155,7 +160,12 @@ async function level1aPayment(state){
         const integrated=products.length===1&&products[0]==='SalCAPA';
         const reportLabel=integrated?'integrated SalCAPA report':'reviewed Level 1A reports';
         const receiptLabel=integrated?'the integrated report':'all four reports';
-        section.innerHTML=`<h2>Your ${reportLabel}</h2><p>Salus has issued ${receiptLabel} for this paid assessment. Download ${integrated?'the report':'each report'} and review its scope and limitations.</p><ul>${products.map(product=>`<li>${product}: <a href="/api/level1a-report-issues/${Number(latest.id)}/reports/${product}.pdf" target="_blank" rel="noopener">Read PDF</a> · <a href="/api/level1a-report-issues/${Number(latest.id)}/reports/${product}.docx" target="_blank" rel="noopener">Download Word</a></li>`).join('')}</ul>${latest.acknowledged_at?'<p>Receipt acknowledged.</p>':`<form id="level1a-report-ack"><label><input type="checkbox" required> I received ${receiptLabel}.</label><label><input type="checkbox" required> I reviewed the ${integrated?'report’s':'reports’'} scope and limitations.</label><label>Receipt note<textarea name="acknowledgment_note" required minlength="20" maxlength="1000"></textarea></label><button class="btn" type="submit">Acknowledge report receipt</button></form>`}`;
+        section.innerHTML=`<h2>Your ${reportLabel}</h2><p>Salus has issued ${receiptLabel} for this paid assessment. Download ${integrated?'the report':'each report'} and review its scope and limitations.</p><ul>${products.map(product=>`<li>${product}: <a href="/api/level1a-report-issues/${Number(latest.id)}/reports/${product}.pdf" target="_blank" rel="noopener">Read PDF</a> · <a href="/api/level1a-report-issues/${Number(latest.id)}/reports/${product}.docx" target="_blank" rel="noopener">Download Word</a></li>`).join('')}</ul>
+          <details data-decision-guide="follow-through"><summary>How can I use the findings?</summary>
+            <p>Pick one recommendation. What already works, what remains uncertain and what would justify taking action or waiting?</p>
+            <p>If you choose to act, agree on an owner, a review date and the result that would demonstrate improvement. Check for unintended effects. Revisit the decision if the test fails.</p>
+            <p>Acknowledging receipt confirms delivery. It does not approve a recommendation or authorize further work.</p>
+          </details>${latest.acknowledged_at?'<p>Receipt acknowledged.</p>':`<form id="level1a-report-ack"><label><input type="checkbox" required> I received ${receiptLabel}.</label><label><input type="checkbox" required> I reviewed the ${integrated?'report’s':'reports’'} scope and limitations.</label><label>Receipt note<textarea name="acknowledgment_note" required minlength="20" maxlength="1000"></textarea></label><button class="btn" type="submit">Acknowledge report receipt</button></form>`}`;
         host.appendChild(section);
         const form=section.querySelector('#level1a-report-ack');
         if(form)form.onsubmit=async event=>{event.preventDefault();if(!form.reportValidity())return;const button=form.querySelector('button');button.disabled=true;try{await api(`/api/level1a-report-issues/${Number(latest.id)}/acknowledgment`,{method:'POST',body:JSON.stringify({issue_sha256:latest.record_sha256,confirm_received:true,confirm_reviewed_limitations:true,acknowledgment_note:new FormData(form).get('acknowledgment_note'),idempotency_key:crypto.randomUUID().replace(/-/g,'')})});await level1aPayment(state)}catch{level1aStatus(`Download ${receiptLabel} before acknowledging receipt.`);button.disabled=false}};
