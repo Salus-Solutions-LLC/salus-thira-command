@@ -1,34 +1,40 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 19 December 2026 10:52 CST
-current_frozen_release: v3.303
-current_frozen_commit: a066e21dc6b92d21d8e80c0bc5dc92abfced1886
+last_verified_at: 19 December 2026 12:17 CST
+current_frozen_release: v3.304
+current_frozen_commit: 55a46960f972a058be4390fa045298a4f310530e
 active_development_branch: development/salcapa-platform
-current_development_head: a29d57311f644d2a1d0b8fbec300a02c2bb470bd
+current_development_head: 3b5d79607a930dd754c89e3c634a3b30e2ec2fc4
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: urgent_observation_v3304_source_review
-last_completed_increment: v3303_frozen_separately_and_v3299_live_signed_in_checks
-candidate_release: v3.304
-validation_pr: 1589
-validation_branch: candidate/v3304-urgent-source
-validation_base: release/v3.299
-validation_head: ed85b12d5621f1f556761984989aa0790b95084b
+active_increment: v3305_preparedness_guidance_and_private_flywheel_review
+last_completed_increment: v3304_receiver_deployed_and_public_boundaries_verified
+candidate_release: v3.305
+validation_pr: pending
+validation_branch: candidate/v3305-preparedness-guidance
+validation_base: release/v3.304
+validation_head: pending
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3304_package_release_continuity_record_mismatch
-first_root_failing_gate: ci_build_continuity_smoke_runtime_candidate_version_equality
-root_cause: source_label_advanced_while_two_continuity_records_reflected_prior_release
-repair_head: pending
-repair_summary: reconcile_continuity_records_without_changing_urgent_implementation_or_activation
-genuine_blockers: v3303_held_separate_from_live_v3299_and_v3304_approval_and_signing_readiness_pending
-next_authorized_step: review_corrected_exact_source_and_validate_without_cloud_activation
-deployed_demo_release: v3.299
-deployed_demo_state: v3299_live_oidc_readiness_discovery_and_both_observation_queue_profiles_verified
+failed_workflows: none
+first_root_failing_gate: none
+root_cause: none
+repair_head: none
+repair_summary: none
+genuine_blockers: v3305_exact_freeze_image_recovery_and_app_only_promotion_require_separate_proof_and_approval
+next_authorized_step: test_isolated_source_and_review_without_deployment
+deployed_demo_release: v3.304
+deployed_demo_state: v3304_runtime_ready_and_urgent_receiver_boundaries_verified
 ---
 
 
 # SalCAPA build continuity
+
+## 19 December 2026 — Preparedness guidance for v3.305
+
+Base this review on frozen v3.304. Carry the nine application and test paths from #1593, with a default-off control and tests for the private campaign workflow. Update the runtime label and browser asset versions. Preserve the existing receiver, collector, access rules and worker. Keep the paused Knowledge & Discovery scope outside this campaign unchanged. The governance amendments from #1590 remain authoritative on development.
+
+Do not merge this source review into the frozen branch. Record its exact tested revision in the review. Freezing the source, publishing an image and changing the application each require their own verification and authority. This source does not activate any of those actions.
 
 ## 19 December 2026 — Urgent Observation v3.304 source review
 

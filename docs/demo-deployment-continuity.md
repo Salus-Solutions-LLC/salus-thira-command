@@ -1,32 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 10:52 CST
+last_verified_at: 19 December 2026 12:17 CST
 environment: azure_development_demonstration
-deployed_release: v3.299
-deployed_commit: 9c88557e53660856383cb032a2e581dcffd53397
-image_digest: sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
-deployed_at: 19 December 2026 10:08 CST
-deployment_workflow_run: 50508238179
+deployed_release: v3.304
+deployed_commit: 55a46960f972a058be4390fa045298a4f310530e
+image_digest: sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
+deployed_at: 19 December 2026 12:17 CST
+deployment_workflow_run: 50522365273
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.299
-current_stable_commit: 9c88557e53660856383cb032a2e581dcffd53397
-promotion_candidate: v3.299
-promotion_candidate_image_commit: 9c88557e53660856383cb032a2e581dcffd53397
-promotion_candidate_image_digest: sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
-promotion_candidate_image_published_at: 18 December 2026 18:22 CST
-promotion_candidate_image_workflow_run: 50417232378
+current_stable_release: v3.304
+current_stable_commit: 55a46960f972a058be4390fa045298a4f310530e
+promotion_candidate: v3.304
+promotion_candidate_image_commit: 55a46960f972a058be4390fa045298a4f310530e
+promotion_candidate_image_digest: sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
+promotion_candidate_image_published_at: 19 December 2026 11:26 CST
+promotion_candidate_image_workflow_run: 50516965064
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.292
-genuine_blocker: broader_demonstration_acceptance_and_separate_urgent_alert_readiness_pending
+rollback_baseline: v3.299
+genuine_blocker: full_signed_in_acceptance_pending_and_v3305_not_frozen_or_activated
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 19 December 2026 — Verified v3.304 receiver and the v3.305 source review
+
+Run 50516965064 published the v3.304 image. Application deployment run 50522365273 verified the receiver and public access boundaries in the Azure development demonstration. The preceding v3.299 application was the rollback for that deployment. These checks establish runtime readiness only. They do not prove the complete signed-in journey, immediate delivery from Wix or any campaign result.
+
+For a future v3.305 application change, retain the checked v3.304 application as the rollback target and preserve the existing scheduled worker and Observation settings. Recheck the serving revision and recovery evidence first. Keep private campaign access disabled until a compatible recovery test demonstrates that older software cannot return campaign notes through editorial history or drop them on an edit. No live campaign data, new Azure resources, purchase, submission or deployment is authorized by this source record.
 
 ## 19 December 2026 — Deployed v3.299 and the separate v3.304 proposal
 
