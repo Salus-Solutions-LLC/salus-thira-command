@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Preparedness education and business development [SALUS-PREPAREDNESS-EDU-001]
+
+For applicable work, check the audience, decision, existing evidence, offer authority, protected information, prior lessons and current holds. Respect the Knowledge & Discovery pause and any separate release owner. At handoff distinguish drafted, reviewed, authorized, delivered and demonstrated outcomes. Carry open questions and reuse limits forward.
+
 ## Wix and SalCAPA™ style checks [SALUS-WIX-STYLE-001]
 
 At intake, identify the approved Wix counterpart, registered version, affected views, roles and prior lessons for every request and edit. Carry them through handoffs. Follow the Charter's visual checks before release and after publication. At closeout, require desktop and mobile evidence or a documented reason for no visible impact. Preserve unresolved differences and the original deadline.

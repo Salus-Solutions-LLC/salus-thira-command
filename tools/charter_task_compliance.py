@@ -52,6 +52,105 @@ def load(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
 
+REPOSITORY_REGISTER = 'governance/charter_task_requirements_register.json'
+REGISTER_STORAGE = 'salus-section-table-v1'
+_HEADER_KEYS = {'schema_version', 'roots', 'sources', 'references', 'coverage_rule',
+                'newline_rule', 'register_sha256'}
+
+
+def _index_bytes(catalog):
+    """Factor repeated source and heading pairs without changing logical records."""
+    sections, rows = {}, []
+    for u in catalog['units']:
+        key = (u['source'], u['section'])
+        section = sections.setdefault(key, len(sections))
+        rows.append([u['id'], section, u['line'], u['text_sha256'], u['decision_ids']])
+    header = {k: v for k, v in catalog.items() if k != 'units'}
+
+    def compact(value):
+        return json.dumps(value, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+    def lines(values):
+        return '[\n' + ',\n'.join(compact(v) for v in values) + '\n]'
+
+    return ('{\n"storage":' + compact(REGISTER_STORAGE) + ',\n"header":' + compact(header)
+            + ',\n"sections":' + lines(sections) + ',\n"rows":' + lines(rows) + '\n}\n').encode()
+
+
+def _unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError('duplicate register key')
+    return result
+
+
+def load_register(path):
+    """Decode the full v1 catalog or its lossless repository representation.
+
+    Callers still independently compare the complete result to register(root).
+    """
+    raw = Path(path).read_bytes()
+    doc = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=_unique_keys)
+    if not isinstance(doc, dict):
+        raise ValueError('invalid register')
+    if 'storage' in doc:
+        if set(doc) != {'storage', 'header', 'sections', 'rows'} or doc['storage'] != REGISTER_STORAGE:
+            raise ValueError('unsupported register storage')
+        fields, sections, rows = doc['header'], doc['sections'], doc['rows']
+        if (not isinstance(fields, dict) or set(fields) != _HEADER_KEYS
+                or not isinstance(fields['references'], list)
+                or any(not isinstance(r, dict) or set(r) != {'reference', 'cited_by', 'state'}
+                       for r in fields['references'])
+                or not isinstance(sections, list) or not isinstance(rows, list)
+                or any(not isinstance(s, list) or len(s) != 2 or
+                       not all(isinstance(v, str) for v in s) for s in sections)):
+            raise ValueError('invalid register tables')
+        units = []
+        for row in rows:
+            if not isinstance(row, list) or len(row) != 5:
+                raise ValueError('invalid register row')
+            uid, idx, number, digest, decisions = row
+            if type(idx) is not int or not 0 <= idx < len(sections):
+                raise ValueError('unknown register section')
+            name, section = sections[idx]
+            units.append(dict(id=uid, source=name, line=number, section=section,
+                              text_sha256=digest, decision_ids=decisions))
+        # Preserve the legacy export field order, including the references.
+        refs = [dict(reference=r['reference'], cited_by=r['cited_by'], state=r['state'])
+                for r in fields['references']]
+        doc = dict(schema_version=fields['schema_version'], roots=fields['roots'],
+                   sources=fields['sources'], units=units, references=refs,
+                   coverage_rule=fields['coverage_rule'], newline_rule=fields['newline_rule'],
+                   register_sha256=fields['register_sha256'])
+        if raw.replace(b'\r\n', b'\n') != _index_bytes(doc):
+            raise ValueError('noncanonical register storage')
+    if (set(doc) != _HEADER_KEYS | {'units'}
+            or type(doc.get('schema_version')) is not int or doc['schema_version'] != VERSION
+            or not isinstance(doc.get('units'), list)
+            or not isinstance(doc.get('sources'), dict)
+            or doc.get('register_sha256') != fingerprint(
+                {k: v for k, v in doc.items() if k != 'register_sha256'})):
+        raise ValueError('invalid logical register fingerprint')
+    last, seen = None, set()
+    for row in doc['units']:
+        if (not isinstance(row, dict)
+                or set(row) != {'id', 'source', 'line', 'section', 'text_sha256', 'decision_ids'}
+                or not isinstance(row['id'], str) or not re.fullmatch(r'REQ-[0-9a-f]{24}', row['id'])
+                or not isinstance(row['section'], str) or not isinstance(row['text_sha256'], str)
+                or not re.fullmatch(r'[0-9a-f]{64}', row['text_sha256'])
+                or not isinstance(row['decision_ids'], list)
+                or any(not isinstance(v, str) or not re.fullmatch(r'SAL-D\d{3}', v)
+                       for v in row['decision_ids'])
+                or row['decision_ids'] != sorted(set(row['decision_ids']))
+                or row['id'] in seen or not isinstance(row.get('source'), str)
+                or row['source'] not in doc['sources'] or type(row.get('line')) is not int
+                or row['line'] < 1 or (last and (row['source'], row['line']) <= last)):
+            raise ValueError('invalid register unit order or identity')
+        last = (row['source'], row['line'])
+        seen.add(row['id'])
+    return doc
+
+
 def confined(root, relative):
     """Reject absolute paths, traversals, foreign drives and symlink escapes."""
     if not isinstance(relative, str) or not relative or '\\' in relative:
@@ -720,9 +819,13 @@ def check(root, catalog, task, evidence_root, now=None, *, journal_path=None):
 
 
 def save(path, value, exclusive=False):
+    data = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
+    _write_bytes(path, data, exclusive)
+
+
+def _write_bytes(path, data, exclusive=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
     if exclusive:
         with path.open('xb') as f:
             f.write(data)
@@ -917,10 +1020,15 @@ def journal(path, result):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['register', 'init', 'reconcile', 'research-entry', 'verify'])
+    parser = argparse.ArgumentParser(description=__doc__, epilog=(
+        'Only the repository register uses a shared table of headings. '
+        'Export a verified, full schema-v1 catalog to a new file outside the checkout with '
+        'export-register --root . --register ' + REPOSITORY_REGISTER + ' --output ../catalog.json'))
+    parser.add_argument('command', choices=['register', 'export-register', 'init', 'reconcile',
+                                            'research-entry', 'verify'])
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--register', type=Path, required=True)
+    parser.add_argument('--output', type=Path, help='New full JSON file for export-register only')
     parser.add_argument('--task', type=Path)
     parser.add_argument('--task-id')
     parser.add_argument('--objective')
@@ -933,16 +1041,32 @@ def main(argv=None):
     parser.add_argument('--journal', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.output and args.command != 'export-register':
+            raise ValueError('output is only for export-register')
         if args.command == 'register':
             if args.register.suffix != '.json':
                 raise ValueError('register must be JSON, never an authority source')
-            save(args.register, register(args.root))
+            current = register(args.root)
+            if args.register.resolve() == args.root.resolve() / REPOSITORY_REGISTER:
+                _write_bytes(args.register, _index_bytes(current))
+            else:
+                save(args.register, current)
+            if load_register(args.register) != current:
+                raise ValueError('register round trip failed')
+        elif args.command == 'export-register':
+            if (not args.output or args.output.suffix != '.json'
+                    or args.output.resolve().is_relative_to(args.root.resolve())):
+                raise ValueError('use a fresh JSON path outside the checkout')
+            current = register(args.root)
+            if load_register(args.register) != current:
+                raise ValueError('stale register')
+            save(args.output, current, exclusive=True)
         elif args.command in {'init', 'reconcile'}:
             if not args.task or (args.command == 'init' and (not args.task_id or not args.objective)):
                 raise ValueError('task arguments required')
             if args.task.resolve().is_relative_to(args.root.resolve()):
                 raise ValueError('task records belong outside source repository')
-            catalog = load(args.register)
+            catalog = load_register(args.register)
             if catalog != register(args.root):
                 raise ValueError('stale register')
             if args.command == 'init':
@@ -962,7 +1086,7 @@ def main(argv=None):
             if not all([args.task, args.evidence_root, args.receipt, args.journal]):
                 raise ValueError('verification arguments required')
             task = load(args.task)
-            catalog = load(args.register)
+            catalog = load_register(args.register)
             inputs = {args.task.resolve(), args.register.resolve()}
             for e in task.get('evidence', {}).values():
                 inputs.add(confined(args.evidence_root, e['path']))

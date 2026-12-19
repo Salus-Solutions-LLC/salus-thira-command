@@ -1,5 +1,15 @@
 # Salus Solutions — Master Program Charter
 
+## Preparedness education and business development [SALUS-PREPAREDNESS-EDU-001]
+
+Help leaders recognize what already works, understand a decision they face and determine whether further work has value. Apply this standard across relevant public education, professional conversations, proposals, intake, authorized delivery, follow-up and learning. Explain the benefit in plain language. Give the audience one realistic situation, one practical check, what would support a conclusion and the limits of that check. Label fictional examples. Avoid assumed failures, pressure, guaranteed savings and unsupported readiness claims. Explain reasonable options including existing capabilities and taking no further action.
+
+Keep anonymous education separate from consented engagement. Do not identify or retarget anonymous participants, treat participation as permission to contact anyone, or use restricted work for promotion. Show the decision, scope, exclusions, authority, next step and evidence needed for improvement. Separate possible disruption from actual loss and distinguish assumptions from verified results. Apply the approved six-step method and integrated report rules where applicable. Preserve human review, independent challenge of the problem and recommendation, and separate approval of operational work.
+
+When the Knowledge & Discovery program is authorized to operate, retain one topic across its views. Explain the audience decision and practical check, invite perspectives and document what would change the conclusion. Choose at most one justified deeper treatment per topic or park it. An expert podcast is one optional treatment, subject to consent, rights, accessibility, review and release. Distribution creates no additional stage. Require evidence of new information, audience interest, practical value, legitimate need and a distinct contribution before further development or another turn. Only qualified, authorized lessons may inform subsequent work.
+
+Evaluate comprehension, voluntary next steps, demonstrated benefit, contrary evidence and effort separately. Use existing restricted records and retain unsuccessful outcomes. SALUS-KD-AUTO-LEARN-001 and its limited exemptions remain in force. This policy does not restart work, approve specific material, grant access, authorize outreach, incur costs, modify software or release any content.
+
 ## Wix and SalCAPA™ visual consistency [SALUS-WIX-STYLE-001]
 
 All Wix and SalCAPA™ work must match the established style of the approved Salus Wix website. This applies to every requester, contributor, automated process and channel, from a single edit to a redesign. It covers public and restricted pages, embedded content, dashboards, tools, forms, checkout, dialogs and every module, including SalINTEL™, SalTHIRA™ and SalOPS™. A request to change content or functionality never waives this requirement.
