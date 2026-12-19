@@ -58,7 +58,7 @@ jobs:
             (.target_environment == "dev") and
             (.location == "southcentralus") and
             (.unique_suffix == "b48224") and
-            (.approval_record == "SALCAPA-DISCOVERY-RECOVERY-R7-20261219") and
+            (.approval_record == "SALCAPA-DISCOVERY-RECOVERY-R8-20261219") and
             (.accepted_release == "release/v3.292") and
             (.accepted_commit == "143fa6f9c02b189e7af7249f5e43bac748134dc4") and
             (.accepted_image_digest == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48") and
@@ -66,9 +66,9 @@ jobs:
             (.candidate_commit == "9c88557e53660856383cb032a2e581dcffd53397") and
             (.candidate_image_digest == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14") and
             (.source_server == "salcapa-dev-b48224-pg") and
-            (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261219-r7") and
+            (.temporary_restore_server == "salcapa-dev-b48224-dl-pitr-20261219-r8") and
             (.restore_lag_minutes == 15) and
-            (.window_start_utc == "2026-12-19T03:05:00Z") and
+            (.window_start_utc == "2026-12-19T03:30:00Z") and
             (.window_end_utc == "2026-12-19T04:35:00Z") and
             (.max_cost_usd == 2) and
             (.verified_estimate_usd == 0.45) and
@@ -78,8 +78,8 @@ jobs:
             (.prior_recovery_run == 50425619174) and
             (.prior_receipt_probe_run == 50433516110) and
             (.prior_receipt_challenge_sha256 == "449cb5b8624d61e0e60269f7445b8c9b101667dd27dd20d9321c9fd886860430") and
-            (.acceptance_revision == 7) and
-            (.activation_key == "salcapa-v3.299-live-copy-20261219-r7") and
+            (.acceptance_revision == 8) and
+            (.activation_key == "salcapa-v3.299-live-copy-20261219-r8") and
             ((keys - [
               "acceptance_revision", "accepted_commit", "accepted_image_digest",
               "accepted_release", "activation_key", "approval_record",
@@ -330,6 +330,10 @@ jobs:
             fi
             if [ "$JOB_ATTEMPTED" = 1 ] || [ "$RESTORE_ATTEMPTED" = 1 ]; then
               echo "DISCOVERY_TEMPORARY_RESOURCES_REMOVED" | tee -a "$GITHUB_STEP_SUMMARY"
+              set -e
+              verify_live_after
+              digest="$(baseline_digest after)"
+              echo "DISCOVERY_SCOPED_LIVE_FAILURE_CLEANUP_SHA256=$digest"
             fi
             exit "$exit_code"
           }
@@ -460,7 +464,7 @@ jobs:
           MINIMUM_END_EPOCH="$(date -u -d '60 minutes' +%s)"
           test "$MINIMUM_END_EPOCH" -le "$END_EPOCH"
           inventory="$(listed_resources)"
-          for earlier in r4 r5 r6; do
+          for earlier in r4 r5 r6 r7; do
             PRIOR_RESTORE_ID="$PG_ARM_ROOT/salcapa-dev-b48224-dl-pitr-20261219-$earlier"
             absent "$PRIOR_RESTORE_ID" "$inventory"
             exact_not_found "https://management.azure.com$PRIOR_RESTORE_ID?api-version=2024-08-01"
@@ -579,8 +583,6 @@ jobs:
           verify_live_after
           echo "DISCOVERY_SCOPED_LIVE_PRECREATE_SHA256=$(baseline_digest after)"
           test "$GITHUB_RUN_ATTEMPT" = "1"
-          test "$(date -u -d '60 minutes' +%s)" -le "$END_EPOCH"
-          RESTORE_STARTED_EPOCH="$(date -u +%s)"
           jq -n --arg owner "$OWNER_MARKER" --arg source "$PG_ARM_ROOT/$SOURCE_SERVER" \
             --arg time "$RESTORE_POINT" --arg subnet "$SOURCE_SUBNET" --arg dns "$SOURCE_PRIVATE_DNS" \
             --arg tenant "$EXPECTED_TENANT_ID" --arg sku "$RESTORE_SKU" \
@@ -594,10 +596,52 @@ jobs:
                 authConfig:{activeDirectoryAuth:"Enabled",passwordAuth:"Disabled",tenantId:$tenant}
               }
             }' > /tmp/discovery-restore-request.json
+          if ! pg_resource "$SOURCE_SERVER" > /tmp/discovery-source-provider.json ||
+            ! exact_id "$PG_ARM_ROOT/$SOURCE_SERVER" /tmp/discovery-source-provider.json ||
+            ! jq -e --arg subnet "$SOURCE_SUBNET" --arg dns "$SOURCE_PRIVATE_DNS" \
+              --arg tenant "$EXPECTED_TENANT_ID" --arg host "$SOURCE_FQDN" '
+              .location == "southcentralus" and .properties.state == "Ready" and
+              .properties.fullyQualifiedDomainName == $host and .properties.version == "16" and
+              .properties.authConfig.activeDirectoryAuth == "Enabled" and
+              .properties.authConfig.passwordAuth == "Disabled" and .properties.authConfig.tenantId == $tenant and
+              .properties.network.publicNetworkAccess == "Disabled" and
+              .properties.network.delegatedSubnetResourceId == $subnet and
+              .properties.network.privateDnsZoneArmResourceId == $dns
+            ' /tmp/discovery-source-provider.json >/dev/null; then
+            echo "::error::The pinned provider could not confirm the live source networking or authentication baseline." >&2
+            exit 1
+          fi
+          echo "DISCOVERY_SOURCE_PROVIDER_READBACK_PASSED"
+          test "$(date -u -d '60 minutes' +%s)" -le "$END_EPOCH"
+          RESTORE_STARTED_EPOCH="$(date -u +%s)"
           RESTORE_ATTEMPTED=1
           timeout 90s az rest --method put --url "$RESTORE_URL" \
             --headers 'If-None-Match=*' --body @/tmp/discovery-restore-request.json --only-show-errors --output none
+          restore_scope_gaps() {
+            jq -er --arg subnet "$SOURCE_SUBNET" --arg dns "$SOURCE_PRIVATE_DNS" \
+              --arg sku "$RESTORE_SKU" --arg tier "$RESTORE_TIER" --arg zone "$RESTORE_ZONE" \
+              --arg tenant "$EXPECTED_TENANT_ID" --arg expected_host "$RESTORE_SERVER.postgres.database.azure.com" \
+              --arg source_host "$SOURCE_FQDN" '
+              [
+                (if .location != "southcentralus" then "region" else empty end),
+                (if ((.sku.name // "") | ascii_downcase) != ($sku | ascii_downcase) or .sku.tier != $tier
+                  or .properties.storage.storageSizeGB != 32 then "compute_or_storage" else empty end),
+                (if .properties.availabilityZone != $zone or .properties.highAvailability.mode != "Disabled"
+                  then "zone_or_availability" else empty end),
+                (if .properties.version != "16" then "database_version" else empty end),
+                (if .properties.authConfig.activeDirectoryAuth != "Enabled"
+                  or .properties.authConfig.passwordAuth != "Disabled"
+                  or .properties.authConfig.tenantId != $tenant then "authentication" else empty end),
+                (if .properties.network.publicNetworkAccess != "Disabled"
+                  or .properties.network.delegatedSubnetResourceId != $subnet
+                  or .properties.network.privateDnsZoneArmResourceId != $dns then "private_network" else empty end),
+                (if .properties.fullyQualifiedDomainName != $expected_host
+                  or .properties.fullyQualifiedDomainName == $source_host then "hostname" else empty end)
+              ] | join(",")
+            ' "$1"
+          }
           restore_ready=false
+          restore_scope_state="provider_read"
           RESTORE_READINESS_DEADLINE="$(( RESTORE_STARTED_EPOCH + 1200 ))"
           while [ "$(date -u +%s)" -lt "$RESTORE_READINESS_DEADLINE" ]; do
             if pg_resource "$RESTORE_SERVER" > /tmp/discovery-restore-state.json 2>/dev/null; then
@@ -612,32 +656,32 @@ jobs:
                 echo "::error::The temporary restore did not match the expected owner or creation time." >&2
                 exit 1
               fi
-              if [ "$owner_status" = 0 ] && jq -e '.properties.state == "Ready"' /tmp/discovery-restore-state.json >/dev/null; then
-                restore_ready=true
-                break
+              restore_scope_state="ownership_pending"
+              if [ "$owner_status" = 0 ]; then
+                if jq -e '.properties.network.publicNetworkAccess == "Enabled"' /tmp/discovery-restore-state.json >/dev/null; then
+                  echo "::error::The isolated PostgreSQL provider reported public network access." >&2
+                  exit 1
+                fi
+                restore_scope_state="provisioning"
+                if jq -e '.properties.state == "Ready"' /tmp/discovery-restore-state.json >/dev/null; then
+                  restore_scope_state="$(restore_scope_gaps /tmp/discovery-restore-state.json 2>/dev/null)" ||
+                    restore_scope_state="invalid_provider_response"
+                  if [ -z "$restore_scope_state" ]; then
+                    RESTORE_FQDN="$(jq -er '.properties.fullyQualifiedDomainName' /tmp/discovery-restore-state.json)"
+                    restore_ready=true
+                    break
+                  fi
+                fi
               fi
             fi
             sleep 10
           done
-          test "$restore_ready" = true
-          exact_id "$RESTORE_ID" /tmp/discovery-restore-state.json
-          az postgres flexible-server show --resource-group "$RESOURCE_GROUP" --name "$RESTORE_SERVER" --output json > /tmp/restored.json
-          RESTORE_FQDN="$(jq -r '.fullyQualifiedDomainName' /tmp/restored.json)"
-          jq -e --arg subnet "$SOURCE_SUBNET" --arg dns "$SOURCE_PRIVATE_DNS" \
-            --arg sku "$RESTORE_SKU" --arg tier "$RESTORE_TIER" --arg zone "$RESTORE_ZONE" '
-            .version == "16" and .state == "Ready" and
-            .authConfig.activeDirectoryAuth == "Enabled" and
-            .authConfig.passwordAuth == "Disabled" and
-            .network.publicNetworkAccess == "Disabled" and
-            .network.delegatedSubnetResourceId == $subnet and
-            .network.privateDnsZoneArmResourceId == $dns and
-            (.sku.name | ascii_downcase) == ($sku | ascii_downcase) and
-            .sku.tier == $tier and .storage.storageSizeGb == 32 and
-            .availabilityZone == $zone and .highAvailability.mode == "Disabled"
-          ' /tmp/restored.json >/dev/null
+          if [ "$restore_ready" != true ]; then
+            echo "::error::The isolated PostgreSQL restore did not reach the required scope: $restore_scope_state." >&2
+            exit 1
+          fi
           RESTORE_READY_EPOCH="$(date -u +%s)"
-          test "$RESTORE_FQDN" != "$SOURCE_FQDN"
-          test "$RESTORE_FQDN" = "$RESTORE_SERVER.postgres.database.azure.com"
+          echo "DISCOVERY_EXACT_ISOLATED_RESTORE_SCOPE_PASSED"
 
           DEPLOYMENT_NAME="salcapa-discovery-copy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           RECEIPT_MARKER="salus_discovery_recovery_$(openssl rand -hex 16)="
@@ -656,7 +700,7 @@ jobs:
               imageDigest="$CANDIDATE_IMAGE" \
               sourceCommit=9c88557e53660856383cb032a2e581dcffd53397 \
               acceptedCommit=143fa6f9c02b189e7af7249f5e43bac748134dc4 \
-              approvalRecord=SALCAPA-DISCOVERY-RECOVERY-R7-20261219 \
+              approvalRecord=SALCAPA-DISCOVERY-RECOVERY-R8-20261219 \
               restoredPostgresHost="$RESTORE_FQDN" \
               receiptMarker="$RECEIPT_MARKER" recoveryRun="$OWNER_MARKER" \
               exerciseScript="$(cat tools/verify_discovery_copy.py)" \
