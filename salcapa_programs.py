@@ -4,7 +4,7 @@ import json
 import os
 from salcapa_newsletter import Issue, render
 from datetime import date, datetime, timezone
-from pathlib import Path
+from salcapa_discovery import load_catalog
 from typing import Literal
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -80,8 +80,8 @@ def identity(*parts):
 
 def collect(source):
     if source == "Discovery":
-        for row in json.loads(Path(__file__).with_name("discovery_catalog.json").read_text("utf8")):
-            yield row["title"], row["board"], row.get("summary", "")
+        for row in load_catalog().values():
+            yield row["content"]["title"], row["live"], row["content"]["summary"]
         return
     url = {"FTC": "https://www.ftc.gov/feeds/press-release.xml",
            "CISA": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"}[source]
@@ -102,7 +102,7 @@ def collect(source):
 
 def lessons(p, rows):
     """One current rating per delivered item. Never compare raw attendance across programs."""
-    result = dict(count=0, preferred="", section="", terms=[], enabled=p.get("learn",True))
+    result = dict(count=0, preferred="", section="", topic="", terms=[], enabled=p.get("learn",True))
     if not result["enabled"]:
         return result
     import collections
@@ -118,6 +118,10 @@ def lessons(p, rows):
         votes["preferred"][r["category"],value] += 1
         if r.get("highlight") and r["category"]=="Newsletter":
             votes["section"][r["highlight"],value] += 1
+            matches = [a.get("topic") for a in (r.get("issue") or {}).get("sections", [])
+                       if a["heading"] == r["highlight"]]
+            if len(matches) == 1 and matches[0]:
+                votes["topic"][matches[0],value] += 1
         for term in set(t.strip().casefold() for t in p["focus"].split(",") if t.strip()):
             if term in r["title"].casefold():
                 votes["terms"][term,value] += 1
@@ -180,6 +184,9 @@ def state(db, tid, history=""):
             data.setdefault("learn",True)
             data.setdefault("response","Unknown")
             data.setdefault("highlight","")
+            if data.get("issue"):
+                for article in data["issue"]["sections"]:
+                    article.setdefault("topic", "")
         if r["kind"] == "run":
             runs.append(data)
         else:
@@ -346,6 +353,8 @@ def register_programs(core):
         ctx = access(request, response)
         rows, runs, changes, version = snapshot(core, ctx["tenant_id"], history)
         return dict(lessons={k:lessons(p,rows) for k,p in rows.items() if p["kind"]=="profile"},
+                    topics=[dict(key=t["key"], title=t["content"]["title"], url=t["live"])
+                            for t in load_catalog().values()],
                     rows=list(rows.values()), runs=runs[-100:][::-1], changes=changes,
                     version=version, steps=STEPS, formats=FORMATS, sources=SOURCES,
                     enabled=os.getenv("SALUS_PROGRAM_WORKER")=="1")

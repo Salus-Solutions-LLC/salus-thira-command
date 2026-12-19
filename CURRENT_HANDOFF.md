@@ -10,6 +10,12 @@ Development #1547 merged as b146e7b8bc9bbc4aa4f4b7270c210ac031851d82 after all 1
 
 The test-only local PostgreSQL connection URL reproduced the violation. Moving the disposable service password to the fixture job environment passed the unchanged scanner locally. Run the full tracked-file check during program pull requests as well. No operational credential or product logic changed. Preserve the frozen source and separate v3.300 publication. Require development repair, reviewed successor, fresh checks, image verification, recovery, protected approval and live validation. No email delivery or worker activation.
 
+## 18 December 2026 — Newsletter and Discovery Library topics
+
+Separate follow-up to frozen release/v3.303 at a066e21dc6b92d21d8e80c0bc5dc92abfced1886 and publication review #1575. The approved release does not include this editor change. The public Discovery topic display now limits each page to its assigned resources and preserves the general file browser on the index. The public template was verified at revision 7. Desktop and phone fixture checks covered 17 topics and 28 document links. Three public topic pages and the main index were checked after the display update.
+
+This review enables a separate published topic selection per story, source links alongside it and profile-specific suggestions from repeated, explicit ratings of delivered work. Test every approved public destination before sender handoff. No user lists, operational data, mail transport, activation or public topic creation. Check the exact revision, approval, subsequent release and authenticated use separately.
+
 ## 18 December 2026 — Program and newsletter review #1547
 
 The [integration handoff](docs/program-newsletter-review.md) records scope, tests, baseline and outstanding approval and recovery checks. The candidate adds Programs & newsletters to Administration and verifies that other roles retain their existing navigation. The prior application tests passed 14 database cases but found an outdated sidebar expectation on Linux and Windows. The corrected test checks the administrator entry by name and excludes it from the member plan. Confirm both suites and the remaining checks on the exact revision before promotion. Development review only. Preserve existing release holds, separate sender authority and the serving application.
