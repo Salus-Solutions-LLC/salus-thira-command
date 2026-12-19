@@ -1,34 +1,40 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 17:20 CST
-current_frozen_release: v3.302
-current_frozen_commit: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
+last_verified_at: 18 December 2026 18:42 CST
+current_frozen_release: v3.303
+current_frozen_commit: a066e21dc6b92d21d8e80c0bc5dc92abfced1886
 active_development_branch: development/salcapa-platform
-current_development_head: 0973965659ea96816ef0980c4392e14bca6af043
+current_development_head: 00047d86ec12cc85ec6e54098d523e741fbaafc5
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: material_review_learning_v3302_immutable_image_publication
-last_completed_increment: v3300_image_content_rejected_and_v3302_archive_corrected_source_verified
-candidate_release: v3.302
-validation_pr: 1570
-validation_branch: candidate/material-review-learning-v3301-image-fix
-validation_base: release/v3.300
-validation_head: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
+active_increment: program_newsletter_v3303_immutable_image_publication
+last_completed_increment: program_newsletter_v3303_source_verified
+candidate_release: v3.303
+validation_pr: 1573
+validation_branch: candidate/program-newsletters-v3303
+validation_base: release/v3.302
+validation_head: a066e21dc6b92d21d8e80c0bc5dc92abfced1886
 validation_gate_state: all_required_gates_green
-failed_workflows: v3300_image_content_verification_failed
-first_root_failing_gate: material_review_module_image_sha256
-root_cause: legacy_reconstruction_archive_overwrote_reviewed_material_module
-repair_head: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
-repair_summary: preserve_exact_learning_source_and_check_actual_app_after_reconstruction_before_image_push
-genuine_blockers: v3300_image_rejected_and_v3302_registry_recovery_and_live_verification_pending
-next_authorized_step: publish_exact_frozen_v3302_and_verify_both_registry_module_hashes
+failed_workflows: v3301_push_ci_50406181636_and_frozen_ci_50407347204
+first_root_failing_gate: repository_hygiene
+root_cause: fixture_included_credentials_in_local_test_url
+repair_head: a066e21dc6b92d21d8e80c0bc5dc92abfced1886
+repair_summary: use_job_environment_keep_v3302_archive_and_verify_twelve_image_files
+genuine_blockers: v3301_held_and_v3303_registry_recovery_and_signed_in_evidence_pending
+next_authorized_step: verify_exact_v3303_image_request_and_approval_before_registry_publication
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 
 # SalCAPA build continuity
+
+## 18 December 2026 — Programs and newsletter image review
+
+Source review #1573 passed all four review and seventeen push workflows. The earlier record failure in job 155559577190 was corrected on a066e21dc6b92d21d8e80c0bc5dc92abfced1886. The frozen release/v3.303 at this revision passed Release Branch Guard 50419545612, Contextual Intake 50419545705 and CI 50419545725. Job 155562025309 compared all twelve packaged assets with source. Preserve the published learning source from #1570 and the independent #1566 publication. Both previous image runs 50412127413 and 50417232378 succeeded. Keep v3.301 held. Image publication requires an approved merge preserving source ancestry. Verify twelve source files before push and again in the registry image by digest. No application switch, mail distribution, worker change or access change. Require separate recovery, rollback and live verification.
+
+v3303_program_source_lineage 1c2c8613a791b67d3f10d2ce505825b6d706ae61 1573 a066e21dc6b92d21d8e80c0bc5dc92abfced1886 1569 aad95e1deb09b15183152b04d707d73cfd450628
 
 ## 18 December 2026 — Combined v3.298 immutable image
 

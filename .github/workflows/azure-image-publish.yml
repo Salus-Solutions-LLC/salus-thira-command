@@ -89,6 +89,9 @@ jobs:
             test "$SOURCE_RELEASE" = release/v3.299
             test "$SOURCE_COMMIT" = "9c88557e53660856383cb032a2e581dcffd53397"
           fi
+          if [ "$SOURCE_RELEASE" = release/v3.303 ]; then
+            test "$SOURCE_COMMIT" = "a066e21dc6b92d21d8e80c0bc5dc92abfced1886"
+          fi
           RELEASE_VERSION="${SOURCE_RELEASE#release/v}"
           EXPECTED_ACTIVATION_KEY="salcapa-${SOURCE_RELEASE#release/}-image-${SOURCE_COMMIT:0:8}"
           test "$(jq -r '.activation_key' "$ACTIVATION_FILE")" = "$EXPECTED_ACTIVATION_KEY"
@@ -249,6 +252,13 @@ jobs:
             docker run --rm "$IMAGE_REFERENCE" python -c 'import salus_scan_worker as worker; assert worker.main(poll=lambda: "Empty", reconcile=lambda: None) == 0'
             docker run --rm "$IMAGE_REFERENCE" python -c 'import salus_scan_inventory_worker as inventory; assert inventory.main(inspect=lambda: {"ledger_count": 0, "azure_version_count": 0, "azure_bytes": 0, "exceptions_observed": 0}) == 0'
             az acr login --name "$REGISTRY_NAME"
+            if [ "$RELEASE_VERSION" = "3.303" ]; then
+              for file in salcapa_material_processing.py application_learning_observer.py salcapa_runtime.py salcapa_programs.py salcapa_newsletter.py static/app.js static/index.html static/role-home.js static/programs.js static/programs.css static/discovery-manager.js discovery_catalog.json; do
+                test -s "frozen-release/$file"
+                docker run --rm --entrypoint cat "$IMAGE_REFERENCE" "/app/$file" | cmp "frozen-release/$file" -
+                echo "PROGRAM_IMAGE_SOURCE_MATCH $file"
+              done
+            fi
             docker push "$IMAGE_REFERENCE"
           fi
 
@@ -261,6 +271,13 @@ jobs:
           if [ "$RELEASE_VERSION" = "3.300" ] || [ -f frozen-release/application_learning_observer.py ]; then
             az acr login --name "$REGISTRY_NAME"
             docker pull "$IMMUTABLE_REFERENCE"
+            if [ "$RELEASE_VERSION" = "3.303" ]; then
+              for file in salcapa_material_processing.py application_learning_observer.py salcapa_runtime.py salcapa_programs.py salcapa_newsletter.py static/app.js static/index.html static/role-home.js static/programs.js static/programs.css static/discovery-manager.js discovery_catalog.json; do
+                test -s "frozen-release/$file"
+                docker run --rm --entrypoint cat "$IMMUTABLE_REFERENCE" "/app/$file" | cmp "frozen-release/$file" -
+                echo "PROGRAM_IMAGE_SOURCE_MATCH $file"
+              done
+            fi
             test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$SOURCE_COMMIT"
             test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.version"}}')" = "$RELEASE_VERSION"
             for LEARNING_FILE in application_learning_observer.py salcapa_material_processing.py; do

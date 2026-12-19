@@ -1,3 +1,9 @@
+## 18 December 2026 — Programs source and image request
+
+Review #1568 passed ten checks and merged as a73218ac959ee254e7ee6f1e559482ed3e95f749 after the #1571 fixture conflict was resolved. It preserves the independent #1566 image request. Review #1569 passed 21 checks and closed without merge because the verified #1570 release already owns v3.302. Source review #1573 passed all four review and seventeen push workflows. The earlier record failure in job 155559577190 was corrected on a066e21dc6b92d21d8e80c0bc5dc92abfced1886. The frozen release/v3.303 at this revision passed Release Branch Guard 50419545612, Contextual Intake 50419545705 and CI 50419545725. Job 155562025309 compared all twelve packaged assets with source.
+
+Publish only the exact immutable source from #1573 after approval and all checks. Preserve both parents, verify twelve assets in the built and pulled images, and record the digest. Keep the recorded v3.292 baseline and v3.301 hold. Require separate candidate-bound recovery, rollback, deployment approval and signed-in verification. No messages, distribution, schedule activation, reader change or application deployment in this review.
+
 ## 18 December 2026 — Programs reconciliation after image review #1571
 
 Development #1571 merged as e4262bde892d1f99813a65f1aeba026492cd1e12. Its one-line fixture exception cleared CI, with all 26 push checks passing. Resolve the resulting #1568 conflict by retaining the two tested #1568 file versions from 2ee94b64b12d2aa73a55e36774064faa81623e12. The URL no longer needs an exception. Keep the separate image controls, archive correction and development history. Recheck the combined revision before merge.
