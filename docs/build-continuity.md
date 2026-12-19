@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 18:22 CST
+last_verified_at: 18 December 2026 18:28 CST
 current_frozen_release: v3.302
 current_frozen_commit: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
 active_development_branch: development/salcapa-platform
@@ -21,7 +21,7 @@ first_root_failing_gate: repository_hygiene
 root_cause: fixture_included_credentials_in_local_test_url
 repair_head: pending
 repair_summary: use_job_environment_and_retain_verified_v3302_archive_and_check_twelve_files
-genuine_blockers: v3301_held_and_v3303_checks_freeze_publication_recovery_and_live_acceptance_pending
+genuine_blockers: v3302_held_for_recovery_and_live_acceptance_v3301_held_and_v3303_checks_freeze_publication_recovery_and_live_acceptance_pending
 next_authorized_step: verify_program_tests_and_all_push_and_review_workflows_before_exact_freeze_approval
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
