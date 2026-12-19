@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 10:01 CST
-current_frozen_release: v3.298
-current_frozen_commit: 2a38796cf62bfe0a3671684f59ecc29cfc25c1af
+last_verified_at: 19 December 2026 10:52 CST
+current_frozen_release: v3.303
+current_frozen_commit: a066e21dc6b92d21d8e80c0bc5dc92abfced1886
 active_development_branch: development/salcapa-platform
-current_development_head: 56f302441e50492373d59270b48e70b9552068a8
+current_development_head: a29d57311f644d2a1d0b8fbec300a02c2bb470bd
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: discovery_and_observation_review_access_v3299
-last_completed_increment: v3298_image_published_and_offline_review_defect_reproduced
-candidate_release: v3.299
-validation_pr: pending
-validation_branch: candidate/discovery-observation-v3299
-validation_base: release/v3.298
-validation_head: pending
+active_increment: urgent_observation_v3304_source_review
+last_completed_increment: v3303_frozen_separately_and_v3299_live_signed_in_checks
+candidate_release: v3.304
+validation_pr: 1589
+validation_branch: candidate/v3304-urgent-source
+validation_base: release/v3.299
+validation_head: ed85b12d5621f1f556761984989aa0790b95084b
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3298_reviewer_dialog_offline_recheck_failed
-first_root_failing_gate: previously_open_restricted_dialog_access_check
-root_cause: cleared_or_unavailable_alert_left_open_restricted_detail_visible
+failed_workflows: v3304_package_release_continuity_record_mismatch
+first_root_failing_gate: ci_build_continuity_smoke_runtime_candidate_version_equality
+root_cause: source_label_advanced_while_two_continuity_records_reflected_prior_release
 repair_head: pending
-repair_summary: scope_reviewer_access_removal_to_previously_open_wix_details
-genuine_blockers: v3298_held_for_reviewer_access_and_v3299_exact_source_review_pending
-next_authorized_step: validate_exact_v3299_source_without_cloud_activation
-deployed_demo_release: v3.292
-deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
+repair_summary: reconcile_continuity_records_without_changing_urgent_implementation_or_activation
+genuine_blockers: v3303_held_separate_from_live_v3299_and_v3304_approval_and_signing_readiness_pending
+next_authorized_step: review_corrected_exact_source_and_validate_without_cloud_activation
+deployed_demo_release: v3.299
+deployed_demo_state: v3299_live_oidc_readiness_discovery_and_both_observation_queue_profiles_verified
 ---
 
 
 # SalCAPA build continuity
+
+## 19 December 2026 — Urgent Observation v3.304 source review
+
+The most recent frozen release number observed is v3.303, whose separate source is outside this candidate. The live baseline and ancestry for this isolated urgent Observation change remain v3.299 at 9c88557e53660856383cb032a2e581dcffd53397. PR #1589 review head ed85b12d failed the build-continuity assertion because its runtime label had advanced while the continuity records described earlier stages. This correction updates only the two continuity records. It does not publish an image or deploy. Preserve the existing 15-minute collector, reviewer-only access and v3.299 rollback. An approved Wix signing key and producer are required before immediate alerts can be enabled. No new Observation Report will be submitted for these checks.
 
 ## 18 December 2026 — Observation reviewer access correction
 

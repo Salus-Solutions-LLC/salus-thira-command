@@ -31,11 +31,13 @@ window.SalusObservationAlert = (() => {
     for(const id of ['pending-wix-title','wix-follow-up-title'])
       document.getElementById(id)?.closest('section')?.remove();
   }
-  function display(key,title,note,label,action){
+  function display(key,title,note,label,action,urgent=false){
     if(key===rendered)return;
     rendered=key;
+    host.setAttribute('aria-live',urgent?'assertive':'polite');
     const panel=document.createElement('section'), text=document.createElement('div');
     panel.className='card staff-observation-notice';
+    if(urgent)panel.dataset.urgent='true';
     const summary=document.createElement('strong'), sub=document.createElement('div');
     summary.textContent=title;
     sub.textContent=note;
@@ -70,17 +72,22 @@ window.SalusObservationAlert = (() => {
     loseAccess();
     display('offline','Observation alerts unavailable','Checking again in one minute.','Check now',refresh);
   }
-  async function refresh(){
+  let retryAfter=0;
+  async function refresh(state){
     if(!eligible()){loseAccess();stop();return}
     if(document.hidden){clear();return}
     clearTimeout(timer);
     controller?.abort();
     const check=++generation, request=new AbortController();
     controller=request;
-    const limit=setTimeout(()=>request.abort(),10000);
+    const follow=typeof state==='string' && /^[a-f0-9]{64}$/.test(state);
+    let next='';
+    const limit=setTimeout(()=>request.abort(),follow?32000:10000);
     try{
-      const response=await fetch('/api/salcapa/observation-alert',{
-        headers:currentView==='salintel'?{'X-Salus-Review-Check':'1'}:{},
+      const headers=currentView==='salintel'?{'X-Salus-Review-Check':'1'}:{};
+      if(follow)headers['X-Salus-State']=state;
+      const response=await fetch(follow?'/api/salcapa/observation-wait':'/api/salcapa/observation-alert',{
+        headers,
         credentials:'same-origin',cache:'no-store',redirect:'error',signal:request.signal
       });
       if(check!==generation)return;
@@ -96,19 +103,27 @@ window.SalusObservationAlert = (() => {
         item.style.removeProperty('display');
         item.removeAttribute('data-wix-paused');
       }
+      const signal=response.headers?.get?.('X-Salus-State');
+      if(signal && /^[a-f0-9]{64}$/.test(signal) && Date.now()>=retryAfter)next=signal;
       if(data?.pending===false){rendered='';host.replaceChildren();return}
       if(data?.pending!==true || typeof data.review!=='boolean' ||
           typeof data.revision!=='string' || !/^[a-f0-9]{24}$/.test(data.revision))throw Error();
-      display(data.revision+String(review),'Observation report received',
+      const urgent=data.urgent===true;
+      display(data.revision+String(review)+String(urgent),
+        urgent?'Urgent observation report received':'Observation report received',
         'Unverified · Awaiting restricted review',review?'Open review queue':'Open SalOPS™ COP',
-        review?openQueue:()=>setView('common_operating_picture'));
+        review?openQueue:()=>setView('common_operating_picture'),urgent);
     }catch{
-      if(check===generation && eligible() && !document.hidden)unavailable();
+      next='';
+      if(check===generation && eligible() && !document.hidden){
+        unavailable();
+        if(follow){retryAfter=Date.now()+60000;next='recover'}
+      }
     }finally{
       clearTimeout(limit);
       if(check===generation && eligible() && !document.hidden){
         controller=null;
-        timer=setTimeout(refresh,60000);
+        timer=next?setTimeout(()=>refresh(next),250):setTimeout(refresh,60000);
       }
     }
   }
