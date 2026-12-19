@@ -14,7 +14,7 @@ class ProgramsPostgres(suite.Programs):
         import psycopg
         from psycopg import sql
 
-        dsn = "postgresql://postgres:disposable_fixture_only@127.0.0.1:5432/program_fixture" # repo-hygiene: allow - fixed disposable localhost CI fixture, never a live credential
+        dsn = "postgresql://postgres@127.0.0.1:5432/program_fixture"
         schema = "program_" + uuid.uuid4().hex
 
         def execute(statement):
