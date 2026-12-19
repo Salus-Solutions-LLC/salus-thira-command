@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## Library continuity controls [SALUS-LIBRARY-EXEMPT-001]
+
+On governed promotion, the Program Charter and Decision Register define the five authorized functions. The [startup protocol](SALUS_CHAT_STARTUP_PROTOCOL.md) and [Library](SALUS_OSINT_SOURCES_LIBRARY.md) apply this exception to the existing weekly automation. Confirm configuration separately from execution using the dated discovery log and register readback. No other Knowledge & Discovery activity or release is approved here.
+
 ## Research learning controls [SALUS-RESEARCH-LEARNING-001]
 
 On governed promotion, the Program Charter and Decision Register govern this requirement. Apply it through the existing chat startup protocol, [Library](SALUS_OSINT_SOURCES_LIBRARY.md), [research coverage standard](SALUS_RESEARCH_COVERAGE_AND_GAP_CLOSURE_STANDARD.md) and [capture standard](SALUS_RESEARCH_CAPTURE_AND_KNOWLEDGE_TRANSFER_STANDARD.md). No new repository of lessons, approved source, client template, software deployment or evidence of universal adoption is created by this entry.
