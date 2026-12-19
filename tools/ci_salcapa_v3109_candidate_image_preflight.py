@@ -487,6 +487,27 @@ else:
         assert accepted_application["rollback_image_digest"] == rollback
         assert accepted_application["previous_application_image_digest"] == rollback
         assert accepted_application["previous_worker_image_digest"] == rollback
+    elif (accepted_version, published_version) == ((3, 299), (3, 302)):
+        # v3.299 uses its separate publication and retains the v3.292 rollback.
+        build = front_matter(BUILD_CONTINUITY)
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3299-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.299"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "9c88557e53660856383cb032a2e581dcffd53397"
+        assert accepted_application["activation_key"] == "salcapa-v3.299-application-9c88557e"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14"
+        assert accepted_application["rollback_release"] == "release/v3.292"
+        assert accepted_application["rollback_commit"] == "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+        rollback = (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+        )
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
     elif published_version == superseding_successor:
         continuity = (ROOT / "docs" / "build-continuity.md").read_text(encoding="utf-8")
         skipped = f"v{immediate_successor[0]}.{immediate_successor[1]}"
