@@ -523,6 +523,21 @@ else:
             "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14"
         )
         assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 305), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3305-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.305"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.305-application-0a434ac2"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+        assert accepted_application["rollback_release"] == "release/v3.304"
+        assert accepted_application["rollback_commit"] == "55a46960f972a058be4390fa045298a4f310530e"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
     elif published_version == superseding_successor:
         continuity = (ROOT / "docs" / "build-continuity.md").read_text(encoding="utf-8")
         skipped = f"v{immediate_successor[0]}.{immediate_successor[1]}"
