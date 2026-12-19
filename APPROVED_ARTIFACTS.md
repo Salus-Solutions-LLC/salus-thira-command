@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## Preparedness education references [SALUS-PREPAREDNESS-EDU-001]
+
+Keep the current approved Wix references, Protection Advisor examples, controlled assessment masters and service scope authorities. Review future education and business development materials against the Charter and their applicable references before use. No new design, campaign copy, media, template, example result or release is registered by this policy.
+
 ## Wix and SalCAPA™ style authority [SALUS-WIX-STYLE-001]
 
 Use the approved Wix website and the SALUS-WIX-UX17 entry below or its approved successor for every Wix and SalCAPA™ change. Use Home, Protection Advisor and SalOPS™ as visual references where applicable. Match the corresponding approved pattern for other views. Exclude preview controls and demonstration data. This extends the scope of the existing reference without approving a new design or replacing controlled report masters.
