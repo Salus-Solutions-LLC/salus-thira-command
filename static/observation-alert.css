@@ -8,4 +8,8 @@ body[data-page="common_operating_picture"] #observation-alert [data-destination=
 #observation-alert .staff-observation-notice .subtle{margin-top:4px;color:#43596c}
 #observation-alert button{min-height:44px;white-space:normal}
 #observation-alert button:focus-visible,#pending-wix-title:focus-visible{outline:3px solid #174a73;outline-offset:3px}
+#observation-alert [data-urgent="true"].staff-observation-notice{
+  border-left-color:#aa3517;background:#fff2e8
+}
+#observation-alert [data-urgent="true"] strong{color:#87280e}
 @media print{#observation-alert{display:none!important}}

@@ -5192,7 +5192,12 @@ def observation_alert(request:Request):
     try:
         # A stable, opaque revision prevents repeat announcements during replay or triage.
         # Never promote the activation exercise to a staff alert. Keep it in private review.
+        from urgent_observations import enabled
+        rapid = enabled()
         sql="""SELECT MAX(id) AS latest,
+            MAX(CASE WHEN status='Awaiting review' AND (reported_urgency='Urgent'
+                OR (substr(narrative,1,9)='[URGENT] ' AND length(trim(narrative))>9))
+                THEN 1 ELSE 0 END) AS urgent,
             MAX(CASE WHEN status='Awaiting review' THEN 1 ELSE 0 END) AS pending
             FROM observations WHERE tenant_id=? AND intake_type='Wix'
             AND source_protection='Salus Restricted' AND record_key LIKE 'OBS-WX-%'
@@ -5212,14 +5217,33 @@ def observation_alert(request:Request):
             raise HTTPException(403,'Observation alerts unavailable')
         result={'pending':bool(queue['pending'])}
         if result['pending']:
+            if rapid and queue['urgent']:
+                result['urgent']=True
             result['revision']=hashlib.sha256(
                 f"observation-alert/{tenant}/{queue['latest']}/{token}".encode()).hexdigest()[:24]
         # Only the review screen needs to check access when the queue is empty.
         if result['pending'] or getattr(request,'headers',{}).get('X-Salus-Review-Check')=='1':
             result['review']=review
-        return JSONResponse(result,headers={'Cache-Control':'private, no-store','Vary':'Cookie'})
+        response=JSONResponse(result,headers={'Cache-Control':'private, no-store','Vary':'Cookie'})
+        if rapid:
+            response.headers['X-Salus-State']=hashlib.sha256(response.body).hexdigest()
+        return response
     finally:
         conn.close()
+
+
+@app.post('/api/salcapa/observation-wake',include_in_schema=False)
+def observation_wake(request:Request):
+    import sys
+    from urgent_observations import receive
+    return receive(request,sys.modules[__name__])
+
+
+@app.get('/api/salcapa/observation-wait',include_in_schema=False)
+async def observation_wait(request:Request):
+    import sys
+    from urgent_observations import wait
+    return await wait(request,sys.modules[__name__])
 
 
 @app.post('/api/observations/{observation_id}/wix-review')
