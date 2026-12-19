@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "operation": "verify_existing_discovery_receipt_path",
+  "prior_recovery_run": 50425619174,
+  "prior_receipt_challenge_sha256": "449cb5b8624d61e0e60269f7445b8c9b101667dd27dd20d9321c9fd886860430",
+  "approval_record": "SALCAPA-DISCOVERY-RECEIPT-DIAGNOSTIC-20261219",
+  "window_start_utc": "2026-12-19T02:45:00Z",
+  "window_end_utc": "2026-12-19T03:45:00Z"
+}
