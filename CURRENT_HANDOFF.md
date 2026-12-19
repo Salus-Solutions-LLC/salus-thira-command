@@ -20,6 +20,12 @@ Source review #1558 passed all 22 applicable GitHub workflows. Frozen release/v3
 
 The v3.298 isolated recovery run 50336745065 failed formal acceptance. Design recovered a delayed technical success receipt and Azure verified successful removal of the temporary database at 18:24:21 UTC. The v3.292 source database remained Ready. The expired run challenge and final configuration comparison remain unverified. An immutable v3.299 build, candidate-bound recovery acceptance and separate live release remain pending. Preserve original clocks and existing holds.
 
+## 18 December 2026 — Weekly Library continuity [SALUS-LIBRARY-EXEMPT-001]
+
+Marc expressly authorized the five Library functions during the Knowledge & Discovery pause. This supersedes the earlier scheduling restriction only for those functions. Original task start 18 December 2026 at 17:01 Central, 24-hour limit 19 December at 17:01 Central. Base 0973965659ea96816ef0980c4392e14bca6af043. The existing weekly task was updated in place and read back active, Monday 09:00 America/Chicago. Its previous worldwide scope, checks and reporting remain. The separate Discovery Conversations follow-up was paused. No general restart, rollout monitoring or production change.
+
+The 14 December W17 record was partial. At this checkpoint the register contains 17,940 unique addresses after subsequent SCN intake. No new discovery run is claimed. Owner approval of the exact amendment and successful checks precede policy merge. At the next scheduled run on 21 December, the assistant must verify the five outcomes, unresolved W17 and SCN items, actual counts and exclusions in the log. Report exceptions to Marc. Preserve the original wider restart gate.
+
 ## 18 December 2026 — Research learning requirement [SALUS-RESEARCH-LEARNING-001]
 
 Charter amendment work began at 08:59 Central on 18 December. Track 19 December 08:59 Central as the 24-hour limit for this amendment. Preserve any earlier controlling deadline. Base 54a3ee66da921f32b4556e0cd59df0711bbc23d9. Proposed policy covers every Library function and all research. PRs #1552 and #1554 established SALUS-KD-AUTO-LEARN-001 and SALUS-LEARN-001. Use existing journal feedback and review records. Preserve the Knowledge & Discovery pause. A previously active weekly schedule does not authorize execution. Verify the recorded resumption condition and reconcile schedule status before activity.
