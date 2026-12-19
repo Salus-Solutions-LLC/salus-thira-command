@@ -250,11 +250,19 @@ def main() -> None:
                 ("v3.302", "1c2c8613a791b67d3f10d2ce505825b6d706ae61"),
             }
         )
-        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_observation_publication
-        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request and not parallel_observation_publication:
+        parallel_discovery_promotion = (
+            values["promotion_candidate"] == "v3.299"
+            and values["promotion_candidate_image_commit"] == "9c88557e53660856383cb032a2e581dcffd53397"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_promotion = parallel_observation_publication or parallel_discovery_promotion
+        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_promotion
+        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request and not parallel_promotion:
             assert build["validation_pr"] == "pending"
             assert build["validation_gate_state"] == "controlled_validation_in_progress"
-        if not held_source_candidate and not held_image_request and not parallel_observation_publication:
+        if not held_source_candidate and not held_image_request and not parallel_promotion:
             assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
         assert values["promotion_candidate_image_acceptance"] == "immutable_image_published_not_deployed"
         assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
@@ -274,6 +282,16 @@ def main() -> None:
             assert publication["source_commit"] == build["current_frozen_commit"]
             assert application["source_release"] == "release/v3.295"
             assert application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif parallel_discovery_promotion:
+            assert publication["source_release"] == "release/" + build["current_frozen_release"]
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3299-dev.json").read_text(encoding="utf-8")
+            )
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.299"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
         else:
             assert publication["source_release"] == application["source_release"] == "release/" + values["promotion_candidate"]
             assert publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]

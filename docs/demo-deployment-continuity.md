@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 18 December 2026 08:13 CST
+last_verified_at: 18 December 2026 18:40 CST
 environment: azure_development_demonstration
 deployed_release: v3.292
 deployed_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
@@ -11,18 +11,18 @@ deployment_workflow_run: 49713613293
 deployment_acceptance: live_runtime_readiness_accepted
 current_stable_release: v3.292
 current_stable_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
-promotion_candidate: v3.295
-promotion_candidate_image_commit: a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e
-promotion_candidate_image_digest: sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea
-promotion_candidate_image_published_at: 18 December 2026 00:34 CST
-promotion_candidate_image_workflow_run: 50240734067
+promotion_candidate: v3.299
+promotion_candidate_image_commit: 9c88557e53660856383cb032a2e581dcffd53397
+promotion_candidate_image_digest: sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
+promotion_candidate_image_published_at: 18 December 2026 18:22 CST
+promotion_candidate_image_workflow_run: 50417232378
 promotion_candidate_image_acceptance: immutable_image_published_not_deployed
 promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.292
-genuine_blocker: exact_rollout_approval_and_signed_in_validation_pending
+genuine_blocker: independent_recovery_acceptance_exact_rollout_approval_and_signed_in_validation_pending
 ---
 
 
@@ -226,3 +226,8 @@ Before any successor release is promoted, all required gates must pass on its ex
 ## Next authorized work
 
 Promote the scanner-result worker only after its specific reviewed deployment authority and independent Azure readback. Then verify held-file scanning, failure alerts, authenticated intake, quote-bound Stripe checkout, receipt, and exact-live review before opening Member package controls. Preserve v3.206 rollback for the accepted v3.208 application. Any expanded source, write, report-publication, or production capability requires a separately governed successor.
+
+
+## 18 December 2026 — v3.299 immutable image published
+
+The separate v3.299 publication run 50417232378 verified the immutable image from the frozen Add topic and Observation source. The live v3.292 application remains the rollback baseline until release. The default publication record continues to identify v3.302. Recovery acceptance, protected application approval and signed-in verification are separate gates.

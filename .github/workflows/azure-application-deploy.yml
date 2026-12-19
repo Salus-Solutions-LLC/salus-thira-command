@@ -29,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 70
     permissions:
+      actions: read
       contents: read
       id-token: write
     steps:
@@ -166,6 +167,12 @@ jobs:
                   raise SystemExit(f'{directory} runtime release identity does not match activation')
           PY
 
+      - name: Verify independently accepted v3.299 recovery receipt
+        if: steps.activation.outputs.source_commit == '9c88557e53660856383cb032a2e581dcffd53397'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/verify_accepted_v3299_recovery.py
+
       - name: Prepare frozen PDF screening dependency before Azure deployment
         run: |
           set -euo pipefail
@@ -261,6 +268,9 @@ jobs:
       - name: What-if and deploy immutable SalCAPA application
         id: deployment
         env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
           PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
@@ -278,6 +288,10 @@ jobs:
           SALUS_M365_REPORT_FOLDER_ITEM_ID: ${{ vars.SALUS_M365_REPORT_FOLDER_ITEM_ID }}
         run: |
           set -euo pipefail
+          if [[ "$SOURCE_COMMIT" == "9c88557e53660856383cb032a2e581dcffd53397" ]]; then
+            bash tools/run_scoped_application_switch.sh promote
+            exit 0
+          fi
           # Preserve the existing budget period; Azure rejects a changed start date.
           SUBSCRIPTION_ID="$(az account show --query id --output tsv)"
           BUDGET_URI="https://management.azure.com/subscriptions/${SUBSCRIPTION_ID}/resourceGroups/${RESOURCE_GROUP}/providers/Microsoft.Consumption/budgets/salcapa-dev-b48224-monthly-budget?api-version=2023-11-01"
@@ -499,6 +513,7 @@ jobs:
           test "$(jq -r '.properties.configuration.scheduleTriggerConfig.cronExpression' /tmp/salcapa-knowledge-job.json)" = "*/2 * * * *"
 
       - name: Create and run isolated Microsoft 365 intake acceptance job
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397'
         id: intake_acceptance
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -566,7 +581,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Remove temporary Microsoft 365 Azure test job
-        if: always() && (steps.activation.outputs.source_commit != 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e' || steps.intake_acceptance.outcome == 'success' || steps.intake_acceptance.outcome == 'failure')
+        if: always() && steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && (steps.activation.outputs.source_commit != 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e' || steps.intake_acceptance.outcome == 'success' || steps.intake_acceptance.outcome == 'failure')
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
         run: |
@@ -587,6 +602,7 @@ jobs:
             --output tsv --only-show-errors)" = "0"
 
       - name: Exercise exact-release Protection Advisor with fictional data
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397'
         env:
           EXPECTED_RELEASE: ${{ steps.activation.outputs.source_release }}
           PROTECTION_ADVISOR_BASE_URL: https://salcapa-dev-b48224.ashycoast-29444a28.southcentralus.azurecontainerapps.io
@@ -614,6 +630,7 @@ jobs:
           bash frozen-release/tools/live_public_protection_advisor_acceptance.sh
 
       - name: Promote and verify scheduled worker after application acceptance
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397'
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
@@ -734,9 +751,25 @@ jobs:
           test "$(curl --silent --show-error --max-time 20 -o /dev/null --write-out '%{http_code}' "$HOST/api/salcapa/observation-alert")" = 401
           echo "Exact alert assets and unauthenticated denial verified. Signed-in checks are separate."
 
+      - name: Verify v3.299 public assets and protected boundaries
+        if: steps.activation.outputs.source_commit == '9c88557e53660856383cb032a2e581dcffd53397'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: bash tools/run_scoped_application_switch.sh verify
+
       - name: Restore accepted rollback release if promotion verification fails
         if: failure() && (steps.deployment.outcome == 'success' || steps.deployment.outcome == 'failure')
         env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
           ALERT_SOURCE: ${{ steps.activation.outputs.source_commit }}
@@ -744,6 +777,10 @@ jobs:
           ROLLBACK_RELEASE: ${{ steps.activation.outputs.rollback_release }}
         run: |
           set -euo pipefail
+          if [[ "$SOURCE_COMMIT" == "9c88557e53660856383cb032a2e581dcffd53397" ]]; then
+            bash tools/run_scoped_application_switch.sh rollback
+            exit 0
+          fi
           APP_NAME=salcapa-dev-b48224
           JOB_NAME=salcapa-dev-b48224-kb-scan
           if [[ "$ALERT_SOURCE" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
