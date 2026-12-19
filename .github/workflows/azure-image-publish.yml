@@ -6,6 +6,7 @@ on:
       - development/salcapa-platform
     paths:
       - 'deploy/azure/activations/image-dev.json'
+      - 'deploy/azure/activations/image-v3299-dev.json'
 
 permissions:
   contents: read
@@ -40,9 +41,22 @@ jobs:
       - name: Parse immutable image activation record
         id: activation
         env:
-          ACTIVATION_FILE: deploy/azure/activations/image-dev.json
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
+          DEFAULT_ACTIVATION=deploy/azure/activations/image-dev.json
+          V3299_ACTIVATION=deploy/azure/activations/image-v3299-dev.json
+          [[ "$BEFORE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          CHANGED_ACTIVATIONS="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "$DEFAULT_ACTIVATION" "$V3299_ACTIVATION")"
+          case "$CHANGED_ACTIVATIONS" in
+            "$DEFAULT_ACTIVATION") ACTIVATION_FILE="$DEFAULT_ACTIVATION" ;;
+            "$V3299_ACTIVATION")
+              test "$GITHUB_RUN_ATTEMPT" = 1
+              test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$GITHUB_SHA" -- "$V3299_ACTIVATION")" = "$V3299_ACTIVATION"
+              ACTIVATION_FILE="$V3299_ACTIVATION"
+              ;;
+            *) echo "Exactly one image activation may change per publication." >&2; exit 1 ;;
+          esac
           jq -e '
             type == "object" and
             (.schema_version == 1) and
@@ -71,6 +85,10 @@ jobs:
 
           SOURCE_RELEASE="$(jq -r '.source_release' "$ACTIVATION_FILE")"
           SOURCE_COMMIT="$(jq -r '.source_commit' "$ACTIVATION_FILE")"
+          if [ "$ACTIVATION_FILE" = "$V3299_ACTIVATION" ]; then
+            test "$SOURCE_RELEASE" = release/v3.299
+            test "$SOURCE_COMMIT" = "9c88557e53660856383cb032a2e581dcffd53397"
+          fi
           RELEASE_VERSION="${SOURCE_RELEASE#release/v}"
           EXPECTED_ACTIVATION_KEY="salcapa-${SOURCE_RELEASE#release/}-image-${SOURCE_COMMIT:0:8}"
           test "$(jq -r '.activation_key' "$ACTIVATION_FILE")" = "$EXPECTED_ACTIVATION_KEY"
