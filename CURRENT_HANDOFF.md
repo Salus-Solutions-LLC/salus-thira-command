@@ -20,6 +20,12 @@ Source review #1558 passed all 22 applicable GitHub workflows. Frozen release/v3
 
 The v3.298 isolated recovery run 50336745065 failed formal acceptance. Design recovered a delayed technical success receipt and Azure verified successful removal of the temporary database at 18:24:21 UTC. The v3.292 source database remained Ready. The expired run challenge and final configuration comparison remain unverified. An immutable v3.299 build, candidate-bound recovery acceptance and separate live release remain pending. Preserve original clocks and existing holds.
 
+## 18 December 2026 — Weekly search verification [SALUS-LIBRARY-VERIFY-001]
+
+Marc directed recurring verification. Work started 18 December at 19:02 Central with a 19 December 19:02 Central limit. Source f257a641561001b8e18caae2a7aec6c4fb7c0e8a. The existing 21 December follow-up was converted in place to recurring Monday 11:00 Central verification. The 09:00 search remains unchanged. No additional search or program restart. The 14 December W17 pass was partial. The 17,940 addresses verified on 18 December are a reference only.
+
+Require reviewed Charter promotion outside SAL-D140. On 21 December the verifier must check the actual run, all discipline rows, geographic gaps, merged address differences, current total and delivery to Marc. Carry forward unresolved W17 and SCN items. Record blockers and responsible follow-up even if the run fails. Configuration alone does not demonstrate execution.
+
 ## 18 December 2026 — Weekly Library continuity [SALUS-LIBRARY-EXEMPT-001]
 
 Marc expressly authorized the five Library functions during the Knowledge & Discovery pause. This supersedes the earlier scheduling restriction only for those functions. Original task start 18 December 2026 at 17:01 Central, 24-hour limit 19 December at 17:01 Central. Base 0973965659ea96816ef0980c4392e14bca6af043. The existing weekly task was updated in place and read back active, Monday 09:00 America/Chicago. Its previous worldwide scope, checks and reporting remain. The separate Discovery Conversations follow-up was paused. No general restart, rollout monitoring or production change.

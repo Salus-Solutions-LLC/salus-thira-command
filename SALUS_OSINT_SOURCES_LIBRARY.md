@@ -38,6 +38,10 @@ Open `SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md` for every material research item.
 
 Keep the Monday 09:00 America/Chicago task active for all 30 disciplines worldwide. Continue public resource discovery, source checks and deduplication, automatic improvement of these research processes, governed Library updates and weekly counts. Use existing authorized topic records only. Defer work that would restart another program component. Record the actual search boundary, failures and carryover even when there are no additions. An active schedule alone cannot establish a successful run.
 
+## Required weekly verification [SALUS-LIBRARY-VERIFY-001]
+
+For each scheduled week apply the Charter verification rule and the [weekly evidence checklist](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md#weekly-verification-evidence). Report all 30 disciplines and future additions, genuinely new merged addresses, the recomputed authoritative total and outstanding research gaps. Keep counts of pending candidates separate. Preserve partial results and unresolved IDs across runs.
+
 ## Required weekly expansion and reporting
 
 The active weekly automation conducts a fresh worldwide source-discovery and register-maintenance run every Monday at 09:00 America/Chicago. It adds every materially useful new address to a governed candidate register update, preserves changed, relocated, unavailable and superseded lineage, and records the actual boundary and result in `SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md`. After every run it reports to Marc the exact authoritative unique-address total and the run's added, changed, superseded, unavailable and pending-review counts, including zeros. Invocation is not completion; candidate additions become authoritative only after repository checks, Marc's exact-head approval and merge. [SAL-D123]

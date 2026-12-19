@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## Weekly Library verification [SALUS-LIBRARY-VERIFY-001]
+
+Upon promotion the Charter and Decision Register govern the recurring verification. Apply the existing startup protocol, Library, Global Endpoint Register and [weekly discovery log](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md). Use the existing reporting channel and run evidence. No new data store or authority to release research is created.
+
 ## Library continuity controls [SALUS-LIBRARY-EXEMPT-001]
 
 On governed promotion, the Program Charter and Decision Register define the five authorized functions. The [startup protocol](SALUS_CHAT_STARTUP_PROTOCOL.md) and [Library](SALUS_OSINT_SOURCES_LIBRARY.md) apply this exception to the existing weekly automation. Confirm configuration separately from execution using the dated discovery log and register readback. No other Knowledge & Discovery activity or release is approved here.

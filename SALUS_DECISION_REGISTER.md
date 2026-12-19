@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 18 December 2026 — Recurring Library verification [SALUS-LIBRARY-VERIFY-001]
+
+Marc directed verification and reporting after every weekly automated search. Extend SAL-D123 and the reporting function of SALUS-LIBRARY-EXEMPT-001 to require evidence for all 30 disciplines, additions attributable to the run, a verified current total and outstanding gaps. Replace the single-date follow-up with recurring read-only verification. Retain SAL-D140 limits and the rest of the Knowledge & Discovery pause.
+
 ## 18 December 2026 — Weekly Library continuity [SALUS-LIBRARY-EXEMPT-001]
 
 Marc explicitly approved the five Charter exemptions to SALUS-KD-AUTO-LEARN-001. Continue weekly worldwide search, discovery of public resources, source validation and maintenance, automatic research improvement, and governed updates with address reporting. Apply this narrow exception to the corresponding pause in SALUS-RESEARCH-LEARNING-001. Preserve all other holds, resumption conditions and approval boundaries. SAL-D140 does not extend to Charter changes.
