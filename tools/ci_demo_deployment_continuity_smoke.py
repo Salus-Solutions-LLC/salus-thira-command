@@ -247,6 +247,7 @@ def main() -> None:
                 ("v3.298", "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"),
                 ("v3.299", "9c88557e53660856383cb032a2e581dcffd53397"),
                 ("v3.300", "18940fe21eb860df8620fcbfd7cef454647bc335"),
+                ("v3.302", "1c2c8613a791b67d3f10d2ce505825b6d706ae61"),
             }
         )
         assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_observation_publication

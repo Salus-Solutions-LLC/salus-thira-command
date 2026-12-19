@@ -1,28 +1,28 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 13:56 CST
-current_frozen_release: v3.300
-current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
+last_verified_at: 18 December 2026 17:20 CST
+current_frozen_release: v3.302
+current_frozen_commit: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
 active_development_branch: development/salcapa-platform
-current_development_head: 850593be7454b001d3edd07e612159c97494820f
+current_development_head: 0973965659ea96816ef0980c4392e14bca6af043
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: material_review_learning_v3300_immutable_image_publication
-last_completed_increment: v3300_frozen_source_and_image_guard_stop_before_azure_verified
-candidate_release: v3.300
-validation_pr: 1561
-validation_branch: candidate/material-review-learning-v3300
-validation_base: release/v3.299
-validation_head: 18940fe21eb860df8620fcbfd7cef454647bc335
-validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3300_image_publication_source_ancestry_failed
-first_root_failing_gate: frozen_source_ancestor_of_publication_commit
-root_cause: isolated_frozen_source_missing_from_controller_ancestry
-repair_head: 18940fe21eb860df8620fcbfd7cef454647bc335
-repair_summary: record_exact_source_ancestry_without_runtime_replacement_then_publish_same_image
-genuine_blockers: corrected_image_execution_and_independent_recovery_live_acceptance_pending
-next_authorized_step: merge_lineage_preserving_parents_then_one_corrected_image_publication
+active_increment: material_review_learning_v3302_immutable_image_publication
+last_completed_increment: v3300_image_content_rejected_and_v3302_archive_corrected_source_verified
+candidate_release: v3.302
+validation_pr: 1570
+validation_branch: candidate/material-review-learning-v3301-image-fix
+validation_base: release/v3.300
+validation_head: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
+validation_gate_state: all_required_gates_green
+failed_workflows: v3300_image_content_verification_failed
+first_root_failing_gate: material_review_module_image_sha256
+root_cause: legacy_reconstruction_archive_overwrote_reviewed_material_module
+repair_head: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
+repair_summary: preserve_exact_learning_source_and_check_actual_app_after_reconstruction_before_image_push
+genuine_blockers: v3300_image_rejected_and_v3302_registry_recovery_and_live_verification_pending
+next_authorized_step: publish_exact_frozen_v3302_and_verify_both_registry_module_hashes
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
@@ -1130,3 +1130,10 @@ The first protected image attempt, run50375976642, stopped at the unchanged sour
 This correction preserves the current development runtime/file tree while adding frozen 18940fe21eb860df8620fcbfd7cef454647bc335 as an explicit additional commit parent. Preserve the merge commit; a squash would discard the required ancestry. The image activation is reserialized only to request one separately checked corrective execution for the same release/source/key. Its parsed values, registry, authority, resource limits and target are unchanged. Do not rerun the old workflow with its original controller SHA. Verify source ancestry before the new publication merge and again on the resulting merge commit. The existing guard must pass unmodified.
 
 The independent recovery and live reviewer gates remain open. The expired recovery operation is not restarted. Charter, report, reader and other review holds remain.
+
+
+## 18 December 2026 — v3.302 reconstruction-safe learning image
+
+The v3.300 image was stored at sha256:0531ca86475b10a44ca70fccb2aead02185b6127cc8083a61c1282e2add2b66a in run50407276753 but failed the registry content check. Keep it held and do not deploy it. The original archive reproduced the overwrite locally. Review#1570 fixes the archive and its exact digest, and adds actual post-reconstruction application learning verification in CI and the Docker build. The image request uses only frozen source1c2c8613a791b67d3f10d2ce505825b6d706ae61. Preserve separate release/v3.301 at52f518e4831794baa2920dde2a613a84a9dfe7a8, excluding its Programs features from this image. All original image guards and post-pull module hashes remain. No application activation, expired recovery replay or live acceptance is part of publication.
+
+v3302_archive_source_lineage 18940fe21eb860df8620fcbfd7cef454647bc335 1570 1c2c8613a791b67d3f10d2ce505825b6d706ae61 a773f950975752a5e7823872716ff07ee5a900d45e0de576046d04838b0ceeab

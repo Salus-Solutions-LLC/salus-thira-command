@@ -4,6 +4,10 @@ on:
     paths:
       - application_learning_observer.py
       - salcapa_material_processing.py
+      - source_archives/development/salcapa_material_processing.py.gz
+      - tools/reconstruct_salcapa_material_processing.py
+      - tools/ci_application_learning_image_smoke.py
+      - Dockerfile
       - database.py
       - tests/test_application_learning_observer.py
       - tests/test_application_learning_postgres.py
@@ -32,7 +36,7 @@ jobs:
     env:
       SALUS_SECRET_BACKEND: env
       SALUS_POSTGRES_AUTH: dsn
-      SALUS_LEARNING_TEST_DSN: postgresql://postgres:disposable_fixture_only@127.0.0.1:5432/learning_fixture # repo-hygiene: allow - fixed disposable localhost CI fixture, never a live credential
+      SALUS_LEARNING_TEST_DSN: postgresql://postgres@127.0.0.1:5432/learning_fixture
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -47,6 +51,8 @@ jobs:
       - name: Verify SQLite transaction and review boundaries
         run: python -m unittest discover -s tests -p test_application_learning_observer.py -v
       - name: Verify actual PostgreSQL adapter transactions and rollback
+        env:
+          PGPASSWORD: disposable_fixture_only
         run: python -m unittest discover -s tests -p test_application_learning_postgres.py -v
       - name: Verify registered HTTP route and denial cleanup with synthetic sessions
         run: python -m unittest discover -s tests -p test_application_learning_http.py -v
@@ -76,3 +82,8 @@ jobs:
         run: pip install -r successor-fixture/requirements.txt
       - name: Verify exact overlay with actual application review and audit path
         run: python tools/ci_learning_successor_overlay.py
+
+      - name: Reconstruct the exact image material-review source
+        run: python tools/reconstruct_salcapa_material_processing.py
+      - name: Verify reconstructed application learning with actual review and audit path
+        run: python tools/ci_application_learning_image_smoke.py
