@@ -1,34 +1,42 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 18 December 2026 17:12 CST
-current_frozen_release: v3.300
-current_frozen_commit: 18940fe21eb860df8620fcbfd7cef454647bc335
+last_verified_at: 18 December 2026 18:22 CST
+current_frozen_release: v3.302
+current_frozen_commit: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
 active_development_branch: development/salcapa-platform
-current_development_head: b15bd9aaf3ab22583780850ea667f8ea1f496408
+current_development_head: 67267704dce73b3bf97a4b548598f24f06284f6e
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: material_review_learning_v3302_archive_correction
-last_completed_increment: v3300_image_pushed_and_content_check_rejected
-candidate_release: v3.302
+active_increment: program_newsletter_integration_v3303
+last_completed_increment: v3302_learning_archive_corrected_image_verified
+candidate_release: v3.303
 validation_pr: pending
-validation_branch: candidate/material-review-learning-v3301-image-fix
-validation_base: release/v3.300
+validation_branch: candidate/program-newsletters-v3303
+validation_base: release/v3.302
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
-failed_workflows: v3300_image_content_verification_failed
-first_root_failing_gate: material_review_module_image_sha256
-root_cause: v3300_image_reconstruction_failed_with_v3301_reserved_for_program_newsletters
+failed_workflows: v3301_push_ci_50406181636_and_frozen_ci_50407347204
+first_root_failing_gate: repository_hygiene
+root_cause: fixture_included_credentials_in_local_test_url
 repair_head: pending
-repair_summary: bind_archive_to_reviewed_source_and_verify_post_reconstruction_learning_before_push
-genuine_blockers: v3300_held_after_image_content_mismatch_and_v3302_source_image_recovery_live_proof_pending
-next_authorized_step: validate_corrected_archive_and_actual_reconstructed_app_then_freeze_and_publish_v3302
+repair_summary: use_job_environment_and_retain_verified_v3302_archive_and_check_twelve_files
+genuine_blockers: v3301_held_and_v3303_checks_freeze_publication_recovery_and_live_acceptance_pending
+next_authorized_step: verify_program_tests_and_all_push_and_review_workflows_before_exact_freeze_approval
 deployed_demo_release: v3.292
 deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
 
 # SalCAPA build continuity
+
+## 18 December 2026 — Programs and newsletters on the verified learning image source
+
+The Programs v3.301 branch remains held after CI detected the test fixture connection string. Review #1569 passed its four review and seventeen push workflows. The immutable v3.302 release belongs to #1570. Its image passed verification in run 50412127413. Preserve that archive, its integrity checks and its post-reconstruction application test. Reapply the reviewed Programs files with the test correction and twelve-file container check. Update runtime and browser cache versions. No development-only application changes, private editions or distribution lists are included.
+
+Check both workflow triggers before freezing a successor. Preserve the recorded v3.292 baseline and separate image, recovery, protected deployment and signed-in verification gates. Human senders retain final distribution. No worker or sending activation.
+
+v3303_program_input 1c2c8613a791b67d3f10d2ce505825b6d706ae61 1569 aad95e1deb09b15183152b04d707d73cfd450628
 
 ## 18 December 2026 — Observation reviewer access correction
 

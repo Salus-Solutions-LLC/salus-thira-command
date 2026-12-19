@@ -104,14 +104,18 @@ function testSidebarPlan() {
     assert.equal(new Set(all).size,all.length);
     assert.equal(shortcuts.includes('shared_web_links'),!member);
     if (member) {
+      assert(!all.includes('programs'));
       const memberViews = ['overview','dashboard','salintel','common_operating_picture',
         'salthira','reports','salops','mission_map','prove','salops_preparedness','analytical_actions'];
       if (enabled) memberViews.push('level1a');
       assert.deepEqual(all.sort(),memberViews.sort());
     } else {
-      assert.equal(all.length,23);
+      const admin = role === 'System Administrator';
+      assert.equal(all.length,admin ? 24 : 23);
+      assert.equal(all.includes('programs'),admin);
       const administration = plan.groups.find(([name]) => name === 'Administration');
       assert(administration[1].includes('discovery'));
+      assert.equal(administration[1].includes('programs'),admin);
       assert(!steps.includes('discovery'));
       assert(!shortcuts.includes('discovery'));
       assert(!all.includes('level1a'));
