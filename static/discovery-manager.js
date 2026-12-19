@@ -22,7 +22,7 @@ window.SalusDiscovery = (function(){
     const button=(a,title,primary=false)=>`<button type="button" data-dl="${esc(a)}" class="${primary?"dlPrimary":""}">${a==="new"||a==="add"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>':""}${esc(title)}</button>`;
     const mark=s=>`<span class="dlTag dl-${s}">${labels[s]}</span>`;
     let rows=[],row,mode="read",history=[],filter="",query="",busy=false,dirty=false,newIdea=false;
-    let campaign,view=0,intent=0;
+    let campaign,campaignEnabled=false,view=0,intent=0;
     // Re-selecting a topic can produce the same object and mode. Only the latest
     // navigation may replace the current view, and never after a new edit.
     async function currentRead(url){
@@ -62,7 +62,7 @@ window.SalusDiscovery = (function(){
           ${r.status==="ready"?button("draft","Return to draft"):""}
           ${r.revision?button("history","Version history"):""}
           ${r.revision&&!["archived","public"].includes(r.status)?button("archived","Archive draft"):""}
-          ${r.status!=="archived"?button("campaign","Campaign Flywheel"):""}</div>
+          ${campaignEnabled&&r.status!=="archived"?button("campaign","Campaign Flywheel"):""}</div>
           ${r.revision&&r.status!=="public"?`<p class="dlFine">Checks complete · ${["rights","accessible","privacy"].filter(k=>t[k]).length} of 3${r.status==="ready"?" · Awaiting separate publication approval.":""}</p>`:""}
           ${r.live?`<div class="dlLinks">${link(r.live,"View public topic")} ${link(r.board,"Open private board")}</div>`:"<p class='dlFine'>No Wix page or private board has been created.</p>"}`}
         </div><div class="dlSubhead"><h3>Media and resources <span>${t.resources.length}</span></h3></div><ul class="dlResources">${resources(t.resources)}</ul>`;
@@ -78,7 +78,7 @@ window.SalusDiscovery = (function(){
       const t=row?.content||{title:"",category:"",summary:"",question:"",resources:[]};
       return `<form id="dl-form"><h2 id="dl-title" tabindex="-1">${newIdea?"Record a suggestion":row?"Edit a private revision":"Add topic"}</h2>
         <p>Use public information only. Keep member details and operational information out of this library.</p>
-        ${row?'<p class="dlFine">Changing or restoring the source starts a fresh campaign review. Previous revisions remain on record.</p>':""}
+        ${campaignEnabled&&row?'<p class="dlFine">Changing or restoring the source starts a fresh campaign review. Previous revisions remain on record.</p>':""}
         ${field("title","Topic title",t.title,120,true)}${field("category","Category",t.category,65,true)}
         ${field("summary","Short summary",t.summary,400,false,true)}${field("question","Discussion question",t.question,260,newIdea,true)}
         ${newIdea?"":`<div class="dlLine"><h3>Media and resources</h3>${button("add","Add resource")}</div><div id="dl-media">${t.resources.map(media).join("")}</div>
@@ -141,7 +141,7 @@ window.SalusDiscovery = (function(){
       </form>`;
     }
     async function openCampaign(message=""){
-      if(mode!=="read"||dirty||!row)return;
+      if(!campaignEnabled||mode!=="read"||dirty||!row||row.status==="archived")return;
       const selected=row;
       const result=await currentRead(endpoint+"/campaign?key="+encodeURIComponent(selected.key)+"&revision="+selected.revision);
       if(!result||!active()||row!==selected||mode!=="read"||dirty)return;
@@ -150,7 +150,7 @@ window.SalusDiscovery = (function(){
     }
     async function submitCampaign(e){
       e.preventDefault();
-      if(!e.submitter||!active()||busy)return;
+      if(!campaignEnabled||mode!=="campaign"||!e.submitter||!active()||busy)return;
       const operation=e.submitter.value,form=new FormData(e.target),reason=(form.get("parkReason")||"").trim();
       const step=campaign.review.step,fields={};
       if(operation==="park"&&!reason){note("Give a reason for parking the topic.",true);return}
@@ -189,9 +189,11 @@ window.SalusDiscovery = (function(){
       const result=await currentRead(endpoint);
       if(!result||!active()||dirty)return;
       rows=result.topics;
+      // Old servers and disabled deployments omit the capability.
+      campaignEnabled=result.campaign_enabled===true;
       row=rows.find(r=>r.key===key)||rows[0];
       mode="read";dirty=false;newIdea=false;history=[];
-      if(keepCampaign&&row?.key===key)return openCampaign(message);
+      if(campaignEnabled&&keepCampaign&&row?.key===key)return openCampaign(message);
       draw(message,!!key);
     }
     async function save(action,extra={}){

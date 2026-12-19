@@ -1,7 +1,7 @@
 """Discovery Library and Flywheel editorial records. Publication is a separate, authenticated Wix action."""
 from datetime import datetime, timezone
 from pathlib import Path
-import json, re, secrets, unicodedata
+import json, os, re, secrets, unicodedata
 from typing import Literal
 from urllib.parse import urlsplit
 
@@ -203,6 +203,14 @@ def load_catalog():
 def register_discovery(core):
     app=core.app
     catalog=load_catalog()
+    # The source release is independent of permission to operate the Flywheel.
+    # Require an explicit deployment setting even for an already open browser.
+    def campaign_enabled():
+        return os.environ.get("SALUS_DISCOVERY_CAMPAIGN_ENABLED") == "1"
+    def require_campaign():
+        if not campaign_enabled():
+            raise HTTPException(404, "Campaign review is unavailable. Reload the library.",
+                                headers={"Cache-Control": "private, no-store"})
     def authorized(req,write=False):
         core.require(req,"admin")
         core.require_sensitivity(req,"Highly Sensitive")
@@ -236,6 +244,7 @@ def register_discovery(core):
     def campaign(request:Request,response:Response,key:str,revision:int):
         response.headers["Cache-Control"]="private, no-store"
         ctx=authorized(request)
+        require_campaign()
         conn=core.db()
         try:
             versions=history(conn,ctx["tenant_id"],key) if key else []
@@ -265,12 +274,17 @@ def register_discovery(core):
                 return {"history":[editorial(row) for row in revisions]}
             records=dict(catalog)
             for row in read(conn,ctx["tenant_id"]):records[row["key"]]=row
-            return {"topics":[editorial(row) for row in records.values()]}
+            result={"topics":[editorial(row) for row in records.values()]}
+            if campaign_enabled():
+                result["campaign_enabled"]=True
+            return result
         finally:conn.close()
     @app.post("/api/admin/discovery")
     def change(p:Change,request:Request,response:Response):
         response.headers["Cache-Control"]="private, no-store"
         ctx=authorized(request,True)
+        if p.action=="campaign" or p.campaign is not None:
+            require_campaign()
         tid=ctx["tenant_id"]
         conn=core.db()
         try:
@@ -280,7 +294,8 @@ def register_discovery(core):
             latest=versions[0] if versions else None
             if (p.key and not latest) or p.revision!=(latest["revision"] if latest else 0):conflict()
             status=latest["status"] if latest else ""
-            campaign=latest.get("campaign") if latest else None
+            # While disabled, leave prior reviews only in their immutable revisions.
+            campaign=latest.get("campaign") if latest and campaign_enabled() else None
             if (p.action=="campaign") != bool(p.campaign):
                 raise HTTPException(422,"Keep the private campaign review separate from editorial work.")
             if p.action=="campaign":
