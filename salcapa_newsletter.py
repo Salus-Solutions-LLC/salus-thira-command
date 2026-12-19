@@ -2,6 +2,7 @@
 from email.message import EmailMessage
 from email.policy import SMTP
 from html import escape
+from salcapa_discovery import load_catalog
 from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -12,6 +13,15 @@ class Article(BaseModel):
     body: str = Field(min_length=1, max_length=3000)
     label: str = Field(default="", max_length=100)
     link: str = Field(default="", max_length=600)
+
+    topic: str = Field(default="", max_length=120)
+
+    @field_validator("topic")
+    @classmethod
+    def known_topic(cls, value):
+        if value and value not in load_catalog():
+            raise ValueError("Choose a published Discovery Library topic")
+        return value
 
     @field_validator("link")
     @classmethod
@@ -56,6 +66,7 @@ def render(subject, issue, day):
     if any(ord(c)<32 for c in subject):
         raise ValueError("Invalid subject")
     text = [issue.masthead, date_label, subject, issue.preheader, issue.credit, issue.origin]
+    catalog = load_catalog()
     parts = []
     for i, article in enumerate(issue.sections):
         text.extend([article.heading, article.body])
@@ -64,6 +75,16 @@ def render(subject, issue, day):
             label = article.label or "Read the source"
             text.append(label+" — "+article.link)
             link = f'<a style="color:#075c69;font-weight:bold" href="{safe(article.link)}">{safe(label)} &#8599;</a>'
+        if article.topic:
+            topic = catalog[article.topic]
+            url, label = topic["live"], topic["content"]["title"]
+            if article.link == url:
+                link = ""
+                text.pop()
+            text.append("Discover more in the Discovery Library — " + label + "\n" + url)
+            link += (f'<div style="margin-top:16px;border-top:1px solid #cbd8dc;padding-top:12px;font-size:15px">'
+                     f'Discover more in the Discovery Library<br><a style="color:#075c69;font-weight:bold" '
+                     f'href="{safe(url)}">{safe(label)} &#8599;</a></div>')
         body = "".join('<p style="margin:9px 0 14px">'+safe(s)+'</p>' for s in article.body.split("\n") if s.strip())
         parts.append(f"""<tr><td style="padding:22px 6%;border-top:1px solid #cbd8dc;background:{'#eef6f5' if i%2 else '#ffffff'}">
         <div style="font:bold 13px Arial;color:#08655f;letter-spacing:2px">{i+1:02d} &nbsp; / &nbsp; {len(issue.sections):02d}</div>
@@ -79,9 +100,9 @@ def render(subject, issue, day):
     <tr><td><a href="{safe(issue.origin)}"><img alt="{safe(issue.credit)}" width="660" src="{safe(issue.photo)}" style="display:block;width:100%;max-width:660px;height:auto;border:0"></a>
     <div style="padding:10px 6%;font:14px/1.45 Arial"><a style="color:#355463" href="{safe(issue.origin)}">{safe(issue.credit)}</a></div></td></tr>
     {''.join(parts)}
-    <tr><td style="background:#102e46;color:white;padding:20px 6%;font:14px/1.5 Arial">{safe(issue.masthead)} &nbsp; / &nbsp; {date_label}<br>For subscription changes, contact your chapter through its usual membership channel.</td></tr>
+    <tr><td style="background:#102e46;color:white;padding:20px 6%;font:14px/1.5 Arial">{safe(issue.masthead)} &nbsp; / &nbsp; {date_label}<br>For subscription changes, reply privately to the sender.</td></tr>
     </table></body></html>"""
-    text.append("For subscription changes, contact your chapter through its usual membership channel.")
+    text.append("For subscription changes, reply privately to the sender.")
     msg = EmailMessage(policy=SMTP)
     msg["Subject"] = subject
     msg["X-Unsent"] = "1"

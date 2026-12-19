@@ -57,7 +57,8 @@ window.SalusPrograms = (() => {
       const x=db.lessons?.[r.key];
       if(!x)return '';
       if(!x.enabled)return '<p>Learning paused for this profile.</p>';
-      const tips=[x.preferred&&'Suggested format — '+x.preferred,x.section&&'Feature earlier — '+x.section,
+      const suggested=(db.topics||[]).find(t=>t.key===x.topic);
+      const tips=[suggested&&'Revisit in Discovery — '+suggested.title,x.preferred&&'Suggested format — '+x.preferred,x.section&&'Feature earlier — '+x.section,
                   x.terms.length&&'Promising topics — '+x.terms.join(', ')].filter(Boolean);
       return '<p>Learning from '+x.count+' rated programs · '+esc(tips.join(' · ')||'Waiting for repeated evidence')+'</p>';
     }
@@ -139,6 +140,8 @@ window.SalusPrograms = (() => {
         '<label>'+({heading:'Heading',body:'Story text',link:'Source, map or video URL',label:'Link text'})[k]+
         (k==='body'?'<textarea data-part="body" maxlength="3000">'+esc(x.body)+'</textarea>':
         '<input data-part="'+k+'" value="'+esc(x[k])+'">')+'</label>').join('')+
+        '<label>Discovery Library topic<select data-part="topic">'+opt('','No topic selected',x.topic)+
+        (db.topics||[]).map(t=>opt(t.key,t.title,x.topic)).join('')+'</select></label>'+
         button('up','Move up')+button('remove','Remove')+'</fieldset>';
     }
     function starter(key){
@@ -151,10 +154,10 @@ window.SalusPrograms = (() => {
     function issueEditor(r){
       const x=r.issue||{};
       return '<fieldset data-issue '+(r.category==='Newsletter'?'':'hidden')+'><legend>Newsletter studio</legend>'+
-        '<p>The title is the subject line. The program date is the issue date. Verify photo rights and test every link. Preview blocks remote images. Keep only useful sections. Remove unused stories. Up to 12 per issue.</p>'+
-        ['masthead','preheader','photo','credit','origin'].map(k=>'<label>'+({masthead:'Publication and chapter',preheader:'Inbox preview',photo:'Public photo URL',credit:'Description and credit',origin:'Photo source URL'})[k]+
+        '<p>The title is the subject line. The program date is the issue date. Select a relevant public Discovery topic for each story. Keep original sources. Verify photo rights and test every link. Preview blocks remote images. Keep only useful sections. Remove unused stories. Up to 12 per issue.</p>'+
+        ['masthead','preheader','photo','credit','origin'].map(k=>'<label>'+({masthead:'Publication and program',preheader:'Inbox preview',photo:'Public photo URL',credit:'Description and credit',origin:'Photo source URL'})[k]+
         '<input data-meta="'+k+'" value="'+esc(x[k])+'"></label>').join('')+
-        '<div data-stories>'+(x.sections||starter(r.profile||filter||profiles().find(p=>p.status!=='Archived')?.key).map(({heading})=>heading==='In the field'?{heading,body:r.pitch,link:r.source}:{heading})).map(sectionEditor).join('')+'</div>'+
+        '<div data-stories>'+(x.sections||starter(r.profile||filter||profiles().find(p=>p.status!=='Archived')?.key).map(({heading})=>heading==='In the field'?{heading,body:r.pitch,link:r.source,topic:(db.topics||[]).find(t=>t.url===r.source)?.key}:{heading})).map(sectionEditor).join('')+'</div>'+
         '<label>Additional section<select data-choice><option value="">Custom story</option>'+departments.map(([heading])=>opt(heading,heading,'')).join('')+'</select></label>'+button('add','Add story')+'</fieldset>';
     }
     function form(r){
@@ -222,7 +225,7 @@ window.SalusPrograms = (() => {
         if(a==='remove'){b.closest('[data-section]').remove();dirty=true}
         if(a==='up'){const s=b.closest('[data-section]');s.previousElementSibling?.before(s);dirty=true}
         if(a==='preview'||a==='eml'){
-          if(a==='eml'&&!confirm('Bcc only. This draft has no recipients. Put the chapter list only in Bcc. Leave To and Cc empty and verify the fields before sending. Continue?'))return;
+          if(a==='eml'&&!confirm('Bcc only. This draft has no recipients. Put the program list only in Bcc. Leave To and Cc empty and verify the fields before sending. Continue?'))return;
           const r=by(key);
           const result=await fetch(url+'/issue?key='+encodeURIComponent(key)+'&revision='+r.revision+'&draft='+(a==='eml'),{headers:{...authHeaders(),'X-Program-Export':'1'},cache:'no-store'});
           if(!result.ok)throw Object.assign(new Error(await result.text()),{status:result.status});
