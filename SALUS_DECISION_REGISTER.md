@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 18 December 2026 — Weekly Library continuity [SALUS-LIBRARY-EXEMPT-001]
+
+Marc explicitly approved the five Charter exemptions to SALUS-KD-AUTO-LEARN-001. Continue weekly worldwide search, discovery of public resources, source validation and maintenance, automatic research improvement, and governed updates with address reporting. Apply this narrow exception to the corresponding pause in SALUS-RESEARCH-LEARNING-001. Preserve all other holds, resumption conditions and approval boundaries. SAL-D140 does not extend to Charter changes.
+
 ## 18 December 2026 — Automatic learning and continuous improvement in research [SALUS-RESEARCH-LEARNING-001]
 
 Marc directed automatic learning and continuous improvement across every Library function and all Salus research. Effective upon governed promotion, apply SALUS-LEARN-001 and SALUS-KD-AUTO-LEARN-001 under SAL-D025, SAL-D127 and SAL-D155 without changing the program pause to require automatic retrieval and reuse, evidence capture, comparative testing, correction, rollback and verification on subsequent use. Apply the Charter and linked research standards to scheduled and unscheduled work. Use existing records. Preserve human qualification, Protected Member segregation and separate approval for controlled changes. No expansion of SAL-D140 or production authority.
