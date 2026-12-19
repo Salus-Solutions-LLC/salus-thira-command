@@ -1,32 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 18 December 2026 18:40 CST
+last_verified_at: 19 December 2026 11:28 CST
 environment: azure_development_demonstration
-deployed_release: v3.292
-deployed_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
-image_digest: sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48
-deployed_at: 15 December 2026 22:02 CST
-deployment_workflow_run: 49713613293
+deployed_release: v3.299
+deployed_commit: 9c88557e53660856383cb032a2e581dcffd53397
+image_digest: sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
+deployed_at: 19 December 2026 10:08 CST
+deployment_workflow_run: 50508238179
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.292
-current_stable_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
-promotion_candidate: v3.299
-promotion_candidate_image_commit: 9c88557e53660856383cb032a2e581dcffd53397
-promotion_candidate_image_digest: sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
-promotion_candidate_image_published_at: 18 December 2026 18:22 CST
-promotion_candidate_image_workflow_run: 50417232378
+current_stable_release: v3.299
+current_stable_commit: 9c88557e53660856383cb032a2e581dcffd53397
+promotion_candidate: v3.304
+promotion_candidate_image_commit: 55a46960f972a058be4390fa045298a4f310530e
+promotion_candidate_image_digest: sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
+promotion_candidate_image_published_at: 19 December 2026 11:26 CST
+promotion_candidate_image_workflow_run: 50516965064
 promotion_candidate_image_acceptance: immutable_image_published_not_deployed
 promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.292
-genuine_blocker: independent_recovery_acceptance_exact_rollout_approval_and_signed_in_validation_pending
+rollback_baseline: v3.299
+genuine_blocker: v3304_exact_receiver_rollout_and_wix_event_approval_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+
+## 19 December 2026 — v3.304 receiver activation request
+
+The existing protected image workflow published frozen v3.304 in run 50516965064. Production remains v3.299. This candidate requests one app-only switch with an exact rollback and leaves the scheduled Observation collector, scanner and knowledge worker unchanged. No database migration or report submission is included. Verify the receiver before any separately authorized Wix event publication. Preserve reviewer-only access and use existing Observation evidence for the signed-in checks.
 
 ## 18 December 2026 — Observation Report alert activation held before promotion
 
