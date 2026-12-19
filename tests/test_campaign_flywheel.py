@@ -1,11 +1,13 @@
 """Campaign review on fictional local records only. No external services."""
 import json
+import os
 import shutil
 import subprocess
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -15,8 +17,95 @@ except ImportError:
     from test_discovery_manager import Example, HEADERS, PATH, idea
 
 
+FLAG = "SALUS_DISCOVERY_CAMPAIGN_ENABLED"
+
+
+class CampaignGuardTests(unittest.TestCase):
+    def setUp(self):
+        self.env = patch.dict(os.environ)
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        os.environ.pop(FLAG, None)
+        box = tempfile.TemporaryDirectory()
+        self.addCleanup(box.cleanup)
+        self.core = Example(Path(box.name) / "trial.db")
+        self.client = TestClient(self.core.app, raise_server_exceptions=False)
+        self.addCleanup(self.client.close)
+        self.key = self.client.get(PATH).json()["topics"][0]["key"]
+
+    def test_default_off_preserves_editorial_records_for_earlier_reader(self):
+        payload = dict(key=self.key, revision=0, action="campaign",
+                       campaign=dict(step="brief", operation="save", fields={"audience":"Trial"}))
+        for value in (None, "", "0", "true", "yes", " 1"):
+            if value is not None:
+                os.environ[FLAG] = value
+            with self.subTest(setting=value):
+                self.assertEqual(set(self.client.get(PATH).json()), {"topics"})
+                response = self.client.get(PATH + "/campaign", params={"key":self.key, "revision":0})
+                self.assertEqual(response.status_code, 404)
+                self.assertIn("no-store", response.headers["cache-control"])
+                for action in ("campaign", "save"):
+                    denied = self.client.post(PATH, json={**payload, "action":action}, headers=HEADERS)
+                    self.assertEqual(denied.status_code, 404)
+                    self.assertIn("no-store", denied.headers["cache-control"])
+        # A normal edit still produces only the content and status fields read by v3.304.
+        content = idea("Fictional editorial change")
+        edit = self.client.post(PATH, json=dict(key=self.key, revision=0, action="save",
+                                                content=content), headers=HEADERS)
+        self.assertEqual(edit.status_code, 200)
+        self.assertEqual(edit.json()["revision"], 1)
+        conn = self.core.db()
+        try:
+            records = conn.execute("SELECT data_json FROM discovery_library_revisions").fetchall()
+            self.assertEqual(len(records), 1)
+            self.assertEqual(set(json.loads(records[0][0])), {"content", "status"})
+            self.assertEqual([r[0] for r in conn.execute("SELECT action FROM trial_log")],
+                             ["DISCOVERY_SAVE"])
+        finally:
+            conn.close()
+
+    def test_cached_client_cannot_write_after_disablement(self):
+        os.environ[FLAG] = "1"
+        self.assertIs(self.client.get(PATH).json()["campaign_enabled"], True)
+        query = {"key":self.key, "revision":0}
+        self.assertEqual(self.client.get(PATH + "/campaign", params=query).status_code, 200)
+        os.environ.pop(FLAG)
+        payload = dict(**query, action="campaign",
+                       campaign=dict(step="brief", operation="save", fields={"audience":"Trial"}))
+        self.assertEqual(self.client.post(PATH, headers=HEADERS, json=payload).status_code, 404)
+        self.assertEqual(self.client.post(PATH, json=payload).status_code, 403)
+        self.assertEqual(self.client.get(PATH, params={"key":self.key}).json()["history"][0]["revision"], 0)
+        self.core.ctx["role"] = "Client Executive"
+        self.assertEqual(self.client.get(PATH + "/campaign", params=query).status_code, 403)
+        self.assertEqual(self.client.post(PATH, headers=HEADERS, json=payload).status_code, 403)
+
+    def test_disabled_stage_change_leaves_private_review_only_in_its_original_revision(self):
+        draft = dict(key=self.key, revision=0, action="save", content=idea("Fictional draft"))
+        self.assertEqual(self.client.post(PATH, headers=HEADERS, json=draft).status_code, 200)
+        marker = "Private synthetic note"
+        review = dict(key=self.key, revision=1, action="campaign",
+                      campaign=dict(step="brief", operation="save", fields={"audience":marker}))
+        with patch.dict(os.environ, {FLAG:"1"}):
+            self.assertEqual(self.client.post(PATH, headers=HEADERS, json=review).status_code, 200)
+        archive = dict(key=self.key, revision=2, action="archived")
+        self.assertEqual(self.client.post(PATH, headers=HEADERS, json=archive).status_code, 200)
+        for params in ({}, {"key":self.key}):
+            self.assertNotIn(marker, self.client.get(PATH, params=params).text)
+        conn = self.core.db()
+        try:
+            records = conn.execute("SELECT data_json FROM discovery_library_revisions ORDER BY revision").fetchall()
+            self.assertEqual(len(records), 3)
+            self.assertIn(marker, records[1][0])
+            self.assertEqual(set(json.loads(records[2][0])), {"content", "status"})
+        finally:
+            conn.close()
+
+
 class CampaignTests(unittest.TestCase):
     def setUp(self):
+        enabled = patch.dict(os.environ, {FLAG:"1"})
+        enabled.start()
+        self.addCleanup(enabled.stop)
         box = tempfile.TemporaryDirectory()
         self.addCleanup(box.cleanup)
         self.core = Example(Path(box.name) / "trial.db")
@@ -206,14 +295,27 @@ global.document={getElementById:node,querySelector:node};
 const topic={key:"sample",revision:1,status:"draft",
              content:{title:"Trial",category:"Example",resources:[]}};
 const pending=[];
-global.api=async url=>url.endsWith("/discovery")?{topics:[topic]}:
+let capability;
+global.api=async url=>url.endsWith("/discovery")?{topics:[topic],campaign_enabled:capability}:
     url.includes("/campaign?")?new Promise(resolve=>pending.push(resolve)):{history:[topic]};
 const review={review:{step:"brief",turn:1,notes:{}},views:{staff:["Trial"]},
               steps:{brief:[0,0,{audience:"Decision"}]},options:{},prior:[]};
 const click=dl=>node(".dlDesk").onclick({target:{closest:()=>({dataset:{dl}})}});
 require("./static/discovery-manager.js");
 (async()=>{
+  for (capability of [undefined, false, "true", 1]) {
+    await SalusDiscovery.open();
+    assert(!node("content").innerHTML.includes('data-dl="campaign"'));
+    assert(node("content").innerHTML.includes('data-dl="edit"'));
+    const blocked=click("campaign");
+    assert.equal(pending.length,0);
+    await blocked;
+    await click("edit");
+    assert(!node("content").innerHTML.includes("fresh campaign review"));
+  }
+  capability=true;
   await SalusDiscovery.open();
+  assert(node("content").innerHTML.includes('data-dl="campaign"'));
   for(const next of ["edit","history","pick:sample","campaign"]){
     const stale=click("campaign"),answer=pending.shift();
     const current=click(next);
@@ -227,7 +329,8 @@ require("./static/discovery-manager.js");
     assert.equal(node("content").innerHTML,"Preserve this view",next);
     await SalusDiscovery.open();
   }
-})().catch(e=>{console.error(e);process.exitCode=1});
+})().then(()=>{process.exitCode=0}).catch(e=>{console.error(e);process.exitCode=1});
+process.exitCode=1; // A pending, unresolved navigation must not give a false pass.
 """
         subprocess.run(["node", "-e", script], cwd=Path(__file__).resolve().parents[1],
                        check=True, timeout=15)
