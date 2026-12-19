@@ -1,36 +1,44 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 17 December 2026 22:26 CST
+last_verified_at: 19 December 2026 10:52 CST
 environment: azure_development_demonstration
-deployed_release: v3.292
-deployed_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
-image_digest: sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48
-deployed_at: 15 December 2026 22:02 CST
-deployment_workflow_run: 49713613293
+deployed_release: v3.299
+deployed_commit: 9c88557e53660856383cb032a2e581dcffd53397
+image_digest: sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
+deployed_at: 19 December 2026 10:08 CST
+deployment_workflow_run: 50508238179
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.292
-current_stable_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
-promotion_candidate: v3.292
-promotion_candidate_image_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
-promotion_candidate_image_digest: sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48
-promotion_candidate_image_published_at: 15 December 2026 21:21 CST
-promotion_candidate_image_workflow_run: 49708944580
+current_stable_release: v3.299
+current_stable_commit: 9c88557e53660856383cb032a2e581dcffd53397
+promotion_candidate: v3.299
+promotion_candidate_image_commit: 9c88557e53660856383cb032a2e581dcffd53397
+promotion_candidate_image_digest: sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14
+promotion_candidate_image_published_at: 18 December 2026 18:22 CST
+promotion_candidate_image_workflow_run: 50417232378
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.290
-genuine_blocker: named_staff_tool_acceptance_daily_inventory_and_first_genuine_paid_journey_pending
+rollback_baseline: v3.292
+genuine_blocker: broader_demonstration_acceptance_and_separate_urgent_alert_readiness_pending
 ---
 
 
 # SalCAPA development demonstration continuity
 
-## 18 December 2026 — Observation application switch stopped
+## 19 December 2026 — Deployed v3.299 and the separate v3.304 proposal
 
-Protected run 50312176814 stopped in the settings guard before switching the application image. The runner confirmed that it issued no rollback write. The serving v3.292 application and rollback image were verified. The v3.295 immutable image remains available. The consumed application activation still records the v3.295 attempt. No signed-in alert acceptance has occurred. The combined successor requires separate approval and recovery.
+Protected run 50508238179 deployed immutable v3.299. Live Microsoft sign-in, readiness and protected routes passed. The signed-in Add topic draft round trip, generic COP alert and assigned-versus-unassigned review queue controls passed using existing evidence. This does not establish complete demonstration acceptance or immediate delivery. The separate urgent-alert v3.304 candidate changes no governed deployment record and retains the existing collector and rollback path.
+
+## 18 December 2026 — Observation Report alert activation held before promotion
+
+The approved revision 072aedf387c2a08338ada5d6bc1feaa9a16c0c04 merged through #1543 as aef006bf415c2cda940bd6d20b14b3765ca9c74d. [Deployment 50312176814](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50312176814) stopped during preflight. No application or worker switch, rollback write, Microsoft 365 test or Protection Advisor message occurred. The public site was still v3.292 with Microsoft sign-in and readiness HTTP 200 at 14:13 UTC. The active assignment and transfer checks must pass again before a switch.
+
+Azure recorded one successful read-only job at 14:10:58 to 14:11:32 UTC. Its execution-specific console log contained exactly one strictly formatted passing receipt. The earlier reader combined console text and analytics across two schemas and its generic failure did not identify the failing substep. Use one structured result from the specific execution in ContainerAppConsoleLogs. Hold on delay beyond the read window, malformed or duplicate receipts, unexpected roles, unverified assignment, active transfers or configuration changes. Report only the stage if held. Do not print business data. Keep the accepted application, worker and rollback identities unchanged.
+
+The activation retry requires separate exact approval and a new protected run. Never replay the earlier run. No test Observation Report. The Discovery Library remains separate. Keep the original 18 December 05:32 UTC to 19 December 05:32 UTC clock and obtain signed-in evidence after healthy activation.
 
 ## 18 December 2026 — Observation Report alert deployment review
 
@@ -222,3 +230,8 @@ Before any successor release is promoted, all required gates must pass on its ex
 ## Next authorized work
 
 Promote the scanner-result worker only after its specific reviewed deployment authority and independent Azure readback. Then verify held-file scanning, failure alerts, authenticated intake, quote-bound Stripe checkout, receipt, and exact-live review before opening Member package controls. Preserve v3.206 rollback for the accepted v3.208 application. Any expanded source, write, report-publication, or production capability requires a separately governed successor.
+
+
+## 18 December 2026 — v3.299 immutable image published
+
+The separate v3.299 publication run 50417232378 verified the immutable image from the frozen Add topic and Observation source. The live v3.292 application remains the rollback baseline until release. The default publication record continues to identify v3.302. Recovery acceptance, protected application approval and signed-in verification are separate gates.
