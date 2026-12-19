@@ -141,10 +141,39 @@ class Programs(unittest.TestCase):
                 self.send("profile",data=self.profile)
         self.assertEqual(self.get()["version"],0)
 
+    def test_subscription_pages_are_organization_specific(self):
+        import json
+        from salcapa_programs import preference_page
+        a, b = "a"*24, "b"*24
+        page = "https://example.org/preferences/one"
+        second = "https://example.org/preferences/two"
+        def check(mapping):
+            with patch.dict(os.environ, SALUS_NEWSLETTER_PAGES=json.dumps(mapping)):
+                self.assertIsNone(preference_page(7, a))
+        with patch.dict(os.environ, SALUS_NEWSLETTER_PAGES=json.dumps({"7:"+a:page, "7:"+b:second})):
+            self.assertEqual(preference_page(7, a),page)
+            self.assertEqual(preference_page(7, b),second)
+            self.assertIsNone(preference_page(8, a))
+        check({"7:"+a:page, "7:"+b:page+"/"})
+        check({"8:"+a:page})
+        for url in [None, "http://example.org/preferences", page+"?subscriber=123",
+                    page+"#secret", page+"/../two", "https://name@example.org/test",
+                    "https://127.0.0.1/test", "javascript:alert(1)", page+"\n"]:
+            check({"7:"+a:url})
+        for text in ["{", "[]", '{"7:%s":"%s","7:%s":"%s"}' % (a,page,a,second)]:
+            with patch.dict(os.environ, SALUS_NEWSLETTER_PAGES=text):
+                self.assertIsNone(preference_page(7, a))
+
     def test_newsletter(self):
         from email import policy
         from email.parser import BytesParser
+        import json
         k = self.send("profile",data=self.profile)
+        settings = patch.dict(os.environ, SALUS_NEWSLETTER_PAGES="{}")
+        settings.start()
+        self.addCleanup(settings.stop)
+        page = "https://example.org/preferences/chapter"
+        configure = lambda value: os.environ.update(SALUS_NEWSLETTER_PAGES=json.dumps({"7:"+k:value}))
         data = dict(title="An exercise", owner="Editor", category="Newsletter", profile=k,
                     pitch="Try it", benefit="Practice", planned="2027-03-12", source="https://example.org",
                     issue=dict(masthead="Example", preheader="Try this", photo="https://example.org/photo.jpg",
@@ -158,7 +187,16 @@ class Programs(unittest.TestCase):
         self.assertIn("&lt;script&gt;",get(False).text)
         self.send("transition",i,target="Review")
         self.send("idea",i,data=dict(data,checked=True))
+        self.send("transition",i,target="Approved",code=409)
+        self.assertIn("Preview only",get(False).text)
+        configure(page)
+        self.assertIn(page,get(False).text)
         self.send("transition",i,target="Approved")
+        configure("https://example.org/preferences/different")
+        self.assertEqual(get().status_code,409)
+        self.send("transition",i,target="Scheduled",code=409)
+        configure(page)
+        self.send("transition",i,target="Scheduled")
         for site in ("cross-site","same-origin"):
             denied=self.client.get(self.url+"/issue",params=dict(key=i,revision=self.v,draft=True),
                                    headers={"sec-fetch-site":site})
@@ -169,7 +207,10 @@ class Programs(unittest.TestCase):
         self.assertIsNone(msg["To"])
         self.assertEqual(msg["X-Unsent"],"1")
         for kind in ("plain","html"):
-            self.assertIn("https://example.org/map",msg.get_body((kind,)).get_content())
+            content = msg.get_body((kind,)).get_content()
+            self.assertIn("https://example.org/map",content)
+            self.assertEqual(content.count(page),1)
+            self.assertIn("Manage subscriptions",content)
         self.core.ctx["tenant_id"]=99
         self.assertEqual(get().status_code,404)
 
