@@ -50,8 +50,15 @@ def check_envelope(msg, *, handoff=True):
         raise ValueError("A blind-copy destination is required before sending.")
 
 
-def render(subject, issue, day):
+def render(subject, issue, day, *, preferences=None):
     safe = escape
+    help_text = "For help, contact your organization through its usual membership channel."
+    if preferences:
+        html_preferences = (f'<a style="color:#fff;display:inline-block;padding:14px 0;text-decoration:underline" '
+                            f'href="{safe(preferences)}">Manage subscriptions</a>')
+        plain_preferences = "Manage subscriptions\n" + preferences
+    else:
+        html_preferences = plain_preferences = "Preview only. Subscription management has not been verified."
     date_label = day.strftime("%d %B %Y") if day else "Member edition"
     if any(ord(c)<32 for c in subject):
         raise ValueError("Invalid subject")
@@ -79,9 +86,11 @@ def render(subject, issue, day):
     <tr><td><a href="{safe(issue.origin)}"><img alt="{safe(issue.credit)}" width="660" src="{safe(issue.photo)}" style="display:block;width:100%;max-width:660px;height:auto;border:0"></a>
     <div style="padding:10px 6%;font:14px/1.45 Arial"><a style="color:#355463" href="{safe(issue.origin)}">{safe(issue.credit)}</a></div></td></tr>
     {''.join(parts)}
-    <tr><td style="background:#102e46;color:white;padding:20px 6%;font:14px/1.5 Arial">{safe(issue.masthead)} &nbsp; / &nbsp; {date_label}<br>For subscription changes, contact your chapter through its usual membership channel.</td></tr>
+    <tr><td style="background:#102e46;color:white;padding:20px 6%;font:14px/1.5 Arial">{safe(issue.masthead)} &nbsp; / &nbsp; {date_label}<br>{html_preferences}<br>{help_text}</td></tr>
     </table></body></html>"""
-    text.append("For subscription changes, contact your chapter through its usual membership channel.")
+    text.extend([plain_preferences, help_text])
+    if not preferences:
+        return html, None
     msg = EmailMessage(policy=SMTP)
     msg["Subject"] = subject
     msg["X-Unsent"] = "1"

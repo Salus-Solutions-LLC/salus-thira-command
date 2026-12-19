@@ -18,6 +18,10 @@ The owner approved the exact freeze and a four-file development review. The bran
 
 Preserve the development parent and frozen source parent in the development merge. Keep the existing Programs and security work. The development change carries only this handoff and the three campaign safeguard files. Confirm the ancestry before publishing an immutable image. Verify its digest and release assets before a separately controlled application switch. Preserve the scheduled worker, urgent receiver, collector, access settings and all other holds during promotion and rollback. Recheck the serving revision, recovery evidence and signed-in behavior before claiming adoption.
 
+## 19 December 2026 — Newsletter subscription access
+
+Use [the approved requirement](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1547#issuecomment-7874947844) and [the implementation review](docs/program-newsletter-review.md) when resuming. Shared drafts use one public page per organization in both formats. Verify the service and suppression behavior before configuring any profile. Missing settings block approval and export. Prior editions require a fresh review. No recipient list, account service or transport is included. Keep publication, distribution and operational acceptance separate.
+
 ## 19 December 2026 — Preparedness education [SALUS-PREPAREDNESS-EDU-001]
 
 The owner directed integration across Salus. Review #1590 carries the decision, scope, approved references and startup instructions. The requirements register must reproduce the full authority catalog, including all earlier units and the new policy. Confirm equality using the governed source check before promotion. The stored format changes only how the register is represented. The policy and its indexing have no visible application effect.
