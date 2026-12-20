@@ -1,3 +1,9 @@
+## 20 December 2026 15:58 CST — Second Observation job alert
+
+Azure Monitor reported a Failed execution metric total of 2 at 14:52:13 CST and cleared the alert at 15:01:13 CST. Marc's Outlook received both notices. This is a second alert window today. No subsequent overdue notice was found. A metric total is not a count of lost reports. Wix still contained the same two records and no additional page. Neither the underlying error nor individual delivery can be determined from the metric. Preserve the records and inspect the protected job history and reconciliation evidence before closing. No resend or replay.
+
+Governed head ccfb5838e15f2e45cfb24b8da354b15bee229e41. Serving v3.312 ready. The Observation reader and Level 1A order and transfer files on frozen 372f9bd4ca2892349dbdadb1a1691e3fa88668c3 matched v3.310. No payment, acceptance, order, intake or Work chats confirmation found. No production change made.
+
 ## 20 December 2026 11:53 CST — Both Observation intake alerts resolved
 
 Outlook received the Azure Monitor overdue resolution at 10:08:58 CST for the rule that cleared at 10:08:49 CST. The failed-execution rule had separately cleared at 09:44:42. No later alert appeared in the mailbox search. Wix Forms/contact032 still had two records, dated before the alert. No replay or duplicate mail. These notices verify both alert transitions and delivery to Marc, not the underlying failure cause or per-record arrival in SalCAPA. Keep those unknown without protected job and reviewer evidence.
