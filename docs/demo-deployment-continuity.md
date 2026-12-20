@@ -1,32 +1,36 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 22:20 CST
+last_verified_at: 20 December 2026 09:53 CST
 environment: azure_development_demonstration
-deployed_release: v3.305
-deployed_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
-image_digest: sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
-deployed_at: 19 December 2026 17:25 CST
-deployment_workflow_run: 50553338450
+deployed_release: v3.307
+deployed_commit: 69677172744aaa9f7dac0bfce3d7e34beaa55935
+image_digest: sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859
+deployed_at: 19 December 2026 22:22 CST
+deployment_workflow_run: 50580205096
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.305
-current_stable_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
-promotion_candidate: v3.305
-promotion_candidate_image_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
-promotion_candidate_image_digest: sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
-promotion_candidate_image_published_at: 19 December 2026 15:23 CST
-promotion_candidate_image_workflow_run: 50541258106
+current_stable_release: v3.307
+current_stable_commit: 69677172744aaa9f7dac0bfce3d7e34beaa55935
+promotion_candidate: v3.307
+promotion_candidate_image_commit: 69677172744aaa9f7dac0bfce3d7e34beaa55935
+promotion_candidate_image_digest: sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859
+promotion_candidate_image_published_at: 19 December 2026 22:08 CST
+promotion_candidate_image_workflow_run: 50579014939
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.304
-genuine_blocker: v3309_source_only_verify_recovery_account_isolation_and_mobile_access_before_activation
+rollback_baseline: v3.307
+genuine_blocker: v3310_application_worker_and_faa_receipt_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 20 December 2026 — FAA reader recovery candidate v3.310
+
+The authenticated v3.307 dashboard confirmed scheduled collection after #1619. The COP withheld stale FAA reports at 15:53 UTC. Confirm all reader identities, active image and schedules before promotion. Retain the v3.307 recovery image and its private campaign support. Verify fresh timed FAA results in both views before acceptance.
 
 ## 20 December 2026 — Apple contact release candidate v3.309
 
