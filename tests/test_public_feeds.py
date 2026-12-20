@@ -56,8 +56,8 @@ class Parsers(unittest.TestCase):
             OBJECTID=1, COMMUNITY_NAME="Example", BOIL_ADVISORY_ISSUE_DATE=100000, BOIL_ADVISORY_REASON="Test"))]))
         examples["mo"] = examples["mn"] = json.dumps(dict(type="FeatureCollection", features=[
             dict(id="1", properties=dict(core_details=dict(road_names=["A"], direction="North")))]))
-        self.assertEqual(set(examples), set(pf.FEEDS))
-        self.assertEqual(len({f.discipline for f in pf.FEEDS.values()}), 7)
+        self.assertEqual(set(examples), set(pf.FEEDS) - set(pf.RESEARCH))
+        self.assertEqual(len({f.discipline for f in pf.FEEDS.values()}), 22)
         for key, src in examples.items():
             with self.subTest(key=key):
                 records = pf.parse(key, src.encode())
@@ -101,6 +101,59 @@ class Parsers(unittest.TestCase):
             res.iter_raw.return_value = [b"X" * (pf.LIMIT + 1)]
             with self.assertRaises(pf.Held):
                 pf.download(pf.FEEDS["faa"].url)
+
+
+    def test_research_sources(self):
+        self.assertEqual(len(pf.RESEARCH), 15)
+        self.assertEqual(len({v.url for v in pf.FEEDS.values()}), 26)
+        self.assertEqual(set(pf.RESEARCH), set(pf.GOV_FEEDS) | set(pf.REGISTER_FILTERS) | {"rail", "investigate"})
+        for key, (_, office) in pf.GOV_FEEDS.items():
+            raw = (f'<feed xmlns="http://www.w3.org/2005/Atom"><title>{office} - Activity on GOV.UK</title>'
+                   '<entry><id>1</id><title>Notice</title><updated>2026-12-01T00:00:00Z</updated></entry></feed>')
+            self.assertEqual(pf.parse(key, raw.encode())[0]["title"], "Notice")
+            with self.assertRaises(ValueError):
+                pf.parse(key, raw.replace(office, "Other").encode())
+            with self.assertRaises(DTDForbidden):
+                pf.parse(key, b'<!DOCTYPE feed>' + raw.encode())
+        for key, (agency, _) in pf.REGISTER_FILTERS.items():
+            row = dict(document_number="R-12", type="Rule", title="Draft", publication_date="2099-01-01",
+                       effective_on="2099-02-01", agencies=[{"slug": agency}])
+            def parse():
+                return pf.parse(key, json.dumps(dict(count=1, results=[row])).encode())[0]
+            first = parse()
+            self.assertIn("Scheduled", first["detail"])
+            if key == "rules":
+                self.assertIn("01-02-2099", first["detail"])
+            row["title"] = "Amendment"
+            changed = parse()
+            self.assertEqual(first["id"], changed["id"])
+            self.assertNotEqual(first["revision"], changed["revision"])
+            row.update(agencies=[], type="Proposed Rule", document_number="R-12" if agency or key == "rules" else "")
+            with self.assertRaises(ValueError):
+                parse()
+        for key in pf.RESEARCH:
+            with self.assertRaises((ValueError, KeyError, pf.ElementTree.ParseError)):
+                pf.parse(key, b'{"results":[],"count":0}' if key != "rail" else b'[]')
+
+    def test_directory_and_rail_boundaries(self):
+        agency = dict(toptier_code="001", agency_name="Department", active_fy=2026, active_fq=3)
+        raw = json.dumps(dict(results=[agency])).encode()
+        self.assertIn("001", pf.parse("investigate", raw)[0]["detail"])
+        with self.assertRaises(ValueError):
+            pf.parse("investigate", json.dumps(dict(results=[agency, agency])).encode())
+        lines = [dict(id=x, name=x, modeName=x, lineStatuses=[dict(statusSeverityDescription="Suspended")])
+                 for x in ("overground", "elizabeth-line")]
+        raw = json.dumps(lines).encode()
+        first = pf.parse("rail", raw)
+        self.assertEqual(len(first), 2)
+        restored = pf.parse("rail", raw.replace(b"Suspended", b"Good service"))
+        self.assertEqual(first[0]["id"], restored[0]["id"])
+        self.assertNotEqual(first[0]["revision"], restored[0]["revision"])
+        with self.assertRaises(ValueError):
+            pf.parse("rail", json.dumps(lines[:1]).encode())
+        lines[0]["lineStatuses"] = []
+        with self.assertRaises(ValueError):
+            pf.parse("rail", json.dumps(lines).encode())
 
 
 class Workspace(unittest.TestCase):
@@ -189,6 +242,32 @@ class Workspace(unittest.TestCase):
             self.assertEqual(row["success"],10000)
             self.assertIsNone(row["history"][0]["count"])
             self.assertFalse(self.row(8)["history"])
+
+    def test_research_rotation_and_isolation(self):
+        # Exercise actual claims, persistence, failure isolation and per-source clocks offline.
+        keys = ",".join(pf.RESEARCH)
+        with patch.dict(os.environ, SALUS_FEED_WORKER="1", SALUS_PUBLIC_FEEDS=keys), \
+                patch.object(service.time, "time", return_value=1797720000) as clock, \
+                patch.object(pf, "download", return_value=b""), patch.object(pf, "parse") as parse:
+            def sample(key, raw):
+                if key == "labor":
+                    raise ValueError("untrusted")
+                return [{"title": key, "detail": "", "published": ""}]
+            parse.side_effect = sample
+            service.run_due(self, 8)
+            parse.assert_not_called()
+            for _ in range(24):
+                service.run_due(self, 7)
+                clock.return_value += 300
+            calls = [call.args[0] for call in parse.call_args_list]
+            self.assertEqual(set(calls), set(pf.RESEARCH))
+            self.assertEqual(calls.count("rail"), 8)
+            self.assertEqual(calls.count("labor"), 1)
+            records = {r["key"]: r for r in service.dashboard(self, 7)["rows"]}
+            self.assertEqual(records["labor"]["status"], "Failed")
+            self.assertEqual(records["usgs"]["status"], "Disabled")
+            self.assertEqual(sum(r["status"] == "Retrieved" for r in records.values()), 14)
+            self.assertFalse(any(r["success"] for r in service.dashboard(self, 8)["rows"]))
 
     def test_worker_and_pause(self):
         service.run_due(self,7)

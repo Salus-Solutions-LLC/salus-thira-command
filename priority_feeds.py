@@ -1,5 +1,5 @@
 """Fixed public sources for internal review. No arbitrary URL, member input or publication."""
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import hashlib
 import json
 import time
@@ -54,6 +54,87 @@ FEEDS = {
                  "London road status, not worldwide closures", 15,
                  "https://api.tfl.gov.uk/Road"),
 }
+# Fixed Priority 2 research sources. No query is derived from a user or case.
+GOV = "https://www.gov.uk/government/organisations/"
+GOV_FEEDS = {
+    "labor": ("central-arbitration-committee", "Central Arbitration Committee"),
+    "company": ("companies-house", "Companies House"),
+    "health": ("uk-health-security-agency", "UK Health Security Agency"),
+    "building": ("building-safety-regulator", "Building Safety Regulator"),
+    "history": ("rail-accident-investigation-branch", "Rail Accident Investigation Branch"),
+}
+REGISTER = "https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10"
+REGISTER_FILTERS = {
+    "finance": ("foreign-assets-control-office", ""),
+    "marine": ("coast-guard", ""),
+    "comms": ("federal-communications-commission", ""),
+    "supply": ("", "supply chain"),
+    "reputation": ("federal-trade-commission", "deceptive"),
+    "rules": ("", ""),
+    "community": ("census-bureau", "American Community Survey"),
+    "flood": ("federal-emergency-management-agency", "flood"),
+}
+
+
+def register_url(key):
+    agency, term = REGISTER_FILTERS[key]
+    if key == "rules":
+        return (REGISTER + "&conditions%5Btype%5D%5B%5D=RULE"
+                "&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=document_number"
+                "&fields%5B%5D=publication_date&fields%5B%5D=effective_on")
+    return REGISTER + ("&conditions%5Bagencies%5D%5B%5D=" + agency if agency else "") + (
+        "&conditions%5Bterm%5D=%22" + term.replace(" ", "%20") + "%22" if term else "")
+
+
+def uk_feed(key, discipline, limit):
+    slug, office = GOV_FEEDS[key]
+    return Feed(discipline, office + " (UK)", limit + " GOV.UK · OGL v3.0.", 360, GOV + slug + ".atom")
+
+
+RESEARCH = {
+    "labor": uk_feed("labor", "Civil unrest and labor disruption",
+                     "UK labor decisions and updates. Confirm any strike and its timing locally."),
+    "company": uk_feed("company", "Corporate intelligence",
+                       "Registry updates only. Verify individual filings and amendments separately."),
+    "investigate": Feed("Investigative research", "USAspending agency directory",
+                        "US agency codes and fiscal periods for follow-up. No recipient or award matching.", 1440,
+                        "https://api.usaspending.gov/api/v2/references/toptier_agencies/"),
+    "finance": Feed("Financial intelligence", "OFAC publications",
+                    "US Federal Register notices only. Verify current listings and removals. No identity matches.",
+                    360, register_url("finance")),
+    "marine": Feed("Maritime intelligence", "US Coast Guard publications",
+                   "Federal Register updates. Confirm restrictions, dates and cancellations with local authorities.",
+                   180, register_url("marine")),
+    "rail": Feed("Rail transportation", "TfL Elizabeth line and Overground",
+                 "London line status. Confirm trips and restoration with the operator. Powered by TfL Open Data.",
+                 15, "https://api.tfl.gov.uk/Line/Mode/elizabeth-line,overground/Status"),
+    "health": uk_feed("health", "Public health intelligence",
+                      "Health publications. Check local health advice and receiving capacity independently."),
+    "comms": Feed("Internet and communications", "FCC publications",
+                  "US Federal Register updates. Carrier coverage and outages require separate confirmation.",
+                  360, register_url("comms")),
+    "supply": Feed("Supply chain intelligence", "US supply chain references",
+                   "Federal Register phrase search. Verify any actual shipment or port impact.", 360,
+                   register_url("supply")),
+    "building": uk_feed("building", "Facility intelligence",
+                        "Building safety guidance and news. Verify conditions at each site."),
+    "reputation": Feed("Reputation intelligence", "FTC references to deceptive practices",
+                       "Federal Register keyword leads only. Verify context and outcome before drawing conclusions.",
+                       360, register_url("reputation")),
+    "rules": Feed("Legal and regulatory intelligence", "US Federal Register rules",
+                  "Latest rule documents. Check the official edition, amendments and effective dates.",
+                  360, register_url("rules")),
+    "community": Feed("Community intelligence", "American Community Survey references",
+                      "US Census Bureau publications in the Federal Register. No neighborhood estimates.",
+                      1440, register_url("community")),
+    "flood": Feed("Insurance and loss intelligence", "FEMA flood references",
+                  "Federal Register flood notices can include proposals. Verify maps separately. No claims totals.",
+                  720, register_url("flood")),
+    "history": uk_feed("history", "Historical incident intelligence",
+                       "Rail investigation updates. Check report status and corrections. Historical context only."),
+}
+FEEDS.update(RESEARCH)
+
 AGENT = "SalusLibraryReadiness/1.0 (+https://salus.solutions/)"
 LIMIT = 3_000_000
 
@@ -104,6 +185,66 @@ def clean(value):
     return " ".join(str(value or "").split())[:220]
 
 
+def research_rows(key, raw):
+    """Return only issuer metadata and small text fields for administrator review."""
+    if key in GOV_FEEDS:
+        root = ElementTree.fromstring(raw, forbid_dtd=True)
+        ns = "{http://www.w3.org/2005/Atom}"
+        if root.tag != ns + "feed" or root.findtext(ns + "title") != GOV_FEEDS[key][1] + " - Activity on GOV.UK":
+            raise ValueError("Unexpected GOV.UK feed")
+        for entry in root.findall(ns + "entry"):
+            stamp = entry.findtext(ns + "updated")
+            if datetime.fromisoformat(stamp.replace("Z", "+00:00")).tzinfo is None:
+                raise ValueError("Missing publication timezone")
+            yield entry.findtext(ns + "id"), entry.findtext(ns + "title"), stamp, "GOV.UK update"
+        return
+
+    data = json.loads(raw)
+    if key == "rail":
+        modes = set()
+        for line in data:
+            modes.add(line["modeName"])
+            statuses = [clean(s["statusSeverityDescription"]) for s in line["lineStatuses"]]
+            if not statuses or not all(statuses):
+                raise ValueError("Missing rail status")
+            yield line["id"], line["name"], "", ", ".join(statuses)
+        if modes != {"elizabeth-line", "overground"}:
+            raise ValueError("Unexpected rail coverage")
+        return
+
+    rows = data["results"]
+    if not isinstance(rows, list):
+        raise ValueError("Unexpected result set")
+    if key == "investigate":
+        for row in rows:
+            code = clean(row["toptier_code"])
+            if not code or not str(row["active_fy"]).isdigit() or str(row["active_fq"]) not in {"1", "2", "3", "4"}:
+                raise ValueError("Invalid fiscal period or agency")
+            yield code, row["agency_name"], "", f"Agency {code} · FY {row['active_fy']} Q{row['active_fq']}"
+        return
+
+    agency, _ = REGISTER_FILTERS[key]
+    if len(rows) != min(10, data["count"]):
+        raise ValueError("Incomplete publication sample")
+    for row in rows:
+        if agency and not any(a.get("slug") == agency for a in row["agencies"]):
+            raise ValueError("Unexpected publisher")
+        number, kind = clean(row["document_number"]), clean(row["type"])
+        if not kind or not number:
+            raise ValueError("Missing publication metadata")
+        detail = f"{kind} · {number}"
+        if key == "rules":
+            if kind != "Rule":
+                raise ValueError("Expected rule")
+            effective = row["effective_on"]
+            detail += " · " + ("Effective " + date.fromisoformat(effective).strftime("%d-%m-%Y")
+                               if effective else "Check effective date")
+        publication = date.fromisoformat(row["publication_date"])
+        if publication > datetime.now(timezone.utc).date():
+            detail = "Scheduled publication · " + detail
+        yield number, row["title"], publication.isoformat(), detail
+
+
 def parse(key, raw):
     """Keep small plain-text samples and stable source references, never HTML or arbitrary links."""
     items = {}
@@ -118,7 +259,17 @@ def parse(key, raw):
         record["revision"] = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
         items[digest] = record
 
-    if key in ("mo", "mn", "water"):
+    if key in RESEARCH:
+        for identity, title, stamp, detail in research_rows(key, raw):
+            if not isinstance(identity, str) or not isinstance(title, str):
+                raise ValueError("Invalid research identity or title")
+            before = len(items)
+            add(identity, title, stamp, detail)
+            if len(items) == before:
+                raise ValueError("Duplicate research identity")
+        if not items:
+            raise ValueError("Empty research response")
+    elif key in ("mo", "mn", "water"):
         obj = json.loads(raw)
         if obj.get("exceededTransferLimit") or not isinstance(obj["features"], list):
             raise ValueError("Incomplete response")
