@@ -108,5 +108,69 @@ window.SalusFeeds = (() => {
     };
     await request();
   }
-  return {allowed,navigation,open,clear};
+  async function cop() {
+    clear();
+    if (currentView !== 'common_operating_picture' || !allowed() ||
+        workspaceState?.experience !== 'Salus Personnel' || workspaceState.role !== 'System Administrator') return;
+    const session = accessState, workspace = workspaceState, token = epoch;
+    const panel = document.createElement('section');
+    panel.className = 'feeds feed-cop';
+    panel.setAttribute('aria-label','Public reports for administrator review');
+    const active = () => panel.isConnected && session === accessState && workspace === workspaceState &&
+      token === epoch && currentView === 'common_operating_picture' && allowed();
+    panel.innerHTML = `<div class="feed-top"><div><div class="feed-label">Administrator review only</div>
+      <h2>Unvetted public reports</h2></div><div class="feed-tools">
+      <button type="button" data-refresh>Refresh snapshot</button>
+      <button type="button" data-manage>Manage connections</button></div></div>
+      <p>These reports have not been qualified as intelligence or alerts. Check publisher dates and confirm locally before relying on them.</p>
+      <p role="status"></p><div class="feed-grid"></div>`;
+    document.getElementById('content').append(panel);
+    panel.querySelector('[data-manage]').onclick = () => { if (active()) setView('public_feeds'); };
+    const refresh = panel.querySelector('[data-refresh]');
+    const status = panel.querySelector('[role=status]');
+    const grid = panel.querySelector('.feed-grid');
+    async function load() {
+      if (!active() || refresh.disabled) return;
+      refresh.disabled = true;
+      grid.replaceChildren();
+      status.textContent = 'Reading last saved checks…';
+      try {
+        const data = await api(endpoint);
+        if (!active()) return;
+        const usable = data.rows.filter(r => r.allowed && r.status === 'Retrieved' && !r.stale && r.success);
+        status.textContent = 'Snapshot ' + stamp(data.as_of) + ' · ' + usable.length + ' of ' +
+          data.rows.length + ' sources retrieved within the freshness limit. Missing data does not establish safety.';
+        for (const row of data.rows) {
+          const card = document.createElement('article');
+          const add = (tag, text) => {
+            const node = document.createElement(tag);
+            node.textContent = text;
+            card.append(node);
+          };
+          add('div', row.discipline);
+          add('h3', row.name);
+          add('strong', row.status + ' · Last success ' + stamp(row.success));
+          add('p', row.scope);
+          if (usable.includes(row)) {
+            if (!row.samples.length) add('p','No items returned. Check the original source.');
+            for (const item of row.samples.slice(0,3)) {
+              add('p', item.title);
+              add('small', 'Publisher date · ' + publisherDate(item.published) + (item.detail ? ' · ' + item.detail : ''));
+            }
+          } else add('p', 'Reports withheld. Check connection status.');
+          grid.append(card);
+        }
+      } catch {
+        if (active()) {
+          grid.replaceChildren();
+          status.textContent = 'Public reports unavailable. Check access and try again.';
+        }
+      } finally {
+        if (active()) refresh.disabled = false;
+      }
+    }
+    refresh.onclick = load;
+    await load();
+  }
+  return {allowed,navigation,open,clear,cop};
 })();

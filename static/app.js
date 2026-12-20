@@ -25,7 +25,7 @@ function fmtMoney(v){return new Intl.NumberFormat('en-US',{style:'currency',curr
 function fmtPackageDate(value){if(!value)return 'set in the written scope';const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);if(!match)return String(value);return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3]))));}
 function badge(v){return `<span class="badge ${String(v||'').toLowerCase()}">${esc(v)}</span>`}
 function setView(v){
-  if(currentView==='public_feeds')window.SalusFeeds?.clear();
+  window.SalusFeeds?.clear();
   if(currentView==='programs')window.SalusPrograms?.clear();
   closePublicMaps();
   window.SalusReview?.clear();
@@ -203,6 +203,7 @@ async function dashboard(){
 
   closePublicMaps();
   $('#content').innerHTML=isCop?situation:command;
+  if(isCop && window.SalusFeeds?.allowed()) void window.SalusFeeds.cop();
   if(isCop && salus) configurePublicMaps($('#content'),w,session);
   if (isCop && isProtectedMember()) {
     // Keep the final destination useful before and after a release. No issue action.
