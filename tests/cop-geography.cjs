@@ -43,6 +43,22 @@ const read=f=>fs.readFileSync(path.resolve(__dirname,'../static',f))
    assert.equal(await p.locator('.geo-pins .public').count(),1)
    await p.evaluate(()=>SalusGeography.feeds([]))
    assert.equal(await p.locator('.geo-pins .public').count(),0)
+   await p.evaluate(()=>{
+    const engagements=Array.from({length:20},(_,i)=>({title:'No location '+i}))
+    const map_remaining={engagements:[{title:'Later assignment',location:'38, -77'}]}
+    SalusGeography.mount(document.querySelector('main'),{see:{engagements},map_remaining},true,()=>ok)
+    SalusGeography.feeds([{name:'Fixture',samples:engagements,map_remaining:[
+      {title:'Later public point',public_geometry:{type:'Point',coordinates:[-97,31]}},
+      {title:'Later public unknown'}]}])
+   })
+   assert.equal(await p.locator('.geo-row').count(),43)
+   assert.equal(await p.locator('.geo-pins button').count(),2)
+   await p.getByLabel('Location status').selectOption('missing')
+   assert.equal(await p.locator('.geo-row').count(),41)
+   await p.evaluate(()=>SalusGeography.feeds([]))
+   assert.equal(await p.locator('.geo-row').count(),20)
+   await p.getByLabel('Location status').selectOption('')
+   assert.equal(await p.locator('.geo-row').count(),21)
    await p.evaluate(()=>SalusGeography.mount(document.querySelector('main'),records,false,()=>ok))
    assert.equal(await p.locator('.geo-pins button').count(),1)
    await p.evaluate(()=>{window.ok=false})

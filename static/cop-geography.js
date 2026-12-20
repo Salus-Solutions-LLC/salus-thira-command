@@ -51,7 +51,7 @@ window.SalusGeography = (() => {
       return {title:String(item.title||item.subject||item.name||item.report_type||item.trigger_type||group+' '+(item.id||'')),
         group,external,where:locate(item,staff,external),state:String(item.status||item.priority||'')};
     }
-    for(const section of [data.see,data.coordinate,data.act])
+    for(const section of [data.see,data.coordinate,data.act,data.map_remaining])
       for(const [key,items] of Object.entries(section||{}))
         if(Array.isArray(items)) for(const item of items) local.push(make(item,groups[key]||key));
     let rows=local,zoom=1,x=540,y=270,selected=null;
@@ -126,7 +126,8 @@ window.SalusGeography = (() => {
       if(!rows.includes(selected))selected=null;
       draw();
     };
-    refresh=feeds=>rebuild(feeds.flatMap(f=>(f.samples||[]).map(i=>make(i,'Unvetted · '+f.name,true))));
+    refresh=feeds=>rebuild(feeds.flatMap(f=>[...(f.samples||[]),...(f.map_remaining||[])]
+      .map(i=>make(i,'Unvetted · '+f.name,true))));
     const timer=setInterval(()=>{if(!permitted())clear()},750);
     dispose=()=>{clearInterval(timer);root.remove()};
     const [out,plus,world]=root.querySelectorAll('header button');
