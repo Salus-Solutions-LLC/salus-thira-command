@@ -1,3 +1,9 @@
+## 20 December 2026 11:53 CST — Both Observation intake alerts resolved
+
+Outlook received the Azure Monitor overdue resolution at 10:08:58 CST for the rule that cleared at 10:08:49 CST. The failed-execution rule had separately cleared at 09:44:42. No later alert appeared in the mailbox search. Wix Forms/contact032 still had two records, dated before the alert. No replay or duplicate mail. These notices verify both alert transitions and delivery to Marc, not the underlying failure cause or per-record arrival in SalCAPA. Keep those unknown without protected job and reviewer evidence.
+
+Serving v3.310 reported ready. Frozen 2e2092ddefc481ca5f4d9b1e590de468168d0f86 retained the checked order and file-transfer modules. Governed development 59599a11ea71517f8b33ed2fa01e989726386c9e. Approved Wix plan and agreement unchanged. No matching charge, order, acceptance, intake or Work chats confirmation. No production correction justified.
+
 ## 20 December 2026 09:52 CST — Observation intake alert, recovery unverified
 
 Azure Monitor messages reached Marc in Outlook. Job failure fired at 09:33:48 CST and resolved at 09:44:42. The independent overdue rule fired at 09:47:51 and no resolution was found at 09:54. A cleared five-minute failure window does not establish a clean completion in the 25-minute log window. Keep these separate. Do not resend. Forms/contact032 readback returned two records with no further page. Creation times correspond to the original 16 December test and a second Wix notification on 18 December at 03:35 CST. No new source record during this alert. Do not infer delivery into SalCAPA from email or Wix. No report contents retrieved. Verify job status, clean completion logs and the two exact source references privately with the assigned reviewer before closing. Azure job history unavailable through the current connections. No replay or new access.
