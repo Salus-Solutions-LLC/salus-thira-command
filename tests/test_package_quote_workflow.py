@@ -5,6 +5,12 @@ import subprocess
 import sys
 import textwrap
 
+import restricted_buyer_postgres
+
+
+class TestRestrictedBuyerPostgres(restricted_buyer_postgres.RestrictedBuyerPostgres):
+    """Verify the accepted Level 1A quote, read-only receipt and single-use return in package CI."""
+
 
 def test_level_one_quote_requires_review_and_exact_member_acceptance(tmp_path):
     env = os.environ.copy()
