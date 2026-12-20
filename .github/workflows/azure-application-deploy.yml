@@ -99,6 +99,19 @@ jobs:
           SOURCE_COMMIT="$(jq -r '.source_commit' "$ACTIVATION_FILE")"
           ROLLBACK_RELEASE="$(jq -r '.rollback_release' "$ACTIVATION_FILE")"
           ROLLBACK_COMMIT="$(jq -r '.rollback_commit' "$ACTIVATION_FILE")"
+          if [[ "$SOURCE_RELEASE" == "release/v3.313" || "$SOURCE_COMMIT" == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.313
+            jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
+            test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+            test "$SOURCE_COMMIT" = "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46"
+            test "$ROLLBACK_RELEASE" = release/v3.312
+            test "$ROLLBACK_COMMIT" = "372f9bd4ca2892349dbdadb1a1691e3fa88668c3"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            test "$(git rev-parse HEAD^1)" = "f7bc932b4f94835b31557651c629b30bb4b978fb"
+          fi
           if [[ "$SOURCE_RELEASE" == "release/v3.312" || "$SOURCE_COMMIT" == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3" ]]; then
             test "$SOURCE_RELEASE" = release/v3.312
             jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
@@ -337,6 +350,7 @@ jobs:
         id: deployment
         env:
           AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          MEMBERSHIP_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46' && github.token || '' }}
           RESEARCH_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && github.token || '' }}
           BOARD_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && github.token || '' }}
           AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -359,6 +373,10 @@ jobs:
           SALUS_M365_REPORT_FOLDER_ITEM_ID: ${{ vars.SALUS_M365_REPORT_FOLDER_ITEM_ID }}
         run: |
           set -euo pipefail
+          if [[ "$SOURCE_COMMIT" == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46" ]]; then
+            GH_TOKEN="$MEMBERSHIP_EVIDENCE_TOKEN" python tools/verify_membership_switch.py promote
+            exit 0
+          fi
           if [[ "$SOURCE_COMMIT" == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3" ]]; then
             GH_TOKEN="$RESEARCH_EVIDENCE_TOKEN" python tools/verify_research_switch.py promote
             exit 0
@@ -612,7 +630,7 @@ jobs:
           test "$(jq -r '.properties.configuration.scheduleTriggerConfig.cronExpression' /tmp/salcapa-knowledge-job.json)" = "*/2 * * * *"
 
       - name: Create and run isolated Microsoft 365 intake acceptance job
-        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3'
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && steps.activation.outputs.source_commit != '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46'
         id: intake_acceptance
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -680,7 +698,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Remove temporary Microsoft 365 Azure test job
-        if: always() && steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && (steps.activation.outputs.source_commit != 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e' || steps.intake_acceptance.outcome == 'success' || steps.intake_acceptance.outcome == 'failure')
+        if: always() && steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && steps.activation.outputs.source_commit != '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46' && (steps.activation.outputs.source_commit != 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e' || steps.intake_acceptance.outcome == 'success' || steps.intake_acceptance.outcome == 'failure')
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
         run: |
@@ -701,7 +719,7 @@ jobs:
             --output tsv --only-show-errors)" = "0"
 
       - name: Exercise exact-release Protection Advisor with fictional data
-        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3'
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && steps.activation.outputs.source_commit != '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46'
         env:
           EXPECTED_RELEASE: ${{ steps.activation.outputs.source_release }}
           PROTECTION_ADVISOR_BASE_URL: https://salcapa-dev-b48224.ashycoast-29444a28.southcentralus.azurecontainerapps.io
@@ -729,7 +747,7 @@ jobs:
           bash frozen-release/tools/live_public_protection_advisor_acceptance.sh
 
       - name: Promote and verify scheduled worker after application acceptance
-        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3'
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && steps.activation.outputs.source_commit != '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46'
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
@@ -872,6 +890,16 @@ jobs:
           PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
         run: bash tools/run_scoped_urgent_receiver.sh verify
 
+      - name: Verify v3.313 membership review link, preserved controls, scheduled jobs and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_membership_switch.py verify
       - name: Verify v3.312 Priority 2 research readers, preserved controls, scheduled jobs and signed-out boundaries
         if: steps.activation.outputs.source_commit == '372f9bd4ca2892349dbdadb1a1691e3fa88668c3'
         env:
@@ -948,6 +976,10 @@ jobs:
           ROLLBACK_RELEASE: ${{ steps.activation.outputs.rollback_release }}
         run: |
           set -euo pipefail
+          if [[ "$SOURCE_COMMIT" == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46" ]]; then
+            python tools/verify_membership_switch.py rollback
+            exit 0
+          fi
           if [[ "$SOURCE_COMMIT" == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3" ]]; then
             python tools/verify_research_switch.py rollback
             exit 0

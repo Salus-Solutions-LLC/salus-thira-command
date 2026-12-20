@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 20 December 2026 14:09 CST
+last_verified_at: 20 December 2026 16:31 CST
 environment: azure_development_demonstration
-deployed_release: v3.311
-deployed_commit: 3273ed57c760b08d6fd3315b7cc5c42c79116ad7
-image_digest: sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b
-deployed_at: 20 December 2026 13:05 CST
-deployment_workflow_run: 50666992815
+deployed_release: v3.312
+deployed_commit: 372f9bd4ca2892349dbdadb1a1691e3fa88668c3
+image_digest: sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e
+deployed_at: 20 December 2026 15:13 CST
+deployment_workflow_run: 50680344884
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.311
-current_stable_commit: 3273ed57c760b08d6fd3315b7cc5c42c79116ad7
-promotion_candidate: v3.312
-promotion_candidate_image_commit: 372f9bd4ca2892349dbdadb1a1691e3fa88668c3
-promotion_candidate_image_digest: sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e
-promotion_candidate_image_published_at: 20 December 2026 14:08 CST
-promotion_candidate_image_workflow_run: 50673622136
+current_stable_release: v3.312
+current_stable_commit: 372f9bd4ca2892349dbdadb1a1691e3fa88668c3
+promotion_candidate: v3.313
+promotion_candidate_image_commit: 0c732c81e8593a89cdc2a0fc63af0448c7ea5b46
+promotion_candidate_image_digest: sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23
+promotion_candidate_image_published_at: 20 December 2026 16:31 CST
+promotion_candidate_image_workflow_run: 50688692973
 promotion_candidate_image_acceptance: immutable_image_published_not_deployed
 promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.311
-genuine_blocker: v3312_application_switch_and_signed_in_acceptance_pending
+rollback_baseline: v3.312
+genuine_blocker: v3313_application_switch_and_signed_in_acceptance_pending
 ---
 
 
 # SalCAPA development demonstration continuity
 
+
+## 20 December 2026 — Board request navigation
+
+[Run 50680344884](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50680344884) verified v3.312. Keep this release for rollback and leave all four scheduled workers unchanged. Image run 50688692973 verified the v3.313 application files. Require the assigned staff login, a fresh queue and individual confirmation. Actual email delivery and the outcome in Wix remain open until a genuine request.
 
 ## 20 December 2026 — Priority 2 application and worker
 
