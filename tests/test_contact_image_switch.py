@@ -12,7 +12,7 @@ with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "tools
 def app(active=False):
     env = {"SALUS_OBSERVATION_URGENT": "enabled", "SALUS_OBSERVATION_TENANT_ID": "91",
            "SALUS_STAFF_INTERNAL_ENABLED": "1", "SALUS_DISCOVERY_CAMPAIGN_ENABLED": "1"}
-    env.update(SALUS_FEED_TENANT="91", SALUS_PUBLIC_FEEDS=switch.FEED_KEYS)
+    env.update(SALUS_FEED_WORKER="1", SALUS_FEED_TENANT="91", SALUS_PUBLIC_FEEDS=switch.FEED_KEYS)
     return {"properties": {"latestRevisionName": switch.APP + "--contacts101", "template": {"containers": [
         {"image": "candidate" if active else switch.BASE,
          "env": [{"name": k, "value": v} for k, v in env.items()]}]}}}
@@ -46,7 +46,8 @@ class ContactImageSwitch(unittest.TestCase):
             settings(trial, True)
 
     @patch.dict("os.environ", GITHUB_RUN_ID="101")
-    def test_exact_switch_and_rollback(self):
+    @patch.object(switch, "check_reader")
+    def test_exact_switch_and_rollback(self, reader):
         with patch.object(switch,"command") as invoke, patch.object(switch,"read_azure",return_value=app()) as read, \
                 patch.object(switch,"application_settings",return_value=([],{"SALUS_OBSERVATION_TENANT_ID":"91"})):
             switch.set_image("candidate",switch.BASE)
@@ -127,10 +128,54 @@ class ContactImageSwitch(unittest.TestCase):
     def test_job_inventory(self):
         import json
         rows = [{"name": switch.APP + suffix, "keys": []} for suffix in switch.SCHEDULES]
+        rows.append({"name": switch.feeds.JOB, "keys": ["SALUS_FEED_WORKER"]})
         with patch.object(switch, "command") as listing:
             listing.return_value = json.dumps(rows)
             switch.check_jobs()
-            for bad in [rows[:-1], rows + [{"name": "other", "keys": ["SALUS_FEED_WORKER"]}]]:
+            for bad in [rows[:-1], rows + [rows[-1]], rows + [{"name": "other", "keys": ["SALUS_FEED_WORKER"]}]]:
                 listing.return_value = json.dumps(bad)
                 with self.assertRaises(ValueError):
                     switch.check_jobs()
+
+    def test_worker_permission_required(self):
+        for value in ("0", None):
+            resource = app()
+            entries = resource["properties"]["template"]["containers"][0]["env"]
+            flag = next(e for e in entries if e["name"] == switch.feeds.FLAG)
+            if value is None:
+                entries.remove(flag)
+            else:
+                flag["value"] = value
+            with self.assertRaises(ValueError):
+                switch.guarded(resource)
+
+    @patch.dict("os.environ", AZURE_SUBSCRIPTION_ID="test")
+    def test_exact_reader(self):
+        import json
+        feeds = switch.feeds
+        with patch.object(feeds, "job_settings", return_value={"sample": "1"}), patch.object(feeds, "rest") as read:
+            def fixture(ctx):
+                job = feeds.spec(ctx, {"sample": "1"})
+                job["name"] = feeds.JOB
+                job["properties"]["provisioningState"] = "Succeeded"
+                self.assertEqual(ctx["tag"], "feeds-50583079700")
+                return job
+            read.side_effect = lambda ctx: json.dumps(fixture(ctx))
+            scope = {"SALUS_OBSERVATION_TENANT_ID": "91"}
+            switch.check_reader(app(), scope)
+            for field in ("owner", "image", "trigger", "retry"):
+                def changed(ctx):
+                    job = fixture(ctx)
+                    props = job["properties"]
+                    if field == "owner":
+                        job["tags"]["salusRun"] = "other"
+                    elif field == "image":
+                        props["template"]["containers"][0]["image"] = "other"
+                    elif field == "trigger":
+                        props["configuration"]["scheduleTriggerConfig"] = {}
+                    else:
+                        props["configuration"]["replicaRetryLimit"] = 1
+                    return json.dumps(job)
+                read.side_effect = changed
+                with self.assertRaises(ValueError):
+                    switch.check_reader(app(), scope)

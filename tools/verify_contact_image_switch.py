@@ -11,6 +11,7 @@ from verify_discovery_promotion_settings import (
     APP, RESOURCE_GROUP, SCHEDULES, application_settings, fingerprint, read_azure, require, scheduled_settings,
 )
 from verify_urgent_promotion_settings import normalized_application
+import activate_public_feed_schedule as feeds
 
 SOURCE = "8834be169d68f1e5d0f31d335a7a0b036102c44e"
 PREVIOUS = "69677172744aaa9f7dac0bfce3d7e34beaa55935"
@@ -18,9 +19,9 @@ REGISTRY = "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
 BASE = REGISTRY + "70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859"
 WORKER = REGISTRY + "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
 FEED_KEYS = "mo,mn,water,fcdo,faa,tube,usgs,gdacs,fda,nhc,roads"
-FEED_SETTINGS = {"SALUS_FEED_TENANT", "SALUS_PUBLIC_FEEDS"}
+FEED_SETTINGS = {"SALUS_FEED_TENANT", "SALUS_PUBLIC_FEEDS", feeds.FLAG}
 BLOCKED = {"SALUS_CONTACTS_ENABLED",
-           "SALUS_CONTACT_WORKER", "SALUS_CONTACT_ACCOUNTS", "SALUS_BOARD_MODE", "SALUS_WIX_BOARD_KEY", "SALUS_FEED_WORKER"}
+           "SALUS_CONTACT_WORKER", "SALUS_CONTACT_ACCOUNTS", "SALUS_BOARD_MODE", "SALUS_WIX_BOARD_KEY", "SALUS_CONTACT_SYNC_ENABLED"}
 HOST = "https://salcapa.salus.solutions"
 ACTIVATION = Path("deploy/azure/activations/application-dev.json")
 
@@ -68,7 +69,7 @@ def guarded(app):
     # and reviewer checks in application_settings before promotion.
     tenant = env.get("SALUS_OBSERVATION_TENANT_ID", "")
     require(re.fullmatch("[1-9][0-9]*", tenant), "Missing internal scope.")
-    settings = {"SALUS_FEED_TENANT": tenant, "SALUS_PUBLIC_FEEDS": FEED_KEYS}
+    settings = {"SALUS_FEED_TENANT": tenant, "SALUS_PUBLIC_FEEDS": FEED_KEYS, feeds.FLAG: "1"}
     actual = {k: v for k, v in env.items() if k.startswith(("SALUS_FEED_", "SALUS_PUBLIC_FEED"))}
     require(actual == settings, "Unexpected connector configuration.")
     container["env"] = [item for item in entries if item["name"] not in FEED_SETTINGS]
@@ -83,10 +84,32 @@ def check_jobs():
         "--only-show-errors", "--output", "json"))
     require({APP + suffix for suffix in SCHEDULES}.issubset({job["name"] for job in rows}),
             "Governed job inventory incomplete.")
+    require(sum(job["name"] == feeds.JOB for job in rows) == 1, "Expected one scheduled public reader.")
     for job in rows:
+        if job["name"] == feeds.JOB:
+            continue
         require("feed" not in job["name"].lower() and isinstance(job["keys"], list)
                 and not any(k.startswith(("SALUS_FEED_", "SALUS_PUBLIC_FEED")) for k in job["keys"]),
                 "Reconcile external collection before activation.")
+
+
+def check_reader(app, scope):
+    # Use only the existing read-only ownership check. Never create or switch a job.
+    sub = os.environ["AZURE_SUBSCRIPTION_ID"]
+    prefix = f"/subscriptions/{sub}/resourceGroups/{RESOURCE_GROUP}/providers/"
+    ctx = dict(tag="feeds-50583079700",
+               identity=prefix + "Microsoft.ManagedIdentity/userAssignedIdentities/" + APP + "-identity",
+               environment=prefix + "Microsoft.App/managedEnvironments/" + APP + "-aca-env",
+               url="https://management.azure.com" + prefix + "Microsoft.App/jobs/" + feeds.JOB)
+    container, = app["properties"]["template"]["containers"]
+    env = {e["name"]: e.get("value") for e in container["env"]}
+    expected = feeds.job_settings(env, scope["SALUS_OBSERVATION_TENANT_ID"])
+    props = feeds.owned(ctx, expected)
+    config = props["configuration"]
+    require(feeds.IMAGE == BASE and props["provisioningState"] == "Succeeded"
+            and config["triggerType"] == "Schedule" and config["scheduleTriggerConfig"] == feeds.TRIGGER
+            and config["replicaTimeout"] == 260 and config["replicaRetryLimit"] == 0,
+            "Unexpected public reader configuration.")
 
 
 def snapshot(image):
@@ -102,6 +125,8 @@ def snapshot(image):
         require(props["latestRevisionName"] == APP + "--contacts" + os.environ["GITHUB_RUN_ID"],
                 "Another release owns the candidate image.")
     settings, scope = application_settings(guarded(app), image)
+    check_jobs()
+    check_reader(app, scope)
     return fingerprint([settings, scheduled_settings(scope, WORKER)])
 
 
@@ -172,7 +197,8 @@ def set_image(image, before):
                 "Another revision owns the application. Stop recovery.")
         suffix += "off"
     else:
-        application_settings(cleaned, BASE)
+        _, scope = application_settings(cleaned, BASE)
+        check_reader(app, scope)
     command("az", "containerapp", "update", "--resource-group", RESOURCE_GROUP, "--name", APP,
             "--image", image, "--revision-suffix", suffix, "--only-show-errors", "--output", "none", timeout=420)
 
