@@ -133,13 +133,45 @@ def main() -> None:
         assert previous["operation"] == frozen_app["operation"] == "publish_image"
         assert previous["target_environment"] == frozen_app["target_environment"] == "dev"
         assert previous["source_release"] == "release/v3.304"
-        assert previous["source_commit"] == values["current_stable_commit"] == "55a46960f972a058be4390fa045298a4f310530e"
-        assert values["current_stable_release"] == values["deployed_release"] == "v3.304"
-        assert values["image_digest"] == "sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
-        assert values["deployment_workflow_run"] == "50522365273"
+        assert previous["source_commit"] == "55a46960f972a058be4390fa045298a4f310530e"
+        previous_digest = "sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
         assert frozen_app["source_release"] == "release/v3.305"
         assert frozen_app["source_commit"] == values["promotion_candidate_image_commit"] == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
         assert values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+        assert values["promotion_candidate_image_workflow_run"] == "50541258106"
+        assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
+        assert values["deployed_commit"] == values["current_stable_commit"]
+        if values["deployed_release"] == "v3.305":
+            # The activation describes the original switch. Its v3.304 fallback
+            # expired on verification. Future recovery must protect campaign notes.
+            publication = json.loads((activations / "image-dev.json").read_text(encoding="utf-8"))
+            assert publication["operation"] == "publish_image"
+            assert publication["target_environment"] == "dev"
+            assert publication["source_release"] == "release/" + build["current_frozen_release"]
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            application = json.loads((activations / "application-dev.json").read_text(encoding="utf-8"))
+            assert application["operation"] == "deploy_application"
+            assert application["target_environment"] == "dev"
+            assert application["activation_key"] == "salcapa-v3.305-application-0a434ac2"
+            assert application["source_release"] == frozen_app["source_release"]
+            assert application["source_commit"] == values["deployed_commit"] == frozen_app["source_commit"]
+            assert application["image_digest"] == values["promotion_candidate_image_reference"]
+            assert application["rollback_release"] == previous["source_release"]
+            assert application["rollback_commit"] == previous["source_commit"]
+            prior_image = "salcapadevb48224acr.azurecr.io/salcapa@" + previous_digest
+            assert application["previous_application_image_digest"] == application["rollback_image_digest"] == prior_image
+            assert application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            assert values["image_digest"] == values["promotion_candidate_image_digest"]
+            assert values["deployment_workflow_run"] == "50553338450"
+            assert values["deployed_at"] == "19 December 2026 17:25 CST"
+            assert values["deployment_acceptance"] == "live_runtime_readiness_accepted"
+            assert values["promotion_readiness"] == "deployed_awaiting_live_acceptance"
+            assert values["genuine_blocker"] == "v3305_signed_in_acceptance_pending"
+        else:
+            assert values["deployed_release"] == "v3.304"
+            assert values["deployed_commit"] == previous["source_commit"]
+            assert values["image_digest"] == previous_digest
+            assert values["deployment_workflow_run"] == "50522365273"
         comparison_release = frozen_app["source_release"].split("/", 1)[1]
     assert version(values["current_stable_release"]) <= version(comparison_release)
     if values["current_stable_release"] == build["current_frozen_release"]:
