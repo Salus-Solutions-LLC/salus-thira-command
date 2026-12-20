@@ -1,5 +1,44 @@
 # Public connections in SalCAPA™
 
+## Priority 2 research connectors · 20 December 2026
+
+These 15 adapters cover one research use in each Priority 2 discipline from the 19 December audit. The original 11 feeds cover seven disciplines. Eight disciplines remain with analysts. The figures below are samples from isolated, keyless requests on 20 December. They do not measure current incidents, unique entities, complete global coverage or scheduled delivery. The same notice can occur in multiple searches.
+
+| Discipline | Fixed public source | Sample | Minimum minutes | Research boundary |
+| --- | --- | ---: | ---: | --- |
+| Civil unrest and labor disruption | [Central Arbitration Committee (UK)](https://www.gov.uk/government/organisations/central-arbitration-committee.atom) | 20 | 360 | UK labor decisions and updates. Confirm any strike and its timing locally. GOV.UK · OGL v3.0. |
+| Corporate intelligence | [Companies House (UK)](https://www.gov.uk/government/organisations/companies-house.atom) | 20 | 360 | Registry updates only. Verify individual filings and amendments separately. GOV.UK · OGL v3.0. |
+| Investigative research | [USAspending agency directory](https://api.usaspending.gov/api/v2/references/toptier_agencies/) | 111 | 1440 | US agency codes and fiscal periods for follow-up. No recipient or award matching. |
+| Financial intelligence | [OFAC publications](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bagencies%5D%5B%5D=foreign-assets-control-office) | 10 | 360 | US Federal Register notices only. Verify current listings and removals. No identity matches. |
+| Maritime intelligence | [US Coast Guard publications](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bagencies%5D%5B%5D=coast-guard) | 10 | 180 | Federal Register updates. Confirm restrictions, dates and cancellations with local authorities. |
+| Rail transportation | [TfL Elizabeth line and Overground](https://api.tfl.gov.uk/Line/Mode/elizabeth-line,overground/Status) | 7 | 15 | London line status. Confirm trips and restoration with the operator. Powered by TfL Open Data. |
+| Public health intelligence | [UK Health Security Agency (UK)](https://www.gov.uk/government/organisations/uk-health-security-agency.atom) | 20 | 360 | Health publications. Check local health advice and receiving capacity independently. GOV.UK · OGL v3.0. |
+| Internet and communications | [FCC publications](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bagencies%5D%5B%5D=federal-communications-commission) | 10 | 360 | US Federal Register updates. Carrier coverage and outages require separate confirmation. |
+| Supply chain intelligence | [US supply chain references](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bterm%5D=%22supply%20chain%22) | 10 | 360 | Federal Register phrase search. Verify any actual shipment or port impact. |
+| Facility intelligence | [Building Safety Regulator (UK)](https://www.gov.uk/government/organisations/building-safety-regulator.atom) | 20 | 360 | Building safety guidance and news. Verify conditions at each site. GOV.UK · OGL v3.0. |
+| Reputation intelligence | [FTC references to deceptive practices](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bagencies%5D%5B%5D=federal-trade-commission&conditions%5Bterm%5D=%22deceptive%22) | 10 | 360 | Federal Register keyword leads only. Verify context and outcome before drawing conclusions. |
+| Legal and regulatory intelligence | [US Federal Register rules](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Btype%5D%5B%5D=RULE&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=document_number&fields%5B%5D=publication_date&fields%5B%5D=effective_on) | 10 | 360 | Latest rule documents. Check the official edition, amendments and effective dates. |
+| Community intelligence | [American Community Survey references](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bagencies%5D%5B%5D=census-bureau&conditions%5Bterm%5D=%22American%20Community%20Survey%22) | 10 | 1440 | US Census Bureau publications in the Federal Register. No neighborhood estimates. |
+| Insurance and loss intelligence | [FEMA flood references](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bagencies%5D%5B%5D=federal-emergency-management-agency&conditions%5Bterm%5D=%22flood%22) | 10 | 720 | Federal Register flood notices can include proposals. Verify maps separately. No claims totals. |
+| Historical incident intelligence | [Rail Accident Investigation Branch (UK)](https://www.gov.uk/government/organisations/rail-accident-investigation-branch.atom) | 20 | 360 | Rail investigation updates. Check report status and corrections. Historical context only. GOV.UK · OGL v3.0. |
+
+### Access and interpretation
+
+- [Federal Register API](https://www.federalregister.gov/developers/documentation/api/v1) supplies up to ten recent documents per filter. Check the document number against the official edition, corrections, effective dates and subsequent withdrawals. A future publication date is flagged. A keyword hit may appear only in the body of a document. The research panel does not establish a violation, sanction, current navigation restriction, outage, insured loss or demographic estimate.
+- [GOV.UK reuse](https://www.gov.uk/help/reuse-govuk-content) follows the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains public sector information licensed under the Open Government Licence v3.0. Retain attribution and respect third-party exclusions. The date is the activity update date. Confirm preliminary and final reports with the issuing office.
+- [USAspending](https://api.usaspending.gov/) supplies department codes and fiscal periods only. Fiscal periods are not retrieval or publication times. Check award recipients separately. Powered by [TfL Open Data](https://tfl.gov.uk/info-for/open-data-users/). Confirm routes, times and service changes before travel. No passenger or facility information is sent.
+- Use the existing administrator review panels. A retrieved snapshot can include old information. A changed title, date or detail changes the revision. Review revisions, conflicts and source omissions at the publisher. No automated subject matching, targeting, risk changes, mapping or operational alerts. Retain the existing restrictions on access, untrusted input, retries, manual checks and failed snapshots.
+
+### Controlled activation and recovery
+
+Keep the current approved list until a separate reviewed image and deployment authorize both the application and the single scheduled worker. Candidate list in registry order:
+
+`mo,mn,water,fcdo,faa,tube,usgs,gdacs,fda,nhc,roads,labor,company,investigate,finance,marine,rail,health,comms,supply,building,reputation,rules,community,flood,history`
+
+The worker keeps the original checks first and admits at most one additional research source per five-minute run. Rail has priority when due, then the least recently attempted source. At five-minute intervals the first pass can take about 105 minutes, longer after delays or failed checks. No second job, new credential or paid data service. Existing Azure compute and logs may incur charges.
+
+Before release, compare both components with their frozen sources, verify the active assignment, four schedules, limits, access boundaries and immutable rollback images. After deployment, compare scheduled receipts with the prior baseline without manual collection. Verify all 26 success times and up to three examples per source in the signed-in COP. Check both screen sizes. Record late, failed and withheld results separately. Revert both allowlists to the prior 11 and restore the owned images under the release recovery procedure if needed. Preserve existing history and concurrent changes.
+
 ## Development review • 19 December 2026
 
 Administration → Public connections is restricted to signed-in System Administrators with Highly Sensitive clearance. Only the authorized tenant and explicitly enabled sources can make requests. The screen shows the last attempt, last successful snapshot, first item date when available, count, up to 20 unvetted examples and 10 recent outcomes. Refresh status reads stored results. Check now requests one due source. Pause prevents later checks and rejects late saves. A request already sent may finish at the publisher.
