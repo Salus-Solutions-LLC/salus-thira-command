@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 20 December 2026 — Board request navigation
+
+[Run 50680344884](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50680344884) verified v3.312. Keep this release for rollback and leave all four scheduled workers unchanged. Image run 50688692973 verified the v3.313 application files. Require the assigned staff login, a fresh queue and individual confirmation. Actual email delivery and the outcome in Wix remain open until a genuine request.
+
+Keep all unrelated controls, holds and access assignments. The protected application switch requires exact approval, a verified v3.312 baseline and a single run. Verify both cache labels, the signed-in landing screen and agreement with Wix. Do not create or decide a test request.
+
 ## 20 December 2026 — Mobile Discovery Library review
 
 [Development #1646](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1646) merged at ccfb5838e15f2e45cfb24b8da354b15bee229e41. [Source review #1647](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1647) preserves the frozen v3.312 script order and carries the same application change at 0c732c81e8593a89cdc2a0fc63af0448c7ea5b46. Preserve both release branches.
