@@ -1,33 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 20 December 2026 10:36 CST
+last_verified_at: 20 December 2026 12:53 CST
 environment: azure_development_demonstration
-deployed_release: v3.309
-deployed_commit: 8834be169d68f1e5d0f31d335a7a0b036102c44e
-image_digest: sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d
-deployed_at: 20 December 2026 09:59 CST
-deployment_workflow_run: 50646991582
+deployed_release: v3.310
+deployed_commit: 2e2092ddefc481ca5f4d9b1e590de468168d0f86
+image_digest: sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e
+deployed_at: 20 December 2026 11:25 CST
+deployment_workflow_run: 50656156317
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.309
-current_stable_commit: 8834be169d68f1e5d0f31d335a7a0b036102c44e
-promotion_candidate: v3.310
-promotion_candidate_image_commit: 2e2092ddefc481ca5f4d9b1e590de468168d0f86
-promotion_candidate_image_digest: sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e
-promotion_candidate_image_published_at: 20 December 2026 10:36 CST
-promotion_candidate_image_workflow_run: 50651068611
+current_stable_release: v3.310
+current_stable_commit: 2e2092ddefc481ca5f4d9b1e590de468168d0f86
+promotion_candidate: v3.311
+promotion_candidate_image_commit: 3273ed57c760b08d6fd3315b7cc5c42c79116ad7
+promotion_candidate_image_digest: sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b
+promotion_candidate_image_published_at: 20 December 2026 12:53 CST
+promotion_candidate_image_workflow_run: 50665701501
 promotion_candidate_image_acceptance: immutable_image_published_not_deployed
 promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.309
-genuine_blocker: v3310_application_switch_and_signed_in_acceptance_pending
+rollback_baseline: v3.310
+genuine_blocker: v3311_application_switch_and_signed_in_acceptance_pending
 ---
 
 
 # SalCAPA development demonstration continuity
 
+
+## 20 December 2026 — Assigned board alerts
+
+Run 50656156317 verified v3.310. Run 50657304701 retained the same reviewer and enabled decisions. Keep v3.310 as rollback and retain all four scheduled jobs. Image run 50665701501 verified the v3.311 application. Verify the signed-in board count after the protected switch. Only the assigned reviewer may decide a genuine request. Require an exact Wix outcome before claiming the decision succeeded.
 
 ## 20 December 2026 — FAA application and timer recovery
 
