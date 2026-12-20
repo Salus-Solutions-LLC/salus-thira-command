@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 20 December 2026 — Priority 2 activation review
+
+v3.312 was frozen at 372f9bd4ca2892349dbdadb1a1691e3fa88668c3 after review #1642. [#1643](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1643) merged at 8325905cd0b23c58cbfe6ed8f2e10516549b19d1. [#1644](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1644) merged at 1f46f0119db74f45abe5f9c828226389daa73cc2. [Publication 50673622136](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50673622136) matched 31 files and published sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e. Runtime before this switch is v3.311 web and v3.310 public worker. Preserve the other three scheduled workloads, board controls and holds.
+
+Require exact approval and passing checks before one protected switch. Verify the 26 fixed identifiers in both components including the worker command. Recover only the owned revisions with their original images, command and 11 keys. Check [source intervals and limits](docs/public-connections.md) and compare stored automatic results in both administrator views without manual collection. Keep human qualification separate. Report any missing receipts and record live evidence on the activation review.
+
 ## 20 December 2026 — Priority 2 release source
 
 [Development #1641](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1641) merged at c1e7a886ea6c2b073fcfbe22070393a34ab6a410. [Comparison #1642](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1642) carries v3.312 at 372f9bd4ca2892349dbdadb1a1691e3fa88668c3 on v3.311. This ancestry record retains the development tree and links the isolated source. Preserve each frozen branch. The four reader and regression files matched. The isolated worker returned 298 records and 207 stored samples with no data visible in the second test tenant.
