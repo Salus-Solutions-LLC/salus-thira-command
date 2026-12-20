@@ -5,6 +5,7 @@ window.SalusFeeds = (() => {
   let epoch = 0;
   function clear() {
     epoch++;
+    window.SalusGeography?.feeds([]);
     document.querySelector('#content > .feeds')?.remove();
   }
   function navigation() {
@@ -133,6 +134,7 @@ window.SalusFeeds = (() => {
       if (!active() || refresh.disabled) return;
       refresh.disabled = true;
       grid.replaceChildren();
+      window.SalusGeography?.feeds([]);
       status.textContent = 'Reading last saved checks…';
       try {
         const data = await api(endpoint);
@@ -160,6 +162,7 @@ window.SalusFeeds = (() => {
           } else add('p', 'Reports withheld. Check connection status.');
           grid.append(card);
         }
+        if(active()) window.SalusGeography?.feeds(usable);
       } catch {
         if (active()) {
           grid.replaceChildren();

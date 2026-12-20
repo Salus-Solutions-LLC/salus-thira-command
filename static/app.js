@@ -97,6 +97,7 @@ let disposePublicMaps = null;
 let publicMapsModule = null;
 
 function closePublicMaps(){
+  window.SalusGeography?.clear();
   const dispose = disposePublicMaps;
   disposePublicMaps = null;
   if(dispose) dispose();
@@ -137,6 +138,7 @@ function configurePublicMaps(content, workspace, session){
     const opening = request;
     message.textContent = 'Opening public maps…';
     try{
+      if(window.SalusCopPublicMaps) publicMapsModule=Promise.resolve(window.SalusCopPublicMaps);
       if(!publicMapsModule) publicMapsModule = new Promise((resolve,reject)=>{
         const library = document.createElement('script');
         library.src = '/static/cop-public-maps.js';
@@ -203,8 +205,15 @@ async function dashboard(){
 
   closePublicMaps();
   $('#content').innerHTML=isCop?situation:command;
-  if(isCop && window.SalusFeeds?.allowed()) void window.SalusFeeds.cop();
   if(isCop && salus) configurePublicMaps($('#content'),w,session);
+  if(isCop) {
+    const permitted=()=>currentView==='common_operating_picture' && session && session===accessState &&
+      workspaceState===w && w.role===currentRole && session.role===currentRole &&
+      w.user===currentUser && session.user===currentUser && SalusHome.valid(w,session);
+    if(window.SalusGeography) SalusGeography.mount($('#content .cop-hero'),d,salus,permitted);
+    else $('#content .cop-hero')?.insertAdjacentHTML('afterend','<p role="alert">Map unavailable. Use the record list below.</p>');
+    if(window.SalusFeeds?.allowed()) void window.SalusFeeds.cop();
+  }
   if (isCop && isProtectedMember()) {
     // Keep the final destination useful before and after a release. No issue action.
     const released = see.deliverables.filter(x=>x.status==='Released');

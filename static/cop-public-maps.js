@@ -361,5 +361,22 @@ function mount(element,{authorized,viewerOrigin}={}){
  })
  return desk
 }
-window.SalusCopPublicMaps=Object.freeze({mount})
+// Resolve only an exact, unambiguous public locality. No text leaves this page.
+let cityIndex
+function cityCenter(text){
+ if(!cityIndex){
+  cityIndex=new Map()
+  for(const [name,region,country,iso,lon,lat] of aoPlaces){
+   for(const parts of [[name,region],[name,country],[name,region,country],[name,region,iso],[name,iso]]){
+    if(!parts.every(Boolean))continue
+    const k=parts.join(', ').toLowerCase()
+    const prev=cityIndex.get(k)
+    if(prev===undefined)cityIndex.set(k,[lon,lat])
+    else if(prev && (prev[0]!==lon||prev[1]!==lat))cityIndex.set(k,null)
+   }
+  }
+ }
+ return cityIndex.get(text.toLowerCase().replace(/\s*,\s*/g,', '))?.slice()||null
+}
+window.SalusCopPublicMaps=Object.freeze({mount,cityCenter})
 })(window,document)
