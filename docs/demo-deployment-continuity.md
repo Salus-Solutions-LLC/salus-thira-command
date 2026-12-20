@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 17:25 CST
+last_verified_at: 19 December 2026 22:08 CST
 environment: azure_development_demonstration
 deployed_release: v3.305
 deployed_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
@@ -11,23 +11,29 @@ deployment_workflow_run: 50553338450
 deployment_acceptance: live_runtime_readiness_accepted
 current_stable_release: v3.305
 current_stable_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
-promotion_candidate: v3.305
-promotion_candidate_image_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
-promotion_candidate_image_digest: sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
-promotion_candidate_image_published_at: 19 December 2026 15:23 CST
-promotion_candidate_image_workflow_run: 50541258106
-promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
-promotion_readiness: deployed_awaiting_live_acceptance
+promotion_candidate: v3.307
+promotion_candidate_image_commit: 69677172744aaa9f7dac0bfce3d7e34beaa55935
+promotion_candidate_image_digest: sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859
+promotion_candidate_image_published_at: 19 December 2026 22:08 CST
+promotion_candidate_image_workflow_run: 50579014939
+promotion_candidate_image_acceptance: immutable_image_published_not_deployed
+promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.305
-genuine_blocker: v3305_signed_in_acceptance_pending
+genuine_blocker: v3307_application_switch_and_signed_in_acceptance_pending
 ---
 
 
 # SalCAPA development demonstration continuity
 
+
+## 19 December 2026 — v3.307 application candidate
+
+[Image publication 50579014939](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50579014939) compared 23 files with the frozen source. Keep the verified v3.305 application as the recovery point for the initial switch. Both releases have identical campaign readers. Retain the campaign setting verified by run 50577526846, urgent receiver, contact restrictions and existing schedules. The v3.306 source is part of the new image and was never the recovery baseline.
+
+Require exact approval and a protected deployment receipt. Check all eleven fixed sources from the authorized workspace and compare dated results with the COP. Keep signed-in acceptance open until verified. Preserve restricted history and use a separate review for any recovery after the initial switch.
 
 ## 19 December 2026 — Verified v3.305 development deployment
 
