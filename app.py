@@ -4917,30 +4917,46 @@ def _protective_readiness_summary(conn, assessment_ids:list[int], tenant:int, *,
 @app.get('/api/salcapa/common-operating-picture')
 def salcapa_common_operating_picture(request:Request):
     require(request,'read'); tid=tenant_id(request); ids=accessible_assessment_ids(request); member_safe=protected_member_request(request) or role(request)=='Auditor'; conn=db()
+    map_remaining={}
+    def page(layer, query, values):
+        # Use one ordered, permission-filtered cursor. Keep the original 20 detailed
+        # rows. Later rows need only a display label, state and permitted location.
+        fields = ('id','title','trigger_type','report_type','status')
+        if layer == 'engagements' and not member_safe:
+            fields += ('location',)
+        for position, row in enumerate(conn.execute(query, values)):
+            if position < 20:
+                yield row
+            else:
+                keys = row.keys()
+                map_remaining.setdefault(layer, []).append({k:row[k] for k in fields if k in keys})
+
     if ids:
         marks=','.join('?'*len(ids)); params=tuple(ids)
-        trigger_rows=[dict(r) for r in conn.execute(f"SELECT * FROM reassessment_triggers WHERE assessment_id IN ({marks}) AND status<>'Resolved' ORDER BY CASE severity WHEN 'Critical' THEN 1 WHEN 'High' THEN 2 ELSE 3 END,id DESC LIMIT 20",params)]
+        trigger_rows=[dict(r) for r in page("alerts", f"SELECT * FROM reassessment_triggers WHERE assessment_id IN ({marks}) AND status<>'Resolved' ORDER BY CASE severity WHEN 'Critical' THEN 1 WHEN 'High' THEN 2 ELSE 3 END,id DESC",params)]
         stale=conn.execute(f"SELECT COUNT(*) c FROM evidence WHERE assessment_id IN ({marks}) AND lifecycle_status='Stale'",params).fetchone()['c']
-        risk_rows=[dict(r) for r in conn.execute(f"SELECT * FROM accepted_risks WHERE assessment_id IN ({marks}) AND status IN ('Active','Under Review') ORDER BY review_date,id DESC LIMIT 20",params)]
-        report_rows=[dict(r) for r in conn.execute(f"SELECT id,assessment_id,assessment_version,report_type,status,released_at,snapshot_sha256 FROM report_versions WHERE tenant_id=? AND assessment_id IN ({marks}) AND status='Released' ORDER BY released_at DESC,id DESC LIMIT 20",(tid,)+params)]
+        risk_rows=[dict(r) for r in page("accepted_risks", f"SELECT * FROM accepted_risks WHERE assessment_id IN ({marks}) AND status IN ('Active','Under Review') ORDER BY review_date,id DESC",params)]
+        report_rows=[dict(r) for r in page("deliverables", f"SELECT id,assessment_id,assessment_version,report_type,status,released_at,snapshot_sha256 FROM report_versions WHERE tenant_id=? AND assessment_id IN ({marks}) AND status='Released' ORDER BY released_at DESC,id DESC",(tid,)+params)]
     else: trigger_rows=[]; risk_rows=[]; report_rows=[]; stale=0
     open_triggers=[{'id':r['id'],'assessment_id':r['assessment_id'],'title':r['trigger_type'],'priority':r['severity'],'status':r['status'],'due_at':r['due_date'],'updated_at':r['updated_at']} for r in trigger_rows]
     risks=[{'id':r['id'],'assessment_id':r['assessment_id'],'title':r['title'],'residual_exposure':r['residual_exposure'],'owner':r['owner'],'status':r['status'],'review_date':r['review_date'],'review_lifecycle_status':r['review_lifecycle_status'],'updated_at':r['updated_at']} for r in risk_rows]
     if member_safe:
         if ids:
-            intel=[dict(r) for r in conn.execute(f"SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') AND (assessment_id IS NULL OR assessment_id IN ({marks})) ORDER BY id DESC LIMIT 20",(tid,)+params)]
-            ops=[dict(r) for r in conn.execute(f"SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({marks})) ORDER BY id DESC LIMIT 20",(tid,)+params)]
-            engagements=[dict(r) for r in conn.execute(f"SELECT id,assessment_id,title,service_type,planned_start,planned_end,member_status_summary,status,updated_at FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({marks}) ORDER BY id DESC LIMIT 20",(tid,)+params)]
+            intel=[dict(r) for r in page("intelligence", f"SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') AND (assessment_id IS NULL OR assessment_id IN ({marks})) ORDER BY id DESC",(tid,)+params)]
+            ops=[dict(r) for r in page("operations", f"SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({marks})) ORDER BY id DESC",(tid,)+params)]
+            engagements=[dict(r) for r in page("engagements", f"SELECT id,assessment_id,title,service_type,planned_start,planned_end,member_status_summary,status,updated_at FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({marks}) ORDER BY id DESC",(tid,)+params)]
         else:
-            intel=[dict(r) for r in conn.execute("SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND assessment_id IS NULL AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC LIMIT 20",(tid,))]
-            ops=[dict(r) for r in conn.execute("SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND assessment_id IS NULL ORDER BY id DESC LIMIT 20",(tid,))]
+            intel=[dict(r) for r in page("intelligence", "SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND assessment_id IS NULL AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC",(tid,))]
+            ops=[dict(r) for r in page("operations", "SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND assessment_id IS NULL ORDER BY id DESC",(tid,))]
             engagements=[]
     else:
-        intel=[_observation_route_summary(r) for r in conn.execute("SELECT * FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC LIMIT 20",(tid,))]
         eligible = ','.join('?' * len(ids)) or 'NULL'
         args = (tid, *ids)
-        ops=[_observation_route_summary(r) for r in conn.execute(f"SELECT * FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({eligible})) ORDER BY id DESC LIMIT 20",args)]
-        engagements=[dict(r) for r in conn.execute(f"SELECT * FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({eligible}) ORDER BY id DESC LIMIT 20",args)]
+        intel=[_observation_route_summary(r) for r in page("intelligence",
+            f"SELECT * FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') "
+            f"AND (assessment_id IS NULL OR assessment_id IN ({eligible})) ORDER BY id DESC",args)]
+        ops=[_observation_route_summary(r) for r in page("operations", f"SELECT * FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({eligible})) ORDER BY id DESC",args)]
+        engagements=[dict(r) for r in page("engagements", f"SELECT * FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({eligible}) ORDER BY id DESC",args)]
     observations=[]
     member_display={}
     if protected_member_request(request):
@@ -4957,14 +4973,14 @@ def salcapa_common_operating_picture(request:Request):
             created_at,updated_at FROM observations WHERE tenant_id=? AND intake_type='Authenticated'"""
         p=[tid]
         if role(request)=='Contributor': sql+=' AND created_by=?'; p.append(actor(request))
-        observations=[dict(r) for r in conn.execute(sql+' ORDER BY id DESC LIMIT 20',tuple(p))]
+        observations=[dict(r) for r in page("observations", sql+' ORDER BY id DESC',tuple(p))]
     decisions=_list_cop_decisions(conn,request); threads=_list_cop_threads(conn,request)
     readiness=_protective_readiness_summary(
         conn,ids,tid,visible_threads=threads if protected_member_request(request) else None)
     conn.close()
     pending=sum(1 for item in decisions if item['status']=='Awaiting Decision')
     active_operations=sum(1 for item in ops if item['status'] in {'Requested','Authorized','In Progress'})
-    return {'workspace':salcapa_workspace_contract(request),'protective_readiness':readiness,'metrics':{'qualified_intelligence':len(intel),'priority_actions':len(open_triggers),'pending_member_decisions':pending,'active_operations':active_operations,'stale_evidence':stale,'active_accepted_risks':len(risks)},'see':{**member_display,'intelligence':intel,'alerts':open_triggers,'accepted_risks':risks,'operations':ops,'engagements':engagements,'deliverables':report_rows,'observations':observations},'coordinate':{'threads':threads},'act':{'decision_requests':decisions},'attention':{'intelligence':intel,'reassessment':open_triggers,'operations':ops}}
+    return {'map_remaining':map_remaining,'workspace':salcapa_workspace_contract(request),'protective_readiness':readiness,'metrics':{'qualified_intelligence':len(intel),'priority_actions':len(open_triggers),'pending_member_decisions':pending,'active_operations':active_operations,'stale_evidence':stale,'active_accepted_risks':len(risks)},'see':{**member_display,'intelligence':intel,'alerts':open_triggers,'accepted_risks':risks,'operations':ops,'engagements':engagements,'deliverables':report_rows,'observations':observations},'coordinate':{'threads':threads},'act':{'decision_requests':decisions},'attention':{'intelligence':intel,'reassessment':open_triggers,'operations':ops}}
 
 @app.post('/api/salcapa/coordination/threads')
 def create_cop_thread(p:CopThreadIn,request:Request):

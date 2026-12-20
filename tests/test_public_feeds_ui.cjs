@@ -4,7 +4,7 @@ const {execFileSync}=require('node:child_process');
 const inventory = JSON.parse(execFileSync(process.env.PYTHON || 'python', ['-c',
   'from priority_feeds import FEEDS;import json;print(json.dumps([dict(key=k,**v._asdict()) for k,v in FEEDS.items()]))']));
 const rows = inventory.map((f,i)=>({...f,allowed:i!==2,status:['Retrieved','Failed','Disabled'][i]||'Retrieved',
-  count:1,attempt:i===2?0:1797721200,success:i===2?0:1797720000,
+  count:1,attempt:i===2?0:1797721200,success:i===2?0:1797721200,
   history:i===2?[]:[{when:1797721200,count:1}],due:f.key==='usgs',paused:false,revision:1,
   error:i===1?'Publisher restriction':'',samples:i===2?[]:[{title:'<img src=x>synthetic',detail:'Review',published:'2026-12-19T21:30:00Z'}]}));
 (async()=>{
@@ -82,6 +82,16 @@ const rows = inventory.map((f,i)=>({...f,allowed:i!==2,status:['Retrieved','Fail
     await SalusFeeds.cop();
   });
   assert.equal(await page.locator('.feed-cop article').count(),0);
+  await page.evaluate(async()=>{
+    window.SalusGeography={feeds:records=>window.shown=records.length};
+    window.api=async()=>({as_of:1000,rows:[{allowed:true,name:'Sample',minutes:1,
+      count:25,samples:[],success:881,status:'Retrieved'}]});
+    await SalusFeeds.cop();
+  });
+  assert.equal(await page.evaluate(()=>shown),1);
+  assert.match(await page.locator('.feed-cop [role=status]').innerText(),/25 reports lack/);
+  await page.waitForFunction(()=>shown===0,null,{timeout:3500});
+  assert.match(await page.locator('.feed-cop article').innerText(),/Overdue/);
   await page.evaluate(async()=>{
     window.api=()=>new Promise(resolve=>window.finishFeed=resolve);
     const pending=SalusFeeds.cop();

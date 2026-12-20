@@ -30,6 +30,8 @@ genuine_blocker: v3311_geographic_verification_pending
 
 ## 20 December 2026 — Geographic COP candidate v3.311
 
+Verify records beyond the 20 detailed rows, incomplete earlier snapshots, assignment changes and expiry. A successful workflow alone cannot verify the serving application or scheduled reader.
+
 Preserve the frozen FAA repair. The last verified application is v3.309 from #1622. Recheck the serving application and the scheduled reader before approval. Require separate verification of the geographic view, current feed geometry, public references and role isolation. No embedded provider grant or location disclosure is included.
 
 ## 20 December 2026 — FAA reader recovery candidate v3.310
