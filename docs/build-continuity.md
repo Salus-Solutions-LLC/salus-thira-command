@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 20 December 2026 09:53 CST
-current_frozen_release: v3.309
-current_frozen_commit: 8834be169d68f1e5d0f31d335a7a0b036102c44e
+last_verified_at: 20 December 2026 10:16 CST
+current_frozen_release: v3.310
+current_frozen_commit: 2e2092ddefc481ca5f4d9b1e590de468168d0f86
 active_development_branch: development/salcapa-platform
-current_development_head: e22ab0b05501342c0019a6b580e5bbeb8dd6462a
+current_development_head: 5961de7d802b414a1a576c7916ab9b17351f2a43
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3310_faa_recovery
-last_completed_increment: v3309_apple_contact_source_frozen
-candidate_release: v3.310
+active_increment: v3311_cop_geography
+last_completed_increment: v3310_faa_source_frozen
+candidate_release: v3.311
 validation_pr: pending
-validation_branch: candidate/v3310-faa-recovery
-validation_base: release/v3.309
+validation_branch: candidate/v3311-cop-geography
+validation_base: release/v3.310
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,18 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3309_held_separately_pending_v3310_review_image_publication_application_and_worker_verification_pending
+genuine_blockers: v3310_held_separately_pending_v3311_review_image_and_deployment_pending
 next_authorized_step: test_isolated_source_and_review_without_deployment
-deployed_demo_release: v3.307
-deployed_demo_state: v3307_live_faa_withheld
+deployed_demo_release: v3.309
+deployed_demo_state: v3309_live_v3310_source_frozen
 ---
 
 
 # SalCAPA build continuity
+
+## 20 December 2026 — Geographic COP candidate v3.311
+
+Preserve the frozen FAA repair. The last verified application is v3.309 from #1622. Recheck the serving application and the scheduled reader before approval. Require separate verification of the geographic view, current feed geometry, public references and role isolation. No embedded provider grant or location disclosure is included.
 
 ## 20 December 2026 — FAA reader recovery candidate v3.310
 

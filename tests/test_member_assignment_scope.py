@@ -141,6 +141,29 @@ class MemberAssignmentScope(unittest.TestCase):
         self.assertEqual(stage["count"], count)
         self.assertEqual(stage["state"], "Active" if count else "No records")
 
+    def test_cop_overflow_requires_current_assignment(self):
+        self.app["AUTH_MODE"] = "session"
+        self.conn.execute("INSERT INTO users(id,tenant_id,username,role,created_at,updated_at) "
+                          "VALUES(1,1,'example','Client Executive','','')")
+        user = _request("Client Executive", 1)
+        for _ in range(23):
+            self.conn.execute("INSERT INTO report_versions(tenant_id,assessment_id,assessment_version,status,"
+                              "snapshot_json,snapshot_sha256,created_by,created_at) "
+                              "SELECT tenant_id,id,1,'Released','{}','private','Example','' FROM assessments")
+        for aid in [11, 12]:
+            self._assign([aid])
+            home = self.app["salcapa_common_operating_picture"](user)
+            front = home["see"]["deliverables"]
+            extra = home["map_remaining"]["deliverables"]
+            self.assertEqual((len(front),len(extra)), (20,4))
+            expected = {r[0] for r in self.conn.execute(
+                "SELECT id FROM report_versions WHERE assessment_id=?",(aid,))}
+            self.assertEqual({r["id"] for r in front+extra},expected)
+            for record in extra:
+                self.assertEqual(set(record),{"id","status","report_type"})
+        self._assign([])
+        self.assertFalse(self.app["salcapa_common_operating_picture"](user)["map_remaining"])
+
     def _exercise(self, role, member):
         self.conn.execute("INSERT INTO users(id,tenant_id,username,role,created_at,updated_at) "
                           "VALUES(1,1,'example',?,'','')", (role,))
