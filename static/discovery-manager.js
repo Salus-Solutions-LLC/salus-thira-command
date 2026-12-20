@@ -1,10 +1,11 @@
 window.SalusDiscovery = (function(){
   "use strict";
-  let generation=0;
+  let generation=0,cleanupBoards=()=>{};
   const labels={public:"Wix reference",suggestion:"Suggestion",draft:"Draft",review:"In review",ready:"Ready for Wix",archived:"Archived draft"};
   const kinds=["Video","Photo","Document","Map","Audio","Article","Other"];
   function allowed(){return !isProtectedMember()&&currentRole==="System Administrator"&&accessState?.role===currentRole&&accessState?.auth_mode==="oidc"&&accessState?.clearance==="Highly Sensitive"}
   function navigation(){
+    if(!allowed()||currentView!=="discovery")cleanupBoards();
     const item=document.querySelector('#nav [data-view="discovery"]');
     if(!allowed()&&currentView==="discovery"){generation++;document.getElementById('content')?.replaceChildren()}
     if(!item)return;
@@ -12,6 +13,7 @@ window.SalusDiscovery = (function(){
     item.style.display=item.hidden?"none":"";
   }
   async function open(){
+    cleanupBoards();
     const root=document.getElementById('content'),token=++generation,session=accessState;
     const active=()=>generation===token&&currentView==="discovery"&&session===accessState&&allowed();
     root.replaceChildren();
@@ -22,6 +24,8 @@ window.SalusDiscovery = (function(){
     const button=(a,title,primary=false)=>`<button type="button" data-dl="${esc(a)}" class="${primary?"dlPrimary":""}">${a==="new"||a==="add"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>':""}${esc(title)}</button>`;
     const mark=s=>`<span class="dlTag dl-${s}">${labels[s]}</span>`;
     let rows=[],row,mode="read",history=[],filter="",query="",busy=false,dirty=false,newIdea=false;
+    let boardEnabled=false,queue=null,loading=false,expanded=false,deciding=false,timer=null,boardSeq=0,boardMessage="";
+    const offline="Wix is unavailable. Request counts are unknown.";
     let campaign,campaignEnabled=false,view=0,intent=0;
     // Re-selecting a topic can produce the same object and mode. Only the latest
     // navigation may replace the current view, and never after a new edit.
@@ -39,6 +43,7 @@ window.SalusDiscovery = (function(){
     const note=(msg,warn=false)=>{if(!active())return;const n=get("msg");if(n){n.textContent=msg;n.classList.toggle("dlWarning",warn);if(warn)n.scrollIntoView({block:"nearest"})}};
     function error(e){
       if(!active())return;
+      if(timer&&[401,403].includes(e.status))stopBoards();
       if([401,403].includes(e.status)){generation++;root.replaceChildren();root.textContent="Access ended. Sign in again to continue.";return}
       let msg="Unable to confirm the change. Reload before trying again.";
       try{const d=JSON.parse(e.message).detail;if(typeof d==="string")msg=d;else if(e.status===422)msg="Check the required fields and public HTTPS links."}catch{}
@@ -160,11 +165,110 @@ window.SalusDiscovery = (function(){
       }
       await save("campaign",{campaign:{operation,step,fields,reason}});
     }
+    function boardPanel(){
+      if(!boardEnabled || window.discoveryPreview || !active() || document.hidden)return;
+      const box=get("boards");
+      if(!box)return;
+      let count=0,missing=0;
+      const choices=[];
+      const lines=(queue?.boards||[]).map(item=>{
+        if(!Array.isArray(item.requests)){missing++;return '<li class="dlWarning">'+esc(item.title)+' · Unable to check Wix</li>'}
+        count+=item.requests.length;
+        return item.requests.map(request=>{
+          const n=choices.push({item,request})-1;
+          const actions=queue.review&&request.ticket
+            ? '<div class="dlLine">'+button("allow:"+n,"Approve",true)+button("deny:"+n,"Decline")+'</div>'
+            : '<small>'+(queue.review?'Check the previous decision in Wix':'Review only')+'</small>';
+          return '<li><div><strong>'+esc(item.title)+'</strong><br><small>Wix member ID · '+esc(request.member)+'</small></div>'+actions+'</li>';
+        }).join("");
+      }).join("");
+      const label=!queue?"Awaiting Wix":missing===17?"No boards verified":
+        (missing?"At least ":"")+count+" pending · "+(queue.boards.length-missing)+" of 17 boards checked";
+      box.innerHTML='<div class="dlHeader"><h2>Board membership</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
+        button("sync","Refresh")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
+        (loading?" · Checking…":"")+'</div><div class="dlWarning" role="status">'+esc(boardMessage)+'</div>'+
+        (expanded?'<p class="dlFine">Confirm the member ID before deciding. Each decision applies only to the named board.</p><ul>'+lines+'</ul>':'');
+      box.querySelectorAll("button").forEach(b=>{
+        const [a,k]=b.dataset.dl.split(":");
+        b.disabled=deciding||loading&&a!=="queue";
+        if(a==="allow"||a==="deny"){
+          const choice=choices[Number(k)];
+          b.setAttribute("aria-label",(a==="allow"?"Approve ":"Decline ")+choice.item.title+" for "+choice.request.member);
+          b.onclick=e=>{e.stopPropagation();decide(choice,a==="allow"?"approve":"reject")};
+        }else b.onclick=e=>{
+          e.stopPropagation();
+          if(a==="queue"){expanded=!expanded;boardPanel()}else pull();
+        };
+      });
+    }
+    function stopBoards(){
+      clearInterval(timer);timer=null;boardSeq++;queue=null;loading=false;
+      document.removeEventListener("visibilitychange",visibility);
+      window.removeEventListener("pagehide",hide);
+      window.removeEventListener("pageshow",visibility);
+      if(generation===token)get("boards")?.replaceChildren();
+    }
+    function hide(){
+      boardSeq++;queue=null;loading=false;expanded=false;boardMessage="";
+      get("boards")?.replaceChildren();
+    }
+    function visibility(){
+      if(!active()||!boardEnabled)return stopBoards();
+      if(document.hidden)hide();else pull();
+    }
+    async function pull(){
+      if(!active()||!boardEnabled||document.hidden||deciding||loading)return;
+      loading=true;
+      const seq=++boardSeq;
+      boardPanel();
+      try{
+        const data=await api(endpoint+"/board-requests/sync",{method:"POST",body:"{}",cache:"no-store"});
+        if(seq!==boardSeq||!active()||document.hidden)return;
+        if(data?.boards?.length!==17)throw Error();
+        queue=data;
+        if(boardMessage===offline)boardMessage="";
+      }catch(e){
+        if(seq!==boardSeq||!active())return;
+        queue=null;boardMessage=offline;
+        if([401,403].includes(e.status)){stopBoards();error(e)}
+      }finally{
+        if(seq===boardSeq){loading=false;boardPanel()}
+      }
+    }
+    async function decide({item,request},decision){
+      if(!active()||document.hidden||deciding||loading||!queue?.review||!request.ticket||
+          !queue.boards.includes(item)||!item.requests.includes(request))return;
+      const question=(decision==="approve"?"Approve":"Decline")+" membership for this board only?\n\n"+item.title+"\nWix member ID · "+request.member;
+      if(!confirm(question)||!active()||document.hidden||!queue?.boards.includes(item))return;
+      deciding=true;boardMessage="Confirming with Wix…";boardPanel();
+      try{
+        const reply=await api(endpoint+"/board-requests/decide",{method:"POST",cache:"no-store",
+          body:JSON.stringify({topic:item.topic,member:request.member,ticket:request.ticket,decision})});
+        if(reply.topic!==item.topic||reply.status!==(decision==="approve"?"APPROVED":"REJECTED"))throw Error();
+        boardMessage=(decision==="approve"?"Approved":"Declined")+" · "+item.title+" · Confirmed by Wix";
+      }catch(e){
+        if([401,403].includes(e.status)){stopBoards();error(e);return}
+        boardMessage=e.status===409?"Request changed. Review the current queue.":"Decision unconfirmed. Check Wix before acting again.";
+      }finally{
+        queue=null;deciding=false;
+        if(active()&&!document.hidden)await pull();
+      }
+    }
+    function startBoards(){
+      if(!boardEnabled||window.discoveryPreview||timer)return;
+      document.addEventListener("visibilitychange",visibility);
+      window.addEventListener("pagehide",hide);
+      window.addEventListener("pageshow",visibility);
+      timer=setInterval(()=>{if(!active())stopBoards();else pull()},60000);
+      cleanupBoards=stopBoards;
+      pull();
+    }
     function draw(message="",focus=false){
       if(!active())return;
       root.innerHTML=`<div class="dlDesk"><div class="dlHeader"><div><h1>Discovery Library</h1><p>Flywheel · SalCAPA™ staff view</p></div>
         <div class="dlLine">${button("suggest","Record suggestion")}${button("new","Add topic",true)}</div></div>
-        <div class="dlNotice"><div><strong>Private workspace</strong> · ${window.discoveryPreview?"Test with public examples only. Saves stay on this computer.":"Drafts stay in SalCAPA™."} Wix and board access stay unchanged.</div>${button("reload","Reload")}</div>
+        <div class="dlNotice"><div><strong>Private workspace</strong> · ${window.discoveryPreview?"Test with public examples only. Saves stay on this computer.":"Drafts stay in SalCAPA™."} ${boardEnabled?"Editing a topic never grants membership.":"Wix and board access stay unchanged."}</div>${button("reload","Reload")}</div>
+        ${boardEnabled?'<section class="dlBoard" id="dl-boards" aria-label="Private board membership"></section>':""}
         <div id="dl-msg" role="status" aria-live="polite">${esc(message)}</div>
         <div class="dlGrid"><div class="dlRail"><h2>Library topics</h2><label>Search<input id="dl-search" type="search" placeholder="Topics or resources" value="${esc(query)}"></label>
         <label>Stage<select id="dl-filter"><option value="">All topics (${rows.length})</option>${Object.entries(labels).map(([v,l])=>`<option value="${v}" ${v===filter?"selected":""}>${l} (${rows.filter(t=>t.status===v).length})</option>`).join("")}</select></label>
@@ -182,6 +286,7 @@ window.SalusDiscovery = (function(){
         get("form").onsubmit=submit;
       }
       root.querySelector(".dlDesk").onclick=act;
+      boardPanel();
       if(focus){get("title").focus({preventScroll:true});if(innerWidth<800)get("title").scrollIntoView({block:"start"})}
     }
     function clearChecks(){root.querySelectorAll(".dlChecks input").forEach(x=>x.checked=false)}
@@ -191,10 +296,13 @@ window.SalusDiscovery = (function(){
       rows=result.topics;
       // Old servers and disabled deployments omit the capability.
       campaignEnabled=result.campaign_enabled===true;
+      boardEnabled=result.board_requests_enabled===true&&!window.discoveryPreview;
+      if(!boardEnabled&&timer)stopBoards();
       row=rows.find(r=>r.key===key)||rows[0];
       mode="read";dirty=false;newIdea=false;history=[];
       if(campaignEnabled&&keepCampaign&&row?.key===key)return openCampaign(message);
       draw(message,!!key);
+      startBoards();
     }
     async function save(action,extra={}){
       if(!active()||busy)return;
@@ -227,7 +335,7 @@ window.SalusDiscovery = (function(){
       await save(newIdea?"suggestion":"save",{content});
     }
     async function act(e){
-      const b=e.target.closest("[data-dl]");if(!b||busy||!active())return;
+      const b=e.target.closest("[data-dl]");if(!b||busy||deciding||!active())return;
       const [a,k]=b.dataset.dl.split(":");
       if(a==="wheel"){
         view=Number(k);
