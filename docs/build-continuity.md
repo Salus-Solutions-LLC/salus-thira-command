@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 20 December 2026 12:01 CST
-current_frozen_release: v3.310
-current_frozen_commit: 2e2092ddefc481ca5f4d9b1e590de468168d0f86
+last_verified_at: 20 December 2026 13:40 CST
+current_frozen_release: v3.311
+current_frozen_commit: 3273ed57c760b08d6fd3315b7cc5c42c79116ad7
 active_development_branch: development/salcapa-platform
-current_development_head: c429f2e4b50f36bc8313526d06a645a02fe4f375
+current_development_head: c1e7a886ea6c2b073fcfbe22070393a34ab6a410
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3311_discovery_board_alerts
-last_completed_increment: v3310_assigned_board_queue_active
-candidate_release: v3.311
+active_increment: v3312_priority_two_research
+last_completed_increment: v3311_application_switch
+candidate_release: v3.312
 validation_pr: pending
-validation_branch: candidate/v3311-board-alerts
-validation_base: release/v3.310
+validation_branch: candidate/v3312-priority-research
+validation_base: release/v3.311
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,18 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3311_exact_source_review_freeze_image_and_live_acceptance_pending
+genuine_blockers: v3312_source_approval_image_activation_and_live_receipts_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
-deployed_demo_release: v3.310
-deployed_demo_state: v3310_held_for_human_membership_decision
+deployed_demo_release: v3.311
+deployed_demo_state: v3311_web_v3310_public_worker
 ---
 
 
 # SalCAPA build continuity
+
+## 20 December 2026 — Priority 2 research feeds
+
+Compare the two Python modules and two regression suites byte for byte with [development review #1641](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1641). Preserve all four schedules, the board assignment, Observation Report transfer, staff boundaries and unrelated holds. Require separate source freeze, publication, deployment approval and automatic retrieval checks. No changes to the release branch under review.
 
 ## 20 December 2026 — Assigned Discovery Library membership alerts
 

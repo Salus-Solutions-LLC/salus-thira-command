@@ -8,7 +8,7 @@ from typing import Literal
 from fastapi import HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict
 
-from priority_feeds import FEEDS, Held, collect
+from priority_feeds import FEEDS, RESEARCH, Held, collect
 
 TABLE = """CREATE TABLE IF NOT EXISTS priority_feed_state (
  tenant_id INTEGER NOT NULL, feed_key TEXT NOT NULL, revision INTEGER NOT NULL,
@@ -111,8 +111,13 @@ def run_due(core, tid):
     """For the separately authorized periodic job. Nothing runs on web startup."""
     if os.getenv("SALUS_FEED_WORKER") != "1" or not any(permitted(tid, k) for k in FEEDS):
         return
-    for row in dashboard(core, tid)["rows"]:
-        if row["due"]:
+    rows = dashboard(core, tid)["rows"]
+    # Keep the pilot first. Admit one additional research source per five-minute
+    # tick. Prioritize the 15-minute rail feed, then the oldest attempt. A failed attempt also rotates to the back.
+    pending = [r for r in rows if r["key"] in RESEARCH and r["due"]]
+    selected = min(pending, key=lambda r: (r["key"] != "rail", r["attempt"]), default=None)
+    for row in rows:
+        if row["due"] and (row["key"] not in RESEARCH or row is selected):
             try:
                 change(core, tid, "public-feed-worker", row["key"], "check", row["revision"])
             except HTTPException as exc:
