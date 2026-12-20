@@ -4,6 +4,14 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 20 December 2026 — Private discussion board requests
+
+[Development #1610](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1610) merged at ddc95cbd18aa4a58622f30a451b68726e89b282d. Its 17 checks and all 17 post-merge jobs passed. [Source review #1612](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1612) carries the board workflow on frozen v3.307. Preserve the exact v3.308 source 9da1470e8966c22a6dae4c697a7e6f10527a5152 as a separate parent. Keep the frozen release immutable. The later Apple contacts change on development is outside this source.
+
+The queue in Administration → Discovery Library is off by default. Synthetic tests covered individual decisions on all 17 boards, tenant and reviewer restrictions, duplicate actions, ambiguous replies and narrow screens. The reconstructed application denied unassigned access in all six route and mode checks. No real membership decision or live acceptance is established.
+
+Verify the protected image, recovery point, additive migration and actual assigned reviewer before enabling access. Compare all private boards and pending counts to Wix in read mode before deciding anything. Preserve the current campaign, contact and feed controls, scheduled jobs and Observation transfer. Disable board review for rollback. Preserve audit evidence and reconcile uncertain outcomes in Wix without replay. No other release or operational hold changes.
+
 ## 19 December 2026 — Apple browser support for work contacts
 
 Continue from #1602. Keep the frozen v3.306 source unchanged. Track image publication separately under #1604. This follow-up adds iPhone and iPad photo handling and Exchange guidance to the dashboard. No mobile enrollment or source permission changes.
