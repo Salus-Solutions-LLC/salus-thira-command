@@ -15,6 +15,30 @@ import salcapa_feeds as service
 
 
 class Parsers(unittest.TestCase):
+    def test_faa_airspace_and_airports(self):
+        flow = ("<Delay_type><Name>Airspace Flow Programs</Name><Airspace_Flow_List>"
+                "<Airspace_Flow><CTL_Element>FLOW1</CTL_Element><Reason>Volume</Reason>"
+                "<FCA_StartDateTime>20261220110000</FCA_StartDateTime></Airspace_Flow>"
+                "</Airspace_Flow_List></Delay_type>")
+        closure = ("<Delay_type><Name>Airport Closures</Name><Airport_Closure_List>"
+                   "<Airport><ARPT>ABC</ARPT></Airport></Airport_Closure_List></Delay_type>")
+
+        def parse(groups):
+            return pf.parse("faa", ("<AIRPORT_STATUS_INFORMATION><Update_Time>Now</Update_Time>"
+                                    + groups + "</AIRPORT_STATUS_INFORMATION>").encode())
+
+        mixed = parse(flow + closure)
+        self.assertEqual(mixed, parse(flow) + parse(closure))
+        self.assertEqual([r["title"] for r in mixed], ["Airspace flow · FLOW1", "ABC · Airport Closures"])
+        self.assertEqual(len(parse(flow + flow + closure)), 2)
+        other = closure.replace("</Airport>", "<Reason>Different restriction</Reason></Airport>")
+        self.assertEqual(len(parse(closure + closure + other)), 2)
+        self.assertEqual(len(parse(flow + flow.replace("110000", "130000"))), 2)
+        for bad in (flow.replace("FLOW1", " "), flow.replace("CTL_Element", "Unknown"),
+                    flow.replace("Airspace Flow Programs", "Unknown"), flow.replace("Airspace_Flow_List", "Other")):
+            with self.assertRaises(ValueError):
+                parse(closure + bad)
+
     def test_all_routes(self):
         examples = {
             "fcdo": '<feed xmlns="urn:atom"><entry><id>1</id><title>Advice</title></entry></feed>',

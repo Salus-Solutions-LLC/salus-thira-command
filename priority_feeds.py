@@ -175,11 +175,30 @@ def parse(key, raw):
         if key == "faa" and root.tag == "AIRPORT_STATUS_INFORMATION" and root.findtext("Update_Time"):
             for group in root.findall("Delay_type"):
                 label = group.findtext("Name")
+                if label == "Airspace Flow Programs":
+                    # An FAA control element is not an airport. Keep this program separate.
+                    flows = group.findall("./Airspace_Flow_List/Airspace_Flow")
+                    if not flows or group.find(".//ARPT") is not None:
+                        raise ValueError("Unexpected airspace program format")
+                    for flow in flows:
+                        control = clean(flow.findtext("CTL_Element"))
+                        if not control:
+                            raise ValueError("Missing FAA control element")
+                        start = clean(flow.findtext("FCA_StartDateTime"))
+                        detail = " ".join(clean(flow.findtext(k)) for k in ("Reason", "Avg"))
+                        add("flow|" + control + "|" + start, "Airspace flow · " + control,
+                            root.findtext("Update_Time"), detail)
+                    continue
                 if not label or group.find(".//ARPT") is None:
                     raise ValueError("Unknown airport format")
                 for event in group.findall(".//ARPT/.."):
                     code = event.findtext("ARPT")
-                    add(code + "|" + label, code + " · " + label, root.findtext("Update_Time"),
+                    identity = code + "|" + label
+                    if label == "Airport Closures":
+                        # Multiple restrictions at one airport may have the same start.
+                        fields = [event.findtext(k) or "" for k in ("Reason", "Start", "Reopen")]
+                        identity += "|" + hashlib.sha256(json.dumps(fields).encode()).hexdigest()
+                    add(identity, code + " · " + label, root.findtext("Update_Time"),
                         " ".join(event.findtext(k) or "" for k in ("Reason", "Start", "Reopen")))
         elif key == "fcdo" and root.tag == "feed":
             for entry in root.findall("entry"):
