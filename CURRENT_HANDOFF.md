@@ -1,3 +1,9 @@
+## 19 December 2026 21:36 CST — Recheck evidence at enrollment
+
+Reused the session and expiry checks from 19:22. In the offline model a different checkout submission on the same synthetic paid order initially passed at redemption. Rechecking the original checkout and intake association immediately before the conditional claim held all eight cases with changed or missing evidence. The unchanged case still allowed exactly one of eight concurrent claims. Require fresh authoritative reads and the original checkout submission, consent, intake, submitter and order reference. No deployed change. Live buyer proof and actual delivery remain unknown.
+
+Development 5f33b8cfcac3f48fcdb22cd109124624d95e600f and serving v3.305 unchanged. No matching order, payment, submission, failure alert or recipient confirmation. No production correction warranted.
+
 ## 19 December 2026 19:22 CST — Recheck the session when claiming an assessment
 
 Live v3.305 reported ready. Frozen 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e app.py and Wix order and transfer files match v3.304. Development 5f33b8cfcac3f48fcdb22cd109124624d95e600f. The USD 1,495 offer and checkout agreement are unchanged. No matching payment, intake, recipient confirmation or new failure alert.
