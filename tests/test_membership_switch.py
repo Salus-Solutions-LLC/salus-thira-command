@@ -90,3 +90,41 @@ class MembershipSwitch(unittest.TestCase):
         with patch.dict(os.environ, {"GITHUB_RUN_ID": "101", "GITHUB_RUN_ATTEMPT": "2"}):
             with self.assertRaises(ValueError):
                 switch.identities()
+
+
+class PublicReadTests(unittest.TestCase):
+    def test_transient_read_rechecks_same_path_with_budget_shared_across_paths(self):
+        err = switch.subprocess.CalledProcessError(28, "curl")
+        with patch.object(switch.previous, "get", side_effect=[err, b"ok", err, b"ready", err]) as read, \
+                patch.object(switch.time, "sleep") as pause:
+            get = switch.public_reader()
+            self.assertEqual(get("/api/system/mode"), b"ok")
+            self.assertEqual(get("/health/ready"), b"ready")
+            with self.assertRaises(switch.subprocess.CalledProcessError):
+                get("/api/admin/discovery/board-requests/alert", 401)
+            self.assertEqual(pause.call_count, 2)
+            self.assertEqual([call.args for call in read.call_args_list],
+                             [("/api/system/mode", 200)] * 2 + [("/health/ready", 200)] * 2 +
+                             [("/api/admin/discovery/board-requests/alert", 401)])
+
+    def test_certificate_and_boundary_failures_never_retry(self):
+        for error in [switch.subprocess.CalledProcessError(60, "curl"), ValueError("status")]:
+            with patch.object(switch.previous, "get", side_effect=error) as read:
+                with self.assertRaises(type(error)):
+                    switch.public_reader()("/health/ready")
+                read.assert_called_once_with("/health/ready", 200)
+
+    def test_runtime_drift_stops_before_change(self):
+        import json
+        safe = dict(version="3.312", auth_mode="oidc", restore_enabled=False, level1a_purchase_available=False)
+        for field, bad in (("version", "3.311"), ("auth_mode", "prototype"),
+                           ("restore_enabled", True), ("level1a_purchase_available", True), ("ready", False)):
+            mode = dict(safe)
+            if field != "ready":
+                mode[field] = bad
+            data = [json.dumps(mode).encode(), json.dumps({"ready": field != "ready"}).encode()]
+            with self.subTest(field=field), patch.object(switch.previous, "get", side_effect=data), \
+                    patch.object(switch, "change") as change:
+                with self.assertRaises(ValueError):
+                    switch.public_checks(False)
+                change.assert_not_called()
