@@ -12,6 +12,12 @@ The queue in Administration → Discovery Library is off by default. Synthetic t
 
 Verify the protected image, recovery point, additive migration and actual assigned reviewer before enabling access. Compare all private boards and pending counts to Wix in read mode before deciding anything. Preserve the current campaign, contact and feed controls, scheduled jobs and Observation transfer. Disable board review for rollback. Preserve audit evidence and reconcile uncertain outcomes in Wix without replay. No other release or operational hold changes.
 
+## 19 December 2026 — Contact Manager image and proposed deployment
+
+PR #1617 froze source 8834be169d68f1e5d0f31d335a7a0b036102c44e. PR #1618 merged the companion record at 653db573b52e22a3b6404df29c8749c6a163e017. PR #1621 merged at 6f34b9a14bb1c4b991240c55fd29de0b8a01374d after nine successful workflows. Protected run 50582676833 verified the registry image against 30 source files. See docs/demo-deployment-continuity.md for the image and recovery references. The proposed switch requires separate authorization and runtime verification.
+
+Carry forward the original acceptance clock. Test both JPEG and PNG with known text after changing image handling. A browser test cannot establish managed phone synchronization. Before granting access, require administrator evidence of an isolated work mailbox, scoped permissions and managed devices. Verify fictional contact capture, inclusion and edits in both directions on Android and iPhone before acceptance. Preserve every existing hold.
+
 ## 19 December 2026 — Apple browser support for work contacts
 
 [Development #1605](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1605) merged at 2070da4c9e38f3cab9cf7371e5ef6f66c49b98d7. [Source review #1617](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1617) identifies 8834be169d68f1e5d0f31d335a7a0b036102c44e on immutable v3.308. The four reviewed Apple files match development. Preserve development asset labels separately from the release cache label. Recalculate the combined tree when another release advances the branch.
