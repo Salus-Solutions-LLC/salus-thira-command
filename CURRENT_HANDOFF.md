@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 19 December 2026 — Priority public connections for SalCAPA™
+
+Marc authorized production verification, development across seven priority disciplines and an administrative dashboard. The [v3.305 deployment](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50553338450) passed. A fresh signed-in session showed v3.305 while an older tab still displayed v3.304. The live administrator readiness view showed no general issue. The readiness endpoint identified dev. Neither the observed COP nor those checks established a per-source job, receipt or delivery. Keep actual production coverage unverified pending the service owner's redacted job inventory and retrieval evidence.
+
+Development candidate based on c693a00faadf2eabd8dd19b02e18e6fb6f17d21b. [Pilot scope, source counts, limits and rollback](docs/public-connections.md) cover 11 independent keyless reader checks, eight offline tests, role navigation and simulated Edge layouts at 1440 and 390 pixels against the approved UX17 pattern. Recheck refreshed release labels and separate publisher dates from retrieval time. Existing worker and Knowledge & Discovery holds are unchanged. No release, schedule, feed activation, register update, COP publication or human qualification. Next verify repository checks, exact-head approval, staging database and job controls, then separately authorized release and signed-in readback. Preserve concurrent release work.
+
 ## 19 December 2026 — Apple browser support for work contacts
 
 Continue from #1602. Keep the frozen v3.306 source unchanged. Track image publication separately under #1604. This follow-up adds iPhone and iPad photo handling and Exchange guidance to the dashboard. No mobile enrollment or source permission changes.
