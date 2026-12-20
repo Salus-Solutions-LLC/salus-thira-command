@@ -31,6 +31,7 @@ function setView(v){
   window.SalusReview?.clear();
   dismissObservationReview();
   currentView=v;
+  globalThis.SalusBoardAlert?.view(v);
   if(v!=='overview')$('#content').innerHTML='<p class="home-message" role="status">Loading…</p>';
   const buttons=[...document.querySelectorAll('#nav button')];
   buttons.forEach(b=>b.classList.toggle('active',b.dataset.view===v));
@@ -1023,6 +1024,7 @@ function renderIdentity(){
 }
 
 function showLogin(message=''){
+  globalThis.SalusBoardAlert?.stop();
   globalThis.SalusContacts?.clear();
   window.SalusPrograms?.clear();
   window.SalusFeeds?.clear();
@@ -1042,6 +1044,7 @@ function showLogin(message=''){
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
 async function logoutSession(){
+  globalThis.SalusBoardAlert?.stop();
   window.SalusPrograms?.clear();
   window.SalusFeeds?.clear();
   globalThis.SalusObservationAlert?.stop();
@@ -1221,6 +1224,7 @@ async function decideRestore(id,decision){const reason=prompt(`Document the ${de
 async function executeRestore(backupId,requestId){if(!confirm('Execute this authorized restore? A pre-restore safety backup will be created first.'))return;await api(`/api/admin/backups/${backupId}/restore?restore_request_id=${requestId}`,{method:'POST'});alert('Authorized restore completed.');location.reload();}
 
 async function initialize(){
+  globalThis.SalusBoardAlert?.stop();
   globalThis.SalusObservationAlert?.stop();
   window.SalusReview?.reset();
   if(new URLSearchParams(window.location.search).get('view')==='level1a')currentView='level1a';
@@ -1234,6 +1238,7 @@ async function initialize(){
   SalusHome.shell(currentView);
   globalThis.SalusContacts?.start();
   globalThis.SalusObservationAlert?.start();
+  globalThis.SalusBoardAlert?.start();
   try { await renderAssessmentSelector(); }
   catch { activeAssessmentId=null; }
   render();
