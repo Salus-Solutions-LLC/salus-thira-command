@@ -222,6 +222,9 @@ def register_discovery(core):
                       req.headers.get("content-type","").split(";")[0].lower()!="application/json"):
             raise HTTPException(403,"Save changes directly from SalCAPA.")
         return c
+    from salcapa_board_requests import register_boards, scoped
+    register_boards(core, authorized, catalog)
+
     def read(conn,tid,key=None):
         rows=conn.execute("""SELECT r.topic_key,r.revision,r.data_json,r.recorded_at FROM discovery_library_revisions r
             WHERE r.tenant_id=? """+("AND r.topic_key=? " if key else """AND r.revision=(SELECT MAX(b.revision)
@@ -275,6 +278,8 @@ def register_discovery(core):
             records=dict(catalog)
             for row in read(conn,ctx["tenant_id"]):records[row["key"]]=row
             result={"topics":[editorial(row) for row in records.values()]}
+            if scoped(ctx):
+                result["board_requests_enabled"] = True
             if campaign_enabled():
                 result["campaign_enabled"]=True
             return result
