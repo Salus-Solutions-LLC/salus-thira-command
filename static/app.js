@@ -118,7 +118,7 @@ function configurePublicMaps(content, workspace, session){
   if(!hero) return;
   const panel = document.createElement('details');
   panel.className = 'card progressive-panel';
-  panel.innerHTML = '<summary>Public maps · Google Earth, Street View and Esri</summary><p class="subtle">Choose a public city center. Leave private locations, routes and member details out of this tool.</p><div role="status"></div><div class="cop-public-map"></div>';
+  panel.innerHTML = '<summary>Public maps · Google Maps, Google Earth and Esri ArcGIS</summary><p class="subtle">Choose a public city center. Leave private locations, routes and member details out of this tool.</p><div role="status"></div><div class="cop-public-map"></div>';
   hero.after(panel);
   const message = panel.querySelector('[role=status]');
   const host = panel.querySelector('.cop-public-map');

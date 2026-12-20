@@ -71,6 +71,7 @@ window.SalusGeography = (() => {
       const stacks=new Map();
       for(const r of visible){
         const line=document.createElement(r.where?'button':'div');
+        if(r.where)line.type='button';
         line.className='geo-row';
         line.textContent=r.title;
         const note=document.createElement('small');
@@ -81,7 +82,13 @@ window.SalusGeography = (() => {
         const [a,b]=coords[0];
         const focus=()=>{
           if(!permitted())return clear();
-          selected=r;x=a;y=b;zoom=coords.length===1?Math.max(zoom,4):1;
+          selected=r;x=a;y=b;const xs=coords.map(t=>t[0]),ys=coords.map(t=>t[1]);
+          if(coords.length===1)zoom=Math.max(zoom,4);
+          else{
+            x=(Math.min(...xs)+Math.max(...xs))/2;
+            y=(Math.min(...ys)+Math.max(...ys))/2;
+            zoom=Math.max(1,Math.min(32,850/(Math.max(...xs)-Math.min(...xs)),425/(Math.max(...ys)-Math.min(...ys))));
+          }
           draw();
           q('.geo-row[aria-pressed=true]')?.focus({preventScroll:true});
           list.scrollTop=q('.geo-row[aria-pressed=true]')?.offsetTop||0;
