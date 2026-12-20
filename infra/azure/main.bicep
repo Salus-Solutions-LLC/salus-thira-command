@@ -69,6 +69,14 @@ param operationalBudgetUsd int = 25
 @description('Keep Level 1 quote and intake routes closed until the separately reviewed scanner release is accepted.')
 param packageCommercialWorkflowEnabled bool = false
 
+@description('Internal Salus application tenant. Zero keeps public connections disabled.')
+@minValue(0)
+param publicFeedTenant int = 0
+
+@description('Only reviewed, keyless public sources. No scheduler or publisher access on deployment.')
+@allowed(['mo', 'mn', 'water', 'fcdo', 'faa', 'tube', 'usgs', 'gdacs', 'fda', 'nhc', 'roads'])
+param publicFeedKeys array = []
+
 @description('The package file path remains off by default; only the governed Defender quarantine path may serve live OIDC intake.')
 @allowed(['off', 'defender'])
 param packageScanMode string = 'off'
@@ -504,6 +512,14 @@ resource containerApp 'Microsoft.App/containerApps@2025-01-01' = if (provisionAp
             memory: '0.5Gi'
           }
           env: [
+            {
+              name: 'SALUS_FEED_TENANT'
+              value: publicFeedTenant > 0 ? string(publicFeedTenant) : ''
+            }
+            {
+              name: 'SALUS_PUBLIC_FEEDS'
+              value: publicFeedTenant > 0 ? join(publicFeedKeys, ',') : ''
+            }
             {
               name: 'SALUS_ENV'
               value: environmentName
