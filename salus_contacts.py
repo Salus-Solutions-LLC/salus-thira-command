@@ -78,6 +78,18 @@ def write(conn, tenant, uid, rev, book, audit, action):
     return rev+1
 
 
+def printed_contact_text(report):
+    """Only the worker's printed section may supply contact details."""
+    header = '[Recognized English printed text — Derived — Unverified]'
+    metadata = '[Selected source-stored metadata — not independently verified]'
+    start, _, rest = report.partition('\n')
+    body, trailer, _ = rest.partition('\n\n[Processing limitations]\n')
+    printed = body.partition('\n\n' + metadata + '\n')[0].strip()
+    if start != header or not trailer or not printed or printed == '[Printed text not recognized]':
+        stop('No readable contact text. Try another photo or paste the details.', 422)
+    return printed[:24000]
+
+
 def extract(text):
     """Untrusted OCR/vCard input is data only. Never follow a scanned link."""
     lines = [s.strip() for s in text.splitlines() if s.strip()]
@@ -345,7 +357,11 @@ def install(app, core):
                 text = (await run_in_threadpool(_decode_image,bytes(data),'scan.'+ext,mime))[0]
             except Exception:
                 stop('Image could not be read. Paste device-recognized text or try a clearer photo.',422)
-        return response({'fields':extract(text[:24000]),'text':text[:24000]})
+        if mime == 'text/plain':
+            return response({'fields': extract(text[:24000]), 'text': text[:24000]})
+        printed = printed_contact_text(text)
+        return response({'fields': extract(printed),
+                         'text': 'Unverified text. Compare with the original photo.\n' + printed})
 
 
 def worker_audit(conn, action, entity_type, entity_id, *, user_name, tenant_override):
