@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 19 December 2026 18:33 CST
-current_frozen_release: v3.306
-current_frozen_commit: 826438ba3cb1d79d9ac36819625b15593e6869eb
+last_verified_at: 19 December 2026 21:59 CST
+current_frozen_release: v3.307
+current_frozen_commit: 69677172744aaa9f7dac0bfce3d7e34beaa55935
 active_development_branch: development/salcapa-platform
-current_development_head: 5f33b8cfcac3f48fcdb22cd109124624d95e600f
+current_development_head: ddc95cbd18aa4a58622f30a451b68726e89b282d
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3307_public_connections_source_review
-last_completed_increment: v3306_contacts_source_frozen
-candidate_release: v3.307
+active_increment: v3308_board_review_source
+last_completed_increment: v3307_public_connections_source_frozen
+candidate_release: v3.308
 validation_pr: pending
-validation_branch: candidate/v3307-public-connections
-validation_base: release/v3.306
+validation_branch: candidate/v3308-discovery-board-requests
+validation_base: release/v3.307
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,7 +21,7 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3306_held_separately_pending_v3307_exact_source_review_freeze_image_and_activation_pending
+genuine_blockers: v3307_held_separately_pending_v3308_source_review_freeze_image_recovery_migration_and_activation_pending
 next_authorized_step: test_isolated_source_and_review_without_deployment
 deployed_demo_release: v3.305
 deployed_demo_state: v3305_runtime_ready_critical_journeys_open
@@ -29,6 +29,12 @@ deployed_demo_state: v3305_runtime_ready_critical_journeys_open
 
 
 # SalCAPA build continuity
+
+## 20 December 2026 — Discovery Library board review for v3.308
+
+Carry the eight paths from [development #1610](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1610) onto frozen v3.307. Change only the two Discovery Library asset revisions in the release dashboard. Preserve the existing preparedness controls, work contacts, public connections, Observation transfer and access restrictions.
+
+Review the exact source for a new immutable branch. Never merge this review into the frozen branch. The board queue defaults to off. Separate controls govern image publication, recovery, migration, live activation and acceptance.
 
 ## 19 December 2026 — Public connections source review for v3.307
 
