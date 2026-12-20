@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 20 December 2026 13:40 CST
-current_frozen_release: v3.311
-current_frozen_commit: 3273ed57c760b08d6fd3315b7cc5c42c79116ad7
+last_verified_at: 20 December 2026 15:43 CST
+current_frozen_release: v3.312
+current_frozen_commit: 372f9bd4ca2892349dbdadb1a1691e3fa88668c3
 active_development_branch: development/salcapa-platform
-current_development_head: c1e7a886ea6c2b073fcfbe22070393a34ab6a410
+current_development_head: ccfb5838e15f2e45cfb24b8da354b15bee229e41
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3312_priority_two_research
-last_completed_increment: v3311_application_switch
-candidate_release: v3.312
+active_increment: v3313_board_review_navigation
+last_completed_increment: v3312_web_and_public_worker
+candidate_release: v3.313
 validation_pr: pending
-validation_branch: candidate/v3312-priority-research
-validation_base: release/v3.311
+validation_branch: candidate/v3313-board-review-link
+validation_base: release/v3.312
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,20 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3312_source_approval_image_activation_and_live_receipts_pending
+genuine_blockers: v3313_source_freeze_publication_and_activation_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
-deployed_demo_release: v3.311
-deployed_demo_state: v3311_web_v3310_public_worker
+deployed_demo_release: v3.312
+deployed_demo_state: v3312_web_and_public_worker
 ---
 
 
 # SalCAPA build continuity
+
+## 20 December 2026 — Mobile board review
+
+Apply the six-file change from [review #1646](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1646) to frozen v3.312. Retain the script order on this branch. The Wix button uses one fixed destination. Staff sign-in can return to the current queue. Reviewers still choose and confirm one pending request. Recheck the exact outcome in Wix. Stop for an uncertain receipt.
+
+Preserve all four schedules, the existing board assignment, Observation Report handling, all research feeds and other access controls. Keep the current web image available for rollback. Source freeze, image publication and live activation require separate approval.
 
 ## 20 December 2026 — Priority 2 research feeds
 
