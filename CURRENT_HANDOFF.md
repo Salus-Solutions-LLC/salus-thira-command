@@ -1,3 +1,9 @@
+## 19 December 2026 19:22 CST — Recheck the session when claiming an assessment
+
+Live v3.305 reported ready. Frozen 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e app.py and Wix order and transfer files match v3.304. Development 5f33b8cfcac3f48fcdb22cd109124624d95e600f. The USD 1,495 offer and checkout agreement are unchanged. No matching payment, intake, recipient confirmation or new failure alert.
+
+The offline model checked the session before creating a permit but initially allowed the same synthetic identity to redeem it in a different session. Corrected only the in-memory experiment. Match the original authenticated session and enforce a strict expiration in the same conditional update that consumes the permit. Use server time and verify the session is still active. Changed, inactive and empty sessions, exact expiration and late redemption were denied without consuming the permit. The existing suite still passed including one successful claim among eight simultaneous attempts. Do not mistake this result for a defect or fix in deployed software. Live enrollment, PostgreSQL transaction behavior and authenticated delivery remain unverified. No new permissions or production changes.
+
 ## 19 December 2026 17:20 CST — Level 1A checkout and intake evidence
 
 Development a6386511e541f8c9f33b3b8c5564f52b2a6fc982. Runtime v3.304 ready. Wix orders schema 17949597-fe3a-4ddc-a11d-fdf3f8ba606a exposes formData.formId, submissionId and submissionData for the checkout form. Revision 1 of the attached agreement requires form_field_1d6d. The separate revision 4 intake requires wix_order_reference as buyer-entered text and authorized_submission. Use the reference only for lookup. Match the authoritative order, payment and member to the intake submitter and distinguish the checkout submission from the intake. Never infer organization or assignment from typed details.
