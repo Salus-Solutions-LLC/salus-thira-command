@@ -3944,6 +3944,9 @@ backfill_baseline_versions()
 def system_mode(): return {'auth_mode':AUTH_MODE,'version':APP_VERSION,'db_backend':DB_BACKEND,'restore_enabled':ALLOW_RESTORE,'environment':ENVIRONMENT,'storage_backend':STORAGE_BACKEND,'av_mode':AV_MODE,'av_required':AV_REQUIRED,'oidc_configured':oidc_configured(),'customer_signin_available':customer_oidc_configured(),'rate_limit_backend':RATE_LIMITER.backend,'secret_backend':secret_readiness().get('backend'),'managed_db_target':managed_target_status().get('target'),'package_handoff_candidate_available':package_workflow_ready() and AUTH_MODE in ('session','oidc'),'level1a_draft_available':bool(LEVEL1A_ORDER_DRAFT_ENABLED and AUTH_MODE in ('session','oidc')),'level1a_checkout_available':bool(LEVEL1A_CHECKOUT_ENABLED),'level1a_purchase_available':bool(LEVEL1A_PUBLIC_LIVE_ENABLED and not LEVEL1A_TEST_CHECKOUT_ONLY and not LEVEL1A_PILOT_EMAIL and not LEVEL1A_PILOT_OBJECT_ID and LEVEL1A_ORDER_DRAFT_ENABLED and LEVEL1A_CHECKOUT_ENABLED and LEVEL1A_INTAKE_ENABLED and LEVEL1A_UPLOAD_ENABLED and PACKAGE_SCANNER_ACCEPTED and PACKAGE_SCAN_MODE=='defender' and customer_oidc_configured() and AUTH_MODE=='oidc')}
 
 def staff_oidc_return_path(value:str)->str:
+    # A fixed destination only. No member ID, ticket or decision may travel in the URL.
+    if value == '/?view=board-requests':
+        return value
     if value == '/protection-advisor/review' or re.fullmatch(
         r'/protection-advisor/review/SPA-SUBMISSION-[A-F0-9]{32}', value or ''
     ):
