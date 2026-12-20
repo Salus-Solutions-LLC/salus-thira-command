@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 20 December 2026 — Geographic COP restoration [SALUS-COP-MAP-001]
+
+The deployment from #1622 passed all ten post-merge workflows. The earlier public reference component existed on development but was missing from the serving release. Test against frozen application assets on every promotion. Preserve the FAA repair from #1624. Offline checks exercise the public city catalog, KML, provider links, map and list placement, access withdrawal and responsive layouts. Local land outlines use Natural Earth 1:110m public domain data. See static/cop-land.svg for provenance.
+
+Keep the isolated viewer disabled until configured and verified. Do not send private locations externally. Only authorized COP rows and fresh administrator samples are in scope for the current browser implementation. Unknown locations, unavailable geometry, historical samples, missing publisher metadata and end-to-end acceptance remain open. Reconcile the scheduled reader with the application before claiming new feed coverage. Verify source, branch, rollback point and daily allowance before deployment. Keep all existing holds.
+
 ## Continuity from the preceding edition
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.

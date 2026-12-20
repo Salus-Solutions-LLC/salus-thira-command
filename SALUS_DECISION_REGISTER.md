@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 20 December 2026 — Geographic COP [SALUS-COP-MAP-001]
+
+Marc approved permanent geographic placement, restoration of Google Maps, Google Earth and Esri ArcGIS and verification on the live dashboard. The Charter requirement takes effect on governed incorporation. Require the same access controls on map and list, a visible queue for location gaps, and release regression tests. No separate grant for private location disclosure or new paid service.
+
 ## 19 December 2026 — Preparedness education [SALUS-PREPAREDNESS-EDU-001]
 
 The owner approved integrating decision-based preparedness education and business development across Salus. Apply the Charter requirement on governed promotion. Preserve voluntary participation, realistic choices, evidence of outcomes and review of both the problem and proposed action. Retain the existing optional deep-dive policy. Separate owner direction on 19 December 2026 restarts only the campaign Flywheel work, including preparation of the SalCAPA™ integration for source review. All other Knowledge & Discovery work remains subject to its current holds and exemptions. The limited website publication is recorded in the handoff. Broader distribution, engagement, expenditure, recording, merge and production deployment each retain their separate controls.

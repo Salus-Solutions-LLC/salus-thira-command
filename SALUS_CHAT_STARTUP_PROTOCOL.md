@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Geographic COP continuity [SALUS-COP-MAP-001]
+
+For dashboard, source and release work, check the Charter mapping requirement against the frozen source and current runtime. Reconcile all authorized records to map and list or Location required, preserve protected boundaries and verify the public references. Carry missing evidence forward.
+
 ## Preparedness education and business development [SALUS-PREPAREDNESS-EDU-001]
 
 For applicable work, check the audience, decision, existing evidence, offer authority, protected information, prior lessons and current holds. Respect the Knowledge & Discovery pause and any separate release owner. At handoff distinguish drafted, reviewed, authorized, delivered and demonstrated outcomes. Carry open questions and reuse limits forward.
