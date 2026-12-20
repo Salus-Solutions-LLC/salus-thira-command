@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as td:
    if server.started:break
    time.sleep(.1)
   assert server.started
-  subprocess.run(['node','tests/work_contacts_browser.cjs',str(port)],check=True,timeout=180)
+  subprocess.run(['node','tests/work_contacts_browser.cjs',str(port),*sys.argv[1:]],check=True,timeout=180)
  finally:
   server.should_exit=True
   t.join(6)
