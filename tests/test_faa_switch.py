@@ -12,13 +12,15 @@ with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "tools
 def app(active=False):
     env = {"SALUS_OBSERVATION_URGENT": "enabled", "SALUS_OBSERVATION_TENANT_ID": "91",
            "SALUS_STAFF_INTERNAL_ENABLED": "1", "SALUS_DISCOVERY_CAMPAIGN_ENABLED": "1"}
+    env.update(SALUS_OBSERVATION_REVIEWER_IDS="27", SALUS_BOARD_MODE="read",
+               SALUS_BOARD_TENANT_ID="91", SALUS_BOARD_REVIEWER_ID="27")
     env.update(SALUS_FEED_WORKER="1", SALUS_FEED_TENANT="91", SALUS_PUBLIC_FEEDS=switch.FEED_KEYS)
     return {"properties": {"latestRevisionName": switch.APP + "--faa101", "template": {"containers": [
         {"image": "candidate" if active else switch.BASE,
          "env": [{"name": k, "value": v} for k, v in env.items()]}]}}}
 
 
-class ContactImageSwitch(unittest.TestCase):
+class FAAImageSwitch(unittest.TestCase):
     def test_sources_and_scope(self):
         tree = ast.parse(Path("priority_feeds.py").read_text(encoding="utf8"))
         feeds, = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets[0].id == "FEEDS"]
@@ -213,3 +215,12 @@ class ContactImageSwitch(unittest.TestCase):
             verify.assert_called_once_with("3.310")
             with self.assertRaises(ValueError):
                 switch.wait_for_web("candidate")
+
+    def test_read_only_board_preserved(self):
+        for key, value in [("SALUS_BOARD_MODE", "write"), ("SALUS_BOARD_TENANT_ID", "92"),
+                           ("SALUS_BOARD_REVIEWER_ID", "28")]:
+            trial = app()
+            env = trial["properties"]["template"]["containers"][0]["env"]
+            next(e for e in env if e["name"] == key)["value"] = value
+            with self.assertRaises(ValueError):
+                switch.guarded(trial)

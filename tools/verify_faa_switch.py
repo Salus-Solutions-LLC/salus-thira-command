@@ -21,7 +21,7 @@ WORKER = REGISTRY + "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26
 FEED_KEYS = "mo,mn,water,fcdo,faa,tube,usgs,gdacs,fda,nhc,roads"
 FEED_SETTINGS = {"SALUS_FEED_TENANT", "SALUS_PUBLIC_FEEDS", feeds.FLAG}
 BLOCKED = {"SALUS_CONTACTS_ENABLED",
-           "SALUS_CONTACT_WORKER", "SALUS_CONTACT_ACCOUNTS", "SALUS_BOARD_MODE", "SALUS_WIX_BOARD_KEY", "SALUS_CONTACT_SYNC_ENABLED"}
+           "SALUS_CONTACT_WORKER", "SALUS_CONTACT_ACCOUNTS", "SALUS_WIX_BOARD_KEY", "SALUS_CONTACT_SYNC_ENABLED"}
 HOST = "https://salcapa.salus.solutions"
 ACTIVATION = Path("deploy/azure/activations/application-dev.json")
 
@@ -70,6 +70,15 @@ def guarded(app):
     # and reviewer checks in application_settings before promotion.
     tenant = env.get("SALUS_OBSERVATION_TENANT_ID", "")
     require(re.fullmatch("[1-9][0-9]*", tenant), "Missing internal scope.")
+    # #1634 enabled only the assigned reader. application_settings independently
+    # validates the observation binding against the pinned staff assignment.
+    reviewer = env.get("SALUS_OBSERVATION_REVIEWER_IDS", "")
+    board = {e["name"]: e for e in entries if e["name"].startswith(("SALUS_BOARD_", "SALUS_WIX_BOARD_"))}
+    desired = {"SALUS_BOARD_MODE": "read", "SALUS_BOARD_TENANT_ID": tenant,
+               "SALUS_BOARD_REVIEWER_ID": reviewer}
+    require(re.fullmatch("[1-9][0-9]{0,14}", reviewer) and
+            board == {k: {"name": k, "value": v} for k, v in desired.items()},
+            "Unexpected read-only board assignment.")
     settings = {"SALUS_FEED_TENANT": tenant, "SALUS_PUBLIC_FEEDS": FEED_KEYS, feeds.FLAG: "1"}
     actual = {k: v for k, v in env.items() if k.startswith(("SALUS_FEED_", "SALUS_PUBLIC_FEED"))}
     require(actual == settings, "Unexpected connector configuration.")
@@ -213,6 +222,8 @@ def public_checks(promoted):
               "public-feeds.js": "3.307", "public-feeds.css": "3.307", "role-home.js": "3.307",
               "work-contacts.js": "3.309", "work-contacts.css": "3.306"}
     get("/api/admin/public-feeds", 401)
+    for operation in ("sync", "decide"):
+        get("/api/admin/discovery/board-requests/" + operation, 405)
     get("/api/salcapa/work-contacts?capability=true", 405)
     get("/api/salcapa/work-contacts", 405)
     get("/api/salcapa/work-contacts/scan", 404)
