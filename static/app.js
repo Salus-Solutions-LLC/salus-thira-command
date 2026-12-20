@@ -1023,6 +1023,10 @@ function renderIdentity(){
   window.SalusIntakeCapture?.sync();
 }
 
+// The same fixed landing page is used for every Wix group. Ignore other URL input.
+function boardReviewLink(){
+  return window.location.pathname==='/' && window.location.search==='?view=board-requests';
+}
 function showLogin(message=''){
   globalThis.SalusBoardAlert?.stop();
   globalThis.SalusContacts?.clear();
@@ -1038,6 +1042,7 @@ function showLogin(message=''){
     const customerLogin=systemMode.customer_signin_available&&(systemMode.level1a_draft_available||systemMode.level1a_purchase_available)
       ? `<a class="btn secondary" id="customer-oidc-login" href="/api/auth/customer/start">${systemMode.level1a_purchase_available?'Buy Level 1A Assessment':'Review Level 1A Assessment pilot'}</a>` : '';
     $('#content').innerHTML=`<div class="card" style="max-width:520px;margin:60px auto"><h2>SalCAPA</h2><p class="subtle">Secure sign-in is required.</p>${message?`<div class="notice">${esc(message)}</div>`:''}<div class="form-actions"><a class="btn" id="oidc-login" href="https://salcapa.salus.solutions/api/auth/oidc/start">Salus and existing Member sign-in</a>${customerLogin}</div></div>`;
+    if(boardReviewLink())$('#oidc-login').search='?next=%2F%3Fview%3Dboard-requests';
     return;
   }
   $('#content').innerHTML=`<div class="card" style="max-width:520px;margin:60px auto"><h2>SalCAPA</h2><p class="subtle">Authenticated session required.</p>${message?`<div class="notice">${esc(message)}</div>`:''}<form id="login-form"><label>Username<input name="username" autocomplete="username" required></label><label style="margin-top:12px">Password<input name="password" type="password" autocomplete="current-password" required></label><div class="form-actions"><button class="btn">Sign In</button></div></form></div>`;
@@ -1241,6 +1246,10 @@ async function initialize(){
   globalThis.SalusBoardAlert?.start();
   try { await renderAssessmentSelector(); }
   catch { activeAssessmentId=null; }
+  if(boardReviewLink() && accessState?.authenticated && systemMode.auth_mode==='oidc'){
+    history.replaceState(history.state,'','/');
+    if(globalThis.SalusBoardAlert?.openFromEmail())return;
+  }
   render();
 }
 initialize();

@@ -37,7 +37,7 @@ window.SalusBoardAlert = (() => {
     if (toggle?.getAttribute("aria-expanded") === "false") toggle.click();
     box.tabIndex = -1;
     box.focus({preventScroll:true});
-    box.scrollIntoView({block:"center"});
+    box.scrollIntoView({block:"start"});
   }
   function display(data) {
     if (!eligible() || document.hidden || !data) return clear();
@@ -119,5 +119,11 @@ window.SalusBoardAlert = (() => {
   document.addEventListener("visibilitychange", resume);
   window.addEventListener("pagehide", suspend);
   window.addEventListener("pageshow", e => { if (e.persisted) resume(); });
-  return {start, stop, view, queue};
+  function openFromEmail() {
+    if (!eligible() || document.hidden || currentView !== "overview") return false;
+    // Use the same authenticated queue as the dashboard. Never choose a row for the user.
+    void review();
+    return true;
+  }
+  return {start, stop, view, queue, openFromEmail};
 })();
