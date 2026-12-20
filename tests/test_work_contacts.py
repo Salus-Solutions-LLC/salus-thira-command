@@ -264,10 +264,14 @@ def test_image_review_uses_bounded_worker_and_no_raw_storage(env,monkeypatch):
     c,_,p=env
     def fake(data, filename, mime):
         assert filename=='scan.jpg' and mime=='image/jpeg'
-        return 'FN:Test Only\nORG:Example\nEMAIL:test@example.org', '', False, '', ''
+        return ('[Recognized English printed text — Derived — Unverified]\n'
+                'Test Only\nORG:Example\nEMAIL:test@example.org\n\n'
+                '[Selected source-stored metadata — not independently verified]\n'
+                'TEL:2025550101\n\n[Processing limitations]\nReview only', '', False, '', '')
     monkeypatch.setattr(ocr,'_decode_image',fake)
     r=c.post(PATH+'/scan',content=b'\xff\xd8\xffsample',headers={**HEADERS,'Content-Type':'image/jpeg'})
-    assert r.json()['fields']['company']=='Example'
+    assert r.json()['fields'] == dict(name='Test Only', company='Example', email='test@example.org')
+    assert 'Unverified' in r.json()['text'] and '2025550101' not in r.text
     assert not c.get(PATH).json()['cards']
     assert b'test@example.org' not in p.read_bytes()
 
@@ -376,3 +380,13 @@ def test_live_application_route_order_and_denial():
           print('PASS real application route registration, static assets, unauthorized reads/writes blocked, empty database')
     """)
     subprocess.run([sys.executable,'-B','-c',script],check=True)
+
+
+@pytest.mark.parametrize('body', ['', '[Printed text not recognized]'])
+def test_unreadable_photo_never_uses_metadata(body):
+    report = ('[Recognized English printed text — Derived — Unverified]\n' + body +
+              '\n\n[Selected source-stored metadata — not independently verified]\n'
+              'EMAIL:private@example.org\n\n[Processing limitations]\nReview')
+    with pytest.raises(HTTPException) as exc:
+        contacts.printed_contact_text(report)
+    assert exc.value.status_code == 422

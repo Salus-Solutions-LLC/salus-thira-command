@@ -34,6 +34,8 @@ deployed_demo_state: v3305_runtime_ready_critical_journeys_open
 
 Carry the approved [Apple browser changes](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1605) onto frozen v3.308. Preserve the board review and public connections. Update the contact script cache label and runtime version. Exercise printed contact capture on synthetic JPEG and PNG images through the isolated worker. Keep the source review separate from the immutable base.
 
+On the first review both real worker fixtures returned the unverified-text heading as the name. Parse only printed text and keep review warnings and embedded metadata outside the contact fields. Rerun both formats before freezing.
+
 ## 20 December 2026 — Discovery Library board review for v3.308
 
 Carry the eight paths from [development #1610](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1610) onto frozen v3.307. Change only the two Discovery Library asset revisions in the release dashboard. Preserve the existing preparedness controls, work contacts, public connections, Observation transfer and access restrictions.
