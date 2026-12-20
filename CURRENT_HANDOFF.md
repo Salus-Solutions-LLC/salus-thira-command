@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 20 December 2026 — Assigned board alerts
+
+[Development review #1636](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1636) merged at c429f2e4b50f36bc8313526d06a645a02fe4f375. [Source comparison #1637](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1637) carries the isolated v3.311 source at 3273ed57c760b08d6fd3315b7cc5c42c79116ad7 on v3.310. Keep both release branches immutable.
+
+The v3.310 assigned queue is active. The new dashboard notice and stronger Wix outcome verification require a separate image and deployment. Keep the existing board assignment and all four scheduled workloads unchanged. Preserve the Observation Report, contact, campaign and feed controls. Read the signed-in queue and compare with Wix after rollout. No actual membership transaction was exercised. Only the assigned reviewer may decide. Reconcile an ambiguous outcome against Wix without a second write.
+
 ## 20 December 2026 — Private discussion board requests
 
 [Development #1610](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1610) merged at ddc95cbd18aa4a58622f30a451b68726e89b282d. Its 17 checks and all 17 post-merge jobs passed. [Source review #1612](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1612) carries the board workflow on frozen v3.307. Preserve the exact v3.308 source 9da1470e8966c22a6dae4c697a7e6f10527a5152 as a separate parent. Keep the frozen release immutable. The later Apple contacts change on development is outside this source.
