@@ -1,35 +1,41 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 15:23 CST
+last_verified_at: 19 December 2026 17:25 CST
 environment: azure_development_demonstration
-deployed_release: v3.304
-deployed_commit: 55a46960f972a058be4390fa045298a4f310530e
-image_digest: sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
-deployed_at: 19 December 2026 12:17 CST
-deployment_workflow_run: 50522365273
+deployed_release: v3.305
+deployed_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
+image_digest: sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
+deployed_at: 19 December 2026 17:25 CST
+deployment_workflow_run: 50553338450
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.304
-current_stable_commit: 55a46960f972a058be4390fa045298a4f310530e
+current_stable_release: v3.305
+current_stable_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
 promotion_candidate: v3.305
 promotion_candidate_image_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
 promotion_candidate_image_digest: sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
 promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
 promotion_candidate_image_published_at: 19 December 2026 15:23 CST
 promotion_candidate_image_workflow_run: 50541258106
-promotion_candidate_image_acceptance: immutable_image_published_not_deployed
-promotion_readiness: preflight_ready
+promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
+promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.304
-genuine_blocker: v3305_app_only_switch_and_signed_in_acceptance_pending
+rollback_baseline: v3.305
+genuine_blocker: v3305_signed_in_acceptance_pending
 ---
 
 
 # SalCAPA development demonstration continuity
 
 
-## 19 December 2026 — Preparedness guidance for v3.305
+## 19 December 2026 — Verified v3.305 development deployment
+
+[Deployment 50553338450](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50553338450/job/155987158866) verified v3.305 at 17:25 CST after review #1600 merged at `aaa0e12c6ca5c22dae2cefc5471a621a9179723f`. The application passed readiness, identity, seven asset checks and anonymous denial on four restricted routes. The urgent receiver remained enabled and the scheduled jobs retained their settings. The private Flywheel setting was absent. The public Advisor questions expanded on desktop and phone without submission. Signed-in administrator, staff and Protected Member checks remain pending.
+
+The initial recovery window closed without rollback. Do not replay the deployment or use v3.304 to read saved campaign notes. For a separately authorized settings change, recover by removing the campaign setting on the same verified v3.305 image. Recheck the original application settings, urgent receiver, scheduled jobs and access boundaries. Preserve private records. Any subsequent image change requires a compatible reader and separate authorization.
+
+## 19 December 2026 — Historical v3.305 application request
 
 Run 50522365273 verified the v3.304 urgent Observation receiver. The protected [image run 50541258106](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50541258106) published the v3.305 image from the frozen source. Verify the current application, source tag and previous worker before the switch. Keep the urgent receiver enabled and private Flywheel access disabled. Preserve the collector, worker, identity and access settings through the switch and any initial recovery to v3.304.
 
