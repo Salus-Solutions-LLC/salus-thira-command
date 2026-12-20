@@ -4,6 +4,10 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 20 December 2026 — v3.311 application review
+
+The [release record](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1638) and [image request](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1639) precede this switch. Frozen source 3273ed57c760b08d6fd3315b7cc5c42c79116ad7 was verified in [the image run](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50665701501). See the [deployment record](docs/demo-deployment-continuity.md) for the exact image and rollback. Preserve the existing single reviewer, all scheduled jobs, the alert receiver and contact restrictions. This record precedes protected deployment. Count-only monitoring while the assigned reviewer has a visible signed-in dashboard is separate from the backup watch. Check all 17 boards against Wix and leave all real decisions to the reviewer. A quiet queue cannot establish delivery or a member outcome.
+
 ## 20 December 2026 — Assigned board alerts
 
 [Development review #1636](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1636) merged at c429f2e4b50f36bc8313526d06a645a02fe4f375. [Source comparison #1637](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1637) carries the isolated v3.311 source at 3273ed57c760b08d6fd3315b7cc5c42c79116ad7 on v3.310. Keep both release branches immutable.
