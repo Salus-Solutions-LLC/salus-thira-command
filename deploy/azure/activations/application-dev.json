@@ -13,5 +13,6 @@
   "previous_worker_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48",
   "rollback_release": "release/v3.309",
   "rollback_commit": "8834be169d68f1e5d0f31d335a7a0b036102c44e",
-  "rollback_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d"
+  "rollback_image_digest": "salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d",
+  "activation_retry_attempt": 2
 }

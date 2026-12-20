@@ -40,6 +40,7 @@ def identities():
             "Unexpected v3.310 switch identity or attempt.")
     activation = json.loads(ACTIVATION.read_bytes())
     expected = {
+        "activation_retry_attempt": 2,
         "operation": "deploy_application", "target_environment": "dev",
         "source_release": "release/v3.310", "source_commit": SOURCE,
         "activation_key": "salcapa-v3.310-application-" + SOURCE[:8],
@@ -117,6 +118,23 @@ def check_reader(app, scope, expected_image):
             "Unexpected public reader configuration.")
 
 
+def wait_for_web(candidate):
+    revision = APP + "--faa" + os.environ["GITHUB_RUN_ID"]
+    for _ in range(36):
+        app = read_azure("containerApps", APP)
+        props = app["properties"]
+        container, = props["template"]["containers"]
+        require(container["image"] == candidate and props["latestRevisionName"] == revision,
+                "Unexpected web revision.")
+        require(props["provisioningState"] not in ("Failed", "Canceled"), "Web provisioning failed.")
+        if props["provisioningState"] == "Succeeded" and props["latestReadyRevisionName"] == revision:
+            runtime("3.310")
+            print("FAA_WEB_READY", flush=True)
+            return
+        time.sleep(5)
+    raise ValueError("Web readiness timed out.")
+
+
 def move_reader(before, after):
     require({before, after} == {feeds.IMAGE, os.environ["IMAGE_DIGEST"]}, "Unexpected reader images.")
     app = read_azure("containerApps", APP)
@@ -126,6 +144,7 @@ def move_reader(before, after):
             "Reader switch requires the owned web revision.")
     _, scope = application_settings(guarded(app), container["image"])
     check_reader(app, scope, before)
+    print("FAA_READER_BEFORE_VERIFIED", flush=True)
     command("az", "containerapp", "job", "update", "--resource-group", RESOURCE_GROUP, "--name",
             feeds.JOB, "--image", after, "--only-show-errors", "--output", "none", timeout=360)
     for attempt in range(24):
@@ -247,7 +266,10 @@ def main(phase):
         with marker.open("x", encoding="ascii") as handle:
             json.dump({"run": run, "image": candidate, "baseline": baseline}, handle)
         set_image(candidate, BASE)
+        print("FAA_WEB_UPDATE_RETURNED", flush=True)
+        wait_for_web(candidate)
         move_reader(feeds.IMAGE, candidate)
+        print("FAA_READER_VERIFIED", flush=True)
         verify_settings(candidate, baseline)
     else:
         saved = json.loads(marker.read_bytes())
@@ -281,5 +303,8 @@ if __name__ == "__main__":
     try:
         require(len(sys.argv) == 2, "Expected one switch phase.")
         main(sys.argv[1])
-    except (IndexError, KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError):
-        raise SystemExit("Contact image switch check failed. Review the protected run.") from None
+    except Exception as exc:
+        import traceback
+        lines = [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename == __file__]
+        print("FAA_SWITCH_HELD", type(exc).__name__, lines)
+        raise SystemExit("FAA switch held. Review protected checks.") from None
