@@ -1,3 +1,9 @@
+## 20 December 2026 09:52 CST — Observation intake alert, recovery unverified
+
+Azure Monitor messages reached Marc in Outlook. Job failure fired at 09:33:48 CST and resolved at 09:44:42. The independent overdue rule fired at 09:47:51 and no resolution was found at 09:54. A cleared five-minute failure window does not establish a clean completion in the 25-minute log window. Keep these separate. Do not resend. Forms/contact032 readback returned two records with no further page. Creation times correspond to the original 16 December test and a second Wix notification on 18 December at 03:35 CST. No new source record during this alert. Do not infer delivery into SalCAPA from email or Wix. No report contents retrieved. Verify job status, clean completion logs and the two exact source references privately with the assigned reviewer before closing. Azure job history unavailable through the current connections. No replay or new access.
+
+Development e22ab0b05501342c0019a6b580e5bbeb8dd6462a. Serving v3.307 readiness passed independently. Level 1A Wix policy, agreement and restricted intake link unchanged. Zero orders, acknowledgments, matching Stripe charges or intake submissions. No recipient confirmation for Work chats. Preserve all existing holds.
+
 ## 19 December 2026 21:36 CST — Recheck evidence at enrollment
 
 Reused the session and expiry checks from 19:22. In the offline model a different checkout submission on the same synthetic paid order initially passed at redemption. Rechecking the original checkout and intake association immediately before the conditional claim held all eight cases with changed or missing evidence. The unchanged case still allowed exactly one of eight concurrent claims. Require fresh authoritative reads and the original checkout submission, consent, intake, submitter and order reference. No deployed change. Live buyer proof and actual delivery remain unknown.
