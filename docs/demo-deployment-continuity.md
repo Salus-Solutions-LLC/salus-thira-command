@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 21:59 CST
+last_verified_at: 19 December 2026 22:20 CST
 environment: azure_development_demonstration
 deployed_release: v3.305
 deployed_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
@@ -22,11 +22,15 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.304
-genuine_blocker: v3308_source_only_verify_recovery_reviewer_and_scoped_wix_access_before_activation
+genuine_blocker: v3309_source_only_verify_recovery_account_isolation_and_mobile_access_before_activation
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 20 December 2026 — Apple contact release candidate v3.309
+
+The last public readback showed v3.305 ready. Verify the serving release, recovery evidence, image identity and settings again before promotion. Preserve existing board and public connection controls. Contact enrollment and mobile access remain off by default. Require a scoped work-only mailbox, reviewed account mappings, approved sources and separate managed Android and iPhone evidence before mobile acceptance.
 
 ## 20 December 2026 — Discovery Library board requests candidate v3.308
 

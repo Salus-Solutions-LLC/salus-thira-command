@@ -1,11 +1,14 @@
-const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),url='http://127.0.0.1:'+process.argv[2],dir=process.env.SALUS_CONTACT_TEST_IMAGES;
-(async()=>{const b=await chromium.launch({executablePath:process.env.SALUS_TEST_CHROMIUM||undefined});
-try{for(const w of [1366,412,360]){
- const p=await b.newPage(w===1366?{viewport:{width:w,height:900}}:{...devices['Pixel 7'],viewport:{width:w,height:830},deviceScaleFactor:1});
+const {chromium,webkit,devices}=require('playwright'),assert=require('node:assert/strict'),url='http://127.0.0.1:'+process.argv[2],dir=process.env.SALUS_CONTACT_TEST_IMAGES;
+const apple=process.argv.includes('--apple');
+(async()=>{const b=apple?await webkit.launch():await chromium.launch({executablePath:process.env.SALUS_TEST_CHROMIUM||undefined});
+const profiles=apple?['iPhone SE','iPhone 13','iPhone 13 landscape','iPad Pro 11','iPad Pro 11 landscape','Desktop Safari']:[1366,412,360];
+try{for(const profile of profiles){
+ const w=apple?devices[profile].viewport.width:profile;
+ const p=await b.newPage(apple?{...devices[profile],deviceScaleFactor:1}:w===1366?{viewport:{width:w,height:900}}:{...devices['Pixel 7'],viewport:{width:w,height:830},deviceScaleFactor:1});
  const errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  p.setDefaultTimeout(5500);
- await p.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort());
+ await p.route('**/*',r=>r.request().url().startsWith(url+'/')||r.request().url().startsWith('blob:'+url+'/')?r.continue():r.abort());
  await p.goto(url);
  const click=async name=>p.getByRole('button',{name,exact:true}).first().click();
  await p.locator('#work-contact-launch').click();
@@ -32,7 +35,50 @@ try{for(const w of [1366,412,360]){
  const picker=p.waitForEvent('filechooser');
  await click('Scan contact');const f=await picker;
  assert.equal(await f.element().getAttribute('capture'),'environment');
- await f.setFiles([]);
+ if(apple){
+   assert.match(await f.element().getAttribute('accept'),/image\/heic/);
+   let sent=0;
+   p.on('request',req=>{if(req.url().endsWith('/scan'))sent++});
+   await f.setFiles([{name:'invalid.heic',mimeType:'image/heic',buffer:Buffer.from('invalid')}]);
+   await p.getByText(/could not be converted/).waitFor();
+   assert.equal(sent,0);
+   await click('Back');
+   // Provide known decodable pixels under a HEIF filename to exercise the
+   // re-encoder separately from device-specific HEIF codec availability.
+   const pixels=await p.evaluate(()=>{
+     const c=document.createElement('canvas');
+     c.width=360;c.height=160;
+     const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,360,160);
+     ctx.fillStyle='#222';ctx.font='22px sans-serif';ctx.fillText('Synthetic contact',16,40);
+     return c.toDataURL('image/png').split(',')[1];
+   });
+   await p.evaluate(()=>{
+     const original=window.fetch;
+     window.fetch=async (url,opts)=>{
+       if(String(url).endsWith('/scan')){
+         const bytes=new Uint8Array(await opts.body.slice(0,2).arrayBuffer());
+         window.isJPEG=opts.body.type==='image/jpeg' && bytes[0]===255 && bytes[1]===216;
+         window.fetch=original;
+       }
+       return original.call(window,url,opts);
+     };
+   });
+   let converted=false;
+   await p.route('**/work-contacts/scan',async r=>{
+     const req=r.request();
+     converted=req.headers()['content-type']==='image/jpeg';
+     await r.fulfill({json:{text:'Synthetic contact',fields:{name:'Synthetic contact'}}});
+   });
+   const photo=p.waitForEvent('filechooser');
+   await click('Scan contact');
+   await (await photo).setFiles([{name:'sample.heif',mimeType:'image/png',buffer:Buffer.from(pixels,'base64')}]);
+   await p.waitForFunction(()=>window.isJPEG===true);
+   await form.waitFor();
+   assert(converted);
+   assert.equal(await form.locator('[name=name]').inputValue(),'Synthetic contact');
+   await p.unroute('**/work-contacts/scan');
+   await click('Back to list');
+ }else await f.setFiles([]);
  await click('New contact');
  await form.locator('[name=name]').fill('Avery '+w);
  await form.locator('[name=email]').fill('fixture'+w+'@example.org');

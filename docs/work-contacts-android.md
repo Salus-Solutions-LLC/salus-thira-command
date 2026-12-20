@@ -1,4 +1,4 @@
-# SalCAPA™ business contacts and Android verification
+# SalCAPA™ business contacts on Android, iPhone and iPad
 
 ## Operating boundary
 
@@ -28,6 +28,14 @@ An owner can point the sources object at approved, read-only absolute JSON Lines
 Each line requires a matching source label, integer tenant and recipient IDs, opaque reference and version, a future timezone-aware expires timestamp, classification business, allow_contact_review true and held, member_restricted and personal all explicitly false. Supply either bounded work_text for one signature or fields using the supported contact keys. Never put whole messages, dossiers or case files in the feed. Only release contact-safe material. A lead is a suggestion, not a vetted intelligence finding. Recheck use rights before redistribution. Remove archived leads and reconcile approved copies at the original owner when permissions change.
 
 For native approved excerpts use record_id, start, end and excerpt_sha256 instead of fields. Shared web links uses the exact description version. Knowledge Library, OSINT and SalINTEL use active Standard material index entries with version equal to content_sha256. The exact text range must match the approved digest. Only released extracts from the existing index are eligible. No remote link is opened. Any record outside this index needs an authorized projection. Private manifests are checked again on acceptance. Rejected or stale results cannot be promoted. The first save from a source must stay private. There is no newsletter enrollment.
+
+## Apple device verification
+
+Open Contacts in the SalCAPA™ dashboard using Safari. Choose Scan contact or Import photos. If Safari can decode the HEIC or HEIF file, the browser creates a JPEG locally for review processing. If conversion fails, choose a JPEG or PNG or paste the contact details using Live Text. Check the spelling, organization and work details before saving. Keep photos and contacts out of personal backups.
+
+Before enabling synchronization, have the administrator verify a dedicated work-only mailbox and managed mobile access. Use [Exchange Contacts](https://support.apple.com/en-us/105128) under the managed work account. Keep Outlook Save Contacts off to avoid a second copy. Never select a personal or iCloud account for the test. If separation cannot be verified, leave synchronization off.
+
+Run tools/check_work_contacts_browser.py --apple with Playwright WebKit installed. The conversion test uses synthetic pixels and a simulated scan response. Browser tests cannot establish physical HEIC support, camera access or mailbox delivery. On both iPhone and iPad, test a real camera image of a fictional card, photo import, rotation, duplicate handling and the same identity in both directions. Verify edits from each side, conflict handling, revocation and cleanup. Record each device separately.
 
 ## Evidence required before acceptance
 

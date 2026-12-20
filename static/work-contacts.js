@@ -82,6 +82,7 @@
     state.append(el('summary',book.sync?'Phone sync on':'Phone sync off'),
       el('p',book.configured?'Use only the assigned work account. Only selected business fields sync. Turning this off stops future transfers and leaves previous copies in place.':'A work-only Microsoft 365 account must be assigned before syncing.'),
       el('p',[book.status,book.last?'Last recorded change '+new Date(book.last).toLocaleString('en-GB'):''].filter(Boolean).join(' · ')));
+    state.append(el('p','iPhone and iPad users should use Contacts with the approved Exchange work account. Keep work cards out of iCloud. Do not also enable Outlook Save Contacts. On Android, use Outlook in the managed work profile.'));
     if(book.configured||book.sync)state.append(button(book.sync?'Stop syncing':'Enable work sync',async()=>{
       if(book.sync||confirm('Use the assigned business-only account and review new phone contacts here?'))
         await apply({action:'sync',enable:!book.sync,confirmed:true});
@@ -144,17 +145,48 @@
     body.append(follow,filter,review,index);render();
   }
   function capture(camera){
-    const input=el('input',undefined,{type:'file',accept:'image/jpeg,image/png',multiple:!camera});
+    const input=el('input',undefined,{type:'file',accept:'image/jpeg,image/png,image/heic,image/heif,.heic,.heif',multiple:!camera});
     if(camera)input.setAttribute('capture','environment');
-    input.onchange=()=>{queue=Array.from(input.files);next()};
+    const session=epoch;
+    input.onchange=()=>{
+      if(session!==epoch || !input.files.length)return;
+      queue=Array.from(input.files);
+      next();
+    };
     input.click();
+  }
+  async function scanPhoto(file){
+    if(!/^image\/hei[cf]$/i.test(file.type) && !/\.hei[cf]$/i.test(file.name))return file;
+    // Decode locally. Never send the HEIF original or its embedded metadata.
+    const image=new Image(),url=URL.createObjectURL(file);
+    try{
+      image.src=url;
+      await image.decode();
+      const w=image.naturalWidth,h=image.naturalHeight;
+      if(!w || !h || w*h>50000000)throw Error();
+      const scale=Math.min(1,2560/Math.max(w,h)),canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(w*scale));
+      canvas.height=Math.max(1,Math.round(h*scale));
+      const ctx=canvas.getContext('2d',{alpha:false});
+      ctx.fillStyle='white';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.92));
+      canvas.width=canvas.height=0;
+      if(!jpeg || jpeg.type!=='image/jpeg' || jpeg.size>8*1024*1024)throw Error();
+      return new File([jpeg],'contact.jpg',{type:'image/jpeg'});
+    }catch{
+      throw Error('This photo could not be converted. Choose a JPEG or PNG, or paste the contact details from Live Text.');
+    }finally{URL.revokeObjectURL(url)}
   }
   async function next(){
     if(!queue.length){say('');list();return}
-    const f=queue.shift(),token=epoch;
+    const original=queue.shift(),token=epoch;
     try{
-      if(f.size>8*1024*1024)throw Error('Choose an image under 8 MB.');
+      if(original.size>8*1024*1024)throw Error('Choose an image under 8 MB.');
       say('Reading image…');body.replaceChildren();
+      const f=await scanPhoto(original);
+      if(epoch!==token)return;
       let raw='';
       if('BarcodeDetector' in window){
         try{
