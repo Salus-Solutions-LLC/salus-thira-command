@@ -69,6 +69,13 @@ class MockGroups:
         state = "APPROVED" if action == "approve" else "REJECTED"
         if self.mode != "unchanged":
             row["status"] = state
+        # Simulate a plausible success response that a second Wix read cannot confirm.
+        if self.mode == "missing":
+            rows.remove(row)
+        elif self.mode == "withdrawn":
+            row["status"] = "CANCELED"
+        elif self.mode == "different":
+            row["status"] = "REJECTED" if state == "APPROVED" else "APPROVED"
         return httpx.Response(200, json={"joinGroupRequests": [
             dict(siteMemberId=member if self.mode != "wrongid" else OTHER, status=state)]})
 
@@ -107,6 +114,72 @@ class TestBoardReview(unittest.TestCase):
         r = self.api.post(PATH + "/decide", headers=HEADERS, json=value)
         self.assertEqual(r.status_code, code, r.text[:100])
         return r
+
+    def alert(self, code=200):
+        r = self.api.get(PATH + "/alert", headers={**HEADERS, "content-type": "application/json"})
+        self.assertEqual(r.status_code, code)
+        if code == 200:
+            self.assertIn("no-store", r.headers["Cache-Control"])
+            self.assertEqual(set(r.json()), {"pending", "checked"})
+            self.assertNotIn(MID, r.text)
+            self.assertNotIn(OTHER, r.text)
+            return r.json()
+
+    def test_alert_checks_all_boards_without_member_reads_or_tickets(self):
+        for key in list(self.provider.groups)[1:]:
+            self.provider.add(key)
+        self.provider.add(self.two, OTHER)
+        with patch.object(self.provider, "handle", wraps=self.provider.handle) as calls:
+            with patch.object(self.core, "db", side_effect=AssertionError):
+                self.assertEqual(self.alert(), {"pending": 18, "checked": 17})
+            self.assertEqual(calls.call_count, 1)
+            self.assertTrue(calls.call_args.args[0].url.path.endswith("/groups/query"))
+        self.assertFalse(self.provider.writes)
+
+    def test_alert_distinguishes_zero_partial_and_unavailable(self):
+        with patch.dict(self.provider.groups[self.two], privacyStatus="PUBLIC"):
+            self.assertEqual(self.alert(), {"pending": 1, "checked": 16})
+        with patch.dict(self.provider.groups[self.one], slug="wrong"):
+            self.assertEqual(self.alert(), {"pending": 0, "checked": 16})
+        self.provider.rows[self.provider.groups[self.one]["id"]].clear()
+        self.assertEqual(self.alert(), {"pending": 0, "checked": 17})
+        self.provider.mode = "outage"
+        self.assertEqual(self.alert(), {"pending": None, "checked": 0})
+
+    def test_alert_requires_exact_account_mode_and_origin(self):
+        self.assertEqual(self.api.get(PATH + "/alert").status_code, 403)
+        for key, value in [("role", "Client Executive"), ("tenant_id", 9), ("user_id", 8),
+                           ("auth_mode", "session"), ("clearance", "Sensitive")]:
+            with patch.dict(self.core.ctx, {key: value}):
+                self.alert(403)
+        for mode in ("", "read"):
+            with patch.dict(os.environ, SALUS_BOARD_MODE=mode):
+                self.alert(403)
+        self.transport.assert_not_called()
+
+    def test_alert_rechecks_scope_after_the_network_read(self):
+        original = self.provider.handle
+        def revoked(request):
+            response = original(request)
+            self.core.ctx["user_id"] = 8
+            return response
+        with patch.object(self.provider, "handle", side_effect=revoked):
+            self.alert(403)
+
+    def test_matching_status_required_on_independent_readback(self):
+        for action in ("approve", "reject"):
+            for mode in ("different", "withdrawn", "missing"):
+                with self.subTest(action=action, mode=mode):
+                    self.provider.mode = mode
+                    key = list(self.provider.groups)[len(self.provider.writes) + 1]
+                    self.provider.add(key)
+                    row = dict(topic=key, decision=action, **self.sync()[key][0])
+                    n = len(self.provider.writes)
+                    self.post(row, 503)
+                    self.post(row, 409)
+                    self.assertEqual(len(self.provider.writes), n+1)
+        with closing(self.core.db()) as conn:
+            self.assertEqual({r[0] for r in conn.execute("SELECT action FROM trial_log")}, {"BOARD_INTENT"})
 
     def test_all_boards_and_no_public_leak(self):
         for t in list(self.provider.groups)[1:]:
