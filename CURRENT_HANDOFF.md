@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 20 December 2026 — Priority 2 release source
+
+[Development #1641](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1641) merged at c1e7a886ea6c2b073fcfbe22070393a34ab6a410. [Comparison #1642](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1642) carries v3.312 at 372f9bd4ca2892349dbdadb1a1691e3fa88668c3 on v3.311. This ancestry record retains the development tree and links the isolated source. Preserve each frozen branch. The four reader and regression files matched. The isolated worker returned 298 records and 207 stored samples with no data visible in the second test tenant.
+
+Require passing checks and exact source approval before freeze. Publish the reviewed image separately, verify file identities, then authorize the application and worker switch. Restore v3.311 web and v3.310 worker with the original 11 keys if recovery is needed. Keep all four schedules, access assignments and unrelated holds. Live collection for the additional 15 and COP comparison remain open.
+
 ## 20 December 2026 — Priority 2 public research
 
 Started 19:21 UTC from 2ba98626924bf01710fc261f2ff931a819aeef4f after the v3.311 application deployment. Marc requested implementation, scheduled activation and verification. [Source scope and release checks](docs/public-connections.md) cover 15 research adapters across the next 15 disciplines. Isolated reads returned 298 records. The candidate reuses both administrator panels and the existing worker. SALUS-WIX-UX17 SalOPS™ reviewed. No layout or styling changes. Desktop and mobile simulations passed at 1440 and 390 px. The 22 feed tests include rotation, malformed input and tenant isolation. Keep publisher dates separate from retrieval and effective dates. The earlier 19:11 UTC check of the original 11 matched all 31 displayed examples on [#1619](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1619).
