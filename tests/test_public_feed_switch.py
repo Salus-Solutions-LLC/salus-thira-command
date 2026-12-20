@@ -1,0 +1,134 @@
+"""Offline scope, rollback and asset checks for the public connection switch."""
+import ast
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "tools"), *sys.path]):
+    import verify_public_feed_switch as switch
+
+
+def app(active=False):
+    env = {"SALUS_OBSERVATION_URGENT": "enabled", "SALUS_OBSERVATION_TENANT_ID": "91",
+           "SALUS_STAFF_INTERNAL_ENABLED": "1", "SALUS_DISCOVERY_CAMPAIGN_ENABLED": "1"}
+    if active:
+        env.update(SALUS_FEED_TENANT="91", SALUS_PUBLIC_FEEDS=switch.FEED_KEYS)
+    return {"properties": {"latestRevisionName": switch.APP + "--feeds101", "template": {"containers": [
+        {"image": "candidate" if active else switch.BASE,
+         "env": [{"name": k, "value": v} for k, v in env.items()]}]}}}
+
+
+class PublicFeedSwitch(unittest.TestCase):
+    def test_sources_and_scope(self):
+        tree = ast.parse(Path("priority_feeds.py").read_text(encoding="utf8"))
+        feeds, = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets[0].id == "FEEDS"]
+        keys = [k.value for k in feeds.keys]
+        self.assertEqual(len(keys), 11)
+        self.assertEqual(keys, switch.FEED_KEYS.split(","))
+        old, new = app(), app(True)
+        def settings(resource, active):
+            return switch.guarded(resource, active)["properties"]["template"]["containers"][0]["env"]
+        self.assertEqual(settings(old, False), settings(new, True))
+        for resource, active in ((old, True), (new, False)):
+            with self.assertRaises(ValueError):
+                settings(resource, active)
+        for name in ("SALUS_CONTACTS_ENABLED", "SALUS_DISCOVERY_CAMPAIGN_ENABLED",
+                     "SALUS_FEED_WORKER", "SALUS_PUBLIC_FEEDS", "SALUS_FEED_TENANT"):
+            trial = app(True)
+            trial["properties"]["template"]["containers"][0]["env"].append({"name":name, "value":"1"})
+            with self.assertRaises(ValueError):
+                settings(trial, True)
+        trial = app(True)
+        trial["properties"]["template"]["containers"][0]["env"][-2]["value"] = "92"
+        with self.assertRaises(ValueError):
+            settings(trial, True)
+
+    @patch.dict("os.environ", GITHUB_RUN_ID="101")
+    def test_exact_switch_and_rollback(self):
+        with patch.object(switch,"command") as invoke, patch.object(switch,"read_azure",return_value=app()) as read, \
+                patch.object(switch,"application_settings",return_value=([],{"SALUS_OBSERVATION_TENANT_ID":"91"})):
+            switch.set_image("candidate",switch.BASE)
+            args = invoke.call_args.args
+            self.assertIn("SALUS_FEED_TENANT=91", args)
+            self.assertIn("SALUS_PUBLIC_FEEDS="+switch.FEED_KEYS, args)
+            with self.assertRaises(ValueError):
+                switch.set_image(switch.BASE,"candidate")
+            wrong = app(True)
+            wrong["properties"]["latestRevisionName"] = switch.APP + "--other"
+            read.return_value = wrong
+            with self.assertRaises(ValueError):
+                switch.set_image(switch.BASE,"candidate")
+            read.return_value = app(True)
+            switch.set_image(switch.BASE,"candidate")
+            self.assertIn("--remove-env-vars",invoke.call_args.args)
+            self.assertEqual(invoke.call_count,2)
+
+    def test_unsigned_boundaries(self):
+        for promoted in (True,False):
+            requests=[]
+            def fetch(path,status=200):
+                requests.append((path,status))
+                if path=="/protection-advisor/embed":
+                    return b'id="privateDecisionCheck" id="decisionAfterReview"'
+                return b'"' + path.encode() + b'"'
+            def from_disk(path,status=200):
+                if path == "/":
+                    return b" ".join(b'"'+p.encode()+b'"' for p in urls)
+                if path.startswith("/static/"):
+                    return b"asset"
+                return fetch(path,status)
+            urls = ["/static/"+a+"?v="+v for a,v in [
+                ("app.js","3.307" if promoted else "3.305"), ("observation-alert.js","3"),
+                ("observation-alert.css","2"), ("discovery-manager.css","3.305"),
+                ("discovery-manager.js","3.305"), ("level1a-member.js","3.305"),
+                ("level1a-staff.js","3.305"), ("role-home.js","3.307"), ("public-feeds.js","3.307"),
+                ("public-feeds.css","3.307"), ("work-contacts.js","3.306"), ("work-contacts.css","3.306")]]
+            with patch.object(switch,"check_jobs"), patch.object(switch,"runtime"), patch.object(switch,"get",side_effect=from_disk), \
+                    patch.object(Path,"read_bytes",return_value=b"asset"):
+                switch.public_checks(promoted)
+            self.assertEqual(("/api/admin/public-feeds",401) in requests, promoted)
+
+    def test_release_and_recovery(self):
+        import os
+        from tempfile import TemporaryDirectory
+        from unittest.mock import call
+        for rollback in (False, True):
+            with TemporaryDirectory() as folder, patch.dict(os.environ, RUNNER_TEMP=folder, GITHUB_RUN_ID="trial"), \
+                    patch.object(switch,"identities",return_value="candidate"), \
+                    patch.object(switch,"check_jobs"), patch.object(switch,"runtime"), patch.object(switch,"public_checks") as public, \
+                    patch.object(switch,"snapshot",return_value="baseline"), \
+                    patch.object(switch,"set_image") as write, patch.object(switch,"read_azure",return_value=app(True)):
+                switch.main("rollback")
+                write.assert_not_called()
+                switch.main("promote")
+                if rollback:
+                    public.side_effect = ValueError("asset mismatch")
+                    with self.assertRaises(ValueError):
+                        switch.main("verify")
+                    public.side_effect = None
+                    switch.main("rollback")
+                    self.assertEqual(write.call_args_list,[call("candidate",switch.BASE),call(switch.BASE,"candidate")])
+                else:
+                    switch.main("verify")
+                    write.assert_called_once_with("candidate",switch.BASE)
+                for action in ("promote","rollback","verify"):
+                    with self.assertRaises(ValueError):
+                        switch.main(action)
+
+    def test_other_image_blocks_switch(self):
+        with patch.object(switch,"command") as write, patch.object(switch,"read_azure",return_value=app(True)):
+            with self.assertRaises(ValueError):
+                switch.set_image("candidate",switch.BASE)
+            write.assert_not_called()
+
+    def test_job_inventory(self):
+        import json
+        rows = [{"name": switch.APP + suffix, "keys": []} for suffix in switch.SCHEDULES]
+        with patch.object(switch, "command") as listing:
+            listing.return_value = json.dumps(rows)
+            switch.check_jobs()
+            for bad in [rows[:-1], rows + [{"name": "other", "keys": ["SALUS_FEED_WORKER"]}]]:
+                listing.return_value = json.dumps(bad)
+                with self.assertRaises(ValueError):
+                    switch.check_jobs()
