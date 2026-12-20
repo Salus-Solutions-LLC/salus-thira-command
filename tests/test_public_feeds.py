@@ -1,0 +1,183 @@
+"""Offline public feed acceptance. No live endpoints or member data required."""
+import json
+import os
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from defusedxml.common import DTDForbidden
+from fastapi import FastAPI, HTTPException
+from fastapi.testclient import TestClient
+
+import priority_feeds as pf
+import salcapa_feeds as service
+
+
+class Parsers(unittest.TestCase):
+    def test_all_routes(self):
+        examples = {
+            "fcdo": '<feed xmlns="urn:atom"><entry><id>1</id><title>Advice</title></entry></feed>',
+            "faa": '<AIRPORT_STATUS_INFORMATION><Update_Time>Now</Update_Time><Delay_type><Name>Closure</Name>'
+                   '<Airport_Closure_List><Airport><ARPT>ABC</ARPT></Airport></Airport_Closure_List>'
+                   '</Delay_type></AIRPORT_STATUS_INFORMATION>',
+            "gdacs": '<rss><channel><item><title>Alert</title><guid>123</guid></item></channel></rss>',
+            "nhc": '<rss><channel><item><title>Bulletin</title><link>urn:1</link></item></channel></rss>',
+            "usgs": '{"type":"FeatureCollection","features":[{"id":"1","properties":{"time":1000,"title":"Test"}}]}',
+            "roads": '[{"displayName":"A","id":"1","statusSeverityDescription":"Good"}]',
+            "tube": '[{"id":"1","name":"T","lineStatuses":[{"statusSeverityDescription":"Closed"}]}]',
+            "fda": '{"results":[{"event_id":"a","report_date":"20261201","status":"Pending","product_description":"Food"}]}'
+        }
+        examples["water"] = json.dumps(dict(fields=[{"name":"OBJECTID"}], features=[dict(attributes=dict(
+            OBJECTID=1, COMMUNITY_NAME="Example", BOIL_ADVISORY_ISSUE_DATE=100000, BOIL_ADVISORY_REASON="Test"))]))
+        examples["mo"] = examples["mn"] = json.dumps(dict(type="FeatureCollection", features=[
+            dict(id="1", properties=dict(core_details=dict(road_names=["A"], direction="North")))]))
+        self.assertEqual(set(examples), set(pf.FEEDS))
+        self.assertEqual(len({f.discipline for f in pf.FEEDS.values()}), 7)
+        for key, src in examples.items():
+            with self.subTest(key=key):
+                records = pf.parse(key, src.encode())
+                self.assertEqual(len(records), 1)
+                self.assertEqual(records, pf.parse(key, src.encode()))
+        raw = examples["roads"]
+        a = pf.parse("roads", raw.encode())[0]
+        b = pf.parse("roads", (raw[:-1] + "," + raw[1:]).replace("Good", "Bad").encode())
+        self.assertEqual([a["id"]], [x["id"] for x in b])
+        self.assertNotEqual(a["revision"], b[0]["revision"])
+
+    def test_invalid(self):
+        with self.assertRaises(DTDForbidden):
+            pf.parse("nhc", b'<!DOCTYPE rss><rss/>')
+        with self.assertRaises(ValueError):
+            pf.parse("nhc", b"<html/>")
+        with self.assertRaises(ValueError):
+            pf.parse("tube", b"[]")
+        self.assertFalse(pf.parse("usgs", b'{"type":"FeatureCollection","features":[]}'))
+
+    def test_policy(self):
+        with patch.object(pf, "download", return_value=b"User-agent: *\nDisallow: /") as get:
+            with self.assertRaises(pf.Held):
+                pf.collect("fcdo")
+            self.assertEqual(get.call_count, 1)
+        with patch.object(pf, "download", side_effect=[b"User-agent: *\nRequest-rate: 1/60",
+                b"<rss><channel><item><guid>x</guid><title>y</title></item></channel></rss>"]), \
+                patch.object(pf.time, "sleep") as sleep:
+            pf.collect("gdacs")
+            sleep.assert_called_once_with(61)
+
+    def test_transfer_limits(self):
+        with patch.object(pf.httpx, "stream") as client:
+            res = client.return_value.__enter__.return_value
+            res.status_code = 302
+            with self.assertRaises(pf.Held):
+                pf.download(pf.FEEDS["faa"].url)
+            self.assertFalse(client.call_args.kwargs["follow_redirects"])
+            res.status_code = 200
+            res.headers = {}
+            res.iter_raw.return_value = [b"X" * (pf.LIMIT + 1)]
+            with self.assertRaises(pf.Held):
+                pf.download(pf.FEEDS["faa"].url)
+
+
+class Workspace(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.file = tmp.name + "/test.db"
+        self.app = FastAPI()
+        self.ctx = dict(tenant_id=7, user_id=2, role="System Administrator", clearance="Highly Sensitive", auth_mode="oidc")
+        service.register_feeds(self)
+        self.client = TestClient(self.app)
+        env = patch.dict(os.environ, SALUS_FEED_TENANT="7", SALUS_PUBLIC_FEEDS="usgs", SALUS_FEED_WORKER="0")
+        env.start()
+        self.addCleanup(env.stop)
+        self.log = []
+
+    def db(self):
+        db = sqlite3.connect(self.file)
+        db.row_factory = sqlite3.Row
+        return db
+
+    def require(self, req, role):
+        self.assertEqual(role, "admin")
+
+    def require_sensitivity(self, req, level):
+        self.assertEqual(level, "Highly Sensitive")
+
+    def auth_context(self, request):
+        return self.ctx
+
+    def actor(self, request):
+        return "tester"
+
+    def audit(self, db, action, *args, tenant_override):
+        self.log.append((action, tenant_override))
+
+    def row(self, tid=7):
+        return next(r for r in service.dashboard(self, tid)["rows"] if r["key"] == "usgs")
+
+    def test_access(self):
+        url = "/api/admin/public-feeds"
+        r = self.client.get(url)
+        self.assertIn("no-store", r.headers["Cache-Control"])
+        for name in ("role", "auth_mode", "clearance", "tenant_id", "user_id"):
+            with patch.dict(self.ctx, {name:None}):
+                self.assertEqual(self.client.get(url).status_code, 403)
+        cmd = {"action":"pause", "revision":0}
+        self.assertEqual(self.client.post(url+"/usgs", json=cmd).status_code, 403)
+        self.client.headers["sec-fetch-site"] = "same-origin"
+        for key in ("faa", "unknown"):
+            self.assertEqual(self.client.post(url+"/"+key, json=cmd).status_code, 403)
+        self.assertEqual(self.client.post(url+"/usgs", json=dict(cmd,url="x")).status_code, 422)
+        self.assertEqual(self.client.post(url+"/usgs", json=cmd).status_code, 200)
+        self.assertEqual(self.client.post(url+"/usgs", json=cmd).status_code, 409)
+        self.assertEqual(self.row()["status"], "Paused")
+        self.assertEqual(self.row(8)["status"], "Disabled")
+        self.assertEqual(self.log, [("FEED_PAUSE", 7)])
+
+    def test_real_route_with_synthetic_publisher(self):
+        self.client.headers["sec-fetch-site"] = "same-origin"
+        url = "/api/admin/public-feeds/usgs"
+        event = dict(id="test", properties=dict(title="Synthetic event", time=1000))
+        payload = json.dumps(dict(type="FeatureCollection", features=[event])).encode()
+        with patch.object(pf, "download", side_effect=[b"", payload]) as get:
+            resp = self.client.post(url, json=dict(action="check", revision=0))
+            self.assertEqual(resp.status_code, 200)
+            self.assertEqual(get.call_args.args, (pf.FEEDS["usgs"].url,))
+            self.assertEqual(self.row()["samples"][0]["title"], "Synthetic event")
+            self.assertEqual(self.row()["status"], "Retrieved")
+            self.assertEqual(self.log, [("FEED_ATTEMPT", 7), ("FEED_RETRIEVED", 7)])
+            self.assertEqual(self.client.post(url, json=dict(action="check", revision=2)).status_code, 409)
+            self.assertEqual(get.call_count, 2)
+
+    def test_failure_and_stale(self):
+        with patch.object(service.time,"time", return_value=10000):
+            service.change(self,7,"a","usgs","check",0,lambda _: [{"title":"Prior"}]*23)
+            self.assertEqual(len(self.row()["samples"]),20)
+            self.assertEqual(self.row()["count"],23)
+            with self.assertRaises(HTTPException):
+                service.change(self,7,"a","usgs","check",2,lambda _: [])
+        with patch.object(service.time,"time",return_value=11801):
+            self.assertEqual(self.row()["status"], "Overdue")
+            service.change(self,7,"a","usgs","check",2,lambda _: 1/0)
+            row = self.row()
+            self.assertEqual(row["status"],"Failed")
+            self.assertEqual(row["success"],10000)
+            self.assertIsNone(row["history"][0]["count"])
+            self.assertFalse(self.row(8)["history"])
+
+    def test_worker_and_pause(self):
+        service.run_due(self,7)
+        self.assertFalse(self.log)
+        with patch.dict(os.environ, SALUS_FEED_WORKER="1"), patch.object(service,"change") as run:
+            service.run_due(self,8)
+            run.assert_not_called()
+            service.run_due(self,7)
+            run.assert_called_once_with(self,7,"public-feed-worker","usgs","check",0)
+        def pause(_):
+            service.change(self,7,"a","usgs","pause",1)
+            return []
+        with self.assertRaises(HTTPException):
+            service.change(self,7,"a","usgs","check",0,pause)
+        self.assertEqual(self.row()["status"], "Paused")
+        self.assertFalse(self.row()["success"])

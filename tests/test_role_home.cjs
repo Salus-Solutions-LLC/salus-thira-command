@@ -111,12 +111,13 @@ function testSidebarPlan() {
       assert.deepEqual(all.sort(),memberViews.sort());
     } else {
       const admin = role === 'System Administrator';
-      assert.equal(all.length,admin ? 25 : 23);
+      assert.equal(all.length,admin ? 26 : 23);
       assert.equal(all.includes('security_review'),admin);
       assert.equal(all.includes('programs'),admin);
+      assert.equal(all.includes('public_feeds'),admin);
       const adminViews = plan.groups.find(([name]) => name === 'Administration')[1];
       assert.deepEqual(Array.from(adminViews),admin
-        ? ['security','discovery','programs','security_review','knowledge_status','demo_environments']
+        ? ['security','discovery','public_feeds','programs','security_review','knowledge_status','demo_environments']
         : ['security','discovery','knowledge_status','demo_environments']);
       assert(!steps.includes('discovery'));
       assert(!shortcuts.includes('discovery'));
