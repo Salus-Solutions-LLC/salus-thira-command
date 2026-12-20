@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 18:33 CST
+last_verified_at: 19 December 2026 21:59 CST
 environment: azure_development_demonstration
 deployed_release: v3.305
 deployed_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
@@ -22,11 +22,17 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.304
-genuine_blocker: v3307_source_only_preserve_contacts_rollout_verify_feed_scope_and_operational_receipts
+genuine_blocker: v3308_source_only_verify_recovery_reviewer_and_scoped_wix_access_before_activation
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 20 December 2026 — Discovery Library board requests candidate v3.308
+
+The public runtime check returned v3.305 with OIDC. The source candidate includes the frozen v3.306 and v3.307 work and grants no live access. Recheck the serving release, rollback configuration and concurrent promotions before activation. Retain the collector, all scheduled jobs, private campaign controls, tenant boundaries and independent feature settings.
+
+Rehearse recovery and the additive review table migration before any live migration. Start in read mode with the verified tenant and assigned reviewer. Match all 17 private groups and pending totals to Wix. Confirm access is denied to others. Enable decisions only under a separate approved control. Verify individual approvals and declines with permitted evidence. Never send a second decision after an uncertain result. Disable board review to suspend access and preserve audit records. Application rollback must not reverse membership changes.
 
 ## 19 December 2026 — Public connections candidate v3.307
 
