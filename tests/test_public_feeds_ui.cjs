@@ -54,6 +54,45 @@ const rows = inventory.map((f,i)=>({...f,allowed:i!==2,status:['Retrieved','Fail
   assert.equal(await page.locator('article').count(),1);
   await page.evaluate(()=>{SalusDiscovery.allowed=()=>false;SalusFeeds.navigation()});
   assert.equal(await page.locator('article').count(),0);
+  await page.evaluate(async()=>{
+    window.SalusDiscovery.allowed=()=>true;
+    window.currentView='common_operating_picture';
+    window.workspaceState={role:'System Administrator',experience:'Salus Personnel'};
+    await SalusFeeds.cop();
+  });
+  assert.equal(await page.locator('.feed-cop article').count(),11);
+  assert.equal(await page.locator('.feed-cop img').count(),0);
+  assert.equal(await page.locator('.feed-cop article').filter({hasText:'synthetic'}).count(),9);
+  assert.equal(await page.locator('.feed-cop button').count(),2);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(process.env.PREVIEW_DIR)
+    await page.screenshot({path:process.env.PREVIEW_DIR+'/cop-preview-'+width+'.png'});
+  await page.evaluate(async()=>{
+    const original=window.api;
+    window.api=async (...args)=>{
+      const data=await original(...args);
+      data.rows.forEach(r=>r.stale=true);
+      return data;
+    };
+    await SalusFeeds.cop();
+  });
+  assert.equal(await page.locator('.feed-cop article').filter({hasText:'synthetic'}).count(),0);
+  await page.evaluate(async()=>{
+    window.api=async()=>{throw new Error('denied')};
+    await SalusFeeds.cop();
+  });
+  assert.equal(await page.locator('.feed-cop article').count(),0);
+  await page.evaluate(async()=>{
+    window.api=()=>new Promise(resolve=>window.finishFeed=resolve);
+    const pending=SalusFeeds.cop();
+    SalusDiscovery.allowed=()=>false;
+    SalusFeeds.navigation();
+    window.finishFeed({rows:[]});
+    await pending;
+    window.workspaceState.experience='Protected Member';
+    await SalusFeeds.cop();
+  });
+  assert.equal(await page.locator('.feed-cop').count(),0);
   console.log('passed',width);
   await page.close()
  }
