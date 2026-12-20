@@ -109,7 +109,8 @@ function testSidebarPlan() {
       if (enabled) memberViews.push('level1a');
       assert.deepEqual(all.sort(),memberViews.sort());
     } else {
-      assert.equal(all.length,23);
+      assert.equal(all.length,role==='System Administrator'?24:23);
+      assert.equal(all.includes('public_feeds'),role==='System Administrator');
       const administration = plan.groups.find(([name]) => name === 'Administration');
       assert(administration[1].includes('discovery'));
       assert(!steps.includes('discovery'));

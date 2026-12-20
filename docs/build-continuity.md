@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 19 December 2026 15:00 CST
-current_frozen_release: v3.305
-current_frozen_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
+last_verified_at: 19 December 2026 18:33 CST
+current_frozen_release: v3.306
+current_frozen_commit: 826438ba3cb1d79d9ac36819625b15593e6869eb
 active_development_branch: development/salcapa-platform
-current_development_head: 552c684e274f8da29d5bcef91734b93e110237a8
+current_development_head: 5f33b8cfcac3f48fcdb22cd109124624d95e600f
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3306_work_contacts_android_source_review
-last_completed_increment: v3305_preparedness_source_preserved
-candidate_release: v3.306
+active_increment: v3307_public_connections_source_review
+last_completed_increment: v3306_contacts_source_frozen
+candidate_release: v3.307
 validation_pr: pending
-validation_branch: candidate/v3306-work-contacts
-validation_base: release/v3.305
+validation_branch: candidate/v3307-public-connections
+validation_base: release/v3.306
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,20 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3305_held_separate_from_v3306_source_review_freeze_image_and_activation_approvals_pending
+genuine_blockers: v3306_held_separately_pending_v3307_exact_source_review_freeze_image_and_activation_pending
 next_authorized_step: test_isolated_source_and_review_without_deployment
-deployed_demo_release: v3.304
-deployed_demo_state: v3304_runtime_ready_and_urgent_receiver_boundaries_verified
+deployed_demo_release: v3.305
+deployed_demo_state: v3305_runtime_ready_critical_journeys_open
 ---
 
 
 # SalCAPA build continuity
+
+## 19 December 2026 — Public connections source review for v3.307
+
+Preserve frozen v3.306 and the separate contact rollout. Carry [development #1606](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1606) onto the release line. Only administrators may see the additional unvetted public reports panel in the Common Operating Picture. No promotion to findings, operational alerts or Protected Member views. See [source limitations and recovery](public-connections.md).
+
+This checks-only review must never merge into v3.306. Verify the exact revision before freezing a new release. Keep immutable image publication and application activation under their existing separate protected controls. Retain all existing service, identity, storage and recovery settings.
 
 ## 19 December 2026 — Work contacts source review for v3.306
 

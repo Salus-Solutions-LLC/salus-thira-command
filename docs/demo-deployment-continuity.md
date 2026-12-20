@@ -1,32 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 19 December 2026 15:00 CST
+last_verified_at: 19 December 2026 18:33 CST
 environment: azure_development_demonstration
-deployed_release: v3.304
-deployed_commit: 55a46960f972a058be4390fa045298a4f310530e
-image_digest: sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
-deployed_at: 19 December 2026 12:17 CST
-deployment_workflow_run: 50522365273
+deployed_release: v3.305
+deployed_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
+image_digest: sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
+deployed_at: 19 December 2026 17:25 CST
+deployment_workflow_run: 50553338450
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.304
-current_stable_commit: 55a46960f972a058be4390fa045298a4f310530e
-promotion_candidate: v3.304
-promotion_candidate_image_commit: 55a46960f972a058be4390fa045298a4f310530e
-promotion_candidate_image_digest: sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2
-promotion_candidate_image_published_at: 19 December 2026 11:26 CST
-promotion_candidate_image_workflow_run: 50516965064
+current_stable_release: v3.305
+current_stable_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
+promotion_candidate: v3.305
+promotion_candidate_image_commit: 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
+promotion_candidate_image_digest: sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8
+promotion_candidate_image_published_at: 19 December 2026 15:23 CST
+promotion_candidate_image_workflow_run: 50541258106
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.299
-genuine_blocker: v3306_review_only_protected_release_and_work_account_verification_pending
+rollback_baseline: v3.304
+genuine_blocker: v3307_source_only_preserve_contacts_rollout_verify_feed_scope_and_operational_receipts
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 19 December 2026 — Public connections candidate v3.307
+
+[Publication](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50541258106) and [deployment](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50553338450) confirm the v3.305 image and runtime checks. The public application mode still returned v3.305 with OIDC. Recheck all release and rollback references after any intervening contact release. The source candidate does not change Azure, enable any source or create a worker.
+
+Verify the approved internal tenant and allowlist privately. Test the managed database and recovery before release. Require separate evidence of worker execution and signed-in results for each source. No customer-facing alert, contact access or broad Knowledge & Discovery restart is authorized by the feed controls.
 
 ## 19 December 2026 — Work contacts candidate v3.306
 
