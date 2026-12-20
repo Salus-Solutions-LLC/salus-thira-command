@@ -203,6 +203,8 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
           python -c "from tools.live_m365_intake_acceptance import _verify_parser_fixtures; assert len(_verify_parser_fixtures()) == 5"
+      - name: Check JPEG and PNG contact capture through review and inclusion
+        run: python -m pytest -q -p no:cacheprovider tests/contact_photo_acceptance.py
       - name: Verify legacy observation attachment scan and download gates
         run: python tools/ci_salcapa_v25_smoke.py
       - run: python -m compileall -q app.py public_protection_advisor.py protection_advisor_member_reports.py advisor_report_config.py salus_package_path.py salus_package_quote.py salus_package_intake.py portable_backup.py proposals/qa/audit_level_band_templates.py

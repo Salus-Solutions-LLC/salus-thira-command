@@ -14,6 +14,10 @@ Verify the protected image, recovery point, additive migration and actual assign
 
 ## 19 December 2026 — Apple browser support for work contacts
 
+[Development #1605](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1605) merged at 2070da4c9e38f3cab9cf7371e5ef6f66c49b98d7. [Source review #1617](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1617) identifies 8834be169d68f1e5d0f31d335a7a0b036102c44e on immutable v3.308. The four reviewed Apple files match development. Preserve development asset labels separately from the release cache label. Recalculate the combined tree when another release advances the branch.
+
+The first Linux JPEG and PNG tests exposed a worker heading in the name field. The corrected parser isolates printed text, excludes metadata and preserves the review warning. Keep the worker integration tests alongside the development fix. Verify JPEG and PNG through review and save, then verify isolated storage recovery and stale edits with the test database. Neither browser simulations nor the public readiness response prove mobile delivery. Recheck live baseline, rollback and account isolation before activation. Keep live photo capture, authorized source delivery, two-way device verification and cleanup open until evidenced. Retain the original task clock and all approval gates.
+
 Continue from #1602. Keep the frozen v3.306 source unchanged. Track image publication separately under #1604. This follow-up adds iPhone and iPad photo handling and Exchange guidance to the dashboard. No mobile enrollment or source permission changes.
 
 Local evidence includes 26 passing contact tests, three Chromium profiles and six WebKit profiles. Test both successful local JPEG conversion with synthetic pixels and rejection without upload. Allow same-origin blob URLs in the isolated test browser. Keep real camera, HEIC codec, scoped source delivery and managed-device two-way verification open. The administrator must first confirm a dedicated work-only mailbox and managed access. Preserve the original task clock and existing holds.
