@@ -21,7 +21,7 @@ WORKER = REGISTRY + "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26
 FEED_KEYS = "mo,mn,water,fcdo,faa,tube,usgs,gdacs,fda,nhc,roads"
 FEED_SETTINGS = {"SALUS_FEED_TENANT", "SALUS_PUBLIC_FEEDS", feeds.FLAG}
 BLOCKED = {"SALUS_CONTACTS_ENABLED",
-           "SALUS_CONTACT_WORKER", "SALUS_CONTACT_ACCOUNTS", "SALUS_BOARD_MODE", "SALUS_WIX_BOARD_KEY", "SALUS_CONTACT_SYNC_ENABLED"}
+           "SALUS_CONTACT_WORKER", "SALUS_CONTACT_ACCOUNTS", "SALUS_WIX_BOARD_KEY", "SALUS_CONTACT_SYNC_ENABLED"}
 HOST = "https://salcapa.salus.solutions"
 ACTIVATION = Path("deploy/azure/activations/application-dev.json")
 
@@ -40,6 +40,7 @@ def identities():
             "Unexpected v3.310 switch identity or attempt.")
     activation = json.loads(ACTIVATION.read_bytes())
     expected = {
+        "activation_retry_attempt": 2,
         "operation": "deploy_application", "target_environment": "dev",
         "source_release": "release/v3.310", "source_commit": SOURCE,
         "activation_key": "salcapa-v3.310-application-" + SOURCE[:8],
@@ -69,6 +70,15 @@ def guarded(app):
     # and reviewer checks in application_settings before promotion.
     tenant = env.get("SALUS_OBSERVATION_TENANT_ID", "")
     require(re.fullmatch("[1-9][0-9]*", tenant), "Missing internal scope.")
+    # #1634 enabled only the assigned reader. application_settings independently
+    # validates the observation binding against the pinned staff assignment.
+    reviewer = env.get("SALUS_OBSERVATION_REVIEWER_IDS", "")
+    board = {e["name"]: e for e in entries if e["name"].startswith(("SALUS_BOARD_", "SALUS_WIX_BOARD_"))}
+    desired = {"SALUS_BOARD_MODE": "read", "SALUS_BOARD_TENANT_ID": tenant,
+               "SALUS_BOARD_REVIEWER_ID": reviewer}
+    require(re.fullmatch("[1-9][0-9]{0,14}", reviewer) and
+            board == {k: {"name": k, "value": v} for k, v in desired.items()},
+            "Unexpected read-only board assignment.")
     settings = {"SALUS_FEED_TENANT": tenant, "SALUS_PUBLIC_FEEDS": FEED_KEYS, feeds.FLAG: "1"}
     actual = {k: v for k, v in env.items() if k.startswith(("SALUS_FEED_", "SALUS_PUBLIC_FEED"))}
     require(actual == settings, "Unexpected connector configuration.")
@@ -117,6 +127,23 @@ def check_reader(app, scope, expected_image):
             "Unexpected public reader configuration.")
 
 
+def wait_for_web(candidate):
+    revision = APP + "--faa" + os.environ["GITHUB_RUN_ID"]
+    for _ in range(36):
+        app = read_azure("containerApps", APP)
+        props = app["properties"]
+        container, = props["template"]["containers"]
+        require(container["image"] == candidate and props["latestRevisionName"] == revision,
+                "Unexpected web revision.")
+        require(props["provisioningState"] not in ("Failed", "Canceled"), "Web provisioning failed.")
+        if props["provisioningState"] == "Succeeded" and props["latestReadyRevisionName"] == revision:
+            runtime("3.310")
+            print("FAA_WEB_READY", flush=True)
+            return
+        time.sleep(5)
+    raise ValueError("Web readiness timed out.")
+
+
 def move_reader(before, after):
     require({before, after} == {feeds.IMAGE, os.environ["IMAGE_DIGEST"]}, "Unexpected reader images.")
     app = read_azure("containerApps", APP)
@@ -126,6 +153,7 @@ def move_reader(before, after):
             "Reader switch requires the owned web revision.")
     _, scope = application_settings(guarded(app), container["image"])
     check_reader(app, scope, before)
+    print("FAA_READER_BEFORE_VERIFIED", flush=True)
     command("az", "containerapp", "job", "update", "--resource-group", RESOURCE_GROUP, "--name",
             feeds.JOB, "--image", after, "--only-show-errors", "--output", "none", timeout=360)
     for attempt in range(24):
@@ -194,6 +222,8 @@ def public_checks(promoted):
               "public-feeds.js": "3.307", "public-feeds.css": "3.307", "role-home.js": "3.307",
               "work-contacts.js": "3.309", "work-contacts.css": "3.306"}
     get("/api/admin/public-feeds", 401)
+    for operation in ("sync", "decide"):
+        get("/api/admin/discovery/board-requests/" + operation, 405)
     get("/api/salcapa/work-contacts?capability=true", 405)
     get("/api/salcapa/work-contacts", 405)
     get("/api/salcapa/work-contacts/scan", 404)
@@ -247,7 +277,10 @@ def main(phase):
         with marker.open("x", encoding="ascii") as handle:
             json.dump({"run": run, "image": candidate, "baseline": baseline}, handle)
         set_image(candidate, BASE)
+        print("FAA_WEB_UPDATE_RETURNED", flush=True)
+        wait_for_web(candidate)
         move_reader(feeds.IMAGE, candidate)
+        print("FAA_READER_VERIFIED", flush=True)
         verify_settings(candidate, baseline)
     else:
         saved = json.loads(marker.read_bytes())
@@ -281,5 +314,8 @@ if __name__ == "__main__":
     try:
         require(len(sys.argv) == 2, "Expected one switch phase.")
         main(sys.argv[1])
-    except (IndexError, KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError):
-        raise SystemExit("Contact image switch check failed. Review the protected run.") from None
+    except Exception as exc:
+        import traceback
+        lines = [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename == __file__]
+        print("FAA_SWITCH_HELD", type(exc).__name__, lines)
+        raise SystemExit("FAA switch held. Review protected checks.") from None

@@ -12,13 +12,15 @@ with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "tools
 def app(active=False):
     env = {"SALUS_OBSERVATION_URGENT": "enabled", "SALUS_OBSERVATION_TENANT_ID": "91",
            "SALUS_STAFF_INTERNAL_ENABLED": "1", "SALUS_DISCOVERY_CAMPAIGN_ENABLED": "1"}
+    env.update(SALUS_OBSERVATION_REVIEWER_IDS="27", SALUS_BOARD_MODE="read",
+               SALUS_BOARD_TENANT_ID="91", SALUS_BOARD_REVIEWER_ID="27")
     env.update(SALUS_FEED_WORKER="1", SALUS_FEED_TENANT="91", SALUS_PUBLIC_FEEDS=switch.FEED_KEYS)
     return {"properties": {"latestRevisionName": switch.APP + "--faa101", "template": {"containers": [
         {"image": "candidate" if active else switch.BASE,
          "env": [{"name": k, "value": v} for k, v in env.items()]}]}}}
 
 
-class ContactImageSwitch(unittest.TestCase):
+class FAAImageSwitch(unittest.TestCase):
     def test_sources_and_scope(self):
         tree = ast.parse(Path("priority_feeds.py").read_text(encoding="utf8"))
         feeds, = [n.value for n in tree.body if isinstance(n, ast.Assign) and n.targets[0].id == "FEEDS"]
@@ -101,7 +103,7 @@ class ContactImageSwitch(unittest.TestCase):
                     patch.object(switch,"identities",return_value="candidate"), \
                     patch.object(switch,"check_jobs"), patch.object(switch,"runtime"), patch.object(switch,"public_checks") as public, \
                     patch.object(switch,"snapshot",return_value="baseline"), \
-                    patch.object(switch,"move_reader") as job, patch.object(switch,"command",return_value=b"candidate"), patch.object(switch,"set_image") as write, patch.object(switch,"read_azure",return_value=app(True)):
+                    patch.object(switch,"wait_for_web"), patch.object(switch,"move_reader") as job, patch.object(switch,"command",return_value=b"candidate"), patch.object(switch,"set_image") as write, patch.object(switch,"read_azure",return_value=app(True)):
                 switch.main("rollback")
                 write.assert_not_called()
                 switch.main("promote")
@@ -199,3 +201,26 @@ class ContactImageSwitch(unittest.TestCase):
             with self.assertRaises(ValueError):
                 switch.move_reader(old, "other")
             self.assertEqual(write.call_count, 2)
+
+    @patch.dict("os.environ", GITHUB_RUN_ID="101")
+    def test_wait_for_own_ready_revision(self):
+        old, new = app(True), app(True)
+        for row in [old, new]:
+            row["properties"].update(provisioningState="Succeeded", latestReadyRevisionName="prior")
+        new["properties"]["latestReadyRevisionName"] = new["properties"]["latestRevisionName"]
+        with patch.object(switch, "runtime") as verify, patch.object(switch.time, "sleep") as wait, patch.object(
+                switch, "read_azure", side_effect=[old, new, app(False)]):
+            switch.wait_for_web("candidate")
+            wait.assert_called_once_with(5)
+            verify.assert_called_once_with("3.310")
+            with self.assertRaises(ValueError):
+                switch.wait_for_web("candidate")
+
+    def test_read_only_board_preserved(self):
+        for key, value in [("SALUS_BOARD_MODE", "write"), ("SALUS_BOARD_TENANT_ID", "92"),
+                           ("SALUS_BOARD_REVIEWER_ID", "28")]:
+            trial = app()
+            env = trial["properties"]["template"]["containers"][0]["env"]
+            next(e for e in env if e["name"] == key)["value"] = value
+            with self.assertRaises(ValueError):
+                switch.guarded(trial)
