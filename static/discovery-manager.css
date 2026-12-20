@@ -78,4 +78,14 @@
 .dlDesk .dlBoard button{min-height:44px}
 .dlDesk .dlBoard button:disabled{opacity:.65;cursor:wait}
 .dlDesk .dlBoard .dlWarning:not(:empty){margin-top:10px;color:#80401e}
+#board-alert:empty{display:none}
+#board-alert .card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px 20px;padding:14px 18px;margin:12px 0 16px;border:1px solid #c5d7e2;border-left:4px solid #427799;
+  color:#193b55;background:#fff;font:16px/1.48 helvetica-w01-roman,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  overflow-wrap:anywhere}
+#board-alert .subtle{color:#425b6e;margin-top:3px}
+#board-alert .btn{min-height:44px;white-space:normal;background:#b1461b;border-color:#b1461b;color:#fff;font-size:16px}
+#board-alert .btn:hover{background:#913813;border-color:#913813}
+#board-alert button:focus-visible,#dl-boards:focus-visible{outline:3px solid #174a73;outline-offset:3px}
+@media print{#board-alert,#dl-boards{display:none!important}}
 @container dl (max-width:490px){.dlDesk .dlBoard{padding:14px}.dlDesk .dlBoard .dlLine{gap:7px;width:100%}.dlDesk .dlBoard button{flex:1 1 auto;white-space:normal}}

@@ -28,6 +28,7 @@ function setView(v){
   window.SalusFeeds?.clear();
   dismissObservationReview();
   currentView=v;
+  globalThis.SalusBoardAlert?.view(v);
   if(v!=='overview')$('#content').innerHTML='<p class="home-message" role="status">Loading…</p>';
   const buttons=[...document.querySelectorAll('#nav button')];
   buttons.forEach(b=>b.classList.toggle('active',b.dataset.view===v));
@@ -945,6 +946,7 @@ function renderIdentity(){
 }
 
 function showLogin(message=''){
+  globalThis.SalusBoardAlert?.stop();
   window.SalusFeeds?.clear();
   globalThis.SalusContacts?.clear();
   globalThis.SalusObservationAlert?.stop();
@@ -959,7 +961,9 @@ function showLogin(message=''){
   $('#content').innerHTML=`<div class="card" style="max-width:520px;margin:60px auto"><h2>SalCAPA</h2><p class="subtle">Authenticated session required.</p>${message?`<div class="notice">${esc(message)}</div>`:''}<form id="login-form"><label>Username<input name="username" autocomplete="username" required></label><label style="margin-top:12px">Password<input name="password" type="password" autocomplete="current-password" required></label><div class="form-actions"><button class="btn">Sign In</button></div></form></div>`;
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
-async function logoutSession(){window.SalusFeeds?.clear();if(currentView==='discovery')$('#content').replaceChildren();globalThis.SalusObservationAlert?.stop();dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');}
+async function logoutSession(){
+  globalThis.SalusBoardAlert?.stop();
+  window.SalusFeeds?.clear();if(currentView==='discovery')$('#content').replaceChildren();globalThis.SalusObservationAlert?.stop();dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');}
 
 async function sharedWebLinks(){
   if(isProtectedMember()){
@@ -1072,6 +1076,7 @@ async function decideRestore(id,decision){const reason=prompt(`Document the ${de
 async function executeRestore(backupId,requestId){if(!confirm('Execute this authorized restore? A pre-restore safety backup will be created first.'))return;await api(`/api/admin/backups/${backupId}/restore?restore_request_id=${requestId}`,{method:'POST'});alert('Authorized restore completed.');location.reload();}
 
 async function initialize(){
+  globalThis.SalusBoardAlert?.stop();
   globalThis.SalusObservationAlert?.stop();
   if(new URLSearchParams(window.location.search).get('view')==='level1a')currentView='level1a';
   try{systemMode=await fetch('/api/system/mode',{cache:'no-store'}).then(r=>r.json());}catch(e){systemMode={auth_mode:'prototype',restore_enabled:false};}
@@ -1083,6 +1088,7 @@ async function initialize(){
   SalusHome.shell(currentView);
   globalThis.SalusContacts?.start();
   globalThis.SalusObservationAlert?.start();
+  globalThis.SalusBoardAlert?.start();
   try { await renderAssessmentSelector(); }
   catch { activeAssessmentId=null; }
   render();

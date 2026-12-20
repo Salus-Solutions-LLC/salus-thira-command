@@ -6,6 +6,7 @@ window.SalusDiscovery = (function(){
   function allowed(){return !isProtectedMember()&&currentRole==="System Administrator"&&accessState?.role===currentRole&&accessState?.auth_mode==="oidc"&&accessState?.clearance==="Highly Sensitive"}
   function navigation(){
     if(!allowed()||currentView!=="discovery")cleanupBoards();
+    if(!allowed())globalThis.SalusBoardAlert?.stop();
     const item=document.querySelector('#nav [data-view="discovery"]');
     if(!allowed()&&currentView==="discovery"){generation++;document.getElementById('content')?.replaceChildren()}
     if(!item)return;
@@ -190,6 +191,7 @@ window.SalusDiscovery = (function(){
         (expanded?'<p class="dlFine">Confirm the member ID before deciding. Each decision applies only to the named board.</p><ul>'+lines+'</ul>':'');
       box.querySelectorAll("button").forEach(b=>{
         const [a,k]=b.dataset.dl.split(":");
+        if(a==="queue")b.setAttribute("aria-expanded",String(expanded));
         b.disabled=deciding||loading&&a!=="queue";
         if(a==="allow"||a==="deny"){
           const choice=choices[Number(k)];
@@ -206,7 +208,10 @@ window.SalusDiscovery = (function(){
       document.removeEventListener("visibilitychange",visibility);
       window.removeEventListener("pagehide",hide);
       window.removeEventListener("pageshow",visibility);
-      if(generation===token)get("boards")?.replaceChildren();
+      if(generation===token){
+        get("boards")?.replaceChildren();
+        globalThis.SalusBoardAlert?.queue(null);
+      }
     }
     function hide(){
       boardSeq++;queue=null;loading=false;expanded=false;boardMessage="";
@@ -226,10 +231,16 @@ window.SalusDiscovery = (function(){
         if(seq!==boardSeq||!active()||document.hidden)return;
         if(data?.boards?.length!==17)throw Error();
         queue=data;
+        const checked=data.boards.filter(item=>Array.isArray(item.requests));
+        globalThis.SalusBoardAlert?.queue(data.review===true?{
+          checked:checked.length,
+          pending:checked.length?checked.reduce((n,item)=>n+item.requests.length,0):null
+        }:null);
         if(boardMessage===offline)boardMessage="";
       }catch(e){
         if(seq!==boardSeq||!active())return;
         queue=null;boardMessage=offline;
+        globalThis.SalusBoardAlert?.queue(null);
         if([401,403].includes(e.status)){stopBoards();error(e)}
       }finally{
         if(seq===boardSeq){loading=false;boardPanel()}
@@ -245,7 +256,7 @@ window.SalusDiscovery = (function(){
         const reply=await api(endpoint+"/board-requests/decide",{method:"POST",cache:"no-store",
           body:JSON.stringify({topic:item.topic,member:request.member,ticket:request.ticket,decision})});
         if(reply.topic!==item.topic||reply.status!==(decision==="approve"?"APPROVED":"REJECTED"))throw Error();
-        boardMessage=(decision==="approve"?"Approved":"Declined")+" · "+item.title+" · Confirmed by Wix";
+        boardMessage=(decision==="approve"?"Approved":"Declined")+" · "+item.title+" · Verified in Wix";
       }catch(e){
         if([401,403].includes(e.status)){stopBoards();error(e);return}
         boardMessage=e.status===409?"Request changed. Review the current queue.":"Decision unconfirmed. Check Wix before acting again.";

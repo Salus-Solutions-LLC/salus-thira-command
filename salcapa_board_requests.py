@@ -86,7 +86,10 @@ def inventory(wix):
     data = body(wix.post(BASE + "/groups/v2/groups/query",
                          json={"query": {"paging": {"limit": 100, "offset": 0}}}))
     groups = data["groups"]
-    if (len(groups) != data["metadata"]["total"] or data["metadata"].get("tooManyToCount")
+    meta = data["metadata"]
+    if (not isinstance(groups, list) or type(meta["total"]) is not int
+            or len(groups) != meta["total"] or meta.get("tooManyToCount")
+            or meta.get("offset", 0) != 0 or meta.get("count", len(groups)) != len(groups)
             or len({g["id"] for g in groups}) != len(groups)):
         raise Unavailable()
     return {g["id"]: g for g in groups}
@@ -96,9 +99,9 @@ def path(board):
     return BASE + "/join/v2/groups/" + board["id"] + "/join-requests"
 
 
-def pending(wix, board, group):
+def request_states(wix, board, group):
     expected = count(group, board)
-    seen, waiting = set(), set()
+    states = {}
     total = None
     for offset in range(0, 1000, 100):
         data = body(wix.get(path(board), params={"limit": 100, "offset": offset}))
@@ -111,16 +114,14 @@ def pending(wix, board, group):
         total = size
         for row in rows:
             member = row["siteMemberId"]
-            if (not re.fullmatch(UUID, member) or member in seen or
+            if (not re.fullmatch(UUID, member) or member in states or
                     row["status"] not in ("PENDING", "APPROVED", "REJECTED", "CANCELED")):
                 raise Unavailable()
-            seen.add(member)
-            if row["status"] == "PENDING":
-                waiting.add(member)
-        if len(seen) == total:
-            if len(waiting) != expected:
+            states[member] = row["status"]
+        if len(states) == total:
+            if sum(s == "PENDING" for s in states.values()) != expected:
                 raise Unavailable()
-            return waiting
+            return states
     raise Unavailable()
 
 
@@ -130,7 +131,7 @@ def subject(board, member):
 
 def current(wix, board):
     group = body(wix.get(BASE + "/groups/v2/groups/" + board["id"]))["group"]
-    return pending(wix, board, group)
+    return request_states(wix, board, group)
 
 
 def ticket(conn, ctx, topic, digest, now):
@@ -160,7 +161,8 @@ def snapshot(wix, boards):
                 raise Unavailable()
             group = groups[board["id"]]
             if count(group, board):
-                item["requests"] = sorted(pending(wix, board, group))
+                states = request_states(wix, board, group)
+                item["requests"] = sorted(mid for mid, state in states.items() if state == "PENDING")
             else:
                 item["requests"] = []
         except (Unavailable, httpx.HTTPError, TypeError, ValueError, KeyError, AttributeError):
@@ -183,6 +185,25 @@ def register_boards(core, authorized, catalog):
         if not scoped(ctx) or (write and os.getenv("SALUS_BOARD_MODE") != "review"):
             raise problem(403, "Board approval is not enabled for this account.")
         return ctx
+
+    @core.app.get(PATH + "/alert")
+    def alert(request: Request, response: Response):
+        # A count-only poll. No member list, decision tickets or database writes.
+        access(request, response, True)
+        checked = waiting = 0
+        try:
+            with client() as wix:
+                groups = inventory(wix)
+            for board in boards.values():
+                try:
+                    waiting += count(groups[board["id"]], board)
+                    checked += 1
+                except (Unavailable, KeyError, TypeError, AttributeError):
+                    continue
+        except Exception:
+            checked = waiting = 0
+        access(request, response, True)
+        return {"pending": waiting if checked else None, "checked": checked}
 
     @core.app.post(PATH + "/sync")
     def sync(request: Request, response: Response):
@@ -246,7 +267,7 @@ def register_boards(core, authorized, catalog):
         try:
             with client() as wix:
                 # Recheck the board, mode and exact pending member immediately before one write.
-                active = p.member in current(wix, board)
+                active = current(wix, board).get(p.member) == "PENDING"
                 conn = core.db()
                 try:
                     now = int(time.time())
@@ -268,7 +289,10 @@ def register_boards(core, authorized, catalog):
                     rows = body(wix.post(path(board) + "/" + p.decision, json=payload))["joinGroupRequests"]
                     expected = "APPROVED" if p.decision == "approve" else "REJECTED"
                     if (len(rows) != 1 or rows[0]["siteMemberId"] != p.member or
-                            rows[0]["status"] != expected or p.member in current(wix, board)):
+                            rows[0]["status"] != expected):
+                        raise uncertain
+                    # A withdrawal or disappearance is not proof of the human's decision.
+                    if current(wix, board).get(p.member) != expected:
                         raise uncertain
                     done = conn.execute("""UPDATE discovery_board_review SET state=?
                         WHERE tenant_id=? AND subject=? AND ticket=? AND state='sending'""",

@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 20 December 2026 09:53 CST
-current_frozen_release: v3.309
-current_frozen_commit: 8834be169d68f1e5d0f31d335a7a0b036102c44e
+last_verified_at: 20 December 2026 12:01 CST
+current_frozen_release: v3.310
+current_frozen_commit: 2e2092ddefc481ca5f4d9b1e590de468168d0f86
 active_development_branch: development/salcapa-platform
-current_development_head: e22ab0b05501342c0019a6b580e5bbeb8dd6462a
+current_development_head: c429f2e4b50f36bc8313526d06a645a02fe4f375
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3310_faa_recovery
-last_completed_increment: v3309_apple_contact_source_frozen
-candidate_release: v3.310
+active_increment: v3311_discovery_board_alerts
+last_completed_increment: v3310_assigned_board_queue_active
+candidate_release: v3.311
 validation_pr: pending
-validation_branch: candidate/v3310-faa-recovery
-validation_base: release/v3.309
+validation_branch: candidate/v3311-board-alerts
+validation_base: release/v3.310
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,20 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3309_held_separately_pending_v3310_review_image_publication_application_and_worker_verification_pending
-next_authorized_step: test_isolated_source_and_review_without_deployment
-deployed_demo_release: v3.307
-deployed_demo_state: v3307_live_faa_withheld
+genuine_blockers: v3311_exact_source_review_freeze_image_and_live_acceptance_pending
+next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
+deployed_demo_release: v3.310
+deployed_demo_state: v3310_held_for_human_membership_decision
 ---
 
 
 # SalCAPA build continuity
+
+## 20 December 2026 — Assigned Discovery Library membership alerts
+
+Carry the alert and independent decision readback from [development review #1636](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1636) onto the frozen v3.310 application. Use a count-only poll while the assigned workspace is visible and the existing queue while in Discovery Library. An incomplete count cannot establish an empty queue. A missing or conflicting decision receipt requires reconciliation without replay.
+
+Keep all four job schedules, app settings, Observation Report transfer, scoped board assignment, contact, campaign and feed controls. This candidate requires separate approval for source freeze, image publication and application activation. Preserve the live release as rollback.
 
 ## 20 December 2026 — FAA reader recovery candidate v3.310
 
