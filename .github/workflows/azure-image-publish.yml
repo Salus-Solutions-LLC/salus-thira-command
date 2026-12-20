@@ -13,6 +13,7 @@ on:
       - 'deploy/azure/activations/image-v3307-dev.json'
       - 'deploy/azure/activations/image-v3308-dev.json'
       - 'deploy/azure/activations/image-v3309-dev.json'
+      - 'deploy/azure/activations/image-v3310-dev.json'
 
 permissions:
   contents: read
@@ -58,8 +59,9 @@ jobs:
           V3307_ACTIVATION=deploy/azure/activations/image-v3307-dev.json
           V3308_ACTIVATION=deploy/azure/activations/image-v3308-dev.json
           V3309_ACTIVATION=deploy/azure/activations/image-v3309-dev.json
+          V3310_ACTIVATION=deploy/azure/activations/image-v3310-dev.json
           [[ "$BEFORE_SHA" =~ ^[a-f0-9]{40}$ ]]
-          CHANGED_ACTIVATIONS="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "$DEFAULT_ACTIVATION" "$V3299_ACTIVATION" "$V3304_ACTIVATION" "$V3305_ACTIVATION" "$V3306_ACTIVATION" "$V3307_ACTIVATION" "$V3308_ACTIVATION" "$V3309_ACTIVATION")"
+          CHANGED_ACTIVATIONS="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "$DEFAULT_ACTIVATION" "$V3299_ACTIVATION" "$V3304_ACTIVATION" "$V3305_ACTIVATION" "$V3306_ACTIVATION" "$V3307_ACTIVATION" "$V3308_ACTIVATION" "$V3309_ACTIVATION" "$V3310_ACTIVATION")"
           case "$CHANGED_ACTIVATIONS" in
             "$DEFAULT_ACTIVATION") ACTIVATION_FILE="$DEFAULT_ACTIVATION" ;;
             "$V3299_ACTIVATION")
@@ -101,6 +103,12 @@ jobs:
               test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$GITHUB_SHA" -- "$V3309_ACTIVATION")" = "$V3309_ACTIVATION"
               test "$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- deploy/azure/activations)" = "$V3309_ACTIVATION"
               ACTIVATION_FILE="$V3309_ACTIVATION"
+              ;;
+            "$V3310_ACTIVATION")
+              test "$GITHUB_RUN_ATTEMPT" = 1
+              test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$GITHUB_SHA" -- "$V3310_ACTIVATION")" = "$V3310_ACTIVATION"
+              test "$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- deploy/azure/activations)" = "$V3310_ACTIVATION"
+              ACTIVATION_FILE="$V3310_ACTIVATION"
               ;;
             *) echo "Exactly one image activation may change per publication." >&2; exit 1 ;;
           esac
@@ -168,6 +176,12 @@ jobs:
             test "$ACTIVATION_FILE" = "$V3309_ACTIVATION"
             test "$SOURCE_RELEASE" = release/v3.309
             test "$SOURCE_COMMIT" = "8834be169d68f1e5d0f31d335a7a0b036102c44e"
+            git merge-base --is-ancestor "$SOURCE_COMMIT" "$BEFORE_SHA"
+          fi
+          if [ "$ACTIVATION_FILE" = "$V3310_ACTIVATION" ] || [ "$SOURCE_RELEASE" = release/v3.310 ] || [ "$SOURCE_COMMIT" = "2e2092ddefc481ca5f4d9b1e590de468168d0f86" ]; then
+            test "$ACTIVATION_FILE" = "$V3310_ACTIVATION"
+            test "$SOURCE_RELEASE" = release/v3.310
+            test "$SOURCE_COMMIT" = "2e2092ddefc481ca5f4d9b1e590de468168d0f86"
             git merge-base --is-ancestor "$SOURCE_COMMIT" "$BEFORE_SHA"
           fi
           RELEASE_VERSION="${SOURCE_RELEASE#release/v}"
@@ -409,6 +423,21 @@ jobs:
             actual="$(docker run --rm --network none --read-only --entrypoint /usr/bin/sha256sum "$IMMUTABLE_REFERENCE" "${files[@]}")"
             test "$expected" = "$actual"
             echo "V3309_IMAGE_SOURCE_MATCH ${#files[@]}"
+          fi
+          if [ "$RELEASE_VERSION" = "3.310" ]; then
+            az acr login --name "$REGISTRY_NAME"
+            docker pull "$IMMUTABLE_REFERENCE"
+            test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$SOURCE_COMMIT"
+            test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.version"}}')" = "$RELEASE_VERSION"
+            files=(salcapa_image_ocr_processing.py tools/salcapa_image_ocr_worker.py discovery_boards.json discovery_catalog.json salcapa_board_requests.py tools/init_board_review.py secret_provider.py
+                   priority_feeds.py salcapa_feeds.py static/public-feeds.js static/public-feeds.css static/role-home.js app.py salus_contacts.py salus_contact_sync.py salus_contact_sources.py
+                   static/work-contacts.js static/work-contacts.css salcapa_runtime.py public_protection_advisor.py salcapa_discovery.py urgent_observations.py
+                   static/index.html static/app.js static/discovery-manager.js static/discovery-manager.css
+                   static/level1a-member.js static/level1a-staff.js static/observation-alert.js static/observation-alert.css)
+            expected="$(cd frozen-release && sha256sum "${files[@]}")"
+            actual="$(docker run --rm --network none --read-only --entrypoint /usr/bin/sha256sum "$IMMUTABLE_REFERENCE" "${files[@]}")"
+            test "$expected" = "$actual"
+            echo "V3310_IMAGE_SOURCE_MATCH ${#files[@]}"
           fi
           if [ "$RELEASE_VERSION" = "3.300" ] || [ -f frozen-release/application_learning_observer.py ]; then
             az acr login --name "$REGISTRY_NAME"
