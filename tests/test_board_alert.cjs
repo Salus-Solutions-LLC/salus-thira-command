@@ -99,5 +99,21 @@ function rig(options={}) {
       assert.match(t.host.text,/3 board/);
     }
   }
+  const mail = rig();
+  assert.equal(mail.alert.openFromEmail(),true);
+  assert.equal(mail.opened(),1);
+  assert.equal(mail.alert.openFromEmail(),false);
+  assert.equal(mail.requests.length,1);
+  for (const variant of ["session","hidden","preview","role","view","cleared"]) {
+    const t=rig();
+    if(variant==="session")t.ctx.accessState={...t.ctx.accessState};
+    if(variant==="hidden")t.ctx.document.hidden=true;
+    if(variant==="preview")t.ctx.discoveryPreview=true;
+    if(variant==="role")t.ctx.currentRole="Client Executive";
+    if(variant==="view")t.ctx.currentView="level1a";
+    if(variant==="cleared")t.alert.stop();
+    assert.equal(t.alert.openFromEmail(),false);
+    assert.equal(t.opened(),0);
+  }
   console.log("Board alert eligibility, refresh, navigation, redaction and late-response checks passed");
 })().catch(e=>{console.error(e);process.exitCode=1});

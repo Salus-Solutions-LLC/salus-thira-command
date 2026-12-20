@@ -74,8 +74,15 @@ def test_session_mode_shows_a_readable_sign_in_instruction():
     assert response.headers["x-frame-options"] == "DENY"
 
 
-def test_staff_continuation_is_one_time_and_keeps_exact_path(tmp_path, monkeypatch):
-    path = "/protection-advisor/review/" + SUBMISSION
+def test_membership_link_only_accepts_fixed_queue_path():
+    path = "/?view=board-requests"
+    assert app.staff_oidc_return_path(path) == path
+    for extra in ("&decision=approve", "&member=fictional", "&next=//other.example", "#x", "/"):
+        assert app.staff_oidc_return_path(path + extra) == "/"
+
+
+@pytest.mark.parametrize("path", ["/protection-advisor/review/" + SUBMISSION, "/?view=board-requests"])
+def test_staff_continuation_is_one_time_and_keeps_exact_path(tmp_path, monkeypatch, path):
     db_path = tmp_path / "continuation.db"
 
     def database():
