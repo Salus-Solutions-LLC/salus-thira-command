@@ -38,6 +38,7 @@ class Decision(BaseModel):
     member: str = Field(pattern="^" + UUID + "$")
     ticket: str = Field(pattern=r"^[0-9a-f]{48}$")
     decision: Literal["approve", "reject"]
+    reason: str = Field(default="", max_length=1000)
 
 
 def problem(status, text):
@@ -257,6 +258,9 @@ def register_boards(core, authorized, catalog):
     @core.app.post(PATH + "/decide")
     def decide(p: Decision, request: Request, response: Response):
         ctx = access(request, response, True)
+        reason = p.reason.strip()
+        if (p.decision != "reject" and reason) or re.search(r"[<>\x00-\x09\x0b\x0c\x0e-\x1f\x7f]", reason):
+            raise problem(400, "Use plain text only for a decline reason.")
         board = boards.get(p.topic)
         if not board:
             raise problem(404, "Unknown discussion board.")
@@ -284,8 +288,9 @@ def register_boards(core, authorized, catalog):
                     access(request, response, True)
                     record(conn, request, ctx, p, digest, "intent")
                     claimed = True
+                    # Wix test emails leave the placeholder visible for an empty string. A space renders blank.
                     payload = ({"memberIds": [p.member]} if p.decision == "approve"
-                               else {"rejections": [{"memberId": p.member}]})
+                               else {"rejections": [{"memberId": p.member, "reason": reason or " "}]})
                     rows = body(wix.post(path(board) + "/" + p.decision, json=payload))["joinGroupRequests"]
                     expected = "APPROVED" if p.decision == "approve" else "REJECTED"
                     if (len(rows) != 1 or rows[0]["siteMemberId"] != p.member or

@@ -166,6 +166,46 @@ window.SalusDiscovery = (function(){
       }
       await save("campaign",{campaign:{operation,step,fields,reason}});
     }
+let declineWindow;
+    function declineReason(subject,practice){
+      if(declineWindow)return Promise.resolve(null);
+      return new Promise(resolve=>{
+        const dialog=document.createElement("dialog");
+        declineWindow=dialog;
+        dialog.setAttribute("aria-labelledby","decline-heading");
+        dialog.style.cssText="box-sizing:border-box;width:min(94vw,500px);max-height:90dvh;overflow:auto;overflow-wrap:anywhere;border:1px solid #aac2d1;border-radius:12px;padding:18px;background:#fff;color:#18344d;font:16px/1.45 Arial,sans-serif";
+        dialog.innerHTML='<strong style="color:#a13b12"></strong><h2 id="decline-heading" style="font:600 22px/1.2 Arial;margin:8px 0">Decline access?</h2><p></p>'+
+          '<label for="decline-text">Reason (optional)</label><textarea id="decline-text" rows="4" maxlength="1000" autocomplete="off" aria-describedby="decline-help" style="display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #51718a;border-radius:5px"></textarea>'+
+          '<p id="decline-help" style="font-size:15px"></p><span role="alert"></span>'+
+          '<footer style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" autofocus>Cancel</button><button type="button">Confirm decline</button></footer>';
+        dialog.querySelector("strong").textContent=practice?"SalCAPA™ · Practice only":"Discussion Board Access Requests";
+        dialog.querySelector("p").textContent=subject;
+        dialog.querySelector("#decline-help").textContent=(practice?"Practice only. Nothing goes to Wix.":"The applicant will see your reason. Leave out private details.")+" Leave blank to omit it. Up to 1,000 characters.";
+        const field=dialog.querySelector("textarea"),[cancel,accept]=dialog.querySelectorAll("button");
+        for(const b of [cancel,accept])b.style.cssText="min-height:44px;padding:8px 12px;border:1px solid #24597a;border-radius:6px;font:600 16px Arial;background:"+(b===accept?"#164d75;color:white":"white;color:#164d75");
+        let result=null;
+        cancel.onclick=()=>dialog.close();
+        accept.onclick=()=>{
+          if(!dialog.open||document.hidden)return;
+          const text=field.value.trim();
+          if(/[<>\x00-\x09\x0b\x0c\x0e-\x1f\x7f]/.test(text)){
+            dialog.querySelector("[role=alert]").textContent="Remove angle brackets and control characters.";
+            field.focus();return;
+          }
+          result=text;
+          dialog.close();
+        };
+        dialog.addEventListener("close",()=>{
+          field.value="";
+          dialog.remove();
+          declineWindow=null;
+          resolve(result);
+        },{once:true});
+        document.body.append(dialog);
+        dialog.showModal();
+      });
+    }
+
     function practiceRequests(){
       const modal=document.createElement("dialog");
       modal.setAttribute("aria-labelledby","practice-heading");
@@ -191,9 +231,11 @@ window.SalusDiscovery = (function(){
           card.append(title,actions);
           cards.append(card);
           for(const choice of ["Approve","Decline"]){
-            control(actions,choice,()=>{
+            control(actions,choice,async()=>{
               if(!modal.open||!actions.isConnected||actions.dataset.done)return;
-              if(!confirm("Practice only. "+choice+" "+name+"? No membership will change."))return;
+              if(choice==="Decline"){
+                if(await declineReason(name,true)===null||!modal.open||!actions.isConnected||actions.dataset.done)return;
+              }else if(!confirm("Practice only. "+choice+" "+name+"? No membership will change."))return;
               actions.dataset.done="true";
               actions.textContent=choice==="Approve"?"Approved in practice":"Declined in practice";
               results.push(choice);
@@ -251,6 +293,7 @@ window.SalusDiscovery = (function(){
       });
     }
     function stopBoards(){
+      declineWindow?.close();
       practiceWindow?.close();practiceWindow=null;
       clearInterval(timer);timer=null;boardSeq++;queue=null;loading=false;
       document.removeEventListener("visibilitychange",visibility);
@@ -262,6 +305,7 @@ window.SalusDiscovery = (function(){
       }
     }
     function hide(){
+      declineWindow?.close();
       practiceWindow?.close();practiceWindow=null;
       boardSeq++;queue=null;loading=false;expanded=false;boardMessage="";
       get("boards")?.replaceChildren();
@@ -271,7 +315,7 @@ window.SalusDiscovery = (function(){
       if(document.hidden)hide();else pull();
     }
     async function pull(){
-      if(!active()||!boardEnabled||document.hidden||deciding||loading)return;
+      if(!active()||!boardEnabled||document.hidden||deciding||loading||declineWindow?.open)return;
       loading=true;
       const seq=++boardSeq;
       boardPanel();
@@ -299,11 +343,13 @@ window.SalusDiscovery = (function(){
       if(!active()||document.hidden||deciding||loading||!queue?.review||!request.ticket||
           !queue.boards.includes(item)||!item.requests.includes(request))return;
       const question=(decision==="approve"?"Approve":"Decline")+" access to this discussion board only?\n\n"+item.title+"\nWix member ID · "+request.member;
-      if(!confirm(question)||!active()||document.hidden||!queue?.boards.includes(item))return;
+      const reason=decision==="reject"?await declineReason(item.title+" · Wix member ID "+request.member,false):"";
+      if(reason===null||(decision==="approve"&&!confirm(question))||!active()||document.hidden||
+          deciding||loading||!queue?.review||!queue.boards.includes(item)||!item.requests.includes(request))return;
       deciding=true;boardMessage="Confirming with Wix…";boardPanel();
       try{
         const reply=await api(endpoint+"/board-requests/decide",{method:"POST",cache:"no-store",
-          body:JSON.stringify({topic:item.topic,member:request.member,ticket:request.ticket,decision})});
+          body:JSON.stringify({topic:item.topic,member:request.member,ticket:request.ticket,decision,...(reason?{reason}:{})})});
         if(reply.topic!==item.topic||reply.status!==(decision==="approve"?"APPROVED":"REJECTED"))throw Error();
         boardMessage=(decision==="approve"?"Approved":"Declined")+" · "+item.title+" · Verified in Wix";
       }catch(e){
