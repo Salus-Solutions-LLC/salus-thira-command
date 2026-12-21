@@ -1,3 +1,9 @@
+## 21 December 2026 10:05 CST — Observation job failure followed by overdue intake
+
+Marc received Azure Monitor email for one failed execution at 09:48 CST, resolution of that metric at 09:59 and zero clean completions in the overdue window at 10:02:51. No later resolution at 10:05. Third failure window since 20 December. Forms/contact032 still contains two records, both older than this window. No submission replay or duplicate email. The web application’s readiness and a cleared failure metric do not establish job recovery. Check protected execution logs around 15:45 UTC and the independent completion log before reconciling both existing records privately. Job logs and record delivery unverified with current access.
+
+Governed development 36ce96c2e46f676c23a984ca01378e3654680ad9. SalCAPA v3.315 ready. Anonymous intake denied. No matching Stripe charge, plan order, agreement submission, paid intake or Work chats confirmation. Preserve existing controls.
+
 ## 20 December 2026 15:58 CST — Second Observation job alert
 
 Azure Monitor reported a Failed execution metric total of 2 at 14:52:13 CST and cleared the alert at 15:01:13 CST. Marc's Outlook received both notices. This is a second alert window today. No subsequent overdue notice was found. A metric total is not a count of lost reports. Wix still contained the same two records and no additional page. Neither the underlying error nor individual delivery can be determined from the metric. Preserve the records and inspect the protected job history and reconciliation evidence before closing. No resend or replay.
