@@ -167,7 +167,7 @@ window.SalusDiscovery = (function(){
       await save("campaign",{campaign:{operation,step,fields,reason}});
     }
 let declineWindow;
-    function declineReason(subject,practice){
+    function declineReason(subject,practice,mailTest=false){
       if(declineWindow)return Promise.resolve(null);
       return new Promise(resolve=>{
         const dialog=document.createElement("dialog");
@@ -183,11 +183,22 @@ let declineWindow;
         dialog.querySelector("#decline-help").textContent=(practice?"Practice only. Nothing goes to Wix.":"The applicant will see your reason. Leave out private details.")+" Leave blank to omit it. Up to 1,000 characters.";
         const field=dialog.querySelector("textarea"),[cancel,accept]=dialog.querySelectorAll("button");
         for(const b of [cancel,accept])b.style.cssText="min-height:44px;padding:8px 12px;border:1px solid #24597a;border-radius:6px;font:600 16px Arial;background:"+(b===accept?"#164d75;color:white":"white;color:#164d75");
+        if(mailTest){
+          dialog.querySelector("strong").textContent="TEST ONLY · Fictional applicant";
+          dialog.querySelector("h2").textContent="Decline the test request?";
+          dialog.querySelector("label").firstChild.textContent="Reason for this test";
+          dialog.querySelector("#decline-help").textContent="Use a fictional reason only. This sends one email to your signed-in address. No Wix membership changes.";
+          accept.textContent="Decline and email me";
+        }
         let result=null;
         cancel.onclick=()=>dialog.close();
         accept.onclick=()=>{
           if(!dialog.open||document.hidden)return;
           const text=field.value.trim();
+          if(mailTest&&!text){
+            dialog.querySelector("[role=alert]").textContent="Enter a fictional reason for this email test.";
+            field.focus();return;
+          }
           if(/[<>\x00-\x09\x0b\x0c\x0e-\x1f\x7f]/.test(text)){
             dialog.querySelector("[role=alert]").textContent="Remove angle brackets and control characters.";
             field.focus();return;
@@ -206,6 +217,26 @@ let declineWindow;
       });
     }
 
+    async function emailExercise(){
+      if(!queue?.review||!queue.email_exercise||deciding||!active()||document.hidden)return;
+      const reason=await declineReason("Practice board · Your own account",true,true);
+      if(!reason||!active()||document.hidden||!queue?.review||!queue.email_exercise||deciding)return;
+      deciding=true;
+      queue.email_exercise=false;
+      boardMessage="Submitting one test email…";
+      boardPanel();
+      try{
+        const reply=await api(endpoint+"/board-requests/practice-email",{method:"POST",cache:"no-store",
+          body:JSON.stringify({action:"decline-fictional-request",reason})});
+        if(reply?.submitted!==true)throw Error();
+        boardMessage="Practice decline submitted. Check your inbox for TEST ONLY. No Wix membership changed.";
+      }catch{
+        boardMessage="Test email unconfirmed. Check your inbox before taking any other action.";
+      }finally{
+        deciding=false;
+        if(active()&&!document.hidden)boardPanel();
+      }
+    }
     function practiceRequests(){
       const modal=document.createElement("dialog");
       modal.setAttribute("aria-labelledby","practice-heading");
@@ -274,7 +305,8 @@ let declineWindow;
       const label=!queue?"Awaiting Wix":missing===17?"No boards verified":
         (missing?"At least ":"")+count+" pending · "+(queue.boards.length-missing)+" of 17 boards checked";
       box.innerHTML='<div class="dlHeader"><h2>Discussion Board Access Requests</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
-        button("sync","Refresh")+(queue?.review?button("practice","Practice with two requests"):"")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
+        (queue?.review&&queue.email_exercise&&!deciding?button("mailtest","Decline a test request by email"):"")+
+          button("sync","Refresh")+(queue?.review?button("practice","Practice with two requests"):"")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
         (loading?" · Checking…":"")+'</div><div class="dlWarning" role="status">'+esc(boardMessage)+'</div>'+
         (expanded?'<p class="dlFine">Confirm the member ID before deciding. Each decision applies only to the named discussion board.</p><ul>'+lines+'</ul>':'');
       box.querySelectorAll("button").forEach(b=>{
@@ -287,6 +319,7 @@ let declineWindow;
           b.onclick=e=>{e.stopPropagation();decide(choice,a==="allow"?"approve":"reject")};
         }else b.onclick=e=>{
           e.stopPropagation();
+          if(a==="mailtest"){emailExercise();return}
           if(a==="practice"&&active()&&queue?.review&&!document.hidden){practiceWindow=practiceRequests();return}
             if(a==="queue"){expanded=!expanded;boardPanel()}else pull();
         };
