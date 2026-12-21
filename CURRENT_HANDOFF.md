@@ -6,6 +6,12 @@ The public Salus home page now rotates 12 fictional decisions with links to the 
 
 Restore only the prior display by disabling the single Service scenarios and direct site tools entry. Keep earlier Wix components active. See [artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html](artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html).
 
+## 21 December 2026 — Optional decline reasons
+
+[Review #1666](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1666) preserves the upload and finding receipt changes on v3.317. [Development #1670](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1670) adds an optional reason for the applicant. [Source #1672](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1672) carries that change on the preceding release at b41f0f3211a85aacf79b1b5f2726fbbd53434c24. Keep the production approval payload, ticket checks, tenant isolation and readback. Exclude practice actions from membership evidence. Offline tests covered 17 simulated approvals, 17 declines, 136 denials, 34 duplicate blocks and four viewport widths.
+
+[Deployment 50855550262](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50855550262) verified the previous serving web revision. Preserve the rollback, worker and all four schedules. Require separate authority for the image and live activation.
+
 ## Continuity from the preceding edition
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
