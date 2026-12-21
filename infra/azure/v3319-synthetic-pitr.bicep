@@ -112,3 +112,5 @@ resource job 'Microsoft.App/jobs@2025-01-01' = if (phase == 'job') {
     }
   }
 }
+
+output temporaryPrincipalId string = phase == 'identity' ? identity!.properties.principalId : ''
