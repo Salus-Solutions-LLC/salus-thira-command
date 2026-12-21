@@ -86,9 +86,9 @@ owned_resources | jq -e 'length == 0' >/dev/null
 az resource list -g "$RESOURCE_GROUP" -o json | jq -e '
   type == "array" and length > 0 and all(.[]; (.name | ascii_downcase | startswith("salcapa-pitr319-")) | not)' >/dev/null
 az rest --method get --only-show-errors --output json \
-  --url "https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/providers/Microsoft.DBforPostgreSQL/locations/southcentralus/capabilities?api-version=2024-08-01" > "$work/skus.json"
+  --url "https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/providers/Microsoft.DBforPostgreSQL/locations/southcentralus/capabilities?api-version=2025-08-01" > "$work/skus.json"
 curl -fsSG --max-time 30 'https://prices.azure.com/api/retail/prices' \
-  --data-urlencode "\$filter=armRegionName eq 'southcentralus' and priceType eq 'Consumption' and contains(productName,'PostgreSQL Flexible Server')" > "$work/retail.json"
+  --data-urlencode "\$filter=armRegionName eq 'southcentralus' and priceType eq 'Consumption' and productName eq 'Azure Database for PostgreSQL Flexible Server Burstable BS Series Compute' and armSkuName eq 'B2S'" > "$work/retail.json"
 selection=$(python3 tools/select_v3319_pitr.py "$work/skus.json" "$work/retail.json")
 read -r sku sku_tier rate <<< "$selection"
 [[ "$sku" == Standard_B2s ]]
