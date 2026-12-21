@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 21 December 2026 — SalOPS™ build repair candidate
+
+PR #1675 merged at `bbc28eb6902f7717c21aa0c4d52c0f57ceecd611`. All six post-merge workflows passed, but the build replaced the checked-out SalOPS™ backend with the older verified archive. The resulting backend lacked the protection-check route. The repair retains the checked-out backend and uses the verified archive only when that file is missing. It still reconstructs the legacy preparedness smoke fixture. The container check compares the built backend with the checkout by SHA-256, exercises the protection-check route through the production app and runs the fictional save and readback tests inside the image. Review the exact commit and its container check before considering the merge. Image publication and deployment remain separately controlled.
+
 ## 21 December 2026 — SalCAPA™ protection check candidate
 
 PR #1671 merged as `8be2a753f24c9fec3b7436e0b81d0b9f4922ee37`. GitHub verified all five post-merge workflows. The integration candidate uses the existing SalOPS™ corrective action and scoped assessment. It records an authorized decision, topic and revision, expected proof, observed result, contrary evidence and effort. The administrator can reload a saved check, with fixed fields carried forward. The current decision, topic and qualified evidence must still support a follow-up. Older records retain their original contents. The feature has no release or deployment authorization.
