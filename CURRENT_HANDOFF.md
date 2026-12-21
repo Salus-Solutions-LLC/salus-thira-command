@@ -4,6 +4,14 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 20 December 2026 — Eight additional research feeds pending deployment
+
+[Run 50700183672](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50700183672) verified the v3.313 membership navigation retry at db6e6a887825c10e8a245782a83217b7291afe26. Existing assignment and decision limits remain. The public worker remains on v3.312 with 26 sources. Keep those two distinct recovery images and all four schedules.
+
+Frozen v3.314 at 167299d88f47a55929f630ce47967138f6c50117 follows #1652 and #1653. #1654 recorded ancestry at eef5d6aa6f38839e3120254a9dec1ce70e962abb. #1655 merged at 6404baa0addd904ceb31535ac8a5375908c9ccb3. [Publication 50704592229](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50704592229) matched 31 files and published sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625. Five offline switch tests and both continuity and image checks passed.
+
+Require exact approval and passing checks for one development application and public worker switch on development parent 97f600824cd4ef6c7619b5ef6d842393589db963 after #1656. Keep the #1656 board wording in development for a separate release. The frozen v3.314 files and publication evidence remain unchanged. Verify the scheduled receipts for eight additions and compare all 34 sources across 30 disciplines in the signed-in dashboard and common operating picture. Keep public material unvetted and require analyst review before use. No change to production, access, membership decisions or unrelated program holds.
+
 ## 20 December 2026 — Membership link preflight
 
 [Run 50690340949](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50690340949) stopped during a public runtime read before any web switch. The signed-out dashboard and link returned 200, and v3.312 remained ready. The original failure does not identify the precise connection error. The follow-up permits at most two transient public read retries per verification pass. A wrong status or unsafe setting still stops the release.
