@@ -22,6 +22,12 @@ Keep all unrelated controls, holds and access assignments. The protected applica
 
 [Deployment 50680344884](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50680344884) verified v3.312 on the web application and public feed worker. The published Wix email links to the dashboard. Automatic navigation requires separate image and deployment approval. Preserve the existing assigned access, administrator notification, hourly backup, Observation Reports, contact and campaign settings and all four scheduled workers. The signed-in queue agreed with Wix across all 17 boards. Local tests covered both choices using fictional requests. First delivery and a real decision remain unverified. Never decide from an email link. Match the board and member before confirming one current request. Reconcile any uncertain result without replay.
 
+## 21 December 2026 — Analyst connector release source
+
+[Development #1652](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1652) merged at d5887a78888c09bc82a150c83edb35c34d8758e0. [Source comparison #1653](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1653) carries v3.314 at 167299d88f47a55929f630ce47967138f6c50117 on v3.313. The reader, service and two reader test suites matched. This record links the source and retains the development tree.
+
+[Run 50700183672](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50700183672) verified v3.313 web following #1651. Retain the v3.312 public worker and 26 keys for recovery. Require separate approval for verified image publication and activation. Demand scheduled receipt proof in both panels. No membership decisions or automatic qualification.
+
 ## 21 December 2026 — Analyst-led discovery across eight remaining disciplines
 
 Started 00:07 UTC on cdfbf4d935d77a3707fc3b23f0332fc6cb33fa94. Marc requested free collection where feasible with human review retained. [Eight sources and limits](docs/public-connections.md) extend research coverage to 30 disciplines, with 34 candidate feeds. Isolated reads returned 324 records, 100 samples and 24 eligible COP examples. No other tenant saw data. The existing panels keep mandatory review language. SALUS-WIX-UX17 SalOPS™ inspected. No visual redesign. Offline widths 1440 and 390 passed. Preserve historical dates on aggregate statistics and escape issuer names in test XML.
