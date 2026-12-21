@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 21 December 2026 — Isolated practice requests
+
+[Run 50716248801](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50716248801) verified v3.315. Keep that web rollback, four schedules and the v3.314 public worker. [Image run 50852092711](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50852092711) verified 31 files for v3.316. Require an exact authorized application update. Only exercise the two fictional practice rows. Do not act on a genuine request. Monitor live events separately.
+
+Preserve every unrelated hold and open acceptance item. Verify the sign-in return on phone and desktop. Never generate a request or change membership for a release test. The first real delivery and decision check remain separate.
+
 ## 21 December 2026 — Practice discussion board access decisions
 
 [Development #1662](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1662) merged at 36ce96c2e46f676c23a984ca01378e3654680ad9 after 16 jobs passed. [Review #1664](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1664) carries the isolated practice window into v3.316 at 30ad75c4d0b3430a1050c7b5f99fc10d270db684. The two fictional examples stay in the browser. Closing or resetting clears practice outcomes. Local checks covered four browser widths, both choices, cancellation, reset and preservation of the real queue. Keep practice and test email outside genuine request evidence.
