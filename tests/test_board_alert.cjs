@@ -61,13 +61,14 @@ function rig(options={}) {
   await r.reply({checked:17,pending:0});
   assert.equal(r.host.nodes.length,0);
   r.tick();await r.reply({checked:17,pending:1,member:"do not render"});
-  assert.match(r.host.text,/1 board membership request /);
+  assert.match(r.host.text,/1 pending access request /);
+  assert.match(r.host.text,/Discussion Board Access Requests/);
   assert.doesNotMatch(r.host.text,/do not render/);
   const original=r.host.nodes[0];
   r.tick();await r.reply({checked:17,pending:1});
   assert.equal(r.host.nodes[0],original);
   r.tick();await r.reply({checked:16,pending:2});
-  assert.match(r.host.text,/At least 2/);assert.match(r.host.text,/16 of 17/);
+  assert.match(r.host.text,/At least 2 pending access requests/);assert.match(r.host.text,/16 of 17/);
   r.tick();await r.reply({checked:0,pending:null});
   assert.match(r.host.text,/incomplete/);
   r.tick();await r.reply({checked:17,pending:0});
@@ -76,7 +77,7 @@ function rig(options={}) {
   r.tick();await r.reply({checked:17,pending:4});
   r.host.nodes[0].nodes[1].onclick();
   assert.equal(r.opened(),1);assert.equal(r.timers.size,0);
-  r.alert.queue({checked:17,pending:2});assert.match(r.host.text,/2 board/);
+  r.alert.queue({checked:17,pending:2});assert.match(r.host.text,/2 pending access requests/);
   r.alert.queue({checked:17,pending:0});assert.equal(r.host.nodes.length,0);
   for(const status of [401,403,503]){
     const t=rig(); await t.reply({checked:17,pending:3}); t.tick();
@@ -96,7 +97,7 @@ function rig(options={}) {
     if(reason==="hidden"){
       t.ctx.document.hidden=false;t.listeners.visibilitychange();
       assert.equal(t.requests.length,2);await t.reply({checked:17,pending:3});
-      assert.match(t.host.text,/3 board/);
+      assert.match(t.host.text,/3 pending access requests/);
     }
   }
   const mail = rig();
