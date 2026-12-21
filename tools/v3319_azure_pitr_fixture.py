@@ -18,6 +18,17 @@ assert os.environ["SALUS_POSTGRES_DATABASE"] == "postgres"
 assert os.environ["SALUS_AUTH_MODE"] == "prototype" and os.environ["SALUS_POSTGRES_AUTH"] == "entra"
 assert os.environ.get("SALUS_DATABASE_URL", "") == ""
 
+# The non-root test job has no per-user PostgreSQL root.crt. Use the
+# image's existing Debian trust store and require host verification.
+import ssl
+
+if os.environ.get("SALUS_POSTGRES_SSLMODE") != "verify-full":
+    raise RuntimeError("Full server certificate verification is required")
+bundle = "/etc/ssl/certs/ca-certificates.crt"
+if not ssl.create_default_context(cafile=bundle).get_ca_certs():
+    raise RuntimeError("Synthetic recovery trust store is empty")
+os.environ["PGSSLROOTCERT"] = bundle
+
 from fastapi.testclient import TestClient
 import app as core
 
