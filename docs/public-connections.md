@@ -1,5 +1,32 @@
 # Public connections in SalCAPA™
 
+## Analyst-led disciplines · 21 December 2026
+
+The additional eight connectors automate discovery only. Each card states that analyst review is required in both the administrator dashboard and Common Operating Picture. Use the publisher link to investigate the underlying material. Verify authority, dates, geography, contrary evidence, corrections and local applicability before human qualification. No inference about a Protected Member, scoring, contact, finding, operational alert or automatic action follows from retrieval.
+
+| Discipline | Fixed public source | Isolated sample | Minimum minutes | Review boundary |
+| --- | --- | ---: | ---: | --- |
+| Protective intelligence | [US protective security references](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bterm%5D=%22protective%20security%22) | 10 | 720 | Analyst review required. Federal Register phrase matches. Verify issuer and date. No threat scoring. |
+| Criminal intelligence | [UNODC historical homicide rates](https://api.worldbank.org/v2/country/all/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1&per_page=400) | 244 | 1440 | Analyst review required. World Bank · UNODC · CC BY 4.0. Years vary. No current local risk inference. |
+| Diplomatic intelligence | [Foreign, Commonwealth & Development Office (UK)](https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom) | 20 | 360 | Analyst review required. Verify mission and host ministry notices independently. GOV.UK · OGL v3.0. |
+| Event intelligence | [US Coast Guard special local regulations](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bagencies%5D%5B%5D=coast-guard&conditions%5Bterm%5D=%22special%20local%20regulations%22) | 10 | 360 | Analyst review required. Marine event leads. Check location, timing, changes and cancellation. |
+| Media verification | [US deepfake policy references](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bterm%5D=%22deepfake%22) | 10 | 720 | Analyst review required. Federal Register leads. Verify original media independently. No authenticity verdict. |
+| Human factors | [US fatigue risk management references](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bterm%5D=%22fatigue%20risk%20management%22) | 10 | 720 | Analyst review required. Check local rules with a specialist. No individual or staffing judgments. |
+| Business continuity | [US business continuity references](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bterm%5D=%22business%20continuity%22) | 10 | 720 | Analyst review required. Check dependencies privately. Owner approval required before action. |
+| Emerging technology | [NIST artificial intelligence publications](https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10&conditions%5Bagencies%5D%5B%5D=national-institute-of-standards-and-technology&conditions%5Bterm%5D=%22artificial%20intelligence%22) | 10 | 720 | Analyst review required. Verify standard, version and relevance. No alerts or system changes. |
+
+### Reading the samples
+
+- Six [Federal Register](https://www.federalregister.gov/developers/documentation/api/v1) searches each retain the ten most recent document titles, identifiers, types and dates for the fixed phrases “protective security”, “special local regulations” (Coast Guard), “deepfake”, “fatigue risk management”, “business continuity” and “artificial intelligence” (NIST). A match can be in the document body. Check the official edition and amendments. Protective references do not establish a threat. Marine regulations do not establish an event is going ahead. Media policy cannot authenticate an image. Require direct publisher and independent evidence.
+- [UNODC via World Bank](https://data.worldbank.org/indicator/VC.IHR.PSRC.P5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The connector formats the latest nonempty intentional homicide rate per 100,000 for each reporting geography, including regional and income aggregates. The sample spans 1994–2023. The title gives the observation year. The publisher date is the dataset update. Check participation, methodology, local authorities and reporting lag. Do not sum overlapping groups or infer dispatch, risk or individual conduct.
+- [Foreign, Commonwealth & Development Office](https://www.gov.uk/government/organisations/foreign-commonwealth-development-office) activity metadata under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains public sector information licensed under the Open Government Licence v3.0. Check both host and mission notices. Never send contacts or itineraries in queries.
+- The sample is 324 observations and publication leads, including 100 retained examples and up to 24 COP titles. Counts can change or overlap. Other jurisdictions, primary incident records, case work and manual source verification remain outside this automation. A fresh check can retrieve old material.
+
+### Activation boundary
+
+The proposed list in registry order is `mo,mn,water,fcdo,faa,tube,usgs,gdacs,fda,nhc,roads,labor,company,investigate,finance,marine,rail,health,comms,supply,building,reputation,rules,community,flood,history,protect,crime,diplomacy,events,media,fatigue,continuity,technology`. Preserve the existing 26 until the exact release, image and activation are approved. Keep the same five-minute job, one research slot per tick and existing rail priority. Allow extra cycles for previously due feeds. Compare all 34 source histories against the switch time and verify the eligible samples in the signed-in COP at desktop and mobile widths. Do not use manual collection as proof of scheduling. On failure restore the verified previous application, public worker, command and list under the existing ownership checks. Preserve all other schedules, holds, assignments and audit history.
+
+
 ## Priority 2 research connectors · 20 December 2026
 
 These 15 adapters cover one research use in each Priority 2 discipline from the 19 December audit. The original 11 feeds cover seven disciplines. Eight disciplines remain with analysts. The figures below are samples from isolated, keyless requests on 20 December. They do not measure current incidents, unique entities, complete global coverage or scheduled delivery. The same notice can occur in multiple searches.

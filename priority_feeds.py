@@ -57,6 +57,7 @@ FEEDS = {
 # Fixed Priority 2 research sources. No query is derived from a user or case.
 GOV = "https://www.gov.uk/government/organisations/"
 GOV_FEEDS = {
+    "diplomacy": ("foreign-commonwealth-development-office", "Foreign, Commonwealth & Development Office"),
     "labor": ("central-arbitration-committee", "Central Arbitration Committee"),
     "company": ("companies-house", "Companies House"),
     "health": ("uk-health-security-agency", "UK Health Security Agency"),
@@ -65,6 +66,12 @@ GOV_FEEDS = {
 }
 REGISTER = "https://www.federalregister.gov/api/v1/documents.json?order=newest&per_page=10"
 REGISTER_FILTERS = {
+    "protect": ("", "protective security"),
+    "events": ("coast-guard", "special local regulations"),
+    "media": ("", "deepfake"),
+    "fatigue": ("", "fatigue risk management"),
+    "continuity": ("", "business continuity"),
+    "technology": ("national-institute-of-standards-and-technology", "artificial intelligence"),
     "finance": ("foreign-assets-control-office", ""),
     "marine": ("coast-guard", ""),
     "comms": ("federal-communications-commission", ""),
@@ -133,6 +140,34 @@ RESEARCH = {
     "history": uk_feed("history", "Historical incident intelligence",
                        "Rail investigation updates. Check report status and corrections. Historical context only."),
 }
+# Analyst-led disciplines. Only discovery metadata and aggregate statistics
+# enter the existing unvetted panels. No subject queries or automatic decisions.
+ANALYST = {
+    "protect": Feed("Protective intelligence", "US protective security references",
+                    "Analyst review required. Federal Register phrase matches. Verify issuer and date. No threat scoring.",
+                    720, register_url("protect")),
+    "crime": Feed("Criminal intelligence", "UNODC historical homicide rates",
+                  "Analyst review required. World Bank · UNODC · CC BY 4.0. Years vary. No current local risk inference.",
+                  1440, "https://api.worldbank.org/v2/country/all/indicator/VC.IHR.PSRC.P5?format=json&mrnev=1&per_page=400"),
+    "diplomacy": uk_feed("diplomacy", "Diplomatic intelligence",
+                         "Analyst review required. Verify mission and host ministry notices independently."),
+    "events": Feed("Event intelligence", "US Coast Guard special local regulations",
+                   "Analyst review required. Marine event leads. Check location, timing, changes and cancellation.",
+                   360, register_url("events")),
+    "media": Feed("Media verification", "US deepfake policy references",
+                  "Analyst review required. Federal Register leads. Verify original media independently. No authenticity verdict.",
+                  720, register_url("media")),
+    "fatigue": Feed("Human factors", "US fatigue risk management references",
+                    "Analyst review required. Check local rules with a specialist. No individual or staffing judgments.",
+                    720, register_url("fatigue")),
+    "continuity": Feed("Business continuity", "US business continuity references",
+                       "Analyst review required. Check dependencies privately. Owner approval required before action.",
+                       720, register_url("continuity")),
+    "technology": Feed("Emerging technology", "NIST artificial intelligence publications",
+                       "Analyst review required. Verify standard, version and relevance. No alerts or system changes.",
+                       720, register_url("technology")),
+}
+RESEARCH.update(ANALYST)
 FEEDS.update(RESEARCH)
 
 AGENT = "SalusLibraryReadiness/1.0 (+https://salus.solutions/)"
@@ -200,6 +235,29 @@ def research_rows(key, raw):
         return
 
     data = json.loads(raw)
+    if key == "crime":
+        if not isinstance(data, list) or len(data) != 2 or not isinstance(data[0], dict):
+            raise ValueError("Expected statistical response")
+        meta, observations = data
+        if (meta["page"] != 1 or meta["pages"] != 1 or not isinstance(observations, list)
+                or meta["total"] != len(observations) or len(observations) > 400):
+            raise ValueError("Incomplete statistical series")
+        updated = date.fromisoformat(meta["lastupdated"])
+        seen = set()
+        for row in observations:
+            area = row["country"]
+            code, name = area["id"], area["value"]
+            year, value = row["date"], row["value"]
+            if (row["indicator"]["id"] != "VC.IHR.PSRC.P5" or not isinstance(code, str)
+                    or not code.isalnum() or code in seen or not isinstance(name, str) or not name.strip()
+                    or not isinstance(year, str) or not year.isdecimal() or len(year) != 4
+                    or not 1900 <= int(year) <= updated.year
+                    or type(value) not in (float, int) or not 0 <= value <= 100000):
+                raise ValueError("Invalid aggregate observation")
+            seen.add(code)
+            yield (code + "|" + year, f"{year} · {name} · {value} intentional homicides per 100,000",
+                   updated.isoformat(), "Historical rate · dataset update date · UNODC via World Bank")
+        return
     if key == "rail":
         modes = set()
         for line in data:
@@ -242,6 +300,8 @@ def research_rows(key, raw):
         publication = date.fromisoformat(row["publication_date"])
         if publication > datetime.now(timezone.utc).date():
             detail = "Scheduled publication · " + detail
+        if key in ANALYST:
+            detail = "US Federal Register · search lead · " + detail
         yield number, row["title"], publication.isoformat(), detail
 
 

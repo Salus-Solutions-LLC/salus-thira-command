@@ -30,10 +30,10 @@ const rows = inventory.map((f,i)=>({...f,allowed:i!==2,status:['Retrieved','Fail
   },rows);
   await page.addScriptTag({path:'static/public-feeds.js'});
   await page.evaluate(()=>SalusFeeds.open());
-  assert.equal(await page.locator('article').count(),26);
+  assert.equal(await page.locator('article').count(),34);
   assert.equal(await page.locator('article img').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('article')].every(e=>e.scrollWidth<=e.clientWidth+1)));
-  assert.equal(await page.getByText('19-12-2026 21:30 UTC',{exact:true}).count(),25);
+  assert.equal(await page.getByText('19-12-2026 21:30 UTC',{exact:true}).count(),33);
   if(process.env.PREVIEW_DIR){
     await page.evaluate(()=>{
       const banner=document.createElement('div');
@@ -44,6 +44,8 @@ const rows = inventory.map((f,i)=>({...f,allowed:i!==2,status:['Retrieved','Fail
     await page.screenshot({path:process.env.PREVIEW_DIR+'/public-feeds-'+width+'.png',fullPage:true});
     await page.screenshot({path:process.env.PREVIEW_DIR+'/top-'+width+'.png'});
   }
+  await page.fill('input','Analyst review required');
+  assert.equal(await page.locator('article').count(),8);
   await page.fill('input','USGS');
   assert.equal(await page.locator('article').count(),1);
   await page.click('button[data-action=pause]');
@@ -60,9 +62,10 @@ const rows = inventory.map((f,i)=>({...f,allowed:i!==2,status:['Retrieved','Fail
     window.workspaceState={role:'System Administrator',experience:'Salus Personnel'};
     await SalusFeeds.cop();
   });
-  assert.equal(await page.locator('.feed-cop article').count(),26);
+  assert.equal(await page.locator('.feed-cop article').count(),34);
+  assert.equal(await page.locator('.feed-cop article').filter({hasText:'Analyst review required'}).count(),8);
   assert.equal(await page.locator('.feed-cop img').count(),0);
-  assert.equal(await page.locator('.feed-cop article').filter({hasText:'synthetic'}).count(),24);
+  assert.equal(await page.locator('.feed-cop article').filter({hasText:'synthetic'}).count(),32);
   assert.equal(await page.locator('.feed-cop button').count(),2);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(process.env.PREVIEW_DIR)
