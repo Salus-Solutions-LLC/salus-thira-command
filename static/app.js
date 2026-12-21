@@ -388,33 +388,77 @@ async function entityView(key){
           const intakePanel=document.createElement('div'); intakePanel.className='card'; intakePanel.style.marginTop='16px';
           $('#content').appendChild(intakePanel);
           try{
-            const intake=await api(`/api/assessments/${activeAssessmentId}/package-intake`);
+            const requestAssessment=activeAssessmentId;
+            const intakePath=`/api/assessments/${requestAssessment}/package-intake`;
+            const intake=await api(intakePath);
+            if(requestAssessment!==activeAssessmentId||!intakePanel.isConnected)return;
             intakePanel.innerHTML=`<h2>Your Level 1 records request</h2><p>Salus has selected only the items needed for your agreed scope. An existing equivalent or short description is fine. If you do not have an item, tell us below. Do not enter personal directories, passwords, medical records or sensitive plans here.</p>${intake.items.length?intake.items.map(item=>`<section class="notice" style="margin-bottom:12px"><h3>${esc(item.title)}</h3><p><strong>Why:</strong> ${esc(item.decision_use)}<br><strong>Requested:</strong> ${esc(item.requested_form)}<br><strong>Equivalent:</strong> ${esc(item.acceptable_equivalent)}<br><strong>Status:</strong> <span id="intake-status-${Number(item.id)}">${esc(item.status)}</span></p><div class="row-actions">${['Not held','Not known','Prefer to discuss'].map(status=>`<button class="btn secondary" type="button" data-intake-id="${Number(item.id)}" data-intake-status="${esc(status)}">${esc(status)}</button>`).join('')}</div></section>`).join(''):'<p>Salus has not selected any records for this scope yet.</p>'}<p class="subtle">For sensitive records or annexes, ask Salus for a separate protected handling route.</p>`;
             intake.items.forEach(item=>{
               const section=intakePanel.querySelector(`#intake-status-${Number(item.id)}`)?.closest('section');
               if(!section)return;
-              const files=intake.uploads.filter(upload=>Number(upload.intake_request_id)===Number(item.id));
+              const forItem=file=>file.intake_request_id===item.id;
               const form=document.createElement('form');
               form.innerHTML=`<label>Send this requested record (PDF, Office document, CSV, text or image; up to 25 MB each, five per item)<input type="file" name="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.png,.jpg,.jpeg" required></label><button class="btn secondary" type="submit">Upload file</button><div role="status" aria-live="polite"></div>`;
               const list=document.createElement('div');
-              list.innerHTML=files.map(upload=>`<p><a href="/api/package-intake-files/${Number(upload.id)}/download">${esc(upload.original_name)}</a> — received</p>`).join('');
-              section.append(form,list);
+              list.style.overflowWrap='anywhere';
+              const refresh=document.createElement('button');
+              refresh.type='button';refresh.className='btn secondary';
+              refresh.textContent='Check file status';
+              const status=form.querySelector('[role="status"]'),button=form.querySelector('button');
+              const current=()=>requestAssessment===activeAssessmentId&&section.isConnected;
+              function displayFiles(data){
+                const row=data.items.find(entry=>entry.id===item.id);
+                if(!row||data.quote_id!==intake.quote_id)throw new Error('Records request changed');
+                const files=data.uploads.filter(forItem);
+                const waiting=data.pending_uploads.filter(forItem);
+                list.replaceChildren();
+                function addFile(file,cleared){
+                  const line=document.createElement('p');
+                  if(cleared&&file.scan_status==='Clean'&&Number.isSafeInteger(file.id)&&file.id>0){
+                    const link=document.createElement('a');
+                    link.href=`/api/package-intake-files/${file.id}/download`;
+                    link.textContent=file.original_name;
+                    line.append(link,' — security scan cleared');
+                  }else{
+                    line.textContent=file.original_name+(file.status==='Pending'?' — security scan pending. Do not resend.':' — on hold. Contact Salus before sending again.');
+                  }
+                  list.append(line);
+                }
+                files.forEach(file=>addFile(file,true));
+                waiting.forEach(file=>addFile(file,false));
+                section.querySelector(`#intake-status-${Number(item.id)}`).textContent=row.status;
+              }
+              section.append(form,list,refresh);
+              displayFiles(intake);
+              async function checkFiles(){
+                list.replaceChildren();
+                const data=await api(intakePath);
+                if(current())displayFiles(data);
+              }
+              refresh.onclick=async()=>{
+                if(!current()||button.disabled)return;
+                button.disabled=refresh.disabled=true;
+                try{await checkFiles();status.textContent='File status updated.';}
+                catch{status.textContent='Status unavailable. Check with Salus before sending again.';}
+                finally{button.disabled=refresh.disabled=false;}
+              };
               form.onsubmit=async event=>{
-                event.preventDefault();const button=form.querySelector('button'),status=form.querySelector('[role="status"]');
+                event.preventDefault();
+                if(!current()||button.disabled)return;
                 const selected=form.elements.namedItem('file').files?.[0];if(!selected)return;
-                button.disabled=true;status.textContent='Checking and saving the file…';
+                button.disabled=refresh.disabled=true;
+                status.textContent='Sending file for screening…';
                 try{
                   const body=new FormData();body.append('file',selected);
-                  const response=await fetch(`/api/assessments/${activeAssessmentId}/package-intake/${Number(item.id)}/files`,{method:'POST',headers:authHeaders(),body});
-                  if(!response.ok)throw new Error('Upload failed');
-                  const saved=await response.json();
-                  intakePanel.querySelector(`#intake-status-${Number(item.id)}`).textContent='Provided';
-                  if(!list.querySelector(`a[href="/api/package-intake-files/${Number(saved.id)}/download"]`)){
-                    list.insertAdjacentHTML('beforeend',`<p><a href="/api/package-intake-files/${Number(saved.id)}/download">${esc(saved.original_name)}</a> — received</p>`);
-                  }
-                  form.reset();status.textContent='File received. Salus will review its relevance and handling.';
-                }catch(error){status.textContent='The file was not saved. Check its type and size, or contact Salus for protected handling.';}
-                finally{button.disabled=false;}
+                  const response=await fetch(`${intakePath}/${Number(item.id)}/files`,{method:'POST',headers:authHeaders(),body});
+                  if(!response.ok)throw new Error('Upload unconfirmed');
+                  // Pending scan IDs and saved file IDs belong to separate tables.
+                  // Only the refreshed records request can supply a download link.
+                  form.reset();
+                  await checkFiles();
+                  status.textContent='File received. Check its screening status below.';
+                }catch(error){list.replaceChildren();status.textContent='Transfer status uncertain. Check file status or contact Salus before sending again.';}
+                finally{button.disabled=refresh.disabled=false;}
               };
             });
             intakePanel.querySelectorAll('button[data-intake-id]').forEach(button=>button.onclick=async()=>{
@@ -747,6 +791,123 @@ async function readObservation(item){
   }
 }
 
+function bindFindingSubmission(form, current, assessment) {
+  if (!form?.isConnected || !current()) return;
+  let locked = false;
+  const scope = () => form.isConnected && current() &&
+    (assessment == null ? !activeAssessmentId : Number(activeAssessmentId) === assessment);
+  // A tab-only flag survives refresh. No account, key or report fields are stored.
+  const marker = 'salus.finding.unconfirmed';
+  const signed = ['session','oidc'].includes(systemMode.auth_mode);
+  const notice = form.querySelector('[data-finding-status]');
+  function requireReview() {
+    locked = true;
+    const review = form.querySelector('[data-finding-next]');
+    const fields = Array.from(form.elements).filter(c=>!c.disabled && c!==review);
+    fields.forEach(c=>{c.disabled=true;});
+    notice.textContent = 'Check the register for a possible earlier submission before starting a new finding.';
+    review.textContent = 'I checked the register. Start a new finding';
+    review.hidden = false;
+    review.onclick = () => {
+      if (!scope() || review.hidden) return;
+      try { sessionStorage.removeItem(marker); } catch { return; }
+      review.hidden = true;
+      review.textContent = 'Check register';
+      review.onclick = null;
+      notice.textContent = '';
+      fields.forEach(c=>{c.disabled=false;});
+      locked = false;
+      form.querySelector('[name=title]').focus();
+    };
+  }
+  function pending() {
+    if (!signed) return false;
+    try {
+      if (!sessionStorage.getItem(marker)) return false;
+      requireReview();
+    } catch {
+      notice.textContent = 'Allow temporary tab storage to check for unfinished submissions.';
+    }
+    return true;
+  }
+  pending();
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (locked || !scope() || pending() || !form.reportValidity()) return;
+    const status = form.querySelector('[data-finding-status]');
+    const next = form.querySelector('[data-finding-next]');
+    const controls = Array.from(form.elements).filter(c=>!c.disabled && c!==next);
+    const payload = {};
+    new FormData(form).forEach((value,name)=>{
+      if (value !== '') payload[name] = name === 'assessment_id' ? Number(value) : value;
+    });
+    if ((payload.assessment_id ?? null) !== assessment) {
+      status.textContent = 'The assessment changed. Reopen the register before you submit.';
+      return;
+    }
+    if (signed) {
+      if (!globalThis.crypto?.randomUUID) {
+        status.textContent = 'Use a secure browser connection before submitting this finding.';
+        return;
+      }
+      // One identifier per deliberate action. Keep it in this request only.
+      payload.request_key = globalThis.crypto.randomUUID().replace(/-/g,'');
+      try { sessionStorage.setItem(marker,'1'); } catch {
+        status.textContent = 'Allow temporary tab storage before submitting this finding.';
+        return;
+      }
+    }
+    locked = true;
+    controls.forEach(c=>{c.disabled=true;});
+    form.setAttribute('aria-busy','true');
+    status.textContent = 'Submitting finding…';
+    function finish(message, review, confirmed=false) {
+      if (!scope()) return;
+      if (signed && (confirmed || !review)) {
+        try { sessionStorage.removeItem(marker); } catch { /* keep the review prompt */ }
+      }
+      form.removeAttribute('aria-busy');
+      status.textContent = message;
+      if (review) {
+        next.hidden = false;
+        next.onclick = () => {
+          if (!scope() || next.disabled) return;
+          next.disabled = true;
+          render();
+        };
+      } else {
+        controls.forEach(c=>{c.disabled=false;});
+        locked = false;
+      }
+      status.focus({preventScroll:true});
+    }
+    const unknown = 'We could not confirm this entry. Check the register before submitting again.';
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),30000);
+    try {
+      const row = await api('/api/salintel/findings',{method:'POST',body:JSON.stringify(payload),signal:controller.signal});
+      if (!scope()) return;
+      const saved = Number.isSafeInteger(row?.id) && row.id > 0 && row.status === 'Collected' &&
+        Object.hasOwn(row,'assessment_id') && row.assessment_id === assessment &&
+        row.title === payload.title && row.source === payload.source &&
+        row.source_locator === (payload.source_locator || '') && row.details === (payload.details || '');
+      finish(saved ? 'Finding '+row.id+' submitted. It still needs review.' : unknown, true, saved);
+    } catch (error) {
+      if (!scope()) return;
+      const message = {
+        400:'Check the finding and source, then submit again.',
+        401:'Sign in again before submitting this finding.',
+        403:'You do not have permission to submit this finding. Check your access.',
+        409:'The record changed. Check the register before submitting again.',
+        422:'Check the required fields and text lengths, then submit again.'
+      }[error?.status];
+      finish(message || unknown, !message || error?.status === 409);
+    } finally {
+      clearTimeout(timeout);
+    }
+  };
+}
+
 async function salintel(){
   dismissObservationReview();
   const session=accessState, space=workspaceState, user=currentUser, account=currentRole;
@@ -796,7 +957,7 @@ async function salintel(){
       `<p>You can close an observation after triage. Forwarding requires separate qualification and assignment.</p>${wixFollowUp.join('')}</section>`:'');
   const otherQueue=otherAttention.length || !wixQueue?
     table(['Reference','Observation','Intake','Reported','Triage','Protection','Status','Assigned','Actions'],otherAttention.map(x=>[esc(x.record_key),esc(x.title),esc(x.intake_type),badge(x.reported_urgency),badge(x.triage_priority||'Pending'),esc(x.source_protection),badge(x.status),esc(x.assigned_to),observationReviewButton(x)+' '+observationActions(x)])):'';
-  $('#content').innerHTML=`<div class="section-title"><h2>Needs Your Attention</h2><span class="subtle">${wixQueue?'Wix observations stay in restricted staff review.':'Review and route incoming information.'} Unverified intake remains separate from qualified intelligence.</span></div>${wixQueue}${otherQueue}<div class="section-title"><h2>Current Work</h2><span class="subtle">${rows.length} governed intelligence records</span></div><div class="split"><details><summary>Collect a new finding</summary><div class="card"><div class="section-title"><h2>Finding details</h2></div><p class="subtle">Collected information remains unqualified until an authorized Salus professional evaluates relevance, credibility, validation, and operational significance.</p><form id="intel-form"><input type="hidden" name="assessment_id" value="${a?.id||''}"><label>Finding title<input name="title" required></label><label>Source<input name="source" required></label><label>Source locator<input name="source_locator"></label><label>Details<textarea name="details"></textarea></label><div class="form-actions"><button class="btn">Collect finding</button></div></form></div></details><div><div class="section-title"><h2>Intelligence register</h2><span class="subtle">${rows.length} records</span></div>${table(['ID','Finding','Source','Credibility','Validation','Status','Actions'],rows.map(x=>[x.id,esc(x.title),esc(x.source),badge(x.credibility),badge(x.validation_status),badge(x.status),x.status==='Collected'?`<button class="btn secondary" onclick="qualifyIntel(${x.id})">Qualify</button>`:x.status==='Qualified'?`<button class="btn" onclick="sendIntelToThira(${x.id})">Send to SalTHIRA</button>`:'']))}</div></div><details><summary>Closed observation history</summary><p class="subtle">Closed records remain available for traceability and review.</p>${table(['Reference','Observation','Reported urgency','Status','Disposition'],closedObservations.map(x=>[esc(x.record_key),esc(x.title),badge(x.reported_urgency),badge(x.status),esc(x.disposition)+' '+observationReviewButton(x)]))}</details><div class="notice" style="margin-top:16px"><strong>What happens next:</strong> Authorized personnel qualify relevant information before it can support a SalTHIRA assessment. Routing does not make a human decision or establish operational authority.</div>`;
+  $('#content').innerHTML=`<div class="section-title"><h2>Needs Your Attention</h2><span class="subtle">${wixQueue?'Wix observations stay in restricted staff review.':'Review and route incoming information.'} Unverified intake remains separate from qualified intelligence.</span></div>${wixQueue}${otherQueue}<div class="section-title"><h2>Current Work</h2><span class="subtle">${rows.length} governed intelligence records</span></div><div class="split"><details><summary>Collect a new finding</summary><div class="card"><div class="section-title"><h2>Finding details</h2></div><p class="subtle">Collected information remains unqualified until an authorized Salus professional evaluates relevance, credibility, validation, and operational significance.</p><form id="intel-form"><input type="hidden" name="assessment_id" value="${a?.id||''}"><label>Finding title<input name="title" maxlength="500" required></label><label>Source<input name="source" maxlength="500" required></label><label>Source locator<input name="source_locator" maxlength="2000"></label><label>Details<textarea name="details" maxlength="12000"></textarea></label><div class="form-actions"><button class="btn">Collect finding</button></div><p class="subtle" role="status" aria-atomic="true" tabindex="-1" data-finding-status></p><button class="btn secondary" type="button" hidden data-finding-next>Check register</button></form></div></details><div><div class="section-title"><h2>Intelligence register</h2><span class="subtle">${rows.length} records</span></div>${table(['ID','Finding','Source','Credibility','Validation','Status','Actions'],rows.map(x=>[x.id,esc(x.title),esc(x.source),badge(x.credibility),badge(x.validation_status),badge(x.status),x.status==='Collected'?`<button class="btn secondary" onclick="qualifyIntel(${x.id})">Qualify</button>`:x.status==='Qualified'?`<button class="btn" onclick="sendIntelToThira(${x.id})">Send to SalTHIRA</button>`:'']))}</div></div><details><summary>Closed observation history</summary><p class="subtle">Closed records remain available for traceability and review.</p>${table(['Reference','Observation','Reported urgency','Status','Disposition'],closedObservations.map(x=>[esc(x.record_key),esc(x.title),badge(x.reported_urgency),badge(x.status),esc(x.disposition)+' '+observationReviewButton(x)]))}</details><div class="notice" style="margin-top:16px"><strong>What happens next:</strong> Authorized personnel qualify relevant information before it can support a SalTHIRA assessment. Routing does not make a human decision or establish operational authority.</div>`;
   for(const button of document.querySelectorAll('#content [data-review-observation]')){
     const item=observations.find(x=>x.id===Number(button.dataset.reviewObservation));
     if(item)button.onclick=()=>{if(current())readObservation(item);};
@@ -809,7 +970,7 @@ async function salintel(){
       if(['Triaged','Routed'].includes(item.status))return closeObservation(item.id);
     };
   }
-  $('#intel-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>{if(v!=='')d[k]=k==='assessment_id'?Number(v):v});await api('/api/salintel/findings',{method:'POST',body:JSON.stringify(d)});render();};
+  bindFindingSubmission($('#intel-form'),current,a?.id ?? null);
 }
 async function qualifyIntel(id){const significance=prompt('Operational significance:');if(!significance)return;await api(`/api/salintel/findings/${id}/qualify`,{method:'POST',body:JSON.stringify({relevance:'Relevant',credibility:'High',validation_status:'Qualified',operational_significance:significance})});render();}
 async function sendIntelToThira(id){await api(`/api/salintel/findings/${id}/send-to-salthira`,{method:'POST'});render();}

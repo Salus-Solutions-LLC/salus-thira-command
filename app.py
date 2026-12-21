@@ -1360,6 +1360,15 @@ def init_db():
       FOREIGN KEY (assessment_id) REFERENCES assessments(id) ON DELETE SET NULL
     );
     CREATE INDEX IF NOT EXISTS idx_intel_findings_scope ON intel_findings(tenant_id,status,id);
+    CREATE TABLE IF NOT EXISTS intel_collection_receipts (
+      tenant_id INTEGER NOT NULL,
+      user_id INTEGER NOT NULL,
+      request_key TEXT NOT NULL,
+      finding_id INTEGER,
+      PRIMARY KEY (tenant_id,user_id,request_key),
+      FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE,
+      FOREIGN KEY (finding_id) REFERENCES intel_findings(id) ON DELETE SET NULL
+    );
     CREATE TABLE IF NOT EXISTS observation_intake_channels (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       tenant_id INTEGER NOT NULL,
@@ -2783,6 +2792,7 @@ class RestoreDecisionIn(BaseModel):
 
 class IntelFindingIn(BaseModel):
     model_config = ConfigDict(extra='forbid')
+    request_key: Optional[str] = Field(default=None, pattern=r'^[a-f0-9]{32}$')
     assessment_id: Optional[int] = None
     title: str = Field(min_length=1, max_length=500)
     details: str = Field(default='', max_length=12000)
@@ -5176,10 +5186,71 @@ def list_intel_findings(request:Request):
 
 @app.post('/api/salintel/findings')
 def create_intel_finding(p:IntelFindingIn,request:Request):
-    require(request,'write'); require_salus_component_authority(request,'SalINTEL'); tid=tenant_id(request); who=actor(request)
-    if p.assessment_id is not None: assessment_row_for_request(request,p.assessment_id)
-    ts=now(); conn=db(); cur=conn.execute('INSERT INTO intel_findings(tenant_id,assessment_id,title,details,source,source_locator,relevance,credibility,validation_status,operational_significance,status,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(tid,p.assessment_id,p.title,p.details,p.source,p.source_locator,'Pending','Unrated','Unvalidated','','Collected',who,ts,ts)); fid=cur.lastrowid
-    audit(conn,'SALINTEL_COLLECT','intel_finding',fid,f'source={p.source}; title={p.title}',who); conn.commit(); row=dict(conn.execute('SELECT * FROM intel_findings WHERE id=?',(fid,)).fetchone()); conn.close(); return row
+    require(request, 'write')
+    require_salus_component_authority(request, 'SalINTEL')
+    tid, who = tenant_id(request), actor(request)
+    if p.assessment_id is not None:
+        assessment_row_for_request(request, p.assessment_id)
+    # An exact action is different from an independent report of the same facts.
+    # The key is never sufficient to read a finding. Recheck permissions above.
+    scope = None
+    if p.request_key is not None:
+        ctx = auth_context(request)
+        uid = ctx.get('user_id')
+        if (type(uid) is not int or uid <= 0 or ctx.get('tenant_id') != tid
+                or ctx.get('auth_mode') not in ('oidc', 'session')):
+            raise HTTPException(403, 'Sign in before recording this finding')
+        scope = (tid, uid, p.request_key)
+    ts = now()
+    conn = db()
+    try:
+        if scope is not None:
+            # The reservation, finding, receipt and audit share one transaction.
+            held = conn.execute(
+                'INSERT INTO intel_collection_receipts(tenant_id,user_id,request_key) '
+                'VALUES(?,?,?) ON CONFLICT(tenant_id,user_id,request_key) DO NOTHING RETURNING user_id',
+                scope,
+            ).fetchone()
+            if held is None:
+                row = conn.execute(
+                    'SELECT f.* FROM intel_collection_receipts r JOIN intel_findings f '
+                    'ON f.id=r.finding_id AND f.tenant_id=r.tenant_id '
+                    'WHERE r.tenant_id=? AND r.user_id=? AND r.request_key=?', scope,
+                ).fetchone()
+                if (row is None or row['created_by'] != who or
+                        row['status'] != 'Collected' or row['qualified_at'] or
+                        row['updated_at'] != row['created_at'] or
+                        any(row[k] != getattr(p,k) for k in
+                            ('assessment_id','title','source','source_locator','details'))):
+                    raise HTTPException(409, 'Check the register before starting a new finding')
+                result = dict(row)
+                conn.commit()
+                return result
+        cursor = conn.execute(
+            'INSERT INTO intel_findings(tenant_id,assessment_id,title,details,source,source_locator,'
+            'relevance,credibility,validation_status,operational_significance,status,created_by,'
+            'created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+            (tid,p.assessment_id,p.title,p.details,p.source,p.source_locator,
+             'Pending','Unrated','Unvalidated','','Collected',who,ts,ts),
+        )
+        fid = cursor.lastrowid
+        if scope is not None:
+            conn.execute(
+                'UPDATE intel_collection_receipts SET finding_id=? '
+                'WHERE tenant_id=? AND user_id=? AND request_key=?', (fid,*scope),
+            )
+        audit(conn, 'SALINTEL_COLLECT', 'intel_finding', fid,
+              f'source={p.source}; title={p.title}', who, tenant_override=tid)
+        result = dict(conn.execute(
+            'SELECT * FROM intel_findings WHERE id=? AND tenant_id=?', (fid,tid),
+        ).fetchone())
+        conn.commit()
+        return result
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 @app.post('/api/salintel/findings/{finding_id}/qualify')
 def qualify_intel_finding(finding_id:int,p:IntelQualificationIn,request:Request):
@@ -8550,7 +8621,7 @@ def get_package_intake(assessment_id:int,request:Request):
         rows=[dict(r) for r in conn.execute('''SELECT id,item_key,catalog_version,title,decision_use,requested_form,
             acceptable_equivalent,request_reason,status,requested_at,responded_at FROM package_intake_requests
             WHERE tenant_id=? AND assessment_id=? AND quote_id=? ORDER BY id''',(tenant_id(request),assessment_id,quote['id']))]
-        uploads=[dict(r) for r in conn.execute('''SELECT id,intake_request_id,original_name,content_sha256,size_bytes,uploaded_at
+        uploads=[dict(r) for r in conn.execute('''SELECT id,intake_request_id,original_name,content_sha256,size_bytes,uploaded_at,scan_status
             FROM package_intake_uploads WHERE tenant_id=? AND assessment_id=? AND quote_id=? ORDER BY id''',
             (tenant_id(request),assessment_id,quote['id']))]
         pending_uploads=[dict(r) for r in conn.execute('''SELECT id,intake_request_id,original_name,

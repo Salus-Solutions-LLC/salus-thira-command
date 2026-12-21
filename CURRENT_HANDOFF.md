@@ -4,6 +4,14 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 21 December 2026 — Protected Member uploads and finding receipts
+
+This development review combines two corrections. The records request displays download links only for cleared files. Repeated submissions with the same finding receipt preserve one record and audit event. Independent reports remain separate. If a response is uncertain, check the register before starting another finding. Restore tests cover current and older archives. Pending files must remain unavailable after refresh.
+
+Local synthetic checks passed on development (53 tests and 18 subtests) and with the changes applied to a disposable copy of frozen v3.315 (44 tests and six subtests). Upload and finding browser checks passed at 320, 390, 768 and 1440 pixels on both copies. Board alerts and recovery rehearsals passed. Carry the updated script reference into release verification.
+
+This review does not change the running service. Retain v3.315 web and v3.314 worker. Require separate release approval, managed database recovery verification and signed-in verification with authorized test records. Preserve screening, review authority, active schedules and all other holds.
+
 ## 21 December 2026 — Discussion Board Access Requests release
 
 [Deployment 50711354809](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50711354809) verified v3.314 on the application and the public feed worker. Keep v3.314 as the web rollback and leave the 34 feed keys, four scheduled jobs and account assignments unchanged. [Image run 50714437994](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50714437994) verified 31 v3.315 files against frozen source 4c0ae592b276341aed8734e01b253f37273133f6. Require separate authorization and passing checks for one web update. Verify both board scripts, the signed-in review destination and the totals across 17 private boards. Only the assigned reviewer may decide genuine requests.
