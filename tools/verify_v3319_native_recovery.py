@@ -34,7 +34,7 @@ with TestClient(app) as client:
         released = client.post(f"{PATH}/{action_id}/release", headers=STAFF,
                                json={"approved_for_member": True, "reason": "Fictional recovery fixture"})
         assert released.status_code == 200, (released.status_code, released.text)
-        with closing(core.db()) as conn, conn:
+        with closing(core.db()) as conn:
             conn.execute("INSERT INTO salops_preparedness_protection_checks VALUES(?,?,?,?,?,?)",
                          (1, action_id, 1, json.dumps(DETAILS), REVIEWER, STAMP))
             conn.commit()
