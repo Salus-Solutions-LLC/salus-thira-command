@@ -4,12 +4,6 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
-## 21 December 2026 — Analyst-led discovery across eight remaining disciplines
-
-Started 00:07 UTC on cdfbf4d935d77a3707fc3b23f0332fc6cb33fa94. Marc requested free collection where feasible with human review retained. [Eight sources and limits](docs/public-connections.md) extend research coverage to 30 disciplines, with 34 candidate feeds. Isolated reads returned 324 records, 100 samples and 24 eligible COP examples. No other tenant saw data. The existing panels keep mandatory review language. SALUS-WIX-UX17 SalOPS™ inspected. No visual redesign. Offline widths 1440 and 390 passed. Preserve historical dates on aggregate statistics and escape issuer names in test XML.
-
-[#1645](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1645) verified 26 feeds at v3.312. [Membership run 50690340949](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50690340949) stopped before switching. Recheck the active web and worker baselines before release. Preserve that work, its independent acceptance gate and all other controls. This review makes no live change. Require passing checks, exact approval, frozen source and verified image, then an approved switch and scheduled readback in both views. No automatic qualification.
-
 ## 20 December 2026 — Board request navigation
 
 [Run 50680344884](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50680344884) verified v3.312. Keep this release for rollback and leave all four scheduled workers unchanged. Image run 50688692973 verified the v3.313 application files. Require the assigned staff login, a fresh queue and individual confirmation. Actual email delivery and the outcome in Wix remain open until a genuine request.
@@ -21,6 +15,12 @@ Keep all unrelated controls, holds and access assignments. The protected applica
 [Development #1646](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1646) merged at ccfb5838e15f2e45cfb24b8da354b15bee229e41. [Source review #1647](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1647) preserves the frozen v3.312 script order and carries the same application change at 0c732c81e8593a89cdc2a0fc63af0448c7ea5b46. Preserve both release branches.
 
 [Deployment 50680344884](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50680344884) verified v3.312 on the web application and public feed worker. The published Wix email links to the dashboard. Automatic navigation requires separate image and deployment approval. Preserve the existing assigned access, administrator notification, hourly backup, Observation Reports, contact and campaign settings and all four scheduled workers. The signed-in queue agreed with Wix across all 17 boards. Local tests covered both choices using fictional requests. First delivery and a real decision remain unverified. Never decide from an email link. Match the board and member before confirming one current request. Reconcile any uncertain result without replay.
+
+## 21 December 2026 — Analyst-led discovery across eight remaining disciplines
+
+Started 00:07 UTC on cdfbf4d935d77a3707fc3b23f0332fc6cb33fa94. Marc requested free collection where feasible with human review retained. [Eight sources and limits](docs/public-connections.md) extend research coverage to 30 disciplines, with 34 candidate feeds. Isolated reads returned 324 records, 100 samples and 24 eligible COP examples. No other tenant saw data. The existing panels keep mandatory review language. SALUS-WIX-UX17 SalOPS™ inspected. No visual redesign. Offline widths 1440 and 390 passed. Preserve historical dates on aggregate statistics and escape issuer names in test XML.
+
+[#1645](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1645) verified 26 feeds at v3.312. [Membership run 50690340949](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50690340949) stopped before switching. Keep the pending #1651 retry first because it requires its exact parent. Recheck the active web and worker baselines before release. Preserve that work, its independent acceptance gate and all other controls. This review makes no live change. Require passing checks, exact approval, frozen source and verified image, then an approved switch and scheduled readback in both views. No automatic qualification.
 
 ## 20 December 2026 — Priority 2 activation review
 
