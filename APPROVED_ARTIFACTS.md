@@ -2,7 +2,7 @@
 
 ## 21 December 2026 — Salus service scenarios and direct site tools
 
-[Published Wix extension](artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html) with SHA-256 `9d6cbd9ac58fa711628edda74fb8c4dafd634122c3d86e878a96ad38ace35ad7`. The approved Wix visual references remain in force. Load once at the end of the body after the existing Salus components. Keep this artifact separate from the private test environment. Recheck service URLs, keyboard access, mobile width, calls to action and restored views whenever the public design changes.
+[Published Wix extension](artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html) with SHA-256 `0a198c3ca1e1fc58e0b3ae11759375f27fb3d34fa06e8d26a8326d14b496e53c`. The approved Wix visual references remain in force. Load once at the end of the body after the existing Salus components. Keep this artifact separate from the private test environment. Recheck service URLs, keyboard access, mobile width, calls to action and restored views whenever the public design changes.
 
 ## Preparedness education references [SALUS-PREPAREDNESS-EDU-001]
 

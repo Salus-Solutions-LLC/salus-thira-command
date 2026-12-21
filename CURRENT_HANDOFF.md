@@ -2,7 +2,7 @@
 
 ## 21 December 2026 — Wix Home service scenarios
 
-The public Salus home page now rotates 12 fictional decisions with links to the matching services. Site tools replace Full page links. Chrome showed all 12 before a repeat and a different scenario after refresh. Verified 1146 and 390 pixel widths, contact fields and site search. No form submission. Keep both Observation Report routes separate pending routing confirmation. No SalCAPA activation follows from this change.
+The public Salus home page now rotates 12 fictional decisions with links to the matching services. Site tools replace Full page links. Chrome showed all 12 before a repeat and a different scenario after refresh. A narrow desktop window missed a separate Wix phone layout. The published repair adds the missing panel there and removes an extra footer contact link. Tested all 12 decisions with desktop and mobile Chrome emulation, including refresh, manual rotation, disclosure text and service destinations. Three fresh home checks per layout found one panel and no extra contact link. Repeat both browser profiles on future changes. The public review covered seven sitemaps plus historical paths. Keep canonical aliases for existing bookmarks. Member-only content and private boards require separate authorized verification. No form submission. Keep both Observation Report routes separate pending routing confirmation. No SalCAPA activation follows from this change.
 
 Restore only the prior display by disabling the single Service scenarios and direct site tools entry. Keep earlier Wix components active. See [artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html](artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html).
 
