@@ -37,30 +37,33 @@ cleanup() {
   local resources principal assignments role_id phase state
   for phase in source restore; do
     state=$(az deployment group list -g "$RESOURCE_GROUP" \
-      --query "[?name=='$prefix-$phase'].properties.provisioningState | [0]" -o tsv)
+      --query "[?name=='$prefix-$phase'].properties.provisioningState | [0]" -o tsv) || return 1
     if [[ "$state" == Running || "$state" == Accepted ]]; then
-      az deployment group cancel -g "$RESOURCE_GROUP" -n "$prefix-$phase" --only-show-errors
+      az deployment group cancel -g "$RESOURCE_GROUP" -n "$prefix-$phase" --only-show-errors || return 1
     fi
   done
-  resources=$(owned_resources)
-  printf '%s' "$resources" | assert_owned
+  resources=$(owned_resources) || return 1
+  printf '%s' "$resources" | assert_owned || return 1
   if jq -e --arg n "$job" 'any(.[]; .name == $n)' <<< "$resources" >/dev/null; then
-    az containerapp job delete -g "$RESOURCE_GROUP" -n "$job" --yes --only-show-errors
+    az containerapp job delete -g "$RESOURCE_GROUP" -n "$job" --yes --only-show-errors || return 1
   fi
   for server in "$restore_server" "$source_server"; do
     if jq -e --arg n "$server" 'any(.[]; .name == $n)' <<< "$resources" >/dev/null; then
-      az postgres flexible-server delete -g "$RESOURCE_GROUP" -n "$server" --yes --only-show-errors
+      az postgres flexible-server delete -g "$RESOURCE_GROUP" -n "$server" --yes --only-show-errors || return 1
     fi
   done
   if jq -e --arg n "$identity" 'any(.[]; .name == $n)' <<< "$resources" >/dev/null; then
-    principal=$(az identity show -g "$RESOURCE_GROUP" -n "$identity" --query principalId -o tsv)
-    [[ "$principal" =~ ^[a-fA-F0-9-]{36}$ ]]
-    assignments=$(az role assignment list --assignee-object-id "$principal" --all -o json)
+    principal=$(az identity show -g "$RESOURCE_GROUP" -n "$identity" --query principalId -o tsv) || return 1
+    [[ "$principal" =~ ^[a-fA-F0-9-]{36}$ ]] || return 1
+    assignments=$(az role assignment list --assignee-object-id "$principal" --all -o json) || return 1
     role_id=$(jq -er --arg scope "${role_scope,,}" '
       if all(.[]; (.scope|ascii_downcase) == $scope and .roleDefinitionName == "AcrPull") and length <= 1
-      then .[0].id // "" else error("Unexpected temporary identity permissions") end' <<< "$assignments")
-    if [ -n "$role_id" ]; then az role assignment delete --ids "$role_id" --only-show-errors; fi
-    az identity delete -g "$RESOURCE_GROUP" -n "$identity" --only-show-errors
+      then .[0].id // "" else error("Unexpected temporary identity permissions") end' <<< "$assignments") || return 1
+    if [ -n "$role_id" ]; then
+      az role assignment delete --ids "$role_id" --only-show-errors || return 1
+    fi
+    az role assignment list --assignee-object-id "$principal" --all -o json | jq -e 'length == 0' >/dev/null || return 1
+    az identity delete -g "$RESOURCE_GROUP" -n "$identity" --only-show-errors || return 1
   fi
   for attempt in $(seq 1 24); do
     if owned_resources | jq -e 'length == 0' >/dev/null; then
