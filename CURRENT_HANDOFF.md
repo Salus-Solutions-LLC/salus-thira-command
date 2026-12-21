@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 21 December 2026 — Discussion Board Access Requests release
+
+[Deployment 50711354809](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50711354809) verified v3.314 on the application and the public feed worker. Keep v3.314 as the web rollback and leave the 34 feed keys, four scheduled jobs and account assignments unchanged. [Image run 50714437994](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50714437994) verified 31 v3.315 files against frozen source 4c0ae592b276341aed8734e01b253f37273133f6. Require separate authorization and passing checks for one web update. Verify both board scripts, the signed-in review destination and the totals across 17 private boards. Only the assigned reviewer may decide genuine requests.
+
+Preserve every unrelated hold and open acceptance item. Verify the sign-in return on phone and desktop. Never generate a request or change membership for a release test. The first real delivery and decision check remain separate.
+
 ## 21 December 2026 — Discussion Board Access Requests
 
 [Development #1656](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1656) merged at 97f600824cd4ef6c7619b5ef6d842393589db963 after all 16 jobs passed. The first Windows run timed out on an unchanged Observation Report test. Only the failed job ran again. [Release review #1658](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1658) preserves frozen v3.314. The separate v3.315 source is 4c0ae592b276341aed8734e01b253f37273133f6. This entry records ancestry without replacing the development application.
