@@ -11,6 +11,7 @@ on:
       - deploy/azure/activations/pitr-v3319-synthetic-zone1-dev.json
       - infra/azure/v3319-synthetic-pitr.bicep
       - tools/select_v3319_pitr.py
+      - tests/test_select_v3319_pitr.py
       - tools/run_v3319_azure_pitr.sh
       - tools/v3319_azure_pitr_fixture.py
 
@@ -41,6 +42,7 @@ jobs:
           set -euo pipefail
           bash -n tools/run_v3319_azure_pitr.sh
           python -m py_compile tools/select_v3319_pitr.py tools/v3319_azure_pitr_fixture.py
+          python -m unittest discover -s tests -p test_select_v3319_pitr.py
           az bicep build --file infra/azure/v3319-synthetic-pitr.bicep --outfile "$RUNNER_TEMP/v3319-pitr.json"
           jq -e '.operation == "synthetic_pitr_exercise" and .maximum_usd == 5' "$ACTIVATION" >/dev/null
 

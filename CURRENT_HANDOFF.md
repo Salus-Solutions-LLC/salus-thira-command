@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 21 December 2026 — SalCAPA™ B2s restore preflight review
+
+The review candidate keeps the synthetic exercise on PostgreSQL 16, Burstable Standard_B2s, South Central US zone 1 and 32 GiB Premium SSD. It pins the capabilities API to 2025-08-01, checks subscription restrictions, and reports capability and whole-server pricing decisions separately. The USD 0.0816 hourly meter yields a four-server-hour estimate of USD 3.8264 with the existing USD 3.50 reserve. The selector stops before allocation on unsupported, ambiguous, incomplete or over-budget inputs. The draft adds no activation record. The earlier run from #1689 is separate. Reconcile its result and remaining budget before considering any further protected activation. Keep the published v3.319 digest, synthetic-only fixtures, independent cleanup and separate deployment approval.
+
 ## 21 December 2026 — Single practice email
 
 [Deployment 50877713621](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50877713621) verified v3.318 at b41f0f3211a85aacf79b1b5f2726fbbd53434c24. This source preserves #1679 v3.319 at 48ba4798. Preserve all schedules, the worker, the verified serving baseline and the protection check recovery and acceptance gates. [Development #1678](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1678) and [source #1682](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1682) isolate one practice decline email at 3429b0d290a73ba65dfaf3ed99406a550ad3c2f8. The reconstructed candidate matched the recipient and fictional reason with mocked delivery, rejected a replay and passed four browser widths. No real membership action or Wix decision email is authorized by this exercise. The reviewer alone completes the phone step. Keep live activation separate.
