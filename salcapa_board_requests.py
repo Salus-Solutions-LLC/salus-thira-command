@@ -52,6 +52,38 @@ def scoped(ctx):
             and [ctx.get("tenant_id"), ctx.get("user_id")] == list(map(int, values)))
 
 
+# This one-use receipt is outside the real topic and member namespaces. It is
+# never eligible for a Wix decision, appears in no queue and stores no message.
+PRACTICE_SUBJECT = "test-only:decline-email-20261221"
+PRACTICE_ADDRESS_SHA256 = "34ccbbdc0c7d56232620b5b818a0e37896f22c468b1c3582d9bcbf0d14e98ae9"
+
+
+class EmailExercise(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    action: Literal["decline-fictional-request"]
+    reason: str = Field(min_length=1, max_length=1000)
+
+
+def practice_recipient(ctx):
+    address = str(ctx.get("username") or "").strip().lower()
+    if (ctx.get("auth_mode") == "oidc" and scoped(ctx)
+            and os.getenv("SALUS_BOARD_MODE") == "review"
+            and hashlib.sha256(address.encode()).hexdigest() == PRACTICE_ADDRESS_SHA256):
+        return address
+    return None
+
+
+async def send_exercise(address, reason):
+    from public_protection_advisor import _send_graph_email
+    return await _send_graph_email(
+        address, "TEST ONLY | Discussion Board Access Request declined",
+        "Salus Solutions\n\nTEST ONLY · Fictional discussion board\n\n"
+        "Your Discussion Board Access Request was declined.\n\n"
+        f"Reason for declining\n{reason}\n\n"
+        "This was a SalCAPA™ practice exercise. No Wix request or membership changed."
+    )
+
+
 def client():
     if (os.getenv("SALUS_SECRET_BACKEND") not in ("azure", "azure_keyvault", "keyvault")
             or KEY in os.environ or KEY + "_KEYVAULT_NAME" in os.environ):
@@ -187,6 +219,40 @@ def register_boards(core, authorized, catalog):
             raise problem(403, "Board approval is not enabled for this account.")
         return ctx
 
+    @core.app.post(PATH + "/practice-email")
+    async def email_exercise(p: EmailExercise, request: Request, response: Response):
+        ctx = access(request, response, True)
+        address = practice_recipient(ctx)
+        if not address:
+            raise problem(403, "Email practice is unavailable.")
+        reason = p.reason.strip()
+        if not reason or re.search(r"[<>\x00-\x09\x0b\x0c\x0e-\x1f\x7f]", p.reason):
+            raise problem(400, "Enter a fictional plain-text reason.")
+        # Commit the unique claim before the external call. Never retry a send
+        # with unknown delivery, including after a browser or worker restart.
+        conn = core.db()
+        try:
+            claim = conn.execute("""INSERT INTO discovery_board_review
+                (tenant_id,topic,subject,ticket,issued,state,reviewer)
+                VALUES (?, 'test:email', ?, '', ?, 'TEST_ONLY_CLAIM', ?)
+                ON CONFLICT(tenant_id,subject) DO NOTHING""",
+                (ctx["tenant_id"], PRACTICE_SUBJECT, int(time.time()), ctx["user_id"]))
+            if claim.rowcount != 1:
+                raise problem(409, "This email test was already attempted. Check your inbox.")
+            core.audit(conn, "TEST_EMAIL_CLAIM", "discovery_board", None,
+                       "Fictional decline, single email attempt", core.actor(request),
+                       tenant_override=ctx["tenant_id"])
+            conn.commit()
+        finally:
+            conn.close()
+        try:
+            accepted, _ = await send_exercise(address, reason)
+        except Exception:
+            accepted = False
+        if not accepted:
+            raise problem(503, "Test email unconfirmed. Do not resend.")
+        return {"submitted": True}
+
     @core.app.get(PATH + "/alert")
     def alert(request: Request, response: Response):
         # A count-only poll. No member list, decision tickets or database writes.
@@ -242,10 +308,16 @@ def register_boards(core, authorized, catalog):
                         token = ticket(conn, ctx, item["topic"], digest, now) if write else None
                         rows.append({"member": mid, "ticket": token})
                     item["requests"] = rows
+                result = {"boards": items, "review": write, "checked": now}
+                if practice_recipient(ctx):
+                    used = conn.execute("""SELECT 1 FROM discovery_board_review
+                        WHERE tenant_id=? AND subject=?""", (ctx["tenant_id"], PRACTICE_SUBJECT)).fetchone()
+                    if not used:
+                        result["email_exercise"] = True
                 conn.commit()
             finally:
                 conn.close()
-            return {"boards": items, "review": write, "checked": now}
+            return result
         except Exception:
             raise problem(503, "Wix could not verify the discussion board access requests.") from None
 
