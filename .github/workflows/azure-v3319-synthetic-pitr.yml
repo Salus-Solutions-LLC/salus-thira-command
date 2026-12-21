@@ -3,12 +3,12 @@ name: SalCAPA v3.319 synthetic Azure PITR
 on:
   push:
     branches: [development/salcapa-platform]
-    paths: [deploy/azure/activations/pitr-v3319-synthetic-handoff-dev.json]
+    paths: [deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json]
   pull_request:
     branches: [development/salcapa-platform]
     paths:
       - .github/workflows/azure-v3319-synthetic-pitr.yml
-      - deploy/azure/activations/pitr-v3319-synthetic-handoff-dev.json
+      - deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json
       - infra/azure/v3319-synthetic-pitr.bicep
       - tools/select_v3319_pitr.py
       - tests/test_select_v3319_pitr.py
@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-handoff-dev.json
+  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json
   SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
   RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -84,8 +84,12 @@ jobs:
           [[ "$BEFORE" =~ ^[a-f0-9]{40}$ ]]
           test "$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- "$ACTIVATION")" = "$ACTIVATION"
           test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA")" = "$ACTIVATION"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50906729305/jobs?filter=latest" > "$RUNNER_TEMP/prior-pitr-jobs.json"
-          python3 tools/check_v3319_server.py activation "$ACTIVATION" "$RUNNER_TEMP/prior-pitr-jobs.json"
+          test -s tools/v3319_entra_admin.py
+          grep -Fq 'tools.v3319_entra_admin' tools/v3319_pitr_stages.sh
+          for run in 50906729305 50917121821; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/1/jobs" > "$RUNNER_TEMP/jobs-$run.json"
+          done
+          python3 tools/check_v3319_server.py activation "$ACTIVATION" "$RUNNER_TEMP/jobs-50906729305.json" "$RUNNER_TEMP/jobs-50917121821.json"
       - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}

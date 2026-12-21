@@ -72,33 +72,44 @@ class ActivationTests(unittest.TestCase):
         self.today = "2026-12-21"
         self.record = {
             "schema_version": 1, "operation": "synthetic_pitr_exercise", "target_environment": "dev",
-            "location": "southcentralus", "maximum_usd": 5, "attempt": 5, "prior_run": 50906729305,
+            "location": "southcentralus", "maximum_usd": Decimal("5.25"), "attempt": 6, "prior_run": 50917121821,
             "source_commit": "48ba4798182b14ec8efec9b39c593df78ec20dd2",
             "image": "salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3",
-            "cost_review_date_utc": self.today, "additional_prior_cost_upper_bound_usd": Decimal("0.10"),
+            "cost_review_date_utc": self.today, "additional_prior_cost_upper_bound_usd": Decimal("0.32"),
         }
-        self.jobs = {"jobs": [
-            {"name": "exercise", "status": "completed", "conclusion": "failure"},
-            {"name": "cleanup", "status": "completed", "conclusion": "success"},
-        ]}
+        self.jobs = []
+        for run, sha, exercise, cleanup in (
+            (50906729305, "6e99085d9591d9139dd7b4a1fa58ade1c913f4ba", 157140841489, 157149720462),
+            (50917121821, "8a41e7106438addc303cd762ec92cc999bb6fcaa", 157176403876, 157183945665),
+        ):
+            self.jobs.append({"total_count": 2, "jobs": [
+                dict(name=name, run_id=run, head_sha=sha, id=number, status="completed", conclusion=status)
+                for name, number, status in (("exercise", exercise, "failure"), ("cleanup", cleanup, "success"))
+            ]})
 
-    def test_one_retry_under_remaining_budget(self):
+    def test_single_eligible_activation(self):
         verify_activation(self.record, self.jobs, self.today)
 
-    def test_old_review_and_budget_boundary_are_rejected(self):
-        with self.assertRaisesRegex(ValueError, "same-day"):
+    def test_stale_or_changed_cost_review(self):
+        with self.assertRaises(ValueError):
             verify_activation(self.record, self.jobs, "2026-12-22")
-        for amount in ("0.1736", "0.174", "-0.01", "NaN"):
-            self.record["additional_prior_cost_upper_bound_usd"] = Decimal(amount)
-            with self.subTest(amount=amount), self.assertRaisesRegex(ValueError, "below USD 5"):
-                verify_activation(self.record, self.jobs, self.today)
+        for field, value in (("attempt", 5), ("maximum_usd", 6), ("prior_run", 50906729305),
+                             ("image", "other"), ("source_commit", "other")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_activation({**self.record, field: value}, self.jobs, self.today)
+        for value in (True, 0, Decimal("0.16"), Decimal("0.43"), Decimal("NaN")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                verify_activation({**self.record, "additional_prior_cost_upper_bound_usd": value}, self.jobs, self.today)
 
-    def test_running_successful_or_unclean_prior_run_cannot_be_replayed(self):
-        for result in ("success", "cancelled", None):
-            with self.subTest(result=result), self.assertRaisesRegex(ValueError, "prior run"):
-                self.jobs["jobs"][0]["conclusion"] = result
-                verify_activation(self.record, self.jobs, self.today)
-        self.jobs["jobs"][0]["conclusion"] = "failure"
-        self.jobs["jobs"][1]["conclusion"] = "failure"
-        with self.assertRaisesRegex(ValueError, "independent cleanup"):
-            verify_activation(self.record, self.jobs, self.today)
+    def test_both_exact_cleanup_receipts_required(self):
+        for jobs in ([], self.jobs[:1], self.jobs[::-1], self.jobs * 2):
+            with self.assertRaises(ValueError):
+                verify_activation(self.record, jobs, self.today)
+        for result in self.jobs:
+            for row in result["jobs"]:
+                for field in ("run_id", "head_sha", "id", "status", "name", "conclusion"):
+                    old = row[field]
+                    row[field] = None
+                    with self.subTest(field=field), self.assertRaises(ValueError):
+                        verify_activation(self.record, self.jobs, self.today)
+                    row[field] = old
