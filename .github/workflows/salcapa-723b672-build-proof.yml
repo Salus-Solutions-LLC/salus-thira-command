@@ -1,0 +1,108 @@
+name: SalCAPA exact-source image proof 723b672
+
+on:
+  push:
+    branches: [build-proof/salcapa-723b672]
+    paths: [.github/workflows/salcapa-723b672-build-proof.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-723b672-build-proof
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      EXACT_SOURCE: 723b672064a3e5e78dc770bffd843b5fe78ffeaa
+      EXPECTED_RUNTIME: '3.302'
+      LOCAL_REGISTRY: 127.0.0.1:5000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 723b672064a3e5e78dc770bffd843b5fe78ffeaa
+          persist-credentials: false
+
+      - name: Build the exact source and obtain the registry manifest digest
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXACT_SOURCE"
+          test -z "$(git status --porcelain)"
+          docker run --detach --rm --name salcapa-proof-registry --publish "$LOCAL_REGISTRY:5000" registry:3
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 "http://$LOCAL_REGISTRY/v2/"
+          tag="source-$EXACT_SOURCE"
+          docker build --platform linux/amd64 \
+            --label "org.opencontainers.image.revision=$EXACT_SOURCE" \
+            --label "org.opencontainers.image.version=$EXPECTED_RUNTIME" \
+            --label "org.opencontainers.image.source=https://github.com/Salus-Solutions-LLC/salus-thira-command" \
+            --tag "$LOCAL_REGISTRY/salcapa:$tag" .
+          docker push "$LOCAL_REGISTRY/salcapa:$tag"
+          mkdir -p "$RUNNER_TEMP/salcapa-proof"
+          curl --fail --silent --show-error \
+            --header 'Accept: application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json' \
+            "http://$LOCAL_REGISTRY/v2/salcapa/manifests/$tag" \
+            --output "$RUNNER_TEMP/salcapa-proof/manifest.json"
+          digest="sha256:$(sha256sum "$RUNNER_TEMP/salcapa-proof/manifest.json" | cut -d ' ' -f 1)"
+          ref="$LOCAL_REGISTRY/salcapa@$digest"
+          docker pull --platform linux/amd64 "$ref"
+          printf 'ref=%s\ndigest=%s\n' "$ref" "$digest" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the digest-pinned image with networking disabled
+        shell: bash
+        env:
+          IMAGE_REF: ${{ steps.build.outputs.ref }}
+        run: |
+          set -euo pipefail
+          test "$(docker image inspect "$IMAGE_REF" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$EXACT_SOURCE"
+          test "$(docker image inspect "$IMAGE_REF" --format '{{.Os}}/{{.Architecture}}')" = linux/amd64
+          test "$(docker run --rm --network none "$IMAGE_REF" id -u)" = 10001
+          expected=$(sha256sum salops_preparedness.py | cut -d ' ' -f 1)
+          actual=$(docker run --rm --network none "$IMAGE_REF" sha256sum /app/salops_preparedness.py | cut -d ' ' -f 1)
+          test "$expected" = "$actual"
+          docker run --rm --network none -e EXPECTED_RUNTIME -e SALUS_ENV=development \
+            -e SALUS_AUTH_MODE=prototype -e SALUS_DB_BACKEND=sqlite -e SALUS_SEED_DEMO=0 \
+            -e SALUS_DB_PATH=/tmp/salcapa-proof-version.db "$IMAGE_REF" python -c \
+            'import os; import salcapa_runtime as r; assert r.app.state.salcapa_release_version == os.environ["EXPECTED_RUNTIME"]'
+          docker run --rm --network none "$IMAGE_REF" python tools/verify_protection_check_runtime.py
+          docker run --rm --network none "$IMAGE_REF" python -m unittest discover -s tests -p test_salops_protection_check.py -v
+
+      - name: Retain the verified manifest and compressed image blobs
+        shell: bash
+        env:
+          IMAGE_REF: ${{ steps.build.outputs.ref }}
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          if ! command -v skopeo >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends skopeo
+          fi
+          proof="$RUNNER_TEMP/salcapa-proof"
+          skopeo copy --preserve-digests --src-tls-verify=false "docker://$IMAGE_REF" "dir:$proof/image"
+          cmp "$proof/manifest.json" "$proof/image/manifest.json"
+          tar -C "$proof" -cf "$proof/salcapa-723b672-image.tar" image
+          archive_sha=$(sha256sum "$proof/salcapa-723b672-image.tar" | cut -d ' ' -f 1)
+          printf 'source_commit=%s\nworkflow_commit=%s\nplatform=linux/amd64\nruntime=%s\nmanifest_digest=%s\narchive_sha256=%s\n' \
+            "$EXACT_SOURCE" "$GITHUB_SHA" "$EXPECTED_RUNTIME" "$IMAGE_DIGEST" "$archive_sha" | tee "$proof/image-receipt.txt"
+          cat "$proof/image-receipt.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the image and its identity receipt for review
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: salcapa-723b672-verified-image
+          path: |
+            ${{ runner.temp }}/salcapa-proof/salcapa-723b672-image.tar
+            ${{ runner.temp }}/salcapa-proof/manifest.json
+            ${{ runner.temp }}/salcapa-proof/image-receipt.txt
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Stop the runner-local registry
+        if: always()
+        run: docker stop salcapa-proof-registry || true
