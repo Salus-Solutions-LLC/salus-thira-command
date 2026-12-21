@@ -1,3 +1,9 @@
+## 21 December 2026 12:01 CST — Observation overdue rule cleared
+
+Azure Monitor cleared the independent overdue rule at 10:18:52 CST. Marc received the resolution at 10:19:03. No later failure email appeared. Wix still has the same two records. Neither the cause of the recurring failures nor receipt of both reports in SalCAPA has been verified. Keep protected job history and per-record reconciliation open. No replay, resend or settings change.
+
+Development e370e8053a416c192b88f585a3f29f7c67a3c6c4. Serving v3.316 ready. Frozen 30ad75c4d0b3430a1050c7b5f99fc10d270db684 retained the checked Observation, Wix order and transfer modules. No matching charges, orders, acceptance or paid intake submissions, or related Work chats response. No buyer entitlement established.
+
 ## 21 December 2026 10:05 CST — Observation job failure followed by overdue intake
 
 Marc received Azure Monitor email for one failed execution at 09:48 CST, resolution of that metric at 09:59 and zero clean completions in the overdue window at 10:02:51. No later resolution at 10:05. Third failure window since 20 December. Forms/contact032 still contains two records, both older than this window. No submission replay or duplicate email. The web application’s readiness and a cleared failure metric do not establish job recovery. Check protected execution logs around 15:45 UTC and the independent completion log before reconciling both existing records privately. Job logs and record delivery unverified with current access.
