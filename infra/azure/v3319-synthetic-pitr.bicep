@@ -5,8 +5,12 @@ param tenantId string
 param fixture string
 param image string
 param restoreUtc string = ''
+@allowed(['identity', 'source', 'job', 'restore'])
+param phase string
+param serverSku string
+@allowed(['Burstable', 'GeneralPurpose'])
+param serverTier string
 
-var restoring = !empty(restoreUtc)
 var prefix = 'salcapa-pitr319-${runId}'
 var tags = { salusExercise: 'v3319-synthetic-pitr', salusRun: runId }
 var stem = 'salcapa-dev-b48224'
@@ -17,17 +21,21 @@ var pgNetwork = {
 }
 var pgAuth = { activeDirectoryAuth: 'Enabled', passwordAuth: 'Disabled', tenantId: tenantId }
 
-resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = if (!restoring) {
+resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = if (phase == 'identity') {
   name: '${prefix}-id'
   location: 'southcentralus'
   tags: tags
+}
+
+resource jobIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
+  name: '${prefix}-id'
 }
 
 resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
   name: 'salcapadevb48224acr'
 }
 
-resource registryPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!restoring) {
+resource registryPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (phase == 'identity') {
   name: guid(registry.id, prefix, 'v3319-synthetic-pitr-pull')
   scope: registry
   properties: {
@@ -37,12 +45,12 @@ resource registryPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = if 
   }
 }
 
-resource seedServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = if (!restoring) {
+resource seedServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = if (phase == 'source') {
   name: '${prefix}-s'
   location: 'southcentralus'
   tags: tags
   identity: { type: 'SystemAssigned' }
-  sku: { name: 'Standard_B1ms', tier: 'Burstable' }
+  sku: { name: serverSku, tier: serverTier }
   properties: {
     createMode: 'Default'
     version: '16'
@@ -54,7 +62,7 @@ resource seedServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = if 
   }
 }
 
-resource restoredServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = if (restoring) {
+resource restoredServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = if (phase == 'restore') {
   name: '${prefix}-r'
   location: 'southcentralus'
   tags: tags
@@ -66,13 +74,13 @@ resource restoredServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' =
   }
 }
 
-resource job 'Microsoft.App/jobs@2025-01-01' = if (!restoring) {
+resource job 'Microsoft.App/jobs@2025-01-01' = if (phase == 'job') {
   name: '${prefix}-job'
   location: 'southcentralus'
   tags: tags
   identity: {
     type: 'UserAssigned'
-    userAssignedIdentities: { '${identity.id}': {} }
+    userAssignedIdentities: { '${jobIdentity.id}': {} }
   }
   properties: {
     environmentId: resourceId('Microsoft.App/managedEnvironments', '${stem}-aca-env')
@@ -82,7 +90,7 @@ resource job 'Microsoft.App/jobs@2025-01-01' = if (!restoring) {
       replicaRetryLimit: 0
       replicaTimeout: 600
       manualTriggerConfig: { parallelism: 1, replicaCompletionCount: 1 }
-      registries: [{ server: 'salcapadevb48224acr.azurecr.io', identity: identity.id }]
+      registries: [{ server: 'salcapadevb48224acr.azurecr.io', identity: jobIdentity.id }]
     }
     template: {
       containers: [{
@@ -92,8 +100,8 @@ resource job 'Microsoft.App/jobs@2025-01-01' = if (!restoring) {
         args: ['-c', fixture]
         resources: { cpu: json('0.5'), memory: '1Gi' }
         env: [
-          { name: 'AZURE_CLIENT_ID', value: identity!.properties.clientId }
-          { name: 'SALUS_POSTGRES_USER', value: identity.name }
+          { name: 'AZURE_CLIENT_ID', value: jobIdentity.properties.clientId }
+          { name: 'SALUS_POSTGRES_USER', value: jobIdentity.name }
           { name: 'PITR_RUN_ID', value: runId }
           { name: 'PITR_MODE', value: 'unconfigured' }
         ]

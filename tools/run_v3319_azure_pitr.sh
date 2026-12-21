@@ -35,7 +35,7 @@ assert_owned() {
 
 cleanup() {
   local resources principal assignments role_id phase state
-  for phase in source restore; do
+  for phase in identity source job restore; do
     state=$(az deployment group list -g "$RESOURCE_GROUP" \
       --query "[?name=='$prefix-$phase'].properties.provisioningState | [0]" -o tsv) || return 1
     if [[ "$state" == Running || "$state" == Accepted ]]; then
@@ -81,12 +81,30 @@ test "$mode" = exercise
 test "$GITHUB_RUN_ATTEMPT" = 1
 owned_resources | jq -e 'length == 0' >/dev/null
 
-# Pin the two-hour planning window and reject an unexpected public compute rate.
-# A reserve covers storage, job execution and cleanup; it is not an Azure billing limit.
+# Require a provider-listed PostgreSQL 16 SKU and a matching consumption rate.
+# Reserve $3.50 for storage, job, cleanup and the failed first attempt.
+az postgres flexible-server list-skus --location southcentralus -o json > "$work/skus.json"
 curl -fsSG --max-time 30 'https://prices.azure.com/api/retail/prices' \
   --data-urlencode "\$filter=armRegionName eq 'southcentralus' and priceType eq 'Consumption' and contains(productName,'PostgreSQL Flexible Server')" > "$work/retail.json"
-jq -e '[.Items[] | select(.meterName == "B1MS" and .unitOfMeasure == "1 Hour" and .currencyCode == "USD") | .retailPrice] |
-  length > 0 and (max * 2 * 2 + 3 < 5)' "$work/retail.json" >/dev/null
+sku=''
+for choice in Standard_B2s:Burstable Standard_B2ms:Burstable Standard_B2s_v2:Burstable \
+              Standard_D2s_v3:GeneralPurpose Standard_D2s_v5:GeneralPurpose Standard_D2ds_v5:GeneralPurpose; do
+  name=${choice%:*}; tier=${choice#*:}
+  if ! jq -e --arg name "$name" --arg tier "$tier" 'any(.[].supportedFlexibleServerEditions[]?;
+    .name == $tier and .status == "Available" and any(.supportedServerVersions[]?;
+    (.name == "16" or (.name|startswith("16."))) and .status == "Available" and
+    any(.supportedVcores[]?; .name == $name and .status == "Available")))' "$work/skus.json" >/dev/null; then
+    continue
+  fi
+  if rate=$(jq -er --arg s "${name,,}" '[.Items[] | select(.currencyCode == "USD" and .unitOfMeasure == "1 Hour" and
+      (.productName|contains("Compute")) and ((.armSkuName|ascii_downcase) == $s or
+      ("standard_" + (.meterName|ascii_downcase|split(" ")[0])) == $s)) | .retailPrice] |
+      select(length > 0) | max | select(. > 0 and . * 4 + 3.50 < 5)' "$work/retail.json"); then
+    sku=$name; sku_tier=$tier; break
+  fi
+done
+if [ -z "$sku" ]; then echo 'No supported and priced PostgreSQL 16 SKU meets the exercise cap.' >&2; exit 1; fi
+printf 'Selected temporary SKU: %s %s at %s USD per server-hour, within the bounded estimate.\n' "$sku_tier" "$sku" "$rate"
 
 test "$(az acr manifest show-metadata --registry "$registry" --name "salcapa@$digest" --query digest -o tsv)" = "$digest"
 az containerapp show -g "$RESOURCE_GROUP" -n salcapa-dev-b48224 \
@@ -95,7 +113,8 @@ az containerapp show -g "$RESOURCE_GROUP" -n salcapa-dev-b48224 \
 deploy_phase() {
   local phase="$1" stamp="$2" preview="$work/$1-preview.json"
   local args=(-g "$RESOURCE_GROUP" --name "$prefix-$phase" --template-file "$template"
-              --parameters runId="$GITHUB_RUN_ID" tenantId="$TENANT_ID" fixture="$(< "$fixture")" image="$image" restoreUtc="$stamp")
+              --parameters runId="$GITHUB_RUN_ID" tenantId="$TENANT_ID" fixture="$(< "$fixture")" image="$image" \
+                restoreUtc="$stamp" phase="$phase" serverSku="$sku" serverTier="$sku_tier")
   az deployment group what-if "${args[@]}" --no-pretty-print --result-format FullResourcePayloads -o json > "$preview"
   jq -e --arg scope "${scope,,}" --arg p "$prefix" --arg registry "${role_scope,,}" '
     (.changes | type == "array" and length > 0) and all(.changes[];
@@ -115,9 +134,9 @@ activate_admin() {
   local server="$1" pg="$work/$1.json" uri
   test "$server" = "$source_server" || test "$server" = "$restore_server"
   az postgres flexible-server show -g "$RESOURCE_GROUP" -n "$server" -o json > "$pg"
-  jq -e --arg run "$GITHUB_RUN_ID" --arg n "$server" '
+  jq -e --arg run "$GITHUB_RUN_ID" --arg n "$server" --arg sku "$sku" --arg tier "$sku_tier" '
     .name == $n and .tags.salusRun == $run and .tags.salusExercise == "v3319-synthetic-pitr" and
-    .state == "Ready" and .version == "16" and .sku.name == "Standard_B1ms" and
+    .state == "Ready" and .version == "16" and .sku.name == $sku and .sku.tier == $tier and
     .storage.storageSizeGB == 32 and .authConfig.passwordAuth == "Disabled" and
     .authConfig.activeDirectoryAuth == "Enabled" and .network.publicNetworkAccess == "Disabled" and
     (.fullyQualifiedDomainName | startswith($n + "."))' "$pg" >/dev/null
@@ -166,10 +185,16 @@ run_probe() {
 }
 
 trap 'status=$?; trap - EXIT; cleanup || exit 1; exit "$status"' EXIT
-deploy_phase source ''
+deploy_phase identity ''
 principal=$(az identity show -g "$RESOURCE_GROUP" -n "$identity" --query principalId -o tsv)
 [[ "$principal" =~ ^[a-fA-F0-9-]{36}$ ]]
+az role assignment list --assignee-object-id "$principal" --all -o json | \
+  jq -e --arg scope "${role_scope,,}" 'length == 1 and .[0].roleDefinitionName == "AcrPull" and (.[0].scope|ascii_downcase) == $scope' >/dev/null
+echo 'Temporary AcrPull grant confirmed before source and job creation.'
+deploy_phase source ''
 activate_admin "$source_server"
+sleep 90
+deploy_phase job ''
 run_probe seed "$source_server" 1
 restore_point=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 sleep 3
