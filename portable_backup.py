@@ -59,6 +59,11 @@ def collect_tenant_records(conn, tenant_id:int):
     records['audit_log']=_rows(conn,'SELECT * FROM audit_log WHERE tenant_id=? ORDER BY id',(tenant_id,))
     records['security_events']=_rows(conn,'SELECT * FROM security_events WHERE tenant_id=? ORDER BY id',(tenant_id,))
     records['intel_findings']=_rows(conn,'SELECT * FROM intel_findings WHERE tenant_id=? ORDER BY id',(tenant_id,))
+    # Pre-receipt SQLite archives lack this table.
+    if _safe_columns(conn, 'intel_collection_receipts'):
+        records['intel_collection_receipts'] = _rows(
+            conn, 'SELECT tenant_id,user_id,request_key,finding_id FROM intel_collection_receipts '
+            'WHERE tenant_id=? ORDER BY user_id,request_key', (tenant_id,))
     records['observation_intake_channels']=_rows(conn,'SELECT * FROM observation_intake_channels WHERE tenant_id=? ORDER BY id',(tenant_id,))
     records['observations']=_rows(conn,'SELECT * FROM observations WHERE tenant_id=? ORDER BY id',(tenant_id,))
     records['observation_attachments']=_rows(conn,'SELECT * FROM observation_attachments WHERE tenant_id=? ORDER BY id',(tenant_id,))
@@ -77,6 +82,45 @@ def collect_tenant_records(conn, tenant_id:int):
     records['cop_events']=_rows(conn,'SELECT * FROM cop_events WHERE tenant_id=? ORDER BY id',(tenant_id,))
     return records
 
+def _validate_finding_receipts(records, tenant_id):
+    receipts = records.get('intel_collection_receipts', [])
+    if type(receipts) is not list:
+        return ['Invalid finding receipt list']
+    if not receipts:
+        return []
+    if tenant_id is None and len(records.get('tenants', [])) == 1:
+        tenant_id = records['tenants'][0].get('id')
+    if type(tenant_id) is not int or tenant_id <= 0:
+        return ['Missing finding receipt tenant']
+
+    def scoped_ids(table):
+        return {row['id'] for row in records.get(table, [])
+                if type(row.get('tenant_id')) is int and row['tenant_id'] == tenant_id
+                and type(row.get('id')) is int and 0 < row['id'] <= 2**63-1}
+
+    accounts = scoped_ids('users')
+    findings = scoped_ids('intel_findings')
+    seen, linked = set(), set()
+    for row in receipts:
+        if type(row) is not dict or set(row) != {'tenant_id','user_id','request_key','finding_id'}:
+            return ['Malformed finding receipt']
+        user, key, finding = row['user_id'], row['request_key'], row['finding_id']
+        if (type(row['tenant_id']) is not int or row['tenant_id'] != tenant_id or
+                type(user) is not int or user <= 0 or user > 2**63-1 or
+                type(key) is not str or not re.fullmatch('[a-f0-9]{32}', key) or
+                (user, key) in seen):
+            return ['Invalid or repeated finding receipt scope']
+        seen.add((user, key))
+        # A spent key has no target and can only trigger register review.
+        if finding is None:
+            continue
+        if (type(finding) is not int or finding <= 0 or finding not in findings
+                or finding in linked or user not in accounts):
+            return ['Invalid or repeated finding receipt binding']
+        linked.add(finding)
+    return []
+
+
 def validate_records(records, tenant_id:int|None=None):
     errors=[]
     required={'tenants','users','assessments','threats','scenarios','capabilities','evidence','gaps','improvements','decisions','audit_log'}
@@ -85,6 +129,7 @@ def validate_records(records, tenant_id:int|None=None):
     tenants=records.get('tenants',[])
     if len(tenants)!=1: errors.append(f'Expected exactly one tenant record; found {len(tenants)}')
     elif tenant_id is not None and int(tenants[0].get('id',-1))!=int(tenant_id): errors.append('Tenant ID does not match backup manifest')
+    errors.extend(_validate_finding_receipts(records, tenant_id))
     for row in records.get('shared_web_links',[]):
         if int(row.get('tenant_id',-1))!=int(tenant_id): errors.append(f'shared web link {row.get("id")} crosses the tenant boundary')
     assessments={int(r['id']) for r in records.get('assessments',[]) if r.get('id') is not None}
@@ -685,6 +730,9 @@ def replace_tenant_records(conn, tenant_id:int, records:dict):
     conn.execute('DELETE FROM cop_coordination_messages WHERE tenant_id=?',(tenant_id,))
     conn.execute('DELETE FROM cop_coordination_threads WHERE tenant_id=?',(tenant_id,))
     conn.execute('DELETE FROM cop_decision_requests WHERE tenant_id=?',(tenant_id,))
+    # Keep local keys spent even for actions newer than the restored snapshot.
+    # A receipt absent from the archive cannot point to a reused finding ID.
+    conn.execute('UPDATE intel_collection_receipts SET finding_id=NULL WHERE tenant_id=?',(tenant_id,))
     conn.execute('DELETE FROM intel_findings WHERE tenant_id=?',(tenant_id,))
     conn.execute('DELETE FROM ops_requests WHERE tenant_id=?',(tenant_id,))
     conn.execute('DELETE FROM expert_events WHERE tenant_id=?',(tenant_id,))
@@ -716,4 +764,12 @@ def replace_tenant_records(conn, tenant_id:int, records:dict):
                 row={**row,'status':'Reconcile','scan_event_id':'',
                      'scan_result':'','scanned_at':''}
             _insert_row(conn,table,row)
+    # Reattach only validated archive receipts after the tenant's findings exist.
+    for receipt in records.get('intel_collection_receipts', []):
+        conn.execute(
+            'INSERT INTO intel_collection_receipts(tenant_id,user_id,request_key,finding_id) '
+            'VALUES(?,?,?,?) ON CONFLICT(tenant_id,user_id,request_key) '
+            'DO UPDATE SET finding_id=excluded.finding_id',
+            (tenant_id, receipt['user_id'], receipt['request_key'], receipt['finding_id']),
+        )
     _reset_postgres_sequences(conn)
