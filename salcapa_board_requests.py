@@ -246,7 +246,7 @@ def register_boards(core, authorized, catalog):
                 conn.close()
             return {"boards": items, "review": write, "checked": now}
         except Exception:
-            raise problem(503, "Wix membership requests could not be verified.") from None
+            raise problem(503, "Wix could not verify the discussion board access requests.") from None
 
     def record(conn, request, ctx, p, digest, state):
         core.audit(conn, "BOARD_" + state.upper(), "discovery_board", None,
