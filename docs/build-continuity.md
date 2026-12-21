@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 21 December 2026 10:33 CST
-current_frozen_release: v3.316
-current_frozen_commit: 30ad75c4d0b3430a1050c7b5f99fc10d270db684
+last_verified_at: 21 December 2026 12:15 CST
+current_frozen_release: v3.317
+current_frozen_commit: 658bf4fe96fc2edaed0623d011c5315e7b8808af
 active_development_branch: development/salcapa-platform
-current_development_head: 8e772555f0fbdf99a6107084b03adec6f7a187db
+current_development_head: e370e8053a416c192b88f585a3f29f7c67a3c6c4
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3317_member_file_and_finding_receipts
-last_completed_increment: v3316_source_freeze
-candidate_release: v3.317
+active_increment: v3318_board_decline_reason
+last_completed_increment: v3317_source_freeze
+candidate_release: v3.318
 validation_pr: pending
-validation_branch: candidate/v3317-member-file-receipts
-validation_base: release/v3.316
+validation_branch: candidate/v3318-board-decline-reason
+validation_base: release/v3.317
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,7 +21,7 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3316_held_pending_image_and_web_acceptance_v3317_source_review_pending
+genuine_blockers: v3317_held_pending_image_and_web_acceptance_v3316_live_v3318_source_image_and_web_switch_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
 deployed_demo_release: v3.315
 deployed_demo_state: v3315_web_v3314_public_worker
@@ -29,6 +29,10 @@ deployed_demo_state: v3315_web_v3314_public_worker
 
 
 # SalCAPA build continuity
+
+## 21 December 2026 — Optional decline reasons
+
+[Review #1670](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1670) adds an optional applicant-facing reason in the assigned reviewer dialog. Preserve individual decision verification, restriction to assigned reviewers and isolated practice. Treat practice and test messages separately from genuine member events. Require separate source, image and activation approvals.
 
 ## 21 December 2026 — File screening and finding confirmation
 
