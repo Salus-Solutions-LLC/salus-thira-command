@@ -27,7 +27,7 @@ activate_admin() {
   test "$server" = "$source_server" || test "$server" = "$restore_server" || return 1
   uri="https://management.azure.com$scope/providers/Microsoft.DBforPostgreSQL/flexibleServers/$server"
   echo "Reading synthetic server configuration before administrator setup: $server"
-  for attempt in $(seq 1 12); do
+  for ((attempt=1; attempt<=12; attempt++)); do
     arm_call "server GET" "$pg" --method get --uri "$uri?api-version=2024-08-01" -o json || return $?
     if python3 tools/check_v3319_server.py server "$pg" "$scope" "$GITHUB_RUN_ID" "$server"; then
       ready=true
@@ -45,7 +45,7 @@ activate_admin() {
     '{properties:{tenantId:$tenant,principalType:"ServicePrincipal",principalName:$name}}' > "$work/admin.json" || return $?
   arm_call "administrator PUT" "$work/administrator-write" --method put --uri "$uri" --body "@$work/admin.json" -o none || return $?
   echo 'Temporary Entra administrator PUT accepted.'
-  for attempt in $(seq 1 24); do
+  for ((attempt=1; attempt<=24; attempt++)); do
     if arm_call "administrator GET" "$work/administrator.json" --method get --uri "$uri" -o json; then
       python3 tools/check_v3319_server.py administrator "$work/administrator.json" "$scope" "$server" "$principal" "$identity" "$TENANT_ID"
       return $?
@@ -102,7 +102,7 @@ run_probe() {
     arm_diagnostic "$phase job start" "$work/arm-error" "$status"
     return "$status"
   fi
-  for attempt in $(seq 1 65); do
+  for ((attempt=1; attempt<=65; attempt++)); do
     arm_call "job execution list after start" "$work/executions-after.json" --method get \
       --uri "$job_uri/executions?api-version=2025-01-01" -o json || return $?
     execution=$(jq -er --slurpfile before "$work/executions-before.json" --arg job "$job" '
@@ -185,7 +185,7 @@ cleanup() {
     if [ -n "$role_id" ]; then
       az role assignment delete --ids "$role_id" --only-show-errors || return 1
     fi
-    for attempt in $(seq 1 12); do
+    for ((attempt=1; attempt<=12; attempt++)); do
       assignments=$(az role assignment list --assignee-object-id "$principal" --all -o json) || return 1
       if jq -e 'type == "array" and length == 0' <<< "$assignments" >/dev/null; then break; fi
       sleep 5
@@ -196,7 +196,7 @@ cleanup() {
   if jq -e --arg n "$identity" 'any(.[]; .name == $n)' <<< "$resources" >/dev/null; then
     az identity delete -g "$RESOURCE_GROUP" -n "$identity" --only-show-errors || return 1
   fi
-  for attempt in $(seq 1 24); do
+  for ((attempt=1; attempt<=24; attempt++)); do
     if owned_resources | jq -e 'length == 0' >/dev/null; then
       echo 'V3319_AZURE_PITR_CLEANUP_PASS: both temporary servers, job and identity absent'
       return 0

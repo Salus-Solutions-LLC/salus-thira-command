@@ -4,7 +4,8 @@ source tools/v3319_pitr_stages.sh
 
 work=$(mktemp -d)
 trap 'rm -f -- "$work"/*; rmdir -- "$work"' EXIT
-export PYTHONPATH="tests:${PYTHONPATH:-}"
+trap 'echo "Offline recovery fixture failed at line $LINENO" >&2; if [ -f "$work/log" ]; then cat "$work/log" >&2; fi' ERR
+export PYTHONPATH=tests
 scope=/subscriptions/example/resourceGroups/rg-salcapa-dev
 GITHUB_RUN_ID=12345678
 source_server=salcapa-pitr319-12345678-s
@@ -151,11 +152,12 @@ done
 
 (
   # Confirm independent cleanup can verify the grant after the identity is gone.
+  fixture_principal="$principal"
   owned_resources() { echo '[]'; }
   assert_owned() { jq -e 'length == 0' >/dev/null; }
   az() {
     case "$*" in
-      *temporaryPrincipalId*) printf '%s\n' "$principal" ;;
+      *temporaryPrincipalId*) printf '%s\n' "$fixture_principal" ;;
       'deployment group list'*) : ;;
       'role assignment list'*) test -f "$work/removed" && echo '[]' || jq -n --arg scope "$role_scope" \
           '[{scope:$scope,roleDefinitionName:"AcrPull",id:($scope + "/providers/Microsoft.Authorization/roleAssignments/example")}]' ;;
