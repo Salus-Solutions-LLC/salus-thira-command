@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import json
 import uuid
+from datetime import date
 from typing import Any, Literal, Optional
 
-from fastapi import HTTPException, Request
+from fastapi import HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 MISSION_LENSES = ("Prevention", "Protection", "Mitigation", "Response", "Recovery")
@@ -261,6 +262,15 @@ CREATE TABLE IF NOT EXISTS salops_preparedness_corrective_actions (
   FOREIGN KEY (plan_id) REFERENCES salops_preparedness_plans(id) ON DELETE SET NULL
 );
 CREATE INDEX IF NOT EXISTS idx_salops_prep_corrective_scope ON salops_preparedness_corrective_actions(tenant_id,status,due_date,assessment_id);
+CREATE TABLE IF NOT EXISTS salops_preparedness_protection_checks (
+ tenant_id INTEGER NOT NULL,
+ action_id TEXT NOT NULL,
+ revision INTEGER NOT NULL,
+ details_json TEXT NOT NULL,
+ reviewed_by TEXT NOT NULL,
+ reviewed_at TEXT NOT NULL,
+ PRIMARY KEY (tenant_id, action_id, revision)
+);
 
 CREATE TABLE IF NOT EXISTS salops_preparedness_aars (
   id TEXT PRIMARY KEY,
@@ -652,6 +662,41 @@ class CorrectiveTransition(StrictModel):
     closure_basis: str = ""
 
 
+class ProtectionCheck(StrictModel):
+    model_config = {"extra": "forbid", "str_strip_whitespace": True}
+    expected_revision: int = Field(ge=0)
+    decision_id: int = Field(gt=0)
+    decision: Literal["Keep", "Improve", "Test"]
+    topic_key: str = Field(min_length=1, max_length=120)
+    topic_revision: int = Field(gt=0)
+    risk_or_requirement: str = Field(min_length=3, max_length=2000)
+    current_safeguard: str = Field(min_length=3, max_length=2000)
+    acceptance_criterion: str = Field(min_length=3, max_length=2000)
+    evidence_id: int = Field(gt=0)
+    observation: str = Field(min_length=3, max_length=2000)
+    contrary_evidence: str = Field(min_length=3, max_length=2000)
+    effort: str = Field(min_length=3, max_length=500)
+    outcome: Literal["Met", "Not met", "Mixed", "Unverified"]
+    follow_up: bool = False
+
+
+def protection_check_summary(conn, tenant_id: int, action_id: str) -> dict[str, Any]:
+    rows = conn.execute(
+        "SELECT revision, details_json, reviewed_at FROM salops_preparedness_protection_checks "
+        "WHERE tenant_id=? AND action_id=? ORDER BY revision DESC LIMIT 1", (tenant_id, action_id),
+    ).fetchall()
+    if not rows:
+        return {"revision": 0, "effectiveness": "Unverified"}
+    current = json.loads(rows[0]["details_json"])
+    outcome = current["outcome"]
+    effectiveness = {"Met": "Target met at this check", "Not met": "Target not met",
+                     "Mixed": "Mixed evidence", "Unverified": "Unverified"}[outcome]
+    if current["follow_up"] and outcome == "Met":
+        effectiveness = "Target met at initial and follow-up checks"
+    return {"revision": int(rows[0]["revision"]), "effectiveness": effectiveness,
+            "reviewed_at": rows[0]["reviewed_at"]}
+
+
 class AarCreate(StrictModel):
     exercise_id: str
     title: str = ""
@@ -691,6 +736,8 @@ def register_salops_preparedness(app, core: dict[str, Any]) -> None:
     protected_member_request = core["protected_member_request"]
     require_member_authority = core.get("require_protected_member_authority")
     require_sensitivity = core.get("require_sensitivity")
+    evidence_is_current = core.get("evidence_is_current")
+    auth_context = core["auth_context"]
     assessment_row_for_request = core.get("assessment_row_for_request")
     audit = core["audit"]
 
@@ -710,6 +757,55 @@ def register_salops_preparedness(app, core: dict[str, Any]) -> None:
     def require_row_sensitivity(request: Request, row: dict[str, Any]) -> None:
         if require_sensitivity:
             require_sensitivity(request, str(row.get("sensitivity") or "Standard"))
+
+    def require_protection_reviewer(request: Request) -> None:
+        require(request, "admin")
+        if require_sensitivity:
+            require_sensitivity(request, "Highly Sensitive")
+        ctx = auth_context(request)
+        if (ctx.get("role") != "System Administrator" or ctx.get("auth_mode") != "oidc" or
+                ctx.get("clearance") != "Highly Sensitive" or not ctx.get("user_id") or not ctx.get("tenant_id")):
+            raise HTTPException(403, "An authorized Salus administrator must review the campaign link")
+
+    def protection_evidence(conn, request: Request, aid: int, evidence_id: int) -> date:
+        evidence = conn.execute(
+            "SELECT evidence_date, sensitivity, lifecycle_status, valid_until FROM evidence WHERE id=? AND assessment_id=? "
+            "AND verification_status='Verified' AND lifecycle_status='Current'", (evidence_id, aid),
+        ).fetchone()
+        if not evidence or (evidence_is_current and not evidence_is_current(evidence)):
+            raise HTTPException(422, "Use dated, verified current evidence from this assessment")
+        require_row_sensitivity(request, dict(evidence))
+        try:
+            return date.fromisoformat(evidence["evidence_date"])
+        except (ValueError, TypeError):
+            raise HTTPException(422, "Use evidence with a valid observation date") from None
+
+    def require_current_protection_authorities(conn, tid: int, aid: int, details: dict) -> None:
+        decision = conn.execute(
+            "SELECT review_date FROM decisions WHERE id=? AND assessment_id=? AND TRIM(authority)<>'' "
+            "AND review_lifecycle_status='Current'", (details["decision_id"], aid),
+        ).fetchone()
+        try:
+            current = decision is not None and (not decision["review_date"] or
+                      date.fromisoformat(decision["review_date"]) >= date.fromisoformat(now()[:10]))
+        except (ValueError, TypeError):
+            current = False
+        if not current:
+            raise HTTPException(422, "Use a current authorized decision from this assessment")
+        params = (tid, details["topic_key"])
+        chosen = conn.execute(
+            "SELECT data_json FROM discovery_library_revisions WHERE tenant_id=? AND topic_key=? AND revision=?",
+            (*params, details["topic_revision"]),
+        ).fetchone()
+        latest = conn.execute(
+            "SELECT data_json FROM discovery_library_revisions WHERE tenant_id=? AND topic_key=? "
+            "ORDER BY revision DESC LIMIT 1", params,
+        ).fetchone()
+        selected = json.loads(chosen["data_json"]) if chosen else {}
+        current_topic = json.loads(latest["data_json"]) if latest else {}
+        if (selected.get("status") != "ready" or current_topic.get("status") != "ready" or
+                selected.get("content") != current_topic.get("content")):
+            raise HTTPException(422, "Use a current qualified campaign topic revision")
 
     def event(conn, entity_type: str, row: dict[str, Any], event_type: str, reason: str, request: Request) -> None:
         tid = int(row["tenant_id"])
@@ -1101,6 +1197,116 @@ def register_salops_preparedness(app, core: dict[str, Any]) -> None:
     def release_corrective(action_id:str,payload:ReleaseDecision,request:Request):
         salus_write(request);conn=db();row_for(conn,"salops_preparedness_corrective_actions",action_id,request);status="Released" if payload.approved_for_member else "Internal";ts=now();who=actor(request)
         conn.execute("UPDATE salops_preparedness_corrective_actions SET member_release_status=?,released_by=?,released_at=?,version=version+1,updated_by=?,updated_at=? WHERE id=? AND tenant_id=?",(status,who if payload.approved_for_member else "",ts if payload.approved_for_member else "",who,ts,action_id,tenant_id(request)));updated=dict(conn.execute("SELECT * FROM salops_preparedness_corrective_actions WHERE id=?",(action_id,)).fetchone());event(conn,"Corrective Action",updated,"Disclosure",payload.reason,request);conn.commit();conn.close();return decode("salops_preparedness_corrective_actions",updated)
+
+    @app.get("/api/salops/preparedness/corrective-actions/{action_id}/protection-check")
+    def get_protection_check(action_id: str, request: Request, response: Response):
+        require(request, "read")
+        response.headers["Cache-Control"] = "private, no-store"
+        conn = db()
+        try:
+            action = row_for(conn, "salops_preparedness_corrective_actions", action_id, request)
+            if protected_member_request(request) and action["member_release_status"] != "Released":
+                raise HTTPException(404, "Preparedness record not found")
+            if protected_member_request(request):
+                # Reviewed evidence is included through the separately released assessment report.
+                return {"effectiveness": "See the released assessment report"}
+            require_protection_reviewer(request)
+            tid = tenant_id(request)
+            summary = protection_check_summary(conn, tid, action_id)
+            latest = conn.execute(
+                "SELECT details_json FROM salops_preparedness_protection_checks WHERE tenant_id=? AND action_id=? "
+                "AND revision=?", (tid, action_id, summary["revision"]),
+            ).fetchone()
+            if latest:
+                saved = json.loads(latest["details_json"])
+                source = conn.execute("SELECT sensitivity FROM evidence WHERE id=? AND assessment_id=?",
+                                      (saved["evidence_id"], action["assessment_id"])).fetchone()
+                if not source:
+                    raise HTTPException(409, "The saved check's evidence needs reconciliation")
+                require_row_sensitivity(request, dict(source))
+                summary["saved_check"] = saved
+                try:
+                    require_current_protection_authorities(conn, tid, action["assessment_id"], saved)
+                    observed = protection_evidence(conn, request, action["assessment_id"], saved["evidence_id"])
+                    if observed.isoformat() != saved["evidence_date"]:
+                        summary["effectiveness"] = "Evidence date changed since review"
+                    if saved["follow_up"] and saved["outcome"] == "Met":
+                        initial = conn.execute(
+                            "SELECT details_json FROM salops_preparedness_protection_checks WHERE tenant_id=? "
+                            "AND action_id=? AND revision=?", (tid, action_id, summary["revision"] - 1),
+                        ).fetchone()
+                        if not initial:
+                            raise HTTPException(422, "The initial check needs reconciliation")
+                        previous = json.loads(initial["details_json"])
+                        prior_date = protection_evidence(conn, request, action["assessment_id"], previous["evidence_id"])
+                        if prior_date.isoformat() != previous["evidence_date"]:
+                            summary["effectiveness"] = "Initial evidence date changed since review"
+                except HTTPException as exc:
+                    if exc.status_code != 422:
+                        raise
+                    summary["effectiveness"] = "Verification needs review"
+            return summary
+        finally:
+            conn.close()
+
+    @app.post("/api/salops/preparedness/corrective-actions/{action_id}/protection-check")
+    def record_protection_check(action_id: str, payload: ProtectionCheck, request: Request):
+        salus_write(request)
+        require(request, "decide")
+        require_protection_reviewer(request)
+        tid = tenant_id(request)
+        conn = db()
+        try:
+            action = row_for(conn, "salops_preparedness_corrective_actions", action_id, request)
+            aid = action["assessment_id"]
+            if not aid or not action["owner"].strip() or not action["due_date"].strip():
+                raise HTTPException(409, "Link an assessment and record an owner and due date first")
+            if action["status"] not in ("Awaiting Validation", "Validated", "Closed"):
+                raise HTTPException(409, "Record implementation evidence and request validation first")
+            details = payload.model_dump(exclude={"expected_revision"})
+            require_current_protection_authorities(conn, tid, aid, details)
+            observed = protection_evidence(conn, request, aid, payload.evidence_id)
+            if observed > date.fromisoformat(now()[:10]):
+                raise HTTPException(422, "An observation date cannot be in the future")
+            prior = conn.execute(
+                "SELECT revision, details_json FROM salops_preparedness_protection_checks "
+                "WHERE tenant_id=? AND action_id=? ORDER BY revision DESC LIMIT 1", (tid, action_id),
+            ).fetchone()
+            revision = int(prior["revision"]) if prior else 0
+            details["evidence_date"] = observed.isoformat()
+            earlier = json.loads(prior["details_json"]) if prior else None
+            if payload.expected_revision != revision:
+                if payload.expected_revision + 1 == revision and details == earlier:
+                    return protection_check_summary(conn, tid, action_id)
+                raise HTTPException(409, "A newer review exists. Reload the corrective action")
+            if earlier and any(details[k] != earlier[k] for k in
+                               ("topic_key", "topic_revision", "decision_id", "decision", "risk_or_requirement",
+                                "current_safeguard", "acceptance_criterion")):
+                raise HTTPException(409, "Preserve the original topic, decision and acceptance criterion")
+            if earlier:
+                previous_date = date.fromisoformat(earlier["evidence_date"])
+                if previous_date >= observed or earlier["evidence_id"] == payload.evidence_id:
+                    raise HTTPException(422, "Use distinct evidence collected after the previous check")
+            if payload.follow_up:
+                if not earlier or earlier["follow_up"] or earlier["outcome"] != "Met":
+                    raise HTTPException(422, "A follow-up needs a prior passing check")
+                prior_date = protection_evidence(conn, request, aid, earlier["evidence_id"])
+                if prior_date != previous_date:
+                    raise HTTPException(409, "The prior evidence date changed. Reconcile the initial check")
+            result = conn.execute(
+                "INSERT INTO salops_preparedness_protection_checks VALUES(?,?,?,?,?,?) "
+                "ON CONFLICT (tenant_id, action_id, revision) DO NOTHING",
+                (tid, action_id, revision + 1, _json(details), actor(request), now()),
+            )
+            if result.rowcount != 1:
+                raise HTTPException(409, "A competing review was saved. Reload the corrective action")
+            event(conn, "Corrective Action", action, "Protection Check Reviewed",
+                  f"Reviewed protection check {revision + 1}; effectiveness recorded separately.", request)
+            summary = protection_check_summary(conn, tid, action_id)
+            conn.commit()
+            return summary
+        finally:
+            conn.close()
 
     @app.get("/api/salops/preparedness/aars")
     def list_aars(request:Request):

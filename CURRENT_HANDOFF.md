@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 21 December 2026 — SalCAPA™ protection check candidate
+
+PR #1671 merged as `8be2a753f24c9fec3b7436e0b81d0b9f4922ee37`. GitHub verified all five post-merge workflows. The integration candidate uses the existing SalOPS™ corrective action and scoped assessment. It records an authorized decision, topic and revision, expected proof, observed result, contrary evidence and effort. The administrator can reload a saved check, with fixed fields carried forward. The current decision, topic and qualified evidence must still support a follow-up. Older records retain their original contents. The feature has no release or deployment authorization.
+
+The current candidate is a restricted evidence source for the existing integrated report. The report owner must review the result and include approved evidence through the existing report workflow. Automated projection into report editions and a production consented pilot still need verification. Public campaign metrics and voluntary-engagement tracking remain separate. Before any rollout, verify the new additive table on the target database and retain the table and audit history during rollback. A source rollback restores the previous screens and routes without removing check history. Access to that history would require the compatible reader.
+
 ## 21 December 2026 — Risk, compliance and protective-value publication
 
 Recovered and hashed the three exact authorized Word records; older local copies with the same names lacked the final risk/compliance additions. Published the four approved page-level Wix SEO pairs while retaining every unrelated tag. Wix returned four successful item publications and no failures. Live Chrome readback matched all four titles and descriptions at 1366 and 390 pixels. The Home risk copy, corrective-action check and PR #1667's 12-scenario panel remained present. No visible horizontal overflow, broken route or access-boundary change was found. No form, order, membership, permission or restricted-content action occurred.
