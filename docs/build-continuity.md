@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 20 December 2026 18:31 CST
-current_frozen_release: v3.313
-current_frozen_commit: 0c732c81e8593a89cdc2a0fc63af0448c7ea5b46
+last_verified_at: 20 December 2026 19:13 CST
+current_frozen_release: v3.314
+current_frozen_commit: 167299d88f47a55929f630ce47967138f6c50117
 active_development_branch: development/salcapa-platform
-current_development_head: d5887a78888c09bc82a150c83edb35c34d8758e0
+current_development_head: 97f600824cd4ef6c7619b5ef6d842393589db963
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3314_analyst_discovery
-last_completed_increment: v3313_web_switch
-candidate_release: v3.314
+active_increment: v3315_discussion_board_access_requests
+last_completed_increment: v3314_source_freeze
+candidate_release: v3.315
 validation_pr: pending
-validation_branch: candidate/v3314-analyst-discovery
-validation_base: release/v3.313
+validation_branch: candidate/v3315-discussion-board-access
+validation_base: release/v3.314
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,7 +21,7 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3314_exact_source_image_deployment_and_live_results_pending
+genuine_blockers: v3314_held_for_separate_rollout_v3315_source_image_and_web_switch_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
 deployed_demo_release: v3.313
 deployed_demo_state: v3313_web_v3312_public_worker
@@ -29,6 +29,12 @@ deployed_demo_state: v3313_web_v3312_public_worker
 
 
 # SalCAPA build continuity
+
+## 21 December 2026 — Discussion Board Access Requests
+
+Carry the five wording and browser changes from [review #1656](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1656) onto frozen v3.314. Retain the analyst discovery work and its separate acceptance controls. The board list, alerts and confirmation now refer to access. Keep the fixed email link, individual confirmation, restricted reviewer assignment, audit and Wix verification. The wording changes grant no access.
+
+Verify all 17 boards and phone layouts. Use fictional requests only in isolated tests. Require separate approvals for the exact source, image and live activation. Check the actual web and worker versions again before promotion.
 
 ## 21 December 2026 — Analyst-led discovery
 

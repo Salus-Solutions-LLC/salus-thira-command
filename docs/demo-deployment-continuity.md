@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 20 December 2026 18:31 CST
+last_verified_at: 20 December 2026 19:13 CST
 environment: azure_development_demonstration
 deployed_release: v3.313
 deployed_commit: 0c732c81e8593a89cdc2a0fc63af0448c7ea5b46
@@ -22,11 +22,15 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.313
-genuine_blocker: v3314_release_pending_first_genuine_board_outcome_open
+genuine_blocker: v3315_access_wording_release_and_genuine_request_verification_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 21 December 2026 — Access request wording
+
+The [v3.313 rollout](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50700183672) passed. The email destination opened the list directly at three phone widths. The Wix test arrived separately. The first genuine email and reviewer decision remain open. Preserve the v3.314 release order, monitoring, existing users, four schedules and independent rollback controls. This source record cannot activate a deployment.
 
 ## 21 December 2026 — Public reader baseline
 
