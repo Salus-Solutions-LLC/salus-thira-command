@@ -191,6 +191,28 @@ class TestBoardReview(unittest.TestCase):
         self.assertNotIn("ticket", r.text)
         self.assertFalse(self.provider.writes)
 
+    def test_optional_decline_reason(self):
+        note = "This discussion is for exercise participants."
+        d = dict(self.decision("reject"), reason="  " + note + "  ")
+        r = self.post(d, 200)
+        self.assertEqual(self.provider.writes[0][2], {"rejections": [{"memberId": MID, "reason": note}]})
+        self.assertNotIn(note, r.text)
+        with closing(self.core.db()) as c:
+            for table in ("trial_log", "discovery_board_review"):
+                self.assertNotIn(note, str([tuple(row) for row in c.execute("SELECT * FROM " + table)]))
+        self.post(d, 409)
+        self.assertEqual(len(self.provider.writes), 1)
+
+    def test_blank_reason_and_invalid_input(self):
+        d = self.decision("reject")
+        self.post(dict(d, decision="approve", reason="No"), 400)
+        self.post(dict(d, reason="<a>link</a>"), 400)
+        self.post(dict(d, reason="x" * 1001), 422)
+        self.post(dict(d, reason=123), 422)
+        self.assertFalse(self.provider.writes)
+        self.post(dict(d, reason="   "), 200)
+        self.assertEqual(self.provider.writes[0][2]["rejections"][0]["reason"], " ")
+
     def test_separate_decisions_and_audit(self):
         self.provider.add(self.two)
         d = self.decision()
@@ -201,7 +223,7 @@ class TestBoardReview(unittest.TestCase):
         self.post(dict(topic=self.two, decision="reject", **r[self.two][0]), 200)
         self.assertEqual(self.provider.writes, [
             ("approve", self.provider.groups[self.one]["id"], {"memberIds": [MID]}),
-            ("reject", self.provider.groups[self.two]["id"], {"rejections": [{"memberId": MID}]})])
+            ("reject", self.provider.groups[self.two]["id"], {"rejections": [{"memberId": MID, "reason": " "}]})])
         with closing(self.core.db()) as c:
             logs = [tuple(x) for x in c.execute("SELECT * FROM trial_log")]
         self.assertEqual([i[1] for i in logs], ["BOARD_INTENT","BOARD_APPROVED","BOARD_INTENT","BOARD_REJECTED"])
