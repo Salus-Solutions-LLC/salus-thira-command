@@ -747,6 +747,7 @@ def test_level_one_quote_requires_review_and_exact_member_acceptance(tmp_path):
         assert repeated_upload.status_code==200 and repeated_upload.json()['id']==file_id
         assert member.get(intake_url).json()['items'][1]['status']=='Provided'
         assert member.get(intake_url).json()['uploads'][0]['id']==file_id
+        assert member.get(intake_url).json()['uploads'][0]['scan_status']=='Clean'
         received=member.get(f'/api/package-intake-files/{file_id}/download')
         assert received.status_code==200 and received.content==upload_bytes
         assert other_member.get(f'/api/package-intake-files/{file_id}/download').status_code==403
