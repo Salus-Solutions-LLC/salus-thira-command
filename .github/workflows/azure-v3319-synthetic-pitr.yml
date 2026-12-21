@@ -3,15 +3,16 @@ name: SalCAPA v3.319 synthetic Azure PITR
 on:
   push:
     branches: [development/salcapa-platform]
-    paths: [deploy/azure/activations/pitr-v3319-synthetic-zone1-dev.json]
+    paths: [deploy/azure/activations/pitr-v3319-synthetic-arm-readback-dev.json]
   pull_request:
     branches: [development/salcapa-platform]
     paths:
       - .github/workflows/azure-v3319-synthetic-pitr.yml
-      - deploy/azure/activations/pitr-v3319-synthetic-zone1-dev.json
+      - deploy/azure/activations/pitr-v3319-synthetic-arm-readback-dev.json
       - infra/azure/v3319-synthetic-pitr.bicep
       - tools/select_v3319_pitr.py
       - tests/test_select_v3319_pitr.py
+      - tools/check_v3319_server.py
       - tools/run_v3319_azure_pitr.sh
       - tools/v3319_azure_pitr_fixture.py
 
@@ -23,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-zone1-dev.json
+  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-arm-readback-dev.json
   SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
   RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -41,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n tools/run_v3319_azure_pitr.sh
-          python -m py_compile tools/select_v3319_pitr.py tools/v3319_azure_pitr_fixture.py
+          python -m py_compile tools/check_v3319_server.py tools/select_v3319_pitr.py tools/v3319_azure_pitr_fixture.py
           python -m unittest discover -s tests -p test_select_v3319_pitr.py
           az bicep build --file infra/azure/v3319-synthetic-pitr.bicep --outfile "$RUNNER_TEMP/v3319-pitr.json"
           jq -e '.operation == "synthetic_pitr_exercise" and .maximum_usd == 5' "$ACTIVATION" >/dev/null
@@ -77,7 +78,7 @@ jobs:
           test "$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- "$ACTIVATION")" = "$ACTIVATION"
           test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- deploy/azure/activations)" = "$ACTIVATION"
           jq -e '. == {schema_version:1,operation:"synthetic_pitr_exercise",target_environment:"dev",
-             location:"southcentralus",maximum_usd:5,attempt:3,prior_run:50897979856,
+             location:"southcentralus",maximum_usd:5,attempt:4,prior_run:50901384994,
              source_commit:"48ba4798182b14ec8efec9b39c593df78ec20dd2",
              image:"salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3"}' "$ACTIVATION" >/dev/null
       - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
