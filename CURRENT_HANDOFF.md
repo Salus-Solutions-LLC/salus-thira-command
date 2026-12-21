@@ -4,6 +4,12 @@
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.
 
+## 21 December 2026 — Discussion Board Access Requests
+
+[Development #1656](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1656) merged at 97f600824cd4ef6c7619b5ef6d842393589db963 after all 16 jobs passed. The first Windows run timed out on an unchanged Observation Report test. Only the failed job ran again. [Release review #1658](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1658) preserves frozen v3.314. The separate v3.315 source is 4c0ae592b276341aed8734e01b253f37273133f6. This entry records ancestry without replacing the development application.
+
+The public Discovery Library offers Request Access on all 17 topics. Phone and desktop link checks found 17 distinct destinations. The Wix email uses New Discussion Board Access Request and links to the sign-in protected list. Keep administrator alerts and hourly monitoring. Independent simulated checks covered approval, decline, access denial and duplicate prevention. Do not infer a real decision or email delivery from these checks. Require separate image and web activation approval. Keep the four schedules, public worker and existing account permissions unchanged. Check the serving version and rollback evidence before promotion.
+
 ## 20 December 2026 — Eight additional research feeds pending deployment
 
 [Run 50700183672](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50700183672) verified the v3.313 membership navigation retry at db6e6a887825c10e8a245782a83217b7291afe26. Existing assignment and decision limits remain. The public worker remains on v3.312 with 26 sources. Keep those two distinct recovery images and all four schedules.
