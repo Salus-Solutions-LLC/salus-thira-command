@@ -89,7 +89,7 @@ register_discovery(core)
 register_feeds(core)
 register_analytical_actions(core.app, core.__dict__)
 
-SALCAPA_RELEASE_VERSION = "3.318"
+SALCAPA_RELEASE_VERSION = "3.319"
 core.app.state.salcapa_release_version = SALCAPA_RELEASE_VERSION
 
 _base_production_readiness = core.production_readiness
@@ -301,6 +301,9 @@ def _preparedness_index() -> str:
         if text.count(marker) != 1:
             raise RuntimeError(f"Preparedness navigation marker is unavailable: {marker}")
         text = text.replace(marker, replacement, 1)
+    # Version the composed assets after dependent navigation markers are resolved.
+    for asset in ("/static/salops-preparedness.css", "/static/salops-preparedness.js"):
+        text = text.replace(asset + '"', asset + '?v=proof319"')
     return text
 
 
