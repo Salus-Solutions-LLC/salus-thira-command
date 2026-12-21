@@ -1,0 +1,85 @@
+name: SalCAPA v3.319 isolated PostgreSQL recovery
+on:
+  push:
+    branches: [build-proof/salcapa-v3319-recovery]
+    paths:
+      - .github/workflows/salcapa-v3319-isolated-recovery.yml
+      - tools/verify_v3319_native_recovery.py
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DIGEST: sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3
+      ARCHIVE_SHA: 0758c9e86b15161c43de2ae673695ed575790170376e6b16fa9229275325dd5d
+      ZIP_SHA: e6472cb244068aa782b6422578758d86d51c413d9399c8c516fe4fd2d603337f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the approved artifact and load it by digest in the runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/v3319-recovery"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17474820654/zip" > "$work/proof.zip"
+          printf '%s  %s\n' "$ZIP_SHA" "$work/proof.zip" | sha256sum -c -
+          unzip -p "$work/proof.zip" salcapa-v3319-48ba479-image.tar > "$work/image.tar"
+          printf '%s  %s\n' "$ARCHIVE_SHA" "$work/image.tar" | sha256sum -c -
+          tar --extract --no-same-owner --file "$work/image.tar" --directory "$work" image
+          printf '%s  %s\n' "${DIGEST#sha256:}" "$work/image/manifest.json" | sha256sum -c -
+          if ! command -v skopeo >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends skopeo
+          fi
+          docker run --detach --rm --name v3319-recovery-registry --publish 127.0.0.1:5000:5000 registry:3
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 http://127.0.0.1:5000/v2/
+          skopeo copy --preserve-digests --dest-tls-verify=false "dir:$work/image" docker://127.0.0.1:5000/salcapa:v3319
+          docker pull "127.0.0.1:5000/salcapa@$DIGEST"
+
+      - name: Back up fictional PostgreSQL data and restore into a second isolated server
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/v3319-recovery"
+          image="127.0.0.1:5000/salcapa@$DIGEST"
+          docker image inspect "$image" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' | grep -Fx 48ba4798182b14ec8efec9b39c593df78ec20dd2
+          docker pull postgres:16-alpine
+          docker network create --internal v3319-recovery
+          for server in v3319-source v3319-restored; do
+            docker run --detach --rm --name "$server" --network v3319-recovery \
+              -e POSTGRES_USER=salus -e POSTGRES_DB=salus_recovery -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16-alpine
+            for attempt in $(seq 1 30); do
+              docker exec "$server" pg_isready -U salus -d salus_recovery && break
+              sleep 1
+            done
+            docker exec "$server" pg_isready -U salus -d salus_recovery
+          done
+          run_fixture() {
+            local server="$1" mode="$2" seed="$3"
+            docker run --rm --network v3319-recovery \
+              -v "$GITHUB_WORKSPACE/tools/verify_v3319_native_recovery.py:/tmp/recovery-proof.py:ro" \
+              -e SALUS_DB_BACKEND=postgres -e "SALUS_DATABASE_URL=postgresql://salus@$server:5432/salus_recovery" \
+              -e SALUS_ENV=development -e SALUS_AUTH_MODE=prototype -e "SALUS_SEED_DEMO=$seed" \
+              -e SALUS_STORAGE_BACKEND=local -e SALUS_DISCOVERY_CAMPAIGN_ENABLED=0 \
+              -e SALUS_LOCAL_STORAGE_DIR=/tmp/proof-evidence -e SALUS_BACKUP_DIR=/tmp/proof-backups \
+              "$image" python /tmp/recovery-proof.py "$mode" "$server"
+          }
+          run_fixture v3319-source seed 1
+          docker exec v3319-source pg_dump -U salus -d salus_recovery --format=custom --no-owner --no-acl > "$work/fictional.dump"
+          test -s "$work/fictional.dump"
+          docker exec -i v3319-restored pg_restore -U salus -d salus_recovery --exit-on-error --no-owner --no-acl < "$work/fictional.dump"
+          docker stop v3319-source
+          run_fixture v3319-restored verify 0
+          echo "Recovery used two disposable PostgreSQL 16 containers, a native dump and the approved image digest. No Azure data or Azure services were used." >> "$GITHUB_STEP_SUMMARY"
+      - name: Stop disposable registry and database servers
+        if: always()
+        run: |
+          docker stop v3319-recovery-registry v3319-source v3319-restored || true
+          docker network rm v3319-recovery || true
