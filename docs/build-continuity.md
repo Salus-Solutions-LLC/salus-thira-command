@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 21 December 2026 12:15 CST
-current_frozen_release: v3.317
-current_frozen_commit: 658bf4fe96fc2edaed0623d011c5315e7b8808af
+last_verified_at: 21 December 2026 13:32 CST
+current_frozen_release: v3.318
+current_frozen_commit: b41f0f3211a85aacf79b1b5f2726fbbd53434c24
 active_development_branch: development/salcapa-platform
-current_development_head: e370e8053a416c192b88f585a3f29f7c67a3c6c4
+current_development_head: 723b672064a3e5e78dc770bffd843b5fe78ffeaa
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3318_board_decline_reason
-last_completed_increment: v3317_source_freeze
-candidate_release: v3.318
+active_increment: v3319_protection_checks
+last_completed_increment: v3318_board_decline_reason
+candidate_release: v3.319
 validation_pr: pending
-validation_branch: candidate/v3318-board-decline-reason
-validation_base: release/v3.317
+validation_branch: candidate/v3319-protection-checks
+validation_base: release/v3.318
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,19 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3317_held_pending_image_and_web_acceptance_v3316_live_v3318_source_image_and_web_switch_pending
+genuine_blockers: v3319_source_freeze_image_and_activation_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
-deployed_demo_release: v3.315
-deployed_demo_state: v3315_web_v3314_public_worker
+deployed_demo_release: v3.318
+deployed_demo_state: v3318_web_v3314_public_worker
 ---
 
 
 # SalCAPA build continuity
+
+## 21 December 2026 — Protection checks and report review
+
+This candidate applies the protection checks from #1675 and the build repair from #1677 to the frozen v3.318 source. Keep private observations separate from independently reviewed report evidence. Require the current topic, decision, assigned owner and dated evidence. Preserve the original table and audit history on rollback. Compare the checked-out backend with the reconstructed and packaged bytes. Test the actual route after packaging. A legacy archive previously replaced the reviewed implementation even when source tests passed.
+
 
 ## 21 December 2026 — Optional decline reasons
 
