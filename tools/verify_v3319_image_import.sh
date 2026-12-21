@@ -18,7 +18,7 @@ jq -e --arg source "$source" --arg digest "$digest" --arg zip "$zip_sha" --arg t
   source_commit: $source, approval_record: "MD-APPROVAL-AZURE-LEAN-20260904", verification_run: $run,
   artifact_id: $artifact, artifact_sha256: $zip, archive_sha256: $tar, manifest_digest: $digest
 }' "$activation" >/dev/null
-test "$(git ls-remote origin refs/heads/release/v3.319 | cut -f 1)" = "$source"
+test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/release/v3.319" --jq .object.sha)" = "$source"
 gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e '
   .conclusion == "success" and .head_sha == "cb489dfc347e0bc655a3aa79a15db2e413229195" and
   .head_branch == "build-proof/salcapa-v3319-48ba479"' >/dev/null
