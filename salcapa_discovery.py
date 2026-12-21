@@ -103,6 +103,8 @@ CAMPAIGN_STEPS = {
         "result": "Practical result, effort and limits of the evidence",
         "counter": "Negative evidence, unintended effects or remaining uncertainty",
         "reuse": "Source reference, confidence, steward role and limits on reuse",
+        "comprehension_count": "Correct answers / responses to the comprehension check",
+        "voluntary_count": "Voluntary next steps / people offered a choice",
     }),
     "next": (5, 6, {
         "question": "Distinct next question",
@@ -110,6 +112,7 @@ CAMPAIGN_STEPS = {
         **GATES,
     }),
 }
+CAMPAIGN_AGGREGATE_COUNTS = {"comprehension_count", "voluntary_count"}
 PODCAST = "Podcast / expert interview"
 CAMPAIGN_OPTIONS = {
     "confirmed": ["All five reasons supported", "Evidence incomplete"],
@@ -145,22 +148,34 @@ def campaign_update(previous, edit):
     if action == "resume":
         return dict(state, parked="")
     labels = CAMPAIGN_STEPS[step][2]
-    fields = {**state["notes"].get(step, {}), **{k: v.strip() for k, v in edit.fields.items()}}
+    original = state["notes"].get(step, {})
+    recorded_counts = state.get("outcome_counts", {})
+    fields = {**original, **(recorded_counts if step == "lessons" else {}),
+              **{k: v.strip() for k, v in edit.fields.items()}}
     for key, value in fields.items():
         if (key not in labels or len(value) > 420 or
                 (key in CAMPAIGN_OPTIONS and value and value not in CAMPAIGN_OPTIONS[key])):
             raise HTTPException(422, "Use the fields and options for this step only.")
         if re.search(r"[^\s@]+@[^\s@]+\.[^\s@]+|\x00", value):
             raise HTTPException(422, "Keep contact details out of the campaign review.")
+        if key in CAMPAIGN_AGGREGATE_COUNTS and value and value != "Unmeasured":
+            counts = re.fullmatch(r"([0-9]{1,7})\s*/\s*([0-9]{1,7})", value)
+            if not counts or not 0 <= int(counts[1]) <= int(counts[2]) or int(counts[2]) == 0:
+                raise HTTPException(422, "Use aggregate counts as numerator / denominator, or enter Unmeasured.")
+            fields[key] = f"{int(counts[1])} / {int(counts[2])}"
     if re.search(r"@|\x00", edit.reason):
         raise HTTPException(422, "Use a non-identifying reason.")
     if action == "save" and not any(fields.values()) and not state["notes"].get(step):
         raise HTTPException(422, "Add an observation before saving progress.")
-    notes = {**state["notes"], step: fields}
+    notes = {**state["notes"], step: {k: v for k, v in fields.items() if k not in CAMPAIGN_AGGREGATE_COUNTS}}
     new = dict(state, notes=notes, parked=edit.reason)
+    if step == "lessons":
+        counts = {k: v for k, v in fields.items() if k in CAMPAIGN_AGGREGATE_COUNTS and v}
+        if counts or recorded_counts:
+            new["outcome_counts"] = counts
     if action == "advance":
-        if any(not fields.get(k) for k in labels):
-            raise HTTPException(422, "Complete every field before advancing, or park this topic.")
+        if any(not fields.get(k) for k in labels if k not in CAMPAIGN_AGGREGATE_COUNTS):
+            raise HTTPException(422, "Complete the required fields before advancing, or park this topic.")
         for key in ("confirmed", "reviewed"):
             if key in labels and fields[key] != CAMPAIGN_OPTIONS[key][0]:
                 raise HTTPException(422, "Review is incomplete. Save the evidence or park the topic.")

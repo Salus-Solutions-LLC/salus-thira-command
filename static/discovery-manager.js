@@ -113,7 +113,8 @@ window.SalusDiscovery = (function(){
     }
     function privateNotes(review,title){
       const notes=Object.entries(review.notes).map(([step,fields])=>{
-        const answers=Object.entries(fields).filter(([,answer])=>answer).map(([key,answer])=>
+        const saved=step==="lessons"?{...fields,...review.outcome_counts}:fields;
+        const answers=Object.entries(saved).filter(([,answer])=>answer).map(([key,answer])=>
           `<dt>${esc(campaign.steps[step][2][key])}</dt><dd>${esc(answer)}</dd>`).join("");
         return answers?`<h3>${esc(stageName[step])}</h3><dl>${answers}</dl>`:"";
       }).join("");
@@ -121,9 +122,10 @@ window.SalusDiscovery = (function(){
     }
     function campaignPanel(){
       const {review,steps,options,prior}=campaign;
-      const step=review.step,answers=review.notes[step]||{};
+      const step=review.step,answers={...review.notes[step],...(review.step==="lessons"?review.outcome_counts:{})};
       const inputs=Object.entries(steps[step][2]).map(([key,label])=>{
         const value=answers[key]||"";
+        if(["comprehension_count","voluntary_count"].includes(key))return field(key,label,value,24);
         if(!options[key])return field(key,label,value,420,false,true);
         const choices=options[key].map(o=>`<option${o===value?" selected":""}>${esc(o)}</option>`).join("");
         return `<label>${esc(label)}<select name="${key}"><option value="">Select an option</option>${choices}</select></label>`;
@@ -134,6 +136,7 @@ window.SalusDiscovery = (function(){
         :`<fieldset><legend>${esc(stageName[step])}</legend>
           ${["conversation","next"].includes(step)?"<p>Give evidence for all five reasons. Park the topic if any reason is missing.</p>":""}
           ${step==="format"?"<p>A podcast uses the single deeper treatment. You can also choose no deep dive.</p>":""}
+          ${step==="lessons"?"<p>For the optional counts, enter a numerator / denominator or Unmeasured. Use only totals supplied for review. Keep responses and identities out of the Flywheel.</p>":""}
           ${inputs}</fieldset><div class="dlLine">${action("save","Save progress")}${action("advance",step==="next"?"Complete this turn":"Advance review",true)}</div>
           <details><summary>Park this topic</summary>${field("parkReason","Reason for pausing", "",260)}${action("park","Save and park")}</details>`;
       return `<form id="dl-campaign" class="dlCampaign">
