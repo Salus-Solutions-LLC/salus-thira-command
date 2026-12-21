@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "tools"), *sys.path]):
     import verify_research_switch as switch
 
-from priority_feeds import FEEDS
+from priority_feeds import ANALYST, FEEDS
 
 
 class ResearchSwitch(unittest.TestCase):
@@ -32,11 +32,18 @@ class ResearchSwitch(unittest.TestCase):
             switch.identities()
 
     def test_worker_scope(self):
-        self.assertEqual(list(FEEDS), switch.KEYS.split(","))
+        # The historical v3.312 command must still reject all later additions.
+        original = [k for k in FEEDS if k not in ANALYST]
+        self.assertEqual(original, switch.KEYS.split(","))
+        self.assertEqual(len(original), 26)
         fake = Mock()
         rows = [dict(key=k, allowed=True, revision=0) for k in FEEDS]
         fake.dashboard.return_value = {"rows": rows}
         with patch.dict(sys.modules, {"app": Mock(), "salcapa_feeds": fake}):
+            with self.assertRaises(SystemExit):
+                exec(switch.TASK, {})
+            fake.run_due.assert_not_called()
+            rows[:] = [r for r in rows if r["key"] in original]
             exec(switch.TASK, {})
             fake.run_due.assert_called_once()
             rows[-1]["key"] = "different"
