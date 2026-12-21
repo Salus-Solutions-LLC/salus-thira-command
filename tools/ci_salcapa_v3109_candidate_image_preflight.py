@@ -538,6 +538,21 @@ else:
             "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
         )
         assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 315), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3315-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.315"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "4c0ae592b276341aed8734e01b253f37273133f6"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.315-application-4c0ae592"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:fc9d4f360fa2e0fb3158d9d56f83c437e1e229584ee034e65b28ba353958e323"
+        assert accepted_application["rollback_release"] == "release/v3.314"
+        assert accepted_application["rollback_commit"] == "167299d88f47a55929f630ce47967138f6c50117"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
     elif (accepted_version, published_version) == ((3, 314), (3, 302)):
         separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3314-dev.json"))
         assert separate_publication["operation"] == "publish_image"
