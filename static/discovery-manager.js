@@ -166,6 +166,52 @@ window.SalusDiscovery = (function(){
       }
       await save("campaign",{campaign:{operation,step,fields,reason}});
     }
+    function practiceRequests(){
+      const modal=document.createElement("dialog");
+      modal.setAttribute("aria-labelledby","practice-heading");
+      modal.style.cssText="box-sizing:border-box;width:min(94vw,510px);max-height:90dvh;overflow:auto;border:1px solid #aac2d1;border-radius:12px;padding:18px;background:#fff;color:#18344d;font:16px/1.45 Arial,sans-serif";
+      modal.innerHTML='<strong style="color:#a13b12">SalCAPA™ · Practice only</strong><h2 id="practice-heading" style="font:600 22px/1.18 Arial;margin:8px 0">Discussion Board Access Requests</h2><p>Approve one fictional request and decline the other. Nothing is sent to Wix. Closing this window clears your practice decisions.</p><div></div><p role="status"></p><footer></footer>';
+      const cards=modal.querySelector("div"),status=modal.querySelector("p[role]"),foot=modal.querySelector("footer");
+      function control(parent,label,action,primary=false){
+        const b=document.createElement("button");
+        b.type="button";
+        b.textContent=label;
+        b.style.cssText="min-height:44px;margin:5px 6px 0 0;padding:8px 12px;border:1px solid #24597a;border-radius:6px;font:600 16px Arial;background:"+(primary?"#164d75;color:white":"white;color:#164d75");
+        b.onclick=action;
+        parent.append(b);
+      }
+      function resetPractice(){
+        cards.replaceChildren();
+        status.textContent="2 practice requests pending";
+        const results=[];
+        for(const name of ["Test 01 · Alex Example","Test 02 · Jordan Example"]){
+          const card=document.createElement("section"),title=document.createElement("strong"),actions=document.createElement("div");
+          card.style.cssText="padding:12px 0;border-top:1px solid #d2e1eb";
+          title.textContent=name;
+          card.append(title,actions);
+          cards.append(card);
+          for(const choice of ["Approve","Decline"]){
+            control(actions,choice,()=>{
+              if(!modal.open||!actions.isConnected||actions.dataset.done)return;
+              if(!confirm("Practice only. "+choice+" "+name+"? No membership will change."))return;
+              actions.dataset.done="true";
+              actions.textContent=choice==="Approve"?"Approved in practice":"Declined in practice";
+              results.push(choice);
+              status.textContent=results.length===1?"1 practice request pending":
+                results[0]===results[1]?"Both choices were the same. Reset to try both actions.":"Practice complete. One approved and one declined.";
+            },choice==="Approve");
+          }
+        }
+      }
+      control(foot,"Reset practice",resetPractice);
+      control(foot,"Close",()=>modal.close());
+      modal.addEventListener("close",()=>modal.remove(),{once:true});
+      resetPractice();
+      document.body.append(modal);
+      modal.showModal();
+      return modal;
+    }
+    let practiceWindow;
     function boardPanel(){
       if(!boardEnabled || window.discoveryPreview || !active() || document.hidden)return;
       const box=get("boards");
@@ -186,7 +232,7 @@ window.SalusDiscovery = (function(){
       const label=!queue?"Awaiting Wix":missing===17?"No boards verified":
         (missing?"At least ":"")+count+" pending · "+(queue.boards.length-missing)+" of 17 boards checked";
       box.innerHTML='<div class="dlHeader"><h2>Discussion Board Access Requests</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
-        button("sync","Refresh")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
+        button("sync","Refresh")+(queue?.review?button("practice","Practice with two requests"):"")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
         (loading?" · Checking…":"")+'</div><div class="dlWarning" role="status">'+esc(boardMessage)+'</div>'+
         (expanded?'<p class="dlFine">Confirm the member ID before deciding. Each decision applies only to the named discussion board.</p><ul>'+lines+'</ul>':'');
       box.querySelectorAll("button").forEach(b=>{
@@ -199,11 +245,13 @@ window.SalusDiscovery = (function(){
           b.onclick=e=>{e.stopPropagation();decide(choice,a==="allow"?"approve":"reject")};
         }else b.onclick=e=>{
           e.stopPropagation();
-          if(a==="queue"){expanded=!expanded;boardPanel()}else pull();
+          if(a==="practice"&&active()&&queue?.review&&!document.hidden){practiceWindow=practiceRequests();return}
+            if(a==="queue"){expanded=!expanded;boardPanel()}else pull();
         };
       });
     }
     function stopBoards(){
+      practiceWindow?.close();practiceWindow=null;
       clearInterval(timer);timer=null;boardSeq++;queue=null;loading=false;
       document.removeEventListener("visibilitychange",visibility);
       window.removeEventListener("pagehide",hide);
@@ -214,6 +262,7 @@ window.SalusDiscovery = (function(){
       }
     }
     function hide(){
+      practiceWindow?.close();practiceWindow=null;
       boardSeq++;queue=null;loading=false;expanded=false;boardMessage="";
       get("boards")?.replaceChildren();
     }

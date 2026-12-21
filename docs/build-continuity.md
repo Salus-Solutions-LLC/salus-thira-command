@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 20 December 2026 19:13 CST
-current_frozen_release: v3.314
-current_frozen_commit: 167299d88f47a55929f630ce47967138f6c50117
+last_verified_at: 21 December 2026 10:04 CST
+current_frozen_release: v3.315
+current_frozen_commit: 4c0ae592b276341aed8734e01b253f37273133f6
 active_development_branch: development/salcapa-platform
-current_development_head: 97f600824cd4ef6c7619b5ef6d842393589db963
+current_development_head: 36ce96c2e46f676c23a984ca01378e3654680ad9
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3315_discussion_board_access_requests
-last_completed_increment: v3314_source_freeze
-candidate_release: v3.315
+active_increment: v3316_board_practice
+last_completed_increment: v3315_source_freeze
+candidate_release: v3.316
 validation_pr: pending
-validation_branch: candidate/v3315-discussion-board-access
-validation_base: release/v3.314
+validation_branch: candidate/v3316-board-practice
+validation_base: release/v3.315
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,7 +21,7 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3314_held_for_separate_rollout_v3315_source_image_and_web_switch_pending
+genuine_blockers: v3315_held_as_live_baseline_v3316_source_image_and_web_switch_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
 deployed_demo_release: v3.313
 deployed_demo_state: v3313_web_v3312_public_worker
@@ -29,6 +29,10 @@ deployed_demo_state: v3313_web_v3312_public_worker
 
 
 # SalCAPA build continuity
+
+## 21 December 2026 — Practice access decisions
+
+[Review #1662](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1662) adds two fictional, browser-only requests for assigned reviewers. Keep the live decision and notification paths unchanged. Closing or resetting clears the simulation. Require separate source, image and activation approvals.
 
 ## 21 December 2026 — Discussion Board Access Requests
 
