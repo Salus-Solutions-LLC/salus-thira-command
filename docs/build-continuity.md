@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 20 December 2026 15:43 CST
-current_frozen_release: v3.312
-current_frozen_commit: 372f9bd4ca2892349dbdadb1a1691e3fa88668c3
+last_verified_at: 20 December 2026 18:31 CST
+current_frozen_release: v3.313
+current_frozen_commit: 0c732c81e8593a89cdc2a0fc63af0448c7ea5b46
 active_development_branch: development/salcapa-platform
-current_development_head: ccfb5838e15f2e45cfb24b8da354b15bee229e41
+current_development_head: d5887a78888c09bc82a150c83edb35c34d8758e0
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3313_board_review_navigation
-last_completed_increment: v3312_web_and_public_worker
-candidate_release: v3.313
+active_increment: v3314_analyst_discovery
+last_completed_increment: v3313_web_switch
+candidate_release: v3.314
 validation_pr: pending
-validation_branch: candidate/v3313-board-review-link
-validation_base: release/v3.312
+validation_branch: candidate/v3314-analyst-discovery
+validation_base: release/v3.313
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,18 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3313_source_freeze_publication_and_activation_pending
+genuine_blockers: v3314_exact_source_image_deployment_and_live_results_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
-deployed_demo_release: v3.312
-deployed_demo_state: v3312_web_and_public_worker
+deployed_demo_release: v3.313
+deployed_demo_state: v3313_web_v3312_public_worker
 ---
 
 
 # SalCAPA build continuity
+
+## 21 December 2026 — Analyst-led discovery
+
+[Review #1652](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1652) adds eight analyst-led feeds. Keep the existing scheduler, manual qualification, restricted access, membership review and all unrelated work. Compare reader, service and both regression suites. Require exact approval, verified publication and controlled activation before checking 34 sources in both views.
 
 ## 20 December 2026 — Mobile board review
 
