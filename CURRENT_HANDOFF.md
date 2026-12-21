@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 21 December 2026 — SalCAPA™ protection check candidate
+
+PR #1671 merged as `8be2a753f24c9fec3b7436e0b81d0b9f4922ee37`. GitHub verified all five post-merge workflows. The integration candidate uses the existing SalOPS™ corrective action and scoped assessment. It records an authorized decision, topic and revision, expected proof, observed result, contrary evidence and effort. The administrator can reload a saved check, with fixed fields carried forward. The current decision, topic and qualified evidence must still support a follow-up. Older records retain their original contents. The feature has no release or deployment authorization.
+
+The candidate is a restricted evidence source for the existing report. A fictional SalCAPA™ Executive report verified that a private check stays out of the snapshot and a staff-reviewed evidence summary appears once after human review, approval and local release. The report owner uses the existing evidence and issue workflow. Paid report production and a consented production pilot remain unverified.
+
+The existing private Flywheel lessons stage accepts separate aggregate comprehension and voluntary next-step counts, each with its own denominator or an unmeasured result. Fictional API readback verified both and their exclusion from editorial data. They are stored outside the legacy notes fields in the same review, so older readers can preserve them without rendering them. Verify the additive table on the target database before rollout and retain the table and audit history during any rollback. Access to protection-check history requires a compatible reader.
+
 ## 21 December 2026 — Risk, compliance and protective-value publication
 
 Recovered and hashed the three exact authorized Word records; older local copies with the same names lacked the final risk/compliance additions. Published the four approved page-level Wix SEO pairs while retaining every unrelated tag. Wix returned four successful item publications and no failures. Live Chrome readback matched all four titles and descriptions at 1366 and 390 pixels. The Home risk copy, corrective-action check and PR #1667's 12-scenario panel remained present. No visible horizontal overflow, broken route or access-boundary change was found. No form, order, membership, permission or restricted-content action occurred.

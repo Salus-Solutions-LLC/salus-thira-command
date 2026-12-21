@@ -136,7 +136,7 @@ class CampaignTests(unittest.TestCase):
     def fields(self, step):
         data = self.read()
         self.assertEqual(data["review"]["step"], step)
-        return {k: data["options"].get(k, ["Fictional evidence for " + k])[0]
+        return {k: data["options"].get(k, ["Unmeasured" if k.endswith("_count") else "Fictional evidence for " + k])[0]
                 for k in data["steps"][step][2]}
 
     def advance(self, step, **overrides):
@@ -158,7 +158,10 @@ class CampaignTests(unittest.TestCase):
         self.advance("perspectives")
         self.advance("research")
         self.advance("service")
-        self.advance("lessons", outcome="Worse")
+        lesson = self.fields("lessons")
+        for invalid in ("70 / 50", "5 / 0", "A person took the next step"):
+            self.send(self.request("lessons", fields={**lesson, "voluntary_count": invalid}), 422)
+        self.advance("lessons", outcome="Worse", comprehension_count="83/100", voluntary_count="039 / 206")
         bad = self.fields("next")
         bad.pop("need")
         self.send(self.request("next", fields=bad), 422)
@@ -168,6 +171,11 @@ class CampaignTests(unittest.TestCase):
         review = self.read()["review"]
         self.assertTrue(review["closed"])
         self.assertEqual(review["notes"]["lessons"]["outcome"], "Worse")
+        self.assertEqual(review["outcome_counts"], {"comprehension_count":"83 / 100", "voluntary_count":"39 / 206"})
+        self.assertNotIn("comprehension_count", review["notes"]["lessons"])
+        editorial = self.client.get(PATH, params={"key": self.key}).text
+        self.assertNotIn("83 / 100", editorial)
+        self.assertNotIn("39 / 206", editorial)
         self.assertEqual(review["notes"]["service"]["service"], "No service proposed")
         self.send(self.request("next"), 409)
         payload = self.request("next")
