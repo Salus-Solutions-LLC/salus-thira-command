@@ -93,6 +93,9 @@ selection=$(python3 tools/select_v3319_pitr.py "$work/skus.json" "$work/retail.j
 read -r sku sku_tier rate <<< "$selection"
 [[ "$sku" == Standard_B2s ]]
 test "$sku_tier" = Burstable
+# Preserve $3.50 and reserve another $1 for the prior B2s attempt and overhead.
+test "$rate" = 0.0816 || { echo "Stop: B2s price changed." >&2; exit 1; }
+echo "Four server-hours plus cumulative reserves: USD 4.8264."
 printf 'Selected temporary SKU: %s %s at %s USD per server-hour, within the bounded estimate.\n' "$sku_tier" "$sku" "$rate"
 
 test "$(az acr manifest show-metadata --registry "$registry" --name "salcapa@$digest" --query digest -o tsv)" = "$digest"
@@ -117,36 +120,34 @@ deploy_phase() {
       (($id | startswith($registry + "/providers/microsoft.authorization/roleassignments/")) and
        ((.after.properties.roleDefinitionId // "" | ascii_downcase) | endswith("/7f951dda-4ed3-4680-a7ca-43fe172d538d"))))))' "$preview" >/dev/null
   az deployment group create "${args[@]}" --only-show-errors -o none
+  echo "Synthetic deployment completed: $phase"
 }
 
 activate_admin() {
   local server="$1" pg="$work/$1.json" uri
   test "$server" = "$source_server" || test "$server" = "$restore_server"
-  az postgres flexible-server show -g "$RESOURCE_GROUP" -n "$server" -o json > "$pg"
-  jq -e --arg run "$GITHUB_RUN_ID" --arg n "$server" --arg sku "$sku" --arg tier "$sku_tier" '
-    .name == $n and .tags.salusRun == $run and .tags.salusExercise == "v3319-synthetic-pitr" and
-    .state == "Ready" and .availabilityZone == "1" and .highAvailability.mode == "Disabled" and
-    .version == "16" and .sku.name == $sku and .sku.tier == $tier and
-    .storage.storageSizeGB == 32 and .authConfig.passwordAuth == "Disabled" and
-    .authConfig.activeDirectoryAuth == "Enabled" and .network.publicNetworkAccess == "Disabled" and
-    (.fullyQualifiedDomainName | startswith($n + "."))' "$pg" >/dev/null
-  uri="https://management.azure.com$(jq -er .id "$pg")/administrators/$principal?api-version=2024-08-01"
+  uri="https://management.azure.com$scope/providers/Microsoft.DBforPostgreSQL/flexibleServers/$server"
+  az rest --method get --uri "$uri?api-version=2024-08-01" --only-show-errors -o json > "$pg"
+  python3 tools/check_v3319_server.py "$pg" "$scope" "$GITHUB_RUN_ID" "$server"
+  uri="$uri/administrators/$principal?api-version=2024-08-01"
   jq -n --arg tenant "$TENANT_ID" --arg name "$identity" \
     '{properties:{tenantId:$tenant,principalType:"ServicePrincipal",principalName:$name}}' > "$work/admin.json"
   az rest --method put --uri "$uri" --body "@$work/admin.json" --only-show-errors -o none
   for attempt in $(seq 1 30); do
     if az rest --method get --uri "$uri" --only-show-errors -o json 2>/dev/null | \
         jq -e --arg id "$principal" --arg name "$identity" '.properties.objectId == $id and .properties.principalName == $name' >/dev/null; then
+      echo 'Synthetic server administrator verified.'
       return 0
     fi
     sleep 5
   done
+  echo 'Synthetic server administrator did not converge.' >&2
   return 1
 }
 
 run_probe() {
   local phase="$1" server="$2" seed="$3" host execution state
-  host=$(jq -er .fullyQualifiedDomainName "$work/$server.json")
+  host=$(jq -er .properties.fullyQualifiedDomainName "$work/$server.json")
   az containerapp job show -g "$RESOURCE_GROUP" -n "$job" -o json | jq -e \
     --arg run "$GITHUB_RUN_ID" --arg phase "$phase" --arg host "$host" --arg seed "$seed" --arg image "$image" '
       select(.tags.salusRun == $run and .tags.salusExercise == "v3319-synthetic-pitr") |
@@ -191,7 +192,9 @@ sleep 3
 run_probe after "$source_server" 0
 # Allow a WAL archive interval after the later transaction, without retrying restore writes.
 sleep 360
-earliest=$(az postgres flexible-server show -g "$RESOURCE_GROUP" -n "$source_server" --query backup.earliestRestoreDate -o tsv)
+earliest=$(az rest --method get --only-show-errors \
+  --uri "https://management.azure.com$scope/providers/Microsoft.DBforPostgreSQL/flexibleServers/$source_server?api-version=2024-08-01" \
+  --query properties.backup.earliestRestoreDate -o tsv)
 test -n "$earliest"
 test "$(date -u -d "$restore_point" +%s)" -gt "$(date -u -d "$earliest" +%s)"
 deploy_phase restore "$restore_point"
