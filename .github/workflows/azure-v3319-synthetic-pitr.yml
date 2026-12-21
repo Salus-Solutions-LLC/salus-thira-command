@@ -14,8 +14,10 @@ on:
       - tests/test_select_v3319_pitr.py
       - tools/check_v3319_server.py
       - tools/v3319_pitr_stages.sh
+      - tools/v3319_entra_admin.py
       - tests/test_v3319_pitr_stages.sh
       - tests/test_check_v3319_server.py
+      - tests/test_v3319_entra_admin.py
       - tools/run_v3319_azure_pitr.sh
       - tools/v3319_azure_pitr_fixture.py
 
@@ -46,9 +48,10 @@ jobs:
           set -euo pipefail
           bash -n tools/run_v3319_azure_pitr.sh
           bash -n tools/v3319_pitr_stages.sh
-          python -m py_compile tools/check_v3319_server.py tools/select_v3319_pitr.py tools/v3319_azure_pitr_fixture.py
+          python -m py_compile tools/check_v3319_server.py tools/select_v3319_pitr.py tools/v3319_entra_admin.py tools/v3319_azure_pitr_fixture.py
           python -m unittest discover -s tests -p test_select_v3319_pitr.py
           python -m unittest discover -s tests -p test_check_v3319_server.py
+          python -m unittest discover -s tests -p test_v3319_entra_admin.py
           bash tests/test_v3319_pitr_stages.sh
           az bicep build --file infra/azure/v3319-synthetic-pitr.bicep --outfile "$RUNNER_TEMP/v3319-pitr.json"
 

@@ -40,22 +40,7 @@ activate_admin() {
   done
   "$ready" || { echo 'Server readiness did not converge.' >&2; return 1; }
 
-  uri="$uri/administrators/$principal?api-version=2024-08-01"
-  jq -n --arg tenant "$TENANT_ID" --arg name "$identity" \
-    '{properties:{tenantId:$tenant,principalType:"ServicePrincipal",principalName:$name}}' > "$work/admin.json" || return $?
-  arm_call "administrator PUT" "$work/administrator-write" --method put --uri "$uri" --body "@$work/admin.json" -o none || return $?
-  echo 'Temporary Entra administrator PUT accepted.'
-  for ((attempt=1; attempt<=24; attempt++)); do
-    if arm_call "administrator GET" "$work/administrator.json" --method get --uri "$uri" -o json; then
-      python3 tools/check_v3319_server.py administrator "$work/administrator.json" "$scope" "$server" "$principal" "$identity" "$TENANT_ID"
-      return $?
-    elif ! grep -Eiq 'ResourceNotFound|AdministratorNotFound|404 Client Error' "$work/arm-error"; then
-      return 1
-    fi
-    sleep 5
-  done
-  echo 'Temporary Entra administrator readback timed out.' >&2
-  return 1
+  python3 -m tools.v3319_entra_admin "$scope" "$server" "$principal" "$identity" "$TENANT_ID"
 }
 
 run_probe() {
