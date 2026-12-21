@@ -1,0 +1,105 @@
+name: SalCAPA v3.319 synthetic Azure PITR
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths: [deploy/azure/activations/pitr-v3319-synthetic-dev.json]
+  pull_request:
+    branches: [development/salcapa-platform]
+    paths:
+      - .github/workflows/azure-v3319-synthetic-pitr.yml
+      - deploy/azure/activations/pitr-v3319-synthetic-dev.json
+      - infra/azure/v3319-synthetic-pitr.bicep
+      - tools/run_v3319_azure_pitr.sh
+      - tools/v3319_azure_pitr_fixture.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'push' && 'salcapa-pitr-exercise-dev' || format('v3319-synthetic-pitr-review-{0}', github.ref) }}
+  cancel-in-progress: false
+
+env:
+  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-dev.json
+  SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+
+jobs:
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate recovery implementation without Azure credentials
+        run: |
+          set -euo pipefail
+          bash -n tools/run_v3319_azure_pitr.sh
+          python -m py_compile tools/v3319_azure_pitr_fixture.py
+          az bicep build --file infra/azure/v3319-synthetic-pitr.bicep --outfile "$RUNNER_TEMP/v3319-pitr.json"
+          jq -e '.operation == "synthetic_pitr_exercise" and .maximum_usd == 5' "$ACTIVATION" >/dev/null
+
+  authorize:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected synthetic Azure point-in-time restore approval gate passed.'
+
+  exercise:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the exact one-time activation
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$BEFORE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- "$ACTIVATION")" = "$ACTIVATION"
+          test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- deploy/azure/activations)" = "$ACTIVATION"
+          jq -e '. == {schema_version:1,operation:"synthetic_pitr_exercise",target_environment:"dev",
+             location:"southcentralus",maximum_usd:5,source_commit:"48ba4798182b14ec8efec9b39c593df78ec20dd2",
+             image:"salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3"}' "$ACTIVATION" >/dev/null
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Seed, restore and verify without starting a web application
+        run: bash tools/run_v3319_azure_pitr.sh exercise
+
+  cleanup:
+    needs: [authorize, exercise]
+    if: always() && needs.authorize.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Remove and verify absence of the owned temporary resources
+        run: bash tools/run_v3319_azure_pitr.sh cleanup

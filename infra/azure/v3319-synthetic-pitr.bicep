@@ -1,0 +1,103 @@
+targetScope = 'resourceGroup'
+
+param runId string
+param tenantId string
+param fixture string
+param image string
+param restoreUtc string = ''
+
+var restoring = !empty(restoreUtc)
+var prefix = 'salcapa-pitr319-${runId}'
+var tags = { salusExercise: 'v3319-synthetic-pitr', salusRun: runId }
+var stem = 'salcapa-dev-b48224'
+var pgNetwork = {
+  delegatedSubnetResourceId: resourceId('Microsoft.Network/virtualNetworks/subnets', '${stem}-vnet', 'postgresql')
+  privateDnsZoneArmResourceId: resourceId('Microsoft.Network/privateDnsZones', 'privatelink.postgres.database.azure.com')
+  publicNetworkAccess: 'Disabled'
+}
+var pgAuth = { activeDirectoryAuth: 'Enabled', passwordAuth: 'Disabled', tenantId: tenantId }
+
+resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = if (!restoring) {
+  name: '${prefix}-id'
+  location: 'southcentralus'
+  tags: tags
+}
+
+resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
+  name: 'salcapadevb48224acr'
+}
+
+resource registryPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (!restoring) {
+  name: guid(registry.id, prefix, 'v3319-synthetic-pitr-pull')
+  scope: registry
+  properties: {
+    principalId: identity!.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
+  }
+}
+
+resource seedServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = if (!restoring) {
+  name: '${prefix}-s'
+  location: 'southcentralus'
+  tags: tags
+  identity: { type: 'SystemAssigned' }
+  sku: { name: 'Standard_B1ms', tier: 'Burstable' }
+  properties: {
+    createMode: 'Default'
+    version: '16'
+    authConfig: pgAuth
+    backup: { backupRetentionDays: 7, geoRedundantBackup: 'Disabled' }
+    highAvailability: { mode: 'Disabled' }
+    storage: { storageSizeGB: 32, type: 'Premium_LRS', autoGrow: 'Disabled' }
+    network: pgNetwork
+  }
+}
+
+resource restoredServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = if (restoring) {
+  name: '${prefix}-r'
+  location: 'southcentralus'
+  tags: tags
+  properties: {
+    createMode: 'PointInTimeRestore'
+    sourceServerResourceId: resourceId('Microsoft.DBforPostgreSQL/flexibleServers', '${prefix}-s')
+    pointInTimeUTC: restoreUtc
+    network: pgNetwork
+  }
+}
+
+resource job 'Microsoft.App/jobs@2025-01-01' = if (!restoring) {
+  name: '${prefix}-job'
+  location: 'southcentralus'
+  tags: tags
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: { '${identity.id}': {} }
+  }
+  properties: {
+    environmentId: resourceId('Microsoft.App/managedEnvironments', '${stem}-aca-env')
+    workloadProfileName: 'Consumption'
+    configuration: {
+      triggerType: 'Manual'
+      replicaRetryLimit: 0
+      replicaTimeout: 600
+      manualTriggerConfig: { parallelism: 1, replicaCompletionCount: 1 }
+      registries: [{ server: 'salcapadevb48224acr.azurecr.io', identity: identity.id }]
+    }
+    template: {
+      containers: [{
+        name: 'recovery-check'
+        image: image
+        command: ['python']
+        args: ['-c', fixture]
+        resources: { cpu: json('0.5'), memory: '1Gi' }
+        env: [
+          { name: 'AZURE_CLIENT_ID', value: identity!.properties.clientId }
+          { name: 'SALUS_POSTGRES_USER', value: identity.name }
+          { name: 'PITR_RUN_ID', value: runId }
+          { name: 'PITR_MODE', value: 'unconfigured' }
+        ]
+      }]
+    }
+  }
+}
