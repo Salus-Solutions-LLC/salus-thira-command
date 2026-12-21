@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import time
 
@@ -138,11 +139,35 @@ def main(phase):
     print("MEMBERSHIP_" + phase.upper() + "_VERIFIED")
 
 
+def public_reader():
+    # Limit retries across a verification pass, including all assets. Public GETs only.
+    remaining = 2
+
+    def get(path, status=200):
+        nonlocal remaining
+        label = {"/api/system/mode": "mode", "/health/ready": "readiness"}.get(path, "public")
+        while True:
+            try:
+                return previous.get(path, status)
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+                code = getattr(error, "returncode", 28)
+                print("MEMBERSHIP_PUBLIC_TRANSPORT", label, code, flush=True)
+                if code not in {6, 7, 18, 28, 52, 55, 56, 92} or remaining == 0:
+                    raise
+                remaining -= 1
+                time.sleep(5)
+
+    return get
+
+
 def public_checks(promoted):
     version = "3.313" if promoted else "3.312"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
-    get, require = previous.get, previous.require
-    previous.runtime(version)
+    get, require = public_reader(), previous.require
+    mode = json.loads(get("/api/system/mode"))
+    require(mode["version"] == version and mode["auth_mode"] == "oidc"
+            and mode["restore_enabled"] is False and mode["level1a_purchase_available"] is False
+            and json.loads(get("/health/ready"))["ready"] is True, "Runtime or access boundary changed.")
     root = get("/")
     discovery = "boards2"
     assets = {"app.js": "3.307", "observation-alert.js": "3", "observation-alert.css": "2",

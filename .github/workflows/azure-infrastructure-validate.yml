@@ -521,6 +521,7 @@ jobs:
                       f'Azure application activation must distinguish {current_key}'
                   )
           reviewed_second_attempts = {
+              ('release/v3.313', '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46'),
               ('release/v3.310', '2e2092ddefc481ca5f4d9b1e590de468168d0f86'),
               ('release/v3.295', 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e'),
               ('release/v3.228', '56524b7591526f90a75953cbcf70d47164a23bc0'),
