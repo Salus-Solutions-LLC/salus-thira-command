@@ -7,8 +7,9 @@ param image string
 param restoreUtc string = ''
 @allowed(['identity', 'source', 'job', 'restore'])
 param phase string
+@allowed(['Standard_B2s'])
 param serverSku string
-@allowed(['Burstable', 'GeneralPurpose'])
+@allowed(['Burstable'])
 param serverTier string
 
 var prefix = 'salcapa-pitr319-${runId}'
@@ -52,6 +53,7 @@ resource seedServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = if 
   identity: { type: 'SystemAssigned' }
   sku: { name: serverSku, tier: serverTier }
   properties: {
+    availabilityZone: '1'
     createMode: 'Default'
     version: '16'
     authConfig: pgAuth
@@ -67,6 +69,7 @@ resource restoredServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' =
   location: 'southcentralus'
   tags: tags
   properties: {
+    availabilityZone: '1'
     createMode: 'PointInTimeRestore'
     sourceServerResourceId: resourceId('Microsoft.DBforPostgreSQL/flexibleServers', '${prefix}-s')
     pointInTimeUTC: restoreUtc

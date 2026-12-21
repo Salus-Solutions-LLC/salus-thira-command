@@ -83,27 +83,16 @@ owned_resources | jq -e 'length == 0' >/dev/null
 
 # Require a provider-listed PostgreSQL 16 SKU and a matching consumption rate.
 # Reserve $3.50 for storage, job, cleanup and the failed first attempt.
-az postgres flexible-server list-skus --location southcentralus -o json > "$work/skus.json"
+az resource list -g "$RESOURCE_GROUP" -o json | jq -e '
+  type == "array" and length > 0 and all(.[]; (.name | ascii_downcase | startswith("salcapa-pitr319-")) | not)' >/dev/null
+az rest --method get --only-show-errors --output json \
+  --url "https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/providers/Microsoft.DBforPostgreSQL/locations/southcentralus/capabilities?api-version=2024-08-01" > "$work/skus.json"
 curl -fsSG --max-time 30 'https://prices.azure.com/api/retail/prices' \
   --data-urlencode "\$filter=armRegionName eq 'southcentralus' and priceType eq 'Consumption' and contains(productName,'PostgreSQL Flexible Server')" > "$work/retail.json"
-sku=''
-for choice in Standard_B2s:Burstable Standard_B2ms:Burstable Standard_B2s_v2:Burstable \
-              Standard_D2s_v3:GeneralPurpose Standard_D2s_v5:GeneralPurpose Standard_D2ds_v5:GeneralPurpose; do
-  name=${choice%:*}; tier=${choice#*:}
-  if ! jq -e --arg name "$name" --arg tier "$tier" 'any(.[].supportedFlexibleServerEditions[]?;
-    .name == $tier and .status == "Available" and any(.supportedServerVersions[]?;
-    (.name == "16" or (.name|startswith("16."))) and .status == "Available" and
-    any(.supportedVcores[]?; .name == $name and .status == "Available")))' "$work/skus.json" >/dev/null; then
-    continue
-  fi
-  if rate=$(jq -er --arg s "${name,,}" '[.Items[] | select(.currencyCode == "USD" and .unitOfMeasure == "1 Hour" and
-      (.productName|contains("Compute")) and ((.armSkuName|ascii_downcase) == $s or
-      ("standard_" + (.meterName|ascii_downcase|split(" ")[0])) == $s)) | .retailPrice] |
-      select(length > 0) | max | select(. > 0 and . * 4 + 3.50 < 5)' "$work/retail.json"); then
-    sku=$name; sku_tier=$tier; break
-  fi
-done
-if [ -z "$sku" ]; then echo 'No supported and priced PostgreSQL 16 SKU meets the exercise cap.' >&2; exit 1; fi
+selection=$(python3 tools/select_v3319_pitr.py "$work/skus.json" "$work/retail.json")
+read -r sku sku_tier rate <<< "$selection"
+[[ "$sku" == Standard_B2s ]]
+test "$sku_tier" = Burstable
 printf 'Selected temporary SKU: %s %s at %s USD per server-hour, within the bounded estimate.\n' "$sku_tier" "$sku" "$rate"
 
 test "$(az acr manifest show-metadata --registry "$registry" --name "salcapa@$digest" --query digest -o tsv)" = "$digest"
@@ -136,7 +125,8 @@ activate_admin() {
   az postgres flexible-server show -g "$RESOURCE_GROUP" -n "$server" -o json > "$pg"
   jq -e --arg run "$GITHUB_RUN_ID" --arg n "$server" --arg sku "$sku" --arg tier "$sku_tier" '
     .name == $n and .tags.salusRun == $run and .tags.salusExercise == "v3319-synthetic-pitr" and
-    .state == "Ready" and .version == "16" and .sku.name == $sku and .sku.tier == $tier and
+    .state == "Ready" and .availabilityZone == "1" and .highAvailability.mode == "Disabled" and
+    .version == "16" and .sku.name == $sku and .sku.tier == $tier and
     .storage.storageSizeGB == 32 and .authConfig.passwordAuth == "Disabled" and
     .authConfig.activeDirectoryAuth == "Enabled" and .network.publicNetworkAccess == "Disabled" and
     (.fullyQualifiedDomainName | startswith($n + "."))' "$pg" >/dev/null
