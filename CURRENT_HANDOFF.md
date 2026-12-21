@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 21 December 2026 — Wix Home service scenarios
+
+The public Salus home page now rotates 12 fictional decisions with links to the matching services. Site tools replace Full page links. Chrome showed all 12 before a repeat and a different scenario after refresh. Verified 1146 and 390 pixel widths, contact fields and site search. No form submission. Keep both Observation Report routes separate pending routing confirmation. No SalCAPA activation follows from this change.
+
+Restore only the prior display by disabling the single Service scenarios and direct site tools entry. Keep earlier Wix components active. See [artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html](artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html).
+
 ## Continuity from the preceding edition
 
 [Read the preceding handoff in full](CURRENT_HANDOFF_fd5a0440.md) when starting or resuming work. It is an integral part of this record. The complete preceding edition is preserved byte for byte from development commit `fd5a04404ca727ce5a65e210383c3908bbca1500`, Git blob `ec0524754b69905b3f3d2a3c1a67c7ef06e37375`. Continue the recurring portfolio review under SALUS-ALIGN-001. Keep every unrelated decision, deadline, hold, owner, approved artifact and unresolved check in effect. Follow linked predecessors for earlier context. Use the current Charter, decisions and verified release evidence to resolve later changes.

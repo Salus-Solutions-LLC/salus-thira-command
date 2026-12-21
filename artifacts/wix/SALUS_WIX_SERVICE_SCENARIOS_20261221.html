@@ -1,0 +1,60 @@
+<script>
+(()=>{
+ if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return;
+ const link=(url,text)=>{const a=document.createElement('a');a.href=url;a.textContent=text;return a};
+ const cases=[["Hotel payroll","It’s 13:00 at a hotel. The payroll lead is out. The deputy has checked every timecard.","Who can release payroll by 14:00?","The deputy can prepare the file but can’t approve it.","Check the approval rule with two managers and confirm who can act as backup.","Business Continuity","business-continuity"],["Conference operations","A storm moves tomorrow’s conference indoors. The events lead has an updated plan on a phone. The night supervisor has yesterday’s printout.","Which plan will the evening shift use?","The update reached managers but missed the people opening the doors.","Ask both shifts to locate the current plan and explain what changed.","Training and Exercise","training-and-exercise"],["School pickup","A water main break forces early dismissal. Parents are already driving to the usual gate, which is closed.","Who tells families where to meet their children?","The school changed the pickup location before briefing the staff who verify authorized adults.","Walk through one pickup from the first message to the confirmed handoff.","Emergency Planning","emergency-planning"],["Incident response","A burst pipe closes half a clinic just as patients arrive. Two supervisors start giving different instructions.","Who takes charge until the incident lead arrives?","The plan names a lead but gives no one authority to act in the first few minutes.","Ask both supervisors to walk through the first call, the immediate safety decision and the handoff.","Incident Response","incident-response"],["Community event","A venue changes the guest entrance an hour before a fundraiser. Accessible transport is already on its way.","Can every guest still reach the event?","The new directions leave out the accessible drop-off point.","Have a host trace the accessible route and verify the directions with the transport coordinator.","Large Event OPS","large-event-ops"],["Manufacturing","A contractor arrives for an urgent repair. The manager who normally confirms the work is on a flight.","Who can verify the visit before work begins?","The work order names a company but doesn’t identify the authorized crew.","Use a known vendor contact to verify the assignment and check the backup approval process.","Security Assessments","security-assessments"],["Executive protection","A keynote runs late. The host adds an unscheduled reception while the driver is preparing to leave.","Who confirms the change with the protection team?","The host updated the executive’s calendar but the advance team is working from the original itinerary.","Ask the event lead and protection lead to confirm how they approve and communicate a change of plans.","Executive Protection","executive-protection"],["Business travel","A canceled flight splits a traveling team between two cities. The organizer’s phone loses power.","Who knows whether everyone has a place to stay?","Only the organizer can access the revised itinerary.","Test the backup coordinator’s ability to account for the team without sharing personal details broadly.","Travel and OPS","travel-and-ops"],["Public communication","A photo of smoke near your facility is spreading online. A reporter calls before the cause is known.","Who can give a verified update now?","The spokesperson has a draft but no confirmed source for the claims in it.","Identify who verifies facts, who speaks and when the next update will be issued.","Crisis Communications","crisis-communications"],["Community shelter","A second bus arrives at a shelter just before the volunteer shift changes. The supply count is three hours old.","Who can confirm how many more people you can support?","The team counts open beds without checking staffing or supplies.","Compare the current headcount, available supplies and staffing before confirming capacity.","Mass Care","mass-care"],["Airport operations","A terminal disruption sends arrivals to a different pickup area. Ground transport has the new instructions, but passenger assistance does not.","Who confirms every team is ready before passengers move?","Each team confirmed its own assignment. No one checked the handoff between teams.","Trace one passenger’s journey from the gate to an accessible pickup and name the person responsible at each handoff.","Airport OPS","airport-ops"],["Insider threat","An employee changes roles. The old manager assumes access to restricted records ended on Friday. The new manager assumes it ends at month’s end.","Who verifies what the employee can still access?","The transfer changed the job title but left the old access in place.","Ask the two managers to walk through the access review for a fictional transfer and show how they confirm completion.","Insider Threat","insider-threat"]];
+ const key='salus.home.team.v1';
+ let current;
+ function next(){
+  let state;
+  try{state=JSON.parse(sessionStorage.getItem(key))}catch{}
+  const valid=i=>Number.isInteger(i)&&i>=0&&i<cases.length;
+  let bag=Array.isArray(state?.bag)?[...new Set(state.bag.filter(valid))]:[];
+  const last=current??state?.last;
+  bag=bag.filter(i=>i!==last);
+  if(!bag.length){
+   bag=cases.map((_,i)=>i);
+   for(let i=bag.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+   if(bag[0]===last)[bag[0],bag[1]]=[bag[1],bag[0]]
+  }
+  current=bag.shift();
+  try{sessionStorage.setItem(key,JSON.stringify({last:current,bag}))}catch{}
+ }
+ function scenario(root){
+  const panel=root.querySelector('section[aria-labelledby="readiness-title"]');
+  if(!panel||panel.hasAttribute('data-rotation')||!panel.querySelector('.feature p'))return;
+  const title=panel.querySelector('h2'),summary=panel.querySelector('summary');
+  if(!title||!summary)return;
+  panel.setAttribute('data-rotation','1');
+  const make=(tag,text,cls)=>{const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x};
+  const topic=make('div','','over'),block=make('div','','feature'),line=make('p',''),detail=make('details',''),gap=make('p',''),step=make('p',''),actions=make('div','','actions');
+  block.setAttribute('aria-live','polite');block.setAttribute('aria-atomic','true');block.append(line);
+  const service=link('/services','Explore Salus services');service.style.cssText='display:inline-block;color:#174a73;text-decoration:underline;min-height:36px';detail.append(summary,gap,step,service,make('small','If your team already has this covered, keep what works.','stop'));
+  const explore=link('/protection-advisor','Start a free review');explore.className='primary';
+  const more=make('button','Try another scenario','linkBtn');more.type='button';
+  more.style.cssText='font:inherit;color:#174a73;border:0;background:transparent;text-decoration:underline;cursor:pointer;min-height:44px;white-space:normal';
+  actions.style.flexWrap='wrap';actions.append(explore,more);
+  function draw(){const [label,story,q,g,s,name,slug]=cases[current];service.href='/services/'+slug;service.textContent='Explore '+name+' →';topic.textContent='Team decision · '+label;line.replaceChildren(story+' ',make('strong',q));gap.replaceChildren(make('strong','Fictional example. '),g);step.textContent=s;detail.open=false}
+  more.onclick=()=>{next();draw()};
+  if(current==null)next();draw();panel.replaceChildren(topic,title,block,detail,actions)
+ }
+ function update(){
+  for(const id of ['salus-public-site','ss31']){
+   const root=document.getElementById(id)?.shadowRoot;
+   if(!root)continue;
+   if(id==='salus-public-site'&&location.pathname==='/')scenario(root);
+   for(const a of root.querySelectorAll('a[href*="view=full"]')){
+    const url=new URL(a.href);
+    if(url.origin!==location.origin||url.pathname.replace(/\/$/,'')!==location.pathname.replace(/\/$/,'')||url.searchParams.get('view')!=='full'||!/^Full page(?:\s|$)/.test(a.textContent.trim()))continue;
+    if(a.closest('footer'))a.replaceWith(link('/search','Search site'),' · ',link('/contact','Contact form'));
+    else if(a.closest('.audio'))a.remove();
+    else if(id==='ss31')a.replaceWith(link('/search','Search site'));
+   }
+  }
+ }
+ let pending=false;
+ function queue(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update()})}}
+ new MutationObserver(queue).observe(document.body,{childList:true});
+ window.addEventListener('pageshow',queue);window.addEventListener('popstate',queue);queue();
+})();
+</script>

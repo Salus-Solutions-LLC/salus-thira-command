@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 21 December 2026 — Home page decisions and site navigation
+
+Use 12 fictional scenarios tied to actual Salus services. Invite visitors to consider a decision, reveal a possible gap and explore the relevant service. Keep the prompt still while reading. Change on refresh and on request, with a shuffled cycle in the current tab where storage is available. Keep direct access to search, contact and cart and preserve old links. Consolidation must preserve distinct reporting destinations.
+
 ## 19 December 2026 — Preparedness education [SALUS-PREPAREDNESS-EDU-001]
 
 The owner approved integrating decision-based preparedness education and business development across Salus. Apply the Charter requirement on governed promotion. Preserve voluntary participation, realistic choices, evidence of outcomes and review of both the problem and proposed action. Retain the existing optional deep-dive policy. Separate owner direction on 19 December 2026 restarts only the campaign Flywheel work, including preparation of the SalCAPA™ integration for source review. All other Knowledge & Discovery work remains subject to its current holds and exemptions. The limited website publication is recorded in the handoff. Broader distribution, engagement, expenditure, recording, merge and production deployment each retain their separate controls.

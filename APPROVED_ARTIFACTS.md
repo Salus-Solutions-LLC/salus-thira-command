@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 21 December 2026 — Salus service scenarios and direct site tools
+
+[Published Wix extension](artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html) with SHA-256 `9d6cbd9ac58fa711628edda74fb8c4dafd634122c3d86e878a96ad38ace35ad7`. The approved Wix visual references remain in force. Load once at the end of the body after the existing Salus components. Keep this artifact separate from the private test environment. Recheck service URLs, keyboard access, mobile width, calls to action and restored views whenever the public design changes.
+
 ## Preparedness education references [SALUS-PREPAREDNESS-EDU-001]
 
 Keep the current approved Wix references, Protection Advisor examples, controlled assessment masters and service scope authorities. Review future education and business development materials against the Charter and their applicable references before use. No new design, campaign copy, media, template, example result or release is registered by this policy.
