@@ -470,3 +470,8 @@ Marc explicitly directed this Work chat to document automatic learning and impro
 ## 18 December 2026 — Automatic learning across Salus work [SALUS-LEARN-001]
 
 The owner approved automatic learning and continuous improvement across all active Salus chats and projects. Extend SAL-D155 with comparable journal observations, tested corrections and verified reuse. Preserve existing controls and project isolation. Activation requires governed promotion. Each workstream must demonstrate use separately.
+
+
+## 21 December 2026 — Risk, compliance and protective-value publication
+
+The owner approved publishing the recovered risk/compliance Wix copy and four page-level SEO pairs and opening one coordinated GitHub review. Preserve the message that Salus helps leaders decide which protections to keep, which to improve and how to demonstrate that the investment worked. Complement existing risk and compliance functions; do not claim certification, guaranteed readiness or guaranteed prevention. Keep PR #1667's 12 scenarios, existing content and routes, approved branding, paid access and Protected Member controls. This approval does not authorize this review's merge, a SalCAPA™ software change or deployment, purchase, access change, external outreach or wider Knowledge & Discovery restart.

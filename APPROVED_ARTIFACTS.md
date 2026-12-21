@@ -261,3 +261,8 @@ Marc approved the standing program-wide requirement and continued pause in this 
 ## 18 December 2026 — Continuous improvement controls [SALUS-LEARN-001]
 
 On governed promotion, the Charter section SALUS-LEARN-001 controls automatic feedback under SAL-D155. The startup protocol and task assurance standard apply it through the existing task journal. The approved requirement does not establish adoption in any individual chat.
+
+
+## 21 December 2026 — Risk, compliance and protective-value Wix publication
+
+[Publication and integration record](artifacts/wix/SALUS_RISK_COMPLIANCE_VALUE_SEO_20261221.md) registers the exact source-record hashes, four live page-level SEO pairs, public verification, preserved boundaries and SalCAPA™ integration requirements. It supplements the existing Wix visual references and PR #1667 scenario artifact; it does not replace either. Merge, SalCAPA™ software change or deployment, purchase, access change and external outreach remain separately controlled.
