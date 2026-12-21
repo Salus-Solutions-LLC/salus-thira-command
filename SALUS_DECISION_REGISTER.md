@@ -2,7 +2,7 @@
 
 ## 21 December 2026 — Home page decisions and site navigation
 
-Use 12 fictional scenarios tied to actual Salus services. Replace the three related examples with insider threat, armed executive protection and duty of care. Retain the other nine. These examples illustrate services and do not represent specific white paper findings. Invite visitors to consider a decision, reveal a possible gap and explore the relevant service. Keep the prompt still while reading. Change on refresh and on request, with a shuffled cycle in the current tab where storage is available. Keep direct access to search, contact and cart and preserve old links. Consolidation must preserve distinct reporting destinations.
+Use 12 fictional scenarios tied to actual Salus services. Replace the three related examples with insider threat, armed executive protection and duty of care. Retain the other nine. These examples illustrate services and do not represent specific white paper findings. Invite visitors to consider a decision, reveal a possible gap and explore the relevant service. Keep the prompt still while reading. Change on refresh and on request, with a shuffled cycle in the current tab where storage is available. Keep direct access to search, contact and cart and preserve old links. Consolidation must preserve distinct reporting destinations. The owner approved Home supporting copy, an optional fictional example of checking a completed corrective action and targeted search titles and descriptions for Home, Protection Advisor, SalOPS™ and Level 1A. Keep the example separate from the rotating cases. Preserve the existing offer and access boundaries.
 
 ## 19 December 2026 — Preparedness education [SALUS-PREPAREDNESS-EDU-001]
 

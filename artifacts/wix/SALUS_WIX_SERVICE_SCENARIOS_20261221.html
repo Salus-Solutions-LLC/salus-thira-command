@@ -38,7 +38,12 @@
   actions.style.flexWrap='wrap';actions.append(explore,more);
   function draw(){const [label,story,q,g,s,name,slug]=cases[current];service.href='/services/'+slug;service.textContent='Explore '+name+' →';topic.textContent='Team decision · '+label;line.replaceChildren(story+' ',make('strong',q));gap.replaceChildren(make('strong','Fictional example. '),g);step.textContent=s;detail.open=false}
   more.onclick=()=>{next();draw()};
-  if(current==null)next();draw();panel.replaceChildren(topic,title,block,detail,actions)
+  if(current==null)next();draw();const check=make('details','');
+  check.append(make('summary',"How do you know a change worked?"));
+  for(const [tag,value] of [["h3","A practical check for risk and compliance teams"],["p","Choose one corrective action marked complete. What was supposed to improve? Find the last time someone checked that outcome and compare it with the original problem. If you already have convincing evidence, keep what works."],["h3","A fictional example"],["p","A hotel changed its handover form after guests received conflicting directions. The new form shows that the desk completed the handover. To see whether the change helped, ask a different shift to explain where breakfast moved. Check whether guests would get the same answer at the desk and in the dining room."],["h3","What the result tells you"],["p","Agreement supports that one handover. A supervisor may have coached the team. Check another comparable shift before drawing a wider conclusion. If answers differ, first check whether both teams had the same update."],["h3","Optional next steps"],["p","Review the result with your own team, explore Protection Advisor or ask Salus about a focused assessment. If you already have a risk and compliance program, we can help you identify the evidence your next decision needs."]])check.append(make(tag,value));
+  const intro=make('p',"Your team has identified a risk. What should you keep, change or test before you spend more? Salus helps you compare what your plans require with what your people can do under real working conditions.");
+  intro.style.marginBlock='1em';
+  panel.replaceChildren(topic,title,block,detail,actions,intro,check)
  }
  function update(){
   for(const id of ['salus-public-site','ss31']){
