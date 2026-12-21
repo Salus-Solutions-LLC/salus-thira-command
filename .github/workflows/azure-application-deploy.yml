@@ -111,7 +111,7 @@ jobs:
             test "$GITHUB_RUN_ATTEMPT" = 1
             test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
             test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
-            test "$(git rev-parse HEAD^1)" = "6404baa0addd904ceb31535ac8a5375908c9ccb3"
+            test "$(git rev-parse HEAD^1)" = "97f600824cd4ef6c7619b5ef6d842393589db963"
           fi
           if [[ "$SOURCE_RELEASE" == "release/v3.313" || "$SOURCE_COMMIT" == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46" ]]; then
             test "$SOURCE_RELEASE" = release/v3.313

@@ -185,10 +185,10 @@ window.SalusDiscovery = (function(){
       }).join("");
       const label=!queue?"Awaiting Wix":missing===17?"No boards verified":
         (missing?"At least ":"")+count+" pending · "+(queue.boards.length-missing)+" of 17 boards checked";
-      box.innerHTML='<div class="dlHeader"><h2>Board membership</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
+      box.innerHTML='<div class="dlHeader"><h2>Discussion Board Access Requests</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
         button("sync","Refresh")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
         (loading?" · Checking…":"")+'</div><div class="dlWarning" role="status">'+esc(boardMessage)+'</div>'+
-        (expanded?'<p class="dlFine">Confirm the member ID before deciding. Each decision applies only to the named board.</p><ul>'+lines+'</ul>':'');
+        (expanded?'<p class="dlFine">Confirm the member ID before deciding. Each decision applies only to the named discussion board.</p><ul>'+lines+'</ul>':'');
       box.querySelectorAll("button").forEach(b=>{
         const [a,k]=b.dataset.dl.split(":");
         if(a==="queue")b.setAttribute("aria-expanded",String(expanded));
@@ -249,7 +249,7 @@ window.SalusDiscovery = (function(){
     async function decide({item,request},decision){
       if(!active()||document.hidden||deciding||loading||!queue?.review||!request.ticket||
           !queue.boards.includes(item)||!item.requests.includes(request))return;
-      const question=(decision==="approve"?"Approve":"Decline")+" membership for this board only?\n\n"+item.title+"\nWix member ID · "+request.member;
+      const question=(decision==="approve"?"Approve":"Decline")+" access to this discussion board only?\n\n"+item.title+"\nWix member ID · "+request.member;
       if(!confirm(question)||!active()||document.hidden||!queue?.boards.includes(item))return;
       deciding=true;boardMessage="Confirming with Wix…";boardPanel();
       try{
@@ -278,8 +278,8 @@ window.SalusDiscovery = (function(){
       if(!active())return;
       root.innerHTML=`<div class="dlDesk"><div class="dlHeader"><div><h1>Discovery Library</h1><p>Flywheel · SalCAPA™ staff view</p></div>
         <div class="dlLine">${button("suggest","Record suggestion")}${button("new","Add topic",true)}</div></div>
-        <div class="dlNotice"><div><strong>Private workspace</strong> · ${window.discoveryPreview?"Test with public examples only. Saves stay on this computer.":"Drafts stay in SalCAPA™."} ${boardEnabled?"Editing a topic never grants membership.":"Wix and board access stay unchanged."}</div>${button("reload","Reload")}</div>
-        ${boardEnabled?'<section class="dlBoard" id="dl-boards" aria-label="Private board membership"></section>':""}
+        <div class="dlNotice"><div><strong>Private workspace</strong> · ${window.discoveryPreview?"Test with public examples only. Saves stay on this computer.":"Drafts stay in SalCAPA™."} ${boardEnabled?"Editing a topic never grants discussion board access.":"Wix and board access stay unchanged."}</div>${button("reload","Reload")}</div>
+        ${boardEnabled?'<section class="dlBoard" id="dl-boards" aria-label="Discussion Board Access Requests"></section>':""}
         <div id="dl-msg" role="status" aria-live="polite">${esc(message)}</div>
         <div class="dlGrid"><div class="dlRail"><h2>Library topics</h2><label>Search<input id="dl-search" type="search" placeholder="Topics or resources" value="${esc(query)}"></label>
         <label>Stage<select id="dl-filter"><option value="">All topics (${rows.length})</option>${Object.entries(labels).map(([v,l])=>`<option value="${v}" ${v===filter?"selected":""}>${l} (${rows.filter(t=>t.status===v).length})</option>`).join("")}</select></label>

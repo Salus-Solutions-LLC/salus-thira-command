@@ -53,11 +53,11 @@ window.SalusBoardAlert = (() => {
     panel.className = "card";
     const title = document.createElement("strong"), note = document.createElement("div");
     title.textContent = pending ? (checked < 17 ? "At least " : "") + pending +
-      (pending === 1 ? " board membership request" : " board membership requests") :
-      "Board membership check incomplete";
+      (pending === 1 ? " pending access request" : " pending access requests") :
+      "Discussion board access check incomplete";
     note.textContent = checked < 17 ?
       checked + " of 17 boards checked. Some counts are unavailable." :
-      "Review pending requests in Discovery Library.";
+      "Discovery Library · Discussion Board Access Requests";
     note.className = "subtle";
     const button = document.createElement("button");
     button.type = "button";

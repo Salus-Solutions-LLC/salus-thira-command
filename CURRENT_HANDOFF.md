@@ -10,7 +10,7 @@
 
 Frozen v3.314 at 167299d88f47a55929f630ce47967138f6c50117 follows #1652 and #1653. #1654 recorded ancestry at eef5d6aa6f38839e3120254a9dec1ce70e962abb. #1655 merged at 6404baa0addd904ceb31535ac8a5375908c9ccb3. [Publication 50704592229](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50704592229) matched 31 files and published sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625. Five offline switch tests and both continuity and image checks passed.
 
-Require exact approval and passing checks for one development application and public worker switch on the publication parent. Verify the scheduled receipts for eight additions and compare all 34 sources across 30 disciplines in the signed-in dashboard and common operating picture. Keep public material unvetted and require analyst review before use. No change to production, access, membership decisions or unrelated program holds.
+Require exact approval and passing checks for one development application and public worker switch on development parent 97f600824cd4ef6c7619b5ef6d842393589db963 after #1656. Keep the #1656 board wording in development for a separate release. The frozen v3.314 files and publication evidence remain unchanged. Verify the scheduled receipts for eight additions and compare all 34 sources across 30 disciplines in the signed-in dashboard and common operating picture. Keep public material unvetted and require analyst review before use. No change to production, access, membership decisions or unrelated program holds.
 
 ## 20 December 2026 — Membership link preflight
 
