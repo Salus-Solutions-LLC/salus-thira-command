@@ -1,12 +1,12 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 21 December 2026 13:32 CST
+last_verified_at: 21 December 2026 13:51 CST
 environment: azure_development_demonstration
 deployed_release: v3.318
 deployed_commit: b41f0f3211a85aacf79b1b5f2726fbbd53434c24
 image_digest: sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078
-deployed_at: 21 December 2026 13:15 CST
+deployed_at: 21 December 2026 13:14 CST
 deployment_workflow_run: 50877713621
 deployment_acceptance: live_runtime_readiness_accepted
 current_stable_release: v3.318
@@ -22,11 +22,15 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.318
-genuine_blocker: v3319_release_restore_and_live_verification_pending
+genuine_blocker: v3319_recovery_and_v3320_exercise_release_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 21 December 2026 — Test email baseline
+
+[Deployment 50877713621](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50877713621) verified v3.318. Keep the current serving version and scheduled jobs unchanged until separate approval. Verify the production baseline again before a switch.
 
 ## 21 December 2026 — Protection check release preparation
 

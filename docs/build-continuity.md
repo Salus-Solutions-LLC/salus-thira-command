@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 21 December 2026 13:32 CST
-current_frozen_release: v3.318
-current_frozen_commit: b41f0f3211a85aacf79b1b5f2726fbbd53434c24
+last_verified_at: 21 December 2026 13:51 CST
+current_frozen_release: v3.319
+current_frozen_commit: 48ba4798182b14ec8efec9b39c593df78ec20dd2
 active_development_branch: development/salcapa-platform
-current_development_head: 723b672064a3e5e78dc770bffd843b5fe78ffeaa
+current_development_head: 9e7638a80e10e1b7dc3b1f00856bed8e6b8d7665
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3319_protection_checks
-last_completed_increment: v3318_board_decline_reason
-candidate_release: v3.319
+active_increment: v3320_board_mail_exercise
+last_completed_increment: v3319_protection_checks
+candidate_release: v3.320
 validation_pr: pending
-validation_branch: candidate/v3319-protection-checks
-validation_base: release/v3.318
+validation_branch: candidate/v3320-board-mail-exercise
+validation_base: release/v3.319
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,7 +21,7 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3319_source_freeze_image_and_activation_pending
+genuine_blockers: v3318_live_v3319_held_pending_recovery_v3320_source_image_and_web_switch_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
 deployed_demo_release: v3.318
 deployed_demo_state: v3318_web_v3314_public_worker
@@ -29,6 +29,10 @@ deployed_demo_state: v3318_web_v3314_public_worker
 
 
 # SalCAPA build continuity
+
+## 21 December 2026 — Isolated email exercise
+
+[Review #1678](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1678) adds a single test-only email for one explicitly authorized reviewer. No real membership or Wix decision is part of the exercise. Do not replay the email or treat it as proof of any genuine applicant notification. Preserve ordinary practice and all existing reviewer restrictions. Supersede the unfrozen #1680 candidate. Keep #1679 frozen at 48ba4798. Require its packaged protection checks, database recovery and live readiness evidence before activation. Image publication and activation require separate approval.
 
 ## 21 December 2026 — Protection checks and report review
 
