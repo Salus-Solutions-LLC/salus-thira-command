@@ -3,12 +3,12 @@ name: SalCAPA v3.319 synthetic Azure PITR
 on:
   push:
     branches: [development/salcapa-platform]
-    paths: [deploy/azure/activations/pitr-v3319-synthetic-dev.json]
+    paths: [deploy/azure/activations/pitr-v3319-synthetic-retry-dev.json]
   pull_request:
     branches: [development/salcapa-platform]
     paths:
       - .github/workflows/azure-v3319-synthetic-pitr.yml
-      - deploy/azure/activations/pitr-v3319-synthetic-dev.json
+      - deploy/azure/activations/pitr-v3319-synthetic-retry-dev.json
       - infra/azure/v3319-synthetic-pitr.bicep
       - tools/run_v3319_azure_pitr.sh
       - tools/v3319_azure_pitr_fixture.py
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-dev.json
+  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-retry-dev.json
   SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
   RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -74,7 +74,8 @@ jobs:
           test "$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- "$ACTIVATION")" = "$ACTIVATION"
           test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- deploy/azure/activations)" = "$ACTIVATION"
           jq -e '. == {schema_version:1,operation:"synthetic_pitr_exercise",target_environment:"dev",
-             location:"southcentralus",maximum_usd:5,source_commit:"48ba4798182b14ec8efec9b39c593df78ec20dd2",
+             location:"southcentralus",maximum_usd:5,attempt:2,prior_run:50892238646,
+             source_commit:"48ba4798182b14ec8efec9b39c593df78ec20dd2",
              image:"salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3"}' "$ACTIVATION" >/dev/null
       - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
         with:
