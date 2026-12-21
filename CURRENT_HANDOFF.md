@@ -1,3 +1,9 @@
+## 21 December 2026 16:05 CST — Fourth Observation failure window since 20 December
+
+Azure Monitor recorded one failed execution at 15:33:36 CST. That metric cleared at 15:43:34. The separate overdue rule fired at 15:47:52 with zero clean completions in its window and cleared at 16:03:54. Outlook received all four notices. No duplicate sent. The two original Wix creation times and count are unchanged. No loss or individual delivery can be inferred. Compare the protected job history for 15:30 UTC and 20:45 UTC on 20 December and 15:45 UTC and 21:30 UTC on 21 December with adjacent successful runs. These are expected schedule slots, not confirmed execution IDs. The v3.318 reader catches multiple failures with the same generic message. Do not assume a timeout or change retries without cause evidence. No access expansion or replay.
+
+Development 6e99085d9591d9139dd7b4a1fa58ade1c913f4ba. SalCAPA v3.318 ready. Approved Wix offer unchanged. No matching payment, plan order, acceptance, paid intake submission or Work chats confirmation.
+
 ## 21 December 2026 12:01 CST — Observation overdue rule cleared
 
 Azure Monitor cleared the independent overdue rule at 10:18:52 CST. Marc received the resolution at 10:19:03. No later failure email appeared. Wix still has the same two records. Neither the cause of the recurring failures nor receipt of both reports in SalCAPA has been verified. Keep protected job history and per-record reconciliation open. No replay, resend or settings change.
