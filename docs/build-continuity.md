@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 21 December 2026 10:04 CST
-current_frozen_release: v3.315
-current_frozen_commit: 4c0ae592b276341aed8734e01b253f37273133f6
+last_verified_at: 21 December 2026 10:33 CST
+current_frozen_release: v3.316
+current_frozen_commit: 30ad75c4d0b3430a1050c7b5f99fc10d270db684
 active_development_branch: development/salcapa-platform
-current_development_head: 36ce96c2e46f676c23a984ca01378e3654680ad9
+current_development_head: 8e772555f0fbdf99a6107084b03adec6f7a187db
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3316_board_practice
-last_completed_increment: v3315_source_freeze
-candidate_release: v3.316
+active_increment: v3317_member_file_and_finding_receipts
+last_completed_increment: v3316_source_freeze
+candidate_release: v3.317
 validation_pr: pending
-validation_branch: candidate/v3316-board-practice
-validation_base: release/v3.315
+validation_branch: candidate/v3317-member-file-receipts
+validation_base: release/v3.316
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,18 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3315_held_as_live_baseline_v3316_source_image_and_web_switch_pending
+genuine_blockers: v3316_held_pending_image_and_web_acceptance_v3317_source_review_pending
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
-deployed_demo_release: v3.313
-deployed_demo_state: v3313_web_v3312_public_worker
+deployed_demo_release: v3.315
+deployed_demo_state: v3315_web_v3314_public_worker
 ---
 
 
 # SalCAPA build continuity
+
+## 21 December 2026 — File screening and finding confirmation
+
+[Development review #1663](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1663) keeps pending uploads separate from cleared downloads and protects against duplicate finding submissions. Preserve the practice window from #1664. Verify both script references and restored receipts. Keep independent reports distinct.
 
 ## 21 December 2026 — Practice access decisions
 

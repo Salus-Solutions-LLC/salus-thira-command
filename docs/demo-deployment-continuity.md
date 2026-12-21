@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 21 December 2026 10:04 CST
+last_verified_at: 21 December 2026 10:33 CST
 environment: azure_development_demonstration
 deployed_release: v3.315
 deployed_commit: 4c0ae592b276341aed8734e01b253f37273133f6
@@ -22,11 +22,15 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.315
-genuine_blocker: v3316_practice_release_pending
+genuine_blocker: v3317_source_review_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 21 December 2026 — Release sequencing
+
+The v3.316 source is frozen. Source review for v3.317 changes no active service. Reverify actual deployment and rollback targets before activation. Require managed recovery evidence and signed-in testing with authorized fictional records. Preserve the public feed worker, all schedules and account assignments.
 
 ## 21 December 2026 — Practice window
 
