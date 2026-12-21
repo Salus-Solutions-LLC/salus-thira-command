@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 21 December 2026 — Risk, compliance and protective-value publication
+
+The owner approved publishing the recovered risk/compliance Wix copy and four page-level SEO pairs and opening one coordinated GitHub review. Preserve the message that Salus helps leaders decide which protections to keep, which to improve and how to demonstrate that the investment worked. Complement existing risk and compliance functions; do not claim certification, guaranteed readiness or guaranteed prevention. Keep PR #1667's 12 scenarios, existing content and routes, approved branding, paid access and Protected Member controls. This approval does not authorize this review's merge, a SalCAPA™ software change or deployment, purchase, access change, external outreach or wider Knowledge & Discovery restart.
+
 ## 21 December 2026 — Home page decisions and site navigation
 
 Use 12 fictional scenarios tied to actual Salus services. Replace the three related examples with insider threat, armed executive protection and duty of care. Retain the other nine. These examples illustrate services and do not represent specific white paper findings. Invite visitors to consider a decision, reveal a possible gap and explore the relevant service. Keep the prompt still while reading. Change on refresh and on request, with a shuffled cycle in the current tab where storage is available. Keep direct access to search, contact and cart and preserve old links. Consolidation must preserve distinct reporting destinations.
