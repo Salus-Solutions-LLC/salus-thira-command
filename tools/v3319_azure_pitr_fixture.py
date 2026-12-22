@@ -74,6 +74,8 @@ with TestClient(app) as client:
                                json={"status": status, "reason": "Synthetic fixture progression", **extra}))
         stamp = core.now()
         with closing(core.db()) as conn:
+            from salcapa_discovery import SCHEMA
+            conn.execute(SCHEMA)
             decision = conn.execute(
                 "INSERT INTO decisions(assessment_id,decision_type,authority,created_at,updated_at) VALUES(?,?,?,?,?) RETURNING id",
                 (1, "Approve", fixture_user, stamp, stamp)).fetchone()["id"]
@@ -81,7 +83,7 @@ with TestClient(app) as client:
                 "INSERT INTO evidence(assessment_id,title,evidence_date,verification_status,lifecycle_status,created_at,updated_at) "
                 "VALUES(?,?,?,?,?,?,?) RETURNING id",
                 (1, "Fictional evidence", date.today().isoformat(), "Verified", "Current", stamp, stamp)).fetchone()["id"]
-            conn.execute("INSERT INTO discovery_library_revisions VALUES(?,?,?,?,?,?)",
+            conn.execute("INSERT INTO discovery_library_revisions (tenant_id,topic_key,revision,name_key,data_json,author_id,recorded_at) VALUES(?,?,?,?,?,?,?)",
                          (1, topic, 1, topic, json.dumps({"status": "ready", "content": {"title": title}}), 1, stamp))
             conn.commit()
         saved = expect(client.post(f"{action}/protection-check", headers=staff, json={
