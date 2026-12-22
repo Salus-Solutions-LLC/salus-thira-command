@@ -295,6 +295,399 @@ else:
         assert "candidate_release: v3.246" in continuity
         assert "v3245_image_superseded_before_deployment" in continuity
         assert image_publication["source_commit"] == "f4b0539fc1a155cb1c99819ddbd7b6834ed89b50"
+    elif (accepted_version, published_version) == ((3, 287), (3, 289)):
+        # The v3.288 image was published, then held before deployment for
+        # the Wix member fix. Bind this gap to the verified publication,
+        # the approved successor and the unchanged v3.287 activation.
+        build = front_matter(BUILD_CONTINUITY)
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.289"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "981691ca9ade0cec40b56f507a88e061815f9977"
+        assert build["deployed_demo_release"] == "v3.287"
+        assert build["validation_pr"] == "1474"
+        assert build["validation_head"] == "4602f00e9369e0db96240e986c7f6b4248a5abb8"
+        assert "v3288_held_for_wix_member_fix" in build["genuine_blockers"]
+        lines = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+        records = [line for line in lines if line.startswith("v3288_image_published_held_before_deployment ")]
+        assert records == [
+            "v3288_image_published_held_before_deployment 6d605eead523b91b183bbf8f4a3409913bfa5e22 49071791498 "
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:3ab3f0f336d3859b75ae3da03c2b168db8f694afe78d86f70d8e757ae19f9546"
+        ]
+        assert not any("v3288_superseded_before_publication" in line for line in lines)
+        assert accepted_application["source_commit"] == "0f43007e88889fd29631f09961b3c40840d2ccb2"
+        assert accepted_application["activation_key"] == "salcapa-v3.287-application-0f43007e"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:fe1374186c750fef96e076a506face2ab329c180e098718969340c5d3cc21716"
+        assert accepted_application["rollback_release"] == "release/v3.285"
+        assert accepted_application["rollback_commit"] == "a62880c99c88af3f4685ab441932f57db91019e6"
+        rollback = "salcapadevb48224acr.azurecr.io/salcapa@sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a"
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
+    elif accepted_version == (3, 292) and published_version in ((3, 294), (3, 295)):
+        # Both held-image sequences start from the exact live v3.292 activation.
+        build = front_matter(BUILD_CONTINUITY)
+        if published_version == (3, 294):
+            frozen = "64e673fde4152885e7394881642a7cfc5230ec14"
+            assert build["current_frozen_release"] == build["candidate_release"] == "v3.294"
+            assert build["validation_pr"] == "1532"
+            assert build["validation_head"] == frozen
+        else:
+            # The alert-only maintenance commit is distinct from its review merge.
+            frozen = "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+            assert build["current_frozen_release"] == build["candidate_release"] == "v3.295"
+            assert build["validation_pr"] == "1535"
+            assert build["validation_head"] == "e0192957976d4ecc195b95800fe5130f41959269"
+            assert build["validation_branch"] == "candidate/review-alert-only-v3295"
+            prefix = "v3294_image_published_held_before_deployment "
+            lines = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+            assert [line for line in lines if line.startswith(prefix)] == [
+                prefix + "64e673fde4152885e7394881642a7cfc5230ec14 50237608755 "
+                "salcapadevb48224acr.azurecr.io/salcapa@sha256:95069d29d1038336271d234cbff94a973402cdeb925a5fe57af8bbb48e772de7"
+            ]
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == frozen
+        assert build["deployed_demo_release"] == "v3.292"
+        held_prefix = "v3293_image_published_held_before_deployment "
+        records = [line for line in BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+                   if line.startswith(held_prefix)]
+        assert records == [
+            held_prefix + "11212349175ccec892d58a77194b3afd659e9b7e 50230664388 "
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "4fdd36f8df269184af713520b74681f76cb5a7f72b10ea993d075dd8b1cfeae8"
+        ]
+        assert accepted_application["source_commit"] == "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+        assert accepted_application["activation_key"] == "salcapa-v3.292-application-143fa6f9"
+        assert accepted_application["image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+        )
+        assert accepted_application["rollback_release"] == "release/v3.290"
+        assert accepted_application["rollback_commit"] == "0f4a69c7ac189a4bbd338aa85548b910086f6f97"
+        rollback = (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7"
+        )
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
+    elif (accepted_version, published_version) == ((3, 295), (3, 298)):
+        # The v3.298 publication is separate from the recorded v3.295 activation
+        # and from any retry of its preflight. No application switch is implied.
+        build = front_matter(BUILD_CONTINUITY)
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.298"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"
+        assert build["validation_head"] == image_publication["source_commit"]
+        assert build["validation_pr"] == "1545"
+        assert build["validation_base"] == "release/v3.295"
+        assert build["validation_branch"] == "candidate/discovery-observation-v3298"
+        records = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+        prefix = "v3296_frozen_source_image_request_held "
+        assert [line for line in records if line.startswith(prefix)] == [
+            prefix + "2a736bf676a48dd59ab281a8bc858441fb18713a 50310380029 1542"
+        ]
+        assert accepted_application["source_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+        assert accepted_application["activation_key"] == "salcapa-v3.295-application-a756a7c2"
+        assert accepted_application["image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
+        )
+        assert accepted_application["rollback_release"] == "release/v3.292"
+        assert accepted_application["rollback_commit"] == "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+        rollback = (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+        )
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
+    elif (accepted_version, published_version) == ((3, 295), (3, 299)):
+        build = front_matter(BUILD_CONTINUITY)
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.299"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "9c88557e53660856383cb032a2e581dcffd53397"
+        assert build["validation_head"] == image_publication["source_commit"]
+        assert build["validation_pr"] == "1558"
+        assert build["validation_base"] == "release/v3.298"
+        assert build["validation_branch"] == "candidate/discovery-observation-v3299"
+        records = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+        prefix = "v3298_image_published_held_before_deployment "
+        assert [line for line in records if line.startswith(prefix)] == [
+            prefix + "2a38796cf62bfe0a3671684f59ecc29cfc25c1af 50320332557 "
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "f5b5d690fb0806090f54ff634863e894daae9937a0669cffd6651035ea6d2030"
+        ]
+        assert accepted_application["activation_retry_attempt"] == 2
+        assert accepted_application["source_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+        assert accepted_application["activation_key"] == "salcapa-v3.295-application-a756a7c2"
+        assert accepted_application["image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
+        )
+        assert accepted_application["rollback_release"] == "release/v3.292"
+        assert accepted_application["rollback_commit"] == "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+        rollback = (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+        )
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
+    elif (accepted_version, published_version) == ((3, 295), (3, 300)):
+        build = front_matter(BUILD_CONTINUITY)
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.300"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "18940fe21eb860df8620fcbfd7cef454647bc335"
+        assert build["validation_head"] == image_publication["source_commit"]
+        assert build["validation_pr"] == "1561"
+        assert build["validation_base"] == "release/v3.299"
+        assert build["validation_branch"] == "candidate/material-review-learning-v3300"
+        records = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+        prefix = "v3300_learning_source_lineage "
+        assert [line for line in records if line.startswith(prefix)] == [
+            prefix + "9c88557e53660856383cb032a2e581dcffd53397 1556 caa9b74a85198e562a412e5f1c93721fa8268a21"
+        ]
+        assert accepted_application["activation_retry_attempt"] == 2
+        assert accepted_application["source_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+        assert accepted_application["activation_key"] == "salcapa-v3.295-application-a756a7c2"
+        assert accepted_application["image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
+        )
+        assert accepted_application["rollback_release"] == "release/v3.292"
+        assert accepted_application["rollback_commit"] == "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+        rollback = (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+        )
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
+    elif (accepted_version, published_version) == ((3, 295), (3, 302)):
+        build = front_matter(BUILD_CONTINUITY)
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert build["validation_head"] == image_publication["source_commit"]
+        assert build["validation_pr"] == "1570"
+        assert build["validation_base"] == "release/v3.300"
+        assert build["validation_branch"] == "candidate/material-review-learning-v3301-image-fix"
+        records = BUILD_CONTINUITY.read_text(encoding="utf-8").splitlines()
+        prefix = "v3302_archive_source_lineage "
+        assert [line for line in records if line.startswith(prefix)] == [
+            prefix + "18940fe21eb860df8620fcbfd7cef454647bc335 1570 1c2c8613a791b67d3f10d2ce505825b6d706ae61 a773f950975752a5e7823872716ff07ee5a900d45e0de576046d04838b0ceeab"
+        ]
+        assert accepted_application["activation_retry_attempt"] == 2
+        assert accepted_application["source_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+        assert accepted_application["activation_key"] == "salcapa-v3.295-application-a756a7c2"
+        assert accepted_application["image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
+        )
+        assert accepted_application["rollback_release"] == "release/v3.292"
+        assert accepted_application["rollback_commit"] == "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+        rollback = (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+        )
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
+    elif (accepted_version, published_version) == ((3, 299), (3, 302)):
+        # v3.299 uses its separate publication and retains the v3.292 rollback.
+        build = front_matter(BUILD_CONTINUITY)
+        assert build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+        assert build["current_frozen_commit"] == image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3299-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.299"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "9c88557e53660856383cb032a2e581dcffd53397"
+        assert accepted_application["activation_key"] == "salcapa-v3.299-application-9c88557e"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14"
+        assert accepted_application["rollback_release"] == "release/v3.292"
+        assert accepted_application["rollback_commit"] == "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+        rollback = (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:"
+            "9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+        )
+        assert accepted_application["rollback_image_digest"] == rollback
+        assert accepted_application["previous_application_image_digest"] == rollback
+        assert accepted_application["previous_worker_image_digest"] == rollback
+    elif (accepted_version, published_version) == ((3, 304), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3304-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.304"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "55a46960f972a058be4390fa045298a4f310530e"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.304-application-55a46960"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
+        assert accepted_application["rollback_release"] == "release/v3.299"
+        assert accepted_application["rollback_commit"] == "9c88557e53660856383cb032a2e581dcffd53397"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 305), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3305-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.305"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.305-application-0a434ac2"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+        assert accepted_application["rollback_release"] == "release/v3.304"
+        assert accepted_application["rollback_commit"] == "55a46960f972a058be4390fa045298a4f310530e"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 318), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3318-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.318"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "b41f0f3211a85aacf79b1b5f2726fbbd53434c24"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.318-application-b41f0f32"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078"
+        assert accepted_application["rollback_release"] == "release/v3.316"
+        assert accepted_application["rollback_commit"] == "30ad75c4d0b3430a1050c7b5f99fc10d270db684"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 316), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3316-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.316"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "30ad75c4d0b3430a1050c7b5f99fc10d270db684"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.316-application-30ad75c4"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e"
+        assert accepted_application["rollback_release"] == "release/v3.315"
+        assert accepted_application["rollback_commit"] == "4c0ae592b276341aed8734e01b253f37273133f6"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:fc9d4f360fa2e0fb3158d9d56f83c437e1e229584ee034e65b28ba353958e323"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 315), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3315-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.315"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "4c0ae592b276341aed8734e01b253f37273133f6"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.315-application-4c0ae592"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:fc9d4f360fa2e0fb3158d9d56f83c437e1e229584ee034e65b28ba353958e323"
+        assert accepted_application["rollback_release"] == "release/v3.314"
+        assert accepted_application["rollback_commit"] == "167299d88f47a55929f630ce47967138f6c50117"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 314), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3314-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.314"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "167299d88f47a55929f630ce47967138f6c50117"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.314-application-167299d8"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
+        assert accepted_application["rollback_release"] == "release/v3.313"
+        assert accepted_application["rollback_commit"] == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 313), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3313-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.313"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.313-application-0c732c81"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
+        assert accepted_application["rollback_release"] == "release/v3.312"
+        assert accepted_application["rollback_commit"] == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 312), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3312-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.312"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.312-application-372f9bd4"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+        assert accepted_application["rollback_release"] == "release/v3.311"
+        assert accepted_application["rollback_commit"] == "3273ed57c760b08d6fd3315b7cc5c42c79116ad7"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 311), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3311-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.311"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "3273ed57c760b08d6fd3315b7cc5c42c79116ad7"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.311-application-3273ed57"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b"
+        assert accepted_application["rollback_release"] == "release/v3.310"
+        assert accepted_application["rollback_commit"] == "2e2092ddefc481ca5f4d9b1e590de468168d0f86"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 310), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3310-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.310"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "2e2092ddefc481ca5f4d9b1e590de468168d0f86"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.310-application-2e2092dd"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e"
+        assert accepted_application["rollback_release"] == "release/v3.309"
+        assert accepted_application["rollback_commit"] == "8834be169d68f1e5d0f31d335a7a0b036102c44e"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 309), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3309-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.309"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "8834be169d68f1e5d0f31d335a7a0b036102c44e"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.309-application-8834be16"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d"
+        assert accepted_application["rollback_release"] == "release/v3.307"
+        assert accepted_application["rollback_commit"] == "69677172744aaa9f7dac0bfce3d7e34beaa55935"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+    elif (accepted_version, published_version) == ((3, 307), (3, 302)):
+        separate_publication = load_json(IMAGE_PUBLICATION.with_name("image-v3307-dev.json"))
+        assert separate_publication["operation"] == "publish_image"
+        assert separate_publication["target_environment"] == accepted_application["target_environment"] == "dev"
+        assert separate_publication["source_release"] == accepted_application["source_release"] == "release/v3.307"
+        assert separate_publication["source_commit"] == accepted_application["source_commit"] == "69677172744aaa9f7dac0bfce3d7e34beaa55935"
+        assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert accepted_application["activation_key"] == "salcapa-v3.307-application-69677172"
+        assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859"
+        assert accepted_application["rollback_release"] == "release/v3.305"
+        assert accepted_application["rollback_commit"] == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+        assert accepted_application["rollback_image_digest"] == accepted_application["previous_application_image_digest"] == (
+            "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+        )
+        assert accepted_application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
     elif published_version == superseding_successor:
         continuity = (ROOT / "docs" / "build-continuity.md").read_text(encoding="utf-8")
         skipped = f"v{immediate_successor[0]}.{immediate_successor[1]}"

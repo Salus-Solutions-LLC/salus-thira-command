@@ -1,33 +1,249 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 12 December 2026 11:14 CST
-current_frozen_release: v3.283
-current_frozen_commit: 89f1961441347bbc9a68bb3786779815b930d9d9
+last_verified_at: 18 December 2026 17:20 CST
+current_frozen_release: v3.302
+current_frozen_commit: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
 active_development_branch: development/salcapa-platform
-current_development_head: ea0dafec9aa5f8a612524ba08979e34d4398772a
+current_development_head: 0973965659ea96816ef0980c4392e14bca6af043
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: research_planning_v3284_staff_source_candidate
-last_completed_increment: v3283_app_both_workers_and_screened_wix_transfer_verified
-candidate_release: v3.284
-validation_pr: pending
-validation_branch: codex/research-planning-v3284-source-20261212
-validation_base: development/salcapa-platform
-validation_head: pending_exact_source_candidate_head
-validation_gate_state: controlled_validation_in_progress
-failed_workflows: none_in_v3283_protected_deployment
-first_root_failing_gate: dashboard_not_in_v3283_frozen_source
-root_cause: staff_workspace_merged_after_freeze
-repair_head: ea0dafec9aa5f8a612524ba08979e34d4398772a
-repair_summary: label_merged_research_planning_workspace_v3284
-genuine_blockers: staff_routing_live_verification_and_first_paid_journey_open
-next_authorized_step: validate_exact_v3284_source_before_freeze
-deployed_demo_release: v3.283
-deployed_demo_state: v3283_app_and_both_workers_verified_wix_transfer_enabled
+active_increment: material_review_learning_v3302_immutable_image_publication
+last_completed_increment: v3300_image_content_rejected_and_v3302_archive_corrected_source_verified
+candidate_release: v3.302
+validation_pr: 1570
+validation_branch: candidate/material-review-learning-v3301-image-fix
+validation_base: release/v3.300
+validation_head: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
+validation_gate_state: all_required_gates_green
+failed_workflows: v3300_image_content_verification_failed
+first_root_failing_gate: material_review_module_image_sha256
+root_cause: legacy_reconstruction_archive_overwrote_reviewed_material_module
+repair_head: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
+repair_summary: preserve_exact_learning_source_and_check_actual_app_after_reconstruction_before_image_push
+genuine_blockers: v3300_image_rejected_and_v3302_registry_recovery_and_live_verification_pending
+next_authorized_step: publish_exact_frozen_v3302_and_verify_both_registry_module_hashes
+deployed_demo_release: v3.292
+deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
+
 # SalCAPA build continuity
+
+## 18 December 2026 — Combined v3.298 immutable image
+
+Source [PR #1545](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1545) passed its required checks. Frozen release/v3.298 is 2a38796cf62bfe0a3671684f59ecc29cfc25c1af. Release Branch Guard run 50318044327 succeeded. Handoff #1546 merged at 610f7cc2a87b69cb04aab057731db8fc982e6167. This source retains the exact reviewed v3.295 Observation alert and adds the Discovery editor. The proposed v3.296 image request is held. v3.297 is reserved for separate Security and LLM review. Preserve the scoped v3.295 application record and reconcile the actual serving version before the protected recovery exercise.
+
+v3296_frozen_source_image_request_held 2a736bf676a48dd59ab281a8bc858441fb18713a 50310380029 1542
+
+## 18 December 2026 — Observation Report alert deployment review
+
+Marc requested live deployment and signed-in checks for the isolated SalCAPA™ v3.295 application. PR #1537 merged at d91fa01447c29a23bdec3b35650058fc560fc460 with all 26 subsequent checks passed. Protected run 50240734067 published the exact release/v3.295 source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Source tag and registry digest agree. The last serving readback was v3.292 with Microsoft sign-in and readiness HTTP 200. The candidate below is pending, and no application acceptance is claimed.
+
+Keep the v3.292 application and worker digest as rollback. The alert-only branch of the protected workflow updates the application image in place because the infrastructure template lacks the active reviewer, staff and screened transfer settings. Require a single read-only assignment, active transfer and session-role preflight with the existing inventory execution pattern. Verify the existing collector, five-minute scanner, unchanged configuration, public assets and anonymous denial. Retain the standard Microsoft 365, fictional Protection Advisor and knowledge worker checks. These include the standard verification and notification messages for the fictional acceptance case. Use only the existing scoped test and approval controls. Do not submit a new Observation Report.
+
+Verify signed-in SalOPS™ COP access and restricted detail after rollout. Preserve the 18 December 05:32 UTC request and 19 December 05:32 UTC deadline. The designated reviewer remains the only authorized recipient of restricted report content. No additional roles, account grants or paid services are included. Future versions must preserve the alert and its settings.
+
+
+## 18 December 2026 — SalCAPA™ v3.295 alert-only image request
+
+PR #1535 at e0192957976d4ecc195b95800fe5130f41959269 links the separately reviewed maintenance source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e to development. Release Branch Guard run 50239333651 passed on creation. Build only from release/v3.295 at that maintenance commit. Its sole parent is the live v3.292 source, 143fa6f9c02b189e7af7249f5e43bac748134dc4. The development version marker is for continuity checks only. Development includes unrelated changes and must never supply this image.
+
+v3294_image_published_held_before_deployment 64e673fde4152885e7394881642a7cfc5230ec14 50237608755 salcapadevb48224acr.azurecr.io/salcapa@sha256:95069d29d1038336271d234cbff94a973402cdeb925a5fe57af8bbb48e772de7
+
+Keep v3.293 and v3.294 separate. Preserve the existing v3.292 application and worker, Wix transfer, assigned reviewer and staff settings. Publication grants no application promotion, access change, paid activation or live test. Marc Duncan owns the next decision. The alert request retains its 18 December 05:32 UTC start and 19 December 05:32 UTC deadline.
+
+## 18 December 2026 05:56 UTC — SalCAPA™ v3.294 image request
+
+PR #1532 merged after 23 checks passed. The frozen release points to the exact reviewed source at 64e673fde4152885e7394881642a7cfc5230ec14. Release Branch Guard run 50235935833 passed. The frozen tree excludes unrelated Knowledge review and staff guidance changes from development.
+
+v3293_image_published_held_before_deployment 11212349175ccec892d58a77194b3afd659e9b7e 50230664388 salcapadevb48224acr.azurecr.io/salcapa@sha256:4fdd36f8df269184af713520b74681f76cb5a7f72b10ea993d075dd8b1cfeae8
+
+This request covers the immutable v3.294 image and registry digest readback. The governed deployment record continues to point to v3.292. Isolated database recovery, application promotion and signed-in acceptance remain open.
+
+
+## 18 December 2026 05:43 UTC — Discovery Library source candidate
+
+The merged Add topic source is PR #1530 at 0ecdaae5af1344ec64489eabb8d599388125a00f. This successor proposes v3.294 for exact source review. Keep the v3.293 application rollout separate and use the verified live image as the rollback reference. Validate an isolated Azure database restore and the additive migration before requesting protected promotion. Confirm the signed-in administrator path with one fictional draft after deployment. The publishing and application activation files are outside this change.
+
+## 17 December 2026 23:00 CST — SalCAPA™ v3.293 image review
+
+Reviews #1525, #1526 and #1527 are combined at `11212349175ccec892d58a77194b3afd659e9b7e` on `release/v3.293`. The governing checks and branch guard passed. The exact image request binds that frozen source to `source-11212349175ccec892d58a77194b3afd659e9b7e`. Keep #1501 held. Record the immutable digest after publication. An image request changes neither the live application nor any account.
+
+The live recovery reference is v3.292 at `143fa6f9c02b189e7af7249f5e43bac748134dc4`, digest `sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48`. Before a separate rollout, verify the exact image, ensure no active paid transfer is disrupted and preserve sign-in, staff and project bindings, restricted observations, screening, transfer availability and existing schedules. Verify recovery of each setting independently. Keep checkout, new providers and the temporary account authorization closed. Verify the signed-in experience after any separately approved change.
+
+
+## 17 December 2026 22:26 CST — Deployment history correction
+
+Review #1527 passed the application tests before run 50223894647 detected an outdated deployed release in the demonstration record. The serving release and verification evidence are now recorded in [deployment continuity](demo-deployment-continuity.md). Both continuity checks apply unchanged. The application and test code in the access review remain unchanged. The separately reviewed #1526 adds public map references with the provider viewer disabled. Keep paid providers off.
+
+## 17 December 2026 22:18 CST — SalCAPA™ v3.293 access review
+
+The serving release remains v3.292. Protected runs 49863462277 and 49893391934 passed for separate staff and project shortcuts. Run 49968853276 passed for restricted observations. Preserve those assignments, all existing holds including #1501, screened Wix transfer, the scanner schedule and prior operational limits. Review public map changes in #1526 and the Wix record in #1525 separately. No pilot or production configuration accompanies this source.
+
+The proposed control sits in Administration → Security & Accounts. An existing System Administrator with Highly Sensitive clearance reviews one preauthorized, active account within the same organization. The server checks both identities, scope, role, clearance, version and the short approval window before an in-place update. Only the target's old sessions end. An existing project assignment retains its six shared destinations after a fresh, verified staff sign-in. Private shortcuts, individual staff tools and named review exceptions remain independently controlled.
+
+Before promotion, verify required checks and exact source approval, release freeze, image digest, rollback and separate protected approvals. Reconcile the active transfer queue, scanner, scheduled worker, staff bindings, observation schedule and the private configuration before switching. Do not clear live access to enable a trial. The software starts with all grants closed. Use a private approval window only for the reviewed account after the operator and account match. Recheck access, audit evidence and a fresh sign-in. A code rollback alone cannot restore permissions. Use a separately authorized restore for the exact original change and version, verify the prior state and revoke the temporary configuration.
+
+## 15 December 2026 18:36 CST — SalCAPA™ v3.292 immutable image candidate
+
+PR #1502 at 0b506d122fe41897f40287976f17eac237fbd19d merged as 143fa6f9c02b189e7af7249f5e43bac748134dc4 over the project instruction update at c5ce8f39a77dfefe4f9bdb57af835c749715282b. Its tree matches 150019a053e0c7b9aa3c562ed38563955c8d1fa2. The release/v3.292 source points to that merge. The release guard, both CI and contextual intake runs, container preflight and recurring monitoring passed. All 31 verified files match the release. Require every source and image review check to pass before promotion. The private team project has six conversations. Recipient membership, a verified Microsoft sign-in and account-specific activation remain pending.
+
+This request covers one immutable image and registry verification. Keep #1501 on hold. The serving application and rollback baseline remain v3.290. Verify the app, scheduled knowledge worker, scanner, Wix transfer, inventory and signed-in dashboards separately. Retain the 22 restrictions. The private chat bindings require separate verification. Wix observation collection stays disabled. No change to payment settings, authorized access, report issue or the deferred paid-order handoff is requested.
+
+### Release history for the held v3.291 image
+
+v3291_superseded_before_publication: The frozen v3.291 source remains unchanged. Its proposed image in PR #1501 at 14283a6e973c1328a99fd509121db2366f17024f remains an unmerged draft. A check with fictional records showed that a reassigned user could still act on an assessment-linked operation. The reviewed v3.292 repair in #1502 supersedes that image request. The live app remains v3.290.
+
+The historical fields below identify the freeze recorded in #1501. The current v3.292 freeze is at the top of this record.
+
+```text
+last_verified_at: 14 December 2026 22:48 CST
+current_frozen_release: v3.291
+current_frozen_commit: 4018ba0fe87706279695deac0a34299584931e47
+candidate_release: v3.291
+validation_pr: 1500
+```
+
+## 14 December 2026 23:16 CST — SalCAPA™ v3.292 assignment repair, work chats and restricted observation review
+
+The v3.291 source remains frozen at `4018ba0fe87706279695deac0a34299584931e47`. Keep #1501 on hold. A synthetic full-application comparison found a SalOPS™ assignment issue on that source after the freeze. An organization match alone allowed reassigned accounts to see or decide on assessment-linked operational requests. No live customer activity was used. The candidate checks assigned assessments for listings, linked audit entries, decisions and completion. A decision now checks the grant when it records the change. Unlinked organization requests retain their existing rules. Both simulated session and Microsoft sign-in modes rejected reassigned, revoked and cross-organization access, retained authorized decisions and recorded no denied decision.
+
+The staff home includes the account-specific Work chats panel and the approved SalCAPA™ caption described below. The observation collector is disabled. A designated, restricted reviewer may acknowledge, triage or close an unverified Wix item. Forwarding remains blocked. Preserve restricted reasons in private history and withhold the dedicated reporter contact fields. Free text may still be sensitive. Prove the form binding, approved facility and reviewer scope, dedicated read-only access, database behavior and controlled delivery before any activation. Do not reuse a payment credential or infer emergency acknowledgment.
+
+This is a source candidate only. Retain v3.290 as the serving and rollback baseline. Require exact review, successful checks, matching freeze, immutable publication, registry confirmation, app, worker, screened transfer and scheduled inventory readback. Verify actual signed-in chat access separately. Keep personal identifiers outside the repository. The paid-order to personal dashboard handoff is reserved for 19–20 December. No payment, customer files, report issue or access change is part of this candidate.
+
+## 14 December 2026 22:30 CST — SalCAPA™ dashboard access and release check
+
+PR #1499 merged as `3ebb8d38bbb10eb6fe0b55be5b0e70e23fedcbdc` after eleven checks passed. The subsequent SalINTEL™ recurring monitoring run 49461944961 failed in SQLite, PostgreSQL and the production container. The dashboard called the runtime summary with a list of permitted threads, but the runtime replacement accepted only the old arguments. It also counted every thread in the organization a second time.
+
+The proposed v3.291 correction passes the permitted list through to the original calculation and uses the resulting count for Coordinate. An empty list stays empty. The staff path retains its existing scope. Exercising the runtime replacement in the assignment fixture reproduced seven errors before the fix. All six assignment tests passed locally after the change. Future dashboard access tests must cover the runtime replacement as well as the underlying function.
+
+Keep v3.290 live and available for rollback. Wait for exact revision review, all repository checks and successful monitoring verification before freezing v3.291. Image publication and protected promotions remain separate. Keep the existing Wix screened transfer and the 22 inventory exceptions under their current controls. No new orders, payments, files or report decisions were created in this check.
+
+## 14 December 2026 16:43 CST — SalCAPA™ navigation for Protected Members and Salus personnel
+
+Marc requested separate, recognizable routes through the left menu, with a clear beginning and end. The previous menu mixed process steps, supporting tools and administration. Its start label was hidden. This v3.291 candidate preserves the assignment, refresh and Wix inventory corrections in draft #1496 at `87dd8590b718ff180a7d20c6d58051bd9ef7a602` alongside the weekly research and speaker governance updates. Review the combined revision as a single release candidate. Keep the prior draft intact for comparison.
+
+Protected Members start at My assessment, review Messages and decisions and finish at Updates and results. The optional Level 1A entry still depends on the existing draft or purchase controls. Salus personnel start at My work, choose Risk assessments, coordinate decisions in Command Center and finish at Reports. Numbering describes navigation only. It records no completed task, review or report decision. Shortcuts and supporting tools follow each role’s permissions. No new grant, account, report, order, payment or upload.
+
+The first browser rehearsal exposed a startup error when help had already moved the status label. Intake controls now wait for access information and move only a direct child of the top bar. Recheck navigation and workspace links after deployment with authorized sessions and verify the member selector after access changes. Retain v3.290 and its recorded image for rollback. Verify the app, both workers, screened Wix transfer and daily inventory separately. Keep the 22 unresolved versions restricted. Preserve the first real paid journey and the original task clock.
+
+## 14 December 2026 09:17 CST — Refresh assessment access on an open Protected Member dashboard
+
+The first isolated tests opened a fresh page after each assignment change. A continuous session exposed a separate defect in the earlier #1496 draft. The server denied every removed assessment, but the home page still showed its name, status and selection on all eight refreshes after removal or replacement. The earlier draft at b545ee7026da2e552ca6fd4e776d70b6a87df901 is superseded for review.
+
+The revised v3.291 candidate uses the same permitted assessment IDs as the current operating picture. It returns only ID, organization, name and status for the member selector. Refresh clears the old selection and saved ID before awaiting the result. Only the current user, role, session, view and request can restore the selection. A failed or inconsistent result leaves the details cleared and offers a retry. This avoids a second assessment listing and its overdue lifecycle sweep. The role home script has a new cache reference. An idle tab requires a refresh or reload.
+
+The corrected code passed 52 isolated dashboard scenarios, all eight continuous changes, eight denials and 48 additional timing, identity and error tests. Checks on 64 operating pictures found no writes or lifecycle sweeps. Keep all ten assigned accounts and deny implicit access to both unassigned accounts. The public v3.290 site still matches its verified release. These tests do not establish signed-in acceptance or a live access change.
+
+Verify this exact revision before freeze and protected promotion. Retain the separate daily inventory rollback and all restricted exceptions. On 14 December at 09:12 CST the active USD 1,495 Wix plan and attached unchecked required agreement matched the approved policy. No orders, confirmations, intake submissions or connected live Stripe payment intents since 8 December were observed. No payment, access change, file disposition, report issue or customer contact occurred.
+
+## 13 December 2026 17:31 CST — SalCAPA™ v3.291 combined source candidate
+
+Marc directed removal of implicit assessment access for both unassigned Protected Members. Preserve the ten explicitly assigned accounts and their existing mappings. The recovered result from the original #1494 execution showed 12 active accounts, ten assigned, two unassigned and zero invalid mappings. One unassigned account belongs to an organization with one assessment. The counts establish possible visibility only. The final job comparison failed in [run 49171360521](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49171360521). Retain that failure separately from the matched Azure result recorded below. Do not repeat the query.
+
+Marc approved both exact revisions. Each passed all ten PR checks. [#1491](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1491) at `62ae586e834a6ec2909e947e25fab339e174ec73` merged as `4b89d00977452af677342394ed4104da5011f9a8`. [#1495](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1495) at `7082706c806ce34815d7c2cb4048f37da66c75d1` merged as `416c8359e911909e23b989bcf42a925d58c4908b`. All nine combined files match the verified union. Four earlier push checks were cancelled when the combined revision arrived. Verify the combined checks directly. This candidate changes the version, application script cache reference and continuity records only.
+
+The combined code requires explicit assignments for Protected Member assessment access, counts only visible threads and reconciles retained Wix originals in quarantine inventory. Preserve staff scope, organization-wide communications, individual holds and restricted exceptions. Never infer a malware result or an assignment from inventory totals.
+
+The live baseline remains v3.290 at `0f4a69c7ac189a4bbd338aa85548b910086f6f97`, image `salcapadevb48224acr.azurecr.io/salcapa@sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7`. Keep this image for application and five-minute worker rollback. Freeze the verified candidate only after exact review, publish one immutable image and verify the registry digest. Check the app and knowledge worker, five-minute scanner and screened transfer for paid Wix orders. Check for paid orders before and after the transition. For the separate daily inventory job preserve its own rollback image `sha256:715a9e3b74d981226749af04589e2730f3c44359066392cc8fcf16f78e477b44`. Verify its next scheduled comparison and retain any unexplained exceptions.
+
+Verify My work and staff workspace links, My assessment in an authorized Protected Member session, exclusion of staff links, assigned and unassigned scope, and anonymous denial. The first genuine paid journey remains a separate acceptance step. Retain the original rollout clock, #1480 and other holds, L1A-10 and the closed direct SalCAPA™ checkout. No production setting, assignment, upload, payment or report issue changes in this source step.
+
+## 13 December 2026 13:47 CST — Dashboard v3.290 image candidate
+
+Marc authorized [PR #1484](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1484) at 33549744a00b1f3746fd53096578308c5b9bfeb0 after all eleven workflows passed. Merge 0f4a69c7ac189a4bbd338aa85548b910086f6f97 had no file differences from the approved revision. All twelve file hashes matched. The release/v3.290 branch points to the same merge and [release guard 49155274086](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49155274086) passed.
+
+Check every development and frozen workflow before publishing. Bind the image to this frozen source and verify the registry tag and digest before deployment. The application, knowledge worker, scanner and screened Wix transfer remain on the verified v3.289 baseline. Retain that release for rollback. Confirm the role-specific home pages, phone actions, staff links, member isolation and anonymous denial after promotion. Preserve #1480, staff assignment checks, assistant restrictions and the separate first paid Wix journey. This request publishes no report and changes no runtime access.
+
+## 13 December 2026 13:16 CST — v3.290 dashboard candidate for Protected Members and Salus personnel
+
+Marc requested a simpler dashboard for both audiences after finding the existing navigation confusing. The candidate starts from development commit 596b65f40d4ea8cf74f3707802e320f78f6d7475, including the W14 Library work. It gives each role a clear starting point and a next action. Staff shortcuts reuse the existing shared Web Links list and destination permissions. Keep private chat identifiers and access credentials out of shared links. The preview's role switch and sample assignments are for design review only.
+
+The last verified deployment is v3.289. Preserve the pending staff eligibility check in [#1480](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1480) separately. Before promotion, verify both experiences, permission boundaries, navigation and return paths. Require exact revision review, a matching frozen source, immutable image verification, protected app and worker checks, and Wix screened transfer readback. Retain v3.289 as the rollback target for the next deployment. The live buyer journey, staff assignments and assistant activation remain separate.
+
+## 13 December 2026 09:24 CST — Request the v3.289 image for the Wix correction and staff dashboard
+
+Marc approved [#1474](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1474) at 4602f00e9369e0db96240e986c7f6b4248a5abb8 after all ten checks passed. Merge 981691ca9ade0cec40b56f507a88e061815f9977 matched the six reviewed files with no differences from that commit. The release/v3.289 branch points to the same merge. [Release guard 49127103582](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49127103582) passed. Preserve the v3.288 image at source 6d605eead523b91b183bbf8f4a3409913bfa5e22 on hold because it lacks the verified Wix member correction.
+
+The [v3.288 publication](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49071791498) succeeded before the hold. The first v3.289 preflight treated this as a skipped publication and stopped before Azure. The corrected check requires the exact prior publication, reviewed source, serving image and rollback evidence for this transition.
+
+```text
+v3288_image_published_held_before_deployment 6d605eead523b91b183bbf8f4a3409913bfa5e22 49071791498 salcapadevb48224acr.azurecr.io/salcapa@sha256:3ab3f0f336d3859b75ae3da03c2b168db8f694afe78d86f70d8e757ae19f9546
+```
+
+Require successful development and frozen checks and exact review of this image request before publication. Verify the source tag and immutable registry digest before requesting any deployment. The serving and rollback release is v3.287. The app, knowledge worker, scheduled scanner and screened Wix transfer require separate verification. Observe the next scheduled scanner execution before restoring transfer. Direct purchase remains closed.
+
+The offline routing checks confirmed the expected managed secret names and rejected mismatched accounts. Keep live routing and paid guidance disabled until their separate identity, assignment, private destination, credential and spending requirements are met. No protected staff access, customer transaction, provider request, report issue or end-to-end acceptance follows from this image request.
+
+## 13 December 2026 08:43 CST — v3.289 candidate for Wix member verification and staff navigation
+
+Marc approved [#1473](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1473) at ee0d4def3c128a6762e4510ee46fabde623338e6 after all nine checks passed. Merge dc64e1d0d3d1da28cfc016442836ccb46acf569e matched the reviewed files, preserved Library W11 and passed five push checks. The approved lookup requests the Wix fields needed for the existing paid order, member and verified email checks. The default lookup rejected a simulated eligible buyer. The corrected lookup passed 47 isolated checks and 11 simulated route cases.
+
+The [v3.288 image](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49071791498) was published at salcapadevb48224acr.azurecr.io/salcapa@sha256:3ab3f0f336d3859b75ae3da03c2b168db8f694afe78d86f70d8e757ae19f9546. It predates the correction. Hold #1469, #1470 and #1471. Keep v3.287 as the live and rollback release with screened Wix transfer enabled and direct purchase closed. The proposed successor keeps the internal workspace and refreshes the visible Public research and ADVON destinations. No private conversation identifiers are included.
+
+Validate the exact candidate, obtain merge and freeze approval, then verify the frozen release before any protected image request. Require a new digest and approval for each protected change. Check the app, both workers, the five-minute scanner schedule and Wix transfer. Verify anonymous denial and staff Web Links separately. Keep paid guidance and personal routes off pending their own controls.
+
+## 12 December 2026 23:19 CST — Request the v3.288 internal staff workspace image
+
+Marc approved #1465 at aaabc3d3f4d66a68bb9e5649d8143fcca36b771e after all ten check groups passed. Merge 6d605eead523b91b183bbf8f4a3409913bfa5e22 retained the five files from #1466 at e662fcd2a2584aa9d02018bf28c6b9744288ef85. Verification against both parents found exactly the intended changes. The combined handoff preserved the prior record and the Library entry. The release/v3.288 branch resolved to that verified merge and [release guard 49070978744](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49070978744) passed.
+
+Require successful combined and frozen checks and exact authorization before publication. Verify the source tag and immutable registry digest before any app, knowledge worker or scanner change. The live baseline remains v3.287 with paid Wix screened transfer enabled. Keep that digest for the next rollback. Observe a natural scheduled scanner run before restoring screened transfers after deployment. Private staff bindings, managed routes, paid provider configuration and actual buyer acceptance remain separate. No real case assignment is needed for the new internal scope.
+
+## 12 December 2026 23:06 CST — Wix transfer restored on v3.287 and internal staff workspace in source
+
+Marc approved #1463 at 1f503f56093224c78365ea8bb3d36fcc96decf80. Merge e2e92274fbe4bea21e90bdb623eeb227f4bf33ed retained #1462. [Azure run 49069710782](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49069710782) verified the existing managed key, active scanner, quarantine, Defender and alerts. The new revision reached readiness at 23:04 CST with screened Wix paid-order transfer enabled and direct SalCAPA purchase closed. This supersedes the #1458 hold. No key rotation, purchased order, upload, scanner replay or report issue occurred. Verify the first genuine $1,495 Wix buyer separately through intake, screened files, qualification, one integrated report and receipt. The protected public readback matched v3.287 and the frozen dashboard assets. Both signed-out session and Web Links requests returned HTTP 401.
+
+Marc approved #1464 at 243620a65662e2d409572e81ac33280990b1b811 after nine checks. Merge 95815dae59ae7338919aa25c9f9971f0e51c62d8 preserved the transfer repair and matched all eight files under review. The v3.288 candidate applies that source and refreshes the dashboard script version. A separately assigned internal staff account can use the five work areas and 25 written entries without an assigned customer case. Customer access remains independent. Test with synthetic data and preserve the original task clock.
+
+Require exact source review, frozen checks, immutable image publication, protected app and worker verification, scheduled scanner proof and screened Wix transfer readback. Retain v3.287 for the next promotion's rollback. Keep internal assignments, managed private shortcuts and paid guidance off until their respective identity, authorization and activation checks. Do not store private identifiers in shared links, repository files or action logs. Verify all four destinations only with the intended staff identity, keep Review queue unlinked and restrict ADVON to personnel with a need to know. Require a dedicated organization project, approved model, budget, managed credential and quota before any provider request. Preserve existing holds and separate approval gates.
+
+## 12 December 2026 21:59 CST — Request the v3.287 image for the staff workspace
+
+PR #1453 passed ten checks at 09ac89e7c679443dd223089266a38cae9b4e2743. The merge at 0f43007e88889fd29631f09961b3c40840d2ccb2 preserved the newer #1454 research records. The frozen release/v3.287 branch points to that merge. Release Branch Guard run 49064065838 passed. The validation fields above identify the reviewed source. The image request still needs its own checks and review.
+
+Frozen v3.286 remains immutable and is superseded before publication. Keep #1452 on hold. Build only v3.287 and verify the registry digest before proposing deployment. The v3.285 app and both workers remain the live baseline. Keep its image for rollback. This request leaves Wix paid transfer, direct checkout, report issuance and staff assistant settings unchanged.
+
+### Previous freeze and successor recorded at [the source merge](https://github.com/Salus-Solutions-LLC/salus-thira-command/blob/0f43007e88889fd29631f09961b3c40840d2ccb2/docs/build-continuity.md)
+
+The image preflight checks which frozen release was skipped between the running application and the publication candidate. These fields preserve the original record at the point of the hold. The current freeze appears at the top of this file.
+
+```text
+last_verified_at: 12 December 2026 21:23 CST
+current_frozen_release: v3.286
+current_frozen_commit: 5d836ac4fb6ca5b834c340b65fa9181f7917f643
+candidate_release: v3.287
+validation_pr: 1453
+```
+
+## 12 December 2026 21:23 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
+
+PR #1451 merged at 5d836ac4fb6ca5b834c340b65fa9181f7917f643 with the same tree as approved 1123509422b4977378fa5a89305896345936cecc. Verified release/v3.286 at that exact merge. Release guard 49060260097 and the frozen workflows passed. Keep image PR #1452 at fbdda873c85a4b826da8487ecefb7c6d2d31ab4e on hold. No image or deployment of this candidate.
+
+v3286_superseded_before_publication: Frozen release/v3.286 remains immutable. Supersede it only after approval and verification of the v3.287 source freeze. The original unselected staff assignment query reproduced PostgreSQL 42P18 in an isolated database. SQLite accepted the same statement. This identifies a source defect, without establishing any live user's assignment or the cause of the missing navigation. The candidate types the nullable ID, differentiates sign-in, access and service failures, and adds a PostgreSQL 16 regression to package checks. Local synthetic PostgreSQL, SQLite and dashboard checks passed. No permissions expanded.
+
+Keep the v3.285 app, knowledge worker and scanner with Wix paid-order transfer as the live baseline. Verify exact source, freeze, immutable image and rollback before protected promotion. Recheck authenticated staff navigation, assignment scope, Web Links and anonymous denial. Only map the four verified staff destinations for the intended identity with an explicit assignment. Keep Review queue separate. Staff AI remains off pending verified scope, a project credential, model and request budget. No new payment, file, report issue, or evidence of the first genuine buyer journey.
+
+PR #1453 preserves the OSINT update at 16324ea0759f281227135bdfcd8d31103234af12. The PostgreSQL 16 package fixture verified the corrected assignment list, selection, isolation and revocation. The first continuity run required an explicit v3286_held marker. An offline rehearsal using simulated credentials and model responses verified all four destination mappings, 25 fixed guidance choices, the daily request ceiling and assignment withdrawal. This provides no evidence of live chat or paid assistant activation.
+
+## 12 December 2026 21:04 CST — v3.285 protected deployment and optional v3.286 staff guidance candidate
+
+Marc authorized the exact revisions. App and scheduled knowledge worker #1446 merged at 19d3fa22958db1984f2c527e9537f71c34697d88 and passed run 49057865037. Frozen release/v3.285 a62880c99c88af3f4685ab441932f57db91019e6, registry run 49050313026, sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a. Retain v3.283 rollback. Scanner #1447 merged at f821ac4cac97ca9f781327cf17112e885678a0a6, run 49058744817. Azure execution ending 29952180 succeeded at 21:00 CST. Wix transfer #1448 merged at 36daa258fbc1a33d070ffda985d1fc3c85249362, run 49059337892 verified managed credential access, paid-order screened transfer enabled and direct checkout closed. Live v3.285 OIDC, anonymous Web Links HTTP 401 and authenticated staff Web Links read succeeded. No genuine buyer journey, new charge, intake or report issue.
+
+PR #1449 merged at 3d2576464290befa3f7bcebc4f3f9d741517a3d6 as source only. A signed-in administrator saw no assessments and a hidden Research & Planning button even after refresh. Root cause remains unconfirmed. The v3.286 candidate refreshes role-aware visibility, versions the dashboard script and connects staff configuration to the managed vault. Local tests passed with synthetic data. Recheck in the deployed browser. The current Azure portal account cannot list secrets. Confirm the staff tenant, user and assignment before binding any private routes. Never commit private IDs. Verify the four routes individually and keep Review queue unlinked. No assistant activation, paid inference, access grant or account sharing. Qualify the organization key, model, request limit and budget before activation.
+
+Astra 6.3 review flagged the need to prove Wix case reconciliation, per-order staff authorization, clearing stale transfer responses and accurate portfolio counts. Treat these as review findings pending qualification, separate from this source release. Keep human report review, issue, delivery and acknowledgment distinct.
+
+## 12 December 2026 12:19 CST — Combined dashboard image request
+
+v3284_superseded_before_publication: Frozen release/v3.284 at 3a91024709b25f7c28bccf1215500a48dd89bf0d remains immutable. PR #1439 was not merged. Marc requested a single deployment of #1440 and #1442. PR #1444 merged at a62880c99c88af3f4685ab441932f57db91019e6 with no file changes from the approved revision. Verified release/v3.285 at that merge and release guard 49009074862 passed. Publish only this successor and verify its registry digest before application promotion. Keep v3.283 as the live rollback baseline.
+
+## 12 December 2026 12:00 CST — Combined staff dashboard v3.285 source candidate
+
+PR #1440 merged at 4370c3d0d8c2ee0911484e29da80b269a20e7ec5 from approved head f40cbce059245113788e159edccf7887d4948220. The updated OSINT register and prior handoff were retained. PR #1442 merged at 6f6400102d760d077b77d168bca184d479ce8fae from approved head 239278a732c434ce178bce92848ea8cdca090701. The combined search module matches the tested result. Twelve local checks passed with the four routes and 3,380 projected row shapes. My work, Public research and Knowledge Library use Codex. ADVON planning uses ChatGPT. Leave Review queue unlinked. No private conversation identifiers or assignment data belong in shared source.
+
+Keep release/v3.284 at 3a91024709b25f7c28bccf1215500a48dd89bf0d. Skip its image PR #1439 for this combined release. Live v3.283 remains the recovery baseline. Verify the successor freeze, immutable digest, guarded app and worker deployment, scanner promotion and screened Wix transfer. Verify the authenticated tenant, active staff user and assignment before configuring private destinations. Check each link and Web Links as staff and confirm anonymous denial. First genuine paid buyer acceptance, qualified review and issue remain open. No new charges, submissions or report releases.
 
 ## 12 December 2026 11:14 CST — v3.283 deployed and Wix transfer restored
 
@@ -896,3 +1112,28 @@ dashboard_resume_merged_v3272_freeze_candidate_20261111: Marc approved PR #1192 
 
 
 shared_web_links_merged_v3273_freeze_candidate_20261112: Marc approved PR #1209 exact head `d28c13abbaa746ec39a152bcc63f2d84622572e0` after the package-and-handoff, PostgreSQL, Windows professional-report and public Protection Advisor suites passed. Squash merge `86b69752db3d590b4a79a96fbfce407998cebb6d` makes the credential-free shared Web Links source authoritative. The Administration navigation, HTTPS link and description fields, Salus-only access, Auditor read-only role, Protected Member denial, tenant isolation, edit-conflict guard, attribution and portable recovery were covered. This v3.273 candidate labels that exact merged source only; it does not create a release branch, publish an image or change Azure. The open v3.272 scanner-worker promotion remains separate and its v3.272 application precondition will fail closed after v3.273 deployment unless separately reconciled.
+
+
+## 18 December 2026 — v3.300 atomic review-learning image request
+
+The checked successor source is 18940fe21eb860df8620fcbfd7cef454647bc335, based only on frozen v3.299 at 9c88557e53660856383cb032a2e581dcffd53397 plus the reviewed PR #1556 runtime files, source verification and version metadata. Source review #1561 is closed without merge after creating the new immutable branch. Preserve both earlier frozen releases and all independent recovery, reviewer, staff, transfer, source and report holds. Development's version marker is continuity metadata only; build exclusively from the exact release/v3.300 source.
+
+v3300_learning_source_lineage 9c88557e53660856383cb032a2e581dcffd53397 1556 caa9b74a85198e562a412e5f1c93721fa8268a21
+
+The image request includes embedded hash checks for application_learning_observer.py and salcapa_material_processing.py from the registry image by immutable digest. The standard v3.109 reference preflight remains a separate historical check. Record the immutable registry digest and actual image outcome after the protected run. Image publication does not switch the application or authorize a repeated recovery exercise, real reviewer action, source promotion or report issue. Existing v3.295/v3.299 rollout and recovery controls remain separate; do not replay consumed runs or the expired recovery window. No Charter promotion, reader activation or pause waiver follows.
+
+
+## 18 December 2026 — v3.300 publication source-ancestry correction
+
+The first protected image attempt, run50375976642, stopped at the unchanged source-ancestry guard before Azure sign-in. Azure login, registry authority verification, build and push were all skipped. No image was created and no application was changed. The tested PR #1562 tree and merge850593be7454b001d3edd07e612159c97494820f tree both equal3e1d6b337feb901ab99c643162badb4a165554a7; a three-dot comparison is not a direct tree comparison.
+
+This correction preserves the current development runtime/file tree while adding frozen 18940fe21eb860df8620fcbfd7cef454647bc335 as an explicit additional commit parent. Preserve the merge commit; a squash would discard the required ancestry. The image activation is reserialized only to request one separately checked corrective execution for the same release/source/key. Its parsed values, registry, authority, resource limits and target are unchanged. Do not rerun the old workflow with its original controller SHA. Verify source ancestry before the new publication merge and again on the resulting merge commit. The existing guard must pass unmodified.
+
+The independent recovery and live reviewer gates remain open. The expired recovery operation is not restarted. Charter, report, reader and other review holds remain.
+
+
+## 18 December 2026 — v3.302 reconstruction-safe learning image
+
+The v3.300 image was stored at sha256:0531ca86475b10a44ca70fccb2aead02185b6127cc8083a61c1282e2add2b66a in run50407276753 but failed the registry content check. Keep it held and do not deploy it. The original archive reproduced the overwrite locally. Review#1570 fixes the archive and its exact digest, and adds actual post-reconstruction application learning verification in CI and the Docker build. The image request uses only frozen source1c2c8613a791b67d3f10d2ce505825b6d706ae61. Preserve separate release/v3.301 at52f518e4831794baa2920dde2a613a84a9dfe7a8, excluding its Programs features from this image. All original image guards and post-pull module hashes remain. No application activation, expired recovery replay or live acceptance is part of publication.
+
+v3302_archive_source_lineage 18940fe21eb860df8620fcbfd7cef454647bc335 1570 1c2c8613a791b67d3f10d2ce505825b6d706ae61 a773f950975752a5e7823872716ff07ee5a900d45e0de576046d04838b0ceeab

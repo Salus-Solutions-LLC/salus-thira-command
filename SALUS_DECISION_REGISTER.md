@@ -1,5 +1,42 @@
 # Salus Solutions — Decision Register
 
+## 21 December 2026 — Home page decisions and site navigation
+
+Use 12 fictional scenarios tied to actual Salus services. Replace the three related examples with insider threat, armed executive protection and duty of care. Retain the other nine. These examples illustrate services and do not represent specific white paper findings. Invite visitors to consider a decision, reveal a possible gap and explore the relevant service. Keep the prompt still while reading. Change on refresh and on request, with a shuffled cycle in the current tab where storage is available. Keep direct access to search, contact and cart and preserve old links. Consolidation must preserve distinct reporting destinations.
+
+## 19 December 2026 — Preparedness education [SALUS-PREPAREDNESS-EDU-001]
+
+The owner approved integrating decision-based preparedness education and business development across Salus. Apply the Charter requirement on governed promotion. Preserve voluntary participation, realistic choices, evidence of outcomes and review of both the problem and proposed action. Retain the existing optional deep-dive policy. Separate owner direction on 19 December 2026 restarts only the campaign Flywheel work, including preparation of the SalCAPA™ integration for source review. All other Knowledge & Discovery work remains subject to its current holds and exemptions. The limited website publication is recorded in the handoff. Broader distribution, engagement, expenditure, recording, merge and production deployment each retain their separate controls.
+
+## 19 December 2026 — Wix style across both platforms [SALUS-WIX-STYLE-001]
+
+The owner directed that every Wix and SalCAPA™ change must follow the approved Wix website style, regardless of who requests or performs it. This includes minor edits and automated work. On governed promotion the Charter requires visual verification before release and after publication. This decision grants no release or access authority.
+
+## 18 December 2026 — Recurring Library verification [SALUS-LIBRARY-VERIFY-001]
+
+Marc directed verification and reporting after every weekly automated search. Extend SAL-D123 and the reporting function of SALUS-LIBRARY-EXEMPT-001 to require evidence for all 30 disciplines, additions attributable to the run, a verified current total and outstanding gaps. Replace the single-date follow-up with recurring read-only verification. Retain SAL-D140 limits and the rest of the Knowledge & Discovery pause.
+
+## 18 December 2026 — Weekly Library continuity [SALUS-LIBRARY-EXEMPT-001]
+
+Marc explicitly approved the five Charter exemptions to SALUS-KD-AUTO-LEARN-001. Continue weekly worldwide search, discovery of public resources, source validation and maintenance, automatic research improvement, and governed updates with address reporting. Apply this narrow exception to the corresponding pause in SALUS-RESEARCH-LEARNING-001. Preserve all other holds, resumption conditions and approval boundaries. SAL-D140 does not extend to Charter changes.
+
+## 18 December 2026 — Automatic learning and continuous improvement in research [SALUS-RESEARCH-LEARNING-001]
+
+Marc directed automatic learning and continuous improvement across every Library function and all Salus research. Effective upon governed promotion, apply SALUS-LEARN-001 and SALUS-KD-AUTO-LEARN-001 under SAL-D025, SAL-D127 and SAL-D155 without changing the program pause to require automatic retrieval and reuse, evidence capture, comparative testing, correction, rollback and verification on subsequent use. Apply the Charter and linked research standards to scheduled and unscheduled work. Use existing records. Preserve human qualification, Protected Member segregation and separate approval for controlled changes. No expansion of SAL-D140 or production authority.
+
+## 17 December 2026 — Public website design and common dashboard [SALUS-WIX-UX17]
+
+The owner approved publication of the reviewed Wix design and directed continued use of existing photography, video and recordings. The public site starts with the visitor's concern. Protection Advisor is optional. The member entry point is SalCAPA™. SalOPS™ supports operations within SalCAPA™ and includes the Common Operating Picture. Preserve the existing artwork, audio players, video destinations, service content and contact paths. This decision does not authorize public access to private workspaces or operational positions, a new commercial offer, billing or a SalCAPA™ software deployment.
+
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+The owner directed permanent preservation of pinned chats and verified continuity before any individual archive on 16 December 2026. Apply the Charter checks across all Salus projects. Require demonstrated retrieval, reuse and accountable transfer of every open task. Preserve the original SAL-D155 clock and every approval boundary. Keep evidence private. Approval of this rule does not certify an individual archive.
+
+## SALUS-ALIGN-001 — Anticipatory security and continuous strategic alignment
+
+Directed by Marc on 14 December 2026. Effective upon governed promotion. Apply the Charter requirement across every Salus product, service and internal operation, using discipline-specific guidance. Marc clarified that FBI Countershift applies only to material cyber exposure. Separate mixed work and omit unrelated themes. Use existing research, decision, assurance and learning records. Verify protection and essential service performance separately. Product adoption, source qualification, release, risk acceptance and public claims require their own evidence and authority.
+
+
 ## SALUS-RESEARCH-30-001 — Intelligence and research coverage
 
 Marc approved the direction on 12 December 2026. Effective on governed promotion, use Salus Intelligence & Research Library as the display title and OSINT Sources & Connectors as its public-source section. Require worldwide development, assignment-driven expansion, historical learning, contrary research, forward planning and source lifecycle controls across the Charter's 30 disciplines. Preserve separate Knowledge Library rights and task-specific consideration, human qualification and issue controls. SAL-D140 remains confined to routine list changes. No runtime activation, new cost or deployment.
@@ -413,6 +450,31 @@ Preserve the original 24-hour clock, eight substantive re-passes and separate ed
 Owner directed applying the promoted PR #1373 completion requirement to the startup checklist for every Salus task. Add one common checklist to the existing Chat Startup Protocol, with agent and assurance-runbook references. Require full-objective/acceptance recovery, the original 24-hour clock, continued useful authorized work without repeated prompts, concrete preparation before necessary decisions, independent work during blockers, precise owner/next proof/resumption records and evidence-backed completion. Preserve eight actual substantive reviews and terminal editorial/format acceptance, all task-specific quality/source/qualification/issue controls, explicit stops and cost limits. Record actual events in the existing task account; no extra approval form, task queue or execution service is created.
 
 The assessment-specific checklist, startup form, required guide and all seven bundle 1.3 files remain unchanged; assessments use the common startup route in addition to their controlled materials. No new bundle or reactivation is needed. This member-neutral checklist implementation is local pending exact publication and checked promotion; PR #1373 remains the already-authoritative completion policy. No reader, issued-report, runtime, access, sending or other workstream change follows.
+
+
+## 14 December 2026 — Speaker Event Development Framework [SALUS-SPEAKER-EVENT-001]
+
+Marc directed enterprise application across all Salus chats and projects. On governed promotion, apply the Charter’s 15-step framework to speaker work. Document client research first and customer and participant research second before proposal drafting. Preserve existing task evidence, deadlines, review, confidentiality, hold and approval controls. Repository coverage does not demonstrate execution in individual chats.
+
+
+## SALUS-SPEAKER-LEARNING-001 — Continuous speaker improvement
+
+Marc directed automatic learning throughout speaker work. Upon governed promotion add stage-specific evidence and automatic retests in the task checker. Preserve SAL-D025 qualification and SAL-D155 continuity. Local stage signals have no independent authority to change policy or disclose client material.
+
+
+## Standing program requirement — SALUS-KD-AUTO-LEARN-001
+
+Marc explicitly directed this Work chat to document automatic learning and improvement as a standing requirement across the entire Salus Knowledge & Discovery Program and keep it paused until the SalCAPA rollout is finished or he asks for restart. Apply the Charter section `SALUS-KD-AUTO-LEARN-001` alongside SAL-D025, SAL-D127, SAL-D141 and SAL-D155. Scope covers all program components and governed evidence/feedback-to-improvement loops; consequential human controls and Member isolation remain. Owner direction is approved by this request; this exact repository amendment is a documentation candidate until checked, protected promotion. It proves no implementation, deployment, effective learning or completed SalCAPA rollout. Preserve the pause and do not reactivate scheduled work.
+
+
+## 18 December 2026 — Automatic learning across Salus work [SALUS-LEARN-001]
+
+The owner approved automatic learning and continuous improvement across all active Salus chats and projects. Extend SAL-D155 with comparable journal observations, tested corrections and verified reuse. Preserve existing controls and project isolation. Activation requires governed promotion. Each workstream must demonstrate use separately.
+
+
+## 21 December 2026 — Risk, compliance and protective-value publication
+
+The owner approved publishing the recovered risk/compliance Wix copy and four page-level SEO pairs and opening one coordinated GitHub review. Preserve the message that Salus helps leaders decide which protections to keep, which to improve and how to demonstrate that the investment worked. Complement existing risk and compliance functions; do not claim certification, guaranteed readiness or guaranteed prevention. Keep PR #1667's 12 scenarios, existing content and routes, approved branding, paid access and Protected Member controls. This approval does not authorize this review's merge, a SalCAPA™ software change or deployment, purchase, access change, external outreach or wider Knowledge & Discovery restart.
 
 ## 12 December 2026 — Assessment master approval and controlled succession
 

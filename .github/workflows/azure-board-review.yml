@@ -1,0 +1,76 @@
+name: Enable decisions for the verified Discovery board reviewer
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths:
+      - .github/workflows/azure-board-review.yml
+permissions:
+  contents: read
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    environment: salcapa-dev-approval
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Confirm first attempt
+        run: test "$GITHUB_RUN_ATTEMPT" = 1
+  enable_review:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify first addition, recovery controls and unchanged board sources
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RESOURCE_GROUP" = rg-salcapa-dev
+          test "$AZURE_LOCATION" = southcentralus
+          test "$(git rev-parse HEAD^1)" = "$BEFORE_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          files=(.github/workflows/azure-board-review.yml tools/board_review_enable.py)
+          test "$(git diff --name-only "$BEFORE_SHA" HEAD)" = "$(printf '%s\n' "${files[@]}")"
+          test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" HEAD)" = "$(printf '%s\n' "${files[@]}")"
+          git merge-base --is-ancestor 8e2961991baa52fee39c7f7ee9416747195f77fe "$BEFORE_SHA"
+          git merge-base --is-ancestor 0305122276cf966d62346c13b80a837c1c584737 "$BEFORE_SHA"
+          git merge-base --is-ancestor 2fc4b8aa0465ddaa2549788e19275af96b53a4c3 "$BEFORE_SHA"
+          git merge-base --is-ancestor 72dc3d569eac9fb29de6e327ca79158b778f1ccd "$BEFORE_SHA"
+          git diff --exit-code --quiet 72dc3d569eac9fb29de6e327ca79158b778f1ccd HEAD -- tools/verify_faa_switch.py deploy/azure/activations/image-v3310-dev.json .github/workflows/azure-board-queue-read.yml tools/board_queue_read.py .github/workflows/azure-board-journal-v3309.yml .github/workflows/azure-v3280-level1a-staff-report-pilot.yml .github/workflows/azure-v3292-staff-binding.yml .github/workflows/azure-v3292-observations.yml tools/apply_board_journal.py tools/run_board_journal.sh infra/azure/discovery-live-schema-job.bicep tools/board_readiness_3308.py .github/workflows/azure-board-readiness-3308.yml tools/verify_contact_image_switch.py tools/azure_operational_budget.sh tools/activate_public_feed_schedule.py tools/verify_public_feed_switch.py tools/verify_discovery_promotion_settings.py tools/verify_urgent_promotion_settings.py tools/verify_v3295_alert_settings.py deploy/azure/activations/application-dev.json deploy/azure/activations/image-v3308-dev.json deploy/azure/activations/image-v3309-dev.json
+          git diff --exit-code --quiet 2fc4b8aa0465ddaa2549788e19275af96b53a4c3 "$BEFORE_SHA" -- "${files[@]}"
+          test "$(git rev-parse refs/remotes/origin/release/v3.307)" = 69677172744aaa9f7dac0bfce3d7e34beaa55935
+          test "$(git rev-parse refs/remotes/origin/release/v3.308)" = 9da1470e8966c22a6dae4c697a7e6f10527a5152
+          test "$(git rev-parse refs/remotes/origin/release/v3.309)" = 8834be169d68f1e5d0f31d335a7a0b036102c44e
+          git merge-base --is-ancestor 9da1470e8966c22a6dae4c697a7e6f10527a5152 8834be169d68f1e5d0f31d335a7a0b036102c44e
+          git merge-base --is-ancestor 8834be169d68f1e5d0f31d335a7a0b036102c44e "$BEFORE_SHA"
+          git diff --exit-code --quiet 9da1470e8966c22a6dae4c697a7e6f10527a5152 8834be169d68f1e5d0f31d335a7a0b036102c44e -- discovery_boards.json discovery_catalog.json salcapa_board_requests.py salcapa_discovery.py tools/init_board_review.py static/discovery-manager.js static/discovery-manager.css secret_provider.py urgent_observations.py salcapa_feeds.py priority_feeds.py tests/test_board_requests.py
+          test "$(git rev-parse refs/remotes/origin/release/v3.310)" = 2e2092ddefc481ca5f4d9b1e590de468168d0f86
+          git merge-base --is-ancestor 2e2092ddefc481ca5f4d9b1e590de468168d0f86 "$BEFORE_SHA"
+          git diff --exit-code --quiet 8834be169d68f1e5d0f31d335a7a0b036102c44e 2e2092ddefc481ca5f4d9b1e590de468168d0f86 -- discovery_boards.json discovery_catalog.json salcapa_board_requests.py salcapa_discovery.py tools/init_board_review.py static/discovery-manager.js static/discovery-manager.css secret_provider.py urgent_observations.py salcapa_feeds.py tests/test_board_requests.py
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Enable decisions only for the verified reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOARD_EVENT_BEFORE: ${{ github.event.before }}
+        run: python tools/board_review_enable.py

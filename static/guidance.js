@@ -154,7 +154,7 @@
 
     const topbar = document.querySelector('.topbar');
     if (topbar) {
-      const existingStatus = topbar.querySelector('.status-pill');
+      const existingStatus = topbar.querySelector(':scope > .status-pill');
       const actions = document.createElement('div');
       actions.className = 'topbar-actions';
       if (existingStatus) actions.appendChild(existingStatus);
@@ -197,7 +197,11 @@
     });
   }
 
+  let lastOrientation = '';
   function renderOrientation() {
+    const key = JSON.stringify([currentTitle(),isSalusWorkspaceVisible(),currentStage(),localStorage.getItem('salus_assessment_id')]);
+    if (key === lastOrientation) return;
+    lastOrientation = key;
     const title = currentTitle();
     const breadcrumbs = document.getElementById('guidance-breadcrumbs');
     if (breadcrumbs) {
@@ -206,7 +210,7 @@
       const assessmentPart = assessmentId && normalize(title).includes('assessment') ? `<span class="crumb-sep">›</span><span>Assessment ${assessmentId}</span>` : '';
       breadcrumbs.innerHTML = `<button type="button" data-guidance-home>${esc(rootLabel)}</button><span class="crumb-sep">›</span><span class="crumb-current">${esc(title)}</span>${assessmentPart}`;
       const home = breadcrumbs.querySelector('[data-guidance-home]');
-      if (home) home.addEventListener('click', () => go('dashboard'));
+      if (home) home.addEventListener('click', () => go('overview'));
     }
 
     const strip = document.getElementById('lifecycle-strip');
@@ -394,9 +398,7 @@
     enhance();
     const target = document.querySelector('.main');
     if (target) new MutationObserver(scheduleEnhance).observe(target, {childList: true, subtree: true, characterData: true});
-    if (!localStorage.getItem('salcapa_guidance_seen')) {
-      window.setTimeout(() => openHelp('page'), 700);
-    }
+    // Help is available on demand without taking focus from the next action.
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});

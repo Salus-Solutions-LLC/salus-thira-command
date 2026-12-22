@@ -204,6 +204,14 @@ def test_level_one_quote_requires_review_and_exact_member_acceptance(tmp_path):
         authority_review={'quote_id':issued['id'],'member_user_id':user_id,
             'authority_basis':'Reviewed board delegation for this agreement',
             'evidence_reference':'BOARD-AUTHORITY-RECORD-1','confirm_external_authority':True}
+        # Scope and signer authority are separate. Test each gate with the same quote.
+        assert member.get(url).status_code==403
+        assert member.post(f'/api/assessments/{assessment_id}/package-acceptance',json=acceptance).status_code==403
+        conn=app.db()
+        for participant in (user_id,other_member_id):
+            conn.execute('INSERT INTO assessment_access(user_id,assessment_id,created_at) VALUES(?,?,?)',
+                         (participant,assessment_id,app.now()))
+        conn.commit();conn.close()
         without_review=member.post(f'/api/assessments/{assessment_id}/package-acceptance',json=acceptance)
         assert without_review.status_code==409 and 'verify this Member signer' in without_review.text,without_review.text
         assert member.get(url).json()=={'status':'Awaiting Salus signer review'}
@@ -566,6 +574,8 @@ def test_level_one_quote_requires_review_and_exact_member_acceptance(tmp_path):
         conn=app.db()
         conn.execute('INSERT INTO assessment_access(user_id,assessment_id,created_at) VALUES(?,?,?)',
             (salus_user,next_assessment_id,app.now()))
+        conn.execute('INSERT INTO assessment_access(user_id,assessment_id,created_at) VALUES(?,?,?)',
+            (user_id,next_assessment_id,app.now()))
         conn.commit();conn.close()
         next_agreement=assigned_owner.post(f'/api/assessments/{next_assessment_id}/package-agreements',
             files={'file':('Focused-Agreement.pdf',pdf,'application/pdf')})
@@ -671,6 +681,8 @@ def test_level_one_quote_requires_review_and_exact_member_acceptance(tmp_path):
         conn=app.db()
         conn.execute('INSERT INTO assessment_access(user_id,assessment_id,created_at) VALUES(?,?,?)',
             (salus_user,level3_id,app.now()))
+        conn.execute('INSERT INTO assessment_access(user_id,assessment_id,created_at) VALUES(?,?,?)',
+            (user_id,level3_id,app.now()))
         conn.commit();conn.close()
         level3_agreement=assigned_owner.post(f'/api/assessments/{level3_id}/package-agreements',
             files={'file':('Deep-Agreement.pdf',pdf,'application/pdf')})
@@ -735,6 +747,7 @@ def test_level_one_quote_requires_review_and_exact_member_acceptance(tmp_path):
         assert repeated_upload.status_code==200 and repeated_upload.json()['id']==file_id
         assert member.get(intake_url).json()['items'][1]['status']=='Provided'
         assert member.get(intake_url).json()['uploads'][0]['id']==file_id
+        assert member.get(intake_url).json()['uploads'][0]['scan_status']=='Clean'
         received=member.get(f'/api/package-intake-files/{file_id}/download')
         assert received.status_code==200 and received.content==upload_bytes
         assert other_member.get(f'/api/package-intake-files/{file_id}/download').status_code==403

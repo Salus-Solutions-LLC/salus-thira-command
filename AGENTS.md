@@ -1,12 +1,29 @@
 # Salus agent execution requirements
 
+## Preparedness education [SALUS-PREPAREDNESS-EDU-001]
+
+Apply the Charter and startup checks to business development, education and applicable delivery work. Keep learning, contact consent, scoped services and evidence of improvement separate. Respect the Knowledge & Discovery pause and independent release decisions.
+
+## Wix and SalCAPA™ work [SALUS-WIX-STYLE-001]
+
+Apply the Charter's Wix style requirement to every change regardless of requester, channel or size. Inspect the approved Wix reference first. Verify desktop and mobile previews before release and live results after publication. Record evidence or a supported finding of no visible impact in the existing task. Keep mismatches open.
+
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+Apply the Charter at every chat review. Preserve every pinned chat. Block unknown pin states and incomplete handoffs. Require a receiving-chat demonstration of retrieval, reuse and continuity for every unfinished item. Recheck immediately before individual archiving and verify afterward. Restore on failure. Never delete or bulk archive.
+
+## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+Follow the startup protocol for all work. Use the existing decision worksheet and portfolio crosswalk to review material changes under the relevant discipline. Limit Countershift to demonstrated cyber dependencies and separate mixed work. Carry unresolved actions forward. Verify protective results and essential work separately before claiming implementation. Respect holds and separate approvals.
+
+
 ## Finish every accepted project [SAL-D071 and SAL-D079]
 
 Carry actionable authorized work through acceptance without repeated prompting. Keep the original clock, durable queue and owner across interruptions. Record blocked work and its resumption trigger, continue independent work and preserve explicit holds and human gates. Verify the exact evidence before calling a project 100% complete.
 
 ## Required every-task startup checklist
 
-Use the every-task startup, continuation and completion checklist in `SALUS_CHAT_STARTUP_PROTOCOL.md` for every task and project, at entry/resumption, material blockers and closeout. Apply the PR #1373 SAL-D071/SAL-D079 completion requirement through the existing task record: whole scope and acceptance gates, original clock, next actionable authorized work, concrete required decisions, independent progress during blockers, honest status and evidence-backed closure. Keep the 24-hour process, quality, cost/value limits, explicit holds and human authority intact. Assessment work additionally uses its current controlled checklist and required guide; this does not change registered bundle files or create a new approval, automation or runtime service.
+Use the every-task startup, continuation and completion checklist in `SALUS_CHAT_STARTUP_PROTOCOL.md` for every task and project, at entry/resumption, material blockers and closeout. Apply the PR #1373 SAL-D071/SAL-D079 completion requirement through the existing task record: whole scope and acceptance gates, original clock, next actionable authorized work, concrete required decisions, independent progress during blockers, honest status and evidence-backed closure. Keep the 24-hour process, quality, cost/value limits, explicit holds and human authority intact. Assessment work additionally uses its current controlled checklist and required guide; this does not change registered bundle files or create a new approval, automation or runtime service. Across all Salus chats and projects, apply SALUS-SPEAKER-EVENT-001 to speaker work. Verify client research followed by customer and participant research before drafting any proposal. Record the 15 step dispositions through closeout. Apply SALUS-SPEAKER-LEARNING-001 at every stage. Use --speaker-event on speaker task init, reconcile and verify, including edits, outreach drafts, training materials and feedback. Review prior corrections, supply evidence and retest marked stages.
 
 ## Controlled assessment master use
 
@@ -75,3 +92,7 @@ Apply the required assessment walkthrough guide route in `SALUS_CHAT_STARTUP_PRO
 ## Charter assessment startup crosswalk
 
 Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in the Charter and its startup protocol crosswalk after governed promotion. Require the activated bundle and exact required guide, real read/applicability evidence, original clock and unchanged quality/qualification/release gates. Reuse verified unchanged assets; do not count reading as review or silently substitute an unpromoted successor.
+
+## Continuous improvement for every task [SALUS-LEARN-001]
+
+Apply SALUS-LEARN-001 and SAL-D155 at startup, verification and handoff. Use the existing assurance journal, inspect automatic feedback, correct routine issues within authority and retest. Reuse qualified lessons within scope. Keep unresolved coverage explicit and protected actions under their existing controls.

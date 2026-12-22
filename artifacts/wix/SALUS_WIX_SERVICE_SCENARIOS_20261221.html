@@ -1,0 +1,75 @@
+<script>
+(()=>{
+ if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return;
+ const link=(url,text)=>{const a=document.createElement('a');a.href=url;a.textContent=text;return a};
+ const cases=[["Hotel payroll","It’s 13:00 at a hotel. The payroll lead is out. The deputy has checked every timecard.","Who can release payroll by 14:00?","The deputy can prepare the file but can’t approve it.","Check the approval rule with two managers and confirm who can act as backup.","Business Continuity","business-continuity"],["Conference operations","A storm moves tomorrow’s conference indoors. The events lead has an updated plan on a phone. The night supervisor has yesterday’s printout.","Which plan will the evening shift use?","The update reached managers but missed the people opening the doors.","Ask both shifts to locate the current plan and explain what changed.","Training and Exercise","training-and-exercise"],["School pickup","A water main break forces early dismissal. Parents are already driving to the usual gate, which is closed.","Who tells families where to meet their children?","The school changed the pickup location before briefing the staff who verify authorized adults.","Walk through one pickup from the first message to the confirmed handoff.","Emergency Planning","emergency-planning"],["Incident response","A burst pipe closes half a clinic just as patients arrive. Two supervisors start giving different instructions.","Who takes charge until the incident lead arrives?","The plan names a lead but gives no one authority to act in the first few minutes.","Ask both supervisors to walk through the first call, the immediate safety decision and the handoff.","Incident Response","incident-response"],["Community event","A venue changes the guest entrance an hour before a fundraiser. Accessible transport is already on its way.","Can every guest still reach the event?","The new directions leave out the accessible drop-off point.","Have a host trace the accessible route and verify the directions with the transport coordinator.","Large Event OPS","large-event-ops"],["Manufacturing","A contractor arrives for an urgent repair. The manager who normally confirms the work is on a flight.","Who can verify the visit before work begins?","The work order names a company but doesn’t identify the authorized crew.","Use a known vendor contact to verify the assignment and check the backup approval process.","Security Assessments","security-assessments"],["Armed executive protection","The night before a keynote, the venue says its weapons policy may affect your executive’s armed protection team.","Who decides whether the visit can go ahead?","The host confirmed the guest list but never confirmed the protection arrangements.","Ask the protection lead and venue to verify applicable requirements and agree on an alternative before the executive travels.","Executive Protection","executive-protection"],["Duty of care","A technician misses a check-in after a late client visit. The office is closed and the travel coordinator is off duty.","Who notices and follows up tonight?","The company schedules check-ins, but nobody monitors them after hours.","Test a missed check-in with a fictional traveler. Confirm who responds, who provides backup and when to escalate.","Travel and OPS","travel-and-ops"],["Public communication","A photo of smoke near your facility is spreading online. A reporter calls before the cause is known.","Who can give a verified update now?","The spokesperson has a draft but no confirmed source for the claims in it.","Identify who verifies facts, who speaks and when the next update will be issued.","Crisis Communications","crisis-communications"],["Community shelter","A second bus arrives at a shelter just before the volunteer shift changes. The supply count is three hours old.","Who can confirm how many more people you can support?","The team counts open beds without checking staffing or supplies.","Compare the current headcount, available supplies and staffing before confirming capacity.","Mass Care","mass-care"],["Airport operations","A terminal disruption sends arrivals to a different pickup area. Ground transport has the new instructions, but passenger assistance does not.","Who confirms every team is ready before passengers move?","Each team confirmed its own assignment. No one checked the handoff between teams.","Trace one passenger’s journey from the gate to an accessible pickup and name the person responsible at each handoff.","Airport OPS","airport-ops"],["Insider threat","A supervisor asks a payroll clerk for the entire employee roster on a personal email account. The clerk is uneasy about questioning a manager.","Who can review the request confidentially?","The reporting procedure directs the clerk back to the person making the request.","Walk through how staff can pause the transfer and seek an independent review without assuming misconduct.","Insider Threat","insider-threat"]];
+ const style=document.createElement('style');style.textContent=`h1[data-hook=restricted-title]{font:300 clamp(30px,4vw,52px)/1.12 'Helvetica Neue','Segoe UI Light',Arial,sans-serif!important;color:#427799!important;text-wrap:balance}button[data-hook=restricted-button]{background:#c94f1e!important;color:white!important;border:0!important;border-radius:4px!important;font:600 17px/1.3 Arial!important;min-height:48px;padding:12px 20px!important}button[data-hook=restricted-button]:hover{background:#ae4016!important}button[data-hook=restricted-link]{color:#b1461b!important;font:16px Arial!important;min-height:44px}[data-hook=PackagePicker-wrapper] h1[data-hook=app-title],h1[data-hook=card-title],h1[data-hook=visitor-page-header__title]{font:300 clamp(30px,4vw,52px)/1.12 'Helvetica Neue','Segoe UI Light',Arial,sans-serif!important;color:#427799!important;text-wrap:balance}h2[data-hook=plan-title],h2[data-hook=plan-title] span,h2[data-hook=card-title]{font:400 clamp(22px,2.3vw,30px)/1.2 'Helvetica Neue',Arial,sans-serif!important;color:#1e242e!important}div[data-hook=plan-tagline] div,[data-hook=plan-duration]{font:16px/1.45 'Helvetica Neue',Arial,sans-serif!important;color:#1e242e!important}button[data-hook=challenge-page-cta-button],[data-hook=plan-cta-wrapper-primary] button[data-hook=plan-cta]{background:#c94f1e!important;border-color:#c94f1e!important;color:white!important;border-radius:4px!important;min-height:48px}button[data-hook=challenge-page-cta-button]:hover,[data-hook=plan-cta-wrapper-primary] button[data-hook=plan-cta]:hover{background:#ae4016!important}button[data-hook=plan-cta]{border-radius:4px!important;min-height:48px;height:auto!important;padding:12px 16px!important}button[data-hook=plan-cta],button[data-hook=plan-cta] span{font:700 19px/1.25 'Helvetica Neue',Arial,sans-serif!important}div[data-hook=plan-cta-wrapper-secondary] button[data-hook=plan-cta]{color:#b1461b!important;border-color:#b1461b!important}[data-hook=challenge-list-wrapper] a[data-hook=view-button]{background:#c94f1e!important;color:white!important;border-color:#c94f1e!important;border-radius:4px!important;min-height:48px;font:700 19px/1.25 'Helvetica Neue',Arial,sans-serif!important}[data-hook=challenge-list-wrapper] a[data-hook=view-button]:hover{background:#ae4016!important}`;document.head.append(style);
+ const plan=()=>{for(const h of document.querySelectorAll('h2[data-hook=plan-title]')){const a=h.closest('[data-hook=plan]'),n=h.querySelector('span')||h;if(n.textContent.trim()==='SalCAPA Level 1A Assessment - $1,495'&&a?.querySelector('[data-hook=price-amount]')?.textContent.trim()==='1,495'&&a.querySelector('[data-hook=price-currency]')?.textContent.trim()==='$')n.textContent='SalCAPA™ Level 1A Assessment'}};let frame;new MutationObserver(()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;plan()})}).observe(document.body,{subtree:true,childList:true});plan();
+ const key='salus.home.team.v1';
+ let current;
+ function next(){
+  let state;
+  try{state=JSON.parse(sessionStorage.getItem(key))}catch{}
+  const valid=i=>Number.isInteger(i)&&i>=0&&i<cases.length;
+  let bag=Array.isArray(state?.bag)?[...new Set(state.bag.filter(valid))]:[];
+  const last=current??state?.last;
+  bag=bag.filter(i=>i!==last);
+  if(!bag.length){
+   bag=cases.map((_,i)=>i);
+   for(let i=bag.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+   if(bag[0]===last)[bag[0],bag[1]]=[bag[1],bag[0]]
+  }
+  current=bag.shift();
+  try{sessionStorage.setItem(key,JSON.stringify({last:current,bag}))}catch{}
+ }
+ function scenario(root){
+  const panel=root.querySelector('section[aria-labelledby="readiness-title"]');
+  if(!panel||panel.hasAttribute('data-rotation')||!panel.querySelector('.feature p'))return;
+  const title=panel.querySelector('h2'),summary=panel.querySelector('summary');
+  if(!title||!summary)return;
+  panel.setAttribute('data-rotation','1');
+  const make=(tag,text,cls)=>{const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x};
+  const topic=make('div','','over'),block=make('div','','feature'),line=make('p',''),detail=make('details',''),gap=make('p',''),step=make('p',''),actions=make('div','','actions');
+  block.setAttribute('aria-live','polite');block.setAttribute('aria-atomic','true');block.append(line);
+  const service=link('/services','Explore Salus services');service.style.cssText='display:inline-block;color:#174a73;text-decoration:underline;min-height:36px';detail.append(summary,gap,step,service,make('small','If your team already has this covered, keep what works.','stop'));
+  const explore=link('/protection-advisor','Start a free review');explore.className='primary';
+  const more=make('button','Try another scenario','linkBtn');more.type='button';
+  more.style.cssText='font:inherit;color:#174a73;border:0;background:transparent;text-decoration:underline;cursor:pointer;min-height:44px;white-space:normal';
+  actions.style.flexWrap='wrap';actions.append(explore,more);
+  function draw(){const [label,story,q,g,s,name,slug]=cases[current];service.href='/services/'+slug;service.textContent='Explore '+name+' →';topic.textContent='Team decision · '+label;line.replaceChildren(story+' ',make('strong',q));gap.replaceChildren(make('strong','Fictional example. '),g);step.textContent=s;detail.open=false}
+  more.onclick=()=>{next();draw()};
+  if(current==null)next();draw();panel.replaceChildren(topic,title,block,detail,actions)
+ }
+ function update(){
+  for(const id of ['salus-public-site','ss31']){
+   const root=document.getElementById(id)?.shadowRoot;
+   if(!root)continue;const tools=root.querySelector('.tools button');if(tools&&tools.textContent==='Search & site tools')tools.textContent='Site tools';
+   if(/^\/(home)?\/?$/.test(location.pathname)){
+    if(id==='ss31'&&!document.getElementById('salus-public-site')&&!root.querySelector('#readiness-title')){
+     const intro=root.querySelector('#wix .intro');
+     if(intro){
+      const panel=document.createElement('section');
+      panel.className='inner short entry11';
+      panel.setAttribute('aria-labelledby','readiness-title');
+      panel.style.cssText='padding:20px 5%;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere';
+      panel.innerHTML='<h2 id="readiness-title">How Prepared Are You, Really?</h2><div class="feature"><p></p></div><details><summary>See one possible gap</summary></details>';
+      intro.after(panel)
+     }
+    }
+    scenario(root)
+   }
+   for(const a of root.querySelectorAll('a[href*="view=full"]')){
+    const url=new URL(a.href);
+    if(url.origin!==location.origin||url.pathname.replace(/\/$/,'')!==location.pathname.replace(/\/$/,'')||url.searchParams.get('view')!=='full'||!/^Full page(?:\s|$)/.test(a.textContent.trim()))continue;
+    if(a.closest('footer'))a.replaceWith(link('/search','Search site'));
+    else if(a.closest('.audio'))a.remove();
+    else if(id==='ss31')a.replaceWith(link('/search','Search site'));
+   }
+  }
+ }
+ let pending=false;
+ function queue(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update()})}}
+ new MutationObserver(queue).observe(document.body,{childList:true});
+ window.addEventListener('pageshow',queue);window.addEventListener('popstate',queue);queue();
+})();
+</script>

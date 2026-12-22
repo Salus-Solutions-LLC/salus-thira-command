@@ -1,0 +1,375 @@
+"""Discovery Library and Flywheel editorial records. Publication is a separate, authenticated Wix action."""
+from datetime import datetime, timezone
+from pathlib import Path
+import json, os, re, secrets, unicodedata
+from typing import Literal
+from urllib.parse import urlsplit
+
+from fastapi import HTTPException, Request, Response
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+ROOT = Path(__file__).resolve().parent
+KINDS = Literal["Video", "Photo", "Document", "Map", "Audio", "Article", "Other"]
+STAGES = {"suggestion": {"draft", "archived"}, "draft": {"review", "archived"},
+          "review": {"draft", "ready", "archived"}, "ready": {"draft", "archived"}, "archived": {"draft"}}
+SCHEMA = """CREATE TABLE IF NOT EXISTS discovery_library_revisions (
+    tenant_id INTEGER NOT NULL, topic_key TEXT NOT NULL, revision INTEGER NOT NULL,
+    name_key TEXT NOT NULL, data_json TEXT NOT NULL, author_id INTEGER NOT NULL,
+    recorded_at TEXT NOT NULL, PRIMARY KEY (tenant_id,topic_key,revision)
+)"""
+# A title remains bound to its original topic even when an earlier version is restored.
+NAMES = """CREATE TABLE IF NOT EXISTS discovery_library_names (
+    tenant_id INTEGER NOT NULL, name_key TEXT NOT NULL, topic_key TEXT NOT NULL,
+    PRIMARY KEY (tenant_id,name_key)
+)"""
+
+def normalize(s):
+    return " ".join(unicodedata.normalize("NFKC",s).split()).casefold()
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
+
+class Resource(Strict):
+    kind: KINDS
+    label: str = Field(min_length=1,max_length=135)
+    url: str = Field(min_length=8,max_length=1200)
+    description: str = Field(default="",max_length=320)
+    @field_validator("url")
+    @classmethod
+    def web_only(cls,value):
+        # No server fetch, inline frame, script schemes, authentication parameters or local destinations.
+        parts = urlsplit(value)
+        host = parts.hostname or ""
+        if (parts.scheme!="https" or not re.fullmatch(r"[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}",host)
+                or parts.netloc.lower()!=host or host.endswith((".local",".internal",".localhost"))
+                or re.search(r'[\s\\<>"\x00-\x1f]',value) or re.search(r"(?:[?&])(?:sig|token|access_token|key|code|password|auth|x-amz-signature)=",value,re.I)):
+            raise ValueError("Provide a public HTTPS link with no access tokens.")
+        return value
+
+class Topic(Strict):
+    title: str = Field(min_length=2,max_length=120)
+    category: str = Field(min_length=1,max_length=65)
+    summary: str = Field(default="",max_length=400)
+    question: str = Field(default="",max_length=260)
+    resources: list[Resource] = Field(default_factory=list,max_length=60)
+    rights: bool = False
+    accessible: bool = False
+    privacy: bool = False
+
+# Private campaign review lives beside (never inside) the publishable Topic.
+# Both staff views project one server-controlled sequence on the same revision.
+CAMPAIGN_VIEWS = {
+    "Products & services": ["Salus Insight / White Paper", "Discovery Conversation",
+                            "Selective Deep Dive", "Salus Product or Service",
+                            "Knowledge & Lessons", "Next Salus Insight / White Paper"],
+    "Discovery & podcast": ["Insight", "Discovery Conversation", "Podcast", "More Perspectives",
+                             "Research", "Knowledge", "Next Insight"],
+}
+GATES = {
+    "change": "What new information changes the question?",
+    "interest": "What shows that the audience is interested?",
+    "value": "What practical value would the next step add?",
+    "need": "What demonstrates a legitimate Protected Member need?",
+    "distinct": "What would this contribute beyond existing material?",
+    "confirmed": "Review of the five reasons",
+}
+CAMPAIGN_STEPS = {
+    # Index in each view, followed by that step's private inputs.
+    "brief": (0, 0, {
+        "audience": "Audience and decision they face",
+        "strength": "What may already work?",
+        "check": "Practical check and the evidence it would produce",
+        "limits": "What would challenge the problem or the proposed response?",
+        "basis": "Reference for two research passes, rights review and internal draft",
+    }),
+    "conversation": (1, 1, {"perspective": "Perspective, permission limits and dissent", **GATES}),
+    "format": (2, 2, {
+        "format": "Select one optional deeper treatment",
+        "reason": "Why this choice, including any review or rights limits?",
+    }),
+    "podcast": (2, 2, {
+        "permission": "Reference for guest consent, recording rights and attribution limits",
+        "access": "Reference for reviewed edit, transcript and accessible alternatives",
+        "reviewed": "Podcast review",
+    }),
+    "perspectives": (2, 3, {"views": "Additional perspectives, disagreements and limits on quoting"}),
+    "research": (2, 4, {"evidence": "Original evidence rechecked, contrary evidence and what changed"}),
+    "service": (3, 4, {
+        "service": "One relevant option, if any",
+        "scope": "Reason, exclusions and separate authority needed, or why no service is appropriate",
+    }),
+    "lessons": (4, 5, {
+        "outcome": "Observed outcome",
+        "result": "Practical result, effort and limits of the evidence",
+        "counter": "Negative evidence, unintended effects or remaining uncertainty",
+        "reuse": "Source reference, confidence, steward role and limits on reuse",
+        "comprehension_count": "Correct answers / responses to the comprehension check",
+        "voluntary_count": "Voluntary next steps / people offered a choice",
+    }),
+    "next": (5, 6, {
+        "question": "Distinct next question",
+        "review": "Responsible role and review date",
+        **GATES,
+    }),
+}
+CAMPAIGN_AGGREGATE_COUNTS = {"comprehension_count", "voluntary_count"}
+PODCAST = "Podcast / expert interview"
+CAMPAIGN_OPTIONS = {
+    "confirmed": ["All five reasons supported", "Evidence incomplete"],
+    "format": ["No deep dive", PODCAST, "Executive briefing", "Tabletop / decision exercise",
+               "Training / masterclass", "Specialized professional paper"],
+    "reviewed": ["Rights and accessibility confirmed", "Review incomplete"],
+    "service": ["No service proposed", "Protection Advisor", "Assessment", "SalINTEL™", "SalTHIRA™",
+                "SalCAPA™", "SalOPS™", "Investigation", "Protective service", "Training", "Consulting"],
+    "outcome": ["Improved", "Unchanged", "Worse", "Mixed", "Unmeasured"],
+}
+
+
+class CampaignEdit(Strict):
+    step: str = Field(min_length=1, max_length=20)
+    operation: Literal["save", "advance", "park", "resume", "new_turn"]
+    fields: dict[str, str] = Field(default_factory=dict, max_length=10)
+    reason: str = Field(default="", max_length=260)
+
+
+def initial_review(turn=1, question=""):
+    return dict(turn=turn, question=question, step="brief", notes={}, parked="", closed=False)
+
+
+def campaign_update(previous, edit):
+    state = previous or initial_review()
+    step, action = state["step"], edit.operation
+    if edit.step != step or state["closed"] != (action == "new_turn") or bool(state["parked"]) != (action == "resume"):
+        raise HTTPException(409, "Reopen the campaign and use the current review step.")
+    if (action in ("resume", "new_turn") and edit.fields) or (action == "park") != bool(edit.reason):
+        raise HTTPException(422, "Include a reason only when parking the topic.")
+    if action == "new_turn":
+        return initial_review(state["turn"] + 1, state["notes"]["next"]["question"])
+    if action == "resume":
+        return dict(state, parked="")
+    labels = CAMPAIGN_STEPS[step][2]
+    original = state["notes"].get(step, {})
+    recorded_counts = state.get("outcome_counts", {})
+    fields = {**original, **(recorded_counts if step == "lessons" else {}),
+              **{k: v.strip() for k, v in edit.fields.items()}}
+    for key, value in fields.items():
+        if (key not in labels or len(value) > 420 or
+                (key in CAMPAIGN_OPTIONS and value and value not in CAMPAIGN_OPTIONS[key])):
+            raise HTTPException(422, "Use the fields and options for this step only.")
+        if re.search(r"[^\s@]+@[^\s@]+\.[^\s@]+|\x00", value):
+            raise HTTPException(422, "Keep contact details out of the campaign review.")
+        if key in CAMPAIGN_AGGREGATE_COUNTS and value and value != "Unmeasured":
+            counts = re.fullmatch(r"([0-9]{1,7})\s*/\s*([0-9]{1,7})", value)
+            if not counts or not 0 <= int(counts[1]) <= int(counts[2]) or int(counts[2]) == 0:
+                raise HTTPException(422, "Use aggregate counts as numerator / denominator, or enter Unmeasured.")
+            fields[key] = f"{int(counts[1])} / {int(counts[2])}"
+    if re.search(r"@|\x00", edit.reason):
+        raise HTTPException(422, "Use a non-identifying reason.")
+    if action == "save" and not any(fields.values()) and not state["notes"].get(step):
+        raise HTTPException(422, "Add an observation before saving progress.")
+    notes = {**state["notes"], step: {k: v for k, v in fields.items() if k not in CAMPAIGN_AGGREGATE_COUNTS}}
+    new = dict(state, notes=notes, parked=edit.reason)
+    if step == "lessons":
+        counts = {k: v for k, v in fields.items() if k in CAMPAIGN_AGGREGATE_COUNTS and v}
+        if counts or recorded_counts:
+            new["outcome_counts"] = counts
+    if action == "advance":
+        if any(not fields.get(k) for k in labels if k not in CAMPAIGN_AGGREGATE_COUNTS):
+            raise HTTPException(422, "Complete the required fields before advancing, or park this topic.")
+        for key in ("confirmed", "reviewed"):
+            if key in labels and fields[key] != CAMPAIGN_OPTIONS[key][0]:
+                raise HTTPException(422, "Review is incomplete. Save the evidence or park the topic.")
+        if step == "next":
+            if state["question"] and normalize(fields["question"]) == normalize(state["question"]):
+                raise HTTPException(422, "Identify a distinct next question.")
+            new["closed"] = True
+        elif step == "format" and fields["format"] != PODCAST:
+            new["step"] = "perspectives"
+        else:
+            order = list(CAMPAIGN_STEPS)
+            new["step"] = order[order.index(step) + 1]
+    if new == state:
+        raise HTTPException(422, "No campaign changes to save.")
+    return new
+
+
+class Change(Strict):
+    key: str = Field(default="",max_length=80,pattern=r"^[a-z0-9-]*$")
+    revision: int = Field(ge=0)
+    action: Literal["suggestion","save","review","ready","draft","archived","restore","campaign"]
+    content: Topic | None = None
+    previous: int | None = Field(default=None,ge=0)
+    campaign: CampaignEdit | None = None
+
+def load_catalog():
+    catalog = {}
+    for t in json.loads((ROOT/"discovery_catalog.json").read_text("utf-8")):
+        key=t["key"]
+        assert key not in catalog and re.fullmatch(r"[a-z0-9-]+",key)
+        assert re.fullmatch(r"https://www\.salus\.solutions/group/[a-z0-9-]+/about",t["board"])
+        resources=[dict(kind="Video",label=t["title"],url=t["video"])] if t["video"] else []
+        resources.extend(dict(kind="Document",label=label,url=url) for label,url in t["docs"])
+        data=Topic(**{k:t[k] for k in ("title","category","summary","question")},resources=resources)
+        catalog[key]=dict(key=key,revision=0,status="public",board=t["board"],
+          live="https://www.salus.solutions/discoverylibrary-old?topic="+key+"#salus-discovery",
+          content=data.model_dump(),recorded_at="")
+    return catalog
+
+def register_discovery(core):
+    app=core.app
+    catalog=load_catalog()
+    # The source release is independent of permission to operate the Flywheel.
+    # Require an explicit deployment setting even for an already open browser.
+    def campaign_enabled():
+        return os.environ.get("SALUS_DISCOVERY_CAMPAIGN_ENABLED") == "1"
+    def require_campaign():
+        if not campaign_enabled():
+            raise HTTPException(404, "Campaign review is unavailable. Reload the library.",
+                                headers={"Cache-Control": "private, no-store"})
+    def authorized(req,write=False):
+        core.require(req,"admin")
+        core.require_sensitivity(req,"Highly Sensitive")
+        c=core.auth_context(req)
+        if (c.get("role")!="System Administrator" or c.get("auth_mode")!="oidc" or
+            c.get("clearance")!="Highly Sensitive" or not c.get("user_id") or not c.get("tenant_id")):
+            raise HTTPException(403,"This workspace requires an authorized Salus administrator.")
+        if write and (req.headers.get("sec-fetch-site")!="same-origin" or
+                      req.headers.get("content-type","").split(";")[0].lower()!="application/json"):
+            raise HTTPException(403,"Save changes directly from SalCAPA.")
+        return c
+    from salcapa_board_requests import register_boards, scoped
+    register_boards(core, authorized, catalog)
+
+    def read(conn,tid,key=None):
+        rows=conn.execute("""SELECT r.topic_key,r.revision,r.data_json,r.recorded_at FROM discovery_library_revisions r
+            WHERE r.tenant_id=? """+("AND r.topic_key=? " if key else """AND r.revision=(SELECT MAX(b.revision)
+            FROM discovery_library_revisions b WHERE b.tenant_id=r.tenant_id AND b.topic_key=r.topic_key) """)+
+            "ORDER BY r.revision DESC", (tid,key) if key else (tid,))
+        out=[]
+        for row in rows:
+            k=row["topic_key"]
+            out.append({**catalog.get(k,{}),**json.loads(row["data_json"]),"key":k,
+                        "recorded_at":row["recorded_at"],"revision":row["revision"]})
+        return out
+    def history(conn,tid,key):
+        return read(conn,tid,key)+([catalog[key]] if key in catalog else [])
+    def conflict():
+        raise HTTPException(409,"This record changed or its title is already in use. Reload the library.")
+    def editorial(row):
+        # The editorial list, history, catalog and public links never carry private notes.
+        return {k: v for k, v in row.items() if k != "campaign"}
+    @app.get("/api/admin/discovery/campaign")
+    def campaign(request:Request,response:Response,key:str,revision:int):
+        response.headers["Cache-Control"]="private, no-store"
+        ctx=authorized(request)
+        require_campaign()
+        conn=core.db()
+        try:
+            versions=history(conn,ctx["tenant_id"],key) if key else []
+            if not versions or versions[0]["revision"] != revision:
+                conflict()
+            latest=versions[0]
+            # Show one final snapshot per prior turn, including an incomplete review
+            # invalidated by an editorial change. Never merge prior checks into a new turn.
+            prior=[]
+            for newer, older in zip(versions, versions[1:]):
+                review=older.get("campaign")
+                if review and (not newer.get("campaign") or newer["campaign"]["turn"]!=review["turn"]):
+                    prior.append({"revision":older["revision"],"review":review})
+            return {"review":latest.get("campaign") or initial_review(question=latest["content"]["question"]),
+                    "steps":CAMPAIGN_STEPS, "views":CAMPAIGN_VIEWS, "options":CAMPAIGN_OPTIONS,
+                    "prior":prior}
+        finally:conn.close()
+    @app.get("/api/admin/discovery")
+    def view(request:Request,response:Response,key:str=""):
+        response.headers["Cache-Control"]="private, no-store"
+        ctx=authorized(request)
+        conn=core.db()
+        try:
+            if key:
+                revisions=history(conn,ctx["tenant_id"],key)
+                if not revisions: raise HTTPException(404,"Unknown topic.")
+                return {"history":[editorial(row) for row in revisions]}
+            records=dict(catalog)
+            for row in read(conn,ctx["tenant_id"]):records[row["key"]]=row
+            result={"topics":[editorial(row) for row in records.values()]}
+            if scoped(ctx):
+                result["board_requests_enabled"] = True
+            if campaign_enabled():
+                result["campaign_enabled"]=True
+            return result
+        finally:conn.close()
+    @app.post("/api/admin/discovery")
+    def change(p:Change,request:Request,response:Response):
+        response.headers["Cache-Control"]="private, no-store"
+        ctx=authorized(request,True)
+        if p.action=="campaign" or p.campaign is not None:
+            require_campaign()
+        tid=ctx["tenant_id"]
+        conn=core.db()
+        try:
+            if getattr(conn,"backend","")!="postgres":conn.execute("BEGIN IMMEDIATE")
+            key=p.key or ("topic-"+secrets.token_hex(12))
+            versions=history(conn,tid,key)
+            latest=versions[0] if versions else None
+            if (p.key and not latest) or p.revision!=(latest["revision"] if latest else 0):conflict()
+            status=latest["status"] if latest else ""
+            # While disabled, leave prior reviews only in their immutable revisions.
+            campaign=latest.get("campaign") if latest and campaign_enabled() else None
+            if (p.action=="campaign") != bool(p.campaign):
+                raise HTTPException(422,"Keep the private campaign review separate from editorial work.")
+            if p.action=="campaign":
+                if not latest or status=="archived" or p.content or p.previous is not None:
+                    raise HTTPException(422,"Select one existing, active topic for a private review.")
+                data=latest["content"]
+                campaign=campaign_update(campaign or initial_review(question=data["question"]), p.campaign)
+            elif p.action in ("save","suggestion"):
+                if not p.content or p.previous is not None or (p.action=="suggestion" and latest) or status=="archived":
+                    raise HTTPException(422,"Save an editable topic or record a new suggestion.")
+                data=p.content.model_dump()
+                status="suggestion" if p.action=="suggestion" else "draft"
+                links=[x["url"] for x in data["resources"]]
+                if len(set(links))!=len(links):raise HTTPException(422,"That resource already exists.")
+                if latest and data==latest["content"] and status==latest["status"]:
+                    raise HTTPException(422,"No change to save.")
+            elif p.action=="restore":
+                previous=next((x for x in versions[1:] if x["revision"]==p.previous),None)
+                if p.content or not previous:raise HTTPException(422,"Select a saved revision.")
+                data=dict(previous["content"])
+                status="draft"
+                data.update(rights=False,accessible=False,privacy=False)
+            else:
+                if p.content or p.previous is not None or p.action not in STAGES.get(status,set()):
+                    raise HTTPException(409,"Refresh the topic before changing its review stage.")
+                data=latest["content"]
+                status=p.action
+                if status in ("review","ready") and (not data["summary"] or not data["question"] or
+                        not all(data.get(k) for k in ("rights","accessible","privacy")) or
+                        any(not item["description"] for item in data["resources"] if item["kind"] in ("Photo","Map","Audio"))):
+                    raise HTTPException(422,"Complete the summary, discussion question, media descriptions and all three checks first.")
+            name=normalize(data["title"])
+            # A changed editorial basis invalidates any prior review. Never restore private
+            # approval evidence into a different draft. Earlier revisions remain immutable.
+            record=dict(content=data,status=status)
+            if campaign and p.action!="restore" and latest["content"]==data:
+                record["campaign"]=campaign
+            if any(k!=key and normalize(v["content"]["title"])==name for k,v in catalog.items()):conflict()
+            conn.execute("""INSERT INTO discovery_library_names (tenant_id,name_key,topic_key) VALUES (?,?,?)
+                       ON CONFLICT(tenant_id,name_key) DO NOTHING""",(tid,name,key))
+            if conn.execute("SELECT topic_key FROM discovery_library_names WHERE tenant_id=? AND name_key=?",(tid,name)).fetchone()[0]!=key:conflict()
+            rev=p.revision+1
+            now=datetime.now(timezone.utc).isoformat(timespec="seconds")
+            result=conn.execute("""INSERT INTO discovery_library_revisions
+                (tenant_id,topic_key,revision,name_key,data_json,author_id,recorded_at) VALUES (?,?,?,?,?,?,?)
+                ON CONFLICT(tenant_id,topic_key,revision) DO NOTHING""",
+                (tid,key,rev,name,json.dumps(record,ensure_ascii=False),ctx["user_id"],now))
+            if result.rowcount!=1:conflict()
+            audit_action=p.action+("_"+p.campaign.operation if p.campaign else "")
+            core.audit(conn,"DISCOVERY_"+audit_action.upper(),"discovery_topic",None,
+                "topic="+key+" revision="+str(rev),core.actor(request),tenant_override=tid)
+            conn.commit()
+            return {"key":key,"revision":rev,"status":status}
+        except Exception:
+            conn.rollback()
+            raise
+        finally:conn.close()

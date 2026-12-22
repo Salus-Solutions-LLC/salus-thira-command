@@ -183,7 +183,11 @@ def test_consent_claim_and_prospect_deletion(tmp_path):
         claim={'claim_code':handoff['claim_code'],'confirm_requested_boundary':True}
         other_member=TestClient(app.app,cookies={'salus_session':'other-member-cookie'})
         assert other_member.post(f'/api/assessments/{assessment_id}/advisor-package-handoff',json=claim).status_code==403
+        # A valid claim and membership alone do not grant assessment access.
+        assert member.post(f'/api/assessments/{assessment_id}/advisor-package-handoff',json=claim).status_code==403
         conn=app.db()
+        conn.execute('INSERT INTO assessment_access(user_id,assessment_id,created_at) VALUES(?,?,?)',
+                     (user_id,assessment_id,app.now()))
         conn.execute('UPDATE advisor_package_handoffs SET claim_expires_at=? WHERE handoff_key=?',
           ('2000-01-01T00:00:00Z',handoff['handoff_key']))
         conn.commit();conn.close()

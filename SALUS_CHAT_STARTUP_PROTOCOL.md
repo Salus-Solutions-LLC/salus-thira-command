@@ -1,5 +1,24 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Preparedness education and business development [SALUS-PREPAREDNESS-EDU-001]
+
+For applicable work, check the audience, decision, existing evidence, offer authority, protected information, prior lessons and current holds. Respect the Knowledge & Discovery pause and any separate release owner. At handoff distinguish drafted, reviewed, authorized, delivered and demonstrated outcomes. Carry open questions and reuse limits forward.
+
+## Wix and SalCAPA™ style checks [SALUS-WIX-STYLE-001]
+
+At intake, identify the approved Wix counterpart, registered version, affected views, roles and prior lessons for every request and edit. Carry them through handoffs. Follow the Charter's visual checks before release and after publication. At closeout, require desktop and mobile evidence or a documented reason for no visible impact. Preserve unresolved differences and the original deadline.
+
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+At startup, review the private register and confirm the active owner, predecessor, holds, pin status and original SAL-D155 clock. At handoff and closeout, test retrieval and reuse from the receiving chat before considering an archive. Preserve every pinned chat and protect unknown pin states. Recheck live status and record the outcome and restoration evidence under the Charter.
+
+## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+At startup and resumption check the current Charter, scope, last alignment decision, relevant new guidance and previously open actions. Assign affected portfolio rows from SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record the essential task, source version, owner, deadline and discipline and material exposure in the existing task record. For unchanged work reference current evidence and verify it still applies. Use Countershift only for identified cyber dependencies. Separate mixed work. For no cyber link record one reason and skip the themes. For uncertain links assign a follow-up without claiming coverage. Do not reopen held projects.
+
+At change, handoff and closeout use SALUS_DECISION_RECORD_WORKSHEET.md. Reconcile related product versions, staff and customer materials, provider dependencies and operational proof. Carry open gaps, contrary evidence, dates and next owner forward. Verify both outcomes before claiming success. Preserve the original clock, acceptance gates and SAL-D155 lesson.
+
+
 ## Protected Member specificity and authorized product use [SALUS-MEMBER-SPECIFIC-USE-001]
 
 At startup for an assessment, plan or training program, record the named Protected Member, purchased scope, evidence needed to tailor the product and material gaps. At the applicable review, trace how verified Member circumstances shape findings, procedures or training objectives. Before release of any customer-specific product, verify the exact edition in every released format carries the approved customer-use notice and that its recipient scope agrees with the governing terms. Record both results in the existing task or release record and retain the original clock and release authorities.
@@ -17,7 +36,7 @@ Required for every Salus task and project, including brief replies, status check
 - [ ] Recover the whole authorized objective, original instruction, existing task identity, open queue and last verified action. Identify whether the current step is a stage or the whole project; a supporting task does not replace the requested deliverable.
 - [ ] Confirm included and excluded scope, exact outputs, applicable acceptance criteria, dependencies and accountable roles. Retain prior versions and authorized scope changes; do not reduce the objective silently to make it appear complete.
 - [ ] Retain the original acceptance time and deadline, 24 elapsed hours later or any shorter applicable deadline. Count waits, technical failures, interruptions and handoffs; do not reset the clock on resumption. Record capacity, elapsed state and any existing or foreseeable breach.
-- [ ] Read the five controlling records and inspect applicable approved artifacts. Reconcile current authority, source/rights/access boundaries, qualification and professional-review needs. Apply the standing model reminder and record its actual evidence; no automatic-switch claim or acknowledgement gate.
+- [ ] Read the five controlling records and inspect applicable approved artifacts. Reconcile current authority, source/rights/access boundaries, qualification and professional-review needs. Apply the standing model reminder and record its actual evidence; no automatic-switch claim or acknowledgement gate. For every Salus chat and project, screen for SALUS-SPEAKER-EVENT-001. For speaker work, apply the Charter’s 15 steps. Record client research first and customer and participant research second before proposal drafting. At resumption and handoff verify the evidence and carry forward unfinished steps. Apply SALUS-SPEAKER-LEARNING-001 at every stage. Use --speaker-event on speaker task init, reconcile and verify, including edits, outreach drafts, training materials and feedback. Review prior corrections, supply evidence and retest marked stages.
 - [ ] Preserve explicit stop/pause instructions and actual access, reader, sending, operations, spending and protected-action limits. Reuse approvals only within their exact scope; a general completion direction does not grant a missing permission or resume paused work.
 - [ ] Plan the required quality evidence, including eight actual substantive reviews, a separate terminal editorial/format pass and task-specific acceptance. Keep source consideration, consequential qualification, exact-artifact validation and human release separate. Unperformed reviews and approvals stay pending.
 - [ ] Identify the next useful authorized action, expected material benefit, proportionate effort and stop condition. Reuse unchanged verified evidence, batch related work and apply the existing cost/value controls.
@@ -36,7 +55,7 @@ Required for every Salus task and project, including brief replies, status check
 - [ ] Keep source qualification, artifact acceptance, deployment, owner approval, permission to send, actual issue and recipient acknowledgement distinct. State the actual scope and limits of tests, rendered review and other proof; no blanket enforcement or capability claim from this checklist.
 - [ ] Retain the exact completed/open dispositions, versions, evidence, accountable roles and next authorized action in the same task record and handoff. Capture applicable lessons with provenance and measure reuse. A blocked mandatory item remains open, not erased by a handoff or checklist tick.
 
-For assessment work, also follow the activated controlled bundle 1.3, registered required guide and `templates/ASSESSMENT_STARTUP_CHECKLIST.md` under the current Charter. Preserve the six-step method, five mission areas, capability screens, source/qualification gates, one integrated SalCAPA client report, internal analytical records and single financial worksheet. This common checklist supplements that assessment route without changing its registered files or relaxing its quality controls. Other tasks retain their own applicable methods and deliverables; they do not acquire an assessment scope merely by using this checklist.
+For assessment work, also follow controlled bundle 1.3 until approved bundle 1.4 is promoted and activated, then use the verified active successor, registered required guide and `templates/ASSESSMENT_STARTUP_CHECKLIST.md` under the current Charter. Preserve the six-step method, five mission areas, capability screens, source/qualification gates, one integrated SalCAPA client report, internal analytical records and single financial worksheet. This common checklist supplements that assessment route without changing its registered files or relaxing its quality controls. Other tasks retain their own applicable methods and deliverables; they do not acquire an assessment scope merely by using this checklist.
 
 ## Controlled Word template selection
 
@@ -50,6 +69,14 @@ For an assessment or material reassessment, use `templates/ASSESSMENT_STARTUP_CH
 Use `proposals/assessment_delivery_templates/build_candidates.py` and its `proposals/assessment_delivery_templates/artifact.md` contract for the integrated client template plus internal SalINTEL/SalTHIRA/SalOPS working templates. Preserve authorized level/band and sequential prerequisites, five mission areas, six steps, 32 capability dispositions, qualified uses, one financial worksheet and current formatting. The previous level-band builder is historical-reference-only. This rollout remains a candidate until exact-revision promotion and binary adoption; it does not change application generators, issued reports, reader state or deployment. Existing startup obligations remain; packaging contradictions defer to SAL-D154.
 
 
+
+## Research learning checklist [SALUS-RESEARCH-LEARNING-001]
+
+Check authority and holds first, including SALUS-KD-AUTO-LEARN-001. For every authorized Library or research task, perform these checks without waiting for a prompt. Inspect SALUS-LEARN-001 journal feedback in the same task record and preserve the original deadline and holds.
+
+- [ ] At entry or resumption, recover the last verified evidence, open gaps and applicable approved lessons. Record their application or exclusion.
+- [ ] During work, capture corrections, failures, contrary evidence and feedback. Trace affected outputs, test permitted improvements and record results or the reason a test remains open.
+- [ ] At handoff or closeout, record the decision, evidence, fallback, owner and next verification under the research capture standard. Carry forward unresolved items and recheck the outcome at next use. Record unavailable automation and perform the check within authority.
 
 ## Every-task lessons and 24-hour delivery [SAL-D155]
 
@@ -378,3 +405,23 @@ For every future Salus assessment, read the current registered Salus 24 Hour Ass
 ## Charter requirement for controlled assessment startup
 
 Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in `SALUS_PROGRAM_CHARTER.md` for every future Salus assessment after its governed promotion. Use activated bundle 1.3 and its required registered Salus 24 Hour Assessment Guide v1.0 unless a later controlled successor has separately completed approval/promotion/activation. Preserve actual guide-reading evidence, the original 24-hour clock, prerequisite/source/quality controls and all human release and reader holds. Bundle 1.3 is already promoted by PR #1350 and locally active; this explicit Charter crosswalk does not require regeneration or reactivation. One integrated SalCAPA client report is delivered; SalINTEL, SalTHIRA and SalOPS remain internal analytical records.
+
+
+## Knowledge & Discovery pause and automatic learning [SALUS-KD-AUTO-LEARN-001]
+
+**Verify every weekly run [SALUS-LIBRARY-VERIFY-001].** Check that the existing 09:00 Central search and 11:00 Monday verifier are active and point to the intended chat. Match the scheduled week to the last verified checkpoint and actual search evidence. Check every required discipline and jurisdiction, read back merged additions and total, and verify delivery of outstanding gaps and next steps to Marc. Flag missed runs and unverified results. Preserve recurring verification after pending checks and keep unrelated holds in force.
+
+**Weekly Library exception [SALUS-LIBRARY-EXEMPT-001].** Read the controlling records first. For the five authorized Library functions, verify the existing weekly task, scope and last checkpoint. Continue the exempt work during the pause without waiting for rollout acceptance. Separate mixed requests and defer the nonexempt portions. Use the existing discovery log to show each function performed or blocked, actual coverage, unresolved work, counts and next proof. Escalate any missed run, disabled schedule, scope drift or conflicting instruction. Do not create another schedule or monitor rollout completion.
+
+For all other program entry or proposed resumption, read the Charter requirement `SALUS-KD-AUTO-LEARN-001`, the current handoff and the actual SalCAPA rollout acceptance record. Preserve the explicit pause until verified rollout completion or Marc's explicit restart; do not infer either from a documentation request or partial rollout. Do not enable follow-ups or monitoring through this requirement. After authorized resumption, apply the learning loop across every component, reuse existing governed records and test actual improvement. Keep evidence capture, candidate qualification, approved change, implementation, deployment and verified outcome distinct. Retain privacy, rights, costs, version/rollback history and consequential human-review gates.
+
+
+## Automatic learning at startup and handoff [SALUS-LEARN-001]
+
+Consult SAL-D155 and SALUS-LEARN-001 in the current Charter. Reuse the existing private task and journal. Check the latest applicable approved lesson, its evidence and limitations before work. Run the assurance verifier at progress, handoff and closeout. Inspect the latest journal learning entry, test the correction and record its outcome. If the runtime or record is unavailable, record the exception, responsible owner and resumption condition. Verify cross-project reuse from the receiving record.
+
+## Automatic prevention checks during Salus work (SAL-D025 and SAL-D155)
+
+Use the existing task checker at entry, resumption, research entry, verification and handoff. Read the prevention priorities first and apply every relevant control. Document actual use or reasoned exclusion in the same task record. For assessments use the existing lessons_reuse fields in the controlled startup record. Preserve the original clock, evidence, independent reviews, protected holds and release decisions.
+
+Record material user corrections, successes and proposed improvements as task-bound feedback with supporting evidence. On the next relevant use, record the observed result, including any contrary evidence. An unmeasured effect stays open. Follow `docs/charter-task-compliance.md` for restricted reuse, fresh retest proof and transfer limits. Keep cross-task history off wherever the authorized boundary is uncertain.

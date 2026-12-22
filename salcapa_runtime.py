@@ -31,12 +31,15 @@ from salcapa_m365_intake import register_m365_intake
 from salcapa_m365_material_ingestion import register_m365_material_ingestion
 from salcapa_m365_source_change import register_m365_source_change_control
 from salcapa_knowledge_promotion import register_knowledge_promotion
-from salcapa_knowledge_consideration import register_knowledge_consideration
+from salcapa_knowledge_review import register_knowledge_consideration
 from salintel_material_index import register_salintel_material_index
 from salthira_material_evidence_routing import register_salthira_material_evidence_routing
 from salcapa_demo_fixtures import register_demo_fixture_contract
 from salcapa_demo_evaluator import register_demo_evaluator
 from mission_map import register_mission_map
+from salcapa_discovery import register_discovery
+from salcapa_programs import register_programs
+from salcapa_feeds import register_feeds
 from salcapa_analytical_actions import register_analytical_actions
 try:
     from salops_plan_assembly import register_salops_plan_assembly
@@ -83,9 +86,12 @@ register_salthira_material_evidence_routing(core.app, core.__dict__)
 register_demo_fixture_contract(core)
 register_demo_evaluator(core)
 register_mission_map(core.app, core.__dict__)
+register_discovery(core)
+register_programs(core)
+register_feeds(core)
 register_analytical_actions(core.app, core.__dict__)
 
-SALCAPA_RELEASE_VERSION = "3.284"
+SALCAPA_RELEASE_VERSION = "3.302"
 core.app.state.salcapa_release_version = SALCAPA_RELEASE_VERSION
 
 _base_production_readiness = core.production_readiness
@@ -111,13 +117,12 @@ core.production_readiness = _production_readiness_with_knowledge_processor
 _base_protective_readiness_summary = core._protective_readiness_summary
 
 
-def _salcapa_operating_model_summary(conn, assessment_ids: list[int], tenant: int):
+def _salcapa_operating_model_summary(conn, assessment_ids: list[int], tenant: int, *, visible_threads=None):
     """Present the approved functional architecture without assigning human authority to software."""
-    result = _base_protective_readiness_summary(conn, assessment_ids, tenant)
+    result = _base_protective_readiness_summary(
+        conn, assessment_ids, tenant, visible_threads=visible_threads
+    )
     trace = result["trace"]
-    coordination_count = int(conn.execute(
-        "SELECT COUNT(*) c FROM cop_coordination_threads WHERE tenant_id=?", (tenant,)
-    ).fetchone()["c"])
     result["promise"] = (
         "See with qualified intelligence. Decide with an assessed risk picture. "
         "Coordinate people, information, decisions, and action. Act through protective capability."
@@ -130,7 +135,7 @@ def _salcapa_operating_model_summary(conn, assessment_ids: list[int], tenant: in
          "count": trace["prioritized_improvements"] + trace["executive_decisions"],
          "description": "Orange: authorized people evaluate risk and priorities and decide what should happen."},
         {"key": "coordinate", "label": "Coordinate — SalCAPA™",
-         "count": coordination_count,
+         "count": trace["coordination_threads"],
          "description": "Yellow: people, authority, resources, dependencies, and timing are being aligned."},
         {"key": "act", "label": "Act — SalOPS™",
          "count": trace["authorized_actions"],

@@ -24,6 +24,11 @@ _research_module = importlib.util.module_from_spec(_research_spec)
 _research_spec.loader.exec_module(_research_module)
 check_research_entry = _research_module.check_research_entry
 
+_learning_spec = importlib.util.spec_from_file_location(
+    'charter_task_learning', Path(__file__).with_name('charter_task_learning.py'))
+learning = importlib.util.module_from_spec(_learning_spec)
+_learning_spec.loader.exec_module(learning)
+
 VERSION = 1
 MIN_SUBSTANTIVE_PASSES = 8
 ANALYTICAL_LENSES = {'assumptions', 'methodologies', 'evidence_and_consequences', 'recommendations'}
@@ -45,6 +50,105 @@ def fingerprint(value):
 
 def load(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+REPOSITORY_REGISTER = 'governance/charter_task_requirements_register.json'
+REGISTER_STORAGE = 'salus-section-table-v1'
+_HEADER_KEYS = {'schema_version', 'roots', 'sources', 'references', 'coverage_rule',
+                'newline_rule', 'register_sha256'}
+
+
+def _index_bytes(catalog):
+    """Factor repeated source and heading pairs without changing logical records."""
+    sections, rows = {}, []
+    for u in catalog['units']:
+        key = (u['source'], u['section'])
+        section = sections.setdefault(key, len(sections))
+        rows.append([u['id'], section, u['line'], u['text_sha256'], u['decision_ids']])
+    header = {k: v for k, v in catalog.items() if k != 'units'}
+
+    def compact(value):
+        return json.dumps(value, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+    def lines(values):
+        return '[\n' + ',\n'.join(compact(v) for v in values) + '\n]'
+
+    return ('{\n"storage":' + compact(REGISTER_STORAGE) + ',\n"header":' + compact(header)
+            + ',\n"sections":' + lines(sections) + ',\n"rows":' + lines(rows) + '\n}\n').encode()
+
+
+def _unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError('duplicate register key')
+    return result
+
+
+def load_register(path):
+    """Decode the full v1 catalog or its lossless repository representation.
+
+    Callers still independently compare the complete result to register(root).
+    """
+    raw = Path(path).read_bytes()
+    doc = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=_unique_keys)
+    if not isinstance(doc, dict):
+        raise ValueError('invalid register')
+    if 'storage' in doc:
+        if set(doc) != {'storage', 'header', 'sections', 'rows'} or doc['storage'] != REGISTER_STORAGE:
+            raise ValueError('unsupported register storage')
+        fields, sections, rows = doc['header'], doc['sections'], doc['rows']
+        if (not isinstance(fields, dict) or set(fields) != _HEADER_KEYS
+                or not isinstance(fields['references'], list)
+                or any(not isinstance(r, dict) or set(r) != {'reference', 'cited_by', 'state'}
+                       for r in fields['references'])
+                or not isinstance(sections, list) or not isinstance(rows, list)
+                or any(not isinstance(s, list) or len(s) != 2 or
+                       not all(isinstance(v, str) for v in s) for s in sections)):
+            raise ValueError('invalid register tables')
+        units = []
+        for row in rows:
+            if not isinstance(row, list) or len(row) != 5:
+                raise ValueError('invalid register row')
+            uid, idx, number, digest, decisions = row
+            if type(idx) is not int or not 0 <= idx < len(sections):
+                raise ValueError('unknown register section')
+            name, section = sections[idx]
+            units.append(dict(id=uid, source=name, line=number, section=section,
+                              text_sha256=digest, decision_ids=decisions))
+        # Preserve the legacy export field order, including the references.
+        refs = [dict(reference=r['reference'], cited_by=r['cited_by'], state=r['state'])
+                for r in fields['references']]
+        doc = dict(schema_version=fields['schema_version'], roots=fields['roots'],
+                   sources=fields['sources'], units=units, references=refs,
+                   coverage_rule=fields['coverage_rule'], newline_rule=fields['newline_rule'],
+                   register_sha256=fields['register_sha256'])
+        if raw.replace(b'\r\n', b'\n') != _index_bytes(doc):
+            raise ValueError('noncanonical register storage')
+    if (set(doc) != _HEADER_KEYS | {'units'}
+            or type(doc.get('schema_version')) is not int or doc['schema_version'] != VERSION
+            or not isinstance(doc.get('units'), list)
+            or not isinstance(doc.get('sources'), dict)
+            or doc.get('register_sha256') != fingerprint(
+                {k: v for k, v in doc.items() if k != 'register_sha256'})):
+        raise ValueError('invalid logical register fingerprint')
+    last, seen = None, set()
+    for row in doc['units']:
+        if (not isinstance(row, dict)
+                or set(row) != {'id', 'source', 'line', 'section', 'text_sha256', 'decision_ids'}
+                or not isinstance(row['id'], str) or not re.fullmatch(r'REQ-[0-9a-f]{24}', row['id'])
+                or not isinstance(row['section'], str) or not isinstance(row['text_sha256'], str)
+                or not re.fullmatch(r'[0-9a-f]{64}', row['text_sha256'])
+                or not isinstance(row['decision_ids'], list)
+                or any(not isinstance(v, str) or not re.fullmatch(r'SAL-D\d{3}', v)
+                       for v in row['decision_ids'])
+                or row['decision_ids'] != sorted(set(row['decision_ids']))
+                or row['id'] in seen or not isinstance(row.get('source'), str)
+                or row['source'] not in doc['sources'] or type(row.get('line')) is not int
+                or row['line'] < 1 or (last and (row['source'], row['line']) <= last)):
+            raise ValueError('invalid register unit order or identity')
+        last = (row['source'], row['line'])
+        seen.add(row['id'])
+    return doc
 
 
 def confined(root, relative):
@@ -118,12 +222,149 @@ def register(root):
     return result
 
 
-def new_task(catalog, task_id, objective, task_type='unclassified'):
+# SALUS-SPEAKER-LEARNING-001. Only fixed prompts and stage numbers can transfer.
+SPEAKER_STEPS = (
+    'Identify the host, buyer and their mandate from dated sources.',
+    'Verify who benefits, their jobs and needs. Write for the customer if the host is an intermediary.',
+    'Recheck local risks, dependencies and assumptions.',
+    'Separate confirmed needs from gaps in public information.',
+    'Match services and available expertise to each need.',
+    'Explain the service through a familiar civilian decision.',
+    'State what improves for the participants and the host.',
+    'Use a fictional scenario relevant to the people in the room.',
+    'Test a decision and an observable handoff under changed conditions.',
+    'Specify the capability, priority, timeline and success measure per topic.',
+    'Give participants a tool and a date to try it.',
+    'Separate optional services from authorized work.',
+    'Verify research precedes drafting. Match service labels and titles in every list.',
+    'Check every page, slide, note, exercise, contact and recipient-facing draft together.',
+    'Record feedback, results, limitations and a next test. Keep distribution separately authorized.',
+)
+
+
+SPEAKER_RETESTS = (
+    'Compare the invitation with current host materials. Flag changed priorities.',
+    'Read the opening and closing as an attendee. Verify who receives each service.',
+    'Test the scenario against a different local condition or resource limit.',
+    'Find a counterexample to the claimed gap and revise unsupported claims.',
+    'Check each service and proposed speaker against current approved offerings.',
+    'Have a civilian reader describe the decision in their own words.',
+    'Ask what each audience can do differently after this session.',
+    'Check the scenario for identifiable details and unsupported assumptions.',
+    'Remove the usual decision maker and verify the backup accepts the task.',
+    'Measure performance against the promised time and capability for every topic.',
+    'Try the takeaway without facilitator guidance and record any missing step.',
+    'Check that separate services, charges and approvals are clear.',
+    'Compare the brief, proposal, service labels and outreach draft for audience drift.',
+    'Render again and compare every changed page, reference, slide and timing cue.',
+    'Compare this outcome with prior feedback and document any recurring defect.',
+)
+
+
+
+def speaker_scope(task):
+    return 'speaker_learning' in task or bool(re.search(
+        r'\b(speaker[- ](?:event|proposal|session|engagement)s?|speaking engagement[s]?|'
+        r'lunch[- ](?:and|n)[- ]learn[s]?|tabletop exercise[s]?)\b',
+        str(task.get('objective', '')), flags=re.I))
+
+
+def speaker_path(task_path):
+    # One authorized private task directory is one reuse boundary.
+    path = task_path.resolve().parent / '.salus-speaker-learning-v1'
+    if path.is_symlink() or path.resolve() != path:
+        raise ValueError('unsafe speaker history')
+    return path
+
+
+def speaker_priorities(task_path):
+    path = speaker_path(task_path)
+    if not path.exists():
+        return set()
+    if not path.is_dir():
+        raise ValueError('invalid speaker history')
+    priorities = set()
+    for item in path.glob('*.json'):
+        if item.is_symlink() or not item.is_file() or item.stat().st_size > 1024:
+            raise ValueError('unsafe speaker signal')
+        stages = load(item)
+        if (not isinstance(stages, list) or not stages or
+                any(type(i) is not int or not 1 <= i <= len(SPEAKER_STEPS) for i in stages)
+                or stages != sorted(set(stages)) or item.stem != fingerprint(stages)):
+            raise ValueError('invalid speaker signal')
+        priorities.update(stages)
+    return priorities
+
+
+def prepare_speaker(task, path, explicit=False):
+    if not (explicit or speaker_scope(task)):
+        return task
+    prior = speaker_priorities(path)
+    if not isinstance(task.get('speaker_learning', {}), dict):
+        raise ValueError('invalid speaker steps')
+    rows = task.setdefault('speaker_learning', {})
+    for i, prompt in enumerate(SPEAKER_STEPS, 1):
+        row = rows.setdefault(str(i), {'outcome': 'pending', 'reason': '', 'evidence': []})
+        if not isinstance(row, dict):
+            raise ValueError('invalid speaker step')
+        if row.get('check', prompt) != prompt:
+            raise ValueError('speaker check changed')
+        row['check'] = prompt
+        if i in prior:
+            row['retest'] = SPEAKER_RETESTS[i-1]
+            row.setdefault('retest_evidence', [])
+    return task
+
+
+def speaker_checks(task, proof):
+    if not speaker_scope(task):
+        return set()
+    rows = task.get('speaker_learning')
+    if not isinstance(rows, dict) or set(rows) != set(map(str, range(1, 16))):
+        return {'SPEAKER_STEPS_MISSING'}
+    errors = set()
+    for i, prompt in enumerate(SPEAKER_STEPS, 1):
+        row = rows[str(i)]
+        if (not isinstance(row, dict) or row.get('check') != prompt or
+                row.get('outcome') not in ('confirmed', 'corrected', 'not_applicable') or
+                not isinstance(row.get('reason'), str) or not row['reason'].strip() or
+                not proof(row.get('evidence'))):
+            errors.add('SPEAKER_STEP_UNVERIFIED_%02d' % i)
+            continue
+        if row['outcome'] == 'not_applicable':
+            if i == 15 or (i in (1, 2) and (not isinstance(rows['13'], dict) or rows['13'].get('outcome') != 'not_applicable')):
+                errors.add('SPEAKER_REQUIRED_STEP_%02d' % i)
+        elif ('retest_evidence' in row or row['outcome'] == 'corrected') and not proof(row.get('retest_evidence')):
+            errors.add('SPEAKER_RETEST_MISSING_%02d' % i)
+    return errors
+
+
+def record_speaker_signal(task, path, result):
+    # Called only after the journal and receipt are saved. No task text or identity.
+    if result['result'] != 'verified_record' or not speaker_scope(task):
+        return
+    stages = sorted(int(i) for i, row in task['speaker_learning'].items()
+                    if row['outcome'] == 'corrected')
+    if stages:
+        target = speaker_path(path) / (fingerprint(stages) + '.json')
+        try:
+            save(target, stages, exclusive=True)
+        except FileExistsError:
+            if target.is_symlink() or load(target) != stages:
+                raise ValueError('speaker signal conflict')
+
+
+def new_task(catalog, task_id, objective, task_type='unclassified', *, priorities=(),
+             learning_functions=()):
     if not task_id.strip() or not objective.strip():
         raise ValueError('task identity and objective required')
+    functions = learning.function_ids(learning_functions)
     return {'schema_version': VERSION, 'task_id': task_id, 'objective': objective,
+            'learning_functions': functions,
+            'prevention': learning.plan(catalog, priorities, functions), 'feedback': [],
             'task_type': task_type, 'started_at': datetime.now(timezone.utc).isoformat(),
             **({'assessment_research': {}} if task_type == 'assessment' else {}),
+            'prevention_review': prevention_review(catalog),
             'model_reminder': {}, 'analytical_review': {}, 'review_passes': [],
             'register_sha256': catalog['register_sha256'],
             'scope': {'authorization': '', 'boundary': '', 'limitations': []},
@@ -314,6 +555,12 @@ def entry_bindings(task, verified):
     }
 
 
+def prevention(task, catalog):
+    current = task.get('prevention', {})
+    priorities = current.get('priority', []) if current.get('authority') == catalog['register_sha256'] else []
+    return learning.plan(catalog, priorities, task.get('learning_functions', []))
+
+
 def make_entry_checkpoint(root, catalog, task, evidence_root, now=None):
     now = now or datetime.now(timezone.utc)
     _, verified, errors = read_evidence(task, evidence_root)
@@ -330,6 +577,7 @@ def make_entry_checkpoint(root, catalog, task, evidence_root, now=None):
             recommendations.get('state') == 'reviewed'):
         errors.add('ENTRY_AFTER_SUBSTANTIVE_ASSESSMENT')
     return {'kind': 'assessment_research_entry', 'task_id': task.get('task_id'),
+            'prevention': prevention(task, catalog),
             'checked_at': now.isoformat(), 'register_sha256': catalog.get('register_sha256'),
             'task_sha256': fingerprint(task), 'result': 'entry_verified' if not errors else 'candidate_only',
             'errors': sorted(errors), 'prior_evidence_sha256': sorted({fingerprint(raw) for raw in verified.values()}),
@@ -391,6 +639,7 @@ def check(root, catalog, task, evidence_root, now=None, *, journal_path=None):
     errors.update(proof_errors)
     def proof(ids):
         return isinstance(ids, list) and bool(ids) and all(isinstance(i, str) and i in verified for i in ids)
+    errors.update(speaker_checks(task, proof))
     review_errors, review_counts = review_pass_checks(task, verified)
     errors.update(review_errors)
     # A reminder is evidence of a request, never evidence of a model switch.
@@ -506,6 +755,12 @@ def check(root, catalog, task, evidence_root, now=None, *, journal_path=None):
             continue
         if not proof([item.get('evidence')]) or not item.get('claim') or not proof(item.get('verification_evidence')):
             fail('OUTPUT_VERIFICATION_MISSING')
+        if 'delivery_copy' in item and (not proof([item['delivery_copy'], item.get('evidence')])
+                or item['delivery_copy'] == item['evidence']
+                or confined(evidence_root, evidence[item['delivery_copy']]['path']).samefile(
+                    confined(evidence_root, evidence[item['evidence']]['path']))
+                or verified[item['delivery_copy']] != verified[item['evidence']]):
+            fail('DELIVERY_COPY_NOT_IDENTICAL')
         if item.get('format') in {'docx', 'pdf', 'pptx'}:
             try:
                 qa = json.loads(verified[item['page_review']])
@@ -526,7 +781,32 @@ def check(root, catalog, task, evidence_root, now=None, *, journal_path=None):
             or not proof(c.get('evidence')) for c in corrections):
         fail('CORRECTIVE_ACTION_PROOF_INVALID')
         corrections = []
+    observations, invalid = learning.feedback(task, verified, fingerprint)
+    errors.update(invalid)
+    retests = learning.retests(task, verified, corrections)
+    prior = {}
+    head = None
+    if journal_path:
+        try:
+            history = read_journal(journal_path, task['task_id'])
+            prior = history['corrections']
+            head = history['events'][-1]['event_sha256'] if history['events'] else '0' * 64
+            if history['events']:
+                seen = history['events'][-1].get('learning', {}).get('seen', [])
+                if set(seen).difference(observations):
+                    fail('FEEDBACK_HISTORY_MISSING')
+        except (OSError, TypeError, KeyError, ValueError):
+            fail('JOURNAL_NOT_VERIFIED')
+    for key, observation in observations.items():
+        if observation['outcome'] == 'problem':
+            code = 'FEEDBACK_REPAIR_REQUIRED:' + observation['stage'] + ':' + key
+            cid = correction_id(task['task_id'], code)
+            if prior.get(cid, {}).get('retest_key') not in retests.get(cid, []):
+                fail(code)
     return {'schema_version': VERSION, 'task_id': task.get('task_id'),
+            'learning_functions': learning.function_ids(task.get('learning_functions', [])),
+            'prevention': prevention(task, catalog), 'feedback': observations,
+            'retest_keys': retests, 'journal_head': head,
             'checked_at': now.isoformat(), 'register_sha256': catalog.get('register_sha256'),
             'task_sha256': fingerprint(task), 'evidence_sha256': fingerprint(evidence),
             'result': 'verified_record' if not errors else 'incomplete',
@@ -539,9 +819,13 @@ def check(root, catalog, task, evidence_root, now=None, *, journal_path=None):
 
 
 def save(path, value, exclusive=False):
+    data = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
+    _write_bytes(path, data, exclusive)
+
+
+def _write_bytes(path, data, exclusive=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
     if exclusive:
         with path.open('xb') as f:
             f.write(data)
@@ -560,10 +844,24 @@ def save(path, value, exclusive=False):
         raise OSError('durable readback failed')
 
 
-def reconcile(task, catalog):
+def reconcile(task, catalog, *, priorities=None, learning_functions=None):
     """Preserve prior applicability/proof; reopen all checks after authority drift."""
     # Reconciliation of an older open task starts its new ledger empty.
     result = dict(task)
+    result.setdefault('feedback', [])
+    result.setdefault('prevention_review', prevention_review(catalog))
+    current_functions = learning.function_ids(result.get('learning_functions', []))
+    if learning_functions:
+        requested = learning.function_ids(learning_functions)
+        if current_functions and current_functions != requested:
+            raise ValueError('learning functions do not match the existing task')
+        current_functions = requested
+    result['learning_functions'] = current_functions
+    if priorities is None:
+        current = task.get('prevention', {})
+        priorities = (current.get('priority', [])
+                      if current.get('authority') == catalog['register_sha256'] else [])
+    result['prevention'] = learning.plan(catalog, priorities, current_functions)
     result.setdefault('review_passes', [])
     if task.get('task_type') == 'assessment':
         result.setdefault('assessment_research', {})
@@ -574,7 +872,8 @@ def reconcile(task, catalog):
         'register_sha256': task['register_sha256'],
         'requirements': task['requirements'], 'references': task['references'],
         'task_sha256': fingerprint(task)}]
-    result.update(register_sha256=updated['register_sha256'],
+    result.update(prevention_review=updated['prevention_review'],
+                  register_sha256=updated['register_sha256'],
                   requirements=updated['requirements'], references=updated['references'])
     return result
 
@@ -596,33 +895,115 @@ def read_journal(path, task_id):
     return state
 
 
+# Reviewed, fixed checks only. Never execute or transfer private journal text.
+PREVENTION = {
+    'CAPTURE_NOT_RECONCILED': 'Compare original membership and hashes with destination readback.',
+    'HOLD_STATE_PROOF_MISSING': 'Locate contemporaneous control evidence for both boundaries.',
+    'LOCATION_OPEN:knowledge': 'Match versions to task-specific consideration and unavailable content.',
+    'LOCATION_OPEN:other_authorized_locations': 'Reconcile authorized locations and access exceptions.',
+    'REQUIREMENTS_OPEN': 'Review remaining source units and test each applicable obligation.',
+    'REFERENCED_AUTHORITY_OPEN': 'Check current registration and supersession history.',
+    'COVERAGE_NOT_VERIFIED:internet': 'Refresh primary evidence and material linked records.',
+    'COVERAGE_NOT_VERIFIED:osint': 'Compare catalog versions and screen plain and Markdown links.',
+}
+
+
+def prevention_review(catalog):
+    """Carry only governed checks into new work. Human and evidence gates stay open."""
+    return {'rule': 'SALUS-LEARN-001', 'version': 1,
+            'register_sha256': catalog['register_sha256'],
+            'checks': dict(PREVENTION), 'state': 'review_required'}
+
+
+def learning_feedback(events, result):
+    """Compare consecutive observations in the same stage and authority epoch."""
+    def stage(row):
+        return 'research-entry' if row['result'] in {'candidate_only', 'entry_verified'} else 'verify'
+
+    revision = result.get('register_sha256')
+    phase = stage(result)
+    history = []
+    for event in reversed(events):
+        prior = event['result']
+        if not revision or prior.get('register_sha256') != revision:
+            break
+        if stage(prior) == phase:
+            history.append(set(prior['errors']))
+    previous = history[0] if history else set()
+    observed = set(result['errors'])
+    checks = []
+    for code in sorted(observed):
+        count = sum(code in row for row in history)
+        status = 'repeated' if code in previous else 'returned' if count else 'new'
+        checks.append({
+            'code': code, 'status': status, 'prior_observations': count,
+            'next_check': PREVENTION.get(code, 'Review scoped evidence and retest the affected requirement.'),
+            'review_prior_correction': bool(count),
+        })
+    return {'rule': 'SALUS-LEARN-001', 'version': 1, 'stage': phase,
+            'comparable_events': len(history), 'checks': checks,
+            'no_longer_observed': sorted(previous - observed),
+            'verified_retest': bool(previous) and not observed and result['result'] == 'verified_record',
+            'scope': 'Local observations only. Review applicability before reuse.'}
+
+
+def correction_id(task_id, code):
+    return 'CAPA-' + fingerprint([task_id, code])[:16]
+
+
 def _journal_unlocked(path, result):
     state = read_journal(path, result['task_id'])
     previous = state['events'][-1]['event_sha256'] if state['events'] else '0' * 64
+    if result.get('journal_head') is not None and result['journal_head'] != previous:
+        raise ValueError('journal advanced after verification')
     errors = set(result['errors'])
-    for code in errors:
-        cid = 'CAPA-' + fingerprint([result['task_id'], code])[:16]
+    last = state['events'][-1].get('learning', {}) if state['events'] else {}
+    changes = {'opened': [], 'reopened': [], 'rechecked': []}
+    for code in sorted(errors):
+        cid = correction_id(result['task_id'], code)
         row = state['corrections'].setdefault(cid, {'code': code, 'owner': 'Salus assistant',
             'cause': '', 'affected_work': '', 'correction': '', 'evidence': [], 'history': []})
+        if row.get('state') == 'open':
+            continue  # The event still records this check. The incident has not recurred.
+        reopened = row.get('state') == 'corrected_and_rechecked'
+        changes['reopened' if reopened else 'opened'].append(learning.stage_for(code))
+        row['occurrences'] = row.get('occurrences', int(reopened)) + 1
+        if reopened or code.startswith('FEEDBACK_REPAIR_REQUIRED:'):
+            row.update(cause='', affected_work='', correction='', evidence=[],
+                       retest_key=fingerprint([previous, cid, result['task_sha256']]))
         row['state'] = 'open'
         row['history'].append({'at': result['checked_at'], 'state': 'observed', 'task_sha256': result['task_sha256']})
     for annotation in result.get('correction_annotations', []):
         if annotation['id'] not in state['corrections']:
             raise ValueError('unknown corrective action')
         row = state['corrections'][annotation['id']]
+        if row['state'] != 'open' or (row.get('retest_key') and
+                row['retest_key'] not in result.get('retest_keys', {}).get(annotation['id'], [])):
+            continue
         row.update({k: annotation[k] for k in ('cause', 'affected_work', 'correction', 'evidence')})
-    for row in state['corrections'].values():
+    for cid, row in state['corrections'].items():
         if row['state'] == 'open' and row['code'] not in errors and result['result'] == 'verified_record':
+            if row.get('retest_key') and row['retest_key'] not in result.get('retest_keys', {}).get(cid, []):
+                continue
             if all(row.get(k) for k in ('cause', 'affected_work', 'correction', 'evidence')) and all(e in result['verified_evidence_ids'] for e in row['evidence']):
                 row['state'] = 'corrected_and_rechecked'
+                changes['rechecked'].append(learning.stage_for(row['code']))
                 row['history'].append({'at': result['checked_at'], 'state': row['state'], 'task_sha256': result['task_sha256'], 'evidence_sha256': result['evidence_sha256']})
     if result['result'] == 'verified_record' and any(r['state'] == 'open' for r in state['corrections'].values()):
         result['result'] = 'incomplete'
         result['errors'] = sorted(set(result['errors']) | {'CORRECTIVE_ACTION_DETAIL_OR_RETEST_OPEN'})
+    outstanding = [r['code'] for r in state['corrections'].values() if r['state'] == 'open']
+    # Seal both views of this event after all retest decisions. Keep raw codes private.
+    comparison = learning_feedback(state['events'], result)
+    summary = learning.summarize(result, changes, last, outstanding)
+    if comparison.keys() & summary.keys():
+        raise ValueError('overlapping journal learning fields')
     payload = {'previous_sha256': previous, 'result': result,
+               'learning': {**comparison, **summary},
                'corrections_sha256': fingerprint(state['corrections'])}
     state['events'].append({**payload, 'event_sha256': fingerprint(payload)})
     save(path, state)
+    return payload['learning']
 
 
 def journal(path, result):
@@ -633,51 +1014,88 @@ def journal(path, result):
         handle.write(result['task_id'])
         handle.flush()
     try:
-        _journal_unlocked(path, result)
+        return _journal_unlocked(path, result)
     finally:
         lock.unlink()
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['register', 'init', 'reconcile', 'research-entry', 'verify'])
+    parser = argparse.ArgumentParser(description=__doc__, epilog=(
+        'Only the repository register uses a shared table of headings. '
+        'Export a verified, full schema-v1 catalog to a new file outside the checkout with '
+        'export-register --root . --register ' + REPOSITORY_REGISTER + ' --output ../catalog.json'))
+    parser.add_argument('command', choices=['register', 'export-register', 'init', 'reconcile',
+                                            'research-entry', 'verify'])
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--register', type=Path, required=True)
+    parser.add_argument('--output', type=Path, help='New full JSON file for export-register only')
     parser.add_argument('--task', type=Path)
     parser.add_argument('--task-id')
     parser.add_argument('--objective')
+    parser.add_argument('--speaker-event', action='store_true', help='Apply all 15 speaker checks, including for a presentation or revision with a generic title.')
     parser.add_argument('--task-type', choices=['assessment', 'other'])
+    parser.add_argument('--learning-function', action='append', default=[],
+                        help='Explicit non-sensitive function tag for separate learning evidence.')
     parser.add_argument('--evidence-root', type=Path)
     parser.add_argument('--receipt', type=Path)
     parser.add_argument('--journal', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.output and args.command != 'export-register':
+            raise ValueError('output is only for export-register')
         if args.command == 'register':
             if args.register.suffix != '.json':
                 raise ValueError('register must be JSON, never an authority source')
-            save(args.register, register(args.root))
+            current = register(args.root)
+            if args.register.resolve() == args.root.resolve() / REPOSITORY_REGISTER:
+                _write_bytes(args.register, _index_bytes(current))
+            else:
+                save(args.register, current)
+            if load_register(args.register) != current:
+                raise ValueError('register round trip failed')
+        elif args.command == 'export-register':
+            if (not args.output or args.output.suffix != '.json'
+                    or args.output.resolve().is_relative_to(args.root.resolve())):
+                raise ValueError('use a fresh JSON path outside the checkout')
+            current = register(args.root)
+            if load_register(args.register) != current:
+                raise ValueError('stale register')
+            save(args.output, current, exclusive=True)
         elif args.command in {'init', 'reconcile'}:
             if not args.task or (args.command == 'init' and (not args.task_id or not args.objective)):
                 raise ValueError('task arguments required')
             if args.task.resolve().is_relative_to(args.root.resolve()):
                 raise ValueError('task records belong outside source repository')
-            catalog = load(args.register)
+            catalog = load_register(args.register)
             if catalog != register(args.root):
                 raise ValueError('stale register')
             if args.command == 'init':
-                save(args.task, new_task(catalog, args.task_id, args.objective,
-                                        args.task_type or 'unclassified'), exclusive=True)
+                cache = learning.cache_path(args, args.task_type or 'unclassified')
+                task = new_task(catalog, args.task_id, args.objective, args.task_type or 'unclassified',
+                                priorities=learning.priorities(cache, catalog),
+                                learning_functions=args.learning_function)
             else:
-                save(args.task, reconcile(load(args.task), catalog))
+                task = load(args.task)
+                cache = learning.cache_path(args, task.get('task_type', 'unclassified'))
+                task = reconcile(task, catalog, priorities=(
+                    learning.priorities(cache, catalog) if cache else None),
+                    learning_functions=args.learning_function)
+            prepare_speaker(task, args.task, args.speaker_event)
+            save(args.task, task, exclusive=args.command == 'init')
         else:
             if not all([args.task, args.evidence_root, args.receipt, args.journal]):
                 raise ValueError('verification arguments required')
             task = load(args.task)
-            catalog = load(args.register)
+            catalog = load_register(args.register)
             inputs = {args.task.resolve(), args.register.resolve()}
             for e in task.get('evidence', {}).values():
                 inputs.add(confined(args.evidence_root, e['path']))
             targets = {args.receipt.resolve(), args.journal.resolve()}
+            cache = learning.cache_path(args, task.get('task_type', 'unclassified'))
+            if cache and learning.reserved(cache.parent) & (inputs | targets):
+                raise ValueError('prevention cache conflicts with task files')
+            if cache:
+                learning.priorities(cache, catalog)  # Fail before recording on malformed cache.
             if len(targets) != 2 or targets & inputs or any(t.is_relative_to(args.root.resolve()) for t in targets):
                 raise ValueError('record destinations must be separate and outside repository/authority root')
             if args.command == 'research-entry':
@@ -688,9 +1106,19 @@ def main(argv=None):
                 journal(args.journal, result)
                 print(json.dumps({'result': result['result'], 'errors': result['errors']}))
                 return 0 if result['result'] == 'entry_verified' else 2
+            if args.speaker_event or speaker_scope(task):
+                # Never manufacture or rewrite a task during verification.
+                if 'speaker_learning' not in task:
+                    raise ValueError('reconcile speaker task before verification')
+                for i in speaker_priorities(args.task):
+                    row = task['speaker_learning'].get(str(i), {}) if isinstance(task['speaker_learning'], dict) else {}
+                    if not isinstance(row, dict) or 'retest_evidence' not in row:
+                        raise ValueError('reconcile speaker history before verification')
             result = check(args.root, catalog, task, args.evidence_root, journal_path=args.journal)
-            journal(args.journal, result)
+            summary = journal(args.journal, result)
             save(args.receipt, result)
+            record_speaker_signal(task, args.task, result)
+            learning.remember(cache, catalog, summary['eligible'], save)
             print(json.dumps({'task_id': result['task_id'], 'result': result['result'],
                               'error_count': len(result['errors']), 'counts': result['counts']}))
             return 0 if result['result'] == 'verified_record' else 2

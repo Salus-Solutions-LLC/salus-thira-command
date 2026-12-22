@@ -6,6 +6,11 @@
 
 Salus adds value by actively finding decision-changing information the Protected Member did not know to request or could not readily locate. Analysts shall search across relevant disciplines and geographic scales, reconcile discoveries with Member records and Salus knowledge, explain what changed, and leave a usable route to resolve what cannot yet be established. This is a duty of diligent discovery within the authorized scope, not a claim to have searched the entire internet or found every possible fact.
 
+
+## Anticipatory security and continuous strategic alignment [SALUS-ALIGN-001]
+
+In the existing weekly discovery and task-specific reviews, compare the last reviewed publication with the issuing authority's current edition. Choose guidance for the actual hazard. For applicable cyber exposures start with the FBI campaign and linked implementation guides in SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md. Record change or no change, access limits, source date, affected decisions and next review. A failed retrieval is unknown. Assess regional and sector fit, contrary guidance and professional duties. Send material warnings promptly through the existing authorized escalation route. Track receipt and reassessment. Update superseded advice and identify affected versions without modifying issued originals. Discovery never grants source qualification or execution authority.
+
 ## Research design and coverage record
 
 Before searching, name the Member or enterprise decision, level, essential functions, time horizon, affected people in aggregate, jurisdiction, sensitivity, responsible analyst and reviewer. Build a topic-by-source coverage matrix from the applicable Salus professional lenses, five mission areas, 32 core capabilities, sector capabilities and Member priorities. Include geographic layers and local-to-global dependencies when location or external systems could change the decision. Do not assume a source class is irrelevant without recording why.
@@ -66,6 +71,12 @@ Maintain one restricted execution ledger per engagement and level. It must enume
 Apply SAL-D070 to every material indexed source: read the relevant original pages or records, pursue consequential linked and opposing material, separate evidence from author opinion and Salus inference, and capture transferable concepts, strategies, methods, results and limits. Record the exact source-to-method and source-to-Member decision, including reasoned no-change or exclusion. Priority determines order, not permission to call the remaining queue complete. The source index holds navigation and status; the execution ledger holds analytical proof and same-level product effects. Revisit both when a source changes or a new Member context challenges transfer.
 
 A completion statement names the actual engagement, level, report versions, source boundary, open gates and qualified reviewer. It requires original-source sampling and challenged exclusions, evidence-to-recommendation trace, exact report versions and rendered/native/accessibility checks, and governed human release. State a narrower completed question when other domains remain bounded. Never equate a Charter amendment, a count of files or findings, a draft report, or a large amount of effort with completion of the Protected Member application.
+
+## Testing research improvements [SALUS-RESEARCH-LEARNING-001]
+
+At each material change compare like cases against the last verified baseline. With no baseline, establish one and defer any claim of improvement. Use known relevant items and misleading matches where available. For example, a retrieval test should recover both indexed and linked but unconfirmed items once per stable ID, exclude reviewed items outside the test and give the same answer after reordering and duplicating inputs. Test that access is never mistaken for qualification.
+
+Record the population, numerator, denominator, unknowns, missed results, false matches, verified closures and time or cost where applicable. Check independent sources and underrepresented languages for losses. Preserve negative evidence. Repeat before retaining a change, reverse regressions and check again on the next comparable task. Track untested stages and assign a next action. Preserve human review and all existing completion gates.
 
 ## Quality and learning gate
 

@@ -1,0 +1,113 @@
+name: Discovery board decision journal on v3.309
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths:
+      - .github/workflows/azure-board-journal-v3309.yml
+permissions:
+  contents: read
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    environment: salcapa-dev-approval
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Confirm first attempt
+        run: test "$GITHUB_RUN_ATTEMPT" = 1
+  journal:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify first addition, recovery controls and unchanged board sources
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RESOURCE_GROUP" = rg-salcapa-dev
+          test "$AZURE_LOCATION" = southcentralus
+          test "$(git rev-parse HEAD^1)" = "$BEFORE_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          files=(.github/workflows/azure-board-journal-v3309.yml tools/apply_board_journal.py tools/run_board_journal.sh)
+          test "$(git diff --name-only "$BEFORE_SHA" HEAD)" = "$(printf '%s\n' "${files[@]}")"
+          test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" HEAD)" = "$(printf '%s\n' "${files[@]}")"
+          git merge-base --is-ancestor b4c683ac917266e10e78cb16137abd76486ce492 "$BEFORE_SHA"
+          git diff --exit-code --quiet b4c683ac917266e10e78cb16137abd76486ce492 HEAD -- infra/azure/discovery-live-schema-job.bicep tools/board_readiness_3308.py .github/workflows/azure-board-readiness-3308.yml tools/verify_contact_image_switch.py tools/azure_operational_budget.sh tools/activate_public_feed_schedule.py tools/verify_public_feed_switch.py tools/verify_discovery_promotion_settings.py tools/verify_urgent_promotion_settings.py tools/verify_v3295_alert_settings.py deploy/azure/activations/application-dev.json deploy/azure/activations/image-v3308-dev.json deploy/azure/activations/image-v3309-dev.json
+          git diff --exit-code --quiet b4c683ac917266e10e78cb16137abd76486ce492 "$BEFORE_SHA" -- "${files[@]}"
+          test "$(git rev-parse refs/remotes/origin/release/v3.307)" = 69677172744aaa9f7dac0bfce3d7e34beaa55935
+          test "$(git rev-parse refs/remotes/origin/release/v3.308)" = 9da1470e8966c22a6dae4c697a7e6f10527a5152
+          test "$(git rev-parse refs/remotes/origin/release/v3.309)" = 8834be169d68f1e5d0f31d335a7a0b036102c44e
+          git merge-base --is-ancestor 9da1470e8966c22a6dae4c697a7e6f10527a5152 8834be169d68f1e5d0f31d335a7a0b036102c44e
+          git merge-base --is-ancestor 8834be169d68f1e5d0f31d335a7a0b036102c44e "$BEFORE_SHA"
+          git diff --exit-code --quiet 9da1470e8966c22a6dae4c697a7e6f10527a5152 8834be169d68f1e5d0f31d335a7a0b036102c44e -- discovery_boards.json discovery_catalog.json salcapa_board_requests.py salcapa_discovery.py tools/init_board_review.py static/discovery-manager.js static/discovery-manager.css secret_provider.py urgent_observations.py salcapa_feeds.py priority_feeds.py tests/test_board_requests.py
+      - name: Confirm the completed read-only prerequisite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50647952140" |
+            jq -e '.id == 50647952140 and .run_attempt == 1 and .event == "push" and
+              .head_sha == "b4c683ac917266e10e78cb16137abd76486ce492" and
+              .path == ".github/workflows/azure-board-readiness-3308.yml" and
+              .status == "completed" and .conclusion == "success"' >/dev/null
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify the current recovery point, budgets and serving state
+        id: baseline
+        run: |
+          python - <<'PY'
+          import os, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          import board_readiness_3308 as r
+          try:
+              r.main()
+              state = r.serving()
+              Path(os.environ["RUNNER_TEMP"], "board-before").write_text(state)
+              print("BOARD_JOURNAL_BEFORE", datetime.now(timezone.utc).isoformat())
+          except Exception:
+              sys.exit("Board prerequisites not confirmed. No migration attempted.")
+          PY
+      - name: Add and verify only the decision journal
+        env:
+          SOURCE_COMMIT: 8834be169d68f1e5d0f31d335a7a0b036102c44e
+          BASELINE_COMMIT: 8834be169d68f1e5d0f31d335a7a0b036102c44e
+          IMAGE_DIGEST: salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d
+          BASELINE_IMAGE: salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d
+        run: bash tools/run_board_journal.sh
+      - name: Recheck the application and all four scheduled jobs
+        if: always() && steps.baseline.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          import board_readiness_3308 as r
+          try:
+              r.check(r.serving() == Path(os.environ["RUNNER_TEMP"], "board-before").read_text())
+          except Exception:
+              sys.exit("Live comparison could not be verified. Reconcile without replay.")
+          print("BOARD_JOURNAL_SERVING_UNCHANGED")
+          PY

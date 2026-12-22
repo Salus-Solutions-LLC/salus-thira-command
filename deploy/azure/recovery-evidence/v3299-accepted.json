@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "candidate_source": "9c88557e53660856383cb032a2e581dcffd53397",
+  "candidate_image": "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14",
+  "recovery_merge": "a342a42c964029e8bbff7074c4501f545ee953df",
+  "recovery_run": 50502518221,
+  "recovery_attempt": 1,
+  "technical_result": "passed",
+  "cleanup": "verified",
+  "review": "independently_accepted",
+  "review_record_sha256": "90700a5f8d6364ca65e496c6deb207ceb610aeb8725cbf817983e5fc0b45114a"
+}

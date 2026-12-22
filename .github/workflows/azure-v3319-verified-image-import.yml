@@ -1,0 +1,125 @@
+name: SalCAPA v3.319 exact artifact import
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths: [deploy/azure/activations/image-v3319-verified-import-dev.json]
+  pull_request:
+    branches: [development/salcapa-platform]
+    paths:
+      - .github/workflows/azure-v3319-verified-image-import.yml
+      - deploy/azure/activations/image-v3319-verified-import-dev.json
+      - tools/verify_v3319_image_import.sh
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.event_name == 'push' && 'salcapa-approved-image-dev' || format('salcapa-v3319-import-review-{0}', github.ref) }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the exact retained artifact without Azure credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/verify_v3319_image_import.sh "$RUNNER_TEMP/v3319-import"
+
+  authorize:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/development/salcapa-platform'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected SalCAPA exact-image publication approval gate passed.'
+
+  publish:
+    needs: authorize
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      ACTIVATION: deploy/azure/activations/image-v3319-verified-import-dev.json
+      REGISTRY: salcapadevb48224acr
+      SOURCE: 48ba4798182b14ec8efec9b39c593df78ec20dd2
+      DIGEST: sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm one immutable activation and verify the artifact
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/development/salcapa-platform
+          [[ "$BEFORE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- "$ACTIVATION")" = "$ACTIVATION"
+          test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- deploy/azure/activations)" = "$ACTIVATION"
+          bash tools/verify_v3319_image_import.sh "$RUNNER_TEMP/v3319-import"
+
+      - name: Azure login through the existing workload identity
+        uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Copy the exact manifest to ACR and verify registry readback
+        env:
+          SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          PRINCIPAL_OBJECT_ID: ${{ vars.DEPLOYMENT_PRINCIPAL_OBJECT_ID }}
+        run: |
+          set -euo pipefail
+          test "$RESOURCE_GROUP" = rg-salcapa-dev
+          test "$(az account show --query id -o tsv)" = "$SUBSCRIPTION_ID"
+          test "$(az account show --query tenantId -o tsv)" = "$TENANT_ID"
+          test "$(az group show -n "$RESOURCE_GROUP" --query location -o tsv)" = southcentralus
+          scope="/subscriptions/$SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP"
+          registry_id="$(az acr show -g "$RESOURCE_GROUP" -n "$REGISTRY" --query id -o tsv)"
+          expected_id="$scope/providers/Microsoft.ContainerRegistry/registries/$REGISTRY"
+          test "${registry_id,,}" = "${expected_id,,}"
+          server="$(az acr show -g "$RESOURCE_GROUP" -n "$REGISTRY" --query loginServer -o tsv)"
+          test "$server" = salcapadevb48224acr.azurecr.io
+          test "$(az acr show -g "$RESOURCE_GROUP" -n "$REGISTRY" --query adminUserEnabled -o tsv)" = false
+          az role assignment list --assignee-object-id "$PRINCIPAL_OBJECT_ID" --all \
+            --query '[].{role:roleDefinitionName,scope:scope}' -o json | \
+            jq -e --arg scope "${scope,,}" --arg registry "${registry_id,,}" '
+              length > 0 and all(.[]; (.scope|ascii_downcase) as $s | $s == $scope or ($s|startswith($scope + "/"))) and
+              any(.[]; (.role == "AcrPush" or .role == "Owner") and (.scope|ascii_downcase) == $registry)' >/dev/null
+          if ! command -v skopeo >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends skopeo
+          fi
+          authdir="$(mktemp -d)"
+          trap 'skopeo logout --authfile "$authdir/auth.json" "$server" >/dev/null 2>&1 || true; rm -f "$authdir/auth.json"; rmdir "$authdir"' EXIT
+          az acr login --name "$REGISTRY" --expose-token --query accessToken -o tsv | \
+            skopeo login --authfile "$authdir/auth.json" --username 00000000-0000-0000-0000-000000000000 --password-stdin "$server"
+          tag="source-$SOURCE"
+          existing="$(az acr repository show-tags --name "$REGISTRY" --repository salcapa --query "[?@=='$tag'] | [0]" -o tsv)"
+          if [ -n "$existing" ]; then
+            test "$(az acr manifest show-metadata --registry "$REGISTRY" --name "salcapa:$tag" --query digest -o tsv)" = "$DIGEST"
+          else
+            skopeo copy --preserve-digests --dest-authfile "$authdir/auth.json" \
+              "dir:$RUNNER_TEMP/v3319-import/image" "docker://$server/salcapa:$tag"
+          fi
+          test "$(az acr manifest show-metadata --registry "$REGISTRY" --name "salcapa:$tag" --query digest -o tsv)" = "$DIGEST"
+          skopeo inspect --raw --authfile "$authdir/auth.json" "docker://$server/salcapa@$DIGEST" > "$RUNNER_TEMP/v3319-import/acr-manifest.json"
+          cmp "$RUNNER_TEMP/v3319-import/image/manifest.json" "$RUNNER_TEMP/v3319-import/acr-manifest.json"
+          printf 'ACR_MANIFEST_VERIFIED=%s/salcapa@%s\n' "$server" "$DIGEST" | tee -a "$GITHUB_STEP_SUMMARY"

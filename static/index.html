@@ -15,13 +15,21 @@
 <link rel="stylesheet" href="/static/readability.css" />
 <link rel="stylesheet" href="/static/mobile-shell.css" />
 <link rel="stylesheet" href="/static/salcapa-knowledge-status.css" />
+<link rel="stylesheet" href="/static/discovery-manager.css?v=boards2" />
+<link rel="stylesheet" href="/static/public-feeds.css?v=1" />
+<link rel="stylesheet" href="/static/programs.css?v=1" />
+<link rel="stylesheet" href="/static/role-home.css?v=3.292" />
+<link rel="stylesheet" href="/static/observation-alert.css?v=1" />
+<link rel="stylesheet" href="/static/security-review.css" />
+<link rel="stylesheet" href="/static/work-contacts.css">
 </head>
-<body>
+<body data-shell="signedout" data-page="signin">
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand">
       <img src="/static/assets/salus-solutions-horizontal-blue.svg" class="brand-logo" alt="Salus Solutions" />
       <div class="brand-product">SalCAPA™</div>
+      <div class="brand-meaning">Salus Collect · Analyze · Prioritize · Act</div>
     </div>
     <nav id="nav" aria-label="SalCAPA product navigation">
       <div class="nav-primary" aria-label="Start here">
@@ -56,26 +64,40 @@
             <div class="nav-product-title">Administration</div><div class="nav-product-description">Manage shared resources, authorized SalCAPA accounts, and readiness.</div>
             <button data-view="research_planning" hidden>Research &amp; Planning</button>
             <button data-view="shared_web_links">Web Links</button>
+            <button data-view="discovery" data-admin-only="true" hidden>Discovery Library</button>
+            <button data-view="public_feeds" data-admin-only="true" hidden>Public connections</button>
+            <button data-view="programs" data-admin-only="true" hidden>Programs &amp; newsletters</button>
             <button data-view="security" data-admin-only="true" hidden>Security &amp; Accounts</button>
+            <button data-view="security_review" data-admin-only="true" hidden>Security &amp; LLM review</button>
           </div>
         </div>
       </details>
     </nav>
     <div class="sidebar-note sidebar-footer-note">
       <div id="salcapa-version" class="salcapa-version" hidden></div>
-      <div>Protected Member workspace<br/>See • Coordinate • Act</div>
+      <div><span id="workspace-kind">Protected Member workspace</span><br/>See • Coordinate • Act</div>
     </div>
   </aside>
   <main class="main">
     <header class="topbar">
       <div><h1 id="page-title">SalCAPA™ Overview</h1><p id="page-subtitle">See the situation, coordinate the work, and know what happens next.</p></div>
-      <div class="status-pill">Private workspace</div>
+      <div class="salus-motto">See, Decide, Coordinate, Act, Prove.</div><div class="status-pill">Private workspace</div>
     </header>
+    <div id="observation-alert" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="board-alert" role="status" aria-live="polite" aria-atomic="true"></div>
     <section id="content"></section>
   </main>
 </div>
 <script src="/static/product-branding.js"></script>
-<script src="/static/app.js"></script>
+<script src="/static/role-home.js?v=3.293-programs1-feeds1"></script>
+<script src="/static/discovery-manager.js?v=boards6"></script>
+<script src="/static/public-feeds.js?v=2"></script>
+<script src="/static/programs.js?v=1"></script>
+<script src="/static/security-review.js"></script>
+<script src="/static/board-alert.js?v=3"></script>
+<script src="/static/observation-alert.js?v=1"></script>
+<script src="/static/work-contacts.js"></script>
+<script src="/static/app.js?v=boards3-finding-receipts2"></script>
 <script src="/static/level1a-member.js"></script>
 <script src="/static/level1a-staff.js"></script>
 <script src="/static/product-version.js"></script>

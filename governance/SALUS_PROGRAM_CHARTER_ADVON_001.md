@@ -1,0 +1,13 @@
+# Salus Solutions — Master Program Charter amendment
+
+## Mandatory advance planning (ADVON) [SALUS-ADVON-001]
+
+For every Salus advance planning assignment, the ADVON lead shall apply the approved ADVON Master Requirements Library and companion workbook under SalOPS™ controls. This requirement extends the diplomatic advance research provision to all ADVON assignments. Preserve the six-step Salus THIRA method, human decision authority and existing limits on research, outreach and field activity.
+
+**Ownership and use.** Salus Solutions LLC owns all Salus ADVON work products. Limit access to authorized Salus personnel with a need to know. Customer and Protected Member access, delivery, distribution and use are prohibited, including extracts, copies and exports. Apply Salus Confidential markings and current Salus document, accessibility and print standards to every format. Respect third-party source rights. Keep approved masters under restricted internal reference controls and assignment evidence in its restricted operational record. Never publish either to the shared research index.
+
+**Verification.** Account for all 24 domains and every applicable question in the approved baseline. Scale verification depth to the authorized scope and consequences. Record a reason and lead approval for each exclusion. For every applicable item record its stable ID, named owner, answer, evidence and source, verification time and time zone, deadline, expiry, change triggers, escalation and disposition. Apply the controlled evidence, timing and escalation rules. Reopen stale, disputed or materially changed findings immediately. Missing evidence cannot count as verification.
+
+**Travel and visual evidence.** For each applicable journey require verified primary and alternate travel plans, maps, satellite imagery, street-level views and photographs of destinations and landmarks. Link them to the relevant journey and record provenance, capture and retrieval dates, use rights, orientation, accessible descriptions, coverage limits and local confirmation. Identify unavailable or outdated material, document substitute evidence and escalate unresolved gaps before reliance.
+
+**Readiness and accountability.** Record separate Red-Team challenges to the assessment and to the recommendations. Resolve or escalate exceptions under the controlled rules. No completion score overrides an essential gap. Withhold a favorable recommendation for affected work until essential conditions are verified. Record the designated human authority’s decision, conditions, residual risk, limits and expiry. Reassess on material change. Preserve handover, closeout, corrective actions and lessons within the Charter’s established deadlines.

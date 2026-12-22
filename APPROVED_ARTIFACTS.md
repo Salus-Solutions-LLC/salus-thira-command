@@ -1,5 +1,42 @@
 # Salus Solutions — Approved Artifact Register
 
+## 21 December 2026 — Salus service scenarios and direct site tools
+
+[Published Wix extension](artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html) with SHA-256 `ee6223f1be90ffbe0382940c754c0afd16aae3bad055bc4f96fadddb51f4ac4d`. The approved Wix visual references remain in force. Load once at the end of the body after the existing Salus components. Keep this artifact separate from the private test environment. Recheck service URLs, keyboard access, mobile width, calls to action and restored views whenever the public design changes.
+
+## Preparedness education references [SALUS-PREPAREDNESS-EDU-001]
+
+Keep the current approved Wix references, Protection Advisor examples, controlled assessment masters and service scope authorities. Review future education and business development materials against the Charter and their applicable references before use. No new design, campaign copy, media, template, example result or release is registered by this policy.
+
+## Wix and SalCAPA™ style authority [SALUS-WIX-STYLE-001]
+
+Use the approved Wix website and the SALUS-WIX-UX17 entry below or its approved successor for every Wix and SalCAPA™ change. Use Home, Protection Advisor and SalOPS™ as visual references where applicable. Match the corresponding approved pattern for other views. Exclude preview controls and demonstration data. This extends the scope of the existing reference without approving a new design or replacing controlled report masters.
+
+## Weekly Library verification [SALUS-LIBRARY-VERIFY-001]
+
+Upon promotion the Charter and Decision Register govern the recurring verification. Apply the existing startup protocol, Library, Global Endpoint Register and [weekly discovery log](SALUS_OSINT_WEEKLY_DISCOVERY_LOG.md). Use the existing reporting channel and run evidence. No new data store or authority to release research is created.
+
+## Library continuity controls [SALUS-LIBRARY-EXEMPT-001]
+
+On governed promotion, the Program Charter and Decision Register define the five authorized functions. The [startup protocol](SALUS_CHAT_STARTUP_PROTOCOL.md) and [Library](SALUS_OSINT_SOURCES_LIBRARY.md) apply this exception to the existing weekly automation. Confirm configuration separately from execution using the dated discovery log and register readback. No other Knowledge & Discovery activity or release is approved here.
+
+## Research learning controls [SALUS-RESEARCH-LEARNING-001]
+
+On governed promotion, the Program Charter and Decision Register govern this requirement. Apply it through the existing chat startup protocol, [Library](SALUS_OSINT_SOURCES_LIBRARY.md), [research coverage standard](SALUS_RESEARCH_COVERAGE_AND_GAP_CLOSURE_STANDARD.md) and [capture standard](SALUS_RESEARCH_CAPTURE_AND_KNOWLEDGE_TRANSFER_STANDARD.md). No new repository of lessons, approved source, client template, software deployment or evidence of universal adoption is created by this entry.
+
+## 17 December 2026 — Public Wix redesign [SALUS-WIX-UX17]
+
+The reviewed visual reference is the public Home, Protection Advisor and SalOPS™ portion of the owner's approved 17 December design example, SHA-256 `2212103ae6a6fe883cb3409d302f8abe2e4a92ffc8c8d0699844335847fe1810`. The reference's preview controls and sample member workspace are excluded from public use. The published pages are [Home](https://www.salus.solutions/), [Protection Advisor](https://www.salus.solutions/protection-advisor) and [SalOPS™](https://www.salus.solutions/salops). The seven-part public Wix code package, with display revision 4 and the other six parts at revision 1, has source package SHA-256 `f938c708dd4ea43be7c71bcfbbd783edee5c6a52d65d2d0660e26fa832454c56`. Preserve the original Wix pages as the fallback. Future updates must retain the original media, process diagrams, member access and existing purchase routes. No acceptance of private dashboard software or transactions is implied.
+
+## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
+
+The Charter is the controlling source for this procedure upon governed promotion. Apply the startup protocol and record evidence in the existing private handoff. Keep approved versions and their original locations. The private inventory and chat records remain outside this public register.
+
+## SALUS-ALIGN-001 — Portfolio review controls
+
+On governed promotion the Program Charter controls. For material cyber exposure only, apply the Countershift section of SALUS_DECISION_TO_PROOF_IMPLEMENTATION_CROSSWALK.md through SALUS_DECISION_RECORD_WORKSHEET.md, the startup protocol and research coverage standard. These are internal process controls. No customer master, software release, security designation or live implementation is approved by this entry.
+
+
 ## 8 December 2026 — Published Wix Level 1A offer; acceptance pending
 
 The current $1,495 Wix offer is governed by [SALUS-LEVEL1A-WIX-1495-20261208](SALUS_PROGRAM_CHARTER.md#current-level-1a-assessment-wix-offer-salus-level1a-wix-1495-20261208) upon checked promotion. Published operational artifacts are the [Level 1A Assessment page](https://www.salus.solutions/level-1a-assessment), Wix Pricing Plan `4553d0b0-1e87-43dd-95b5-b02bbe079e94`, purchaser-restricted [Level 1A Paid Intake page](https://www.salus.solutions/level-1a-paid-intake), and embedded Wix Form `8449e1a7-c393-4093-864e-127c1e0aaaab`. The plan and form were read back on 8 December; no paid order or submission existed then. These artifacts are published and scoped, **not yet accepted as an end-to-end paid-buyer process**. Exact first paid order, entitlement, authorized-file handling, qualified report issue and buyer delivery are pending.
@@ -214,6 +251,21 @@ Preserve the original 24-hour clock, eight substantive re-passes and separate ed
 Owner directed applying the promoted PR #1373 completion requirement to the startup checklist for every Salus task. Add one common checklist to the existing Chat Startup Protocol, with agent and assurance-runbook references. Require full-objective/acceptance recovery, the original 24-hour clock, continued useful authorized work without repeated prompts, concrete preparation before necessary decisions, independent work during blockers, precise owner/next proof/resumption records and evidence-backed completion. Preserve eight actual substantive reviews and terminal editorial/format acceptance, all task-specific quality/source/qualification/issue controls, explicit stops and cost limits. Record actual events in the existing task account; no extra approval form, task queue or execution service is created.
 
 The assessment-specific checklist, startup form, required guide and all seven bundle 1.3 files remain unchanged; assessments use the common startup route in addition to their controlled materials. No new bundle or reactivation is needed. This member-neutral checklist implementation is local pending exact publication and checked promotion; PR #1373 remains the already-authoritative completion policy. No reader, issued-report, runtime, access, sending or other workstream change follows.
+
+
+## Knowledge & Discovery automatic learning direction [SALUS-KD-AUTO-LEARN-001]
+
+Marc approved the standing program-wide requirement and continued pause in this Work chat. The matching Charter, Decision Register and startup entries record the direction. This documentation candidate is not an approved exact software artifact, automatic learning implementation, resumed workflow, model-training authorization, public release or evidence of rollout completion. Existing approved artifacts retain their identities and authorities; preserve separate exact-revision promotion and operational acceptance.
+
+
+## 18 December 2026 — Continuous improvement controls [SALUS-LEARN-001]
+
+On governed promotion, the Charter section SALUS-LEARN-001 controls automatic feedback under SAL-D155. The startup protocol and task assurance standard apply it through the existing task journal. The approved requirement does not establish adoption in any individual chat.
+
+
+## 21 December 2026 — Risk, compliance and protective-value Wix publication
+
+[Publication and integration record](artifacts/wix/SALUS_RISK_COMPLIANCE_VALUE_SEO_20261221.md) registers the exact source-record hashes, four live page-level SEO pairs, public verification, preserved boundaries and SalCAPA™ integration requirements. It supplements the existing Wix visual references and PR #1667 scenario artifact; it does not replace either. Merge, SalCAPA™ software change or deployment, purchase, access change and external outreach remain separately controlled.
 
 ## 12 December 2026 — Assessment master approval and controlled succession
 

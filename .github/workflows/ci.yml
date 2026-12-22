@@ -295,6 +295,16 @@ jobs:
         run: |
           test "$(docker run --rm salcapa:ci id -u)" = "10001"
           docker run --rm salcapa:ci python tools/verify_v343_source.py
+      - name: Verify protection checks inside the built production container
+        run: |
+          expected=$(sha256sum salops_preparedness.py | cut -d ' ' -f 1)
+          actual=$(docker run --rm --network none salcapa:ci sha256sum /app/salops_preparedness.py | cut -d ' ' -f 1)
+          if [ "$expected" != "$actual" ]; then
+            printf 'Protection-check backend differs from the checkout. Expected %s, found %s\n' "$expected" "$actual" >&2
+            exit 1
+          fi
+          docker run --rm --network none salcapa:ci python tools/verify_protection_check_runtime.py
+          docker run --rm --network none salcapa:ci python -m unittest discover -s tests -p test_salops_protection_check.py -v
       - name: PDF worker active-feature regression inside production image
         run: docker run --rm salcapa:ci python tools/ci_salcapa_pdf_processing_smoke.py
       - name: Representative M365 multi-format governed-ingestion acceptance

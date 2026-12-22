@@ -1,0 +1,489 @@
+name: SalCAPA v3.290 Protected Member assignment counts
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths: ['.github/workflows/azure-v3290-member-assignment-check.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected read-only assignment check approved.'
+
+  verify:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Check aggregate coverage without returning identities or assessment data
+        shell: python
+        env:
+          DEPLOY_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          DEPLOY_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          DEPLOY_TENANT: ${{ vars.AZURE_TENANT_ID }}
+          PINNED_SUBSCRIPTION: 076f90cd-cc6a-4547-a4ff-de3fc1825472
+        run: |
+          """One read-only query for member assignment coverage. No grants or case content."""
+          import copy
+          import fnmatch
+          import hashlib
+          import json
+          import os
+          import re
+          import secrets
+          import subprocess
+          import sys
+          import time
+          import tempfile
+          from datetime import datetime, timezone
+
+          SOURCE = "0f4a69c7ac189a4bbd338aa85548b910086f6f97"
+          IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7"
+          APP = "salcapa-dev-b48224"
+          GROUP = "rg-salcapa-dev"
+          TENANT = "e06fd260-a201-44da-b03b-9cde7e119d04"
+          FIELDS = ("active_members", "assigned_members", "without_assignments",
+                    "unmapped_with_cases", "unmapped_multiple_cases", "invalid_mappings")
+
+
+          def require(condition):
+              if not condition:
+                  raise ValueError("Held")
+
+
+          def run(*args, timeout=45):
+              result = subprocess.run(args, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+              require(result.returncode == 0)
+              return result.stdout.decode("utf-8", errors="replace").strip()
+
+
+          def azure(*args):
+              return json.loads(run("az", *args, "--only-show-errors", "--output", "json"))
+
+
+          step = "start"
+
+
+          def deployment(app):
+              global step
+              step = "revision"
+              p = app["properties"]
+              c = p["configuration"]
+              container, = p["template"]["containers"]
+              revision = p["latestRevisionName"]
+              require(app["name"] == APP and container["image"] == IMAGE
+                      and c["activeRevisionsMode"] == "Single"
+                      and p["provisioningState"] == "Succeeded" and revision == p["latestReadyRevisionName"]
+                      and re.fullmatch(re.escape(APP) + r"--[a-z0-9][a-z0-9-]*", revision)
+                      and c["ingress"]["external"] is True)
+              host = c["ingress"]["fqdn"]
+              require(re.fullmatch(re.escape(APP) + r"(?:\.[a-z0-9-]+)+\.azurecontainerapps\.io", host))
+              step = "settings"
+              values = container["env"]
+              settings = {v["name"]: v.get("value") for v in values}
+              require(len(settings) == len(values))
+              controls = {
+                  "SALUS_WIX_LEVEL1A_TRANSFER_ENABLED": "1", "SALUS_PACKAGE_SCAN_MODE": "defender",
+                  "SALUS_PACKAGE_SCANNER_ACCEPTED": "1", "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0",
+                  "SALUS_CUSTOMER_OIDC_ENABLED": "0",
+              }
+              require(all(settings.get(k) == v for k, v in controls.items()))
+              expected = {
+                  "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc",
+                  "SALUS_OIDC_PROVIDER_NAME": "entra", "SALUS_OIDC_AUTO_PROVISION": "0",
+                  "SALUS_OIDC_CLIENT_AUTH_METHOD": "managed_identity", "SALUS_DB_BACKEND": "postgres",
+                  "SALUS_POSTGRES_AUTH": "entra", "SALUS_POSTGRES_DATABASE": "salcapa",
+                  "SALUS_POSTGRES_SSLMODE": "require", "SALUS_OIDC_TENANT_ID": TENANT,
+                  "SALUS_POSTGRES_HOST": APP + "-pg.postgres.database.azure.com",
+                  "SALUS_POSTGRES_USER": APP + "-identity",
+              }
+              require(settings.get("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED", "") in ("", "0"))
+              for key in ("SALUS_STAFF_INTERNAL_ENABLED",
+                          "SALUS_STAFF_CHAT_VAULT_ENABLED", "SALUS_STAFF_ASSISTANT_ENABLED"):
+                  require(settings.get(key, "") in ("", "0"))
+                  expected[key] = settings.get(key, "")
+              require(all(settings.get(k, "") == v for k, v in expected.items()))
+              require(re.fullmatch(r"[0-9a-fA-F-]{36}", settings["AZURE_CLIENT_ID"]))
+              expected["AZURE_CLIENT_ID"] = settings["AZURE_CLIENT_ID"]
+              return revision, container["name"], host, expected
+
+
+          def read_app():
+              global step
+              step = "read_app"
+              return deployment(azure("containerapp", "show", "-g", GROUP, "-n", APP))
+
+
+          def ready_replica(revision, host):
+              global step
+              # The app can scale to zero. Use the verified Azure ingress, as in Wix activation.
+              # Retry readiness only. Do not invoke the application console or start a second execution.
+              for attempt in range(4):
+                  if attempt:
+                      time.sleep(10)
+                  step = "readiness"
+                  try:
+                      status = run("curl", "--disable", "--silent", "--connect-timeout", "5",
+                                   "--max-time", "25", "--output", "/dev/null", "--write-out", "%{http_code}",
+                                   "https://" + host + "/health/ready", timeout=30)
+                  except (ValueError, subprocess.TimeoutExpired):
+                      continue
+                  if status != "200":
+                      continue
+                  step = "replica"
+                  replicas = azure("containerapp", "replica", "list", "-g", GROUP, "-n", APP,
+                                   "--revision", revision)
+                  for row in replicas:
+                      name = row.get("name", "")
+                      slots = row.get("properties", {}).get("containers", [])
+                      if (re.fullmatch(re.escape(revision) + r"-[a-z0-9-]+", name)
+                              and len(slots) == 1 and slots[0].get("ready") is True):
+                          return name
+              raise ValueError("No ready replica")
+
+
+          def parse(result):
+              # Frame the single record explicitly and reject partial, ambiguous or failed output.
+              prefix = "MEMBER_SCOPE_RESULT="
+              matches = re.findall(r"(?m)^MEMBER_SCOPE_RESULT=([0-9,]{11,55})\r*$", result)
+              require(result.count(prefix) == 1 and len(matches) == 1 and "Traceback (" not in result
+                      and "MEMBER_SCOPE_STOP=" not in result)
+              tokens = matches[0].split(",")
+              require(len(tokens) == len(FIELDS) and all(re.fullmatch(r"0|[1-9][0-9]{0,7}", t) for t in tokens))
+              values = [int(t) for t in tokens]
+              total, assigned, unmapped, affected, multiple, invalid = values
+              require(total == assigned + unmapped and multiple <= affected <= unmapped)
+              require(not invalid or total > 0)
+              return dict(zip(FIELDS, values))
+
+
+          JOB = APP + "-scan-inv"
+          INVENTORY_IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:715a9e3b74d981226749af04589e2730f3c44359066392cc8fcf16f78e477b44"
+          TARGET = ("-g", GROUP, "-n", JOB)
+          FAILURES = ("environment", "connection", "target", "read_only", "query", "counts", "cleanup")
+
+
+          def job_snapshot():
+              job = azure("containerapp", "job", "show", *TARGET)
+              props = job["properties"]
+              prefix = "/subscriptions/" + os.environ["PINNED_SUBSCRIPTION"] + "/resourceGroups/" + GROUP + "/providers/"
+              require(job["name"] == JOB and job["id"].lower() == (prefix + "Microsoft.App/jobs/" + JOB).lower())
+              require(props["environmentId"].lower() == (prefix + "Microsoft.App/managedEnvironments/" + APP + "-aca-env").lower())
+              require(job["identity"]["type"] == "UserAssigned")
+              ids = {x.lower() for x in job["identity"]["userAssignedIdentities"]}
+              require(ids == {(prefix + "Microsoft.ManagedIdentity/userAssignedIdentities/" + APP + suffix).lower()
+                              for suffix in ("-identity", "-scan-worker")})
+              config = props["configuration"]
+              schedule = config["scheduleTriggerConfig"]
+              require(config["triggerType"] == "Schedule" and schedule["cronExpression"] == "0 2 * * *"
+                      and schedule["parallelism"] == schedule["replicaCompletionCount"] == 1
+                      and config["replicaRetryLimit"] == 0)
+              template = props["template"]
+              container, = template["containers"]
+              require(container["image"] in (INVENTORY_IMAGE, IMAGE) and container["name"] == "scan-inventory"
+                      and container["command"] == ["python", "-m", "salus_scan_inventory_worker"]
+                      and not template.get("initContainers"))
+              return job["id"], job["identity"], config, template
+
+
+          def check_permissions(job_id):
+              endpoint = ("https://management.azure.com" + job_id +
+                          "/providers/Microsoft.Authorization/permissions?api-version=2022-04-01")
+              permissions = azure("rest", "--method", "get", "--url", endpoint)["value"]
+              for suffix in ("read", "start/action", "write"):
+                  action = "microsoft.app/jobs/" + suffix
+                  require(any(any(fnmatch.fnmatchcase(action, x.lower()) for x in row.get("actions") or [])
+                              and not any(fnmatch.fnmatchcase(action, x.lower()) for x in row.get("notActions") or [])
+                              for row in permissions))
+
+
+          def template_for(original, app_env, marker):
+              # Pin this execution to the app's exact v3.290 image. The scheduled job is unchanged.
+              template = copy.deepcopy(original)
+              container, = template["containers"]
+              env = {row["name"]: row.get("value") for row in container["env"]}
+              require(len(env) == len(container["env"]))
+              expected = {k: app_env[k] for k in ("SALUS_ENV", "SALUS_AUTH_MODE", "SALUS_OIDC_CLIENT_AUTH_METHOD",
+                          "SALUS_DB_BACKEND", "SALUS_POSTGRES_HOST", "SALUS_POSTGRES_DATABASE",
+                          "SALUS_POSTGRES_USER", "SALUS_POSTGRES_SSLMODE", "AZURE_CLIENT_ID")}
+              expected.update(SALUS_POSTGRES_AUTH="managed_identity", SALUS_SEED_DEMO="0")
+              require(all(env.get(k) == v for k, v in expected.items()))
+              # Pass only the exact settings needed by the runtime database adapter. No storage,
+              # scanning, intake, staff, payment, application secrets or tenant content.
+              container["env"] = [{"name": k, "value": v} for k, v in expected.items()]
+              fingerprint = hashlib.sha256("\0".join(expected.values()).encode()).hexdigest()
+              source = "keys, config, marker = %r\n" % ((tuple(expected), fingerprint, marker),)
+              source += "_SCOPE_FIELDS = %r\n" % list(FIELDS) + PROBE
+              compile(source, "<protected-count>", "exec")
+              container["image"] = IMAGE
+              container["command"] = ["python"]
+              container["args"] = ["-c", source]
+              return template
+
+
+          def execute_once(template):
+              # The only Start in this workflow. Never resubmit on a timeout or uncertain response.
+              with tempfile.TemporaryDirectory() as private:
+                  path = os.path.join(private, "template.json")
+                  with open(path, "x", encoding="utf-8") as f:
+                      json.dump(template, f)
+                  start = azure("containerapp", "job", "start", *TARGET, "--yaml", path)
+              name = start["name"]
+              require(re.fullmatch(re.escape(JOB) + r"-[a-z0-9]+", name))
+              print("assignment_execution=" + name, flush=True)
+              return name
+
+
+          def optional(*args):
+              # Retry only reads of this execution, never a start or a database request.
+              try:
+                  return run("az", *args, "--only-show-errors", timeout=25)
+              except (ValueError, OSError, subprocess.TimeoutExpired):
+                  return ""
+
+
+          def await_terminal(name):
+              deadline = time.monotonic() + 360
+              while time.monotonic() < deadline:
+                  raw = optional("containerapp", "job", "execution", "list", *TARGET, "-o", "json")
+                  rows = [row for row in json.loads(raw or "[]") if row["name"] == name]
+                  require(len(rows) <= 1)
+                  if rows:
+                      status = rows[0]["properties"]["status"]
+                      if status in ("Succeeded", "Failed"):
+                          return status
+                      require(status not in ("Stopped", "Degraded"))
+                  time.sleep(5)
+              raise ValueError("Missing completion")
+
+
+          def log_rows(raw):
+              if not raw:
+                  return
+              try:
+                  data = json.loads(raw)
+              except ValueError:
+                  return
+              if isinstance(data, dict) and "tables" in data:
+                  for table in data["tables"]:
+                      names = [col["name"] for col in table["columns"]]
+                      for row in table["rows"]:
+                          yield dict(zip(names, row))
+              elif isinstance(data, list):
+                  yield from data
+              elif isinstance(data, dict):
+                  yield from data.get("value", [])
+
+
+          def collect(name, marker):
+              global step
+              step = "receipt"
+              workspace = optional("monitor", "log-analytics", "workspace", "show", "-g", GROUP,
+                                   "-n", APP + "-logs", "--query", "customerId", "-o", "tsv")
+              for attempt in range(20):
+                  lines = []
+                  if attempt < 2 or not workspace:
+                      direct = optional("containerapp", "job", "logs", "show", *TARGET, "--execution", name,
+                                        "--container", "scan-inventory", "--tail", "200", "--format", "text")
+                      lines.extend(direct.splitlines())
+                  if re.fullmatch(r"[a-fA-F0-9-]{36}", workspace):
+                      for table in ("ContainerAppConsoleLogs", "ContainerAppConsoleLogs_CL"):
+                          query = (table + " | where TimeGenerated > ago(30m)"
+                                   " | extend SafeLog=tostring(column_ifexists('Log','')),"
+                                   " LegacyLog=tostring(column_ifexists('Log_s',''))"
+                                   " | where SafeLog contains '" + marker + "' or LegacyLog contains '" + marker + "'"
+                                   " | project SafeLog,LegacyLog | take 10")
+                          raw = optional("monitor", "log-analytics", "query", "--workspace", workspace,
+                                         "--analytics-query", query, "-o", "json")
+                          for row in log_rows(raw):
+                              lines.extend([str(row.get(k) or "") for k in ("SafeLog", "LegacyLog")])
+                  # Two sinks can contain copies of the same one-time receipt. Reject any disagreement.
+                  found = set()
+                  for line in lines:
+                      if marker in line:
+                          require(line.count(marker) == 1)
+                          found.add(line.split(marker, 1)[1].strip())
+                  if found:
+                      require(len(found) == 1)
+                      value, = found
+                      for phase in FAILURES:
+                          if value == "STOP:" + phase:
+                              step = phase
+                              raise ValueError("Held")
+                      return parse("MEMBER_SCOPE_RESULT=" + value)
+                  time.sleep(10)
+              raise ValueError("No receipt")
+
+
+          def check():
+              global step
+              step = "account"
+              require(os.environ["GITHUB_RUN_ATTEMPT"] == "1" and os.environ["DEPLOY_GROUP"] == GROUP)
+              account = azure("account", "show")
+              require(account["id"] == os.environ["DEPLOY_SUBSCRIPTION"]
+                      and account["id"] == os.environ["PINNED_SUBSCRIPTION"]
+                      and account["tenantId"] == os.environ["DEPLOY_TENANT"] == TENANT)
+              digest = IMAGE.split("@")[1]
+              step = "registry_digest"
+              require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
+                            "--name", "salcapa@" + digest)["digest"] == digest)
+              step = "registry_source"
+              require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
+                            "--name", "salcapa:source-" + SOURCE)["digest"] == digest)
+              observed = read_app()
+              revision, _, host, expected = observed
+              ready_replica(revision, host)
+              step = "job_configuration"
+              before = job_snapshot()
+              step = "permissions"
+              check_permissions(before[0])
+              step = "template"
+              run_id = os.environ["GITHUB_RUN_ID"]
+              require(re.fullmatch(r"[0-9]{1,20}", run_id))
+              marker = "salus_member_scope_" + run_id + "_" + secrets.token_hex(16) + "="
+              template = template_for(before[3], expected, marker)
+              before_app = read_app()
+              step = "before"
+              require(before_app == observed)
+              require(job_snapshot() == before)
+              # Stay clear of the daily inventory schedule. No scanner process is invoked.
+              now = datetime.now(timezone.utc)
+              require(not (100 <= now.hour * 60 + now.minute <= 140))
+              # A future read can authenticate this same private receipt without running the query again.
+              print("assignment_marker_sha256=" + hashlib.sha256(marker.encode()).hexdigest(), flush=True)
+              step = "start_once"
+              try:
+                  execution = execute_once(template)
+              finally:
+                  if job_snapshot() != before:
+                      step = "job_changed"
+                      raise ValueError("Hold")
+              step = "execution"
+              terminal = await_terminal(execution)
+              counts = collect(execution, marker)
+              step = "execution"
+              require(terminal == "Succeeded")
+              step = "job_after"
+              require(job_snapshot() == before)
+              after_app = read_app()
+              step = "after"
+              require(after_app == observed)
+              print("assignment_job_definition_unchanged=true")
+              for key, value in counts.items():
+                  print(key + "=" + str(value))
+              return counts
+
+
+          PROBE = r'''from hashlib import sha256
+          from os import environ as env
+
+
+          _SCOPE = """
+          WITH members AS (
+              SELECT u.id, u.tenant_id
+              FROM public.users u
+              WHERE u.status='Active' AND u.role IN ('Client Executive','Contributor')
+          ), organization_counts AS (
+              SELECT a.tenant_id, COUNT(*) AS cases
+              FROM public.assessments a
+              GROUP BY a.tenant_id
+          ), coverage AS (
+              SELECT u.id, COUNT(g.assessment_id) AS mapped, COUNT(a.id) AS valid,
+                     COALESCE(c.cases,0) AS cases
+              FROM members u
+              LEFT JOIN public.assessment_access g ON g.user_id=u.id
+              LEFT JOIN public.assessments a ON a.id=g.assessment_id AND a.tenant_id=u.tenant_id
+              LEFT JOIN organization_counts c ON c.tenant_id=u.tenant_id
+              GROUP BY u.id,c.cases
+          )
+          SELECT COUNT(*) AS active_members,
+                 COUNT(*) FILTER (WHERE valid>0) AS assigned_members,
+                 COUNT(*) FILTER (WHERE valid=0) AS without_assignments,
+                 COUNT(*) FILTER (WHERE mapped=0 AND cases>0) AS unmapped_with_cases,
+                 COUNT(*) FILTER (WHERE mapped=0 AND cases>1) AS unmapped_multiple_cases,
+                 COALESCE(SUM(mapped-valid),0)::bigint AS invalid_mappings
+          FROM coverage
+          """
+
+          _GUARD = """
+          SELECT current_setting('transaction_read_only') = 'on'
+             AND current_database() = 'salcapa'
+             AND current_user::text = ?
+             AS verified
+          """
+
+
+          def require(value):
+              if not value:
+                  raise ValueError
+
+
+          phase = 'environment'
+          try:
+              require(sha256('\0'.join(env.get(k,'') for k in keys).encode()).hexdigest() == config)
+              phase = 'connection'
+              from database import connect_database
+              conn = connect_database()
+              try:
+                  phase = 'target'
+                  raw = conn.raw
+                  info = raw.info
+                  require(conn.backend == 'postgres' and not raw.autocommit and info.transaction_status == 0
+                          and info.port == 5432 and info.dbname == 'salcapa'
+                          and info.host == env['SALUS_POSTGRES_HOST'] and info.user == env['SALUS_POSTGRES_USER'])
+                  phase = 'read_only'
+                  raw.read_only = True
+                  conn.execute("SET TRANSACTION READ ONLY")
+                  conn.execute("SET LOCAL statement_timeout = '5s'")
+                  conn.execute("SET LOCAL lock_timeout = '1s'")
+                  conn.execute("SET LOCAL idle_in_transaction_session_timeout = '10s'")
+                  require(conn.execute(_GUARD, (info.user,)).fetchone()['verified'] is True)
+                  phase = 'query'
+                  rows = conn.execute(_SCOPE).fetchall()
+                  phase = 'counts'
+                  require(len(rows) == 1 and list(rows[0].keys()) == _SCOPE_FIELDS)
+                  counts = [rows[0][k] for k in _SCOPE_FIELDS]
+                  require(all(type(n) is int and 0 <= n <= 99999999 for n in counts))
+                  phase = 'cleanup'
+              finally:
+                  try:
+                      conn.rollback()
+                  finally:
+                      conn.close()
+          except Exception:
+              print(marker + "STOP:" + phase, flush=True)
+              raise SystemExit(1)
+          print(marker + ",".join(map(str, counts)), flush=True)
+          '''
+
+          if __name__ == "__main__":
+              try:
+                  result = check()
+              except Exception:
+                  print("member_assignment_check_step=" + step)
+                  print("member_assignment_check_complete=false")
+                  sys.exit(1)
+              print("member_assignment_check_complete=true")
+              if result["invalid_mappings"] or result["unmapped_with_cases"]:
+                  print("member_assignment_review=required")
+              else:
+                  print("member_assignment_review=no_current_impact_detected")
