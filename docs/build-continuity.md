@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 21 December 2026 12:15 CST
-current_frozen_release: v3.317
-current_frozen_commit: 658bf4fe96fc2edaed0623d011c5315e7b8808af
+last_verified_at: 22 December 2026 11:40 CST
+current_frozen_release: v3.321
+current_frozen_commit: 051a840f03fa17462c23c352dab10d719df3dce2
 active_development_branch: development/salcapa-platform
-current_development_head: e370e8053a416c192b88f585a3f29f7c67a3c6c4
+current_development_head: 3b333c70bf758e9198765cec4a0d79bd03921443
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3318_board_decline_reason
-last_completed_increment: v3317_source_freeze
-candidate_release: v3.318
+active_increment: v3322_restricted_observation_triage
+last_completed_increment: v3321_source_freeze
+candidate_release: v3.322
 validation_pr: pending
-validation_branch: candidate/v3318-board-decline-reason
-validation_base: release/v3.317
+validation_branch: candidate/v3322-restricted-triage
+validation_base: release/v3.318
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,10 +21,10 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3317_held_pending_image_and_web_acceptance_v3316_live_v3318_source_image_and_web_switch_pending
-next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
-deployed_demo_release: v3.315
-deployed_demo_state: v3315_web_v3314_public_worker
+genuine_blockers: v3318_live_v3321_held_isolated_source_checks_freeze_image_and_deployment_pending
+next_authorized_step: verify_isolated_source_before_freeze
+deployed_demo_release: v3.318
+deployed_demo_state: v3318_serving
 ---
 
 

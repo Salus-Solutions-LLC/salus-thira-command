@@ -41,7 +41,8 @@ function screen(){
     }
     if(tag==='form'){
       const nodes={fieldset:element('fieldset'),button:element('button'),'[role="status"]':element('p')};
-      const inputs={decision:element('select'),reason:element('textarea'),staff_reviewed:element('input')};
+      const inputs={decision:element('select'),reason:element('textarea'),staff_reviewed:element('input'),
+        category:element('select'),priority:element('select'),assigned_to:element('input'),notes:element('textarea')};
       inputs.decision.value=inputs.reason.value='';
       // Simulate history restoration. The review checkbox must always be reset.
       inputs.staff_reviewed.checked=true;
@@ -222,7 +223,7 @@ async function followUpTests(){
   }));
   const actions=[];
   t.ctx.api=async url=>url==='/api/observations'?items:[];
-  t.ctx.triageObservation=id=>actions.push(['triage',id]);
+  t.ctx.readObservation=(item,triage)=>{assert.equal(triage,true);actions.push(['triage',item.id]);};
   t.ctx.closeObservation=id=>actions.push(['close',id]);
   await t.ctx.salintel();
   assert.match(t.content.innerHTML,/Forwarding requires separate qualification and assignment/);
@@ -257,6 +258,19 @@ async function followUpTests(){
 (async()=>{
   await reviewTests();
   await followUpTests();
+  const acknowledged={...wix,intake_type:'Wix',status:'Acknowledged'};
+  const trial=await reviewScene(acknowledged);
+  await trial.ctx.readObservation(acknowledged,true);
+  const form=trial.panel().children.find(el=>el.tag==='form');
+  const payload={category:'Information',priority:'Routine',assigned_to:'Fixture reviewer',notes:'Pending clarification.'};
+  for(const [key,value] of Object.entries(payload))form.elements.namedItem(key).value=value;
+  trial.internal.reply=async()=>({...acknowledged,status:'Triaged',triage_category:payload.category,triage_priority:payload.priority,assigned_to:payload.assigned_to});
+  await form.onsubmit({preventDefault(){}});
+  await form.onsubmit({preventDefault(){}});
+  assert.equal(trial.posts.length,1);
+  assert.equal(trial.posts[0][0],'/api/observations/1/triage');
+  assert.deepEqual(JSON.parse(trial.posts[0][1].body),payload);
+  assert.match(form.children[0].textContent,/remains open/);
   const s=screen();
   await s.ctx.salintel();
   assert.equal(s.internal.buttons.length,5);
