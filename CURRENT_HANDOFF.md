@@ -1,5 +1,210 @@
 # Salus current handoff
 
+## 22 December 2026 — Protection Advisor correction and rollout retirement
+
+Marc authorized forwarding the discrepancy to the publication controller, publishing the correction and retiring the rollout schedule. The controller was notified. Wix published revision 2231 at 10:06 Central. The Home, Protection Advisor and SalOPS presentation component advanced from revision 4 to 5 with only the Protection Advisor paragraph changed. The other 16 components retained their revisions. The public [Protection Advisor page](https://www.salus.solutions/protection-advisor) now describes one integrated SalCAPA™ report for Level 1A and retains SalINTEL™, SalTHIRA™ and SalOPS™ as internal analytical records. The native page no longer promises four sections. Desktop and 390-pixel checks confirmed the visitor wording. Prior publication 2229 and component revision 4 are comparison references. Preserve this correction in future layout changes.
+
+The app confirmed deletion of `continue-salus-package-rollout` after verification. No buyer transaction, deployment, report issue or change to other monitoring occurred. This closes only the publication discrepancy and rollout schedule.
+
+## 21 December 2026 16:05 CST — Fourth Observation failure window since 20 December
+
+Azure Monitor recorded one failed execution at 15:33:36 CST. That metric cleared at 15:43:34. The separate overdue rule fired at 15:47:52 with zero clean completions in its window and cleared at 16:03:54. Outlook received all four notices. No duplicate sent. The two original Wix creation times and count are unchanged. No loss or individual delivery can be inferred. Compare the protected job history for 15:30 UTC and 20:45 UTC on 20 December and 15:45 UTC and 21:30 UTC on 21 December with adjacent successful runs. These are expected schedule slots, not confirmed execution IDs. The v3.318 reader catches multiple failures with the same generic message. Do not assume a timeout or change retries without cause evidence. No access expansion or replay.
+
+Development 6e99085d9591d9139dd7b4a1fa58ade1c913f4ba. SalCAPA v3.318 ready. Approved Wix offer unchanged. No matching payment, plan order, acceptance, paid intake submission or Work chats confirmation.
+
+## 21 December 2026 12:01 CST — Observation overdue rule cleared
+
+Azure Monitor cleared the independent overdue rule at 10:18:52 CST. Marc received the resolution at 10:19:03. No later failure email appeared. Wix still has the same two records. Neither the cause of the recurring failures nor receipt of both reports in SalCAPA has been verified. Keep protected job history and per-record reconciliation open. No replay, resend or settings change.
+
+Development e370e8053a416c192b88f585a3f29f7c67a3c6c4. Serving v3.316 ready. Frozen 30ad75c4d0b3430a1050c7b5f99fc10d270db684 retained the checked Observation, Wix order and transfer modules. No matching charges, orders, acceptance or paid intake submissions, or related Work chats response. No buyer entitlement established.
+
+## 21 December 2026 10:05 CST — Observation job failure followed by overdue intake
+
+Marc received Azure Monitor email for one failed execution at 09:48 CST, resolution of that metric at 09:59 and zero clean completions in the overdue window at 10:02:51. No later resolution at 10:05. Third failure window since 20 December. Forms/contact032 still contains two records, both older than this window. No submission replay or duplicate email. The web application’s readiness and a cleared failure metric do not establish job recovery. Check protected execution logs around 15:45 UTC and the independent completion log before reconciling both existing records privately. Job logs and record delivery unverified with current access.
+
+Governed development 36ce96c2e46f676c23a984ca01378e3654680ad9. SalCAPA v3.315 ready. Anonymous intake denied. No matching Stripe charge, plan order, agreement submission, paid intake or Work chats confirmation. Preserve existing controls.
+
+## 20 December 2026 15:58 CST — Second Observation job alert
+
+Azure Monitor reported a Failed execution metric total of 2 at 14:52:13 CST and cleared the alert at 15:01:13 CST. Marc's Outlook received both notices. This is a second alert window today. No subsequent overdue notice was found. A metric total is not a count of lost reports. Wix still contained the same two records and no additional page. Neither the underlying error nor individual delivery can be determined from the metric. Preserve the records and inspect the protected job history and reconciliation evidence before closing. No resend or replay.
+
+Governed head ccfb5838e15f2e45cfb24b8da354b15bee229e41. Serving v3.312 ready. The Observation reader and Level 1A order and transfer files on frozen 372f9bd4ca2892349dbdadb1a1691e3fa88668c3 matched v3.310. No payment, acceptance, order, intake or Work chats confirmation found. No production change made.
+
+## 20 December 2026 11:53 CST — Both Observation intake alerts resolved
+
+Outlook received the Azure Monitor overdue resolution at 10:08:58 CST for the rule that cleared at 10:08:49 CST. The failed-execution rule had separately cleared at 09:44:42. No later alert appeared in the mailbox search. Wix Forms/contact032 still had two records, dated before the alert. No replay or duplicate mail. These notices verify both alert transitions and delivery to Marc, not the underlying failure cause or per-record arrival in SalCAPA. Keep those unknown without protected job and reviewer evidence.
+
+Serving v3.310 reported ready. Frozen 2e2092ddefc481ca5f4d9b1e590de468168d0f86 retained the checked order and file-transfer modules. Governed development 59599a11ea71517f8b33ed2fa01e989726386c9e. Approved Wix plan and agreement unchanged. No matching charge, order, acceptance, intake or Work chats confirmation. No production correction justified.
+
+## 20 December 2026 09:52 CST — Observation intake alert, recovery unverified
+
+Azure Monitor messages reached Marc in Outlook. Job failure fired at 09:33:48 CST and resolved at 09:44:42. The independent overdue rule fired at 09:47:51 and no resolution was found at 09:54. A cleared five-minute failure window does not establish a clean completion in the 25-minute log window. Keep these separate. Do not resend. Forms/contact032 readback returned two records with no further page. Creation times correspond to the original 16 December test and a second Wix notification on 18 December at 03:35 CST. No new source record during this alert. Do not infer delivery into SalCAPA from email or Wix. No report contents retrieved. Verify job status, clean completion logs and the two exact source references privately with the assigned reviewer before closing. Azure job history unavailable through the current connections. No replay or new access.
+
+Development e22ab0b05501342c0019a6b580e5bbeb8dd6462a. Serving v3.307 readiness passed independently. Level 1A Wix policy, agreement and restricted intake link unchanged. Zero orders, acknowledgments, matching Stripe charges or intake submissions. No recipient confirmation for Work chats. Preserve all existing holds.
+
+## 19 December 2026 21:36 CST — Recheck evidence at enrollment
+
+Reused the session and expiry checks from 19:22. In the offline model a different checkout submission on the same synthetic paid order initially passed at redemption. Rechecking the original checkout and intake association immediately before the conditional claim held all eight cases with changed or missing evidence. The unchanged case still allowed exactly one of eight concurrent claims. Require fresh authoritative reads and the original checkout submission, consent, intake, submitter and order reference. No deployed change. Live buyer proof and actual delivery remain unknown.
+
+Development 5f33b8cfcac3f48fcdb22cd109124624d95e600f and serving v3.305 unchanged. No matching order, payment, submission, failure alert or recipient confirmation. No production correction warranted.
+
+## 19 December 2026 19:22 CST — Recheck the session when claiming an assessment
+
+Live v3.305 reported ready. Frozen 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e app.py and Wix order and transfer files match v3.304. Development 5f33b8cfcac3f48fcdb22cd109124624d95e600f. The USD 1,495 offer and checkout agreement are unchanged. No matching payment, intake, recipient confirmation or new failure alert.
+
+The offline model checked the session before creating a permit but initially allowed the same synthetic identity to redeem it in a different session. Corrected only the in-memory experiment. Match the original authenticated session and enforce a strict expiration in the same conditional update that consumes the permit. Use server time and verify the session is still active. Changed, inactive and empty sessions, exact expiration and late redemption were denied without consuming the permit. The existing suite still passed including one successful claim among eight simultaneous attempts. Do not mistake this result for a defect or fix in deployed software. Live enrollment, PostgreSQL transaction behavior and authenticated delivery remain unverified. No new permissions or production changes.
+
+## 19 December 2026 17:20 CST — Level 1A checkout and intake evidence
+
+Development a6386511e541f8c9f33b3b8c5564f52b2a6fc982. Runtime v3.304 ready. Wix orders schema 17949597-fe3a-4ddc-a11d-fdf3f8ba606a exposes formData.formId, submissionId and submissionData for the checkout form. Revision 1 of the attached agreement requires form_field_1d6d. The separate revision 4 intake requires wix_order_reference as buyer-entered text and authorized_submission. Use the reference only for lookup. Match the authoritative order, payment and member to the intake submitter and distinguish the checkout submission from the intake. Never infer organization or assignment from typed details.
+
+The offline model now checks the agreement record and lookup before allowing a simulated permit. One synthetic match passed, 17 inconsistent checkout or mapping cases were held and four invalid intake lookups were denied. Previous session and concurrent claim checks still passed. The example used an exact order ID. Actual receipt reference format, returned agreement field representation, session binding and provisioning remain unconfirmed. No qualifying payment, order, intake or relevant recipient response. No checkout or production change justified. Keep existing access and delivery holds.
+
+## 19 December 2026 14:55 CST — Level 1A intake identity evidence
+
+Continued the same weekend handoff. Live v3.304 and development 3b5d79607a930dd754c89e3c634a3b30e2ec2fc4 unchanged. Wix Form Submissions schema 2fa9ac9c-fbfa-4abc-876d-c823cf485d97 marks submitter read-only and permits memberId, visitorId or userId. Only a Wix server readback with an unambiguous matching memberId can support purchaser matching. It does not identify a specific purchase by itself. No submission exists to verify the actual variant or reader permission. No additional permissions requested.
+
+The v3.304 login callback records the verified issuer and subject hashes in identity_acceptance_events. Its auth_sessions insertion does not bind the acceptance event key to the session. Do not infer the session from a time or email match. In memory, a simulated exact intake, paid-order mapping and active session passed. Fourteen mismatches or missing inputs were denied, including visitor-only, site-user-only, duplicate mapping, wrong form and different session. The earlier 25 checks and eight concurrent claims still passed. This test assumes an authoritative mapping and does not demonstrate live enrollment. Verify an order-specific proof and current authenticated session together before proposing access. Leave checkout and restricted intake unchanged. No qualifying payment, submission or recipient confirmation. No production correction justified.
+
+## 19 December 2026 12:41 CST — Level 1A enrollment concurrency check
+
+Continuing the 10:36 CST restart. Development 3b5d79607a930dd754c89e3c634a3b30e2ec2fc4 now includes CURRENT_HANDOFF_fd5a0440.md as a preserved predecessor. Reconcile this draft into the short current handoff before any promotion. Do not overwrite or duplicate the archive. Live readiness passed and the app reports v3.304. Compared release/v3.304 at 55a46960f972a058be4390fa045298a4f310530e against v3.299. The Wix order and transfer modules, staff request function and assessment list and row access functions were unchanged. The USD 1,495 Wix offer, required attached acceptance and intake link remain unchanged. No matching payments, orders, submissions or recipient confirmation.
+
+Reused the prior check with the same validators. All 25 checks passed. Extended the offline model to bind a simulated one-use permit to the exact trusted mapping, including its target assessment. With eight simultaneous claims against in-memory SQLite, one link was created and seven attempts were denied. Repeated reads selected the same assessment. A changed target, duplicate redemption, mismatched subject, refund, lost assignment and revoked link did not grant access. No production change or new entitlement. The model assumes prior trusted enrollment data. Verify how the two authenticated identities and exact assignment are established before issuing any permit. Existing OIDC preauthorization by email cannot establish Wix ownership. PostgreSQL concurrency, signed-in browser behavior and buyer delivery remain unverified.
+
+## 19 December 2026 10:36 CST — Level 1A purchase to My assessment resumed
+
+This is the first eligible weekend check after 09:00 CST. Resume this work here without another restart reminder. Preserve the original clock. Governed head a29d57311f644d2a1d0b8fbec300a02c2bb470bd. Serving v3.299 reported ready with OIDC. Reviewed release/v3.299 at 9c88557e53660856383cb032a2e581dcffd53397. Preserve SALUS-WIX-STYLE-001 and SALUS-WIX-UX17. No visual change.
+
+Wix plan revision 9 still sends buyers to /level-1a-paid-intake. One USD 1,495 cycle. The approved policy matches the plan and attached form. Native acceptance is off. The attached checkbox requires true and starts unchecked. No plan orders, acceptance submissions, intake submissions or matching Stripe charges. Anonymous HTML contained no intake fields. Actual purchaser access, tax, receipt, qualified review, issue and delivery remain unverified. No relevant recipient confirmation or delivery failure for the six Work chats. Do not resend.
+
+The Wix paid order and member checks support staff file requests. They do not assign a dashboard. Examined salus_wix_level1a_order.py, salus_wix_level1a_transfer.py and app.py. An offline in-memory prototype combined the release validators and assessment access functions with a simulated trusted binding. Three positive checks passed across both Protected Member roles and repeat access. Twenty-two denial or hold checks passed including same email with different subject, wrong issuer, organization mismatch, revoked assignment, ambiguous mapping, changed payment, refunds and tax. No real transaction or data change. The prototype assumes the binding exists and does not demonstrate its creation.
+
+Next verify trusted enrollment linking the confirmed Wix member, order and payment identifiers to a verified issuer and subject, active SalCAPA user, one organization and one explicitly assigned assessment. Never link by email alone. Resolve the target server-side. Require unique and idempotent creation, revalidate payment and authorization, deny ambiguous or revoked access and preserve restricted intake. Test concurrency, replay and revocation before any protected promotion. No new release or access authorized.
+
+## 17 December 2026 10:21 CST — Observation intake failure alerts enabled and tested
+
+Marc approved recurring Azure charges, deployment and test mail. Azure deployment CustomDeployment-20261217101628 succeeded in rg-salcapa-dev. The v3.292 app, Wix form, job schedule, reviewer scope and prior scanner alert groups were unchanged. Governed source at verification c58357fdc3530adeca1479938f5aa2c7faee28cf. The new dedicated SalusObs action group salcapa-dev-b48224-obs-alerts has one verified Marc Duncan email receiver. Both Azure rule pages confirmed enabled status, one email action and the expected thresholds.
+
+- salcapa-dev-b48224-obs-failed monitors the observation job Executions metric with state Failed. Total above zero over five minutes, evaluated each minute.
+- salcapa-dev-b48224-obs-missed checks for fewer than one clean completion over 25 minutes, evaluated every five minutes. A missing log or held record can require investigation. Alert emails contain no form responses. Check job history and log ingestion, reconcile privately with Wix and do not resubmit a form.
+- Live Azure count query returned one. Simulating absent results returned zero. Six local simulations and routing checks passed. Outlook confirmed the group notice at 10:16:44 CST, static metric delivery at 10:17:27 and log alert delivery at 10:19:55 to Marc. Azure sample notifications tested the route without an actual outage. No form submission, live failure injection or review action. Estimated monitoring rule cost USD 1.60/month before allowances, tax and usage.
+- Configuration and checks are in work/research-planning-20261212/observations/observation-alerts.json and check-alerts.py. For authorized rollback disable only the two named rules and verify no additional bindings before retiring their dedicated group. Preserve intake, logs and scanner notifications.
+
+## 17 December 2026 10:09 CST — Automatic Wix Observation Report intake live
+
+Marc approved #1524 at 7f06c9696b25c2b5d77da73331945da48bffe978. Three PR checks passed. Merge c58357fdc3530adeca1479938f5aa2c7faee28cf matched the reviewed workflow. All five push workflows passed, including [protected run 49968853276](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49968853276). SalCAPA™ v3.292 retained the existing image. Initial import and replay succeeded. Azure job salcapa-dev-b48224-obs is scheduled every 15 minutes. All 20 visible scheduled starts from 05:15 through 10:00 CST on 17 December succeeded.
+
+The designated Marc Duncan Microsoft work session in Edge showed one matching TEST ONLY — NO INCIDENT record in Research and evidence → Intelligence Overview → Wix observations awaiting review. Verified marker, Salus Restricted, Awaiting review and staff decision controls. No decision, forwarding or duplicate submission. A separate same-name account in the same organization had no access to the test. Preserve the single named reviewer, Salus Solutions scope and existing retention. Wix email notification was verified separately and links to the private dashboard. Do not infer a verified incident time from the form default.
+
+Monitor execution history for failed or missed runs and reconcile privately with Wix. Dedicated failure alert delivery was not tested. If rollback is required, verify job identity and revision before disabling scheduled import and restoring the two prior observation settings under change control. Preserve intake records and audit history.
+
+## 16 December 2026 21:31 CST — Observation Report intake
+
+Wix generated one site-restricted Salus Solutions Observation Report key with Wix Data access. Azure confirmed the enabled vault entry. Removal of the temporary Owner account Secrets Officer assignment was verified with zero remaining and six baseline assignments. PR #1523 passed three checks at 82b311697417394efb2c105b75dc11f66974ab13 and merged as e90b3ac93fc3cb9e084825546b4db27e95326b67. The merged workflow matched the approved file. Protected run 49967336279 targets v3.292. Keep Salus Solutions and Marc Duncan as the only review scope and apply existing retention. Reuse the single test from 16 December 2026 at 19:21 CST. Outlook confirmed delivery to Marc of the private Wix notification. No second form submission.
+
+Protected run 49967336279 failed before the first import. App settings restored and run-owned job removed. No schedule enabled. The prior check looked for the observation scope in a staff-only dictionary. Draft #1524 at 7f06c9696b25c2b5d77da73331945da48bffe978 checks the complete observation namespace separately and records the failure stage before rollback. Local tests reproduced the original failure, passed both valid scope states and rejected five invalid states. Worker unchanged. Require checks and exact approval before merge, then verify test and replay, scheduled execution, Marc's restricted queue and failure alerts.
+
+## 16 December 2026 21:00 CST — Restricted Observation Report activation candidate
+
+Wix lists the existing paid-order key. The separate Wix Data permission allows site collection management. Do not repurpose the buyer key. [Draft #1523](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1523) at 82b311697417394efb2c105b75dc11f66974ab13 proposes a separate v3.292 Azure job, Marc-only review and existing retention. Approval, dedicated credential and protected execution are pending. No job, key, vault role or production app change in this step.
+
+The proposed worker passed the local PostgreSQL 19 harness in work/research-planning-20261212/dashboard290/combined292/pg-observation/verify-observation-job.py. One saved test imported once and was unchanged on two repeats with simulated transport. A mismatched subject was rejected. Verify the live restricted queue, subsequent scheduled execution and failure monitoring before acceptance. Do not resubmit the form.
+
+## 16 December 2026 19:28 CST — Observation Report delivery and intake
+
+Marc selected Salus Solutions only, Marc Duncan only and the existing SalCAPA™ retention policy. One authorized TEST ONLY — NO INCIDENT submission at 19:21 CST on 16 December 2026 confirmed the live form comp-llgvmmrl writes to Forms/contact032 (one matching record). Forms/contact03 stayed empty. Outlook confirmed receipt at 19:21:59 CST of one private Wix notification linking to the dashboard. It contained no report body or attachment. Do not repeat the submission. Treat the automatically populated noon value as unverified.
+
+The active, identity-bound Salus administrator meets the required clearance in the staff view. The projected test passed isolated PostgreSQL checks against v3.292, including replay without duplication, changed-content hold, scope and disabled-reviewer rejection and rollback. The local evidence is in work/research-planning-20261212/observations/EVIDENCE.md. Live import remains unverified. Confirm the dedicated site reader, protected reviewer identity and retention, then verify the same record once in the restricted review queue and verify repeat collection without duplication. No live intake activation or access change in this check.
+
+## 16 December 2026 19:19 CST — Observation Report source and email checks
+
+The live incident form contains Incident Details, What are your Concerns and Security Probing or Exploring. Its component ID matches the active private Wix notice filter. The second page form contains none of those labels. Wix returned one matching automation among 104. Its sole selected contact includes Marc’s address. Delivery is unverified. No matching notice found in Outlook.
+
+Among 39 Wix collections, Forms/contact032 (ThreatHub Observation Report, 47 fields) matches the deployed reader’s 15 selected incident fields. Both that collection and Forms/contact03 (60 fields) had zero records. The modern Wix Forms query did not identify the legacy form. The page does not expose the destination collection ID. Preserve the source hold until a Wix binding record or explicitly authorized controlled test confirms the destination. Keep intake off pending scope, restricted reviewer, retention, separate read credential and protected activation checks. No submission, notification or settings change made.
+
+## 16 December 2026 14:25 CST — Work chats recipient verification requested
+
+Marc authorized direct outreach. Outlook confirmed a single sent message to the designated Program Owner at 14:24 CST on 16 December 2026 asking her to launch all six shortcuts from My work → Quick access → Work chats and identify missing, incorrect or blocked destinations. No duplicate request. During rollout follow-up check the Outlook conversation “Please check all six Work chats from your SalCAPA dashboard” for her response. Record each result, isolate and repair any failed route under current change controls, and confirm corrected launches from her dashboard. Keep owner-side checks distinct from recipient confirmation. No configuration change.
+
+## 16 December 2026 14:23 CST — Shared Work chats verification
+
+The intended Program Owner appears as a Standard seat Member with Can chat access to Salus Work Chats. A recipient-authored Knowledge Library branch confirms activity in that project. The six distinct shared conversations opened as project owner with matching titles and conversation IDs. All six project links matched the dashboard route format. Expanding Work chats on the administrator dashboard loaded six personal shortcuts. The v3.292 dashboard script matched the tested file. All ten offline check groups passed, including Program Owner routing, missing links and account isolation. No defect reproduced or access change made.
+
+Both available dashboard sessions belonged to the administrator. Direct confirmation of each launch from the Program Owner’s dashboard is outstanding. Have the recipient expand Work chats on My work and report whether each matching title opens in the Salus Solutions workspace. No private links or credentials needed.
+
+## 16 December 2026 14:17 CST — Work chat deployment cleanup verified
+
+After GitHub identity confirmation the temporary administrator input was absent. Removed the remaining temporary Program Owner input. Reloaded the repository’s Actions settings and verified the repository secrets list was empty. Temporary Azure vault access was already removed. The protected v3.292 activation remains complete. Do not repeat setup. Opening all six shared destinations in the recipient’s own signed-in session remains unverified.
+
+## 16 December 2026 14:12 CST — Program Owner assignment activated
+
+Approved [#1522](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1522) at f5020ebc78cb47acd0a1d92d121acecb30d36e97 passed all three checks. Merge 9f5d407596e6696bf5678ffbcf9ca2787ee267a1 matched the reviewed workflow. [Protected run 49893391934](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49893391934) verified the original account result and saved job, then confirmed v3.292 configuration and readiness for the six shared shortcuts with the existing administrator assignment preserved. No repeat activation. Recipient sign-in and all six destination checks remain outstanding. Temporary Azure role removal was already verified. GitHub still lists both temporary numeric inputs and requires owner verification for cleanup.
+
+Wix plan revision 9 remains public at USD 1,495 for one billing cycle. Both policy copies matched the approved text. Native acceptance is off and the attached form requires a checkbox starting unchecked. Zero orders, acknowledgments and intake submissions. Stripe authentication did not return fresh payment data. No end-to-end acceptance claimed. Preserve the 19 December 09:00 CST handoff start.
+
+## 16 December 2026 13:44 CST — Shared chat references saved, activation held
+
+Azure confirmed creation of the enabled six-destination project record for the named Program Owner. Azure confirmed removal of the temporary vault-only Secrets Officer assignment. Refresh showed six baseline assignments and zero Secrets Officer rows. Do not repeat vault setup or the account query.
+
+Approved #1519 at 4b928515273a253f2d12250eea22c4a57c0cae1a passed all three PR checks and merged as 59af5d00b5aa11e00d791c44d4fd7c7dcd977781. [Run 49887156481](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49887156481) confirmed the original four checks and the saved inventory job. It held at settings, a stage also covering readiness and stability. Live v3.292 revision ending 0000262 still served 100% with the two original switches and administrator binding only.
+
+[Draft #1522](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1522) at f5020ebc78cb47acd0a1d92d121acecb30d36e97 isolates failure stages and retries only readiness reads before the same guarded update. Local scope, receipt, combined settings, cold startup, timeout, drift, rollback and rejection tests passed. Require exact approval and checks. Clean up GitHub numeric inputs and verify removal. Confirm recipient links after activation. Preserve the existing private administrator routes.
+
+## 16 December 2026 12:57 CST — Program Owner assignment evidence and hold
+
+Approved #1518 at 261dfa19d8dd0e91ea6dc65715a0b6ee039d24ab passed three checks and merged as ed776e945e36ba724a10fb0c715dc210786d4593. [Run 49877131744](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49877131744) verified the unique binding, active Standard Program Owner, single session and matching login. The execution succeeded. The final job comparison failed on template only. Do not repeat the query or assume no job change.
+
+[Draft #1519](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1519) at 4b928515273a253f2d12250eea22c4a57c0cae1a checks the saved job and original receipt before adding one account assignment with rollback. Offline scope, receipt and rollback tests passed. Hold for exact approval, required checks, vault setup and temporary scope. The earlier temporary administrator scope remained listed on GitHub. Verify cleanup of temporary inputs and permissions. No new dashboard activation yet. Preserve the six private administrator links and verify the collaborative set separately from the recipient account.
+
+## 16 December 2026 12:49 CST — Shared Work chats for the designated Program Owner
+
+The intended recipient now appears in the Business workspace as Member with a Standard seat. After named sharing, the invite-only Salus Work Chats project lists the recipient with Can chat. Verified all six distinct project destinations, separate from the administrator's private originals. SalCAPA shows the intended Program Owner at Standard clearance and a successful Microsoft login. No recipient impersonation or other seat change.
+
+[Draft #1518](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1518) at 261dfa19d8dd0e91ea6dc65715a0b6ee039d24ab prepares a read-only identity check against v3.292 while preserving the active administrator assignment. Local PostgreSQL tests passed 56 cases and all 16 result combinations passed. Await exact approval and required checks before protected execution. Subsequent steps require a verified account binding, the six project references in the managed vault and guarded activation with rollback. Verify from the recipient account before reporting dashboard completion. No private shortcut fallback, master project sharing, case access change or additional seat purchase.
+
+## 16 December 2026 12:41 CST — Six private Work chats verified on My work
+
+The v3.292 app revision ending 0000262 serves 100% of traffic after [#1516](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49863462277) at 5252cbcec6bea1f3a16949fccbb3699717914e2a. Edge sign-in through the explicit Microsoft work account chooser displayed the authorized staff dashboard. Expanding Work chats returned six links. All six destination fingerprints matched in order for ADVON, White Papers, Crisis Communications Planning, Intelligence & Research, Knowledge Library and Level 1A Roll-out. Individual app launches and other users' access were not tested. Chrome automatic sign-in used the separate Owner identity and did not show the panel. Use the work account chooser before diagnosing missing shortcuts. Do not broaden access or repeat activation.
+
+Azure temporary vault access removal was verified. GitHub still listed the temporary numeric scope input and requested identity confirmation for deletion. Verify absence after confirmation. No private destinations or credentials are recorded here.
+
+## 16 December 2026 11:50 CST — Staff activation readback and open verification
+
+Marc approved #1516 at e2036df46c5a28ba3e794e8cae83a9c2f283037b. Three PR checks passed. The merged workflow at 5252cbcec6bea1f3a16949fccbb3699717914e2a matched the approved source. [Protected activation](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49863462277) verified v3.292 configuration, preserved Wix transfer and closed direct payment controls, and passed readiness. The existing Marc Duncan System Administrator session still omitted Work chats after refresh and denied internal work. Do not repeat activation. Verify the active account and serving revision before any further change. Six destinations remain unverified on the dashboard. No automatic replacement was enabled.
+
+Temporary GitHub Actions numeric scope removal reached Confirm access. Pending owner verification and fresh absence check. Temporary Azure vault access was already removed. No customer access, invitation, file, payment or issue changes.
+
+## 16 December 2026 11:40 CST — Private Work chats for one Salus staff account
+
+The original v3.292 staff check in #1514 merged as 3d73475e8dd5472f9cfc70fe085f685fcf126a4c and stopped at its final job comparison. The approved [#1515 recovery](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49857743038) at 183704728070e3555b56ad2a3b78d4ee1cf2ba8a recovered the original encrypted eligibility receipt. The binding matched the designated staff sign-in. Do not repeat the eligibility job.
+
+Marc authorized temporary vault access, storage and removal. Azure listed six enabled references for ADVON, White Papers, Crisis Communications, OSINT, Knowledge Library and Roll-out. Azure confirmed removal of the temporary Secrets Officer role. The refreshed vault role list contained the original six assignments and no Secrets Officer. No private references belong in shared records.
+
+[Draft #1516](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1516) at e2036df46c5a28ba3e794e8cae83a9c2f283037b proposes activating only this account on the same v3.292 image. Eleven local staff tests and simulated activation, rollback and denial checks passed. Pending exact review, temporary encrypted numeric scope input, protected execution, input cleanup and signed-in verification of each destination. Verify no other account gains these links. A continuation needs verified provenance and an authorized vault version update. Automatic replacement is off. Preserve the original rollout clock, independent invited-user work, all holds and existing payment and report controls.
+
+## 15 December 2026 22:47 CST — Protected Work chats eligibility and job comparison
+
+The designated administrator's personal setup is independent of the invited Program Owner. Preserve the original rollout clock and all existing holds. The v3.292 app and both workers remain the baseline. Keep customer mappings, restricted inventory, paid guidance, direct checkout and issue controls unchanged.
+
+After [#1510](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49718411705) returned no eligibility result, [#1511](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49719298960) isolated the failure to the app console. Exact approved heads c5565dfbfd49d08fc2db17efc8d988d6d5be597d and cb20f582883e822a33372fa4dc230c4288670e95 merged as 907e7d26adf1464d173200628dfbc452a66c7d8e and d041796f8946ec61e633be77cbb78d5aa5f6ee6e. Do not infer an account denial from either run.
+
+[#1512](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49720180963) at 94bbf5612e09e87efb3b77cc3c91df0227327376 merged as ff5c538eab13cd39da90f0cd1e2746a0fe637cf6. All three PR checks and four general post-merge checks passed. Azure recorded one successful 53-second execution at 04:41:27 UTC on 16 December. The protected workflow validated its receipt and failed at the final saved job comparison. The original immediate check passed. The portal showed the 02:00 UTC daily schedule and one start with no job update in the inspected activity window. This evidence does not reproduce the final comparison. Retain the failure. Do not replay the execution.
+
+At 15 December 2026 22:49 CST, Azure Monitor returned one row matching the original run, exact execution and SHA-256 marker fingerprint. Its three flags were true for unique designated Microsoft binding, active staff scope and matching current sign-in. This verifies eligibility at execution time only. Two administrator rows share a display name, and a buyer uses the same email. Use the verified staff identity only. No account merge or buyer mapping. All seven local application files matched frozen v3.292 and the six-link tests passed with a fictional administrator. The live account still needs a scoped internal assignment, six verified vault references, and live dashboard readback. The available Azure session was denied vault access. Keep all live IDs outside GitHub and shared logs.
+
+## 15 December 2026 22:19 CST — Work chats still unavailable
+
+On the live System Administrator dashboard, Research & Planning > Salus internal work reported that an active internal assignment was required. No six-link list was visible there. Check the existing staff assignment and protected link configuration without broadening access. The intended second user's workspace invitation remained in Pending invites. No invitation was repeated or role changed.
+
+## 15 December 2026 22:18 CST — SalCAPA™ v3.292 live and private Observation Report notices
+
+The three approved changes passed their checks and ran in sequence. [#1506](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49713613293) merged as 9d0e314a9d9cff292813d952f72527a88aab393c and deployed the app and knowledge worker. [#1507](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49715090739) merged as 62fd54f98649e261fed1cb4167b191e757d6ee16 and verified scheduled scanner execution. [#1508](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49715741691) merged as 98659b645584ca198265b064529157bbe49cb592 and restored Wix paid-order screened transfer. All 19 post-merge workflows passed. Retain the source, image and v3.290 rollback references below. Recheck transfer separately after rollback. Preserve the original clock, #1501 hold and 22 restrictions.
+
+Live staff navigation and workspace links were checked. Seven assets matched the release. Four anonymous requests were denied and direct checkout stayed closed. Protected Member roles and assignment tests passed in isolation. A real member session and paid buyer journey remain unverified. The Standard seat invitation was pending. Six private project destinations were checked on the sender side. Recipient acceptance, project permission, verified staff sign-in, role binding and access checks remain open. No duplicate invite or transaction.
+
+Wix returned ACTIVE for the dedicated legacy Observation Report notification. The final filter, single authorized recipient, settings and full message matched the validated configuration. The notice links to the authenticated site dashboard and excludes report contents, attachments and reporter details. No test submission or email was sent. Confirm delivery on an authorized submission. The restricted SalCAPA™ review queue is deployed. Automatic collection remains off. The 47-field ThreatHub Observation Report collection did not expose the published form component identifier. Verify the binding, facility authority, assigned reviewers, retention, separate read credential and protected end-to-end operation before enabling ingestion. No report issue or public checkout change.
+
 ## 22 December 2026 — Synthetic recovery budget and verification
 
 The reviewed administrator change in #1695 is retained. The full reserve of USD 4.50 replaces the reduced-reserve proposal below. Allow USD 0.16 each for the source-only attempts in #1691 and #1694. Four further server-hours at USD 0.0816 bring the forecast to USD 5.1464 under a cumulative USD 5.25 ceiling. The forecast includes unposted usage and does not establish final billing.
