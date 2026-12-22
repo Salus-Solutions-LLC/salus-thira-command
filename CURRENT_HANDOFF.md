@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## Restricted triage release continuity
+
+Development PR #1705 merged after nine successful workflows. The isolated source in #1706 is bc2e2a389a21345e170786cdc69e9486f4e88471, based on serving v3.318. Marc authorized freezing that revision after its checks pass. This ancestry record preserves development and the other release holds. Registry publication, app deployment, and restricted open-status verification are separate outstanding steps. The existing first-paid-order watch continues.
+
 ## Restricted Observation Report triage form
 
 The Wix follow-up Triage button now uses the authenticated staff detail panel and the existing triage action. A synthetic regression covers one submission with all four fields and an open Triaged receipt. The candidate requires release and live verification before any operational report update can be confirmed.
