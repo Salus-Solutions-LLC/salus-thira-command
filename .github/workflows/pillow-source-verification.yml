@@ -1,0 +1,62 @@
+name: Isolated Pillow source verification
+on:
+  pull_request:
+    branches: [development/salcapa-platform]
+    paths: [.github/workflows/pillow-source-verification.yml]
+permissions:
+  contents: read
+jobs:
+  linux-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Verify the original archive and the upstream correction
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsS --proto '=https' https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz -o pillow.tar.gz
+          echo 'cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510  pillow.tar.gz' | sha256sum -c -
+          tar -xzf pillow.tar.gz
+          upstream=https://raw.githubusercontent.com/python-pillow/Pillow/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08
+          curl -fsS --proto '=https' "$upstream/src/_imagingmath.c" -o vendor.c
+          curl -fsS --proto '=https' "$upstream/Tests/test_imagemath_lambda_eval.py" -o test_vendor.py
+          echo '8290812cf8b36c3bd5dea0fb49f0768d475a9d24627d85e8c9c4dc591ef450d3  test_vendor.py' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("pillow-13.0.0/src/_imagingmath.c")
+          original = source.read_bytes()
+          vendor = Path("vendor.c").read_bytes()
+          start = b"#define DIV_I("
+          end = b"static int\npowi("
+          correction = b"/* Handle potential overflow"
+          source.write_bytes(original[:original.index(start)] +
+                             vendor[vendor.index(correction):vendor.index(end)] +
+                             original[original.index(end):])
+          PY
+          echo 'd697d3af7939a965bd9d1d8778b4e5a65d9393cbaa9b74f8146e1f6a3de7d1dc  pillow-13.0.0/src/_imagingmath.c' | sha256sum -c -
+      - name: Build and test a complete local wheel without publishing
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          python -m venv verification
+          source verification/bin/activate
+          python -m pip install pytest
+          python -m pip wheel --no-cache-dir --no-deps --wheel-dir wheels ./pillow-13.0.0
+          python -m pip install --no-index wheels/pillow-*.whl
+          python -c 'import sys, PIL, PIL._imagingmath as m; assert PIL.__version__ == "13.0.0" and m.__file__.startswith(sys.prefix + "/")'
+          cp pillow-13.0.0/Tests/test_imagemath_unsafe_eval.py .
+          python -m pytest -q test_vendor.py test_imagemath_unsafe_eval.py
+          python -m pip check
+      - name: Require strict audit of the installed build and application dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install pip-audit==2.10.1
+          site="$("$RUNNER_TEMP/verification/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+          pip-audit --strict --path "$site"
+          pip-audit --strict -r requirements.txt
