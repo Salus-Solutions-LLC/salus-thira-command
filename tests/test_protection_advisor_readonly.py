@@ -328,7 +328,7 @@ def test_no_sensitive_request_is_executed_as_notification(setup_reader):
 
 def test_original_pdf_verification_and_page_provenance(setup_reader, monkeypatch):
     import io
-    from reportlab.pdfgen.canvas import Canvas
+    from salus_pdf_fixture import Canvas
     import protection_advisor_member_reports
 
     client, db = setup_reader

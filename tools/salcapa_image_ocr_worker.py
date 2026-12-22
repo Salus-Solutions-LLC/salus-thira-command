@@ -58,16 +58,9 @@ def _safe_value(value: object) -> str:
     return text[:1024]
 
 
-def _metadata(image) -> tuple[list[str], dict, int]:
+def _metadata(exif, size) -> tuple[list[str], dict, int]:
     entries: list[str] = []
     facts: dict[str, object] = {"gps_metadata_present": False}
-    size = sum(len(str(key).encode()) + len(repr(value).encode()) for key, value in image.info.items())
-    try:
-        exif = image.getexif()
-        raw = exif.tobytes() if exif else b""
-    except Exception as exc:
-        raise WorkerFailure("IMAGE_METADATA_INVALID", "The image metadata could not be read safely. The original remains unchanged.") from exc
-    size += len(raw)
     if size > MAX_METADATA_BYTES:
         raise WorkerFailure("IMAGE_METADATA_LIMIT", "The image metadata exceeds the bounded processing limit. The original remains unchanged.")
     if exif:
@@ -77,7 +70,7 @@ def _metadata(image) -> tuple[list[str], dict, int]:
                 entries.append(f"{label}: {_safe_value(exif.get(tag))}")
     facts["selected_metadata_fields"] = len(entries)
     facts["metadata_bytes_inspected"] = size
-    facts["metadata_present"] = bool(image.info or exif)
+    facts["metadata_present"] = bool(size or exif)
     return entries, facts, size
 
 
@@ -158,40 +151,41 @@ def _ocr(clean_path: Path, width: int, height: int) -> tuple[str, dict]:
 
 
 def extract(path: Path) -> dict:
-    from PIL import Image, ImageOps
-    from PIL.Image import DecompressionBombError, DecompressionBombWarning
-
-    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
-    warnings.simplefilter("error", DecompressionBombWarning)
-    header = path.read_bytes()[:16]
+    # Isolated Python excludes the application directory. Import only from the fixed installation.
+    os.environ["VIPS_CONCURRENCY"] = "1"
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from salus_raster import inspect_image, read_metadata
+    with path.open("rb") as source:
+        data = source.read(MAX_FILE_BYTES+1)
+    if len(data) > MAX_FILE_BYTES:
+        raise WorkerFailure("IMAGE_SOURCE_LIMIT", "Source exceeds governed byte limit.")
+    header = data[:16]
     expected = "JPEG" if header.startswith(b"\xff\xd8\xff") else "PNG" if header.startswith(b"\x89PNG\r\n\x1a\n") else None
     if expected is None:
         raise WorkerFailure("IMAGE_HEADER_INVALID", "The material does not contain a supported JPEG or PNG header. The original remains unchanged.")
     try:
-        with Image.open(path, formats=[expected]) as check:
-            check.verify()
-        with Image.open(path, formats=[expected]) as image:
-            if image.format != expected:
-                raise WorkerFailure("IMAGE_FORMAT_MISMATCH", "The recorded image format does not match its contents. The original remains unchanged.")
-            frames = int(getattr(image, "n_frames", 1))
-            if frames != 1 or bool(getattr(image, "is_animated", False)):
-                raise WorkerFailure("IMAGE_FRAME_LIMIT", "Animated or multi-frame images are not processed. The original remains unchanged.")
-            width, height = image.size
-            if width < 1 or height < 1 or width > MAX_DIMENSION or height > MAX_DIMENSION or width * height > MAX_PIXELS:
-                raise WorkerFailure("IMAGE_DIMENSION_LIMIT", "The image dimensions exceed the bounded processing limit. The original remains unchanged.")
-            metadata, meta_facts, _ = _metadata(image)
-            orientation = image.getexif().get(274, 1)
-            transformed = ImageOps.exif_transpose(image)
-            transformed.load()
-            clean = transformed.convert("L")
-            clean_width, clean_height = clean.size
-            with tempfile.TemporaryDirectory(prefix="salcapa-ocr-") as directory:
-                clean_path = Path(directory) / "normalized.png"
-                clean.save(clean_path, "PNG", optimize=False)
-                ocr_text, ocr_facts = _ocr(clean_path, clean_width, clean_height)
+        if expected == "PNG" and b"acTL" in data:
+            from salus_raster import animated_png
+            if animated_png(data):
+                raise WorkerFailure("IMAGE_FRAME_LIMIT", "Animated images are unsupported.")
+        width, height = inspect_image(data, pixel_limit=MAX_PIXELS, side_limit=MAX_DIMENSION)
+        exif, size = read_metadata(data, MAX_METADATA_BYTES)
+        orientation = exif.get(274, 1)
+        import pyvips
+        metadata, meta_facts, _ = _metadata(exif, size)
+        loader = pyvips.Image.jpegload_buffer if expected == "JPEG" else pyvips.Image.pngload_buffer
+        image = loader(data, access="sequential", fail_on="warning")
+        mode = {1:"L",2:"LA",3:"RGB",4:"RGBA"}[image.bands]
+        clean = image.autorot().colourspace("b-w")
+        if clean.hasalpha():
+            clean = clean.flatten(background=[255])
+        with tempfile.TemporaryDirectory(prefix="salcapa-ocr-") as directory:
+            clean_path = Path(directory) / "normalized.png"
+            clean_path.write_bytes(clean.pngsave_buffer(strip=True))
+            ocr_text, ocr_facts = _ocr(clean_path, clean.width, clean.height)
     except WorkerFailure:
         raise
-    except (DecompressionBombError, DecompressionBombWarning, MemoryError) as exc:
+    except MemoryError as exc:
         raise WorkerFailure("IMAGE_RESOURCE_LIMIT", "The image exceeded the bounded processing resources. The original remains unchanged.") from exc
     except Exception as exc:
         raise WorkerFailure("IMAGE_PARSE_FAILED", "The image could not be decoded safely. The original remains unchanged for authorized review.") from exc
@@ -201,7 +195,7 @@ def extract(path: Path) -> dict:
     sections += ["", "[Processing limitations]", "Recognized text and reading order are approximations requiring comparison with the original. No image interpretation, face or biometric analysis, object classification, handwriting recognition, geolocation extraction, external retrieval, or human review occurred."]
     return {"ok": True, "text": "\n".join(sections), "truncated": bool(ocr_facts["ocr_text_truncated"]), "facts": {
         "processor": PROCESSOR, "processor_version": PROCESSOR_VERSION, "format": expected,
-        "width": width, "height": height, "color_mode": image.mode, "frame_count": frames,
+        "width": width, "height": height, "color_mode": mode, "frame_count": 1,
         "orientation_applied": orientation not in (None, 1, "1"), **meta_facts, **ocr_facts,
     }}
 

@@ -759,50 +759,29 @@ def render_protection_advisor_pdf(
     package: dict,
 ) -> Path:
     """Render the participant PDF from the same governed assessment objects."""
-    try:
-        from reportlab.lib import colors
-        from reportlab.lib.enums import TA_CENTER, TA_LEFT
-        from reportlab.lib.pagesizes import letter
-        from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-        from reportlab.lib.units import inch
-        from reportlab.lib.utils import ImageReader
-        from reportlab.pdfbase import pdfmetrics
-        from reportlab.pdfbase.ttfonts import TTFont
-        from reportlab.pdfgen.canvas import Canvas
-        from reportlab.platypus import (
-            BaseDocTemplate, Frame, KeepTogether, PageBreak, PageTemplate,
-            Paragraph, Spacer, Table, TableStyle,
-        )
-    except ImportError as exc:
-        raise RuntimeError("reportlab is required for Protection Advisor PDF reports") from exc
-
+    from salus_pdf import (ParagraphStyle, Paragraph, Spacer, Table, KeepTogether,
+                           PageBreak, render_story)
+    inch = 72
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     font_dir = Path(os.environ.get("SALUS_REPORT_FONT_DIR", r"C:\Windows\Fonts" if os.name == "nt" else "/usr/share/fonts/truetype/msttcorefonts"))
-    for font_name, filename in (("SalusBody", "times.ttf"), ("SalusHeader", "arial.ttf"), ("SalusHeader-Bold", "arialbd.ttf")):
-        font_path = font_dir / filename
-        if not font_path.is_file():
-            raise RuntimeError(f"Required embedded report font is missing: {font_path}")
-        pdfmetrics.registerFont(TTFont(font_name, str(font_path)))
     template_path = Path(__file__).with_name(_TEMPLATE_NAME)
     if not template_path.is_file():
         raise RuntimeError(f"Approved Salus report template is missing: {template_path}")
     with zipfile.ZipFile(template_path) as template:
-        logo_image = ImageReader(io.BytesIO(template.read("word/media/image1.png")))
+        logo_image = template.read("word/media/image1.png")
     fields = context.as_template_fields()
     requested_handling = fields["InformationClassificationHandling"]
     display_handling = "CUI review requested" if requested_handling == "CUI" else requested_handling
-    watermark = "CONFIDENTIAL"
-    styles = getSampleStyleSheet()
-    body = ParagraphStyle("SalusBody", parent=styles["BodyText"], fontName="SalusBody", fontSize=11.5, leading=16, spaceAfter=9)
-    h1 = ParagraphStyle("SalusH1", parent=styles["Heading1"], fontName="SalusHeader-Bold", fontSize=17, leading=21, textColor=colors.HexColor("#17365D"), spaceBefore=12, spaceAfter=12, keepWithNext=1)
-    h2 = ParagraphStyle("SalusH2", parent=styles["Heading2"], fontName="SalusHeader-Bold", fontSize=12, leading=16, textColor=colors.HexColor("#17365D"), spaceBefore=12, spaceAfter=6, keepWithNext=1)
-    title = ParagraphStyle("SalusTitle", parent=styles["Title"], fontName="SalusHeader-Bold", fontSize=22, leading=26, alignment=TA_CENTER, textColor=colors.black)
-    subtitle = ParagraphStyle("SalusSubtitle", parent=body, fontSize=11, leading=14, alignment=TA_CENTER, textColor=colors.HexColor("#2F75B5"))
+    body = ParagraphStyle("SalusBody", spaceBefore=6, fontName="SalusBody", fontSize=11.5, leading=16, spaceAfter=9)
+    h1 = ParagraphStyle("SalusH1", fontName="SalusHeader-Bold", fontSize=17, leading=21, textColor=("#17365D"), spaceBefore=12, spaceAfter=12, keepWithNext=1)
+    h2 = ParagraphStyle("SalusH2", fontName="SalusHeader-Bold", fontSize=12, leading=16, textColor=("#17365D"), spaceBefore=12, spaceAfter=6, keepWithNext=1)
+    title = ParagraphStyle("SalusTitle", spaceAfter=6, fontName="SalusHeader-Bold", fontSize=22, leading=26, alignment=1, textColor="#000000")
+    subtitle = ParagraphStyle("SalusSubtitle", parent=body, fontSize=11, leading=14, alignment=1, textColor=("#2F75B5"))
     small = ParagraphStyle("SalusSmall", parent=body, fontSize=10, leading=13, spaceAfter=0)
     table_header = ParagraphStyle(
         "SalusTableHeader", parent=small, fontName="SalusHeader-Bold",
-        fontSize=9.5, leading=12, textColor=colors.white, alignment=TA_LEFT,
+        fontSize=9.5, leading=12, textColor="#FFFFFF", alignment=0,
     )
 
     def P(text, style=body):
@@ -811,27 +790,11 @@ def render_protection_advisor_pdf(
     def T(headers, rows, widths, *, centered_columns=()):
         """Build a compact table with semantic alignment and stable header spacing."""
         data = [[P(value, table_header) for value in headers]] + [[P(value, small) for value in row] for row in rows]
-        table = Table(data, colWidths=widths, repeatRows=1, hAlign="CENTER")
-        commands = [
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#17365D")),
-            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-            ("FONTNAME", (0, 0), (-1, 0), "SalusHeader-Bold"),
-            ("ALIGN", (0, 0), (-1, -1), "LEFT"),
-            ("VALIGN", (0, 0), (-1, 0), "MIDDLE"),
-            ("VALIGN", (0, 1), (-1, -1), "TOP"),
-            ("GRID", (0, 0), (-1, -1), .35, colors.HexColor("#D9E1E8")),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), (colors.white, colors.HexColor("#F5F8FA"))),
-            ("LEFTPADDING", (0, 0), (-1, -1), 5), ("RIGHTPADDING", (0, 0), (-1, -1), 5),
-            ("TOPPADDING", (0, 0), (-1, 0), 5), ("BOTTOMPADDING", (0, 0), (-1, 0), 5),
-            ("TOPPADDING", (0, 1), (-1, -1), 4), ("BOTTOMPADDING", (0, 1), (-1, -1), 4),
-        ]
         for column in centered_columns:
-            commands.append(("ALIGN", (column, 0), (column, -1), "CENTER"))
-            data[0][column].style = ParagraphStyle(
-                f"SalusTableHeaderCenter{column}", parent=table_header, alignment=TA_CENTER
-            )
-        table.setStyle(TableStyle(commands))
-        return table
+            for cell_row in data:
+                cell = cell_row[column]
+                cell.style = ParagraphStyle("Centered", parent=cell.style, alignment=1)
+        return Table(data, widths)
 
     bullet_first = ParagraphStyle("SalusBulletFirst", parent=body, leftIndent=13, firstLineIndent=-10, spaceBefore=7, spaceAfter=5)
     bullet_item = ParagraphStyle("SalusBullet", parent=bullet_first, spaceBefore=0)
@@ -840,65 +803,6 @@ def render_protection_advisor_pdf(
         return [P("• " + str(item), bullet_first if index == 0 else bullet_item)
                 for index, item in enumerate(items)]
 
-    class NumberedCanvas(Canvas):
-        """Write a real total page count after Platypus has laid out the story."""
-
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            self._page_states = []
-
-        def showPage(self):
-            self._page_states.append(dict(self.__dict__))
-            self._startPage()
-
-        def save(self):
-            total = len(self._page_states)
-            for state in self._page_states:
-                self.__dict__.update(state)
-                self.saveState()
-                self.setFillAlpha(1)
-                number = self._pageNumber
-                width, height = letter
-                if number != 2:
-                    if number >= 3:
-                        self.setFillColor(colors.HexColor("#7A1F1F"))
-                        self.setFont("SalusHeader", 7.5)
-                        self.drawCentredString(width / 2, height - .42 * inch, "CONFIDENTIAL — SALUS PROTECTED INFORMATION")
-                        self.setFillColor(colors.Color(.4, .4, .4, alpha=.07))
-                        self.setFont("SalusHeader-Bold", 46)
-                        self.translate(width / 2, height / 2)
-                        self.rotate(45)
-                        self.drawCentredString(0, 0, watermark)
-                        self.rotate(-45)
-                        self.translate(-width / 2, -height / 2)
-                    draw_brand_footer(self)
-                    self.setFillAlpha(1)
-                    self.setFillColor(colors.black)
-                    self.setFont("SalusBody", 8)
-                    self.drawRightString(width - .65 * inch, .30 * inch, f"page {number} of {total}")
-                self.restoreState()
-                super().showPage()
-            super().save()
-
-    def draw_brand_footer(canvas):
-        # The watermark uses transparency; explicitly restore opaque graphics
-        # before drawing the template's black logo and footer text.
-        canvas.setFillAlpha(1)
-        canvas.drawImage(logo_image, .65 * inch, .25 * inch,
-                         width=1.65 * inch, height=.25 * inch,
-                         preserveAspectRatio=True, mask="auto")
-        canvas.setFillColor(colors.black)
-        canvas.setFont("SalusBody", 8)
-        canvas.drawString(2.75 * inch, .30 * inch, "+1-888-496-6668")
-        canvas.drawString(4.22 * inch, .30 * inch, "www.Salus.Solutions")
-
-    def page_frame(canvas, doc):
-        canvas.setTitle("Protection Advisor Scope and Readiness Report")
-        canvas.setAuthor("Salus Solutions")
-
-    doc = BaseDocTemplate(str(destination), pagesize=letter, leftMargin=.7 * inch, rightMargin=.7 * inch, topMargin=.7 * inch, bottomMargin=.65 * inch, lang="en-US")
-    frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="body")
-    doc.addPageTemplates(PageTemplate(id="Salus", frames=(frame,), onPage=page_frame))
     story = [Spacer(1, .45 * inch), P("SALUS SOLUTIONS", subtitle), Spacer(1, .08 * inch),
              P("Protection Advisor Scope and Readiness Report", title), P("Preliminary profile and proposed Level 1 SalCAPA package for Salus review", subtitle), Spacer(1, .25 * inch)]
     story.append(T(("Report detail", "Value"), (
@@ -1047,7 +951,7 @@ def render_protection_advisor_pdf(
             if isinstance(story[index], Paragraph) and story[index].getPlainText() == heading_text:
                 story[index:index + 2] = [KeepTogether(story[index:index + 2])]
                 break
-    doc.build(story, canvasmaker=NumberedCanvas)
+    render_story(destination, story, font_dir, logo_image)
     return destination
 
 
@@ -1159,29 +1063,14 @@ def render_scope_receipt_pdf(
     """Render the provisional scope receipt as one page or fail closed."""
     from xml.sax.saxutils import escape
 
-    from reportlab.lib import colors
-    from reportlab.lib.enums import TA_CENTER
-    from reportlab.lib.pagesizes import letter
-    from reportlab.lib.styles import ParagraphStyle
-    from reportlab.lib.units import inch
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-
+    from salus_pdf import ParagraphStyle, Paragraph, Spacer, Table, render_story
+    inch = 72
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     font_dir = Path(os.environ.get(
         "SALUS_REPORT_FONT_DIR",
         r"C:\Windows\Fonts" if os.name == "nt" else "/usr/share/fonts/truetype/msttcorefonts",
     ))
-    for name, filename in (("SalusBody", "times.ttf"),
-                           ("SalusHeader", "arial.ttf"),
-                           ("SalusHeader-Bold", "arialbd.ttf")):
-        path = font_dir / filename
-        if not path.is_file():
-            raise RuntimeError(f"Required embedded report font is missing: {path}")
-        pdfmetrics.registerFont(TTFont(name, str(path)))
-
     fields = context.as_template_fields()
     body = ParagraphStyle("ReceiptBody", fontName="SalusBody", fontSize=8.7,
                           leading=11.4, spaceAfter=3)
@@ -1189,7 +1078,7 @@ def render_scope_receipt_pdf(
     heading = ParagraphStyle("ReceiptHeading", parent=body, fontName="SalusHeader-Bold",
                              fontSize=10, leading=12, spaceBefore=5, spaceAfter=3)
     title = ParagraphStyle("ReceiptTitle", parent=heading, fontSize=15, leading=18,
-                           alignment=TA_CENTER, spaceBefore=0, spaceAfter=4)
+                           alignment=1, spaceBefore=0, spaceAfter=4)
 
     def paragraph(value: object, style=body) -> Paragraph:
         return Paragraph(escape(str(value or "")), style)
@@ -1197,16 +1086,7 @@ def render_scope_receipt_pdf(
     def table(headers: tuple[str, str], rows: list[tuple[str, str]]) -> Table:
         cells = [[paragraph(label, heading) for label in headers]]
         cells += [[paragraph(left, small), paragraph(right, small)] for left, right in rows]
-        result = Table(cells, colWidths=(1.45 * inch, 5.45 * inch), hAlign="LEFT")
-        result.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E7EEF3")),
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LINEBELOW", (0, 0), (-1, 0), .5, colors.HexColor("#17365D")),
-            ("LEFTPADDING", (0, 0), (-1, -1), 3),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 3),
-            ("TOPPADDING", (0, 0), (-1, -1), 2),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-        ]))
+        result = Table(cells, (1.45 * inch, 5.45 * inch))
         return result
 
     story = [
@@ -1248,21 +1128,5 @@ def render_scope_receipt_pdf(
                   "boundary, eligibility and written fee before an agreement.", small),
     ]
 
-    def draw_footer(canvas, document):
-        if document.page > 1:
-            raise RuntimeError("Scope receipt exceeds one page; revise the scope with Salus")
-        canvas.saveState()
-        canvas.setFont("SalusBody", 8)
-        canvas.drawString(.8 * inch, .40 * inch, "Salus Solutions | Confidential")
-        canvas.drawRightString(7.7 * inch, .40 * inch, "page 1 of 1")
-        canvas.restoreState()
-
-    document = SimpleDocTemplate(str(destination), pagesize=letter,
-                                 leftMargin=.8 * inch, rightMargin=.8 * inch,
-                                 topMargin=.55 * inch, bottomMargin=.65 * inch)
-    try:
-        document.build(story, onFirstPage=draw_footer, onLaterPages=draw_footer)
-    except Exception:
-        destination.unlink(missing_ok=True)
-        raise
+    render_story(destination, story, font_dir, receipt=True)
     return destination

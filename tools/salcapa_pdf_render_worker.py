@@ -68,7 +68,9 @@ def render(manifest: dict) -> dict:
         raise WorkerFailure("PDF_RENDER_INPUT_INVALID", "The selected page set is invalid.")
     timeout = int(manifest["timeout_seconds"]); apply_limits(timeout)
     from pypdf import PdfReader
-    from PIL import Image
+    # Isolated Python excludes the application directory. Import only from the fixed installation.
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from salus_raster import inspect_image
     try: reader = PdfReader(source, strict=True, root_object_recovery_limit=10_000)
     except Exception as exc: raise WorkerFailure("PDF_RENDER_PARSE_FAILED", "The PDF could not be reopened in strict mode for rendering.") from exc
     if reader.is_encrypted: raise WorkerFailure("PDF_RENDER_POLICY", "Encrypted PDFs are not rendered.")
@@ -104,11 +106,10 @@ def render(manifest: dict) -> dict:
             if completed.returncode != 0 or len(completed.stdout) + len(completed.stderr) > 256_000 or not output.is_file():
                 raise WorkerFailure("PDF_RENDER_FAILED", "The local page renderer did not produce a valid selected page.")
             try:
-                with Image.open(output) as image:
-                    width, height, image_format, mode = image.width, image.height, image.format, image.mode
-                    image.verify()
+                width, height = inspect_image(output, page=True,
+                    pixel_limit=int(manifest["max_pixels_per_page"]),
+                    byte_limit=int(manifest["max_output_bytes_per_page"]))
             except Exception as exc: raise WorkerFailure("PDF_RENDER_OUTPUT_INVALID", "A rendered page failed image validation.") from exc
-            if image_format != "PNG" or mode not in {"RGB", "RGBA"}: raise WorkerFailure("PDF_RENDER_OUTPUT_INVALID", "A rendered page used an unexpected format.")
             pixels, output_bytes = width * height, output.stat().st_size
             total_pixels += pixels; total_bytes += output_bytes
             if pixels > int(manifest["max_pixels_per_page"]) or output_bytes > int(manifest["max_output_bytes_per_page"]):

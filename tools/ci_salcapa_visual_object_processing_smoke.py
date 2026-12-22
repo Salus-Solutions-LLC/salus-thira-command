@@ -13,7 +13,7 @@ import tempfile
 import sys
 
 from fastapi.testclient import TestClient
-from PIL import Image
+import pyvips
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,8 +75,8 @@ OTHER = {**REQUESTER, "X-Salus-Tenant": "2", "X-Salus-User": "Other Tenant Lead"
 
 
 def image_bytes() -> bytes:
-    image = Image.new("RGB", (320, 240), "white")
-    output = io.BytesIO(); image.save(output, "PNG"); return output.getvalue()
+    image = pyvips.Image.black(320, 240, bands=3).new_from_image([255]*3)
+    output = io.BytesIO(); output.write(image.pngsave_buffer(strip=True)); return output.getvalue()
 
 
 with TestClient(core.app) as client:
