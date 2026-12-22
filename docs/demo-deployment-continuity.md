@@ -22,7 +22,7 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.318
-genuine_blocker: v3319_recovery_v3320_exercise_and_v3321_triage_release_pending
+genuine_blocker: v3319_recovery_v3320_exercise_and_v3322_triage_release_pending
 ---
 
 
