@@ -14,7 +14,7 @@ import sys
 import tempfile
 
 from fastapi.testclient import TestClient
-from PIL import Image
+import pyvips
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
@@ -152,9 +152,9 @@ def upload(client: TestClient, headers: dict[str, str], name: str, data: bytes, 
 
 
 def fictional_png() -> bytes:
-    image = Image.new("RGB", (32, 32), (18, 68, 83))
+    image = pyvips.Image.black(32, 32, bands=3).new_from_image((18, 68, 83))
     output = io.BytesIO()
-    image.save(output, "PNG")
+    output.write(image.pngsave_buffer(strip=True))
     return output.getvalue()
 
 
