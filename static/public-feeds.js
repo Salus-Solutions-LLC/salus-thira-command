@@ -2,9 +2,11 @@ window.SalusFeeds = (() => {
   'use strict';
   const allowed = () => window.SalusDiscovery?.allowed() === true;
   const endpoint = '/api/admin/public-feeds';
-  let epoch = 0;
+  let epoch = 0, expiry;
   function clear() {
     epoch++;
+    clearTimeout(expiry);
+    window.SalusGeography?.feeds([]);
     document.querySelector('#content > .feeds')?.remove();
   }
   function navigation() {
@@ -132,34 +134,58 @@ window.SalusFeeds = (() => {
     async function load() {
       if (!active() || refresh.disabled) return;
       refresh.disabled = true;
+      clearTimeout(expiry);
       grid.replaceChildren();
+      window.SalusGeography?.feeds([]);
       status.textContent = 'Reading last saved checks…';
       try {
         const data = await api(endpoint);
         if (!active()) return;
-        const usable = data.rows.filter(r => r.allowed && r.status === 'Retrieved' && !r.stale && r.success);
-        status.textContent = 'Snapshot ' + stamp(data.as_of) + ' · ' + usable.length + ' of ' +
-          data.rows.length + ' sources retrieved within the freshness limit. Missing data does not establish safety.';
-        for (const row of data.rows) {
-          const card = document.createElement('article');
-          const add = (tag, text) => {
-            const node = document.createElement(tag);
-            node.textContent = text;
-            card.append(node);
-          };
-          add('div', row.discipline);
-          add('h3', row.name);
-          add('strong', row.status + ' · Last success ' + stamp(row.success));
-          add('p', row.scope);
-          if (usable.includes(row)) {
-            if (!row.samples.length) add('p','No items returned. Check the original source.');
-            for (const item of row.samples.slice(0,3)) {
-              add('p', item.title);
-              add('small', 'Publisher date · ' + publisherDate(item.published) + (item.detail ? ' · ' + item.detail : ''));
-            }
-          } else add('p', 'Reports withheld. Check connection status.');
-          grid.append(card);
+        const received = Date.now();
+        function renderSnapshot() {
+          if (!active()) {
+            if (token === epoch) clear();
+            return;
+          }
+          grid.replaceChildren();
+          const now = data.as_of + (Date.now() - received) / 1000;
+          const deadline = row => row.success + row.minutes * 120;
+          const usable = data.rows.filter(r => r.allowed && r.status === 'Retrieved' &&
+            !r.stale && r.success && deadline(r) > now);
+          status.textContent = 'Snapshot ' + stamp(data.as_of) + ' · ' + usable.length + ' of ' +
+            data.rows.length + ' sources retrieved within the freshness limit. Missing data does not establish safety.';
+          const unavailable = usable.reduce((sum,row)=>sum+Math.max(0,
+            row.count-row.samples.length-(row.map_remaining?.length||0)),0);
+          if(unavailable) status.textContent += ' '+unavailable+
+            ' reports lack saved map entries. Check the next authorized refresh.';
+          for (const row of data.rows) {
+            const card = document.createElement('article');
+            const add = (tag, text) => {
+              const node = document.createElement(tag);
+              node.textContent = text;
+              card.append(node);
+            };
+            add('div', row.discipline);
+            add('h3', row.name);
+            const expired = row.status === 'Retrieved' && !usable.includes(row);
+            add('strong', (expired ? 'Overdue' : row.status) + ' · Last success ' + stamp(row.success));
+            add('p', row.scope);
+            if (usable.includes(row)) {
+              if (!row.samples.length) add('p','No items returned. Check the original source.');
+              for (const item of row.samples.slice(0,3)) {
+                add('p', item.title);
+                add('small', 'Publisher date · ' + publisherDate(item.published) + (item.detail ? ' · ' + item.detail : ''));
+              }
+            } else add('p', 'Reports withheld. Check connection status.');
+            grid.append(card);
+          }
+          if(active()) window.SalusGeography?.feeds(usable);
+          if (usable.length) {
+            const remaining = Math.min(...usable.map(deadline)) - now;
+            expiry = setTimeout(renderSnapshot, Math.max(20, Math.ceil(remaining * 1000)));
+          }
         }
+        renderSnapshot();
       } catch {
         if (active()) {
           grid.replaceChildren();
