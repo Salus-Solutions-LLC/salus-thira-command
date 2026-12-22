@@ -3,12 +3,12 @@ name: SalCAPA v3.319 synthetic Azure PITR
 on:
   push:
     branches: [development/salcapa-platform]
-    paths: [deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json]
+    paths: [deploy/azure/activations/pitr-v3319-synthetic-revision-seed-dev.json]
   pull_request:
     branches: [development/salcapa-platform]
     paths:
       - .github/workflows/azure-v3319-synthetic-pitr.yml
-      - deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json
+      - deploy/azure/activations/pitr-v3319-synthetic-revision-seed-dev.json
       - infra/azure/v3319-synthetic-pitr.bicep
       - tools/select_v3319_pitr.py
       - tests/test_select_v3319_pitr.py
@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json
+  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-revision-seed-dev.json
   SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
   RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -91,10 +91,10 @@ jobs:
           echo '962c3f4f9c544f6b17c940ac82df5e82be5f32220de684e823994469a84cd59b  tools/v3319_pitr_stages.sh' | sha256sum --check --status
           echo 'af96aa46101ea37ab551c69faaa99cbe28bf0ba42ec238d72137403f8123d938  tools/v3319_azure_pitr_fixture.py' | sha256sum --check --status
           grep -Fq 'tools.v3319_entra_admin' tools/v3319_pitr_stages.sh
-          for run in 50906729305 50917121821; do
+          for run in 50906729305 50917121821 50938968174; do
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/1/jobs" > "$RUNNER_TEMP/jobs-$run.json"
           done
-          python3 tools/check_v3319_server.py activation "$ACTIVATION" "$RUNNER_TEMP/jobs-50906729305.json" "$RUNNER_TEMP/jobs-50917121821.json"
+          python3 tools/check_v3319_server.py activation "$ACTIVATION" "$RUNNER_TEMP/jobs-50906729305.json" "$RUNNER_TEMP/jobs-50917121821.json" "$RUNNER_TEMP/jobs-50938968174.json"
       - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}

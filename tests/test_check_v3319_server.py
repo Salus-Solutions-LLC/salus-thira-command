@@ -72,15 +72,16 @@ class ActivationTests(unittest.TestCase):
         self.today = "2026-12-21"
         self.record = {
             "schema_version": 1, "operation": "synthetic_pitr_exercise", "target_environment": "dev",
-            "location": "southcentralus", "maximum_usd": Decimal("5.25"), "attempt": 6, "prior_run": 50917121821,
+            "location": "southcentralus", "maximum_usd": Decimal("5.3064"), "attempt": 7, "prior_run": 50938968174,
             "source_commit": "48ba4798182b14ec8efec9b39c593df78ec20dd2",
             "image": "salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3",
-            "cost_review_date_utc": self.today, "additional_prior_cost_upper_bound_usd": Decimal("0.32"),
+            "cost_review_date_utc": self.today, "additional_prior_cost_upper_bound_usd": Decimal("0.48"),
         }
         self.jobs = []
         for run, sha, exercise, cleanup in (
             (50906729305, "6e99085d9591d9139dd7b4a1fa58ade1c913f4ba", 157140841489, 157149720462),
             (50917121821, "8a41e7106438addc303cd762ec92cc999bb6fcaa", 157176403876, 157183945665),
+            (50938968174, "4dddb5da85c41474ba84420feeccdb3d0cfd5f7b", 157250068122, 157257462928),
         ):
             self.jobs.append({"total_count": 2, "jobs": [
                 dict(name=name, run_id=run, head_sha=sha, id=number, status="completed", conclusion=status)
@@ -93,15 +94,15 @@ class ActivationTests(unittest.TestCase):
     def test_stale_or_changed_cost_review(self):
         with self.assertRaises(ValueError):
             verify_activation(self.record, self.jobs, "2026-12-22")
-        for field, value in (("attempt", 5), ("maximum_usd", 6), ("prior_run", 50906729305),
+        for field, value in (("attempt", 6), ("maximum_usd", 6), ("prior_run", 50917121821),
                              ("image", "other"), ("source_commit", "other")):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 verify_activation({**self.record, field: value}, self.jobs, self.today)
-        for value in (True, 0, Decimal("0.16"), Decimal("0.43"), Decimal("NaN")):
+        for value in (True, 0, Decimal("0.16"), Decimal("0.32"), Decimal("0.43"), Decimal("NaN")):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 verify_activation({**self.record, "additional_prior_cost_upper_bound_usd": value}, self.jobs, self.today)
 
-    def test_both_exact_cleanup_receipts_required(self):
+    def test_three_exact_cleanup_receipts_required(self):
         for jobs in ([], self.jobs[:1], self.jobs[::-1], self.jobs * 2):
             with self.assertRaises(ValueError):
                 verify_activation(self.record, jobs, self.today)

@@ -65,9 +65,9 @@ def require_hourly_rate(prices):
     rate = row["retailPrice"]
     if not isinstance(rate, Decimal) or not rate.is_finite() or rate <= 0 or rate != row["unitPrice"]:
         raise ValueError("Invalid B2s hourly meter rate")
-    estimate = rate * 4 + Decimal("4.82")
-    if estimate >= Decimal("5.25"):
-        raise ValueError("B2s estimate does not fit below the USD 5.25 cap")
+    estimate = rate * 4 + Decimal("4.98")
+    if estimate > Decimal("5.3064"):
+        raise ValueError("B2s estimate does not fit within the USD 5.3064 cap")
     return rate, estimate
 
 

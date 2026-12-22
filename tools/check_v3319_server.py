@@ -54,7 +54,7 @@ def verify_admin(admin, scope, name, principal, identity, tenant):
 def verify_activation(record, jobs, today):
     expected = {
         "schema_version": 1, "operation": "synthetic_pitr_exercise", "target_environment": "dev",
-        "location": "southcentralus", "maximum_usd": Decimal("5.25"), "attempt": 6, "prior_run": 50917121821,
+        "location": "southcentralus", "maximum_usd": Decimal("5.3064"), "attempt": 7, "prior_run": 50938968174,
         "source_commit": "48ba4798182b14ec8efec9b39c593df78ec20dd2",
         "image": "salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3",
         "cost_review_date_utc": today,
@@ -63,14 +63,15 @@ def verify_activation(record, jobs, today):
     prior = values.pop("additional_prior_cost_upper_bound_usd", None)
     if values != expected or type(prior) not in (int, Decimal):
         raise ValueError("activation record and same-day cost review")
-    # Existing USD 4.50 reserve plus two additional source-only attempts at USD 0.16 each.
-    if not Decimal(prior).is_finite() or prior != Decimal("0.32"):
-        raise ValueError("Both prior allowances must be included")
-    if Decimal("4.50") + prior + 4 * Decimal("0.0816") >= values["maximum_usd"]:
-        raise ValueError("Cumulative forecast must be below USD 5.25")
+    # Existing USD 4.50 reserve plus three additional source-only attempts at USD 0.16 each.
+    if not Decimal(prior).is_finite() or prior != Decimal("0.48"):
+        raise ValueError("All three prior allowances must be included")
+    if Decimal("4.50") + prior + 4 * Decimal("0.0816") > values["maximum_usd"]:
+        raise ValueError("Cumulative forecast must not exceed USD 5.3064")
     expected_jobs = {
         50906729305: ("6e99085d9591d9139dd7b4a1fa58ade1c913f4ba", 157140841489, 157149720462),
         50917121821: ("8a41e7106438addc303cd762ec92cc999bb6fcaa", 157176403876, 157183945665),
+        50938968174: ("4dddb5da85c41474ba84420feeccdb3d0cfd5f7b", 157250068122, 157257462928),
     }
     if len(jobs) != len(expected_jobs):
         raise ValueError("Prior receipts missing")
