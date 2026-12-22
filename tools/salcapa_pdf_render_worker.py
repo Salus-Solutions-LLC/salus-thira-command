@@ -68,7 +68,9 @@ def render(manifest: dict) -> dict:
         raise WorkerFailure("PDF_RENDER_INPUT_INVALID", "The selected page set is invalid.")
     timeout = int(manifest["timeout_seconds"]); apply_limits(timeout)
     from pypdf import PdfReader
-    from PIL import Image
+    # Isolated-mode workers load helpers only from the installed worker directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from salus_raster import open_raster, read_tags, MultipleFrames
     try: reader = PdfReader(source, strict=True, root_object_recovery_limit=10_000)
     except Exception as exc: raise WorkerFailure("PDF_RENDER_PARSE_FAILED", "The PDF could not be reopened in strict mode for rendering.") from exc
     if reader.is_encrypted: raise WorkerFailure("PDF_RENDER_POLICY", "Encrypted PDFs are not rendered.")
@@ -104,9 +106,11 @@ def render(manifest: dict) -> dict:
             if completed.returncode != 0 or len(completed.stdout) + len(completed.stderr) > 256_000 or not output.is_file():
                 raise WorkerFailure("PDF_RENDER_FAILED", "The local page renderer did not produce a valid selected page.")
             try:
-                with Image.open(output) as image:
-                    width, height, image_format, mode = image.width, image.height, image.format, image.mode
-                    image.verify()
+                with open_raster(output, max_bytes=int(manifest["max_output_bytes_per_page"]),
+                                 max_pixels=int(manifest["max_pixels_per_page"]), max_dimension=40000000,
+                                 png_only=True) as (image, image_format, mode, _, _):
+                    width, height = image.width, image.height
+                    image.avg()
             except Exception as exc: raise WorkerFailure("PDF_RENDER_OUTPUT_INVALID", "A rendered page failed image validation.") from exc
             if image_format != "PNG" or mode not in {"RGB", "RGBA"}: raise WorkerFailure("PDF_RENDER_OUTPUT_INVALID", "A rendered page used an unexpected format.")
             pixels, output_bytes = width * height, output.stat().st_size

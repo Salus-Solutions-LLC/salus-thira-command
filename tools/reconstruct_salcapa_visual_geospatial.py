@@ -18,16 +18,16 @@ ARTIFACTS = (
     (
         ROOT / "source_archives/development/salcapa_visual_geospatial_worker.py.gz",
         ROOT / "tools/salcapa_visual_geospatial_worker.py",
-        "5d303f50e379830d039a08ca5055bd57ca61db0351e462f54ab79ec2777724bf",
-        "862e80fc08ed5b8e4cd170d2f4a2aa4e34eb324f02855bfcc255d6bc8465c715",
-        13956,
+        "6323ab797d23ca3755ef337836b650ab96dd0317b60d40fa59ca06e388010ffe",
+        "40f7215472c2f0e24021ccb67d0e4e47425d432ce0e00c462aad7af2eb1ac0b3",
+        14053,
     ),
     (
         ROOT / "source_archives/development/ci_salcapa_visual_geospatial_smoke.py.gz",
         ROOT / "tools/ci_salcapa_visual_geospatial_smoke.py",
-        "779fc2565d30711d7d010afcb3ff31e5558672ba4a81f89b9c0fa104695096fb",
-        "df93c8c204bea7385a0fd545a3abbb7de1c7b19318cfd8a7ac53cde7c34bf938",
-        12016,
+        "4cacf3778fc7fb43963b95cef1060b2a039f567450648796dd099314171b4468",
+        "5a4c1b0344906ed74e31ee8b8db8f0fbec1712437ddbb7a4eca400ec79209506",
+        11829,
     ),
     (
         ROOT / "source_archives/development/salcapa-visual-geospatial.js.gz",

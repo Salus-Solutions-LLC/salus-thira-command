@@ -18,9 +18,9 @@ ARTIFACTS = (
     (
         ROOT / "source_archives" / "development" / "ci_salcapa_facility_review_profiles_smoke.py.gz",
         ROOT / "tools" / "ci_salcapa_facility_review_profiles_smoke.py",
-        "0997a5210a1792972ff921e22356f37ca990997767d4e7154c4e218f661c1c64",
-        "cc1d3f82221e1a79aefd0bb990f3b794f5703a96eb29b1f2ba05a2aa34633351",
-        7677,
+        "bda7d1ed798e6c1e236dfd9b057038f44a27c2a784fe7aec50e6adcc81ecc924",
+        "9a28f873e3c44a705d08e214fa54bf083c456e5b7c656411cb177197ee6f5458",
+        7754,
     ),
 )
 

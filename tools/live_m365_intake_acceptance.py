@@ -9,7 +9,7 @@ import zipfile
 from pathlib import PurePosixPath
 from urllib.parse import urlparse
 
-from PIL import Image, ImageDraw, ImageFont
+import pyvips as vips
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
@@ -53,11 +53,10 @@ def _parser_fixtures() -> dict[str, tuple[str, str, bytes, str]]:
     pdf_output = io.BytesIO()
     writer.write(pdf_output)
 
-    picture = Image.new("RGB", (1300, 300), "white")
-    draw = ImageDraw.Draw(picture)
-    draw.text((35, 90), "ASSEMBLY POINT ALPHA 7", fill="black", font=ImageFont.load_default(size=64))
+    picture = vips.Image.black(1300, 300, bands=3).new_from_image([255,255,255]).copy(interpretation="srgb")
+    picture = picture.draw_mask([0,0,0], vips.Image.text("ASSEMBLY POINT ALPHA 7", font="Sans 64"), 35, 90)
     image_output = io.BytesIO()
-    picture.save(image_output, format="PNG")
+    image_output.write(picture.pngsave_buffer(strip=True))
 
     return {
         "word": ("fixture.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", _office_package({
