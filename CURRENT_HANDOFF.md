@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## Restricted Observation Report triage, v3.322
+
+PR #1712 compares the isolated successor against serving v3.318. Source 807f8f7842e686078f20c7d3b89d830722a310b8 carries the reviewed #1705 fix. The occupied v3.321 remains immutable. Marc authorized moving the triage-only repair to the next available release and deploying after checks. Verify the frozen source, image, serving revision and restricted open-status receipt before claiming completion. The first-paid-order watch continues.
+
 ## Restricted Observation Report triage form
 
 The Wix follow-up Triage button now uses the authenticated staff detail panel and the existing triage action. A synthetic regression covers one submission with all four fields and an open Triaged receipt. The candidate requires release and live verification before any operational report update can be confirmed.
