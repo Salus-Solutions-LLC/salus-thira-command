@@ -1,93 +1,93 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 21 December 2026 12:57 CST
+last_verified_at: 22 December 2026 14:56 CST
 environment: azure_development_demonstration
-deployed_release: v3.316
-deployed_commit: 30ad75c4d0b3430a1050c7b5f99fc10d270db684
-image_digest: sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e
-deployed_at: 21 December 2026 11:18 CST
-deployment_workflow_run: 50855550262
+deployed_release: v3.318
+deployed_commit: b41f0f3211a85aacf79b1b5f2726fbbd53434c24
+image_digest: sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078
+deployed_at: 21 December 2026 13:14 CST
+deployment_workflow_run: 50877713621
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.316
-current_stable_commit: 30ad75c4d0b3430a1050c7b5f99fc10d270db684
-promotion_candidate: v3.318
-promotion_candidate_image_commit: b41f0f3211a85aacf79b1b5f2726fbbd53434c24
-promotion_candidate_image_digest: sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078
-promotion_candidate_image_published_at: 21 December 2026 12:57 CST
-promotion_candidate_image_workflow_run: 50874490106
+current_stable_release: v3.318
+current_stable_commit: b41f0f3211a85aacf79b1b5f2726fbbd53434c24
+promotion_candidate: v3.323
+promotion_candidate_image_commit: ccf5c0473a386b36f73229dae102f457f923a275
+promotion_candidate_image_digest: sha256:f3a4c1dc4677778a183e5874538a3a52168b571e924c9d0b55ff02406bea075a
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:f3a4c1dc4677778a183e5874538a3a52168b571e924c9d0b55ff02406bea075a
+promotion_candidate_image_published_at: 22 December 2026 14:56 CST
+promotion_candidate_image_workflow_run: 51167203603
 promotion_candidate_image_acceptance: immutable_image_published_not_deployed
 promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.316
-genuine_blocker: v3318_application_switch_and_signed_in_acceptance_pending
+rollback_baseline: v3.318
+genuine_blocker: v3323_application_switch_and_signed_in_acceptance_pending
 ---
 
 
 # SalCAPA development demonstration continuity
 
 
-## 21 December 2026 — Optional discussion board decline reasons
+## 21 December 2026 â€” Optional discussion board decline reasons
 
 [Run 50855550262](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50855550262) verified v3.316. Keep that web rollback, four schedules and the v3.314 public worker. [Image run 50874490106](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50874490106) verified 32 files for v3.318. Require an exact authorized application update. Only exercise the two fictional practice rows. Do not act on a genuine request. Monitor live events separately.
 
-## 21 December 2026 — Isolated practice requests
+## 21 December 2026 â€” Isolated practice requests
 
 [Run 50716248801](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50716248801) verified v3.315. Keep that web rollback, four schedules and the v3.314 public worker. [Image run 50852092711](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50852092711) verified 31 files for v3.316. Require an exact authorized application update. Only exercise the two fictional practice rows. Do not act on a genuine request. Monitor live events separately.
 
-## 21 December 2026 — Discussion Board Access Requests release
+## 21 December 2026 â€” Discussion Board Access Requests release
 
 [Deployment 50711354809](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50711354809) verified v3.314 on the application and the public feed worker. Keep v3.314 as the web rollback and leave the 34 feed keys, four scheduled jobs and account assignments unchanged. [Image run 50714437994](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50714437994) verified 31 v3.315 files against frozen source 4c0ae592b276341aed8734e01b253f37273133f6. Require separate authorization and passing checks for one web update. Verify both board scripts, the signed-in review destination and the totals across 17 private boards. Only the assigned reviewer may decide genuine requests.
 
-## 20 December 2026 — Analyst review feeds
+## 20 December 2026 â€” Analyst review feeds
 
 Run 50700183672 verified the v3.313 application. Keep the v3.312 public worker as its separate recovery image. Publication 50704592229 supplies the v3.314 application and reader. Require the exact development parent, assigned board scope, all four schedules and original 26 sources before expanding to 34. Membership decisions remain separate. Deployment and scheduled collection await verification.
 
-## 20 December 2026 — Board request navigation
+## 20 December 2026 â€” Board request navigation
 
 [Run 50680344884](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50680344884) verified v3.312. Keep this release for rollback and leave all four scheduled workers unchanged. Image run 50688692973 verified the v3.313 application files. Require the assigned staff login, a fresh queue and individual confirmation. Actual email delivery and the outcome in Wix remain open until a genuine request.
 
-## 20 December 2026 — Priority 2 application and worker
+## 20 December 2026 â€” Priority 2 application and worker
 
 The v3.311 web baseline was verified by 50666992815. Keep the v3.310 public worker as its distinct recovery image. Publication 50673622136 supplies the v3.312 application and reader. Require the exact development parent, revision ownership, assigned board scope, all four schedules and the original 11-source list before expanding to 26. Preserve the separate membership outcome gate. Actual deployment and automatic collection receipts are pending.
 
-## 20 December 2026 — Assigned board alerts
+## 20 December 2026 â€” Assigned board alerts
 
 Run 50656156317 verified v3.310. Run 50657304701 retained the same reviewer and enabled decisions. Keep v3.310 as rollback and retain all four scheduled jobs. Image run 50665701501 verified the v3.311 application. Verify the signed-in board count after the protected switch. Only the assigned reviewer may decide a genuine request. Require an exact Wix outcome before claiming the decision succeeded.
 
-## 20 December 2026 — FAA application and timer recovery
+## 20 December 2026 â€” FAA application and timer recovery
 
 Run 50646991582 verified the v3.309 application. The existing job still ran v3.307. Verify the protected v3.310 publication and compare both live images before switching. Preserve the application and job recovery points independently, including campaign, contacts, board access and publisher limits. Confirm the FAA success history and matching COP after the switch. Keep unrelated acceptance open.
 
-## 19 December 2026 — v3.309 application candidate
+## 19 December 2026 â€” v3.309 application candidate
 
 Run 50580205096 verified v3.307. Keep that image as the recovery point. Run 50582676833 published the v3.309 image and checked 30 files against the frozen source. This application-only candidate includes the v3.308 board code with access off. Preserve all eleven feed selections, campaign settings, scheduled jobs and the existing worker. Require a separate decision before any account setup, data access or mobile synchronization.
 
-## 19 December 2026 — v3.307 application candidate
+## 19 December 2026 â€” v3.307 application candidate
 
 [Image publication 50579014939](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50579014939) compared 23 files with the frozen source. Keep the verified v3.305 application as the recovery point for the initial switch. Both releases have identical campaign readers. Retain the campaign setting verified by run 50577526846, urgent receiver, contact restrictions and existing schedules. The v3.306 source is part of the new image and was never the recovery baseline.
 
 Require exact approval and a protected deployment receipt. Check all eleven fixed sources from the authorized workspace and compare dated results with the COP. Keep signed-in acceptance open until verified. Preserve restricted history and use a separate review for any recovery after the initial switch.
 
-## 19 December 2026 — Verified v3.305 development deployment
+## 19 December 2026 â€” Verified v3.305 development deployment
 
 [Deployment 50553338450](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50553338450/job/155987158866) verified v3.305 at 17:25 CST after review #1600 merged at `aaa0e12c6ca5c22dae2cefc5471a621a9179723f`. The application passed readiness, identity, seven asset checks and anonymous denial on four restricted routes. The urgent receiver remained enabled and the scheduled jobs retained their settings. The private Flywheel setting was absent. The public Advisor questions expanded on desktop and phone without submission. Signed-in administrator, staff and Protected Member checks remain pending.
 
 The initial recovery window closed without rollback. Do not replay the deployment or use v3.304 to read saved campaign notes. For a separately authorized settings change, recover by removing the campaign setting on the same verified v3.305 image. Recheck the original application settings, urgent receiver, scheduled jobs and access boundaries. Preserve private records. Any subsequent image change requires a compatible reader and separate authorization.
 
-## 19 December 2026 — Historical v3.305 application request
+## 19 December 2026 â€” Historical v3.305 application request
 
 Run 50522365273 verified the v3.304 urgent Observation receiver. The protected [image run 50541258106](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50541258106) published the v3.305 image from the frozen source. Verify the current application, source tag and previous worker before the switch. Keep the urgent receiver enabled and private Flywheel access disabled. Preserve the collector, worker, identity and access settings through the switch and any initial recovery to v3.304.
 
 The public route checks do not establish signed-in acceptance. Confirm actual member and staff behavior under the applicable permissions. Do not infer campaign adoption or delivery from this release.
 
-## 19 December 2026 — v3.304 receiver activation request
+## 19 December 2026 â€” v3.304 receiver activation request
 
 The existing protected image workflow published frozen v3.304 in run 50516965064. Production remains v3.299. This candidate requests one app-only switch with an exact rollback and leaves the scheduled Observation collector, scanner and knowledge worker unchanged. No database migration or report submission is included. Verify the receiver before any separately authorized Wix event publication. Preserve reviewer-only access and use existing Observation evidence for the signed-in checks.
 
-## 18 December 2026 — Observation Report alert activation held before promotion
+## 18 December 2026 â€” Observation Report alert activation held before promotion
 
 The approved revision 072aedf387c2a08338ada5d6bc1feaa9a16c0c04 merged through #1543 as aef006bf415c2cda940bd6d20b14b3765ca9c74d. [Deployment 50312176814](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50312176814) stopped during preflight. No application or worker switch, rollback write, Microsoft 365 test or Protection Advisor message occurred. The public site was still v3.292 with Microsoft sign-in and readiness HTTP 200 at 14:13 UTC. The active assignment and transfer checks must pass again before a switch.
 
@@ -95,38 +95,38 @@ Azure recorded one successful read-only job at 14:10:58 to 14:11:32 UTC. Its exe
 
 The activation retry requires separate exact approval and a new protected run. Never replay the earlier run. No test Observation Report. The Discovery Library remains separate. Keep the original 18 December 05:32 UTC to 19 December 05:32 UTC clock and obtain signed-in evidence after healthy activation.
 
-## 18 December 2026 — Observation Report alert deployment review
+## 18 December 2026 â€” Observation Report alert deployment review
 
-Marc requested live deployment and signed-in checks for the isolated SalCAPA™ v3.295 application. PR #1537 merged at d91fa01447c29a23bdec3b35650058fc560fc460 with all 26 subsequent checks passed. Protected run 50240734067 published the exact release/v3.295 source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Source tag and registry digest agree. The last serving readback was v3.292 with Microsoft sign-in and readiness HTTP 200. The candidate below is pending, and no application acceptance is claimed.
+Marc requested live deployment and signed-in checks for the isolated SalCAPAâ„¢ v3.295 application. PR #1537 merged at d91fa01447c29a23bdec3b35650058fc560fc460 with all 26 subsequent checks passed. Protected run 50240734067 published the exact release/v3.295 source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Source tag and registry digest agree. The last serving readback was v3.292 with Microsoft sign-in and readiness HTTP 200. The candidate below is pending, and no application acceptance is claimed.
 
 Keep the v3.292 application and worker digest as rollback. The alert-only branch of the protected workflow updates the application image in place because the infrastructure template lacks the active reviewer, staff and screened transfer settings. Require a single read-only assignment, active transfer and session-role preflight with the existing inventory execution pattern. Verify the existing collector, five-minute scanner, unchanged configuration, public assets and anonymous denial. Retain the standard Microsoft 365, fictional Protection Advisor and knowledge worker checks. These include the standard verification and notification messages for the fictional acceptance case. Use only the existing scoped test and approval controls. Do not submit a new Observation Report.
 
-Verify signed-in SalOPS™ COP access and restricted detail after rollout. Preserve the 18 December 05:32 UTC request and 19 December 05:32 UTC deadline. The designated reviewer remains the only authorized recipient of restricted report content. No additional roles, account grants or paid services are included. Future versions must preserve the alert and its settings.
+Verify signed-in SalOPSâ„¢ COP access and restricted detail after rollout. Preserve the 18 December 05:32 UTC request and 19 December 05:32 UTC deadline. The designated reviewer remains the only authorized recipient of restricted report content. No additional roles, account grants or paid services are included. Future versions must preserve the alert and its settings.
 
 
-## 17 December 2026 22:26 CST — Live v3.292 and recovery baseline
+## 17 December 2026 22:26 CST â€” Live v3.292 and recovery baseline
 
 The immutable image publication and registry readback succeeded in [run 49708944580](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49708944580). The [application and scheduled worker](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49713613293), [scanner](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49715090739) and [screened transfer](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49715741691) completed in order. The dates above use workflow completion times. The signed-in application showed v3.292 on 17 December Central time. Preserve the prior v3.290 recovery reference and held #1501. Runtime readiness is verified. Full user acceptance remains open.
 
 Separate staff and shared project settings followed in runs 49863462277 and 49893391934. Restricted observation intake followed in run 49968853276. Preserve these settings, their scoped authorization and alerts, screened transfer and the two worker schedules on any later promotion or rollback. Recheck sign-in and each authorized path. Keep private identifiers and project URLs out of the repository. A release record alone grants no access.
 
-## 13 December 2026 17:31 CST — Verified v3.290 baseline for the combined release
+## 13 December 2026 17:31 CST â€” Verified v3.290 baseline for the combined release
 
 The image publication completed on 13 December 2026 at 13:59 CST in run 49156419528. Run 49160770758 completed the app and scheduled knowledge worker deployment at 14:47 CST. Run 49161916955 updated the five-minute scanner and run 49162404735 restored screened transfer for verified Wix paid orders. Retain v3.289 for the existing v3.290 deployment. The separate daily inventory job still needs its own guarded transition.
 
 A fresh signed-out check matched the homepage and five assets to v3.290. All four private routes returned 401. The v3.291 source candidate combines #1491 and #1495 at `416c8359e911909e23b989bcf42a925d58c4908b`. Retain v3.290 as rollback for that future deployment. Verify both signed-in dashboards separately and preserve all current holds.
 
-## 13 December 2026 13:16 CST — v3.289 deployment and screened Wix transfer verified
+## 13 December 2026 13:16 CST â€” v3.289 deployment and screened Wix transfer verified
 
 [Publication 49129426903](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49129426903) produced the immutable image for frozen source 981691ca9ade0cec40b56f507a88e061815f9977. [Deployment 49137579586](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49137579586) verified the application and scheduled knowledge worker. [Scanner promotion 49139909703](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49139909703) verified the scheduled scanner. [Wix activation 49140428765](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49140428765) restored screened transfer for verified paid orders and confirmed direct purchase stayed closed.
 
 The v3.289 activation retains v3.287 for rollback. Preserve the held v3.288 release. Staff eligibility, assistant activation and the first genuine paid buyer journey through delivery remain unverified. The proposed v3.290 dashboard has no deployment authority from this record.
 
-## 12 December 2026 23:06 CST — v3.287 app, workers and Wix paid-order transfer verified
+## 12 December 2026 23:06 CST â€” v3.287 app, workers and Wix paid-order transfer verified
 
 Application and scheduled knowledge worker run 49066732426 passed. Scanner promotion 49067592195 observed a successful scheduled run on the v3.287 image. Transfer run 49068054318 failed before update. The approved repair in #1463 restored screened transfer for verified Wix paid orders in run 49069710782. Closed direct purchase and signed-out denial were verified. Retain v3.285 for rollback. The internal staff workspace merged in #1464 has not been deployed. Critical buyer journey, scoped assignment and staff service acceptance remain pending.
 
-## 12 December 2026 21:23 CST — Hold v3.286 before publication and test the PostgreSQL assignment repair
+## 12 December 2026 21:23 CST â€” Hold v3.286 before publication and test the PostgreSQL assignment repair
 
 PR #1451 merged at 5d836ac4fb6ca5b834c340b65fa9181f7917f643 with the same tree as approved 1123509422b4977378fa5a89305896345936cecc. Verified release/v3.286 at that exact merge. Release guard 49060260097 and the frozen workflows passed. Keep image PR #1452 at fbdda873c85a4b826da8487ecefb7c6d2d31ab4e on hold. No image or deployment of this candidate.
 
@@ -136,7 +136,7 @@ Keep the v3.285 app, knowledge worker and scanner with Wix paid-order transfer a
 
 PR #1453 preserves the OSINT update at 16324ea0759f281227135bdfcd8d31103234af12. The PostgreSQL 16 package fixture verified the corrected assignment list, selection, isolation and revocation. The first continuity run required an explicit v3286_held marker. An offline rehearsal using simulated credentials and model responses verified all four destination mappings, 25 fixed guidance choices, the daily request ceiling and assignment withdrawal. This provides no evidence of live chat or paid assistant activation.
 
-## 12 December 2026 21:04 CST — v3.285 protected deployment and optional v3.286 staff guidance candidate
+## 12 December 2026 21:04 CST â€” v3.285 protected deployment and optional v3.286 staff guidance candidate
 
 Marc authorized the exact revisions. App and scheduled knowledge worker #1446 merged at 19d3fa22958db1984f2c527e9537f71c34697d88 and passed run 49057865037. Frozen release/v3.285 a62880c99c88af3f4685ab441932f57db91019e6, registry run 49050313026, sha256:6401b52e738b5521a907d2186dac6856c0ab08dc04228aa00dc148267187962a. Retain v3.283 rollback. Scanner #1447 merged at f821ac4cac97ca9f781327cf17112e885678a0a6, run 49058744817. Azure execution ending 29952180 succeeded at 21:00 CST. Wix transfer #1448 merged at 36daa258fbc1a33d070ffda985d1fc3c85249362, run 49059337892 verified managed credential access, paid-order screened transfer enabled and direct checkout closed. Live v3.285 OIDC, anonymous Web Links HTTP 401 and authenticated staff Web Links read succeeded. No genuine buyer journey, new charge, intake or report issue.
 
@@ -144,19 +144,19 @@ PR #1449 merged at 3d2576464290befa3f7bcebc4f3f9d741517a3d6 as source only. A si
 
 Astra 6.3 review flagged the need to prove Wix case reconciliation, per-order staff authorization, clearing stale transfer responses and accurate portfolio counts. Treat these as review findings pending qualification, separate from this source release. Keep human report review, issue, delivery and acknowledgment distinct.
 
-## 12 December 2026 12:00 CST — Combined staff dashboard v3.285 source candidate
+## 12 December 2026 12:00 CST â€” Combined staff dashboard v3.285 source candidate
 
 PR #1440 merged at 4370c3d0d8c2ee0911484e29da80b269a20e7ec5 from approved head f40cbce059245113788e159edccf7887d4948220. The updated OSINT register and prior handoff were retained. PR #1442 merged at 6f6400102d760d077b77d168bca184d479ce8fae from approved head 239278a732c434ce178bce92848ea8cdca090701. The combined search module matches the tested result. Twelve local checks passed with the four routes and 3,380 projected row shapes. My work, Public research and Knowledge Library use Codex. ADVON planning uses ChatGPT. Leave Review queue unlinked. No private conversation identifiers or assignment data belong in shared source.
 
 Keep release/v3.284 at 3a91024709b25f7c28bccf1215500a48dd89bf0d. Skip its image PR #1439 for this combined release. Live v3.283 remains the recovery baseline. Verify the successor freeze, immutable digest, guarded app and worker deployment, scanner promotion and screened Wix transfer. Verify the authenticated tenant, active staff user and assignment before configuring private destinations. Check each link and Web Links as staff and confirm anonymous denial. First genuine paid buyer acceptance, qualified review and issue remain open. No new charges, submissions or report releases.
 
-## 12 December 2026 11:14 CST — v3.283 deployed and Wix transfer restored
+## 12 December 2026 11:14 CST â€” v3.283 deployed and Wix transfer restored
 
 The approved tax correction holds inconsistent orders for review at the fixed $1,495 price. No payment should be repeated. Frozen source 89f1961441347bbc9a68bb3786779815b930d9d9 was registry verified at sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2 in run 49000172488. PR #1434 merged at 0dea3b03dd6b4ebccfc5ab2409514bb8460b754b. Run 49001076163 verified the app, sign-in, temporary job cleanup and scheduled worker. PR #1435 merged at cf44598b20fb2c505a79efad71208d15ed7cfc56. Run 49002137993 verified the scanner image with unchanged protected definition. PR #1436 merged at ea0dafec9aa5f8a612524ba08979e34d4398772a. Run 49002305919 verified Defender, quarantine, alert route and managed key access before restoring screened Wix paid-order transfer. Direct readback returned v3.283, OIDC and closed direct purchase. Anonymous Web Links returned 401. Retain v3.282 rollback. A genuine paid journey, staff Web Links readback and qualified report issue remain separate.
 
 Dashboard source #1432 merged at dbf9e806c5f4fb3c4e726f6df831b7f456233db6 after the freeze. The v3.284 candidate labels that source. A synthetic session test verified assignment scope, three private chat mappings, audit exclusion of the IDs and Protected Member denial. My work points to Roll-out, Public research to OSINT Links and Connectors, and Knowledge Library to Knowledge Library Build. No case data is sent. Desktop launch was blocked by browser policy. Live per-user configuration and signed-in checks remain open. ADVON and review have no verified chat. Preserve the restricted operational records, Knowledge Documents hold and independent issue decision. The release must retain screened Wix transfer after guarded worker verification.
 
-## 12 December 2026 10:53 CST — v3.283 registry readback and deployment candidate
+## 12 December 2026 10:53 CST â€” v3.283 registry readback and deployment candidate
 
 Protected image run 49000172488 published frozen source 89f1961441347bbc9a68bb3786779815b930d9d9 at sha256:884aa485e596f58e5d4aeac1c23a6e4bcbec4f56c30035721e8385a841be4ee2. Guard deployment against the v3.282 app and scheduled worker, retaining their image for rollback. The scanner worker and screened Wix transfer require separate guarded verification. Keep direct checkout closed. The staff dashboard merged at dbf9e806c5f4fb3c4e726f6df831b7f456233db6 after the freeze and is excluded from this image. No payment, report issue or buyer acceptance recorded.
 
@@ -287,6 +287,6 @@ Before any successor release is promoted, all required gates must pass on its ex
 Promote the scanner-result worker only after its specific reviewed deployment authority and independent Azure readback. Then verify held-file scanning, failure alerts, authenticated intake, quote-bound Stripe checkout, receipt, and exact-live review before opening Member package controls. Preserve v3.206 rollback for the accepted v3.208 application. Any expanded source, write, report-publication, or production capability requires a separately governed successor.
 
 
-## 18 December 2026 — v3.299 immutable image published
+## 18 December 2026 â€” v3.299 immutable image published
 
 The separate v3.299 publication run 50417232378 verified the immutable image from the frozen Add topic and Observation source. The live v3.292 application remains the rollback baseline until release. The default publication record continues to identify v3.302. Recovery acceptance, protected application approval and signed-in verification are separate gates.
