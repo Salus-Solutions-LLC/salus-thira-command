@@ -223,10 +223,10 @@ def _affine(box: list[float], rotation: int, width: int, height: int) -> tuple[l
 
 def _recognize_rendered_page(output_path: Path, rendered_sha256: str, mode: str, profile: dict) -> dict:
     """Run the approved local recognition worker while rendered bytes remain ephemeral."""
-    from PIL import Image
+    from tools.salus_raster import open_raster
 
-    with Image.open(output_path) as image:
-        width, height = image.size
+    with open_raster(output_path, max_bytes=67108864, max_pixels=40000000, max_dimension=40000000, png_only=True) as (image, kind, mode, _, _):
+        width, height = image.width, image.height
     snapshot = {key: value for key, value in profile.items() if key != "profile_root"}
     with tempfile.TemporaryDirectory(prefix="salcapa-pdf-page-recognition-") as directory:
         request_path = Path(directory) / "request.json"
@@ -455,7 +455,7 @@ def register_salcapa_pdf_page_rendering(fastapi_app, core: dict) -> None:
                 raise HTTPException(422, "The isolated page renderer returned unexpected output files.")
             validated_pages = []
             total_pixels = total_bytes = 0
-            from PIL import Image
+            from tools.salus_raster import open_raster
             selected_by_page = {item.page_number: item for item in payload.pages}
             for item in rendered:
                 number = int(item.get("page_number", 0)); selected = selected_by_page.get(number)
@@ -463,9 +463,9 @@ def register_salcapa_pdf_page_rendering(fastapi_app, core: dict) -> None:
                 output_path = output_dir / str(item.get("output_name", ""))
                 rendered_bytes = output_path.read_bytes(); digest = hashlib.sha256(rendered_bytes).hexdigest()
                 if digest != item.get("rendered_sha256"): raise HTTPException(422, "Rendered-page integrity validation failed.")
-                with Image.open(output_path) as image:
-                    width, height = image.size
-                    if image.format != "PNG" or image.mode not in {"RGB", "RGBA"}: raise HTTPException(422, "Rendered-page format validation failed.")
+                with open_raster(output_path, max_bytes=67108864, max_pixels=40000000, max_dimension=40000000, png_only=True) as (image, kind, mode, _, _):
+                    width, height = image.width, image.height
+                    if kind != "PNG" or mode not in {"RGB", "RGBA"}: raise HTTPException(422, "Rendered-page format validation failed.")
                 if width != int(item.get("width", 0)) or height != int(item.get("height", 0)):
                     raise HTTPException(422, "Rendered-page dimensions do not match the worker result.")
                 pixels, output_bytes = width * height, len(rendered_bytes); total_pixels += pixels; total_bytes += output_bytes

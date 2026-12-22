@@ -12,8 +12,8 @@ import sys
 import tempfile
 
 from fastapi.testclient import TestClient
-from PIL import Image
-from PIL.TiffImagePlugin import IFDRational
+import pyvips as vips
+
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,26 +67,16 @@ def expect_worker_failure(gps: dict, code: str) -> None:
 
 
 def image_bytes(*, gps: bool = True) -> bytes:
-    image = Image.new("RGB", (640, 480), "white")
-    exif = Image.Exif()
-    exif[274] = 1
+    image = vips.Image.black(640, 480, bands=3).new_from_image([255,255,255]).copy(interpretation="srgb")
     if gps:
-        rational = IFDRational
-        gps_ifd = exif.get_ifd(34853)
-        gps_ifd[1] = "N"
-        gps_ifd[2] = (rational(30, 1), rational(15, 1), rational(0, 1))
-        gps_ifd[3] = "W"
-        gps_ifd[4] = (rational(97, 1), rational(44, 1), rational(30, 1))
-        gps_ifd[5] = 0
-        gps_ifd[6] = rational(505, 10)
-        gps_ifd[7] = (rational(12, 1), rational(34, 1), rational(56, 1))
-        gps_ifd[16] = "T"
-        gps_ifd[17] = rational(900, 10)
-        gps_ifd[18] = "WGS-84"
-        gps_ifd[29] = "2026:09:10"
-    output = io.BytesIO()
-    image.save(output, "JPEG", exif=exif)
-    return output.getvalue()
+        for key, value in {
+            "LatitudeRef":"N", "Latitude":"30/1 15/1 0/1", "LongitudeRef":"W",
+            "Longitude":"97/1 44/1 30/1", "AltitudeRef":"0", "Altitude":"505/10",
+            "TimeStamp":"12/1 34/1 56/1", "ImgDirectionRef":"T", "ImgDirection":"900/10",
+            "MapDatum":"WGS-84", "DateStamp":"2026:09:10",
+        }.items():
+            image.set_type(vips.GValue.gstr_type, "exif-ifd3-GPS"+key, value)
+    return image.jpegsave_buffer()
 
 
 def upload(client: TestClient, name: str, data: bytes, headers: dict = REQUESTER) -> dict:

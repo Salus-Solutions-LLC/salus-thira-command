@@ -313,10 +313,10 @@ def register_salcapa_handwriting_ocr_processing(fastapi_app, core: dict) -> None
         if hashlib.sha256(data).hexdigest() != row["sha256"]:
             security_event(request, "HANDWRITING_OCR_SOURCE_HASH_MISMATCH", "Critical", f"material_id={material_id}")
             raise HTTPException(409, "Source integrity verification failed. No recognition job was created.")
-        from PIL import Image
+        from tools.salus_raster import open_raster
         with tempfile.TemporaryDirectory(prefix="salcapa-handwriting-ocr-") as directory:
             source_path = Path(directory) / f"source.{extension}"; source_path.write_bytes(data); source_path.chmod(0o400)
-            with Image.open(source_path) as image: width, height = image.size
+            with open_raster(source_path) as (image, _, _, _, _): width, height = image.width, image.height
             x, y, rw, rh = (0, 0, width, height) if payload.region_x is None else (payload.region_x, payload.region_y, payload.region_width, payload.region_height)
             if x + rw > width or y + rh > height: raise HTTPException(422, "The selected source region exceeds the original image dimensions.")
             snapshot = {key: value for key, value in profile.items() if key != "profile_root"}; snapshot_json = _canonical(snapshot)
@@ -355,9 +355,9 @@ def register_salcapa_handwriting_ocr_processing(fastapi_app, core: dict) -> None
         if hashlib.sha256(data).hexdigest() != row["sha256"]:
             security_event(request, "MANUAL_TRANSCRIPTION_SOURCE_HASH_MISMATCH", "Critical", f"material_id={material_id}")
             raise HTTPException(409, "Source integrity verification failed. No transcription was recorded.")
-        from PIL import Image
-        with Image.open(io.BytesIO(data)) as image:
-            width, height = image.size
+        from tools.salus_raster import open_raster
+        with open_raster(data) as (image, _, _, _, _):
+            width, height = image.width, image.height
         x, y, rw, rh = (0, 0, width, height) if payload.region_x is None else (payload.region_x, payload.region_y, payload.region_width, payload.region_height)
         if x + rw > width or y + rh > height: raise HTTPException(422, "The selected source region exceeds the original image dimensions.")
         recorded = now(); job_key = "HROJ-" + uuid.uuid4().hex; zero = "0" * 64

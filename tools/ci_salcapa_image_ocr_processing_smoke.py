@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 from fastapi.testclient import TestClient
-from PIL import Image, ImageDraw, ImageFont
+import pyvips as vips
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,20 +32,21 @@ register_salcapa_image_ocr_processing(core.app, core.__dict__)
 
 
 def make_image(format_name: str, *, animated: bool = False) -> bytes:
-    image = Image.new("RGB", (1300, 300), "white")
-    draw = ImageDraw.Draw(image)
-    font = ImageFont.load_default(size=64)
-    draw.text((35, 90), "ASSEMBLY POINT ALPHA 7", fill="black", font=font)
-    exif = Image.Exif()
-    exif[271] = "Demonstration Camera"
-    exif[272] = "Model 7"
-    output = io.BytesIO()
+    image = vips.Image.black(1300, 300, bands=3).new_from_image([255,255,255]).copy(interpretation="srgb")
+    image = image.draw_mask([0,0,0], vips.Image.text("ASSEMBLY POINT ALPHA 7", font="Sans 64"), 35, 90)
+    image.set_type(vips.GValue.gstr_type, "exif-ifd0-Make", "Demonstration Camera")
+    image.set_type(vips.GValue.gstr_type, "exif-ifd0-Model", "Model 7")
     if animated:
-        second = Image.new("RGB", image.size, "white")
-        image.save(output, format="PNG", save_all=True, append_images=[second], duration=100, loop=0)
-    else:
-        image.save(output, format=format_name, exif=exif)
-    return output.getvalue()
+        import struct, zlib
+        def chunk(tag, data):
+            return struct.pack(">I",len(data)) + tag + data + struct.pack(">I",zlib.crc32(tag+data))
+        png = image.pngsave_buffer(strip=True)
+        frame = struct.pack(">IIIIHHBB",1300,300,0,0,1,10,0,0)
+        def control(seq):
+            return chunk(b"fcTL",struct.pack(">I",seq)+frame)
+        return (png[:33] + chunk(b"acTL",struct.pack(">II",2,0)) + control(0) + png[33:-12]
+                + control(1) + chunk(b"fdAT",struct.pack(">I",2)+zlib.compress((b"\\0"+b"\\xff"*3900)*300)) + png[-12:])
+    return image.jpegsave_buffer() if format_name == "JPEG" else image.pngsave_buffer()
 
 
 def upload(client: TestClient, name: str, content_type: str, data: bytes):
