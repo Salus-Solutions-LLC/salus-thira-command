@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 22 December 2026 — Synthetic recovery budget and verification
+
+The reviewed administrator change in #1695 is retained. The full reserve of USD 4.50 replaces the reduced-reserve proposal below. Allow USD 0.16 each for the source-only attempts in #1691 and #1694. Four further server-hours at USD 0.0816 bring the forecast to USD 5.1464 under a cumulative USD 5.25 ceiling. The forecast includes unposted usage and does not establish final billing.
+
+This review contains no activation. Check the current rate and usage on the UTC review date, both cleanup receipts and the exact administrator, job and fixture files before a separately authorized single exercise. Verify restoration, exclusion of the later marker, independent cleanup and the unchanged serving application before any separately approved web update. No membership decision or invitation is part of this review.
+
 ## 21 December 2026 — Entra administrator completion review
 
 Run 50917121821 read the administrator about 58 seconds before Azure recorded the accepted write as succeeded. This candidate submits one scoped write, honors the trusted ARM operation URL and retry interval, waits for terminal success, then verifies the exact grant. It bounds reads to three minutes, records sanitized HTTP status, provider error code and request ID, and stops on denial, terminal failure, mismatched grants or deadline. The synthetic fixture path, private database controls, immutable v3.319 digest and independent cleanup remain in place. The candidate has no activation record.

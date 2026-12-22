@@ -101,11 +101,11 @@ class CapabilityTests(unittest.TestCase):
 
 class PriceTests(unittest.TestCase):
     def test_exact_whole_server_rate_and_reserved_estimate(self):
-        self.assertEqual(require_hourly_rate(prices_fixture()), (Decimal("0.0816"), Decimal("3.8264")))
+        self.assertEqual(require_hourly_rate(prices_fixture()), (Decimal("0.0816"), Decimal("5.1464")))
 
     def test_budget_at_or_above_cap_fails_closed(self):
-        for rate in ("0.375", "0.376"):
-            with self.subTest(rate=rate), self.assertRaisesRegex(ValueError, "USD 5.00 cap"):
+        for rate in ("0.1075", "0.108"):
+            with self.subTest(rate=rate), self.assertRaisesRegex(ValueError, "USD 5.25 cap"):
                 require_hourly_rate(prices_fixture(rate))
 
     def test_wrong_meters_do_not_match(self):
@@ -152,7 +152,7 @@ class PriceTests(unittest.TestCase):
             result = subprocess.run(command, capture_output=True, text=True, check=True)
             self.assertEqual(result.stdout.strip(), "Standard_B2s Burstable 0.0816")
             self.assertIn("Capability check passed", result.stderr)
-            self.assertIn("USD 3.8264 with reserve", result.stderr)
+            self.assertIn("USD 5.1464 with reserve", result.stderr)
 
             prices_path.write_text('{"Items":[]}', encoding="utf-8")
             result = subprocess.run(command, capture_output=True, text=True, check=False)

@@ -54,7 +54,7 @@ def verify_admin(admin, scope, name, principal, identity, tenant):
 def verify_activation(record, jobs, today):
     expected = {
         "schema_version": 1, "operation": "synthetic_pitr_exercise", "target_environment": "dev",
-        "location": "southcentralus", "maximum_usd": 5, "attempt": 5, "prior_run": 50906729305,
+        "location": "southcentralus", "maximum_usd": Decimal("5.25"), "attempt": 6, "prior_run": 50917121821,
         "source_commit": "48ba4798182b14ec8efec9b39c593df78ec20dd2",
         "image": "salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3",
         "cost_review_date_utc": today,
@@ -63,12 +63,29 @@ def verify_activation(record, jobs, today):
     prior = values.pop("additional_prior_cost_upper_bound_usd", None)
     if values != expected or type(prior) not in (int, Decimal):
         raise ValueError("activation record and same-day cost review")
-    if not Decimal(prior).is_finite() or not 0 <= prior < Decimal("0.1736"):
-        raise ValueError("cumulative estimate must remain below USD 5.00")
-    for name, conclusion in (("exercise", "failure"), ("cleanup", "success")):
-        matches = [job for job in jobs["jobs"] if job["name"] == name]
-        if len(matches) != 1 or matches[0]["status"] != "completed" or matches[0]["conclusion"] != conclusion:
-            raise ValueError("prior run must have failed with successful independent cleanup")
+    # Existing USD 4.50 reserve plus two additional source-only attempts at USD 0.16 each.
+    if not Decimal(prior).is_finite() or prior != Decimal("0.32"):
+        raise ValueError("Both prior allowances must be included")
+    if Decimal("4.50") + prior + 4 * Decimal("0.0816") >= values["maximum_usd"]:
+        raise ValueError("Cumulative forecast must be below USD 5.25")
+    expected_jobs = {
+        50906729305: ("6e99085d9591d9139dd7b4a1fa58ade1c913f4ba", 157140841489, 157149720462),
+        50917121821: ("8a41e7106438addc303cd762ec92cc999bb6fcaa", 157176403876, 157183945665),
+    }
+    if len(jobs) != len(expected_jobs):
+        raise ValueError("Prior receipts missing")
+    for result, (run, (sha, exercise, cleanup)) in zip(jobs, expected_jobs.items()):
+        if result["total_count"] != len(result["jobs"]):
+            raise ValueError("Prior receipt incomplete")
+        for name, job_id, conclusion in (("exercise", exercise, "failure"), ("cleanup", cleanup, "success")):
+            matches = [job for job in result["jobs"] if job["name"] == name]
+            if len(matches) != 1:
+                raise ValueError("Ambiguous prior receipt")
+            job = matches[0]
+            if (job["run_id"], job["head_sha"], job["id"], job["status"], job["conclusion"]) != (
+                run, sha, job_id, "completed", conclusion
+            ):
+                raise ValueError("Prior run must have failed with successful independent cleanup")
 
 
 def read(path):
@@ -81,7 +98,7 @@ if __name__ == "__main__":
     try:
         data = read(path)
         if mode == "activation":
-            verify_activation(data, read(args[0]), datetime.now(timezone.utc).date().isoformat())
+            verify_activation(data, [read(arg) for arg in args], datetime.now(timezone.utc).date().isoformat())
             print("One-time activation, prior cleanup and cumulative budget verified.")
         elif mode == "administrator":
             if not verify_admin(data, *args):

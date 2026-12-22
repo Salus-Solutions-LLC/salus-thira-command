@@ -51,9 +51,9 @@ selection=$(python3 tools/select_v3319_pitr.py "$work/skus.json" "$work/retail.j
 read -r sku sku_tier rate <<< "$selection"
 [[ "$sku" == Standard_B2s ]]
 test "$sku_tier" = Burstable
-# Preserve $3.50 and reserve another $1 for the prior B2s attempt and overhead.
+# Retain the existing $4.50 reserve plus two $0.16 source-only allowances.
 test "$rate" = 0.0816 || { echo "Stop: B2s price changed." >&2; exit 1; }
-echo "Four server-hours plus cumulative reserves: USD 4.8264."
+echo "Four server-hours plus cumulative reserves: USD 5.1464."
 printf 'Selected temporary SKU: %s %s at %s USD per server-hour, within the bounded estimate.\n' "$sku_tier" "$sku" "$rate"
 
 test "$(az acr manifest show-metadata --registry "$registry" --name "salcapa@$digest" --query digest -o tsv)" = "$digest"
