@@ -658,7 +658,52 @@ function wixObservationReview(modal,row,current){
     finish('A staff decision is already being recorded. Refresh the list to confirm the result.');
   }
 }
-async function readObservation(item){
+function wixObservationTriage(modal,row,current){
+  const form=document.createElement('form');
+  form.autocomplete='off';
+  const options=values=>values.map(value=>'<option>'+value+'</option>').join('');
+  form.innerHTML='<fieldset><legend>Restricted triage</legend>'+
+    '<label>Category<select name="category" required><option value="">Choose a category</option>'+
+    options(['Security Concern','Safety or Hazard','Behavioral Concern','Fraud or Misconduct','Operational','Information','Other'])+'</select></label>'+
+    '<label>Priority<select name="priority" required><option value="">Choose a priority</option>'+
+    options(['Routine','Priority','Urgent','Critical'])+'</select></label>'+
+    '<label>Assigned to<input name="assigned_to" required maxlength="500"></label>'+
+    '<label>Triage basis and handling notes<textarea name="notes" required maxlength="6000"></textarea></label>'+
+    '<button type="submit" class="btn">Save triage and keep open</button></fieldset><p role="status"></p>';
+  const fields=form.querySelector('fieldset'), message=form.querySelector('[role="status"]');
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    if(fields.disabled || !current() || pendingWixReviews.has(row.record_key))return;
+    const data={};
+    for(const key of ['category','priority','assigned_to','notes']){
+      const input=form.elements.namedItem(key);
+      data[key]=input.value.trim();
+      if(!data[key]){message.textContent='Complete all four fields.';input.focus();return;}
+    }
+    fields.disabled=true;
+    pendingWixReviews.add(row.record_key);
+    message.textContent='Saving restricted triage…';
+    try{
+      const result=await api('/api/observations/'+row.id+'/triage',{method:'POST',body:JSON.stringify(data)});
+      if(!current())return;
+      if(result?.id!==row.id || result.record_key!==row.record_key || result.status!=='Triaged' ||
+         result.assigned_to!==data.assigned_to || result.triage_category!==data.category || result.triage_priority!==data.priority)throw new Error();
+      message.textContent='Triage saved. The observation remains open.';
+    }catch{
+      if(current())message.textContent='Save status is uncertain. Refresh the list before trying again.';
+    }finally{
+      pendingWixReviews.delete(row.record_key);
+      if(current()){
+        const refresh=document.createElement('button');
+        refresh.type='button';refresh.className='btn secondary';refresh.textContent='Refresh observation list';
+        refresh.onclick=()=>{if(current())salintel();};
+        form.replaceChildren(message,refresh);
+      }
+    }
+  };
+  modal.append(form);
+}
+async function readObservation(item,triage=false){
   if(!mayReadObservation() || !Number.isSafeInteger(item.id) || item.id<=0)return;
   dismissObservationReview();
   const session=accessState, space=workspaceState;
@@ -706,7 +751,8 @@ async function readObservation(item){
       details.append(term,description);
     }
     body.replaceChildren(details);
-    wixObservationReview(modal,row,current);
+    if(triage && item.intake_type==='Wix' && row.status==='Acknowledged')wixObservationTriage(modal,row,current);
+    else wixObservationReview(modal,row,current);
   }catch{
     if(!current()){close();return;}
     body.textContent='This observation is unavailable. Refresh the list to check your access.';
@@ -888,7 +934,7 @@ async function salintel(){
     const item=observations.find(x=>x.id===Number(button.dataset.wixFollowUp));
     button.onclick=()=>{
       if(!current() || !mayReadObservation() || item?.intake_type!=='Wix')return;
-      if(item.status==='Acknowledged')return triageObservation(item.id);
+      if(item.status==='Acknowledged')return readObservation(item,true);
       if(['Triaged','Routed'].includes(item.status))return closeObservation(item.id);
     };
   }

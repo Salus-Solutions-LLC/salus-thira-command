@@ -9,7 +9,7 @@ on:
       - governance/**
       - release/**
   pull_request:
-    branches: [main]
+    branches: [main, development/salcapa-platform]
   workflow_dispatch:
 
 concurrency:
@@ -185,7 +185,7 @@ jobs:
       - name: Readiness disclosure regression smoke
         run: python tools/readiness_security_smoke.py
       - name: Dependency audit
-        run: pip-audit -r requirements.txt --progress-spinner off
+        run: pip-audit --strict -r requirements.txt --progress-spinner off
       - name: Static security scan
         # B608 is excluded after review: interpolated SQL identifiers are selected only
         # from fixed application allowlists or schema-derived column sets; all data values
