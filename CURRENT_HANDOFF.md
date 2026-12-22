@@ -295,3 +295,13 @@ Local evidence covers simulated staff roles, a synthetic work mailbox, bounded s
 Follow [the Android guide](docs/work-contacts-android.md). Recheck the branch tips and live release before resuming. Preserve opt-in, source permissions, identity separation, the existing collector and access controls. The simulated round trip and responsive browser checks do not establish live mailbox, camera, OCR or device acceptance. Keep contact access disabled pending verification. Image publication and application activation require separate controls.
 
 For continuity across providers, keep the scope, decisions, exact sources, reproducible tests, evidence limits, outstanding approvals and next responsible role in the existing GitHub records. Omit private records and credentials. Recheck the active handoff after concurrent merges and reuse existing entries.
+
+## 12 December 2026 — Assessment master approval and controlled succession
+
+Marc approved all four version 1.2 Word masters for controlled bundle 1.4. The exact registry is `templates/assessment_word_templates_manifest.json` (SHA-256 `7469b3dd9a0356f4b562a81ed8d14e80cf554b33c8a429fd36ed438cabf24a1a`). The verification record in `templates/assessment_word_format_verification.json` covers 34 linked Heading 1 entries across 29 pages. The guide v1.0, checklist and blank startup form retain their registered hashes. SalCAPA™ remains the single integrated client report. SalINTEL™, SalTHIRA™ and SalOPS™ remain internal.
+
+Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revision approval, successful checks, governed merge and verified activation of 1.4. Once the active index and receipt match this promoted registry and all seven hashes pass, use 1.4 for future assessments. Preserve previous bundles for rollback, issued reports, the original clock and all existing holds.
+
+Record the merge and activation readback before declaring the switch complete. SAL-D155 lesson learned and reused here — verify the final saved update setting and refresh contents read-only in Word. Repeat after populating each report.
+
+20 December 2026 reconciliation preserves the approved registry and all later handoffs. Verify all seven controlled assets and the activation receipt before using the successor. The application release and all existing reader restrictions remain unchanged.

@@ -475,3 +475,9 @@ The owner approved automatic learning and continuous improvement across all acti
 ## 21 December 2026 — Risk, compliance and protective-value publication
 
 The owner approved publishing the recovered risk/compliance Wix copy and four page-level SEO pairs and opening one coordinated GitHub review. Preserve the message that Salus helps leaders decide which protections to keep, which to improve and how to demonstrate that the investment worked. Complement existing risk and compliance functions; do not claim certification, guaranteed readiness or guaranteed prevention. Keep PR #1667's 12 scenarios, existing content and routes, approved branding, paid access and Protected Member controls. This approval does not authorize this review's merge, a SalCAPA™ software change or deployment, purchase, access change, external outreach or wider Knowledge & Discovery restart.
+
+## 12 December 2026 — Assessment master approval and controlled succession
+
+Marc approved all four version 1.2 Word masters for controlled bundle 1.4. The exact registry is `templates/assessment_word_templates_manifest.json` (SHA-256 `7469b3dd9a0356f4b562a81ed8d14e80cf554b33c8a429fd36ed438cabf24a1a`). The verification record in `templates/assessment_word_format_verification.json` covers 34 linked Heading 1 entries across 29 pages. The guide v1.0, checklist and blank startup form retain their registered hashes. SalCAPA™ remains the single integrated client report. SalINTEL™, SalTHIRA™ and SalOPS™ remain internal.
+
+Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revision approval, successful checks, governed merge and verified activation of 1.4. Once the active index and receipt match this promoted registry and all seven hashes pass, use 1.4 for future assessments. Preserve previous bundles for rollback, issued reports, the original clock and all existing holds.

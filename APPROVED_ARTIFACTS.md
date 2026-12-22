@@ -266,3 +266,9 @@ On governed promotion, the Charter section SALUS-LEARN-001 controls automatic fe
 ## 21 December 2026 — Risk, compliance and protective-value Wix publication
 
 [Publication and integration record](artifacts/wix/SALUS_RISK_COMPLIANCE_VALUE_SEO_20261221.md) registers the exact source-record hashes, four live page-level SEO pairs, public verification, preserved boundaries and SalCAPA™ integration requirements. It supplements the existing Wix visual references and PR #1667 scenario artifact; it does not replace either. Merge, SalCAPA™ software change or deployment, purchase, access change and external outreach remain separately controlled.
+
+## 12 December 2026 — Assessment master approval and controlled succession
+
+Marc approved all four version 1.2 Word masters for controlled bundle 1.4. The exact registry is `templates/assessment_word_templates_manifest.json` (SHA-256 `7469b3dd9a0356f4b562a81ed8d14e80cf554b33c8a429fd36ed438cabf24a1a`). The verification record in `templates/assessment_word_format_verification.json` covers 34 linked Heading 1 entries across 29 pages. The guide v1.0, checklist and blank startup form retain their registered hashes. SalCAPA™ remains the single integrated client report. SalINTEL™, SalTHIRA™ and SalOPS™ remain internal.
+
+Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revision approval, successful checks, governed merge and verified activation of 1.4. Once the active index and receipt match this promoted registry and all seven hashes pass, use 1.4 for future assessments. Preserve previous bundles for rollback, issued reports, the original clock and all existing holds.
