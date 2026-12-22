@@ -27,6 +27,7 @@ function badge(v){return `<span class="badge ${String(v||'').toLowerCase()}">${e
 function setView(v){
   window.SalusFeeds?.clear();
   dismissObservationReview();
+  closePublicMaps();
   currentView=v;
   globalThis.SalusBoardAlert?.view(v);
   if(v!=='overview')$('#content').innerHTML='<p class="home-message" role="status">Loading…</p>';
@@ -82,6 +83,82 @@ async function overview(){
     <p><strong>Coordinate the Work</strong> brings conversations and decisions together. Authorized people retain decision, approval, and operational authority.</p>`);
 }
 
+// Public references are optional. The external SDK runs only on a separate,
+// approved viewer origin. Empty until the governed deployment supplies one.
+const copViewerOrigin = '';
+let disposePublicMaps = null;
+let publicMapsModule = null;
+
+function closePublicMaps(){
+  window.SalusGeography?.clear();
+  const dispose = disposePublicMaps;
+  disposePublicMaps = null;
+  if(dispose) dispose();
+}
+
+function configurePublicMaps(content, workspace, session){
+  const permitted = () => Boolean(
+    currentView === 'common_operating_picture' &&
+    workspaceState === workspace && session && accessState === session &&
+    workspace.experience === 'Salus Personnel' && currentRole !== 'Auditor' &&
+    workspace.role === currentRole && session.role === currentRole &&
+    workspace.user === currentUser && session.user === currentUser &&
+    session.auth_mode === systemMode.auth_mode &&
+    ['oidc','session'].includes(systemMode.auth_mode)
+  );
+  if(!permitted()) return;
+  const hero = content.querySelector('.cop-hero');
+  if(!hero) return;
+  const panel = document.createElement('details');
+  panel.className = 'card progressive-panel';
+  panel.innerHTML = '<summary>Salus Google Maps · Google Earth, Street View and Esri</summary><p class="subtle">Choose a public city center. Leave private locations, routes and member details out of this tool.</p><div role="status"></div><div class="cop-public-map"></div>';
+  panel.setAttribute('aria-label','Salus Google Maps');
+  hero.after(panel);
+  const message = panel.querySelector('[role=status]');
+  const host = panel.querySelector('.cop-public-map');
+  let desk, check, request = 0;
+  function allowed(){return permitted() && panel.isConnected && panel.open}
+  function reset(){
+    ++request;
+    clearInterval(check);
+    if(desk) desk.destroy();
+    desk = null;
+    message.textContent = '';
+  }
+  disposePublicMaps = () => {reset();panel.remove()};
+  panel.ontoggle = async () => {
+    reset();
+    if(!allowed()) return;
+    const opening = request;
+    message.textContent = 'Opening public maps…';
+    try{
+      if(window.SalusCopPublicMaps) publicMapsModule=Promise.resolve(window.SalusCopPublicMaps);
+      if(!publicMapsModule) publicMapsModule = new Promise((resolve,reject)=>{
+        const library = document.createElement('script');
+        library.src = '/static/cop-public-maps.js';
+        library.onload = () => window.SalusCopPublicMaps ? resolve(window.SalusCopPublicMaps) : reject();
+        library.onerror = () => reject();
+        document.head.append(library);
+      }).catch(error=>{publicMapsModule=null;throw error});
+      const maps = await publicMapsModule;
+      if(opening !== request || !allowed()) return;
+      message.textContent = copViewerOrigin
+        ? 'Select a public city and choose Open interactive map here.'
+        : 'Embedded Google Maps is offline. Select a public city to access the external map links.';
+      desk = maps.mount(host,{authorized:allowed,viewerOrigin:copViewerOrigin});
+      check = setInterval(()=>{
+        if(!allowed()){reset();panel.remove()}
+      },1000);
+    }catch{
+      if(opening === request && allowed())
+        message.textContent = 'Public maps are unavailable. Close and reopen this section to retry.';
+    }
+  };
+  // Open the local window automatically. The separate viewer requires an explicit choice.
+  panel.open = true;
+}
+window.addEventListener('pagehide',closePublicMaps);
+
 async function dashboard(){
   const view=currentView, session=accessState;
   const d=await api('/api/salcapa/common-operating-picture');
@@ -124,8 +201,17 @@ async function dashboard(){
     <section class="page-section"><div class="stage-heading"><span>2</span><div><h2>Current Work</h2><p>Open coordination, ownership, messages, and next steps.</p></div></div>${coordinateForm}<div class="thread-grid">${threadCards||'<div class="card subtle">No coordination work is open.</div>'}</div></section>
     <section class="workspace-handoff"><div><h2>Need the facts behind the work?</h2><p>${isProtectedMember()?'Open Updates and results for the latest assessment details.':'Return to the Common Operating Picture to see what is happening and why it matters.'}</p></div><button class="action-link" onclick="setView('common_operating_picture')">View the situation &gt;</button></section>`;
 
+  closePublicMaps();
   $('#content').innerHTML=isCop?situation:command;
-  if(isCop && window.SalusFeeds?.allowed()) void window.SalusFeeds.cop();
+  if(isCop && salus) configurePublicMaps($('#content'),w,session);
+  if(isCop) {
+    const permitted=()=>currentView==='common_operating_picture' && session && session===accessState &&
+      workspaceState===w && w.role===currentRole && session.role===currentRole &&
+      w.user===currentUser && session.user===currentUser && SalusHome.valid(w,session);
+    if(window.SalusGeography) SalusGeography.mount($('#content .cop-hero'),d,salus,permitted);
+    else $('#content .cop-hero')?.insertAdjacentHTML('afterend','<p role="alert">Map unavailable. Use the record list below.</p>');
+    if(window.SalusFeeds?.allowed()) void window.SalusFeeds.cop();
+  }
   if (isCop && isProtectedMember()) {
     // Keep the final destination useful before and after a release. No issue action.
     const released = see.deliverables.filter(x=>x.status==='Released');
@@ -658,7 +744,52 @@ function wixObservationReview(modal,row,current){
     finish('A staff decision is already being recorded. Refresh the list to confirm the result.');
   }
 }
-async function readObservation(item){
+function wixObservationTriage(modal,row,current){
+  const form=document.createElement('form');
+  form.autocomplete='off';
+  const options=values=>values.map(value=>'<option>'+value+'</option>').join('');
+  form.innerHTML='<fieldset><legend>Restricted triage</legend>'+
+    '<label>Category<select name="category" required><option value="">Choose a category</option>'+
+    options(['Security Concern','Safety or Hazard','Behavioral Concern','Fraud or Misconduct','Operational','Information','Other'])+'</select></label>'+
+    '<label>Priority<select name="priority" required><option value="">Choose a priority</option>'+
+    options(['Routine','Priority','Urgent','Critical'])+'</select></label>'+
+    '<label>Assigned to<input name="assigned_to" required maxlength="500"></label>'+
+    '<label>Triage basis and handling notes<textarea name="notes" required maxlength="6000"></textarea></label>'+
+    '<button type="submit" class="btn">Save triage and keep open</button></fieldset><p role="status"></p>';
+  const fields=form.querySelector('fieldset'), message=form.querySelector('[role="status"]');
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    if(fields.disabled || !current() || pendingWixReviews.has(row.record_key))return;
+    const data={};
+    for(const key of ['category','priority','assigned_to','notes']){
+      const input=form.elements.namedItem(key);
+      data[key]=input.value.trim();
+      if(!data[key]){message.textContent='Complete all four fields.';input.focus();return;}
+    }
+    fields.disabled=true;
+    pendingWixReviews.add(row.record_key);
+    message.textContent='Saving restricted triage…';
+    try{
+      const result=await api('/api/observations/'+row.id+'/triage',{method:'POST',body:JSON.stringify(data)});
+      if(!current())return;
+      if(result?.id!==row.id || result.record_key!==row.record_key || result.status!=='Triaged' ||
+         result.assigned_to!==data.assigned_to || result.triage_category!==data.category || result.triage_priority!==data.priority)throw new Error();
+      message.textContent='Triage saved. The observation remains open.';
+    }catch{
+      if(current())message.textContent='Save status is uncertain. Refresh the list before trying again.';
+    }finally{
+      pendingWixReviews.delete(row.record_key);
+      if(current()){
+        const refresh=document.createElement('button');
+        refresh.type='button';refresh.className='btn secondary';refresh.textContent='Refresh observation list';
+        refresh.onclick=()=>{if(current())salintel();};
+        form.replaceChildren(message,refresh);
+      }
+    }
+  };
+  modal.append(form);
+}
+async function readObservation(item,triage=false){
   if(!mayReadObservation() || !Number.isSafeInteger(item.id) || item.id<=0)return;
   dismissObservationReview();
   const session=accessState, space=workspaceState;
@@ -706,7 +837,8 @@ async function readObservation(item){
       details.append(term,description);
     }
     body.replaceChildren(details);
-    wixObservationReview(modal,row,current);
+    if(triage && item.intake_type==='Wix' && row.status==='Acknowledged')wixObservationTriage(modal,row,current);
+    else wixObservationReview(modal,row,current);
   }catch{
     if(!current()){close();return;}
     body.textContent='This observation is unavailable. Refresh the list to check your access.';
@@ -888,7 +1020,7 @@ async function salintel(){
     const item=observations.find(x=>x.id===Number(button.dataset.wixFollowUp));
     button.onclick=()=>{
       if(!current() || !mayReadObservation() || item?.intake_type!=='Wix')return;
-      if(item.status==='Acknowledged')return triageObservation(item.id);
+      if(item.status==='Acknowledged')return readObservation(item,true);
       if(['Triaged','Routed'].includes(item.status))return closeObservation(item.id);
     };
   }
@@ -1111,6 +1243,7 @@ function boardReviewLink(){
   return window.location.pathname==='/' && window.location.search==='?view=board-requests';
 }
 function showLogin(message=''){
+  closePublicMaps();
   globalThis.SalusBoardAlert?.stop();
   window.SalusFeeds?.clear();
   globalThis.SalusContacts?.clear();
@@ -1128,6 +1261,7 @@ function showLogin(message=''){
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
 async function logoutSession(){
+  closePublicMaps();
   globalThis.SalusBoardAlert?.stop();
   window.SalusFeeds?.clear();if(currentView==='discovery')$('#content').replaceChildren();globalThis.SalusObservationAlert?.stop();dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');}
 
@@ -1169,6 +1303,77 @@ async function sharedWebLinks(){
 
 function editSharedWebLink(id){editingSharedWebLinkId=id;sharedWebLinks();}
 
+function memberTermDate(seconds) {
+  if (!Number.isSafeInteger(seconds)) return '';
+  return new Date(seconds*1000).toUTCString().slice(5,22)+' UTC';
+}
+function memberTermButton(user) {
+  if (!user.term || !Number.isSafeInteger(user.id)) return '';
+  const term=user.term, expires=memberTermDate(term.expires);
+  const label=term.kind==='personnel'?'Personnel':term.kind==='guest'?'Guest':'Access term';
+  return `<div class="subtle">${label} · ${esc(term.state)} ${expires}</div>
+    <button type="button" class="btn secondary" data-term="${user.id}">Review access</button>`;
+}
+function openMemberTerm(user, revision) {
+  const host=$('#member-term');
+  if(!host || currentRole!=='System Administrator' || revision!==host) return;
+  const value=n=>Number.isSafeInteger(n)?new Date((n-1)*1000).toISOString().slice(0,10):'';
+  const hasAssignments=user.assessment_ids.length>0;
+  const personnel=user.term.kind==='personnel' && hasAssignments;
+  host.hidden=false;
+  host.innerHTML=`<h3 tabindex="-1">Review access · ${esc(user.display_name)}</h3>
+    <p>${esc(user.tenant_name)} · ${esc(user.role)} · ${hasAssignments?'Assigned assessments '+user.assessment_ids.map(esc).join(', '):'No assessments assigned'}</p>
+    <p class="subtle">Use Disable immediately when duties or employment end. A review closes existing sessions and never enables a disabled account.</p>
+    <form><label>Relationship<select name="kind"><option value="guest">Temporary guest</option>
+    <option value="personnel" ${personnel?'selected':''} ${hasAssignments?'':'disabled'}>Protected Member personnel</option></select></label>
+    <fieldset data-guest><legend>Temporary access</legend><label>Access duration<select name="minutes">
+    <option value="60">1 hour</option><option value="480" selected>8 hours</option><option value="1440">24 hours</option><option value="10080">7 days</option><option value="43200">30 days</option></select></label></fieldset>
+    <fieldset data-personnel><legend>Until assignment or agreement ends</legend>
+    <p>Access ends at the earlier date, inclusive through that day in UTC. The designated contact must reconfirm at least every 90 days. A missed review blocks access.</p>
+    <label>Assignment ends<input type="date" name="assignment_end" required value="${value(user.term.assignment)}"></label>
+    <label>Agreement ends<input type="date" name="agreement_end" required value="${value(user.term.agreement)}"></label>
+    <label>Confirmation reference<input name="confirmation" minlength="8" maxlength="64" pattern="[A-Za-z0-9_\\-]{8,64}" required autocomplete="off"></label>
+    <small>Use a private record ID. Omit names and correspondence.</small>
+    <label><input type="checkbox" name="verified" required> I verified employment, assigned work and both dates with the designated contact.</label></fieldset>
+    <div class="form-actions"><button class="btn">Confirm access term</button>
+    <button class="btn secondary" type="button" data-cancel>Cancel</button></div>
+    <p role="status" tabindex="-1"></p></form>`;
+  const form=host.querySelector('form'),kind=form.elements.kind;
+  function change(){
+    for(const type of ['guest','personnel']){
+      const group=form.querySelector('[data-'+type+']');
+      group.hidden=group.disabled=kind.value!==type;
+    }
+    form.elements.verified.checked=false;
+  }
+  kind.onchange=change;change();
+  form.querySelector('[data-cancel]').onclick=()=>{host.hidden=true;host.replaceChildren()};
+  host.querySelector('h3').focus();
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(form.dataset.sent || currentRole!=='System Administrator' || !form.isConnected) return;
+    const data=Object.fromEntries(new FormData(form));
+    if(data.kind==='guest')data.minutes=Number(data.minutes);
+    else data.verified=form.elements.verified.checked;
+    data.version=user.term.version;
+    if(!confirm('Record this term for '+user.display_name+' at '+user.tenant_name+' and close their current sessions?'))return;
+    form.dataset.sent='1';
+    for(const element of form.elements)element.disabled=true;
+    const feedback=form.querySelector('[role=status]');
+    feedback.textContent='Checking the saved term…';
+    try {
+      const result=await api('/api/admin/pilot/users/'+user.id+'/access-term',{method:'POST',body:JSON.stringify(data)});
+      const checked=(await api('/api/admin/pilot/users')).find(u=>u.id===user.id);
+      if(!checked?.term || checked.term.version===data.version || checked.term.expires!==result.expires ||
+        checked.term.kind!==data.kind || checked.term.version!==result.version)throw Error();
+      if(host.isConnected && currentRole==='System Administrator')render();
+    } catch {
+      feedback.textContent='Result unverified. Refresh the account and check its term before taking another action.';
+      feedback.focus();
+    }
+  };
+}
+
 async function securityReadiness(){
   if(currentRole!=='System Administrator'){ $('#content').innerHTML='<div class="notice">Security and readiness controls require the System Administrator role.</div>'; return; }
   const [ready,events,tenants,users]=await Promise.all([
@@ -1189,7 +1394,7 @@ async function securityReadiness(){
   const userRows=users.map(u=>[
     esc(u.display_name),esc(u.email),esc(u.tenant_name),esc(u.role),esc(assessmentScope(u)),esc(u.sensitivity_clearance),
     u.identity_bound?badge('Identity Bound'):badge('Invitation Pending'),badge(u.status),
-    `<button class="btn secondary" onclick="setPilotUserStatus(${u.id},'${u.status==='Active'?'Disabled':'Active'}')">${u.status==='Active'?'Disable':'Enable'}</button>`
+    (u.term ? memberTermButton(u) : '') + `<button class="btn secondary" onclick="setPilotUserStatus(${u.id},'${u.status==='Active'?'Disabled':'Active'}')">${u.status==='Active'?'Disable':'Enable'}</button>`
   ]);
   $('#content').innerHTML=`
     <div class="grid two-col">
@@ -1205,11 +1410,14 @@ async function securityReadiness(){
       </div>
       <div class="card">
         <h3>Preauthorize user</h3>
+        <p class="subtle">Contributor and Client Executive accounts start with a 30-day guest limit. Assign work and choose Review access to verify personnel or shorten the guest term.</p>
         <form id="pilot-user-form"><label>Name<input name="display_name" required maxlength="200"></label><label>Email<input name="email" type="email" required maxlength="320" autocomplete="email"></label><label>Organization<select name="tenant_id" required>${tenantOptions}</select></label><label>Role<select name="role"><option>Contributor</option><option>Client Executive</option><option>Program Owner</option><option>Auditor</option><option>Assessment Director</option><option>Lead Assessor</option><option>SME Assessor</option><option>System Administrator</option></select></label><label>Information clearance<select name="sensitivity_clearance"><option>Standard</option><option>Restricted</option><option>Sensitive</option><option>Highly Sensitive</option></select></label><div class="form-actions"><button class="btn">Authorize account &gt;</button></div></form>
       </div>
     </div>
     <div class="section-title"><h2>Authorized users</h2><span class="subtle">${users.length} governed accounts</span></div>
     <p class="subtle">Protected Members see only assigned assessments. None assigned means no assessment access. Disabled accounts cannot sign in.</p>
+    <section id="member-term" class="card" hidden></section>
+    <p class="subtle">Users &amp; Access · Review assigned personnel with their designated contact every 90 days. Guests expire after 30 days at most. Existing accounts marked Unreviewed retain their current settings until reviewed.</p>
     <div class="table-wrap" role="region" aria-label="Authorized users and assessment assignments" tabindex="0">
       ${table(['Name','Email','Organization','Role','Assessments','Clearance','Entra identity','Status','Action'],userRows)}
     </div>
@@ -1218,6 +1426,11 @@ async function securityReadiness(){
       ${table(['Time','Severity','Event','User','Source IP','Request ID','Detail'],events.map(e=>[esc(e.ts),badge(e.severity),esc(e.event_type),esc(e.user_name),esc(e.source_ip),`<code>${esc((e.request_id||'').slice(0,12))}</code>`,esc(e.detail)]))}
     </div>
   `;
+  const editor=$('#member-term');
+  for(const u of users.filter(x=>x.term && Number.isSafeInteger(x.id))){
+    const b=$('[data-term="'+u.id+'"]');
+    if(b)b.onclick=()=>openMemberTerm(u,editor);
+  }
   $('#pilot-tenant-form').onsubmit=async e=>{e.preventDefault();const data={};new FormData(e.target).forEach((v,k)=>data[k]=v);await api('/api/admin/pilot/tenants',{method:'POST',body:JSON.stringify(data)});render();};
   $('#pilot-user-form').onsubmit=async e=>{e.preventDefault();const data={};new FormData(e.target).forEach((v,k)=>data[k]=k==='tenant_id'?Number(v):v);await api('/api/admin/pilot/users',{method:'POST',body:JSON.stringify(data)});render();};
 }
@@ -1249,6 +1462,7 @@ async function initialize(){
   if(['session','oidc'].includes(systemMode.auth_mode)){
     const r=await fetch('/api/auth/session'); if(!r.ok){showLogin();return;} accessState=await r.json(); currentUser=accessState.user; currentRole=accessState.role;
   }else{ try{accessState=await api('/api/system/access');}catch(e){} }
+  workspaceState=null;
   try{workspaceState=await api('/api/salcapa/workspace');applyWorkspaceNavigation();}catch(e){}
   renderIdentity();
   SalusHome.shell(currentView);
