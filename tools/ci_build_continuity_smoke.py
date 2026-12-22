@@ -145,7 +145,18 @@ def main() -> None:
                     values["root_cause"],
                     values["active_increment"],
                     values["failed_workflows"],
-                ) in approved_skips
+                ) in approved_skips or (
+                    values["current_frozen_release"] == "v3.320"
+                    and values["current_frozen_commit"] == "3429b0d290a73ba65dfaf3ed99406a550ad3c2f8"
+                    and values["candidate_release"] == "v3.322"
+                    and values["validation_base"] == "release/v3.320"
+                    and values["validation_branch"] == "candidate/v3322-native-reports"
+                    and values["deployed_demo_release"] == "v3.318"
+                    and values["root_cause"] == "v3.321_reserved_for_restricted_triage"
+                    and values["active_increment"] == "v3322_native_reports"
+                    and values["last_completed_increment"] == "v3320_board_mail_exercise"
+                    and values["failed_workflows"] == "none"
+                )
             else:
                 assert increment == 1
 

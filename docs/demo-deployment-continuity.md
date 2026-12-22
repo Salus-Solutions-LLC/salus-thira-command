@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 21 December 2026 13:51 CST
+last_verified_at: 22 December 2026 11:53 CST
 environment: azure_development_demonstration
 deployed_release: v3.318
 deployed_commit: b41f0f3211a85aacf79b1b5f2726fbbd53434c24
@@ -22,11 +22,15 @@ promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
 rollback_baseline: v3.318
-genuine_blocker: v3319_recovery_and_v3320_exercise_release_pending
+genuine_blocker: recovery_and_v3322_secure_release_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 22 December 2026 — Secure successor
+
+The signed-out service reported v3.318 and ready. Preserve the serving version and schedules until the recovery and protected release checks pass. The isolated phone exercise remains pending.
 
 ## 21 December 2026 — Test email baseline
 

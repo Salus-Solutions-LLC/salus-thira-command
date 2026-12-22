@@ -363,7 +363,7 @@ def test_signed_in_issue_retry_and_download(tmp_path,review_mode):
             files={'file':('fictional.docx',template,'application/vnd.openxmlformats-officedocument.wordprocessingml.document')})
         assert duplicate.status_code==200 and duplicate.json()['id']==draft.json()['id']
         report_id=draft.json()['id']
-        from reportlab.pdfgen.canvas import Canvas
+        from tools.fictional_pdf import Canvas
         import zipfile
         pdf_buffer=BytesIO();canvas=Canvas(pdf_buffer)
         canvas.drawString(40,40,'Page 1 of 3');canvas.showPage()

@@ -302,6 +302,16 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt pytest==8.4.2 PyYAML==6.0.2
+      - name: Install fixed LibreOffice for the fictional document checks
+        shell: pwsh
+        run: |
+          $file = Join-Path $env:RUNNER_TEMP 'salus-writer.msi'
+          Invoke-WebRequest -Uri 'https://download.documentfoundation.org/libreoffice/stable/26.8.4/win/x86_64/LibreOffice_26.8.4_Win_x86-64.msi' -OutFile $file
+          if ((Get-FileHash -LiteralPath $file).Hash -ne 'ee44cbdb322e78eb730ccc4f6a3363443f71918b8ac7970dd3297a44da4588db') { throw 'Installer digest mismatch' }
+          if ((Get-AuthenticodeSignature -LiteralPath $file).Status -ne 'Valid') { throw 'Invalid installer signature' }
+          $result = Start-Process msiexec.exe -WindowStyle Hidden -ArgumentList @('/i', ('"' + $file + '"'), '/qn', '/norestart') -PassThru -Wait
+          if ($result.ExitCode -ne 0) { throw 'Installation failed' }
+          if ((& 'C:\Program Files\LibreOffice\program\soffice.com' --version) -notmatch '^LibreOffice 26\.8\.4\.') { throw 'Unexpected office version' }
       # Windows provides the Arial and Times New Roman font files required by
       # the professional Protection Advisor PDF tests. This is still a source
       # regression check, not native Word or populated-report acceptance.

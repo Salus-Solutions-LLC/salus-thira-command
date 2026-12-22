@@ -1,27 +1,27 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 21 December 2026 13:51 CST
-current_frozen_release: v3.319
-current_frozen_commit: 48ba4798182b14ec8efec9b39c593df78ec20dd2
+last_verified_at: 22 December 2026 11:53 CST
+current_frozen_release: v3.320
+current_frozen_commit: 3429b0d290a73ba65dfaf3ed99406a550ad3c2f8
 active_development_branch: development/salcapa-platform
-current_development_head: 9e7638a80e10e1b7dc3b1f00856bed8e6b8d7665
+current_development_head: 8fec7be72df07ae3682eab8adef90a9fe98a03cf
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3320_board_mail_exercise
-last_completed_increment: v3319_protection_checks
-candidate_release: v3.320
+active_increment: v3322_native_reports
+last_completed_increment: v3320_board_mail_exercise
+candidate_release: v3.322
 validation_pr: pending
-validation_branch: candidate/v3320-board-mail-exercise
-validation_base: release/v3.319
+validation_branch: candidate/v3322-native-reports
+validation_base: release/v3.320
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: none
+root_cause: v3.321_reserved_for_restricted_triage
 repair_head: none
 repair_summary: none
-genuine_blockers: v3318_live_v3319_held_pending_recovery_v3320_source_image_and_web_switch_pending
+genuine_blockers: v3318_live_v3320_held_pending_recovery_secure_image_and_web_switch
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
 deployed_demo_release: v3.318
 deployed_demo_state: v3318_web_v3314_public_worker
@@ -29,6 +29,10 @@ deployed_demo_state: v3318_web_v3314_public_worker
 
 
 # SalCAPA build continuity
+
+## 22 December 2026 — Image processing and document export
+
+[Review #1704](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1704) replaces the raster and PDF dependencies, verifies reconstruction and retains strict audits. The source preserves the v3.320 fictional email exercise and carries the restricted triage form and regression checks from #1705 and #1706. The separate v3.321 triage review remains reserved. This candidate retains the v3.320 parent and v3.318 rollback. Recovery, image publication and activation remain separate.
 
 ## 21 December 2026 — Isolated email exercise
 
