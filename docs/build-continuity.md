@@ -21,7 +21,7 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: isolated_source_checks_freeze_image_and_deployment_pending
+genuine_blockers: v3318_live_v3320_held_isolated_source_checks_freeze_image_and_deployment_pending
 next_authorized_step: verify_isolated_source_before_freeze
 deployed_demo_release: v3.318
 deployed_demo_state: v3318_serving
