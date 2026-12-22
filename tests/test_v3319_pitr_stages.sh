@@ -21,29 +21,20 @@ image='salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da1
 python3 -c 'from test_check_v3319_server import server; import json; print(json.dumps(server()))' > "$work/ready"
 jq '.properties.state = "Updating"' "$work/ready" > "$work/updating"
 jq '.properties.network.publicNetworkAccess = "Enabled"' "$work/ready" > "$work/public"
-jq -n --arg id "$scope/providers/Microsoft.DBforPostgreSQL/flexibleServers/$source_server/administrators/$principal" \
-  --arg principal "$principal" --arg identity "$identity" --arg tenant "$TENANT_ID" \
-  '{id:$id,properties:{objectId:$principal,principalName:$identity,principalType:"ServicePrincipal",tenantId:$tenant}}' > "$work/grant"
-
 timeout() { shift; "$@"; }
 sleep() { :; }
+python3() {
+  if [ "${1:-}" = "-m" ] && [ "${2:-}" = tools.v3319_entra_admin ]; then
+    test "$#" = 7 && test "$3" = "$scope" && test "$4" = "$source_server" &&
+      test "$5" = "$principal" && test "$6" = "$identity" && test "$7" = "$TENANT_ID" || return 98
+    echo administrator >> "$work/calls"
+    if [ "$scenario" = denied ]; then return 1; fi
+  else
+    python "$@"
+  fi
+}
 az() {
   case "$*" in
-    *'--method put'*)
-      echo put >> "$work/calls"
-      if [ "$scenario" = denied ]; then
-        echo 'ERROR: (AuthorizationFailed) hidden response details' >&2
-        return 1
-      fi
-      ;;
-    *'--method get'*'/administrators/'*)
-      echo get >> "$work/calls"
-      if [ "$scenario" = missing ]; then
-        echo 'Code: ResourceNotFound' >&2
-        return 1
-      fi
-      cat "$work/grant"
-      ;;
     *'--method get'*)
       echo server >> "$work/calls"
       if [ "$scenario" = delayed ] && [ "$(grep -cx server "$work/calls")" = 1 ]; then
@@ -61,11 +52,10 @@ az() {
 scenario=delayed
 : > "$work/calls"
 activate_admin "$source_server" > "$work/log" 2>&1
-test "$(cat "$work/calls")" = "$(printf 'server\nserver\nput\nget')"
+test "$(cat "$work/calls")" = "$(printf 'server\nserver\nadministrator')"
 grep -q 'Server readiness: waiting' "$work/log"
-grep -q 'Temporary Entra administrator verified' "$work/log"
 
-for scenario in public denied missing; do
+for scenario in public denied; do
   : > "$work/calls"
   if activate_admin "$source_server" > "$work/log" 2>&1; then
     echo "Unexpected successful handoff: $scenario" >&2
@@ -77,13 +67,7 @@ for scenario in public denied missing; do
       grep -q 'publicNetworkAccess: fail' "$work/log"
       ;;
     denied)
-      test "$(cat "$work/calls")" = "$(printf 'server\nput')"
-      grep -q 'administrator PUT:.*AuthorizationFailed' "$work/log"
-      ! grep -q 'hidden response details' "$work/log" || exit 1
-      ;;
-    missing)
-      test "$(grep -cx get "$work/calls")" = 24
-      grep -q 'administrator readback timed out' "$work/log"
+      test "$(cat "$work/calls")" = "$(printf 'server\nadministrator')"
       ;;
   esac
 done
