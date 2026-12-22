@@ -2,7 +2,7 @@
 
 ## Restricted triage and native report processing candidate
 
-PR #1716 compares v3.323 to frozen v3.322. Marc authorized the library replacement and worker safeguards. Exact candidate eea7178fe522f144f6a99c167c3ceedd2921a7ae carries #1704 and #1709 on the approved restricted triage source. The prior image remains held. Verify all push and PR checks, release guard, image bytes, deployment and open triage receipt before claiming acceptance. The existing first-order watch continues.
+PR #1716 compares v3.323 to frozen v3.322. Marc authorized the library replacement and worker safeguards. Exact candidate ccf5c0473a386b36f73229dae102f457f923a275 updates pypdf to the audit-recommended 7.2.0 and carries #1704 and #1709 on the approved restricted triage source. The prior image remains held. Verify all push and PR checks, release guard, image bytes, deployment and open triage receipt before claiming acceptance. The existing first-order watch continues.
 
 ## Restricted Observation Report triage form
 
