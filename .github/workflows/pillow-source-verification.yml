@@ -44,19 +44,27 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libjpeg-dev zlib1g-dev
           python -m venv verification
           source verification/bin/activate
           python -m pip install pytest
           python -m pip wheel --no-cache-dir --no-deps --wheel-dir wheels ./pillow-13.0.0
           python -m pip install --no-index wheels/pillow-*.whl
           python -c 'import sys, PIL, PIL._imagingmath as m; assert PIL.__version__ == "13.0.0" and m.__file__.startswith(sys.prefix + "/")'
+          python -c 'from PIL import features; assert features.check("jpg") and features.check("zlib")'
           cp pillow-13.0.0/Tests/test_imagemath_unsafe_eval.py .
           python -m pytest -q test_vendor.py test_imagemath_unsafe_eval.py
           python -m pip check
-      - name: Require strict audit of the installed build and application dependencies
+      - name: Require strict audit of the installed build
         run: |
           set -euo pipefail
           python -m pip install pip-audit==2.10.1
           site="$("$RUNNER_TEMP/verification/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
           pip-audit --strict --path "$site"
+      - name: Require strict application dependency audit independently
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python -m pip install pip-audit==2.10.1
           pip-audit --strict -r requirements.txt
