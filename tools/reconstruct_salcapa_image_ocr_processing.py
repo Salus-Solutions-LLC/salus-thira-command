@@ -11,23 +11,23 @@ ARTIFACTS = (
     (
         ROOT / "source_archives/development/salcapa_image_ocr_processing.py.gz",
         ROOT / "salcapa_image_ocr_processing.py",
-        "3e5afe86249155737f04774a9c3a87fb10e1920378a1401f82b6c88b8fb0ad03",
-        "edebf2fb62f8698966ee067f7cb6d0314f5bd6f4cc0a1364be1b0a1bd40d5ded",
-        7133,
+        "a9f1b789fcc90c413020060d71c130a2f19062dce7612f8cf8b96edb1bfb6597",
+        "90dd9279f4fd523529bab6be3e1189f281525fb3fb0c740b67f2ebf67addc9ca",
+        7294,
     ),
     (
         ROOT / "source_archives/development/salcapa_image_ocr_worker.py.gz",
         ROOT / "tools/salcapa_image_ocr_worker.py",
-        "e9620a40d3abaff4a8136333607dbe702cf3ce1eca7f5cd084635a3a0ae6c308",
-        "29949689d6954a8fbaee9376d60ff6ed3d1d84fec5a65b8a960139dd5e534ea5",
-        11468,
+        "4aa4959326f79e5ab769d7a4f7a322ec13f42e6f0a8a415cdeafa4aadef4ba2b",
+        "ee001907f6d01db3a4d67808c7886417e8d296f78fdb71d486a2167a75a1f5cf",
+        11582,
     ),
     (
         ROOT / "source_archives/development/ci_salcapa_image_ocr_processing_smoke.py.gz",
         ROOT / "tools/ci_salcapa_image_ocr_processing_smoke.py",
-        "472f5a701439fc5e4639f445b3ce6da15ed238622bc42dbed6af9e5fa535998d",
-        "c50a25892c5b6b738a6b5ee07138b65327df2dfca8ff3f0d80cbcd86eb6d9c67",
-        5192,
+        "272282bcde167a3fc32601ed0e00e9b11afb7666eaefa04e385375ec6d1f56d0",
+        "4f0b483a4409dd842fa852b9cb25d719c78ca69ecde61c40ec6874822819b970",
+        5470,
     ),
 )
 

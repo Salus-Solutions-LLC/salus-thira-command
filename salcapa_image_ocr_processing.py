@@ -44,7 +44,8 @@ def _run_worker(data: bytes, extension: str) -> dict:
         try:
             completed = subprocess.run(
                 [sys.executable, "-I", str(WORKER), str(source)], cwd=directory,
-                env={"PYTHONIOENCODING": "utf-8", "PYTHONHASHSEED": "0", "LC_ALL": "C.UTF-8"},
+                # Bound native thread pools before loading the codecs inside the existing address-space limit.
+                env={"VIPS_CONCURRENCY": "1", "MALLOC_ARENA_MAX": "2", "PYTHONIOENCODING": "utf-8", "PYTHONHASHSEED": "0", "LC_ALL": "C.UTF-8"},
                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 timeout=WORKER_TIMEOUT_SECONDS, check=False, start_new_session=True,
             )
