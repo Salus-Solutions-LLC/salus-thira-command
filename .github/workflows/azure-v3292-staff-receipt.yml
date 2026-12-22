@@ -1,0 +1,251 @@
+name: SalCAPA v3.292 original staff receipt recovery
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths: ['.github/workflows/azure-v3292-staff-receipt.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected read-only assignment check approved.'
+
+  verify:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 143fa6f9c02b189e7af7249f5e43bac748134dc4
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows/azure-v3280-level1a-staff-report-pilot.yml
+          sparse-checkout-cone-mode: false
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify the original execution and recover only its sealed result
+        shell: python
+        env:
+          DEPLOY_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          DEPLOY_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          DEPLOY_TENANT: ${{ vars.AZURE_TENANT_ID }}
+          PINNED_SUBSCRIPTION: 076f90cd-cc6a-4547-a4ff-de3fc1825472
+        run: |
+          """Recover one sealed result. No job start or database connection."""
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          SOURCE = "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+          IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+          APP = "salcapa-dev-b48224"
+          GROUP = "rg-salcapa-dev"
+          TENANT = "e06fd260-a201-44da-b03b-9cde7e119d04"
+
+
+
+          def require(condition):
+              if not condition:
+                  raise ValueError("Held")
+
+
+          def run(*args, timeout=45):
+              result = subprocess.run(args, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+              require(result.returncode == 0)
+              return result.stdout.decode("utf-8", errors="replace").strip()
+          def azure(*args):
+              return json.loads(run("az", *args, "--only-show-errors", "--output", "json"))
+
+
+          step = "initial"
+
+
+          def deployment(app):
+              global step
+              step = "revision"
+              p = app["properties"]
+              c = p["configuration"]
+              container, = p["template"]["containers"]
+              revision = p["latestRevisionName"]
+              require(app["name"] == APP and container["image"] == IMAGE
+                      and c["activeRevisionsMode"] == "Single"
+                      and p["provisioningState"] == "Succeeded" and revision == p["latestReadyRevisionName"]
+                      and re.fullmatch(re.escape(APP) + r"--[a-z0-9][a-z0-9-]*", revision)
+                      and c["ingress"]["external"] is True)
+              host = c["ingress"]["fqdn"]
+              require(re.fullmatch(re.escape(APP) + r"(?:\.[a-z0-9-]+)+\.azurecontainerapps\.io", host))
+              step = "settings"
+              values = container["env"]
+              settings = {v["name"]: v.get("value") for v in values}
+              require(len(settings) == len(values))
+              require(all(v in ("", "0") for k,v in settings.items() if k.startswith("SALUS_STAFF_")))
+              controls = {
+                  "SALUS_WIX_LEVEL1A_TRANSFER_ENABLED": "1", "SALUS_PACKAGE_SCAN_MODE": "defender",
+                  "SALUS_PACKAGE_SCANNER_ACCEPTED": "1", "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0",
+                  "SALUS_CUSTOMER_OIDC_ENABLED": "0",
+              }
+              require(all(settings.get(k) == v for k, v in controls.items()))
+              expected = {
+                  "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc",
+                  "SALUS_OIDC_PROVIDER_NAME": "entra", "SALUS_OIDC_AUTO_PROVISION": "0",
+                  "SALUS_OIDC_CLIENT_AUTH_METHOD": "managed_identity", "SALUS_DB_BACKEND": "postgres",
+                  "SALUS_POSTGRES_AUTH": "entra", "SALUS_POSTGRES_DATABASE": "salcapa",
+                  "SALUS_POSTGRES_SSLMODE": "require", "SALUS_OIDC_TENANT_ID": TENANT,
+                  "SALUS_POSTGRES_HOST": APP + "-pg.postgres.database.azure.com",
+                  "SALUS_POSTGRES_USER": APP + "-identity",
+              }
+              require(settings.get("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED", "") in ("", "0"))
+              for key in ("SALUS_STAFF_INTERNAL_ENABLED",
+                          "SALUS_STAFF_CHAT_VAULT_ENABLED", "SALUS_STAFF_ASSISTANT_ENABLED"):
+                  require(settings.get(key, "") in ("", "0"))
+                  expected[key] = settings.get(key, "")
+              require(all(settings.get(k, "") == v for k, v in expected.items()))
+              require(re.fullmatch(r"[0-9a-fA-F-]{36}", settings["AZURE_CLIENT_ID"]))
+              expected["AZURE_CLIENT_ID"] = settings["AZURE_CLIENT_ID"]
+              return revision, container["name"], host, expected
+
+
+          def read_app():
+              global step
+              step = "read_app"
+              return deployment(azure("containerapp", "show", "-g", GROUP, "-n", APP))
+
+
+          def parse(result):
+              require(re.fullmatch(r"[A-Za-z0-9_-]{512}", result))
+              return result
+
+          JOB = APP + "-scan-inv"
+          INVENTORY_IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:715a9e3b74d981226749af04589e2730f3c44359066392cc8fcf16f78e477b44"
+          TARGET = ("-g", GROUP, "-n", JOB)
+          EXECUTION = JOB + "-60egkmf"
+          MARKER = "1523d34241379fdd18251413100fb9cf6fb1ffb10ec39bc3b903b4165a059f06"
+
+
+          def job_snapshot():
+              url = ("https://management.azure.com/subscriptions/" + os.environ["PINNED_SUBSCRIPTION"]
+                     + "/resourceGroups/" + GROUP + "/providers/Microsoft.App/jobs/" + JOB)
+              job = azure("rest","--method","get","--url",url+"?api-version=2024-08-02-preview")
+              require(job["systemData"]["lastModifiedAt"] in (
+                  "2026-10-13T11:24:02.8047443", "2026-10-13T11:24:02.8047443Z"))
+              props = job["properties"]
+              prefix = "/subscriptions/" + os.environ["PINNED_SUBSCRIPTION"] + "/resourceGroups/" + GROUP + "/providers/"
+              require(job["name"] == JOB and job["id"].lower() == (prefix + "Microsoft.App/jobs/" + JOB).lower())
+              require(props["environmentId"].lower() == (prefix + "Microsoft.App/managedEnvironments/" + APP + "-aca-env").lower())
+              require(job["identity"]["type"] == "UserAssigned")
+              ids = {x.lower() for x in job["identity"]["userAssignedIdentities"]}
+              require(ids == {(prefix + "Microsoft.ManagedIdentity/userAssignedIdentities/" + APP + suffix).lower()
+                              for suffix in ("-identity", "-scan-worker")})
+              config = props["configuration"]
+              schedule = config["scheduleTriggerConfig"]
+              require(config["triggerType"] == "Schedule" and schedule["cronExpression"] == "0 2 * * *"
+                      and schedule["parallelism"] == schedule["replicaCompletionCount"] == 1
+                      and config["replicaRetryLimit"] == 0)
+              template = props["template"]
+              container, = template["containers"]
+              require(container["image"] in (INVENTORY_IMAGE, IMAGE) and container["name"] == "scan-inventory"
+                      and container["command"] == ["python", "-m", "salus_scan_inventory_worker"]
+                      and not template.get("initContainers"))
+              # Compare keyed Azure arrays independently of response order. Reject duplicate names.
+              for obj, key in ((container,"env"),(config,"secrets")):
+                  if isinstance(obj.get(key), list):
+                      names = [v["name"] for v in obj[key]]
+                      require(len(set(names)) == len(names))
+                      obj[key].sort(key=lambda v:v["name"])
+              return job["id"], job["identity"], config, template
+
+          def log_rows(raw):
+              if not raw:
+                  return
+              try:
+                  data = json.loads(raw)
+              except ValueError:
+                  return
+              if isinstance(data, dict) and "tables" in data:
+                  for table in data["tables"]:
+                      names = [col["name"] for col in table["columns"]]
+                      for row in table["rows"]:
+                          yield dict(zip(names, row))
+              elif isinstance(data, list):
+                  yield from data
+              elif isinstance(data, dict):
+                  yield from data.get("value", [])
+
+          def recover():
+              workspace = azure("monitor","log-analytics","workspace","show","-g",GROUP,"-n",APP+"-logs")
+              require(workspace["name"] == APP+"-logs")
+              wid = workspace["customerId"]
+              require(re.fullmatch(r"[0-9a-fA-F-]{36}",wid))
+              query = r"""ContainerAppConsoleLogs
+          | where TimeGenerated between (datetime(2026-12-16T17:03:10Z) .. datetime(2026-12-16T17:05:00Z))
+          | where Log contains 'salus_staff_scope_49853702489_'
+          | extend marker=extract(@"(salus_staff_scope_49853702489_[a-f0-9]{32}=)",1,Log)
+          | where hash_sha256(marker)=='1523d34241379fdd18251413100fb9cf6fb1ffb10ec39bc3b903b4165a059f06'
+          | where tostring(pack_all()) contains 'salcapa-dev-b48224-scan-inv-60egkmf'
+          | project sealed=extract(@"=([A-Za-z0-9_-]{512})$",1,Log)"""
+              raw = run("az","monitor","log-analytics","query","--workspace",wid,
+                        "--analytics-query",query,"--timespan","P30D","--only-show-errors","-o","json")
+              row, = list(log_rows(raw))
+              return parse(row["sealed"])
+
+          def check():
+              global step
+              step = "account"
+              require(os.environ["GITHUB_RUN_ATTEMPT"] == "1" and os.environ["DEPLOY_GROUP"] == GROUP)
+              account = azure("account", "show")
+              require(account["id"] == os.environ["DEPLOY_SUBSCRIPTION"]
+                      and account["id"] == os.environ["PINNED_SUBSCRIPTION"]
+                      and account["tenantId"] == os.environ["DEPLOY_TENANT"] == TENANT)
+              require(run("git","rev-parse","HEAD") == SOURCE)
+              digest = IMAGE.split("@")[1]
+              step = "registry_digest"
+              require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
+                            "--name", "salcapa@" + digest)["digest"] == digest)
+              step = "registry_source"
+              require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
+                            "--name", "salcapa:source-" + SOURCE)["digest"] == digest)
+              observed = read_app()
+              step = "saved_job"
+              before = job_snapshot()
+              step = "original_execution"
+              records = azure("containerapp","job","execution","list",*TARGET)
+              record, = [row for row in records if row["name"] == EXECUTION]
+              require(record["properties"]["status"] == "Succeeded")
+              step = "encrypted_receipt"
+              receipt = recover()
+              step = "saved_job_after"
+              require(job_snapshot() == before)
+              after = read_app()
+              step = "app_after"
+              require(after == observed)
+              print("saved_job_and_app_stable=true")
+              print("assignment_marker_sha256=" + MARKER)
+              print("encrypted_assignment=" + receipt)
+
+          if __name__ == "__main__":
+              try:
+                  check()
+              except Exception:
+                  print("recovery_held_at=" + step)
+                  sys.exit(1)
+              print("sealed_recovery_complete=true")

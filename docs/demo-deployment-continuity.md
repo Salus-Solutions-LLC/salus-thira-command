@@ -1,31 +1,114 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 13 December 2026 17:31 CST
+last_verified_at: 21 December 2026 12:57 CST
 environment: azure_development_demonstration
-deployed_release: v3.290
-deployed_commit: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
-image_digest: sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7
-deployed_at: 13 December 2026 14:47 CST
-deployment_workflow_run: 49160770758
+deployed_release: v3.316
+deployed_commit: 30ad75c4d0b3430a1050c7b5f99fc10d270db684
+image_digest: sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e
+deployed_at: 21 December 2026 11:18 CST
+deployment_workflow_run: 50855550262
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.290
-current_stable_commit: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
-promotion_candidate: v3.290
-promotion_candidate_image_commit: 0f4a69c7ac189a4bbd338aa85548b910086f6f97
-promotion_candidate_image_digest: sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:082c35d881bd380952ebece6aa95ee0fe7e62c6f938dc777c6759f8d1c07e2b7
-promotion_candidate_image_published_at: 13 December 2026 13:59 CST
-promotion_candidate_image_workflow_run: 49156419528
-promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
-promotion_readiness: deployed_awaiting_live_acceptance
+current_stable_release: v3.316
+current_stable_commit: 30ad75c4d0b3430a1050c7b5f99fc10d270db684
+promotion_candidate: v3.318
+promotion_candidate_image_commit: b41f0f3211a85aacf79b1b5f2726fbbd53434c24
+promotion_candidate_image_digest: sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078
+promotion_candidate_image_published_at: 21 December 2026 12:57 CST
+promotion_candidate_image_workflow_run: 50874490106
+promotion_candidate_image_acceptance: immutable_image_published_not_deployed
+promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.289
-genuine_blocker: member_session_daily_inventory_reconciliation_and_first_genuine_paid_journey_pending
+rollback_baseline: v3.316
+genuine_blocker: v3318_application_switch_and_signed_in_acceptance_pending
 ---
 
+
 # SalCAPA development demonstration continuity
+
+
+## 21 December 2026 — Optional discussion board decline reasons
+
+[Run 50855550262](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50855550262) verified v3.316. Keep that web rollback, four schedules and the v3.314 public worker. [Image run 50874490106](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50874490106) verified 32 files for v3.318. Require an exact authorized application update. Only exercise the two fictional practice rows. Do not act on a genuine request. Monitor live events separately.
+
+## 21 December 2026 — Isolated practice requests
+
+[Run 50716248801](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50716248801) verified v3.315. Keep that web rollback, four schedules and the v3.314 public worker. [Image run 50852092711](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50852092711) verified 31 files for v3.316. Require an exact authorized application update. Only exercise the two fictional practice rows. Do not act on a genuine request. Monitor live events separately.
+
+## 21 December 2026 — Discussion Board Access Requests release
+
+[Deployment 50711354809](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50711354809) verified v3.314 on the application and the public feed worker. Keep v3.314 as the web rollback and leave the 34 feed keys, four scheduled jobs and account assignments unchanged. [Image run 50714437994](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50714437994) verified 31 v3.315 files against frozen source 4c0ae592b276341aed8734e01b253f37273133f6. Require separate authorization and passing checks for one web update. Verify both board scripts, the signed-in review destination and the totals across 17 private boards. Only the assigned reviewer may decide genuine requests.
+
+## 20 December 2026 — Analyst review feeds
+
+Run 50700183672 verified the v3.313 application. Keep the v3.312 public worker as its separate recovery image. Publication 50704592229 supplies the v3.314 application and reader. Require the exact development parent, assigned board scope, all four schedules and original 26 sources before expanding to 34. Membership decisions remain separate. Deployment and scheduled collection await verification.
+
+## 20 December 2026 — Board request navigation
+
+[Run 50680344884](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50680344884) verified v3.312. Keep this release for rollback and leave all four scheduled workers unchanged. Image run 50688692973 verified the v3.313 application files. Require the assigned staff login, a fresh queue and individual confirmation. Actual email delivery and the outcome in Wix remain open until a genuine request.
+
+## 20 December 2026 — Priority 2 application and worker
+
+The v3.311 web baseline was verified by 50666992815. Keep the v3.310 public worker as its distinct recovery image. Publication 50673622136 supplies the v3.312 application and reader. Require the exact development parent, revision ownership, assigned board scope, all four schedules and the original 11-source list before expanding to 26. Preserve the separate membership outcome gate. Actual deployment and automatic collection receipts are pending.
+
+## 20 December 2026 — Assigned board alerts
+
+Run 50656156317 verified v3.310. Run 50657304701 retained the same reviewer and enabled decisions. Keep v3.310 as rollback and retain all four scheduled jobs. Image run 50665701501 verified the v3.311 application. Verify the signed-in board count after the protected switch. Only the assigned reviewer may decide a genuine request. Require an exact Wix outcome before claiming the decision succeeded.
+
+## 20 December 2026 — FAA application and timer recovery
+
+Run 50646991582 verified the v3.309 application. The existing job still ran v3.307. Verify the protected v3.310 publication and compare both live images before switching. Preserve the application and job recovery points independently, including campaign, contacts, board access and publisher limits. Confirm the FAA success history and matching COP after the switch. Keep unrelated acceptance open.
+
+## 19 December 2026 — v3.309 application candidate
+
+Run 50580205096 verified v3.307. Keep that image as the recovery point. Run 50582676833 published the v3.309 image and checked 30 files against the frozen source. This application-only candidate includes the v3.308 board code with access off. Preserve all eleven feed selections, campaign settings, scheduled jobs and the existing worker. Require a separate decision before any account setup, data access or mobile synchronization.
+
+## 19 December 2026 — v3.307 application candidate
+
+[Image publication 50579014939](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50579014939) compared 23 files with the frozen source. Keep the verified v3.305 application as the recovery point for the initial switch. Both releases have identical campaign readers. Retain the campaign setting verified by run 50577526846, urgent receiver, contact restrictions and existing schedules. The v3.306 source is part of the new image and was never the recovery baseline.
+
+Require exact approval and a protected deployment receipt. Check all eleven fixed sources from the authorized workspace and compare dated results with the COP. Keep signed-in acceptance open until verified. Preserve restricted history and use a separate review for any recovery after the initial switch.
+
+## 19 December 2026 — Verified v3.305 development deployment
+
+[Deployment 50553338450](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50553338450/job/155987158866) verified v3.305 at 17:25 CST after review #1600 merged at `aaa0e12c6ca5c22dae2cefc5471a621a9179723f`. The application passed readiness, identity, seven asset checks and anonymous denial on four restricted routes. The urgent receiver remained enabled and the scheduled jobs retained their settings. The private Flywheel setting was absent. The public Advisor questions expanded on desktop and phone without submission. Signed-in administrator, staff and Protected Member checks remain pending.
+
+The initial recovery window closed without rollback. Do not replay the deployment or use v3.304 to read saved campaign notes. For a separately authorized settings change, recover by removing the campaign setting on the same verified v3.305 image. Recheck the original application settings, urgent receiver, scheduled jobs and access boundaries. Preserve private records. Any subsequent image change requires a compatible reader and separate authorization.
+
+## 19 December 2026 — Historical v3.305 application request
+
+Run 50522365273 verified the v3.304 urgent Observation receiver. The protected [image run 50541258106](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50541258106) published the v3.305 image from the frozen source. Verify the current application, source tag and previous worker before the switch. Keep the urgent receiver enabled and private Flywheel access disabled. Preserve the collector, worker, identity and access settings through the switch and any initial recovery to v3.304.
+
+The public route checks do not establish signed-in acceptance. Confirm actual member and staff behavior under the applicable permissions. Do not infer campaign adoption or delivery from this release.
+
+## 19 December 2026 — v3.304 receiver activation request
+
+The existing protected image workflow published frozen v3.304 in run 50516965064. Production remains v3.299. This candidate requests one app-only switch with an exact rollback and leaves the scheduled Observation collector, scanner and knowledge worker unchanged. No database migration or report submission is included. Verify the receiver before any separately authorized Wix event publication. Preserve reviewer-only access and use existing Observation evidence for the signed-in checks.
+
+## 18 December 2026 — Observation Report alert activation held before promotion
+
+The approved revision 072aedf387c2a08338ada5d6bc1feaa9a16c0c04 merged through #1543 as aef006bf415c2cda940bd6d20b14b3765ca9c74d. [Deployment 50312176814](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/50312176814) stopped during preflight. No application or worker switch, rollback write, Microsoft 365 test or Protection Advisor message occurred. The public site was still v3.292 with Microsoft sign-in and readiness HTTP 200 at 14:13 UTC. The active assignment and transfer checks must pass again before a switch.
+
+Azure recorded one successful read-only job at 14:10:58 to 14:11:32 UTC. Its execution-specific console log contained exactly one strictly formatted passing receipt. The earlier reader combined console text and analytics across two schemas and its generic failure did not identify the failing substep. Use one structured result from the specific execution in ContainerAppConsoleLogs. Hold on delay beyond the read window, malformed or duplicate receipts, unexpected roles, unverified assignment, active transfers or configuration changes. Report only the stage if held. Do not print business data. Keep the accepted application, worker and rollback identities unchanged.
+
+The activation retry requires separate exact approval and a new protected run. Never replay the earlier run. No test Observation Report. The Discovery Library remains separate. Keep the original 18 December 05:32 UTC to 19 December 05:32 UTC clock and obtain signed-in evidence after healthy activation.
+
+## 18 December 2026 — Observation Report alert deployment review
+
+Marc requested live deployment and signed-in checks for the isolated SalCAPA™ v3.295 application. PR #1537 merged at d91fa01447c29a23bdec3b35650058fc560fc460 with all 26 subsequent checks passed. Protected run 50240734067 published the exact release/v3.295 source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Source tag and registry digest agree. The last serving readback was v3.292 with Microsoft sign-in and readiness HTTP 200. The candidate below is pending, and no application acceptance is claimed.
+
+Keep the v3.292 application and worker digest as rollback. The alert-only branch of the protected workflow updates the application image in place because the infrastructure template lacks the active reviewer, staff and screened transfer settings. Require a single read-only assignment, active transfer and session-role preflight with the existing inventory execution pattern. Verify the existing collector, five-minute scanner, unchanged configuration, public assets and anonymous denial. Retain the standard Microsoft 365, fictional Protection Advisor and knowledge worker checks. These include the standard verification and notification messages for the fictional acceptance case. Use only the existing scoped test and approval controls. Do not submit a new Observation Report.
+
+Verify signed-in SalOPS™ COP access and restricted detail after rollout. Preserve the 18 December 05:32 UTC request and 19 December 05:32 UTC deadline. The designated reviewer remains the only authorized recipient of restricted report content. No additional roles, account grants or paid services are included. Future versions must preserve the alert and its settings.
+
+
+## 17 December 2026 22:26 CST — Live v3.292 and recovery baseline
+
+The immutable image publication and registry readback succeeded in [run 49708944580](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49708944580). The [application and scheduled worker](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49713613293), [scanner](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49715090739) and [screened transfer](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/49715741691) completed in order. The dates above use workflow completion times. The signed-in application showed v3.292 on 17 December Central time. Preserve the prior v3.290 recovery reference and held #1501. Runtime readiness is verified. Full user acceptance remains open.
+
+Separate staff and shared project settings followed in runs 49863462277 and 49893391934. Restricted observation intake followed in run 49968853276. Preserve these settings, their scoped authorization and alerts, screened transfer and the two worker schedules on any later promotion or rollback. Recheck sign-in and each authorized path. Keep private identifiers and project URLs out of the repository. A release record alone grants no access.
 
 ## 13 December 2026 17:31 CST — Verified v3.290 baseline for the combined release
 
@@ -202,3 +285,8 @@ Before any successor release is promoted, all required gates must pass on its ex
 ## Next authorized work
 
 Promote the scanner-result worker only after its specific reviewed deployment authority and independent Azure readback. Then verify held-file scanning, failure alerts, authenticated intake, quote-bound Stripe checkout, receipt, and exact-live review before opening Member package controls. Preserve v3.206 rollback for the accepted v3.208 application. Any expanded source, write, report-publication, or production capability requires a separately governed successor.
+
+
+## 18 December 2026 — v3.299 immutable image published
+
+The separate v3.299 publication run 50417232378 verified the immutable image from the frozen Add topic and Observation source. The live v3.292 application remains the rollback baseline until release. The default publication record continues to identify v3.302. Recovery acceptance, protected application approval and signed-in verification are separate gates.

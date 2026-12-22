@@ -1,33 +1,89 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 15 December 2026 18:36 CST
-current_frozen_release: v3.292
-current_frozen_commit: 143fa6f9c02b189e7af7249f5e43bac748134dc4
+last_verified_at: 18 December 2026 17:20 CST
+current_frozen_release: v3.302
+current_frozen_commit: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
 active_development_branch: development/salcapa-platform
-current_development_head: 143fa6f9c02b189e7af7249f5e43bac748134dc4
+current_development_head: 0973965659ea96816ef0980c4392e14bca6af043
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: staff_work_chats_observation_review_and_operations_scope_v3292_immutable_image_publication
-last_completed_increment: v3292_assignment_repair_source_and_release_guard_verified
-candidate_release: v3.292
-validation_pr: 1502
-validation_branch: codex/staff-work-chats-20261214
-validation_base: development/salcapa-platform
-validation_head: 0b506d122fe41897f40287976f17eac237fbd19d
-validation_gate_state: controlled_validation_in_progress
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: assessment_linked_operation_access_was_tenant_only
-repair_head: 0b506d122fe41897f40287976f17eac237fbd19d
-repair_summary: check_current_assessment_grants_for_operation_reads_and_decisions
-genuine_blockers: v3291_held_v3292_image_deployment_transfer_inventory_and_signed_in_verification_pending
-next_authorized_step: verify_exact_image_request_and_registry_readback_before_deployment
-deployed_demo_release: v3.290
-deployed_demo_state: v3290_app_knowledge_worker_scan_worker_and_wix_transfer_verified
+active_increment: material_review_learning_v3302_immutable_image_publication
+last_completed_increment: v3300_image_content_rejected_and_v3302_archive_corrected_source_verified
+candidate_release: v3.302
+validation_pr: 1570
+validation_branch: candidate/material-review-learning-v3301-image-fix
+validation_base: release/v3.300
+validation_head: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
+validation_gate_state: all_required_gates_green
+failed_workflows: v3300_image_content_verification_failed
+first_root_failing_gate: material_review_module_image_sha256
+root_cause: legacy_reconstruction_archive_overwrote_reviewed_material_module
+repair_head: 1c2c8613a791b67d3f10d2ce505825b6d706ae61
+repair_summary: preserve_exact_learning_source_and_check_actual_app_after_reconstruction_before_image_push
+genuine_blockers: v3300_image_rejected_and_v3302_registry_recovery_and_live_verification_pending
+next_authorized_step: publish_exact_frozen_v3302_and_verify_both_registry_module_hashes
+deployed_demo_release: v3.292
+deployed_demo_state: v3292_live_with_existing_private_assignments_and_restricted_observation_intake
 ---
 
+
 # SalCAPA build continuity
+
+## 18 December 2026 — Combined v3.298 immutable image
+
+Source [PR #1545](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1545) passed its required checks. Frozen release/v3.298 is 2a38796cf62bfe0a3671684f59ecc29cfc25c1af. Release Branch Guard run 50318044327 succeeded. Handoff #1546 merged at 610f7cc2a87b69cb04aab057731db8fc982e6167. This source retains the exact reviewed v3.295 Observation alert and adds the Discovery editor. The proposed v3.296 image request is held. v3.297 is reserved for separate Security and LLM review. Preserve the scoped v3.295 application record and reconcile the actual serving version before the protected recovery exercise.
+
+v3296_frozen_source_image_request_held 2a736bf676a48dd59ab281a8bc858441fb18713a 50310380029 1542
+
+## 18 December 2026 — Observation Report alert deployment review
+
+Marc requested live deployment and signed-in checks for the isolated SalCAPA™ v3.295 application. PR #1537 merged at d91fa01447c29a23bdec3b35650058fc560fc460 with all 26 subsequent checks passed. Protected run 50240734067 published the exact release/v3.295 source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e. Source tag and registry digest agree. The last serving readback was v3.292 with Microsoft sign-in and readiness HTTP 200. The candidate below is pending, and no application acceptance is claimed.
+
+Keep the v3.292 application and worker digest as rollback. The alert-only branch of the protected workflow updates the application image in place because the infrastructure template lacks the active reviewer, staff and screened transfer settings. Require a single read-only assignment, active transfer and session-role preflight with the existing inventory execution pattern. Verify the existing collector, five-minute scanner, unchanged configuration, public assets and anonymous denial. Retain the standard Microsoft 365, fictional Protection Advisor and knowledge worker checks. These include the standard verification and notification messages for the fictional acceptance case. Use only the existing scoped test and approval controls. Do not submit a new Observation Report.
+
+Verify signed-in SalOPS™ COP access and restricted detail after rollout. Preserve the 18 December 05:32 UTC request and 19 December 05:32 UTC deadline. The designated reviewer remains the only authorized recipient of restricted report content. No additional roles, account grants or paid services are included. Future versions must preserve the alert and its settings.
+
+
+## 18 December 2026 — SalCAPA™ v3.295 alert-only image request
+
+PR #1535 at e0192957976d4ecc195b95800fe5130f41959269 links the separately reviewed maintenance source a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e to development. Release Branch Guard run 50239333651 passed on creation. Build only from release/v3.295 at that maintenance commit. Its sole parent is the live v3.292 source, 143fa6f9c02b189e7af7249f5e43bac748134dc4. The development version marker is for continuity checks only. Development includes unrelated changes and must never supply this image.
+
+v3294_image_published_held_before_deployment 64e673fde4152885e7394881642a7cfc5230ec14 50237608755 salcapadevb48224acr.azurecr.io/salcapa@sha256:95069d29d1038336271d234cbff94a973402cdeb925a5fe57af8bbb48e772de7
+
+Keep v3.293 and v3.294 separate. Preserve the existing v3.292 application and worker, Wix transfer, assigned reviewer and staff settings. Publication grants no application promotion, access change, paid activation or live test. Marc Duncan owns the next decision. The alert request retains its 18 December 05:32 UTC start and 19 December 05:32 UTC deadline.
+
+## 18 December 2026 05:56 UTC — SalCAPA™ v3.294 image request
+
+PR #1532 merged after 23 checks passed. The frozen release points to the exact reviewed source at 64e673fde4152885e7394881642a7cfc5230ec14. Release Branch Guard run 50235935833 passed. The frozen tree excludes unrelated Knowledge review and staff guidance changes from development.
+
+v3293_image_published_held_before_deployment 11212349175ccec892d58a77194b3afd659e9b7e 50230664388 salcapadevb48224acr.azurecr.io/salcapa@sha256:4fdd36f8df269184af713520b74681f76cb5a7f72b10ea993d075dd8b1cfeae8
+
+This request covers the immutable v3.294 image and registry digest readback. The governed deployment record continues to point to v3.292. Isolated database recovery, application promotion and signed-in acceptance remain open.
+
+
+## 18 December 2026 05:43 UTC — Discovery Library source candidate
+
+The merged Add topic source is PR #1530 at 0ecdaae5af1344ec64489eabb8d599388125a00f. This successor proposes v3.294 for exact source review. Keep the v3.293 application rollout separate and use the verified live image as the rollback reference. Validate an isolated Azure database restore and the additive migration before requesting protected promotion. Confirm the signed-in administrator path with one fictional draft after deployment. The publishing and application activation files are outside this change.
+
+## 17 December 2026 23:00 CST — SalCAPA™ v3.293 image review
+
+Reviews #1525, #1526 and #1527 are combined at `11212349175ccec892d58a77194b3afd659e9b7e` on `release/v3.293`. The governing checks and branch guard passed. The exact image request binds that frozen source to `source-11212349175ccec892d58a77194b3afd659e9b7e`. Keep #1501 held. Record the immutable digest after publication. An image request changes neither the live application nor any account.
+
+The live recovery reference is v3.292 at `143fa6f9c02b189e7af7249f5e43bac748134dc4`, digest `sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48`. Before a separate rollout, verify the exact image, ensure no active paid transfer is disrupted and preserve sign-in, staff and project bindings, restricted observations, screening, transfer availability and existing schedules. Verify recovery of each setting independently. Keep checkout, new providers and the temporary account authorization closed. Verify the signed-in experience after any separately approved change.
+
+
+## 17 December 2026 22:26 CST — Deployment history correction
+
+Review #1527 passed the application tests before run 50223894647 detected an outdated deployed release in the demonstration record. The serving release and verification evidence are now recorded in [deployment continuity](demo-deployment-continuity.md). Both continuity checks apply unchanged. The application and test code in the access review remain unchanged. The separately reviewed #1526 adds public map references with the provider viewer disabled. Keep paid providers off.
+
+## 17 December 2026 22:18 CST — SalCAPA™ v3.293 access review
+
+The serving release remains v3.292. Protected runs 49863462277 and 49893391934 passed for separate staff and project shortcuts. Run 49968853276 passed for restricted observations. Preserve those assignments, all existing holds including #1501, screened Wix transfer, the scanner schedule and prior operational limits. Review public map changes in #1526 and the Wix record in #1525 separately. No pilot or production configuration accompanies this source.
+
+The proposed control sits in Administration → Security & Accounts. An existing System Administrator with Highly Sensitive clearance reviews one preauthorized, active account within the same organization. The server checks both identities, scope, role, clearance, version and the short approval window before an in-place update. Only the target's old sessions end. An existing project assignment retains its six shared destinations after a fresh, verified staff sign-in. Private shortcuts, individual staff tools and named review exceptions remain independently controlled.
+
+Before promotion, verify required checks and exact source approval, release freeze, image digest, rollback and separate protected approvals. Reconcile the active transfer queue, scanner, scheduled worker, staff bindings, observation schedule and the private configuration before switching. Do not clear live access to enable a trial. The software starts with all grants closed. Use a private approval window only for the reviewed account after the operator and account match. Recheck access, audit evidence and a fresh sign-in. A code rollback alone cannot restore permissions. Use a separately authorized restore for the exact original change and version, verify the prior state and revoke the temporary configuration.
 
 ## 15 December 2026 18:36 CST — SalCAPA™ v3.292 immutable image candidate
 
@@ -1056,3 +1112,28 @@ dashboard_resume_merged_v3272_freeze_candidate_20261111: Marc approved PR #1192 
 
 
 shared_web_links_merged_v3273_freeze_candidate_20261112: Marc approved PR #1209 exact head `d28c13abbaa746ec39a152bcc63f2d84622572e0` after the package-and-handoff, PostgreSQL, Windows professional-report and public Protection Advisor suites passed. Squash merge `86b69752db3d590b4a79a96fbfce407998cebb6d` makes the credential-free shared Web Links source authoritative. The Administration navigation, HTTPS link and description fields, Salus-only access, Auditor read-only role, Protected Member denial, tenant isolation, edit-conflict guard, attribution and portable recovery were covered. This v3.273 candidate labels that exact merged source only; it does not create a release branch, publish an image or change Azure. The open v3.272 scanner-worker promotion remains separate and its v3.272 application precondition will fail closed after v3.273 deployment unless separately reconciled.
+
+
+## 18 December 2026 — v3.300 atomic review-learning image request
+
+The checked successor source is 18940fe21eb860df8620fcbfd7cef454647bc335, based only on frozen v3.299 at 9c88557e53660856383cb032a2e581dcffd53397 plus the reviewed PR #1556 runtime files, source verification and version metadata. Source review #1561 is closed without merge after creating the new immutable branch. Preserve both earlier frozen releases and all independent recovery, reviewer, staff, transfer, source and report holds. Development's version marker is continuity metadata only; build exclusively from the exact release/v3.300 source.
+
+v3300_learning_source_lineage 9c88557e53660856383cb032a2e581dcffd53397 1556 caa9b74a85198e562a412e5f1c93721fa8268a21
+
+The image request includes embedded hash checks for application_learning_observer.py and salcapa_material_processing.py from the registry image by immutable digest. The standard v3.109 reference preflight remains a separate historical check. Record the immutable registry digest and actual image outcome after the protected run. Image publication does not switch the application or authorize a repeated recovery exercise, real reviewer action, source promotion or report issue. Existing v3.295/v3.299 rollout and recovery controls remain separate; do not replay consumed runs or the expired recovery window. No Charter promotion, reader activation or pause waiver follows.
+
+
+## 18 December 2026 — v3.300 publication source-ancestry correction
+
+The first protected image attempt, run50375976642, stopped at the unchanged source-ancestry guard before Azure sign-in. Azure login, registry authority verification, build and push were all skipped. No image was created and no application was changed. The tested PR #1562 tree and merge850593be7454b001d3edd07e612159c97494820f tree both equal3e1d6b337feb901ab99c643162badb4a165554a7; a three-dot comparison is not a direct tree comparison.
+
+This correction preserves the current development runtime/file tree while adding frozen 18940fe21eb860df8620fcbfd7cef454647bc335 as an explicit additional commit parent. Preserve the merge commit; a squash would discard the required ancestry. The image activation is reserialized only to request one separately checked corrective execution for the same release/source/key. Its parsed values, registry, authority, resource limits and target are unchanged. Do not rerun the old workflow with its original controller SHA. Verify source ancestry before the new publication merge and again on the resulting merge commit. The existing guard must pass unmodified.
+
+The independent recovery and live reviewer gates remain open. The expired recovery operation is not restarted. Charter, report, reader and other review holds remain.
+
+
+## 18 December 2026 — v3.302 reconstruction-safe learning image
+
+The v3.300 image was stored at sha256:0531ca86475b10a44ca70fccb2aead02185b6127cc8083a61c1282e2add2b66a in run50407276753 but failed the registry content check. Keep it held and do not deploy it. The original archive reproduced the overwrite locally. Review#1570 fixes the archive and its exact digest, and adds actual post-reconstruction application learning verification in CI and the Docker build. The image request uses only frozen source1c2c8613a791b67d3f10d2ce505825b6d706ae61. Preserve separate release/v3.301 at52f518e4831794baa2920dde2a613a84a9dfe7a8, excluding its Programs features from this image. All original image guards and post-pull module hashes remain. No application activation, expired recovery replay or live acceptance is part of publication.
+
+v3302_archive_source_lineage 18940fe21eb860df8620fcbfd7cef454647bc335 1570 1c2c8613a791b67d3f10d2ce505825b6d706ae61 a773f950975752a5e7823872716ff07ee5a900d45e0de576046d04838b0ceeab

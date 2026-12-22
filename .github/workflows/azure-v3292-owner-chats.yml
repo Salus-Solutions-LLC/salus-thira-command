@@ -1,0 +1,352 @@
+name: SalCAPA v3.292 shared Program Owner chats
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths: ['.github/workflows/azure-v3292-owner-chats.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected private routing step approved.'
+
+  verify:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 143fa6f9c02b189e7af7249f5e43bac748134dc4
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows/azure-v3280-level1a-staff-report-pilot.yml
+          sparse-checkout-cone-mode: false
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Enable only the verified Program Owner project shortcuts
+        shell: python
+        env:
+          STAFF_SCOPE: ${{ secrets.SALCAPA_V3292_OWNER_SCOPE }}
+          DEPLOY_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          DEPLOY_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          DEPLOY_TENANT: ${{ vars.AZURE_TENANT_ID }}
+          PINNED_SUBSCRIPTION: 076f90cd-cc6a-4547-a4ff-de3fc1825472
+        run: |
+          import hashlib, json, os, re, subprocess, sys, time
+
+          SOURCE = "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+          IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+          APP = "salcapa-dev-b48224"
+          GROUP = "rg-salcapa-dev"
+          TENANT = "e06fd260-a201-44da-b03b-9cde7e119d04"
+          from pathlib import Path
+          PRIOR = ".github/workflows/azure-v3280-level1a-staff-report-pilot.yml"
+
+
+
+          def require(condition):
+              if not condition:
+                  raise ValueError("Held")
+
+
+          def run(*args, timeout=45):
+              result = subprocess.run(args, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+              require(result.returncode == 0)
+              return result.stdout.decode("utf-8", errors="replace").strip()
+
+
+          def sha(text):
+              return hashlib.sha256(text.lower().encode("ascii")).hexdigest()
+
+
+          def pins_from(raw, tenant):
+              prefix = ("blob %d\0" % len(raw)).encode("ascii")
+              require(hashlib.sha1(prefix + raw).hexdigest() == "586cd482bd7e73ccec47fd48a98debcaf942a93e")
+              def extract(key):
+                  value, = re.findall("^      " + key + ": ([a-f0-9-]{36})$", raw.decode("utf-8"), re.M)
+                  return value
+              require(tenant == extract("EXPECTED_TENANT"))
+              staff = extract("STAFF_OBJECT_ID")
+              require(staff != extract("BUYER_OBJECT_ID"))
+              return dict(staff=sha(staff), directory=sha(tenant),
+                          issuer=sha("https://login.microsoftonline.com/" + tenant + "/v2.0"),
+                          host=sha(APP + "-pg.postgres.database.azure.com"), principal=sha(APP + "-identity"))
+          def azure(*args):
+              return json.loads(run("az", *args, "--only-show-errors", "--output", "json"))
+
+
+          step = "start"
+
+
+          def deployment(app, allowed):
+              global step
+              step = "revision"
+              p = app["properties"]
+              c = p["configuration"]
+              container, = p["template"]["containers"]
+              revision = p["latestRevisionName"]
+              require(app["name"] == APP and container["image"] == IMAGE
+                      and c["activeRevisionsMode"] == "Single"
+                      and p["provisioningState"] == "Succeeded" and revision == p["latestReadyRevisionName"]
+                      and re.fullmatch(re.escape(APP) + r"--[a-z0-9][a-z0-9-]*", revision)
+                      and c["ingress"]["external"] is True)
+              host = c["ingress"]["fqdn"]
+              require(re.fullmatch(re.escape(APP) + r"(?:\.[a-z0-9-]+)+\.azurecontainerapps\.io", host))
+              step = "settings"
+              values = container["env"]
+              settings = {v["name"]: v.get("value") for v in values}
+              require(len(settings) == len(values))
+              step = "staff_switches"
+              active = {k:v for k,v in settings.items() if k.startswith("SALUS_STAFF_") and v not in ("","0")}
+              for switch in ("SALUS_STAFF_INTERNAL_ENABLED","SALUS_STAFF_CHAT_VAULT_ENABLED"):
+                  require(active.pop(switch, None) == "1")
+              for key,value in allowed.items():
+                  require(active.pop(key, None) == value)
+              step = "prior_assignment"
+              (key,value), = active.items()
+              require(key.startswith("SALUS_STAFF_INTERNAL_") and
+                      hashlib.sha256((key+"|"+value).encode("ascii")).hexdigest() ==
+                      "2aaf88fe045b95c3392ab704ede54bb7c372ccf644fe71a7ae0fa42f53d05445")
+              step = "vault_source"
+              require(not any(k.startswith("SALUS_STAFF_CHAT_TEAM_") for k in settings))
+              require(settings.get("SALUS_SECRET_BACKEND") in ("azure", "azure_keyvault", "keyvault"))
+              require(settings.get("SALUS_KEY_VAULT_URL","").rstrip("/") == "https://salcapa-dev-b48224-kv.vault.azure.net")
+              step = "transfer_and_payment"
+              controls = {
+                  "SALUS_WIX_LEVEL1A_TRANSFER_ENABLED": "1", "SALUS_PACKAGE_SCAN_MODE": "defender",
+                  "SALUS_PACKAGE_SCANNER_ACCEPTED": "1", "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0",
+                  "SALUS_CUSTOMER_OIDC_ENABLED": "0",
+              }
+              require(all(settings.get(k) == v for k, v in controls.items()))
+              step = "identity_and_database"
+              expected = {
+                  "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc",
+                  "SALUS_OIDC_PROVIDER_NAME": "entra", "SALUS_OIDC_AUTO_PROVISION": "0",
+                  "SALUS_OIDC_CLIENT_AUTH_METHOD": "managed_identity", "SALUS_DB_BACKEND": "postgres",
+                  "SALUS_POSTGRES_AUTH": "entra", "SALUS_POSTGRES_DATABASE": "salcapa",
+                  "SALUS_POSTGRES_SSLMODE": "require", "SALUS_OIDC_TENANT_ID": TENANT,
+                  "SALUS_POSTGRES_HOST": APP + "-pg.postgres.database.azure.com",
+                  "SALUS_POSTGRES_USER": APP + "-identity",
+              }
+              require(settings.get("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED", "") in ("", "0"))
+              require(all(settings.get(k, "") == v for k, v in expected.items()))
+              require(re.fullmatch(r"[0-9a-fA-F-]{36}", settings["AZURE_CLIENT_ID"]))
+              expected["AZURE_CLIENT_ID"] = settings["AZURE_CLIENT_ID"]
+              return revision, container["name"], host, {v["name"]:v for v in values}
+
+
+
+          def show():
+              return azure("containerapp", "show", "-g", GROUP, "-n", APP)
+
+
+          def ready(host):
+              return run("curl", "--disable", "--silent", "--connect-timeout", "5", "--max-time", "20",
+                         "--output", "/dev/null", "--write-out", "%{http_code}",
+                         "https://" + host + "/health/ready", timeout=25) == "200"
+
+
+          def update(flag, items):
+              run("az", "containerapp", "update", "-g", GROUP, "-n", APP,
+                  flag, *items, "--only-show-errors", "--output", "none", timeout=240)
+
+
+          def confirm(before, changes):
+              expected = dict(before[3])
+              for k,v in changes.items():
+                  expected[k] = dict(name=k, value=v)
+              deadline = time.monotonic() + 240
+              for _ in range(12):
+                  if time.monotonic() > deadline:
+                      break
+                  try:
+                      rev, name, host, env = deployment(show(), changes)
+                      if (name,host,env) == (before[1],before[2],expected) and (not changes or rev != before[0]) and ready(host):
+                          return
+                  except Exception:
+                      pass
+                  time.sleep(6)
+              raise ValueError("Readback failed")
+
+
+          def activate(changes):
+              global step
+              before = deployment(show(), {})
+              step = "owner_absence"
+              require(all(k not in before[3] or before[3][k].get("value") == "0" for k in changes))
+              # The app may have zero replicas. Retry only the read-only readiness request.
+              step = "preflight_readiness"
+              for delay in (0, 10, 15, 20):
+                  time.sleep(delay)
+                  try:
+                      if ready(before[2]):
+                          break
+                  except (ValueError, OSError, subprocess.TimeoutExpired):
+                      pass
+              else:
+                  raise ValueError("Readiness held")
+              observed = deployment(show(), {})
+              step = "preflight_stability"
+              require(observed == before)
+              try:
+                  step = "update"
+                  update("--set-env-vars", [k+"="+v for k,v in changes.items()])
+                  confirm(before, changes)
+              except Exception:
+                  step = "rollback"
+                  current = show()["properties"]["template"]["containers"]
+                  container, = current
+                  require(container["name"] == before[1] and container["image"] == IMAGE)
+                  env = {v["name"]:v for v in container["env"]}
+                  for k,v in changes.items():
+                      require(k not in env or env[k] in (before[3].get(k), dict(name=k, value=v)))
+                  restore = [k+"=0" for k in changes if k in before[3]]
+                  remove = [k for k in changes if k not in before[3]]
+                  if restore:
+                      update("--set-env-vars", restore)
+                  if remove:
+                      update("--remove-env-vars", remove)
+                  confirm(before, {})
+                  step = "restored"
+                  raise
+
+
+          def settings_for(scope, pins):
+              require(re.fullmatch(r"[1-9][0-9]{0,17}:[1-9][0-9]{0,17}",scope))
+              require(sha(scope) == "090dcce8b56e5998b22ac30cf1f80fccd431950d68c68824c6228d4aa72b55a5")
+              org, owner = scope.split(":")
+              subject = "009477d22fa7c66aae2d4e5c45f77c9314d2a296799ac8836b8e16f41b6096e9"
+              require(subject != pins["staff"])
+              pin = sha("|".join(("salus-work-chats-owner-v1", org, owner, pins["issuer"], subject)))
+              return {f"SALUS_STAFF_CHAT_OWNER_{org}_{owner}":pin}
+
+
+          JOB = APP + "-scan-inv"
+          INVENTORY_IMAGE = "salcapadevb48224acr.azurecr.io/salcapa@sha256:715a9e3b74d981226749af04589e2730f3c44359066392cc8fcf16f78e477b44"
+          TARGET = ("-g", GROUP, "-n", JOB)
+          EXECUTION = JOB + "-gz5zyox"
+          MARKER = "29e3f07fcd3015cad0c7c13493b7155d51e1697a739cc548b40938b640361f70"
+
+
+          def job_snapshot():
+              url = ("https://management.azure.com/subscriptions/" + os.environ["PINNED_SUBSCRIPTION"]
+                     + "/resourceGroups/" + GROUP + "/providers/Microsoft.App/jobs/" + JOB)
+              job = azure("rest","--method","get","--url",url+"?api-version=2024-08-02-preview")
+              require(job["systemData"]["lastModifiedAt"] in (
+                  "2026-10-13T11:24:02.8047443", "2026-10-13T11:24:02.8047443Z"))
+              props = job["properties"]
+              prefix = "/subscriptions/" + os.environ["PINNED_SUBSCRIPTION"] + "/resourceGroups/" + GROUP + "/providers/"
+              require(job["name"] == JOB and job["id"].lower() == (prefix + "Microsoft.App/jobs/" + JOB).lower())
+              require(props["environmentId"].lower() == (prefix + "Microsoft.App/managedEnvironments/" + APP + "-aca-env").lower())
+              require(job["identity"]["type"] == "UserAssigned")
+              ids = {x.lower() for x in job["identity"]["userAssignedIdentities"]}
+              require(ids == {(prefix + "Microsoft.ManagedIdentity/userAssignedIdentities/" + APP + suffix).lower()
+                              for suffix in ("-identity", "-scan-worker")})
+              config = props["configuration"]
+              schedule = config["scheduleTriggerConfig"]
+              require(config["triggerType"] == "Schedule" and schedule["cronExpression"] == "0 2 * * *"
+                      and schedule["parallelism"] == schedule["replicaCompletionCount"] == 1
+                      and config["replicaRetryLimit"] == 0)
+              template = props["template"]
+              container, = template["containers"]
+              require(container["image"] in (INVENTORY_IMAGE, IMAGE) and container["name"] == "scan-inventory"
+                      and container["command"] == ["python", "-m", "salus_scan_inventory_worker"]
+                      and not template.get("initContainers"))
+              # Compare keyed Azure arrays independently of response order. Reject duplicate names.
+              for obj, key in ((container,"env"),(config,"secrets")):
+                  if isinstance(obj.get(key), list):
+                      names = [v["name"] for v in obj[key]]
+                      require(len(set(names)) == len(names))
+                      obj[key].sort(key=lambda v:v["name"])
+              return job["id"], job["identity"], config, template
+
+          def log_rows(raw):
+              if not raw:
+                  return
+              try:
+                  data = json.loads(raw)
+              except ValueError:
+                  return
+              if isinstance(data, dict) and "tables" in data:
+                  for table in data["tables"]:
+                      names = [col["name"] for col in table["columns"]]
+                      for row in table["rows"]:
+                          yield dict(zip(names, row))
+              elif isinstance(data, list):
+                  yield from data
+              elif isinstance(data, dict):
+                  yield from data.get("value", [])
+
+          def recover():
+              workspace = azure("monitor","log-analytics","workspace","show","-g",GROUP,"-n",APP+"-logs")
+              require(workspace["name"] == APP+"-logs")
+              wid = workspace["customerId"]
+              require(re.fullmatch(r"[0-9a-fA-F-]{36}",wid))
+              query = r"""ContainerAppConsoleLogs
+          | where TimeGenerated between (datetime(2026-12-16T18:53:10Z) .. datetime(2026-12-16T18:55:10Z))
+          | where Log contains 'salus_owner_ready_49877131744_'
+          | extend marker=extract(@"(salus_owner_ready_49877131744_[a-f0-9]{32}=)",1,Log)
+          | where hash_sha256(marker)=='29e3f07fcd3015cad0c7c13493b7155d51e1697a739cc548b40938b640361f70'
+          | where tostring(pack_all()) contains 'salcapa-dev-b48224-scan-inv-gz5zyox'
+          | project result=extract(@"=([01]{4})$",1,Log)"""
+              raw = run("az","monitor","log-analytics","query","--workspace",wid,
+                        "--analytics-query",query,"--timespan","P30D","--only-show-errors","-o","json")
+              row, = list(log_rows(raw))
+              require(row["result"] == "1111")
+
+          def check():
+              global step
+              step = "account"
+              require(os.environ["GITHUB_RUN_ATTEMPT"] == "1" and os.environ["DEPLOY_GROUP"] == GROUP)
+              account = azure("account", "show")
+              require(account["id"] == os.environ["DEPLOY_SUBSCRIPTION"]
+                      and account["id"] == os.environ["PINNED_SUBSCRIPTION"]
+                      and account["tenantId"] == os.environ["DEPLOY_TENANT"] == TENANT)
+              require(run("git","rev-parse","HEAD") == SOURCE)
+              digest = IMAGE.split("@")[1]
+              step = "registry_digest"
+              require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
+                            "--name", "salcapa@" + digest)["digest"] == digest)
+              step = "registry_source"
+              require(azure("acr", "manifest", "show-metadata", "--registry", "salcapadevb48224acr",
+                            "--name", "salcapa:source-" + SOURCE)["digest"] == digest)
+              step = "saved_inventory"
+              before = job_snapshot()
+              step = "original_execution"
+              records = azure("containerapp","job","execution","list",*TARGET)
+              record, = [row for row in records if row["name"] == EXECUTION]
+              require(record["properties"]["status"] == "Succeeded")
+              step = "original_owner_result"
+              recover()
+              step = "saved_inventory_after"
+              require(job_snapshot() == before)
+              print("Original Program Owner checks passed and saved inventory job verified.")
+              step = "private_scope"
+              activate(settings_for(os.environ.pop("STAFF_SCOPE"), pins_from(Path(PRIOR).read_bytes(), TENANT)))
+
+
+          if __name__ == "__main__":
+              try:
+                  check()
+              except Exception:
+                  print("Activation held at controlled stage", step)
+                  sys.exit(1)
+              print("Staff configuration and readiness verified. Signed-in destination checks remain.")

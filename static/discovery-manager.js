@@ -1,0 +1,513 @@
+window.SalusDiscovery = (function(){
+  "use strict";
+  let generation=0,cleanupBoards=()=>{};
+  const labels={public:"Wix reference",suggestion:"Suggestion",draft:"Draft",review:"In review",ready:"Ready for Wix",archived:"Archived draft"};
+  const kinds=["Video","Photo","Document","Map","Audio","Article","Other"];
+  function allowed(){return !isProtectedMember()&&currentRole==="System Administrator"&&accessState?.role===currentRole&&accessState?.auth_mode==="oidc"&&accessState?.clearance==="Highly Sensitive"}
+  function navigation(){
+    if(!allowed()||currentView!=="discovery")cleanupBoards();
+    if(!allowed())globalThis.SalusBoardAlert?.stop();
+    const item=document.querySelector('#nav [data-view="discovery"]');
+    if(!allowed()&&currentView==="discovery"){generation++;document.getElementById('content')?.replaceChildren()}
+    if(!item)return;
+    item.hidden=!allowed();
+    item.style.display=item.hidden?"none":"";
+  }
+  async function open(){
+    cleanupBoards();
+    const root=document.getElementById('content'),token=++generation,session=accessState;
+    const active=()=>generation===token&&currentView==="discovery"&&session===accessState&&allowed();
+    root.replaceChildren();
+    if(!active()){root.textContent="Discovery Library management is restricted.";return}
+    const endpoint="/api/admin/discovery";
+    const fmt=iso=>iso?new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"UTC"}).format(new Date(iso))+" UTC":"";
+    const link=(href,title)=>`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(title)} <span aria-hidden="true">↗</span></a>`;
+    const button=(a,title,primary=false)=>`<button type="button" data-dl="${esc(a)}" class="${primary?"dlPrimary":""}">${a==="new"||a==="add"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>':""}${esc(title)}</button>`;
+    const mark=s=>`<span class="dlTag dl-${s}">${labels[s]}</span>`;
+    let rows=[],row,mode="read",history=[],filter="",query="",busy=false,dirty=false,newIdea=false;
+    let boardEnabled=false,queue=null,loading=false,expanded=false,deciding=false,timer=null,boardSeq=0,boardMessage="";
+    const offline="Wix is unavailable. Request counts are unknown.";
+    let campaign,campaignEnabled=false,view=0,intent=0;
+    // Re-selecting a topic can produce the same object and mode. Only the latest
+    // navigation may replace the current view, and never after a new edit.
+    async function currentRead(url){
+      const sequence=++intent,selected=row,startedIn=mode;
+      const current=()=>active()&&intent===sequence&&row===selected&&mode===startedIn&&!dirty;
+      try{
+        const result=await api(url);
+        if(current())return result;
+      }catch(err){
+        if(current()||[401,403].includes(err.status))throw err;
+      }
+    }
+    const get=id=>root.querySelector("#dl-"+id);
+    const note=(msg,warn=false)=>{if(!active())return;const n=get("msg");if(n){n.textContent=msg;n.classList.toggle("dlWarning",warn);if(warn)n.scrollIntoView({block:"nearest"})}};
+    function error(e){
+      if(!active())return;
+      if(timer&&[401,403].includes(e.status))stopBoards();
+      if([401,403].includes(e.status)){generation++;root.replaceChildren();root.textContent="Access ended. Sign in again to continue.";return}
+      let msg="Unable to confirm the change. Reload before trying again.";
+      try{const d=JSON.parse(e.message).detail;if(typeof d==="string")msg=d;else if(e.status===422)msg="Check the required fields and public HTTPS links."}catch{}
+      if(get("msg")){note(msg,true);return}
+      root.textContent=msg;
+    }
+    function cards(){
+      const visible=rows.filter(r=>(!filter||r.status===filter)&&[r.content.title,r.content.category,r.content.summary,...r.content.resources.map(m=>m.label)].join(' ').toLowerCase().includes(query.toLowerCase()));
+      return visible.map(r=>`<button data-dl="pick:${r.key}" type="button" aria-pressed="${r.key===row?.key}"><strong>${esc(r.content.title)}</strong><small>${esc(r.content.category)}${r.status==="public"?"":" · "+labels[r.status]}</small></button>`).join("")||'<p>No matching topics. Change the filter or search.</p>';
+    }
+    const resources=items=>items.map(m=>`<li><small>${esc(m.kind)}</small><div>${link(m.url,m.label)}${m.description?`<p>${esc(m.description)}</p>`:""}</div></li>`).join("")||'<li>No resources yet.</li>';
+    function read(r,preview=false){
+      const t=r.content;
+      const act=r.status==="archived"?button("draft","Reopen draft",true):button("edit",r.status==="public"?"Create revision":r.status==="suggestion"?"Develop suggestion":"Edit draft",true);
+      return `<div class="dlOverview"><div class="dlTopicLine"><small>${esc(t.category)} ·</small>${mark(r.status)}<small>${r.revision?" · Version "+r.revision+" · "+fmt(r.recorded_at):""}</small></div>
+        <h2 tabindex="-1" id="dl-title">${esc(t.title)}</h2><p class="dlIntro">${esc(t.summary||"Summary needed")}</p>
+        <p class="dlQuestion"><strong>Discussion</strong> · ${esc(t.question||"Question needed")}</p>
+        ${preview?"":`<div class="dlActions">${act}
+          ${r.status==="draft"?button("review","Submit for review"):""}
+          ${r.status==="review"?button("ready","Mark ready for Wix")+button("draft","Return to draft"):""}
+          ${r.status==="ready"?button("draft","Return to draft"):""}
+          ${r.revision?button("history","Version history"):""}
+          ${r.revision&&!["archived","public"].includes(r.status)?button("archived","Archive draft"):""}
+          ${campaignEnabled&&r.status!=="archived"?button("campaign","Campaign Flywheel"):""}</div>
+          ${r.revision&&r.status!=="public"?`<p class="dlFine">Checks complete · ${["rights","accessible","privacy"].filter(k=>t[k]).length} of 3${r.status==="ready"?" · Awaiting separate publication approval.":""}</p>`:""}
+          ${r.live?`<div class="dlLinks">${link(r.live,"View public topic")} ${link(r.board,"Open private board")}</div>`:"<p class='dlFine'>No Wix page or private board has been created.</p>"}`}
+        </div><div class="dlSubhead"><h3>Media and resources <span>${t.resources.length}</span></h3></div><ul class="dlResources">${resources(t.resources)}</ul>`;
+    }
+    const field=(name,title,value,max,required=false,area=false)=>`<label>${title}${area?`<textarea name="${name}" maxlength="${max}" rows="3" ${required?"required":""}>${esc(value)}</textarea>`:`<input name="${name}" value="${esc(value)}" maxlength="${max}" ${required?"required":""}>`}</label>`;
+    function media(m){
+      return `<fieldset><legend>Resource</legend><div class="dlPair"><label>Format<select name="kind">${kinds.map(k=>`<option ${k===m.kind?"selected":""}>${k}</option>`).join("")}</select></label>
+        ${field("label","Resource title",m.label,135,true)}</div><label>Public HTTPS address<input name="url" type="url" required pattern="https://.+" value="${esc(m.url)}" maxlength="1200"></label>
+        ${field("description","Description, alt text or transcript link",m.description,320)}
+        <div class="dlLine">${button("up","Move up")}${button("down","Move down")}${button("remove","Remove resource")}</div></fieldset>`;
+    }
+    function editor(){
+      const t=row?.content||{title:"",category:"",summary:"",question:"",resources:[]};
+      return `<form id="dl-form"><h2 id="dl-title" tabindex="-1">${newIdea?"Record a suggestion":row?"Edit a private revision":"Add topic"}</h2>
+        <p>Use public information only. Keep member details and operational information out of this library.</p>
+        ${campaignEnabled&&row?'<p class="dlFine">Changing or restoring the source starts a fresh campaign review. Previous revisions remain on record.</p>':""}
+        ${field("title","Topic title",t.title,120,true)}${field("category","Category",t.category,65,true)}
+        ${field("summary","Short summary",t.summary,400,false,true)}${field("question","Discussion question",t.question,260,newIdea,true)}
+        ${newIdea?"":`<div class="dlLine"><h3>Media and resources</h3>${button("add","Add resource")}</div><div id="dl-media">${t.resources.map(media).join("")}</div>
+          <fieldset class="dlChecks"><legend>Before review</legend>${[["rights","Rights and sources verified"],["accessible","Captions and accessible alternatives checked"],["privacy","Public content and privacy reviewed"]].map(([k,v])=>`<label><input name="${k}" type="checkbox" ${t[k]?"checked":""}> ${v}</label>`).join("")}</fieldset>`}
+        <div class="dlLine dlSave"><button type="submit" class="dlPrimary">${newIdea?"Save suggestion":"Save draft"}</button>${button("cancel","Cancel")}</div></form>`;
+    }
+    const stageName={brief:"Audience and decision",conversation:"Evidence for a deeper look",format:"One optional format",
+      podcast:"Podcast review",perspectives:"Other perspectives",research:"Check the evidence",service:"Voluntary next step",
+      lessons:"Results and contrary evidence",next:"Evidence for another turn"};
+    function wheel(){
+      const {review,steps,views}=campaign;
+      const labels=Object.values(views)[view],current=steps[review.step][view],count=labels.length;
+      const size=100/count;
+      const arcs=labels.map((label,i)=>`<circle cx="60" cy="60" r="49" pathLength="100" fill="none"
+        stroke="${i===current?"#b1461b":i<current?"#427799":"#d2e2ec"}" stroke-width="15"
+        stroke-dasharray="${size-1} ${101-size}" stroke-dashoffset="${-i*size}" transform="rotate(-90 60 60)"/>`).join("");
+      const ring=`<svg aria-hidden="true" viewBox="0 0 120 120">${arcs}
+        <text x="60" y="54" text-anchor="middle" font-size="12" fill="#325873">Stage</text>
+        <text x="60" y="73" text-anchor="middle" font-size="15" fill="#143d60">${current+1} of ${count}</text></svg>`;
+      const buttons=Object.keys(views).map((name,i)=>`<button type="button" data-dl="wheel:${i}" aria-pressed="${view===i}">${esc(name)}</button>`).join("");
+      const stages=labels.map((label,i)=>{
+        const skipped=view===1&&i===2&&review.notes.format&&review.notes.format.format!=="Podcast / expert interview"&&current>2;
+        return `<li${current===i?' aria-current="step"':""}>${esc(label)}${skipped?" · skipped":current===i?" · current":""}</li>`;
+      }).join("");
+      return `<div class="dlLine" role="group" aria-label="Flywheel views">${buttons}</div><div class="dlCycle">${ring}<ol>${stages}</ol></div>`;
+    }
+    function privateNotes(review,title){
+      const notes=Object.entries(review.notes).map(([step,fields])=>{
+        const saved=step==="lessons"?{...fields,...review.outcome_counts}:fields;
+        const answers=Object.entries(saved).filter(([,answer])=>answer).map(([key,answer])=>
+          `<dt>${esc(campaign.steps[step][2][key])}</dt><dd>${esc(answer)}</dd>`).join("");
+        return answers?`<h3>${esc(stageName[step])}</h3><dl>${answers}</dl>`:"";
+      }).join("");
+      return notes?`<details><summary>${esc(title)}</summary>${notes}</details>`:"";
+    }
+    function campaignPanel(){
+      const {review,steps,options,prior}=campaign;
+      const step=review.step,answers={...review.notes[step],...(review.step==="lessons"?review.outcome_counts:{})};
+      const inputs=Object.entries(steps[step][2]).map(([key,label])=>{
+        const value=answers[key]||"";
+        if(["comprehension_count","voluntary_count"].includes(key))return field(key,label,value,24);
+        if(!options[key])return field(key,label,value,420,false,true);
+        const choices=options[key].map(o=>`<option${o===value?" selected":""}>${esc(o)}</option>`).join("");
+        return `<label>${esc(label)}<select name="${key}"><option value="">Select an option</option>${choices}</select></label>`;
+      }).join("");
+      const action=(op,text,primary=false)=>`<button type="submit" name="operation" value="${op}" class="${primary?"dlPrimary":""}">${text}</button>`;
+      const controls=review.closed?`<p>Turn complete. The next question is saved for separate consideration.</p>${action("new_turn","Start next campaign review")}`
+        :review.parked?`<p>Parked · ${esc(review.parked)}</p>${action("resume","Resume this review")}`
+        :`<fieldset><legend>${esc(stageName[step])}</legend>
+          ${["conversation","next"].includes(step)?"<p>Give evidence for all five reasons. Park the topic if any reason is missing.</p>":""}
+          ${step==="format"?"<p>A podcast uses the single deeper treatment. You can also choose no deep dive.</p>":""}
+          ${step==="lessons"?"<p>For the optional counts, enter a numerator / denominator or Unmeasured. Use only totals supplied for review. Keep responses and identities out of the Flywheel.</p>":""}
+          ${inputs}</fieldset><div class="dlLine">${action("save","Save progress")}${action("advance",step==="next"?"Complete this turn":"Advance review",true)}</div>
+          <details><summary>Park this topic</summary>${field("parkReason","Reason for pausing", "",260)}${action("park","Save and park")}</details>`;
+      return `<form id="dl-campaign" class="dlCampaign">
+        <div class="dlLine"><small>Private campaign · Turn ${review.turn} · Revision ${row.revision}</small>${button("cancel","Back to topic")}</div>
+        <h2 id="dl-title" tabindex="-1">${esc(row.content.title)}</h2>
+        <p>${esc(review.question||"Campaign Flywheel")}</p>
+        <div id="dl-wheel">${wheel()}</div>
+        <p class="dlFine">Both views follow one review. Use non-identifying evidence only. Nothing here publishes, contacts anyone, authorizes services or starts other research.</p>
+        ${controls}${privateNotes(review,"Saved evidence for this turn")}
+        ${prior.map(r=>privateNotes(r.review,"Earlier turn · revision "+r.revision)).join("")}
+      </form>`;
+    }
+    async function openCampaign(message=""){
+      if(!campaignEnabled||mode!=="read"||dirty||!row||row.status==="archived")return;
+      const selected=row;
+      const result=await currentRead(endpoint+"/campaign?key="+encodeURIComponent(selected.key)+"&revision="+selected.revision);
+      if(!result||!active()||row!==selected||mode!=="read"||dirty)return;
+      campaign=result;mode="campaign";dirty=false;
+      draw(message,true);
+    }
+    async function submitCampaign(e){
+      e.preventDefault();
+      if(!campaignEnabled||mode!=="campaign"||!e.submitter||!active()||busy)return;
+      const operation=e.submitter.value,form=new FormData(e.target),reason=(form.get("parkReason")||"").trim();
+      const step=campaign.review.step,fields={};
+      if(operation==="park"&&!reason){note("Give a reason for parking the topic.",true);return}
+      if(operation!=="park"&&reason){note("Clear the reason or choose Save and park.",true);return}
+      if(!["resume","new_turn"].includes(operation)){
+        for(const key of Object.keys(campaign.steps[step][2]))fields[key]=form.get(key).trim();
+      }
+      await save("campaign",{campaign:{operation,step,fields,reason}});
+    }
+let declineWindow;
+    function declineReason(subject,practice,mailTest=false){
+      if(declineWindow)return Promise.resolve(null);
+      return new Promise(resolve=>{
+        const dialog=document.createElement("dialog");
+        declineWindow=dialog;
+        dialog.setAttribute("aria-labelledby","decline-heading");
+        dialog.style.cssText="box-sizing:border-box;width:min(94vw,500px);max-height:90dvh;overflow:auto;overflow-wrap:anywhere;border:1px solid #aac2d1;border-radius:12px;padding:18px;background:#fff;color:#18344d;font:16px/1.45 Arial,sans-serif";
+        dialog.innerHTML='<strong style="color:#a13b12"></strong><h2 id="decline-heading" style="font:600 22px/1.2 Arial;margin:8px 0">Decline access?</h2><p></p>'+
+          '<label for="decline-text">Reason (optional)</label><textarea id="decline-text" rows="4" maxlength="1000" autocomplete="off" aria-describedby="decline-help" style="display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #51718a;border-radius:5px"></textarea>'+
+          '<p id="decline-help" style="font-size:15px"></p><span role="alert"></span>'+
+          '<footer style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" autofocus>Cancel</button><button type="button">Confirm decline</button></footer>';
+        dialog.querySelector("strong").textContent=practice?"SalCAPA™ · Practice only":"Discussion Board Access Requests";
+        dialog.querySelector("p").textContent=subject;
+        dialog.querySelector("#decline-help").textContent=(practice?"Practice only. Nothing goes to Wix.":"The applicant will see your reason. Leave out private details.")+" Leave blank to omit it. Up to 1,000 characters.";
+        const field=dialog.querySelector("textarea"),[cancel,accept]=dialog.querySelectorAll("button");
+        for(const b of [cancel,accept])b.style.cssText="min-height:44px;padding:8px 12px;border:1px solid #24597a;border-radius:6px;font:600 16px Arial;background:"+(b===accept?"#164d75;color:white":"white;color:#164d75");
+        if(mailTest){
+          dialog.querySelector("strong").textContent="TEST ONLY · Fictional applicant";
+          dialog.querySelector("h2").textContent="Decline the test request?";
+          dialog.querySelector("label").firstChild.textContent="Reason for this test";
+          dialog.querySelector("#decline-help").textContent="Use a fictional reason only. This sends one email to your signed-in address. No Wix membership changes.";
+          accept.textContent="Decline and email me";
+        }
+        let result=null;
+        cancel.onclick=()=>dialog.close();
+        accept.onclick=()=>{
+          if(!dialog.open||document.hidden)return;
+          const text=field.value.trim();
+          if(mailTest&&!text){
+            dialog.querySelector("[role=alert]").textContent="Enter a fictional reason for this email test.";
+            field.focus();return;
+          }
+          if(/[<>\x00-\x09\x0b\x0c\x0e-\x1f\x7f]/.test(text)){
+            dialog.querySelector("[role=alert]").textContent="Remove angle brackets and control characters.";
+            field.focus();return;
+          }
+          result=text;
+          dialog.close();
+        };
+        dialog.addEventListener("close",()=>{
+          field.value="";
+          dialog.remove();
+          declineWindow=null;
+          resolve(result);
+        },{once:true});
+        document.body.append(dialog);
+        dialog.showModal();
+      });
+    }
+
+    async function emailExercise(){
+      if(!queue?.review||!queue.email_exercise||deciding||!active()||document.hidden)return;
+      const reason=await declineReason("Practice board · Your own account",true,true);
+      if(!reason||!active()||document.hidden||!queue?.review||!queue.email_exercise||deciding)return;
+      deciding=true;
+      queue.email_exercise=false;
+      boardMessage="Submitting one test email…";
+      boardPanel();
+      try{
+        const reply=await api(endpoint+"/board-requests/practice-email",{method:"POST",cache:"no-store",
+          body:JSON.stringify({action:"decline-fictional-request",reason})});
+        if(reply?.submitted!==true)throw Error();
+        boardMessage="Practice decline submitted. Check your inbox for TEST ONLY. No Wix membership changed.";
+      }catch{
+        boardMessage="Test email unconfirmed. Check your inbox before taking any other action.";
+      }finally{
+        deciding=false;
+        if(active()&&!document.hidden)boardPanel();
+      }
+    }
+    function practiceRequests(){
+      const modal=document.createElement("dialog");
+      modal.setAttribute("aria-labelledby","practice-heading");
+      modal.style.cssText="box-sizing:border-box;width:min(94vw,510px);max-height:90dvh;overflow:auto;border:1px solid #aac2d1;border-radius:12px;padding:18px;background:#fff;color:#18344d;font:16px/1.45 Arial,sans-serif";
+      modal.innerHTML='<strong style="color:#a13b12">SalCAPA™ · Practice only</strong><h2 id="practice-heading" style="font:600 22px/1.18 Arial;margin:8px 0">Discussion Board Access Requests</h2><p>Approve one fictional request and decline the other. Nothing is sent to Wix. Closing this window clears your practice decisions.</p><div></div><p role="status"></p><footer></footer>';
+      const cards=modal.querySelector("div"),status=modal.querySelector("p[role]"),foot=modal.querySelector("footer");
+      function control(parent,label,action,primary=false){
+        const b=document.createElement("button");
+        b.type="button";
+        b.textContent=label;
+        b.style.cssText="min-height:44px;margin:5px 6px 0 0;padding:8px 12px;border:1px solid #24597a;border-radius:6px;font:600 16px Arial;background:"+(primary?"#164d75;color:white":"white;color:#164d75");
+        b.onclick=action;
+        parent.append(b);
+      }
+      function resetPractice(){
+        cards.replaceChildren();
+        status.textContent="2 practice requests pending";
+        const results=[];
+        for(const name of ["Test 01 · Alex Example","Test 02 · Jordan Example"]){
+          const card=document.createElement("section"),title=document.createElement("strong"),actions=document.createElement("div");
+          card.style.cssText="padding:12px 0;border-top:1px solid #d2e1eb";
+          title.textContent=name;
+          card.append(title,actions);
+          cards.append(card);
+          for(const choice of ["Approve","Decline"]){
+            control(actions,choice,async()=>{
+              if(!modal.open||!actions.isConnected||actions.dataset.done)return;
+              if(choice==="Decline"){
+                if(await declineReason(name,true)===null||!modal.open||!actions.isConnected||actions.dataset.done)return;
+              }else if(!confirm("Practice only. "+choice+" "+name+"? No membership will change."))return;
+              actions.dataset.done="true";
+              actions.textContent=choice==="Approve"?"Approved in practice":"Declined in practice";
+              results.push(choice);
+              status.textContent=results.length===1?"1 practice request pending":
+                results[0]===results[1]?"Both choices were the same. Reset to try both actions.":"Practice complete. One approved and one declined.";
+            },choice==="Approve");
+          }
+        }
+      }
+      control(foot,"Reset practice",resetPractice);
+      control(foot,"Close",()=>modal.close());
+      modal.addEventListener("close",()=>modal.remove(),{once:true});
+      resetPractice();
+      document.body.append(modal);
+      modal.showModal();
+      return modal;
+    }
+    let practiceWindow;
+    function boardPanel(){
+      if(!boardEnabled || window.discoveryPreview || !active() || document.hidden)return;
+      const box=get("boards");
+      if(!box)return;
+      let count=0,missing=0;
+      const choices=[];
+      const lines=(queue?.boards||[]).map(item=>{
+        if(!Array.isArray(item.requests)){missing++;return '<li class="dlWarning">'+esc(item.title)+' · Unable to check Wix</li>'}
+        count+=item.requests.length;
+        return item.requests.map(request=>{
+          const n=choices.push({item,request})-1;
+          const actions=queue.review&&request.ticket
+            ? '<div class="dlLine">'+button("allow:"+n,"Approve",true)+button("deny:"+n,"Decline")+'</div>'
+            : '<small>'+(queue.review?'Check the previous decision in Wix':'Review only')+'</small>';
+          return '<li><div><strong>'+esc(item.title)+'</strong><br><small>Wix member ID · '+esc(request.member)+'</small></div>'+actions+'</li>';
+        }).join("");
+      }).join("");
+      const label=!queue?"Awaiting Wix":missing===17?"No boards verified":
+        (missing?"At least ":"")+count+" pending · "+(queue.boards.length-missing)+" of 17 boards checked";
+      box.innerHTML='<div class="dlHeader"><h2>Discussion Board Access Requests</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
+        (queue?.review&&queue.email_exercise&&!deciding?button("mailtest","Decline a test request by email"):"")+
+          button("sync","Refresh")+(queue?.review?button("practice","Practice with two requests"):"")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
+        (loading?" · Checking…":"")+'</div><div class="dlWarning" role="status">'+esc(boardMessage)+'</div>'+
+        (expanded?'<p class="dlFine">Confirm the member ID before deciding. Each decision applies only to the named discussion board.</p><ul>'+lines+'</ul>':'');
+      box.querySelectorAll("button").forEach(b=>{
+        const [a,k]=b.dataset.dl.split(":");
+        if(a==="queue")b.setAttribute("aria-expanded",String(expanded));
+        b.disabled=deciding||loading&&a!=="queue";
+        if(a==="allow"||a==="deny"){
+          const choice=choices[Number(k)];
+          b.setAttribute("aria-label",(a==="allow"?"Approve ":"Decline ")+choice.item.title+" for "+choice.request.member);
+          b.onclick=e=>{e.stopPropagation();decide(choice,a==="allow"?"approve":"reject")};
+        }else b.onclick=e=>{
+          e.stopPropagation();
+          if(a==="mailtest"){emailExercise();return}
+          if(a==="practice"&&active()&&queue?.review&&!document.hidden){practiceWindow=practiceRequests();return}
+            if(a==="queue"){expanded=!expanded;boardPanel()}else pull();
+        };
+      });
+    }
+    function stopBoards(){
+      declineWindow?.close();
+      practiceWindow?.close();practiceWindow=null;
+      clearInterval(timer);timer=null;boardSeq++;queue=null;loading=false;
+      document.removeEventListener("visibilitychange",visibility);
+      window.removeEventListener("pagehide",hide);
+      window.removeEventListener("pageshow",visibility);
+      if(generation===token){
+        get("boards")?.replaceChildren();
+        globalThis.SalusBoardAlert?.queue(null);
+      }
+    }
+    function hide(){
+      declineWindow?.close();
+      practiceWindow?.close();practiceWindow=null;
+      boardSeq++;queue=null;loading=false;expanded=false;boardMessage="";
+      get("boards")?.replaceChildren();
+    }
+    function visibility(){
+      if(!active()||!boardEnabled)return stopBoards();
+      if(document.hidden)hide();else pull();
+    }
+    async function pull(){
+      if(!active()||!boardEnabled||document.hidden||deciding||loading||declineWindow?.open)return;
+      loading=true;
+      const seq=++boardSeq;
+      boardPanel();
+      try{
+        const data=await api(endpoint+"/board-requests/sync",{method:"POST",body:"{}",cache:"no-store"});
+        if(seq!==boardSeq||!active()||document.hidden)return;
+        if(data?.boards?.length!==17)throw Error();
+        queue=data;
+        const checked=data.boards.filter(item=>Array.isArray(item.requests));
+        globalThis.SalusBoardAlert?.queue(data.review===true?{
+          checked:checked.length,
+          pending:checked.length?checked.reduce((n,item)=>n+item.requests.length,0):null
+        }:null);
+        if(boardMessage===offline)boardMessage="";
+      }catch(e){
+        if(seq!==boardSeq||!active())return;
+        queue=null;boardMessage=offline;
+        globalThis.SalusBoardAlert?.queue(null);
+        if([401,403].includes(e.status)){stopBoards();error(e)}
+      }finally{
+        if(seq===boardSeq){loading=false;boardPanel()}
+      }
+    }
+    async function decide({item,request},decision){
+      if(!active()||document.hidden||deciding||loading||!queue?.review||!request.ticket||
+          !queue.boards.includes(item)||!item.requests.includes(request))return;
+      const question=(decision==="approve"?"Approve":"Decline")+" access to this discussion board only?\n\n"+item.title+"\nWix member ID · "+request.member;
+      const reason=decision==="reject"?await declineReason(item.title+" · Wix member ID "+request.member,false):"";
+      if(reason===null||(decision==="approve"&&!confirm(question))||!active()||document.hidden||
+          deciding||loading||!queue?.review||!queue.boards.includes(item)||!item.requests.includes(request))return;
+      deciding=true;boardMessage="Confirming with Wix…";boardPanel();
+      try{
+        const reply=await api(endpoint+"/board-requests/decide",{method:"POST",cache:"no-store",
+          body:JSON.stringify({topic:item.topic,member:request.member,ticket:request.ticket,decision,...(reason?{reason}:{})})});
+        if(reply.topic!==item.topic||reply.status!==(decision==="approve"?"APPROVED":"REJECTED"))throw Error();
+        boardMessage=(decision==="approve"?"Approved":"Declined")+" · "+item.title+" · Verified in Wix";
+      }catch(e){
+        if([401,403].includes(e.status)){stopBoards();error(e);return}
+        boardMessage=e.status===409?"Request changed. Review the current queue.":"Decision unconfirmed. Check Wix before acting again.";
+      }finally{
+        queue=null;deciding=false;
+        if(active()&&!document.hidden)await pull();
+      }
+    }
+    function startBoards(){
+      if(!boardEnabled||window.discoveryPreview||timer)return;
+      document.addEventListener("visibilitychange",visibility);
+      window.addEventListener("pagehide",hide);
+      window.addEventListener("pageshow",visibility);
+      timer=setInterval(()=>{if(!active())stopBoards();else pull()},60000);
+      cleanupBoards=stopBoards;
+      pull();
+    }
+    function draw(message="",focus=false){
+      if(!active())return;
+      root.innerHTML=`<div class="dlDesk"><div class="dlHeader"><div><h1>Discovery Library</h1><p>Flywheel · SalCAPA™ staff view</p></div>
+        <div class="dlLine">${button("suggest","Record suggestion")}${button("new","Add topic",true)}</div></div>
+        <div class="dlNotice"><div><strong>Private workspace</strong> · ${window.discoveryPreview?"Test with public examples only. Saves stay on this computer.":"Drafts stay in SalCAPA™."} ${boardEnabled?"Editing a topic never grants discussion board access.":"Wix and board access stay unchanged."}</div>${button("reload","Reload")}</div>
+        ${boardEnabled?'<section class="dlBoard" id="dl-boards" aria-label="Discussion Board Access Requests"></section>':""}
+        <div id="dl-msg" role="status" aria-live="polite">${esc(message)}</div>
+        <div class="dlGrid"><div class="dlRail"><h2>Library topics</h2><label>Search<input id="dl-search" type="search" placeholder="Topics or resources" value="${esc(query)}"></label>
+        <label>Stage<select id="dl-filter"><option value="">All topics (${rows.length})</option>${Object.entries(labels).map(([v,l])=>`<option value="${v}" ${v===filter?"selected":""}>${l} (${rows.filter(t=>t.status===v).length})</option>`).join("")}</select></label>
+        <div id="dl-list">${cards()}</div></div><section class="dlDetail">${mode==="edit"?editor():mode==="history"?`<div class="dlHistory"><h2 id="dl-title" tabindex="-1">Version history</h2>${button("cancel","Back to topic")} ${history.map((r,i)=>`<details><summary>${r.revision?"Version "+r.revision+" · "+fmt(r.recorded_at):"Original Wix reference"} · ${labels[r.status]}</summary>${i?button("restore:"+r.revision,"Restore as a draft"):""}${read(r,true).replace('id="dl-title"','')}</details>`).join("")}</div>`:read(row)}</section></div></div>`;
+      if(mode==="campaign"){
+        root.querySelector(".dlDetail").innerHTML=campaignPanel();
+        get("campaign").oninput=()=>{dirty=true};
+        get("campaign").onsubmit=submitCampaign;
+      }else campaign=null;
+      get("search").oninput=e=>{query=e.target.value;get("list").innerHTML=cards()};
+      get("filter").onchange=e=>{filter=e.target.value;get("list").innerHTML=cards()};
+      const selected=get("list").querySelector('button[aria-pressed="true"]');if(selected&&get("list").scrollWidth>get("list").clientWidth)get("list").scrollLeft=selected.offsetLeft-get("list").offsetLeft;
+      if(mode==="edit"){
+        get("form").oninput=e=>{dirty=true;if(e.target.type!=="checkbox")clearChecks()};
+        get("form").onsubmit=submit;
+      }
+      root.querySelector(".dlDesk").onclick=act;
+      boardPanel();
+      if(focus){get("title").focus({preventScroll:true});if(innerWidth<800)get("title").scrollIntoView({block:"start"})}
+    }
+    function clearChecks(){root.querySelectorAll(".dlChecks input").forEach(x=>x.checked=false)}
+    async function refresh(key,message,keepCampaign=false){
+      const result=await currentRead(endpoint);
+      if(!result||!active()||dirty)return;
+      rows=result.topics;
+      // Old servers and disabled deployments omit the capability.
+      campaignEnabled=result.campaign_enabled===true;
+      boardEnabled=result.board_requests_enabled===true&&!window.discoveryPreview;
+      if(!boardEnabled&&timer)stopBoards();
+      row=rows.find(r=>r.key===key)||rows[0];
+      mode="read";dirty=false;newIdea=false;history=[];
+      if(campaignEnabled&&keepCampaign&&row?.key===key)return openCampaign(message);
+      draw(message,!!key);
+      startBoards();
+    }
+    async function save(action,extra={}){
+      if(!active()||busy)return;
+      busy=true;
+      ++intent;
+      const buttons=[...root.querySelectorAll("button, input, select, textarea")];buttons.forEach(x=>x.disabled=true);
+      let saved;
+      try{
+        const result=await api(endpoint,{method:"POST",body:JSON.stringify({key:row?.key||"",revision:row?.revision||0,action,...extra})});
+        if(!active())return;
+        saved=result;
+        filter="";query="";dirty=false;
+        const receipt=action==="campaign"?"Private review saved":labels[result.status]+" saved";
+        await refresh(result.key,receipt+" · Version "+result.revision+". Wix is unchanged.",action==="campaign");
+      }catch(e){
+        if(!saved||!active()||[401,403].includes(e.status))error(e);
+        else{
+          // A confirmed write followed by a failed read must never invite a second write.
+          root.innerHTML=`<div class="dlDesk"><p role="status">Version ${esc(saved.revision)} saved. Reload to see the current review.</p>${button("retry","Reload")}</div>`;
+          root.querySelector('[data-dl="retry"]').onclick=()=>{if(active())open()};
+        }
+      }finally{buttons.forEach(x=>x.disabled=false);busy=false}
+    }
+    async function submit(e){
+      e.preventDefault();
+      const f=new FormData(e.target);
+      const content=Object.fromEntries(["title","category","summary","question"].map(k=>[k,f.get(k).trim()]));
+      for(const k of ["rights","accessible","privacy"])content[k]=f.has(k);
+      content.resources=[...e.target.querySelectorAll("#dl-media fieldset")].map(el=>Object.fromEntries(["kind","label","url","description"].map(k=>[k,el.querySelector(`[name="${k}"]`).value.trim()])));
+      await save(newIdea?"suggestion":"save",{content});
+    }
+    async function act(e){
+      const b=e.target.closest("[data-dl]");if(!b||busy||deciding||!active())return;
+      const [a,k]=b.dataset.dl.split(":");
+      if(a==="wheel"){
+        view=Number(k);
+        get("wheel").innerHTML=wheel();
+        get("wheel").querySelector('[aria-pressed="true"]').focus();
+        return;
+      }
+      if(["up","down","remove","add"].includes(a)){
+        const fs=b.closest("fieldset");
+        if(a==="add"){get("media").insertAdjacentHTML("afterbegin",media({kind:"Video",url:"",label:"",description:""}));get("media").querySelector("select").focus()}
+        if(a==="up"&&fs.previousElementSibling)fs.previousElementSibling.before(fs);
+        if(a==="down"&&fs.nextElementSibling)fs.nextElementSibling.after(fs);
+        if(a==="remove")fs.remove();
+        clearChecks();dirty=true;return;
+      }
+      if(dirty&&!confirm("Discard unsaved edits?"))return;
+      ++intent;dirty=false;
+      try{
+        if(a==="reload")return await refresh(row?.key,"Library refreshed.");
+        if(a==="campaign")return await openCampaign();
+        if(a==="pick"){row=rows.find(r=>r.key===k);mode="read"}
+        else if(["edit","new","suggest"].includes(a)){if(a!=="edit")row=null;newIdea=a==="suggest";mode="edit"}
+        else if(a==="cancel"){mode="read";row=row||rows[0]}
+        else if(a==="history"){const requested=row.key;const r=await currentRead(endpoint+"?key="+encodeURIComponent(requested));if(!r||!active()||requested!==row?.key||mode!=="read"||dirty)return;history=r.history;mode="history"}
+        else if(a==="restore")return await save(a,{previous:Number(k)});
+        else if(["draft","review","ready","archived"].includes(a))return await save(a);
+        draw("",true);
+      }catch(err){error(err)}
+    }
+    try{await refresh()}catch(e){error(e)}
+  }
+  return {open,navigation,allowed};
+})();

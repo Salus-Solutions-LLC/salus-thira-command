@@ -46,7 +46,7 @@ window.SalusHome = (() => {
         ['Research and evidence',['common_operating_picture','material_review','salintel','salintel_domains',
           'personnel_assessments','facility_assessments','mission_map']],
         ['Operations and plans',['salops','salops_preparedness','salops_plan_assembly','analytical_actions','prove']],
-        ['Administration',['security','knowledge_status','demo_environments']]
+        ['Administration',['security','discovery',...(role==='System Administrator'?['public_feeds','programs','security_review']:[]),'knowledge_status','demo_environments']]
       ]
     };
   }
@@ -316,7 +316,8 @@ window.SalusHome = (() => {
   function workChatLinks(result, session) {
     if (!result || !id(session?.tenant_id) || !id(session?.user_id) ||
         result.tenant_id !== session.tenant_id || result.user_id !== session.user_id) return [];
-    if (session.role === 'Program Owner') return projectChatLinks(result.chats);
+    if (session.role === 'Program Owner' || (session.role === 'System Administrator' &&
+        result.project_only === true)) return projectChatLinks(result.chats);
     const links = [];
     for (const [key,label] of chatAreas) {
       const web = key === 'ADVON';
@@ -356,7 +357,7 @@ window.SalusHome = (() => {
         });
         if (!ready() || request!==generation) return;
         const links = workChatLinks(data,session);
-        if (session.role === 'Program Owner') {
+        if (session.role === 'Program Owner' || data.project_only === true) {
           status.textContent = links.length ? 'Open a shared chat with your Salus ChatGPT account.' :
             'Shared chats are unavailable. Check your invitation or contact your Salus administrator.';
         } else {

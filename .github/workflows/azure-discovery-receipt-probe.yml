@@ -1,0 +1,151 @@
+name: SalCAPA read-only Discovery recovery receipt diagnostic
+
+on:
+  push:
+    branches:
+      - development/salcapa-platform
+    paths:
+      - 'deploy/azure/activations/discovery-receipt-probe-dev.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salcapa-discovery-receipt-probe-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo "Protected read-only receipt diagnosis approved."
+
+  diagnose:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify the one read-only diagnostic request
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          jq -e '
+            . == {
+              schema_version: 1,
+              operation: "verify_existing_discovery_receipt_path",
+              prior_recovery_run: 50425619174,
+              prior_receipt_challenge_sha256: "449cb5b8624d61e0e60269f7445b8c9b101667dd27dd20d9321c9fd886860430",
+              approval_record: "SALCAPA-DISCOVERY-RECEIPT-DIAGNOSTIC-20261219",
+              window_start_utc: "2026-12-19T02:45:00Z",
+              window_end_utc: "2026-12-19T03:45:00Z"
+            }
+          ' deploy/azure/activations/discovery-receipt-probe-dev.json >/dev/null
+          now="$(date -u +%s)"
+          test "$now" -ge "$(date -u -d '2026-12-19T02:45:00Z' +%s)"
+          test "$now" -le "$(date -u -d '2026-12-19T03:30:00Z' +%s)"
+
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Diagnose the historical receipt using only the existing workload identity
+        env:
+          EXPECTED_SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          EXPECTED_TENANT: ${{ vars.AZURE_TENANT_ID }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(az account show --query id --output tsv)" = "$EXPECTED_SUBSCRIPTION"
+          test "$(az account show --query tenantId --output tsv)" = "$EXPECTED_TENANT"
+          workspace_name=salcapa-dev-b48224-logs
+          scope="/subscriptions/$EXPECTED_SUBSCRIPTION/resourceGroups/rg-salcapa-dev/providers/Microsoft.OperationalInsights/workspaces/$workspace_name"
+          az rest --method get --url "https://management.azure.com$scope/tables/ContainerAppConsoleLogs?api-version=2022-10-01" \
+            --only-show-errors --output json > "$RUNNER_TEMP/discovery-table.json"
+          jq -e --arg resource "$scope/tables/ContainerAppConsoleLogs" '
+            (.id | ascii_downcase) == ($resource | ascii_downcase) and
+            .properties.plan == "Analytics"
+          ' "$RUNNER_TEMP/discovery-table.json" >/dev/null
+          workspace="$(az monitor log-analytics workspace show --resource-group rg-salcapa-dev \
+            --workspace-name "$workspace_name" --query customerId --output tsv)"
+          [[ "$workspace" =~ ^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$ ]]
+          hash="$(jq -r '.prior_receipt_challenge_sha256' deploy/azure/activations/discovery-receipt-probe-dev.json)"
+          query="$(cat <<KQL
+          ContainerAppConsoleLogs
+          | where TimeGenerated between (datetime(2026-12-19T01:39:00Z) .. datetime(2026-12-19T01:41:00Z))
+          | where ContainerName == 'migration-acceptance'
+          | where Log matches regex "^salus_discovery_recovery_[0-9a-f]{32}=DISCOVERY_TEMPORARY_COPY_SCHEMA_DRAFT_AUDIT_AND_ROLLBACK_PASSED$"
+          | extend Challenge=extract("^(salus_discovery_recovery_[0-9a-f]{32}=)",1,Log)
+          | where hash_sha256(Challenge) == '$hash'
+          | summarize Matches=count(), ExactJob=countif(tostring(column_ifexists("JobName","")) == 'salcapa-dev-b48224-dl-job'), GroupPrefix=countif(ContainerGroupName startswith_cs 'salcapa-dev-b48224-dl-job-')
+          KQL
+          )"
+          jq -n --arg query "$query" '{query:$query,timespan:"2026-12-19T01:39:00Z/2026-12-19T01:41:00Z"}' \
+            > "$RUNNER_TEMP/discovery-diagnostic-query.json"
+          result=not_checked
+          probe() {
+            local name="$1" rc=0 status
+            shift
+            "$@" > "$RUNNER_TEMP/discovery-diagnostic-response.json" 2> "$RUNNER_TEMP/discovery-diagnostic-error.txt" || rc=$?
+            if [ "$rc" != 0 ]; then
+              if [ "$rc" = 124 ]; then status=timeout
+              elif grep -Eiq 'AADSTS|invalid audience|InvalidAuthenticationToken' "$RUNNER_TEMP/discovery-diagnostic-error.txt"; then status=authentication
+              elif grep -Eiq 'Forbidden|InsufficientAccess|AuthorizationFailed|HTTP 403' "$RUNNER_TEMP/discovery-diagnostic-error.txt"; then status=authorization
+              elif grep -Eiq 'BadRequest|SemanticError|SyntaxError|HTTP 400' "$RUNNER_TEMP/discovery-diagnostic-error.txt"; then status=query_rejected
+              else status=service_error
+              fi
+            else
+              status="$(jq -r '
+                def classify:
+                  if .Matches == 1 and .ExactJob == 1 and .GroupPrefix == 1 then "exact_match"
+                  elif .Matches == 1 and .GroupPrefix == 1 then "match_without_job_field"
+                  elif .Matches == 0 then "empty"
+                  elif (.Matches | type) == "number" and .Matches > 1 then "duplicate"
+                  else "unexpected_counts" end;
+                if type == "object" and .error != null then "partial_or_error_response"
+                elif type == "array" and length == 1 then .[0] | classify
+                elif type == "object" and (.tables | type == "array" and length == 1) and
+                    (.tables[0].columns | map(.name)) == ["Matches","ExactJob","GroupPrefix"] and
+                    (.tables[0].rows | type == "array" and length == 1 and (.[0] | length == 3))
+                  then .tables[0].rows[0] | {Matches:.[0],ExactJob:.[1],GroupPrefix:.[2]} | classify
+                elif type == "object" and (.value | type == "array" and length == 1) then .value[0] | classify
+                else "unrecognized_response_shape"
+                end
+              ' "$RUNNER_TEMP/discovery-diagnostic-response.json" 2>/dev/null)" || status=unreadable_json
+              [ -n "$status" ] || status=empty_response
+            fi
+            printf 'DISCOVERY_RECEIPT_PROBE_%s=%s\n' "$name" "$status"
+            result="$status"
+          }
+          published="https://api.loganalytics.azure.com"
+          legacy="https://api.loganalytics.io"
+          request="$RUNNER_TEMP/discovery-diagnostic-query.json"
+          probe REST_CURRENT timeout 45s az rest --method post --resource "$published" \
+            --url "$published/v1/workspaces/$workspace/query" --headers Content-Type=application/json \
+            --body @"$request" --only-show-errors --output json
+          current="$result"
+          probe REST_LEGACY timeout 45s az rest --method post --resource "$legacy" \
+            --url "$legacy/v1/workspaces/$workspace/query" --headers Content-Type=application/json \
+            --body @"$request" --only-show-errors --output json
+          legacy_result="$result"
+          probe CLI timeout 60s az monitor log-analytics query --workspace "$workspace" \
+            --analytics-query "$query" --timespan '2026-12-19T01:39:00Z/2026-12-19T01:41:00Z' \
+            --only-show-errors --output json
+          if [ "$current" = exact_match ] || [ "$legacy_result" = exact_match ] || [ "$result" = exact_match ]; then
+            echo "DISCOVERY_EXISTING_RECEIPT_PATH_PROVEN"
+          else
+            echo "::error::The existing receipt could not be read by the runner through an exact query path." >&2
+            exit 1
+          fi

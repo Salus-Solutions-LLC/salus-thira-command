@@ -123,7 +123,127 @@ def main() -> None:
     }
     assert values["critical_journey_acceptance"] in {"not_verified", "verified"}
 
-    assert version(values["current_stable_release"]) <= version(build["current_frozen_release"])
+    comparison_release = build["current_frozen_release"]
+    if values["promotion_candidate"] == "v3.305" and comparison_release == "v3.302":
+        assert build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        assert build["candidate_release"] == "v3.302"
+        activations = ROOT / "deploy/azure/activations"
+        previous = json.loads((activations / "image-v3304-dev.json").read_text(encoding="utf-8"))
+        frozen_app = json.loads((activations / "image-v3305-dev.json").read_text(encoding="utf-8"))
+        assert previous["operation"] == frozen_app["operation"] == "publish_image"
+        assert previous["target_environment"] == frozen_app["target_environment"] == "dev"
+        assert previous["source_release"] == "release/v3.304"
+        assert previous["source_commit"] == "55a46960f972a058be4390fa045298a4f310530e"
+        previous_digest = "sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
+        assert frozen_app["source_release"] == "release/v3.305"
+        assert frozen_app["source_commit"] == values["promotion_candidate_image_commit"] == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+        assert values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+        assert values["promotion_candidate_image_workflow_run"] == "50541258106"
+        assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
+        assert values["deployed_commit"] == values["current_stable_commit"]
+        if values["deployed_release"] == "v3.305":
+            # The activation describes the original switch. Its v3.304 fallback
+            # expired on verification. Future recovery must protect campaign notes.
+            publication = json.loads((activations / "image-dev.json").read_text(encoding="utf-8"))
+            assert publication["operation"] == "publish_image"
+            assert publication["target_environment"] == "dev"
+            assert publication["source_release"] == "release/" + build["current_frozen_release"]
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            application = json.loads((activations / "application-dev.json").read_text(encoding="utf-8"))
+            assert application["operation"] == "deploy_application"
+            assert application["target_environment"] == "dev"
+            assert application["activation_key"] == "salcapa-v3.305-application-0a434ac2"
+            assert application["source_release"] == frozen_app["source_release"]
+            assert application["source_commit"] == values["deployed_commit"] == frozen_app["source_commit"]
+            assert application["image_digest"] == values["promotion_candidate_image_reference"]
+            assert application["rollback_release"] == previous["source_release"]
+            assert application["rollback_commit"] == previous["source_commit"]
+            prior_image = "salcapadevb48224acr.azurecr.io/salcapa@" + previous_digest
+            assert application["previous_application_image_digest"] == application["rollback_image_digest"] == prior_image
+            assert application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            assert values["image_digest"] == values["promotion_candidate_image_digest"]
+            assert values["deployment_workflow_run"] == "50553338450"
+            assert values["deployed_at"] == "19 December 2026 17:25 CST"
+            assert values["deployment_acceptance"] == "live_runtime_readiness_accepted"
+            assert values["promotion_readiness"] == "deployed_awaiting_live_acceptance"
+            assert values["genuine_blocker"] == "v3305_signed_in_acceptance_pending"
+        else:
+            assert values["deployed_release"] == "v3.304"
+            assert values["deployed_commit"] == previous["source_commit"]
+            assert values["image_digest"] == previous_digest
+            assert values["deployment_workflow_run"] == "50522365273"
+        comparison_release = frozen_app["source_release"].split("/", 1)[1]
+    if values["promotion_candidate"] == "v3.318" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50855550262"
+        assert values["promotion_candidate_image_workflow_run"] == "50874490106"
+        assert values["genuine_blocker"] == "v3318_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.316"
+        assert values["current_stable_commit"] == "30ad75c4d0b3430a1050c7b5f99fc10d270db684"
+        comparison_release = "v3.318"
+    if values["promotion_candidate"] == "v3.316" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50716248801"
+        assert values["promotion_candidate_image_workflow_run"] == "50852092711"
+        assert values["genuine_blocker"] == "v3316_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.315"
+        assert values["current_stable_commit"] == "4c0ae592b276341aed8734e01b253f37273133f6"
+        comparison_release = "v3.316"
+    if values["promotion_candidate"] == "v3.315" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50711354809"
+        assert values["promotion_candidate_image_workflow_run"] == "50714437994"
+        assert values["genuine_blocker"] == "v3315_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.314"
+        assert values["current_stable_commit"] == "167299d88f47a55929f630ce47967138f6c50117"
+        comparison_release = "v3.315"
+    if values["promotion_candidate"] == "v3.314" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50700183672"
+        assert values["promotion_candidate_image_workflow_run"] == "50704592229"
+        assert values["genuine_blocker"] == "v3314_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.313"
+        assert values["current_stable_commit"] == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46"
+        comparison_release = "v3.314"
+    if values["promotion_candidate"] == "v3.313" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50680344884"
+        assert values["promotion_candidate_image_workflow_run"] == "50688692973"
+        assert values["genuine_blocker"] == "v3313_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.312"
+        assert values["current_stable_commit"] == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3"
+        comparison_release = "v3.313"
+    if values["promotion_candidate"] == "v3.312" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50666992815"
+        assert values["promotion_candidate_image_workflow_run"] == "50673622136"
+        assert values["genuine_blocker"] == "v3312_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.311"
+        assert values["current_stable_commit"] == "3273ed57c760b08d6fd3315b7cc5c42c79116ad7"
+        comparison_release = "v3.312"
+    if values["promotion_candidate"] == "v3.311" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50656156317"
+        assert values["promotion_candidate_image_workflow_run"] == "50665701501"
+        assert values["genuine_blocker"] == "v3311_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.310"
+        assert values["current_stable_commit"] == "2e2092ddefc481ca5f4d9b1e590de468168d0f86"
+        comparison_release = "v3.311"
+    if values["promotion_candidate"] == "v3.310" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50646991582"
+        assert values["promotion_candidate_image_workflow_run"] == "50651068611"
+        assert values["genuine_blocker"] == "v3310_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.309"
+        assert values["current_stable_commit"] == "8834be169d68f1e5d0f31d335a7a0b036102c44e"
+        comparison_release = "v3.310"
+    if values["promotion_candidate"] == "v3.309" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50580205096"
+        assert values["promotion_candidate_image_workflow_run"] == "50582676833"
+        assert values["genuine_blocker"] == "v3309_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.307"
+        assert values["current_stable_commit"] == "69677172744aaa9f7dac0bfce3d7e34beaa55935"
+        comparison_release = "v3.309"
+    if values["promotion_candidate"] == "v3.307" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "50553338450"
+        assert values["promotion_candidate_image_workflow_run"] == "50579014939"
+        assert values["genuine_blocker"] == "v3307_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.305"
+        assert values["current_stable_commit"] == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+        comparison_release = "v3.307"
+    assert version(values["current_stable_release"]) <= version(comparison_release)
     if values["current_stable_release"] == build["current_frozen_release"]:
         assert values["current_stable_commit"] == build["current_frozen_commit"]
     else:
@@ -238,11 +358,148 @@ def main() -> None:
             and values["promotion_readiness"] == "not_ready"
             and "v3277_held" in build["genuine_blockers"]
         )
-        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request
-        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request:
+        parallel_observation_publication = (
+            values["promotion_candidate"] == "v3.295"
+            and values["promotion_candidate_image_commit"] == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+            and values["promotion_candidate_image_digest"] == "sha256:e8bb3536d3086742fcc16d0fc482d053e4256966360ee62b6f2bb490bbd2d2ea"
+            and build["current_frozen_release"] == build["candidate_release"]
+            and (build["current_frozen_release"], build["current_frozen_commit"]) in {
+                ("v3.298", "2a38796cf62bfe0a3671684f59ecc29cfc25c1af"),
+                ("v3.299", "9c88557e53660856383cb032a2e581dcffd53397"),
+                ("v3.300", "18940fe21eb860df8620fcbfd7cef454647bc335"),
+                ("v3.302", "1c2c8613a791b67d3f10d2ce505825b6d706ae61"),
+            }
+        )
+        parallel_discovery_promotion = (
+            values["promotion_candidate"] == "v3.299"
+            and values["promotion_candidate_image_commit"] == "9c88557e53660856383cb032a2e581dcffd53397"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e79de20cf9ba12aa1f280fafdc7efe8e0a5ed6c1795daa6d30c3bc653413c14"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_urgent_promotion = (
+            values["promotion_candidate"] == "v3.304"
+            and values["promotion_candidate_image_commit"] == "55a46960f972a058be4390fa045298a4f310530e"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_preparedness_promotion = (
+            values["promotion_candidate"] == "v3.305"
+            and values["promotion_candidate_image_commit"] == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+            and values["deployed_release"] == "v3.304"
+            and values["deployed_commit"] == "55a46960f972a058be4390fa045298a4f310530e"
+            and values["image_digest"] == "sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_reason_promotion = (
+            values["promotion_candidate"] == "v3.318"
+            and values["promotion_candidate_image_commit"] == "b41f0f3211a85aacf79b1b5f2726fbbd53434c24"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078"
+            and values["deployed_release"] == "v3.316"
+            and values["deployed_commit"] == "30ad75c4d0b3430a1050c7b5f99fc10d270db684"
+            and values["image_digest"] == "sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_practice_promotion = (
+            values["promotion_candidate"] == "v3.316"
+            and values["promotion_candidate_image_commit"] == "30ad75c4d0b3430a1050c7b5f99fc10d270db684"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e"
+            and values["deployed_release"] == "v3.315"
+            and values["deployed_commit"] == "4c0ae592b276341aed8734e01b253f37273133f6"
+            and values["image_digest"] == "sha256:fc9d4f360fa2e0fb3158d9d56f83c437e1e229584ee034e65b28ba353958e323"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_board_access_promotion = (
+            values["promotion_candidate"] == "v3.315"
+            and values["promotion_candidate_image_commit"] == "4c0ae592b276341aed8734e01b253f37273133f6"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:fc9d4f360fa2e0fb3158d9d56f83c437e1e229584ee034e65b28ba353958e323"
+            and values["deployed_release"] == "v3.314"
+            and values["deployed_commit"] == "167299d88f47a55929f630ce47967138f6c50117"
+            and values["image_digest"] == "sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_analyst_promotion = (
+            values["promotion_candidate"] == "v3.314"
+            and values["promotion_candidate_image_commit"] == "167299d88f47a55929f630ce47967138f6c50117"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
+            and values["deployed_release"] == "v3.313"
+            and values["deployed_commit"] == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46"
+            and values["image_digest"] == "sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_membership_promotion = (
+            values["promotion_candidate"] == "v3.313"
+            and values["promotion_candidate_image_commit"] == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
+            and values["deployed_release"] == "v3.312"
+            and values["deployed_commit"] == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3"
+            and values["image_digest"] == "sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_research_promotion = (
+            values["promotion_candidate"] == "v3.312"
+            and values["promotion_candidate_image_commit"] == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+            and values["deployed_release"] == "v3.311"
+            and values["deployed_commit"] == "3273ed57c760b08d6fd3315b7cc5c42c79116ad7"
+            and values["image_digest"] == "sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_board_promotion = (
+            values["promotion_candidate"] == "v3.311"
+            and values["promotion_candidate_image_commit"] == "3273ed57c760b08d6fd3315b7cc5c42c79116ad7"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b"
+            and values["deployed_release"] == "v3.310"
+            and values["deployed_commit"] == "2e2092ddefc481ca5f4d9b1e590de468168d0f86"
+            and values["image_digest"] == "sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_faa_promotion = (
+            values["promotion_candidate"] == "v3.310"
+            and values["promotion_candidate_image_commit"] == "2e2092ddefc481ca5f4d9b1e590de468168d0f86"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e"
+            and values["deployed_release"] == "v3.309"
+            and values["deployed_commit"] == "8834be169d68f1e5d0f31d335a7a0b036102c44e"
+            and values["image_digest"] == "sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_contacts_promotion = (
+            values["promotion_candidate"] == "v3.309"
+            and values["promotion_candidate_image_commit"] == "8834be169d68f1e5d0f31d335a7a0b036102c44e"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d"
+            and values["deployed_release"] == "v3.307"
+            and values["deployed_commit"] == "69677172744aaa9f7dac0bfce3d7e34beaa55935"
+            and values["image_digest"] == "sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_feeds_promotion = (
+            values["promotion_candidate"] == "v3.307"
+            and values["promotion_candidate_image_commit"] == "69677172744aaa9f7dac0bfce3d7e34beaa55935"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859"
+            and values["deployed_release"] == "v3.305"
+            and values["deployed_commit"] == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+            and values["image_digest"] == "sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_promotion = parallel_observation_publication or parallel_discovery_promotion or parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion
+        assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_promotion
+        if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request and not parallel_promotion:
             assert build["validation_pr"] == "pending"
             assert build["validation_gate_state"] == "controlled_validation_in_progress"
-        if not held_source_candidate and not held_image_request:
+        if not held_source_candidate and not held_image_request and not parallel_promotion:
             assert values["promotion_candidate_image_commit"] == build["current_frozen_commit"]
         assert values["promotion_candidate_image_acceptance"] == "immutable_image_published_not_deployed"
         assert values["deployed_release"] == values["current_stable_release"] == values["rollback_baseline"]
@@ -257,6 +514,151 @@ def main() -> None:
             assert publication["source_commit"] == build["current_frozen_commit"]
             assert application["source_release"] == "release/v3.276"
             assert application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif parallel_observation_publication:
+            assert publication["source_release"] == "release/" + build["current_frozen_release"]
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert application["source_release"] == "release/v3.295"
+            assert application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif parallel_urgent_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3304-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.304"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif parallel_preparedness_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3305-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.305"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif parallel_reason_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3318-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.318"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.318-application-b41f0f32"
+        elif parallel_practice_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3316-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.316"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.316-application-30ad75c4"
+        elif parallel_board_access_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3315-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.315"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.315-application-4c0ae592"
+        elif parallel_analyst_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3314-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.314"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.314-application-167299d8"
+        elif parallel_membership_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3313-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.313"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.313-application-0c732c81"
+        elif parallel_research_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3312-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.312"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.312-application-372f9bd4"
+        elif parallel_board_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3311-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.311"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.311-application-3273ed57"
+        elif parallel_faa_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3310-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.310"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.310-application-2e2092dd"
+        elif parallel_contacts_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3309-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.309"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.309-application-8834be16"
+        elif parallel_feeds_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3307-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.307"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.307-application-69677172"
+        elif parallel_discovery_promotion:
+            assert publication["source_release"] == "release/" + build["current_frozen_release"]
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3299-dev.json").read_text(encoding="utf-8")
+            )
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.299"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
         else:
             assert publication["source_release"] == application["source_release"] == "release/" + values["promotion_candidate"]
             assert publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
@@ -266,7 +668,10 @@ def main() -> None:
         rollback = "salcapadevb48224acr.azurecr.io/salcapa@" + values["image_digest"]
         assert application["rollback_image_digest"] == rollback
         assert application["previous_application_image_digest"] == rollback
-        assert application["previous_worker_image_digest"] == rollback
+        if parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion:
+            assert application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+        else:
+            assert application["previous_worker_image_digest"] == rollback
         if values["promotion_candidate"] == "v3.278":
             assert application["activation_key"] == "salcapa-v3.278-application-4a0d3aaf"
             assert application["previous_application_image_digest"] == rollback

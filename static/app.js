@@ -13,8 +13,8 @@ let workspaceState=null;
 let copDecisionRequests=[];
 let copDecisionSources=[];
 const PRODUCT_TERMS=window.SalusProductTerms||{salcapa:{name:'SalCAPA™'},salintel:{name:'SalINTEL™'},salthira:{name:'SalTHIRA™'},salops:{name:'SalOPS™'}};
-const viewTitles={research_planning:'Research & Planning',overview:`${PRODUCT_TERMS.salcapa.name} Overview`,dashboard:`${PRODUCT_TERMS.salcapa.name} Command Center`,common_operating_picture:`${PRODUCT_TERMS.salcapa.name} Common Operating Picture`,salintel:`${PRODUCT_TERMS.salintel.name} Intelligence Overview`,salintel_domains:`${PRODUCT_TERMS.salintel.name} Type of Investigation`,assessments:`${PRODUCT_TERMS.salthira.name} Risk Assessments`,salthira:`${PRODUCT_TERMS.salthira.name} Risk Assessments`,salops:`${PRODUCT_TERMS.salops.name} Operations & Requests`,reports:`${PRODUCT_TERMS.salcapa.name} Reports`,level1a_staff:'Level 1A report work',shared_web_links:'Shared Web Links'};
-const subtitles={overview:'See the situation, coordinate the work, and know what happens next.',dashboard:'Coordinate decisions, assignments, approvals, and action.',common_operating_picture:'See what is happening, what matters, and what has changed.',risk:'Calculated risk remains intact while accountable professional judgment is recorded separately.',priorities:'Transparent improvement ranking across consequence reduction, mission benefit, feasibility, sustainability, compliance, staffing, cost, and time.',reassessment:'Event-driven reassessment triggers from intelligence, incidents, exercises, changes, and completed improvements.',assessments:'Controlled workspaces for each THIRA engagement.',threats:'Evidence-based threats and hazards, screened and traceable.',scenarios:'Credible operating conditions, consequences, assumptions, and decisions.',capabilities:'Required outcomes measured against demonstrated performance.',evidence:'Controlled evidence with verification, validity, lifecycle review, and stale-evidence reassessment.',gaps:'Required capability versus demonstrated capability.',improvements:'Competing improvement alternatives, costs, and expected benefit.',decisions:'Approve, defer, reject, transfer, monitor, or accept risk.',accepted_risks:'Accepted risk remains active, owned, reviewable, and traceable until formally closed or superseded.',implementation:'Track approved actions through completion, evidence-based validation, and closure.',reports:'Executive reports preserved from authoritative assessment records.',trace:'Trace each finding from mission through decision.',attachments:'Controlled evidence attachments with file integrity hashes.',governance:'Workflow transitions, scope-change approvals, assessment versions, and revision history.',audit:'Governed activity and version history.',backups:'Integrity-verified backup packages, recovery controls, and restore safeguards.',security:'Operational readiness, security events, identity, storage, and protection controls.',shared_web_links:'Shared website addresses and descriptions for Salus personnel.',salintel_domains:'Investigate, qualify, and govern knowledge across SalINTEL domains.',configuration:'Industry profiles, assessment weighting, and role-aware access.'};
+const viewTitles={public_feeds:'Public connections',programs:'Programs & newsletters',discovery:'Discovery Library',security_review:'Security & LLM review',research_planning:'Research & Planning',overview:`${PRODUCT_TERMS.salcapa.name} Overview`,dashboard:`${PRODUCT_TERMS.salcapa.name} Command Center`,common_operating_picture:`${PRODUCT_TERMS.salcapa.name} Common Operating Picture`,salintel:`${PRODUCT_TERMS.salintel.name} Intelligence Overview`,salintel_domains:`${PRODUCT_TERMS.salintel.name} Type of Investigation`,assessments:`${PRODUCT_TERMS.salthira.name} Risk Assessments`,salthira:`${PRODUCT_TERMS.salthira.name} Risk Assessments`,salops:`${PRODUCT_TERMS.salops.name} Operations & Requests`,reports:`${PRODUCT_TERMS.salcapa.name} Reports`,level1a_staff:'Level 1A report work',shared_web_links:'Shared Web Links'};
+const subtitles={programs:'Plan events, review ideas and prepare unsent editions.',discovery:'Prepare public topics and manage private revisions.',security_review:'Review safeguards, evidence and decisions for paid staff guidance.',overview:'See the situation, coordinate the work, and know what happens next.',dashboard:'Coordinate decisions, assignments, approvals, and action.',common_operating_picture:'See what is happening, what matters, and what has changed.',risk:'Calculated risk remains intact while accountable professional judgment is recorded separately.',priorities:'Transparent improvement ranking across consequence reduction, mission benefit, feasibility, sustainability, compliance, staffing, cost, and time.',reassessment:'Event-driven reassessment triggers from intelligence, incidents, exercises, changes, and completed improvements.',assessments:'Controlled workspaces for each THIRA engagement.',threats:'Evidence-based threats and hazards, screened and traceable.',scenarios:'Credible operating conditions, consequences, assumptions, and decisions.',capabilities:'Required outcomes measured against demonstrated performance.',evidence:'Controlled evidence with verification, validity, lifecycle review, and stale-evidence reassessment.',gaps:'Required capability versus demonstrated capability.',improvements:'Competing improvement alternatives, costs, and expected benefit.',decisions:'Approve, defer, reject, transfer, monitor, or accept risk.',accepted_risks:'Accepted risk remains active, owned, reviewable, and traceable until formally closed or superseded.',implementation:'Track approved actions through completion, evidence-based validation, and closure.',reports:'Executive reports preserved from authoritative assessment records.',trace:'Trace each finding from mission through decision.',attachments:'Controlled evidence attachments with file integrity hashes.',governance:'Workflow transitions, scope-change approvals, assessment versions, and revision history.',audit:'Governed activity and version history.',backups:'Integrity-verified backup packages, recovery controls, and restore safeguards.',security:'Operational readiness, security events, identity, storage, and protection controls.',shared_web_links:'Shared website addresses and descriptions for Salus personnel.',salintel_domains:'Investigate, qualify, and govern knowledge across SalINTEL domains.',configuration:'Industry profiles, assessment weighting, and role-aware access.'};
 
 function authHeaders(){return ['session','oidc'].includes(systemMode.auth_mode)?{}:{'X-Salus-Role':currentRole,'X-Salus-User':currentUser,'X-Salus-Tenant':'1'}}
 async function api(url,opts={}){const r=await fetch(url,{headers:{'Content-Type':'application/json',...authHeaders(),...(opts.headers||{})},...opts}); if(!r.ok) throw Object.assign(new Error(await r.text()),{status:r.status}); return r.json();}
@@ -25,8 +25,13 @@ function fmtMoney(v){return new Intl.NumberFormat('en-US',{style:'currency',curr
 function fmtPackageDate(value){if(!value)return 'set in the written scope';const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);if(!match)return String(value);return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3]))));}
 function badge(v){return `<span class="badge ${String(v||'').toLowerCase()}">${esc(v)}</span>`}
 function setView(v){
+  window.SalusFeeds?.clear();
+  if(currentView==='programs')window.SalusPrograms?.clear();
+  closePublicMaps();
+  window.SalusReview?.clear();
   dismissObservationReview();
   currentView=v;
+  globalThis.SalusBoardAlert?.view(v);
   if(v!=='overview')$('#content').innerHTML='<p class="home-message" role="status">Loading…</p>';
   const buttons=[...document.querySelectorAll('#nav button')];
   buttons.forEach(b=>b.classList.toggle('active',b.dataset.view===v));
@@ -36,7 +41,7 @@ function setView(v){
   $('#page-title').textContent=viewTitles[v]||v.replace(/\b\w/g,c=>c.toUpperCase());
   $('#page-subtitle').textContent=subtitles[v]||'';
   SalusHome.changed(v);
-  render();
+  return render();
 }
 [...document.querySelectorAll('#nav button')].forEach(b=>b.onclick=()=>setView(b.dataset.view));
 function isProtectedMember(){return workspaceState?.experience==='Protected Member';}
@@ -62,6 +67,14 @@ function applyWorkspaceNavigation(){
   document.querySelectorAll('#nav [data-salus-only="true"]').forEach(item=>{ item.hidden=protectedMember; });
   const adminOnly= !protectedMember && currentRole==='System Administrator';
   document.querySelectorAll('#nav [data-admin-only="true"]').forEach(item=>{ item.hidden=!adminOnly; item.style.display=adminOnly?'':'none'; });
+  window.SalusDiscovery?.navigation();
+  window.SalusPrograms?.navigation();
+  window.SalusFeeds?.navigation();
+  if(window.SalusReview) SalusReview.nav();
+  else {
+    const review=document.querySelector('#nav [data-view="security_review"]');
+    if(review){review.hidden=true;review.style.display='none';}
+  }
   const level1aButton=document.querySelector('#nav [data-view="level1a"]');
   if(level1aButton){
     const available=protectedMember&&(systemMode.level1a_draft_available||systemMode.level1a_purchase_available);
@@ -70,13 +83,82 @@ function applyWorkspaceNavigation(){
   }
 }
 
-async function render(){syncStaffResearchNavigation();if(currentView==='research_planning')return staffResearch();if(currentView==='level1a')return level1aView();try{if(currentView==='level1a_staff') return level1aStaffView(); if(currentView==='overview') return overview(); if(currentView==='dashboard'||currentView==='common_operating_picture') return dashboard(); if(currentView==='salintel') return salintel(); if(currentView==='salintel_domains') return salintelDomains(); if(currentView==='salops') return salops(); if(currentView==='salthira') return entityView('assessments'); if(currentView==='risk') return riskAnalytics(); if(currentView==='priorities') return prioritization(); if(currentView==='reassessment') return entityView('reassessment_triggers'); if(currentView==='trace') return trace(); if(currentView==='attachments') return attachments(); if(currentView==='governance') return governance(); if(currentView==='audit') return audit(); if(currentView==='backups') return backups(); if(currentView==='security') return securityReadiness(); if(currentView==='shared_web_links') return sharedWebLinks(); if(currentView==='implementation') return implementation(); if(currentView==='reports') return reports(); if(currentView==='configuration') return configuration(); return entityView(currentView);}catch(e){$('#content').innerHTML=`<div class="notice"><strong>Error</strong><br>${esc(e.message)}</div>`}}
+async function render(){syncStaffResearchNavigation();if(currentView==='public_feeds')return window.SalusFeeds?.allowed()?SalusFeeds.open():setView('overview');if(currentView==='programs')return window.SalusPrograms?.allowed()?SalusPrograms.open():setView('overview');if(currentView==='discovery')return SalusDiscovery.open();if(currentView==='security_review')return window.SalusReview?SalusReview.open():setView('overview');if(currentView==='research_planning')return staffResearch();if(currentView==='level1a')return level1aView();try{if(currentView==='level1a_staff') return level1aStaffView(); if(currentView==='overview') return overview(); if(currentView==='dashboard'||currentView==='common_operating_picture') return dashboard(); if(currentView==='salintel') return salintel(); if(currentView==='salintel_domains') return salintelDomains(); if(currentView==='salops') return salops(); if(currentView==='salthira') return entityView('assessments'); if(currentView==='risk') return riskAnalytics(); if(currentView==='priorities') return prioritization(); if(currentView==='reassessment') return entityView('reassessment_triggers'); if(currentView==='trace') return trace(); if(currentView==='attachments') return attachments(); if(currentView==='governance') return governance(); if(currentView==='audit') return audit(); if(currentView==='backups') return backups(); if(currentView==='security') return securityReadiness(); if(currentView==='shared_web_links') return sharedWebLinks(); if(currentView==='implementation') return implementation(); if(currentView==='reports') return reports(); if(currentView==='configuration') return configuration(); return entityView(currentView);}catch(e){$('#content').innerHTML=`<div class="notice"><strong>Error</strong><br>${esc(e.message)}</div>`}}
 
 async function overview(){
   return SalusHome.renderHome(`<p><strong>Recommended next step:</strong> Open the item shown above. Review the details before taking action.</p>
     <p><strong>Understand the Situation</strong> shows updates and the evidence behind them.</p>
     <p><strong>Coordinate the Work</strong> brings conversations and decisions together. Authorized people retain decision, approval, and operational authority.</p>`);
 }
+
+// Public references are optional. The external SDK runs only on a separate,
+// approved viewer origin. Empty until the governed deployment supplies one.
+const copViewerOrigin = '';
+let disposePublicMaps = null;
+let publicMapsModule = null;
+
+function closePublicMaps(){
+  const dispose = disposePublicMaps;
+  disposePublicMaps = null;
+  if(dispose) dispose();
+}
+
+function configurePublicMaps(content, workspace, session){
+  const permitted = () => Boolean(
+    currentView === 'common_operating_picture' &&
+    workspaceState === workspace && session && accessState === session &&
+    workspace.experience === 'Salus Personnel' && currentRole !== 'Auditor' &&
+    workspace.role === currentRole && session.role === currentRole &&
+    workspace.user === currentUser && session.user === currentUser &&
+    session.auth_mode === systemMode.auth_mode &&
+    ['oidc','session'].includes(systemMode.auth_mode)
+  );
+  if(!permitted()) return;
+  const hero = content.querySelector('.cop-hero');
+  if(!hero) return;
+  const panel = document.createElement('details');
+  panel.className = 'card progressive-panel';
+  panel.innerHTML = '<summary>Public maps · Google Earth, Street View and Esri</summary><p class="subtle">Choose a public city center. Leave private locations, routes and member details out of this tool.</p><div role="status"></div><div class="cop-public-map"></div>';
+  hero.after(panel);
+  const message = panel.querySelector('[role=status]');
+  const host = panel.querySelector('.cop-public-map');
+  let desk, check, request = 0;
+  function allowed(){return permitted() && panel.isConnected && panel.open}
+  function reset(){
+    ++request;
+    clearInterval(check);
+    if(desk) desk.destroy();
+    desk = null;
+    message.textContent = '';
+  }
+  disposePublicMaps = () => {reset();panel.remove()};
+  panel.ontoggle = async () => {
+    reset();
+    if(!allowed()) return;
+    const opening = request;
+    message.textContent = 'Opening public maps…';
+    try{
+      if(!publicMapsModule) publicMapsModule = new Promise((resolve,reject)=>{
+        const library = document.createElement('script');
+        library.src = '/static/cop-public-maps.js';
+        library.onload = () => window.SalusCopPublicMaps ? resolve(window.SalusCopPublicMaps) : reject();
+        library.onerror = () => reject();
+        document.head.append(library);
+      }).catch(error=>{publicMapsModule=null;throw error});
+      const maps = await publicMapsModule;
+      if(opening !== request || !allowed()) return;
+      message.textContent = '';
+      desk = maps.mount(host,{authorized:allowed,viewerOrigin:copViewerOrigin});
+      check = setInterval(()=>{
+        if(!allowed()){reset();panel.remove()}
+      },1000);
+    }catch{
+      if(opening === request && allowed())
+        message.textContent = 'Public maps are unavailable. Close and reopen this section to retry.';
+    }
+  };
+}
+window.addEventListener('pagehide',closePublicMaps);
 
 async function dashboard(){
   const view=currentView, session=accessState;
@@ -120,7 +202,10 @@ async function dashboard(){
     <section class="page-section"><div class="stage-heading"><span>2</span><div><h2>Current Work</h2><p>Open coordination, ownership, messages, and next steps.</p></div></div>${coordinateForm}<div class="thread-grid">${threadCards||'<div class="card subtle">No coordination work is open.</div>'}</div></section>
     <section class="workspace-handoff"><div><h2>Need the facts behind the work?</h2><p>${isProtectedMember()?'Open Updates and results for the latest assessment details.':'Return to the Common Operating Picture to see what is happening and why it matters.'}</p></div><button class="action-link" onclick="setView('common_operating_picture')">View the situation &gt;</button></section>`;
 
+  closePublicMaps();
   $('#content').innerHTML=isCop?situation:command;
+  if(isCop && window.SalusFeeds?.allowed()) void window.SalusFeeds.cop();
+  if(isCop && salus) configurePublicMaps($('#content'),w,session);
   if (isCop && isProtectedMember()) {
     // Keep the final destination useful before and after a release. No issue action.
     const released = see.deliverables.filter(x=>x.status==='Released');
@@ -303,33 +388,77 @@ async function entityView(key){
           const intakePanel=document.createElement('div'); intakePanel.className='card'; intakePanel.style.marginTop='16px';
           $('#content').appendChild(intakePanel);
           try{
-            const intake=await api(`/api/assessments/${activeAssessmentId}/package-intake`);
+            const requestAssessment=activeAssessmentId;
+            const intakePath=`/api/assessments/${requestAssessment}/package-intake`;
+            const intake=await api(intakePath);
+            if(requestAssessment!==activeAssessmentId||!intakePanel.isConnected)return;
             intakePanel.innerHTML=`<h2>Your Level 1 records request</h2><p>Salus has selected only the items needed for your agreed scope. An existing equivalent or short description is fine. If you do not have an item, tell us below. Do not enter personal directories, passwords, medical records or sensitive plans here.</p>${intake.items.length?intake.items.map(item=>`<section class="notice" style="margin-bottom:12px"><h3>${esc(item.title)}</h3><p><strong>Why:</strong> ${esc(item.decision_use)}<br><strong>Requested:</strong> ${esc(item.requested_form)}<br><strong>Equivalent:</strong> ${esc(item.acceptable_equivalent)}<br><strong>Status:</strong> <span id="intake-status-${Number(item.id)}">${esc(item.status)}</span></p><div class="row-actions">${['Not held','Not known','Prefer to discuss'].map(status=>`<button class="btn secondary" type="button" data-intake-id="${Number(item.id)}" data-intake-status="${esc(status)}">${esc(status)}</button>`).join('')}</div></section>`).join(''):'<p>Salus has not selected any records for this scope yet.</p>'}<p class="subtle">For sensitive records or annexes, ask Salus for a separate protected handling route.</p>`;
             intake.items.forEach(item=>{
               const section=intakePanel.querySelector(`#intake-status-${Number(item.id)}`)?.closest('section');
               if(!section)return;
-              const files=intake.uploads.filter(upload=>Number(upload.intake_request_id)===Number(item.id));
+              const forItem=file=>file.intake_request_id===item.id;
               const form=document.createElement('form');
               form.innerHTML=`<label>Send this requested record (PDF, Office document, CSV, text or image; up to 25 MB each, five per item)<input type="file" name="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.png,.jpg,.jpeg" required></label><button class="btn secondary" type="submit">Upload file</button><div role="status" aria-live="polite"></div>`;
               const list=document.createElement('div');
-              list.innerHTML=files.map(upload=>`<p><a href="/api/package-intake-files/${Number(upload.id)}/download">${esc(upload.original_name)}</a> — received</p>`).join('');
-              section.append(form,list);
+              list.style.overflowWrap='anywhere';
+              const refresh=document.createElement('button');
+              refresh.type='button';refresh.className='btn secondary';
+              refresh.textContent='Check file status';
+              const status=form.querySelector('[role="status"]'),button=form.querySelector('button');
+              const current=()=>requestAssessment===activeAssessmentId&&section.isConnected;
+              function displayFiles(data){
+                const row=data.items.find(entry=>entry.id===item.id);
+                if(!row||data.quote_id!==intake.quote_id)throw new Error('Records request changed');
+                const files=data.uploads.filter(forItem);
+                const waiting=data.pending_uploads.filter(forItem);
+                list.replaceChildren();
+                function addFile(file,cleared){
+                  const line=document.createElement('p');
+                  if(cleared&&file.scan_status==='Clean'&&Number.isSafeInteger(file.id)&&file.id>0){
+                    const link=document.createElement('a');
+                    link.href=`/api/package-intake-files/${file.id}/download`;
+                    link.textContent=file.original_name;
+                    line.append(link,' — security scan cleared');
+                  }else{
+                    line.textContent=file.original_name+(file.status==='Pending'?' — security scan pending. Do not resend.':' — on hold. Contact Salus before sending again.');
+                  }
+                  list.append(line);
+                }
+                files.forEach(file=>addFile(file,true));
+                waiting.forEach(file=>addFile(file,false));
+                section.querySelector(`#intake-status-${Number(item.id)}`).textContent=row.status;
+              }
+              section.append(form,list,refresh);
+              displayFiles(intake);
+              async function checkFiles(){
+                list.replaceChildren();
+                const data=await api(intakePath);
+                if(current())displayFiles(data);
+              }
+              refresh.onclick=async()=>{
+                if(!current()||button.disabled)return;
+                button.disabled=refresh.disabled=true;
+                try{await checkFiles();status.textContent='File status updated.';}
+                catch{status.textContent='Status unavailable. Check with Salus before sending again.';}
+                finally{button.disabled=refresh.disabled=false;}
+              };
               form.onsubmit=async event=>{
-                event.preventDefault();const button=form.querySelector('button'),status=form.querySelector('[role="status"]');
+                event.preventDefault();
+                if(!current()||button.disabled)return;
                 const selected=form.elements.namedItem('file').files?.[0];if(!selected)return;
-                button.disabled=true;status.textContent='Checking and saving the file…';
+                button.disabled=refresh.disabled=true;
+                status.textContent='Sending file for screening…';
                 try{
                   const body=new FormData();body.append('file',selected);
-                  const response=await fetch(`/api/assessments/${activeAssessmentId}/package-intake/${Number(item.id)}/files`,{method:'POST',headers:authHeaders(),body});
-                  if(!response.ok)throw new Error('Upload failed');
-                  const saved=await response.json();
-                  intakePanel.querySelector(`#intake-status-${Number(item.id)}`).textContent='Provided';
-                  if(!list.querySelector(`a[href="/api/package-intake-files/${Number(saved.id)}/download"]`)){
-                    list.insertAdjacentHTML('beforeend',`<p><a href="/api/package-intake-files/${Number(saved.id)}/download">${esc(saved.original_name)}</a> — received</p>`);
-                  }
-                  form.reset();status.textContent='File received. Salus will review its relevance and handling.';
-                }catch(error){status.textContent='The file was not saved. Check its type and size, or contact Salus for protected handling.';}
-                finally{button.disabled=false;}
+                  const response=await fetch(`${intakePath}/${Number(item.id)}/files`,{method:'POST',headers:authHeaders(),body});
+                  if(!response.ok)throw new Error('Upload unconfirmed');
+                  // Pending scan IDs and saved file IDs belong to separate tables.
+                  // Only the refreshed records request can supply a download link.
+                  form.reset();
+                  await checkFiles();
+                  status.textContent='File received. Check its screening status below.';
+                }catch(error){list.replaceChildren();status.textContent='Transfer status uncertain. Check file status or contact Salus before sending again.';}
+                finally{button.disabled=refresh.disabled=false;}
               };
             });
             intakePanel.querySelectorAll('button[data-intake-id]').forEach(button=>button.onclick=async()=>{
@@ -598,7 +727,10 @@ function wixObservationReview(modal,row,current){
       const confirmed=result?.id===row.id && result.record_key===row.record_key && result.status===expected;
       finish(!confirmed?unknown:decision==='Acknowledge'?'Observation acknowledged for triage.':'Observation closed without triage.');
     }catch{finish(unknown);}
-    finally{pendingWixReviews.delete(row.record_key);}
+    finally{
+      pendingWixReviews.delete(row.record_key);
+      globalThis.SalusObservationAlert?.refresh();
+    }
   };
   modal.append(form);
   if(pendingWixReviews.has(row.record_key)){
@@ -659,6 +791,123 @@ async function readObservation(item){
   }
 }
 
+function bindFindingSubmission(form, current, assessment) {
+  if (!form?.isConnected || !current()) return;
+  let locked = false;
+  const scope = () => form.isConnected && current() &&
+    (assessment == null ? !activeAssessmentId : Number(activeAssessmentId) === assessment);
+  // A tab-only flag survives refresh. No account, key or report fields are stored.
+  const marker = 'salus.finding.unconfirmed';
+  const signed = ['session','oidc'].includes(systemMode.auth_mode);
+  const notice = form.querySelector('[data-finding-status]');
+  function requireReview() {
+    locked = true;
+    const review = form.querySelector('[data-finding-next]');
+    const fields = Array.from(form.elements).filter(c=>!c.disabled && c!==review);
+    fields.forEach(c=>{c.disabled=true;});
+    notice.textContent = 'Check the register for a possible earlier submission before starting a new finding.';
+    review.textContent = 'I checked the register. Start a new finding';
+    review.hidden = false;
+    review.onclick = () => {
+      if (!scope() || review.hidden) return;
+      try { sessionStorage.removeItem(marker); } catch { return; }
+      review.hidden = true;
+      review.textContent = 'Check register';
+      review.onclick = null;
+      notice.textContent = '';
+      fields.forEach(c=>{c.disabled=false;});
+      locked = false;
+      form.querySelector('[name=title]').focus();
+    };
+  }
+  function pending() {
+    if (!signed) return false;
+    try {
+      if (!sessionStorage.getItem(marker)) return false;
+      requireReview();
+    } catch {
+      notice.textContent = 'Allow temporary tab storage to check for unfinished submissions.';
+    }
+    return true;
+  }
+  pending();
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (locked || !scope() || pending() || !form.reportValidity()) return;
+    const status = form.querySelector('[data-finding-status]');
+    const next = form.querySelector('[data-finding-next]');
+    const controls = Array.from(form.elements).filter(c=>!c.disabled && c!==next);
+    const payload = {};
+    new FormData(form).forEach((value,name)=>{
+      if (value !== '') payload[name] = name === 'assessment_id' ? Number(value) : value;
+    });
+    if ((payload.assessment_id ?? null) !== assessment) {
+      status.textContent = 'The assessment changed. Reopen the register before you submit.';
+      return;
+    }
+    if (signed) {
+      if (!globalThis.crypto?.randomUUID) {
+        status.textContent = 'Use a secure browser connection before submitting this finding.';
+        return;
+      }
+      // One identifier per deliberate action. Keep it in this request only.
+      payload.request_key = globalThis.crypto.randomUUID().replace(/-/g,'');
+      try { sessionStorage.setItem(marker,'1'); } catch {
+        status.textContent = 'Allow temporary tab storage before submitting this finding.';
+        return;
+      }
+    }
+    locked = true;
+    controls.forEach(c=>{c.disabled=true;});
+    form.setAttribute('aria-busy','true');
+    status.textContent = 'Submitting finding…';
+    function finish(message, review, confirmed=false) {
+      if (!scope()) return;
+      if (signed && (confirmed || !review)) {
+        try { sessionStorage.removeItem(marker); } catch { /* keep the review prompt */ }
+      }
+      form.removeAttribute('aria-busy');
+      status.textContent = message;
+      if (review) {
+        next.hidden = false;
+        next.onclick = () => {
+          if (!scope() || next.disabled) return;
+          next.disabled = true;
+          render();
+        };
+      } else {
+        controls.forEach(c=>{c.disabled=false;});
+        locked = false;
+      }
+      status.focus({preventScroll:true});
+    }
+    const unknown = 'We could not confirm this entry. Check the register before submitting again.';
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),30000);
+    try {
+      const row = await api('/api/salintel/findings',{method:'POST',body:JSON.stringify(payload),signal:controller.signal});
+      if (!scope()) return;
+      const saved = Number.isSafeInteger(row?.id) && row.id > 0 && row.status === 'Collected' &&
+        Object.hasOwn(row,'assessment_id') && row.assessment_id === assessment &&
+        row.title === payload.title && row.source === payload.source &&
+        row.source_locator === (payload.source_locator || '') && row.details === (payload.details || '');
+      finish(saved ? 'Finding '+row.id+' submitted. It still needs review.' : unknown, true, saved);
+    } catch (error) {
+      if (!scope()) return;
+      const message = {
+        400:'Check the finding and source, then submit again.',
+        401:'Sign in again before submitting this finding.',
+        403:'You do not have permission to submit this finding. Check your access.',
+        409:'The record changed. Check the register before submitting again.',
+        422:'Check the required fields and text lengths, then submit again.'
+      }[error?.status];
+      finish(message || unknown, !message || error?.status === 409);
+    } finally {
+      clearTimeout(timeout);
+    }
+  };
+}
+
 async function salintel(){
   dismissObservationReview();
   const session=accessState, space=workspaceState, user=currentUser, account=currentRole;
@@ -708,7 +957,7 @@ async function salintel(){
       `<p>You can close an observation after triage. Forwarding requires separate qualification and assignment.</p>${wixFollowUp.join('')}</section>`:'');
   const otherQueue=otherAttention.length || !wixQueue?
     table(['Reference','Observation','Intake','Reported','Triage','Protection','Status','Assigned','Actions'],otherAttention.map(x=>[esc(x.record_key),esc(x.title),esc(x.intake_type),badge(x.reported_urgency),badge(x.triage_priority||'Pending'),esc(x.source_protection),badge(x.status),esc(x.assigned_to),observationReviewButton(x)+' '+observationActions(x)])):'';
-  $('#content').innerHTML=`<div class="section-title"><h2>Needs Your Attention</h2><span class="subtle">${wixQueue?'Wix observations stay in restricted staff review.':'Review and route incoming information.'} Unverified intake remains separate from qualified intelligence.</span></div>${wixQueue}${otherQueue}<div class="section-title"><h2>Current Work</h2><span class="subtle">${rows.length} governed intelligence records</span></div><div class="split"><details><summary>Collect a new finding</summary><div class="card"><div class="section-title"><h2>Finding details</h2></div><p class="subtle">Collected information remains unqualified until an authorized Salus professional evaluates relevance, credibility, validation, and operational significance.</p><form id="intel-form"><input type="hidden" name="assessment_id" value="${a?.id||''}"><label>Finding title<input name="title" required></label><label>Source<input name="source" required></label><label>Source locator<input name="source_locator"></label><label>Details<textarea name="details"></textarea></label><div class="form-actions"><button class="btn">Collect finding</button></div></form></div></details><div><div class="section-title"><h2>Intelligence register</h2><span class="subtle">${rows.length} records</span></div>${table(['ID','Finding','Source','Credibility','Validation','Status','Actions'],rows.map(x=>[x.id,esc(x.title),esc(x.source),badge(x.credibility),badge(x.validation_status),badge(x.status),x.status==='Collected'?`<button class="btn secondary" onclick="qualifyIntel(${x.id})">Qualify</button>`:x.status==='Qualified'?`<button class="btn" onclick="sendIntelToThira(${x.id})">Send to SalTHIRA</button>`:'']))}</div></div><details><summary>Closed observation history</summary><p class="subtle">Closed records remain available for traceability and review.</p>${table(['Reference','Observation','Reported urgency','Status','Disposition'],closedObservations.map(x=>[esc(x.record_key),esc(x.title),badge(x.reported_urgency),badge(x.status),esc(x.disposition)+' '+observationReviewButton(x)]))}</details><div class="notice" style="margin-top:16px"><strong>What happens next:</strong> Authorized personnel qualify relevant information before it can support a SalTHIRA assessment. Routing does not make a human decision or establish operational authority.</div>`;
+  $('#content').innerHTML=`<div class="section-title"><h2>Needs Your Attention</h2><span class="subtle">${wixQueue?'Wix observations stay in restricted staff review.':'Review and route incoming information.'} Unverified intake remains separate from qualified intelligence.</span></div>${wixQueue}${otherQueue}<div class="section-title"><h2>Current Work</h2><span class="subtle">${rows.length} governed intelligence records</span></div><div class="split"><details><summary>Collect a new finding</summary><div class="card"><div class="section-title"><h2>Finding details</h2></div><p class="subtle">Collected information remains unqualified until an authorized Salus professional evaluates relevance, credibility, validation, and operational significance.</p><form id="intel-form"><input type="hidden" name="assessment_id" value="${a?.id||''}"><label>Finding title<input name="title" maxlength="500" required></label><label>Source<input name="source" maxlength="500" required></label><label>Source locator<input name="source_locator" maxlength="2000"></label><label>Details<textarea name="details" maxlength="12000"></textarea></label><div class="form-actions"><button class="btn">Collect finding</button></div><p class="subtle" role="status" aria-atomic="true" tabindex="-1" data-finding-status></p><button class="btn secondary" type="button" hidden data-finding-next>Check register</button></form></div></details><div><div class="section-title"><h2>Intelligence register</h2><span class="subtle">${rows.length} records</span></div>${table(['ID','Finding','Source','Credibility','Validation','Status','Actions'],rows.map(x=>[x.id,esc(x.title),esc(x.source),badge(x.credibility),badge(x.validation_status),badge(x.status),x.status==='Collected'?`<button class="btn secondary" onclick="qualifyIntel(${x.id})">Qualify</button>`:x.status==='Qualified'?`<button class="btn" onclick="sendIntelToThira(${x.id})">Send to SalTHIRA</button>`:'']))}</div></div><details><summary>Closed observation history</summary><p class="subtle">Closed records remain available for traceability and review.</p>${table(['Reference','Observation','Reported urgency','Status','Disposition'],closedObservations.map(x=>[esc(x.record_key),esc(x.title),badge(x.reported_urgency),badge(x.status),esc(x.disposition)+' '+observationReviewButton(x)]))}</details><div class="notice" style="margin-top:16px"><strong>What happens next:</strong> Authorized personnel qualify relevant information before it can support a SalTHIRA assessment. Routing does not make a human decision or establish operational authority.</div>`;
   for(const button of document.querySelectorAll('#content [data-review-observation]')){
     const item=observations.find(x=>x.id===Number(button.dataset.reviewObservation));
     if(item)button.onclick=()=>{if(current())readObservation(item);};
@@ -721,7 +970,7 @@ async function salintel(){
       if(['Triaged','Routed'].includes(item.status))return closeObservation(item.id);
     };
   }
-  $('#intel-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>{if(v!=='')d[k]=k==='assessment_id'?Number(v):v});await api('/api/salintel/findings',{method:'POST',body:JSON.stringify(d)});render();};
+  bindFindingSubmission($('#intel-form'),current,a?.id ?? null);
 }
 async function qualifyIntel(id){const significance=prompt('Operational significance:');if(!significance)return;await api(`/api/salintel/findings/${id}/qualify`,{method:'POST',body:JSON.stringify({relevance:'Relevant',credibility:'High',validation_status:'Qualified',operational_significance:significance})});render();}
 async function sendIntelToThira(id){await api(`/api/salintel/findings/${id}/send-to-salthira`,{method:'POST'});render();}
@@ -935,19 +1184,42 @@ function renderIdentity(){
   window.SalusIntakeCapture?.sync();
 }
 
+// The same fixed landing page is used for every Wix group. Ignore other URL input.
+function boardReviewLink(){
+  return window.location.pathname==='/' && window.location.search==='?view=board-requests';
+}
 function showLogin(message=''){
+  globalThis.SalusBoardAlert?.stop();
+  globalThis.SalusContacts?.clear();
+  window.SalusPrograms?.clear();
+  window.SalusFeeds?.clear();
+  globalThis.SalusObservationAlert?.stop();
+  closePublicMaps();
+  window.SalusReview?.reset();
+
   dismissObservationReview();
   SalusHome.reset();
   if(systemMode.auth_mode==='oidc'){
     const customerLogin=systemMode.customer_signin_available&&(systemMode.level1a_draft_available||systemMode.level1a_purchase_available)
       ? `<a class="btn secondary" id="customer-oidc-login" href="/api/auth/customer/start">${systemMode.level1a_purchase_available?'Buy Level 1A Assessment':'Review Level 1A Assessment pilot'}</a>` : '';
     $('#content').innerHTML=`<div class="card" style="max-width:520px;margin:60px auto"><h2>SalCAPA</h2><p class="subtle">Secure sign-in is required.</p>${message?`<div class="notice">${esc(message)}</div>`:''}<div class="form-actions"><a class="btn" id="oidc-login" href="https://salcapa.salus.solutions/api/auth/oidc/start">Salus and existing Member sign-in</a>${customerLogin}</div></div>`;
+    if(boardReviewLink())$('#oidc-login').search='?next=%2F%3Fview%3Dboard-requests';
     return;
   }
   $('#content').innerHTML=`<div class="card" style="max-width:520px;margin:60px auto"><h2>SalCAPA</h2><p class="subtle">Authenticated session required.</p>${message?`<div class="notice">${esc(message)}</div>`:''}<form id="login-form"><label>Username<input name="username" autocomplete="username" required></label><label style="margin-top:12px">Password<input name="password" type="password" autocomplete="current-password" required></label><div class="form-actions"><button class="btn">Sign In</button></div></form></div>`;
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
-async function logoutSession(){dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');}
+async function logoutSession(){
+  globalThis.SalusBoardAlert?.stop();
+  window.SalusPrograms?.clear();
+  window.SalusFeeds?.clear();
+  globalThis.SalusObservationAlert?.stop();
+  window.SalusReview?.reset();
+  if(currentView==='discovery')$('#content').replaceChildren();
+  closePublicMaps();dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});
+  accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';
+  copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');
+}
 
 async function sharedWebLinks(){
   if(isProtectedMember()){
@@ -987,6 +1259,59 @@ async function sharedWebLinks(){
 
 function editSharedWebLink(id){editingSharedWebLinkId=id;sharedWebLinks();}
 
+function approvedAccessButton(u) {
+  const next = u.approved_access;
+  if (!next || !Number.isSafeInteger(u.id) || u.id === accessState?.user_id ||
+      accessState?.auth_mode !== 'oidc' || accessState?.role !== 'System Administrator' ||
+      accessState?.clearance !== 'Highly Sensitive' || accessState?.tenant_id !== u.tenant_id ||
+      u.status !== 'Active' || !u.identity_bound || u.assessment_scope !== 'organization') return '';
+  return `<button type="button" class="btn secondary" data-review-access="${u.id}" aria-label="Review access for ${esc(u.display_name)}">Review access</button> `;
+}
+
+async function reviewApprovedAccess(button, user) {
+  const next = user.approved_access;
+  const message = [
+    user.display_name + ' · ' + user.email, user.tenant_name,
+    'Current access — ' + user.role + ' · ' + user.sensitivity_clearance,
+    'New access — ' + next.role + ' · ' + next.clearance,
+    next.role === 'System Administrator'
+      ? 'This grants account administration, decision authority and access to highly sensitive records.'
+      : 'This removes administrator and decision authority and restores Standard clearance.',
+    'All assessments in this organization remain assigned. The user must sign in again.',
+    'Apply this change to the existing account?'
+  ].join('\n');
+  if (button.disabled || !window.confirm(message)) return;
+  button.disabled = true;
+  const status = document.getElementById('approved-access-status');
+  status.textContent = 'Checking authorization and saving access…';
+  try {
+    const saved = await api('/api/admin/pilot/users/' + user.id + '/approved-access', {
+      method:'POST', body:JSON.stringify({review:next.review, confirm:true})
+    });
+    const users = await api('/api/admin/pilot/users');
+    const matching = users.filter(x => x.id === user.id);
+    const actual = matching[0];
+    if (matching.length !== 1 || saved.id !== user.id || actual.updated_at !== saved.updated_at ||
+        actual.tenant_id !== user.tenant_id || actual.email !== user.email || actual.status !== 'Active' ||
+        !actual.identity_bound || actual.assessment_scope !== 'organization' ||
+        actual.role !== next.role || actual.sensitivity_clearance !== next.clearance) {
+      throw new Error('Readback mismatch');
+    }
+    if (status.isConnected && currentView === 'security') {
+      await securityReadiness();
+      const receipt = document.getElementById('approved-access-status');
+      if (receipt) {
+        receipt.textContent = 'Verified ' + actual.display_name + ' · ' + actual.role + ' · ' +
+          actual.sensitivity_clearance + '. Please have the user sign in again.';
+        receipt.focus();
+      }
+    }
+  } catch {
+    status.textContent = 'Change unverified. Refresh Security & Accounts and check this account before taking another action.';
+    status.focus();
+  }
+}
+
 async function securityReadiness(){
   if(currentRole!=='System Administrator'){ $('#content').innerHTML='<div class="notice">Security and readiness controls require the System Administrator role.</div>'; return; }
   const [ready,events,tenants,users]=await Promise.all([
@@ -1007,7 +1332,7 @@ async function securityReadiness(){
   const userRows=users.map(u=>[
     esc(u.display_name),esc(u.email),esc(u.tenant_name),esc(u.role),esc(assessmentScope(u)),esc(u.sensitivity_clearance),
     u.identity_bound?badge('Identity Bound'):badge('Invitation Pending'),badge(u.status),
-    `<button class="btn secondary" onclick="setPilotUserStatus(${u.id},'${u.status==='Active'?'Disabled':'Active'}')">${u.status==='Active'?'Disable':'Enable'}</button>`
+    (u.approved_access ? approvedAccessButton(u) : '') + `<button class="btn secondary" onclick="setPilotUserStatus(${u.id},'${u.status==='Active'?'Disabled':'Active'}')">${u.status==='Active'?'Disable':'Enable'}</button>`
   ]);
   $('#content').innerHTML=`
     <div class="grid two-col">
@@ -1028,6 +1353,7 @@ async function securityReadiness(){
     </div>
     <div class="section-title"><h2>Authorized users</h2><span class="subtle">${users.length} governed accounts</span></div>
     <p class="subtle">Protected Members see only assigned assessments. None assigned means no assessment access. Disabled accounts cannot sign in.</p>
+    <div id="approved-access-status" role="status" tabindex="-1"></div>
     <div class="table-wrap" role="region" aria-label="Authorized users and assessment assignments" tabindex="0">
       ${table(['Name','Email','Organization','Role','Assessments','Clearance','Entra identity','Status','Action'],userRows)}
     </div>
@@ -1036,6 +1362,10 @@ async function securityReadiness(){
       ${table(['Time','Severity','Event','User','Source IP','Request ID','Detail'],events.map(e=>[esc(e.ts),badge(e.severity),esc(e.event_type),esc(e.user_name),esc(e.source_ip),`<code>${esc((e.request_id||'').slice(0,12))}</code>`,esc(e.detail)]))}
     </div>
   `;
+  for (const user of users.filter(u => u.approved_access && Number.isSafeInteger(u.id))) {
+    const button = $(`[data-review-access="${user.id}"]`);
+    if (button) button.onclick = () => reviewApprovedAccess(button, user);
+  }
   $('#pilot-tenant-form').onsubmit=async e=>{e.preventDefault();const data={};new FormData(e.target).forEach((v,k)=>data[k]=v);await api('/api/admin/pilot/tenants',{method:'POST',body:JSON.stringify(data)});render();};
   $('#pilot-user-form').onsubmit=async e=>{e.preventDefault();const data={};new FormData(e.target).forEach((v,k)=>data[k]=k==='tenant_id'?Number(v):v);await api('/api/admin/pilot/users',{method:'POST',body:JSON.stringify(data)});render();};
 }
@@ -1060,16 +1390,27 @@ async function decideRestore(id,decision){const reason=prompt(`Document the ${de
 async function executeRestore(backupId,requestId){if(!confirm('Execute this authorized restore? A pre-restore safety backup will be created first.'))return;await api(`/api/admin/backups/${backupId}/restore?restore_request_id=${requestId}`,{method:'POST'});alert('Authorized restore completed.');location.reload();}
 
 async function initialize(){
+  globalThis.SalusBoardAlert?.stop();
+  globalThis.SalusObservationAlert?.stop();
+  window.SalusReview?.reset();
   if(new URLSearchParams(window.location.search).get('view')==='level1a')currentView='level1a';
   try{systemMode=await fetch('/api/system/mode',{cache:'no-store'}).then(r=>r.json());}catch(e){systemMode={auth_mode:'prototype',restore_enabled:false};}
   if(['session','oidc'].includes(systemMode.auth_mode)){
     const r=await fetch('/api/auth/session'); if(!r.ok){showLogin();return;} accessState=await r.json(); currentUser=accessState.user; currentRole=accessState.role;
   }else{ try{accessState=await api('/api/system/access');}catch(e){} }
+  workspaceState=null;
   try{workspaceState=await api('/api/salcapa/workspace');applyWorkspaceNavigation();}catch(e){}
   renderIdentity();
   SalusHome.shell(currentView);
+  globalThis.SalusContacts?.start();
+  globalThis.SalusObservationAlert?.start();
+  globalThis.SalusBoardAlert?.start();
   try { await renderAssessmentSelector(); }
   catch { activeAssessmentId=null; }
+  if(boardReviewLink() && accessState?.authenticated && systemMode.auth_mode==='oidc'){
+    history.replaceState(history.state,'','/');
+    if(globalThis.SalusBoardAlert?.openFromEmail())return;
+  }
   render();
 }
 initialize();

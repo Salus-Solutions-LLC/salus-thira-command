@@ -216,6 +216,35 @@ class InternalWork(unittest.TestCase):
         self.secret.assert_not_called()
         self.guidance.assert_not_called()
 
+    def test_promoted_account_retains_only_its_own_project(self):
+        record = self.owner_project()
+        del os.environ["SALUS_STAFF_INTERNAL_3_5"]
+        self.secret.return_value = json.dumps(record)
+        self.ctx.update(role="System Administrator", clearance="Highly Sensitive")
+        self.con.execute("UPDATE users SET role='System Administrator', sensitivity_clearance='Highly Sensitive'")
+        self.con.commit()
+        self.assertEqual(self.dashboard().status_code, 403)
+        self.secret.assert_not_called()
+        self.con.execute("UPDATE identity_acceptance_events SET mapped_role='System Administrator', "
+                         "mapped_clearance='Highly Sensitive'")
+        self.con.commit()
+        data = self.dashboard().json()
+        self.assertIs(data['project_only'], True)
+        self.assertEqual(len(data['chats']), 6)
+        self.assertTrue(all('/g/'+record['project']+'/c/' in v for v in data['chats'].values()))
+        self.secret.assert_called_once_with('SALUS_STAFF_CHAT_TEAM_3_5')
+        self.assertEqual(self.load().status_code, 403)
+        with patch.dict(os.environ, SALUS_STAFF_CHAT_OWNER_3_5='0'*64):
+            self.assertEqual(self.dashboard().status_code, 403)
+        # If the project is withdrawn during the vault request, a separate staff
+        # assignment must not release the earlier set of project links.
+        def withdraw(key):
+            os.environ.pop("SALUS_STAFF_CHAT_OWNER_3_5")
+            os.environ['SALUS_STAFF_INTERNAL_3_5'] = self.pin
+            return json.dumps(record)
+        self.secret.side_effect = withdraw
+        self.assertEqual(self.dashboard().status_code, 403)
+
     def test_owner_project_is_atomic_and_identity_bound(self):
         record = self.owner_project()
         chats = record["chats"]
@@ -360,6 +389,31 @@ class InternalWork(unittest.TestCase):
         self.assertEqual(r.status_code, 403)
         self.assertNotIn("withheld", r.text)
         self.assertEqual(self.load().status_code, 403)
+        events = list(map(tuple, self.con.execute(
+            "SELECT tenant_id, action, kind, target FROM audit_log ORDER BY rowid")))
+        self.assertEqual(events, [(3, "STAFF_AI_REQUEST", "staff_internal", 5),
+                                  (3, "STAFF_AI_WITHHELD", "staff_internal", 5)])
+
+    def test_switch_withdrawal_records_outcome_and_preserves_quota(self):
+        self.enable_ai()
+        os.environ["SALUS_STAFF_INTERNAL_AI_3_5"] = "1"
+
+        def disable(*args):
+            os.environ["SALUS_STAFF_ASSISTANT_ENABLED"] = "0"
+            return "private draft"
+
+        self.guidance.side_effect = disable
+        reply = self.ask()
+        self.assertEqual(reply.status_code, 403)
+        self.assertNotIn("private draft", reply.text)
+        self.assertEqual(self.ask().status_code, 403)
+        os.environ["SALUS_STAFF_ASSISTANT_ENABLED"] = "1"
+        self.assertEqual(self.ask().status_code, 429)
+        self.assertEqual(self.guidance.call_count, 1)
+        events = list(map(tuple, self.con.execute(
+            "SELECT action, detail FROM audit_log ORDER BY rowid")))
+        self.assertEqual([a for a, _ in events], ["STAFF_AI_REQUEST", "STAFF_AI_WITHHELD"])
+        self.assertNotIn("private draft", str(events))
 
 
 class InternalInterface(unittest.TestCase):

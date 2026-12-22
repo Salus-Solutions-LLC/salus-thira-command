@@ -111,7 +111,7 @@ def register_staff_assistant(app, env):
             ctx = identity(request)
             dashboard = request.headers.get("x-salus-work-chats") == "1"
             authorize = dashboard_assignment if dashboard else internal_assignment
-            authorize(conn, ctx, request, env)
+            scope = authorize(conn, ctx, request, env)
             if dashboard:
                 # A dashboard request has no case scope or AI dependency.
                 links = chat_links(ctx, dashboard=True)
@@ -120,12 +120,15 @@ def register_staff_assistant(app, env):
                          if os.getenv("SALUS_STAFF_CHAT_VAULT_ENABLED") == "1" else {})
                 assistant = catalog(ctx) if internal_ai_enabled(ctx) else None
             # Vault calls can take time. Recheck the assignment before disclosing any route.
-            authorize(conn, ctx, request, env)
+            if authorize(conn, ctx, request, env) != scope:
+                raise PermissionError
             env["audit"](conn, "STAFF_INTERNAL_VIEW", "staff_internal", ctx["user_id"],
                          "work_chats" if dashboard else "general", ctx["username"], tenant_override=ctx["tenant_id"])
             conn.commit()
             if dashboard:
-                return JSONResponse({"chats": links, "user_id": ctx["user_id"],
+                shared = scope == "project" and ctx["role"] == "System Administrator"
+                return JSONResponse({**({"project_only": True} if shared else {}),
+                                     "chats": links, "user_id": ctx["user_id"],
                                      "tenant_id": ctx["tenant_id"]}, headers=HEADERS)
             return JSONResponse({"chats": links, "reference": REFERENCE, "assistant": assistant},
                                 headers=HEADERS)
@@ -186,9 +189,14 @@ def register_staff_assistant(app, env):
             except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
                 record("STAFF_AI_UNAVAILABLE")
                 raise HTTPException(503, "Guidance unavailable") from None
-            authorize()
-            if configuration(ctx) != config:
-                raise PermissionError
+            try:
+                authorize()
+                if configuration(ctx) != config:
+                    raise PermissionError
+            except PermissionError:
+                # The request consumed quota, but the reply must not be released.
+                record("STAFF_AI_WITHHELD")
+                raise
             record("STAFF_AI_ANSWER")
             return JSONResponse({"answer": answer}, headers=HEADERS)
         except PermissionError:

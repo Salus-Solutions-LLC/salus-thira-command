@@ -1,0 +1,63 @@
+name: SalCAPA v3.305 private Flywheel setting
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths:
+      - '.github/workflows/azure-v3305-private-flywheel.yml'
+
+permissions: {}
+
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    if: github.run_attempt == 1 && github.repository == 'Salus-Solutions-LLC/salus-thira-command'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    steps:
+      - name: Confirm protected development gate
+        run: echo "Development approval gate passed."
+
+  setting:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the initial merge, deployed baseline and frozen source
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$BEFORE"
+          git rev-parse --verify HEAD^2 >/dev/null
+          git merge-base --is-ancestor aaa0e12c6ca5c22dae2cefc5471a621a9179723f "$BEFORE"
+          entry=.github/workflows/azure-v3305-private-flywheel.yml
+          test "$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- "$entry")" = "$entry"
+          test "$(git rev-parse origin/development/salcapa-platform)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/release/v3.305)" = 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
+          git diff --exit-code aaa0e12c6ca5c22dae2cefc5471a621a9179723f HEAD -- deploy/azure/activations/application-dev.json
+          git worktree add --quiet --detach frozen-release 0a434ac2ed389cdf1a00fd5faec67f619efa6f7e
+          python3 -I -B -S -m unittest discover -s tests -p test_flywheel_setting.py
+      - name: Use existing Azure workload identity
+        uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Check, enable and verify one setting or recover on the same image
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+        run: python3 -B -S tools/verify_flywheel_setting.py

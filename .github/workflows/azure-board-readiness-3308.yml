@@ -1,0 +1,66 @@
+name: Discovery board recovery readiness readback
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths:
+      - .github/workflows/azure-board-readiness-3308.yml
+permissions:
+  contents: read
+concurrency:
+  group: salcapa-recovery-readiness-dev
+  cancel-in-progress: false
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    environment: salcapa-dev-approval
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Confirm first attempt
+        run: test "$GITHUB_RUN_ATTEMPT" = 1
+  verify:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check reviewed update and exact source and rollback records
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RESOURCE_GROUP" = rg-salcapa-dev
+          test "$AZURE_LOCATION" = southcentralus
+          test "$(git rev-parse HEAD^1)" = "$BEFORE_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          files=(.github/workflows/azure-board-readiness-3308.yml tools/board_readiness_3308.py)
+          test "$(git diff --name-only "$BEFORE_SHA" HEAD)" = "$(printf '%s\n' "${files[@]}")"
+          test "$(git diff --name-only --diff-filter=M "$BEFORE_SHA" HEAD)" = "$(printf '%s\n' "${files[@]}")"
+          git merge-base --is-ancestor 7122e23a08c815df2c1f7eb3d971860b451da41d "$BEFORE_SHA"
+          git diff --exit-code --quiet 7122e23a08c815df2c1f7eb3d971860b451da41d HEAD -- tools/verify_contact_image_switch.py tools/azure_operational_budget.sh tools/activate_public_feed_schedule.py tools/verify_public_feed_switch.py tools/verify_discovery_promotion_settings.py tools/verify_urgent_promotion_settings.py tools/verify_v3295_alert_settings.py deploy/azure/activations/application-dev.json deploy/azure/activations/image-v3308-dev.json deploy/azure/activations/image-v3309-dev.json
+          git diff --exit-code --quiet 7122e23a08c815df2c1f7eb3d971860b451da41d "$BEFORE_SHA" -- "${files[@]}"
+          test "$(git rev-parse refs/remotes/origin/release/v3.307)" = 69677172744aaa9f7dac0bfce3d7e34beaa55935
+          test "$(git rev-parse refs/remotes/origin/release/v3.308)" = 9da1470e8966c22a6dae4c697a7e6f10527a5152
+          test "$(git rev-parse refs/remotes/origin/release/v3.309)" = 8834be169d68f1e5d0f31d335a7a0b036102c44e
+          git merge-base --is-ancestor 9da1470e8966c22a6dae4c697a7e6f10527a5152 8834be169d68f1e5d0f31d335a7a0b036102c44e
+          git merge-base --is-ancestor 8834be169d68f1e5d0f31d335a7a0b036102c44e "$BEFORE_SHA"
+          git diff --exit-code --quiet 9da1470e8966c22a6dae4c697a7e6f10527a5152 8834be169d68f1e5d0f31d335a7a0b036102c44e -- discovery_boards.json discovery_catalog.json salcapa_board_requests.py salcapa_discovery.py tools/init_board_review.py static/discovery-manager.js static/discovery-manager.css secret_provider.py urgent_observations.py salcapa_feeds.py priority_feeds.py tests/test_board_requests.py
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Inspect restore window, retained evidence and current serving controls
+        run: python tools/board_readiness_3308.py

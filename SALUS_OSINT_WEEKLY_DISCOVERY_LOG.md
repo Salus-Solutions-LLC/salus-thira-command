@@ -18,6 +18,15 @@ Every completed run tells Marc:
 - candidate addresses pending governed review and merge; and
 - material access, cost, rights, security or unresolved-search limits.
 
+## Weekly verification evidence
+
+Apply SALUS-LIBRARY-VERIFY-001 in each dated entry. The search owner maintains the record. The follow-up is read-only. Reconcile later evidence in the same run history without creating an empty pull request.
+
+- Match scheduled week, run ID, actual times, scope, source commit and outcome. Record gaps in proof.
+- Link the named 30-discipline table and country-by-discipline matrix. For each row show status, jurisdictions, queries, publisher and contrary evidence, dates, source IDs, dispositions and limits. Give the number substantively searched and separate geographic coverage.
+- Record approved merge evidence and first-parent comparisons, globally deduplicated run additions, intervening changes, authoritative commit and total. Separate pending merge and qualification counts. Distinguish unknowns from verified zeros.
+- Link the outstanding gaps, causes, owners, next tests and deadlines. Preserve missed or partial status. Include the dated report reference, later corrections and next verification. Avoid duplicate reports.
+
 ## Initial inventory and schedule activation
 
 | Record | Authoritative commit | Address total | Added | Changed | Superseded | Unavailable | Pending review | Evidence and status |
@@ -32098,3 +32107,418 @@ Readback also found one stale rights-note label in endpoint `PLAN-AA00B40394FE`:
 Reopening a PR and observing new successful runs does not prove those runs checked the latest combined source. A laterPR1356run likewise checked the older merge `56dfb0489554fa0d6e773c71dc4f7963d8ca1cef` despite newer displayed base metadata. The bounded descendant `e3034809093331709d5f42f791d64f27762c27cb` incorporates approved base `34ff12387f626fa85eee9972a98ffc1a4323650f`;its package/PostgreSQL job checkout independently identifies merge `f5709fb32ec782280df038b1bd8beb280388e09d` of that exact head and base. This is a bounded checkout observation,not retroactive approval of earlier checks or acceptance of all current jobs.
 
 Retain the original statuses,merge identities and independent330address readback as separate evidence. Reopen affected current-base assurance claims;require actual checkout identities,all required terminal checks,current-base review,checked merge and exact readback for the corrected payload. This correction adds no source content and grants no source qualification,policy,report,access or runtime authority.
+
+## Work-triggered community safety source — 16 December 2026
+
+User-supplied Secure Community Network homepage reviewed directly at SCN-20261216-01. No prior domain or publisher match on development at 5252cbcec6bea1f3a16949fccbb3699717914e2a. OSINT-026 links this one regional source for D01 and D24. Register count moves from 17,364 to 17,365 on merge. One new candidate awaits qualification. Zero existing addresses changed, superseded or confirmed unavailable. Homepage only. Check linked originals and contrary local reporting before reliance. This intake leaves W17 coverage and the Monday schedule unchanged.
+
+## Secure Community Network follow-up
+
+16 December 2026. Follow-up to SCN-20261216-01 under OSINT-026. The existing homepage stays in place. The 575 additional Unvetted Candidate addresses comprise 324 SCN pages, 99 SCN PDF links, nine SCN Word links, 107 external web or social links and 36 video or channel links. Counts describe addresses, not independent publications.
+
+Work-triggered intake on development ed776e945e36ba724a10fb0c715dc210786d4593. Unique addresses move from 17,365 to 17,940 upon merge. Zero previous rows changed, superseded, removed or confirmed unavailable. All 575 await human qualification. The [register](SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md#secure-community-network-resource-index) records 336 followed link returns, 104 page returns, 46 index leads and 89 pointers. Of the PDFs, 66 returned through the web tool and 33 remain pointers or index leads. The nine Word links are pointers only.
+
+Checked homepage, terms, public search, document listings, linked archives, available pagination, related resources, news, events, grants, educational links, public media and referenced organizations. Followed selected SCN links through three rounds. External scope ends at direct destinations. SCN blocked the sitemap index. Some archive pages, files, social platforms and news targets were inaccessible. No bypass. Excluded logins, submission and transaction routes, personal directories, sensitive operational content, tracking and decorative assets. Public results are incomplete. No full-site or full-document claim. Revisit inaccessible resources through authorized public publication routes. Check terms before any use beyond navigation. Preserve the existing weekly queue.
+
+Compared the register and Library by host, path and parameters. Removed fragments including PDF page selectors, redundant filters, known redirect aliases and repeated links. Preserved separately published editions and landing pages. Unknown redirects, edition identity and syndication remain open. No replacement inferred from a failed request. Origin codes refer to the parent ID or a search below. Archive means published pagination. Where the parent is excluded, the section follows the homepage ID. Parent links describe discovery, not chronology.
+
+### SCN redirect lineage
+
+| Earlier route | Destination ID |
+| --- | --- |
+| https://www.jns.org/secure-community-network-debuts-video-based-interactive-training-for-jewish-students/ | SCN-3353267E37DD |
+| https://www.jns.org/unprecedented-but-no-specific-threats-to-jews-amid-war-on-iran-secure-community-network-says/ | SCN-129426BDE4BC |
+| https://cornellsun.com/2023/10/29/posts-online-threaten-jewish-students-and-center-for-jewish-living/ | SCN-B0699C889CE1 |
+| https://www.jns.org/secure-community-network-releases-guidance-to-protect-college-students/ | SCN-FF8E79337CC7 |
+| https://www.jns.org/intelligence-analysts-part-of-plans-to-monitor-threats-against-jewish-students/ | SCN-84F84AF66ECA |
+| https://www.jns.org/jewish-groups-call-for-nonprofit-security-funding-in-foreign-aid-bill-2025-budget/ | SCN-7F32C8336290 |
+| https://www.justice.gov/crs/highlights/2021-hate-crime-statistics | SCN-959C8873FFE6 |
+| https://www.jns.org/its-not-too-early-to-think-about-summer-camp-safety/ | SCN-B650CD9B8D4B |
+| https://www.jns.org/the-front-line-is-here-why-middle-east-tensions-demand-domestic-vigilance/ | SCN-04E8396DDE12 |
+
+### SCN public search routes
+
+Prefix each query with `site:securecommunitynetwork.org`. Also checked the annual report and crisis communications PDF titles.
+
+| Code | Query |
+| --- | --- |
+| sc0 | resources guides training |
+| sc1 | filetype:pdf preparedness |
+| sc2 | security news releases |
+| sd0 | about mission partners history |
+| sd1 | training catalog courses webinars |
+| sd2 | resources library all publications |
+| sd3 | grants nonprofits site safety |
+| sd4 | media press newsroom |
+| sd5 | conference events summit |
+| sd6 | reports research data antisemitism statistics |
+| sd7 | emergency management continuity resilience |
+| sd8 | regional initiatives community programs |
+| sd9 | privacy terms accessibility |
+| sd10 | blog podcast video |
+| sd11 | news 2026 |
+| sd12 | news 2025 |
+| sd13 | news 2024 |
+| sd14 | news 2023 |
+| sd15 | news 2022 |
+| sd16 | news 2021 |
+| sd17 | news 2020 |
+| sd18 | news 2019 |
+| sd19 | news 2018 |
+| sd20 | news 2017 |
+| sd21 | news 2016 |
+| sd22 | news 2015 |
+| sd23 | news 2014 |
+| sd24 | news 2013 |
+| sd25 | news 2012 |
+| sd26 | news 2011 |
+| sd27 | reports pdf inurl:wp-content |
+| sd28 | inurl:uploads .pdf guides |
+| sd29 | inurl:resources preparedness template |
+| sd30 | inurl:resources webinar recording |
+| sd31 | inurl:resources fact sheet |
+| sd32 | inurl:resources checklist |
+| sd33 | inurl:resources planning |
+| sd34 | inurl:resources guide |
+| sd35 | inurl:resources toolkit |
+| sd36 | inurl:resources video |
+| sd37 | inurl:resources assessment |
+| sd38 | inurl:resources cyber safety awareness |
+| sd39 | inurl:resources grants |
+| sd40 | inurl:resources events |
+| sd41 | inurl:resources crisis communications |
+| sd42 | inurl:resources schools |
+| sd43 | inurl:resources business continuity |
+| sd44 | inurl:resources annual report |
+| sd45 | inurl:resources emergency operations plan |
+| sd46 | inurl:resources floods natural disasters |
+| sd47 | inurl:resources holidays |
+| sd48 | inurl:resources safety children |
+| sd49 | inurl:resources campus |
+| sd50 | inurl:resources synagogue |
+| sd51 | inurl:resources mental health |
+| sd52 | inurl:resources travel |
+| sd53 | inurl:resources evacuation |
+| sd54 | inurl:resources security committees |
+| sd55 | inurl:resources public health |
+| sd56 | inurl:resources FEMA |
+| sd57 | inurl:resources civil rights |
+| sd58 | inurl:resources partnerships |
+| sd59 | inurl:resources awareness |
+| sd60 | inurl:resources nonprofit |
+| sd61 | inurl:resources community briefing |
+| sd62 | inurl:resources exercises |
+| sd63 | inurl:resources event planning |
+| sd64 | inurl:resources forms documents |
+| sd65 | inurl:resources weather |
+| sd66 | inurl:resources after action recovery |
+| sd67 | inurl:resources volunteers |
+| sd68 | inurl:resources Spanish |
+| sd69 | filetype:docx OR filetype:pptx OR filetype:xlsx |
+| sd70 | inurl:pdf Jewish community |
+| sd71 | inurl:resources PDF download |
+| sd72 | reports research annual impact summary |
+| sd73 | inurl:feed OR inurl:archive |
+| sd74 | inurl:training |
+| sd75 | inurl:programs |
+| sd76 | inurl:newsroom |
+| sd77 | inurl:category |
+| sd78 | inurl:press |
+| sd79 | inurl:resources family preparedness |
+| se0 | inurl:resources |
+| se1 | inurl:articles |
+| se2 | inurl:events |
+| se3 | inurl:topic |
+| se4 | inurl:institution-type |
+| se5 | inurl:resource-type |
+| se6 | inurl:event-type |
+| se7 | inurl:news |
+| se8 | inurl:wp-content/uploads |
+| se9 | inurl:wp-content/uploads/2024/09 |
+| se10 | inurl:wp-content/uploads/2024/10 |
+| se11 | inurl:wp-content/uploads/2024/08 |
+| se12 | inurl:wp-content/uploads/2024/11 |
+| se13 | inurl:wp-content/uploads/2024/12 |
+| se14 | inurl:wp-content/uploads/2025/01 |
+| se15 | inurl:wp-content/uploads/2025/02 |
+| se16 | inurl:wp-content/uploads/2025/03 |
+| se17 | inurl:wp-content/uploads/2025/04 |
+| se18 | inurl:wp-content/uploads/2025/05 |
+| se19 | inurl:wp-content/uploads/2025/06 |
+| se20 | inurl:wp-content/uploads/2025/07 |
+| se21 | inurl:wp-content/uploads/2025/08 |
+| se22 | inurl:wp-content/uploads/2025/09 |
+| se23 | inurl:wp-content/uploads/2025/10 |
+| se24 | inurl:wp-content/uploads/2025/11 |
+| se25 | inurl:wp-content/uploads/2025/12 |
+| se26 | inurl:wp-content/uploads/2026/01 |
+| se27 | inurl:wp-content/uploads/2026/02 |
+| se28 | inurl:wp-content/uploads/2026/03 |
+| se29 | inurl:wp-content/uploads/2026/04 |
+| se30 | inurl:wp-content/uploads/2026/05 |
+| se31 | inurl:wp-content/uploads/2026/06 |
+| se32 | inurl:wp-content/uploads/2026/07 |
+| se33 | inurl:wp-content/uploads/2026/08 |
+| se34 | inurl:wp-content/uploads/2026/09 |
+| se35 | inurl:wp-content/uploads/2026/10 |
+| se36 | inurl:wp-content/uploads/2026/11 |
+| se37 | inurl:wp-content/uploads/2026/12 |
+| se38 | inurl:articles annual report |
+| se39 | inurl:resources annual report |
+| se40 | inurl:wp-content/uploads annual report |
+| se41 | inurl:articles child care |
+| se42 | inurl:resources child care |
+| se43 | inurl:wp-content/uploads child care |
+| se44 | inurl:articles campus security |
+| se45 | inurl:resources campus security |
+| se46 | inurl:wp-content/uploads campus security |
+| se47 | inurl:articles grant application |
+| se48 | inurl:resources grant application |
+| se49 | inurl:wp-content/uploads grant application |
+| se50 | inurl:articles disaster preparedness |
+| se51 | inurl:resources disaster preparedness |
+| se52 | inurl:wp-content/uploads disaster preparedness |
+| se53 | inurl:articles continuity |
+| se54 | inurl:resources continuity |
+| se55 | inurl:wp-content/uploads continuity |
+| se56 | inurl:articles partnerships |
+| se57 | inurl:resources partnerships |
+| se58 | inurl:wp-content/uploads partnerships |
+| se59 | inurl:articles emergency planning |
+| se60 | inurl:resources emergency planning |
+| se61 | inurl:wp-content/uploads emergency planning |
+| se62 | inurl:articles incident response |
+| se63 | inurl:resources incident response |
+| se64 | inurl:wp-content/uploads incident response |
+| se65 | inurl:articles public events |
+| se66 | inurl:resources public events |
+| se67 | inurl:wp-content/uploads public events |
+| se68 | inurl:articles training |
+| se69 | inurl:resources training |
+| se70 | inurl:wp-content/uploads training |
+| se71 | inurl:articles business |
+| se72 | inurl:resources business |
+| se73 | inurl:wp-content/uploads business |
+| se74 | inurl:articles civil rights |
+| se75 | inurl:resources civil rights |
+| se76 | inurl:wp-content/uploads civil rights |
+| se77 | inurl:articles mental health |
+| se78 | inurl:resources mental health |
+| se79 | inurl:wp-content/uploads mental health |
+| se80 | inurl:articles communications |
+| se81 | inurl:resources communications |
+| se82 | inurl:wp-content/uploads communications |
+| se83 | inurl:articles community resilience |
+| se84 | inurl:resources community resilience |
+| se85 | inurl:wp-content/uploads community resilience |
+| se86 | inurl:articles school safety |
+| se87 | inurl:resources school safety |
+| se88 | inurl:wp-content/uploads school safety |
+| se89 | inurl:articles planning |
+| se90 | inurl:resources planning |
+| se91 | inurl:wp-content/uploads planning |
+| se92 | inurl:articles holidays |
+| se93 | inurl:resources holidays |
+| se94 | inurl:wp-content/uploads holidays |
+| se95 | inurl:articles travel |
+| se96 | inurl:resources travel |
+| se97 | inurl:wp-content/uploads travel |
+| se98 | inurl:articles news |
+| se99 | inurl:resources news |
+| se100 | inurl:wp-content/uploads news |
+| se101 | inurl:articles research |
+| se102 | inurl:resources research |
+| se103 | inurl:wp-content/uploads research |
+| se104 | inurl:articles annual security summit |
+| se105 | inurl:resources annual security summit |
+| se106 | inurl:wp-content/uploads annual security summit |
+| se107 | inurl:articles press release |
+| se108 | inurl:resources press release |
+| se109 | inurl:wp-content/uploads press release |
+| se110 | inurl:articles natural disasters |
+| se111 | inurl:resources natural disasters |
+| se112 | inurl:wp-content/uploads natural disasters |
+| se113 | inurl:articles nonprofit grants |
+| se114 | inurl:resources nonprofit grants |
+| se115 | inurl:wp-content/uploads nonprofit grants |
+| se116 | inurl:articles workplace violence prevention |
+| se117 | inurl:resources workplace violence prevention |
+| se118 | inurl:wp-content/uploads workplace violence prevention |
+| se119 | inurl:articles safety webinar |
+| se120 | inurl:resources safety webinar |
+| se121 | inurl:wp-content/uploads safety webinar |
+| se122 | inurl:articles accessibility inclusion |
+| se123 | inurl:resources accessibility inclusion |
+| se124 | inurl:wp-content/uploads accessibility inclusion |
+| se125 | inurl:articles media inquiries |
+| se126 | inurl:resources media inquiries |
+| se127 | inurl:wp-content/uploads media inquiries |
+| se128 | inurl:articles volunteers |
+| se129 | inurl:resources volunteers |
+| se130 | inurl:wp-content/uploads volunteers |
+| se131 | inurl:articles emergency medical |
+| se132 | inurl:resources emergency medical |
+| se133 | inurl:wp-content/uploads emergency medical |
+| se134 | inurl:articles antisemitism |
+| se135 | inurl:resources antisemitism |
+| se136 | inurl:wp-content/uploads antisemitism |
+| se137 | inurl:articles reports |
+| se138 | inurl:resources reports |
+| se139 | inurl:wp-content/uploads reports |
+| se140 | inurl:articles regional directors |
+| se141 | inurl:resources regional directors |
+| se142 | inurl:wp-content/uploads regional directors |
+| se143 | inurl:articles conference |
+| se144 | inurl:resources conference |
+| se145 | inurl:wp-content/uploads conference |
+| se146 | inurl:articles annual meeting |
+| se147 | inurl:resources annual meeting |
+| se148 | inurl:wp-content/uploads annual meeting |
+| se149 | inurl:articles online harassment |
+| se150 | inurl:resources online harassment |
+| se151 | inurl:wp-content/uploads online harassment |
+| se152 | inurl:articles wildfires |
+| se153 | inurl:resources wildfires |
+| se154 | inurl:wp-content/uploads wildfires |
+| se155 | inurl:articles weather |
+| se156 | inurl:resources weather |
+| se157 | inurl:wp-content/uploads weather |
+| se158 | inurl:articles public safety |
+| se159 | inurl:resources public safety |
+| se160 | inurl:wp-content/uploads public safety |
+| se161 | inurl:articles faith based |
+| se162 | inurl:resources faith based |
+| se163 | inurl:wp-content/uploads faith based |
+| se164 | inurl:articles high holidays |
+| se165 | inurl:resources high holidays |
+| se166 | inurl:wp-content/uploads high holidays |
+| se167 | inurl:articles congregations |
+| se168 | inurl:resources congregations |
+| se169 | inurl:wp-content/uploads congregations |
+| se170 | inurl:articles CISA |
+| se171 | inurl:resources CISA |
+| se172 | inurl:wp-content/uploads CISA |
+| se173 | inurl:articles house of worship |
+| se174 | inurl:resources house of worship |
+| se175 | inurl:wp-content/uploads house of worship |
+| se176 | inurl:articles day schools |
+| se177 | inurl:resources day schools |
+| se178 | inurl:wp-content/uploads day schools |
+| se179 | inurl:articles funding |
+| se180 | inurl:resources funding |
+| se181 | inurl:wp-content/uploads funding |
+| se182 | inurl:articles federal partners |
+| se183 | inurl:resources federal partners |
+| se184 | inurl:wp-content/uploads federal partners |
+| se185 | inurl:articles FY 2026 |
+| se186 | inurl:resources FY 2026 |
+| se187 | inurl:wp-content/uploads FY 2026 |
+| se188 | inurl:articles camps |
+| se189 | inurl:resources camps |
+| se190 | inurl:wp-content/uploads camps |
+| se191 | inurl:articles Israel |
+| se192 | inurl:resources Israel |
+| se193 | inurl:wp-content/uploads Israel |
+| se194 | inurl:articles chapters |
+| se195 | inurl:resources chapters |
+| se196 | inurl:wp-content/uploads chapters |
+| se197 | inurl:articles community safety |
+| se198 | inurl:resources community safety |
+| se199 | inurl:wp-content/uploads community safety |
+| sf0 | filetype:pdf grants |
+| sf1 | filetype:pdf annual report |
+| sf2 | filetype:pdf holiday |
+| sf3 | filetype:pdf crisis communications |
+| sf4 | filetype:pdf tips |
+| sf5 | filetype:pdf weather |
+| sf6 | filetype:pdf continuity |
+| sf7 | filetype:pdf cyber hygiene |
+| sf8 | filetype:pdf social media |
+| sf9 | filetype:pdf resilience |
+| sf10 | filetype:pdf accessibility |
+| sf11 | filetype:pdf school |
+| sf12 | filetype:pdf camp |
+| sf13 | filetype:pdf checklist |
+| sf14 | filetype:pdf template |
+| sf15 | filetype:pdf guide |
+| sf16 | filetype:pdf nonprofit |
+| sf17 | filetype:pdf event |
+| sf18 | filetype:pdf planning |
+| sf19 | filetype:pdf leadership |
+| sf20 | filetype:pdf emergency |
+| sf21 | filetype:pdf preparedness |
+| sf22 | filetype:pdf briefing |
+| sf23 | filetype:pdf communal security |
+| sf24 | filetype:pdf travel |
+| sf25 | filetype:pdf training |
+| sf26 | filetype:pdf Jewish |
+| sf27 | filetype:pdf congregation |
+| sf28 | filetype:pdf mental health |
+| sf29 | filetype:pdf community resources |
+| sf30 | filetype:pdf FEMA |
+| sf31 | filetype:pdf FBI |
+| sf32 | filetype:pdf thanksgiving |
+| sf33 | filetype:pdf safety |
+| sf34 | filetype:pdf law enforcement partnerships |
+| sf35 | filetype:pdf conference |
+| sf36 | filetype:pdf research |
+| sf37 | filetype:pdf awareness |
+| sf38 | filetype:pdf brochure |
+| sf39 | filetype:pdf infographic |
+| sf40 | filetype:pdf national |
+| sf41 | filetype:pdf communications |
+| sf42 | filetype:pdf exercises |
+| sf43 | filetype:pdf flyer |
+| sf44 | filetype:pdf covid |
+| sf45 | filetype:pdf wellness |
+| sf46 | filetype:pdf document |
+| sf47 | filetype:pdf facts |
+| sf48 | filetype:pdf compliance |
+| sf49 | filetype:pdf guidebook |
+| sf50 | filetype:pdf poster |
+| sf51 | filetype:pdf seasonal |
+| sf52 | filetype:pdf winter |
+| sf53 | filetype:pdf disability |
+| sf54 | filetype:pdf business |
+| sf55 | filetype:pdf evacuation |
+| sf56 | filetype:pdf reporting |
+| sf57 | filetype:pdf crowd |
+| sf58 | filetype:pdf hurricane |
+| sf59 | filetype:pdf heat |
+| sf60 | filetype:pdf floods |
+| sf61 | filetype:pdf wildfire |
+| sf62 | filetype:pdf international |
+| sf63 | filetype:pdf memorial |
+| sf64 | filetype:pdf volunteer |
+| sf65 | filetype:pdf youth |
+| sf66 | filetype:pdf advocacy |
+| sf67 | "trainings" -inurl:articles -inurl:uploads |
+| sf68 | "briefings" -inurl:articles -inurl:uploads |
+| sf69 | "holiday" -inurl:articles -inurl:uploads |
+| sf70 | "accessibility" -inurl:articles -inurl:uploads |
+| sf71 | "diversity" -inurl:articles -inurl:uploads |
+| sf72 | "crisis management" -inurl:articles -inurl:uploads |
+| sf73 | "community safety" -inurl:articles -inurl:uploads |
+| sf74 | "awareness" -inurl:articles -inurl:uploads |
+| sf75 | "youth mental health" -inurl:articles -inurl:uploads |
+| sf76 | "shabbat" -inurl:articles -inurl:uploads |
+| sf77 | "planning" -inurl:articles -inurl:uploads |
+| sf78 | "weather" -inurl:articles -inurl:uploads |
+| sf79 | "preparedness" -inurl:articles -inurl:uploads |
+| sf80 | "annual report" -inurl:articles -inurl:uploads |
+| sf81 | "grants" -inurl:articles -inurl:uploads |
+| sf82 | "documents" -inurl:articles -inurl:uploads |
+| sf83 | "national conferences" -inurl:articles -inurl:uploads |
+| sf84 | "news" -inurl:articles -inurl:uploads |
+| sf85 | "programs" -inurl:articles -inurl:uploads |
+| sf86 | "webinars" -inurl:articles -inurl:uploads |
+| sf87 | "training" -inurl:articles -inurl:uploads |
+| sf88 | "communications" -inurl:articles -inurl:uploads |
+| sf89 | "safety" -inurl:articles -inurl:uploads |
+| sf90 | "response" -inurl:articles -inurl:uploads |
+| sf91 | "preparedness" -inurl:articles -inurl:uploads |
+| sf92 | "recovery" -inurl:articles -inurl:uploads |
+| sf93 | "situation reports" -inurl:articles -inurl:uploads |
+| sf94 | "grants" -inurl:articles -inurl:uploads |
+| sf95 | "annual summit" -inurl:articles -inurl:uploads |
+| sf96 | "FEMA" -inurl:articles -inurl:uploads |

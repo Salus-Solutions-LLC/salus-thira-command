@@ -1360,6 +1360,15 @@ def init_db():
       FOREIGN KEY (assessment_id) REFERENCES assessments(id) ON DELETE SET NULL
     );
     CREATE INDEX IF NOT EXISTS idx_intel_findings_scope ON intel_findings(tenant_id,status,id);
+    CREATE TABLE IF NOT EXISTS intel_collection_receipts (
+      tenant_id INTEGER NOT NULL,
+      user_id INTEGER NOT NULL,
+      request_key TEXT NOT NULL,
+      finding_id INTEGER,
+      PRIMARY KEY (tenant_id,user_id,request_key),
+      FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE,
+      FOREIGN KEY (finding_id) REFERENCES intel_findings(id) ON DELETE SET NULL
+    );
     CREATE TABLE IF NOT EXISTS observation_intake_channels (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       tenant_id INTEGER NOT NULL,
@@ -2783,6 +2792,7 @@ class RestoreDecisionIn(BaseModel):
 
 class IntelFindingIn(BaseModel):
     model_config = ConfigDict(extra='forbid')
+    request_key: Optional[str] = Field(default=None, pattern=r'^[a-f0-9]{32}$')
     assessment_id: Optional[int] = None
     title: str = Field(min_length=1, max_length=500)
     details: str = Field(default='', max_length=12000)
@@ -3944,6 +3954,9 @@ backfill_baseline_versions()
 def system_mode(): return {'auth_mode':AUTH_MODE,'version':APP_VERSION,'db_backend':DB_BACKEND,'restore_enabled':ALLOW_RESTORE,'environment':ENVIRONMENT,'storage_backend':STORAGE_BACKEND,'av_mode':AV_MODE,'av_required':AV_REQUIRED,'oidc_configured':oidc_configured(),'customer_signin_available':customer_oidc_configured(),'rate_limit_backend':RATE_LIMITER.backend,'secret_backend':secret_readiness().get('backend'),'managed_db_target':managed_target_status().get('target'),'package_handoff_candidate_available':package_workflow_ready() and AUTH_MODE in ('session','oidc'),'level1a_draft_available':bool(LEVEL1A_ORDER_DRAFT_ENABLED and AUTH_MODE in ('session','oidc')),'level1a_checkout_available':bool(LEVEL1A_CHECKOUT_ENABLED),'level1a_purchase_available':bool(LEVEL1A_PUBLIC_LIVE_ENABLED and not LEVEL1A_TEST_CHECKOUT_ONLY and not LEVEL1A_PILOT_EMAIL and not LEVEL1A_PILOT_OBJECT_ID and LEVEL1A_ORDER_DRAFT_ENABLED and LEVEL1A_CHECKOUT_ENABLED and LEVEL1A_INTAKE_ENABLED and LEVEL1A_UPLOAD_ENABLED and PACKAGE_SCANNER_ACCEPTED and PACKAGE_SCAN_MODE=='defender' and customer_oidc_configured() and AUTH_MODE=='oidc')}
 
 def staff_oidc_return_path(value:str)->str:
+    # A fixed destination only. No member ID, ticket or decision may travel in the URL.
+    if value == '/?view=board-requests':
+        return value
     if value == '/protection-advisor/review' or re.fullmatch(
         r'/protection-advisor/review/SPA-SUBMISSION-[A-F0-9]{32}', value or ''
     ):
@@ -4283,6 +4296,122 @@ def create_pilot_tenant(p:PilotTenantIn,request:Request):
         raise
     conn.close(); return row
 
+class PilotAccessApproval(BaseModel):
+    """Private release configuration. Never accept the approval from a client."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    change_id: str = Field(pattern=r'^[A-Za-z0-9_-]{8,64}$')
+    operation: Literal['grant', 'restore']
+    tenant_id: int = Field(gt=0)
+    actor_id: int = Field(gt=0)
+    target_id: int = Field(gt=0)
+    actor_subject_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
+    target_subject_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
+    expected_updated_at: str = Field(min_length=1, max_length=50)
+    starts_utc: int = Field(gt=0)
+    expires_utc: int = Field(gt=0)
+
+
+class PilotAccessConfirmation(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    review: str = Field(pattern=r'^[a-f0-9]{64}$')
+    confirm: bool
+
+
+def _pilot_review_digest(raw, row):
+    fields = ('id', 'tenant_name', 'display_name', 'email', 'role', 'sensitivity_clearance', 'updated_at')
+    return _hash_token(json.dumps([raw] + [row[k] for k in fields]))
+
+
+def _pilot_access_plan(conn, ctx, *, lock=False):
+    raw = os.getenv('SALUS_PILOT_ACCESS_APPROVAL', '')
+    if not raw or ctx.get('auth_mode') != 'oidc' or OIDC_PROVIDER_NAME != 'entra':
+        return None
+    try:
+        plan = PilotAccessApproval.model_validate_json(raw)
+    except ValidationError:
+        return None
+    admin = ('System Administrator', 'Highly Sensitive')
+    previous = ('Program Owner', 'Standard')
+    before, after = (previous, admin) if plan.operation == 'grant' else (admin, previous)
+    if (ctx.get('user_id') != plan.actor_id or ctx.get('tenant_id') != plan.tenant_id
+            or (ctx.get('role'), ctx.get('clearance')) != admin
+            or plan.actor_id == plan.target_id or plan.actor_subject_sha256 == plan.target_subject_sha256
+            or plan.expires_utc - plan.starts_utc > 1800):
+        return None
+    suffix = ' FOR UPDATE' if lock and getattr(conn, 'backend', '') == 'postgres' else ''
+    rows = {r['id']: r for r in conn.execute(
+        """SELECT u.id,u.display_name,u.email,u.external_subject,u.updated_at,u.role,
+                  u.sensitivity_clearance,t.name tenant_name
+             FROM users u JOIN tenants t ON t.id=u.tenant_id
+            WHERE u.id IN (?,?) AND u.tenant_id=? AND u.status='Active' AND t.status='Active'
+              AND u.identity_provider='entra' AND u.external_subject<>''
+            ORDER BY u.id""" + suffix, (plan.actor_id, plan.target_id, plan.tenant_id))}
+    if len(rows) != 2:
+        return None
+    who, target = rows[plan.actor_id], rows[plan.target_id]
+    if (not plan.starts_utc <= _iso_now_dt().timestamp() < plan.expires_utc
+            or (who['role'], who['sensitivity_clearance']) != admin
+            or _hash_token(who['external_subject']) != plan.actor_subject_sha256
+            or _hash_token(target['external_subject']) != plan.target_subject_sha256
+            or (target['role'], target['sensitivity_clearance']) != before
+            or target['updated_at'] != plan.expected_updated_at
+            or not target['email'].strip() or not target['display_name'].strip()):
+        return None
+    for row in (who, target):
+        if conn.execute("""SELECT 1 FROM users WHERE identity_provider='entra'
+                          AND external_subject=? AND id<>? AND status='Active'""",
+                        (row['external_subject'], row['id'])).fetchone():
+            return None
+    if conn.execute('SELECT 1 FROM assessment_access WHERE user_id=?', (plan.target_id,)).fetchone():
+        return None
+    # Only undo a grant issued through this workflow, against the exact approved version.
+    prior = list(conn.execute(
+        """SELECT action,detail FROM audit_log WHERE tenant_id=? AND entity_type='user'
+           AND entity_id=? AND action IN ('PILOT_ADMIN_GRANT','PILOT_ADMIN_RESTORE')
+           ORDER BY id DESC""", (plan.tenant_id, plan.target_id)))
+    prefix = f'change={plan.change_id} '
+    if plan.operation == 'grant' and any(r['detail'].startswith(prefix) for r in prior):
+        return None
+    if plan.operation == 'restore' and (not prior or prior[0]['action'] != 'PILOT_ADMIN_GRANT'
+            or not prior[0]['detail'].startswith(prefix + f'version={plan.expected_updated_at} ')):
+        return None
+    return plan, before, after, _pilot_review_digest(raw, target)
+
+
+@app.post('/api/admin/pilot/users/{user_id}/approved-access')
+def apply_pilot_access(user_id: int, p: PilotAccessConfirmation, request: Request):
+    require(request, 'admin')
+    ctx = auth_context(request)
+    if (not p.confirm or request.headers.get('sec-fetch-site') != 'same-origin'
+            or request.headers.get('content-type','').split(';')[0].strip().lower() != 'application/json'):
+        raise HTTPException(403, 'Confirm this change in Security & Accounts.')
+    conn = db()
+    try:
+        if getattr(conn, 'backend', '') != 'postgres':
+            conn.execute('BEGIN IMMEDIATE')
+        proposal = _pilot_access_plan(conn, ctx, lock=True)
+        if not proposal or user_id != proposal[0].target_id or not secrets.compare_digest(p.review, proposal[3]):
+            raise HTTPException(409, 'Approval or account changed. Refresh Security & Accounts.')
+        plan, before, after, _ = proposal
+        stamp = _iso_now_dt().isoformat(timespec='microseconds').replace('+00:00','Z')
+        result = conn.execute("""UPDATE users SET role=?,sensitivity_clearance=?,updated_at=?
+            WHERE id=? AND tenant_id=? AND status='Active' AND role=? AND sensitivity_clearance=?
+              AND updated_at=?""", (*after, stamp, user_id, plan.tenant_id, *before, plan.expected_updated_at))
+        if result.rowcount != 1:
+            raise HTTPException(409, 'Account changed. Refresh Security & Accounts.')
+        conn.execute('DELETE FROM auth_sessions WHERE user_id=?', (user_id,))
+        audit(conn, 'PILOT_ADMIN_' + plan.operation.upper(), 'user', user_id,
+              f'change={plan.change_id} version={stamp} actor={plan.actor_id} {before} to {after} sessions revoked',
+              actor(request), tenant_override=plan.tenant_id)
+        conn.commit()
+        return {'id': user_id, 'role': after[0], 'sensitivity_clearance': after[1], 'updated_at': stamp}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
 @app.get('/api/admin/pilot/users')
 def list_pilot_users(request:Request):
     require(request,'admin'); conn=db()
@@ -4303,8 +4432,18 @@ def list_pilot_users(request:Request):
         ids=grants.setdefault(item['user_id'],[])
         if item['assessment_id'] is not None:
             ids.append(item['assessment_id'])
-    conn.close()
+    try:
+        ctx = auth_context(request)
+        approved = _pilot_access_plan(conn, ctx) if ctx.get('auth_mode') == 'oidc' else None
+    finally:
+        conn.close()
     for row in rows:
+        if (approved and row['id'] == approved[0].target_id and row['status'] == 'Active'
+                and row['tenant_id'] == approved[0].tenant_id and row['identity_bound']
+                and row['id'] not in grants
+                and approved[3] == _pilot_review_digest(os.getenv('SALUS_PILOT_ACCESS_APPROVAL', ''), row)):
+            row['approved_access'] = {'role': approved[2][0], 'clearance': approved[2][1],
+                                      'review': approved[3]}
         row.pop('username',None)
         ids=grants.get(row['id'],[])
         unrestricted=(row['role']=='System Administrator' or
@@ -4673,10 +4812,14 @@ def salcapa_workspace_contract(request:Request):
     protected_member=current_role in PROTECTED_MEMBER_ROLES
     # The menu hint confers no access and carries no private destinations.
     chat_menu = False
+    security_review = False
     if (AUTH_MODE == 'oidc' and current_role in ('Assessment Director', 'System Administrator', 'Program Owner')
             and auth_context(request).get('auth_mode') == 'oidc'):
         from salus_staff_internal import chat_menu_configured
         chat_menu = chat_menu_configured(auth_context(request), request, globals())
+        if current_role == 'System Administrator':
+            from salus_security_review import review_available
+            security_review = review_available(request, globals())
     workspaces=['SalCAPA']
     if not protected_member:
         workspaces.extend(['SalINTEL','SalTHIRA','SalOPS'])
@@ -4687,6 +4830,7 @@ def salcapa_workspace_contract(request:Request):
         'experience':'Protected Member' if protected_member else 'Salus Personnel',
         'can_coordinate': 'write' in ROLE_PERMISSIONS.get(current_role, set()),
         **({'work_chats_available': True} if chat_menu else {}),
+        **({'security_review_available': True} if security_review else {}),
         # Standard destinations have no tokens or sharing grants. Microsoft checks site access.
         **({'workspace_links': [
             {'description': 'SharePoint', 'url': 'https://salussolutions.sharepoint.com/'},
@@ -5042,10 +5186,71 @@ def list_intel_findings(request:Request):
 
 @app.post('/api/salintel/findings')
 def create_intel_finding(p:IntelFindingIn,request:Request):
-    require(request,'write'); require_salus_component_authority(request,'SalINTEL'); tid=tenant_id(request); who=actor(request)
-    if p.assessment_id is not None: assessment_row_for_request(request,p.assessment_id)
-    ts=now(); conn=db(); cur=conn.execute('INSERT INTO intel_findings(tenant_id,assessment_id,title,details,source,source_locator,relevance,credibility,validation_status,operational_significance,status,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(tid,p.assessment_id,p.title,p.details,p.source,p.source_locator,'Pending','Unrated','Unvalidated','','Collected',who,ts,ts)); fid=cur.lastrowid
-    audit(conn,'SALINTEL_COLLECT','intel_finding',fid,f'source={p.source}; title={p.title}',who); conn.commit(); row=dict(conn.execute('SELECT * FROM intel_findings WHERE id=?',(fid,)).fetchone()); conn.close(); return row
+    require(request, 'write')
+    require_salus_component_authority(request, 'SalINTEL')
+    tid, who = tenant_id(request), actor(request)
+    if p.assessment_id is not None:
+        assessment_row_for_request(request, p.assessment_id)
+    # An exact action is different from an independent report of the same facts.
+    # The key is never sufficient to read a finding. Recheck permissions above.
+    scope = None
+    if p.request_key is not None:
+        ctx = auth_context(request)
+        uid = ctx.get('user_id')
+        if (type(uid) is not int or uid <= 0 or ctx.get('tenant_id') != tid
+                or ctx.get('auth_mode') not in ('oidc', 'session')):
+            raise HTTPException(403, 'Sign in before recording this finding')
+        scope = (tid, uid, p.request_key)
+    ts = now()
+    conn = db()
+    try:
+        if scope is not None:
+            # The reservation, finding, receipt and audit share one transaction.
+            held = conn.execute(
+                'INSERT INTO intel_collection_receipts(tenant_id,user_id,request_key) '
+                'VALUES(?,?,?) ON CONFLICT(tenant_id,user_id,request_key) DO NOTHING RETURNING user_id',
+                scope,
+            ).fetchone()
+            if held is None:
+                row = conn.execute(
+                    'SELECT f.* FROM intel_collection_receipts r JOIN intel_findings f '
+                    'ON f.id=r.finding_id AND f.tenant_id=r.tenant_id '
+                    'WHERE r.tenant_id=? AND r.user_id=? AND r.request_key=?', scope,
+                ).fetchone()
+                if (row is None or row['created_by'] != who or
+                        row['status'] != 'Collected' or row['qualified_at'] or
+                        row['updated_at'] != row['created_at'] or
+                        any(row[k] != getattr(p,k) for k in
+                            ('assessment_id','title','source','source_locator','details'))):
+                    raise HTTPException(409, 'Check the register before starting a new finding')
+                result = dict(row)
+                conn.commit()
+                return result
+        cursor = conn.execute(
+            'INSERT INTO intel_findings(tenant_id,assessment_id,title,details,source,source_locator,'
+            'relevance,credibility,validation_status,operational_significance,status,created_by,'
+            'created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+            (tid,p.assessment_id,p.title,p.details,p.source,p.source_locator,
+             'Pending','Unrated','Unvalidated','','Collected',who,ts,ts),
+        )
+        fid = cursor.lastrowid
+        if scope is not None:
+            conn.execute(
+                'UPDATE intel_collection_receipts SET finding_id=? '
+                'WHERE tenant_id=? AND user_id=? AND request_key=?', (fid,*scope),
+            )
+        audit(conn, 'SALINTEL_COLLECT', 'intel_finding', fid,
+              f'source={p.source}; title={p.title}', who, tenant_override=tid)
+        result = dict(conn.execute(
+            'SELECT * FROM intel_findings WHERE id=? AND tenant_id=?', (fid,tid),
+        ).fetchone())
+        conn.commit()
+        return result
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 @app.post('/api/salintel/findings/{finding_id}/qualify')
 def qualify_intel_finding(finding_id:int,p:IntelQualificationIn,request:Request):
@@ -5172,6 +5377,52 @@ def _wix_reviewer(conn, request:Request):
     token=request.cookies.get('salus_session','')
     return bool(token and ctx.get('auth_mode')==AUTH_MODE and
                 wix_inbox.permitted(conn,ctx,_hash_token(token),_iso_now_dt()))
+
+
+@app.get('/api/salcapa/observation-alert')
+def observation_alert(request:Request):
+    """Salus staff may see a signal. The existing reviewer check alone enables the queue."""
+    require(request,'read')
+    ctx=auth_context(request)
+    token=request.cookies.get('salus_session','')
+    try:
+        tenant,_=wix_inbox.scope()
+    except wix_inbox.IntakeError:
+        raise HTTPException(503,'Observation alerts unavailable') from None
+    if (AUTH_MODE not in ('oidc','session') or ctx.get('auth_mode')!=AUTH_MODE
+            or not token or not ctx.get('user_id') or ctx.get('tenant_id')!=tenant
+            or protected_member_request(request) or ctx.get('role') not in wix_inbox.ROLES | {'Auditor'}):
+        raise HTTPException(403,'Observation alerts unavailable')
+    conn=db()
+    try:
+        # A stable, opaque revision prevents repeat announcements during replay or triage.
+        # Never promote the activation exercise to a staff alert. Keep it in private review.
+        sql="""SELECT MAX(id) AS latest,
+            MAX(CASE WHEN status='Awaiting review' THEN 1 ELSE 0 END) AS pending
+            FROM observations WHERE tenant_id=? AND intake_type='Wix'
+            AND source_protection='Salus Restricted' AND record_key LIKE 'OBS-WX-%'
+            AND record_key<>? AND route_target='' AND routed_record_type=''
+            AND routed_record_id IS NULL"""
+        queue=conn.execute(sql,(tenant,'OBS-WX-B805F9E5D10EBC3EF63B444F')).fetchone()
+        review=_wix_reviewer(conn,request)
+        active=conn.execute("""SELECT s.expires_at FROM auth_sessions s JOIN users u ON u.id=s.user_id
+            WHERE s.token_hash=? AND u.id=? AND u.tenant_id=? AND u.status='Active'
+              AND u.role=? AND u.sensitivity_clearance=?""",
+            (_hash_token(token),ctx['user_id'],tenant,ctx['role'],ctx['clearance'])).fetchone()
+        try:
+            valid=active and datetime.fromisoformat(str(active['expires_at']).replace('Z','+00:00'))>_iso_now_dt()
+        except (ValueError,TypeError,OverflowError):
+            valid=False
+        if not valid:
+            raise HTTPException(403,'Observation alerts unavailable')
+        result={'pending':bool(queue['pending'])}
+        if result['pending']:
+            result['revision']=hashlib.sha256(
+                f"observation-alert/{tenant}/{queue['latest']}/{token}".encode()).hexdigest()[:24]
+            result['review']=review
+        return JSONResponse(result,headers={'Cache-Control':'private, no-store','Vary':'Cookie'})
+    finally:
+        conn.close()
 
 
 @app.post('/api/observations/{observation_id}/wix-review')
@@ -8370,7 +8621,7 @@ def get_package_intake(assessment_id:int,request:Request):
         rows=[dict(r) for r in conn.execute('''SELECT id,item_key,catalog_version,title,decision_use,requested_form,
             acceptable_equivalent,request_reason,status,requested_at,responded_at FROM package_intake_requests
             WHERE tenant_id=? AND assessment_id=? AND quote_id=? ORDER BY id''',(tenant_id(request),assessment_id,quote['id']))]
-        uploads=[dict(r) for r in conn.execute('''SELECT id,intake_request_id,original_name,content_sha256,size_bytes,uploaded_at
+        uploads=[dict(r) for r in conn.execute('''SELECT id,intake_request_id,original_name,content_sha256,size_bytes,uploaded_at,scan_status
             FROM package_intake_uploads WHERE tenant_id=? AND assessment_id=? AND quote_id=? ORDER BY id''',
             (tenant_id(request),assessment_id,quote['id']))]
         pending_uploads=[dict(r) for r in conn.execute('''SELECT id,intake_request_id,original_name,
@@ -12382,5 +12633,10 @@ def research_planning(query: ResearchQuery, request: Request):
         conn.close()
 
 from salus_staff_assistant import register_staff_assistant
+from salus_security_review import register_security_review
 
 staff_guidance_catalog = register_staff_assistant(app, globals())
+register_security_review(app, globals())
+
+from salus_contacts import install as install_work_contacts
+install_work_contacts(app, globals())

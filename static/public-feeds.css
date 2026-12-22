@@ -1,0 +1,25 @@
+.feeds{background:#fff;color:#1e242e;padding:clamp(14px,3vw,36px);font:16px/1.45 "Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+.feeds *{box-sizing:border-box}
+.feeds .feed-top,.feeds .feed-tools{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.feeds .feed-top{justify-content:space-between}
+.feeds .feed-label{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#426881}
+.feeds .feed-label:before{content:"";width:28px;height:2px;background:#cf5626;flex:none}
+.feeds h2,.feeds h3{color:#386987;font-weight:400;line-height:1.15;margin:12px 0}
+.feeds h2{font-size:clamp(28px,3vw,40px)}
+.feeds h3{font-size:24px}
+.feeds .feed-summary,.feeds .feed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.feeds .feed-summary{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));background:#eef2f4;padding:18px;color:#34495a}
+.feeds .feed-summary b{font-size:26px;margin-right:5px}
+.feeds article{border:1px solid #dce4e9;padding:18px;min-width:0}
+.feeds dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
+.feeds dd{margin:0;text-align:right}
+.feeds article .feed-tools{margin-top:16px}
+.feeds .attention,.feeds a{color:#a33e15}
+.feeds button,.feeds input,.feeds select{font:inherit;padding:9px 12px;border-radius:5px;border:1px solid #849caa;background:#fff;color:#34495a;max-width:100%;min-height:44px}
+.feeds button{color:#a33e15;border-color:#cf5626;cursor:pointer}
+.feeds label{display:grid;gap:5px;max-width:100%}
+.feeds button:disabled{opacity:.55;cursor:wait}
+.feeds summary{padding:8px 0;cursor:pointer;color:#386987}
+.feeds :focus-visible{outline:3px solid #427799;outline-offset:3px}
+.feeds ul{padding-left:18px}
+.feeds li{margin:10px 0}

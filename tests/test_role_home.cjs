@@ -104,12 +104,23 @@ function testSidebarPlan() {
     assert.equal(new Set(all).size,all.length);
     assert.equal(shortcuts.includes('shared_web_links'),!member);
     if (member) {
+      assert(!all.includes('programs'));
       const memberViews = ['overview','dashboard','salintel','common_operating_picture',
         'salthira','reports','salops','mission_map','prove','salops_preparedness','analytical_actions'];
       if (enabled) memberViews.push('level1a');
       assert.deepEqual(all.sort(),memberViews.sort());
     } else {
-      assert.equal(all.length,22);
+      const admin = role === 'System Administrator';
+      assert.equal(all.length,admin ? 26 : 23);
+      assert.equal(all.includes('security_review'),admin);
+      assert.equal(all.includes('programs'),admin);
+      assert.equal(all.includes('public_feeds'),admin);
+      const adminViews = plan.groups.find(([name]) => name === 'Administration')[1];
+      assert.deepEqual(Array.from(adminViews),admin
+        ? ['security','discovery','public_feeds','programs','security_review','knowledge_status','demo_environments']
+        : ['security','discovery','knowledge_status','demo_environments']);
+      assert(!steps.includes('discovery'));
+      assert(!shortcuts.includes('discovery'));
       assert(!all.includes('level1a'));
       assert(shortcuts.includes('level1a_staff'));
       assert(shortcuts.includes('research_planning'));
@@ -306,6 +317,12 @@ function testSharedProject() {
   const read=(values,who=owner)=>home.workChatLinks({...who,chats:values},owner);
   const links=read(chats);
   assert.equal(links.length,6);
+  const promoted={...owner,role:'System Administrator',clearance:'Highly Sensitive'};
+  const flagged={...owner,chats,project_only:true};
+  assert.equal(home.workChatLinks(flagged,promoted).length,6);
+  assert.equal(home.workChatLinks({...flagged,user_id:6},promoted).length,0);
+  assert.equal(home.workChatLinks({...flagged,project_only:false},promoted).length,0);
+  assert.equal(home.workChatLinks({...flagged,chats:{...chats,ADVON:'codex://threads/fake'}},promoted).length,0);
   links.forEach((row,i)=>{assert.equal(row.url,chats[areas[i]]);assert.equal(row.web,true);});
   for(const bad of [chats.ADVON,chats.OSINT+'?q',chats.OSINT+'\n',null,
     chats.OSINT.replace('a'.repeat(32),'b'.repeat(32)),chats.OSINT.replace(base,'codex://threads/'),

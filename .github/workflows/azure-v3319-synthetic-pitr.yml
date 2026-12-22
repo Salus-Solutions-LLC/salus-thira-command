@@ -1,0 +1,124 @@
+name: SalCAPA v3.319 synthetic Azure PITR
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths: [deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json]
+  pull_request:
+    branches: [development/salcapa-platform]
+    paths:
+      - .github/workflows/azure-v3319-synthetic-pitr.yml
+      - deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json
+      - infra/azure/v3319-synthetic-pitr.bicep
+      - tools/select_v3319_pitr.py
+      - tests/test_select_v3319_pitr.py
+      - tools/check_v3319_server.py
+      - tools/v3319_pitr_stages.sh
+      - tools/v3319_entra_admin.py
+      - tests/test_v3319_pitr_stages.sh
+      - tests/test_check_v3319_server.py
+      - tests/test_v3319_entra_admin.py
+      - tools/run_v3319_azure_pitr.sh
+      - tools/v3319_azure_pitr_fixture.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'push' && 'salcapa-pitr-exercise-dev' || format('v3319-synthetic-pitr-review-{0}', github.ref) }}
+  cancel-in-progress: false
+
+env:
+  ACTIVATION: deploy/azure/activations/pitr-v3319-synthetic-verified-admin-dev.json
+  SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+
+jobs:
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate recovery implementation without Azure credentials
+        run: |
+          set -euo pipefail
+          bash -n tools/run_v3319_azure_pitr.sh
+          bash -n tools/v3319_pitr_stages.sh
+          python -m py_compile tools/check_v3319_server.py tools/select_v3319_pitr.py tools/v3319_entra_admin.py tools/v3319_azure_pitr_fixture.py
+          python -m unittest discover -s tests -p test_select_v3319_pitr.py
+          python -m unittest discover -s tests -p test_check_v3319_server.py
+          python -m unittest discover -s tests -p test_v3319_entra_admin.py
+          bash tests/test_v3319_pitr_stages.sh
+          az bicep build --file infra/azure/v3319-synthetic-pitr.bicep --outfile "$RUNNER_TEMP/v3319-pitr.json"
+
+  authorize:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo 'Protected synthetic Azure point-in-time restore approval gate passed.'
+
+  exercise:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the exact one-time activation
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          [[ "$BEFORE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- "$ACTIVATION")" = "$ACTIVATION"
+          test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA")" = "$ACTIVATION"
+          echo '8ff2f813d5f5640f9c62d4602fb565dd58bf6f10a5d6bedba309864b59d919dd  tools/v3319_entra_admin.py' | sha256sum --check --status
+          echo '962c3f4f9c544f6b17c940ac82df5e82be5f32220de684e823994469a84cd59b  tools/v3319_pitr_stages.sh' | sha256sum --check --status
+          echo '82111f1fcc7200be999e3b6096a98b4d320787bb0bbacb382394abbaf2ad7239  tools/v3319_azure_pitr_fixture.py' | sha256sum --check --status
+          grep -Fq 'tools.v3319_entra_admin' tools/v3319_pitr_stages.sh
+          for run in 50906729305 50917121821; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/1/jobs" > "$RUNNER_TEMP/jobs-$run.json"
+          done
+          python3 tools/check_v3319_server.py activation "$ACTIVATION" "$RUNNER_TEMP/jobs-50906729305.json" "$RUNNER_TEMP/jobs-50917121821.json"
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Seed, restore and verify without starting a web application
+        run: timeout --kill-after=60s 90m bash tools/run_v3319_azure_pitr.sh exercise
+
+  cleanup:
+    needs: [authorize, exercise]
+    if: always() && needs.authorize.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Remove and verify absence of the owned temporary resources
+        run: bash tools/run_v3319_azure_pitr.sh cleanup

@@ -51,6 +51,16 @@ def _project_chats(ctx, areas):
     return {area: f"https://chatgpt.com/g/{project}/c/{chats[area]}" for area in areas}
 
 
+def project_chat_assignment(ctx):
+    """Preserve an existing project-only shortcut assignment after a staff promotion."""
+    if ctx.get('role') == 'Program Owner':
+        return True
+    if ctx.get('role') != 'System Administrator' or ctx.get('clearance') != 'Highly Sensitive':
+        return False
+    scope = f"{ctx.get('tenant_id')}_{ctx.get('user_id')}"
+    return f"SALUS_STAFF_CHAT_OWNER_{scope}" in os.environ
+
+
 def chat_links(ctx, *, dashboard=False):
     # Resolve only after the active user and assignment have been checked.
     result = {}
@@ -59,7 +69,7 @@ def chat_links(ctx, *, dashboard=False):
         if os.getenv('SALUS_STAFF_CHAT_VAULT_ENABLED') != '1':
             return {}
         areas += ('WHITE_PAPERS', 'CRISIS_COMMUNICATIONS')
-    if ctx.get('role') == 'Program Owner':
+    if project_chat_assignment(ctx):
         return _project_chats(ctx, areas) if dashboard else {}
     for area in areas:
         key = f"SALUS_STAFF_CHAT_{ctx['tenant_id']}_{ctx['user_id']}_{area}"

@@ -29,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 70
     permissions:
+      actions: read
       contents: read
       id-token: write
     steps:
@@ -67,6 +68,9 @@ jobs:
             (.image_digest != .previous_worker_image_digest) and
             ((has("activation_retry_attempt") | not) or (
               .activation_retry_attempt == 2 and (
+                (.source_release == "release/v3.313" and .source_commit == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46") or
+                (.source_release == "release/v3.310" and .source_commit == "2e2092ddefc481ca5f4d9b1e590de468168d0f86") or
+                (.source_release == "release/v3.295" and .source_commit == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e") or
                 (.source_release == "release/v3.228" and .source_commit == "56524b7591526f90a75953cbcf70d47164a23bc0") or
                 (.source_release == "release/v3.230" and .source_commit == "1157a071c5c2daed864783737e5b84543671cd9c") or
                 (.source_release == "release/v3.273" and .source_commit == "3572f2b4cf7c2cb65c772d0a848db7d9e6951944")
@@ -96,6 +100,146 @@ jobs:
           SOURCE_COMMIT="$(jq -r '.source_commit' "$ACTIVATION_FILE")"
           ROLLBACK_RELEASE="$(jq -r '.rollback_release' "$ACTIVATION_FILE")"
           ROLLBACK_COMMIT="$(jq -r '.rollback_commit' "$ACTIVATION_FILE")"
+          if [[ "$SOURCE_RELEASE" == "release/v3.318" || "$SOURCE_COMMIT" == "b41f0f3211a85aacf79b1b5f2726fbbd53434c24" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.318
+            jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
+            test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e"
+            test "$SOURCE_COMMIT" = "b41f0f3211a85aacf79b1b5f2726fbbd53434c24"
+            test "$ROLLBACK_RELEASE" = release/v3.316
+            test "$ROLLBACK_COMMIT" = "30ad75c4d0b3430a1050c7b5f99fc10d270db684"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            test "$(git rev-parse HEAD^1)" = "bbc28eb6902f7717c21aa0c4d52c0f57ceecd611"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.316" || "$SOURCE_COMMIT" == "30ad75c4d0b3430a1050c7b5f99fc10d270db684" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.316
+            jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
+            test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:fc9d4f360fa2e0fb3158d9d56f83c437e1e229584ee034e65b28ba353958e323"
+            test "$SOURCE_COMMIT" = "30ad75c4d0b3430a1050c7b5f99fc10d270db684"
+            test "$ROLLBACK_RELEASE" = release/v3.315
+            test "$ROLLBACK_COMMIT" = "4c0ae592b276341aed8734e01b253f37273133f6"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:2eeba10b1e7cabf4318b6d22dc13bdbf20740234e0ac3b596fa3f154f8406b8e"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:fc9d4f360fa2e0fb3158d9d56f83c437e1e229584ee034e65b28ba353958e323"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            test "$(git rev-parse HEAD^1)" = "8f2f4ef124ef3551bead407b158d4e751fa4bee3"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.315" || "$SOURCE_COMMIT" == "4c0ae592b276341aed8734e01b253f37273133f6" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.315
+            jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
+            test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
+            test "$SOURCE_COMMIT" = "4c0ae592b276341aed8734e01b253f37273133f6"
+            test "$ROLLBACK_RELEASE" = release/v3.314
+            test "$ROLLBACK_COMMIT" = "167299d88f47a55929f630ce47967138f6c50117"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:fc9d4f360fa2e0fb3158d9d56f83c437e1e229584ee034e65b28ba353958e323"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            test "$(git rev-parse HEAD^1)" = "ee1c4e94e193f30e1ebfde0a233e95226fc5cb96"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.314" || "$SOURCE_COMMIT" == "167299d88f47a55929f630ce47967138f6c50117" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.314
+            jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
+            test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
+            test "$SOURCE_COMMIT" = "167299d88f47a55929f630ce47967138f6c50117"
+            test "$ROLLBACK_RELEASE" = release/v3.313
+            test "$ROLLBACK_COMMIT" = "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            test "$(git rev-parse HEAD^1)" = "97f600824cd4ef6c7619b5ef6d842393589db963"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.313" || "$SOURCE_COMMIT" == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.313
+            jq -e '.activation_retry_attempt == 2' "$ACTIVATION_FILE" >/dev/null
+            test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+            test "$SOURCE_COMMIT" = "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46"
+            test "$ROLLBACK_RELEASE" = release/v3.312
+            test "$ROLLBACK_COMMIT" = "372f9bd4ca2892349dbdadb1a1691e3fa88668c3"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:5ba97191cc310817115b72802b519b0efda55f75029bdf2cb589b94fa3c5df23"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            test "$(git rev-parse HEAD^1)" = "cdfbf4d935d77a3707fc3b23f0332fc6cb33fa94"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.312" || "$SOURCE_COMMIT" == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.312
+            jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
+            test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b"
+            test "$SOURCE_COMMIT" = "372f9bd4ca2892349dbdadb1a1691e3fa88668c3"
+            test "$ROLLBACK_RELEASE" = release/v3.311
+            test "$ROLLBACK_COMMIT" = "3273ed57c760b08d6fd3315b7cc5c42c79116ad7"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:dc338ae145fe33b614d3ebccba630df3489da31d9556b2d3313f86c16727f42e"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            test "$(git rev-parse HEAD^1)" = "1f46f0119db74f45abe5f9c828226389daa73cc2"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.311" || "$SOURCE_COMMIT" == "3273ed57c760b08d6fd3315b7cc5c42c79116ad7" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.311
+            jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
+            test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e"
+            test "$SOURCE_COMMIT" = "3273ed57c760b08d6fd3315b7cc5c42c79116ad7"
+            test "$ROLLBACK_RELEASE" = release/v3.310
+            test "$ROLLBACK_COMMIT" = "2e2092ddefc481ca5f4d9b1e590de468168d0f86"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9547a7d72fb21c44cf579312da30ae182c7788f60a5077a42d8909c8d341d08b"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+            test "$(git rev-parse HEAD^1)" = "893944f06e722005678ead9a1e2f7e63dad381f7"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.310" || "$SOURCE_COMMIT" == "2e2092ddefc481ca5f4d9b1e590de468168d0f86" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.310
+            test "$(jq -r '.activation_retry_attempt' "$ACTIVATION_FILE")" = 2
+            test "$SOURCE_COMMIT" = "2e2092ddefc481ca5f4d9b1e590de468168d0f86"
+            test "$ROLLBACK_RELEASE" = release/v3.309
+            test "$ROLLBACK_COMMIT" = "8834be169d68f1e5d0f31d335a7a0b036102c44e"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:a78ad8b86faf6ccba330e7e8726e804374cd1b253d3ca6ea1bfc4c080b7d196e"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.309" || "$SOURCE_COMMIT" == "8834be169d68f1e5d0f31d335a7a0b036102c44e" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.309
+            test "$SOURCE_COMMIT" = "8834be169d68f1e5d0f31d335a7a0b036102c44e"
+            test "$ROLLBACK_RELEASE" = release/v3.307
+            test "$ROLLBACK_COMMIT" = "69677172744aaa9f7dac0bfce3d7e34beaa55935"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:a1eb60b353aecd0b455cb1a60c42c87f1cf4d27fdc29f88318d686ba93a4824d"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.307" || "$SOURCE_COMMIT" == "69677172744aaa9f7dac0bfce3d7e34beaa55935" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.307
+            test "$SOURCE_COMMIT" = "69677172744aaa9f7dac0bfce3d7e34beaa55935"
+            test "$ROLLBACK_RELEASE" = release/v3.305
+            test "$ROLLBACK_COMMIT" = "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:70ff64c3a0523a22016be2cfe75a527d9f09e97b96643c5da09613a653bad859"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.305" || "$SOURCE_COMMIT" == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e" ]]; then
+            test "$SOURCE_RELEASE" = release/v3.305
+            test "$SOURCE_COMMIT" = "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e"
+            test "$ROLLBACK_RELEASE" = release/v3.304
+            test "$ROLLBACK_COMMIT" = "55a46960f972a058be4390fa045298a4f310530e"
+            test "$(jq -r '.image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:ee66238433d96a2d2d1eb377ac383ce7521e9bca2866cf6632fd47c95b7ef8d8"
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:aac826b7884769523e52cd90312e428a6d2365112e95d60413e5a1817072c6c2"
+            test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
+          fi
+          if [[ "$SOURCE_RELEASE" == "release/v3.295" || "$SOURCE_COMMIT" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
+            test "$SOURCE_COMMIT" = "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e"
+            python tools/ci_v3295_receipt_check.py
+            test "$SOURCE_RELEASE" = release/v3.295
+            test "$(jq -r '.activation_retry_attempt' "$ACTIVATION_FILE")" = 2
+            test "$ROLLBACK_RELEASE" = release/v3.292
+            test "$ROLLBACK_COMMIT" = "143fa6f9c02b189e7af7249f5e43bac748134dc4"
+          fi
           test "$(jq -r '.activation_key' "$ACTIVATION_FILE")" = "salcapa-${SOURCE_RELEASE#release/}-application-${SOURCE_COMMIT:0:8}"
           python - "$SOURCE_RELEASE" "$ROLLBACK_RELEASE" <<'PY'
           import sys
@@ -156,6 +300,12 @@ jobs:
               if match is None or match.group('version') != expected:
                   raise SystemExit(f'{directory} runtime release identity does not match activation')
           PY
+
+      - name: Verify independently accepted v3.299 recovery receipt
+        if: steps.activation.outputs.source_commit == '9c88557e53660856383cb032a2e581dcffd53397'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/verify_accepted_v3299_recovery.py
 
       - name: Prepare frozen PDF screening dependency before Azure deployment
         run: |
@@ -252,6 +402,17 @@ jobs:
       - name: What-if and deploy immutable SalCAPA application
         id: deployment
         env:
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          REASON_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == 'b41f0f3211a85aacf79b1b5f2726fbbd53434c24' && github.token || '' }}
+          PRACTICE_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '30ad75c4d0b3430a1050c7b5f99fc10d270db684' && github.token || '' }}
+          BOARD_ACCESS_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '4c0ae592b276341aed8734e01b253f37273133f6' && github.token || '' }}
+          ANALYST_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '167299d88f47a55929f630ce47967138f6c50117' && github.token || '' }}
+          MEMBERSHIP_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46' && github.token || '' }}
+          RESEARCH_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && github.token || '' }}
+          BOARD_EVIDENCE_TOKEN: ${{ steps.activation.outputs.source_commit == '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && github.token || '' }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
           PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
@@ -269,6 +430,58 @@ jobs:
           SALUS_M365_REPORT_FOLDER_ITEM_ID: ${{ vars.SALUS_M365_REPORT_FOLDER_ITEM_ID }}
         run: |
           set -euo pipefail
+          if [[ "$SOURCE_COMMIT" == "b41f0f3211a85aacf79b1b5f2726fbbd53434c24" ]]; then
+            GH_TOKEN="$REASON_EVIDENCE_TOKEN" python tools/verify_reason_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "30ad75c4d0b3430a1050c7b5f99fc10d270db684" ]]; then
+            GH_TOKEN="$PRACTICE_EVIDENCE_TOKEN" python tools/verify_practice_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "4c0ae592b276341aed8734e01b253f37273133f6" ]]; then
+            GH_TOKEN="$BOARD_ACCESS_EVIDENCE_TOKEN" python tools/verify_board_access_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "167299d88f47a55929f630ce47967138f6c50117" ]]; then
+            GH_TOKEN="$ANALYST_EVIDENCE_TOKEN" python tools/verify_analyst_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46" ]]; then
+            GH_TOKEN="$MEMBERSHIP_EVIDENCE_TOKEN" python tools/verify_membership_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3" ]]; then
+            GH_TOKEN="$RESEARCH_EVIDENCE_TOKEN" python tools/verify_research_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "3273ed57c760b08d6fd3315b7cc5c42c79116ad7" ]]; then
+            GH_TOKEN="$BOARD_EVIDENCE_TOKEN" python tools/verify_board_alert_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "2e2092ddefc481ca5f4d9b1e590de468168d0f86" ]]; then
+            python tools/verify_faa_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "8834be169d68f1e5d0f31d335a7a0b036102c44e" ]]; then
+            python tools/verify_contact_image_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "69677172744aaa9f7dac0bfce3d7e34beaa55935" ]]; then
+            python tools/verify_public_feed_switch.py promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e" ]]; then
+            bash tools/run_scoped_preparedness.sh promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "55a46960f972a058be4390fa045298a4f310530e" ]]; then
+            bash tools/run_scoped_urgent_receiver.sh promote
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "9c88557e53660856383cb032a2e581dcffd53397" ]]; then
+            bash tools/run_scoped_application_switch.sh promote
+            exit 0
+          fi
           # Preserve the existing budget period; Azure rejects a changed start date.
           SUBSCRIPTION_ID="$(az account show --query id --output tsv)"
           BUDGET_URI="https://management.azure.com/subscriptions/${SUBSCRIPTION_ID}/resourceGroups/${RESOURCE_GROUP}/providers/Microsoft.Consumption/budgets/salcapa-dev-b48224-monthly-budget?api-version=2023-11-01"
@@ -280,6 +493,25 @@ jobs:
               echo "The frozen release cannot preserve the approved scanner budget alert." >&2
               exit 1
             }
+          fi
+          # Preserve previously activated controls missing from main.bicep.
+          # This maintenance path can only change the application image.
+          if [[ "$SOURCE_COMMIT" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$(az containerapp job list -g "$RESOURCE_GROUP" --query "[?name=='salcapa-m365-acceptance-b48224'] | length(@)" -o tsv)" = 0
+            python tools/verify_v3295_alert_settings.py preview
+            test "$(az containerapp show -g "$RESOURCE_GROUP" -n salcapa-dev-b48224 --query 'properties.template.containers[0].image' -o tsv)" = "$PREVIOUS_WORKER_IMAGE"
+            echo "Image-only change verified against the accepted application. No infrastructure deployment."
+            touch "$RUNNER_TEMP/salcapa-alert-switch-started"
+            az containerapp update --name salcapa-dev-b48224 --resource-group "$RESOURCE_GROUP" \
+              --image "$IMAGE_DIGEST" --output none --only-show-errors
+            for attempt in $(seq 1 24); do
+              if az containerapp show -g "$RESOURCE_GROUP" -n salcapa-dev-b48224 -o json --only-show-errors |
+                 jq -e --arg image "$IMAGE_DIGEST" '.properties | .latestRevisionName == .latestReadyRevisionName and .template.containers[0].image == $image and .provisioningState == "Succeeded"' >/dev/null; then break; fi
+              sleep 5
+            done
+            python tools/verify_v3295_alert_settings.py verify
+            exit 0
           fi
           PARAMETERS=(
             uniqueSuffix="$UNIQUE_SUFFIX"
@@ -471,6 +703,8 @@ jobs:
           test "$(jq -r '.properties.configuration.scheduleTriggerConfig.cronExpression' /tmp/salcapa-knowledge-job.json)" = "*/2 * * * *"
 
       - name: Create and run isolated Microsoft 365 intake acceptance job
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && steps.activation.outputs.source_commit != '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46' && steps.activation.outputs.source_commit != '167299d88f47a55929f630ce47967138f6c50117' && steps.activation.outputs.source_commit != '4c0ae592b276341aed8734e01b253f37273133f6' && steps.activation.outputs.source_commit != '30ad75c4d0b3430a1050c7b5f99fc10d270db684' && steps.activation.outputs.source_commit != 'b41f0f3211a85aacf79b1b5f2726fbbd53434c24'
+        id: intake_acceptance
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           EXPECTED_IMAGE: ${{ steps.activation.outputs.image_digest }}
@@ -537,7 +771,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Remove temporary Microsoft 365 Azure test job
-        if: always()
+        if: always() && steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && steps.activation.outputs.source_commit != '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46' && steps.activation.outputs.source_commit != '167299d88f47a55929f630ce47967138f6c50117' && steps.activation.outputs.source_commit != '4c0ae592b276341aed8734e01b253f37273133f6' && steps.activation.outputs.source_commit != '30ad75c4d0b3430a1050c7b5f99fc10d270db684' && steps.activation.outputs.source_commit != 'b41f0f3211a85aacf79b1b5f2726fbbd53434c24' && (steps.activation.outputs.source_commit != 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e' || steps.intake_acceptance.outcome == 'success' || steps.intake_acceptance.outcome == 'failure')
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
         run: |
@@ -558,6 +792,7 @@ jobs:
             --output tsv --only-show-errors)" = "0"
 
       - name: Exercise exact-release Protection Advisor with fictional data
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && steps.activation.outputs.source_commit != '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46' && steps.activation.outputs.source_commit != '167299d88f47a55929f630ce47967138f6c50117' && steps.activation.outputs.source_commit != '4c0ae592b276341aed8734e01b253f37273133f6' && steps.activation.outputs.source_commit != '30ad75c4d0b3430a1050c7b5f99fc10d270db684' && steps.activation.outputs.source_commit != 'b41f0f3211a85aacf79b1b5f2726fbbd53434c24'
         env:
           EXPECTED_RELEASE: ${{ steps.activation.outputs.source_release }}
           PROTECTION_ADVISOR_BASE_URL: https://salcapa-dev-b48224.ashycoast-29444a28.southcentralus.azurecontainerapps.io
@@ -585,6 +820,7 @@ jobs:
           bash frozen-release/tools/live_public_protection_advisor_acceptance.sh
 
       - name: Promote and verify scheduled worker after application acceptance
+        if: steps.activation.outputs.source_commit != '9c88557e53660856383cb032a2e581dcffd53397' && steps.activation.outputs.source_commit != '55a46960f972a058be4390fa045298a4f310530e' && steps.activation.outputs.source_commit != '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e' && steps.activation.outputs.source_commit != '69677172744aaa9f7dac0bfce3d7e34beaa55935' && steps.activation.outputs.source_commit != '8834be169d68f1e5d0f31d335a7a0b036102c44e' && steps.activation.outputs.source_commit != '2e2092ddefc481ca5f4d9b1e590de468168d0f86' && steps.activation.outputs.source_commit != '3273ed57c760b08d6fd3315b7cc5c42c79116ad7' && steps.activation.outputs.source_commit != '372f9bd4ca2892349dbdadb1a1691e3fa88668c3' && steps.activation.outputs.source_commit != '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46' && steps.activation.outputs.source_commit != '167299d88f47a55929f630ce47967138f6c50117' && steps.activation.outputs.source_commit != '4c0ae592b276341aed8734e01b253f37273133f6' && steps.activation.outputs.source_commit != '30ad75c4d0b3430a1050c7b5f99fc10d270db684' && steps.activation.outputs.source_commit != 'b41f0f3211a85aacf79b1b5f2726fbbd53434c24'
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
@@ -690,16 +926,231 @@ jobs:
           ' /tmp/salcapa-knowledge-job.json >/dev/null
           echo "SALCAPA_KNOWLEDGE_WORKER_EXECUTION=$EXECUTION_NAME" >> "$GITHUB_ENV"
 
+      - name: Verify v3.295 alert delivery assets and retained access boundaries
+        if: steps.activation.outputs.source_commit == 'a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e'
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: |
+          set -euo pipefail
+          python tools/verify_v3295_alert_settings.py verify
+          HOST=https://salcapa.salus.solutions
+          for asset in observation-alert.js observation-alert.css; do
+            curl --fail --silent --show-error --max-time 30 "$HOST/static/$asset?v=1" -o "$RUNNER_TEMP/$asset"
+            cmp "frozen-release/static/$asset" "$RUNNER_TEMP/$asset"
+          done
+          test "$(curl --silent --show-error --max-time 20 -o /dev/null --write-out '%{http_code}' "$HOST/api/salcapa/observation-alert")" = 401
+          echo "Exact alert assets and unauthenticated denial verified. Signed-in checks are separate."
+
+      - name: Verify v3.299 public assets and protected boundaries
+        if: steps.activation.outputs.source_commit == '9c88557e53660856383cb032a2e581dcffd53397'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: bash tools/run_scoped_application_switch.sh verify
+
+      - name: Verify v3.304 receiver assets and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '55a46960f972a058be4390fa045298a4f310530e'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: bash tools/run_scoped_urgent_receiver.sh verify
+
+      - name: Verify v3.318 optional decline reasons, preserved controls, scheduled jobs and signed-out boundaries
+        if: steps.activation.outputs.source_commit == 'b41f0f3211a85aacf79b1b5f2726fbbd53434c24'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_reason_switch.py verify
+      - name: Verify v3.316 practice requests, preserved controls, scheduled jobs and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '30ad75c4d0b3430a1050c7b5f99fc10d270db684'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_practice_switch.py verify
+      - name: Verify v3.315 Discussion Board Access Requests, preserved controls, scheduled jobs and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '4c0ae592b276341aed8734e01b253f37273133f6'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_board_access_switch.py verify
+      - name: Verify v3.314 analyst-led research, preserved controls, scheduled jobs and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '167299d88f47a55929f630ce47967138f6c50117'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_analyst_switch.py verify
+      - name: Verify v3.313 membership review link, preserved controls, scheduled jobs and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '0c732c81e8593a89cdc2a0fc63af0448c7ea5b46'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_membership_switch.py verify
+      - name: Verify v3.312 Priority 2 research readers, preserved controls, scheduled jobs and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '372f9bd4ca2892349dbdadb1a1691e3fa88668c3'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_research_switch.py verify
+      - name: Verify v3.311 assigned board alerts, existing access, scheduled jobs and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '3273ed57c760b08d6fd3315b7cc5c42c79116ad7'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_board_alert_switch.py verify
+      - name: Verify v3.310 FAA reader and worker, internal configuration, receiver and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '2e2092ddefc481ca5f4d9b1e590de468168d0f86'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_faa_switch.py verify
+      - name: Verify v3.309 contact assets, internal configuration, receiver and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '8834be169d68f1e5d0f31d335a7a0b036102c44e'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_contact_image_switch.py verify
+      - name: Verify v3.307 feed assets, internal configuration, receiver and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '69677172744aaa9f7dac0bfce3d7e34beaa55935'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: python tools/verify_public_feed_switch.py verify
+      - name: Verify v3.305 guidance assets and receiver and signed-out boundaries
+        if: steps.activation.outputs.source_commit == '0a434ac2ed389cdf1a00fd5faec67f619efa6f7e'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
+        run: bash tools/run_scoped_preparedness.sh verify
+
       - name: Restore accepted rollback release if promotion verification fails
         if: failure() && (steps.deployment.outcome == 'success' || steps.deployment.outcome == 'failure')
         env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SOURCE_COMMIT: ${{ steps.activation.outputs.source_commit }}
+          IMAGE_DIGEST: ${{ steps.activation.outputs.image_digest }}
+          PREVIOUS_WORKER_IMAGE: ${{ steps.activation.outputs.previous_worker_image }}
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           ROLLBACK_IMAGE: ${{ steps.activation.outputs.rollback_image }}
+          ALERT_SOURCE: ${{ steps.activation.outputs.source_commit }}
+          ALERT_IMAGE: ${{ steps.activation.outputs.image_digest }}
           ROLLBACK_RELEASE: ${{ steps.activation.outputs.rollback_release }}
         run: |
           set -euo pipefail
+          if [[ "$SOURCE_COMMIT" == "b41f0f3211a85aacf79b1b5f2726fbbd53434c24" ]]; then
+            python tools/verify_reason_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "30ad75c4d0b3430a1050c7b5f99fc10d270db684" ]]; then
+            python tools/verify_practice_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "4c0ae592b276341aed8734e01b253f37273133f6" ]]; then
+            python tools/verify_board_access_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "167299d88f47a55929f630ce47967138f6c50117" ]]; then
+            python tools/verify_analyst_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46" ]]; then
+            python tools/verify_membership_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "372f9bd4ca2892349dbdadb1a1691e3fa88668c3" ]]; then
+            python tools/verify_research_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "3273ed57c760b08d6fd3315b7cc5c42c79116ad7" ]]; then
+            python tools/verify_board_alert_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "2e2092ddefc481ca5f4d9b1e590de468168d0f86" ]]; then
+            python tools/verify_faa_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "8834be169d68f1e5d0f31d335a7a0b036102c44e" ]]; then
+            python tools/verify_contact_image_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "69677172744aaa9f7dac0bfce3d7e34beaa55935" ]]; then
+            python tools/verify_public_feed_switch.py rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "0a434ac2ed389cdf1a00fd5faec67f619efa6f7e" ]]; then
+            bash tools/run_scoped_preparedness.sh rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "55a46960f972a058be4390fa045298a4f310530e" ]]; then
+            bash tools/run_scoped_urgent_receiver.sh rollback
+            exit 0
+          fi
+          if [[ "$SOURCE_COMMIT" == "9c88557e53660856383cb032a2e581dcffd53397" ]]; then
+            bash tools/run_scoped_application_switch.sh rollback
+            exit 0
+          fi
           APP_NAME=salcapa-dev-b48224
           JOB_NAME=salcapa-dev-b48224-kb-scan
+          if [[ "$ALERT_SOURCE" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
+            if ! test -f "$RUNNER_TEMP/salcapa-alert-switch-started"; then
+              echo "Stopped before the alert deployment. No rollback write required."
+              exit 0
+            fi
+            CURRENT="$(az containerapp show -g "$RESOURCE_GROUP" -n "$APP_NAME" --query 'properties.template.containers[0].image' -o tsv)"
+            [[ "$CURRENT" == "$ALERT_IMAGE" || "$CURRENT" == "$ROLLBACK_IMAGE" ]]
+          fi
           # Restore both independently. A failure in either resource must not
           # prevent an attempt to restore the other.
           WORKER_RESTORED=false
@@ -750,6 +1201,9 @@ jobs:
             fi
             sleep 10
           done
+          if [[ "$ALERT_SOURCE" == "a756a7c2e9ef651a46d1ffb5483b232c24dcdb1e" ]]; then
+            python tools/verify_v3295_alert_settings.py rollback
+          fi
           if [ "$WORKER_RESTORED" = true ] && [ "$APP_RESTORED" = true ] && [ "$HOST_RESTORED" = true ]; then
             {
               echo "### SalCAPA failed promotion rollback"
