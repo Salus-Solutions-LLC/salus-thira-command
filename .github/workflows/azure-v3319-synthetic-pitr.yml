@@ -89,7 +89,7 @@ jobs:
           test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA")" = "$ACTIVATION"
           echo '8ff2f813d5f5640f9c62d4602fb565dd58bf6f10a5d6bedba309864b59d919dd  tools/v3319_entra_admin.py' | sha256sum --check --status
           echo '962c3f4f9c544f6b17c940ac82df5e82be5f32220de684e823994469a84cd59b  tools/v3319_pitr_stages.sh' | sha256sum --check --status
-          echo '82111f1fcc7200be999e3b6096a98b4d320787bb0bbacb382394abbaf2ad7239  tools/v3319_azure_pitr_fixture.py' | sha256sum --check --status
+          echo 'af96aa46101ea37ab551c69faaa99cbe28bf0ba42ec238d72137403f8123d938  tools/v3319_azure_pitr_fixture.py' | sha256sum --check --status
           grep -Fq 'tools.v3319_entra_admin' tools/v3319_pitr_stages.sh
           for run in 50906729305 50917121821; do
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/1/jobs" > "$RUNNER_TEMP/jobs-$run.json"
