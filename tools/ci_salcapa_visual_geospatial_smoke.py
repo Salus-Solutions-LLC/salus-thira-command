@@ -12,8 +12,6 @@ import sys
 import tempfile
 
 from fastapi.testclient import TestClient
-from PIL import Image
-from PIL.TiffImagePlugin import IFDRational
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,26 +65,8 @@ def expect_worker_failure(gps: dict, code: str) -> None:
 
 
 def image_bytes(*, gps: bool = True) -> bytes:
-    image = Image.new("RGB", (640, 480), "white")
-    exif = Image.Exif()
-    exif[274] = 1
-    if gps:
-        rational = IFDRational
-        gps_ifd = exif.get_ifd(34853)
-        gps_ifd[1] = "N"
-        gps_ifd[2] = (rational(30, 1), rational(15, 1), rational(0, 1))
-        gps_ifd[3] = "W"
-        gps_ifd[4] = (rational(97, 1), rational(44, 1), rational(30, 1))
-        gps_ifd[5] = 0
-        gps_ifd[6] = rational(505, 10)
-        gps_ifd[7] = (rational(12, 1), rational(34, 1), rational(56, 1))
-        gps_ifd[16] = "T"
-        gps_ifd[17] = rational(900, 10)
-        gps_ifd[18] = "WGS-84"
-        gps_ifd[29] = "2026:09:10"
-    output = io.BytesIO()
-    image.save(output, "JPEG", exif=exif)
-    return output.getvalue()
+    name = "gps.jpg" if gps else "plain.jpg"
+    return (ROOT / "tests" / "synthetic_media" / name).read_bytes()
 
 
 def upload(client: TestClient, name: str, data: bytes, headers: dict = REQUESTER) -> dict:

@@ -10,7 +10,6 @@ import sys
 import tempfile
 
 from fastapi.testclient import TestClient
-from PIL import Image, ImageDraw, ImageFont
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,20 +31,8 @@ register_salcapa_image_ocr_processing(core.app, core.__dict__)
 
 
 def make_image(format_name: str, *, animated: bool = False) -> bytes:
-    image = Image.new("RGB", (1300, 300), "white")
-    draw = ImageDraw.Draw(image)
-    font = ImageFont.load_default(size=64)
-    draw.text((35, 90), "ASSEMBLY POINT ALPHA 7", fill="black", font=font)
-    exif = Image.Exif()
-    exif[271] = "Demonstration Camera"
-    exif[272] = "Model 7"
-    output = io.BytesIO()
-    if animated:
-        second = Image.new("RGB", image.size, "white")
-        image.save(output, format="PNG", save_all=True, append_images=[second], duration=100, loop=0)
-    else:
-        image.save(output, format=format_name, exif=exif)
-    return output.getvalue()
+    name = "animated.png" if animated else "assembly." + format_name.lower()
+    return (ROOT / "tests" / "synthetic_media" / name).read_bytes()
 
 
 def upload(client: TestClient, name: str, content_type: str, data: bytes):
