@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Reconstruct reviewed Issue #162 development sources from compact artifacts."""
+"""Verify legacy artifacts and materialize sources missing from the checkout."""
 import gzip
 import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+BACKEND = ROOT / "salops_preparedness.py"
 ARTIFACTS = (
     (
         ROOT / "source_archives" / "development" / "salops_preparedness.py.gz",
-        ROOT / "salops_preparedness.py",
+        BACKEND,
         "73875f80b6812530cf3314eafc85dbd1395b4b8b6103c10612127a161120659d",
         "31afe3a4eebd71e20a99c8da35f9b8059e563cb2fdc6e6b35584b7995958e863",
         76774,
@@ -30,5 +31,17 @@ for archive, target, archive_sha, target_sha, target_size in ARTIFACTS:
     if len(content) != target_size or hashlib.sha256(content).hexdigest() != target_sha:
         raise SystemExit(f"Invalid reconstructed source: {target.name}")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(content)
+    if target == BACKEND:
+        # The checkout owns the backend. The verified archive supports compact
+        # checkouts, but must never overwrite a newer implementation.
+        try:
+            with target.open("xb") as output:
+                output.write(content)
+        except FileExistsError:
+            if not target.is_file():
+                raise
+            print(f"preserved checked-out {target.relative_to(ROOT)}")
+            continue
+    else:
+        target.write_bytes(content)
     print(f"reconstructed {target.relative_to(ROOT)} {target_sha}")
