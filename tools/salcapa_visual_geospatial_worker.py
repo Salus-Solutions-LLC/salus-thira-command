@@ -201,35 +201,37 @@ def _location(exif) -> dict:
 
 
 def extract(path: Path) -> dict:
-    from PIL import Image
-    from PIL.Image import DecompressionBombError, DecompressionBombWarning
-
-    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
-    warnings.simplefilter("error", DecompressionBombWarning)
+    # Isolated-mode workers load helpers only from the installed worker directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from salus_raster import open_raster, read_tags, MultipleFrames
     if not path.is_file() or path.stat().st_size < 8 or path.stat().st_size > MAX_FILE_BYTES:
         raise WorkerFailure("IMAGE_SOURCE_LIMIT", "The image is unavailable or exceeds the bounded source-size limit.")
-    header = path.read_bytes()[:16]
+    with path.open('rb') as stream:
+        header = stream.read(16)
     expected = "JPEG" if header.startswith(b"\xff\xd8\xff") else "PNG" if header.startswith(b"\x89PNG\r\n\x1a\n") else None
     if expected is None:
         raise WorkerFailure("IMAGE_HEADER_INVALID", "The material does not contain a supported JPEG or PNG header.")
     try:
-        with Image.open(path, formats=[expected]) as check:
-            check.verify()
-        with Image.open(path, formats=[expected]) as image:
-            if image.format != expected or int(getattr(image, "n_frames", 1)) != 1 or bool(getattr(image, "is_animated", False)):
-                raise WorkerFailure("IMAGE_FORMAT_INVALID", "The image format or frame count is not supported.")
-            width, height = image.size
+        with open_raster(path, max_bytes=MAX_FILE_BYTES, max_pixels=MAX_PIXELS,
+                         max_dimension=MAX_DIMENSION, max_metadata=MAX_METADATA_BYTES) as (image, kind, mode, size, data):
+            if kind != expected:
+                raise WorkerFailure("IMAGE_FORMAT_INVALID", "Image type mismatch.")
+            width, height = image.width, image.height
+            frames = 1
             if width < 1 or height < 1 or width > MAX_DIMENSION or height > MAX_DIMENSION or width * height > MAX_PIXELS:
                 raise WorkerFailure("IMAGE_DIMENSION_LIMIT", "The image dimensions exceed the bounded processing limit.")
-            exif = image.getexif()
-            metadata_size = len(exif.tobytes()) if exif else 0
+            image.avg()
+            exif = read_tags(data)
+            metadata_size = size
             if metadata_size > MAX_METADATA_BYTES:
                 raise WorkerFailure("IMAGE_METADATA_LIMIT", "The image metadata exceeds the bounded processing limit.")
             orientation = exif.get(274, 1) if exif else 1
             location = _location(exif)
     except WorkerFailure:
         raise
-    except (DecompressionBombError, DecompressionBombWarning, MemoryError) as exc:
+    except MultipleFrames as exc:
+        raise WorkerFailure("IMAGE_FRAME_LIMIT", "Animated or multi-frame images are not processed.") from exc
+    except MemoryError as exc:
         raise WorkerFailure("IMAGE_RESOURCE_LIMIT", "The image exceeded bounded processing resources.") from exc
     except Exception as exc:
         raise WorkerFailure("IMAGE_PARSE_FAILED", "The image metadata could not be decoded safely.") from exc

@@ -280,10 +280,10 @@ def register_salcapa_visual_object_processing(fastapi_app, core: dict) -> None:
         if hashlib.sha256(data).hexdigest() != row["sha256"]:
             security_event(request, "VISUAL_OBJECT_SOURCE_HASH_MISMATCH", "Critical", f"material_id={material_id}")
             raise HTTPException(409, "Source integrity verification failed. No processing job was created.")
-        from PIL import Image
+        from tools.salus_raster import open_raster
         with tempfile.TemporaryDirectory(prefix="salcapa-visual-object-") as directory:
             source_path = Path(directory) / f"source.{extension}"; source_path.write_bytes(data); source_path.chmod(0o400)
-            with Image.open(source_path) as image: width, height = image.size
+            with open_raster(source_path) as (image, _, _, _, _): width, height = image.width, image.height
             x, y, rw, rh = (0, 0, width, height) if payload.region_x is None else (payload.region_x, payload.region_y, payload.region_width, payload.region_height)
             if x + rw > width or y + rh > height: raise HTTPException(422, "The selected source region exceeds the original image dimensions.")
             snapshot = {key: value for key, value in profile.items() if key not in {"profile_root"}}
