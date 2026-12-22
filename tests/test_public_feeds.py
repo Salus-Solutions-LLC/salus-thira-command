@@ -104,6 +104,16 @@ class Parsers(unittest.TestCase):
                 pf.download(pf.FEEDS["faa"].url)
 
 
+    def test_research_location_boundary(self):
+        # Publisher metadata, place names and numbers in a title are not incident coordinates.
+        with patch.object(pf, "research_rows", return_value=[
+                ("notice-1", "London 51.5, -0.1", "2026-12-20", "Public consultation")]):
+            for key in pf.RESEARCH:
+                with self.subTest(key=key):
+                    record, = pf.parse(key, b"")
+                    self.assertEqual(record["title"], "London 51.5, -0.1")
+                    self.assertNotIn("public_geometry", record)
+
     def test_research_sources(self):
         self.assertEqual(len(pf.RESEARCH), 23)
         self.assertEqual(len({v.url for v in pf.FEEDS.values()}), 34)
@@ -259,6 +269,24 @@ class Workspace(unittest.TestCase):
             self.assertEqual(self.log, [("FEED_ATTEMPT", 7), ("FEED_RETRIEVED", 7)])
             self.assertEqual(self.client.post(url, json=dict(action="check", revision=2)).status_code, 409)
             self.assertEqual(get.call_count, 2)
+
+    def test_map_continues_past_sample_and_withdraws_when_ineligible(self):
+        items = [dict(title=str(i), detail="omit", public_geometry=dict(type="Point",
+                 coordinates=[i, 30])) for i in range(25)]
+        with patch.object(service.time, "time", return_value=10000):
+            service.change(self,7,"a","usgs","check",0,lambda _: items)
+            row = self.row()
+            self.assertEqual(len(row["samples"]),20)
+            self.assertEqual([x["title"] for x in row["map_remaining"]],list(map(str,range(20,25))))
+            self.assertEqual(row["map_remaining"][-1]["public_geometry"]["coordinates"],[24,30])
+            self.assertNotIn("detail",row["map_remaining"][0])
+            self.assertFalse(self.row(8).get("map_remaining"))
+            with patch.dict(os.environ, SALUS_PUBLIC_FEEDS=""):
+                self.assertFalse(self.row().get("map_remaining"))
+        with patch.object(service.time, "time", return_value=11801):
+            self.assertFalse(self.row().get("map_remaining"))
+            service.change(self,7,"a","usgs","check",2,lambda _: items[:2])
+            self.assertFalse(self.row().get("map_remaining"))
 
     def test_failure_and_stale(self):
         with patch.object(service.time,"time", return_value=10000):
