@@ -305,15 +305,50 @@ def research_rows(key, raw):
         yield number, row["title"], publication.isoformat(), detail
 
 
+def public_geometry(shape):
+    """Retain bounded public source geometry only. GeoJSON uses longitude first."""
+    if not isinstance(shape, dict):
+        return None
+    kind, points = shape.get("type"), shape.get("coordinates")
+    if kind == "Point":
+        points = [points]
+    elif kind == "Polygon":
+        if not isinstance(points, list) or len(points) != 1:
+            return None
+        points = points[0]
+    elif kind != "LineString":
+        return None
+    if not isinstance(points, list) or not {"Point": 1, "LineString": 2, "Polygon": 4}[kind] <= len(points) <= 512:
+        return None
+    result = []
+    for point in points:
+        if not isinstance(point, list) or len(point) not in (2, 3):
+            return None
+        lon, lat = point[:2]
+        if type(lon) not in (int, float) or type(lat) not in (int, float):
+            return None
+        if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+            return None
+        if result and abs(result[-1][0] - lon) > 180:
+            return None
+        result.append([lon, lat])
+    if kind == "Polygon" and result[0] != result[-1]:
+        return None
+    return {"type": kind, "coordinates": result[0] if kind == "Point" else [result] if kind == "Polygon" else result}
+
+
 def parse(key, raw):
     """Keep small plain-text samples and stable source references, never HTML or arbitrary links."""
     items = {}
 
-    def add(identity, title, stamp="", status=""):
+    def add(identity, title, stamp="", status="", geometry=None):
         identity, title = clean(identity), clean(title)
         if not identity or not title:
             raise ValueError("Missing item")
         record = dict(title=title, published=clean(stamp), detail=clean(status))
+        shape = public_geometry(geometry)
+        if shape:
+            record["public_geometry"] = shape
         digest = hashlib.sha256((key + "|" + identity).encode()).hexdigest()
         record["id"] = digest
         record["revision"] = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
@@ -350,7 +385,7 @@ def parse(key, raw):
                 core = prop["core_details"]
                 add(row["id"], ", ".join(core["road_names"]) + " " + core["direction"],
                     core.get("update_date"), " ".join([prop.get("vehicle_impact") or "Impact unknown",
-                    prop.get("start_date") or "Start unknown", prop.get("end_date") or "End unknown"]))
+                    prop.get("start_date") or "Start unknown", prop.get("end_date") or "End unknown"]), row.get("geometry"))
     elif key in ("roads", "tube", "usgs", "fda"):
         obj = json.loads(raw)
         if key == "usgs":
@@ -372,7 +407,7 @@ def parse(key, raw):
             elif key == "usgs":
                 p = row["properties"]
                 stamp = datetime.fromtimestamp(p["time"] / 1000, timezone.utc).isoformat()
-                add(row["id"], p["title"], stamp, p.get("status"))
+                add(row["id"], p["title"], stamp, p.get("status"), row.get("geometry"))
             else:
                 stamp = datetime.strptime(row["report_date"], "%Y%m%d").date().isoformat()
                 identity = row.get("recall_number") or "event-" + str(row["event_id"]) + "-" + hashlib.sha256(

@@ -67,6 +67,8 @@ def dashboard(core, tid):
                       "Checking" if data["busy"] and not ready else
                       "Interrupted" if data["busy"] else "Failed" if data["error"] else
                       "Never checked" if not data["success"] else "Overdue" if stale else "Retrieved")
+            if status != "Retrieved":
+                data.pop("map_remaining", None)
             rows.append(dict(**feed._asdict(), **data, key=key, allowed=allowed, status=status,
                              due=allowed and ready, stale=stale))
     return dict(rows=rows, as_of=now, worker_permitted=os.getenv("SALUS_FEED_WORKER") == "1")
@@ -93,7 +95,12 @@ def change(core, tid, actor, key, action, revision, reader=collect):
     # Never hold an application database connection while waiting on a publisher.
     try:
         records = reader(key)
-        data.update(count=len(records), samples=records[:20], success=int(time.time()), error="")
+        # Keep the existing sample for the overview. Only the minimum current
+        # map projection survives outside it, never raw feeds or past snapshots.
+        remainder = [{k: item[k] for k in ("title", "public_geometry") if k in item}
+                     for item in records[20:]]
+        data.update(count=len(records), samples=records[:20], map_remaining=remainder,
+                    success=int(time.time()), error="")
     except Held as exc:
         data["error"] = str(exc)
     except Exception:

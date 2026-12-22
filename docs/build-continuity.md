@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 22 December 2026 11:40 CST
-current_frozen_release: v3.322
-current_frozen_commit: 807f8f7842e686078f20c7d3b89d830722a310b8
+last_verified_at: 22 December 2026 14:53 CST
+current_frozen_release: v3.323
+current_frozen_commit: ccf5c0473a386b36f73229dae102f457f923a275
 active_development_branch: development/salcapa-platform
-current_development_head: 3b333c70bf758e9198765cec4a0d79bd03921443
+current_development_head: b4f75736c9ff63e70a440493b261b48a856fa145
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3323_restricted_observation_triage
-last_completed_increment: v3322_source_freeze
-candidate_release: v3.323
+active_increment: v3324_combined_secure_reports
+last_completed_increment: v3323_source_freeze
+candidate_release: v3.324
 validation_pr: pending
-validation_branch: candidate/v3323-restricted-triage
-validation_base: release/v3.322
+validation_branch: candidate/v3324-native-reports
+validation_base: release/v3.323
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,19 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3318_live_v3322_held_isolated_source_checks_freeze_image_and_deployment_pending
-next_authorized_step: verify_isolated_source_before_freeze
+genuine_blockers: v3318_live_v3323_held_combined_source_checks_freeze_image_and_deployment_pending
+next_authorized_step: verify_combined_source_before_freeze
 deployed_demo_release: v3.318
 deployed_demo_state: v3318_serving
 ---
 
 
 # SalCAPA build continuity
+
+## 22 December 2026 — Combined security review
+
+Preserve the frozen v3.323 triage release. This review carries its PDF dependency into the combined source from #1719, including the v3.321 COP and membership controls, bounded image worker and fictional phone exercise. Match the screening and acceptance tools to the corrected PDF version. The Windows scanner test uses a temporary write-ahead log and retains the original deadline and assertions. Recheck the serving version and rollback before activation. Recovery, image, migration and live verification require separate approval.
+
 
 ## 21 December 2026 — Optional decline reasons
 

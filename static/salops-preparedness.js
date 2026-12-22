@@ -47,8 +47,89 @@
     const description=prompt('Required corrective action:'); if(!description)return;
     const owner=prompt('Action owner:')||'';
     const validation_method=prompt('How will completion be validated or re-tested?')||'';
-    await request('/api/salops/preparedness/corrective-actions',{method:'POST',body:JSON.stringify({title,description,owner,validation_method,reexercise_required:false})});
+    const assessment = prompt('Existing assessment ID (optional):') || '';
+    const due_date = prompt('Due date in day-month-year format (optional):') || '';
+    await request('/api/salops/preparedness/corrective-actions',{method:'POST',body:JSON.stringify({title,description,owner,validation_method,due_date,assessment_id:assessment ? Number(assessment) : null,reexercise_required:false})});
     await renderPreparedness();
+  }
+
+  const proofRead = id => `/api/salops/preparedness/corrective-actions/${encodeURIComponent(id)}/protection-check`;
+  const nextActionStatus = {'Open':'In Progress','In Progress':'Implemented','Implemented':'Awaiting Validation'};
+  async function advanceCorrective(id, target) {
+    const reason = prompt(`Reason for moving this corrective action to ${target}:`);
+    if (!reason) return;
+    const payload = {status:target,reason};
+    if (target==='Implemented') {
+      const evidence = prompt('Completion evidence references, separated by commas:');
+      if (!evidence) return;
+      payload.completion_evidence = evidence.split(',').map(value=>value.trim()).filter(Boolean);
+    }
+    await request(`/api/salops/preparedness/corrective-actions/${encodeURIComponent(id)}/transition`,
+      {method:'POST',body:JSON.stringify(payload)});
+    await renderPreparedness();
+  }
+  const proofInput = (label, name, type='text') =>
+    `<label>${label}<input name="${name}" type="${type}" ${type==='number'?'min="1" step="1"':''} required></label>`;
+
+  async function openProtectionCheck(id, section) {
+    section.hidden = false;
+    section.textContent = 'Reading protection check…';
+    try {
+      const current = await request(proofRead(id));
+      section.innerHTML = `<h3>Review protection check</h3>
+        <p class="subtle">${escHtml(current.effectiveness)}</p>
+        <form class="prep-proof-form">
+          ${proofInput('Decision record ID','decision_id','number')}
+          <label for="prep-proof-decision">Leader’s decision<select id="prep-proof-decision" name="decision" aria-label="Leader’s decision"><option>Keep</option><option>Improve</option><option>Test</option></select></label>
+          ${proofInput('Preparedness topic key','topic_key')}
+          ${proofInput('Reviewed topic revision','topic_revision','number')}
+          ${proofInput('Risk or requirement','risk_or_requirement')}
+          ${proofInput('Current safeguard','current_safeguard')}
+          ${proofInput('Acceptance criterion','acceptance_criterion')}
+          ${proofInput('Verified assessment evidence ID','evidence_id','number')}
+          ${proofInput('Observed result','observation')}
+          ${proofInput('Contrary evidence or uncertainty','contrary_evidence')}
+          ${proofInput('Effort','effort')}
+          <label for="prep-proof-outcome">Outcome<select id="prep-proof-outcome" name="outcome" aria-label="Outcome"><option>Unverified</option><option>Met</option><option>Not met</option><option>Mixed</option></select></label>
+          <label><span><input type="checkbox" name="follow_up"> Follow-up test</span></label>
+          <div><button class="btn" type="submit">Record reviewed check</button></div>
+          <p role="status" class="subtle"></p>
+        </form>`;
+      const form = section.querySelector('form');
+      const fixed = ['decision_id','decision','topic_key','topic_revision','risk_or_requirement','current_safeguard','acceptance_criterion'];
+      if (current.saved_check) {
+        for (const key of fixed) {
+          const field = form.elements[key];
+          field.value = current.saved_check[key];
+          field.disabled = true;
+        }
+        const prior = document.createElement('p');
+        prior.className = 'subtle';
+        prior.textContent = `Previous result: ${current.saved_check.observation} (${current.saved_check.outcome}).`;
+        section.insertBefore(prior, form);
+      }
+      form.querySelector('input:not(:disabled)').focus();
+      form.onsubmit = async event => {
+        event.preventDefault();
+        const status = form.querySelector('[role=status]');
+        const submit = form.querySelector('button[type=submit]');
+        const payload = Object.fromEntries(new FormData(form));
+        if (current.saved_check) for (const key of fixed) payload[key] = current.saved_check[key];
+        for (const key of ['decision_id','topic_revision','evidence_id']) payload[key] = Number(payload[key]);
+        payload.follow_up = form.elements.follow_up.checked;
+        payload.expected_revision = current.revision;
+        submit.disabled = true;
+        try {
+          const saved = await request(proofRead(id), {method:'POST',body:JSON.stringify(payload)});
+          status.textContent = `Review saved. ${saved.effectiveness}.`;
+        } catch (error) {
+          status.textContent = error.message;
+          submit.disabled = false;
+        }
+      };
+    } catch (error) {
+      section.textContent = error.message;
+    }
   }
 
   async function renderPreparedness() {
@@ -65,6 +146,11 @@
       ]);
       const c=overview.counts||{};
       const controls = isMember() ? '' : `<div class="prep-actions">${button('New Plan','plan')}${button('Schedule Training','training',true)}${button('Design Exercise','exercise',true)}${button('New Corrective Action','corrective',true)}</div>`;
+      const actionColumns = [['Corrective action','title'],['Owner','owner'],['Due','due_date'],['Status','status'],['Re-exercise','reexercise_required',(v)=>v?'Required':'Not specified']];
+      if (!isMember()) actionColumns.push(['Next action','id',(id,action)=>nextActionStatus[action.status]
+        ? `<button class="btn secondary" type="button" data-prep-transition="${escHtml(id)}" data-prep-target="${escHtml(nextActionStatus[action.status])}">${escHtml(nextActionStatus[action.status])}</button>` : '']);
+      if (!isMember()) actionColumns.push(['Evidence review','id',(id,action)=>action.assessment_id && ['Awaiting Validation','Validated','Closed'].includes(action.status)
+        ? `<button class="btn secondary" type="button" data-prep-proof="${escHtml(id)}">Review protection check</button>` : '']);
       content.innerHTML = `
         <section class="card prep-hero"><span class="component ops">SalOPS™</span><h2>Preparedness, Planning & Exercises</h2><p>Human + Chat-powered preparedness work converts qualified intelligence and assessed capability gaps into plans, training, exercises, corrective action, validation, and sustained readiness. Salus human authority remains controlling.</p>${controls}</section>
         ${lifecycle(overview.lifecycle)}
@@ -77,10 +163,17 @@
         <section class="card prep-section"><div class="section-title"><div><h2>Emergency & Crisis Planning</h2><p class="subtle">Living, versioned plans with exact portfolio scope and Prevention • Protection • Mitigation • Response • Recovery lenses.</p></div></div>${rows(plans,[['Plan','title'],['Type','plan_type'],['Mission lenses','mission_lenses',(v)=>phaseTags(v)],['Status','status'],['Review','review_date']])}</section>
         <section class="card prep-section"><div class="section-title"><div><h2>Training</h2><p class="subtle">Training completion is recorded separately from evidence that a capability performs under exercise or real-world conditions.</p></div></div>${rows(training,[['Training','title'],['Objective','objective'],['Scheduled','scheduled_at'],['Status','status']])}</section>
         <section class="card prep-section"><div class="section-title"><div><h2>Exercises</h2><p class="subtle">Seminars, workshops, drills, tabletops, functional and full-scale exercises use governed objectives, evaluation criteria and defensive scenario controls.</p></div></div>${rows(exercises,[['Exercise','title'],['Type','exercise_type'],['Mission lenses','mission_lenses',(v)=>phaseTags(v)],['Scheduled','scheduled_at'],['Status','status']])}</section>
-        <section class="card prep-section"><div class="section-title"><div><h2>Improvement & Validation</h2><p class="subtle">Implementation is not validation. Corrective actions remain open until the required evidence or re-test supports closure.</p></div></div>${rows(actions,[['Corrective action','title'],['Owner','owner'],['Due','due_date'],['Status','status'],['Re-exercise','reexercise_required',(v)=>v?'Required':'Not specified']])}</section>
+        <section class="card prep-section"><div class="section-title"><div><h2>Improvement & Validation</h2><p class="subtle">Implementation, validation and later evidence of effectiveness each answer a different question.</p></div></div>${rows(actions,actionColumns)}<div class="prep-proof" hidden></div></section>
         <section class="card prep-section"><div class="section-title"><div><h2>After-Action Reports / Improvement Plans</h2><p class="subtle">Released products preserve exercise observations, strengths, gaps, corrective actions and unresolved questions without overwriting source records.</p></div></div>${rows(aars,[['AAR / IP','title'],['Status','status'],['Version','version']])}</section>
         <div class="notice prep-principle"><strong>Governance:</strong> planning or Chat-assisted work does not establish Protected Member policy, legal authority, emergency command authority, evacuation authority, use-of-force policy, commercial commitment, or readiness by itself.</div>`;
       content.querySelectorAll('[data-prep-action]').forEach(el=>el.onclick=()=>({plan:createPlan,training:createTraining,exercise:createExercise,corrective:createCorrective}[el.dataset.prepAction]||(()=>{}))());
+      content.querySelectorAll('[data-prep-proof]').forEach(el=>el.onclick=()=>openProtectionCheck(el.dataset.prepProof,content.querySelector('.prep-proof')));
+      content.querySelectorAll('[data-prep-transition]').forEach(el=>el.onclick=async()=>{
+        el.disabled = true;
+        try { await advanceCorrective(el.dataset.prepTransition,el.dataset.prepTarget); }
+        catch (error) { alert(error.message); }
+        finally { el.disabled = false; }
+      });
     } catch (error) {
       content.innerHTML=`<div class="notice"><strong>Preparedness workspace unavailable</strong><br>${escHtml(error.message)}</div>`;
     }

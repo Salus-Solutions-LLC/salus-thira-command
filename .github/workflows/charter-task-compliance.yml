@@ -27,7 +27,7 @@ jobs:
       - name: Verify review event counts and human automation separation
         run: python -m unittest discover -s tools -p test_assessment_review_history.py -v
       - name: Install document inspection dependencies
-        run: pip install python-docx==1.2.0 pypdf==6.21.4
+        run: pip install python-docx==1.2.0 pypdf==7.2.0
       - name: Verify research entry and fail-closed assessment cases
         run: python -m unittest discover -s tools -p test_assessment_research_entry.py -v
       - name: Verify heading spacing and adverse override detection

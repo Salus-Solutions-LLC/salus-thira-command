@@ -349,3 +349,71 @@ class TestBoardReview(unittest.TestCase):
                 self.assertNotIn("board_requests_enabled",self.api.get("/api/admin/discovery").json())
                 self.assertEqual(self.api.post(PATH+"/sync",headers=HEADERS,json={}).status_code,403)
         self.assertFalse(self.transport.called)
+
+    def exercise(self, reason="Fictional text", **extra):
+        return self.api.post(PATH + "/practice-email", headers=HEADERS,
+                             json=dict(action="decline-fictional-request", reason=reason, **extra))
+
+    def configure_exercise(self):
+        self.core.ctx["username"] = "Operator@example.invalid"
+        self.enterContext(patch.object(queue, "PRACTICE_ADDRESS_SHA256",
+                          queue.hashlib.sha256(b"operator@example.invalid").hexdigest()))
+        return self.enterContext(patch.object(queue, "send_exercise", return_value=(True, "")))
+
+    def test_exercise_is_single_use_and_separate_from_real_decisions(self):
+        mail = self.configure_exercise()
+        self.assertTrue(self.api.post(PATH + "/sync", headers=HEADERS, json={}).json()["email_exercise"])
+        before = self.transport.call_count
+        result = self.exercise("  Fictional text  ")
+        self.assertEqual(result.json(), {"submitted": True})
+        self.assertEqual(self.exercise().status_code, 409)
+        self.assertEqual(self.transport.call_count, before)
+        mail.assert_awaited_once_with("operator@example.invalid", "Fictional text")
+        self.assertNotIn("email_exercise", self.api.post(PATH + "/sync", headers=HEADERS, json={}).json())
+        self.assertFalse(self.provider.writes)
+        with closing(self.core.db()) as c:
+            rows = c.execute("SELECT * FROM discovery_board_review").fetchall()
+            self.assertEqual(len(rows), 2)
+            self.assertNotIn("Fictional text", str([tuple(r) for r in rows]))
+
+    def test_exercise_blocks_recipient_overrides_and_bad_inputs(self):
+        mail = self.configure_exercise()
+        for key in ("address", "email", "topic", "ticket", "member", "decision"):
+            self.assertEqual(self.exercise(**{key: "other"}).status_code, 422)
+        for text in ("", "  ", "a" * 1001, "<a>", "x\x00y"):
+            self.assertIn(self.exercise(text).status_code, (400, 422))
+        mail.assert_not_called()
+
+    def test_exercise_requires_exact_assigned_login_and_browser(self):
+        mail = self.configure_exercise()
+        self.assertEqual(self.api.post(PATH + "/practice-email",
+            json={"action":"decline-fictional-request", "reason":"example"}).status_code, 403)
+        for changes in ({"username":"elsewhere@example.invalid"}, {"user_id":9},
+                        {"tenant_id":8}, {"auth_mode":"session"}, {"clearance":"Standard"}):
+            with patch.dict(self.core.ctx, changes):
+                self.assertEqual(self.exercise().status_code, 403)
+        with patch.dict(os.environ, SALUS_BOARD_MODE="read"):
+            self.assertEqual(self.exercise().status_code, 403)
+        mail.assert_not_called()
+
+    def test_exercise_ambiguous_delivery_never_retries(self):
+        mail = self.configure_exercise()
+        mail.side_effect = TimeoutError("test")
+        self.assertEqual(self.exercise().status_code, 503)
+        self.assertEqual(self.exercise().status_code, 409)
+        self.assertEqual(mail.await_count, 1)
+        self.transport.assert_not_called()
+
+    def test_exercise_simultaneous_taps_send_once(self):
+        mail = self.configure_exercise()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            codes = list(pool.map(lambda _: self.exercise().status_code, range(2)))
+        self.assertEqual(sorted(codes), [200, 409])
+        self.assertEqual(mail.await_count, 1)
+        self.transport.assert_not_called()
+
+    def test_exercise_cannot_send_without_audit(self):
+        mail = self.configure_exercise()
+        self.core.fail = True
+        self.assertEqual(self.exercise().status_code, 500)
+        mail.assert_not_called()
