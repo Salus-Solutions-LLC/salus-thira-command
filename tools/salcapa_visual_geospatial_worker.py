@@ -201,35 +201,32 @@ def _location(exif) -> dict:
 
 
 def extract(path: Path) -> dict:
-    from PIL import Image
-    from PIL.Image import DecompressionBombError, DecompressionBombWarning
-
-    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
-    warnings.simplefilter("error", DecompressionBombWarning)
+    # Isolated Python excludes the application directory. Import only from the fixed installation.
+    os.environ["VIPS_CONCURRENCY"] = "1"
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from salus_raster import inspect_image, read_metadata
     if not path.is_file() or path.stat().st_size < 8 or path.stat().st_size > MAX_FILE_BYTES:
         raise WorkerFailure("IMAGE_SOURCE_LIMIT", "The image is unavailable or exceeds the bounded source-size limit.")
-    header = path.read_bytes()[:16]
+    with path.open("rb") as source:
+        data = source.read(MAX_FILE_BYTES+1)
+    if len(data) > MAX_FILE_BYTES:
+        raise WorkerFailure("IMAGE_SOURCE_LIMIT", "Source exceeds governed byte limit.")
+    header = data[:16]
     expected = "JPEG" if header.startswith(b"\xff\xd8\xff") else "PNG" if header.startswith(b"\x89PNG\r\n\x1a\n") else None
     if expected is None:
         raise WorkerFailure("IMAGE_HEADER_INVALID", "The material does not contain a supported JPEG or PNG header.")
     try:
-        with Image.open(path, formats=[expected]) as check:
-            check.verify()
-        with Image.open(path, formats=[expected]) as image:
-            if image.format != expected or int(getattr(image, "n_frames", 1)) != 1 or bool(getattr(image, "is_animated", False)):
-                raise WorkerFailure("IMAGE_FORMAT_INVALID", "The image format or frame count is not supported.")
-            width, height = image.size
-            if width < 1 or height < 1 or width > MAX_DIMENSION or height > MAX_DIMENSION or width * height > MAX_PIXELS:
-                raise WorkerFailure("IMAGE_DIMENSION_LIMIT", "The image dimensions exceed the bounded processing limit.")
-            exif = image.getexif()
-            metadata_size = len(exif.tobytes()) if exif else 0
-            if metadata_size > MAX_METADATA_BYTES:
-                raise WorkerFailure("IMAGE_METADATA_LIMIT", "The image metadata exceeds the bounded processing limit.")
-            orientation = exif.get(274, 1) if exif else 1
-            location = _location(exif)
+        if expected == "PNG" and b"acTL" in data:
+            from salus_raster import animated_png
+            if animated_png(data):
+                raise WorkerFailure("IMAGE_FRAME_LIMIT", "Animated images are unsupported.")
+        width, height = inspect_image(data, pixel_limit=MAX_PIXELS, side_limit=MAX_DIMENSION)
+        exif, size = read_metadata(data, MAX_METADATA_BYTES)
+        orientation = exif.get(274, 1)
+        location = _location(exif)
     except WorkerFailure:
         raise
-    except (DecompressionBombError, DecompressionBombWarning, MemoryError) as exc:
+    except MemoryError as exc:
         raise WorkerFailure("IMAGE_RESOURCE_LIMIT", "The image exceeded bounded processing resources.") from exc
     except Exception as exc:
         raise WorkerFailure("IMAGE_PARSE_FAILED", "The image metadata could not be decoded safely.") from exc

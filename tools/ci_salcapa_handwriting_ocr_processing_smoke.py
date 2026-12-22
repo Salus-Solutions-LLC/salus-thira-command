@@ -13,7 +13,7 @@ import tempfile
 import sys
 
 from fastapi.testclient import TestClient
-from PIL import Image
+import pyvips
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +63,7 @@ def image_bytes() -> bytes:
     # identical digest would legitimately deduplicate to a prior phase's record
     # after that phase's temporary object store has been removed.
     color_seed = hashlib.sha256(WORKSPACE.name.encode("utf-8")).digest()
-    image = Image.new("RGB", (320, 240), tuple(color_seed[:3])); output = io.BytesIO(); image.save(output, "PNG"); return output.getvalue()
+    image = pyvips.Image.black(320, 240, bands=3).new_from_image(list(color_seed[:3])); output = io.BytesIO(); output.write(image.pngsave_buffer(strip=True)); return output.getvalue()
 
 
 with TestClient(core.app) as client:

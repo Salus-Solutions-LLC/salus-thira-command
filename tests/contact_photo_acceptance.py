@@ -2,7 +2,7 @@
 from io import BytesIO
 
 import pytest
-from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
 
 from test_work_contacts import HEADERS, PATH, env, send
 
@@ -10,13 +10,7 @@ from test_work_contacts import HEADERS, PATH, env, send
 @pytest.mark.parametrize("fmt,mime", [("PNG", "image/png"), ("JPEG", "image/jpeg")])
 def test_ocr_review_and_include(env, fmt, mime):
     client, _, _ = env
-    picture = Image.new("RGB", (1500, 450), "white")
-    draw = ImageDraw.Draw(picture)
-    font = ImageFont.load_default(size=64)
-    draw.text((50, 80), "AVERY WEST", font=font, fill="black")
-    draw.text((50, 200), "avery@example.org", font=font, fill="black")
-    stream = BytesIO()
-    picture.save(stream, format=fmt, quality=95)
+    stream = BytesIO((Path(__file__).parent / "synthetic_media" / ("contact." + fmt.lower())).read_bytes())
     result = client.post(PATH + "/scan", headers={**HEADERS, "Content-Type": mime},
                          content=stream.getvalue())
     assert result.status_code == 200

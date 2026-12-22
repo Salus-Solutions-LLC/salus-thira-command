@@ -19,7 +19,7 @@ def test_page_two_footer_contract(tmp_path):
         """
         import hashlib, io, json, zipfile
         from fastapi import HTTPException
-        from reportlab.pdfgen import canvas
+        import salus_pdf_fixture as canvas
         import app
 
         source_sha = 'a' * 64
