@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## Restricted Observation Report triage form
+
+The Wix follow-up Triage button now uses the authenticated staff detail panel and the existing triage action. A synthetic regression covers one submission with all four fields and an open Triaged receipt. The candidate requires release and live verification before any operational report update can be confirmed.
+
 ## 22 December 2026 — Protection Advisor correction and rollout retirement
 
 Marc authorized forwarding the discrepancy to the publication controller, publishing the correction and retiring the rollout schedule. The controller was notified. Wix published revision 2231 at 10:06 Central. The Home, Protection Advisor and SalOPS presentation component advanced from revision 4 to 5 with only the Protection Advisor paragraph changed. The other 16 components retained their revisions. The public [Protection Advisor page](https://www.salus.solutions/protection-advisor) now describes one integrated SalCAPA™ report for Level 1A and retains SalINTEL™, SalTHIRA™ and SalOPS™ as internal analytical records. The native page no longer promises four sections. Desktop and 390-pixel checks confirmed the visitor wording. Prior publication 2229 and component revision 4 are comparison references. Preserve this correction in future layout changes.
