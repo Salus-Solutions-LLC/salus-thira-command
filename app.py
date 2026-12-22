@@ -762,6 +762,7 @@ def init_db():
     ensure_column('improvements','validated_at','TEXT NOT NULL DEFAULT ""')
     ensure_column('threats','last_reviewed','TEXT NOT NULL DEFAULT \"\"')
     ensure_column('threats','review_owner','TEXT NOT NULL DEFAULT \"\"')
+    ensure_column('users','access_term',"TEXT NOT NULL DEFAULT ''")
     ensure_column('users','email','TEXT NOT NULL DEFAULT \"\"')
     ensure_column('users','external_subject','TEXT NOT NULL DEFAULT \"\"')
     ensure_column('users','identity_provider','TEXT NOT NULL DEFAULT \"local\"')
@@ -3168,7 +3169,11 @@ class PilotTenantIn(BaseModel):
     name: str = Field(min_length=2, max_length=200)
     slug: str = Field(min_length=2, max_length=100, pattern=r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 
+import member_access_terms as member_terms
+
+
 class PilotUserIn(BaseModel):
+    guest_minutes: int | None = Field(default=None, strict=True)
     model_config = ConfigDict(extra='forbid')
     email: str = Field(min_length=5, max_length=320)
     display_name: str = Field(min_length=2, max_length=200)
@@ -3463,7 +3468,8 @@ def auth_context(request:Request):
         if not row: conn.close(); raise HTTPException(401,'Invalid session')
         try: expires=datetime.fromisoformat(str(row['expires_at']).replace('Z','+00:00'))
         except Exception: expires=_iso_now_dt()-timedelta(seconds=1)
-        if expires <= _iso_now_dt() or row['status']!='Active':
+        import member_access_terms as terms
+        if expires <= _iso_now_dt() or row['status']!='Active' or not terms.allowed(conn, row['user_id']):
             conn.execute('DELETE FROM auth_sessions WHERE id=?',(row['session_id'],)); conn.commit(); conn.close(); raise HTTPException(401,'Session expired')
         conn.execute('UPDATE auth_sessions SET last_seen_at=? WHERE id=?',(now(),row['session_id'])); conn.commit(); conn.close()
         ctx={'user':row['display_name'] or row['username'],'username':row['username'],'user_id':row['user_id'],'tenant_id':row['tenant_id'],'role':row['role'],'clearance':row['sensitivity_clearance'] or 'Standard','auth_mode':AUTH_MODE}
@@ -4021,6 +4027,9 @@ def oidc_callback(request:Request,code:str='',state:str='',error:str=''):
         ))
         if len(candidates)==1:
             user=candidates[0]
+            if not member_terms.allowed(conn, user['id']):
+                conn.close()
+                raise HTTPException(403, 'Account review required.')
             conn.execute(
                 "UPDATE users SET external_subject=?,updated_at=? WHERE id=? AND external_subject=''",
                 (subject,now(),user['id']),
@@ -4037,6 +4046,9 @@ def oidc_callback(request:Request,code:str='',state:str='',error:str=''):
         if not tenant: conn.close(); raise HTTPException(503,'OIDC default tenant is not configured')
         username=email or f'{OIDC_PROVIDER_NAME}-{subject[:40]}'
         cur=conn.execute('INSERT INTO users(tenant_id,username,display_name,password_hash,role,sensitivity_clearance,status,created_at,updated_at,email,external_subject,identity_provider) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(tenant['id'],username,display,'','Contributor','Standard','Active',now(),now(),email,subject,OIDC_PROVIDER_NAME)); conn.commit(); user=conn.execute('SELECT * FROM users WHERE id=?',(cur.lastrowid,)).fetchone()
+    if not member_terms.allowed(conn, user['id']):
+        conn.close()
+        raise HTTPException(403, 'Account review required.')
     token=secrets.token_urlsafe(32); session_expires=(_iso_now_dt()+timedelta(hours=SESSION_HOURS)).replace(microsecond=0).isoformat().replace('+00:00','Z'); accepted_at=now()
     conn.execute('INSERT INTO auth_sessions(user_id,token_hash,expires_at,created_at,last_seen_at) VALUES(?,?,?,?,?)',(user['id'],_hash_token(token),session_expires,accepted_at,accepted_at))
     if review_path!='/':
@@ -4301,7 +4313,7 @@ def list_pilot_users(request:Request):
     require(request,'admin'); conn=db()
     rows=[dict(r) for r in conn.execute(
         """SELECT u.id,u.tenant_id,t.name tenant_name,u.username,u.display_name,u.email,
-                  u.identity_provider,u.role,u.sensitivity_clearance,u.status,u.created_at,u.updated_at,
+                  u.identity_provider,u.role,u.sensitivity_clearance,u.status,u.created_at,u.updated_at,u.access_term,
                   CASE WHEN u.external_subject<>'' THEN 1 ELSE 0 END identity_bound
              FROM users u JOIN tenants t ON t.id=u.tenant_id ORDER BY t.name,u.display_name,u.id"""
     )]
@@ -4320,6 +4332,12 @@ def list_pilot_users(request:Request):
     for row in rows:
         row.pop('username',None)
         ids=grants.get(row['id'],[])
+        import member_access_terms as terms
+        from salus_customer_identity import CUSTOMER_PROVIDER
+        if row['role'] in terms.ROLES and row['identity_provider'] != CUSTOMER_PROVIDER:
+            row['term'] = terms.details(row['access_term'], row['tenant_id'], row['role'], ids)
+            row['term']['version'] = terms.version(row, ids)
+        row.pop('access_term', None)
         unrestricted=(row['role']=='System Administrator' or
                       (row['role'] not in PROTECTED_MEMBER_ROLES and row['id'] not in grants))
         row['assessment_ids']=ids
@@ -4328,7 +4346,13 @@ def list_pilot_users(request:Request):
 
 @app.post('/api/admin/pilot/users')
 def preauthorize_pilot_user(p:PilotUserIn,request:Request):
-    require(request,'admin'); email=_normalized_pilot_email(p.email); conn=db()
+    require(request,'admin')
+    term = ''
+    if p.role in member_terms.ROLES:
+        term = member_terms.guest(43200 if p.guest_minutes is None else p.guest_minutes, p.tenant_id, p.role)
+    elif p.guest_minutes is not None:
+        raise HTTPException(422, 'Select a Protected Member role for guest access.')
+    email=_normalized_pilot_email(p.email); conn=db()
     tenant=conn.execute("SELECT id FROM tenants WHERE id=? AND status='Active'",(p.tenant_id,)).fetchone()
     if not tenant: conn.close(); raise HTTPException(422,'Select an active Protected Member organization.')
     duplicate=conn.execute("SELECT id FROM users WHERE lower(email)=? AND status='Active'",(email,)).fetchone()
@@ -4341,6 +4365,10 @@ def preauthorize_pilot_user(p:PilotUserIn,request:Request):
         (p.tenant_id,username,p.display_name.strip(),'',
          p.role,p.sensitivity_clearance,'Active',ts,ts,email,'',OIDC_PROVIDER_NAME),
     )
+    if term:
+        conn.execute('UPDATE users SET access_term=? WHERE id=?', (term, cur.lastrowid))
+        audit(conn, 'MEMBER_GUEST_TERM', 'user', cur.lastrowid,
+              'end=' + str(json.loads(term)['end']), actor(request), tenant_override=p.tenant_id)
     audit(conn,'PILOT_USER_PREAUTHORIZE','user',cur.lastrowid,
           f'tenant={p.tenant_id}; role={p.role}; clearance={p.sensitivity_clearance}',actor(request))
     conn.commit(); user_id=cur.lastrowid
@@ -4351,6 +4379,47 @@ def preauthorize_pilot_user(p:PilotUserIn,request:Request):
     ).fetchone())
     conn.close(); return row
 
+@app.post('/api/admin/pilot/users/{user_id}/access-term')
+def review_member_term(user_id: int, p: member_terms.TermDecision, request: Request):
+    require(request, 'admin')
+    ctx = auth_context(request)
+    if not ctx.get('user_id') or ctx['user_id'] == user_id or ctx['auth_mode'] not in ('session','oidc'):
+        raise HTTPException(403, 'A separate authenticated administrator must review access.')
+    conn = db()
+    try:
+        postgres = getattr(conn, 'backend', '') == 'postgres'
+        if not postgres:
+            conn.execute('BEGIN IMMEDIATE')
+        row = conn.execute("SELECT * FROM users WHERE id=?" + (' FOR UPDATE' if postgres else ''),
+                           (user_id,)).fetchone()
+        if not row or row['identity_provider'] == CUSTOMER_PROVIDER:
+            raise HTTPException(404, 'Managed account unavailable.')
+        tid = row['tenant_id']
+        if not conn.execute("SELECT id FROM tenants WHERE id=? AND status='Active'", (tid,)).fetchone():
+            raise HTTPException(409, 'The organization is not active.')
+        ids = member_terms.assigned(conn, user_id, tid)
+        term = member_terms.decide(p, row, ids)
+        data = json.loads(term)
+        result = conn.execute("UPDATE users SET access_term=?,updated_at=? WHERE id=? AND access_term=?",
+                              (term, now(), user_id, row['access_term']))
+        if result.rowcount != 1:
+            raise HTTPException(409, 'Refresh the account before reviewing it.')
+        conn.execute('DELETE FROM auth_sessions WHERE user_id=?', (user_id,))
+        audit(conn, 'MEMBER_TERM_REVIEW', 'user', user_id,
+              f"reviewer={ctx['user_id']} kind={p.kind} end={data['end']} "
+              f"change={data['change']} confirmation={p.confirmation} assignments={ids}",
+              actor(request), tenant_override=tid)
+        saved = conn.execute('SELECT * FROM users WHERE id=?', (user_id,)).fetchone()
+        new_version = member_terms.version(saved, ids)
+        conn.commit()
+        return {'id':user_id, 'state':row['status'], 'expires':data['end'], 'version':new_version}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
 @app.post('/api/admin/pilot/users/{user_id}/status')
 def set_pilot_user_status(user_id:int,p:PilotUserStatusIn,request:Request):
     require(request,'admin'); ctx=auth_context(request); conn=db()
@@ -4359,7 +4428,7 @@ def set_pilot_user_status(user_id:int,p:PilotUserStatusIn,request:Request):
     if int(row['id'])==int(ctx.get('user_id') or 0) and p.status=='Disabled':
         conn.close(); raise HTTPException(409,'Administrators cannot disable their own active session account.')
     ts=now(); conn.execute("UPDATE users SET status=?,updated_at=? WHERE id=?",(p.status,ts,user_id))
-    if p.status=='Disabled': conn.execute("DELETE FROM auth_sessions WHERE user_id=?",(user_id,))
+    if p.status=='Disabled': member_terms.suspend(conn, user_id)
     audit(conn,'PILOT_USER_STATUS','user',user_id,f'{row["status"]}->{p.status}',actor(request))
     conn.commit(); result={'id':user_id,'status':p.status,'sessions_revoked':p.status=='Disabled'}
     conn.close(); return result
@@ -4382,6 +4451,15 @@ def set_pilot_assessment_access(user_id:int,p:PilotAssessmentAccessIn,request:Re
             "INSERT INTO assessment_access(user_id,assessment_id,role_override,sensitivity_clearance,created_at) VALUES(?,?,?,?,?)",
             (user_id,assessment_id,p.role_override.strip(),p.sensitivity_clearance,ts),
         )
+    import member_access_terms as member_terms
+    import json
+    if user['role'] in member_terms.ROLES:
+        # Do not carry a verified personnel grant across reassignment.
+        current = conn.execute('SELECT access_term FROM users WHERE id=?', (user_id,)).fetchone()
+        if current['access_term'] and json.loads(current['access_term']).get('kind') == 'personnel':
+            member_terms.suspend(conn, user_id)
+        elif current['access_term']:
+            conn.execute('DELETE FROM auth_sessions WHERE user_id=?', (user_id,))
     tenant_wide=(user['role']=='System Administrator' or
                  (not ids and user['role'] not in PROTECTED_MEMBER_ROLES))
     scope=','.join(str(value) for value in ids) or ('tenant-wide' if tenant_wide else 'none')
@@ -4393,7 +4471,7 @@ def set_pilot_assessment_access(user_id:int,p:PilotAssessmentAccessIn,request:Re
 def login(p:LoginIn, request:Request):
     if AUTH_MODE!='session': raise HTTPException(409,'Session authentication is not enabled. Set SALUS_AUTH_MODE=session.')
     conn=db(); u=conn.execute("SELECT * FROM users WHERE lower(username)=lower(?) AND status='Active'",(p.username.strip(),)).fetchone()
-    if not u or not verify_password(p.password,u['password_hash']):
+    if not u or not verify_password(p.password,u['password_hash']) or not member_terms.allowed(conn, u['id']):
         conn.close(); security_event(request,'LOGIN_FAILURE','Medium',f'username={p.username.strip()}'); raise HTTPException(401,'Invalid credentials')
     token=secrets.token_urlsafe(32); expires=(_iso_now_dt()+timedelta(hours=SESSION_HOURS)).replace(microsecond=0).isoformat().replace('+00:00','Z')
     conn.execute('INSERT INTO auth_sessions(user_id,token_hash,expires_at,created_at,last_seen_at) VALUES(?,?,?,?,?)',(u['id'],_hash_token(token),expires,now(),now())); conn.commit(); conn.close()
@@ -4930,30 +5008,46 @@ def _protective_readiness_summary(conn, assessment_ids:list[int], tenant:int, *,
 @app.get('/api/salcapa/common-operating-picture')
 def salcapa_common_operating_picture(request:Request):
     require(request,'read'); tid=tenant_id(request); ids=accessible_assessment_ids(request); member_safe=protected_member_request(request) or role(request)=='Auditor'; conn=db()
+    map_remaining={}
+    def page(layer, query, values):
+        # Use one ordered, permission-filtered cursor. Keep the original 20 detailed
+        # rows. Later rows need only a display label, state and permitted location.
+        fields = ('id','title','trigger_type','report_type','status')
+        if layer == 'engagements' and not member_safe:
+            fields += ('location',)
+        for position, row in enumerate(conn.execute(query, values)):
+            if position < 20:
+                yield row
+            else:
+                keys = row.keys()
+                map_remaining.setdefault(layer, []).append({k:row[k] for k in fields if k in keys})
+
     if ids:
         marks=','.join('?'*len(ids)); params=tuple(ids)
-        trigger_rows=[dict(r) for r in conn.execute(f"SELECT * FROM reassessment_triggers WHERE assessment_id IN ({marks}) AND status<>'Resolved' ORDER BY CASE severity WHEN 'Critical' THEN 1 WHEN 'High' THEN 2 ELSE 3 END,id DESC LIMIT 20",params)]
+        trigger_rows=[dict(r) for r in page("alerts", f"SELECT * FROM reassessment_triggers WHERE assessment_id IN ({marks}) AND status<>'Resolved' ORDER BY CASE severity WHEN 'Critical' THEN 1 WHEN 'High' THEN 2 ELSE 3 END,id DESC",params)]
         stale=conn.execute(f"SELECT COUNT(*) c FROM evidence WHERE assessment_id IN ({marks}) AND lifecycle_status='Stale'",params).fetchone()['c']
-        risk_rows=[dict(r) for r in conn.execute(f"SELECT * FROM accepted_risks WHERE assessment_id IN ({marks}) AND status IN ('Active','Under Review') ORDER BY review_date,id DESC LIMIT 20",params)]
-        report_rows=[dict(r) for r in conn.execute(f"SELECT id,assessment_id,assessment_version,report_type,status,released_at,snapshot_sha256 FROM report_versions WHERE tenant_id=? AND assessment_id IN ({marks}) AND status='Released' ORDER BY released_at DESC,id DESC LIMIT 20",(tid,)+params)]
+        risk_rows=[dict(r) for r in page("accepted_risks", f"SELECT * FROM accepted_risks WHERE assessment_id IN ({marks}) AND status IN ('Active','Under Review') ORDER BY review_date,id DESC",params)]
+        report_rows=[dict(r) for r in page("deliverables", f"SELECT id,assessment_id,assessment_version,report_type,status,released_at,snapshot_sha256 FROM report_versions WHERE tenant_id=? AND assessment_id IN ({marks}) AND status='Released' ORDER BY released_at DESC,id DESC",(tid,)+params)]
     else: trigger_rows=[]; risk_rows=[]; report_rows=[]; stale=0
     open_triggers=[{'id':r['id'],'assessment_id':r['assessment_id'],'title':r['trigger_type'],'priority':r['severity'],'status':r['status'],'due_at':r['due_date'],'updated_at':r['updated_at']} for r in trigger_rows]
     risks=[{'id':r['id'],'assessment_id':r['assessment_id'],'title':r['title'],'residual_exposure':r['residual_exposure'],'owner':r['owner'],'status':r['status'],'review_date':r['review_date'],'review_lifecycle_status':r['review_lifecycle_status'],'updated_at':r['updated_at']} for r in risk_rows]
     if member_safe:
         if ids:
-            intel=[dict(r) for r in conn.execute(f"SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') AND (assessment_id IS NULL OR assessment_id IN ({marks})) ORDER BY id DESC LIMIT 20",(tid,)+params)]
-            ops=[dict(r) for r in conn.execute(f"SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({marks})) ORDER BY id DESC LIMIT 20",(tid,)+params)]
-            engagements=[dict(r) for r in conn.execute(f"SELECT id,assessment_id,title,service_type,planned_start,planned_end,member_status_summary,status,updated_at FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({marks}) ORDER BY id DESC LIMIT 20",(tid,)+params)]
+            intel=[dict(r) for r in page("intelligence", f"SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') AND (assessment_id IS NULL OR assessment_id IN ({marks})) ORDER BY id DESC",(tid,)+params)]
+            ops=[dict(r) for r in page("operations", f"SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({marks})) ORDER BY id DESC",(tid,)+params)]
+            engagements=[dict(r) for r in page("engagements", f"SELECT id,assessment_id,title,service_type,planned_start,planned_end,member_status_summary,status,updated_at FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({marks}) ORDER BY id DESC",(tid,)+params)]
         else:
-            intel=[dict(r) for r in conn.execute("SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND assessment_id IS NULL AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC LIMIT 20",(tid,))]
-            ops=[dict(r) for r in conn.execute("SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND assessment_id IS NULL ORDER BY id DESC LIMIT 20",(tid,))]
+            intel=[dict(r) for r in page("intelligence", "SELECT id,assessment_id,title,relevance,credibility,validation_status,operational_significance,status,qualified_at,updated_at FROM intel_findings WHERE tenant_id=? AND assessment_id IS NULL AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC",(tid,))]
+            ops=[dict(r) for r in page("operations", "SELECT id,assessment_id,source_type,source_id,title,priority,status,result_summary,completed_at,updated_at FROM ops_requests WHERE tenant_id=? AND assessment_id IS NULL ORDER BY id DESC",(tid,))]
             engagements=[]
     else:
-        intel=[_observation_route_summary(r) for r in conn.execute("SELECT * FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') ORDER BY id DESC LIMIT 20",(tid,))]
         eligible = ','.join('?' * len(ids)) or 'NULL'
         args = (tid, *ids)
-        ops=[_observation_route_summary(r) for r in conn.execute(f"SELECT * FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({eligible})) ORDER BY id DESC LIMIT 20",args)]
-        engagements=[dict(r) for r in conn.execute(f"SELECT * FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({eligible}) ORDER BY id DESC LIMIT 20",args)]
+        intel=[_observation_route_summary(r) for r in page("intelligence",
+            f"SELECT * FROM intel_findings WHERE tenant_id=? AND status IN ('Qualified','Sent to SalTHIRA') "
+            f"AND (assessment_id IS NULL OR assessment_id IN ({eligible})) ORDER BY id DESC",args)]
+        ops=[_observation_route_summary(r) for r in page("operations", f"SELECT * FROM ops_requests WHERE tenant_id=? AND (assessment_id IS NULL OR assessment_id IN ({eligible})) ORDER BY id DESC",args)]
+        engagements=[dict(r) for r in page("engagements", f"SELECT * FROM ops_engagements WHERE tenant_id=? AND assessment_id IN ({eligible}) ORDER BY id DESC",args)]
     observations=[]
     member_display={}
     if protected_member_request(request):
@@ -4970,14 +5064,14 @@ def salcapa_common_operating_picture(request:Request):
             created_at,updated_at FROM observations WHERE tenant_id=? AND intake_type='Authenticated'"""
         p=[tid]
         if role(request)=='Contributor': sql+=' AND created_by=?'; p.append(actor(request))
-        observations=[dict(r) for r in conn.execute(sql+' ORDER BY id DESC LIMIT 20',tuple(p))]
+        observations=[dict(r) for r in page("observations", sql+' ORDER BY id DESC',tuple(p))]
     decisions=_list_cop_decisions(conn,request); threads=_list_cop_threads(conn,request)
     readiness=_protective_readiness_summary(
         conn,ids,tid,visible_threads=threads if protected_member_request(request) else None)
     conn.close()
     pending=sum(1 for item in decisions if item['status']=='Awaiting Decision')
     active_operations=sum(1 for item in ops if item['status'] in {'Requested','Authorized','In Progress'})
-    return {'workspace':salcapa_workspace_contract(request),'protective_readiness':readiness,'metrics':{'qualified_intelligence':len(intel),'priority_actions':len(open_triggers),'pending_member_decisions':pending,'active_operations':active_operations,'stale_evidence':stale,'active_accepted_risks':len(risks)},'see':{**member_display,'intelligence':intel,'alerts':open_triggers,'accepted_risks':risks,'operations':ops,'engagements':engagements,'deliverables':report_rows,'observations':observations},'coordinate':{'threads':threads},'act':{'decision_requests':decisions},'attention':{'intelligence':intel,'reassessment':open_triggers,'operations':ops}}
+    return {'map_remaining':map_remaining,'workspace':salcapa_workspace_contract(request),'protective_readiness':readiness,'metrics':{'qualified_intelligence':len(intel),'priority_actions':len(open_triggers),'pending_member_decisions':pending,'active_operations':active_operations,'stale_evidence':stale,'active_accepted_risks':len(risks)},'see':{**member_display,'intelligence':intel,'alerts':open_triggers,'accepted_risks':risks,'operations':ops,'engagements':engagements,'deliverables':report_rows,'observations':observations},'coordinate':{'threads':threads},'act':{'decision_requests':decisions},'attention':{'intelligence':intel,'reassessment':open_triggers,'operations':ops}}
 
 @app.post('/api/salcapa/coordination/threads')
 def create_cop_thread(p:CopThreadIn,request:Request):

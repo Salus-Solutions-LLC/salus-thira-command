@@ -4,7 +4,7 @@ on:
   push:
     branches: [development/**, release/**, candidate/**]
   pull_request:
-    branches: [main]
+    branches: [main, development/salcapa-platform]
   workflow_dispatch:
 
 concurrency:
@@ -52,7 +52,7 @@ jobs:
       - name: Static security scan
         run: bandit -q -r salcapa_contextual_intake.py tools/ci_salcapa_contextual_intake_smoke.py -ll -s B608
       - name: Dependency audit
-        run: pip-audit -r requirements.txt --progress-spinner off
+        run: pip-audit --strict -r requirements.txt --progress-spinner off
 
   postgres16:
     runs-on: ubuntu-latest
