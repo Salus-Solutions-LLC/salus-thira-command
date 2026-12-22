@@ -23,6 +23,7 @@ on:
       - 'deploy/azure/activations/image-v3318-dev.json'
       - 'deploy/azure/activations/image-v3319-dev.json'
       - 'deploy/azure/activations/image-v3320-dev.json'
+      - 'deploy/azure/activations/image-v3323-dev.json'
 
 permissions:
   contents: read
@@ -78,8 +79,9 @@ jobs:
           V3318_ACTIVATION=deploy/azure/activations/image-v3318-dev.json
           V3319_ACTIVATION=deploy/azure/activations/image-v3319-dev.json
           V3320_ACTIVATION=deploy/azure/activations/image-v3320-dev.json
+          V3323_ACTIVATION=deploy/azure/activations/image-v3323-dev.json
           [[ "$BEFORE_SHA" =~ ^[a-f0-9]{40}$ ]]
-          CHANGED_ACTIVATIONS="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "$DEFAULT_ACTIVATION" "$V3299_ACTIVATION" "$V3304_ACTIVATION" "$V3305_ACTIVATION" "$V3306_ACTIVATION" "$V3307_ACTIVATION" "$V3308_ACTIVATION" "$V3309_ACTIVATION" "$V3310_ACTIVATION" "$V3311_ACTIVATION" "$V3312_ACTIVATION" "$V3313_ACTIVATION" "$V3314_ACTIVATION" "$V3315_ACTIVATION" "$V3316_ACTIVATION" "$V3318_ACTIVATION" "$V3319_ACTIVATION" "$V3320_ACTIVATION")"
+          CHANGED_ACTIVATIONS="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "$DEFAULT_ACTIVATION" "$V3299_ACTIVATION" "$V3304_ACTIVATION" "$V3305_ACTIVATION" "$V3306_ACTIVATION" "$V3307_ACTIVATION" "$V3308_ACTIVATION" "$V3309_ACTIVATION" "$V3310_ACTIVATION" "$V3311_ACTIVATION" "$V3312_ACTIVATION" "$V3313_ACTIVATION" "$V3314_ACTIVATION" "$V3315_ACTIVATION" "$V3316_ACTIVATION" "$V3318_ACTIVATION" "$V3319_ACTIVATION" "$V3320_ACTIVATION" "$V3323_ACTIVATION")"
           case "$CHANGED_ACTIVATIONS" in
             "$DEFAULT_ACTIVATION") ACTIVATION_FILE="$DEFAULT_ACTIVATION" ;;
             "$V3299_ACTIVATION")
@@ -181,6 +183,12 @@ jobs:
               test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$GITHUB_SHA" -- "$V3320_ACTIVATION")" = "$V3320_ACTIVATION"
               test "$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- deploy/azure/activations)" = "$V3320_ACTIVATION"
               ACTIVATION_FILE="$V3320_ACTIVATION"
+              ;;
+            "$V3323_ACTIVATION")
+              test "$GITHUB_RUN_ATTEMPT" = 1
+              test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$GITHUB_SHA" -- "$V3323_ACTIVATION")" = "$V3323_ACTIVATION"
+              test "$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- deploy/azure/activations)" = "$V3323_ACTIVATION"
+              ACTIVATION_FILE="$V3323_ACTIVATION"
               ;;
             *) echo "Exactly one image activation may change per publication." >&2; exit 1 ;;
           esac
@@ -308,6 +316,12 @@ jobs:
             test "$ACTIVATION_FILE" = "$V3320_ACTIVATION"
             test "$SOURCE_RELEASE" = release/v3.320
             test "$SOURCE_COMMIT" = "3429b0d290a73ba65dfaf3ed99406a550ad3c2f8"
+            git merge-base --is-ancestor "$SOURCE_COMMIT" "$BEFORE_SHA"
+          fi
+          if [ "$ACTIVATION_FILE" = "$V3323_ACTIVATION" ] || [ "$SOURCE_RELEASE" = release/v3.323 ] || [ "$SOURCE_COMMIT" = "eea7178fe522f144f6a99c167c3ceedd2921a7ae" ]; then
+            test "$ACTIVATION_FILE" = "$V3323_ACTIVATION"
+            test "$SOURCE_RELEASE" = release/v3.323
+            test "$SOURCE_COMMIT" = "eea7178fe522f144f6a99c167c3ceedd2921a7ae"
             git merge-base --is-ancestor "$SOURCE_COMMIT" "$BEFORE_SHA"
           fi
           RELEASE_VERSION="${SOURCE_RELEASE#release/v}"
@@ -661,7 +675,7 @@ jobs:
             test "$expected" = "$actual"
             echo "V3316_IMAGE_SOURCE_MATCH ${#files[@]}"
           fi
-          if [ "$RELEASE_VERSION" = "3.318" ]; then
+          if [ "$RELEASE_VERSION" = "3.318" ] || [ "$RELEASE_VERSION" = "3.323" ]; then
             az acr login --name "$REGISTRY_NAME"
             docker pull "$IMMUTABLE_REFERENCE"
             test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$SOURCE_COMMIT"
@@ -674,7 +688,16 @@ jobs:
             expected="$(cd frozen-release && sha256sum "${files[@]}")"
             actual="$(docker run --rm --network none --read-only --entrypoint /usr/bin/sha256sum "$IMMUTABLE_REFERENCE" "${files[@]}")"
             test "$expected" = "$actual"
-            echo "V3318_IMAGE_SOURCE_MATCH ${#files[@]}"
+            if [ "$RELEASE_VERSION" = "3.318" ]; then
+              echo "V3318_IMAGE_SOURCE_MATCH ${#files[@]}"
+            else
+              native_files=(tools/salus_raster.py protection_advisor_docx_report.py salcapa_image_ocr_processing.py tools/salcapa_image_ocr_worker.py salcapa_pdf_page_rendering.py requirements.txt)
+              expected="$(cd frozen-release && sha256sum "${native_files[@]}")"
+              actual="$(docker run --rm --network none --read-only --entrypoint /usr/bin/sha256sum "$IMMUTABLE_REFERENCE" "${native_files[@]}")"
+              test "$actual" = "$expected"
+              docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_salus_raster.py
+              echo "V3323_IMAGE_SOURCE_MATCH ${#files[@]} base files and ${#native_files[@]} native-processing files"
+            fi
           fi
           if [ "$RELEASE_VERSION" = "3.319" ]; then
             az acr login --name "$REGISTRY_NAME"
