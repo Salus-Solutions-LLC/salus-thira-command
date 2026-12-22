@@ -225,7 +225,7 @@ def _recognize_rendered_page(output_path: Path, rendered_sha256: str, mode: str,
     """Run the approved local recognition worker while rendered bytes remain ephemeral."""
     from tools.salus_raster import open_raster
 
-    with open_raster(output_path, max_bytes=67108864, max_pixels=40000000, max_dimension=40000000, png_only=True) as (image, kind, mode, _, _):
+    with open_raster(output_path, max_bytes=67108864, max_pixels=40000000, max_dimension=40000000, png_only=True) as (image, kind, color_mode, _, _):
         width, height = image.width, image.height
     snapshot = {key: value for key, value in profile.items() if key != "profile_root"}
     with tempfile.TemporaryDirectory(prefix="salcapa-pdf-page-recognition-") as directory:
@@ -463,9 +463,9 @@ def register_salcapa_pdf_page_rendering(fastapi_app, core: dict) -> None:
                 output_path = output_dir / str(item.get("output_name", ""))
                 rendered_bytes = output_path.read_bytes(); digest = hashlib.sha256(rendered_bytes).hexdigest()
                 if digest != item.get("rendered_sha256"): raise HTTPException(422, "Rendered-page integrity validation failed.")
-                with open_raster(output_path, max_bytes=67108864, max_pixels=40000000, max_dimension=40000000, png_only=True) as (image, kind, mode, _, _):
+                with open_raster(output_path, max_bytes=67108864, max_pixels=40000000, max_dimension=40000000, png_only=True) as (image, kind, color_mode, _, _):
                     width, height = image.width, image.height
-                    if kind != "PNG" or mode not in {"RGB", "RGBA"}: raise HTTPException(422, "Rendered-page format validation failed.")
+                    if kind != "PNG" or color_mode not in {"RGB", "RGBA"}: raise HTTPException(422, "Rendered-page format validation failed.")
                 if width != int(item.get("width", 0)) or height != int(item.get("height", 0)):
                     raise HTTPException(422, "Rendered-page dimensions do not match the worker result.")
                 pixels, output_bytes = width * height, len(rendered_bytes); total_pixels += pixels; total_bytes += output_bytes

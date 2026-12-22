@@ -7,6 +7,24 @@ from tools.salus_raster import open_raster, read_tags, MultipleFrames
 
 
 class RasterPolicy(unittest.TestCase):
+    def test_recognition_mode_survives_rgb_validation(self):
+        import json
+        from pathlib import Path
+        from subprocess import CompletedProcess
+        from tempfile import TemporaryDirectory
+        from salcapa_pdf_page_rendering import _recognize_rendered_page
+
+        def verify(args, **options):
+            request = json.loads(Path(args[-1]).read_text(encoding="utf-8"))
+            self.assertEqual(request["mode"], "Handwritten text")
+            return CompletedProcess(args, 0, b'{"ok":true,"segments":[]}', b"")
+
+        with TemporaryDirectory() as folder, patch("subprocess.run", side_effect=verify):
+            page = Path(folder) / "page.png"
+            page.write_bytes(self.png)
+            result = _recognize_rendered_page(page, "0"*64, "Handwritten text", {"timeout_seconds": 1})
+            self.assertEqual(result["mode"], "Handwritten text")
+
     def setUp(self):
         self.image = vips.Image.black(10, 20, bands=3).copy(interpretation="srgb")
         self.png = self.image.pngsave_buffer(strip=True)
