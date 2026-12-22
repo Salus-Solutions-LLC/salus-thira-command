@@ -160,6 +160,7 @@ def extract(path: Path) -> dict:
     if expected is None:
         raise WorkerFailure("IMAGE_HEADER_INVALID", "The material does not contain a supported JPEG or PNG header. The original remains unchanged.")
     try:
+        stage = "decode"
         with open_raster(path, max_bytes=MAX_FILE_BYTES, max_pixels=MAX_PIXELS,
                          max_dimension=MAX_DIMENSION, max_metadata=MAX_METADATA_BYTES) as (image, kind, mode, size, data):
             if kind != expected:
@@ -168,14 +169,17 @@ def extract(path: Path) -> dict:
             frames = 1
             if width < 1 or height < 1 or width > MAX_DIMENSION or height > MAX_DIMENSION or width * height > MAX_PIXELS:
                 raise WorkerFailure("IMAGE_DIMENSION_LIMIT", "The image dimensions exceed the bounded processing limit. The original remains unchanged.")
+            stage = "metadata"
             tags = read_tags(data)
             metadata, meta_facts, _ = _metadata(tags, size)
             orientation = tags.get(274, 1)
+            stage = "normalization"
             clean = image.autorot().colourspace("b-w").extract_band(0)
             clean_width, clean_height = clean.width, clean.height
             with tempfile.TemporaryDirectory(prefix="salcapa-ocr-") as directory:
                 clean_path = Path(directory) / "normalized.png"
                 clean_path.write_bytes(clean.pngsave_buffer(strip=True))
+                stage = "recognition"
                 ocr_text, ocr_facts = _ocr(clean_path, clean_width, clean_height)
     except WorkerFailure:
         raise
@@ -184,7 +188,7 @@ def extract(path: Path) -> dict:
     except MemoryError as exc:
         raise WorkerFailure("IMAGE_RESOURCE_LIMIT", "The image exceeded the bounded processing resources. The original remains unchanged.") from exc
     except Exception as exc:
-        raise WorkerFailure("IMAGE_PARSE_FAILED", "The image could not be decoded safely. The original remains unchanged for authorized review.") from exc
+        raise WorkerFailure("IMAGE_PARSE_FAILED", f"Image {stage} failed. The original remains unchanged for authorized review.") from exc
     sections = ["[Recognized English printed text — Derived — Unverified]", ocr_text or "[Printed text not recognized]"]
     if metadata:
         sections += ["", "[Selected source-stored metadata — not independently verified]", *metadata]

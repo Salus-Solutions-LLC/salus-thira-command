@@ -88,6 +88,10 @@ with TestClient(core.app) as client:
         ("assembly.png", "image/png", make_image("PNG")),
         ("assembly.jpeg", "image/jpeg", make_image("JPEG")),
     ):
+        # Independent worker starts must all pass. Never retry a failed conversion.
+        for sample in range(3):
+            decoded = image_processing._run_worker(data, name.rsplit(".", 1)[1])
+            assert "ASSEMBLY" in decoded["text"].upper(), (content_type, sample)
         response = process(client, upload(client, name, content_type, data))
         assert response.status_code == 200, response.text
         record = response.json()["derivative"]

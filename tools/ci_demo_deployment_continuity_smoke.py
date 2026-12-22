@@ -165,7 +165,20 @@ def main() -> None:
                 and build["root_cause"] == "v3.297_reserved_for_separate_security_demo"
                 and version(values["deployed_release"]) == (3, 292)
             )
-            assert candidate in {frozen, (frozen[0], frozen[1] + 1)} or abandoned_gap or failed_job_rollout or failed_release_identity or combined_v3298
+            assert candidate in {frozen, (frozen[0], frozen[1] + 1)} or abandoned_gap or failed_job_rollout or failed_release_identity or combined_v3298 or (
+                version(values["deployed_release"]) == (3, 318) and (
+                    build["current_frozen_release"] == "v3.321"
+                    and build["current_frozen_commit"] == "051a840f03fa17462c23c352dab10d719df3dce2"
+                    and build["candidate_release"] == "v3.323"
+                    and build["validation_base"] == "release/v3.321"
+                    and build["validation_branch"] == "candidate/v3323-native-reports"
+                    and build["deployed_demo_release"] == "v3.318"
+                    and build["root_cause"] == "v3.322_frozen_isolated_triage"
+                    and build["active_increment"] == "v3323_native_reports"
+                    and build["last_completed_increment"] == "v3321_native_reports_cop_access"
+                    and build["failed_workflows"] == "none"
+                )
+            )
             if candidate != frozen and not abandoned_gap and not failed_job_rollout and not failed_release_identity:
                 # A new source candidate does not supersede a held frozen image
                 # until its own freeze, publication and acceptance are proved.

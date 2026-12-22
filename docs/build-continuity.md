@@ -1,27 +1,27 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 22 December 2026 11:38 CST
-current_frozen_release: v3.320
-current_frozen_commit: 3429b0d290a73ba65dfaf3ed99406a550ad3c2f8
+last_verified_at: 22 December 2026 12:24 CST
+current_frozen_release: v3.321
+current_frozen_commit: 051a840f03fa17462c23c352dab10d719df3dce2
 active_development_branch: development/salcapa-platform
-current_development_head: 3962cbc575017546af82c6c0863a715796299b80
+current_development_head: 3b333c70bf758e9198765cec4a0d79bd03921443
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3321_native_reports_cop_access
-last_completed_increment: v3320_board_mail_exercise
-candidate_release: v3.321
+active_increment: v3323_native_reports
+last_completed_increment: v3321_native_reports_cop_access
+candidate_release: v3.323
 validation_pr: pending
-validation_branch: candidate/v3321-cop-access-review
-validation_base: release/v3.320
+validation_branch: candidate/v3323-native-reports
+validation_base: release/v3.321
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: none
+root_cause: v3.322_frozen_isolated_triage
 repair_head: none
 repair_summary: none
-genuine_blockers: v3318_live_v3320_held_pending_recovery_secure_image_and_web_switch
+genuine_blockers: v3318_live_v3321_held_pending_recovery_secure_image_and_web_switch
 next_authorized_step: verify_isolated_candidate_and_obtain_source_review_approval
 deployed_demo_release: v3.318
 deployed_demo_state: v3318_web_v3314_public_worker
@@ -30,13 +30,9 @@ deployed_demo_state: v3318_web_v3314_public_worker
 
 # SalCAPA build continuity
 
-## 22 December 2026 — COP mapping and Protected Member access review
-
-This comparison includes the geographic display and access terms from #1701 alongside the governed PDF repair and restricted triage form. It preserves the original release base and writes historical reference files as exact UTF-8 bytes on Windows. Verify location scope, access removal, time limits and review authority after deployment. A review does not activate an image, change membership or authorize a database operation.
-
 ## 22 December 2026 — Image processing and document export
 
-[Review #1704](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1704) replaces the raster and PDF dependencies, verifies reconstruction and retains strict audits. The source preserves the v3.320 fictional email exercise and carries the restricted triage form and regression checks from #1705 and #1706. Recovery, image publication and activation remain separate.
+[Review #1704](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1704) replaces the raster and PDF dependencies, verifies reconstruction and retains strict audits. The source preserves the v3.320 fictional email exercise and carries the restricted triage form and regression checks from #1705 and #1706. Frozen v3.322 is an isolated repair on v3.318. This proposal retains the v3.321 mapping and access controls, the same restricted triage repair and v3.318 rollback. It adds the bounded image worker from #1709. Recovery, image publication and activation remain separate.
 
 ## 21 December 2026 — Isolated email exercise
 
