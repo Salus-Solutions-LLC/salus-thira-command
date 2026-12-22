@@ -20,7 +20,7 @@ def test_level_one_quote_requires_review_and_exact_member_acceptance(tmp_path):
     program = textwrap.dedent('''
         import hashlib,io,json,os,zipfile
         from docx import Document
-        from reportlab.pdfgen import canvas
+        from tools import fictional_pdf as canvas
         from fastapi.testclient import TestClient
         import app
         director = TestClient(app.app, headers={'X-Salus-Role':'Assessment Director'})

@@ -13,19 +13,30 @@ RUN mkdir -p /opt/whisper/bin /opt/whisper/lib /opt/whisper/models /tmp/whisper 
     printf '{"release":"b4938","archive_sha256":"f4cfc1f969a13805908fb72043ce7cc896eb42e0b8afbe841dc8e7298923b061","binary_sha256":"%s","model":"tiny.en","model_sha256":"921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"}\n' "$BINARY_SHA" > /opt/whisper/manifest.json && \
     chmod -R a-w /opt/whisper
 
+FROM docker.io/library/debian:bookworm-slim AS writer-assets
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && \
+    curl --proto '=https' --proto-redir '=https' --fail --location --retry 3 -o /tmp/office.tgz https://download.documentfoundation.org/libreoffice/stable/26.8.4/deb/x86_64/LibreOffice_26.8.4_Linux_x86-64_deb.tar.gz && \
+    echo '85f94dd96f82406b84270e3818666ef3a906a5963105fcf4c8e7724d3e6bff75  /tmp/office.tgz' | sha256sum --check --strict && \
+    mkdir /tmp/office && tar xzf /tmp/office.tgz -C /tmp/office --strip-components=1 && \
+    for deb in /tmp/office/DEBS/*.deb; do dpkg-deb -x "$deb" /tmp/office-root || exit 1; done && \
+    test -x /tmp/office-root/opt/libreoffice26.8/program/soffice
+
 FROM docker.io/library/python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 ENV LD_LIBRARY_PATH=/opt/whisper/bin
 WORKDIR /app
+COPY --from=writer-assets /tmp/office-root/opt/libreoffice26.8 /opt/libreoffice26.8
 COPY requirements.txt ./
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg=7:5.1.9-0+deb12u1 tesseract-ocr=5.3.0-2 tesseract-ocr-eng=1:4.1.0-2 poppler-utils fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg=7:5.1.9-0+deb12u1 tesseract-ocr=5.3.0-2 tesseract-ocr-eng=1:4.1.0-2 poppler-utils fonts-dejavu-core libxinerama1 libxrender1 libxext6 libxslt1.1 libsm6 libdbus-1-3 libcups2 libnss3 libxrandr2 libcairo2 libglu1-mesa && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /opt/salcapa-pdf-render && \
     install -m 0555 /usr/bin/pdftoppm /opt/salcapa-pdf-render/pdftoppm && \
     RENDERER_SHA="$(sha256sum /opt/salcapa-pdf-render/pdftoppm | cut -d ' ' -f 1)" && \
     CONFIG_SHA="$(printf '%s' 'dpi=150;color=RGB;format=PNG;cropbox=true;pages=12;network=false' | sha256sum | cut -d ' ' -f 1)" && \
     printf '{"profile_key":"PDR-LOCAL-CPU-V1","name":"SalCAPA bounded local PDF page renderer","status":"Active","executable_path":"/opt/salcapa-pdf-render/pdftoppm","executable_sha256":"%s","renderer_version":"Debian bookworm poppler-utils","renderer_provenance":"Debian package installed in the governed production image","renderer_license":"GPL-2.0-or-later","configuration_sha256":"%s","approved_purposes":["scanned page","handwriting","layout","visible text"],"dpi":150,"color_mode":"RGB","output_format":"PNG","max_pages":12,"max_pixels_per_page":40000000,"max_total_pixels":120000000,"max_output_bytes_per_page":67108864,"max_total_output_bytes":134217728,"timeout_seconds":30,"known_limitations":"Compare rendered pages with the original PDF; rendering does not establish source truth.","external_processing":false,"no_network":true}\n' "$RENDERER_SHA" "$CONFIG_SHA" > /opt/salcapa-pdf-render/active-profile.json && \
     chmod -R a-w /opt/salcapa-pdf-render
-RUN pip install --no-cache-dir -r requirements.txt
+RUN ln -s /opt/libreoffice26.8/program/soffice /usr/bin/soffice && soffice --version | grep -F 'LibreOffice 26.8.4.'
+RUN pip install --no-cache-dir -r requirements.txt && pip check
+RUN python -c "import importlib.util as u, pyvips as v, exifread; assert not u.find_spec('PIL') and not u.find_spec('reportlab'); assert tuple(v.version(i) for i in range(3)) == (8,18,8); assert v.Image.text('Salus').width > 0"
 RUN useradd --create-home --uid 10001 salus
 COPY --from=whisper-assets /opt/whisper /opt/whisper
 COPY . .

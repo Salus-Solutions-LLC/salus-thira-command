@@ -18,16 +18,16 @@ ARTIFACTS = (
     (
         ROOT / "source_archives/development/salcapa_image_ocr_worker.py.gz",
         ROOT / "tools/salcapa_image_ocr_worker.py",
-        "77da533b4bb5b29440ce56e93b71df93ea429b11a78318321bc66313dbed9e50",
-        "c0a4d481d207ca505d098fb1ccadaa07e70d7242658228c76a32db20dca656b4",
-        12023,
+        "e9620a40d3abaff4a8136333607dbe702cf3ce1eca7f5cd084635a3a0ae6c308",
+        "29949689d6954a8fbaee9376d60ff6ed3d1d84fec5a65b8a960139dd5e534ea5",
+        11468,
     ),
     (
         ROOT / "source_archives/development/ci_salcapa_image_ocr_processing_smoke.py.gz",
         ROOT / "tools/ci_salcapa_image_ocr_processing_smoke.py",
-        "1afaf732189bed4ce70f951806762d13a4b4a319a61b2d3cc69ccc154d681a7a",
-        "0c5fb24376ff80848568452e672939ab7c126b256f25a3ef716eb999428782be",
-        4760,
+        "472f5a701439fc5e4639f445b3ce6da15ed238622bc42dbed6af9e5fa535998d",
+        "c50a25892c5b6b738a6b5ee07138b65327df2dfca8ff3f0d80cbcd86eb6d9c67",
+        5192,
     ),
 )
 

@@ -114,7 +114,7 @@ on:
       - docs/salcapa-handwriting-expanded-ocr-design.md
       - docs/salcapa-scanned-pdf-page-rendering-design.md
   pull_request:
-    branches: [main]
+    branches: [main, development/salcapa-platform]
 
 permissions:
   contents: read
@@ -256,6 +256,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t salcapa-material-processing .
+      - run: docker run --rm --network none --entrypoint python salcapa-material-processing -m unittest discover -s tests -p test_salus_raster.py
       - run: docker run --rm --entrypoint python salcapa-material-processing tools/ci_salcapa_material_processing_smoke.py
       - run: docker run --rm --entrypoint python salcapa-material-processing tools/ci_salcapa_office_processing_smoke.py
       - run: docker run --rm --entrypoint python salcapa-material-processing tools/ci_salcapa_pdf_processing_smoke.py
