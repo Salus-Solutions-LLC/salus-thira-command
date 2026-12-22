@@ -2,7 +2,7 @@
 from io import BytesIO
 
 import pytest
-from PIL import Image, ImageDraw, ImageFont
+import pyvips as vips
 
 from test_work_contacts import HEADERS, PATH, env, send
 
@@ -10,13 +10,11 @@ from test_work_contacts import HEADERS, PATH, env, send
 @pytest.mark.parametrize("fmt,mime", [("PNG", "image/png"), ("JPEG", "image/jpeg")])
 def test_ocr_review_and_include(env, fmt, mime):
     client, _, _ = env
-    picture = Image.new("RGB", (1500, 450), "white")
-    draw = ImageDraw.Draw(picture)
-    font = ImageFont.load_default(size=64)
-    draw.text((50, 80), "AVERY WEST", font=font, fill="black")
-    draw.text((50, 200), "avery@example.org", font=font, fill="black")
+    picture = vips.Image.black(1500, 450, bands=3).new_from_image([255,255,255]).copy(interpretation="srgb")
+    picture = picture.draw_mask([0,0,0], vips.Image.text("AVERY WEST", font="Sans 64"), 50, 80)
+    picture = picture.draw_mask([0,0,0], vips.Image.text("avery@example.org", font="Sans 64"), 50, 200)
     stream = BytesIO()
-    picture.save(stream, format=fmt, quality=95)
+    stream.write(picture.jpegsave_buffer(Q=95) if fmt == "JPEG" else picture.pngsave_buffer(strip=True))
     result = client.post(PATH + "/scan", headers={**HEADERS, "Content-Type": mime},
                          content=stream.getvalue())
     assert result.status_code == 200

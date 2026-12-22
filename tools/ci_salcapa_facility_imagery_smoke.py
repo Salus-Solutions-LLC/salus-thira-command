@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 from fastapi.testclient import TestClient
-from PIL import Image
+import pyvips as vips
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,9 +46,9 @@ OTHER = {**REQUESTER, "X-Salus-Tenant": "2", "X-Salus-User": "Other Tenant Lead"
 
 
 def image_bytes() -> bytes:
-    image = Image.new("RGB", (800, 600), "white")
+    image = vips.Image.black(800, 600, bands=3).new_from_image([255,255,255]).copy(interpretation="srgb")
     output = io.BytesIO()
-    image.save(output, "PNG")
+    output.write(image.pngsave_buffer(strip=True))
     return output.getvalue()
 
 

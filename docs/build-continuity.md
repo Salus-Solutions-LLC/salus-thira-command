@@ -2,18 +2,18 @@
 schema_version: 1
 record_kind: salcapa_build_continuity
 last_verified_at: 22 December 2026 11:40 CST
-current_frozen_release: v3.321
-current_frozen_commit: 051a840f03fa17462c23c352dab10d719df3dce2
+current_frozen_release: v3.322
+current_frozen_commit: 807f8f7842e686078f20c7d3b89d830722a310b8
 active_development_branch: development/salcapa-platform
 current_development_head: 3b333c70bf758e9198765cec4a0d79bd03921443
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3322_restricted_observation_triage
-last_completed_increment: v3321_source_freeze
-candidate_release: v3.322
+active_increment: v3323_restricted_observation_triage
+last_completed_increment: v3322_source_freeze
+candidate_release: v3.323
 validation_pr: pending
-validation_branch: candidate/v3322-restricted-triage
-validation_base: release/v3.318
+validation_branch: candidate/v3323-restricted-triage
+validation_base: release/v3.322
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,7 +21,7 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3318_live_v3321_held_isolated_source_checks_freeze_image_and_deployment_pending
+genuine_blockers: v3318_live_v3322_held_isolated_source_checks_freeze_image_and_deployment_pending
 next_authorized_step: verify_isolated_source_before_freeze
 deployed_demo_release: v3.318
 deployed_demo_state: v3318_serving

@@ -127,6 +127,7 @@ def _add_table(document, headers, rows, widths=None):
     header_properties.append(repeat)
     for index, title in enumerate(headers):
         cell = header.cells[index]
+        cell.paragraphs[0].paragraph_format.keep_with_next = True
         if widths:
             cell.width = Inches(widths[index])
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
@@ -142,7 +143,9 @@ def _add_table(document, headers, rows, widths=None):
         run.font.size = Pt(9)
         run.font.color.rgb = RGBColor(255, 255, 255)
     for row_index, values in enumerate(rows):
-        cells = table.add_row().cells
+        row = table.add_row()
+        row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        cells = row.cells
         for index, value in enumerate(values):
             cell = cells[index]
             if widths:
@@ -658,6 +661,7 @@ def render_protection_advisor_docx(
         raise RuntimeError("python-docx is required for DOCX Protection Advisor reports") from exc
 
     document = Document(str(source))
+    document.core_properties.title = "Protection Advisor Scope and Readiness Report"
     fields = context.as_template_fields()
     substitutions = {
         "Protection Advisor AssessmentTM": "Protection Advisor Scope and Readiness Report",
@@ -697,7 +701,19 @@ def render_protection_advisor_docx(
     _clear_story(blank_section.footer)
 
     results_section = document.add_section(WD_SECTION.NEW_PAGE)
+    from docx.shared import Inches
+    results_section.bottom_margin = Inches(1.15)
     _replace_story(results_section.header, cover_header, cover_header_part)
+    from docx.shared import Pt, RGBColor
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    marking = results_section.header.add_paragraph()
+    marking.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    marking.paragraph_format.space_before = Pt(0)
+    marking.paragraph_format.space_after = Pt(0)
+    run = marking.add_run("CONFIDENTIAL — SALUS PROTECTED INFORMATION")
+    run.font.name = "Arial"
+    run.font.size = Pt(7.5)
+    run.font.color.rgb = RGBColor.from_string("7A1F1F")
     _replace_story(results_section.footer, cover_footer, cover_footer_part)
     _normalize_footer(cover_section.footer)
     _normalize_footer(results_section.footer)
@@ -751,6 +767,64 @@ def render_protection_advisor_docx(
     return destination
 
 
+
+def _export_generated_report(output_path, build, *, receipt=False):
+    """Export only the in-process template result. No uploaded documents."""
+    import shutil
+    import subprocess
+    import tempfile
+    import zipfile
+    from defusedxml.ElementTree import fromstring
+    from pypdf import PdfReader
+
+    target = Path(output_path)
+    if not report_fonts_available():
+        raise RuntimeError("Required embedded report font is missing: Arial or Times New Roman")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    office = Path(r"C:\Program Files\LibreOffice\program\soffice.com" if os.name == "nt" else "/usr/bin/soffice")
+    if not office.is_file():
+        raise RuntimeError("Approved LibreOffice installation missing")
+    with tempfile.TemporaryDirectory(prefix="salus-export-") as folder:
+        root = Path(folder).resolve()
+        doc = root / "report.docx"
+        build(doc)
+        with zipfile.ZipFile(doc) as archive:
+            for name in archive.namelist():
+                if name.lower().endswith((".bin", ".vba")) or "/embeddings/" in name.lower():
+                    raise ValueError("Active report content denied")
+                if name.endswith(".rels") and any(r.get("TargetMode", "").lower() == "external"
+                                                  for r in fromstring(archive.read(name))):
+                    raise ValueError("External report reference denied")
+        profile = root / "profile"
+        (profile / "user").mkdir(parents=True)
+        (profile / "user/registrymodifications.xcu").write_text(
+            '<oor:items xmlns:oor="http://openoffice.org/2001/registry">'
+            '<item oor:path="/org.openoffice.Office.Common/Security/Scripting">'
+            '<prop oor:name="MacroSecurityLevel" oor:op="fuse"><value>3</value></prop>'
+            '</item></oor:items>', encoding="utf-8")
+        env = {k: os.environ[k] for k in ("SystemRoot", "WINDIR", "ProgramFiles", "ProgramFiles(x86)", "LANG") if k in os.environ}
+        env.update(HOME=str(root), TMPDIR=str(root), TEMP=str(root), TMP=str(root),
+                   PATH=str(office.parent) + os.pathsep + os.defpath, SAL_USE_VCLPLUGIN="svp")
+        subprocess.run([str(office), "-env:UserInstallation=" + profile.as_uri(),
+                        "--headless", "--nologo", "--norestore", "--nodefault",
+                        "--nofirststartwizard", "--convert-to", "pdf:writer_pdf_Export",
+                        "--outdir", str(root), str(doc)], cwd=root, env=env,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, check=True, timeout=60)
+        pdf = root / "report.pdf"
+        with pdf.open("rb") as stream:
+            pages = PdfReader(stream, strict=True).pages
+            if receipt:
+                if len(pages) != 1 or not pages[0].extract_text().strip():
+                    target.unlink(missing_ok=True)
+                    raise RuntimeError("Scope receipt exceeds one page or is blank")
+            elif len(pages) < 3 or pages[1].extract_text().strip() or not pages[2].extract_text().strip():
+                raise ValueError("Invalid report cover, blank page or body")
+        with target.open("xb") as result, pdf.open("rb") as stream:
+            shutil.copyfileobj(stream, result)
+    return target
+
+
 def render_protection_advisor_pdf(
     *,
     output_path: str | os.PathLike[str],
@@ -758,297 +832,11 @@ def render_protection_advisor_pdf(
     result: dict,
     package: dict,
 ) -> Path:
-    """Render the participant PDF from the same governed assessment objects."""
-    try:
-        from reportlab.lib import colors
-        from reportlab.lib.enums import TA_CENTER, TA_LEFT
-        from reportlab.lib.pagesizes import letter
-        from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-        from reportlab.lib.units import inch
-        from reportlab.lib.utils import ImageReader
-        from reportlab.pdfbase import pdfmetrics
-        from reportlab.pdfbase.ttfonts import TTFont
-        from reportlab.pdfgen.canvas import Canvas
-        from reportlab.platypus import (
-            BaseDocTemplate, Frame, KeepTogether, PageBreak, PageTemplate,
-            Paragraph, Spacer, Table, TableStyle,
-        )
-    except ImportError as exc:
-        raise RuntimeError("reportlab is required for Protection Advisor PDF reports") from exc
-
-    destination = Path(output_path)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    font_dir = Path(os.environ.get("SALUS_REPORT_FONT_DIR", r"C:\Windows\Fonts" if os.name == "nt" else "/usr/share/fonts/truetype/msttcorefonts"))
-    for font_name, filename in (("SalusBody", "times.ttf"), ("SalusHeader", "arial.ttf"), ("SalusHeader-Bold", "arialbd.ttf")):
-        font_path = font_dir / filename
-        if not font_path.is_file():
-            raise RuntimeError(f"Required embedded report font is missing: {font_path}")
-        pdfmetrics.registerFont(TTFont(font_name, str(font_path)))
-    template_path = Path(__file__).with_name(_TEMPLATE_NAME)
-    if not template_path.is_file():
-        raise RuntimeError(f"Approved Salus report template is missing: {template_path}")
-    with zipfile.ZipFile(template_path) as template:
-        logo_image = ImageReader(io.BytesIO(template.read("word/media/image1.png")))
-    fields = context.as_template_fields()
-    requested_handling = fields["InformationClassificationHandling"]
-    display_handling = "CUI review requested" if requested_handling == "CUI" else requested_handling
-    watermark = "CONFIDENTIAL"
-    styles = getSampleStyleSheet()
-    body = ParagraphStyle("SalusBody", parent=styles["BodyText"], fontName="SalusBody", fontSize=11.5, leading=16, spaceAfter=9)
-    h1 = ParagraphStyle("SalusH1", parent=styles["Heading1"], fontName="SalusHeader-Bold", fontSize=17, leading=21, textColor=colors.HexColor("#17365D"), spaceBefore=12, spaceAfter=12, keepWithNext=1)
-    h2 = ParagraphStyle("SalusH2", parent=styles["Heading2"], fontName="SalusHeader-Bold", fontSize=12, leading=16, textColor=colors.HexColor("#17365D"), spaceBefore=12, spaceAfter=6, keepWithNext=1)
-    title = ParagraphStyle("SalusTitle", parent=styles["Title"], fontName="SalusHeader-Bold", fontSize=22, leading=26, alignment=TA_CENTER, textColor=colors.black)
-    subtitle = ParagraphStyle("SalusSubtitle", parent=body, fontSize=11, leading=14, alignment=TA_CENTER, textColor=colors.HexColor("#2F75B5"))
-    small = ParagraphStyle("SalusSmall", parent=body, fontSize=10, leading=13, spaceAfter=0)
-    table_header = ParagraphStyle(
-        "SalusTableHeader", parent=small, fontName="SalusHeader-Bold",
-        fontSize=9.5, leading=12, textColor=colors.white, alignment=TA_LEFT,
-    )
-
-    def P(text, style=body):
-        return Paragraph(str(text or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"), style)
-
-    def T(headers, rows, widths, *, centered_columns=()):
-        """Build a compact table with semantic alignment and stable header spacing."""
-        data = [[P(value, table_header) for value in headers]] + [[P(value, small) for value in row] for row in rows]
-        table = Table(data, colWidths=widths, repeatRows=1, hAlign="CENTER")
-        commands = [
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#17365D")),
-            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-            ("FONTNAME", (0, 0), (-1, 0), "SalusHeader-Bold"),
-            ("ALIGN", (0, 0), (-1, -1), "LEFT"),
-            ("VALIGN", (0, 0), (-1, 0), "MIDDLE"),
-            ("VALIGN", (0, 1), (-1, -1), "TOP"),
-            ("GRID", (0, 0), (-1, -1), .35, colors.HexColor("#D9E1E8")),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), (colors.white, colors.HexColor("#F5F8FA"))),
-            ("LEFTPADDING", (0, 0), (-1, -1), 5), ("RIGHTPADDING", (0, 0), (-1, -1), 5),
-            ("TOPPADDING", (0, 0), (-1, 0), 5), ("BOTTOMPADDING", (0, 0), (-1, 0), 5),
-            ("TOPPADDING", (0, 1), (-1, -1), 4), ("BOTTOMPADDING", (0, 1), (-1, -1), 4),
-        ]
-        for column in centered_columns:
-            commands.append(("ALIGN", (column, 0), (column, -1), "CENTER"))
-            data[0][column].style = ParagraphStyle(
-                f"SalusTableHeaderCenter{column}", parent=table_header, alignment=TA_CENTER
-            )
-        table.setStyle(TableStyle(commands))
-        return table
-
-    bullet_first = ParagraphStyle("SalusBulletFirst", parent=body, leftIndent=13, firstLineIndent=-10, spaceBefore=7, spaceAfter=5)
-    bullet_item = ParagraphStyle("SalusBullet", parent=bullet_first, spaceBefore=0)
-
-    def bullets(items):
-        return [P("• " + str(item), bullet_first if index == 0 else bullet_item)
-                for index, item in enumerate(items)]
-
-    class NumberedCanvas(Canvas):
-        """Write a real total page count after Platypus has laid out the story."""
-
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            self._page_states = []
-
-        def showPage(self):
-            self._page_states.append(dict(self.__dict__))
-            self._startPage()
-
-        def save(self):
-            total = len(self._page_states)
-            for state in self._page_states:
-                self.__dict__.update(state)
-                self.saveState()
-                self.setFillAlpha(1)
-                number = self._pageNumber
-                width, height = letter
-                if number != 2:
-                    if number >= 3:
-                        self.setFillColor(colors.HexColor("#7A1F1F"))
-                        self.setFont("SalusHeader", 7.5)
-                        self.drawCentredString(width / 2, height - .42 * inch, "CONFIDENTIAL — SALUS PROTECTED INFORMATION")
-                        self.setFillColor(colors.Color(.4, .4, .4, alpha=.07))
-                        self.setFont("SalusHeader-Bold", 46)
-                        self.translate(width / 2, height / 2)
-                        self.rotate(45)
-                        self.drawCentredString(0, 0, watermark)
-                        self.rotate(-45)
-                        self.translate(-width / 2, -height / 2)
-                    draw_brand_footer(self)
-                    self.setFillAlpha(1)
-                    self.setFillColor(colors.black)
-                    self.setFont("SalusBody", 8)
-                    self.drawRightString(width - .65 * inch, .30 * inch, f"page {number} of {total}")
-                self.restoreState()
-                super().showPage()
-            super().save()
-
-    def draw_brand_footer(canvas):
-        # The watermark uses transparency; explicitly restore opaque graphics
-        # before drawing the template's black logo and footer text.
-        canvas.setFillAlpha(1)
-        canvas.drawImage(logo_image, .65 * inch, .25 * inch,
-                         width=1.65 * inch, height=.25 * inch,
-                         preserveAspectRatio=True, mask="auto")
-        canvas.setFillColor(colors.black)
-        canvas.setFont("SalusBody", 8)
-        canvas.drawString(2.75 * inch, .30 * inch, "+1-888-496-6668")
-        canvas.drawString(4.22 * inch, .30 * inch, "www.Salus.Solutions")
-
-    def page_frame(canvas, doc):
-        canvas.setTitle("Protection Advisor Scope and Readiness Report")
-        canvas.setAuthor("Salus Solutions")
-
-    doc = BaseDocTemplate(str(destination), pagesize=letter, leftMargin=.7 * inch, rightMargin=.7 * inch, topMargin=.7 * inch, bottomMargin=.65 * inch, lang="en-US")
-    frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="body")
-    doc.addPageTemplates(PageTemplate(id="Salus", frames=(frame,), onPage=page_frame))
-    story = [Spacer(1, .45 * inch), P("SALUS SOLUTIONS", subtitle), Spacer(1, .08 * inch),
-             P("Protection Advisor Scope and Readiness Report", title), P("Preliminary profile and proposed Level 1 SalCAPA package for Salus review", subtitle), Spacer(1, .25 * inch)]
-    story.append(T(("Report detail", "Value"), (
-        ("Protected Member code name", fields["ClientCodeName"]), ("Project code name", fields["ProjectCodeName"]),
-        ("Report reference", fields["ReportReference"]), ("Prepared", fields["GeneratedAt"]),
-        ("Handling", display_handling),
-    ), (2.0 * inch, 4.1 * inch)))
-    story += [Spacer(1, .22 * inch), P("Report handling notice", h1),
-              P(f"Requested handling: {display_handling}. Salus must validate applicable distribution, records, and government information controls before formal release. Distribute this preliminary report only to authorized recipients."),
-              Spacer(1, .12 * inch), P("SALUS PROFESSIONAL REVIEW REQUIRED", subtitle), PageBreak(), Spacer(1, 8.5 * inch), PageBreak()]
-
-    capabilities = result.get("priority_capabilities") or []
-    scores = result.get("mission_area_scores") or {}
-    primary = package.get("primary_service") or {}
-    priority_names = [str(item.get("capability", "")).strip() for item in capabilities[:6]]
-    priority_names = [name for name in priority_names if name]
-    sequence = [str(item).strip() for item in (package.get("sequence") or []) if str(item).strip()]
-    story += [P("Protection Advisor Scope and Readiness Report", h1), P("Preliminary profile and proposed Level 1 SalCAPA package for Salus review", subtitle),
-              T(("Report detail", "Value"), (
-                  ("Protected Member code name", fields["ClientCodeName"]),
-                  ("Project code name", fields["ProjectCodeName"]),
-                  ("Report reference", fields["ReportReference"]),
-                  ("Prepared", fields["GeneratedAt"]),
-                  ("Handling", display_handling),
-                  ("Status", "Preliminary - Salus professional review required"),
-              ), (2.0 * inch, 4.1 * inch)),
-              P("Executive Summary", h1),
-              P(f"The assessment recorded {result.get('strength_count', 0)} positive indicators; "
-                f"{result.get('attention_count', 0)} conditions require attention and "
-                f"{result.get('information_gap_count', 0)} answers were unknown. Unasked capabilities "
-                "also remain unassessed, so these results cannot establish readiness. They support one connected review of protection, "
-                "preparedness, continuity, response, and recovery."),
-              P(("The highest preliminary capability priorities are " + ", ".join(priority_names) + ". "
-                 "They identify where professional validation should begin across the five mission areas; "
-                 "they do not establish a confirmed deficiency or threat.") if priority_names else
-                "The preliminary capability priorities require Salus professional validation against current evidence."),
-              P(f"Salus recommends beginning with {_primary_service_label(primary)}. "
-                f"{primary.get('summary', '')} "
-                + ("The proposed sequence continues with " + "; ".join(sequence[1:4]) + ". "
-                   if len(sequence) > 1 else "")
-                + "The sequence remains preliminary until Salus validates the operating environment, "
-                  "evidence, authorities, resources, and priorities."),
-              PageBreak(), P("Readiness Snapshot", h1),
-              T(("Measure", "Result", "Interpretation"), (
-                  ("Overall result", result.get("recommendation", "Professional review recommended"), "Preliminary decision-support result"),
-                  ("Positive indicators", result.get("strength_count", 0), "Reported practices that may support improvement"),
-                  ("Conditions requiring attention", result.get("attention_count", 0), "Potential gaps or unvalidated capability"),
-                  ("Information gaps", result.get("information_gap_count", 0), "Unknowns that could change conclusions"),
-                  ("Core capability framework", result.get("core_capabilities_considered", 32), "Question mapping; unasked capabilities unassessed"),
-              ), (1.75 * inch, 1.45 * inch, 2.9 * inch), centered_columns=(1,)),
-              P("Mission Area Profile", h1),
-              P("The five mission areas group work to prevent harm, protect people and assets, limit consequences, respond, and restore essential functions. Any shown scores reflect reported need from answered questions only: higher means more need, not more readiness. Unknown answers and unasked capabilities remain unassessed."),
-              T(("Mission area", "Reported need", "Preliminary interpretation"), _mission_rows(scores), (1.8 * inch, 1.15 * inch, 3.15 * inch), centered_columns=(1,)),
-              P("Primary Conclusions", h1)]
-    story += bullets(("Treat protection, emergency planning, continuity, and capability validation as one integrated program.", "Test reported capability against current evidence and performance under realistic stress.", "Validate authority, succession, escalation, dependencies, and alternate arrangements.", "Require authorized Salus review before final scope, price, or assurance statements."))
-    story += [P("Priority Capability Findings", h1),
-              T(("Priority", "Capability", "Need", "Mission areas", "Basis"), tuple((i, x.get("capability", ""), x.get("need_score", ""), ", ".join(x.get("mission_areas") or []), "Information incomplete" if x.get("information_gap") else "Reported need") for i, x in enumerate(capabilities, 1)) or (("—", "No capability ranking from this short screen", "Unknown", "All five areas", "Needs Level 1 evidence"),), (.8 * inch, 1.85 * inch, .55 * inch, 1.65 * inch, 1.25 * inch), centered_columns=(0, 2)),
-              P("Need scores rank review urgency within this submission. They are not probability estimates, compliance findings, or final measures of readiness."), P("Conditions Requiring Attention", h1)]
-    story += bullets(result.get("attention_topics") or ("No specific attention topic was preserved in this preliminary record.",))
-    story += [P("Information Gaps", h1), P("These issues could materially change the assessment and should be resolved before a final opinion, scope, or price is issued.")]
-    story += bullets(result.get("information_gaps") or ("Professional validation remains required.",))
-    story += [P("Evidence Needed", h1)] + bullets(("Current emergency, continuity, communications, security, and recovery plans.", "Authority, succession, delegation, notification, and escalation records.", "Essential-function, dependency, vendor, utility, and restoration-priority information.", "Training, exercise, incident, corrective-action, maintenance, and inspection records.", "Relevant interviews, demonstrations, observations, and current performance evidence."))
-    hypothesis = result.get("preliminary_hypothesis") or {}
-    if hypothesis:
-        story.append(P("Preliminary Working Hypothesis and Level 1 Action", h2))
-        for key in ("reported_basis", "working_assumption", "level_1_action"):
-            if hypothesis.get(key):
-                story.append(P(str(hypothesis[key])))
-        story += bullets(hypothesis.get("checklist") or ())
-    story += [P("Recommended Protection Package", h1)]
-    provisional_path = package.get("provisional_path") or {}
-    if provisional_path:
-        story.append(P(
-            "Possible Level 1 scope band. " + str(provisional_path.get("label", "To confirm"))
-            + ". " + str(provisional_path.get("reason", "")) + " "
-            + str(provisional_path.get("next_step", ""))
-            + " This is a starting suggestion; Salus must confirm the scope and written fee."
-        ))
-    receipt = package.get("scope_receipt") or {}
-    if receipt:
-        story += [P("Draft scope and preparation", h2),
-                  P("Receipt " + str(receipt.get("receipt_id") or "ID pending") + " · " + str(receipt.get("version", ""))),
-                  P(str(receipt.get("lead_sentence", ""))),
-                  P("Requested operation: " + str(receipt.get("requested_boundary", "To confirm"))),
-                  P("Requested location: " + str(receipt.get("requested_location", "To confirm"))),
-                  P(str(receipt.get("outside_boundary", ""))),
-                  P("What to prepare", h2)]
-        story += bullets(receipt.get("member_prepares") or [])
-        story += [P(str(receipt.get("salus_deliverable", ""))),
-                  P("Price: " + str(receipt.get("price_state", "To confirm"))),
-                  P("Schedule: " + str(receipt.get("schedule_state", "Dates to confirm in writing"))),
-                  P("Decision role: " + str(receipt.get("decision_owner", "To confirm"))),
-                  P("Records coordinator: " + str(receipt.get("records_coordinator", "To confirm"))),
-                  P("Next: " + str(receipt.get("next_step", ""))),
-                  P(str(receipt.get("status", "Draft for Salus review")))]
-        if receipt.get("milestones"):
-            story.append(P("Five steps", h2))
-            story += bullets(f"{item['step']} — {item['owner']}. {item['complete_when']}" for item in receipt["milestones"])
-        if receipt.get("choices"):
-            story.append(P("Your choices", h2))
-            story += bullets(f"{item['choice']} — {item['effect']}" for item in receipt["choices"])
-    story += [P(f"The possible paid next step is {primary.get('title', 'Professional Review')}. {primary.get('summary', '')}"), P("Why start here: " + str(primary.get("why", ""))), P(_LEVEL1A_VALUE_NOTICE), P("Recommended Sequence", h1), T(("Phase", "Service", "Purpose"), _sequence_rows(package), (.65 * inch, 2.45 * inch, 3.0 * inch), centered_columns=(0,))]
-    if package.get("later_phase_services"):
-        story.append(P("Other Services to Discuss After Salus Review", h1))
-    for service in package.get("later_phase_services") or []:
-        story.append(P(f"{service.get('title', 'Service')} - separate quote if suitable. {service.get('summary', '')}"))
-    story += [
-        P("Board Decision Brief", h1),
-        P("Leadership is deciding whether to fund a defined first assessment that turns reported concerns into an evidence-based safety, security, and wellbeing investment plan. The questionnaire is a screen, not proof that controls have failed."),
-        P(_BOARD_DECISION_NOTICE),
-        P("Four Functions, One Client Report", h1),
-        P("Each approved assessment produces one integrated SalCAPA™ client report for the named boundary. Distinct SalINTEL™, SalTHIRA™, and SalOPS™ internal analytical records support it. The required first Level 1A is source-based and identifies unknowns; later bands and levels require qualified prerequisites and separate scope."),
-        T(("Function and role", "Contribution to the integrated report"),
-          tuple((f"{name} — {role}", description) for name, role, description in _BOARD_REPORTS),
-          (1.75 * inch, 4.35 * inch)),
-        P("Assessment Depth: Levels 1, 2, and 3", h1),
-        P("The level describes depth of evidence and validation. The A, B, or C band describes the width of the named boundary. Every new customer starts with a qualified Level 1A for one named unit. Wider bands and later levels need qualified prerequisites and new written scopes."),
-        T(("Depth", "Included work and decision value"), _ASSESSMENT_LEVELS,
-          (1.85 * inch, 4.25 * inch)),
-        P("Assessment Scope: Bands A, B, and C", h1),
-        P("Band A covers one integrated site or function; B covers two named sites or materially different profiles; C covers a defined multi-site or cross-functional slice. Band does not change assessment depth."),
-        P("Nine Assessment Paths", h1),
-        T(("Path", "Boundary and work included"), _ASSESSMENT_PATHS,
-          (1.0 * inch, 5.1 * inch)),
-        P("Every new Protected Member starts with the fixed $1,500 prepaid Level 1A Access offer for one named unit, without per-order Salus approval. Other Part 2 selections do not add charges; Salus discusses and quotes additional work with the Protected Member after the qualified integrated report."),
-        P("Board Investment Gate", h1),
-        *bullets((
-            "Authorize the first named Level 1A unit, decision owner, evidence access, exclusions, and spending limit.",
-            "Require the integrated report to distinguish verified evidence, reported conditions, assumptions, and unknowns.",
-            "Review qualified Level 1A priorities before authorizing Level 1B/C, Level 2 or Level 3.",
-            "Track approved actions, accountable owners, due dates, and proof of improvement.",
-        )),
-    ]
-    story += [P("Preliminary Scope for Salus Review", h1), P("A Salus professional should validate the Protected Member's objectives, operating environment, authorities, evidence, facilities, dependencies, handling requirements, desired outcomes, schedule, and resources before finalizing an engagement."), P("Human Review and Decision Points", h1), P("The bounded first Level 1A Access assessment may be purchased automatically at its fixed $1,500 prepaid price for one named unit. Automated screening does not establish a final risk finding or authorize expanded work. A qualified Salus reviewer confirms findings, other scopes, specialists, pricing, handling, and protective decisions."), P("Recommended Immediate Actions", h1), T(("Timing", "Action", "Responsible party"), (("Now", "Assign an authorized Salus reviewer and confirm secure handling.", "Salus"), ("Before purchase", "Confirm one named site or function, exclusions, and the $1,500 price with applicable tax before checkout.", "Decision owner"), ("Before paid work", "Accept the applicable agreement and prepay the approved fee.", "Protected Member"), ("After agreement", "Request only records needed for the agreed Level 1 boundary.", "Salus"), ("After assessment", "Review the integrated report, options and any separately proposed service.", "Salus and decision owner")), (1.3 * inch, 3.35 * inch, 1.45 * inch)), P("Decision Required", h1), P("The next decision is whether to authorize the first Level 1A unit, exclusions and spending limit. The first one-unit Level 1A Access assessment can proceed automatically after agreement acceptance and prepayment. Other selections do not change that price; wider or deeper work is discussed and separately quoted after qualified prerequisite reports."), P("Important Notice", h1), P("This preliminary report is based on self-reported information and automated screening. It is not a certification or a legal, insurance, regulatory, engineering, medical, cybersecurity, or safety determination. Final conclusions require qualified Salus review."), PageBreak(), P("Appendix A Assessment Method", h1), P("Protection Advisor maps its questions to a 32-capability framework across Prevention, Protection, Mitigation, Response, and Recovery. A short screen leaves unasked capabilities unknown. Any scores only organize professional review; they do not establish risk, compliance, or readiness."), P("Interpretation Rules", h2), T(("Element", "How it should be interpreted"), (("Mission area score", "Reported-need indicator; higher means more need, not measured readiness"), ("Need score", "Relative priority; not probability or consequence"), ("Reported need", "Condition that may require improvement or validation"), ("Information gap", "Unknown that could alter findings, priorities, or scope"), ("Separate service", "Optional proposal with its own scope and authority; not a package-level label")), (1.6 * inch, 4.5 * inch)), PageBreak(), P("Appendix B Preliminary Service Rationale", h1), P(package.get("rationale") or "Service recommendations require Salus professional validation."), T(("Possible separate service", "Offer status", "Preliminary rationale"), _service_rows(package), (2.05 * inch, .8 * inch, 3.25 * inch), centered_columns=(1,)), P("Limitations", h2), P("This report does not contain enough validated evidence to support final findings about specific facilities, personnel, threats, controls, compliance, costs, schedules, or operational effectiveness.")]
-    # Appendices can follow the decision on the same page. Reserving a new
-    # page for each one left large, unhelpful blank areas in short reports.
-    for index in reversed(range(len(story) - 1)):
-        if (isinstance(story[index], PageBreak)
-                and isinstance(story[index + 1], Paragraph)
-                and story[index + 1].getPlainText().startswith("Appendix ")):
-            story.pop(index)
-    # Keep short headings with their explanation at page boundaries.
-    for heading_text in ("Decision Required", "Important Notice",
-                         "Appendix A Assessment Method", "Appendix B Preliminary Service Rationale"):
-        for index in range(len(story) - 1):
-            if isinstance(story[index], Paragraph) and story[index].getPlainText() == heading_text:
-                story[index:index + 2] = [KeepTogether(story[index:index + 2])]
-                break
-    doc.build(story, canvasmaker=NumberedCanvas)
-    return destination
+    import json
+    return _export_generated_report(output_path, lambda path: render_protection_advisor_docx(
+        template_path=Path(__file__).with_name("Protection Advisor Report Template.docx"),
+        output_path=path, context=context, part1_text=json.dumps(result, ensure_ascii=False),
+        part2_text=json.dumps(package, ensure_ascii=False)))
 
 
 def report_fonts_available() -> bool:
@@ -1073,6 +861,7 @@ def render_scope_receipt_docx(
 
     fields = context.as_template_fields()
     document = Document()
+    document.core_properties.title = "Salus Solutions | Confidential scope receipt"
     section = document.sections[0]
     section.top_margin = Inches(.52)
     section.bottom_margin = Inches(.55)
@@ -1156,113 +945,5 @@ def render_scope_receipt_pdf(
     context: ProtectionAdvisorReportContext,
     receipt: dict,
 ) -> Path:
-    """Render the provisional scope receipt as one page or fail closed."""
-    from xml.sax.saxutils import escape
-
-    from reportlab.lib import colors
-    from reportlab.lib.enums import TA_CENTER
-    from reportlab.lib.pagesizes import letter
-    from reportlab.lib.styles import ParagraphStyle
-    from reportlab.lib.units import inch
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-
-    destination = Path(output_path)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    font_dir = Path(os.environ.get(
-        "SALUS_REPORT_FONT_DIR",
-        r"C:\Windows\Fonts" if os.name == "nt" else "/usr/share/fonts/truetype/msttcorefonts",
-    ))
-    for name, filename in (("SalusBody", "times.ttf"),
-                           ("SalusHeader", "arial.ttf"),
-                           ("SalusHeader-Bold", "arialbd.ttf")):
-        path = font_dir / filename
-        if not path.is_file():
-            raise RuntimeError(f"Required embedded report font is missing: {path}")
-        pdfmetrics.registerFont(TTFont(name, str(path)))
-
-    fields = context.as_template_fields()
-    body = ParagraphStyle("ReceiptBody", fontName="SalusBody", fontSize=8.7,
-                          leading=11.4, spaceAfter=3)
-    small = ParagraphStyle("ReceiptSmall", parent=body, fontSize=8.1, leading=10)
-    heading = ParagraphStyle("ReceiptHeading", parent=body, fontName="SalusHeader-Bold",
-                             fontSize=10, leading=12, spaceBefore=5, spaceAfter=3)
-    title = ParagraphStyle("ReceiptTitle", parent=heading, fontSize=15, leading=18,
-                           alignment=TA_CENTER, spaceBefore=0, spaceAfter=4)
-
-    def paragraph(value: object, style=body) -> Paragraph:
-        return Paragraph(escape(str(value or "")), style)
-
-    def table(headers: tuple[str, str], rows: list[tuple[str, str]]) -> Table:
-        cells = [[paragraph(label, heading) for label in headers]]
-        cells += [[paragraph(left, small), paragraph(right, small)] for left, right in rows]
-        result = Table(cells, colWidths=(1.45 * inch, 5.45 * inch), hAlign="LEFT")
-        result.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E7EEF3")),
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LINEBELOW", (0, 0), (-1, 0), .5, colors.HexColor("#17365D")),
-            ("LEFTPADDING", (0, 0), (-1, -1), 3),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 3),
-            ("TOPPADDING", (0, 0), (-1, -1), 2),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-        ]))
-        return result
-
-    story = [
-        paragraph("Salus Solutions | Confidential scope receipt", title),
-        paragraph(f"{receipt.get('receipt_id') or 'Draft ID pending'} | "
-                  f"{receipt.get('version') or 'Version pending'} | "
-                  f"{fields['GeneratedAt']}", small),
-        paragraph(f"Protected Member: {fields['ClientCodeName']} | "
-                  f"Project: {fields['ProjectCodeName']}", small),
-        paragraph(receipt.get("lead_sentence"), body),
-        table(("Scope item", "Provisional answer"), [
-            ("Covered", str(receipt.get("requested_boundary") or "To confirm") +
-             " at " + str(receipt.get("requested_location") or "location to confirm")),
-            ("Outside scope", str(receipt.get("outside_boundary") or "To confirm")),
-            ("Possible path", str(receipt.get("possible_path") or "To confirm")),
-            ("What you receive", str(receipt.get("salus_deliverable") or "To confirm")),
-            ("Price", str(receipt.get("price_state") or "Written quote pending")),
-            ("Schedule", str(receipt.get("schedule_state") or "Dates to confirm in writing")),
-            ("Decision role", str(receipt.get("decision_owner") or "To confirm")),
-            ("Records coordinator", str(receipt.get("records_coordinator") or "To confirm")),
-        ]),
-        paragraph("What to prepare", heading),
-        *[paragraph("• " + str(item), small) for item in receipt.get("member_prepares") or ()],
-        paragraph("Five steps", heading),
-        table(("Step and owner", "Completion point"), [
-            (f"{index}. {item.get('step', '')} — {item.get('owner', '')}",
-             str(item.get("complete_when", "")))
-            for index, item in enumerate(receipt.get("milestones") or (), 1)
-        ]),
-        paragraph("Your choices", heading),
-        table(("Choice", "What happens"), [
-            (str(item.get("choice", "")), str(item.get("effect", "")))
-            for item in receipt.get("choices") or ()
-        ]),
-        Spacer(1, 4),
-        paragraph(receipt.get("status") or "Draft for Salus review", small),
-        paragraph("This receipt is a preparation aid, not a contract, completed assessment, "
-                  "fixed quote or authorization to begin paid work. Salus confirms the "
-                  "boundary, eligibility and written fee before an agreement.", small),
-    ]
-
-    def draw_footer(canvas, document):
-        if document.page > 1:
-            raise RuntimeError("Scope receipt exceeds one page; revise the scope with Salus")
-        canvas.saveState()
-        canvas.setFont("SalusBody", 8)
-        canvas.drawString(.8 * inch, .40 * inch, "Salus Solutions | Confidential")
-        canvas.drawRightString(7.7 * inch, .40 * inch, "page 1 of 1")
-        canvas.restoreState()
-
-    document = SimpleDocTemplate(str(destination), pagesize=letter,
-                                 leftMargin=.8 * inch, rightMargin=.8 * inch,
-                                 topMargin=.55 * inch, bottomMargin=.65 * inch)
-    try:
-        document.build(story, onFirstPage=draw_footer, onLaterPages=draw_footer)
-    except Exception:
-        destination.unlink(missing_ok=True)
-        raise
-    return destination
+    return _export_generated_report(output_path, lambda path: render_scope_receipt_docx(
+        output_path=path, context=context, receipt=receipt), receipt=True)
