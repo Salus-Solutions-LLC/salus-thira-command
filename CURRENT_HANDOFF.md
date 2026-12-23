@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## v3.323 deployment retry
+
+All 13 checks passed on #1721. Protected run 51171993187 on merge 9a003dfb5ff1f7995fc3cc11ab37fb1c19b0de47 stopped before Azure sign-in. The runner expected pypdf 6.21.4. The frozen v3.323 source and published image use the audit correction, pypdf 7.2.0. Retry the same image with the frozen dependency check corrected. The live restricted triage save and open-status readback remain pending. The hourly first-order tracker is active. The Wix paid-plan list returned zero orders on 22 December 2026.
+
 ## Restricted triage deployment pending
 
 PRs #1717 and #1718 merged in order. Protected image run 51167203603 verified the immutable v3.323 digest f3a4c1dc4677778a183e5874538a3a52168b571e924c9d0b55ff02406bea075a, 32 base files and six native-processing files against frozen source ccf5c0473a386b36f73229dae102f457f923a275. The guarded app switch preserves v3.318 rollback and the four schedules. Live readiness, staff triage save and open-status readback remain pending. Preserve the existing first-paid-order watch.
