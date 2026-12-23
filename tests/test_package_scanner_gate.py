@@ -17,7 +17,16 @@ def test_production_readiness_rejects_unaccepted_package_scanner(tmp_path):
         'PYTHONPATH': os.pathsep.join(filter(None, (os.getcwd(), env.get('PYTHONPATH', '')))),
     })
     program = textwrap.dedent('''
-        import app
+        # Limit schema initialization flushes to the disposable test database.
+        # Keep full durability and run the real app initialization and scanner checks.
+        import faulthandler
+        import os
+        import sqlite3
+        from contextlib import closing
+        faulthandler.dump_traceback_later(35)
+        with closing(sqlite3.connect(os.environ['SALUS_DB_PATH'])) as db:
+            assert db.execute('PRAGMA journal_mode=WAL').fetchone()[0] == 'wal'
+            import app
         import security_controls
 
         app.ENVIRONMENT = 'production'
@@ -39,9 +48,14 @@ def test_production_readiness_rejects_unaccepted_package_scanner(tmp_path):
         app.PACKAGE_COMMERCIAL_WORKFLOW_ENABLED = False
         result = app.production_readiness()
         assert not any('governed package scanner release' in issue for issue in result['issues'])
+        faulthandler.cancel_dump_traceback_later()
     ''')
     child = tmp_path / 'scanner_gate.py'
     child.write_text(program, encoding='utf-8')
-    result = subprocess.run([sys.executable, str(child)], env=env, text=True,
-                            capture_output=True, timeout=45)
+    try:
+        result = subprocess.run([sys.executable, str(child)], env=env, text=True,
+                                capture_output=True, timeout=45)
+    except subprocess.TimeoutExpired as exc:
+        diagnostic = (exc.stderr or b'').decode('utf-8', errors='replace')
+        raise AssertionError('Scanner readiness timed out after 45 seconds: ' + diagnostic) from exc
     assert result.returncode == 0, result.stdout + result.stderr
