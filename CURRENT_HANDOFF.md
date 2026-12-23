@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## v3.323 live and staff triage verified — 23 December 2026 UTC
+
+All 13 PR checks passed at f9aae92a32d81b43011543a0119633db05afa01d. PR #1724 merged as d8c9305b74bb6ffb8a945e8f3b160b945ccc2af5. Protected deployment run 51225711192 succeeded. The refreshed staff dashboard showed v3.323. This used the existing published image and v3.318 rollback.
+
+The authorized reviewer’s restricted form was submitted once with the approved category, priority, assignee and three questions. SalCAPA confirmed that triage was saved and the observation remained open. After a full reload, the same restricted record showed Triaged. The reader exposes the status but does not display the saved note or assignment fields. Keep the record open pending clarification. The hourly first-order watch remains active. Wix returned zero paid plan orders at this check; payment, delivery and member receipt remain pending.
+
 ## v3.323 deployment retry
 
 All 13 checks passed on #1721. Protected run 51171993187 on merge 9a003dfb5ff1f7995fc3cc11ab37fb1c19b0de47 stopped before Azure sign-in. The runner expected pypdf 6.21.4. The frozen v3.323 source and published image use the audit correction, pypdf 7.2.0. Retry the same image with the frozen dependency check corrected. The live restricted triage save and open-status readback remain pending. The hourly first-order tracker is active. The Wix paid-plan list returned zero orders on 22 December 2026.
