@@ -19,8 +19,10 @@ for invalid in ((2, 'A', 'Access'), (1, 'B', 'Standard'), (0, 'A', ''), (1, '', 
     else:
         raise AssertionError(f'Accepted invalid package path: {invalid}')
 assert suggest_provisional_level_1_path({'decision_units':'One','separate_findings':'No','group_priorities':'No'})['band'] == 'A'
-assert suggest_provisional_level_1_path({'decision_units':'One','separate_findings':'Yes','group_priorities':'No'})['band'] == 'B'
-assert suggest_provisional_level_1_path({'decision_units':'Two','separate_findings':'No','group_priorities':'Yes'})['band'] == 'C'
+assert suggest_provisional_level_1_path({'decision_units':'Two','separate_findings':'Yes','group_priorities':'No'})['band'] == 'B'
+assert suggest_provisional_level_1_path({'decision_units':'One','separate_findings':'Yes','group_priorities':'No'})['band'] == ''
+assert suggest_provisional_level_1_path({'decision_units':'Group','separate_findings':'No','group_priorities':'Yes'})['band'] == 'C'
+assert suggest_provisional_level_1_path({'decision_units':'Two','separate_findings':'No','group_priorities':'Yes'})['band'] == ''
 assert suggest_provisional_level_1_path({'decision_units':'Not sure','separate_findings':'Not sure','group_priorities':'Not sure'})['band'] == ''
 assert 'revenue' not in str(suggest_provisional_level_1_path({'decision_units':'One','separate_findings':'No','group_priorities':'No','annual_revenue_range':'Over $500 million'})).lower()
 access_path = suggest_provisional_level_1_path({'decision_units':'One','separate_findings':'No','group_priorities':'No'})
