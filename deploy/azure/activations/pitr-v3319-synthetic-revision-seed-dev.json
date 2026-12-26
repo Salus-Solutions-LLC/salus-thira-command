@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "operation": "synthetic_pitr_exercise",
+  "target_environment": "dev",
+  "location": "southcentralus",
+  "maximum_usd": 5.3064,
+  "attempt": 7,
+  "prior_run": 50938968174,
+  "source_commit": "48ba4798182b14ec8efec9b39c593df78ec20dd2",
+  "image": "salcapadevb48224acr.azurecr.io/salcapa@sha256:31d51bc9547ae6991bf00f96da14341699f51884c25374452fe08a032ebe15f3",
+  "cost_review_date_utc": "2026-12-26",
+  "additional_prior_cost_upper_bound_usd": 0.48
+}
