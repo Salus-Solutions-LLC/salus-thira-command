@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-26",
+  "path": "/salops",
+  "revision7_sha256": "0046da0f0a4c85258277d67c2a234c306fc3405b7c34afb149e87064f6da5f31",
+  "revision8_sha256": "944fb1ae3745fbfe3d1cfd25da90100f98e2630cdada4dab0efaf33893a9f460",
+  "removed_once": "<div class=\\\"actions\\\"><a class=\\\"linkBtn\\\" href=\\\"https://www.salus.solutions/salops\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Read the full SalOPS™ page ↗</a></div>",
+  "rollback": "Verify current HTML digest before reversing the edit. Restore the removed block directly before the practice section following the recovery panel and verify the previous digest. Restore only changed metadata fields after checking each current value. Preserve other tags and indexing settings. Verify public pages after publishing.",
+  "metadata": {
+    "/education-community": {
+      "before": {
+        "description": "Salus supports Protected Members across government, critical infrastructure, transportation, healthcare, education, hospitality, and complex operating environment.",
+        "title": "Education, Faith-based and Community Organizations | Industry"
+      },
+      "after": {
+        "description": "Plan for pickup changes, accessible routes and family communication with Salus security assessments for schools, faith communities and community organizations.",
+        "title": "Education, Faith-based and Community Organizations | Industry"
+      }
+    },
+    "/hospitality-events": {
+      "before": {
+        "description": "Salus supports Protected Members across government, critical infrastructure, transportation, healthcare, education, hospitality, and complex operating environment.",
+        "title": "Hospitality, Events and Complex Venues | Industry"
+      },
+      "after": {
+        "description": "Explore how Salus helps hotels, event teams and venues manage arrivals, keep exits clear and coordinate guest safety during disruptions.",
+        "title": "Hospitality, Events and Complex Venues | Industry"
+      }
+    },
+    "/aviation-transportation-logistics": {
+      "before": {
+        "description": "Salus supports Protected Members across government, critical infrastructure, transportation, healthcare, education, hospitality, and complex operating environment.",
+        "title": "Aviation, Transportation and Logistics | Industry"
+      },
+      "after": {
+        "description": "See how Salus helps transportation and logistics teams verify driver changes, protect shipments and coordinate handoffs during disruptions.",
+        "title": "Aviation, Transportation and Logistics | Industry"
+      }
+    },
+    "/government-public-saftey": {
+      "before": {
+        "description": "Salus supports Protected Members across government, critical infrastructure, transportation, healthcare, education, hospitality, and complex operating environment.",
+        "title": "Government, Homeland Security and Public Safety | Industry"
+      },
+      "after": {
+        "description": "Learn how Salus helps public agencies coordinate road closures, verify public updates and rehearse decisions across departments.",
+        "title": "Government, Homeland Security and Public Safety | Industry"
+      }
+    },
+    "/healthcare-ems": {
+      "before": {
+        "description": "Salus supports Protected Members across government, critical infrastructure, transportation, healthcare, education, hospitality, and complex operating environment.",
+        "title": "Healthcare, EMS and Public Health | Industry"
+      },
+      "after": {
+        "description": "See how Salus helps healthcare and EMS teams maintain ambulance access, coordinate alternate routes and prepare for disruptions to patient care.",
+        "title": "Healthcare, EMS and Public Health | Industry"
+      }
+    },
+    "/critical-infrastructure-energy": {
+      "before": {
+        "description": "Salus supports Protected Members across government, critical infrastructure, transportation, healthcare, education, hospitality, and complex operating environment.",
+        "title": "Critical Infrastructure and Energy | Industry"
+      },
+      "after": {
+        "description": "Explore how Salus helps critical infrastructure and energy teams check backup supplies, coordinate shift changes and plan for outages.",
+        "title": "Critical Infrastructure and Energy | Industry"
+      }
+    },
+    "/industries": {
+      "before": {
+        "description": "Salus provides intelligence, risk assessment, secure coordination, preparedness, protective services, and operational support adapted to government, infrastructure, aviation, healthcare, edcuation, venues, and private organizations.",
+        "title": "Industries Served | Salus Solutions"
+      },
+      "after": {
+        "description": "See how Salus adapts security assessments and preparedness plans for schools, healthcare, public agencies, energy, transportation and event venues.",
+        "title": "Industries Served | Salus Solutions"
+      }
+    },
+    "/contact": {
+      "before": {
+        "description": "Contact Salus Solutions.\n\nMember-Centered Intelligence to Action\n\nSalus helps Protected Members understand risk, coordinate decisions, and implement protective action through secure collaboration, qualified intelligence, risk assessment, and operational support."
+      },
+      "after": {
+        "description": "Contact Salus Solutions to discuss a security concern, define the scope of an assessment or ask about protective services for your organization."
+      }
+    },
+    "/how-salus-works": {
+      "before": {
+        "description": "Learn how Salus connects qualified intelligence, risk and capability assessments, secure coordination, and operational support to help Protected Members make informed decisions and take protective action.",
+        "title": "How Salus Works | Intelligence to Protective Action"
+      },
+      "after": {
+        "description": "See how Salus uses intelligence and risk assessments to help Protected Members prioritize protective measures, assign responsibility and check results.",
+        "title": "How Salus Works | Intelligence to Protective Action"
+      }
+    },
+    "/salops-readiness-and-preparedness": {
+      "before": {
+        "description": "SalOPS readiness and preparedness services help Protected members build, test, coordinate, and sustain operational capability.",
+        "title": "Readiness & Preparedness Services | SalOPS"
+      },
+      "after": {
+        "description": "SalOPS™ readiness and preparedness services help Protected Members build, test, coordinate, and sustain operational capability.",
+        "title": "Readiness & Preparedness Services | SalOPS™"
+      }
+    },
+    "/salops-protective-operations": {
+      "before": {
+        "description": "SalOPS protective operations help Protected members implement threat-informed measures to protect people, operations, assets, and mission continuity.",
+        "title": "Protective Operations Services | SalOPS"
+      },
+      "after": {
+        "description": "SalOPS™ protective operations help Protected Members implement threat-informed measures to protect people, operations, assets, and mission continuity.",
+        "title": "Protective Operations Services | SalOPS™"
+      }
+    },
+    "/salops-recovery-and-sustainment": {
+      "before": {
+        "description": "SalOPS helps Protected members restore capability, capture lessons, track corrective actions, and strengthen resilience after disruption.",
+        "title": "Recovery & Sustainment Services | SalOPS"
+      },
+      "after": {
+        "description": "SalOPS™ helps Protected Members restore capability, capture lessons, track corrective actions, and strengthen resilience after disruption.",
+        "title": "Recovery & Sustainment Services | SalOPS™"
+      }
+    }
+  }
+}

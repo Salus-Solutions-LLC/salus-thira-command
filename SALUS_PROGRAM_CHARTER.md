@@ -1,5 +1,13 @@
 # Salus Solutions — Master Program Charter
 
+## Geographic mapping in the Common Operating Picture [SALUS-COP-MAP-001]
+
+Make the geographic picture a primary view of the SalCAPA™ Common Operating Picture. Apply SAL-D056 to every source, role, Protected Member and future module. Automatically place every authorized record with usable location evidence at its supported precision. Preserve points, routes and affected areas. Distinguish reported positions, approximate areas, public reference centers, unvetted reports, exercise data and verified findings. Never turn a general place name into an exact incident position. Keep every unlocated or ambiguous record accessible in a Location required queue with its source and a path to correction.
+
+Keep maps and accessible lists consistent across filters, changes of role, release, withdrawal and expiration. Respect tenant, assignment, disclosure, retention and review controls before returning data. Withhold restricted geometry and metadata from unauthorized users and external services. Maintain Google Maps, Google Earth and Esri ArcGIS public reference options with clear availability and a local fallback. External viewers require approved isolation, licensing and spending controls. Do not send private searches, addresses, routes or coordinates to providers.
+
+Before promotion and again after deployment, verify the geographic view, accessible list, public references, source coverage, location accuracy, freshness, privacy boundaries and mobile and desktop behavior. Block a release that silently drops mapping. Record omissions and unresolved locations. A sample, link, preview or successful build alone cannot establish operational coverage.
+
 ## Strategic storytelling and visual communication [SALUS-STORY-001]
 
 Show how a Protected Member and Salus work together to prevent avoidable loss. For each offering, connect a recognizable threat or gap to its consequence, the decision, the service response, evidence of improvement and a practical next step. Label fictional examples. Avoid stereotypes, alarmism, guarantees and unsupported claims.

@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 20 December 2026 — Geographic COP [SALUS-COP-MAP-001]
+
+Marc approved permanent geographic placement, restoration of Google Maps, Google Earth and Esri ArcGIS and verification on the live dashboard. The Charter requirement takes effect on governed incorporation. Require the same access controls on map and list, a visible queue for location gaps, and release regression tests. No separate grant for private location disclosure or new paid service.
+
 ## 26 December 2026 UTC — Strategic storytelling
 
 Marc approved a shared story of Protected Members and Salus working together against preventable loss. Apply the approved Wix visual standard. Use concrete decisions and evidence, preserve privacy and keep operational views factual. The proposed Charter text takes effect on governed promotion. Public introductions are one implementation step.
