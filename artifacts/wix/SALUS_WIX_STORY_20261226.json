@@ -1,0 +1,84 @@
+{
+  "dateUTC": "2026-12-26",
+  "instructions": "Apply each literal replacement once in order to the specified previous revision. For rollback, verify the current content and reverse the replacements in reverse order. Preserve unrelated changes.",
+  "components": [
+    {
+      "name": "Salus public design · Home, Protection Advisor and SalOPS",
+      "previousRevision": 5,
+      "revision": 6,
+      "edits": [
+        [
+          "What could disrupt<br>your operations?",
+          "Who acts on the first warning?"
+        ],
+        [
+          "Salus helps you spot threats, protect your people and keep essential work going when conditions change.",
+          "A supervisor spots a problem before the next shift. Everyone assumes someone else called. Salus helps you close that gap, protect your people and keep essential work going."
+        ],
+        [
+          "Where should you<br>start?",
+          "What might your plan miss?"
+        ],
+        [
+          "Start with a free, anonymous review of your priorities. See which questions deserve a closer look before you decide whether to purchase an assessment.",
+          "Your plan names a lead. Who steps in when that person is away? Start a free, anonymous review to find questions worth checking before you buy an assessment."
+        ],
+        [
+          "When plans need to work in the field.",
+          "The venue changed. Did the plan?"
+        ],
+        [
+          "From an executive visit to a major public event, Salus helps your team plan the operation, coordinate people and adapt as the situation changes.",
+          "An executive visit moves to a new venue. Your driver has the update, but the reception team still expects the original arrival. SalOPS™ helps both teams confirm the handoff before guests arrive."
+        ]
+      ]
+    },
+    {
+      "name": "Salus public design · Sitewide navigation and page layouts",
+      "previousRevision": 2,
+      "revision": 3,
+      "edits": [
+        [
+          "const hubs={",
+          "const hubs={\n'/contact':['Contact Salus','What decision is waiting on an answer?','A site opens next month and two teams have different plans. Tell us what you need to decide and by when. Keep names, access details and sensitive documents out of this form.','See how Salus works','/how-salus-works'],"
+        ],
+        [
+          "How does a concern become a plan?",
+          "Who follows up after a warning?"
+        ],
+        [
+          "Follow the work from an initial observation through assessment, action and review.",
+          "Two shifts report the same faulty door. Salus helps you check the reports, decide how urgently to act, name the person responsible and verify the repair with both shifts."
+        ],
+        [
+          "Where should you begin?",
+          "Which gap should you fix first?"
+        ],
+        [
+          "Review the scope and terms of the Level 1A assessment before you decide.",
+          "Two sites need improvements and you can fund one now. The $1,495 Level 1A Assessment helps you set priorities. After qualified review and issue, you receive one integrated SalCAPA™ report. Review the scope and terms below."
+        ],
+        [
+          "Bring observations, risk decisions and follow-up work together in SalCAPA™.",
+          "A schedule changes, but one team still has the old instructions. SalCAPA™ brings the observation, decision and follow-up together so you can see who owns the next step."
+        ],
+        [
+          "See how SalINTEL™ helps you check information and decide what needs a closer look.",
+          "Three warnings may trace back to one unverified claim. SalINTEL™ checks sources and explains what remains uncertain before you act."
+        ],
+        [
+          "Use SalTHIRA™ to compare potential consequences with the capabilities you have today.",
+          "A backup generator passed inspection. Will it power the equipment your team needs most? SalTHIRA™ compares the consequences of an outage with what you can actually keep running."
+        ],
+        [
+          "Start with your operating priorities. Explore the services below or discuss a specific need with Salus.",
+          "Your event is growing faster than your staffing plan. Explore how Salus can help you assess exposure, prepare people and coordinate protection."
+        ],
+        [
+          "Explore the operating conditions, people and responsibilities that shape risk in your sector.",
+          "A road closure can delay an ambulance, a delivery or a school pickup. See how Salus plans around the people and services that depend on you."
+        ]
+      ]
+    }
+  ]
+}

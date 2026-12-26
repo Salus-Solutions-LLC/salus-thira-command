@@ -1,5 +1,11 @@
 # Salus Solutions — Master Program Charter
 
+## Strategic storytelling and visual communication [SALUS-STORY-001]
+
+Show how a Protected Member and Salus work together to prevent avoidable loss. For each offering, connect a recognizable threat or gap to its consequence, the decision, the service response, evidence of improvement and a practical next step. Label fictional examples. Avoid stereotypes, alarmism, guarantees and unsupported claims.
+
+Use approved Wix design references, accessible visuals, rights-cleared photographs and a consistent ecosystem diagram across the website, proposals, assessments, training, presentations and white papers where they clarify decisions. Preserve search visibility, privacy and brand standards. Keep examples separate from real operations. SalCAPA™ operational views must present verified facts, uncertainty, location, decision, owner, action and verification where relevant. Check published views at desktop and mobile widths and use feedback and observed outcomes to improve them.
+
 ## Preparedness education and business development [SALUS-PREPAREDNESS-EDU-001]
 
 Help leaders recognize what already works, understand a decision they face and determine whether further work has value. Apply this standard across relevant public education, professional conversations, proposals, intake, authorized delivery, follow-up and learning. Explain the benefit in plain language. Give the audience one realistic situation, one practical check, what would support a conclusion and the limits of that check. Label fictional examples. Avoid assumed failures, pressure, guaranteed savings and unsupported readiness claims. Explain reasonable options including existing capabilities and taking no further action.
