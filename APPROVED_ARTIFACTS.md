@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 20 December 2026 — COP geographic review [SALUS-COP-MAP-001]
+
+Retain the UX17 visual authority and SAL-D056 location evidence standard. The geographic view, public reference desk and provider adapter are implementation candidates. Live acceptance requires role-specific desktop and mobile verification and evidence for each connected source. This entry grants no operational acceptance.
+
 ## 26 December 2026 UTC — Public Wix introductions
 
 [Published copy and reversal instructions](artifacts/wix/SALUS_WIX_STORY_20261226.json) for two existing components at revisions 6 and 3 respectively. Retain UX17 and the existing 12 service scenarios. These edits cover opening copy only.

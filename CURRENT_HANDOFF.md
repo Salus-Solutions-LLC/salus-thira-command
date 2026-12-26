@@ -1,5 +1,23 @@
 # Salus current handoff
 
+## 26 December 2026 — COP mapping and source coverage [SALUS-COP-MAP-001]
+
+Preserve the mapping requirement from #1629 separately from its earlier code. All four map assets in release/v3.324 at bead50c3 match that review. Image run 51975541066 verified 54 files. At review, the live dashboard reported v3.323. The single image build was used. Keep recovery, rollback, budget and exact deployment approval checks in place.
+
+For the next COP source integration, include electrical power and natural gas information. Verify geographic coverage, timestamps, source availability, access boundaries and location gaps for each. Reconcile visible records beyond the sample limit and test withdrawal and assignment removal on desktop and mobile. Check the frozen assets and live roles separately. External public links and an offline provider test do not establish embedded service availability. Preserve private location controls and verify isolated viewer configuration before activation.
+
+## 26 December 2026 UTC — SalOPS navigation and public metadata
+
+The [Wix change record](artifacts/wix/SALUS_WIX_SERVICE_METADATA_20261226.json) covers 12 pages and the shared Home, Protection Advisor and SalOPS™ embed. Revision 8 supersedes revision 7 below. Only the SalOPS™ link that reopened its own page was removed. At 12:15 UTC the live page retained four service panels, contact and practice content. The local check passed 17 pages at each of three widths. Compare public pages with saved settings after publishing. Preserve existing indexing choices.
+
+The first paid order, restricted intake and delivery remain unverified. This record makes no deployment or access change.
+
+## 26 December 2026 UTC — Protection Advisor and six industry pages
+
+The [published changes and rollback instructions](artifacts/wix/SALUS_WIX_ADVISOR_INDUSTRIES_20261226.json) cover the Advisor layout at revision 7 and sitewide layout at revision 4. Both matched Wix readback. In a desktop browser and a 390-pixel simulation, the Advisor link opened Level 1A. Both pages displayed $1,495 and one integrated SalCAPA™ report. All six industry pages displayed distinct practice scenarios with links to Contact. The 12 homepage scenarios were outside these edits.
+
+Check the 15,000-character Wix embed limit before publication. The final industry layout passed 51 local views and 54 section focus checks. Verify payment, restricted intake and receipt of the issued report separately on the first authorized order. No SalCAPA deployment occurred in this change.
+
 ## 26 December 2026 UTC — Wix opening copy published
 
 Verified the published copy on Home, Protection Advisor, Level 1A Assessment, How Salus Works, Contact, SalINTEL™, SalTHIRA™, SalOPS™, SalCAPA™, Services and Industries at 1280 and 390 CSS pixels. All 22 views showed the expected introductions without horizontal overflow. The scenario component remained unchanged. Use the [copy record](artifacts/wix/SALUS_WIX_STORY_20261226.json) for controlled reversal. Check rendered destinations individually after propagation. These checks do not establish checkout, delivery, physical device or sitewide acceptance. Remaining work includes detailed service content, additional licensed visuals, a shared diagram and cross-format verification.
