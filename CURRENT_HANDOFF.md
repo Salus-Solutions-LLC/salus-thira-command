@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 26 December 2026 UTC - Staff COP navigation candidate
+
+On v3.323, a signed-in staff session reached Current Picture through the collapsed Research and evidence group. The candidate promotes that same Common Operating Picture (COP) control to the first staff shortcut. Protected Member navigation and server authorization remain unchanged. Verify discoverability at desktop and mobile widths and verify member isolation after governed deployment. Check mapping providers and source health separately. Reaching the screen alone does not establish map or feed availability.
+
 ## v3.323 live and staff triage verified — 23 December 2026 UTC
 
 All 13 PR checks passed at f9aae92a32d81b43011543a0119633db05afa01d. PR #1724 merged as d8c9305b74bb6ffb8a945e8f3b160b945ccc2af5. Protected deployment run 51225711192 succeeded. The refreshed staff dashboard showed v3.323. This used the existing published image and v3.318 rollback.
