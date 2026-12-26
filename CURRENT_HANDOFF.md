@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 26 December 2026 UTC — Wix opening copy published
+
+Verified the published copy on Home, Protection Advisor, Level 1A Assessment, How Salus Works, Contact, SalINTEL™, SalTHIRA™, SalOPS™, SalCAPA™, Services and Industries at 1280 and 390 CSS pixels. All 22 views showed the expected introductions without horizontal overflow. The scenario component remained unchanged. Use the [copy record](artifacts/wix/SALUS_WIX_STORY_20261226.json) for controlled reversal. Check rendered destinations individually after propagation. These checks do not establish checkout, delivery, physical device or sitewide acceptance. Remaining work includes detailed service content, additional licensed visuals, a shared diagram and cross-format verification.
+
 ## 26 December 2026 UTC - Staff COP navigation candidate
 
 On v3.323, a signed-in staff session reached Current Picture through the collapsed Research and evidence group. The candidate promotes that same Common Operating Picture (COP) control to the first staff shortcut. Protected Member navigation and server authorization remain unchanged. Verify discoverability at desktop and mobile widths and verify member isolation after governed deployment. Check mapping providers and source health separately. Reaching the screen alone does not establish map or feed availability.

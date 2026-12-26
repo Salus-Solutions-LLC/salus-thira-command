@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 26 December 2026 UTC — Strategic storytelling
+
+Marc approved a shared story of Protected Members and Salus working together against preventable loss. Apply the approved Wix visual standard. Use concrete decisions and evidence, preserve privacy and keep operational views factual. The proposed Charter text takes effect on governed promotion. Public introductions are one implementation step.
+
 ## 21 December 2026 — Home page decisions and site navigation
 
 Use 12 fictional scenarios tied to actual Salus services. Replace the three related examples with insider threat, armed executive protection and duty of care. Retain the other nine. These examples illustrate services and do not represent specific white paper findings. Invite visitors to consider a decision, reveal a possible gap and explore the relevant service. Keep the prompt still while reading. Change on refresh and on request, with a shuffled cycle in the current tab where storage is available. Keep direct access to search, contact and cart and preserve old links. Consolidation must preserve distinct reporting destinations.

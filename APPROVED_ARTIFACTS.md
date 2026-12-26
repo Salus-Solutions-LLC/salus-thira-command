@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 26 December 2026 UTC — Public Wix introductions
+
+[Published copy and reversal instructions](artifacts/wix/SALUS_WIX_STORY_20261226.json) for two existing components at revisions 6 and 3 respectively. Retain UX17 and the existing 12 service scenarios. These edits cover opening copy only.
+
 ## 21 December 2026 — Salus service scenarios and direct site tools
 
 [Published Wix extension](artifacts/wix/SALUS_WIX_SERVICE_SCENARIOS_20261221.html) with SHA-256 `ee6223f1be90ffbe0382940c754c0afd16aae3bad055bc4f96fadddb51f4ac4d`. The approved Wix visual references remain in force. Load once at the end of the body after the existing Salus components. Keep this artifact separate from the private test environment. Recheck service URLs, keyboard access, mobile width, calls to action and restored views whenever the public design changes.
