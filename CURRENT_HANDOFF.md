@@ -22,6 +22,10 @@ All 13 checks passed on #1721. Protected run 51171993187 on merge 9a003dfb5ff1f7
 
 PRs #1717 and #1718 merged in order. Protected image run 51167203603 verified the immutable v3.323 digest f3a4c1dc4677778a183e5874538a3a52168b571e924c9d0b55ff02406bea075a, 32 base files and six native-processing files against frozen source ccf5c0473a386b36f73229dae102f457f923a275. The guarded app switch preserves v3.318 rollback and the four schedules. Live readiness, staff triage save and open-status readback remain pending. Preserve the existing first-paid-order watch.
 
+## 22 December 2026 — Native image processing and controlled report export
+
+The v3.324 source preserves the single-use fictional phone exercise and the restricted triage repair. It retains the v3.321 COP and Protected Member access terms. Verify location scope, access removal, time limits and review authority after deployment. The image uses libvips and LibreOffice with worker limits and strict dependency audits. Recheck the serving revision and rollback before recovery, migration, separate protected activation and signed-in verification. The old v3.136 Microsoft 365 acceptance workflow is not a current release receipt.
+
 ## Restricted triage and native report processing candidate
 
 PR #1716 compares v3.323 to frozen v3.322. Marc authorized the library replacement and worker safeguards. Exact candidate ccf5c0473a386b36f73229dae102f457f923a275 updates pypdf to the audit-recommended 7.2.0 and carries #1704 and #1709 on the approved restricted triage source. The prior image remains held. Verify all push and PR checks, release guard, image bytes, deployment and open triage receipt before claiming acceptance. The existing first-order watch continues.
