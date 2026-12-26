@@ -103,6 +103,9 @@ function testSidebarPlan() {
     const all = [...steps,...shortcuts,...plan.groups.flatMap(x=>x[1])];
     assert.equal(new Set(all).size,all.length);
     assert.equal(shortcuts.includes('shared_web_links'),!member);
+    assert.equal(shortcuts.includes('common_operating_picture'),!member);
+    assert.equal(all.filter(v=>v==='common_operating_picture').length,1);
+    if (!member) assert.equal(plan.shortcuts[0][1],'Common Operating Picture (COP)');
     if (member) {
       assert(!all.includes('programs'));
       const memberViews = ['overview','dashboard','salintel','common_operating_picture',

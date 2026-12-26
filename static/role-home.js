@@ -40,10 +40,11 @@ window.SalusHome = (() => {
         ['dashboard','Command Center',role === 'Auditor' ? 'View decisions' : 'Coordinate decisions'],
         ['reports','Reports','Finish here · Review results']
       ],
-      shortcuts: [['level1a_staff','Level 1A report work'],['research_planning','Research & Planning'],
+      shortcuts: [['common_operating_picture','Common Operating Picture (COP)'],
+                  ['level1a_staff','Level 1A report work'],['research_planning','Research & Planning'],
                   ['shared_web_links','Web Links']],
       groups: [
-        ['Research and evidence',['common_operating_picture','material_review','salintel','salintel_domains',
+        ['Research and evidence',['material_review','salintel','salintel_domains',
           'personnel_assessments','facility_assessments','mission_map']],
         ['Operations and plans',['salops','salops_preparedness','salops_plan_assembly','analytical_actions','prove']],
         ['Administration',['security','discovery',...(role==='System Administrator'?['public_feeds','programs','security_review']:[]),'knowledge_status','demo_environments']]
