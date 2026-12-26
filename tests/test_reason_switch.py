@@ -32,7 +32,7 @@ class ReasonSwitch(unittest.TestCase):
     def test_only_image_and_suffix_change(self):
         with patch.object(switch.practice, "snapshot", return_value="stable") as inspect:
             self.assertEqual(switch.snapshot(self.after, self.owner, switch.IMAGE), self.baseline)
-            self.assertEqual(inspect.call_args.args[1:], (self.owner, switch.BASE))
+            self.assertEqual(inspect.call_args.args[1:], (self.owner, switch.practice.IMAGE))
             self.assertEqual(self.after["properties"]["template"]["containers"][0]["image"], switch.IMAGE)
         with self.assertRaises(ValueError):
             switch.controls(self.after, self.owner, switch.BASE)
@@ -79,7 +79,7 @@ class ReasonSwitch(unittest.TestCase):
                 patch.object(switch, "identities", return_value=self.suffix), \
                 patch.object(switch, "prior_evidence") as evidence, patch.object(switch, "change") as update:
             switch.main("rollback")
-            Path(folder, "v3318-first-switch.closed").touch()
+            Path(folder, "v3324-first-switch.closed" if switch.MAP_SWITCH else "v3323-first-switch.closed" if switch.TRIAGE_SWITCH else "v3318-first-switch.closed").touch()
             for phase in ("promote", "verify", "rollback"):
                 with self.assertRaises(ValueError):
                     switch.main(phase)
@@ -116,7 +116,7 @@ class PublicReadTests(unittest.TestCase):
 
     def test_runtime_drift_stops_before_change(self):
         import json
-        safe = dict(version="3.316", auth_mode="oidc", restore_enabled=False, level1a_purchase_available=False)
+        safe = dict(version="3.323" if switch.MAP_SWITCH else "3.318" if switch.TRIAGE_SWITCH else "3.316", auth_mode="oidc", restore_enabled=False, level1a_purchase_available=False)
         for field, bad in (("version", "3.315"), ("auth_mode", "prototype"),
                            ("restore_enabled", True), ("level1a_purchase_available", True), ("ready", False)):
             mode = dict(safe)
@@ -128,3 +128,53 @@ class PublicReadTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     switch.public_checks(False)
                 change.assert_not_called()
+
+
+class MappingAssets(unittest.TestCase):
+    def test_map_cache_and_bytes_required_for_promotion_only(self):
+        import json
+        for promoted, fault in [(False, None), (True, None), (True, "missing"),
+                                (True, "bytes"), (True, "land"), (True, "cache")]:
+            version = "3.324" if promoted else "3.323"
+            assets = {"app.js": version, "board-alert.js": "3", "observation-alert.js": "3",
+                      "observation-alert.css": "2", "discovery-manager.css": "boards2",
+                      "discovery-manager.js": "boards6" if promoted else "boards5",
+                      "level1a-member.js": "3.305", "level1a-staff.js": "3.305",
+                      "public-feeds.js": "geo1" if promoted else "3.307",
+                      "public-feeds.css": "3.307", "role-home.js": "3.307",
+                      "work-contacts.js": "3.309", "work-contacts.css": "3.306"}
+            if promoted:
+                assets.update({"cop-geography.js": "geo1", "cop-geography.css": "geo1",
+                               "cop-public-maps.js": "geo1"})
+            if fault == "missing":
+                del assets["cop-public-maps.js"]
+            if fault == "cache":
+                assets["cop-geography.css"] = "old"
+            root = "".join(f'"/static/{key}?v={value}"' for key, value in assets.items()).encode()
+
+            def read(path, status=200):
+                if path.startswith("/static/"):
+                    if fault == "land" and path == "/static/cop-land.svg":
+                        return b"wrong map"
+                    if fault == "bytes" and path.startswith("/static/cop-geography.js?"):
+                        return b"unexpected"
+                    return b"expected"
+                if path in ("/", "/?view=board-requests"):
+                    return root
+                if path == "/api/system/mode":
+                    return json.dumps(dict(version=version, auth_mode="oidc", restore_enabled=False,
+                                           level1a_purchase_available=False)).encode()
+                if path == "/health/ready":
+                    return b'{"ready":true}'
+                if path == "/protection-advisor/embed":
+                    return b'id="privateDecisionCheck" id="decisionAfterReview"'
+                self.assertIn(status, (401, 404, 405))
+
+            with self.subTest(promoted=promoted, fault=fault), patch.object(switch, "MAP_SWITCH", True), \
+                    patch.object(switch, "TRIAGE_SWITCH", True), patch.object(switch, "public_reader", return_value=read), \
+                    patch.object(Path, "read_bytes", return_value=b"expected"):
+                if fault:
+                    with self.assertRaises(ValueError):
+                        switch.public_checks(promoted)
+                else:
+                    switch.public_checks(promoted)

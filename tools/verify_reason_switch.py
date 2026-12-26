@@ -21,13 +21,23 @@ IMAGE = previous.REGISTRY + "7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e8121
 PRIOR = APP + "--practice31650855550262"
 MARK = "reason318"
 TRIAGE_SOURCE = "ccf5c0473a386b36f73229dae102f457f923a275"
-TRIAGE_SWITCH = os.environ.get("SOURCE_COMMIT") == TRIAGE_SOURCE
+MAP_SOURCE = "bead50c33831b519dc39db1f23c1440207c936d8"
+MAP_SWITCH = os.environ.get("SOURCE_COMMIT") == MAP_SOURCE
+TRIAGE_SWITCH = MAP_SWITCH or os.environ.get("SOURCE_COMMIT") == TRIAGE_SOURCE
 if TRIAGE_SWITCH:
     ROLLBACK, SOURCE = SOURCE, TRIAGE_SOURCE
     BASE = IMAGE
     IMAGE = previous.REGISTRY + "f3a4c1dc4677778a183e5874538a3a52168b571e924c9d0b55ff02406bea075a"
     PRIOR = APP + "--reason31850877713621"
     MARK = "triage323"
+
+
+if MAP_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, MAP_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "516385b0df17869cfba17f9ddd0e5727a97bb942c5aefebcc0dff541663f2f18"
+    PRIOR = APP + "--triage32351225711192"
+    MARK = "map324"
 
 
 def identities():
@@ -56,6 +66,11 @@ def prior_evidence():
         evidence.extend([
             (50877713621, "5c699cc57fc18deb65cbccd7de45730337925cf9", "azure-application-deploy"),
             (51167203603, "b4f75736c9ff63e70a440493b261b48a856fa145", "azure-image-publish"),
+        ])
+    if MAP_SWITCH:
+        evidence.extend([
+            (51225711192, "d8c9305b74bb6ffb8a945e8f3b160b945ccc2af5", "azure-application-deploy"),
+            (51975541066, "c935335062998f03899048e166e6ff1ffc30c145", "azure-image-publish"),
         ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
@@ -116,7 +131,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -179,6 +194,8 @@ def public_checks(promoted):
     version = "3.318" if promoted else "3.316"
     if TRIAGE_SWITCH:
         version = "3.323" if promoted else "3.318"
+    if MAP_SWITCH:
+        version = "3.324" if promoted else "3.323"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -196,6 +213,12 @@ def public_checks(promoted):
     if TRIAGE_SWITCH:
         assets.update({"app.js": "3.323" if promoted else "boards3-finding-receipts2",
                        "discovery-manager.js": "boards5"})
+    if MAP_SWITCH:
+        assets["app.js"] = version
+        if promoted:
+            assets.update({"discovery-manager.js": "boards6", "public-feeds.js": "geo1",
+                           "cop-geography.css": "geo1", "cop-geography.js": "geo1",
+                           "cop-public-maps.js": "geo1"})
     require(get("/?view=board-requests") == root, "Review destination differs from the dashboard.")
     get("/api/admin/discovery/board-requests/alert", 401)
     get("/api/admin/public-feeds", 401)
@@ -208,6 +231,9 @@ def public_checks(promoted):
         url = "/static/" + asset + ("?v=" + label if label else "")
         require(('"' + url + '"').encode() in root and get(url) == (folder / asset).read_bytes(),
                 "Application cache label or asset mismatch.")
+    if MAP_SWITCH and promoted:
+        require(get("/static/cop-land.svg") == (folder / "cop-land.svg").read_bytes(),
+                "COP base map differs from the frozen release.")
     for route in ("/api/admin/discovery", "/api/salcapa/observation-alert", "/api/salcapa/observation-wait"):
         get(route, 401)
     get("/api/admin/discovery/campaign?key=verification&revision=0", 401)

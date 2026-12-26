@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 26 December 2026 UTC - SalCAPA v3.324 image published
+
+PR #1722 merged at e3f018a6. PR #1723 merged at c9353350. [Image run 51975541066](https://github.com/Salus-Solutions-LLC/salus-thira-command/actions/runs/51975541066) matched 54 files against bead50c33831b519dc39db1f23c1440207c936d8. Its digest is sha256:516385b0df17869cfba17f9ddd0e5727a97bb942c5aefebcc0dff541663f2f18. The authorized build is complete. Do not repeat it. All 13 checks passed. The live dashboard reported v3.323 and ready. Require current recovery evidence, budget verification and exact approval before activation. Verify mapping and Protected Member access independently after deployment. Test the deployment and rollback checks against both versions, including version-specific cache labels and replay protection.
+
 ## 26 December 2026 — COP mapping and source coverage [SALUS-COP-MAP-001]
 
 Preserve the mapping requirement from #1629 separately from its earlier code. All four map assets in release/v3.324 at bead50c3 match that review. Image run 51975541066 verified 54 files. At review, the live dashboard reported v3.323. The single image build was used. Keep recovery, rollback, budget and exact deployment approval checks in place.
