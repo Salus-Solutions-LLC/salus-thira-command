@@ -1,5 +1,53 @@
 # Salus current handoff
 
+## 26 December 2026 — COP mapping and source coverage [SALUS-COP-MAP-001]
+
+Preserve the mapping requirement from #1629 separately from its earlier code. All four map assets in release/v3.324 at bead50c3 match that review. Image run 51975541066 verified 54 files. At review, the live dashboard reported v3.323. The single image build was used. Keep recovery, rollback, budget and exact deployment approval checks in place.
+
+For the next COP source integration, include electrical power and natural gas information. Verify geographic coverage, timestamps, source availability, access boundaries and location gaps for each. Reconcile visible records beyond the sample limit and test withdrawal and assignment removal on desktop and mobile. Check the frozen assets and live roles separately. External public links and an offline provider test do not establish embedded service availability. Preserve private location controls and verify isolated viewer configuration before activation.
+
+## 26 December 2026 UTC — SalOPS navigation and public metadata
+
+The [Wix change record](artifacts/wix/SALUS_WIX_SERVICE_METADATA_20261226.json) covers 12 pages and the shared Home, Protection Advisor and SalOPS™ embed. Revision 8 supersedes revision 7 below. Only the SalOPS™ link that reopened its own page was removed. At 12:15 UTC the live page retained four service panels, contact and practice content. The local check passed 17 pages at each of three widths. Compare public pages with saved settings after publishing. Preserve existing indexing choices.
+
+The first paid order, restricted intake and delivery remain unverified. This record makes no deployment or access change.
+
+## 26 December 2026 UTC — Protection Advisor and six industry pages
+
+The [published changes and rollback instructions](artifacts/wix/SALUS_WIX_ADVISOR_INDUSTRIES_20261226.json) cover the Advisor layout at revision 7 and sitewide layout at revision 4. Both matched Wix readback. In a desktop browser and a 390-pixel simulation, the Advisor link opened Level 1A. Both pages displayed $1,495 and one integrated SalCAPA™ report. All six industry pages displayed distinct practice scenarios with links to Contact. The 12 homepage scenarios were outside these edits.
+
+Check the 15,000-character Wix embed limit before publication. The final industry layout passed 51 local views and 54 section focus checks. Verify payment, restricted intake and receipt of the issued report separately on the first authorized order. No SalCAPA deployment occurred in this change.
+
+## 26 December 2026 UTC — Wix opening copy published
+
+Verified the published copy on Home, Protection Advisor, Level 1A Assessment, How Salus Works, Contact, SalINTEL™, SalTHIRA™, SalOPS™, SalCAPA™, Services and Industries at 1280 and 390 CSS pixels. All 22 views showed the expected introductions without horizontal overflow. The scenario component remained unchanged. Use the [copy record](artifacts/wix/SALUS_WIX_STORY_20261226.json) for controlled reversal. Check rendered destinations individually after propagation. These checks do not establish checkout, delivery, physical device or sitewide acceptance. Remaining work includes detailed service content, additional licensed visuals, a shared diagram and cross-format verification.
+
+## 26 December 2026 UTC - Staff COP navigation candidate
+
+On v3.323, a signed-in staff session reached Current Picture through the collapsed Research and evidence group. The candidate promotes that same Common Operating Picture (COP) control to the first staff shortcut. Protected Member navigation and server authorization remain unchanged. Verify discoverability at desktop and mobile widths and verify member isolation after governed deployment. Check mapping providers and source health separately. Reaching the screen alone does not establish map or feed availability.
+
+## v3.323 live and staff triage verified — 23 December 2026 UTC
+
+All 13 PR checks passed at f9aae92a32d81b43011543a0119633db05afa01d. PR #1724 merged as d8c9305b74bb6ffb8a945e8f3b160b945ccc2af5. Protected deployment run 51225711192 succeeded. The refreshed staff dashboard showed v3.323. This used the existing published image and v3.318 rollback.
+
+The authorized reviewer’s restricted form was submitted once with the approved category, priority, assignee and three questions. SalCAPA confirmed that triage was saved and the observation remained open. After a full reload, the same restricted record showed Triaged. The reader exposes the status but does not display the saved note or assignment fields. Keep the record open pending clarification. The hourly first-order watch remains active. Wix returned zero paid plan orders at this check; payment, delivery and member receipt remain pending.
+
+## v3.323 deployment retry
+
+All 13 checks passed on #1721. Protected run 51171993187 on merge 9a003dfb5ff1f7995fc3cc11ab37fb1c19b0de47 stopped before Azure sign-in. The runner expected pypdf 6.21.4. The frozen v3.323 source and published image use the audit correction, pypdf 7.2.0. Retry the same image with the frozen dependency check corrected. The live restricted triage save and open-status readback remain pending. The hourly first-order tracker is active. The Wix paid-plan list returned zero orders on 22 December 2026.
+
+## Restricted triage deployment pending
+
+PRs #1717 and #1718 merged in order. Protected image run 51167203603 verified the immutable v3.323 digest f3a4c1dc4677778a183e5874538a3a52168b571e924c9d0b55ff02406bea075a, 32 base files and six native-processing files against frozen source ccf5c0473a386b36f73229dae102f457f923a275. The guarded app switch preserves v3.318 rollback and the four schedules. Live readiness, staff triage save and open-status readback remain pending. Preserve the existing first-paid-order watch.
+
+## 22 December 2026 — Native image processing and controlled report export
+
+The v3.324 source preserves the single-use fictional phone exercise and the restricted triage repair. It retains the v3.321 COP and Protected Member access terms. Verify location scope, access removal, time limits and review authority after deployment. The image uses libvips and LibreOffice with worker limits and strict dependency audits. Recheck the serving revision and rollback before recovery, migration, separate protected activation and signed-in verification. The old v3.136 Microsoft 365 acceptance workflow is not a current release receipt.
+
+## Restricted triage and native report processing candidate
+
+PR #1716 compares v3.323 to frozen v3.322. Marc authorized the library replacement and worker safeguards. Exact candidate ccf5c0473a386b36f73229dae102f457f923a275 updates pypdf to the audit-recommended 7.2.0 and carries #1704 and #1709 on the approved restricted triage source. The prior image remains held. Verify all push and PR checks, release guard, image bytes, deployment and open triage receipt before claiming acceptance. The existing first-order watch continues.
+
 ## Restricted Observation Report triage form
 
 The Wix follow-up Triage button now uses the authenticated staff detail panel and the existing triage action. A synthetic regression covers one submission with all four fields and an open Triaged receipt. The candidate requires release and live verification before any operational report update can be confirmed.

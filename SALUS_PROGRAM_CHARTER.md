@@ -1,5 +1,19 @@
 # Salus Solutions — Master Program Charter
 
+## Geographic mapping in the Common Operating Picture [SALUS-COP-MAP-001]
+
+Make the geographic picture a primary view of the SalCAPA™ Common Operating Picture. Apply SAL-D056 to every source, role, Protected Member and future module. Automatically place every authorized record with usable location evidence at its supported precision. Preserve points, routes and affected areas. Distinguish reported positions, approximate areas, public reference centers, unvetted reports, exercise data and verified findings. Never turn a general place name into an exact incident position. Keep every unlocated or ambiguous record accessible in a Location required queue with its source and a path to correction.
+
+Keep maps and accessible lists consistent across filters, changes of role, release, withdrawal and expiration. Respect tenant, assignment, disclosure, retention and review controls before returning data. Withhold restricted geometry and metadata from unauthorized users and external services. Maintain Google Maps, Google Earth and Esri ArcGIS public reference options with clear availability and a local fallback. External viewers require approved isolation, licensing and spending controls. Do not send private searches, addresses, routes or coordinates to providers.
+
+Before promotion and again after deployment, verify the geographic view, accessible list, public references, source coverage, location accuracy, freshness, privacy boundaries and mobile and desktop behavior. Block a release that silently drops mapping. Record omissions and unresolved locations. A sample, link, preview or successful build alone cannot establish operational coverage.
+
+## Strategic storytelling and visual communication [SALUS-STORY-001]
+
+Show how a Protected Member and Salus work together to prevent avoidable loss. For each offering, connect a recognizable threat or gap to its consequence, the decision, the service response, evidence of improvement and a practical next step. Label fictional examples. Avoid stereotypes, alarmism, guarantees and unsupported claims.
+
+Use approved Wix design references, accessible visuals, rights-cleared photographs and a consistent ecosystem diagram across the website, proposals, assessments, training, presentations and white papers where they clarify decisions. Preserve search visibility, privacy and brand standards. Keep examples separate from real operations. SalCAPA™ operational views must present verified facts, uncertainty, location, decision, owner, action and verification where relevant. Check published views at desktop and mobile widths and use feedback and observed outcomes to improve them.
+
 ## Preparedness education and business development [SALUS-PREPAREDNESS-EDU-001]
 
 Help leaders recognize what already works, understand a decision they face and determine whether further work has value. Apply this standard across relevant public education, professional conversations, proposals, intake, authorized delivery, follow-up and learning. Explain the benefit in plain language. Give the audience one realistic situation, one practical check, what would support a conclusion and the limits of that check. Label fictional examples. Avoid assumed failures, pressure, guaranteed savings and unsupported readiness claims. Explain reasonable options including existing capabilities and taking no further action.

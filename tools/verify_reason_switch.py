@@ -20,6 +20,14 @@ BASE = practice.IMAGE
 IMAGE = previous.REGISTRY + "7c3c04f42ef02321168251f5cf9b132f9f6471f1f8cf06e81214f8f511e22078"
 PRIOR = APP + "--practice31650855550262"
 MARK = "reason318"
+TRIAGE_SOURCE = "ccf5c0473a386b36f73229dae102f457f923a275"
+TRIAGE_SWITCH = os.environ.get("SOURCE_COMMIT") == TRIAGE_SOURCE
+if TRIAGE_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, TRIAGE_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "f3a4c1dc4677778a183e5874538a3a52168b571e924c9d0b55ff02406bea075a"
+    PRIOR = APP + "--reason31850877713621"
+    MARK = "triage323"
 
 
 def identities():
@@ -27,7 +35,8 @@ def identities():
     run = env["GITHUB_RUN_ID"]
     assert_ok(env["GITHUB_RUN_ATTEMPT"] == "1" and re.fullmatch("[1-9][0-9]{0,17}", run))
     assert_ok(env["SOURCE_COMMIT"] == SOURCE and env["IMAGE_DIGEST"] == IMAGE
-              and env["ROLLBACK_IMAGE"] == BASE and practice.SOURCE == ROLLBACK
+              and env["ROLLBACK_IMAGE"] == BASE
+              and (TRIAGE_SWITCH or practice.SOURCE == ROLLBACK)
               and env["PREVIOUS_WORKER_IMAGE"] == previous.WORKER
               and env["AZURE_RESOURCE_GROUP"] == RESOURCE_GROUP)
     for folder, commit in (("frozen-release", SOURCE), ("accepted-release", ROLLBACK)):
@@ -38,11 +47,17 @@ def identities():
 
 
 def prior_evidence():
-    for number, sha, name in (
+    evidence = [
         (50657304701, "59599a11ea71517f8b33ed2fa01e989726386c9e", "azure-board-review"),
         (50855550262, "28db5e8c28c146118a72af2a401bf552165625a7", "azure-application-deploy"),
         (50874490106, "c00f67893eaa19e3c5ee07867b4d4582a2a7838c", "azure-image-publish"),
-    ):
+    ]
+    if TRIAGE_SWITCH:
+        evidence.extend([
+            (50877713621, "5c699cc57fc18deb65cbccd7de45730337925cf9", "azure-application-deploy"),
+            (51167203603, "b4f75736c9ff63e70a440493b261b48a856fa145", "azure-image-publish"),
+        ])
+    for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
         meta = json.loads(previous.command("gh", "api", url))
         assert_ok(meta["id"] == number and meta["event"] == "push" and meta["run_attempt"] == 1
@@ -66,8 +81,8 @@ def snapshot(app, owner, image):
     original = controls(app, owner, image)
     # Check the live v3.314 feed worker and all 34 keys while changing only the web image.
     comparable = copy.deepcopy(app)
-    comparable["properties"]["template"]["containers"][0]["image"] = BASE
-    return {"app": original, "review_and_jobs": practice.snapshot(comparable, owner, BASE)}
+    comparable["properties"]["template"]["containers"][0]["image"] = practice.IMAGE
+    return {"app": original, "review_and_jobs": practice.snapshot(comparable, owner, practice.IMAGE)}
 
 
 def verify(owner, image, expected):
@@ -101,7 +116,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / "v3318-first-switch.json"
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -162,6 +177,8 @@ def public_reader():
 
 def public_checks(promoted):
     version = "3.318" if promoted else "3.316"
+    if TRIAGE_SWITCH:
+        version = "3.323" if promoted else "3.318"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -176,6 +193,9 @@ def public_checks(promoted):
               "public-feeds.js": "3.307", "public-feeds.css": "3.307", "role-home.js": "3.307",
               "work-contacts.js": "3.309", "work-contacts.css": "3.306"}
     assets.update({"board-alert.js": "3", "app.js": "boards3-finding-receipts2" if promoted else "boards3"})
+    if TRIAGE_SWITCH:
+        assets.update({"app.js": "3.323" if promoted else "boards3-finding-receipts2",
+                       "discovery-manager.js": "boards5"})
     require(get("/?view=board-requests") == root, "Review destination differs from the dashboard.")
     get("/api/admin/discovery/board-requests/alert", 401)
     get("/api/admin/public-feeds", 401)
