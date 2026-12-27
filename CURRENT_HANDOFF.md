@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | Restricted landing preflight reconciliation
+
+Run 52168642239 stopped before any image switch. The outer verifier accepted the restricted identity while the inherited application check still required all customer sign-in disabled. Bind both checks to the same pinned identity on this source only. Keep prior releases closed and preserve all staff, commerce, scan, schedule and rollback checks. Exercise the nested guard directly. Use the existing immutable image without another build. Verify actual serving state after activation.
+
 ## 27 December 2026 UTC | v3.328 restricted member landing review
 
 The v3.327 dashboard passed deployment 52151613670. Preserve its image for rollback. Image run 52166475276 verified v3.328. The web switch and live verification remain pending. Keep the v3.326 collector. Verify the existing member opens My assessment with checkout and drafts closed. Verify administrator access separately.
