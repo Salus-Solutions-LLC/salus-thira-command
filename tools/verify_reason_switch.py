@@ -24,7 +24,9 @@ TRIAGE_SOURCE = "ccf5c0473a386b36f73229dae102f457f923a275"
 MAP_SOURCE = "bead50c33831b519dc39db1f23c1440207c936d8"
 SHORTCUT_SOURCE = "1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899"
 LOCATION_SOURCE = "5330a221b2f6d1553079c2323591e04e9b9619c3"
-LOCATION_SWITCH = os.environ.get("SOURCE_COMMIT") == LOCATION_SOURCE
+WORKFLOW_SOURCE = "4617ebb4a364682fceed858e5321b50a10028d4c"
+WORKFLOW_SWITCH = os.environ.get("SOURCE_COMMIT") == WORKFLOW_SOURCE
+LOCATION_SWITCH = WORKFLOW_SWITCH or os.environ.get("SOURCE_COMMIT") == LOCATION_SOURCE
 SHORTCUT_SWITCH = LOCATION_SWITCH or os.environ.get("SOURCE_COMMIT") == SHORTCUT_SOURCE
 MAP_SWITCH = SHORTCUT_SWITCH or os.environ.get("SOURCE_COMMIT") == MAP_SOURCE
 TRIAGE_SWITCH = MAP_SWITCH or os.environ.get("SOURCE_COMMIT") == TRIAGE_SOURCE
@@ -59,6 +61,15 @@ if LOCATION_SWITCH:
     IMAGE = previous.REGISTRY + "1deb008e65666447f0d4933eb2bbb9e5039ed19d358d785c64d22e7a0baad2d3"
     PRIOR = APP + "--shortcut32552049431609"
     MARK = "location326"
+
+
+if WORKFLOW_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, WORKFLOW_SOURCE
+    BASE = IMAGE
+    practice.access.analyst.ACTIVE_FEED_IMAGE = BASE
+    IMAGE = previous.REGISTRY + "af2d6c540c72cc0dceb8386dc9eb3fe451ddf3578ba526154ab0e345a9cf1728"
+    PRIOR = APP + "--location32652125838430"
+    MARK = "workflow327"
 
 
 def identities():
@@ -103,6 +114,11 @@ def prior_evidence():
         evidence.extend([
             (52049431609, "9085433051a25378ada30046087276c14243df53", "azure-application-deploy"),
             (52124104521, "247a619ac09e06df19eaed33cb4830d7b941adfb", "azure-image-publish"),
+        ])
+    if WORKFLOW_SWITCH:
+        evidence.extend([
+            (52125838430, "002f20b08b233c0a57619e5889b78b1d9eed69d3", "azure-application-deploy"),
+            (52149765982, "ef433a545ebfe644e30985c7b554aa6a01165083", "azure-image-publish"),
         ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
@@ -163,7 +179,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -232,6 +248,8 @@ def public_checks(promoted):
         version = "3.325" if promoted else "3.324"
     if LOCATION_SWITCH:
         version = "3.326" if promoted else "3.325"
+    if WORKFLOW_SWITCH:
+        version = "3.327" if promoted else "3.326"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -257,6 +275,12 @@ def public_checks(promoted):
             assets.update({"discovery-manager.js": "boards6", "public-feeds.js": "geo1",
                            "cop-geography.css": "geo1", "cop-geography.js": "geo2" if LOCATION_SWITCH and promoted else "geo1",
                            "cop-public-maps.js": "geo1"})
+    if WORKFLOW_SWITCH:
+        assets.update({"cop-geography.js": "geo2", "guidance.js": "", "role-home.css": "3.292"})
+        if promoted:
+            assets.update({name: "3.327" for name in ("role-home.js", "observation-alert.js", "level1a-member.js", "role-home.css")})
+        require(get("/static/assets/how-salcapa-works.svg") == (folder / "assets/how-salcapa-works.svg").read_bytes(),
+                "Workflow graphic mismatch.")
     require(get("/?view=board-requests") == root, "Review destination differs from the dashboard.")
     get("/api/admin/discovery/board-requests/alert", 401)
     get("/api/admin/public-feeds", 401)
