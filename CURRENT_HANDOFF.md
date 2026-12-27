@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | v3.326 geographic application review
+
+The v3.325 dashboard passed deployment 52049431609. Preserve its image for rollback. Image run 52124104521 verified v3.326. The web switch and live verification remain pending. Keep the v3.324 scheduled collector until the viewer is verified. Confirm precise and approximate locations separately, keep unresolved records visible, and verify signed-in member scope.
+
+Source 5330a221b2f6d1553079c2323591e04e9b9619c3 is frozen on release/v3.326. Image digest sha256:1deb008e65666447f0d4933eb2bbb9e5039ed19d358d785c64d22e7a0baad2d3. Apply SALUS-RELEASE-001. Reject stale map bytes during promotion and rollback.
+
 ## 27 December 2026 UTC — Software release authority [SALUS-RELEASE-001]
 
 Apply the Charter's standing software release authority. Proceed without per-release review or approval by Marc within approved scope. Escalate only security or spending decisions. Keep all technical checks, explicit holds, limits and non-release authorities in force. Use the existing release record to distinguish validated source, published image, deployment and live acceptance. A passed source check alone does not establish live service.

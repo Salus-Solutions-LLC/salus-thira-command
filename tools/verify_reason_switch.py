@@ -23,7 +23,9 @@ MARK = "reason318"
 TRIAGE_SOURCE = "ccf5c0473a386b36f73229dae102f457f923a275"
 MAP_SOURCE = "bead50c33831b519dc39db1f23c1440207c936d8"
 SHORTCUT_SOURCE = "1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899"
-SHORTCUT_SWITCH = os.environ.get("SOURCE_COMMIT") == SHORTCUT_SOURCE
+LOCATION_SOURCE = "5330a221b2f6d1553079c2323591e04e9b9619c3"
+LOCATION_SWITCH = os.environ.get("SOURCE_COMMIT") == LOCATION_SOURCE
+SHORTCUT_SWITCH = LOCATION_SWITCH or os.environ.get("SOURCE_COMMIT") == SHORTCUT_SOURCE
 MAP_SWITCH = SHORTCUT_SWITCH or os.environ.get("SOURCE_COMMIT") == MAP_SOURCE
 TRIAGE_SWITCH = MAP_SWITCH or os.environ.get("SOURCE_COMMIT") == TRIAGE_SOURCE
 if TRIAGE_SWITCH:
@@ -49,6 +51,14 @@ if SHORTCUT_SWITCH:
     IMAGE = previous.REGISTRY + "bb0cc8f729dfc2443da5399efba31407fe9bcd9fdb9c3579f1913a10103541ee"
     PRIOR = APP + "--map32452029098804"
     MARK = "shortcut325"
+
+
+if LOCATION_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, LOCATION_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "1deb008e65666447f0d4933eb2bbb9e5039ed19d358d785c64d22e7a0baad2d3"
+    PRIOR = APP + "--shortcut32552049431609"
+    MARK = "location326"
 
 
 def identities():
@@ -88,6 +98,11 @@ def prior_evidence():
             (52029098804, "71d0eda391c04ec7f302e69c1fb6b5552d80981a", "azure-application-deploy"),
             (52038470263, "f2bd822e224bd8c297d34930c17a3b13295f1917", "azure-feed-map324"),
             (52047441330, "a76e59087167fbf3a46ba040c642b523081b7cb0", "azure-image-publish"),
+        ])
+    if LOCATION_SWITCH:
+        evidence.extend([
+            (52049431609, "9085433051a25378ada30046087276c14243df53", "azure-application-deploy"),
+            (52124104521, "247a619ac09e06df19eaed33cb4830d7b941adfb", "azure-image-publish"),
         ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
@@ -148,7 +163,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -215,6 +230,8 @@ def public_checks(promoted):
         version = "3.324" if promoted else "3.323"
     if SHORTCUT_SWITCH:
         version = "3.325" if promoted else "3.324"
+    if LOCATION_SWITCH:
+        version = "3.326" if promoted else "3.325"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -234,11 +251,11 @@ def public_checks(promoted):
                        "discovery-manager.js": "boards5"})
     if MAP_SWITCH:
         assets["app.js"] = version
-        if SHORTCUT_SWITCH and promoted:
+        if SHORTCUT_SWITCH and (promoted or LOCATION_SWITCH):
             assets["role-home.js"] = "3.307-cop1"
         if promoted or SHORTCUT_SWITCH:
             assets.update({"discovery-manager.js": "boards6", "public-feeds.js": "geo1",
-                           "cop-geography.css": "geo1", "cop-geography.js": "geo1",
+                           "cop-geography.css": "geo1", "cop-geography.js": "geo2" if LOCATION_SWITCH and promoted else "geo1",
                            "cop-public-maps.js": "geo1"})
     require(get("/?view=board-requests") == root, "Review destination differs from the dashboard.")
     get("/api/admin/discovery/board-requests/alert", 401)
