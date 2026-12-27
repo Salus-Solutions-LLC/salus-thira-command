@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | v3.327 staff navigation review
+
+The v3.326 dashboard passed deployment 52125838430. Preserve its image for rollback. Image run 52149765982 verified v3.327. The web switch and live verification remain pending. Keep the v3.326 collector. Verify the five staff destinations and separate COP, Reports and My work controls. Verify signed-in member scope independently.
+
+Source 4617ebb4a364682fceed858e5321b50a10028d4c is frozen on release/v3.327. Image digest sha256:af2d6c540c72cc0dceb8386dc9eb3fe451ddf3578ba526154ab0e345a9cf1728. Apply SALUS-RELEASE-001. Reject stale workflow and map assets during promotion and rollback.
+
 ## 27 December 2026 UTC | SalCAPA™ v3.327 source verification
 
 Comparison #1744 and the separate immutable release/v3.327 point to 4617ebb4a364682fceed858e5321b50a10028d4c. All 14 workflows succeeded including release guard 52141003136, CI 52141003142 and contextual intake 52141003212. The comparison remains separate from v3.326. This record preserves the governed application tree and records source ancestry only.
