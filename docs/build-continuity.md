@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 26 December 2026 21:27 CST
-current_frozen_release: v3.325
-current_frozen_commit: 1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899
+last_verified_at: 27 December 2026 10:32 CST
+current_frozen_release: v3.326
+current_frozen_commit: 5330a221b2f6d1553079c2323591e04e9b9619c3
 active_development_branch: development/salcapa-platform
-current_development_head: 9085433051a25378ada30046087276c14243df53
+current_development_head: 9cec958146004c750b789bfd900987a1247400fd
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3326_location_evidence
-last_completed_increment: v3325_deployment
-candidate_release: v3.326
+active_increment: v3327_workflow_clarity
+last_completed_increment: v3326_deployment
+candidate_release: v3.327
 validation_pr: pending
-validation_branch: candidate/v3326-location-evidence
-validation_base: release/v3.325
+validation_branch: candidate/v3327-workflow-clarity
+validation_base: release/v3.326
 validation_head: pending
 validation_gate_state: local_verified_github_pending
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: none
 repair_head: none
-repair_summary: retain_reported_geometry_and_distinguish_public_references
-genuine_blockers: exact_revision_and_independent_member_acceptance_pending
-next_authorized_step: validate_geographic_evidence_and_role_boundaries
-deployed_demo_release: v3.325
-deployed_demo_state: v3325_serving
+repair_summary: distinguish_product_meaning_and_workflow
+genuine_blockers: validation_and_live_acceptance_pending
+next_authorized_step: validate_composed_navigation_and_roles
+deployed_demo_release: v3.326
+deployed_demo_state: v3326_serving
 ---
 
 
 # SalCAPA build continuity
+
+## 27 December 2026 — Dashboard terminology and navigation
+
+SalCAPA™ means Collect · Analyze · Prioritize · Act. The Salus workflow connects See to SalINTEL™, Decide to SalTHIRA™, Coordinate to Command Center, Act to SalOPS™ and Prove to Assurance & Results. Keep the COP and Reports directly available. Preserve member roles, human decisions and report issue controls.
 
 ## 27 December 2026 — COP geographic evidence
 

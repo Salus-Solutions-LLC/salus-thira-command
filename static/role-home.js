@@ -33,20 +33,21 @@ window.SalusHome = (() => {
     };
     if (!staff.has(role)) return null;
     return {
-      audience: 'Salus personnel',
+      audience: 'Salus personnel', home: ['overview','My work'],
       steps: [
-        ['overview','My work','Start here · Check priorities'],
-        ['salthira','Risk assessments','Choose an assessment'],
-        ['dashboard','Command Center',role === 'Auditor' ? 'View decisions' : 'Coordinate decisions'],
-        ['reports','Reports','Finish here · Review results']
+        ['salintel','See · SalINTEL™','Intelligence Overview'],
+        ['salthira','Decide · SalTHIRA™','Risk Assessments'],
+        ['dashboard','Coordinate','Command Center'],
+        ['salops','Act · SalOPS™','Operations & Requests'],
+        ['prove','Prove','Assurance & Results']
       ],
-      shortcuts: [['common_operating_picture','Common Operating Picture (COP)'],
+      shortcuts: [['common_operating_picture','Common Operating Picture (COP)'],['reports','Reports'],
                   ['level1a_staff','Level 1A report work'],['research_planning','Research & Planning'],
                   ['shared_web_links','Web Links']],
       groups: [
-        ['Research and evidence',['material_review','salintel','salintel_domains',
+        ['Research and evidence',['material_review','salintel_domains',
           'personnel_assessments','facility_assessments','mission_map']],
-        ['Operations and plans',['salops','salops_preparedness','salops_plan_assembly','analytical_actions','prove']],
+        ['Operations and plans',['salops_preparedness','salops_plan_assembly','analytical_actions']],
         ['Administration',['security','discovery',...(role==='System Administrator'?['public_feeds']:[]),'knowledge_status','demo_environments']]
       ]
     };
@@ -79,7 +80,8 @@ window.SalusHome = (() => {
     const identity = make('div','nav-audience');
     identity.append(make('strong','',plan.audience),make('span','',role === 'Auditor' ? 'Auditor · Read only' : role));
     const primary = make('ol','nav-primary');
-    primary.setAttribute('aria-label','Assessment steps');
+    const heading = members.has(role) ? 'Assessment steps' : 'Salus workflow';
+    primary.setAttribute('aria-label',heading);
     for (const [view, label, hint] of plan.steps) {
       const b = take(view, label);
       if (!b) continue;
@@ -111,11 +113,12 @@ window.SalusHome = (() => {
       tools.append(section);
     }
     // An unknown or out-of-scope control cannot become a visible shortcut.
+    const home = plan.home ? take(...plan.home) : null;
     const parked = make('div','nav-inactive');
     parked.hidden = true;
     parked.append(...controls.values());
     root.setAttribute('aria-label',plan.audience + ' navigation');
-    root.replaceChildren(identity,make('div','nav-divider','Assessment steps'),primary,quick,tools,parked);
+    root.replaceChildren(identity,...(home ? [home] : []),make('div','nav-divider',heading),primary,quick,tools,parked);
     if (help) root.append(help);
   }
 

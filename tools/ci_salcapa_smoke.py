@@ -38,7 +38,7 @@ assert '<p>Decisions and requests that need an authorized person.</p></div></div
 assert '<p>Decisions and requests that need an authorized person.</p></div>${primaryAction}</div>' not in navigation_js
 assert '.stage-guidance {' in navigation_css
 assert 'max-width: calc(100% - 44px);' in navigation_css
-assert '<h2>Current Picture</h2>' in navigation_js
+assert '<h2>Intelligence and protective work</h2>' in navigation_js
 assert 'Assessment lifecycle items that may require review or follow-up.' in navigation_js
 assert '<summary>Accepted risk, released work, and observations</summary>' in navigation_js
 assert 'Supporting records remain available for review without crowding the current picture.' in navigation_js

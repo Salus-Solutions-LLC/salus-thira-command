@@ -50,11 +50,11 @@ for value in (
     require(value, JS, value)
 
 for stage, label, view in (
-    ("see", "See", "dashboard"),
-    ("decide", "Decide", "assessments"),
-    ("coordinate", "Coordinate", "common_operating_picture"),
+    ("see", "See", "salintel"),
+    ("decide", "Decide", "salthira"),
+    ("coordinate", "Coordinate", "dashboard"),
     ("act", "Act", "salops"),
-    ("prove", "Prove", "reports"),
+    ("prove", "Prove", "prove"),
 ):
     pattern = rf"\['{stage}',\s*'{label}',\s*'[^']+',\s*'{view}',\s*'[^']+'\]"
     if not re.search(pattern, JS):

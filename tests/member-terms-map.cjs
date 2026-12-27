@@ -54,7 +54,7 @@ const components=section('function memberTermDate','async function securityReadi
     await p.evaluate(()=>configurePublicMaps($('#content'),workspaceState,accessState));
     await p.locator('#geo12Search').fill('San Antonio Texas');
     await p.locator('#geo12Results button').first().click();
-    assert(await p.locator('details[aria-label="Salus Google Maps"]').evaluate(e=>e.open));
+    assert(await p.locator('details[aria-label="Public city maps"]').evaluate(e=>e.open));
     assert.equal(await p.locator('iframe').count(),0);
     assert(await p.locator('a[href^="https://www.google.com/maps/"]').count()>0);
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
