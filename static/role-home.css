@@ -1,7 +1,7 @@
 /* SalCAPA dashboard only. Leave governed print styles in control of printed reports. */
 .home-field {display:none}
 @media screen {
-  body[data-shell] { --deep:#123e60; --copy:#435d6e; --edge:#d8e2e8; --action:#a13f16; }
+  body[data-shell] { --deep:#123e60; --copy:#1e242e; --edge:#d8e2e8; --action:#a13f16; }
   body[data-shell] [hidden] { display:none !important; }
   body[data-shell] .main { min-width:0; padding:0 clamp(20px,3vw,52px) 42px; }
   body[data-shell] .topbar { display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap;

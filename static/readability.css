@@ -7,7 +7,7 @@
 :root {
   --bg: #ffffff;
   --panel: #ffffff;
-  --ink: #222d35;
+  --ink: #1e242e;
   --muted: #5f6f79;
   --line: #e4e7e9;
   --line-strong: #cbd2d7;
@@ -242,7 +242,7 @@ table,
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.6;
-  color: #1f2830;
+  color: var(--ink);
 }
 
 .btn,
@@ -438,5 +438,18 @@ small {
   .mission-detail-grid p {
     font-family: Arial, sans-serif;
     font-size: inherit;
+  }
+}
+
+/* Standard screen copy. Preserve semantic feedback and control colors. */
+@media screen and (forced-colors: none) {
+  body[data-shell] #content :is(p, dd, td, li, .description, .help-text, .home-message, .dlIntro, .summary, .muted):not(:where(
+    a, button, nav, header, footer, [role="button"], [role="alert"], [role="status"],
+    .error, .warning, .success, .danger, .badge, .alert, .status-pill, .dark, .mapboxgl-popup,
+    :is(a, button, nav, header, footer, [role="button"], [role="alert"], [role="status"], .error, .warning, .success, .danger, .alert, .dark, .status-pill) *
+  )),
+  body[data-shell] .nav-product-description,
+  body[data-shell] #page-subtitle {
+    color: var(--ink);
   }
 }
