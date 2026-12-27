@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | v3.328 restricted member landing review
+
+The v3.327 dashboard passed deployment 52151613670. Preserve its image for rollback. Image run 52166475276 verified v3.328. The web switch and live verification remain pending. Keep the v3.326 collector. Verify the existing member opens My assessment with checkout and drafts closed. Verify administrator access separately.
+
+Source 86cf16ab179a3cb481e5ebfce6aecf8a251332f6 is frozen on release/v3.328. Image digest sha256:2e7e6c7198daf15c0b26e8030883bec7682417f1943ea4a201a3fe13c4af41eb. Apply SALUS-RELEASE-001. Reject stale workflow and map assets during promotion and rollback.
+
 ## 27 December 2026 UTC | SalCAPA v3.328 restricted landing source
 
 PR #1750 compares 86cf16ab179a3cb481e5ebfce6aecf8a251332f6 with v3.327. Keep the frozen base immutable. The candidate routes restricted members to My assessment on return from sign-in when drafts and checkout are closed. All 26 validation workflows passed with 60 successes and 10 conditional skips. The routing matrix used actual workspace recognition. Separate local checks covered identity, transfer screening, human review and report downloads with fictional data. Use extended temporary paths on Windows for nested transfer storage.
