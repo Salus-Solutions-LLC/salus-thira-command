@@ -440,3 +440,18 @@ small {
     font-size: inherit;
   }
 }
+
+/* Standard screen copy. Preserve semantic feedback and control colors. */
+@media screen and (forced-colors: none) {
+  :root { --body-copy: #1e242e; }
+  body,
+  body[data-shell] #content :is(p, dd, td, li, .description, .help-text, .home-message, .dlIntro, .summary, .muted):not(:where(
+    a, button, nav, header, footer, [role="button"], [role="alert"], [role="status"],
+    .error, .warning, .success, .danger, .badge, .alert, .status-pill, .dark, .mapboxgl-popup,
+    :is(a, button, nav, header, footer, [role="button"], [role="alert"], [role="status"], .error, .warning, .success, .danger, .alert, .dark, .status-pill) *
+  )),
+  body[data-shell] .nav-product-description,
+  body[data-shell] #page-subtitle {
+    color: var(--body-copy);
+  }
+}

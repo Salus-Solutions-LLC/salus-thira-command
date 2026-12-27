@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 27 December 2026 13:46 CST
-current_frozen_release: v3.327
-current_frozen_commit: 4617ebb4a364682fceed858e5321b50a10028d4c
+last_verified_at: 27 December 2026 17:00 CST
+current_frozen_release: v3.328
+current_frozen_commit: 86cf16ab179a3cb481e5ebfce6aecf8a251332f6
 active_development_branch: development/salcapa-platform
-current_development_head: c516ed49ef82a4690bc6b8e81b6038a991bd7b43
+current_development_head: aceacedcdb6ca5d9eb763d77e3aa856092cb1735
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3328_member_landing
-last_completed_increment: v3327_restricted_signin
-candidate_release: v3.328
-validation_pr: 1750
-validation_branch: candidate/member-landing-327
-validation_base: release/v3.327
+active_increment: v3329_charcoal_body_copy
+last_completed_increment: v3328_member_landing
+candidate_release: v3.329
+validation_pr: 1756
+validation_branch: candidate/v3329-charcoal
+validation_base: release/v3.328
 validation_head: pending
-validation_gate_state: local_verified_github_pending
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: none
+validation_gate_state: repair_validation_pending
+failed_workflows: salus_package_rollout
+first_root_failing_gate: ci_build_continuity_smoke
+root_cause: prior_candidate_metadata
 repair_head: none
-repair_summary: route_existing_members_to_assigned_assessment
-genuine_blockers: validation_and_live_acceptance_pending
-next_authorized_step: validate_member_callback_and_release_cost
-deployed_demo_release: v3.327
-deployed_demo_state: v3327_serving
+repair_summary: synchronize_candidate_and_frozen_release_records
+genuine_blockers: validation_cost_and_live_acceptance_pending
+next_authorized_step: verify_checks_and_cost
+deployed_demo_release: v3.328
+deployed_demo_state: v3328_serving
 ---
 
 
 # SalCAPA build continuity
+
+## 27 December 2026 — Screen readability
+
+Validate body copy at desktop and phone widths. Preserve brand colors for controls and print. Check the release record against the frozen branch and runtime before requesting CI. Live acceptance and cost verification remain open.
 
 ## 27 December 2026 — Restricted member landing
 
