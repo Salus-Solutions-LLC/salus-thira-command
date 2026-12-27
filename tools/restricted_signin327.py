@@ -47,12 +47,12 @@ def state():
     return app["properties"]
 
 
-def check(p, expected):
+def check(p, expected, expected_image=IMAGE):
     t = p["template"]
     require(p["configuration"]["activeRevisionsMode"].lower() == "single", "Unexpected traffic mode")
     require(t["scale"]["minReplicas"] == 0 and t["scale"]["maxReplicas"] == 1, "Scaling changed")
     c, = t["containers"]
-    require(c["image"] == IMAGE, "Web image changed")
+    require(c["image"] == expected_image, "Web image changed")
     env = {x["name"]: x for x in c["env"]}
     require(len(env) == len(c["env"]), "Duplicate setting")
     def val(k):
