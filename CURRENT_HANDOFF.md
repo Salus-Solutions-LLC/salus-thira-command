@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 27 December 2026 | Wix fictional scenes and disclosure
+
+Wix revision 2 of the fictional scenes component uses 16 original generated images on 44 public addresses. Both home addresses retain the storm image. The component places the notice in the existing footer and removes the homepage photo caption. Keep the team imagery unchanged. No change to access, customer records, intake or payment. The standalone source in docs/wix/20261227/film.html records the live media references. Disable this component and reload to restore prior rendering.
+
+For the visual review, compare the intended scene with the rendered photo and test the footer at both viewport widths in fresh sessions. A successful HTTP response alone did not establish the new version was served. Footer visibility checks do not establish legal sufficiency for advertising. Do not reuse this placement as an assurance of compliance.
+
 ## 27 December 2026 | Wix public navigation and readability
 
 Live Wix navigation and dark charcoal screen copy are at revision 2 each. Keep the original diagrams, footer, audio, action colors and emergency warnings. Visitors can follow a requirement through plans, training, testing and corrective action. The four tool links explain the role of each tool.
