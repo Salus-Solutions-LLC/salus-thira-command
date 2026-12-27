@@ -55,3 +55,18 @@ class RestrictedSignIn(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 gate.main()
             update.assert_not_called()
+
+    def test_read_only_preflight(self):
+        with patch.object(gate.time, "sleep"), patch.object(gate, "change") as update:
+            with patch.object(gate, "live", side_effect=[TimeoutError(), None]) as check:
+                gate.preflight()
+                self.assertEqual(check.call_count, 2)
+            with patch.object(gate, "live", side_effect=TimeoutError()) as check:
+                with self.assertRaises(TimeoutError):
+                    gate.preflight()
+                self.assertEqual(check.call_count, 3)
+            with patch.object(gate, "live", side_effect=RuntimeError()) as check:
+                with self.assertRaises(RuntimeError):
+                    gate.preflight()
+                self.assertEqual(check.call_count, 1)
+            update.assert_not_called()

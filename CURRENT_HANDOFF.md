@@ -7,6 +7,13 @@ Release 4617ebb4a364682fceed858e5321b50a10028d4c passed image run 52149765982 an
 The owner authorized a single existing customer identity to verify its assignment. Keep general customer registration, draft creation, intake, upload and checkout closed. This change reuses the pinned identity and web image, with no change to existing assignments or staff authentication. Verify the actual member session separately from configuration. Reclose on failed activation. Do not repeat or infer any commercial authorization.
 
 
+## 27 December 2026 | v3.327 verification and restricted sign-in
+
+Release 4617ebb4a364682fceed858e5321b50a10028d4c passed image run 52149765982 and web deployment 52151613670. All 19 post-merge checks passed at 633e69afe557cc9f73c808da8aef028952946eb8. Eight staff destinations and eight served assets were verified. Preserve the v3.326 collector and rollback. The public site matched the nine approved components on 17 pages. The staff check cannot establish customer access or delivery.
+
+The owner authorized a single existing customer identity to verify its assignment. Keep general customer registration, draft creation, intake, upload and checkout closed. This change reuses the pinned identity and web image, with no change to existing assignments or staff authentication. Verify the actual member session separately from configuration. Reclose on failed activation. Do not repeat or infer any commercial authorization.
+
+
 ## 27 December 2026 UTC | v3.327 staff navigation review
 
 The v3.326 dashboard passed deployment 52125838430. Preserve its image for rollback. Image run 52149765982 verified v3.327. The web switch and live verification remain pending. Keep the v3.326 collector. Verify the five staff destinations and separate COP, Reports and My work controls. Verify signed-in member scope independently.
