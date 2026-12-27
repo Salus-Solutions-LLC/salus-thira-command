@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | COP geographic source freeze
+
+Validation #1737 against release/v3.325 passed 26 workflows with 60 successful checks and 10 conditional skips. Marc approved the public review and separate freeze of 5330a221b2f6d1553079c2323591e04e9b9619c3 on release/v3.326. The prior release remains immutable. The governed application tree is unchanged. The new source distinguishes publisher geometry from approximate public references. Older viewers ignore the latter to avoid presenting them as incidents.
+
+The web application remains on v3.325 and its scheduled collector remains on v3.324. Preserve those images for rollback. A separately authorized image build, digest verification, web activation and scheduled collection are still required. Compare the same snapshot across collection and display, check that unknown locations remain visible, and verify signed-in member isolation separately. Offline storage and display tests at 320, 390, 768 and 1366 pixels passed. No change to access, payments, Google billing or report issue.
+
 ## 27 December 2026 UTC | v3.325 application review
 
 The v3.324 dashboard passed deployment 52029098804. Keep its image for rollback. Image run 52047441330 verified the v3.325 source and files. Deployment and signed-in verification remain pending. Preserve all four schedules and the v3.324 collector. Verify that staff see one direct Common Operating Picture shortcut and that member navigation remains scoped to existing permissions.
