@@ -1,5 +1,12 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | SalCAPA v3.328 restricted landing source
+
+PR #1750 compares 86cf16ab179a3cb481e5ebfce6aecf8a251332f6 with v3.327. Keep the frozen base immutable. The candidate routes restricted members to My assessment on return from sign-in when drafts and checkout are closed. All 26 validation workflows passed with 60 successes and 10 conditional skips. The routing matrix used actual workspace recognition. Separate local checks covered identity, transfer screening, human review and report downloads with fictional data. Use extended temporary paths on Windows for nested transfer storage.
+
+Web v3.327 remains live with restricted sign-in. Verify the current Azure revision after the sign-in change, preserve the single identity, closed commerce and v3.326 collector, and require identical non-image settings before and after switching or rolling back. Verify spending, recovery and immutable image evidence before activation. Confirm the actual callback in the member session separately from the staff session. A fictional rehearsal does not demonstrate a genuine purchase or customer delivery.
+
+
 ## 27 December 2026 | v3.327 verification and restricted sign-in
 
 Release 4617ebb4a364682fceed858e5321b50a10028d4c passed image run 52149765982 and web deployment 52151613670. All 19 post-merge checks passed at 633e69afe557cc9f73c808da8aef028952946eb8. Eight staff destinations and eight served assets were verified. Preserve the v3.326 collector and rollback. The public site matched the nine approved components on 17 pages. The staff check cannot establish customer access or delivery.
