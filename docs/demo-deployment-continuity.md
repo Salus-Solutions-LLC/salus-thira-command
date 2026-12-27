@@ -1,32 +1,36 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 26 December 2026 19:26 CST
+last_verified_at: 26 December 2026 21:27 CST
 environment: azure_development_demonstration
-deployed_release: v3.324
-deployed_commit: bead50c33831b519dc39db1f23c1440207c936d8
-image_digest: sha256:516385b0df17869cfba17f9ddd0e5727a97bb942c5aefebcc0dff541663f2f18
-deployed_at: 26 December 2026 18:08 CST
-deployment_workflow_run: 52029098804
+deployed_release: v3.325
+deployed_commit: 1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899
+image_digest: sha256:bb0cc8f729dfc2443da5399efba31407fe9bcd9fdb9c3579f1913a10103541ee
+deployed_at: 26 December 2026 21:19 CST
+deployment_workflow_run: 52049431609
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.324
-current_stable_commit: bead50c33831b519dc39db1f23c1440207c936d8
-promotion_candidate: v3.324
-promotion_candidate_image_commit: bead50c33831b519dc39db1f23c1440207c936d8
-promotion_candidate_image_digest: sha256:516385b0df17869cfba17f9ddd0e5727a97bb942c5aefebcc0dff541663f2f18
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:516385b0df17869cfba17f9ddd0e5727a97bb942c5aefebcc0dff541663f2f18
-promotion_candidate_image_published_at: 26 December 2026 10:33 CST
-promotion_candidate_image_workflow_run: 51975541066
+current_stable_release: v3.325
+current_stable_commit: 1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899
+promotion_candidate: v3.325
+promotion_candidate_image_commit: 1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899
+promotion_candidate_image_digest: sha256:bb0cc8f729dfc2443da5399efba31407fe9bcd9fdb9c3579f1913a10103541ee
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:bb0cc8f729dfc2443da5399efba31407fe9bcd9fdb9c3579f1913a10103541ee
+promotion_candidate_image_published_at: 26 December 2026 21:00 CST
+promotion_candidate_image_workflow_run: 52047441330
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.323
-genuine_blocker: v3324_member_session_and_scheduled_geography_acceptance_pending
+rollback_baseline: v3.324
+genuine_blocker: v3325_member_session_and_source_coverage_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## 27 December 2026 — Geographic coverage review
+
+Deployment 52049431609 served v3.325. The staff shortcut opened the geographic picture. Preserve the v3.324 collector and web rollback until separately promoted. A staff session does not verify member sign-in.
 
 ## 26 December 2026 — Application baseline for #1732
 

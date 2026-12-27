@@ -7,9 +7,28 @@ window.SalusGeography = (() => {
     decision_requests:'Decisions'};
   const valid = (lon,lat) => Number.isFinite(lon) && Math.abs(lon)<=180 &&
     Number.isFinite(lat) && Math.abs(lat)<=90;
+  const references = new Map([
+    ['community','Approximate community reference · supply boundary unknown'],
+    ['airport','Airport reference · exact disruption site unknown'],
+    ['country','Country reference · travel advice'],
+    ['statistic','Country or territory reference · historical rate'],
+    ['corridor','Road corridor envelope · not a closure boundary']
+  ]);
+  function guidance(key) {
+    if(key==='water')return 'Confirm the service area with the water authority.';
+    if(key==='crime')return 'Review the statistical area. Regional and income groups have no single position.';
+    if(key==='faa')return 'Check the airport or airspace program with the FAA.';
+    if(['tube','rail','roads'].includes(key))return 'Check TfL for the affected line segment.';
+    if(key==='fda')return 'Verify the affected distribution area in the recall notice.';
+    if(key==='nhc')return 'Check the bulletin for an active advisory area.';
+    if(key==='investigate')return 'Directory entry. Verify any operational location separately.';
+    if(key)return 'Check the source for a stated location. Publisher addresses do not establish incident locations.';
+    return 'Review the original record and confirm an authorized location with its owner.';
+  }
   function locate(item, staff, external) {
     // Only explicitly authorized geometry or an already visible staff location.
-    const g = external ? item.public_geometry : item.cop_geometry;
+    const raw = external ? item.public_geometry : item.cop_geometry;
+    const g = external && raw?.reference ? {...raw,type:raw.reference_type} : raw;
     if (g != null) {
       if (!external && (g.visibility!=='released' && !(staff && g.visibility==='staff'))) return null;
       const points = g.type==='Point' ? [g.coordinates] : g.type==='LineString' ? g.coordinates :
@@ -19,6 +38,10 @@ window.SalusGeography = (() => {
           !points.every(p=>Array.isArray(p)&&p.length===2&&valid(...p))) return null;
       if (g.type==='Polygon' && points[0].join()!==points.at(-1).join()) return null;
       if (points.some((p,i)=>i && Math.abs(p[0]-points[i-1][0])>180)) return null;
+      if(external && g.reference){
+        if(!references.has(g.reference) || g.type!==(g.reference==='corridor'?'Polygon':'Point'))return null;
+        return {points,kind:g.type,label:references.get(g.reference),reference:true};
+      }
       return {points,kind:g.type,label:g.type==='Point'?'Source point':g.type==='Polygon'?'Reported area':'Reported route'};
     }
     if (!staff || external || typeof item.location!=='string') return null;
@@ -27,7 +50,7 @@ window.SalusGeography = (() => {
     if (pair && valid(+pair[2],+pair[1]) && (+pair[1] || +pair[2]))
       return {points:[[+pair[2],+pair[1]]],kind:'Point',label:'Reported coordinates'};
     const city=window.SalusCopPublicMaps?.cityCenter(text);
-    return city ? {points:[city],kind:'Point',label:'Approximate city center'} : null;
+    return city ? {points:[city],kind:'Point',reference:true,label:'Approximate city center'} : null;
   }
   let dispose,refresh;
   function clear(){dispose?.();dispose=refresh=null}
@@ -38,18 +61,18 @@ window.SalusGeography = (() => {
     root.className='cop-geo card';
     root.setAttribute('aria-label','Geographic picture');
     root.innerHTML='<header><h2>Geographic picture</h2><div><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Zoom in">+</button><button type="button">World</button></div></header>'+
-      '<div class="geo-tools"><select aria-label="Information layer"><option value="">All layers</option></select><select aria-label="Location status"><option value="">All records</option><option value="mapped">On map</option><option value="missing">Location required</option></select><input type="search" aria-label="Find a record" placeholder="Find a record"></div>'+
+      '<div class="geo-tools"><select aria-label="Information layer"><option value="">All layers</option></select><select aria-label="Location status"><option value="">All records</option><option value="mapped">On map</option><option value="reference">Reference locations</option><option value="missing">Location required</option></select><input type="search" aria-label="Find a record" placeholder="Find a record"></div>'+
       '<div class="geo-body"><div><div class="geo-frame"><svg viewBox="0 0 1080 540" role="img" aria-label="Geographic overview. Use the adjacent list to inspect each location."><image width="1080" height="540" href="/static/cop-land.svg"/><g></g></svg><div class="geo-pins"></div></div>'+
-      '<small>Natural Earth · Overview only. Dashed circles show city centers. Amber marks indicate unvetted public reports.</small></div>'+
+      '<small>Natural Earth · Overview only. Dashed markers show reference positions, not incident sites. Amber marks show unvetted public data. References use Natural Earth, OurAirports and Canadian Geographical Names under the Open Government Licence – Canada.</small></div>'+
       '<div><strong role="status"></strong><div class="geo-list"></div></div></div>';
     host.after(root);
     const q=s=>root.querySelector(s);
     const [layer,status]=root.querySelectorAll('select'), find=q('input'), list=q('.geo-list'),
       svg=q('svg'), pins=q('.geo-pins'), paths=q('g');
     const local=[];
-    function make(item,group,external=false) {
+    function make(item,group,external=false,key='') {
       return {title:String(item.title||item.subject||item.name||item.report_type||item.trigger_type||group+' '+(item.id||'')),
-        group,external,where:locate(item,staff,external),state:String(item.status||item.priority||'')};
+        group,external,key,where:locate(item,staff,external),state:String(item.status||item.priority||'')};
     }
     for(const section of [data.see,data.coordinate,data.act,data.map_remaining])
       for(const [key,items] of Object.entries(section||{}))
@@ -64,10 +87,12 @@ window.SalusGeography = (() => {
       svg.setAttribute('viewBox',[x-w/2,y-h/2,w,h].join(' '));
       list.replaceChildren();pins.replaceChildren();paths.replaceChildren();
       const visible=rows.filter(r=>(!layer.value||layer.value===r.group)&&
-        (!status.value||Boolean(r.where)===(status.value==='mapped'))&&
+        (!status.value||(status.value==='reference'?r.where?.reference:Boolean(r.where)===(status.value==='mapped')))&&
         r.title.toLowerCase().includes(find.value.trim().toLowerCase()));
       const n=visible.filter(r=>r.where).length;
-      q('[role=status]').textContent=n+' mapped · '+(visible.length-n)+' location required';
+      const refs=visible.filter(r=>r.where?.reference).length;
+      q('[role=status]').textContent=n+' mapped · '+(visible.length-n)+' location required'+
+        (refs?' · '+refs+' reference locations included':'');
       const stacks=new Map();
       for(const r of visible){
         const line=document.createElement(r.where?'button':'div');
@@ -75,7 +100,7 @@ window.SalusGeography = (() => {
         line.className='geo-row';
         line.textContent=r.title;
         const note=document.createElement('small');
-        note.textContent=[r.group,r.state,r.where?.label||'Location required'].filter(Boolean).join(' · ');
+        note.textContent=[r.group,r.state,r.where?.label||'Location required · '+guidance(r.key)].filter(Boolean).join(' · ');
         line.append(note);list.append(line);
         if(!r.where)continue;
         const coords=r.where.points.map(project);
@@ -110,8 +135,8 @@ window.SalusGeography = (() => {
       for(const {left,top,items} of stacks.values()){
         const pin=document.createElement('button');
         pin.type='button';pin.style.left=(left*100)+'%';pin.style.top=(top*100)+'%';
-        pin.className=(items.some(r=>r.external)?'public ':'')+(items.some(r=>r.where.label.startsWith('Approximate'))?'approx ':'')+(items.includes(selected)?'picked':'');
-        pin.title=items.map(r=>r.title).join(' · ');pin.setAttribute('aria-label',pin.title);
+        pin.className=(items.some(r=>r.external)?'public ':'')+(items.some(r=>r.where.reference||r.where.label.startsWith('Approximate'))?'approx ':'')+(items.includes(selected)?'picked':'');
+        pin.title=items.map(r=>r.title+(r.where.reference?' · '+r.where.label:'')).join(' · ');pin.setAttribute('aria-label',pin.title);
         pin.textContent=items.length>1?String(items.length):'';
         pin.onclick=()=>{const r=items[(items.indexOf(selected)+1)%items.length];list.children[visible.indexOf(r)].click()};
         pins.append(pin);
@@ -127,7 +152,7 @@ window.SalusGeography = (() => {
       draw();
     };
     refresh=feeds=>rebuild(feeds.flatMap(f=>[...(f.samples||[]),...(f.map_remaining||[])]
-      .map(i=>make(i,'Unvetted · '+f.name,true))));
+      .map(i=>make(i,'Unvetted · '+f.name,true,f.key))));
     const timer=setInterval(()=>{if(!permitted())clear()},750);
     dispose=()=>{clearInterval(timer);root.remove()};
     const [out,plus,world]=root.querySelectorAll('header button');

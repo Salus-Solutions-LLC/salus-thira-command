@@ -41,6 +41,15 @@ const read=f=>fs.readFileSync(path.resolve(__dirname,'../static',f))
    await p.getByLabel('Location status').selectOption('')
    await p.evaluate(()=>SalusGeography.feeds([{name:'Public source',samples:[{title:'Source report',public_geometry:{type:'Point',coordinates:[130,-35]}}]}]))
    assert.equal(await p.locator('.geo-pins .public').count(),1)
+   await p.evaluate(()=>SalusGeography.feeds([{key:'water',name:'Water',samples:[
+      {title:'Reference test',public_geometry:{reference_type:'Point',coordinates:[-56,48],reference:'community'}},
+      {title:'Ambiguous place'},{title:'Unknown',public_geometry:{reference_type:'Point',coordinates:[-56,48],reference:'unsupported'}}]}]))
+   await p.getByLabel('Location status').selectOption('reference')
+   assert.equal(await p.locator('.geo-pins .public.approx').count(),1)
+   assert.equal(await p.locator('.geo-row').filter({hasText:'Approximate community reference'}).count(),1)
+   await p.getByLabel('Location status').selectOption('missing')
+   assert.equal(await p.locator('.geo-row').filter({hasText:'Confirm the service area'}).count(),2)
+   await p.getByLabel('Location status').selectOption('')
    await p.evaluate(()=>SalusGeography.feeds([]))
    assert.equal(await p.locator('.geo-pins .public').count(),0)
    await p.evaluate(()=>{

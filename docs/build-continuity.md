@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 26 December 2026 19:26 CST
-current_frozen_release: v3.324
-current_frozen_commit: bead50c33831b519dc39db1f23c1440207c936d8
+last_verified_at: 26 December 2026 21:27 CST
+current_frozen_release: v3.325
+current_frozen_commit: 1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899
 active_development_branch: development/salcapa-platform
-current_development_head: 71d0eda391c04ec7f302e69c1fb6b5552d80981a
+current_development_head: 9085433051a25378ada30046087276c14243df53
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3325_staff_cop_shortcut
-last_completed_increment: v3324_deployment
-candidate_release: v3.325
-validation_pr: 1732
-validation_branch: candidate/v3325-staff-cop-shortcut
-validation_base: release/v3.324
+active_increment: v3326_location_evidence
+last_completed_increment: v3325_deployment
+candidate_release: v3.326
+validation_pr: pending
+validation_branch: candidate/v3326-location-evidence
+validation_base: release/v3.325
 validation_head: pending
-validation_gate_state: repair_validation_pending
-failed_workflows: salus_package_rollout
-first_root_failing_gate: verify_release_continuity_before_source_freeze
-root_cause: stale_demo_record_identified_v3318_instead_of_deployed_v3324
+validation_gate_state: local_verified_github_pending
+failed_workflows: none
+first_root_failing_gate: none
+root_cause: none
 repair_head: none
-repair_summary: align_runtime_image_and_rollback_with_run_52029098804
-genuine_blockers: pending_exact_source_review_and_release_controls
-next_authorized_step: verify_staff_navigation_and_member_isolation
-deployed_demo_release: v3.324
-deployed_demo_state: v3324_serving
+repair_summary: retain_reported_geometry_and_distinguish_public_references
+genuine_blockers: exact_revision_and_independent_member_acceptance_pending
+next_authorized_step: validate_geographic_evidence_and_role_boundaries
+deployed_demo_release: v3.325
+deployed_demo_state: v3325_serving
 ---
 
 
 # SalCAPA build continuity
+
+## 27 December 2026 — COP geographic evidence
+
+Retain complete routes, verify coordinate order and label public references separately. Validate the scheduled collector as well as the web application. Keep unresolved entries in the review list.
 
 ## 26 December 2026 — Staff COP navigation
 
