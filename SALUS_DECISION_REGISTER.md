@@ -1,5 +1,11 @@
 # Salus Solutions — Decision Register
 
+## 27 December 2026 — Software release authority [SALUS-RELEASE-001]
+
+Marc grants standing authorization for routine Salus software releases within approved scope. Proceed without asking Marc to review or approve individual revisions, pull requests, merges, freezes, builds, deployments or verified rollback. This includes the current SalCAPA™ release. This decision supersedes earlier requirements for Marc's separate sign-off on those steps. It does not grant anyone administrative rights.
+
+Escalate to Marc only for a security decision or a spending decision. Stop the affected action if it creates unapproved exposure, changes access or security controls, requires risk acceptance, incurs a new financial commitment, or cannot be bounded within the approved daily and monthly limits. Fix ordinary failures and recheck independently. Never treat missing cost data as zero. Honor stricter task limits, explicit holds, single-run constraints and any later instructions. Keep member decisions, report issue, confidential disclosures and other non-release decisions under their own authority.
+
 ## 20 December 2026 — Geographic COP [SALUS-COP-MAP-001]
 
 Marc approved permanent geographic placement, restoration of Google Maps, Google Earth and Esri ArcGIS and verification on the live dashboard. The Charter requirement takes effect on governed incorporation. Require the same access controls on map and list, a visible queue for location gaps, and release regression tests. No separate grant for private location disclosure or new paid service.

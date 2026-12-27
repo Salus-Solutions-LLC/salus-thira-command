@@ -70,6 +70,8 @@ Follow the governed release process, immutable image publication, Azure verifica
 
 Obtain Marc's explicit authorization for protected actions when required by established governance.
 
+[SALUS-RELEASE-001] Apply the Charter's standing software release authority. Proceed without per-release review or approval by Marc within approved scope. Escalate only security or spending decisions. Keep all technical checks, explicit holds, limits and non-release authorities in force.
+
 Do not claim acceptance from filenames or metadata alone when visual or functional acceptance is required.
 
 Communication

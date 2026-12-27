@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Software release decisions [SALUS-RELEASE-001]
+
+Apply the Charter's standing software release authority. Proceed without per-release review or approval by Marc within approved scope. Escalate only security or spending decisions. Keep all technical checks, explicit holds, limits and non-release authorities in force.
+
 ## Geographic COP continuity [SALUS-COP-MAP-001]
 
 For dashboard, source and release work, check the Charter mapping requirement against the frozen source and current runtime. Reconcile all authorized records to map and list or Location required, preserve protected boundaries and verify the public references. Carry missing evidence forward.

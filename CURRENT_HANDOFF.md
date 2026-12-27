@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 27 December 2026 UTC — Software release authority [SALUS-RELEASE-001]
+
+Apply the Charter's standing software release authority. Proceed without per-release review or approval by Marc within approved scope. Escalate only security or spending decisions. Keep all technical checks, explicit holds, limits and non-release authorities in force. Use the existing release record to distinguish validated source, published image, deployment and live acceptance. A passed source check alone does not establish live service.
+
 ## 27 December 2026 UTC | COP geographic source freeze
 
 Validation #1737 against release/v3.325 passed 26 workflows with 60 successful checks and 10 conditional skips. Marc approved the public review and separate freeze of 5330a221b2f6d1553079c2323591e04e9b9619c3 on release/v3.326. The prior release remains immutable. The governed application tree is unchanged. The new source distinguishes publisher geometry from approximate public references. Older viewers ignore the latter to avoid presenting them as incidents.
