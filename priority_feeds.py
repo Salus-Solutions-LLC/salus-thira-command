@@ -9,6 +9,7 @@ from urllib.robotparser import RobotFileParser
 
 import httpx
 from defusedxml import ElementTree
+from location_references import ADVICE, AIRPORTS, COMMUNITIES, COUNTRIES
 
 
 class Feed(NamedTuple):
@@ -256,7 +257,8 @@ def research_rows(key, raw):
                 raise ValueError("Invalid aggregate observation")
             seen.add(code)
             yield (code + "|" + year, f"{year} · {name} · {value} intentional homicides per 100,000",
-                   updated.isoformat(), "Historical rate · dataset update date · UNODC via World Bank")
+                   updated.isoformat(), "Historical rate · dataset update date · UNODC via World Bank",
+                   reference(COUNTRIES.get(row.get("countryiso3code")), "statistic"))
         return
     if key == "rail":
         modes = set()
@@ -305,11 +307,52 @@ def research_rows(key, raw):
         yield number, row["title"], publication.isoformat(), detail
 
 
+def reference(coords, label):
+    return {"type": "Point", "coordinates": coords, "reference": label} if coords else None
+
+
+def alert_point(entry):
+    # Both publisher formats use latitude first. Conflicting values require review.
+    try:
+        points = []
+        for point in entry.findall("{http://www.georss.org/georss}point"):
+            lat, lon = map(float, (point.text or "").split())
+            points.append([lon, lat])
+        ns = "{http://www.w3.org/2003/01/geo/wgs84_pos#}"
+        for point in entry.findall(ns + "Point"):
+            points.append([float(point.findtext(ns + "long")), float(point.findtext(ns + "lat"))])
+        if points and points[0] != [0, 0] and all(p == points[0] for p in points):
+            return {"type": "Point", "coordinates": points[0]}
+    except (ValueError, TypeError, OverflowError):
+        pass
+    return None
+
+
+def corridor(row):
+    # TfL supplies a bounding envelope, not a precise road or closure.
+    try:
+        ring = json.loads(row["envelope"])
+        if not isinstance(ring, list) or len(ring) != 5 or ring[0] != ring[-1]:
+            return None
+        if any(not isinstance(p, list) or len(p) != 2 or
+               any(type(n) not in (int, float) for n in p) or
+               not (-1 <= p[0] <= 1 and 51 <= p[1] <= 52) for p in ring):
+            return None
+        if len(set(map(tuple, ring))) != 4 or any(
+                a[0] != b[0] and a[1] != b[1] for a, b in zip(ring, ring[1:])):
+            return None
+        return {"type": "Polygon", "coordinates": [ring], "reference": "corridor"}
+    except (KeyError, TypeError, ValueError, RecursionError):
+        return None
+
+
 def public_geometry(shape):
     """Retain bounded public source geometry only. GeoJSON uses longitude first."""
     if not isinstance(shape, dict):
         return None
     kind, points = shape.get("type"), shape.get("coordinates")
+    if kind == "MultiPoint" and isinstance(points, list) and len(points) == 1:
+        kind, points = "Point", points[0]
     if kind == "Point":
         points = [points]
     elif kind == "Polygon":
@@ -318,7 +361,8 @@ def public_geometry(shape):
         points = points[0]
     elif kind != "LineString":
         return None
-    if not isinstance(points, list) or not {"Point": 1, "LineString": 2, "Polygon": 4}[kind] <= len(points) <= 512:
+    limit = 1024 if kind == "LineString" else 512
+    if not isinstance(points, list) or not {"Point": 1, "LineString": 2, "Polygon": 4}[kind] <= len(points) <= limit:
         return None
     result = []
     for point in points:
@@ -348,6 +392,12 @@ def parse(key, raw):
         record = dict(title=title, published=clean(stamp), detail=clean(status))
         shape = public_geometry(geometry)
         if shape:
+            tag = geometry.get("reference")
+            if (key, tag) in (("water", "community"), ("crime", "statistic"), ("fcdo", "country"),
+                              ("faa", "airport"), ("roads", "corridor")):
+                # Older viewers must never mistake a reference for source geometry.
+                shape["reference_type"] = shape.pop("type")
+                shape["reference"] = tag
             record["public_geometry"] = shape
         digest = hashlib.sha256((key + "|" + identity).encode()).hexdigest()
         record["id"] = digest
@@ -355,11 +405,12 @@ def parse(key, raw):
         items[digest] = record
 
     if key in RESEARCH:
-        for identity, title, stamp, detail in research_rows(key, raw):
+        for entry in research_rows(key, raw):
+            identity, title, stamp, detail = entry[:4]
             if not isinstance(identity, str) or not isinstance(title, str):
                 raise ValueError("Invalid research identity or title")
             before = len(items)
-            add(identity, title, stamp, detail)
+            add(identity, title, stamp, detail, entry[4] if len(entry) == 5 else None)
             if len(items) == before:
                 raise ValueError("Duplicate research identity")
         if not items:
@@ -379,7 +430,8 @@ def parse(key, raw):
                 stamp = datetime.fromtimestamp(issued / 1000, timezone.utc).date().isoformat() if issued else ""
                 add(str(fields["OBJECTID"]) + "|" + stamp,
                     fields["COMMUNITY_NAME"] + " - " + (fields.get("SUPPLY_NAME") or "Water supply"),
-                    stamp, fields["BOIL_ADVISORY_REASON"])
+                    stamp, fields["BOIL_ADVISORY_REASON"],
+                    reference(COMMUNITIES.get(clean(fields["COMMUNITY_NAME"]).casefold()), "community"))
             else:
                 prop = row["properties"]
                 core = prop["core_details"]
@@ -398,7 +450,7 @@ def parse(key, raw):
             raise ValueError("List")
         for row in obj:
             if key == "roads":
-                add(row["id"], row["displayName"], status=row["statusSeverityDescription"])
+                add(row["id"], row["displayName"], status=row["statusSeverityDescription"], geometry=corridor(row))
             elif key == "tube":
                 statuses = row["lineStatuses"]
                 if not statuses:
@@ -416,6 +468,7 @@ def parse(key, raw):
                     (row.get("recall_number") or "Number pending") + " · " + row["status"])
     else:
         root = ElementTree.fromstring(raw, forbid_dtd=True)
+        locations = {e: alert_point(e) for e in root.findall("./channel/item")} if key in ("gdacs", "nhc") else {}
         for element in root.iter():
             element.tag = element.tag.split("}")[-1]
         if key == "faa" and root.tag == "AIRPORT_STATUS_INFORMATION" and root.findtext("Update_Time"):
@@ -445,14 +498,17 @@ def parse(key, raw):
                         fields = [event.findtext(k) or "" for k in ("Reason", "Start", "Reopen")]
                         identity += "|" + hashlib.sha256(json.dumps(fields).encode()).hexdigest()
                     add(identity, code + " · " + label, root.findtext("Update_Time"),
-                        " ".join(event.findtext(k) or "" for k in ("Reason", "Start", "Reopen")))
+                        " ".join(event.findtext(k) or "" for k in ("Reason", "Start", "Reopen")),
+                        reference(AIRPORTS.get(code), "airport"))
         elif key == "fcdo" and root.tag == "feed":
             for entry in root.findall("entry"):
-                add(entry.findtext("id"), entry.findtext("title"), entry.findtext("updated"))
+                name = clean(entry.findtext("title"))
+                add(entry.findtext("id"), name, entry.findtext("updated"),
+                    geometry=reference(COUNTRIES.get(ADVICE.get(name.casefold())), "country"))
         elif key in ("gdacs", "nhc") and root.tag == "rss":
             for entry in root.findall("./channel/item"):
                 add(entry.findtext("guid") or entry.findtext("link"), entry.findtext("title"),
-                    entry.findtext("pubDate"), entry.findtext("alertlevel"))
+                    entry.findtext("pubDate"), entry.findtext("alertlevel"), locations.get(entry))
         else:
             raise ValueError("Unexpected document")
         if not items and key != "faa":

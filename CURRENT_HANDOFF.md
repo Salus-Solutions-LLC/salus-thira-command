@@ -1,3 +1,7 @@
+## 27 December 2026 UTC - Public source location candidate
+
+Candidate for v3.326 from v3.325 (1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899). Local parser, browser and role tests passed. Public references have separate labels. Retain ambiguous records for review. See docs/cop-location-references.md. No change to member permissions. Pending controlled review, image publication, web and scheduled collector verification and member-session acceptance. Keep prior images available. Lesson for future checks: compare identical inputs and distinguish source shapes, reference positions and grouped markers.
+
 ## 18 December 2026 06:06 UTC — Observation-only application candidate
 
 Marc Duncan authorized merging #1533 at 1b178965aefc8a1ee0ea5dfa8e06e2c7b1e3fce4 and selected a separate maintenance release based on the live v3.292 application. Development merge 95516f29a8da61991e56fad1a2e16d0e7a50c46f includes unrelated work. Only the observation change is carried onto 143fa6f9c02b189e7af7249f5e43bac748134dc4. The notification endpoint, new scripts, styling and two tests retain the reviewed behavior. Integration retains the v3.292 sign-out logic and refreshes the static script version. No migration, change in assignment, outbound notification, map location, new service or privileged role is introduced.
