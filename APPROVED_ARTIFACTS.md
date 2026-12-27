@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 27 December 2026 — Software release controls [SALUS-RELEASE-001]
+
+The Charter and `RELEASE_BRANCH_POLICY.md` govern routine software releases. Apply the same standing authority in `SALUS_PROJECT_INSTRUCTIONS.md`, `AGENTS.md` and `SALUS_CHAT_STARTUP_PROTOCOL.md`. Retain the evidence for each exact revision.
+
 ## 20 December 2026 — COP geographic review [SALUS-COP-MAP-001]
 
 Retain the UX17 visual authority and SAL-D056 location evidence standard. The geographic view, public reference desk and provider adapter are implementation candidates. Live acceptance requires role-specific desktop and mobile verification and evidence for each connected source. This entry grants no operational acceptance.

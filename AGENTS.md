@@ -1,5 +1,9 @@
 # Salus agent execution requirements
 
+## Software release decisions [SALUS-RELEASE-001]
+
+Apply the Charter's standing software release authority. Proceed without per-release review or approval by Marc within approved scope. Escalate only security or spending decisions. Keep all technical checks, explicit holds, limits and non-release authorities in force.
+
 ## Preparedness education [SALUS-PREPAREDNESS-EDU-001]
 
 Apply the Charter and startup checks to business development, education and applicable delivery work. Keep learning, contact consent, scoped services and evidence of improvement separate. Respect the Knowledge & Discovery pause and independent release decisions.
