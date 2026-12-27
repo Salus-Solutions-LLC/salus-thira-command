@@ -22,7 +22,9 @@ PRIOR = APP + "--practice31650855550262"
 MARK = "reason318"
 TRIAGE_SOURCE = "ccf5c0473a386b36f73229dae102f457f923a275"
 MAP_SOURCE = "bead50c33831b519dc39db1f23c1440207c936d8"
-MAP_SWITCH = os.environ.get("SOURCE_COMMIT") == MAP_SOURCE
+SHORTCUT_SOURCE = "1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899"
+SHORTCUT_SWITCH = os.environ.get("SOURCE_COMMIT") == SHORTCUT_SOURCE
+MAP_SWITCH = SHORTCUT_SWITCH or os.environ.get("SOURCE_COMMIT") == MAP_SOURCE
 TRIAGE_SWITCH = MAP_SWITCH or os.environ.get("SOURCE_COMMIT") == TRIAGE_SOURCE
 if TRIAGE_SWITCH:
     ROLLBACK, SOURCE = SOURCE, TRIAGE_SOURCE
@@ -38,6 +40,15 @@ if MAP_SWITCH:
     IMAGE = previous.REGISTRY + "516385b0df17869cfba17f9ddd0e5727a97bb942c5aefebcc0dff541663f2f18"
     PRIOR = APP + "--triage32351225711192"
     MARK = "map324"
+
+
+if SHORTCUT_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, SHORTCUT_SOURCE
+    BASE = IMAGE
+    practice.access.analyst.ACTIVE_FEED_IMAGE = BASE
+    IMAGE = previous.REGISTRY + "bb0cc8f729dfc2443da5399efba31407fe9bcd9fdb9c3579f1913a10103541ee"
+    PRIOR = APP + "--map32452029098804"
+    MARK = "shortcut325"
 
 
 def identities():
@@ -72,6 +83,12 @@ def prior_evidence():
             (51225711192, "d8c9305b74bb6ffb8a945e8f3b160b945ccc2af5", "azure-application-deploy"),
             (51975541066, "c935335062998f03899048e166e6ff1ffc30c145", "azure-image-publish"),
         ])
+    if SHORTCUT_SWITCH:
+        evidence.extend([
+            (52029098804, "71d0eda391c04ec7f302e69c1fb6b5552d80981a", "azure-application-deploy"),
+            (52038470263, "f2bd822e224bd8c297d34930c17a3b13295f1917", "azure-feed-map324"),
+            (52047441330, "a76e59087167fbf3a46ba040c642b523081b7cb0", "azure-image-publish"),
+        ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
         meta = json.loads(previous.command("gh", "api", url))
@@ -94,7 +111,7 @@ def controls(app, owner, image):
 
 def snapshot(app, owner, image):
     original = controls(app, owner, image)
-    # Check the live v3.314 feed worker and all 34 keys while changing only the web image.
+    # Check the pinned scheduled feed worker and all 34 keys while changing only the web image.
     comparable = copy.deepcopy(app)
     comparable["properties"]["template"]["containers"][0]["image"] = practice.IMAGE
     return {"app": original, "review_and_jobs": practice.snapshot(comparable, owner, practice.IMAGE)}
@@ -131,7 +148,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -196,6 +213,8 @@ def public_checks(promoted):
         version = "3.323" if promoted else "3.318"
     if MAP_SWITCH:
         version = "3.324" if promoted else "3.323"
+    if SHORTCUT_SWITCH:
+        version = "3.325" if promoted else "3.324"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -215,7 +234,9 @@ def public_checks(promoted):
                        "discovery-manager.js": "boards5"})
     if MAP_SWITCH:
         assets["app.js"] = version
-        if promoted:
+        if SHORTCUT_SWITCH and promoted:
+            assets["role-home.js"] = "3.307-cop1"
+        if promoted or SHORTCUT_SWITCH:
             assets.update({"discovery-manager.js": "boards6", "public-feeds.js": "geo1",
                            "cop-geography.css": "geo1", "cop-geography.js": "geo1",
                            "cop-public-maps.js": "geo1"})
@@ -231,7 +252,7 @@ def public_checks(promoted):
         url = "/static/" + asset + ("?v=" + label if label else "")
         require(('"' + url + '"').encode() in root and get(url) == (folder / asset).read_bytes(),
                 "Application cache label or asset mismatch.")
-    if MAP_SWITCH and promoted:
+    if MAP_SWITCH and (promoted or SHORTCUT_SWITCH):
         require(get("/static/cop-land.svg") == (folder / "cop-land.svg").read_bytes(),
                 "COP base map differs from the frozen release.")
     for route in ("/api/admin/discovery", "/api/salcapa/observation-alert", "/api/salcapa/observation-wait"):

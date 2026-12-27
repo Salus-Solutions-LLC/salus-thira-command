@@ -178,3 +178,53 @@ class MappingAssets(unittest.TestCase):
                         switch.public_checks(promoted)
                 else:
                     switch.public_checks(promoted)
+
+
+class ShortcutAssets(unittest.TestCase):
+    def test_shortcut_and_map_on_both_releases(self):
+        import json
+        for promoted, fault in [(False, None), (False, "cache"), (True, None), (True, "missing"),
+                                (True, "bytes"), (True, "land"), (True, "cache")]:
+            version = "3.325" if promoted else "3.324"
+            assets = {"app.js": version, "board-alert.js": "3", "observation-alert.js": "3",
+                      "observation-alert.css": "2", "discovery-manager.css": "boards2",
+                      "discovery-manager.js": "boards6",
+                      "level1a-member.js": "3.305", "level1a-staff.js": "3.305",
+                      "public-feeds.js": "geo1",
+                      "public-feeds.css": "3.307", "role-home.js": "3.307-cop1" if promoted else "3.307",
+                      "work-contacts.js": "3.309", "work-contacts.css": "3.306"}
+            assets.update({"cop-geography.js": "geo1", "cop-geography.css": "geo1",
+                               "cop-public-maps.js": "geo1"})
+            if fault == "missing":
+                del assets["cop-public-maps.js"]
+            if fault == "cache":
+                assets["role-home.js"] = "old"
+            root = "".join(f'"/static/{key}?v={value}"' for key, value in assets.items()).encode()
+
+            def read(path, status=200):
+                if path.startswith("/static/"):
+                    if fault == "land" and path == "/static/cop-land.svg":
+                        return b"wrong map"
+                    if fault == "bytes" and path.startswith("/static/cop-geography.js?"):
+                        return b"unexpected"
+                    return b"expected"
+                if path in ("/", "/?view=board-requests"):
+                    return root
+                if path == "/api/system/mode":
+                    return json.dumps(dict(version=version, auth_mode="oidc", restore_enabled=False,
+                                           level1a_purchase_available=False)).encode()
+                if path == "/health/ready":
+                    return b'{"ready":true}'
+                if path == "/protection-advisor/embed":
+                    return b'id="privateDecisionCheck" id="decisionAfterReview"'
+                self.assertIn(status, (401, 404, 405))
+
+            with self.subTest(promoted=promoted, fault=fault), patch.object(switch, "SHORTCUT_SWITCH", True), \
+                    patch.object(switch, "MAP_SWITCH", True), \
+                    patch.object(switch, "TRIAGE_SWITCH", True), patch.object(switch, "public_reader", return_value=read), \
+                    patch.object(Path, "read_bytes", return_value=b"expected"):
+                if fault:
+                    with self.assertRaises(ValueError):
+                        switch.public_checks(promoted)
+                else:
+                    switch.public_checks(promoted)
