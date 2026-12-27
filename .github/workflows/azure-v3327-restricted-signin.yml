@@ -1,4 +1,4 @@
-name: SalCAPA v3.327 restricted customer authentication
+name: SalCAPA v3.327 restricted customer authentication after readiness verification
 on:
   push:
     branches: [development/salcapa-platform]
@@ -22,7 +22,7 @@ jobs:
   verify:
     needs: authorize
     runs-on: ubuntu-latest
-    timeout-minutes: 24
+    timeout-minutes: 35
     permissions:
       contents: read
       id-token: write

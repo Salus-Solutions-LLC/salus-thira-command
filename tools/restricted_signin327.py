@@ -64,9 +64,20 @@ def check(p, expected):
     return {k: v for k, v in env.items() if k not in expected}
 
 
-def live(active):
+def preflight():
+    for attempt in range(3):
+        try:
+            live(False, timeout=60)
+            return
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(5)
+
+
+def live(active, timeout=15):
     for path in ("/health/ready", "/api/system/mode"):
-        with urllib.request.urlopen(ORIGIN + path, timeout=10) as r:
+        with urllib.request.urlopen(ORIGIN + path, timeout=timeout) as r:
             require(r.geturl() == ORIGIN + path, "Unexpected redirect")
             data = json.load(r)
         if path.endswith("ready"):
@@ -84,7 +95,7 @@ def change(settings):
 
 
 def verify(expected, untouched, active):
-    for _ in range(24):
+    for _ in range(16):
         p = state()
         require(check(p, expected) == untouched, "Unrelated settings changed")
         if p.get("latestReadyRevisionName") and p["latestReadyRevisionName"] == p["latestRevisionName"]:
@@ -106,7 +117,11 @@ def main():
     original = state()
     require(original.get("latestReadyRevisionName") and original["latestReadyRevisionName"] == original["latestRevisionName"], "Busy")
     untouched = check(original, closed)
-    live(False)
+    preflight()
+    current = state()
+    require(current["latestRevisionName"] == original["latestRevisionName"] and
+            current["latestReadyRevisionName"] == original["latestRevisionName"] and
+            check(current, closed) == untouched, "Configuration changed during readiness check")
     print("Pinned web release and closed controls confirmed", flush=True)
     try:
         change(enabled)
