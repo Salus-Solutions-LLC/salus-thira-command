@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | Staff COP shortcut source
+
+Validation #1732 carries the approved staff shortcut from #1728 onto the frozen v3.324 baseline. Source 1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899 is reserved for v3.325. Keep v3.324 available for rollback. The staff shortcut must appear once. Preserve existing member navigation and scope. Check the live application independently after an authorized deployment. A source freeze alone does not update the dashboard.
+
+Collector update #1733 at f2bd822e224bd8c297d34930c17a3b13295f1917 passed all 13 post-merge checks including protected run 52038470263. Two consecutive scheduled updates on 27 December at 01:40 and 01:55 UTC rendered all six and then all seven public USGS events. Retain the aligned collector during the web rollout. A manual refresh alone cannot verify scheduled collection. Staff access controls were checked. Separate signed-in Protected Member verification remains open. No membership change or Google billing action is part of this source record.
+
 ## 27 December 2026 UTC | Geographic picture and user access
 
 Release v3.324 from bead50c33831b519dc39db1f23c1440207c936d8 reached the dashboard through #1731 and deployment 52029098804. Keep v3.323 as the application rollback. The staff COP displayed seven USGS points after a fresh manual collection. Selection and zoom worked. At 00:40 UTC the automatic refresh still listed earthquake events but displayed zero pins. The independently hosted Google viewer remains disabled. Staff access review rendered without saving any changes. Signed-out session, user administration and COP access were denied. A live Protected Member session remains unverified.
