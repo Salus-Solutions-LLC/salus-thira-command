@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 26 December 2026 19:15 CST
+last_verified_at: 26 December 2026 19:26 CST
 current_frozen_release: v3.324
 current_frozen_commit: bead50c33831b519dc39db1f23c1440207c936d8
 active_development_branch: development/salcapa-platform
@@ -11,16 +11,16 @@ active_build_system_issue: 368
 active_increment: v3325_staff_cop_shortcut
 last_completed_increment: v3324_deployment
 candidate_release: v3.325
-validation_pr: pending
+validation_pr: 1732
 validation_branch: candidate/v3325-staff-cop-shortcut
 validation_base: release/v3.324
 validation_head: pending
-validation_gate_state: controlled_validation_in_progress
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: none
+validation_gate_state: repair_validation_pending
+failed_workflows: salus_package_rollout
+first_root_failing_gate: verify_release_continuity_before_source_freeze
+root_cause: stale_demo_record_identified_v3318_instead_of_deployed_v3324
 repair_head: none
-repair_summary: none
+repair_summary: align_runtime_image_and_rollback_with_run_52029098804
 genuine_blockers: pending_exact_source_review_and_release_controls
 next_authorized_step: verify_staff_navigation_and_member_isolation
 deployed_demo_release: v3.324
