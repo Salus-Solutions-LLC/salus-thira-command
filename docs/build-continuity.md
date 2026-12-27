@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 22 December 2026 14:53 CST
-current_frozen_release: v3.323
-current_frozen_commit: ccf5c0473a386b36f73229dae102f457f923a275
+last_verified_at: 26 December 2026 19:15 CST
+current_frozen_release: v3.324
+current_frozen_commit: bead50c33831b519dc39db1f23c1440207c936d8
 active_development_branch: development/salcapa-platform
-current_development_head: b4f75736c9ff63e70a440493b261b48a856fa145
+current_development_head: 71d0eda391c04ec7f302e69c1fb6b5552d80981a
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3324_combined_secure_reports
-last_completed_increment: v3323_source_freeze
-candidate_release: v3.324
+active_increment: v3325_staff_cop_shortcut
+last_completed_increment: v3324_deployment
+candidate_release: v3.325
 validation_pr: pending
-validation_branch: candidate/v3324-native-reports
-validation_base: release/v3.323
+validation_branch: candidate/v3325-staff-cop-shortcut
+validation_base: release/v3.324
 validation_head: pending
 validation_gate_state: controlled_validation_in_progress
 failed_workflows: none
@@ -21,14 +21,18 @@ first_root_failing_gate: none
 root_cause: none
 repair_head: none
 repair_summary: none
-genuine_blockers: v3318_live_v3323_held_combined_source_checks_freeze_image_and_deployment_pending
-next_authorized_step: verify_combined_source_before_freeze
-deployed_demo_release: v3.318
-deployed_demo_state: v3318_serving
+genuine_blockers: pending_exact_source_review_and_release_controls
+next_authorized_step: verify_staff_navigation_and_member_isolation
+deployed_demo_release: v3.324
+deployed_demo_state: v3324_serving
 ---
 
 
 # SalCAPA build continuity
+
+## 26 December 2026 — Staff COP navigation
+
+Carry the staff shortcut approved in #1728 onto the exact v3.324 application deployed through #1731. Preserve the existing Protected Member routes and scope. Confirm one staff shortcut and no additional member shortcut. Verify member access independently of staff navigation. Public feed collection is a separate deployment. Leave the external viewer disabled. Keep the existing release available for rollback.
 
 ## 22 December 2026 — Combined security review
 
