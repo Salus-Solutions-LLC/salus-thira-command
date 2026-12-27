@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | SalCAPA™ v3.326 live verification
+
+Under SALUS-RELEASE-001 (#1740), routine release verification continues without per-release owner review. Escalate security and spending decisions. Image run 52124104521 matched 56 source paths for 5330a221b2f6d1553079c2323591e04e9b9619c3. Image SHA-256 1deb008e65666447f0d4933eb2bbb9e5039ed19d358d785c64d22e7a0baad2d3. Web run 52125838430 (#1741) passed, including signed-out controls and the existing schedules. Live readiness, OIDC and five served assets matched. Keep web v3.325 and collector v3.324 as independent rollback targets. Collector run 52129528436 (#1742) verified a natural scheduled execution at 15:25 UTC. Do not replay these actions.
+
+A fresh staff view confirmed that all road corridor records in the reviewed layer appeared as references. The airport layer retained unresolved records. Visible airport markers explicitly distinguished the airport from the disruption site. The reference filter isolated only approximate records and the all-records view was restored. Scheduled hourly and daily sources require their own follow-up. No member data was needed.
+
+Check source timestamps, cache versions and map persistence separately. A successful scheduler cycle checks only due sources. Keep unlocated records visible and distinguish references from incident sites. No authenticated Protected Member acceptance is claimed. Use an existing authorized session without changing roles or memberships. No Google billing change. For future releases regenerate the Charter index after policy changes and distinguish runner timeouts from failed assertions. Do not relax the checks.
+
 ## 27 December 2026 UTC | Scheduled COP location evidence
 
 Dashboard deployment 52125838430 passed for v3.326. Keep v3.325 as dashboard rollback. Align only the existing scheduled collector image with verified viewer source 5330a221b2f6d1553079c2323591e04e9b9619c3. Keep the v3.324 collector for rollback. Verify a natural execution and compare live location evidence separately. Preserve unplaced records and never describe public references as precise incident positions. Signed-in Protected Member acceptance remains separate.
