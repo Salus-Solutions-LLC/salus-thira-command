@@ -1,5 +1,14 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | SalCAPA™ v3.327 source verification
+
+Comparison #1744 and the separate immutable release/v3.327 point to 4617ebb4a364682fceed858e5321b50a10028d4c. All 14 workflows succeeded including release guard 52141003136, CI 52141003142 and contextual intake 52141003212. The comparison remains separate from v3.326. This record preserves the governed application tree and records source ancestry only.
+
+The staff menu connects See to SalINTEL™, Decide to SalTHIRA™, Coordinate to Command Center, Act to SalOPS™ and Prove to Assurance & Results. My work, Reports and the COP remain separate destinations. The SalCAPA™ definition stays distinct from the five steps under How we work. Preserve member scope and human issue authority. Test the assembled dashboard as well as the template because runtime insertion depends on shared navigation markers. Local checks covered 320, 390, 768 and 1366 pixels.
+
+The web application and collector remain on v3.326. Keep their current rollback paths. Verify the image, recovery evidence, cost allowance and web activation before deployment. Verify actual staff navigation, access separation and live assets afterward. Do not redeploy the collector for this interface change.
+
+
 ## 27 December 2026 UTC | SalCAPA™ v3.326 live verification
 
 Under SALUS-RELEASE-001 (#1740), routine release verification continues without per-release owner review. Escalate security and spending decisions. Image run 52124104521 matched 56 source paths for 5330a221b2f6d1553079c2323591e04e9b9619c3. Image SHA-256 1deb008e65666447f0d4933eb2bbb9e5039ed19d358d785c64d22e7a0baad2d3. Web run 52125838430 (#1741) passed, including signed-out controls and the existing schedules. Live readiness, OIDC and five served assets matched. Keep web v3.325 and collector v3.324 as independent rollback targets. Collector run 52129528436 (#1742) verified a natural scheduled execution at 15:25 UTC. Do not replay these actions.
