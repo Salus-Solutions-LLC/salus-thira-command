@@ -1,0 +1,167 @@
+diff --git a/app.py b/app.py
+index da624a3c..30431ae6 100644
+--- a/app.py
++++ b/app.py
+@@ -4066,6 +4066,55 @@
+
+
+-def customer_oidc_configured():
+-    if not CUSTOMER_OIDC_ENABLED or AUTH_MODE != 'oidc':
++def _inspection_window(request):
++    raw = os.environ.get('SALUS_FICTIONAL_BUYER_CHECK')
++    if raw is None:
++        return None
++    from proposals.restricted_buyer import inspection
++    try:
++        inspection.require(ENVIRONMENT == 'dev' and AUTH_MODE == 'oidc'
++            and DB_BACKEND == 'postgres' and COOKIE_SECURE and OIDC_STATE_MINUTES > 0
++            and not LEVEL1A_PILOT_OBJECT_ID and not LEVEL1A_PILOT_EMAIL
++            and not any((CUSTOMER_OIDC_ENABLED, OIDC_AUTO_PROVISION,
++                LEVEL1A_ORDER_DRAFT_ENABLED, LEVEL1A_CHECKOUT_ENABLED,
++                LEVEL1A_PUBLIC_LIVE_ENABLED, LEVEL1A_UPLOAD_ENABLED, LEVEL1A_INTAKE_ENABLED))
++            and CUSTOMER_OIDC_REDIRECT_URI == 'https://salcapa.salus.solutions/api/auth/customer/callback'
++            and 'salus_session' not in request.cookies)
++        return inspection.load_profile(raw, instant=_iso_now_dt())
++    except Exception:
++        raise HTTPException(503, 'Inspection unavailable') from None
++
++
++def _inspection_result(request, window, issuer, subject, email, claims):
++    from proposals.restricted_buyer import inspection
++    try:
++        inspection.require(type(claims.get('iat')) is int and type(claims.get('exp')) is int
++            and window.opens <= claims['iat'] <= _iso_now_dt().timestamp() < claims['exp'])
++        conn = db()
++        try:
++            inspection.inspect_paid(conn, window, issuer=issuer, subject=subject,
++                verified_email=email, signed_object=str(claims.get('oid') or '').lower(),
++                read_receipt=storage.get_bytes, clock=_iso_now_dt)
++        finally:
++            conn.close()
++        inspection.require(_inspection_window(request) == window)
++    except Exception:
++        security_event(request,'BUYER_INSPECTION_DENIED','Medium','closed')
++        raise HTTPException(403, 'Inspection unavailable') from None
++    if _iso_now_dt().timestamp() >= claims['exp']:
++        raise HTTPException(403, 'Inspection unavailable')
++    security_event(request,'BUYER_INSPECTION_VERIFIED','Info','read_only',tenant=window.tenant)
++    if _inspection_window(request) != window or _iso_now_dt().timestamp() >= claims['exp']:
++        raise HTTPException(403, 'Inspection unavailable')
++    response = HTMLResponse(inspection.RESULT, headers={'Cache-Control':'no-store',
++        'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
++        'Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'})
++    response.delete_cookie('salus_customer_oidc_state',path='/api/auth/customer',secure=True,httponly=True)
++    return response
++
++
++def customer_oidc_configured(*, inspection=None):
++    if inspection is None and ('SALUS_FICTIONAL_BUYER_CHECK' in os.environ or not CUSTOMER_OIDC_ENABLED):
++        return False
++    if AUTH_MODE != 'oidc':
+         return False
+     if CUSTOMER_OIDC_TENANT_ID != _CUSTOMER_TENANT_ID or CUSTOMER_OIDC_HOST != _CUSTOMER_HOST:
+@@ -4082,6 +4131,6 @@
+
+
+-def customer_oidc_discovery():
+-    if not customer_oidc_configured():
++def customer_oidc_discovery(*, inspection=None):
++    if not customer_oidc_configured(inspection=inspection):
+         raise HTTPException(503, 'Customer sign-in is not available')
+     if _customer_oidc_cache.get('config'):
+@@ -4101,15 +4150,28 @@
+ @app.get('/api/auth/customer/start')
+ def customer_oidc_start(request:Request):
+-    config = customer_oidc_discovery()
++    window = _inspection_window(request)
++    config = customer_oidc_discovery(inspection=window)
+     state, nonce, verifier = (secrets.token_urlsafe(32), secrets.token_urlsafe(32),
+                               secrets.token_urlsafe(48))
+     expires = (_iso_now_dt()+timedelta(minutes=OIDC_STATE_MINUTES)).replace(
+         microsecond=0).isoformat().replace('+00:00','Z')
++    state_hash = _hash_token(state)
++    if window:
++        from proposals.restricted_buyer import inspection
++        state = 'review.' + state
++        state_hash = 'review:' + _hash_token(inspection.state_key(window, state))
++        expires = min(expires, datetime.fromtimestamp(window.closes, timezone.utc).isoformat().replace('+00:00','Z'))
++        if _inspection_window(request) != window:
++            raise HTTPException(503, 'Inspection unavailable')
+     conn = db()
+     try:
+-        conn.execute('DELETE FROM customer_oidc_states WHERE expires_at<?', (now(),))
++        if window:
++            conn.execute('DELETE FROM customer_oidc_states WHERE state_hash LIKE ? AND expires_at<=?',
++                         ('review:%', now()))
++        else:
++            conn.execute('DELETE FROM customer_oidc_states WHERE expires_at<?', (now(),))
+         conn.execute('INSERT INTO customer_oidc_states(state_hash,nonce,code_verifier,'
+                      'expires_at,created_at) VALUES(?,?,?,?,?)',
+-                     (_hash_token(state), nonce, verifier, expires, now()))
++                     (state_hash, nonce, verifier, expires, now()))
+         conn.commit()
+     finally:
+@@ -4120,9 +4182,14 @@
+               'state': state, 'nonce': nonce,
+               'code_challenge': pkce_challenge(verifier), 'code_challenge_method': 'S256'}
++    ttl = OIDC_STATE_MINUTES * 60
++    if window:
++        ttl = min(ttl, int(window.closes - _iso_now_dt().timestamp()))
++        if ttl <= 0:
++            raise HTTPException(503, 'Inspection unavailable')
+     response = RedirectResponse(config['authorization_endpoint'] + '?' +
+                                 urllib.parse.urlencode(params), status_code=302)
+     response.set_cookie('salus_customer_oidc_state',state,httponly=True,
+                         secure=COOKIE_SECURE,samesite='lax',
+-                        max_age=OIDC_STATE_MINUTES*60,path='/api/auth/customer')
++                        max_age=ttl,path='/api/auth/customer')
+     return response
+
+@@ -4130,5 +4197,6 @@
+ @app.get('/api/auth/customer/callback', name='customer_oidc_callback')
+ def customer_oidc_callback(request:Request,code:str='',state:str='',error:str=''):
+-    if not customer_oidc_configured():
++    window = _inspection_window(request)
++    if not customer_oidc_configured(inspection=window):
+         raise HTTPException(503, 'Customer sign-in is not available')
+     if error or not code:
+@@ -4137,12 +4205,21 @@
+     if not state or not cookie_state or not secrets.compare_digest(state,cookie_state):
+         raise HTTPException(401, 'Customer sign-in state is invalid')
++    if bool(window) != state.startswith('review.'):
++        raise HTTPException(401, 'Customer sign-in state is invalid')
+     conn = db()
+     try:
+-        row = conn.execute('SELECT * FROM customer_oidc_states WHERE state_hash=?',
+-                           (_hash_token(state),)).fetchone()
++        if window:
++            from proposals.restricted_buyer import inspection
++            key = inspection.state_key(window, state)
++            row = conn.execute('DELETE FROM customer_oidc_states WHERE state_hash=? RETURNING *',
++                               ('review:' + _hash_token(key),)).fetchone()
++        else:
++            row = conn.execute('SELECT * FROM customer_oidc_states WHERE state_hash=?',
++                               (_hash_token(state),)).fetchone()
+         if not row:
+             raise HTTPException(401, 'Customer sign-in state is invalid or expired')
+-        conn.execute('DELETE FROM customer_oidc_states WHERE state_hash=?',
+-                     (_hash_token(state),))
++        if not window:
++            conn.execute('DELETE FROM customer_oidc_states WHERE state_hash=?',
++                         (_hash_token(state),))
+         conn.commit()  # A state cannot authorize a second callback, even after failure.
+     finally:
+@@ -4154,5 +4231,5 @@
+     if expiry <= _iso_now_dt():
+         raise HTTPException(401, 'Customer sign-in state expired')
+-    config = customer_oidc_discovery()
++    config = customer_oidc_discovery(inspection=window)
+     stage = 'certificate'
+     try:
+@@ -4208,4 +4285,6 @@
+                            'contact_address_outside_pilot')
+             raise HTTPException(403, 'Customer sign-in is limited to the protected pilot.')
++    if window:
++        return _inspection_result(request, window, config['issuer'], subject, email, claims)
+     session_token = secrets.token_urlsafe(32)
+     session_expires = (_iso_now_dt()+timedelta(hours=SESSION_HOURS)).replace(
