@@ -41,7 +41,7 @@ for value in (
     "item.hidden=protectedMember",
     "const isCop=currentView==='common_operating_picture'",
     "Command Center · Coordinate and act",
-    "Common Operating Picture · See and understand",
+    "Common Operating Picture (COP) · See and understand",
     "Needs Your Attention",
     "Current Work",
     "Coordinate action &gt;",
@@ -72,3 +72,12 @@ for forbidden in ("branch","commit","sha","workflow","ci status","build number")
     if forbidden in VERSION.lower():
         raise SystemExit(f"Product version renderer exposes engineering metadata: {forbidden}")
 print("SALCAPA_LIGHT_AIRY_SHELL_PASS")
+
+# The product definition and the staff decision workflow serve different purposes.
+shell = (ROOT / 'static' / 'index.html').read_text(encoding='utf-8')
+menu = (ROOT / 'static' / 'role-home.js').read_text(encoding='utf-8')
+assert 'What SalCAPA™ means</strong><br/>Collect · Analyze · Prioritize · Act' in shell
+assert '<summary>How we work</summary><p>See, Decide, Coordinate, Act, Prove.</p>' in shell
+for destination, label in [('salintel', 'See · SalINTEL™'), ('salthira', 'Decide · SalTHIRA™'),
+                           ('dashboard', 'Coordinate'), ('salops', 'Act · SalOPS™'), ('prove', 'Prove')]:
+    assert f"['{destination}','{label}'," in menu, label
