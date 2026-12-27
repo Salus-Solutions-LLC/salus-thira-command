@@ -1,3 +1,9 @@
+## 27 December 2026 UTC — v3.327 staff navigation candidate
+
+SalCAPA™ means Collect · Analyze · Prioritize · Act. The Salus workflow connects See to SalINTEL™, Decide to SalTHIRA™, Coordinate to Command Center, Act to SalOPS™ and Prove to Assurance & Results. Keep the COP and Reports directly available. Preserve member roles, human decisions and report issue controls.
+
+Verify the assembled dashboard as well as the static template. Runtime composition supplies the assurance and evidence controls. Check each role and destination before promotion and live after deployment. This candidate has no deployment authority by itself.
+
 ## 27 December 2026 UTC - Public source location candidate
 
 Candidate for v3.326 from v3.325 (1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899). Local parser, browser and role tests passed. Public references have separate labels. Retain ambiguous records for review. See docs/cop-location-references.md. No change to member permissions. Pending controlled review, image publication, web and scheduled collector verification and member-session acceptance. Keep prior images available. Lesson for future checks: compare identical inputs and distinguish source shapes, reference positions and grouped markers.
