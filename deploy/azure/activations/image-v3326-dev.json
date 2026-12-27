@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "operation": "publish_image",
+  "target_environment": "dev",
+  "repository": "salcapa",
+  "location": "southcentralus",
+  "unique_suffix": "b48224",
+  "approval_record": "MD-APPROVAL-AZURE-LEAN-20260904",
+  "source_release": "release/v3.326",
+  "source_commit": "5330a221b2f6d1553079c2323591e04e9b9619c3",
+  "activation_key": "salcapa-v3.326-image-5330a221"
+}
