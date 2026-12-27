@@ -173,6 +173,13 @@ def main() -> None:
             assert values["image_digest"] == previous_digest
             assert values["deployment_workflow_run"] == "50522365273"
         comparison_release = frozen_app["source_release"].split("/", 1)[1]
+    if values["promotion_candidate"] == "v3.324" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "51225711192"
+        assert values["promotion_candidate_image_workflow_run"] == "51975541066"
+        assert values["genuine_blocker"] == "v3324_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.323"
+        assert values["current_stable_commit"] == "ccf5c0473a386b36f73229dae102f457f923a275"
+        comparison_release = "v3.324"
     if values["promotion_candidate"] == "v3.323" and comparison_release == "v3.302":
         assert values["deployment_workflow_run"] == "50877713621"
         assert values["promotion_candidate_image_workflow_run"] == "51167203603"
@@ -401,6 +408,16 @@ def main() -> None:
             and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
             and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
         )
+        parallel_cop_promotion = (
+            values["promotion_candidate"] == "v3.324"
+            and values["promotion_candidate_image_commit"] == "bead50c33831b519dc39db1f23c1440207c936d8"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:516385b0df17869cfba17f9ddd0e5727a97bb942c5aefebcc0dff541663f2f18"
+            and values["deployed_release"] == "v3.323"
+            and values["deployed_commit"] == "ccf5c0473a386b36f73229dae102f457f923a275"
+            and values["image_digest"] == "sha256:f3a4c1dc4677778a183e5874538a3a52168b571e924c9d0b55ff02406bea075a"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
         parallel_triage_promotion = (
             values["promotion_candidate"] == "v3.323"
             and values["promotion_candidate_image_commit"] == "ccf5c0473a386b36f73229dae102f457f923a275"
@@ -511,7 +528,7 @@ def main() -> None:
             and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
             and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
         )
-        parallel_promotion = parallel_observation_publication or parallel_discovery_promotion or parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion or parallel_triage_promotion
+        parallel_promotion = parallel_observation_publication or parallel_discovery_promotion or parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion or parallel_triage_promotion or parallel_cop_promotion
         assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_promotion
         if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request and not parallel_promotion:
             assert build["validation_pr"] == "pending"
@@ -556,6 +573,17 @@ def main() -> None:
             assert separate_publication["target_environment"] == application["target_environment"] == "dev"
             assert separate_publication["source_release"] == application["source_release"] == "release/v3.305"
             assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif parallel_cop_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3324-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.324"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.324-application-bead50c3"
         elif parallel_triage_promotion:
             separate_publication = json.loads(
                 (ROOT / "deploy/azure/activations/image-v3323-dev.json").read_text(encoding="utf-8")
@@ -696,7 +724,7 @@ def main() -> None:
         rollback = "salcapadevb48224acr.azurecr.io/salcapa@" + values["image_digest"]
         assert application["rollback_image_digest"] == rollback
         assert application["previous_application_image_digest"] == rollback
-        if parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion or parallel_triage_promotion:
+        if parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion or parallel_triage_promotion or parallel_cop_promotion:
             assert application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
         else:
             assert application["previous_worker_image_digest"] == rollback
