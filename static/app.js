@@ -1464,6 +1464,11 @@ async function initialize(){
   }else{ try{accessState=await api('/api/system/access');}catch(e){} }
   workspaceState=null;
   try{workspaceState=await api('/api/salcapa/workspace');applyWorkspaceNavigation();}catch(e){}
+  if(currentView==='level1a' && isProtectedMember() &&
+     systemMode.customer_signin_available===true &&
+     systemMode.level1a_draft_available===false && systemMode.level1a_purchase_available===false){
+    currentView='overview';
+  }
   renderIdentity();
   SalusHome.shell(currentView);
   globalThis.SalusContacts?.start();
