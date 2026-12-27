@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-27",
+  "normalization": "UTF-8 LF trimmed",
+  "components": [
+    {
+      "component": "exercise27",
+      "revision": 7,
+      "sha256": "1567b7217f15e1ded7b6c88815f05f8c5f4f718759c1b5cf4fa887a40ad8682f"
+    },
+    {
+      "component": "rotate27",
+      "revision": 8,
+      "sha256": "6a3c00a80c0c742bef79e679ef6ee9f01f914e6d6b719ad361434b2c17bd99fc"
+    },
+    {
+      "component": "pages27",
+      "revision": 2,
+      "sha256": "8bdeb6ce7f2a436d418718117a95d61064dc7fa4ea1e6b9b742d0f18e3079975"
+    },
+    {
+      "component": "native27",
+      "revision": 2,
+      "sha256": "9808b9bb706530d61542bfd2c8338b593a686b8473a57173febfebadbc83fe90"
+    }
+  ],
+  "coverage": {
+    "routes": 155,
+    "widths": [
+      1366,
+      390
+    ],
+    "restricted": 4,
+    "transaction_context": 2,
+    "obsolete_profile": 1
+  }
+}
