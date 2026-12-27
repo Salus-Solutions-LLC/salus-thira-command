@@ -1,0 +1,55 @@
+name: Verify and align the scheduled public map collector
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths: ['deploy/azure/activations/public-feed-map324.json']
+permissions:
+  contents: read
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+jobs:
+  authorize:
+    if: github.run_attempt == 1 && github.event.before == '71d0eda391c04ec7f302e69c1fb6b5552d80981a'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    permissions: {}
+    steps:
+      - run: echo "Protected public collector approval received."
+  align:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    env:
+      SOURCE_COMMIT: bead50c33831b519dc39db1f23c1440207c936d8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: frozen-release
+          persist-credentials: false
+      - name: Verify the activation, scope and rollback without cloud access
+        run: python -B tools/test_public_feed_map324.py
+      - uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Align one existing collector and observe a naturally scheduled execution
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: python -B tools/public_feed_map324.py
