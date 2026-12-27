@@ -1,0 +1,7 @@
+{
+  "parent": "002f20b08b233c0a57619e5889b78b1d9eed69d3",
+  "source": "5330a221b2f6d1553079c2323591e04e9b9619c3",
+  "image": "salcapadevb48224acr.azurecr.io/salcapa@sha256:1deb008e65666447f0d4933eb2bbb9e5039ed19d358d785c64d22e7a0baad2d3",
+  "rollback": "salcapadevb48224acr.azurecr.io/salcapa@sha256:516385b0df17869cfba17f9ddd0e5727a97bb942c5aefebcc0dff541663f2f18",
+  "prior_run": 52125838430
+}

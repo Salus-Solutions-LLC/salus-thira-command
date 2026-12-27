@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | Scheduled COP location evidence
+
+Dashboard deployment 52125838430 passed for v3.326. Keep v3.325 as dashboard rollback. Align only the existing scheduled collector image with verified viewer source 5330a221b2f6d1553079c2323591e04e9b9619c3. Keep the v3.324 collector for rollback. Verify a natural execution and compare live location evidence separately. Preserve unplaced records and never describe public references as precise incident positions. Signed-in Protected Member acceptance remains separate.
+
 ## 27 December 2026 UTC | v3.326 geographic application review
 
 The v3.325 dashboard passed deployment 52049431609. Preserve its image for rollback. Image run 52124104521 verified v3.326. The web switch and live verification remain pending. Keep the v3.324 scheduled collector until the viewer is verified. Confirm precise and approximate locations separately, keep unresolved records visible, and verify signed-in member scope.
