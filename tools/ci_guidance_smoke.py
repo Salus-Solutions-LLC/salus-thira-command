@@ -50,9 +50,9 @@ for value in (
     require(value, JS, value)
 
 for stage, label, view in (
-    ("see", "See", "dashboard"),
-    ("decide", "Decide", "assessments"),
-    ("coordinate", "Coordinate", "common_operating_picture"),
+    ("see", "See", "common_operating_picture"),
+    ("decide", "Decide", "salthira"),
+    ("coordinate", "Coordinate", "dashboard"),
     ("act", "Act", "salops"),
     ("prove", "Prove", "reports"),
 ):

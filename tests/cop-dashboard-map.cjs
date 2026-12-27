@@ -26,7 +26,7 @@ const api=async()=>({workspace:{...accessState,experience:'Salus Personnel'},met
 await p.evaluate(()=>dashboard())
 assert.equal(await p.locator('.geo-row').count(),3)
 assert.equal(await p.locator('.geo-pins button').count(),2)
-assert.equal(await p.locator('details[aria-label=\"Salus Google Maps\"]').evaluate(e=>e.open),true)
+assert.equal(await p.locator('details[aria-label=\"Public city maps\"]').evaluate(e=>e.open),true)
 await p.waitForFunction(()=>!!document.querySelector('.cop-public-map').firstChild,null,{timeout:3500})
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
 if(process.env.COP_QA)await p.screenshot({path:require('node:path').join(process.env.COP_QA,'cop-shell-'+width+'.png'),fullPage:true})

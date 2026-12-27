@@ -9,7 +9,11 @@
   body[data-shell] .topbar h1 { font-size:clamp(23px,2.1vw,32px); line-height:1.2; color:var(--deep); }
   body[data-shell] .topbar h1:focus { outline:none; }
   body[data-shell] .topbar #page-subtitle { max-width:64ch; }
-  body[data-shell] .salus-motto { color:var(--deep); font-weight:600; font-size:15px; margin-right:auto; }
+  .workflow-help { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+  .workflow-help summary { cursor:pointer; padding:10px 4px; text-decoration:underline; text-underline-offset:3px; }
+  .workflow-help[open] { flex-basis:100%; }
+  .workflow-help ol { padding-left:1.5rem; font-weight:400; line-height:1.55; }
+  body[data-shell] .workflow-help { color:var(--deep); font-weight:600; font-size:15px; margin-right:auto; }
   body[data-shell] .topbar .status-pill, body[data-shell] .topbar .identity-box .status-pill { display:none; }
   body[data-shell] .topbar .identity-box { display:flex; width:auto; flex:0 1 auto; gap:10px; align-items:center; min-width:0; margin:0; flex-wrap:wrap; }
   body[data-shell] .topbar #assessment-select { width:auto; min-width:0; max-width:min(280px,100%); font-size:14px; margin:0; }
@@ -105,7 +109,7 @@
     body[data-shell] .topbar .identity-box {width:100%;}
     body[data-shell] .main { padding-inline:16px; }
     body[data-shell] .topbar { gap:8px; padding:12px 0; }
-    body[data-shell] .salus-motto { order:-2; width:100%; font-size:14px; }
+    body[data-shell] .workflow-help { order:-2; width:100%; font-size:14px; }
     body[data-shell] .topbar .mobile-nav-toggle { order:-1; }
     body[data-shell] .topbar .identity-box { flex:1 1 auto; justify-content:flex-end; }
     body[data-shell] .topbar #assessment-select { max-width:100%; }

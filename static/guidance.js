@@ -75,9 +75,9 @@
   };
 
   const stages = [
-    ['see', 'See', 'Unverified; identify what needs attention', 'dashboard', 'Red — the condition requires understanding and may contain unknowns'],
-    ['decide', 'Decide', 'Prioritize and authorize direction', 'assessments', 'Orange — authorized people evaluate priorities and decide what should happen'],
-    ['coordinate', 'Coordinate', 'Align people, authority, and resources', 'common_operating_picture', 'Yellow — responsibilities, resources, dependencies, and timing are being aligned'],
+    ['see', 'See', 'Unverified; identify what needs attention', 'common_operating_picture', 'Red — the condition requires understanding and may contain unknowns'],
+    ['decide', 'Decide', 'Prioritize and authorize direction', 'salthira', 'Orange — authorized people evaluate priorities and decide what should happen'],
+    ['coordinate', 'Coordinate', 'Align people, authority, and resources', 'dashboard', 'Yellow — responsibilities, resources, dependencies, and timing are being aligned'],
     ['act', 'Act', 'Implement approved protective action', 'salops', 'Light green — approved protective action is underway but is not yet fully verified'],
     ['prove', 'Prove', 'Demonstrate the best evidenced condition in scope', 'reports', 'Full green — current evidence demonstrates the highest reasonably achievable protective condition within scope, not absolute safety']
   ];
@@ -117,6 +117,9 @@
 
   function currentStage() {
     const title = normalize(currentTitle());
+    const route = document.body.dataset.page;
+    const step = stages.find(item => item[3] === route);
+    if (step) return step[0];
     if (title.includes('intelligence') || title.includes('salintel') || title.includes('threat')) return 'see';
     if (title.includes('assessment') || title.includes('risk') || title.includes('priorit') || title.includes('gap') || title.includes('capabil') || title.includes('scenario')) return 'decide';
     if (title.includes('operation') || title.includes('request') || title.includes('salops') || title.includes('implementation')) return 'act';
@@ -310,8 +313,9 @@
       </div>
       <img class="guidance-graphic" src="/static/assets/how-salcapa-works.svg" alt="Diagram showing Protected Members connected through SalCAPA to SalINTEL, SalTHIRA and SalOPS" />
       <div class="guidance-panel" style="margin-top:14px">
-        <span class="guidance-kicker">Lifecycle</span>
-        <h3>See → Decide → Coordinate → Act → Prove</h3>
+        <span class="guidance-kicker">Salus workflow</span>
+        <h3>See, Decide, Coordinate, Act, Prove.</h3>
+        <p>SalCAPA™ means Collect · Analyze · Prioritize · Act. You collect and analyze information to see what is happening. You prioritize risks to decide what matters. You coordinate responsibilities, act on the decision and prove the result with evidence.</p>
         <div class="guidance-steps">
           <div class="guidance-step-card stage-see"><span>1</span><div><strong>See — needs understanding</strong><p>Red marks an unverified condition requiring attention. Collect observations and develop qualified intelligence with source, confidence, validation, and lifecycle context.</p></div></div>
           <div class="guidance-step-card stage-decide"><span>2</span><div><strong>Decide — direction authorized</strong><p>Orange marks leadership evaluation. Use SalTHIRA to understand risk and priorities so authorized people can decide what should happen.</p></div></div>

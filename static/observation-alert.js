@@ -31,7 +31,7 @@ window.SalusObservationAlert = (() => {
     for(const id of ['pending-wix-title','wix-follow-up-title'])
       document.getElementById(id)?.closest('section')?.remove();
   }
-  function display(key,title,note,label,action,urgent=false){
+  function display(key,title,note,label,action,urgent=false,destination=null){
     if(key===rendered)return;
     rendered=key;
     host.setAttribute('aria-live',urgent?'assertive':'polite');
@@ -49,7 +49,7 @@ window.SalusObservationAlert = (() => {
       button.className='btn';
       button.type='button';
       button.textContent=label;
-      if(label==='Open SalOPS™ COP')button.dataset.destination='cop';
+      if(destination)button.dataset.destination=destination;
       button.onclick=()=>{if(eligible() && button.isConnected && !document.hidden)action()};
       panel.append(button);
     }
@@ -111,8 +111,8 @@ window.SalusObservationAlert = (() => {
       const urgent=data.urgent===true;
       display(data.revision+String(review)+String(urgent),
         urgent?'Urgent observation report received':'Observation report received',
-        'Unverified · Awaiting restricted review',review?'Open review queue':'Open SalOPS™ COP',
-        review?openQueue:()=>setView('common_operating_picture'),urgent);
+        'Unverified · Awaiting restricted review',review?'Open review queue':'Open Common Operating Picture (COP)',
+        review?openQueue:()=>setView('common_operating_picture'),urgent,review?null:'cop');
     }catch{
       next='';
       if(check===generation && eligible() && !document.hidden){

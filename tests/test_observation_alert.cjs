@@ -50,7 +50,7 @@ async function check(browser, width, role, review){
    assert(!/OBS-WX|DO NOT DISPLAY|Synthetic|Entrance/.test(await panel.innerText()));
    assert(!paths.includes('/api/observations'));
    const button=panel.getByRole('button');
-   const label=review?'Open review queue':'Open SalOPS™ COP';
+   const label=review?'Open review queue':'Open Common Operating Picture (COP)';
    assert.equal(await button.innerText(),label);
    await button.focus();await poll();
    assert(await button.evaluate(b=>b===document.activeElement),'repeat lost focus');
@@ -70,7 +70,7 @@ async function check(browser, width, role, review){
    assert(fit,'alert overflow '+width);
    state={pending:true,revision:'2'.repeat(24),review:false};
    await poll();
-   await panel.getByText('Open SalOPS™ COP').waitFor({state:'attached'});
+   await panel.getByText('Open Common Operating Picture (COP)').waitFor({state:'attached'});
    assert.equal(await panel.getByText('Open review queue').count(),0);
    assert.equal(await page.locator('#pending-wix-title').count(),0)
    assert(!(await page.locator('body').innerText()).includes('OBS-WX-'))

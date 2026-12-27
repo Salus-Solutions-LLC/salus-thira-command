@@ -111,8 +111,8 @@ function configurePublicMaps(content, workspace, session){
   if(!hero) return;
   const panel = document.createElement('details');
   panel.className = 'card progressive-panel';
-  panel.innerHTML = '<summary>Salus Google Maps · Google Earth, Street View and Esri</summary><p class="subtle">Choose a public city center. Leave private locations, routes and member details out of this tool.</p><div role="status"></div><div class="cop-public-map"></div>';
-  panel.setAttribute('aria-label','Salus Google Maps');
+  panel.innerHTML = '<summary>Public city maps · Google Maps, Google Earth, Street View and Esri ArcGIS</summary><p class="subtle">Use Geographic picture for COP records. Use these links for public city centers only. Keep private locations, routes and Protected Member details out of external maps.</p><div role="status"></div><div class="cop-public-map"></div>';
+  panel.setAttribute('aria-label','Public city maps');
   hero.after(panel);
   const message = panel.querySelector('[role=status]');
   const host = panel.querySelector('.cop-public-map');
@@ -177,11 +177,11 @@ async function dashboard(){
   const actionRows=requests.map(x=>[`<span id="home-decision-${Number(x.id)}">${esc(x.action_type)}</span>`,esc(x.title),esc(x.member_summary),esc(x.due_at),badge(x.status),x.status==='Awaiting Decision'&&memberAuthority?`<button class="btn" onclick="decideCopRequest(${x.id})">Decide</button>`:x.status==='Awaiting Decision'&&salus?`<button class="btn secondary" onclick="withdrawCopRequest(${x.id})">Withdraw</button>`:esc(x.decision||'Awaiting authority')]);
 
   const situation=`
-    <div class="card cop-hero"><span>Common Operating Picture · See and understand</span><h2>What is happening now</h2><p>${esc(readiness?.promise||"See what matters, what has changed, and what may need attention.")}</p></div>
+    <div class="card cop-hero"><span>Common Operating Picture (COP) · See and understand</span><h2>What is happening now</h2><p>${esc(readiness?.promise||"See what matters, what has changed, and what may need attention.")}</p></div>
     <section class="readiness-overview"><div class="section-title"><div><h2>Protective work at a glance</h2><p class="subtle">This view reflects saved work and evidence. It is not a self-reported score.</p></div></div><div class="readiness-path">${readinessCards}</div></section>
     <div class="grid stats cop-stats">${metric('Qualified Intelligence',m.qualified_intelligence)}${metric('Needs Attention',m.priority_actions)}${metric('Decisions Waiting',m.pending_member_decisions)}${metric('Active Operations',m.active_operations)}</div>
     <section class="page-section"><div class="stage-heading"><span>1</span><div><h2>Needs Your Attention</h2><p>Assessment lifecycle items that may require review or follow-up.</p></div></div>${table(['Condition','Priority','Status','Due','Next step'],alerts)}</section>
-    <section class="page-section"><div class="stage-heading"><span>2</span><div><h2>Current Picture</h2><p>Qualified intelligence and active protective work.</p></div></div>
+    <section class="page-section"><div class="stage-heading"><span>2</span><div><h2>Intelligence and protective work</h2><p>Review qualified intelligence and active protection measures.</p></div></div>
       <div class="two-col grid"><div><div class="section-title"><h3>Intelligence</h3><span class="component intel">SalINTEL</span></div>${table(['Finding','Credibility','Why it matters','Status','Next step'],intelligence)}</div><div><div class="section-title"><h3>Operations and requests</h3><span class="component ops">SalOPS</span></div>${table(['Work','Priority or service','Status','Member summary','Next step'],operations)}</div></div>
     </section>
     <details class="card progressive-panel"><summary>Accepted risk, released work, and observations</summary><p class="subtle">Supporting records remain available for review without crowding the current picture.</p>
