@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 27 December 2026 10:32 CST
-current_frozen_release: v3.326
-current_frozen_commit: 5330a221b2f6d1553079c2323591e04e9b9619c3
+last_verified_at: 27 December 2026 13:46 CST
+current_frozen_release: v3.327
+current_frozen_commit: 4617ebb4a364682fceed858e5321b50a10028d4c
 active_development_branch: development/salcapa-platform
-current_development_head: 9cec958146004c750b789bfd900987a1247400fd
+current_development_head: c516ed49ef82a4690bc6b8e81b6038a991bd7b43
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3327_workflow_clarity
-last_completed_increment: v3326_deployment
-candidate_release: v3.327
-validation_pr: pending
-validation_branch: candidate/v3327-workflow-clarity
-validation_base: release/v3.326
+active_increment: v3328_member_landing
+last_completed_increment: v3327_restricted_signin
+candidate_release: v3.328
+validation_pr: 1750
+validation_branch: candidate/member-landing-327
+validation_base: release/v3.327
 validation_head: pending
 validation_gate_state: local_verified_github_pending
 failed_workflows: none
 first_root_failing_gate: none
 root_cause: none
 repair_head: none
-repair_summary: distinguish_product_meaning_and_workflow
+repair_summary: route_existing_members_to_assigned_assessment
 genuine_blockers: validation_and_live_acceptance_pending
-next_authorized_step: validate_composed_navigation_and_roles
-deployed_demo_release: v3.326
-deployed_demo_state: v3326_serving
+next_authorized_step: validate_member_callback_and_release_cost
+deployed_demo_release: v3.327
+deployed_demo_state: v3327_serving
 ---
 
 
 # SalCAPA build continuity
+
+## 27 December 2026 — Restricted member landing
+
+Restricted members return to My assessment after sign-in when drafts and checkout are closed. Preserve staff navigation, member isolation and all existing access decisions. Validate the actual workspace and callback route independently of sign-in availability.
 
 ## 27 December 2026 — Dashboard terminology and navigation
 

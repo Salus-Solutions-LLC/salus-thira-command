@@ -1,3 +1,9 @@
+## 27 December 2026 UTC — v3.328 member landing candidate
+
+Restricted members return to My assessment after sign-in when drafts and checkout are closed. Preserve staff navigation, member isolation and all existing access decisions. Validate the actual workspace and callback route independently of sign-in availability.
+
+Web v3.327 is live. Restricted assignment and administrator access were verified in separate sessions after #1749. Keep the collector on v3.326. Use the image-only route with the same restricted identity and closed enrollment, drafts and checkout before and after promotion or rollback. Verify cost, image, recovery and safety gates before deployment. No paid journey is established by these checks.
+
 ## 27 December 2026 UTC — v3.327 staff navigation candidate
 
 SalCAPA™ means Collect · Analyze · Prioritize · Act. The Salus workflow connects See to SalINTEL™, Decide to SalTHIRA™, Coordinate to Command Center, Act to SalOPS™ and Prove to Assurance & Results. Keep the COP and Reports directly available. Preserve member roles, human decisions and report issue controls.
