@@ -7,7 +7,7 @@
 :root {
   --bg: #ffffff;
   --panel: #ffffff;
-  --ink: #1e242e;
+  --ink: #222d35;
   --muted: #5f6f79;
   --line: #e4e7e9;
   --line-strong: #cbd2d7;
@@ -242,7 +242,7 @@ table,
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.6;
-  color: var(--ink);
+  color: #1f2830;
 }
 
 .btn,
@@ -443,6 +443,8 @@ small {
 
 /* Standard screen copy. Preserve semantic feedback and control colors. */
 @media screen and (forced-colors: none) {
+  :root { --body-copy: #1e242e; }
+  body,
   body[data-shell] #content :is(p, dd, td, li, .description, .help-text, .home-message, .dlIntro, .summary, .muted):not(:where(
     a, button, nav, header, footer, [role="button"], [role="alert"], [role="status"],
     .error, .warning, .success, .danger, .badge, .alert, .status-pill, .dark, .mapboxgl-popup,
@@ -450,6 +452,6 @@ small {
   )),
   body[data-shell] .nav-product-description,
   body[data-shell] #page-subtitle {
-    color: var(--ink);
+    color: var(--body-copy);
   }
 }
