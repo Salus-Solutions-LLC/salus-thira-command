@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 27 December 2026 UTC | v3.325 application review
+
+The v3.324 dashboard passed deployment 52029098804. Keep its image for rollback. Image run 52047441330 verified the v3.325 source and files. Deployment and signed-in verification remain pending. Preserve all four schedules and the v3.324 collector. Verify that staff see one direct Common Operating Picture shortcut and that member navigation remains scoped to existing permissions.
+
+Source 1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899 is frozen on release/v3.325. Image digest sha256:bb0cc8f729dfc2443da5399efba31407fe9bcd9fdb9c3579f1913a10103541ee. The application change requires a separate exact revision decision. Check both cache labels and reject stale shortcut bytes during verification and rollback.
+
 ## 27 December 2026 UTC | Staff COP shortcut source
 
 Validation #1732 carries the approved staff shortcut from #1728 onto the frozen v3.324 baseline. Source 1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899 is reserved for v3.325. Keep v3.324 available for rollback. The staff shortcut must appear once. Preserve existing member navigation and scope. Check the live application independently after an authorized deployment. A source freeze alone does not update the dashboard.
