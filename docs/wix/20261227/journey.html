@@ -1,0 +1,93 @@
+<script>
+(()=>{if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return;
+let frame;
+function run(){frame=0;const path=location.pathname.replace(/\/$/,'')||'/';if(new URLSearchParams(location.search).get('view')==='full')return;
+let host=document.querySelector('#salus-public-site')||document.querySelector('#ss31'),root=host?.shadowRoot,w=root?.querySelector('#wix');if(!w)return;
+
+const key=path.slice(1).toLowerCase(),[area,slug,sub]=key.split('/')
+if(w.dataset.flow===key||!key||key==='home'||key.startsWith('observation')||key==='protection-advisor')return
+const panels={"category-page":["Looking for a Salus service?","Explore the work Salus can do for your organization, or review the scope and price of the Level 1A assessment.","Explore services","/services","Level 1A assessment","/level-1a-assessment"],"members":["Looking for a discussion?","Find your topic in the Discovery Library. Open its discussion with the account you used to join.","Find a topic","/discoverylibrary-old"],"group":["Find a discussion by topic","Open a topic to see its resources and follow the link to its private discussion.","Browse topics","/discoverylibrary-old"],"participant-page":["Need help accessing a program?","Use the account associated with your enrollment. If access is still unavailable, contact Salus with the program name.","Contact Salus","/contact"],"paywall":["Check your account","Use the account associated with your purchase or invitation. Contact Salus before paying again.","Get help","/contact"],"checkout":["Need help with checkout?","If the page cannot load, check for a confirmation before retrying. Never send card information through a contact form.","Contact Salus","/contact"],"challenge-payment":["Need help with enrollment?","Check your enrollment status before retrying a payment. Contact Salus with the program name.","Get help","/contact"],"challenge-thanks":["Preparing for your program","Use the program instructions below. Contact Salus if a step is unavailable.","Program support","/contact"],"thank-you-page-1":["What happens after checkout?","Keep your confirmation for reference. Follow the instructions for the service you selected. Contact Salus if the confirmation is missing.","Order support","/contact"],"team/joe-waring%2c-cpp":["Find the current Salus team","This profile is unavailable. Browse the current team or contact Salus for assistance.","Meet the team","/team"]}
+const topics={"unplanned-terminal-evacuations":["terminal-evacuation","How would you test whether every passenger received the same instructions?"],"insider-threats-at-airports":["insider-threats","How can a team raise a concern without making assumptions about a colleague?"],"diplomatic-and-executive-protection":["executive-protection","Which decisions need an owner before a trip begins?"],"salthira-and-risk-priorities":["salthira","What evidence would change your first priority?"],"airport-violence-and-recovery":["airport-recovery","What support should continue after normal operations resume?"],"meet-salus-solutions":["salus-solutions","What experience do you look for when choosing an adviser?"],"cyber-enabled-cargo-theft":["cyber-enabled-cargo-theft","Where is a shipment most vulnerable to digital fraud?"],"emergency-readiness-across-jurisdictions":["emergency-readiness-across-jurisdictions","How would you verify multiagency readiness?"],"independent-assurance-for-texas-school-safety":["independent-assurance-for-texas-school-safety","What evidence would show that a school safety plan works in practice?"],"medical-clinics-protecting-care-and-continuity":["medical-clinics-protecting-care-and-continuity","What would help the clinic maintain patient care during a disruption?"],"venue-safety-and-operational-readiness":["venue-safety-and-operational-readiness","How would you verify that venue staff can respond together?"],"cyber-physical-operational-technology":["cyber-physical-operational-technology","Which operational systems should be tested for continuity first?"],"family-caregivers":["family-caregivers","What helps caregivers prepare for disruptions?"],"los-angeles-wildfires-independent-assessment":["los-angeles-wildfires-independent-assessment","What should change after the wildfire response?"],"meeting-professionals-industry-risk":["meeting-professionals-industry-risk","Where do meeting planners and venues need clearer risk responsibilities?"],"synthetic-identity-and-trusted-authority":["synthetic-identity-and-trusted-authority","How do you verify a high-risk request?"],"texas-flood-of-2025-independent-assessment":["texas-flood-of-2025-independent-assessment","Where would earlier flood coordination help?"]}
+const el=(p,t,v,cls)=>{let a=document.createElement(t);if(v)a.textContent=v;if(cls)a.className=cls;p.append(a);return a}
+const link=(p,t,u)=>{let a=el(p,'a',t+' →');a.href=u;return a}
+let tag=w.querySelector('#ssRoute')
+let info=Object.hasOwn(panels,key)?panels[key]:null
+if(info){if(area==="team"&&!tag)return;
+ if(!tag)tag=el(w,'section','','inner')
+ tag.replaceChildren()
+ el(tag,'h2',info[0]);el(tag,'p',info[1])
+ let a=el(tag,'div','','ssPath')
+ link(a,info[2],info[3]);if(info[4])link(a,info[4],info[5])
+}else if(!tag){
+ if(w.querySelector('[aria-label="Practice scenario"]'))tag=w.querySelector('[aria-label="Practice scenario"]')
+ else return
+}
+w.dataset.flow=key
+let st=el(w,'style',`
+#ssRoute:not(.intro),.ssPanel{color:#1e242e;line-height:1.5;overflow-wrap:anywhere;padding-block:18px}
+.ssPanel h2{font:400 clamp(23px,3cqw,34px)/1.2 "Segoe UI",Arial;color:#245b80;margin:4px 0 12px}
+.ssPanel p{font:18px/1.5 Georgia,serif;max-width:76ch;margin:0 0 8px}
+.ssPath,.ssTrack{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.ssPath a,.ssTrack a,.ssTrack span{display:inline-flex;align-items:center;min-height:44px;font:400 16px/1.4 "Segoe UI",Arial;color:#174d71;text-decoration:underline;text-underline-offset:4px}
+.ssPath a:hover,.ssTrack a:hover{color:#96390f}
+.ssTrack{margin:8px 0 16px;background:#f1f6f9;gap:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.ssTrack a,.ssTrack span{display:block;padding:14px 16px;border-top:3px solid #c3d9e4;line-height:1.55;text-decoration:none}
+.ssTrack span{border-color:#c64c1c;color:#903811;background:#fff7f2}
+.ssTrack small{display:block;color:#1e242e;font-size:14px}
+.ssTrack a:hover{text-decoration:underline}
+.ssPanel{border-top:1px solid #d1e0e7}
+.ssPanel details{background:#f2f7fa;border-left:3px solid #c75423;padding:12px 18px}
+.ssPanel summary{font-weight:400!important;min-height:36px}
+.ssPanel details p{margin:12px 0}
+#ssRoute .actions a,#ssRoute .actions button{font-family:"Segoe UI",Arial,sans-serif!important;font-weight:400!important}
+@container (max-width:760px){.ssTrack{grid-template-columns:repeat(2,1fr)}.ssTrack a,.ssTrack span{padding:10px}}
+`)
+if(!tag.classList.contains('intro'))tag.classList.add('ssPanel')
+if(key==='salops'&&w.querySelector('main .hero'))w.querySelector('main .hero').after(tag)
+function revise(title,body,label,dest){
+ const h=tag.querySelector('h2,.title'),p=tag.querySelector('p')
+ if(!h||!p)return
+ h.textContent=title;p.textContent=body
+ if(label)link(el(tag,'div','','ssPath'),label,dest)
+}
+if(!info&&area==='group'&&Object.hasOwn(topics,slug)){
+ const [id,q]=topics[slug]
+ revise(q,sub==='discussion'?'Share a lesson others can apply. Leave out names, locations and confidential operational details.':'Review the topic materials before you request access. Group membership is managed separately.','Topic materials','/discoverylibrary-old?topic='+id+'#salus-discovery')
+}
+if(!info&&area==='team'&&slug){
+ let name=document.querySelector('main h1')?.innerText.trim()
+ if(!name||name.length>75||/nothing here|page not found/i.test(name))name='Salus expertise'
+ revise(name==='Salus expertise'?name:'Working with '+name,'What experience does your situation require? Review the background below, then tell Salus what your team needs to plan, practice or test.','Discuss your needs','/contact')
+}
+if(area==='opportunites'&&slug){
+ let city=slug.split('-in-')[1]?.replaceAll('-',' ').replace(/\b\w/g,s=>s.toUpperCase())
+ let kind=slug.includes('diplomatic')?'protective assignments':slug.includes('security')?'security assignments':slug.includes('investigations')?'investigations':slug.includes('business')?'business development':'disaster response'
+ revise('Are you ready for '+kind+(city?' in '+city:'')+'?','Compare your experience and availability with the requirements below. Use the individual application to express interest.','Individual application','/apply-now')
+}
+const tools=['salcapa','salintel','salthira','salops']
+if(tools.includes(key)||key==='how-salus-works'){
+ let bar=el(document.createDocumentFragment(),'nav','','ssTrack');bar.setAttribute('aria-label','Explore the Salus tools')
+ tools.forEach((k,i)=>{let a=el(bar,k===key?'span':'a',['SalCAPA™','SalINTEL™','SalTHIRA™','SalOPS™'][i])
+ if(k===key)a.setAttribute('aria-current','page');else a.href='/'+k
+ el(a,'small',['Coordinate the work','Check the facts','Prioritize the risks','Train and test'][i])})
+ let wrap=el(document.createDocumentFragment(),'div','','inner');wrap.append(bar);tag.after(wrap)
+}
+if(area==='services'&&slug){
+ let d=tag.querySelector('details')
+ if(d){
+ let paths={'airport-ops':'aviation-transportation-logistics','large-event-ops':'hospitality-events','public-health-threat':'healthcare-ems','transport-and-med-care':'healthcare-ems','eng.-maintenance':'critical-infrastructure-energy','active-shooter':'education-community','incident-response':'government-public-saftey'}
+ let nav=el(d,'div','','ssPath');link(nav,paths[slug]?'See an industry example':'How Salus works','/'+(paths[slug]||'how-salus-works'))
+ }
+}
+if(tag.getAttribute('aria-label')==='Practice scenario'&&!tag.querySelector('a'))link(el(tag,'div','','ssPath'),'Find a service','/services')
+if(key==='services'||key==='industries'){
+ let nav=el(document.createDocumentFragment(),'nav','','inner ssPath');nav.setAttribute('aria-label','Choose a starting point')
+ link(nav,key==='services'?'Browse by industry':'Browse by service',key==='services'?'/industries':'/services')
+ link(nav,'Start a free review','/protection-advisor');link(nav,'Review the $1,495 assessment','/level-1a-assessment');tag.after(nav)
+}
+
+}
+function sync(){if(!frame)frame=requestAnimationFrame(run)}
+new MutationObserver(sync).observe(document.body,{subtree:true,childList:true});addEventListener('pageshow',sync);addEventListener('popstate',sync);sync()
+})();
+</script>

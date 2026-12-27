@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 27 December 2026 | Wix public navigation and readability
+
+Live Wix navigation and dark charcoal screen copy are at revision 2 each. Keep the original diagrams, footer, audio, action colors and emergency warnings. Visitors can follow a requirement through plans, training, testing and corrective action. The four tool links explain the role of each tool.
+
+Chrome checked 155 addresses at 1366 and 390 pixels. Fresh sessions confirmed 139 navigation views and five dedicated layouts at both widths with charcoal styling markers. No horizontal page overflow was detected. Seven access and enrollment paths were checked from outside, three transaction paths lacked a completed session and one retired profile remains unavailable. Direct checkout and course payment showed unavailable widgets. Verify with authorized enrollment and checkout context before accepting. No order was submitted.
+
+Reuse the lesson from the mobile retest. Check fresh sessions and rendered navigation, since a successful page response can still show an older version. Keep transaction and restricted content tests separate from public page counts.
+
 ## 27 December 2026 UTC | Restricted landing preflight reconciliation
 
 Run 52168642239 stopped before any image switch. The outer verifier accepted the restricted identity while the inherited application check still required all customer sign-in disabled. Bind both checks to the same pinned identity on this source only. Keep prior releases closed and preserve all staff, commerce, scan, schedule and rollback checks. Exercise the nested guard directly. Use the existing immutable image without another build. Verify actual serving state after activation.
