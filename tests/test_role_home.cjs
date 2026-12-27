@@ -94,13 +94,14 @@ function testSidebarPlan() {
     const steps = Array.from(plan.steps, x=>x[0]);
     const expected = member
       ? ['overview',...(enabled ? ['level1a'] : []),'dashboard','common_operating_picture']
-      : ['overview','salthira','dashboard','reports'];
+      : ['salintel','salthira','dashboard','salops','prove'];
     assert.deepEqual(steps,expected);
-    assert.match(plan.steps[0][2],/^Start here/);
-    assert.match(plan.steps.at(-1)[2],/^Finish here/);
+    if (member) assert.match(plan.steps[0][2],/^Start here/);
+    if (member) assert.match(plan.steps.at(-1)[2],/^Finish here/);
+    else assert.deepEqual(Array.from(plan.steps,x=>x[1]),['See · SalINTEL™','Decide · SalTHIRA™','Coordinate','Act · SalOPS™','Prove']);
     assert.equal(plan.audience, member?'Protected Member':'Salus personnel');
     const shortcuts = Array.from(plan.shortcuts,x=>x[0]);
-    const all = [...steps,...shortcuts,...plan.groups.flatMap(x=>x[1])];
+    const all = [...(plan.home?[plan.home[0]]:[]),...steps,...shortcuts,...plan.groups.flatMap(x=>x[1])];
     assert.equal(new Set(all).size,all.length);
     assert.equal(shortcuts.includes('shared_web_links'),!member);
     assert.equal(shortcuts.includes('common_operating_picture'),!member);

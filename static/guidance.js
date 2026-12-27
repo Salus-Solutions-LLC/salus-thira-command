@@ -75,11 +75,11 @@
   };
 
   const stages = [
-    ['see', 'See', 'Unverified; identify what needs attention', 'common_operating_picture', 'Red — the condition requires understanding and may contain unknowns'],
+    ['see', 'See', 'Unverified; identify what needs attention', 'salintel', 'Red — the condition requires understanding and may contain unknowns'],
     ['decide', 'Decide', 'Prioritize and authorize direction', 'salthira', 'Orange — authorized people evaluate priorities and decide what should happen'],
     ['coordinate', 'Coordinate', 'Align people, authority, and resources', 'dashboard', 'Yellow — responsibilities, resources, dependencies, and timing are being aligned'],
     ['act', 'Act', 'Implement approved protective action', 'salops', 'Light green — approved protective action is underway but is not yet fully verified'],
-    ['prove', 'Prove', 'Demonstrate the best evidenced condition in scope', 'reports', 'Full green — current evidence demonstrates the highest reasonably achievable protective condition within scope, not absolute safety']
+    ['prove', 'Prove', 'Demonstrate the best evidenced condition in scope', 'prove', 'Full green — current evidence demonstrates the highest reasonably achievable protective condition within scope, not absolute safety']
   ];
 
   let lastFocus = null;
@@ -118,6 +118,8 @@
   function currentStage() {
     const title = normalize(currentTitle());
     const route = document.body.dataset.page;
+    if (route === 'common_operating_picture') return 'see';
+    if (route === 'reports') return 'prove';
     const step = stages.find(item => item[3] === route);
     if (step) return step[0];
     if (title.includes('intelligence') || title.includes('salintel') || title.includes('threat')) return 'see';
