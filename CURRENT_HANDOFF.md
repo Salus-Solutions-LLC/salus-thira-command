@@ -4,7 +4,9 @@
 
 Live Wix navigation and dark charcoal screen copy are at revision 2 each. Keep the original diagrams, footer, audio, action colors and emergency warnings. Visitors can follow a requirement through plans, training, testing and corrective action. The four tool links explain the role of each tool.
 
-Chrome checked 155 addresses at 1366 and 390 pixels. Fresh sessions confirmed 139 navigation views and five dedicated layouts at both widths with charcoal styling markers. No horizontal page overflow was detected. Seven access and enrollment paths were checked from outside, three transaction paths lacked a completed session and one retired profile remains unavailable. Direct checkout and course payment showed unavailable widgets. Verify with authorized enrollment and checkout context before accepting. No order was submitted.
+Chrome checked 155 addresses at 1366 and 390 pixels. Fresh sessions confirmed 135 public navigation views and five dedicated layouts at both widths with charcoal styling markers. No horizontal page overflow was detected. Ten account and enrollment paths were checked from outside, four transaction paths lacked a completed session and one retired profile remains unavailable. Direct checkout and course payment showed unavailable widgets. Verify with authorized enrollment and checkout context before accepting. No order was submitted.
+
+The services directory lists 25 specific exercises and the team directory links 19 practice areas to published biographies. The details script is revision 2. The alternate homepage button treatment is a preview only.
 
 Reuse the lesson from the mobile retest. Check fresh sessions and rendered navigation, since a successful page response can still show an older version. Keep transaction and restricted content tests separate from public page counts.
 

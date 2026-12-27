@@ -1,0 +1,62 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const people=[["simmons-duncan","Technology and legal integration","Who checks that a new system reflects the rules staff must follow?","business-continuity","Simmons Duncan"],["scott-pickett","Critical infrastructure","Which dependency could interrupt several essential services at once?","security-assessments","Scott Pickett, CFI"],["richard-eschenbach","Facilities engineering","If a building loses power, which systems must come back first?","eng.-maintenance","Richard Eschenbach"],["michael-schaff","International crisis response","Who coordinates medical support when a trip changes across borders?","travel-and-ops","Michael Schaff"],["j.-kirk-beauchamp","Law enforcement","When responders arrive, who can give them a clear account of what happened?","incident-response","J. Kirk Beauchamp"],["-mario-'marty'-reyes","Aviation","How will flight crews and ground teams receive the same change of plan?","airport-ops","Mario “Marty” Reyes"],["wayne-black","Protective operations","How will a protection team confirm a change in responsibilities?","executive-protection","Wayne Black"],["valerie-steele","Airport operations","Can an airport shift demonstrate how it meets a requirement during a disruption?","airport-ops","Valerie Steele"],["kevin-murphy","Airport public safety","Where do terminal staff and first responders exchange critical information?","airport-ops","Kevin Murphy"],["greg-duncan","Emergency management","Can the incoming shift identify the decisions still outstanding?","emergency-planning","Greg Duncan"],["bradley-amstutz","Investigations and response","How will responders preserve information while attending to immediate needs?","investigations","Bradley Amstutz"],["robert-duncan-ph.d.","National security and intelligence","Which assumptions would change your assessment if proven wrong?","intel-and-counter-intel","Robert Duncan, Ph.D."],["cory-richardson","Federal investigations","Which records can independently confirm a report?","investigations","Cory Richardson"],["matt-espenshade","Intelligence and investigations","When two accounts conflict, what evidence would resolve the difference?","investigations","Matt Espenshade"],["bridget-lee-young-cpa","Governance and compliance","What would show your board that a corrective action worked in practice?","security-assessments","Bridget Lee-Young, CPA"],["don-cahoon","Data and technology","How will staff recognize a gap in the information driving a decision?","business-continuity","Don Cahoon"],["randy-hamilton","Corporate communications","Can a reader identify the action to take from the first sentence of an alert?","crisis-communications","Randy Hamilton"],["marc-duncan","Risk and operational readiness","How do you turn a risk finding into a change the next shift can demonstrate?","training-and-exercise","Marc Duncan"],["richard-labrie-psy.d.","Psychology and trauma","How can staff on every shift find confidential support after an incident?","mental-health-trauma","Richard LaBrie, Psy.D."]],services=[["investigations","Investigations","Build a timeline from both accounts. Mark disputed events and identify the independent record needed to resolve each one."],["armed-security","Armed security","Change an entry instruction during a shift change. Ask the incoming supervisor to repeat it and identify who approved it."],["travel-and-ops","Travel support","Use a fictional missed check-in. Time how long it takes the duty team to identify the traveler’s last confirmed status and the next responsible person."],["eng.-maintenance","Engineering and maintenance","During a scheduled drill, ask an observer in the yard to repeat the warning. Recheck any missed location after correction."],["weather","Severe weather","Give ushers a simulated weather notice. Compare the instructions heard at each exit with the approved message."],["public-health-threat","Public health","Remove a critical team from a staffing exercise. Have each substitute demonstrate the essential task assigned to them."],["civil-disturbance","Civil disturbance","Simulate a road closure at shift change. Verify that staff without cars receive a workable alternative."],["insider-threat","Insider threat","Compare a fictional separation notice with the access log. Require an independent check before drawing conclusions."],["active-shooter","Active threat readiness","Use a facilitated tabletop. Ask how visitors, contractors and people who need assistance would receive the alert."],["business-continuity","Business continuity","Ask the backup hotel to confirm a simulated room block through a known contact. Record any shortfall and test the alternative."],["executive-protection","Executive protection","Present a fictional itinerary change. Confirm who reviews authorization and duty of care before the team accepts it."],["crisis-communications","Crisis communications","Give two teams a dated clip. Compare how they verify its origin and what they would tell the public while facts remain uncertain."],["incident-response","Incident response","Add a fictional contractor to the visitor log. Check whether the accountability lead detects the missing person."],["training-and-exercise","Training and exercises","Activate two responsibilities at once in a tabletop. Ask the backup to delegate one and confirm the handoff."],["mental-health-trauma","Trauma support","Ask staff on each shift to locate confidential support without sharing any personal information. Test the after-hours contact path."],["emergency-planning","Emergency planning","Use fictional family records to rehearse a location change. Check that staff verify release authority before recording a handoff."],["staffing","Staffing","Remove one specialist from the exercise roster. Verify the replacement’s qualifications before assigning the role."],["accounting","Accounting","Split a sample invoice between incidents. Ask a second reviewer to reconstruct both approvals from the records."],["transport-and-med-care","Transport and medical care","Change a fictional transfer destination. Have dispatch, transport and receiving staff independently repeat the agreed destination."],["search-and-rescue","Search and rescue","Give two teams different versions of the assignment list. Check how the lead reconciles them before dispatch."],["large-event-ops","Large events","Walk through simultaneous crowd releases on a venue map. Identify who can pause a release and how both stages learn of the decision."],["mass-care","Mass care","Extend a simulated shift gap through the seven-day plan. Check rest, meal and supply coverage for every shift."],["airport-ops","Airport operations","During a gate-change exercise, compare the announcement, display and assistance desk instructions. Time the correction."],["security-assessments","Security assessments","Score both sites against the same impact criteria. Ask a second reviewer to explain why one action comes first."],["intel-and-counter-intel","Intelligence","Trace three warnings back to their original reports. Count independent sources before briefing the decision maker."]]
+function add(p,t,v,c){let e=document.createElement(t);e.textContent=v;if(c)e.className=c;p.append(e);return e}
+let f
+function render(){
+f=0
+let path=location.pathname.slice(1).replace(/\/$/,'').toLowerCase(),[k,id]=path.split('/')
+if(!['services','team'].includes(k))return
+let w=document.querySelector('#ss31')?.shadowRoot?.querySelector('#wix'),tag=w?.querySelector('#ssRoute')
+if(!w)return
+if(!w.dataset.directoryObserved){w.dataset.directoryObserved='1';new MutationObserver(sync).observe(w,{childList:true,subtree:true})}
+if(!tag||w.dataset.flow!==path||tag.dataset.detail===path)return
+let team=k==='team',rows=team?people:services,r=rows.find(t=>t[0]===id)
+if(id&&!r)return
+let d=tag.querySelector('details'),h=tag.querySelector('h2'),p=tag.querySelector('p')
+if(id&&(!h||!p||!team&&!d?.querySelector('p')))return
+tag.dataset.detail=path
+add(w,'style',`
+.ssPick{font:400 17px/1.45 "Segoe UI",Arial;color:#1e242e;margin-block:10px 20px}
+.ssPick summary{cursor:pointer;color:#164e72;min-height:44px;line-height:44px;border-block:1px solid #c3d6e2}
+.ssPick nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:1px;background:#dce7ed}
+.ssPick nav a{padding:12px;background:white;color:#174d71;display:block;text-decoration:none;min-height:44px}
+.ssPick a:hover,.ssPick a:focus-visible{background:#ecf5fa;text-decoration:underline}
+.ssPick small{display:block;font:400 15px/1.45 Georgia;color:#1e242e}
+.ssField{font:400 15px/1.45 "Segoe UI",Arial;color:#913c19;letter-spacing:.04em}
+.ssDuo{display:grid;grid-template-columns:1.35fr 1fr;gap:4%;align-items:start}
+.ssProof{padding:16px 20px;background:#f0f6f9;border-inline-start:2px solid #bd4d1d}
+.ssProof details{margin:0!important;padding:0!important;border:none!important;background:none!important}.ssProof summary{font-weight:400!important;min-height:38px}
+.ssProof a{color:#174d71!important;text-decoration:underline;font:400 16px/1.55 "Segoe UI",Arial;display:inline-flex;align-items:center;min-height:44px}
+.ssProof p{margin:4px 0 10px}
+@container(max-width:760px){.ssDuo{display:block}.ssProof{padding:12px;margin-top:12px}}
+`)
+if(!id){
+let box=add(document.createDocumentFragment(),'details','','inner ssPick')
+tag.after(box)
+add(box,'summary',team?'Find a practitioner by expertise':'Find a service by name')
+let nav=add(box,'nav','');nav.setAttribute('aria-label',team?'Practitioner directory':'Service directory')
+for(let a of [...rows].sort((a,b)=>a[1].localeCompare(b[1]))){
+ let link=add(nav,'a',a[1]);link.href='/'+k+'/'+a[0]
+ if(team)add(link,'small',a[4])
+}
+return}
+let pair=add(tag,'div','','ssDuo'),left=add(pair,'div',''),right=add(pair,'div','','ssProof')
+if(team){
+ add(left,'div','Practice focus','ssField');left.append(h);h.textContent=r[1]
+ add(right,'div','A question for your team','ssField');right.append(p);p.textContent=r[2]
+ let l=add(right,'a','Explore '+services.find(a=>a[0]===r[3])[1].toLowerCase()+' →');l.href='/services/'+r[3]
+ let nav=tag.querySelector('.ssPath');if(nav)left.append(nav)
+}else{
+ let old=tag.querySelector('.over');if(old)old.remove()
+ add(left,'div',r[1]+'  ·  Fictional exercise','ssField')
+ left.append(h,p);right.append(d);d.querySelector('p').textContent=r[2];d.open=innerWidth>=780
+ d.querySelector('summary').textContent='How to test your plan'
+}
+}
+function sync(){if(!f)f=requestAnimationFrame(render)}
+new MutationObserver(sync).observe(document.body,{childList:true,subtree:true})
+addEventListener('pageshow',sync);addEventListener('popstate',sync);sync()
+})()
+</script>
