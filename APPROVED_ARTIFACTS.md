@@ -1,8 +1,6 @@
 # Salus Solutions — Approved Artifact Register
 
-## 27 December 2026 | Wix topic navigation and exercise
-
-SALUS_WIX_TOPICS_20261227.json records the public Wix component revisions and verification scope. Retain native document and group access controls. This record does not promote the separate staff dashboard candidate.
+**27 December 2026 | Wix topic navigation and exercise** SALUS_WIX_TOPICS_20261227.json records the public Wix component revisions and verification scope. Retain native document and group access controls. This record does not promote the separate staff dashboard candidate.
 
 ## 27 December 2026 — Software release controls [SALUS-RELEASE-001]
 

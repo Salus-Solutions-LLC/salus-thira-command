@@ -4,7 +4,7 @@
 
 Wix serves the leadership exercise, twelve rotating decisions and the link from risk and compliance requirements to operational plans, training, testing and corrective action. The public sweep covered 155 routes at two widths. Four restricted paths, two transaction contexts and one obsolete profile are exceptions. Preserve the original footer, diagrams and audio.
 
-Discovery Library retains 17 topics. Existing Wix controls open three additional files and three folders from the cards without storing temporary links. Tested three file opens and the Fort Lauderdale folder at both widths. Check the native inventory before hiding any repeated list. A changed or incomplete inventory must retain a fallback.
+Discovery Library retains 17 topics. Existing Wix controls open three additional files and three folders from the cards without storing temporary links. Tested three file opens and all three folders at both widths. All five exercise times stayed on one line at 320, 390 and 1366 pixels. Check the native inventory before hiding any repeated list. A changed or incomplete inventory must retain a fallback.
 
 The SalCAPA™ candidate links the private Flywheel to the same topic, resources and discussion in both views. Test with node tests/discovery_topics.cjs. No production SalCAPA™ deployment or automated Wix post ingestion is asserted. Next verify authorized create, edit and withdrawal events with fictional contributions before enabling exchange. Keep original posts and identities in their own boards. Apply separate review before releasing derived material.
 
