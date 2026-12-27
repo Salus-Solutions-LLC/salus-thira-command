@@ -1,0 +1,44 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const copy='p,li,dd,td,blockquote,figcaption,.lead,.summary,.description,.body-copy,.situation li>div,.routes div,.feature>div>div,#review,.intro .text,.dlIntro,[data-hook="description"],[data-hook="service-description"]'
+const skip='footer,#SITE_FOOTER,#SITE_FOOTER_WRAPPER,header,nav,aside[role=navigation],h1,h2,h3,h4,h5,h6,[role=heading],[role=navigation],[role=contentinfo],a,button,[role=button],[role=link],[role=alert],[role=status],label,select,option,svg,.foot,.eyebrow,.over,.tag,.title,.btn,.button,.badge,.alert,.error,.warning,.play,.cta,.situation strong,.routes b,time,[aria-live],[contenteditable=true]'
+const roots=new Map(),mark='data-salus-ink',look=':is('+copy+'),:is('+copy+') :is(span,em,i,b,strong,small)'
+let timer
+function inspect(root){
+ if(!roots.has(root)){
+ const style=document.createElement('style')
+ style.textContent='@media screen and (forced-colors:none){['+mark+']{color:#1e242e!important}}'
+ const obs=new MutationObserver(queue)
+ obs.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']})
+ roots.set(root,style)
+ }
+ const style=roots.get(root)
+ if(!style.isConnected)(root.head||root).append(style)
+ const keep=new Set()
+ for(const el of root.querySelectorAll(look)){
+ if(el.closest(skip)||!el.getClientRects().length||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue
+ const col=getComputedStyle(el).color.match(/[\d.]+/g)?.map(Number)
+ if(!col||col[0]>142||col[1]>154||col[2]>179||col[0]>col[1]+20||col[1]>col[2]+18)continue
+ let safe=true
+ for(let a=el;a;a=a.parentElement){
+ const cs=getComputedStyle(a),bg=cs.backgroundColor.match(/[\d.]+/g)?.map(Number)
+ if(cs.backgroundImage!=='none'){safe=false;break}
+ if(bg&&(bg[3]??1)>.45){safe=bg[0]>169&&bg[1]>169&&bg[2]>169;break}
+ }
+ if(safe)keep.add(el)
+ }
+ for(const el of root.querySelectorAll('['+mark+']'))if(!keep.has(el))el.removeAttribute(mark)
+ for(const el of keep)if(!el.hasAttribute(mark))el.setAttribute(mark,'')
+}
+function run(){
+ timer=0
+ for(const r of roots.keys())if(r.host&&!r.host.isConnected)roots.delete(r)
+ inspect(document)
+ for(let el of document.querySelectorAll('#salus-public-site,#ss31,#salus-discovery'))if(el.shadowRoot)inspect(el.shadowRoot)
+}
+function queue(){if(!timer)timer=setTimeout(run,160)}
+addEventListener('pageshow',queue);addEventListener('resize',queue);addEventListener('toggle',queue,true)
+queue()
+})()
+</script>
