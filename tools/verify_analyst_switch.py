@@ -22,6 +22,7 @@ JOB_BASE = prior.IMAGE
 IMAGE = previous.REGISTRY + "717a8185dbd5e858734fc2bb3caa8caf1c502188a4b609d56bf8a8c92abb1625"
 PRIOR = APP + "--membership31350700183672"
 MARK = "analyst314"
+ACTIVE_FEED_IMAGE = IMAGE
 
 
 def identities():
@@ -83,7 +84,7 @@ def job_state(env, scope, active):
     # Validate the actual image, exact command and allowlist before comparing all invariant fields.
     old = scheduled.IMAGE, scheduled.TASK
     try:
-        scheduled.IMAGE = IMAGE if active else JOB_BASE
+        scheduled.IMAGE = ACTIVE_FEED_IMAGE if active else JOB_BASE
         scheduled.TASK = TASK if active else prior.TASK
         props = scheduled.owned(ctx, expected)
     finally:
