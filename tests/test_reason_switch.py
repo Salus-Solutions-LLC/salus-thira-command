@@ -9,6 +9,8 @@ from unittest.mock import patch
 
 with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "tools"), *sys.path]):
     import verify_reason_switch as switch
+    import restricted_signin327 as restricted
+    import verify_v3295_alert_settings as design
 
 
 class ReasonSwitch(unittest.TestCase):
@@ -385,3 +387,26 @@ class LandingAssets(unittest.TestCase):
                         switch.public_checks(promoted)
                 else:
                     switch.public_checks(promoted)
+
+
+class RestrictedLandingAccess(unittest.TestCase):
+    def test_legacy_guard_matches_pinned_identity_only_on_landing_release(self):
+        env = {
+            "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc", "SALUS_OIDC_AUTO_PROVISION": "0",
+            "SALUS_OIDC_CLIENT_AUTH_METHOD": "managed_identity", "SALUS_DB_BACKEND": "postgres",
+            "SALUS_POSTGRES_AUTH": "entra", "SALUS_WIX_LEVEL1A_TRANSFER_ENABLED": "1",
+            "SALUS_PACKAGE_SCAN_MODE": "defender", "SALUS_PACKAGE_SCANNER_ACCEPTED": "1",
+            "SALUS_SCAN_QUARANTINE_URL": "https://salcapadevb48224scan.blob.core.windows.net/",
+            "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0", restricted.SWITCH: "0"
+        }
+        pinned = {restricted.SWITCH: "1", restricted.EMAIL: "member@example.invalid", restricted.OBJECT: "fictional"}
+        with patch.dict(os.environ, SOURCE_COMMIT="prior"):
+            design.check_access_controls(env)
+            with self.assertRaises(ValueError):
+                design.check_access_controls({**env, **pinned})
+        with patch.dict(os.environ, SOURCE_COMMIT=switch.LANDING_SOURCE), patch.object(restricted, "controls", return_value=pinned):
+            allowed = {**env, **pinned}
+            design.check_access_controls(allowed)
+            for key in [*pinned, *restricted.CLOSED, "SALUS_OIDC_AUTO_PROVISION", "SALUS_PACKAGE_SCAN_MODE"]:
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    design.check_access_controls({**allowed, key: "0" if key in pinned else "1"})

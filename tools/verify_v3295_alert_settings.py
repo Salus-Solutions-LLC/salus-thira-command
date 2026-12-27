@@ -37,6 +37,25 @@ def environment(container):
     return env
 
 
+def check_access_controls(env):
+    controls = {
+        "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc", "SALUS_OIDC_AUTO_PROVISION": "0",
+        "SALUS_OIDC_CLIENT_AUTH_METHOD": "managed_identity", "SALUS_DB_BACKEND": "postgres",
+        "SALUS_POSTGRES_AUTH": "entra", "SALUS_WIX_LEVEL1A_TRANSFER_ENABLED": "1",
+        "SALUS_PACKAGE_SCAN_MODE": "defender", "SALUS_PACKAGE_SCANNER_ACCEPTED": "1",
+        "SALUS_SCAN_QUARANTINE_URL": "https://salcapadevb48224scan.blob.core.windows.net/",
+        "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0", "SALUS_CUSTOMER_OIDC_ENABLED": "0"
+    }
+    if os.environ.get("SOURCE_COMMIT") == "86cf16ab179a3cb481e5ebfce6aecf8a251332f6":
+        import restricted_signin327 as restricted
+        # Match the same pinned identity as the outer image gate. Never allow a general sign-in.
+        controls.update(restricted.controls())
+        require(all(env.get(k, "0") in ("", "0", "false") for k in restricted.CLOSED),
+                "Commerce must remain closed")
+    require(all(env.get(k) == v for k, v in controls.items()) and
+            env.get("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED", "") in ("", "0"), "screened transfer or access")
+
+
 def checked_application(app, image):
     props = app["properties"]
     cfg = props["configuration"]
@@ -67,16 +86,7 @@ def checked_application(app, image):
     scope = {"SALUS_OBSERVATION_TENANT_ID": tenant, "SALUS_OBSERVATION_REVIEWER_IDS": reviewer}
     require({k: v for k, v in env.items() if k.startswith(("SALUS_OBSERVATION_", "SALUS_WIX_OBSERVATION_"))}
             == scope, "reviewer restriction")
-    controls = {
-        "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc", "SALUS_OIDC_AUTO_PROVISION": "0",
-        "SALUS_OIDC_CLIENT_AUTH_METHOD": "managed_identity", "SALUS_DB_BACKEND": "postgres",
-        "SALUS_POSTGRES_AUTH": "entra", "SALUS_WIX_LEVEL1A_TRANSFER_ENABLED": "1",
-        "SALUS_PACKAGE_SCAN_MODE": "defender", "SALUS_PACKAGE_SCANNER_ACCEPTED": "1",
-        "SALUS_SCAN_QUARANTINE_URL": "https://salcapadevb48224scan.blob.core.windows.net/",
-        "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0", "SALUS_CUSTOMER_OIDC_ENABLED": "0"
-    }
-    require(all(env.get(k) == v for k, v in controls.items()) and
-            env.get("SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED", "") in ("", "0"), "screened transfer or access")
+    check_access_controls(env)
     container["env"].sort(key=lambda entry: entry["name"])
     template.pop("revisionSuffix", None)
     return [app["identity"], props.get("managedEnvironmentId"), cfg, template], scope
