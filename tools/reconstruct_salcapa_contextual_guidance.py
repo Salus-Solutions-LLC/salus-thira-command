@@ -10,9 +10,9 @@ ARTIFACTS = (
     (
         ROOT / "source_archives/development/salcapa-contextual-guidance.js.gz",
         ROOT / "static/salcapa-contextual-guidance.js",
-        "9fb063f5859577d1ef8abf3c4d77bc215c2bd4d90647eeb6a2806e54c220f50b",
-        "0fea03ce1fa911432cd11d21cca6f775c6ab2b4814036c97c757c0482de47ebb",
-        23414,
+        "ec983948793dcf86c5eaebd5edf9b21e5e85264fc516d1f0583c56015f6791bd",
+        "9bcd5ba9fadf5d2611c41a4f5a694cde5a4d2ebe38b36706595d61dc9b2ab662",
+        23533,
     ),
     (
         ROOT / "source_archives/development/salcapa-contextual-guidance.css.gz",

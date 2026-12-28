@@ -1,5 +1,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict'),path=require('path')
 const root=path.resolve(__dirname,'../static')
+const archived=require('node:zlib').gunzipSync(fs.readFileSync(path.resolve(root,'../source_archives/development/salcapa-contextual-guidance.js.gz')))
+assert.equal(archived.toString(),fs.readFileSync(path.join(root,'salcapa-contextual-guidance.js'),'utf8').replace(/\r\n/g,'\n'))
 ;(async()=>{
  const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'})
  try{
