@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | SalOPS™ public heading navigation
+
+Wix Manager corrected the rendered heading outline on Recovery and Sustainment, Readiness and Preparedness, Protective Operations, and Incident and Crisis Support. Wix had used 82 empty headings for spacing across those pages. Revision 7 excluded the spacers, but the browser still reported the opening sections at level three. Revision 8 exposes one primary heading per page and the three introductory sections at level two. It retains the original wording, layout, actions and indexing directives. The correction runs in the browser. The original Wix source still contains the spacer markup.
+
+All eight live views at 390 and 1366 pixels showed one primary heading, no empty headings, no unnamed links or buttons and no horizontal overflow. Visible text and 382 link instances matched the corresponding baselines. The 25 service detail pages retained their 75 descriptions and one image record each after propagation. These checks do not establish search ranking or assistive technology acceptance.
+
+The public script and 146 fixture checks are in `docs/wix/20261228/labels28-ops-r8.html` and `labels28-ops-r8.test.cjs`. Confirm the current revision before restoring the prior revision 6 script if needed. Recheck the rendered outline, keyboard navigation and service metadata after any change. Preserve all other embeds.
+
 ## 28 December 2026 UTC | Accessible resource navigation
 
 Wix Manager extended footer icon labels to eight public routes. The Mental Health Trauma resource page also had six empty keyboard stops before visible links. Each empty anchor is excluded only when the corresponding visible resource is available. The first correction fixed keyboard focus but left six unnamed links in the accessibility snapshot. Revision 6 corrected both. Visible text, destinations, form handling and access settings remain unchanged.
