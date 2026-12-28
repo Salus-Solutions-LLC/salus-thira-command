@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Review deadline verification
+
+Run 52328344413 published the v3.331 image and matched all 77 files against the frozen source. This web request preserves the initial review deadline across later reviewers. Verify the live version, restricted assignment, all four schedules and both sets of assets. Keep the separate collector unchanged. The immediate rollback is v3.330, with the prior v3.328 recovery record retained. Keep independent qualification, transfer, reuse and outcomes open until observed.
+
 ## 28 December 2026 UTC | Connected review timing
 
 SalCAPA™ v3.330 is serving from a94c1126fd4f59e45355363156d2a6dbe704799d. Web run 52239030159 completed on 28 December at 06:27 UTC. All four authorized staff views showed the same research event. Keep the separate collector unchanged and v3.328 available for rollback. Independent qualification, downstream reuse, recovery and measurable results still require live evidence.
