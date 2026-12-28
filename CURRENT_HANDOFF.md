@@ -4,7 +4,7 @@
 
 The approved opening keeps one primary action to start a free review. The original radio photograph returns to the opening. The exercise uses the dusk exterior, the optional comparison and the two direct links. Assessment options, more scenarios, the method and supporting material are available on demand. Preserve the header or utility link for reporting observations and the existing footer. No new timer, automatic playback, submission or tracking accompanies this change.
 
-The revision 3 layout replaces only Simplified homepage and visual exercises. To roll it back restore exercise-layout.html from 37f3708ac288bd3b965f7d18636f0ed1043926c7. Leave the existing player, replay and approved public media intact. Verify both homepage addresses and direct links after Wix publishes the exact file. Reuse the lesson that page length alone cannot establish message clarity. Count visible choices and verify where each one leads.
+Revision 4 uses the existing readiness section to keep additional scenarios collapsed regardless of the order in which Wix initializes the page. The section can precede the rotating content. Twelve preview views passed with the corrected selection. The layout replaces only Simplified homepage and visual exercises. To roll it back restore exercise-layout.html from 37f3708ac288bd3b965f7d18636f0ed1043926c7. Leave the existing player, replay and approved public media intact. Verify both homepage addresses and direct links after Wix publishes the exact file. Reuse the lesson that page length alone cannot establish message clarity. Count visible choices and verify where each one leads.
 
 ## 28 December 2026 UTC | Visual exercises and shorter homepage
 

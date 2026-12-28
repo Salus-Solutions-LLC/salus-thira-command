@@ -14,7 +14,7 @@ function load(file, expected) {
   return config
 }
 const [media, descriptions, scenes, panel] = load('exercise-scenes.html', '8558f5d214125c9835a2be5993f3ee7a76bbca8773792a26ff80fd9b276fd68a')
-const [services, rotations, menu, site, focusStyle] = load('exercise-layout.html', 'd02bce091d3558d4fdf60d6fb95e7ec7c29e9e1440a9e24d58f73f47d1728695')
+const [services, rotations, menu, site, focusStyle] = load('exercise-layout.html', '5ce7a37ccac2b065a0d510672801510933453360f96eb0f56ae7a30e4776a22d')
 assert.equal(new Set(media).size, 9)
 assert.equal(new Set(services).size, 25)
 assert.equal(Object.keys(rotations).length, 12)
@@ -37,3 +37,5 @@ assert.ok(focusStyle.includes('.ssSample'))
 const layout = fs.readFileSync(path.join(__dirname, 'exercise-layout.html'), 'utf8')
 for (const check of ['Will your security plan work under pressure?', '9ffddf61e21f4fea8805da156536cb21', 'Report an Observation', 'View the exercise', 'Explore more scenarios', 'Compare assessment and service options']) assert.ok(layout.includes(check))
 assert.doesNotMatch(layout, /autoplay|setInterval\(/i)
+
+assert.ok(layout.includes('section[aria-labelledby="readiness-title"]'))

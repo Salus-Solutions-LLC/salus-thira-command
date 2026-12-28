@@ -75,7 +75,7 @@ wrap.className='ssFold';t.textContent=title;wrap.append(t,...a);sec.append(wrap)
 }
 const page=sec.parentElement
 fold('Compare assessment and service options',[sec.querySelector('.routes'),page.querySelector('section.path')])
-fold('Explore more scenarios',[page.querySelector('[data-rotation]')])
+fold('Explore more scenarios',[page.querySelector('section[aria-labelledby="readiness-title"]')])
 fold('How Salus works',[sec.querySelector('#work'),hero.querySelector('.audio'),page.querySelector('#services')])
 fold('About Salus, our team and our industries',[page.querySelector('.article.inner')])
 const end=document.createElement('div'),talk=hero.querySelector('.actions .linkBtn')
