@@ -32,6 +32,12 @@ Desktop and mobile navigation reached the 25-service directory. Verify actual de
 
 Wix component revisions are header 4, opening pages 9, exercise 8 and navigation 3. Restore their prior versions 2, 8, 7 and 2 respectively for rollback. Remove only the new single-path team redirect if needed. This source record does not activate a SalCAPA release.
 
+## 28 December 2026 UTC | Public Discovery Library topic previews
+
+Wix topic index revision 11 is live. Preserve revision 10 for rollback. See docs/wix/20261228/topic-index.html. All 17 topic titles match the SalCAPA catalog. Six entries have summaries. For the other 11 cards show the existing discussion question, keeping the question on the detail page and avoiding an empty summary paragraph. No permission, membership, moderation or private content change.
+
+All 17 cards at 320, 390 and 1366 pixels had meaningful preview text and the intended topic link. Across 17 details at 390 and 1366, compare titles, questions, available summaries, return controls and 51 document, video and discussion destinations per layout. The settled retest passed both widths after one mobile page initially showed its question before its links. Match nonempty values explicitly. A blank string matches every string. Recheck after rendering before attributing a missing destination to the catalog. Destination matching does not establish file access, discussion access or automated feedback.
+
 ## 27 December 2026 | Wix fictional scenes and disclosure
 
 Wix revision 2 of the fictional scenes component uses 16 original generated images on 44 public addresses. Both home addresses retain the storm image. The component places the notice in the existing footer and removes the homepage photo caption. Keep the team imagery unchanged. No change to access, customer records, intake or payment. The standalone source in docs/wix/20261227/film.html records the live media references. Disable this component and reload to restore prior rendering.
