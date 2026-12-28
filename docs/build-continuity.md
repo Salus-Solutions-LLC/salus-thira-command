@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 27 December 2026 22:03 CST
-current_frozen_release: v3.329
-current_frozen_commit: 541deb0062f7b2b03d7d6573e07e42d29051203a
+last_verified_at: 28 December 2026 05:08 CST
+current_frozen_release: v3.330
+current_frozen_commit: a94c1126fd4f59e45355363156d2a6dbe704799d
 active_development_branch: development/salcapa-platform
-current_development_head: 2f5d65a3397966c25da181de6b8cc6f7a22bae86
+current_development_head: 30cfa4654b24658bc583c43d5693bc4364b750ab
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3330_connected_review
-last_completed_increment: v3329_quality_index
-candidate_release: v3.330
-validation_pr: 1767
-validation_branch: candidate/kd-four-functions-28dec
-validation_base: release/v3.329
+active_increment: v3331_connected_review_target
+last_completed_increment: v3330_web_activation
+candidate_release: v3.331
+validation_pr: pending
+validation_branch: candidate/kd-review-clock-28dec
+validation_base: release/v3.330
 validation_head: pending
-validation_gate_state: repair_validation_pending
-failed_workflows: salus_package_rollout
-first_root_failing_gate: ci_demo_deployment_continuity_smoke
-root_cause: missing_prior_frozen_release_hold
+validation_gate_state: local_verified_github_pending
+failed_workflows: none
+first_root_failing_gate: none
+root_cause: later_activity_displayed_as_original_deadline
 repair_head: none
-repair_summary: preserve_guarded_reader_and_held_v3329_in_combined_candidate
-genuine_blockers: v3329_held_for_combined_validation_cost_and_live_acceptance
-next_authorized_step: verify_checks_and_cost
-deployed_demo_release: v3.328
-deployed_demo_state: v3328_serving
+repair_summary: keep_first_review_target_separate_from_latest_action_and_original_task
+genuine_blockers: validation_and_release_evidence_pending
+next_authorized_step: validate_candidate_and_check_for_compatible_work_before_publication
+deployed_demo_release: v3.330
+deployed_demo_state: v3330_web_serving_live_journey_pending
 ---
 
 
 # SalCAPA build continuity
+
+## 28 December 2026 | Connected review timing
+
+Keep the first review target visible across interruptions, revisions and later actions. The original task deadline at acceptance remains controlling. Reproduce with fictional timestamps and verify the four review views at small and large widths. Preserve stored events and existing access rules. This candidate has no image or deployment.
 
 ## 27 December 2026 — Connected review
 

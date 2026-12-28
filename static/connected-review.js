@@ -51,9 +51,12 @@ window.SalusConnectedReview = function (container, row, active, fmt, destination
       (x.decision?'<p>'+escape(x.decision)+'</p>':'')+
       (x.evidence?'<p>'+escape(x.evidence)+'</p>':'')+
       (x.before!=null?'<p>'+Number(x.before)+' s → '+Number(x.after)+' s · '+(x.after===x.before?"unchanged":Math.abs(x.after-x.before)+(x.after<x.before?" s faster":" s slower"))+'</p>':'')+'</li>').join("");
-    const last=data.history.at(-1);
+    const first=data.history[0], last=data.history.at(-1);
     let html=header+status+'<h4>'+escape(data.question)+'</h4><p>Review status · <strong>'+escape(stage)+'</strong></p>';
-    if(last)html+='<p>Reviewer #'+Number(last.owner)+' · Due '+escape(fmt(last.due))+'</p>';
+    // Events are in ledger order. A later event's follow-up time cannot extend the task.
+    if(first)html+='<p>Original review target · '+escape(fmt(first.due))+
+      '<br>Latest action by reviewer #'+Number(last.owner)+'</p>'+
+      '<p>Use the task deadline recorded at acceptance. It may be earlier.</p>';
     if(stage==="interrupted")html+='<p>Check library coverage and access, then run research again.</p>';
     if(["conflict","suspended","revision changed","withdraw"].includes(stage))
       html+='<p>Reuse stopped. Check affected decisions and correct or withdraw the guidance before a fresh review.</p>';
