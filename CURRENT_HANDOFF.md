@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Service search descriptions and footer links
+
+Wix Manager verified two footer links on each of 25 public service pages at 390 and 1366 pixels. All 100 links had the expected accessible names, keyboard focus and destinations. The revision 4 script and 24 fixture checks are in `docs/wix/20261228/labels28-services.html` and `labels28-services.test.cjs`.
+
+The original search and social descriptions were absent. The Services collection now has a separate plain text summary for each page. See `docs/wix/20261228/service-descriptions.json` for the public wording, final tags and recovery steps. Wix initially emitted its image schema twice. Removing the redundant template entry restored one image record per page. All 75 descriptions matched their respective summaries. All 25 public pages preserved their text fingerprints, titles, canonical URLs, indexing directives and structured data types. A follow-up browser check covered Insider Threat, Mass Care and Crisis Communications at both widths.
+
+Require nonempty descriptions and check rendered tag counts after propagation. Keep provider selection and customer outcomes open until independently measured. No access, commerce or SalCAPA™ release change.
+
 ## 28 December 2026 UTC | Connected review preflight correction
 
 Activation #1770 merged at a270f93a1f82111e56d7f29cac8f91d43e884c02. Run 52233756382 stopped before any switch. The outer check recognized the existing restricted sign-in, but an inherited verifier still expected the earlier policy for the new source. Reproduced on the exact activation manifest. For the new request require the same restricted assignment on both frozen versions, keep registration and commerce closed and verify all four schedules. No identity, worker, image or rollback change. Do not rerun the failed workflow. Check the new request once on the verified parent, append the outcome to its review and confirm all four signed-in workspaces independently.
