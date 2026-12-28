@@ -8,6 +8,14 @@ All eight live views at 390 and 1366 pixels showed one primary heading, no empty
 
 The public script and 146 fixture checks are in `docs/wix/20261228/labels28-ops-r8.html` and `labels28-ops-r8.test.cjs`. Confirm the current revision before restoring the prior revision 6 script if needed. Recheck the rendered outline, keyboard navigation and service metadata after any change. Preserve all other embeds.
 
+## 28 December 2026 UTC | Legal and Search navigation
+
+Wix Manager published revision 11 of the existing accessibility script. The Legal page now presents its notice title as a section under Legal. Search retains the Wix search component as the main heading. The script labels the two existing footer icons on both pages. It leaves the displayed text, terms, search behavior, original footer and destinations intact. The correction runs in the browser. The original page sources still contain two first-level headings each.
+
+At 390 and 1366 pixels, the isolated component comparison preserved heading and icon geometry. All four live views then showed one primary heading, two named footer icons and no horizontal overflow. Each of the 12 search thumbnails at each width was excluded from keyboard navigation and paired with a visible title link to the same destination. Preserve those pairs. Search retained its indexing exclusion. After propagation, 25 service pages retained 75 descriptions and their original metadata.
+
+Run `node docs/wix/20261228/labels28-outline-r11.test.cjs` for 219 cases. Compare the current Wix code with `labels28-outline-r11.html` after normalizing line endings. Revision 10 is the rollback reference for this change. Verify the rendered headings again after any search widget change and preserve the original legal wording.
+
 ## 28 December 2026 UTC | Public resource links
 
 Wix Manager published revision 9 of the existing accessibility script for [Mental Health Trauma](https://www.salus.solutions/mental-health-trauma). The browser now uses HTTPS for Psychology Today, Ready.gov and the Red Cross. It removes the trailing space from the American Psychological Association address. The former course address led to a general training catalog, so the link names that destination and makes clear that course availability is unconfirmed. The four updated links suppress the referring address. The 988 link and three other resource destinations stayed unchanged.
