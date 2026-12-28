@@ -1,0 +1,190 @@
+<script>
+(function(){
+  'use strict';
+  if (!['www.salus.solutions','salus.solutions'].includes(location.hostname)) return;
+  const bundle = window.SSPublic20261217a ||= {};
+  if (bundle.render) { bundle.render(); return; }
+  const pages = {'/':['home','c1dmp'],'/salops':['ops','ii0g9'],'/protection-advisor':['advisor','hpfkc']};
+  let active, last;
+  function remove(){
+    if(active){
+      active.shadowRoot.querySelectorAll('audio').forEach(el=>el.pause());
+      active.remove();
+      active = null;
+    }
+  }
+  function section(){
+    if(!active) return;
+    if(location.hash==='#services'||location.hash==='#approach'){
+      const el=active.shadowRoot.querySelector(location.hash);
+      if(el) el.scrollIntoView({block:'start'});
+    }
+  }
+  function display(){
+    const route=location.pathname.replace(/\/$/,'')||'/';
+    const page=pages[route];
+    if(!page || new URLSearchParams(location.search).get('view')==='full' ||
+      (location.hash && !(route==='/' && ['#services','#approach','#home'].includes(location.hash)))){
+      remove();return;
+    }
+    const [id,pageId]=page;
+    const nativeSite=document.querySelector('body > #SITE_CONTAINER');
+    const master=nativeSite?.querySelector('#masterPage');
+    if(!master?.querySelector('#SITE_PAGES_TRANSITION_GROUP > #'+pageId) ||
+       !master.querySelector('#SITE_HEADER') || !master.querySelector('#SITE_FOOTER')){
+      remove();return;
+    }
+    if(active?.isConnected && active.dataset.page===id) {
+      if(last!==location.href){last=location.href;section()}
+      return;
+    }
+    remove();
+    if(!['css','logo','head','foot',id,'article','graphic'].every(k=>bundle[k])) return;
+    if(!CSS.supports('container-type','inline-size') || !CSS.supports('selector(:has(*))')) return;
+    const host=document.createElement('div');
+    host.id='salus-public-site';
+    host.dataset.page=id;
+    const root=host.attachShadow({mode:'open'});
+    const logo = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(bundle.logo);
+    const heading=bundle.head.replace('%LOGO%',()=>logo);
+    const article=id==='home'?bundle.article.replace('%PROCESS%',()=>bundle.graphic):'';
+    root.innerHTML='<style>'+bundle.css+'</style><div id="wix">'+heading+'<main>'+bundle[id]+article+'</main>'+bundle.foot+'</div>';
+    const artStyle=document.createElement('style');
+    artStyle.textContent='.audio .portrait{width:50px;height:50px;object-fit:cover;border-radius:4px}.audio audio{flex:1 1 160px;min-width:0}.audio{flex-wrap:wrap}.footbase a.recorded{display:flex;gap:12px;align-items:center;min-height:44px}.footbase a.recorded svg{width:70px;height:auto}.foot{background:#1e242e;color:#fff}.foot a{color:#fff}.footnav{border-bottom-color:#536277}.foot a:focus-visible{outline-color:#ffb28d}.mediaMark{margin-bottom:8px;display:block;filter:invert(1);mix-blend-mode:screen}.footbase img{object-fit:contain}.process12 .graphic{margin:20px 0 36px}.process12 p{color:#34495a;max-width:820px;font-size:18px}.process12 svg{min-width:790px}.process12 h2{margin-bottom:12px}.process12{padding:42px 0 0}.process12 .graphic:focus-visible{outline:3px solid #427799}.process12 .graphic figcaption{margin-top:12px}@container site (max-width:680px){.audio audio{flex-basis:100%}.process12{padding-top:24px}}';
+    root.append(artStyle);
+    function picture(url,w,h,alt){
+      const img=document.createElement('img');
+      img.src='https://static.wixstatic.com/media/'+url;
+      img.alt=alt;
+      img.width=w;
+      img.height=h;
+      return img;
+    }
+    const portrait=picture('11062b_8a98079c2b884d719a5269ac473acd8b~mv2.jpg/v1/fill/w_140,h_140,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/11062b_8a98079c2b884d719a5269ac473acd8b~mv2.jpg',50,50,'');
+    portrait.className='portrait';
+    root.querySelector('.audio').prepend(portrait);
+    const brand=picture('9d89df_93f7e56f6aea450d87dc0f8e75ca9729~mv2.png',38,38,'');
+    brand.className='mediaMark';
+    root.querySelector('.footbase > div').prepend(brand);
+    const channel=root.querySelector('footer a[href*="youtube.com"]');
+    channel.textContent='Watch Salus videos ↗';
+    channel.classList.add('recorded');
+    channel.prepend(picture('11062b_5f4e45b417034e48a0422fb4d97c4c2c~mv2.png',36,36,''));
+    const podcasts=root.querySelector('footer a[href*="compliancepodcastnetwork.net"]');
+    podcasts.textContent='Listen to Salus podcasts ↗';
+    podcasts.classList.add('recorded');
+    function artwork(selector,label){
+      const original=master.querySelector(selector);
+      if(!original)return;
+      const copy=original.cloneNode(true);
+      if([...copy.querySelectorAll('*')].some(e=>!['g','defs','clipPath','path','text','stop','linearGradient','tspan'].includes(e.localName)))return;
+      for(const el of [copy,...copy.querySelectorAll('*')]){
+        for(const a of [...el.attributes]){
+          if(/^on|href|^style$/i.test(a.name)||/url[(][^#]/i.test(a.value))el.removeAttribute(a.name);
+        }
+      }
+      copy.removeAttribute('width');copy.removeAttribute('height');
+      copy.setAttribute('role','img');copy.setAttribute('aria-label',label);
+      copy.setAttribute('preserveAspectRatio','xMidYMid meet');
+      copy.removeAttribute('aria-hidden');
+      return copy;
+    }
+    const network=artwork('footer svg[viewBox="0 0 806 413"]','Compliance Podcast Network');
+    if(network)podcasts.prepend(network);
+    const profile=root.querySelector('footer a[href="https://www.linkedin.com/company/salus-solutions-emergency-management/"]');
+    const linkedin=artwork('footer #comp-msw5o8x6 svg[viewBox="0 0 441 432"]','LinkedIn');
+    if(profile && linkedin && !profile.querySelector('svg')){
+      linkedin.setAttribute('aria-hidden','true');
+      linkedin.style.cssText='width:36px;height:36px;flex:0 0 36px';
+      profile.classList.add('recorded');
+      profile.textContent='Follow Salus on LinkedIn ↗';
+      profile.prepend(linkedin);
+    }
+    if(id==='ops'){
+      const diagram=artwork('main svg[viewBox="0 0 3960 2308"]','SalCAPA coordinates intelligence, assessment, decisions, operational support and results for Protected Members.');
+      if(diagram){
+        const area=document.createElement('section');
+        area.className='inner process12';
+        area.innerHTML='<h2>How SalOPS™ fits into SalCAPA™</h2><p>SalCAPA™ is your dashboard. SalINTEL™ evaluates information, SalTHIRA™ helps you set priorities, and SalOPS™ coordinates approved work. Open the Common Operating Picture in SalOPS™ to follow an operation.</p><figure class="graphic" tabindex="0" aria-label="Salus operating process"><figcaption>Follow the path from information to action and back to review. On smaller screens, scroll across the diagram.</figcaption></figure>';
+        area.querySelector('figure').prepend(diagram);
+        root.querySelector('.short').before(area);
+      }
+    }
+
+const find=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s))
+const responses=[
+['Plan the arrival before the event','Who is arriving, where will they enter, and what happens if the route changes? SalOPS™ helps coordinate the venue, transportation and protective team.','#ops','Explore protective operations'],
+['Find out what has changed','SalINTEL™ checks the available evidence, compares differing accounts and identifies what could affect your people or operations.','https://www.salus.solutions/salintel','Explore protective intelligence'],
+['Identify what must keep working','SalTHIRA™ identifies threats and hazards, assesses the consequences for your people and operations, and shows where a gap in readiness could do the most harm. SalCAPA™ tracks your decisions and results.','https://www.salus.solutions/salthira','Explore risk and capability assessment'],
+['Test a real decision','If the person in charge is unavailable, who can act? Practice a handoff, find where it breaks down and repeat the exercise after making changes.','#ops','Explore training and exercises']]
+responses.splice(1,0,responses.shift());responses.unshift(['Choose a starting point','If you’re unsure where to begin, try Protection Advisor. If you already know what you need, speak directly with Salus. Protected Members sign in to the SalCAPA™ dashboard for all their work.','#services','See how Salus can help'])
+function choose(i){const [t,p,h,l]=responses[i];find('#focusTitle').textContent=t;find('#focusCopy').textContent=p;let a=find('#focusLink');a.href=h==='#ops'?'/salops':h;a.textContent=l+' →';a.target=h.startsWith('#')?'_self':'_blank';a.rel='noopener noreferrer';all('[data-need]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.need===i)))}
+const probes=['Who else can authorize a protective action if your usual decision maker is unavailable?','How would guests and responders learn that an entrance has moved?','Which services need to resume first after an outage, and how soon?','How would you reach staff if the usual communication channel went down?']
+function probe(){find('#probe').textContent=probes[Number(find('input[name=sample]:checked').value)]}
+all('input[name=sample]').forEach(r=>r.onchange=probe);if(find('#probe'))probe()
+all('[data-need]').forEach(b=>b.onclick=()=>choose(+b.dataset.need));if(find('#focusTitle'))choose(0)
+const menu=find('#allnav'),search=find('.menu input')
+function closeMenu(){menu.hidden=true;find('.more').setAttribute('aria-expanded','false')}
+find('.more').onclick=()=>{if(!menu.hidden){closeMenu();return}menu.hidden=false;find('.more').setAttribute('aria-expanded','true');search.value='';search.oninput();search.focus()}
+search.oninput=()=>{let k=0;all('.menuLinks a').forEach(a=>{a.hidden=!a.textContent.toLowerCase().includes(search.value.toLowerCase());if(!a.hidden)k++});find('#noresult').hidden=k>0}
+root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){closeMenu();find('.more').focus()}})
+root.addEventListener('click',e=>{if(e.target.closest('a')||!e.target.closest('header'))closeMenu()})
+
+    for(const link of all('.topnav a')){
+      if(link.getAttribute('href')===route)link.setAttribute('aria-current','page');
+    }
+    root.addEventListener('click',e=>{
+      const a=e.target.closest('a');
+      if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0) return;
+      if(a.pathname==='/'&&route==='/'&&['#services','#approach'].includes(a.hash)){
+        e.preventDefault();
+        if(location.hash!==a.hash)location.hash=a.hash;
+        section();
+      }
+    });
+    const style=document.createElement('style');
+    const scope='#salus-public-site + #SITE_CONTAINER #masterPage:has(#SITE_PAGES_TRANSITION_GROUP > #'+pageId+')';
+    style.textContent=scope+' { display:block!important; min-height:0!important; height:auto!important }'+
+      scope+' > :is(#SITE_HEADER,#PAGES_CONTAINER,#SITE_FOOTER){display:none!important}'+
+      'body:has(> #salus-public-site) { min-width:0!important; margin:0!important; }'+
+      'body:has(> #salus-public-site) #SITE_CONTAINER :is(#site-root,#main_MF){min-height:0!important;height:auto!important}'+
+      '#salus-public-site + #SITE_CONTAINER #pageBackground_'+pageId+'{display:none!important}'+
+      '#salus-public-site + #SITE_CONTAINER :is(#site-root,#masterPage,#pinnedBottomRight,#soapAfterPagesContainer){min-width:0!important;width:100%!important;max-width:100%!important}'+
+      '#salus-public-site + #SITE_CONTAINER{min-width:0!important;min-height:0!important;height:auto!important;width:100%!important}';
+    host.append(style);
+    if(!root.querySelector('h1')||!root.querySelector('audio')||!root.querySelector('.more')) return;
+    nativeSite.before(host);
+    if(!root.querySelector('#wix').getBoundingClientRect().height ||
+       getComputedStyle(master.querySelector('#SITE_HEADER')).display!=='none'){
+      host.remove();return;
+    }
+    active=host;
+    last=location.href;
+    section();
+    requestAnimationFrame(section);
+  }
+  function render(){
+    try{display()}catch(e){remove()}
+  }
+  bundle.render=render;
+  let routeKey=location.href;
+  function watch(){
+    if(routeKey!==location.href){routeKey=location.href;render()}
+  }
+  window.addEventListener('hashchange',watch);
+  window.addEventListener('popstate',watch);
+  window.addEventListener('pageshow',render);
+  function start(){
+    render();
+    const site=document.getElementById('SITE_CONTAINER');
+    if(site)new MutationObserver(records=>{
+      if(records.some(r=>r.target.id==='SITE_PAGES_TRANSITION_GROUP'||r.target.id==='masterPage'||r.target===site||r.target.id==='SITE_PAGES'))render();
+      else watch();
+    }).observe(site,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+  window.addEventListener('load',render,{once:true});
+})();
+
+</script>

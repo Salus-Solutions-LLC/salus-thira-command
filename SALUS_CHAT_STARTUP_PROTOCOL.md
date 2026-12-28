@@ -415,6 +415,10 @@ For every future Salus assessment, read the current registered Salus 24 Hour Ass
 Apply SALUS-ASSESSMENT-STARTUP-BUNDLE-001 in `SALUS_PROGRAM_CHARTER.md` for every future Salus assessment after its governed promotion. Use activated bundle 1.3 and its required registered Salus 24 Hour Assessment Guide v1.0 unless a later controlled successor has separately completed approval/promotion/activation. Preserve actual guide-reading evidence, the original 24-hour clock, prerequisite/source/quality controls and all human release and reader holds. Bundle 1.3 is already promoted by PR #1350 and locally active; this explicit Charter crosswalk does not require regeneration or reactivation. One integrated SalCAPA client report is delivered; SalINTEL, SalTHIRA and SalOPS remain internal analytical records.
 
 
+## Knowledge reuse and feedback [SALUS-KD-LINK-001]
+
+At startup, identify the decision and topic. Consult relevant authorized Knowledge Library work and check linked OSINT Library evidence, Discovery Library discussions and Flywheel outcomes. Record versions, evidence used or rejected, relevant lessons, contrary findings and unavailable coverage in the existing task. Confirm any required corpus receipt independently. At closeout, link reusable findings, unanswered questions and corrections to affected work. Verify later use and outcome before claiming improvement. Apply the [connected review](SALUS_EXPERIENCE_QUALITY.md#connected-knowledge-review) and existing holds. Keep restricted evidence private.
+
 ## Knowledge & Discovery pause and automatic learning [SALUS-KD-AUTO-LEARN-001]
 
 **Verify every weekly run [SALUS-LIBRARY-VERIFY-001].** Check that the existing 09:00 Central search and 11:00 Monday verifier are active and point to the intended chat. Match the scheduled week to the last verified checkpoint and actual search evidence. Check every required discipline and jurisdiction, read back merged additions and total, and verify delivery of outstanding gaps and next steps to Marc. Flag missed runs and unverified results. Preserve recurring verification after pending checks and keep unrelated holds in force.
