@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Public resource links
+
+Wix Manager published revision 9 of the existing accessibility script for [Mental Health Trauma](https://www.salus.solutions/mental-health-trauma). The browser now uses HTTPS for Psychology Today, Ready.gov and the Red Cross. It removes the trailing space from the American Psychological Association address. The former course address led to a general training catalog, so the link names that destination and makes clear that course availability is unconfirmed. The four updated links suppress the referring address. The 988 link and three other resource destinations stayed unchanged.
+
+After propagation, both 390 and 1366 pixel views showed eight keyboard-accessible HTTPS resources, six empty remnants excluded from navigation, no unnamed links and no horizontal overflow. Tab moved from the catalog to the Ready.gov PDF link in both views. The page title and canonical address were preserved. All 25 service pages retained their 75 descriptions. The Wix readback matched the published script and the other 24 embed revisions stayed unchanged.
+
+Run `node docs/wix/20261228/labels28-links-r9.test.cjs` for 174 offline cases. Compare `labels28-links-r9.html` in the same directory with the current embed after normalizing line endings. Keep revision 8 for rollback. The original Wix rich text still needs the same corrections for visitors without scripts. Wix Manager should verify the native version before removing the browser correction. Retest the destination and its purpose after a redirect. An HTTP success code alone cannot confirm that a course is still offered.
+
 ## 28 December 2026 UTC | SalOPS™ public heading navigation
 
 Wix Manager corrected the rendered heading outline on Recovery and Sustainment, Readiness and Preparedness, Protective Operations, and Incident and Crisis Support. Wix had used 82 empty headings for spacing across those pages. Revision 7 excluded the spacers, but the browser still reported the opening sections at level three. Revision 8 exposes one primary heading per page and the three introductory sections at level two. It retains the original wording, layout, actions and indexing directives. The correction runs in the browser. The original Wix source still contains the spacer markup.
