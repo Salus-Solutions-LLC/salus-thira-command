@@ -336,6 +336,66 @@ class WorkflowAssets(unittest.TestCase):
                     switch.public_checks(promoted)
 
 
+class ConnectedAssets(unittest.TestCase):
+    def test_connected_review_and_map_on_both_releases(self):
+        import json
+        for promoted, fault in [(False, None), (False, "cache"), (True, None), (True, "missing"),
+                                (True, "bytes"), (True, "land"), (True, "cache")]:
+            version = "3.330" if promoted else "3.328"
+            assets = {"app.js": version, "board-alert.js": "3", "observation-alert.js": "3",
+                      "observation-alert.css": "2", "discovery-manager.css": "boards2",
+                      "discovery-manager.js": "boards6",
+                      "level1a-member.js": "3.305", "level1a-staff.js": "3.305",
+                      "public-feeds.js": "geo1",
+                      "public-feeds.css": "3.307", "role-home.js": "3.307-cop1",
+                      "work-contacts.js": "3.309", "work-contacts.css": "3.306"}
+            assets.update({"cop-geography.js": "geo2", "cop-geography.css": "geo1",
+                               "cop-public-maps.js": "geo1"})
+            assets["role-home.css"] = "3.292"
+            for asset in ("role-home.js", "role-home.css", "level1a-member.js", "observation-alert.js"):
+                assets[asset] = version
+            if promoted:
+                assets.update({"app.js": "quality2", "role-home.js": "quality1", "role-home.css": "3.329",
+                               "level1a-member.js": "3.328", "observation-alert.js": "3.328",
+                               "quality-index.js": "quality2", "quality-index.css": "", "readability.css": "3.329",
+                               "discovery-manager.js": "3.330", "discovery-manager.css": "3.330",
+                               "public-feeds.js": "3.330", "connected-review.js": "3.330",
+                               "salcapa-knowledge-status.js": "3.330"})
+            if fault == "missing":
+                del assets["connected-review.js"]
+            if fault == "cache":
+                assets["role-home.js"] = "old"
+            root = "".join(f'"/static/{key}?v={value}"' for key, value in assets.items()).replace('?v="', '"').encode() + b'"/static/guidance.js"'
+
+            def read(path, status=200):
+                if path.startswith("/static/"):
+                    if fault == "land" and path == "/static/cop-land.svg":
+                        return b"wrong map"
+                    if fault == "bytes" and path.startswith("/static/connected-review.js?"):
+                        return b"unexpected"
+                    return b"expected"
+                if path in ("/", "/?view=board-requests"):
+                    return root
+                if path == "/api/system/mode":
+                    return json.dumps(dict(version=version, auth_mode="oidc", restore_enabled=False,
+                                           level1a_purchase_available=False, customer_signin_available=True, level1a_draft_available=False, oidc_configured=True)).encode()
+                if path == "/health/ready":
+                    return b'{"ready":true}'
+                if path == "/protection-advisor/embed":
+                    return b'id="privateDecisionCheck" id="decisionAfterReview"'
+                self.assertIn(status, (401, 404, 405))
+
+            with self.subTest(promoted=promoted, fault=fault), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
+                    patch.object(switch, "MAP_SWITCH", True), \
+                    patch.object(switch, "TRIAGE_SWITCH", True), patch.object(switch, "public_reader", return_value=read), \
+                    patch.object(Path, "read_bytes", return_value=b"expected"):
+                if fault:
+                    with self.assertRaises(ValueError):
+                        switch.public_checks(promoted)
+                else:
+                    switch.public_checks(promoted)
+
+
 class LandingAssets(unittest.TestCase):
     def test_landing_and_map_on_both_releases(self):
         import json
