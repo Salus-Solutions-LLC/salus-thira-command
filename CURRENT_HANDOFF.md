@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Accessible resource navigation
+
+Wix Manager extended footer icon labels to eight public routes. The Mental Health Trauma resource page also had six empty keyboard stops before visible links. Each empty anchor is excluded only when the corresponding visible resource is available. The first correction fixed keyboard focus but left six unnamed links in the accessibility snapshot. Revision 6 corrected both. Visible text, destinations, form handling and access settings remain unchanged.
+
+The published script and 76 passing fixtures are in `docs/wix/20261228/labels28-resources-r6.html` and `labels28-resources-r6.test.cjs`. All eight routes served the final script. All 16 browser checks at 390 and 1366 pixels found both footer labels, no unnamed links or buttons, and no horizontal overflow. Tab reached the next visible resource at both widths. Multiple primary headings on four SalOPS™ pages remain open. Check the active script and revision before any rollback to the archived service-only correction. Retest keyboard navigation and accessibility names separately.
+
 ## 28 December 2026 UTC | Service search descriptions and footer links
 
 Wix Manager verified two footer links on each of 25 public service pages at 390 and 1366 pixels. All 100 links had the expected accessible names, keyboard focus and destinations. The revision 4 script and 24 fixture checks are in `docs/wix/20261228/labels28-services.html` and `labels28-services.test.cjs`.
