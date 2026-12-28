@@ -499,3 +499,7 @@ Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revisio
 ## 28 December 2026 UTC — Experience and quality [SALUS-QUALITY-001]
 
 Marc approved all 35 lenses, customer journey, mystery shopping, acceptance measures, review cadence, corrective controls and Quality Index. The Charter and SALUS_EXPERIENCE_QUALITY.md govern on promotion. Adoption does not certify implementation.
+
+## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
+
+Marc requires SEO and related discovery optimization at every review across Salus. Apply SALUS-SEO-001 to initial results, sitelinks, business listings and AI interpretation.

@@ -686,3 +686,7 @@ Record the merge and activation readback before declaring the switch complete. S
 ## 28 December 2026 UTC — Experience and quality [SALUS-QUALITY-001]
 
 Apply SALUS_EXPERIENCE_QUALITY.md across Salus. Initial review underway. Verify the dashboard and recurring coverage independently. Preserve the existing Wix journey, v3.328, rollback and active watches. Do not infer payment, receipt or delivery from rehearsal. Use rendered headings and actual navigation outcomes to verify design corrections.
+
+## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
+
+The 35-lens requirement merged in #1759. Apply SALUS-SEO-001 at every review. Wix navigation revision 4 improved accessible headings across 12 pages. All 24 desktop and mobile checks found one top-level heading after propagation. Preserve revision 3 for rollback. Review Google listings and AI output separately from the site's own metadata.

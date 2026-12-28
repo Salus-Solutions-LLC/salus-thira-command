@@ -437,3 +437,7 @@ Record material user corrections, successes and proposed improvements as task-bo
 ## Experience and quality [SALUS-QUALITY-001]
 
 Read SALUS_EXPERIENCE_QUALITY.md. Identify applicable lenses, owner, risks, original clock, evidence needs and reused lessons. At handoff carry open findings and the next due review. Verify fixes, adverse cases and actual release outcomes before closure.
+
+## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
+
+At each review apply SALUS-SEO-001. Check discoverability, identity, evidence and private exclusions. Record improvements, verification, limits and follow-up.

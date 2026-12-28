@@ -87,7 +87,23 @@ if(key==='services'||key==='industries'){
 }
 
 }
-function sync(){if(!frame)frame=requestAnimationFrame(run)}
+
+const names={'services':'Salus services','industries':'Industries','healthcare-ems':'Healthcare, EMS and public health','hospitality-events':'Hospitality and events','aviation-transportation-logistics':'Aviation, transportation and logistics','education-community':'Education, faith and community','critical-infrastructure-energy':'Critical infrastructure and energy','government-public-saftey':'Government and public safety',salintel:'SalINTEL™',salthira:'SalTHIRA™',salcapa:'SalCAPA™',salops:'SalOPS™'};
+function align(){
+const path=location.pathname.replace(/^\/|\/$/g,'');if(!Object.hasOwn(names,path))return;
+const root=document.querySelector('#salus-public-site,#ss31')?.shadowRoot;
+const box=root?.querySelector('#wix');if(!box||box.dataset.flow!==path)return;
+const title=box.querySelector('#ssRoute .title,[aria-label="Practice scenario"] h2,#ssRoute h2');
+if(!title||!title.getClientRects().length||!title.textContent.trim()||box.querySelector('h1'))return;
+title.setAttribute('role','heading');title.setAttribute('aria-level','1');
+title.setAttribute('aria-label',names[path]+' — '+title.textContent.trim());
+for(const h of document.querySelectorAll('main h1')){
+ if(!h.textContent.replace(/[\s\u200b]/g,'')){h.setAttribute('role','presentation');continue}
+ if(/^(Industries|SalOPS|SalTHIRA|SalCAPA|SalINTEL)/i.test(h.textContent.trim()))h.setAttribute('aria-level','2');
+}
+}
+function sync(){if(!frame)frame=requestAnimationFrame(()=>{run();align()})}
+addEventListener('resize',sync);
 new MutationObserver(sync).observe(document.body,{subtree:true,childList:true});addEventListener('pageshow',sync);addEventListener('popstate',sync);sync()
 })();
 </script>
