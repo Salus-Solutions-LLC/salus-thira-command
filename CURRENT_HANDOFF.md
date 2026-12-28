@@ -12,6 +12,14 @@ The v3.331 source at 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15 preserves the firs
 
 A simulated interruption and a later reviewer exposed the misleading time. Include a handoff across dates and revisions in future reviews. All four views passed at 320, 390 and 1366 pixels in the fixture. Check the serving version and permitted view after any deployment. Keep contributor permissions, independent review and the separate collection hold in effect.
 
+## 28 December 2026 UTC | Team profiles and service detail
+
+The approved design applies to the whole page, including directory cards, native content and every detail template. During the current experience review a reader found that a redesigned opening still led to the earlier biography layout. The Wix practitioner and service component is live at revision 4. Its source and regression checks are in `docs/wix/20261228/profiles.html` and `profiles.test.cjs`. Disable that component alone to return to the prior layout. Wix still owns the text, approved images, links and records. No profile data is copied into this repository.
+
+The review covered 19 biographies and 25 services at 390 and 1366 pixels. All 88 rendered checks passed after delayed images loaded. The checks covered name or title, image placement and load, story width and length, return link, footer disclosure and horizontal fit. Directory cards were visually checked at both widths. A separate response check found the exact component, existing media components, title and canonical link on 81 public routes. This does not establish visual or functional acceptance of all other pages or restricted workflows.
+
+For SAL-D155 and SALUS-QUALITY-001, verify native content below the opening, including the end of the page. Check the actual viewport and inspect rendered examples after the CMS loads. The first pass exposed text behind a background and a mobile grid override. Continue full-page checks during development and before and after publication. Keep the existing review clock and protect portrait choices, original audio, graphics and footer.
+
 ## 28 December 2026 UTC | SalOPS™ public heading navigation
 
 Wix Manager corrected the rendered heading outline on Recovery and Sustainment, Readiness and Preparedness, Protective Operations, and Incident and Crisis Support. Wix had used 82 empty headings for spacing across those pages. Revision 7 excluded the spacers, but the browser still reported the opening sections at level three. Revision 8 exposes one primary heading per page and the three introductory sections at level two. It retains the original wording, layout, actions and indexing directives. The correction runs in the browser. The original Wix source still contains the spacer markup.
