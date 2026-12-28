@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | SalCAPA™ v3.330 connected review
+
+The source for release/v3.330 is a94c1126fd4f59e45355363156d2a6dbe704799d. Merge this ancestry record only after successful validation of #1767 and independent verification of the immutable reference. Preserve the governed runtime, the prior v3.329 source and the v3.328 web image. Keep the collector unchanged. An image request, activation and signed-in acceptance require separate evidence.
+
+The local power failure rehearsal used a fictional contribution and an independent reviewer. The same decision appeared in Knowledge Documents, Public connections, Discovery Library and the Campaign Flywheel at 320, 390 and 1366 pixels. A later drill took 115 seconds compared with 90 seconds. The adverse result returned to Discovery. A subsequent Flywheel change suspended reuse. Automated tests verified access denial, source holds, duplicate suppression, withdrawal, interruption and audit rollback. The 227 local checks included the original guarded reader and snapshot tests after a source binding failure. Record v3.329 as held for combined deployment. Run both build and demo continuity checks before publishing source. Keep the reader unchanged and commit its receipt with the review audit.
+
+Check the live topic list separately from public previews. Confirm authorized review, linked sources and destination readback before acceptance. Preserve withdrawn evidence and isolate contributions. Do not infer full source availability from a dashboard count. Keep the separate collection hold and existing sign-in scope.
+
 ## 28 December 2026 UTC | Knowledge & Discovery restart
 
 Owner restart recorded at 03:55 UTC. The program pause is lifted by explicit direction. Continue the existing four functions under SALUS-KD-LINK-001 and their separate source, confidentiality and release controls. The approved next action is to connect the existing topic revisions and private Flywheel review to authorized Knowledge and OSINT evidence. Preserve the serving v3.328 and frozen v3.329 references. Prove duplicate handling, independent validation, correction, withdrawal, interruption, isolation and measured subsequent reuse. Distinguish code publication from operational acceptance.
