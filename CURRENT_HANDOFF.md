@@ -16,6 +16,16 @@ All eight live views at 390 and 1366 pixels showed one primary heading, no empty
 
 The public script and 146 fixture checks are in `docs/wix/20261228/labels28-ops-r8.html` and `labels28-ops-r8.test.cjs`. Confirm the current revision before restoring the prior revision 6 script if needed. Recheck the rendered outline, keyboard navigation and service metadata after any change. Preserve all other embeds.
 
+## 28 December 2026 UTC | Service exercises, navigation and opportunity descriptions
+
+Wix is live. The navigation component has one active copy. Revision 12 named both footer destinations on eight pages. Revision 13 retains those changes, corrects the Services heading hierarchy and makes the How Salus Works link visible and usable on Deep Dive. The two fixtures under docs/wix/20261228 passed 267 and 281 cases. The 32 footer checks passed at 390 and 1366 pixels. At 320, 390 and 1366 pixels the Services directory offered 25 links and Deep Dive reached the intended page. Restore revision 12 to reverse the last navigation change.
+
+For the service exercise component, revision 6 appends each entry from service-exercise-additions.json after one space in the matching service exercise from revision 5. Revision 7 changes the default from `d.open=innerWidth>=780` to `d.open=true`. Keep the native collapse control. Restore revision 6 for the original breakpoint or revision 5 for the previous text. All 25 service fixtures passed at three widths. The ten additions and contact links appeared without a tap or horizontal overflow in all 30 public browser checks. Check an early tap during page load as well as the settled page.
+
+The Jobs description pattern now uses `{{wix-data-page-item.Jobs.title}} — Review the role and tell Salus Solutions about your experience for future assignments.` All 15 public opportunity pages supplied the expected search and two social descriptions. Preserve the other tags. Recheck after indexing. The previous description referenced a missing field.
+
+All 35 perspectives have evidence notes in the restricted review. Keep independent validation, field usability and eligible purchase through delivery open. No customer transaction, role change or SalCAPA™ deployment. The active version remains v3.330 with v3.328 available for rollback.
+
 ## 28 December 2026 UTC | Legal and Search navigation
 
 Wix Manager published revision 11 of the existing accessibility script. The Legal page now presents its notice title as a section under Legal. Search retains the Wix search component as the main heading. The script labels the two existing footer icons on both pages. It leaves the displayed text, terms, search behavior, original footer and destinations intact. The correction runs in the browser. The original page sources still contain two first-level headings each.
