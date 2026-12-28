@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Approved Wix site footer
+
+Wix Site footer revision 1 is enabled. The exact public release is in docs/wix/20261228/site-footer.html. All 83 checked addresses returned the script once. Fresh desktop and mobile browser checks passed on all 82 public pages with footers (164 views). Both layouts displayed one footer, all 26 approved destinations, three matching logo sizes and the image notice. All 328 mobile section checks passed. Both contact links reached the native form on Contact and Protected Member Login reached SalCAPA sign-in. No messages, credentials or orders were submitted. The Courses sign-in screen has no site footer. Check authenticated content separately with appropriate access. To restore the previous appearance, disable only the Site footer component and confirm both original layouts return.
+
+SAL-D155 lesson. Check for forms inside shared elements before replacing navigation. Test the published site after caches update and check the floating chat button against Cart. Keep form delivery tests separate from visual checks.
+
 ## 28 December 2026 UTC | Published process diagrams and article layout correction
 
 Wix serves asset revision 1 and display revision 3 from docs/wix/20261228. Home and How Salus Works now offer all four diagrams. Each tool page presents its corresponding diagram. Where the original placement obscured article text, the diagram now takes its own space in the article. The overview also handles mobile placeholders before Wix supplies the drawing dimensions. Preserve the original colors, labels, audio, footer and page addresses. Disable the display component first and the assets second if the original Wix presentation must be restored.
