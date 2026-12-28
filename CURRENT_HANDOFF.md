@@ -682,3 +682,7 @@ Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revisio
 Record the merge and activation readback before declaring the switch complete. SAL-D155 lesson learned and reused here — verify the final saved update setting and refresh contents read-only in Word. Repeat after populating each report.
 
 20 December 2026 reconciliation preserves the approved registry and all later handoffs. Verify all seven controlled assets and the activation receipt before using the successor. The application release and all existing reader restrictions remain unchanged.
+
+## 28 December 2026 UTC — Experience and quality [SALUS-QUALITY-001]
+
+Apply SALUS_EXPERIENCE_QUALITY.md across Salus. Initial review underway. Verify the dashboard and recurring coverage independently. Preserve the existing Wix journey, v3.328, rollback and active watches. Do not infer payment, receipt or delivery from rehearsal. Use rendered headings and actual navigation outcomes to verify design corrections.
