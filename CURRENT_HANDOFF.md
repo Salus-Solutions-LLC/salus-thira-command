@@ -1,5 +1,17 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Published process diagrams and article layout correction
+
+Wix serves asset revision 1 and display revision 3 from docs/wix/20261228. Home and How Salus Works now offer all four diagrams. Each tool page presents its corresponding diagram. Where the original placement obscured article text, the diagram now takes its own space in the article. The overview also handles mobile placeholders before Wix supplies the drawing dimensions. Preserve the original colors, labels, audio, footer and page addresses. Disable the display component first and the assets second if the original Wix presentation must be restored.
+
+Check Home, How Salus Works, SalCAPA™, SalINTEL™, SalTHIRA™ and SalOPS™ at 320, 390, 1024 and 1366 pixels. The 24 public views passed with one visible approved graphic, no overlapping headings, paragraphs or list items, no horizontal overflow and the correct canonical address. Selection, enlargement and closing passed. At 1024 pixels the SalCAPA™ collection list has all eight bullets, the SalINTEL™ heading is clear and all six SalTHIRA™ steps are visible.
+
+SalCAPA™ web v3.332 is live at source 0eca5abed3ec13da24afe01a8c2b759b7cedb407. Image run 52374915146 produced sha256:8d528e6d5fab71049c1a39513e07d5e60048463c545e2f1035eeb906fb6400c2. After #1790 at c2d81d97cbac1027196b300d917b476c21d45be9, run 52378697860 verified promotion at 20:28 UTC. Retain web v3.331 for rollback and leave the separate worker unchanged.
+
+Public readiness, restricted settings and eight served files matched the release. An isolated help panel using the published files matched all four approved renderings and opened the enlarged diagrams at 320, 390 and 1366 pixels. The signed-out screen did not expose help. A signed-in navigation check remains open. Do not infer customer journey acceptance.
+
+SAL-D155 lesson for future reviews. A matching graphic can still cover the article. Scroll to each diagram after the page settles, test the text on both sides at desktop and mobile widths and confirm the visible version after publication. Check any mobile placeholders separately.
+
 ## 28 December 2026 UTC | Application check for the approved diagrams
 
 The v3.332 candidate uses 0eca5abed3ec13da24afe01a8c2b759b7cedb407 and image run 52374915146. Check only the web application and retain v3.331 for rollback. Preserve the separate worker, restricted access and all existing holds. Compare all four diagrams, the selector, links, text alternatives and role-specific guidance against the approved sources after deployment. Keep customer journey acceptance separate.

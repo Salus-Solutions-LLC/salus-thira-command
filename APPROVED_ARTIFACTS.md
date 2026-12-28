@@ -2,7 +2,7 @@
 
 ## 28 December 2026 UTC | Approved process diagrams
 
-The approved SalCAPA™, SalINTEL™, SalTHIRA™ and SalOPS™ graphics retain the original palette and circular feedback paths with revised typography and spacing. The four SVGs are preserved in docs/wix/20261228/process-assets.html. Verify the decoded files with process-diagrams.test.cjs. The separate overview remains unchanged. Dashboard copies may include accessible titles and descriptions without altering visible artwork.
+The approved SalCAPA™, SalINTEL™, SalTHIRA™ and SalOPS™ graphics retain the original palette and circular feedback paths with revised typography and spacing. The four SVGs are preserved in docs/wix/20261228/process-assets.html. Verify the decoded files with process-diagrams.test.cjs. Display revision 3 in process-display.html places the diagrams alongside the article text without obscuring it. Home and How Salus Works offer the same four graphics with SalCAPA™ selected first. Dashboard copies may include accessible titles and descriptions without altering visible artwork.
 
 ## 28 December 2026 UTC | Connected knowledge acceptance [SALUS-KD-LINK-001]
 
