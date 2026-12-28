@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Process diagrams in SalCAPA™ help
+
+The four public Wix diagrams are recorded in #1787. SalCAPA™ v3.331 remains the serving version and rollback target at 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15 from web run 52335268365. The restricted sign-in settings and five public files matched that build. Keep the separate collector unchanged.
+
+Comparison #1786 used v3.331 as its frozen baseline. The v3.332 release branch points to 0eca5abed3ec13da24afe01a8c2b759b7cedb407. This entry records source ancestry and preserves the governed application files. It requests no image or deployment.
+
+The build reconstructs role-specific guidance from a compressed copy. Check the rebuilt file before publishing. All 85 files matched after 28 reconstruction steps. Local tests covered all four diagrams in standard, staff and Protected Member guidance at 390 and 1366 pixels. The navigation check also matched rendered artwork and opened each graphic at 320 pixels. Verify the live selector and enlargement after deployment.
+
 ## 28 December 2026 UTC | Approved process diagrams
 
 The four Salus process diagrams are live on the corresponding Wix pages. The approved assets and display logic are in docs/wix/20261228/process-assets.html and process-display.html. Both components are at revision 1. Disable the display component first and then the asset component to restore the original Wix presentation. Keep the separate How Salus Works illustration, audio, footer and existing routes.
