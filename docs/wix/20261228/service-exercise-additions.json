@@ -1,0 +1,12 @@
+{
+  "incident-response": "Hospital drill — During a power loss, who can authorize diversion and how will the next shift confirm it?",
+  "business-continuity": "Supplier outage — Have the owner time the fallback against the required service deadline.",
+  "insider-threat": "Team transfer — Who verifies the old permission was removed without assuming misconduct?",
+  "emergency-planning": "Storm drill — Ask a family needing language assistance to confirm the new pickup location.",
+  "training-and-exercise": "Church drill — A volunteer misses a simulated medical call. Change the handoff and test it with a new volunteer.",
+  "large-event-ops": "Hotel drill — An exit closes. Ask hotel and event leads to compare the instructions they would give guests.",
+  "airport-ops": "Passenger assistance — Who confirms that a traveler waiting at the old gate has received the change?",
+  "eng.-maintenance": "Backup supply — Which essential functions did the last load test cover? Document what remains untested.",
+  "investigations": "Complaint review — Ask counsel who can access the original records and how disagreements will be documented.",
+  "security-assessments": "Small business — The $1,495 Level 1A assessment provides one integrated SalCAPA™ report after qualified review and issue."
+}
