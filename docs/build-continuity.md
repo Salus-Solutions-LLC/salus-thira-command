@@ -11,17 +11,17 @@ active_build_system_issue: 368
 active_increment: v3330_connected_review
 last_completed_increment: v3329_quality_index
 candidate_release: v3.330
-validation_pr: pending
+validation_pr: 1767
 validation_branch: candidate/kd-four-functions-28dec
 validation_base: release/v3.329
 validation_head: pending
-validation_gate_state: preflight
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: none
+validation_gate_state: repair_validation_pending
+failed_workflows: salus_package_rollout
+first_root_failing_gate: ci_demo_deployment_continuity_smoke
+root_cause: missing_prior_frozen_release_hold
 repair_head: none
-repair_summary: none
-genuine_blockers: validation_cost_and_live_acceptance_pending
+repair_summary: preserve_guarded_reader_and_held_v3329_in_combined_candidate
+genuine_blockers: v3329_held_for_combined_validation_cost_and_live_acceptance
 next_authorized_step: verify_checks_and_cost
 deployed_demo_release: v3.328
 deployed_demo_state: v3328_serving
@@ -32,7 +32,7 @@ deployed_demo_state: v3328_serving
 
 ## 27 December 2026 — Connected review
 
-Validate private topic review against registered sources and the internal corpus. Verify access, withdrawal, interrupted recovery and subsequent exercise results. Keep collection schedules unchanged and preserve the serving image pending cost and live checks.
+Keep frozen v3.329 on hold for combined deployment with v3.330. The accepted fallback is v3.328. Validate private topic review against registered sources and the internal corpus. Verify access, withdrawal, interrupted recovery and subsequent exercise results. Keep collection schedules unchanged and preserve the serving image pending cost and live checks.
 
 ## 27 December 2026 — Screen readability
 
