@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Connected review timing
+
+SalCAPA™ v3.330 is serving from a94c1126fd4f59e45355363156d2a6dbe704799d. Web run 52239030159 completed on 28 December at 06:27 UTC. All four authorized staff views showed the same research event. Keep the separate collector unchanged and v3.328 available for rollback. Independent qualification, downstream reuse, recovery and measurable results still require live evidence.
+
+The v3.331 source at 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15 preserves the first review target and distinguishes it from the latest reviewer. The original task deadline at acceptance still governs. Comparison #1775 used the frozen v3.330 base. The source record preserves the governed application tree. It requests no image or switch.
+
+A simulated interruption and a later reviewer exposed the misleading time. Include a handoff across dates and revisions in future reviews. All four views passed at 320, 390 and 1366 pixels in the fixture. Check the serving version and permitted view after any deployment. Keep contributor permissions, independent review and the separate collection hold in effect.
+
 ## 28 December 2026 UTC | SalOPS™ public heading navigation
 
 Wix Manager corrected the rendered heading outline on Recovery and Sustainment, Readiness and Preparedness, Protective Operations, and Incident and Crisis Support. Wix had used 82 empty headings for spacing across those pages. Revision 7 excluded the spacers, but the browser still reported the opening sections at level three. Revision 8 exposes one primary heading per page and the three introductory sections at level two. It retains the original wording, layout, actions and indexing directives. The correction runs in the browser. The original Wix source still contains the spacer markup.
