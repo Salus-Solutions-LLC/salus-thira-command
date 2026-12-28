@@ -547,7 +547,7 @@ else:
         assert separate_publication["activation_key"] == "salcapa-v3.330-image-a94c1126"
         assert image_publication["source_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
         assert accepted_application["activation_key"] == "salcapa-v3.330-application-a94c1126"
-        assert "activation_retry_attempt" not in accepted_application
+        assert accepted_application["activation_retry_attempt"] == 2
         assert accepted_application["image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:ce8e363eb78474a5c9f79616cc7e204ef83e2f21c03914af757377030b3d0114"
         assert accepted_application["rollback_release"] == "release/v3.328"
         assert accepted_application["rollback_commit"] == "86cf16ab179a3cb481e5ebfce6aecf8a251332f6"

@@ -68,6 +68,7 @@ jobs:
             (.image_digest != .previous_worker_image_digest) and
             ((has("activation_retry_attempt") | not) or (
               .activation_retry_attempt == 2 and (
+                (.source_release == "release/v3.330" and .source_commit == "a94c1126fd4f59e45355363156d2a6dbe704799d") or
                 (.source_release == "release/v3.328" and .source_commit == "86cf16ab179a3cb481e5ebfce6aecf8a251332f6") or
                 (.source_release == "release/v3.323" and .source_commit == "ccf5c0473a386b36f73229dae102f457f923a275") or
                 (.source_release == "release/v3.313" and .source_commit == "0c732c81e8593a89cdc2a0fc63af0448c7ea5b46") or
@@ -104,7 +105,7 @@ jobs:
           ROLLBACK_COMMIT="$(jq -r '.rollback_commit' "$ACTIVATION_FILE")"
           if [[ "$SOURCE_RELEASE" == "release/v3.330" || "$SOURCE_COMMIT" == "a94c1126fd4f59e45355363156d2a6dbe704799d" ]]; then
             test "$SOURCE_RELEASE" = release/v3.330
-            jq -e 'has("activation_retry_attempt") | not' "$ACTIVATION_FILE" >/dev/null
+            jq -e '.activation_retry_attempt == 2' "$ACTIVATION_FILE" >/dev/null
             test "$(jq -r '.previous_application_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e7e6c7198daf15c0b26e8030883bec7682417f1943ea4a201a3fe13c4af41eb"
             test "$SOURCE_COMMIT" = "a94c1126fd4f59e45355363156d2a6dbe704799d"
             test "$ROLLBACK_RELEASE" = release/v3.328
@@ -113,7 +114,7 @@ jobs:
             test "$GITHUB_RUN_ATTEMPT" = 1
             test "$(jq -r '.rollback_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:2e7e6c7198daf15c0b26e8030883bec7682417f1943ea4a201a3fe13c4af41eb"
             test "$(jq -r '.previous_worker_image_digest' "$ACTIVATION_FILE")" = "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
-            test "$(git rev-parse HEAD^1)" = "ec8e7a809bc87f786332a611752be5388701d854"
+            test "$(git rev-parse HEAD^1)" = "a270f93a1f82111e56d7f29cac8f91d43e884c02"
           fi
           if [[ "$SOURCE_RELEASE" == "release/v3.328" || "$SOURCE_COMMIT" == "86cf16ab179a3cb481e5ebfce6aecf8a251332f6" ]]; then
             test "$SOURCE_RELEASE" = release/v3.328

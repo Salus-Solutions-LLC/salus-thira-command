@@ -46,7 +46,9 @@ def check_access_controls(env):
         "SALUS_SCAN_QUARANTINE_URL": "https://salcapadevb48224scan.blob.core.windows.net/",
         "SALUS_LEVEL1A_CHECKOUT_ENABLED": "0", "SALUS_CUSTOMER_OIDC_ENABLED": "0"
     }
-    if os.environ.get("SOURCE_COMMIT") == "86cf16ab179a3cb481e5ebfce6aecf8a251332f6":
+    if os.environ.get("SOURCE_COMMIT") in (
+            "86cf16ab179a3cb481e5ebfce6aecf8a251332f6",
+            "a94c1126fd4f59e45355363156d2a6dbe704799d"):
         import restricted_signin327 as restricted
         # Match the same pinned identity as the outer image gate. Never allow a general sign-in.
         controls.update(restricted.controls())
