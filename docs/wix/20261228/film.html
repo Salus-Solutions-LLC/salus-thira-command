@@ -1,0 +1,47 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const routes={"/":-1,"/home":-1,"/salcapa":0,"/salintel":1,"/salthira":2,"/salops":3,"/how-salus-works":3,"/services":12,"/industries":8,"/level-1a-assessment":2,"/critical-infrastructure-energy":7,"/education-community":11,"/government-public-saftey":14,"/healthcare-ems":9,"/hospitality-events":12,"/aviation-transportation-logistics":8,"/mental-health-trauma":15,"/salops-incident-and-crisis-support":10,"/salops-protective-operations":4,"/salops-readiness-and-preparedness":11,"/salops-recovery-and-sustainment":13,"/services/investigations":1,"/services/armed-security":12,"/services/travel-and-ops":8,"/services/eng.-maintenance":2,"/services/weather":10,"/services/public-health-threat":9,"/services/civil-disturbance":14,"/services/insider-threat":5,"/services/active-shooter":11,"/services/business-continuity":7,"/services/executive-protection":4,"/services/crisis-communications":6,"/services/incident-response":10,"/services/training-and-exercise":3,"/services/mental-health-trauma":15,"/services/emergency-planning":11,"/services/staffing":12,"/services/accounting":0,"/services/transport-and-med-care":9,"/services/search-and-rescue":14,"/services/large-event-ops":12,"/services/mass-care":13,"/services/airport-ops":8,"/services/security-assessments":2,"/services/intel-and-counter-intel":1},sources=["https://static.wixstatic.com/media/9d89df_0637a3ad245b4dfc97a2f55cc88bde86~mv2.png/v1/crop/x_8,y_8,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_0637a3ad245b4dfc97a2f55cc88bde86~mv2.png/v1/crop/x_776,y_8,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_0637a3ad245b4dfc97a2f55cc88bde86~mv2.png/v1/crop/x_8,y_520,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_0637a3ad245b4dfc97a2f55cc88bde86~mv2.png/v1/crop/x_776,y_520,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_0dc1f2291d2c48598812ce63004e5701~mv2.png/v1/crop/x_8,y_8,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_0dc1f2291d2c48598812ce63004e5701~mv2.png/v1/crop/x_776,y_8,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_0dc1f2291d2c48598812ce63004e5701~mv2.png/v1/crop/x_8,y_520,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_0dc1f2291d2c48598812ce63004e5701~mv2.png/v1/crop/x_776,y_520,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_4bc73a42155841f9adf7443df6db19ab~mv2.png/v1/crop/x_8,y_8,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_4bc73a42155841f9adf7443df6db19ab~mv2.png/v1/crop/x_776,y_8,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_4bc73a42155841f9adf7443df6db19ab~mv2.png/v1/crop/x_8,y_520,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_4bc73a42155841f9adf7443df6db19ab~mv2.png/v1/crop/x_776,y_520,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_f4b39984883e4f4cab6c11399467b6cc~mv2.png/v1/crop/x_8,y_8,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_f4b39984883e4f4cab6c11399467b6cc~mv2.png/v1/crop/x_776,y_8,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_f4b39984883e4f4cab6c11399467b6cc~mv2.png/v1/crop/x_8,y_520,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg","https://static.wixstatic.com/media/9d89df_f4b39984883e4f4cab6c11399467b6cc~mv2.png/v1/crop/x_776,y_520,w_752,h_496/fill/w_752,h_496,al_c,q_85/scene.jpg"]
+const alt=['Leaders review a decision during a storm.','An analyst compares two views of an incident.','Engineers inspect machinery in a plant.','A response team rehearses decisions on a floor plan.','A protection agent coordinates a hotel arrival in the rain.','A supervisor checks an access reader.','A spokesperson prepares to brief the press.','A facilities team uses flashlights during an outage.','An airport employee assists travelers during a storm.','A nurse and paramedic confirm a handoff.','An emergency coordinator monitors a storm.','School staff review an emergency plan in a gym.','A supervisor briefs venue staff in a busy concourse.','Volunteers distribute supplies in an emergency shelter.','Responders assess flooding from a bridge.','A counselor listens to a first responder.']
+let frame,prev,obs,active
+function sync(){if(!frame)frame=requestAnimationFrame(run)}
+function run(){
+frame=0
+let path=location.pathname.replace(/\/$/,'')||'/',i=routes[path]
+let w=(document.querySelector('#salus-public-site')||document.querySelector('#ss31'))?.shadowRoot?.querySelector('#wix')
+if(prev!==path){document.querySelectorAll('.salusSceneNotice').forEach(n=>n.remove());prev=path}
+if(typeof i!=='number'||!w||new URLSearchParams(location.search).get('view')==='full')return
+if(w!==active){obs?.disconnect();active=w;obs=new MutationObserver(sync);obs.observe(w,{childList:true,subtree:true})}
+let ft=w.querySelector('footer.foot')||document.querySelector('#SITE_FOOTER')
+if(!ft)return
+let slot=ft.querySelector(':scope>.inner')||ft
+if(!ft.querySelector('.salusSceneNotice')&&!document.querySelector('.salusSceneNotice')){
+let note=document.createElement('div');note.className='salusSceneNotice'
+note.textContent='photos and images may be real or generated'
+note.style.cssText='background:#1e242e;color:#fff;font:400 16px/1.5 "Segoe UI",Arial,sans-serif;padding:18px 6%;text-align:center;box-sizing:border-box;width:100%;grid-column:1/-1;position:relative;z-index:1;overflow-wrap:anywhere;clear:both'
+if(slot===ft)ft.append(note)
+else slot.append(note)
+}
+if(i<0){w.querySelectorAll('.stormCap').forEach(c=>c.remove());return}
+if(w.dataset.sceneError===path||w.querySelector('.salusCinema'))return
+let service=path.startsWith('/services/'),intro=w.querySelector('.hero')||w.querySelector('.intro')||w.querySelector('#ssRoute')
+if(service&&!w.querySelector('.ssDuo')||!intro)return
+let f=document.createElement('figure'),im=new Image()
+f.className='salusCinema'
+im.alt=alt[i];im.width=752;im.height=496;im.decoding='async'
+im.style.cssText='width:100%;height:auto;display:block;border-radius:4px;aspect-ratio:752/496;object-fit:cover'
+f.style.cssText='margin:0;width:100%;align-self:center;min-width:0'
+f.append(im)
+let st=document.createElement('style')
+st.textContent='.sceneIntro{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center;gap:clamp(20px,4cqw,58px)!important}.sceneIntro>div{min-width:0}.sceneIntro .ssDuo{display:block}.sceneIntro .ssProof{margin-top:16px}.sceneIntro .salusCinema img{max-height:none!important}@media(max-width:850px){.sceneIntro{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}}'
+let prior=intro.querySelector(':scope>.heroPic')
+if(prior)prior.replaceWith(f)
+else{if(!intro.querySelector(':scope>div')||intro.querySelector(':scope>h2')){let group=document.createElement('div');group.append(...intro.childNodes);intro.append(group)}intro.append(f)}
+w.append(st);intro.classList.add('sceneIntro')
+im.onerror=()=>{if(prior)f.replaceWith(prior);else f.remove();intro.classList.remove('sceneIntro');w.dataset.sceneError=path}
+im.src=sources[i]
+}
+new MutationObserver(sync).observe(document.body,{childList:true,subtree:true})
+addEventListener('pageshow',sync);addEventListener('popstate',sync);sync()
+})()
+</script>

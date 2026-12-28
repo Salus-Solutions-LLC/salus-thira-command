@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Public service discovery and SalOPS™
+
+Wix now serves Service decisions and operational evidence revision 3, Service exercises and practitioner expertise revision 5 and Fictional scenes and footer disclosure revision 3. The matching sources are in docs/wix/20261228 as decisions.html, specific.html and film.html. Preserve their independent rollback versions 2, 4 and 2. Retain existing publication scopes and categories.
+
+The SalOPS™ venue-change scenario, follow-up question, original narration metadata, contact link and footer passed at widths of 320, 390 and 1366 pixels. The service directory presented 25 distinct destinations. Filtering, no matches, clearing, focus and keyboard selection passed at all three widths. Ten fictional service choices on two layouts reached the contact form without submitting. Compare expanded exercises across layouts and test early typing while the page loads. Counting headings alone missed different stories, and testing only after the page settled missed lost input.
+
+Keep the full journey, claim review, representative-user timing and independent acceptance open. No customer payment, access, intake, issue or delivery is established by these checks. Keep SalCAPA™ v3.328 and its rollback available pending separate release verification. No application or infrastructure activation is part of this record.
+
 ## 28 December 2026 | Wix Services navigation and homepage actions
 
 The header, menu, footer and SalOPS™ return link now open /services. The header also opens /how-salus-works directly. The homepage uses a blue exercise button, an outlined review button and two text links. A retired profile redirects only to the team directory. Contextual support links explain where to resume checkout and how to recognize sample data. Original diagrams, audio, footer colors and personnel imagery remain in place.
