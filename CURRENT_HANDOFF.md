@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Five roles in the homepage leadership exercise
+
+Wix serves the approved exercise revision 1 on / and /home after the original convention center exercise. Both addresses returned the exact script once. Fresh browser checks passed for all five roles, the risk and funding choices, debriefs and the surrounding layout at 320, 390, 1024 and 1366 pixels. The video, transcript and original three choices remained present. The existing audio element was detected only on desktop at / in both the baseline and live checks. Mobile and alias narration playback remains unverified. To restore the prior state, disable only Five roles in the leadership exercise.
+
+SAL-D155 lesson. Confirm that all roles use the same headcount and distinguish fictional spending from the service price. Wait for the existing scenario to render before testing. Compare media availability before and after publication.
+
 ## 28 December 2026 UTC | Approved Wix site footer
 
 Wix Site footer revision 1 is enabled. The exact public release is in docs/wix/20261228/site-footer.html. All 83 checked addresses returned the script once. Fresh desktop and mobile browser checks passed on all 82 public pages with footers (164 views). Both layouts displayed one footer, all 26 approved destinations, three matching logo sizes and the image notice. All 328 mobile section checks passed. Both contact links reached the native form on Contact and Protected Member Login reached SalCAPA sign-in. No messages, credentials or orders were submitted. The Courses sign-in screen has no site footer. Check authenticated content separately with appropriate access. To restore the previous appearance, disable only the Site footer component and confirm both original layouts return.
