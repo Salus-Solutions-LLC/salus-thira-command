@@ -313,7 +313,19 @@
           <div><strong>SalOPS™</strong><span>Operations, readiness, and protective services</span></div>
         </div>
       </div>
-      <img class="guidance-graphic" src="/static/assets/how-salcapa-works.svg" alt="Diagram showing Protected Members connected through SalCAPA to SalINTEL, SalTHIRA and SalOPS" />
+      <div class="guidance-process">
+        <label for="guidance-process-select">Process diagram</label>
+        <select id="guidance-process-select">
+          <option value="salcapa">SalCAPA™</option>
+          <option value="salintel">SalINTEL™</option>
+          <option value="salthira">SalTHIRA™</option>
+          <option value="salops">SalOPS™</option>
+        </select>
+        <a href="/static/assets/how-salcapa-works.svg?v=3.332" target="_blank" rel="noopener noreferrer">
+          <img class="guidance-graphic" src="/static/assets/how-salcapa-works.svg?v=3.332" alt="SalCAPA coordinates intelligence, risk assessment, operations and feedback for Protected Members." />
+          <span>Enlarge SalCAPA™ diagram in a new tab</span>
+        </a>
+      </div>
       <div class="guidance-panel" style="margin-top:14px">
         <span class="guidance-kicker">Salus workflow</span>
         <h3>See, Decide, Coordinate, Act, Prove.</h3>
@@ -364,6 +376,25 @@
     title.textContent = mode === 'field' ? `${data.label} help` : 'How SalCAPA Works';
     subtitle.textContent = mode === 'overview' ? 'The Salus operating model and user journey' : `Guidance for ${currentTitle()}`;
     body.innerHTML = mode === 'overview' ? overviewMarkup() : mode === 'field' ? fieldMarkup(data) : pageMarkup();
+    const diagrams = body.querySelector('.guidance-process');
+    if (diagrams) {
+      const select = diagrams.querySelector('select');
+      const link = diagrams.querySelector('a');
+      const image = diagrams.querySelector('img');
+      const descriptions = {
+        salcapa: image.alt,
+        salintel: 'Analysts qualify and validate intelligence using member insight, human and open sources and partner reporting.',
+        salthira: 'Identify threats and hazards, add context, set targets, assess capabilities, identify gaps and describe the impact of changes.',
+        salops: 'Preparedness, protective operations, crisis response and recovery return findings to SalCAPA.'
+      };
+      select.addEventListener('change', () => {
+        if (!Object.hasOwn(descriptions, select.value)) return;
+        const src = `/static/assets/how-${select.value}-works.svg?v=3.332`;
+        image.alt = descriptions[select.value];
+        image.src = link.href = src;
+        link.querySelector('span').textContent = `Enlarge ${select.selectedOptions[0].textContent} diagram in a new tab`;
+      });
+    }
     drawer.classList.add('open');
     overlay.classList.add('open');
     drawer.setAttribute('aria-hidden', 'false');

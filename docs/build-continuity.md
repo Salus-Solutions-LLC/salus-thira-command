@@ -1,34 +1,38 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 28 December 2026 05:08 CST
-current_frozen_release: v3.330
-current_frozen_commit: a94c1126fd4f59e45355363156d2a6dbe704799d
+last_verified_at: 28 December 2026 13:01 CST
+current_frozen_release: v3.331
+current_frozen_commit: 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15
 active_development_branch: development/salcapa-platform
-current_development_head: 30cfa4654b24658bc583c43d5693bc4364b750ab
+current_development_head: 19b5b78784233f51c6e029ea89d70e734b627885
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3331_connected_review_target
-last_completed_increment: v3330_web_activation
-candidate_release: v3.331
+active_increment: v3332_process_diagrams
+last_completed_increment: v3331_web_activation
+candidate_release: v3.332
 validation_pr: pending
-validation_branch: candidate/kd-review-clock-28dec
-validation_base: release/v3.330
+validation_branch: candidate/salus-process-graphics-28dec
+validation_base: release/v3.331
 validation_head: pending
 validation_gate_state: local_verified_github_pending
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: later_activity_displayed_as_original_deadline
+root_cause: inconsistent_process_artwork_and_role_help_replacement
 repair_head: none
-repair_summary: keep_first_review_target_separate_from_latest_action_and_original_task
+repair_summary: share_four_approved_process_diagrams_across_help_views
 genuine_blockers: validation_and_release_evidence_pending
 next_authorized_step: validate_candidate_and_check_for_compatible_work_before_publication
-deployed_demo_release: v3.330
-deployed_demo_state: v3330_web_serving_live_journey_pending
+deployed_demo_release: v3.331
+deployed_demo_state: v3331_web_serving_live_journey_pending
 ---
 
 
 # SalCAPA build continuity
+
+## 28 December 2026 | Approved process diagrams
+
+Use the four original palettes in How SalCAPA Works. Preserve the selected process diagram when role guidance renders. Verify each asset, text alternative, selection and enlargement on a phone and desktop. This candidate has no image or deployment. Preserve the separate worker.
 
 ## 28 December 2026 | Connected review timing
 

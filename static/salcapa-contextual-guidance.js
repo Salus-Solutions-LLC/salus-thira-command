@@ -282,6 +282,7 @@
     const drawer = document.getElementById('guidance-drawer');
     const body = document.getElementById('guidance-body');
     if (!drawer || !body || !drawer.classList.contains('open')) return;
+    const diagrams = body.querySelector('.guidance-process');
     const key = pageKey();
     const guide = PAGE_GUIDANCE[key];
     const trust = trustGuidance();
@@ -313,6 +314,7 @@
         <details><summary>Evidence-grounded capability states</summary><p>${HUMAN_TRUST_GUIDANCE.capabilityStates.join(' · ')}. These states describe available evidence, not personal worth, blame, or a percentage-safe conclusion.</p></details>
       </div>
       ${operatingModelMarkup()}`;
+    if (diagrams) body.firstElementChild.after(diagrams);
   }
 
   function hookHelp() {

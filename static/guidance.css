@@ -172,6 +172,11 @@
   margin-bottom: 6px;
 }
 .guidance-brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.guidance-brand-grid>div{display:grid;gap:2px;padding:10px;border:1px solid var(--line);border-radius:6px;background:#fafbfb}.guidance-brand-grid strong{font-size:12px}.guidance-brand-grid span{color:var(--muted);font-size:10px;line-height:1.35}.guidance-brand-grid>div:nth-child(2){border-left:3px solid var(--intel)}.guidance-brand-grid>div:nth-child(3){border-left:3px solid var(--thira)}.guidance-brand-grid>div:nth-child(4){border-left:3px solid var(--ops)}
+.guidance-process { margin-block: 16px; color: #24272b; }
+.guidance-process select { display:block; width:100%; min-height:44px; margin:6px 0 12px; background:#fff; color:#195474; font:inherit; }
+.guidance-process a { display:block; color:#195474; text-decoration: underline; }
+.guidance-process a span { display:block; padding-block:12px; }
+.guidance-process .guidance-graphic { box-sizing:border-box; background:#fff; }
 .guidance-graphic {
   display: block;
   width: 100%;
