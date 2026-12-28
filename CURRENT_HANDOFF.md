@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Approved process diagrams
+
+The four Salus process diagrams are live on the corresponding Wix pages. The approved assets and display logic are in docs/wix/20261228/process-assets.html and process-display.html. Both components are at revision 1. Disable the display component first and then the asset component to restore the original Wix presentation. Keep the separate How Salus Works illustration, audio, footer and existing routes.
+
+All four pages presented exactly one approved graphic at 390 and 1366 pixels. The original colors, paths, gradient stops and labels matched. Enlarge and close passed. A separate readback confirmed the unchanged overview on both widths. Recheck the visible website after its alternate layout loads. The native diagram can be hidden or absent in that layout.
+
+The SalCAPA™ help panel is a separate release. The comparison in #1786 is based on v3.331. Local tests cover ordinary, Protected Member and staff guidance. Neither dashboard deployment nor live acceptance follows from these website results.
+
 ## 28 December 2026 UTC | Review deadline verification
 
 Run 52328344413 published the v3.331 image and matched all 77 files against the frozen source. This web request preserves the initial review deadline across later reviewers. Verify the live version, restricted assignment, all four schedules and both sets of assets. Keep the separate collector unchanged. The immediate rollback is v3.330, with the prior v3.328 recovery record retained. Keep independent qualification, transfer, reuse and outcomes open until observed.

@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 28 December 2026 UTC | Approved process diagrams
+
+Marc approved publishing the four refined process diagrams using their original colors on Wix and in the applicable SalCAPA™ guidance. Preserve the distinction between the integrated SalCAPA™ process and the supporting intelligence, risk assessment and operations functions. Apply the existing website and software release safeguards separately.
+
 ## 28 December 2026 UTC | Knowledge & Discovery resumed [SALUS-KD-LINK-001]
 
 Marc explicitly lifted the program pause and authorized completing and verifying the four-function integration within the existing spending limit. The earlier program pause is superseded. Preserve separate operational and release controls. No broader disclosure, access or spending authority follows.
