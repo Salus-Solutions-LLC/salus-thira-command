@@ -113,10 +113,12 @@ function testSidebarPlan() {
       if (enabled) memberViews.push('level1a');
       assert.deepEqual(all.sort(),memberViews.sort());
     } else {
-      assert.equal(all.length,role==='System Administrator'?24:23);
+      assert.equal(all.length,role==='System Administrator'?25:23);
       assert.equal(all.includes('public_feeds'),role==='System Administrator');
       const administration = plan.groups.find(([name]) => name === 'Administration');
       assert(administration[1].includes('discovery'));
+      assert.equal(administration[1].includes('quality'),role==='System Administrator');
+      assert.equal(all.filter(v=>v==='quality').length,role==='System Administrator'?1:0);
       assert(!steps.includes('discovery'));
       assert(!shortcuts.includes('discovery'));
       assert(!all.includes('level1a'));
