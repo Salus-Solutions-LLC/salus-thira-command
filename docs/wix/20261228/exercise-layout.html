@@ -1,6 +1,6 @@
 <script>(async function mount(){
 if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||!window.DecompressionStream)return
-const [keys,topics,menu,site]=await new Response(new Blob([Uint8Array.from(atob('H4sIAAAAAAACCnVU247bNhD9FYKLAkkrri2vvbumdxcN0ocEaNGHtOhDHBQjcmQRoUiBHHrlGu5v9IP6YwUl2dk26ItAHc7lzJwjffzIQSmfHBm34wUHRWaPIjbeE4YMmND5QMJ3Mb+FFrWIqFIwdOAFr1I0DmMUyucSaUSV2RsrtImUQgVOYcaCiSbHtW1yRgEZ73JJbDHs0KmD6Cw4N9JAt7sWLRhH6KZ87FGlgVwXPKHK+bzgximj0ZEIGDvvIg5YNBqDoCYg0AAQWgFOi2FUDGJAhps9RjK7Cx0LYYcC97nkOHMLeTwIuXKLjsCKBsFSIyhAaoEXvEuVNeoCn9tGhKCaoW/AqBIO2Lg7ATFijLlgbhIJ6nqcnQKYvIYhD3sMygxTUQAXBy3yRdZhIkUB9tN4I+NnBGow8E/Fkb/zhJa9UEeW84L/iKAxxMZ07NJBLu4K/kE13lsWMDlTTypxWd4U/L3TKVIwYNl551yWtwV/G/yzZhFqzNUX84wYMmoIrANECklRCshluSz4m2whdlGTvVBTlquC/5DowHzNhuHkYj2Uiyay/zhHlouC/wQxniPLgr8Zzcp8h+Ecdp+pD35gkzCyvDsV/CHSweKTbHykozaxs3CQlfXq86aFsDNOztmclcuu30QVvLVihAX5Ti7mXX9ysL8k1hb7DVizc8IQtlEqzD7b7KCT5bzrNzlAPAfoZH5sOtA6azw0lOVt128qH7JpJ6TrWfTWaHal7jTgzalKRN4VcJziAmiTosz8lLc+yKvybnl/W25UCtEH2XkzMKhAfd4Fn5yWz40hnPq87LC+r1bq7sxJlovM1zuSq/mcZW6z8vqGbfkH3Hlkv77f8uJNNkIRwUURMZh6ovcRggHRBYwR9SOFhJ+K8UY2fo/h+ILNVble4m01sR+4neAc7agRvhZ06PCV++7m9XnqMXj8FCCgow1hT0Kj8qPiMjmNwRqH483lVfi6jkh5YRNZWXuVotibaCqLBfz7/egT5Tx580KKerUsz7NKC5GEaozVx8kaFmuSkMifvm9RG3jVQi+ejaZG3q7mXf/6mD2TPXE7+ufp2+N4Xc7n32wq34to/sganM3g+3GMwVqTqU6nh9lo3gcHezas3EKF9nHL3zbeR2TgLt/1lj89jITZHmzCxy0P3mLc8qcp+OBTYBl7mI2BXydgNvmWP/0GpBpGDbIR+t8MMi3m7W350y/TkYHTbG80+i9ZwJqA9eOWz8z0e8F4NR0P4sUIP+cfGvsS9DCDr3oq6yPqPFc+XBbA/v7rS8NZXjoveEPURTmbRQIy6vrZ9NNJ+XY2aDdb6/u1rn9X97frssJ1Xa9WywXoqtbrcrHGxaK60Wo5/7PdL647t+Of/gEweBy7TAcAAA=='),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+const [keys,topics,menu,site,focusStyle]=await new Response(new Blob([Uint8Array.from(atob('H4sIAAAAAAACCo1W247juBH9FUaDADOJJEuy5Yvc09jJbrJZIIt9mAR5GA+CElWymKVIgqTccgznN/JB+bGAuthy272bF0MuFounqk5dvnzxgFLZCMvE3vM9oJYdMDCVlBa1EzCtpLaBVMb90zUWgUHaaGaPnu/ljWECjQmodCaaXkrZgfGgYMY2OgdB0ck0M8zp1XUjGAXLpHAmsUa9R0GPgeIgRA8DxT4MamDCohjuY4u06cApLS1Sd9/zPSYoK1DYQKNRUhjsZIYVqANbaQTbCSzyAEQRdK6iDjpJd3JAY9n+AoeD3mOAB2ey97kG5x5oZ7lGYYEHFQK3VWA1NDV4vqeanDN6EY/PGgRNq+5djYY22Mn62AVgDBrjDLpHjIWy7H23GpgLQ3cPW9SUdV5ZDcJ0uXAHLg8DKKvhMLjXI35BsBVq76t/8v4sLXIyyU4WR773F4QCtamYIpcXsmTle59pJSUnGhvByiFLXhbPfe8HUTTGagacjDH3snjpe99q+VIQAyU660nkJMwy2imWGozVDbWNRi+LF773yVGIXLJJJtnM4tT3vmvskciSdM5lyaYzZ5ghr5iTxYnv/QjGjJqx733qyUqkQj2qrR30jg9kSEwWr86+92TskeNzVkljTwUzisMxy7mkP29r0HsmsohEJF6odmuolpwHvTiwUmVJpNqzgMPlYsmx3QJnexEwi7XJKDqebfegsjhS7dYpBC8aVOZ+tgqKwuW4ezCLl6rd5lI70g4S1RIjOSvIO7oqAOfnvLFWCh9Og56GgjUmc/io5FJn7+LVYr2Mt7TRRupMSdYhyIH+vNeyEUX2UjGLwzvTFzbrPKWrEVMWJw6vFDZLo4g4bLM4nJOd9xn3Esnffth5/idHBN+AMIFBzcoB3hfQDAKl0RgsPlrd4Fe/P8kqeUB9mqB5F28WuMwH9B22M4zawlaBLAN7VPhe/H7+YfS6V+5LATQKu7XY2qBAKvuMZ40oUHMmsD+5/A1kWRq0LmAD2KyUtDHBgRmWc/Th9v9JNtbdy+aTVJTpIh59zTgYG9CK8eI0UINjaTNorDx/U2PB4H0NbfDCCltlyzRS7YeT44zjxLLnz/PvTv1xHEW/3eayDQz7l8vBSAbZ9m501BpIdT4/zXryPgk4kC7kHHLkH3fet5WUBgmIS13vvOenHjA5AG/w487TkqPZec+D8lE2mjjZ06xXvL+AjuQ77/nvYGlFbIWkF715w7IaXfR23vNfh08CoiAHVqC83gJSaSw/7rwZG9oLmnfD5zGYuPCTa2jkqvQ0g7s3KZcGC+eX+7gEgPz3P9cHZy7onu9V1iqTzWbGgmU0fGHt8EVlPetyN9sU601R/oOul5s4x01ZpukigSIvi02cbDBJ8nlBF9G/60MSqq5zh8b8pND1bhJ2bB+7g5ACf8Nq15tA2PNOTDQzZt5XsR9aZjl+OI21nM7LdHO909fjIooI5VCr9/ONav1FGB9e/OVctR9mcRityfco9Z6B35Xk5DJH64aeUUAduYIwSlKsJwodx7rulAN3A/cWY8gRihFaskhgHk2tu+qqkO0rm8Vh+pajIXRd3pymfXSh2hv9d8b8ccxbaMxnqBXHm65RRmVarsZu2VXcpELzcpEn8aWVzSPVkrnrkb/WqP/ZGMvKY7fHoLCZixUGOdoXRNG18SS5b+OTSZG4kn7DAVIlp0sCHaZZHMbpm+kaObCYF+l6Ih9e26iWRL8eNaJOI7xHPIrXHYzFg75+D6XPeZ/PwbqpgfMLJzbpcpVOhoZLyb3h10QM4wTrN/GHxkpdfy9Pl8G0UC1xo3cC8H6azdNlsoI7lcnAnJ69mo4PsrBczJfx6wh2Tq4eOvl/ZGb07NFQ7Ib4HYxX4PpM/Eny4jRdGwIUxc3qsCk2OL9UgwtftL0nxdXas2nqGvTxytZ48yZNJuN/gveSrPSWpq/3kmt4N0t4hIWE0BRMjiR2W4krs9v83ZT1bXHeWSKjvXEmu6Hba/1BWivr0y9Y61uA2+Sm7Ws5bkpjRT0I0/QFAqdXm1/SdY1Qo/PoRybYzdA478Q3riMBE6iJYRbJZKdYLbud4u1h4qC5jQKzeXrTaO96+1XTJfwNzQcNfMqix737woe1as+/2B3795PVzfsuAq93qTjql6lHUes3+LuBsb5fo65MjW6ymD5uXdcle7Wcn8/e1/8B8Som0zsPAAA='),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
 await customElements.whenDefined('salus-drill')
 let prev,busy=false,cleanup,manual
 function drill(i){
@@ -42,13 +42,54 @@ const sh=host.attachShadow({mode:'open'});sh.innerHTML=menu
 const buttons=[...sh.querySelectorAll('button')],movie=drill(0)
 movie.id='ssHandoff'
 const clip=sec.querySelector('#work video'),jumpVideo=document.createElement('button')
-if(clip){jumpVideo.textContent='Go to the 30-second video';jumpVideo.className='outline';jumpVideo.onclick=()=>{clip.focus({preventScroll:true});clip.scrollIntoView({block:'center'})};sec.querySelector('#exercise').append(jumpVideo)}
+if(clip){jumpVideo.textContent='Go to the 30-second video';jumpVideo.className='outline';jumpVideo.onclick=()=>{clip.closest('.ssFold').open=true;clip.focus({preventScroll:true});clip.scrollIntoView({block:'center'})};sec.querySelector('#exercise').append(jumpVideo)}
 css.textContent='#ssExercise[data-choice] :is([data-salus-exercise-links],[data-industry]),#ssExercise[data-choice="closed"] #ssChoose,#ssExercise[data-choice]:not([data-choice="timeline"]) #exercise,#ssExercise[data-choice]:not([data-choice="roles"]) [data-salus-roles],#ssExercise[data-choice]:not([data-choice="replay"]) :is([data-salus-replay],#ssHandoff){display:none!important}'
 sec.prepend(css,host);rep.after(movie)
-photo(root.querySelector('.stormPic img'),0,'Headlights approach a convention center with a dark wing at dusk.')
-let lead=root.querySelector('.ssOpening .lead')
-if(lead?.textContent.includes('Will they work together?'))lead.textContent='A blackout. A severe storm. Three thousand people inside your convention center. Salus helps you test how your plans work together when conditions change.'
-go.textContent='Try the exercise';go.setAttribute('aria-controls','ssChoose')
+const hero=root.querySelector('.ssOpening'),lead=hero.querySelector('.lead'),title=hero.querySelector('h1,.title')
+const radio=hero.querySelector('.stormPic img')
+if(radio){radio.src='https://static.wixstatic.com/media/9d89df_9ffddf61e21f4fea8805da156536cb21~mv2.png/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/Salus.png';radio.alt='Two venue leaders confer, one holding a radio, as a storm approaches.'}
+photo(role.shadowRoot.querySelector('img'),0,'Headlights approach a convention center with a dark wing at dusk.')
+title.textContent='Will your security plan work under pressure?'
+lead.textContent='Salus turns risk and compliance requirements into plans people can use. We train your team, test the plans and verify the fixes.'
+const sample=document.createElement('div')
+sample.className='ssSample'
+sample.innerHTML='<div><small>FICTIONAL EXERCISE</small><h2>How do you know an alert reached everyone?</h2><p>Follow a convention center team as it checks the guest and contractor lists.</p></div>'
+sample.append(go);host.before(sample)
+css.textContent+=focusStyle
+let primary=hero.querySelector('a[href="/protection-advisor"]')
+if(primary)for(const [k,v] of Object.entries({background:'#194866',color:'white',padding:'15px 23px',border:'none',font:'500 18px "Segoe UI",Arial'}))primary.style.setProperty(k,v,'important')
+const head=root.querySelector('header'),nav=head?.querySelector('.topnav a[href="/protection-advisor"]'),report=hero.querySelector('.reportObservation')
+if(report&&head){
+const mini=document.createElement('a');mini.href=report.href;mini.textContent='Report an Observation';mini.className='reportMini'
+const rail=root.querySelector('.rail .trail .over')
+if(rail){rail.replaceWith(mini);mini.style.cssText='display:inline-flex;align-items:center;color:#174763;font:400 14px/1.2 "Segoe UI",Arial;padding:4px 0;min-height:44px;max-width:48%;background:none'}
+else head.after(mini)
+if(nav){nav.href=report.href;nav.textContent=mini.textContent;report.remove()}
+if(rail&&nav?.getClientRects().length)mini.style.display='none';else if(!rail&&!nav?.getClientRects().length)mini.style.display='block'
+}
+function fold(title,items){
+let a=items.filter(Boolean)
+if(!a.length)return
+let wrap=document.createElement('details'),t=document.createElement('summary')
+wrap.className='ssFold';t.textContent=title;wrap.append(t,...a);sec.append(wrap)
+}
+const page=sec.parentElement
+fold('Compare assessment and service options',[sec.querySelector('.routes'),page.querySelector('section.path')])
+fold('Explore more scenarios',[page.querySelector('[data-rotation]')])
+fold('How Salus works',[sec.querySelector('#work'),hero.querySelector('.audio'),page.querySelector('#services')])
+fold('About Salus, our team and our industries',[page.querySelector('.article.inner')])
+const end=document.createElement('div'),talk=hero.querySelector('.actions .linkBtn')
+end.className='ssBottom'
+end.innerHTML='<a href="/services">Services</a><a href="/industries#industry-exercise">Industries</a>'
+if(talk)end.append(talk)
+sec.append(end)
+const openTarget=()=>{
+let target=location.hash.slice(1)
+if(!target)return
+for(let el of sec.querySelectorAll('[id]'))if(el.id===target&&el.closest('.ssFold')){el.closest('.ssFold').open=true;el.scrollIntoView({block:'start'});break}
+}
+addEventListener('hashchange',openTarget,{signal});openTarget()
+go.textContent='View the exercise';go.setAttribute('aria-controls','ssChoose')
 const hash={'#who-got-the-message':'roles','#the-missing-twelve':'replay','#exercise':'timeline','#industry-exercise':'menu'}
 let touched=!!manual
 function choose(mode,jump){

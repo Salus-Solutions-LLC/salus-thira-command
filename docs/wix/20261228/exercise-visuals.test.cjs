@@ -14,7 +14,7 @@ function load(file, expected) {
   return config
 }
 const [media, descriptions, scenes, panel] = load('exercise-scenes.html', '8558f5d214125c9835a2be5993f3ee7a76bbca8773792a26ff80fd9b276fd68a')
-const [services, rotations, menu] = load('exercise-layout.html', 'f4e4bef001a4dce72e20b598b2b05af6ae601978287862c9526562d24ea46ea9')
+const [services, rotations, menu, site, focusStyle] = load('exercise-layout.html', 'd02bce091d3558d4fdf60d6fb95e7ec7c29e9e1440a9e24d58f73f47d1728695')
 assert.equal(new Set(media).size, 9)
 assert.equal(new Set(services).size, 25)
 assert.equal(Object.keys(rotations).length, 12)
@@ -31,3 +31,9 @@ for (const [a, b, c, target, plan, result, sequence] of scenes) {
 for (const label of ['Written plan','Drill result','Read the silent sequence','type="range"']) assert.ok(panel.includes(label))
 for (const label of ['Choose your role','Watch the replay','Timeline and video','Close exercise','/industries#industry-exercise']) assert.ok(menu.includes(label))
 console.log('Verified 31 visual exercises, all 12 scenario mappings and the exercise menu.')
+
+assert.match(site, /^https:\/\/static\.wixstatic\.com\/media\//)
+assert.ok(focusStyle.includes('.ssSample'))
+const layout = fs.readFileSync(path.join(__dirname, 'exercise-layout.html'), 'utf8')
+for (const check of ['Will your security plan work under pressure?', '9ffddf61e21f4fea8805da156536cb21', 'Report an Observation', 'View the exercise', 'Explore more scenarios', 'Compare assessment and service options']) assert.ok(layout.includes(check))
+assert.doesNotMatch(layout, /autoplay|setInterval\(/i)
