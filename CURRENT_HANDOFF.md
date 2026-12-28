@@ -16,6 +16,12 @@ All eight live views at 390 and 1366 pixels showed one primary heading, no empty
 
 The public script and 146 fixture checks are in `docs/wix/20261228/labels28-ops-r8.html` and `labels28-ops-r8.test.cjs`. Confirm the current revision before restoring the prior revision 6 script if needed. Recheck the rendered outline, keyboard navigation and service metadata after any change. Preserve all other embeds.
 
+## 28 December 2026 UTC | Image disclosure
+
+Wix footer revision 4 of the fictional scenes component uses the owner-approved sentence below on the same 46 routes. The original footer design, scene choices, audio and scope remain unchanged. Keep the notice in the footer. The fixture in docs/wix/20261228/film.test.cjs checks the text, both footer layouts, single insertion and the existing exclusions. Revert the text change in film.html to restore revision 3 if needed.
+
+> Non-disclosure and anonymity are critical components to our operations, thus photographs and images may be real or generated.
+
 ## 28 December 2026 UTC | Service exercises, navigation and opportunity descriptions
 
 Wix is live. The navigation component has one active copy. Revision 12 named both footer destinations on eight pages. Revision 13 retains those changes, corrects the Services heading hierarchy and makes the How Salus Works link visible and usable on Deep Dive. The two fixtures under docs/wix/20261228 passed 267 and 281 cases. The 32 footer checks passed at 390 and 1366 pixels. At 320, 390 and 1366 pixels the Services directory offered 25 links and Deep Dive reached the intended page. Restore revision 12 to reverse the last navigation change.

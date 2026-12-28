@@ -17,7 +17,7 @@ if(!ft)return
 let slot=ft.querySelector(':scope>.inner')||ft
 if(!ft.querySelector('.salusSceneNotice')&&!document.querySelector('.salusSceneNotice')){
 let note=document.createElement('div');note.className='salusSceneNotice'
-note.textContent='photos and images may be real or generated'
+note.textContent='Non-disclosure and anonymity are critical components to our operations, thus photographs and images may be real or generated.'
 note.style.cssText='background:#1e242e;color:#fff;font:400 16px/1.5 "Segoe UI",Arial,sans-serif;padding:18px 6%;text-align:center;box-sizing:border-box;width:100%;grid-column:1/-1;position:relative;z-index:1;overflow-wrap:anywhere;clear:both'
 if(slot===ft)ft.append(note)
 else slot.append(note)
