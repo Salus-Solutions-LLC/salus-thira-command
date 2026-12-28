@@ -1,0 +1,196 @@
+{
+  "date": "28 December 2026",
+  "descriptions": {
+    "/services/accounting": "See how Salus bookkeeping, reconciliation and financial reporting help leaders understand spending and identify what needs attention.",
+    "/services/active-shooter": "How would your team communicate and respond in the first moments of an active shooter incident? Explore preparedness for targeted violence.",
+    "/services/airport-ops": "Explore how Salus supports civilian and military airport operations across the flight line, terminal, facilities and security teams.",
+    "/services/armed-security": "Explore how Salus armed security personnel assess changing conditions, communicate concerns and protect people and property on assignment.",
+    "/services/business-continuity": "Plan how to keep essential work moving when a supplier fails, a building closes or a system goes offline. Explore business continuity with Salus.",
+    "/services/civil-disturbance": "Prepare for blocked entrances, interrupted deliveries and traffic disruptions during civil unrest while protecting staff and facility access.",
+    "/services/crisis-communications": "Prepare your team to communicate during a crisis. Salus develops communications plans, trains staff and helps teams practice under pressure.",
+    "/services/emergency-planning": "Build an emergency plan with Salus that gives your team clear actions to protect people and keep essential operations running.",
+    "/services/eng.-maintenance": "Keep critical facilities and equipment operating with engineering, maintenance and repair support from Salus Solutions.",
+    "/services/executive-protection": "Explore discreet protection for executives, diplomats and families with Salus, starting with each person's circumstances and needs.",
+    "/services/incident-response": "See how Salus supports incident response with field teams, incident commanders, equipment and emergency operations center personnel.",
+    "/services/insider-threat": "Learn how Salus assesses insider threats, including harm caused by negligence, coercion or the misuse of trusted access.",
+    "/services/intel-and-counter-intel": "Learn how Salus combines research, investigation and intelligence analysis to help leaders recognize threats and decide when to act.",
+    "/services/investigations": "Salus investigates suspected fraud, theft, misconduct and workplace threats so leaders can decide what to do next.",
+    "/services/large-event-ops": "How will your event team manage crowded gates, traffic, sudden weather changes and medical calls? Explore large event planning with Salus.",
+    "/services/mass-care": "Plan for shelter, food, transportation and family reunification with Salus mass care support during evacuations and disasters.",
+    "/services/mental-health-trauma": "Explore mental health and trauma resources for employees, families and responders who need support after a critical incident.",
+    "/services/public-health-threat": "Plan for outbreaks that affect staffing, suppliers and transportation at the same time. Explore public health preparedness with Salus.",
+    "/services/search-and-rescue": "Learn about the role of Salus and its canine search and rescue partner when people go missing or a disaster disrupts a community.",
+    "/services/security-assessments": "Find weaknesses in your facility and its surroundings with a Salus physical security assessment. See which risks to address first.",
+    "/services/staffing": "Find staffing support for emergency management, security and logistics when a surge in demand stretches your regular team.",
+    "/services/training-and-exercise": "Test your plans with realistic Salus training and exercises built around your people, operating environment and likely threats.",
+    "/services/transport-and-med-care": "Explore how Salus and its medical transport partner help organizations plan for patient movement and care during disasters and planned operations.",
+    "/services/travel-and-ops": "Prepare for domestic or international travel with Salus. Review conditions and risks before sending people to unfamiliar or remote locations.",
+    "/services/weather": "Prepare for severe weather that can isolate a facility, cut power or interrupt travel. Review risks to people and essential operations with Salus."
+  },
+  "field": "Services.shortDescription",
+  "previous": "Default service detail pattern, no shortDescription field and no search or social description tags.",
+  "recovery": "Recheck current bindings and content first. If unchanged, restore the previous default pattern on Services detail pages only. Preserve all CMS rows. Recheck public output. Revert footer labels independently using the previous verified embed version only if necessary.",
+  "scope": "Public Services detail pages only",
+  "tags": [
+    {
+      "children": "{{wix-data-page-item.main-collection-primary-field}} | {{site.name}}",
+      "custom": false,
+      "disabled": false,
+      "type": "title"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{wix-data-page-item.Services.shortDescription}}",
+        "name": "description"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "href": "{{wix-data-page-item.page-url}}",
+        "rel": "canonical"
+      },
+      "type": "link"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{@TITLE}}",
+        "property": "og:title"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{@DESCRIPTION}}",
+        "property": "og:description"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{wix-data-page-item.page-url}}",
+        "property": "og:url"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{wix-data-page-item.image-url}}",
+        "property": "og:image"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{wix-data-page-item.image-width}}",
+        "property": "og:image:width"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{wix-data-page-item.image-height}}",
+        "property": "og:image:height"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{site.name}}",
+        "property": "og:site_name"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "website",
+        "property": "og:type"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "summary_large_image",
+        "name": "twitter:card"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{@OG_TITLE}}",
+        "name": "twitter:title"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{@OG_DESCRIPTION}}",
+        "name": "twitter:description"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "",
+      "custom": false,
+      "disabled": false,
+      "props": {
+        "content": "{{@OG_IMAGE}}",
+        "name": "twitter:image"
+      },
+      "type": "meta"
+    },
+    {
+      "children": "{{wix-data-page-item-videos-preset}}",
+      "custom": false,
+      "disabled": false,
+      "meta": {
+        "schemaType": "wix-data-page-item-videos-preset"
+      },
+      "props": {
+        "type": "application/ld+json"
+      },
+      "type": "script"
+    }
+  ],
+  "type": "TEXT",
+  "verification": "Compare each canonical URL with its own nonempty description, og:description and twitter:description. Require exactly one of each and one ImageObject. Preserve the title, public copy, media, indexing settings and canonical URL."
+}
