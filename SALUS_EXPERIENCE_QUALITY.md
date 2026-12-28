@@ -1,0 +1,86 @@
+# Salus Experience and Quality Review
+
+Mandatory under SALUS-QUALITY-001. The accountable workstream owner records scope, version, original start and deadline, lessons reused and evidence in the existing task. Link private evidence by restricted reference. Generalize lessons before sharing. No new disclosure, contact, purchasing, policy acceptance, access, risk acceptance or report issue authority follows from this standard.
+
+## Review cadence
+
+Automate safe checks and reminders in existing systems. Record unavailable checks as gaps. Keep human evaluation for judgment and representative-user tests.
+
+- Continuously monitor availability, critical failures and integrations.
+- Daily check links, consistency, unfinished commitments and journey failures.
+- Weekly review usability, accessibility, visual consistency and content.
+- Every 14 days run fictional mystery shopping, conversion, SEO and AI discovery checks.
+- Monthly review competitors, emerging threats, alignment and the fit of new methods to actual exposures.
+- Quarterly cover all 35 lenses, every workstream and the full journey.
+- Before and after publication check applicable requirements on the exact candidate and live result, including desktop and mobile where applicable. Verify rollback readiness and preserve the approved Wix style, original footer, audio, process diagrams and confidential imagery.
+- After significant failure investigate cause, correct, verify recovery and prevent recurrence. Test the original defect and an adverse case. Verify lesson reuse on the next applicable task.
+
+## Journey and evidence
+
+Test discovery, recognition, understanding, trust, engagement, purchase, onboarding, assessment, receipt, implementation, preparation, validation, retention and advocacy. Trace transitions across Wix and SalCAPA™. Verify the one-time $1,495 Level 1A offer, payment eligibility before intake storage, secure transfer, qualified review and issue, delivery of one integrated report and continuing support. Keep internal analytical records separate. Use controlled fixtures for rehearsal and authorized live evidence for production claims. Never create orders, invitations or submissions merely to improve a score.
+
+SalCAPA™ means Collect · Analyze · Prioritize · Act. Explain in one continuous process how SalINTEL™ establishes what is known, SalTHIRA™ prioritizes risk through the approved six steps and SalOPS™ implements, trains, tests and improves protection. Demonstrate the link between risk and compliance requirements and operations.
+
+Test realistic fictional hospital executive, corporate risk manager, chief security officer, school superintendent, church administrator, hotel general manager, airport operations director, critical infrastructure operator, corporate general counsel and small-business owner journeys. Give each a problem, context, budget constraint and decision criteria. Record friction, errors, confidence, time and interventions. Match the experience to curiosity, recognition and concern, understanding, confidence, trust, clarity, control, competence and assurance, without manipulating visitors.
+
+Support claims with authorized evidence such as sanitized cases, before-and-after measures, illustrative findings, exercises, credentials, independent sources and example deliverables. Check usage rights, confidentiality, original graphics and footer disclosures. Review repetitive fields, labels, navigation, feedback, memory burden and accountability. For lost payment confirmation, failed screening, interrupted intake or assessment, stale maps, source loss, missed alerts, exhausted AI context, unavailable staff and failed integrations, assign an owner, visible status, escalation, safe fallback, recovery and reconciliation test.
+
+## Acceptance measures
+
+Validate with representative users. Test comprehension of purpose in 5 seconds and of the four tools in 30 seconds. Find a relevant service within two clicks, consultation within one, next action within 5 seconds and urgent incident within 10 seconds. Require zero broken links, unexplained acronyms and unauthorized exposures, and complete applicable desktop and mobile functional verification. Substantiate every customer-facing claim. Report sample sizes and failures. A page load cannot establish comprehension.
+
+## Quality Index
+
+Use the following weights. Score each category by the proportion of verified passing applicable lenses, equally weighted within the category. A lens passes only when every applicable check passes. Record exclusions with evidence and independent review. Withhold the overall score for incomplete evidence, an empty category or unverified exclusions. Show the unrounded category values when calculating the weighted total. No numerical threshold waives any acceptance criterion.
+
+0. Security, privacy and confidentiality — 15%
+1. Operational effectiveness — 15%
+2. Accuracy and defensibility — 15%
+3. Credibility and professional presentation — 10%
+4. Customer acquisition and conversion — 10%
+5. Accessibility and consistency — 5%
+6. Reliability and recovery — 10%
+7. Innovation and continuous improvement — 5%
+8. Customer experience and usability — 15%
+
+Track each finding to an accountable owner, due date, affected version, severity, evidence, cause, correction, independent verification and closure. Reopen regressions and show recurrence and overdue work. Do not mark unknowns as passing. Prevent acceptance on any critical security, privacy, accuracy or operational failure.
+
+## Required review lenses
+
+| No. | Lens | Minimum review | Category |
+| --- | --- | --- | --- |
+| 1 | First-time visitor | Identify who Salus serves and why within five seconds. | 3 |
+| 2 | Chief executive | Explain the exposure reduced and the investment decision. | 4 |
+| 3 | Risk and compliance manager | Trace a requirement to a named operational control and test. | 1 |
+| 4 | Operations manager | Follow a plan through training, exercise and corrective action. | 1 |
+| 5 | Procurement | Locate scope, qualifications, price, exclusions and deliverables. | 2 |
+| 6 | Competitive positioning | Identify a substantiated distinction from alternatives. | 3 |
+| 7 | Behavioral psychology | Recognize urgency without fear, coercion or purchase pressure. | 4 |
+| 8 | Premium professional branding | Compare type, color, spacing and tone to approved masters. | 3 |
+| 9 | Cognitive ergonomics | Find the next action unaided within five seconds. | 5 |
+| 10 | Storytelling | Connect the threat, consequence, Salus intervention and outcome. | 4 |
+| 11 | Visual communication | Check that authorized imagery, diagrams and maps clarify the decision. | 5 |
+| 12 | Accessibility and inclusion | Test keyboard, focus, assistive technology, contrast, zoom and media alternatives. | 5 |
+| 13 | Mobile and field usability | Complete the task one-handed with glare and limited connectivity. | 1 |
+| 14 | Emergency management | Locate an urgent incident in ten seconds and identify the next safe action. | 1 |
+| 15 | Protected Member experience | Find status, owner, outstanding work and next step. | 4 |
+| 16 | Human factors | Recover from an interrupted or mistaken action without duplication. | 6 |
+| 17 | Security and privacy | Verify least privilege, isolation and confidential handling across transfers. | 0 |
+| 18 | Evidence and defensibility | Trace a finding to source, judgment, action, test and issue authority. | 2 |
+| 19 | Business efficiency | Count avoidable re-entry, transfers, delays and manual work. | 8 |
+| 20 | Continuous improvement | Demonstrate reuse of a qualified lesson in a later task. | 7 |
+| 21 | Customer skepticism | Resolve a realistic objection with evidence and clear limitations. | 3 |
+| 22 | Competitor perspective | Protect original work and customer-specific methods from unauthorized reuse. | 0 |
+| 23 | Industry leadership | Test a relevant emerging development against actual exposure and scope. | 7 |
+| 24 | Board oversight | Demonstrate accountability, residual risk and duty-of-care oversight. | 2 |
+| 25 | Insurance and underwriting | Show documented mitigation without promising coverage or savings. | 2 |
+| 26 | Litigation and investigation | Reconstruct decisions from dated records and preserve uncertainty. | 2 |
+| 27 | Frontline employee | Demonstrate an assigned action without specialist assistance. | 1 |
+| 28 | Crisis conditions | Test conflicting information, time pressure, fatigue and escalation. | 1 |
+| 29 | Organizational maturity | Adapt delivery to a small organization and a mature program. | 8 |
+| 30 | Business continuity | Demonstrate fallback and reconciliation after an outage. | 6 |
+| 31 | Institutional knowledge | Verify that a qualified successor can retrieve and resume work. | 6 |
+| 32 | Customer independence | Have a Protected Member sustain and test a control after handoff. | 8 |
+| 33 | AI discoverability | Compare search and AI descriptions against public evidence and canonical pages. | 3 |
+| 34 | AI assurance | Verify provenance, factual accuracy, confidentiality and human review. | 0 |
+| 35 | Scalability | Test capacity, isolation and customer specificity as volume grows. | 6 |
