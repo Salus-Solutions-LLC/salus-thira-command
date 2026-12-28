@@ -450,7 +450,7 @@ class LandingAssets(unittest.TestCase):
 
 
 class RestrictedLandingAccess(unittest.TestCase):
-    def test_legacy_guard_matches_pinned_identity_only_on_landing_release(self):
+    def test_legacy_guard_matches_only_the_expected_restricted_releases(self):
         env = {
             "SALUS_ENV": "dev", "SALUS_AUTH_MODE": "oidc", "SALUS_OIDC_AUTO_PROVISION": "0",
             "SALUS_OIDC_CLIENT_AUTH_METHOD": "managed_identity", "SALUS_DB_BACKEND": "postgres",
@@ -464,9 +464,16 @@ class RestrictedLandingAccess(unittest.TestCase):
             design.check_access_controls(env)
             with self.assertRaises(ValueError):
                 design.check_access_controls({**env, **pinned})
-        with patch.dict(os.environ, SOURCE_COMMIT=switch.LANDING_SOURCE), patch.object(restricted, "controls", return_value=pinned):
-            allowed = {**env, **pinned}
-            design.check_access_controls(allowed)
-            for key in [*pinned, *restricted.CLOSED, "SALUS_OIDC_AUTO_PROVISION", "SALUS_PACKAGE_SCAN_MODE"]:
-                with self.subTest(key=key), self.assertRaises(ValueError):
-                    design.check_access_controls({**allowed, key: "0" if key in pinned else "1"})
+        import json
+        current = json.loads((Path(__file__).resolve().parents[1] / "deploy/azure/activations/application-dev.json").read_text())
+        self.assertEqual(current["source_commit"], switch.CONNECTED_SOURCE)
+        for sha in (switch.LANDING_SOURCE, current["source_commit"]):
+            with self.subTest(source=sha), patch.dict(os.environ, SOURCE_COMMIT=sha), patch.object(
+                    restricted, "controls", return_value=pinned):
+                allowed = {**env, **pinned}
+                design.check_access_controls(allowed)
+                for key in [*pinned, *restricted.CLOSED, "SALUS_OIDC_AUTO_PROVISION", "SALUS_PACKAGE_SCAN_MODE", "SALUS_PACKAGE_SCANNER_ACCEPTED", "SALUS_LEVEL1A_PUBLIC_LIVE_ENABLED"]:
+                    with self.subTest(key=key), self.assertRaises(ValueError):
+                        design.check_access_controls({**allowed, key: "0" if key in pinned or key == "SALUS_PACKAGE_SCANNER_ACCEPTED" else "1"})
+                with self.assertRaises(ValueError):
+                    design.check_access_controls(env)

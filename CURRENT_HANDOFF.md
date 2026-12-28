@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Connected review preflight correction
+
+Activation #1770 merged at a270f93a1f82111e56d7f29cac8f91d43e884c02. Run 52233756382 stopped before any switch. The outer check recognized the existing restricted sign-in, but an inherited verifier still expected the earlier policy for the new source. Reproduced on the exact activation manifest. For the new request require the same restricted assignment on both frozen versions, keep registration and commerce closed and verify all four schedules. No identity, worker, image or rollback change. Do not rerun the failed workflow. Check the new request once on the verified parent, append the outcome to its review and confirm all four signed-in workspaces independently.
+
 ## 28 December 2026 UTC | SalCAPA™ v3.330 web activation
 
 The immutable source at a94c1126fd4f59e45355363156d2a6dbe704799d passed 28 workflows including release validation. The comparison #1767 closed without changing release/v3.329. Source ancestry #1768 merged as a4a0e234ae6ac6c5f4865c86711b2f7b99927255. The image request #1769 merged as ec8e7a809bc87f786332a611752be5388701d854. Build 52231276721 verified 77 files and published sha256:ce8e363eb78474a5c9f79616cc7e204ef83e2f21c03914af757377030b3d0114. Do not repeat that build.
