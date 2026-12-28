@@ -52,7 +52,7 @@ window.SalusDiscovery = (function(){
       root.textContent=msg;
     }
     function cards(){
-      const visible=rows.filter(r=>(!filter||r.status===filter)&&[r.content.title,r.content.category,r.content.summary,...r.content.resources.map(m=>m.label)].join(' ').toLowerCase().includes(query.toLowerCase()));
+      const visible=rows.filter(r=>(!filter||r.status===filter)&&[r.content.title,r.content.category,r.content.summary,r.content.question,...r.content.resources.map(m=>m.label)].join(' ').toLowerCase().includes(query.toLowerCase()));
       return visible.map(r=>`<button data-dl="pick:${r.key}" type="button" aria-pressed="${r.key===row?.key}"><strong>${esc(r.content.title)}</strong><small>${esc(r.content.category)}${r.status==="public"?"":" · "+labels[r.status]}</small></button>`).join("")||'<p>No matching topics. Change the filter or search.</p>';
     }
     const resources=items=>items.map(m=>`<li><small>${esc(m.kind)}</small><div>${link(m.url,m.label)}${m.description?`<p>${esc(m.description)}</p>`:""}</div></li>`).join("")||'<li>No resources yet.</li>';
@@ -120,6 +120,25 @@ window.SalusDiscovery = (function(){
       }).join("");
       return notes?`<details><summary>${esc(title)}</summary>${notes}</details>`:"";
     }
+    function topicWork(){
+      // Use only this authorized campaign response. Keep discussion notes out of the editorial record.
+      const t=row.content, review=campaign.review;
+      const items=[
+        ["Discussion findings",review.notes.conversation?.perspective],
+        ["Other perspectives",review.notes.perspectives?.views],
+        ["Evidence checked",review.notes.research?.evidence],
+        ["Outcome",review.notes.lessons?.outcome],
+        ["Next question",review.notes.next?.question],
+        ["Follow-up",review.notes.next?.review]
+      ].filter(([,v])=>v);
+      return `<section aria-label="Topic work and discussion">
+        <p class="dlQuestion">${esc(t.question||"Discussion question pending")}</p>
+        ${row.live&&row.board?`<div class="dlLinks">${link(row.live,"Discovery Library topic")} ${link(row.board,"Private discussion")}</div>`:""}
+        <details><summary>Topic resources (${t.resources.length})</summary><ul class="dlResources">${resources(t.resources)}</ul></details>
+        ${items.length?`<dl>${items.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}
+        <p class="dlFine">Record non-identifying findings in the conversation step. Keep names and original posts on the private board.</p>
+      </section>`;
+    }
     function campaignPanel(){
       const {review,steps,options,prior}=campaign;
       const step=review.step,answers={...review.notes[step],...(review.step==="lessons"?review.outcome_counts:{})};
@@ -143,6 +162,7 @@ window.SalusDiscovery = (function(){
         <div class="dlLine"><small>Private campaign · Turn ${review.turn} · Revision ${row.revision}</small>${button("cancel","Back to topic")}</div>
         <h2 id="dl-title" tabindex="-1">${esc(row.content.title)}</h2>
         <p>${esc(review.question||"Campaign Flywheel")}</p>
+        ${topicWork()}
         <div id="dl-wheel">${wheel()}</div>
         <p class="dlFine">Both views follow one review. Use non-identifying evidence only. Nothing here publishes, contacts anyone, authorizes services or starts other research.</p>
         ${controls}${privateNotes(review,"Saved evidence for this turn")}
