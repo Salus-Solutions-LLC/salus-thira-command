@@ -1,26 +1,26 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 27 December 2026 17:00 CST
-current_frozen_release: v3.328
-current_frozen_commit: 86cf16ab179a3cb481e5ebfce6aecf8a251332f6
+last_verified_at: 27 December 2026 22:03 CST
+current_frozen_release: v3.329
+current_frozen_commit: 541deb0062f7b2b03d7d6573e07e42d29051203a
 active_development_branch: development/salcapa-platform
-current_development_head: aceacedcdb6ca5d9eb763d77e3aa856092cb1735
+current_development_head: 2f5d65a3397966c25da181de6b8cc6f7a22bae86
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3329_charcoal_body_copy
-last_completed_increment: v3328_member_landing
-candidate_release: v3.329
-validation_pr: 1756
-validation_branch: candidate/v3329-charcoal
-validation_base: release/v3.328
+active_increment: v3330_connected_review
+last_completed_increment: v3329_quality_index
+candidate_release: v3.330
+validation_pr: pending
+validation_branch: candidate/kd-four-functions-28dec
+validation_base: release/v3.329
 validation_head: pending
-validation_gate_state: repair_validation_pending
-failed_workflows: salus_package_rollout
-first_root_failing_gate: ci_build_continuity_smoke
-root_cause: prior_candidate_metadata
+validation_gate_state: preflight
+failed_workflows: none
+first_root_failing_gate: none
+root_cause: none
 repair_head: none
-repair_summary: synchronize_candidate_and_frozen_release_records
+repair_summary: none
 genuine_blockers: validation_cost_and_live_acceptance_pending
 next_authorized_step: verify_checks_and_cost
 deployed_demo_release: v3.328
@@ -29,6 +29,10 @@ deployed_demo_state: v3328_serving
 
 
 # SalCAPA build continuity
+
+## 27 December 2026 — Connected review
+
+Validate private topic review against registered sources and the internal corpus. Verify access, withdrawal, interrupted recovery and subsequent exercise results. Keep collection schedules unchanged and preserve the serving image pending cost and live checks.
 
 ## 27 December 2026 — Screen readability
 

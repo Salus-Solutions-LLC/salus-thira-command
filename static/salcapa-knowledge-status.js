@@ -91,6 +91,7 @@ async function knowledgeStatusView() {
     <label>Find a document<input id="knowledge-filter" type="search" placeholder="Search by file name or category" autocomplete="off"></label>
     <p id="knowledge-count" class="subtle" aria-live="polite"></p></section>
     <div id="knowledge-list" class="knowledge-list" aria-live="polite"></div>`;
+  window.SalusReviewTopics?.(document.querySelector(".knowledge-hero"),"Knowledge Library");
   const filter = $('#knowledge-filter');
   let requestNumber = 0;
   let searchDelay;

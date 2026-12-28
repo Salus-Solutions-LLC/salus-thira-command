@@ -35,7 +35,7 @@ def _excerpt(text: str, terms: list[str]) -> str:
 
 
 def _create_receipt_table(conn: Any) -> None:
-    conn.executescript("""
+    conn.execute("""
     CREATE TABLE IF NOT EXISTS m365_knowledge_consideration_receipts (
       receipt_id TEXT PRIMARY KEY,
       query_sha256 TEXT NOT NULL,
@@ -51,7 +51,7 @@ def _create_receipt_table(conn: Any) -> None:
     """)
 
 
-def consider(conn: Any, query: str, actor: str, created_at: str) -> dict[str, Any]:
+def consider(conn: Any, query: str, actor: str, created_at: str, *, commit: bool = True) -> dict[str, Any]:
     """Consider every represented file and return bounded relevant candidates plus coverage."""
     terms = _terms(query)
     if not terms:
@@ -233,7 +233,8 @@ def consider(conn: Any, query: str, actor: str, created_at: str) -> dict[str, An
         (receipt_id, query_sha256, boundary_count, represented_count, matched_count,
          content_available, metadata_only, governed_holds, actor[:240], created_at),
     )
-    conn.commit()
+    if commit:
+        conn.commit()
     return {
         "receipt_id": receipt_id,
         "query_sha256": query_sha256,

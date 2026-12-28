@@ -45,6 +45,7 @@ window.SalusFeeds = (() => {
       <label>Show <select><option>All sources</option><option>Needs attention</option><option>Retrieved</option><option>Paused</option><option>Disabled</option></select></label></div>
       <p role="status"></p><div class="feed-grid"></div>
       <p>Powered by TfL Open Data. Contains public sector information licensed under the Open Government Licence v3.0.</p>`;
+    window.SalusReviewTopics?.(box,"OSINT Library");
     const get = s => box.querySelector(s);
     let data, busy = false;
     function draw() {

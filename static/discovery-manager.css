@@ -89,3 +89,13 @@
 #board-alert button:focus-visible,#dl-boards:focus-visible{outline:3px solid #174a73;outline-offset:3px}
 @media print{#board-alert,#dl-boards{display:none!important}}
 @container dl (max-width:490px){.dlDesk .dlBoard{padding:14px}.dlDesk .dlBoard .dlLine{gap:7px;width:100%}.dlDesk .dlBoard button{flex:1 1 auto;white-space:normal}}
+
+.dlDesk.dlSource,.dlEvidence{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;color:#30343a}
+.dlEvidence{margin-top:1.5rem;padding:1rem 0;border-top:1px solid #d2dce4}
+.dlEvidence :is(form,label,details){display:grid;gap:.7rem;margin:.9rem 0;min-width:0}
+.dlEvidence summary{cursor:pointer;color:#145984}
+.dlEvidence :is(input,select,textarea),.dlSource select{box-sizing:border-box;width:100%;min-height:44px;max-width:100%}
+.dlEvidence textarea{min-height:5rem}
+.dlEvidence button,.dlSource button{white-space:normal;min-height:44px;max-width:100%;height:auto}
+.dlEvidence li{margin:.7rem 0}
+.dlEvidence [hidden]{display:none}

@@ -420,6 +420,11 @@ let declineWindow;
         get("campaign").oninput=()=>{dirty=true};
         get("campaign").onsubmit=submitCampaign;
       }else campaign=null;
+      if(campaignEnabled && row && ["read","campaign"].includes(mode) && !window.discoveryPreview){
+        const selectedRow=row;
+        window.SalusConnectedReview?.(root.querySelector(".dlDetail"),row,
+          ()=>active()&&row===selectedRow&&!busy&&!dirty,fmt,mode==="campaign"?"Flywheel":"Discovery Library");
+      }
       get("search").oninput=e=>{query=e.target.value;get("list").innerHTML=cards()};
       get("filter").onchange=e=>{filter=e.target.value;get("list").innerHTML=cards()};
       const selected=get("list").querySelector('button[aria-pressed="true"]');if(selected&&get("list").scrollWidth>get("list").clientWidth)get("list").scrollLeft=selected.offsetLeft-get("list").offsetLeft;

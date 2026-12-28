@@ -253,6 +253,9 @@ def register_discovery(core):
         return out
     def history(conn,tid,key):
         return read(conn,tid,key)+([catalog[key]] if key in catalog else [])
+    from salcapa_connected_review import register
+    register(core, authorized, require_campaign, history, read, catalog)
+
     def conflict():
         raise HTTPException(409,"This record changed or its title is already in use. Reload the library.")
     def editorial(row):
