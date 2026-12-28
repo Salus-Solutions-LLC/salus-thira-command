@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 | Wix Services navigation and homepage actions
+
+The header, menu, footer and SalOPS™ return link now open /services. The header also opens /how-salus-works directly. The homepage uses a blue exercise button, an outlined review button and two text links. A retired profile redirects only to the team directory. Contextual support links explain where to resume checkout and how to recognize sample data. Original diagrams, audio, footer colors and personnel imagery remain in place.
+
+Desktop and mobile navigation reached the 25-service directory. Verify actual destinations by clicking the controls, including the narrow menu. Match the emulated screen and viewport before interpreting tap failures. The 320-pixel menu passed with both set to 320. The one-time Level 1A price and policy gate were visible in both layouts. No terms were accepted. A genuine paid journey and authenticated enrollment remain unverified.
+
+Wix component revisions are header 4, opening pages 9, exercise 8 and navigation 3. Restore their prior versions 2, 8, 7 and 2 respectively for rollback. Remove only the new single-path team redirect if needed. This source record does not activate a SalCAPA release.
+
 ## 27 December 2026 | Wix fictional scenes and disclosure
 
 Wix revision 2 of the fictional scenes component uses 16 original generated images on 44 public addresses. Both home addresses retain the storm image. The component places the notice in the existing footer and removes the homepage photo caption. Keep the team imagery unchanged. No change to access, customer records, intake or payment. The standalone source in docs/wix/20261227/film.html records the live media references. Disable this component and reload to restore prior rendering.
