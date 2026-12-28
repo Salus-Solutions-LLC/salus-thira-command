@@ -396,10 +396,10 @@ jobs:
             test "$SOURCE_COMMIT" = "86cf16ab179a3cb481e5ebfce6aecf8a251332f6"
             git merge-base --is-ancestor "$SOURCE_COMMIT" "$BEFORE_SHA"
           fi
-          if [ "$ACTIVATION_FILE" = "$V3330_ACTIVATION" ] || [ "$SOURCE_RELEASE" = release/v3.330 ] || [ "$SOURCE_COMMIT" = "0490db42926301c3aecc7a752d059d8285b3efc7" ]; then
+          if [ "$ACTIVATION_FILE" = "$V3330_ACTIVATION" ] || [ "$SOURCE_RELEASE" = release/v3.330 ] || [ "$SOURCE_COMMIT" = "a94c1126fd4f59e45355363156d2a6dbe704799d" ]; then
             test "$ACTIVATION_FILE" = "$V3330_ACTIVATION"
             test "$SOURCE_RELEASE" = release/v3.330
-            test "$SOURCE_COMMIT" = "0490db42926301c3aecc7a752d059d8285b3efc7"
+            test "$SOURCE_COMMIT" = "a94c1126fd4f59e45355363156d2a6dbe704799d"
             git merge-base --is-ancestor "$SOURCE_COMMIT" "$BEFORE_SHA"
           fi
           if [ "$ACTIVATION_FILE" = "$V3323_ACTIVATION" ] || [ "$SOURCE_RELEASE" = release/v3.323 ] || [ "$SOURCE_COMMIT" = "ccf5c0473a386b36f73229dae102f457f923a275" ]; then

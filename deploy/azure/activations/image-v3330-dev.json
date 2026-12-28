@@ -7,6 +7,6 @@
   "unique_suffix": "b48224",
   "approval_record": "MD-APPROVAL-AZURE-LEAN-20260904",
   "source_release": "release/v3.330",
-  "source_commit": "0490db42926301c3aecc7a752d059d8285b3efc7",
-  "activation_key": "salcapa-v3.330-image-0490db42"
+  "source_commit": "a94c1126fd4f59e45355363156d2a6dbe704799d",
+  "activation_key": "salcapa-v3.330-image-a94c1126"
 }
