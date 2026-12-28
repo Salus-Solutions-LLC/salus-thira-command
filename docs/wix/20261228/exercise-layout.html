@@ -1,0 +1,99 @@
+<script>(async function mount(){
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||!window.DecompressionStream)return
+const [keys,topics,menu,site]=await new Response(new Blob([Uint8Array.from(atob('H4sIAAAAAAACCnVU247bNhD9FYKLAkkrri2vvbumdxcN0ocEaNGHtOhDHBQjcmQRoUiBHHrlGu5v9IP6YwUl2dk26ItAHc7lzJwjffzIQSmfHBm34wUHRWaPIjbeE4YMmND5QMJ3Mb+FFrWIqFIwdOAFr1I0DmMUyucSaUSV2RsrtImUQgVOYcaCiSbHtW1yRgEZ73JJbDHs0KmD6Cw4N9JAt7sWLRhH6KZ87FGlgVwXPKHK+bzgximj0ZEIGDvvIg5YNBqDoCYg0AAQWgFOi2FUDGJAhps9RjK7Cx0LYYcC97nkOHMLeTwIuXKLjsCKBsFSIyhAaoEXvEuVNeoCn9tGhKCaoW/AqBIO2Lg7ATFijLlgbhIJ6nqcnQKYvIYhD3sMygxTUQAXBy3yRdZhIkUB9tN4I+NnBGow8E/Fkb/zhJa9UEeW84L/iKAxxMZ07NJBLu4K/kE13lsWMDlTTypxWd4U/L3TKVIwYNl551yWtwV/G/yzZhFqzNUX84wYMmoIrANECklRCshluSz4m2whdlGTvVBTlquC/5DowHzNhuHkYj2Uiyay/zhHlouC/wQxniPLgr8Zzcp8h+Ecdp+pD35gkzCyvDsV/CHSweKTbHykozaxs3CQlfXq86aFsDNOztmclcuu30QVvLVihAX5Ti7mXX9ysL8k1hb7DVizc8IQtlEqzD7b7KCT5bzrNzlAPAfoZH5sOtA6azw0lOVt128qH7JpJ6TrWfTWaHal7jTgzalKRN4VcJziAmiTosz8lLc+yKvybnl/W25UCtEH2XkzMKhAfd4Fn5yWz40hnPq87LC+r1bq7sxJlovM1zuSq/mcZW6z8vqGbfkH3Hlkv77f8uJNNkIRwUURMZh6ovcRggHRBYwR9SOFhJ+K8UY2fo/h+ILNVble4m01sR+4neAc7agRvhZ06PCV++7m9XnqMXj8FCCgow1hT0Kj8qPiMjmNwRqH483lVfi6jkh5YRNZWXuVotibaCqLBfz7/egT5Tx580KKerUsz7NKC5GEaozVx8kaFmuSkMifvm9RG3jVQi+ejaZG3q7mXf/6mD2TPXE7+ufp2+N4Xc7n32wq34to/sganM3g+3GMwVqTqU6nh9lo3gcHezas3EKF9nHL3zbeR2TgLt/1lj89jITZHmzCxy0P3mLc8qcp+OBTYBl7mI2BXydgNvmWP/0GpBpGDbIR+t8MMi3m7W350y/TkYHTbG80+i9ZwJqA9eOWz8z0e8F4NR0P4sUIP+cfGvsS9DCDr3oq6yPqPFc+XBbA/v7rS8NZXjoveEPURTmbRQIy6vrZ9NNJ+XY2aDdb6/u1rn9X97frssJ1Xa9WywXoqtbrcrHGxaK60Wo5/7PdL647t+Of/gEweBy7TAcAAA=='),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+await customElements.whenDefined('salus-drill')
+let prev,busy=false,cleanup,manual
+function drill(i){
+let d=document.createElement('salus-drill');d.dataset.n=i;return d
+}
+function photo(el,n,alt){
+if(!el||el.dataset.sceneDone)return
+el.dataset.sceneDone=n
+let a=new Image()
+a.onload=()=>{if(el.isConnected){el.src=a.src;el.alt=alt}}
+a.src=site+'/v1/crop/x_'+(n%2*627+7)+',y_'+(Math.floor(n/2)*418+7)+',w_613,h_404/fill/w_613,h_404,al_c,q_90/scene.jpg'
+}
+function extra(box,n){
+if(!box||n<0)return
+let old=box.querySelector('details[data-film]')
+if(old?.dataset.film===String(n))return
+old?.remove()
+let part=document.createElement('details'),label=document.createElement('summary')
+part.dataset.film=n;label.textContent='Watch the exercise and compare the plan'
+label.style.cssText='cursor:pointer;color:#164965;font:500 17px/1.4 "Segoe UI",Arial,sans-serif;padding:12px 0;text-decoration:underline;text-underline-offset:5px'
+part.style.cssText='grid-column:1/-1;width:100%;margin:10px 0;box-sizing:border-box'
+part.append(label);part.ontoggle=()=>{if(part.open&&!part.querySelector("salus-drill"))part.append(drill(n))}
+box.append(part)
+}
+function industry(host){
+const s=host?.shadowRoot,pick=s?.querySelector('select')
+if(!pick||pick.dataset.visual)return
+pick.dataset.visual='1'
+let update=()=>{let d=drill(pick.selectedIndex),old=s.querySelector('salus-drill');if(old)old.replaceWith(d);else s.querySelector('.verdict a').before(d)}
+pick.addEventListener('change',update);update()
+}
+function home(root){
+const sec=root.querySelector('#ssExercise'),go=root.querySelector('.stormGo'),rep=sec?.querySelector('[data-salus-replay]'),role=sec?.querySelector('[data-salus-roles]')
+if(!rep||!role||!go||!sec.querySelector('#exercise')||sec.dataset.choice)return
+cleanup?.()
+const ctrl=new AbortController(),signal=ctrl.signal,host=document.createElement('div'),css=document.createElement('style')
+host.id='ssChoose'
+const sh=host.attachShadow({mode:'open'});sh.innerHTML=menu
+const buttons=[...sh.querySelectorAll('button')],movie=drill(0)
+movie.id='ssHandoff'
+const clip=sec.querySelector('#work video'),jumpVideo=document.createElement('button')
+if(clip){jumpVideo.textContent='Go to the 30-second video';jumpVideo.className='outline';jumpVideo.onclick=()=>{clip.focus({preventScroll:true});clip.scrollIntoView({block:'center'})};sec.querySelector('#exercise').append(jumpVideo)}
+css.textContent='#ssExercise[data-choice] :is([data-salus-exercise-links],[data-industry]),#ssExercise[data-choice="closed"] #ssChoose,#ssExercise[data-choice]:not([data-choice="timeline"]) #exercise,#ssExercise[data-choice]:not([data-choice="roles"]) [data-salus-roles],#ssExercise[data-choice]:not([data-choice="replay"]) :is([data-salus-replay],#ssHandoff){display:none!important}'
+sec.prepend(css,host);rep.after(movie)
+photo(root.querySelector('.stormPic img'),0,'Headlights approach a convention center with a dark wing at dusk.')
+let lead=root.querySelector('.ssOpening .lead')
+if(lead?.textContent.includes('Will they work together?'))lead.textContent='A blackout. A severe storm. Three thousand people inside your convention center. Salus helps you test how your plans work together when conditions change.'
+go.textContent='Try the exercise';go.setAttribute('aria-controls','ssChoose')
+const hash={'#who-got-the-message':'roles','#the-missing-twelve':'replay','#exercise':'timeline','#industry-exercise':'menu'}
+let touched=!!manual
+function choose(mode,jump){
+const closed=mode==='closed'
+if(mode!=='timeline')sec.querySelector('video')?.pause()
+if(mode!=='replay'){let play=rep.shadowRoot.querySelector('#play');if(play?.textContent.includes('Pause'))play.click();movie.stop?.()}
+sec.dataset.choice=mode;go.setAttribute('aria-expanded',!closed)
+for(let b of buttons)if(b.value!=='closed')b.setAttribute('aria-pressed',mode===b.value)
+if(jump){let to=closed?go:buttons.find(b=>b.value===mode)||buttons[0];to.focus({preventScroll:true});(closed?go:host).scrollIntoView({block:closed?'center':'start'})}
+}
+function action(mode){
+touched=true
+manual=mode
+choose(mode,true)
+}
+go.onclick=()=>action('menu')
+buttons.forEach(b=>b.onclick=()=>action(b.value))
+rep.shadowRoot.querySelector('.back').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();action('roles')},{capture:true,signal})
+function jump(){if(Object.hasOwn(hash,location.hash)){manual=null;touched=false;choose(hash[location.hash],false);host.scrollIntoView({block:'start'})}}
+addEventListener('hashchange',jump,{signal})
+choose(manual||hash[location.hash]||'closed',false)
+for(let ms of [80,660,1900,3300])setTimeout(()=>{if(!signal.aborted&&!touched&&Object.hasOwn(hash,location.hash))host.scrollIntoView({block:'start'})},ms)
+cleanup=()=>{ctrl.abort();jumpVideo.remove();host.remove();css.remove();movie.remove();delete sec.dataset.choice;cleanup=null}
+}
+function layout(){
+busy=false
+let root=(document.querySelector('#salus-public-site')||document.querySelector('#ss31'))?.shadowRoot
+if(root!==prev){cleanup?.();obs.disconnect();obs.observe(document.body,opt);if(root)obs.observe(root,opt);prev=root}
+if(!root)return
+let path=location.pathname.replace(/^\/|\/$/g,'')
+if(!path||path==='home'){
+home(root)
+let box=root.querySelector('[data-rotation]'),topic=box?.querySelector('.over')?.textContent.split(' · ')[1]
+if(topic&&Object.hasOwn(topics,topic))extra(box.querySelector('details'),topics[topic])
+}else{
+manual=null;cleanup?.()
+industry(root.querySelector('[data-industry]'))
+if(path.startsWith('services/')&&keys.includes(path.slice(9)))extra(root.querySelector('#ssRoute .ssProof'),6+keys.indexOf(path.slice(9)))
+if(path==='how-salus-works')photo(root.querySelector('.salusCinema img'),4,'Two advisers review a floor plan.')
+if(path==='services')photo(root.querySelector('.salusCinema img'),5,'Two advisers walk through an atrium.')
+}
+}
+function sync(){if(!busy){busy=true;requestAnimationFrame(layout)}}
+const opt={subtree:true,childList:true},obs=new MutationObserver(sync)
+obs.observe(document.body,opt)
+for(const ev of ['load','pageshow','popstate','hashchange'])addEventListener(ev,sync)
+for(let t of [0,650,2200,4500])setTimeout(sync,t)
+})().catch(()=>{})</script>

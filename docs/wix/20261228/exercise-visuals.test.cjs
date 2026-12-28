@@ -1,0 +1,33 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+const {createHash} = require('node:crypto')
+const {Script} = require('node:vm')
+const {gunzipSync} = require('node:zlib')
+function load(file, expected) {
+  const html = fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/\r\n/g, '\n').trim()
+  assert.equal(createHash('sha256').update(html).digest('hex'), expected)
+  assert.ok(Buffer.byteLength(html) <= 15000)
+  new Script(html.slice(8, -9))
+  const config = JSON.parse(gunzipSync(Buffer.from(html.match(/atob\('([^']+)'\)/)[1], 'base64')))
+  assert.doesNotMatch(html + JSON.stringify(config), /localStorage|document\.cookie|\.submit\(|fetch\(|XMLHttpRequest|<iframe|<form|eval\(/)
+  return config
+}
+const [media, descriptions, scenes, panel] = load('exercise-scenes.html', '8558f5d214125c9835a2be5993f3ee7a76bbca8773792a26ff80fd9b276fd68a')
+const [services, rotations, menu] = load('exercise-layout.html', 'f4e4bef001a4dce72e20b598b2b05af6ae601978287862c9526562d24ea46ea9')
+assert.equal(new Set(media).size, 9)
+assert.equal(new Set(services).size, 25)
+assert.equal(Object.keys(rotations).length, 12)
+assert.equal(new Set(Object.values(rotations)).size, 12)
+assert.equal(scenes.length, 6 + services.length)
+for (const i of Object.values(rotations)) assert.ok(i >= 6 && i < scenes.length)
+for (const [a, b, c, target, plan, result, sequence] of scenes) {
+  for (const item of [a, b, c, target, plan, result]) assert.match(item, /^[a-z0-9 -]{1,17}$/i)
+  assert.notEqual(plan, result)
+  assert.equal(sequence.length, 4)
+  assert.equal(new Set(sequence).size, 4)
+  for (const index of sequence) assert.ok(descriptions[index].length > 8)
+}
+for (const label of ['Written plan','Drill result','Read the silent sequence','type="range"']) assert.ok(panel.includes(label))
+for (const label of ['Choose your role','Watch the replay','Timeline and video','Close exercise','/industries#industry-exercise']) assert.ok(menu.includes(label))
+console.log('Verified 31 visual exercises, all 12 scenario mappings and the exercise menu.')
