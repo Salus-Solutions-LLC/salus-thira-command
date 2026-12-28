@@ -16,6 +16,14 @@ The SalOPS™ venue-change scenario, follow-up question, original narration meta
 
 Keep the full journey, claim review, representative-user timing and independent acceptance open. No customer payment, access, intake, issue or delivery is established by these checks. Keep SalCAPA™ v3.328 and its rollback available pending separate release verification. No application or infrastructure activation is part of this record.
 
+## 28 December 2026 UTC | SalCAPA™ v3.329 source freeze
+
+The immutable release/v3.329 reference points to 541deb0062f7b2b03d7d6573e07e42d29051203a. It incorporates the dark charcoal readability changes from #1756 and the administrator Quality Index from #1761. These are comparisons against immutable ancestors. Preserve release/v3.328 at 86cf16ab179a3cb481e5ebfce6aecf8a251332f6. The reviewed v3.329 source and freeze checks completed with 57 successes across 22 workflows. This ancestry record leaves the governed application tree untouched.
+
+The administrator panel checks release readiness and can read a selected local summary. Test stale and mismatched versions, critical failures, unavailable data, lost authorization, role visibility and the customer return path on the serving build. No centralized evidence feed or accepting score has been verified. Check actual evidence rather than the presence of a dashboard.
+
+Web v3.328 was verified live at the 28 December 03:09 UTC dashboard snapshot. Preserve its restricted return path, closed commerce, prior rollback and v3.326 collector. Before any switch, verify the current cost bound, database recovery, exact image contents, unchanged configuration and rollback to the serving version. No image request, deployment, permission change or live acceptance follows from this source record.
+
 ## 28 December 2026 | Wix Services navigation and homepage actions
 
 The header, menu, footer and SalOPS™ return link now open /services. The header also opens /how-salus-works directly. The homepage uses a blue exercise button, an outlined review button and two text links. A retired profile redirects only to the team directory. Contextual support links explain where to resume checkout and how to recognize sample data. Original diagrams, audio, footer colors and personnel imagery remain in place.
