@@ -1,0 +1,13 @@
+.quality35{max-width:70rem;color:#222d35;overflow-wrap:anywhere}
+.quality35 h2{font:400 clamp(1.65rem,3vw,2.4rem)/1.2 "Segoe UI",sans-serif;color:#245b80}
+.quality35 p{max-width:75ch;line-height:1.55}
+.quality35 label{display:block;margin:1rem 0}
+.quality35 :is(input,select){max-width:100%;padding:.65rem}
+.quality35 .qiMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1rem;margin:1.25rem 0}
+.quality35 .qiMetrics div{padding:1rem;background:#f1f6f9;border-top:3px solid #245b80}
+.quality35 strong{display:block;font-size:1.45rem;color:#254c63;margin-top:.35rem}
+.quality35 details{border-bottom:1px solid #c3d9e4}
+.quality35 summary{cursor:pointer;color:#174d71;padding:1rem .25rem;line-height:1.5}
+.quality35 summary span{float:right;margin-left:.5rem;text-transform:capitalize;color:#903811}
+.quality35 :focus-visible{outline:3px solid #96390f;outline-offset:3px}
+@media(max-width:600px){.quality35 summary span{display:block;float:none;margin:.2rem 1rem}}

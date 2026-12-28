@@ -48,7 +48,7 @@ window.SalusHome = (() => {
         ['Research and evidence',['material_review','salintel_domains',
           'personnel_assessments','facility_assessments','mission_map']],
         ['Operations and plans',['salops_preparedness','salops_plan_assembly','analytical_actions']],
-        ['Administration',['security','discovery',...(role==='System Administrator'?['public_feeds']:[]),'knowledge_status','demo_environments']]
+        ['Administration',['security','discovery',...(role==='System Administrator'?['public_feeds','quality']:[]),'knowledge_status','demo_environments']]
       ]
     };
   }
