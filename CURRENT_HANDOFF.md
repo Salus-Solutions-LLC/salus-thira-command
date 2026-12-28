@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Connected review and Discovery Library verification
+
+SalCAPA™ v3.331 is serving from frozen source 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15. Application run 52335268365 on merge 19b5b78784233f51c6e029ea89d70e734b627885 passed the access, schedule, promotion and serving checks. All ten post-merge workflows passed. Keep v3.330 as the immediate rollback, retain v3.328 recovery and leave the separate collector unchanged. Do not repeat the build or switch. For reproducible verification, compare the composed dashboard and the 78 linked scripts and stylesheets with the release outputs. Five assets are reconstructed during the build.
+
+The same topic showed the same original review target in Knowledge Library, OSINT Library, Discovery Library and Flywheel. The original task deadline still governs. Independent qualification, transfer, recovery, return and measured reuse need separate evidence. No contribution was published.
+
+Wix now serves “Discovery Library | Salus Solutions” with the corrected description in the search and both social previews. Use the existing File Share page at /discoverylibrary-old for title changes. Preserve its menu link and URL. The heading fit at 390 and 1366 pixels. All 39 addresses in the 17 December inventory returned directly. Across 53 public pages, headings, canonical addresses and indexing settings were unchanged. Search results varied, and the omitted destinations remained reachable. Recheck external search display separately. Keep representative testing, media alternatives and genuine purchase through delivery open.
+
 ## 28 December 2026 UTC | Review deadline verification
 
 Run 52328344413 published the v3.331 image and matched all 77 files against the frozen source. This web request preserves the initial review deadline across later reviewers. Verify the live version, restricted assignment, all four schedules and both sets of assets. Keep the separate collector unchanged. The immediate rollback is v3.330, with the prior v3.328 recovery record retained. Keep independent qualification, transfer, reuse and outcomes open until observed.
