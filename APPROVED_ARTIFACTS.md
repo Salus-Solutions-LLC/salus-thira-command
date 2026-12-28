@@ -288,3 +288,7 @@ Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revisio
 ## 28 December 2026 UTC — Experience and quality [SALUS-QUALITY-001]
 
 SALUS_EXPERIENCE_QUALITY.md is the binding review standard. Its approval covers the requirements and weights. Verify implementation and live outcomes separately.
+
+## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
+
+SALUS-SEO-001 in the Charter governs search appearance. SALUS_EXPERIENCE_QUALITY.md incorporates this requirement. Search previews remain editorial targets pending observation.

@@ -84,3 +84,7 @@ Track each finding to an accountable owner, due date, affected version, severity
 | 33 | AI discoverability | Compare search and AI descriptions against public evidence and canonical pages. | 3 |
 | 34 | AI assurance | Verify provenance, factual accuracy, confidentiality and human review. | 0 |
 | 35 | Scalability | Test capacity, isolation and customer specificity as volume grows. | 6 |
+
+## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
+
+Apply Charter requirement SALUS-SEO-001 at every review. The 14-day discovery review supplements these checks. Retain separate evidence for public source, rendered page, provider output and impact.
