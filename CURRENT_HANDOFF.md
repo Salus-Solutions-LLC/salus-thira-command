@@ -8,6 +8,16 @@ All eight live views at 390 and 1366 pixels showed one primary heading, no empty
 
 The public script and 146 fixture checks are in `docs/wix/20261228/labels28-ops-r8.html` and `labels28-ops-r8.test.cjs`. Confirm the current revision before restoring the prior revision 6 script if needed. Recheck the rendered outline, keyboard navigation and service metadata after any change. Preserve all other embeds.
 
+## 28 December 2026 UTC | Public resource links
+
+Wix Manager published revision 9 of the existing accessibility script for [Mental Health Trauma](https://www.salus.solutions/mental-health-trauma). The browser now uses HTTPS for Psychology Today, Ready.gov and the Red Cross. It removes the trailing space from the American Psychological Association address. The former course address led to a general training catalog, so the link names that destination and makes clear that course availability is unconfirmed. The four updated links suppress the referring address. The 988 link and three other resource destinations stayed unchanged.
+
+After propagation, both 390 and 1366 pixel views showed eight keyboard-accessible HTTPS resources, six empty remnants excluded from navigation, no unnamed links and no horizontal overflow. Tab moved from the catalog to the Ready.gov PDF link in both views. The page title and canonical address were preserved. All 25 service pages retained their 75 descriptions. The Wix readback matched the published script and the other 24 embed revisions stayed unchanged.
+
+Further keyboard and navigation review showed that the second “Back to Mental Health” control returned visitors to the same page. Wix Manager published revision 10 to make the lower control match the upper one. Both now point to the service page. Following the lower link reached the correct page at both widths. The 25 service pages again retained all 75 descriptions after propagation. The public service page and the separate resource page retained their respective canonical addresses and indexing settings.
+
+Run `node docs/wix/20261228/labels28-return-r10.test.cjs` for 190 offline cases. Compare `labels28-return-r10.html` in the same directory with the current embed after normalizing line endings. Keep `labels28-links-r9.html` and its 174 cases for rollback. The original Wix rich text and lower button still need the same corrections for visitors without scripts. Wix Manager should verify the native version before removing the browser correction. Test each repeated control and check the final destination after redirects. An HTTP success code alone cannot confirm that a course is still offered.
+
 ## 28 December 2026 UTC | Accessible resource navigation
 
 Wix Manager extended footer icon labels to eight public routes. The Mental Health Trauma resource page also had six empty keyboard stops before visible links. Each empty anchor is excluded only when the corresponding visible resource is available. The first correction fixed keyboard focus but left six unnamed links in the accessibility snapshot. Revision 6 corrected both. Visible text, destinations, form handling and access settings remain unchanged.
