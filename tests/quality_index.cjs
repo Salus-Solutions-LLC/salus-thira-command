@@ -1,0 +1,32 @@
+const assert=require("node:assert/strict");
+global.window=global;
+global.currentRole='System Administrator';
+global.accessState={role:currentRole,auth_mode:'oidc',clearance:'Highly Sensitive'};
+global.workspaceState={role:currentRole,experience:'Salus Personnel'};
+global.isProtectedMember=()=>false;
+global.SalusDiscovery={allowed:()=>true};
+require('../static/quality-index.js');
+assert(SalusQuality.allowed());
+const mode={auth_mode:'oidc',version:'3.329'};
+const report={version:'1.16.0',release_version:'3.329',auth_mode:'oidc',ready:true,private_detail:'withheld'};
+assert.deepEqual(SalusQuality.readiness(mode,report),{version:'3.329',ready:true});
+assert.equal(SalusQuality.readiness(mode,{...report,ready:false}).ready,false);
+for(const bad of [null,{}, {...report,ready:1},{...report,auth_mode:'session'},{...report,release_version:'3.328'}]){
+ assert.equal(SalusQuality.readiness(mode,bad),null);
+}
+workspaceState.experience='Protected Member';assert(!SalusQuality.allowed());workspaceState.experience='Salus Personnel';
+accessState.auth_mode='session';assert(!SalusQuality.allowed());accessState.auth_mode='oidc';
+accessState.clearance='Other';assert(!SalusQuality.allowed());accessState.clearance='Highly Sensitive';
+currentRole='Client Executive';assert(!SalusQuality.allowed());
+currentRole='System Administrator';global.isProtectedMember=()=>true;assert(!SalusQuality.allowed());
+global.isProtectedMember=()=>false;SalusDiscovery.allowed=()=>false;assert(!SalusQuality.allowed());
+const data={standard:'SALUS-QUALITY-001',rows:Array.from({length:35},(_,i)=>({id:i+1,status:'passed',critical:false,owner:'A',reviewer:'B',due:'2026-12-28',version:'fictional',evidence:'sample',verification:'retest'}))};
+const check=()=>SalusQuality.evaluate(data);
+assert.equal(check().score,100);
+const r=data.rows[0];r.status='failed';r.critical=true;assert(check().block);assert.equal(check().score,100-10/5);
+r.status='open';assert.equal(check().score,null);
+r.status='passed';assert.throws(check);r.critical=false;r.reviewer='A';assert.throws(check);
+r.reviewer='B';r.status='excluded';assert.throws(check);r.reason='outside';assert.equal(check().score,100);
+r.id=2;assert.throws(check);r.id=1;r.due='2026-02-30';assert.throws(check);
+r.due='2026-12-28';data.rows.pop();assert.throws(check);
+console.log('Quality Index scoring, restricted roles and invalid reviews passed');
