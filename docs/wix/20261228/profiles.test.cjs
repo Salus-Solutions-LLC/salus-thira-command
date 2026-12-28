@@ -10,12 +10,14 @@ function check(path,type,missing=false,host='www.salus.solutions'){
  const duo={firstElementChild:el(),querySelector:el}
  const route={dataset:{detail:path.slice(1)},querySelector:()=>duo}
  const shadowRoot={querySelector:()=>route,append(e){styles.push(e)}}
- const document={createElement:el,getElementById:()=>null,head:{append(){}},body:{},querySelector:q=>q==='#ss31'?{shadowRoot}:sec}
+ const article={...el(),children:[el(),el(),el()].map(e=>({...e,querySelector:()=>null})),textContent:'x'.repeat(250),querySelector:el,closest:()=>null}
+ const document={createElement:el,getElementById:()=>null,head:{append(){}},body:{},querySelector:q=>q==='#ss31'?{shadowRoot}:sec,querySelectorAll:()=>[article]}
  let render
  const location={hostname:host,pathname:path}
  script.runInNewContext({location,document,addEventListener(){},MutationObserver:class{observe(){}disconnect(){}},requestAnimationFrame(f){render=f;return 1}})
  render?.();render?.()
  assert.equal(sec.dataset.salusRead,type)
+ assert.equal(article.dataset.sbArticle,['/team','/services','/about','/salthira'].includes(path)?'':undefined)
  assert.equal(extras.length,type==='profile'?2:0)
  assert.equal(styles.length,type==='profile'?1:0)
  if(type){
@@ -31,4 +33,6 @@ check('/services/example','service')
 check('/team/example',undefined,true)
 check('/team/example',undefined,false,'other.example')
 for(const p of ['/team','/','/contact','/services','/team/one/other','/checkout','/account'])check(p)
-console.log('12 route, scope, repeat render, incomplete template and cleanup checks passed')
+check('/about')
+check('/salthira')
+console.log('14 route, scope, repeat render, incomplete template and cleanup checks passed')

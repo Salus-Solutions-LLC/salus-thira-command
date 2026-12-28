@@ -6,6 +6,35 @@ const style=document.createElement('style')
 style.id='salus-reading'
 style.textContent=`
 @media screen {
+main [id^=comp-].wixui-rich-text[data-sb-article] {
+ box-sizing:border-box!important;overflow-wrap:anywhere;--ink:#1e242e;--blue:#245b80;--face:"Segoe UI",Arial,sans-serif
+}
+main .wixui-rich-text[data-sb-article] > :is(h2,h3,h4,h5,h6,p,ul,ol){
+ max-width:770px!important;margin-inline:auto!important;text-align:left!important;box-sizing:border-box
+}
+main .wixui-rich-text[data-sb-article] :is(p,li,p span,li span){
+ font-family:Georgia,serif!important;font-size:clamp(17px,1.7vw,19px)!important;
+ color:var(--ink)!important;line-height:1.62!important;letter-spacing:normal!important
+}
+main .wixui-rich-text[data-sb-article] > p{margin-block:0 16px!important}
+main .wixui-rich-text[data-sb-article] :is(h2,h3,h4,h5,h6):not([data-sb-space]){
+ margin-block:28px 10px!important;padding-top:17px!important;border-top:1px solid #d3e0e7
+}
+main .wixui-rich-text[data-sb-article] :is(h2,h3,h4,h5,h6):first-child,
+main .wixui-rich-text[data-sb-article] > [data-sb-link][data-sb-link]{padding-block:0!important;border:0!important;margin-block:6px 10px!important}
+main .wixui-rich-text[data-sb-article] :is(h2,h3,h4,h5,h6),
+main .wixui-rich-text[data-sb-article] :is(h2,h3,h4,h5,h6) span{
+ font:400 clamp(22px,2.25vw,28px)/1.27 var(--face)!important;color:var(--blue)!important;letter-spacing:-.012em!important
+}
+main .wixui-rich-text[data-sb-article] > [data-sb-space]{display:none!important}
+main .wixui-rich-text[data-sb-article] :is(a,a span){color:var(--blue)!important;text-decoration:underline!important;text-underline-offset:4px}
+main .wixui-rich-text[data-sb-article] > [data-sb-link],
+main .wixui-rich-text[data-sb-article] > [data-sb-link] :is(a,span,strong){
+ font:400 17px/1.5 var(--face)!important;color:var(--blue)!important;letter-spacing:normal!important
+}
+}
+
+@media screen {
 main section[data-salus-read]{
  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
  grid-template-rows:auto!important;grid-auto-rows:auto!important;
@@ -47,6 +76,8 @@ main section[data-salus-read=profile]{grid-template-columns:minmax(0,1fr) min(32
  line-height:1.62!important;color:var(--sb-ink)!important;letter-spacing:normal!important;text-align:left!important
 }
 [data-salus-read] [data-sb=story] :is(p,h1,h2,h3,h4,h5,h6){margin:0 0 1em!important;font-weight:400!important}
+[data-salus-read=profile] [data-sb=story] :is(p,h4):not([data-sb-subhead]) :is(strong,b,span){font-weight:400!important}
+[data-salus-read=profile] [data-sb=story] :is(p,h4){margin:0 0 1em!important}
 [data-salus-read] [data-sb=story] [data-sb-space]{display:none!important}
 [data-salus-read] [data-sb=story] [data-sb-subhead] :is(strong,strong span){
  font:500 clamp(20px,2vw,24px)/1.35 var(--sb-font)!important;color:var(--sb-blue)!important
@@ -94,6 +125,17 @@ const shadowWatch=new MutationObserver(refresh)
 function render(){
  frame=0
  const path=location.pathname.slice(1).replace(/\/$/,'').toLowerCase()
+ if(["how-salus-works","salcapa","salintel","salthira","salops-readiness-and-preparedness","salops-protective-operations","salops-incident-and-crisis-support","salops-recovery-and-sustainment","services","level-1a-assessment","about","deepdiveintosalus","legal","opportunities","industries","government-public-saftey","critical-infrastructure-energy","aviation-transportation-logistics","healthcare-ems","education-community","hospitality-events","discoverylibrary-old","mental-health-trauma","privacy-notice","team"].includes(path)){
+  for(const e of document.querySelectorAll('main .wixui-rich-text:not([data-sb-article])')){
+   if(e.children.length<3||e.textContent.length<220||!e.querySelector('p')||e.closest('form,[role=dialog],[data-salus-read]'))continue
+   for(const n of e.children){
+    const t=n.textContent.trim().replace(/[\s\u200B]/g,'')
+    if(!t&&!n.querySelector('img,video,iframe,button,a'))n.dataset.sbSpace=''
+    if(t&&t===n.querySelector('a')?.textContent.trim().replace(/[\s\u200B]/g,''))n.dataset.sbLink=''
+   }
+   e.dataset.sbArticle=''
+  }
+ }
  const bio=/^team\/[^/]+$/.test(path),service=/^services\/[^/]+$/.test(path)
  const host=document.querySelector('#ss31')?.shadowRoot
  if(root!==host){shadowWatch.disconnect();root=host;if(root)shadowWatch.observe(root,{childList:true,subtree:true})}
@@ -129,10 +171,11 @@ function render(){
   n.dataset.sb=Object.keys(ids)[i]
   n.style?.setProperty('grid-area','var(--sb-cell)','important')
  }
- for(const e of sec.querySelectorAll('[data-sb=story] :is(p,h2,h3,h4,h5,h6)')){
+ for(const e of sec.querySelectorAll('[data-sb=story] :is(p,h2,h3,h4,h5,h6,div[id^=viewer-])')){
   const t=e.textContent.trim()
   if(!t&&e.querySelector('br')&&!e.querySelector('a,img,video,iframe'))e.dataset.sbSpace=''
-  if(t&&t===e.querySelector('strong')?.textContent.trim())e.dataset.sbSubhead=''
+  if(t&&t===e.querySelector('strong')?.textContent.trim()&&(!bio||t.length<=110))e.dataset.sbSubhead=''
+  if(bio&&t&&e.tagName==='H4'&&e.dataset.sbSubhead===undefined)e.setAttribute('role','paragraph')
  }
  if(bio){sec.append(...extras);sec.dataset.sbPanel='';root.append(hide)}
  sec.dataset.salusRead=bio?'profile':'service'
