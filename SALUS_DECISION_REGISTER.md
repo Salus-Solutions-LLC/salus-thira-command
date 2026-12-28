@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 28 December 2026 UTC | Knowledge & Discovery resumed [SALUS-KD-LINK-001]
+
+Marc explicitly lifted the program pause and authorized completing and verifying the four-function integration within the existing spending limit. The earlier program pause is superseded. Preserve separate operational and release controls. No broader disclosure, access or spending authority follows.
+
 ## 28 December 2026 UTC | Connected knowledge and feedback [SALUS-KD-LINK-001]
 
 Owner direction requires relevant prior knowledge to inform all Salus work and the Knowledge Library, OSINT Library, Discovery Library and Flywheel to build on one another. Use the existing records and controlled review process. Public release, evidence qualification and implementation acceptance remain separate. Preserve the wider program pause, existing exceptions and independent operational restrictions.

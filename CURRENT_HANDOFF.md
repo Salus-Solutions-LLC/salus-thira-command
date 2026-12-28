@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Knowledge & Discovery restart
+
+Owner restart recorded at 03:55 UTC. The program pause is lifted by explicit direction. Continue the existing four functions under SALUS-KD-LINK-001 and their separate source, confidentiality and release controls. The approved next action is to connect the existing topic revisions and private Flywheel review to authorized Knowledge and OSINT evidence. Preserve the serving v3.328 and frozen v3.329 references. Prove duplicate handling, independent validation, correction, withdrawal, interruption, isolation and measured subsequent reuse. Distinguish code publication from operational acceptance.
+
+The earlier Wix check matched 17 titles. Six topics had summaries and 11 use their approved question as the preview. Check for nonempty values before comparing evidence. No collection schedule, spending authority or customer access is changed by this record.
+
 ## 28 December 2026 UTC | SalTHIRA™ public explanation and knowledge reuse
 
 The public homepage now explains relevant threats and hazards, harm, disruption and priorities. The detailed introduction connects measurable goals to demonstrated ability, gaps, options and remaining risk. A fictional outage connects the warning deadline with drill evidence. The governed six-step method remains unchanged.
