@@ -15,6 +15,23 @@ Automate safe checks and reminders in existing systems. Record unavailable check
 - Before and after publication check applicable requirements on the exact candidate and live result, including desktop and mobile where applicable. Verify rollback readiness and preserve the approved Wix style, original footer, audio, process diagrams and confidential imagery.
 - After significant failure investigate cause, correct, verify recovery and prevent recurrence. Test the original defect and an adverse case. Verify lesson reuse on the next applicable task.
 
+## Connected knowledge review
+
+Use one stable topic identifier and the existing task, source, contribution and revision records. Link equivalent terms to the same topic. Each source owner retains control of the original. A link never grants access. Check permission, membership, purpose, confidentiality and reuse rights at retrieval and again before each transfer. Where access is absent, suppress even titles, excerpts, identities, counts and links that could disclose restricted work.
+
+| Function | Reuse | Return to the other functions |
+| --- | --- | --- |
+| Knowledge Library | Compare qualified sources, methods, contrary evidence and results. | Link authorized guidance to its uses and send unresolved questions to research and editorial review. |
+| OSINT Library | Use outstanding questions and observed failures to guide source selection. | Return dated sources, rights, limits, corroboration, conflicts and changes for qualification. |
+| Discovery Library | Explain approved knowledge through accessible topic resources. | Route permitted questions and corrections to private review. Preserve contributor rights and context. |
+| Flywheel | Combine permitted leads with existing evidence to plan and test improvements. | Return verified outcomes, failures, unanswered questions and suggested revisions for review. |
+
+On an authorized change, match topic, source, version, intended use and destination. Record one disposition per event and destination. Repeated delivery must not duplicate records or feed an unchanged result back into the cycle. Keep an independent source distinct from a citation of that source. Preserve failed transfers with an owner, deadline and recovery action. Recheck permissions before resuming. A discussion, popular answer or AI suggestion is a lead until qualified. Never copy private notes, contributions or Protected Member records into public content automatically.
+
+If evidence changes or is withdrawn, trace each affected use, flag stale guidance, suspend unsupported reuse, notify the responsible reviewer through authorized channels and verify corrections or withdrawals in every destination. Preserve superseded versions and rollback evidence. Measure the change on a subsequent task and record adverse as well as favorable results.
+
+**Acceptance exercise.** Use a fictional question about reaching everyone during a power failure. Trace a permitted discussion to a Flywheel review, an OSINT search and a qualified Knowledge Library entry. Return the reviewed finding to the topic and the next exercise. Record which decision changed and whether a timed drill improved. Repeat the same event, revoke access, introduce conflicting evidence, withdraw the source and interrupt a transfer. Verify duplicate suppression, isolation, review flags, recovery, correction and rollback across all four functions. Require observed evidence for each direction before marking the integration operational.
+
 ## Journey and evidence
 
 Test discovery, recognition, understanding, trust, engagement, purchase, onboarding, assessment, receipt, implementation, preparation, validation, retention and advocacy. Trace transitions across Wix and SalCAPA™. Verify the one-time $1,495 Level 1A offer, payment eligibility before intake storage, secure transfer, qualified review and issue, delivery of one integrated report and continuing support. Keep internal analytical records separate. Use controlled fixtures for rehearsal and authorized live evidence for production claims. Never create orders, invitations or submissions merely to improve a score.

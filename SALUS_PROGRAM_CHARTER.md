@@ -1487,6 +1487,12 @@ When authorized operation resumes, automate evidence capture, indexing, retrieva
 
 Consequential changes to approved methods, findings, recommendations, risk acceptance, moderation/privacy policy, published material, source qualification, identifiable disclosure and production behavior retain their applicable human review, testing and release controls. Preserve Protected Member segregation, access, purpose, retention, licensing, security and cost limits. This requirement does not authorize model training, unrestricted collection, new spending, self-modifying production software or automatic publication. Do not claim automatic learning is implemented or effective without component-specific execution and outcome evidence.
 
+### Connected knowledge and feedback [SALUS-KD-LINK-001]
+
+Every Salus task must consult relevant authorized Knowledge Library work before relying on a conclusion or changing a product. Record the search, useful and contrary evidence, decisions, lessons reused and coverage limits in the existing task. Apply SAL-D125 and the current research and release controls. A search hit alone establishes neither authority nor completeness.
+
+The Knowledge Library, OSINT Library, Discovery Library and Flywheel must inform each other through shared topics, traceable sources and feedback. Apply the [connected review and acceptance test](SALUS_EXPERIENCE_QUALITY.md#connected-knowledge-review) during development, review, publication and subsequent use. Keep the original record under its own access controls. Automate eligible routing, corrections and verification within authorized scope. Preserve qualification, independent review, confidentiality, permissions, rights and release decisions. This rule preserves existing holds and spending limits.
+
 ### Required Library work during the Knowledge & Discovery pause [SALUS-LIBRARY-EXEMPT-001]
 
 Marc expressly authorized these five functions on 18 December 2026. The Salus Intelligence & Research Library must continue this work during the pause without waiting for rollout completion or a wider restart. This exception governs the pause language below and the research learning requirement wherever they overlap.

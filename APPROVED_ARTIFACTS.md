@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 28 December 2026 UTC | Connected knowledge review [SALUS-KD-LINK-001]
+
+The [connected knowledge review](SALUS_EXPERIENCE_QUALITY.md#connected-knowledge-review) specifies the four functions, directions of reuse, privacy controls, correction path and acceptance exercise under the Charter. It is a review standard. Operational acceptance requires evidence of authorized transfer, later reuse, correction, recovery and measured effect.
+
 ## 27 December 2026 — Software release controls [SALUS-RELEASE-001]
 
 The Charter and `RELEASE_BRANCH_POLICY.md` govern routine software releases. Apply the same standing authority in `SALUS_PROJECT_INSTRUCTIONS.md`, `AGENTS.md` and `SALUS_CHAT_STARTUP_PROTOCOL.md`. Retain the evidence for each exact revision.

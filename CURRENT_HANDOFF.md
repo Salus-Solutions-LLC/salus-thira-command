@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | SalTHIRA™ public explanation and knowledge reuse
+
+The public homepage now explains relevant threats and hazards, harm, disruption and priorities. The detailed introduction connects measurable goals to demonstrated ability, gaps, options and remaining risk. A fictional outage connects the warning deadline with drill evidence. The governed six-step method remains unchanged.
+
+Wix source snapshots in docs/wix/20261228 are openings 10, article 3, controls 8, layouts 5, exercise 9 and decisions 4. Their respective rollback revisions are 9, 2, 7, 4, 8 and 3. All six matched provider readback. After propagation, /, /home and /salthira passed at 320, 390 and 1366 pixels. The homepage link reached all six method steps at each width. Check both mobile and desktop layouts independently after propagation. Initial mobile responses retained older wording.
+
+SALUS-KD-LINK-001 applies the four-function review. Discovery and Flywheel already share topic revisions and separate private review data. End-to-end exchange, execution receipts, revocation and downstream correction across all four remain unverified. The relevant source review was targeted. No complete task-bound corpus receipt was established. Keep original restrictions, operational holds and release gates. The next authorized functional review must run the fictional acceptance exercise and record actual outcomes. No permission, collection, activation or public contribution release follows from this change.
+
 ## 28 December 2026 UTC | Public service discovery and SalOPS™
 
 Wix now serves Service decisions and operational evidence revision 3, Service exercises and practitioner expertise revision 5 and Fictional scenes and footer disclosure revision 3. The matching sources are in docs/wix/20261228 as decisions.html, specific.html and film.html. Preserve their independent rollback versions 2, 4 and 2. Retain existing publication scopes and categories.
