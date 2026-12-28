@@ -1,8 +1,8 @@
 # Salus Solutions — Decision Register
 
-## 28 December 2026 UTC | Approved process diagrams
+## 28 December 2026 UTC | Approved process diagrams and Wix site footer
 
-Marc approved publishing the four refined process diagrams using their original colors on Wix and in the applicable SalCAPA™ guidance. The approved replacement covers Home, How Salus Works and all four tool pages. Preserve the distinction between the integrated SalCAPA™ process and the supporting intelligence, risk assessment and operations functions. Keep surrounding headings, paragraphs, lists and steps fully readable. Apply the existing website and software release safeguards separately.
+Marc approved publishing the four refined process diagrams using their original colors on Wix and in the applicable SalCAPA™ guidance. The approved replacement covers Home, How Salus Works and all four tool pages. Preserve the distinction between the integrated SalCAPA™ process and the supporting intelligence, risk assessment and operations functions. Keep surrounding headings, paragraphs, lists and steps fully readable. Apply the existing website and software release safeguards separately. Marc approved publishing the revised Wix footer with smaller Compliance Podcast Network artwork and matching LinkedIn and YouTube links. Retain the dark background, original contact form on Contact, Protected Member Login, business credentials, legal links and approved image disclosure. The visual change grants no account permissions.
 
 ## 28 December 2026 UTC | Knowledge & Discovery resumed [SALUS-KD-LINK-001]
 
