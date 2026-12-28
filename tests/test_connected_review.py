@@ -1,4 +1,5 @@
 """Exercise with fictional authority, records and measured results. No network."""
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -102,6 +103,8 @@ class ConnectedReview(unittest.TestCase):
         self.send()
         self.assertTrue(self.send(sequence=0)["duplicate"])
         self.assertEqual(len(self.view()["history"]), 1)
+        with closing(self.core.db()) as c:
+            self.assertEqual(c.execute("SELECT count(*) FROM m365_knowledge_consideration_receipts").fetchone()[0], 1)
         self.send("conflict", 409, sequence=0, evidence="Old response")
 
     def test_access(self):
@@ -152,6 +155,8 @@ class ConnectedReview(unittest.TestCase):
         self.send(expect=500)
         self.core.fail = False
         self.assertFalse(self.view()["history"])
+        with closing(self.core.db()) as c:
+            self.assertIsNone(c.execute("SELECT name FROM sqlite_master WHERE name='m365_knowledge_consideration_receipts'").fetchone())
         os.environ["SALUS_KNOWLEDGE_MINIMUM_BOUNDARY_FILES"] = "5"
         self.assertEqual(self.send()["stage"], "interrupted")
         self.assertTrue(self.view()["history"][0]["due"])

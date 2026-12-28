@@ -137,6 +137,26 @@ def check(value, code=409):
         raise HTTPException(code, "Review the current topic, rights, source versions and decision before continuing.")
 
 
+class ReviewTransaction:
+    """Keep the unchanged corpus reader and the decision in one transaction.
+
+    The reader normally owns a connection. Here the calling review owns it.
+    The one receipt DDL statement must not trigger SQLite executescript's
+    implicit commit before audit. All original SQL still runs.
+    """
+    def __init__(self, conn):
+        self.execute = conn.execute
+
+    def executescript(self, sql):
+        if not sql.strip().startswith("CREATE TABLE IF NOT EXISTS m365_knowledge_consideration_receipts ("):
+            raise ValueError("Unexpected consideration DDL")
+        return self.execute(sql)
+
+    def commit(self):
+        # The outer review commits only after the audit entry succeeds.
+        return None
+
+
 def register(core, authorized, require_campaign, history, read, catalog):
     def scope(req):
         ctx = authorized(req, True)
@@ -267,7 +287,7 @@ def register(core, authorized, require_campaign, history, read, catalog):
                 expanded = query+" "+" ".join(sorted(terms(query)))[:195]
                 c.execute("SAVEPOINT corpus_review")
                 try:
-                    receipt = consider(c, expanded, str(uid), e["at"], commit=False)
+                    receipt = consider(ReviewTransaction(c), expanded, str(uid), e["at"])
                     check(receipt["coverage"]["all_represented_files_considered"])
                     records = approved(c, {r["record_key"] for r in receipt["results"]})
                     e.update(query=query, receipt=receipt["receipt_id"],
