@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Application check for the approved diagrams
+
+The v3.332 candidate uses 0eca5abed3ec13da24afe01a8c2b759b7cedb407 and image run 52374915146. Check only the web application and retain v3.331 for rollback. Preserve the separate worker, restricted access and all existing holds. Compare all four diagrams, the selector, links, text alternatives and role-specific guidance against the approved sources after deployment. Keep customer journey acceptance separate.
+
 ## 28 December 2026 UTC | Process diagrams in SalCAPA™ help
 
 The four public Wix diagrams are recorded in #1787. SalCAPA™ v3.331 remains the serving version and rollback target at 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15 from web run 52335268365. The restricted sign-in settings and five public files matched that build. Keep the separate collector unchanged.
