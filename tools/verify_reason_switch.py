@@ -26,7 +26,9 @@ SHORTCUT_SOURCE = "1eef2e0b28dd0918bc88b35b5d4d1cd31af9e899"
 LOCATION_SOURCE = "5330a221b2f6d1553079c2323591e04e9b9619c3"
 WORKFLOW_SOURCE = "4617ebb4a364682fceed858e5321b50a10028d4c"
 LANDING_SOURCE = "86cf16ab179a3cb481e5ebfce6aecf8a251332f6"
-LANDING_SWITCH = os.environ.get("SOURCE_COMMIT") == LANDING_SOURCE
+CONNECTED_SOURCE = "a94c1126fd4f59e45355363156d2a6dbe704799d"
+CONNECTED_SWITCH = os.environ.get("SOURCE_COMMIT") == CONNECTED_SOURCE
+LANDING_SWITCH = CONNECTED_SWITCH or os.environ.get("SOURCE_COMMIT") == LANDING_SOURCE
 WORKFLOW_SWITCH = LANDING_SWITCH or os.environ.get("SOURCE_COMMIT") == WORKFLOW_SOURCE
 LOCATION_SWITCH = WORKFLOW_SWITCH or os.environ.get("SOURCE_COMMIT") == LOCATION_SOURCE
 SHORTCUT_SWITCH = LOCATION_SWITCH or os.environ.get("SOURCE_COMMIT") == SHORTCUT_SOURCE
@@ -80,6 +82,14 @@ if LANDING_SWITCH:
     IMAGE = previous.REGISTRY + "2e7e6c7198daf15c0b26e8030883bec7682417f1943ea4a201a3fe13c4af41eb"
     PRIOR = APP + "--0000272"
     MARK = "landing328"
+
+
+if CONNECTED_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, CONNECTED_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "ce8e363eb78474a5c9f79616cc7e204ef83e2f21c03914af757377030b3d0114"
+    PRIOR = APP + "--landing32852170885055"
+    MARK = "review330"
 
 
 def identities():
@@ -136,6 +146,11 @@ def prior_evidence():
             (52157390996, "c516ed49ef82a4690bc6b8e81b6038a991bd7b43", "azure-v3327-restricted-signin"),
             (52166475276, "4fd325bd205b66dae83ae5d30045f8ee52fb43d3", "azure-image-publish"),
         ])
+    if CONNECTED_SWITCH:
+        evidence.extend([
+            (52170885055, "aceacedcdb6ca5d9eb763d77e3aa856092cb1735", "azure-application-deploy"),
+            (52231276721, "ec8e7a809bc87f786332a611752be5388701d854", "azure-image-publish"),
+        ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
         meta = json.loads(previous.command("gh", "api", url))
@@ -161,7 +176,8 @@ def snapshot(app, owner, image):
     if LANDING_SWITCH:
         import restricted_signin327 as restricted
         # Verify the existing restricted assignment without changing any setting.
-        assert_ok(BASE == restricted.IMAGE and image in (IMAGE, BASE))
+        expected_base = previous.REGISTRY + "2e7e6c7198daf15c0b26e8030883bec7682417f1943ea4a201a3fe13c4af41eb" if CONNECTED_SWITCH else restricted.IMAGE
+        assert_ok(BASE == expected_base and image in (IMAGE, BASE))
         restricted.check(app["properties"], restricted.controls(), image)
     # Check the pinned scheduled feed worker and all 34 keys while changing only the web image.
     comparable = copy.deepcopy(app)
@@ -200,7 +216,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -273,6 +289,8 @@ def public_checks(promoted):
         version = "3.327" if promoted else "3.326"
     if LANDING_SWITCH:
         version = "3.328" if promoted else "3.327"
+    if CONNECTED_SWITCH:
+        version = "3.330" if promoted else "3.328"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -308,6 +326,15 @@ def public_checks(promoted):
         require(mode.get("customer_signin_available") is True and mode.get("level1a_draft_available") is False
                 and mode.get("oidc_configured") is True, "Restricted sign-in changed.")
         assets.update({name: version for name in ("role-home.js", "observation-alert.js", "level1a-member.js", "role-home.css")})
+    if CONNECTED_SWITCH and promoted:
+        assets.update({"app.js": "quality2", "role-home.js": "quality1", "role-home.css": "3.329",
+                       "level1a-member.js": "3.328", "observation-alert.js": "3.328",
+                       "quality-index.js": "quality2", "quality-index.css": "", "readability.css": "3.329",
+                       "discovery-manager.js": "3.330", "discovery-manager.css": "3.330",
+                       "public-feeds.js": "3.330", "connected-review.js": "3.330",
+                       "salcapa-knowledge-status.js": "3.330"})
+        get("/api/admin/discovery/evidence", 405)
+        get("/api/admin/discovery/evidence/read", 405)
     require(get("/?view=board-requests") == root, "Review destination differs from the dashboard.")
     get("/api/admin/discovery/board-requests/alert", 401)
     get("/api/admin/public-feeds", 401)

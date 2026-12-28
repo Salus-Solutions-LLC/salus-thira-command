@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | SalCAPA™ v3.330 web activation
+
+The immutable source at a94c1126fd4f59e45355363156d2a6dbe704799d passed 28 workflows including release validation. The comparison #1767 closed without changing release/v3.329. Source ancestry #1768 merged as a4a0e234ae6ac6c5f4865c86711b2f7b99927255. The image request #1769 merged as ec8e7a809bc87f786332a611752be5388701d854. Build 52231276721 verified 77 files and published sha256:ce8e363eb78474a5c9f79616cc7e204ef83e2f21c03914af757377030b3d0114. Do not repeat that build.
+
+Switch only the web application after all checks. Preserve v3.328 as the rollback image, the existing separate collector, restricted sign-in, closed purchase path and review boundaries. Verify both the public response and signed-in access to the linked staff views. A successful web activation does not certify a real contribution, independent qualification, later exercise or full source coverage. Use the existing handoff and append release evidence to the activation review.
+
 ## 28 December 2026 UTC | SalCAPA™ v3.330 connected review
 
 The source for release/v3.330 is a94c1126fd4f59e45355363156d2a6dbe704799d. Merge this ancestry record only after successful validation of #1767 and independent verification of the immutable reference. Preserve the governed runtime, the prior v3.329 source and the v3.328 web image. Keep the collector unchanged. An image request, activation and signed-in acceptance require separate evidence.
