@@ -1,10 +1,22 @@
 const assert=require("node:assert/strict");
 global.window=global;
 global.currentRole='System Administrator';
+global.accessState={role:currentRole,auth_mode:'oidc',clearance:'Highly Sensitive'};
+global.workspaceState={role:currentRole,experience:'Salus Personnel'};
 global.isProtectedMember=()=>false;
 global.SalusDiscovery={allowed:()=>true};
 require('../static/quality-index.js');
 assert(SalusQuality.allowed());
+const mode={auth_mode:'oidc',version:'3.329'};
+const report={version:'1.16.0',release_version:'3.329',auth_mode:'oidc',ready:true,private_detail:'withheld'};
+assert.deepEqual(SalusQuality.readiness(mode,report),{version:'3.329',ready:true});
+assert.equal(SalusQuality.readiness(mode,{...report,ready:false}).ready,false);
+for(const bad of [null,{}, {...report,ready:1},{...report,auth_mode:'session'},{...report,release_version:'3.328'}]){
+ assert.equal(SalusQuality.readiness(mode,bad),null);
+}
+workspaceState.experience='Protected Member';assert(!SalusQuality.allowed());workspaceState.experience='Salus Personnel';
+accessState.auth_mode='session';assert(!SalusQuality.allowed());accessState.auth_mode='oidc';
+accessState.clearance='Other';assert(!SalusQuality.allowed());accessState.clearance='Highly Sensitive';
 currentRole='Client Executive';assert(!SalusQuality.allowed());
 currentRole='System Administrator';global.isProtectedMember=()=>true;assert(!SalusQuality.allowed());
 global.isProtectedMember=()=>false;SalusDiscovery.allowed=()=>false;assert(!SalusQuality.allowed());

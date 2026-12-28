@@ -25,6 +25,7 @@ function fmtMoney(v){return new Intl.NumberFormat('en-US',{style:'currency',curr
 function fmtPackageDate(value){if(!value)return 'set in the written scope';const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);if(!match)return String(value);return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3]))));}
 function badge(v){return `<span class="badge ${String(v||'').toLowerCase()}">${esc(v)}</span>`}
 function setView(v){
+  window.SalusQuality?.clear();
   window.SalusFeeds?.clear();
   dismissObservationReview();
   closePublicMaps();
@@ -67,7 +68,10 @@ function applyWorkspaceNavigation(){
   document.querySelectorAll('#nav [data-admin-only="true"]').forEach(item=>{ item.hidden=!adminOnly; item.style.display=adminOnly?'':'none'; });
   window.SalusDiscovery?.navigation();
   const qualityButton=document.querySelector('#nav [data-view="quality"]');
-  if(qualityButton&&!window.SalusQuality?.allowed()){qualityButton.hidden=true;qualityButton.style.display='none';}
+  if(!window.SalusQuality?.allowed()){
+    window.SalusQuality?.clear();
+    if(qualityButton){qualityButton.hidden=true;qualityButton.style.display='none';}
+  }
   window.SalusFeeds?.navigation();
   const level1aButton=document.querySelector('#nav [data-view="level1a"]');
   if(level1aButton){
@@ -1245,6 +1249,7 @@ function boardReviewLink(){
   return window.location.pathname==='/' && window.location.search==='?view=board-requests';
 }
 function showLogin(message=''){
+  window.SalusQuality?.clear();
   closePublicMaps();
   globalThis.SalusBoardAlert?.stop();
   window.SalusFeeds?.clear();
@@ -1263,6 +1268,7 @@ function showLogin(message=''){
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
 async function logoutSession(){
+  window.SalusQuality?.clear();
   closePublicMaps();
   globalThis.SalusBoardAlert?.stop();
   window.SalusFeeds?.clear();if(currentView==='discovery')$('#content').replaceChildren();globalThis.SalusObservationAlert?.stop();dismissObservationReview();await fetch('/api/auth/logout',{method:'POST'});accessState=null;window.SalusIntakeCapture?.sync();workspaceState=null;currentView='overview';copDecisionRequests=[];copDecisionSources=[];showLogin('Signed out.');}

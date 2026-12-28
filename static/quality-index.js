@@ -180,7 +180,17 @@ const lenses=[
 ];
 const weights=[15,15,15,10,10,5,10,5,15];
 const categories=['Security and privacy','Operations','Accuracy and defensibility','Credibility','Customer acquisition','Accessibility','Reliability and recovery','Innovation','Customer experience'];
-const allowed=()=>currentRole==='System Administrator'&&!isProtectedMember()&&window.SalusDiscovery?.allowed()===true;
+const allowed=()=>currentRole==='System Administrator'&&!isProtectedMember()&&
+ workspaceState?.experience==='Salus Personnel'&&workspaceState.role===currentRole&&
+ accessState?.auth_mode==='oidc'&&accessState.role===currentRole&&
+ accessState.clearance==='Highly Sensitive'&&window.SalusDiscovery?.allowed()===true;
+let dispose;
+function clear(){dispose?.();dispose=null}
+function readiness(mode,report){
+ if(!mode||mode.auth_mode!=='oidc'||typeof mode.version!=='string'||!/^3\.\d{3}$/.test(mode.version)||
+    !report||report.auth_mode!=='oidc'||report.release_version!==mode.version||typeof report.ready!=='boolean')return null;
+ return {version:mode.version,ready:report.ready};
+}
 function evaluate(data){
  if(!data||data.standard!=='SALUS-QUALITY-001'||!Array.isArray(data.rows)||data.rows.length!==35)throw Error();
  const counts=weights.map(()=>({total:0,passed:0}));
@@ -201,13 +211,14 @@ function evaluate(data){
    detail:['evidence','cause','correction','verification','reviewer','reason','recurrence'].filter(field).map(n=>n+' · '+r[n])};
  });
  const score=verified===35&&counts.every(c=>c.total)?weights.reduce((s,w,i)=>s+w*counts[i].passed/counts[i].total,0):null;
- return {rows,score,verified,block,failed,counts};
+ return {rows,score,verified,block,failed,counts,release:data.release};
 }
 function template(){
  const d=new Date(Date.now()+86400000).toISOString().slice(0,10);
  return {standard:'SALUS-QUALITY-001',rows:lenses.map((_,i)=>({id:i+1,status:'open',owner:'Unassigned',version:'Unspecified',due:d,critical:false}))};
 }
 function open(){
+ clear();
  const host=document.getElementById('content');host.replaceChildren();
  if(!allowed())return;
  const session=accessState,space=workspaceState;
@@ -215,14 +226,57 @@ function open(){
  const same=()=>panel.isConnected&&currentView==='quality'&&session===accessState&&space===workspaceState&&allowed();
  const el=(p,t,v)=>{const n=document.createElement(t);n.textContent=v;p.append(n);return n};
  el(panel,'h2','Salus Quality Index');
- el(panel,'p','Review the 35 lenses. Open a private summary from an authorized task record. Files stay in this tab. A score cannot authorize release.');
+ el(panel,'p','Check service readiness and review the 35 lenses. Only independent review can close a finding. A score cannot authorize release.');
+ const health=el(panel,'p','Checking the current release…');
+ health.setAttribute('role','status');
+ const retry=el(panel,'button','Check service again');retry.type='button';
+ el(panel,'p','Use a private summary from the authorized task record. Its contents stay in this tab. Service checks never mark a lens as passed.');
  const label=el(panel,'label','Open a review summary '),input=el(label,'input','');input.type='file';input.accept='.json';
  const message=el(panel,'p','No review loaded. Due dates and results are unknown.');message.setAttribute('role','status');
- const body=el(panel,'div','');let seq=0;
+ const body=el(panel,'div','');let seq=0,probe=0,linked=null,operational=null,review=null;
+ const link=el(panel,'button','Follow a local review file');
+ link.type='button';link.hidden=typeof window.showOpenFilePicker!=='function';
+ link.onclick=async()=>{
+  if(!same())return;
+  try{
+   const [file]=await window.showOpenFilePicker({multiple:false,types:[{description:'Review summary',accept:{'application/json':['.json']}}]});
+   if(!same()||!file)return;
+   input.value='';linked=file;await loadReview(file);
+  }catch(e){if(same()&&e.name!=='AbortError')message.textContent='Use Open a review summary to load a single copy.'}
+ };
+ function reset(){
+  linked=null;review=null;seq++;probe++;input.value='';
+  panel.remove();window.removeEventListener('focus',refresh);window.removeEventListener('pagehide',clear);
+ }
+ dispose=reset;
+ async function refresh(){
+  if(!same()){reset();return}
+  const id=++probe;operational=null;retry.disabled=true;
+  health.textContent='Checking the current release…';
+  if(review)show(review,true);
+  try{
+   const [mode,report]=await Promise.all([api('/api/system/mode',{cache:'no-store'}),api('/api/admin/readiness',{cache:'no-store'})]);
+   if(!same()||id!==probe)return;
+   operational=readiness(mode,report);
+  }catch(e){
+   if(!same()||id!==probe)return;
+   if(e.status===401||e.status===403){reset();return}
+  }
+  if(!same()||id!==probe)return;
+  retry.disabled=false;
+  health.textContent=operational?'SalCAPA™ v'+operational.version+(operational.ready?' · Service ready':' · Service unavailable. Hold release and review readiness.')+' · '+new Date().toLocaleString('en-GB',{timeZone:'UTC',hour12:false})+' UTC':'Service status unknown. Check the session and release version before relying on this review.';
+  if(linked)await loadReview(linked);
+  else if(review)show(review,true);
+ }
+ retry.onclick=refresh;
+ window.addEventListener('focus',refresh);window.addEventListener('pagehide',clear);
  function show(d,loaded){
   body.replaceChildren();
   const metrics=el(body,'div','');metrics.className='qiMetrics';
-  for(const [name,value] of [['Index',d.score===null?'Pending':d.score.toFixed(1)+' / 100'],['Reviewed',d.verified+' of 35'],['Failed',d.failed],['Critical finding',d.block?'Blocked':loaded?'None reported':'Unknown']]){
+  const mismatch=loaded&&operational&&d.release!==operational.version;
+  const withheld=d.block||!operational?.ready||mismatch||d.score===null;
+  if(mismatch)el(body,'p','The summary does not identify this release. The index stays pending until a matching review is available.');
+  for(const [name,value] of [['Index',withheld?'Pending':d.score.toFixed(1)+' / 100'],['Reviewed',d.verified+' of 35'],['Failed',d.failed],['Critical finding',d.block?'Blocked':loaded?'None reported':'Unknown']]){
    const item=el(metrics,'div','');el(item,'span',name);el(item,'strong',value);
   }
   const group=el(body,'details','');el(group,'summary','View category weights and coverage');
@@ -249,16 +303,20 @@ function open(){
   pick.onchange=redraw;redraw();
  }
  show(evaluate(template()),false);
- input.onchange=async()=>{
-  const id=++seq,f=input.files[0];if(!same())return;
+ async function loadReview(source){
+  const id=++seq;if(!same())return;
+  review=null;
   show(evaluate(template()),false);message.textContent='Checking summary…';
   try{
+   const f=source?.getFile?await source.getFile():source;
    if(!f||f.size>150000)throw Error();
    const d=evaluate(JSON.parse(await f.text()));
    if(id!==seq||!same())return;
-   show(d,true);message.textContent='Local summary only. Confirm each evidence reference in its source record.';
+   review=d;show(d,true);message.textContent=linked?'Linked for this visit. The summary refreshes when you return to this window.':'Local copy. Reopen the file to pick up later changes.';
   }catch{if(id===seq&&same())message.textContent='Unable to verify the summary format. Check the 35 rows, dates and review references.'}
- };
+ }
+ input.onchange=()=>{linked=null;return loadReview(input.files[0])};
+ refresh();
 }
-return {evaluate,open,allowed};
+return {evaluate,open,allowed,clear,readiness};
 })();

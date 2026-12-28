@@ -97,6 +97,7 @@ _base_production_readiness = core.production_readiness
 
 def _production_readiness_with_knowledge_processor():
     result = _base_production_readiness()
+    result["release_version"] = SALCAPA_RELEASE_VERSION
     status = dict(getattr(core.app.state, "knowledge_processing", {}) or {})
     result["knowledge_processing"] = {
         key: status.get(key)
