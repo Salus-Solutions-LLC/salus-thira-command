@@ -1,5 +1,9 @@
 # Salus Solutions — Master Program Charter
 
+## Knowledge & Discovery resumption on 28 December 2026 UTC [SALUS-KD-LINK-001]
+
+Marc explicitly lifted the Knowledge & Discovery pause. The restart condition in SALUS-KD-AUTO-LEARN-001 is satisfied by owner direction. Continue the existing program and integrate the Knowledge Library, OSINT Library, Discovery Library and Flywheel. The prior program pause below is historical. Independent restrictions on collection, access, disclosure and spending remain effective. Apply the connected knowledge review and require live evidence of reuse and correction before declaring completion.
+
 ## Standing software release authority [SALUS-RELEASE-001]
 
 Marc grants standing authorization for routine Salus software releases within approved scope. Proceed without asking Marc to review or approve individual revisions, pull requests, merges, freezes, builds, deployments or verified rollback. This includes the current SalCAPA™ release. This decision supersedes earlier requirements for Marc's separate sign-off on those steps. It does not grant anyone administrative rights.

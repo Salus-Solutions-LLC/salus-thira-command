@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 28 December 2026 UTC | Connected knowledge acceptance [SALUS-KD-LINK-001]
+
+After the explicit program restart, continue to use the [connected knowledge review](SALUS_EXPERIENCE_QUALITY.md#connected-knowledge-review). Keep its existing privacy, evidence and correction requirements. No software acceptance is implied.
+
 ## 28 December 2026 UTC | Connected knowledge review [SALUS-KD-LINK-001]
 
 The [connected knowledge review](SALUS_EXPERIENCE_QUALITY.md#connected-knowledge-review) specifies the four functions, directions of reuse, privacy controls, correction path and acceptance exercise under the Charter. It is a review standard. Operational acceptance requires evidence of authorized transfer, later reuse, correction, recovery and measured effect.

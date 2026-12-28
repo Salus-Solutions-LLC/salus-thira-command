@@ -1,5 +1,9 @@
 # Salus Solutions — Chat Startup and Handoff Protocol
 
+## Knowledge & Discovery resumption [SALUS-KD-LINK-001]
+
+Use the 28 December 2026 UTC owner restart as the satisfied resumption condition. Continue existing work. Record unresolved sources and tests, preserve separate holds and use the connected review. Check the current schedule and authority before starting new collection. Do not infer rollout acceptance from the restart.
+
 ## Software release decisions [SALUS-RELEASE-001]
 
 Apply the Charter's standing software release authority. Proceed without per-release review or approval by Marc within approved scope. Escalate only security or spending decisions. Keep all technical checks, explicit holds, limits and non-release authorities in force.
