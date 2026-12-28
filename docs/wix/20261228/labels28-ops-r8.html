@@ -1,0 +1,106 @@
+<script>(()=>{function preview(){
+ const path=location.pathname.replace(/\/$/,'');
+ if(['/salops-recovery-and-sustainment','/salops-readiness-and-preparedness',
+     '/salops-protective-operations','/salops-incident-and-crisis-support'].includes(path)){
+  // Preserve the Wix layout and the visible link inside each action heading.
+  const textOf=e=>e.textContent.replace(/[\u200B\uFEFF]/g,'').replace(/\s+/g,' ').trim();
+  const sections=new Set([
+   'Restore the Mission. Fix What Failed. Stay Ready.',
+   'Prepared by People Who Have Actually Done the Work',
+   'Protection Led by Proven Operators','When Conditions Collapse, Command Matters',
+   'The Bottom Line','Experience Built Around Keeping Operations Alive',
+   'Operational Experience That Is Difficult to Match','Experience You Cannot Manufacture',
+   'Experience Earned Under Real Conditions'
+  ]);
+  for(const h of document.querySelectorAll('main h1,main h2,main h3,main h4')){
+   const text=textOf(h);
+   const isAction=h.tagName==='H4'&&text.endsWith('>')&&h.querySelectorAll('a[href]').length===1&&
+     textOf(h.querySelector('a[href]'))===text;
+   const spacer=!text&&!h.querySelector('a,button,input,img,video,audio,svg,iframe,canvas,[role],[tabindex],[aria-label],[aria-labelledby],[title]');
+   const owned=h.getAttribute('data-salus-outline');
+   const wrapper=h.querySelector('span[data-salus-section]');
+   const section=h.tagName==='H3'&&sections.has(text)&&h.childNodes.length===1&&
+      (h.firstChild.nodeType===3||wrapper===h.firstChild);
+   const kind=spacer||isAction?'presentation':section?'section':'';
+   if(owned&&(owned!==kind||(owned==='section'&&!wrapper))){
+    if(owned==='section'&&wrapper)wrapper.replaceWith(...wrapper.childNodes);
+    if(h.getAttribute('role')==='presentation')h.removeAttribute('role');
+    h.removeAttribute('data-salus-outline');
+   }
+   if(!kind||h.hasAttribute('data-salus-outline')||
+      ['role','aria-label','aria-labelledby','aria-level','tabindex','title'].some(k=>h.hasAttribute(k)))continue;
+   if(section){
+    const span=document.createElement('span');
+    span.setAttribute('data-salus-section','');
+    span.setAttribute('role','heading');
+    span.setAttribute('aria-level','2');
+    span.append(h.firstChild);
+    h.append(span);
+   }
+   h.setAttribute('data-salus-outline',kind);
+   h.setAttribute('role','presentation');
+  }
+ }
+ if(path==='/mental-health-trauma'){
+  // Keep the visible resource link. Ignore only the known empty inline remnants.
+  const resources=new Map([
+   ['https://www.nami.org/About-Mental-Illness/Mental-Health-by-the-Numbers/Infographics-Fact-Sheets',''],
+   ['https://suicidepreventionlifeline.org/','https://988lifeline.org/'],
+   ['https://cssrs.columbia.edu/',''],
+   ['https://www.mentalhealthfirstaid.org/',''],
+   ['http://www.redcross.org/take-a-class/coronavirus-information/psychological-first-aid-online-course',''],
+   ['http://www.ready.gov/sites/default/files/documents/files/LPC_Booklet.pdf','']
+  ]);
+  for(const a of document.querySelectorAll('p a[href]')){
+   if(!resources.has(a.href)||a.children.length||a.textContent.trim()||a.getBoundingClientRect().width||
+      ['aria-label','aria-labelledby','title','role','tabindex','inert','download','onclick'].some(k=>a.hasAttribute(k)))continue;
+   const pair=a.closest('p').querySelectorAll('a[href]');
+   const visible=pair[1];
+   if(pair.length!==2||pair[0]!==a||visible.href!==(resources.get(a.href)||a.href)||
+      !visible.textContent.trim()||visible.tabIndex<0||!visible.getBoundingClientRect().width||
+      visible.closest('[inert],[hidden],[aria-hidden="true"]')||getComputedStyle(visible).visibility!=='visible')continue;
+   a.setAttribute('inert','');
+   a.setAttribute('tabindex','-1');
+   a.setAttribute('aria-hidden','true');
+  }
+ }
+ if(/^\/services\/[^/]+\/?$/.test(location.pathname)||
+    ['/salops-recovery-and-sustainment','/salops-readiness-and-preparedness',
+     '/salops-protective-operations','/salops-incident-and-crisis-support',
+     '/home','/mental-health-trauma','/observation-report','/groups'].includes(path)){
+  const names=new Map([
+   ['https://compliancepodcastnetwork.net/','Compliance Podcast Network'],
+   ['https://compliancepodcastnetwork.net/?s=salus+solutions','Compliance Podcast Network'],
+   ['https://www.linkedin.com/company/salus-solutions-emergency-management/','Salus Solutions on LinkedIn']
+  ]);
+  for(const a of document.querySelectorAll('footer a[href]')){
+   const name=names.get(a.href);
+   const artwork=a.textContent.trim().replace(/\s+/g,' ');
+   const iconText=name==='Compliance Podcast Network'?'COMPLIANCE PODCAST NETWORK':'in';
+   if(!name||(artwork&&!(artwork===iconText&&a.querySelector('svg')))||
+      a.querySelector('img[alt]:not([alt=""]),svg title')||
+      ['aria-label','aria-labelledby','title'].some(k=>a.getAttribute(k)?.trim()))continue;
+   a.setAttribute('aria-label',name);
+  }
+  return;
+ }
+ if(!["/","/contact","/salops","/salthira","/protection-advisor","/observationreport","/how-salus-works","/services","/team","/apply-now/partnerwithsalus","/privacy-notice"].includes(location.pathname))return;
+ const label=(e,name)=>{if(!e.getAttribute('aria-label')?.trim()&&![...(e.labels||[])].some(x=>x.textContent.trim())&&!(e.getAttribute('aria-labelledby')||'').split(' ').some(id=>document.getElementById(id)?.textContent.trim())){e.removeAttribute('aria-labelledby');e.setAttribute('aria-label',name)}};
+ for(const bar of document.querySelectorAll('main [class*=ProgressBar] input[type=range]'))label(bar,'Playback position');
+ for(const a of document.querySelectorAll('footer a[href]')){
+ if(a.hostname==='compliancepodcastnetwork.net') label(a,'Compliance Podcast Network');
+ if(a.hostname==='www.linkedin.com'&&a.pathname.startsWith('/company/salus-solutions-'))label(a,'Salus Solutions on LinkedIn');
+ }
+ if(location.pathname==='/privacy-notice')for(const a of document.querySelectorAll('main a[href="mailto:Contact@Salus.Solutions" i]'))if(!a.textContent.replace(/[\s\u200B]/g,'')&&!a.children.length)label(a,'Email Salus Solutions');
+ for(const field of document.querySelectorAll('form textarea[placeholder="Enter your message here"]'))label(field,'Your message');
+ if(location.pathname==='/observationreport')for(const field of document.querySelectorAll('form input[placeholder="Date"],form input[placeholder="Date Reported"]'))label(field,field.placeholder==='Date'?'Date of observation':'Date reported');
+ if(['/salops','/salthira'].includes(location.pathname))for(const h of document.querySelectorAll('h1')){
+ if(!h.textContent.replace(/[\s\u200B]/g,'')&&!h.querySelector('img,button,input,a,[tabindex],[aria-label]'))h.setAttribute('role','presentation');
+ else if(location.pathname==='/salops'&&h.textContent.replace(/[\s\u200B>]/g,'')==='ExploreSalOPS™Services'){h.setAttribute('role','heading');h.setAttribute('aria-level','2')}
+ }
+}
+
+
+
+
+let frame=0;function refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;preview()})}function start(){refresh();new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true});window.addEventListener("pageshow",refresh);window.addEventListener("popstate",refresh)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start()})();</script>
