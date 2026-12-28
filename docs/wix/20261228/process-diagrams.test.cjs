@@ -28,4 +28,9 @@ Object.keys(expected).forEach((name,i) => {
 })
 assert(display.includes("if(i<0||!blob)return"))
 assert(display.includes('showModal()'))
-console.log('Four approved graphics and scoped display passed')
+assert.equal(crypto.createHash('sha256').update('<script>'+display+'</script>').digest('hex'), '045f08bd5b957a6c272e5956b76936040e898668ec3fb284379d94a900f1b665')
+for (const key of ['0 0 3651 2052','0 0 778 653','/how-salus-works','data-salus-overview','data-salus-flow','hit.before(block)',
+ '#comp-mtt19unh','#comp-mtssng8h','svg:not([viewBox])']) {
+ assert(display.includes(key))
+}
+console.log('Four approved graphics, overview selector and inline display source passed')

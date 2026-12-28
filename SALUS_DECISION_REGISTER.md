@@ -2,7 +2,7 @@
 
 ## 28 December 2026 UTC | Approved process diagrams
 
-Marc approved publishing the four refined process diagrams using their original colors on Wix and in the applicable SalCAPA™ guidance. Preserve the distinction between the integrated SalCAPA™ process and the supporting intelligence, risk assessment and operations functions. Apply the existing website and software release safeguards separately.
+Marc approved publishing the four refined process diagrams using their original colors on Wix and in the applicable SalCAPA™ guidance. The approved replacement covers Home, How Salus Works and all four tool pages. Preserve the distinction between the integrated SalCAPA™ process and the supporting intelligence, risk assessment and operations functions. Keep surrounding headings, paragraphs, lists and steps fully readable. Apply the existing website and software release safeguards separately.
 
 ## 28 December 2026 UTC | Knowledge & Discovery resumed [SALUS-KD-LINK-001]
 
