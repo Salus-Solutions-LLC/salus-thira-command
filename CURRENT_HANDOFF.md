@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 28 December 2026 UTC | Industry exercises
+
+Wix serves Six industry decision exercises revision 1 on the Industries directory, six corresponding sector pages and both homepage addresses. The directory shows the exercise directly. The other pages offer a choice to open it. Each scenario compares records, identifies a gap and describes how Salus would test the correction. Visitors can change perspective, reveal the difference and replay without submitting data. To restore the prior display disable only Six industry decision exercises.
+
+Fresh browser checks verified one matching script in 18 desktop and mobile views, 28 scenario displays and 140 role selections. The service destinations, image loading, comparison, replay, close control, footer and surrounding layout passed. SAL-D155 lesson. Test every sector directly as well as through the selector. Confirm each image and scenario reflect the same operating environment. Check fresh mobile responses separately after publication.
+
 ## 28 December 2026 UTC | Five roles in the homepage leadership exercise
 
 Wix serves the approved exercise revision 1 on / and /home after the original convention center exercise. Both addresses returned the exact script once. Fresh browser checks passed for all five roles, the risk and funding choices, debriefs and the surrounding layout at 320, 390, 1024 and 1366 pixels. The video, transcript and original three choices remained present. The existing audio element was detected only on desktop at / in both the baseline and live checks. Mobile and alias narration playback remains unverified. To restore the prior state, disable only Five roles in the leadership exercise.
