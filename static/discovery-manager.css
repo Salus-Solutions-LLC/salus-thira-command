@@ -103,8 +103,8 @@
 .dlWorkStatus:not(:empty){margin-top:8px;border-left:3px solid #205570;background:#f1f6fa;padding:12px}
 .dlWorkStatus input[type=checkbox]{width:auto}
 
-.dlDesk .dlCampaign :is(p,.dlFine,label,.dlCycle li:not([aria-current]),select){color:#303940}
-.dlDesk .dlWork button[data-dl^="work-run"]{background:#184e6b;color:white;border-color:#184e6b}
-.dlDesk .dlWork button:disabled{color:#505b63;background:#f3f6f8;border-color:#c6d1d8;cursor:not-allowed;opacity:1}
-.dlDesk .dlWork button[data-dl^="work-publish"]:enabled{background:#a64117;color:white;border-color:#a64117}
-.dlDesk .dlWork button:focus-visible{outline:3px solid #a64117;outline-offset:3px}
+#dl-campaign :is(p,.dlFine,label,.dlCycle li:not([aria-current]),select){color:#303940}
+#dl-campaign .dlWork button[data-dl^="work-run"]{background:#184e6b;color:white;border-color:#184e6b}
+#dl-campaign .dlWork button:disabled{color:#505b63;background:#f3f6f8;border-color:#c6d1d8;cursor:not-allowed;opacity:1}
+#dl-campaign .dlWork button[data-dl^="work-publish"]:enabled{background:#a64117;color:white;border-color:#a64117}
+#dl-campaign .dlWork button:focus-visible{outline:3px solid #a64117;outline-offset:3px}
