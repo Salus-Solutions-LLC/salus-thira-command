@@ -1,0 +1,442 @@
+[
+  {
+    "number": 0,
+    "title": "Salus Protection Advisor loading message",
+    "revision": 3,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": false,
+    "sha256": "d090814f55215d9e776f2d67dfe15a8dd45d8569320773d0c6c83b7578f078f9",
+    "path": "docs/wix/20261229/published/salus-protection-advisor-loading-message-r3.html"
+  },
+  {
+    "number": 1,
+    "title": "Typography and layout",
+    "revision": 1,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "d6064e2a450626c10cacf3c505673fdde5c789f0b32c91d8e1d8b0fabb102717",
+    "path": "docs/wix/20261229/published/typography-and-layout-r1.html"
+  },
+  {
+    "number": 2,
+    "title": "Wordmark",
+    "revision": 1,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "74feee3ec149c16cc878ab80038829086c043f46da3b859d79f2f2e9c391b009",
+    "path": "docs/wix/20261229/published/wordmark-r1.html"
+  },
+  {
+    "number": 3,
+    "title": "Header and footer",
+    "revision": 4,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "b0c8635e8c30649eafaa46b68d7c2e9bcc3c8c14fe65ed078d346d2055075c13",
+    "path": "docs/wix/20261228/header.html"
+  },
+  {
+    "number": 4,
+    "title": "Home, Protection Advisor and SalOPS",
+    "revision": 14,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "45ecadc9a13fae617f4d2bd73d66b46552eae92939c19aee32ce5e4a367e4c3c",
+    "path": "docs/wix/20261229/home-content-r14.html"
+  },
+  {
+    "number": 5,
+    "title": "Home sections",
+    "revision": 5,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "ed34fbcc5cc6da9da0e821f311de572765d6a13145b1bfbd631f0eec3493e133",
+    "path": "docs/wix/20261229/home-sections-r5.html"
+  },
+  {
+    "number": 6,
+    "title": "Process graphic",
+    "revision": 1,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "f31ac8af2465f29dd372e8b2973b5c1147fdc41516425f49c3a60431cd05f283",
+    "path": "docs/wix/20261229/published/process-graphic-r1.html"
+  },
+  {
+    "number": 7,
+    "title": "Display and navigation controls",
+    "revision": 13,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "325c1310a0d97c7372b6ec4ba5bc618f098a660bb7810d5b36371fc034fb976b",
+    "path": "docs/wix/20261229/published/display-and-navigation-controls-r13.html"
+  },
+  {
+    "number": 8,
+    "title": "Discovery Library topic index",
+    "revision": 12,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "09c421306a0d2c73444f27a32c22f026f6615f28d6ebec159f71b75978cf8935",
+    "path": "docs/wix/20261229/published/discovery-library-topic-index-r12.html"
+  },
+  {
+    "number": 9,
+    "title": "Sitewide navigation and page layouts",
+    "revision": 5,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "c52e12da0f37c7d5f9c980baac14d024766a28ac003ef7be0368f969a76b231a",
+    "path": "docs/wix/20261228/layouts.html"
+  },
+  {
+    "number": 10,
+    "title": "Salus Discovery Library discussion styling",
+    "revision": 5,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "7d90a447eff73d1d98ddbe9dd6d9681282798d20cec198e4f7a2fa8aa7abe3e3",
+    "path": "docs/wix/20261229/published/salus-discovery-library-discussion-styling-r5.html"
+  },
+  {
+    "number": 11,
+    "title": "Observation Report safety and mobile access",
+    "revision": 2,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "63419d72a864407525bd6156818a4b7f4745958c29d376c91fab84e2c3b7c141",
+    "path": "docs/wix/20261229/published/observation-report-safety-and-mobile-access-r2.html"
+  },
+  {
+    "number": 12,
+    "title": "Observation Report facility poster",
+    "revision": 1,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "99d9760debda95d45a760fa1c77ab376378dcb62572060bfb395f8916a2c868f",
+    "path": "docs/wix/20261229/published/observation-report-facility-poster-r1.html"
+  },
+  {
+    "number": 13,
+    "title": "Observation Report narrow screens",
+    "revision": 2,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "ae25c23d843730db1742031a7afa357c10eb709c79cd9ba59b631bcff37da1a1",
+    "path": "docs/wix/20261229/published/observation-report-narrow-screens-r2.html"
+  },
+  {
+    "number": 14,
+    "title": "Responsive site layouts",
+    "revision": 6,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "52f349ddfec472dc1b788d4c4b19c8e230b6680f5e1c40e154e1173809925749",
+    "path": "docs/wix/20261229/contact-layout-r6.html"
+  },
+  {
+    "number": 15,
+    "title": "Member link recovery",
+    "revision": 2,
+    "position": "BODY_START",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "1a4d79d887e5bd4a163a3eb743c6a536e0c51fc3b857f81bf45f3f4a6593b6f2",
+    "path": "docs/wix/20261229/published/member-link-recovery-r2.html"
+  },
+  {
+    "number": 16,
+    "title": "Service scenarios and direct site tools",
+    "revision": 8,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "6a3c00a80c0c742bef79e679ef6ee9f01f914e6d6b719ad361434b2c17bd99fc",
+    "path": "docs/wix/20261229/published/service-scenarios-and-direct-site-tools-r8.html"
+  },
+  {
+    "number": 17,
+    "title": "Accessible control names and headings",
+    "revision": 17,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "d86a517e7c14e34f53cc7c866c43976b72b21bca9884809257f974e5d0a0c1c3",
+    "path": "docs/wix/20261229/published/accessible-control-names-and-headings-r17.html"
+  },
+  {
+    "number": 18,
+    "title": "Convention center leadership exercise",
+    "revision": 9,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "7889c4443c31ae6ef4fe229fc54fb30590c09c966056d6d6920bcf92d23c5b60",
+    "path": "docs/wix/20261229/published/convention-center-leadership-exercise-r9.json"
+  },
+  {
+    "number": 19,
+    "title": "Service decisions and operational evidence",
+    "revision": 6,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "561f1f9cfc124cb87f21068ceb644765b0e82d9a751d5771f4f679856a7f75a0",
+    "path": "docs/wix/20261229/published/service-decisions-and-operational-evidence-r6.html"
+  },
+  {
+    "number": 20,
+    "title": "Existing Wix file controls on topic cards",
+    "revision": 2,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "9808b9bb706530d61542bfd2c8338b593a686b8473a57173febfebadbc83fe90",
+    "path": "docs/wix/20261229/published/existing-wix-file-controls-on-topic-cards-r2.html"
+  },
+  {
+    "number": 21,
+    "title": "Dark charcoal body copy on light backgrounds",
+    "revision": 2,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "82c2d7fda0e5346967cb9a4fea6b83b3599d4a6a6ddc9506633945273ea3aedd",
+    "path": "docs/wix/20261227/ink.html"
+  },
+  {
+    "number": 22,
+    "title": "Service, industry and subpage navigation",
+    "revision": 7,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "5c50994e4a43e0f99512a7a2d716fad2690b0af7c82750cb839c7b01dbd0430f",
+    "path": "docs/wix/20261229/published/service-industry-and-subpage-navigation-r7.html"
+  },
+  {
+    "number": 23,
+    "title": "Service exercises and practitioner expertise",
+    "revision": 10,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "63212f7e28bef6080a764b780f9abacf75f001349d22a60edbed5cbaf82cfb9a",
+    "path": "docs/wix/20261229/service-heading-r10b.html"
+  },
+  {
+    "number": 24,
+    "title": "Fictional scenes and footer disclosure",
+    "revision": 6,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "f3a2a12f43a748203790af39cd58dc2eaccdbbe75f16ea680c71c89788995fe0",
+    "path": "docs/wix/20261229/published/fictional-scenes-and-footer-disclosure-r6.html"
+  },
+  {
+    "number": 25,
+    "title": "Accessible narration transcripts",
+    "revision": 3,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "ea52445c3d8f687b162aa667ceb0dac569fc17a1287a5cbc15affda6eaa51d8e",
+    "path": "docs/wix/20261229/narration-r3.html"
+  },
+  {
+    "number": 26,
+    "title": "Service video guides",
+    "revision": 1,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "a3e19fa659efb109016e387c28d33274c968f832eaf6ea726be289448741bdce",
+    "path": "docs/wix/20261229/published/service-video-guides-r1.html"
+  },
+  {
+    "number": 27,
+    "title": "Practitioner profiles and service detail",
+    "revision": 6,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "9ef60d5db367f2dc6def33c0b31d5bf2f2ed609b6fc2ea7f39aa28447a408a8c",
+    "path": "docs/wix/20261229/published/practitioner-profiles-and-service-detail-r6.html"
+  },
+  {
+    "number": 28,
+    "title": "Team directory",
+    "revision": 3,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "7852074d665e1b02b05685dec5ea15da2af0c99cbb2de91852c984b78552f622",
+    "path": "docs/wix/20261229/published/team-directory-r3.html"
+  },
+  {
+    "number": 29,
+    "title": "Practitioner experience",
+    "revision": 2,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "503c7b958b713950f796885f4f05296e25ca09685ce7ecb24ddd0c997a6c3da6",
+    "path": "docs/wix/20261229/published/practitioner-experience-r2.html"
+  },
+  {
+    "number": 30,
+    "title": "Approved diagram assets",
+    "revision": 1,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "4af8b2760c8a2025006291c760a58bc2f8012516a946a548efa4b544fb7a43c3",
+    "path": "docs/wix/20261228/process-assets.html"
+  },
+  {
+    "number": 31,
+    "title": "Approved diagram display",
+    "revision": 3,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "045f08bd5b957a6c272e5956b76936040e898668ec3fb284379d94a900f1b665",
+    "path": "docs/wix/20261228/process-display.html"
+  },
+  {
+    "number": 32,
+    "title": "Site footer",
+    "revision": 4,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "4770ba20aee847e91036b4cae9349e3fe43b939abe20d74cd5631b3e789d7c21",
+    "path": "docs/wix/20261229/site-footer-r4.html"
+  },
+  {
+    "number": 33,
+    "title": "Five roles in the leadership exercise",
+    "revision": 2,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "5504aa830d4f0b82572e9c0896b047dcbcb51c634c796b3532cd85ad09303ba6",
+    "path": "docs/wix/20261228/exercise-roles.html"
+  },
+  {
+    "number": 34,
+    "title": "Six industry decision exercises",
+    "revision": 3,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "5b0079f91b16bc9444338437c78503d8d1e19ff8e10ac9e3e269d9f7f2e57c31",
+    "path": "docs/wix/20261229/industry-links-r3.html"
+  },
+  {
+    "number": 35,
+    "title": "The missing twelve replay",
+    "revision": 1,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "4ab4b440b923fd161f7123105f07cec2e6681bc639baa3d855690b6a268b6cd7",
+    "path": "docs/wix/20261228/exercise-replay.html"
+  },
+  {
+    "number": 36,
+    "title": "Silent exercise scenes and plan comparisons",
+    "revision": 1,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "8558f5d214125c9835a2be5993f3ee7a76bbca8773792a26ff80fd9b276fd68a",
+    "path": "docs/wix/20261228/exercise-scenes.html"
+  },
+  {
+    "number": 37,
+    "title": "Simplified homepage and visual exercises",
+    "revision": 9,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "12b880c1367bed7020411fe95b2682d18b4c97d0537174b8560c667044ae1f41",
+    "path": "docs/wix/20261229/homepage-exercise-r9.html"
+  },
+  {
+    "number": 38,
+    "title": "Visitor navigation and service clarity",
+    "revision": 6,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "33ee71494700ae0d0730c1e3778f21852241c2810f95c274ccae2881556bda02",
+    "path": "docs/wix/20261229/visitor-clarity-r6.html"
+  },
+  {
+    "number": 39,
+    "title": "Tool and industry introductions",
+    "revision": 7,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "ff77cf672ef9e8350146b5783da22a6d6fbf56a2bbe047a8f553a75b6bfa1346",
+    "path": "docs/wix/20261229/service-gallery-r7b.html"
+  },
+  {
+    "number": 40,
+    "title": "Website return and service links",
+    "revision": 5,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "2a1daf8ecb7cb20c5f6c1aa5a65c52ab45058cada67562ff8ef8093086df2e6f",
+    "path": "docs/wix/20261229/advisor-title-r5.html"
+  },
+  {
+    "number": 41,
+    "title": "Ready to hire by service",
+    "revision": 5,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "3de386c1f8005d9c9d1fba4a236fc51c914210f2e21d78017d3e93454e3a96e6",
+    "path": "docs/wix/20261229/published/ready-to-hire-by-service-r5.html"
+  },
+  {
+    "number": 42,
+    "title": "Discovery organization links",
+    "revision": 2,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "d22663ccadf58142293635e05e985c805497b1b2e87553baa580dfa34d3c97ec",
+    "path": "docs/wix/20261229/published/discovery-organization-links-r2.html"
+  },
+  {
+    "number": 43,
+    "title": "Semonia Salus page narration",
+    "revision": 1,
+    "position": "BODY_END",
+    "category": "ESSENTIAL",
+    "loadOnce": true,
+    "sha256": "882c51b676b766522efb6173b89d4a185af2be232e90d9cebf43c419f078135e",
+    "path": "docs/wix/20261229/published/semonia-salus-page-narration-r1.html"
+  }
+]

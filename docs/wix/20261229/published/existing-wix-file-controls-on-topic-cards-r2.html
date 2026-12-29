@@ -1,0 +1,98 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const base='/discoverylibrary-old'
+let last,observer,frame,pending
+const clean=s=>s.trim().replace(/\.pdf$/i,'')
+function add(to,tag,label){
+ const e=document.createElement(tag)
+ e.textContent=label
+ to.append(e)
+ return e
+}
+function sync(){
+ frame=0
+ const host=document.getElementById('salus-discovery'),root=host?.shadowRoot
+ const native=document.querySelector('#xwa8g #comp-lf1h0mjc')
+ if(!native)return
+ const names=[...native.querySelectorAll('span')].filter(s=>s.textContent.trim()&&s.childElementCount===0)
+ const by=name=>[...document.querySelectorAll("#xwa8g #comp-lf1h0mjc span")].find(s=>clean(s.textContent)===name)
+ if(pending){
+  const dest=by(pending)
+  if(dest&&by('Fort Lauderdale FLL')&&by('Insider Threat')){
+   pending=null
+   dest.click()
+   return
+  }
+ }
+ if(!root||location.pathname.replace(/\/$/,'')!==base)return
+ if(last!==root){
+  observer?.disconnect()
+  last=root
+  observer=new MutationObserver(queue)
+  observer.observe(root,{childList:true,subtree:true})
+  add(root,'style',`.card,.card a,.card button,.library .bar a,.library .play{font-weight:400;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}.card{overflow-wrap:anywhere}.entry{display:flex;flex-direction:column;min-width:0;border:1px solid #c8d7df;border-radius:6px;overflow:hidden}.entry .card{border:none;border-radius:0;flex:auto;width:100%}.related{padding:0 21px 14px}.related button{display:block;font:400 16px/1.42 "Segoe UI",Arial;text-align:left;min-height:44px;overflow-wrap:anywhere}.related button:focus-visible{outline-offset:0}.index{align-items:stretch}`)
+ }
+ const airport=by('Airport OPS')
+ const files=names.filter(e=>/\.pdf$/i.test(e.textContent.trim()))
+ if(!airport||files.length!==14)return
+ const routes={
+ 'terminal-evacuation':'Uncontrolled Terminal Evacuations',
+ 'airport-recovery':'Fort Lauderdale FLL',
+ 'insider-threats':'Insider Threat'
+ }
+ const match={
+ 'executive-protection':/^Executive Protection Organizational Resilience$/i,
+ 'salthira':/^(Risk Management and Compliance Independent Assessment|Twelve Connected Risks to People and Operations)$/i
+ }
+ const related=k=>files.filter(e=>match[k]?.test(clean(e.textContent)))
+ if(related('executive-protection').length!==1||related('salthira').length!==2)return
+ const key=n=>new URL(n.href).searchParams.get('topic')
+ const cards=[...root.querySelectorAll('.index .card')]
+ if(!root.querySelector('[data-library-check]')){
+  if(cards.length!==17&&!root.querySelector('article'))return
+  const style=add(host,'style','#xwa8g #comp-lf1h0mjc{position:absolute!important;top:0;width:100%;height:1px;overflow:hidden;visibility:hidden}')
+  style.dataset.topicFiles='1'
+  add(root,'style','').dataset.libraryCheck='1'
+  root.querySelector('.library>.bar>button')?.remove()
+ }
+ function tools(parent,k){
+  if(!routes[k]&&!match[k])return
+  const box=add(parent,'div','')
+  box.className='related'
+  function action(label,fn){
+    let b=add(box,'button',label)
+    b.type='button'
+    b.onclick=fn
+  }
+  if(routes[k])action(routes[k]+' folder →',()=>{
+    pending=routes[k]
+    setTimeout(()=>{pending=null},8000)
+    by('Airport OPS')?.click()
+  })
+  for(const e of related(k)){
+    const name=clean(e.textContent)
+    action(name+' · PDF ↗',()=>by(name)?.click())
+  }
+ }
+ for(const c of cards){
+  if(c.parentElement.className==='entry')continue
+  const a=c.href?c:c.querySelector('h3 a')
+  if(!a)continue
+  const wrap=document.createElement('div')
+  wrap.className='entry'
+  c.before(wrap)
+  wrap.append(c)
+  tools(wrap,key(a))
+ }
+ const media=root.querySelector('.spread>div')
+ if(media&&!media.querySelector('.related'))tools(media,new URLSearchParams(location.search).get('topic'))
+ const empty=root.querySelector('.index>p')
+ if(empty?.textContent.includes('browse all files'))empty.textContent='No matching topics. Try a different search.'
+}
+function queue(){if(!frame)frame=requestAnimationFrame(sync)}
+new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true})
+addEventListener('popstate',queue)
+queue()
+})()
+</script>

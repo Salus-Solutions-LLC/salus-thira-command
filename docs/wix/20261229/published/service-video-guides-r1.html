@@ -1,0 +1,47 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const guides=[["/services/transport-and-med-care","https://video.wixstatic.com/video/9d89df_2c5367fdebe740ef9f7bd30ccea4214f/1080p/mp4/file.mp4","Medical transport vehicles",["00:00–00:06","This silent slideshow shows ambulances on the road, a small off-road utility vehicle, an event medical trailer, a twin-engine aircraft and a mobile medical unit with its awning extended."]],["/services/search-and-rescue","https://video.wixstatic.com/video/9d89df_e3c2cd89d008435c8d325e661b9d9c84/720p/mp4/file.mp4","Peace River K-9 Search and Rescue",["00:00","A handler praises Apollo as the dog follows a scent during a missing-person exercise. Over the sound of barking, a volunteer explains what finding answers can mean for a family."],["00:20","Handlers work with different breeds. The report introduces Beamer, a small terrier and Chihuahua mix trained to locate human remains."],["00:35","Riders cross an open field. A volunteer explains how a higher viewpoint helps searchers see over brush. Mounted teams can also carry water and medical supplies."],["01:08","A drone rests on its case. The report describes aerial mapping and the need to match resources to the search area."],["01:19","The team describes a long-running Florida investigation and recovery work in the Bahamas after Hurricane Dorian. Footage shows responders in protective clothing crossing debris."],["01:50","The reporter compares the team’s workload with 2017. A volunteer reflects on what families face while waiting for news. The case numbers in this report refer to the time of filming."]]]
+let frame,observed,observer
+function schedule(){if(!frame)frame=requestAnimationFrame(render)}
+function render(){
+ frame=0
+ const root=(document.querySelector('#salus-public-site')||document.querySelector('#ss31'))?.shadowRoot
+ if(root!==observed){
+  observer?.disconnect()
+  observed=root
+  if(root){observer=new MutationObserver(schedule);observer.observe(root,{childList:true,subtree:true})}
+ }
+ const path=location.pathname.replace(/\/$/,'')
+ const guide=guides.find(x=>x[0]===path)
+ const slot=root?.querySelector('#ssRoute .ssProof')
+ const current=root?.querySelector('.salusVideoText')
+ const video=guide&&new URLSearchParams(location.search).get('view')!=='full'&&document.querySelector('video[controls][src="'+guide[1]+'"]')
+ if(current&&(!video||current.parentElement!==slot||current.dataset.page!==path))current.remove()
+ if(!video||!slot)return
+ if(!video.hasAttribute('aria-label')&&!video.hasAttribute('aria-labelledby'))video.setAttribute('aria-label',guide[2])
+ if(slot.querySelector('.salusVideoText'))return
+ const block=document.createElement('details')
+ block.className='salusVideoText'
+ block.dataset.page=path
+ const title=document.createElement('summary')
+ title.style.cssText='cursor:pointer;color:#184e72;font:400 17px/1.5 "Segoe UI",Arial,sans-serif;min-height:44px;padding:9px 0;overflow-wrap:anywhere'
+ title.textContent='Video guide · '+guide[2]
+ block.append(title)
+ for(const [time,description] of guide.slice(3)){
+  const p=document.createElement('p')
+  p.style.cssText='margin:0 0 1em;color:#292929;font:400 17px/1.55 Georgia,serif'
+  const lead=document.createElement('strong')
+  lead.style.cssText='color:#184e72;white-space:nowrap;font:500 16px/1.5 "Segoe UI",Arial,sans-serif'
+  lead.textContent=time
+  p.append(lead,'  '+description)
+  block.append(p)
+ }
+ slot.append(block)
+}
+new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','controls']})
+addEventListener('popstate',schedule)
+addEventListener('pageshow',schedule)
+schedule()
+})()
+</script>

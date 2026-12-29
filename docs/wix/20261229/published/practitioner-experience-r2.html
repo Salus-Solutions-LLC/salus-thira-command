@@ -1,0 +1,79 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const entries={"-mario-'marty'-reyes":["1489-851833540","More than 45 years in military and commercial operations inform how Reyes plans for airport disruptions. A retired U.S. Air Force logistics officer and former flight commander, he helps teams connect maintenance, personnel and supply decisions to the demands of an operating airport.","Aviation logistics and base support",1,"Keeping airport operations ready",5],"bradley-amstutz":["1803-2665575730","Amstutz commanded special operations and later led a detective division of more than 90 people. His experience planning security for national events and coordinating crisis intervention training informs how he prepares organizations for complex incidents.","Police leadership and investigations",1,"Planning for major events",2,"Training for critical incidents",3],"bridget-lee-young-cpa":["5706-428880437","Lee-Young brings the perspective of a chief financial officer, internal auditor and licensed private investigator to the Salus leadership team. She helps executives weigh the cost of a protective measure against the consequences of leaving a risk unaddressed.","Executive leadership",3,"Finance and corporate governance",7,"Controls, investigations and preparedness",12,"Decisions that cross departments",27],"cory-richardson":["1251-206032826","Richardson led federal investigations across West Texas and New Mexico as an FBI Supervisory Senior Resident Agent. His experience on the Permian Basin Oilfield Theft Task Force gives energy operators a practical perspective on how access, equipment and human behavior can contribute to a loss.","Federal investigations",1,"Security in the Permian Basin",2,"Education and advisory work",3],"don-cahoon":["1978-1830513730","Cahoon has studied wildfires from space and led engineering work in cybersecurity. At Salus, he brings those disciplines together to help decision-makers interpret large collections of observations and understand what they reveal about changing conditions.","Satellite observation and atmospheric science",1,"Mapping wildfire activity",3,"Software, cybersecurity and operations",5],"greg-duncan":["2734-57599831","A former U.S. Defense Attaché in Haiti, Gregory Duncan coordinated with U.S. and Haitian authorities through an earthquake and other emergencies. His experience spans 34 years in the Coast Guard and corporate responsibility for a security workforce of more than 800.","Coast Guard service",1,"Diplomatic service and disaster response",2,"Port security and interagency coordination",3,"Corporate leadership and education",6],"j.-kirk-beauchamp":["1579-2167790588","Beauchamp’s career took him from field investigations to the federal Senior Executive Service. He brings a national perspective to the challenge of coordinating investigators, agencies and decision-makers across jurisdictions.","National investigative leadership",1,"Field operations and public integrity",2,"Oversight and coordination at Salus",3],"kevin-murphy":["2299-1913449132","Murphy served as both police chief and emergency operations manager at Cincinnati/Northern Kentucky International Airport. He understands how police, dispatchers, security teams and airport personnel must work together when a disruption affects the traveling public.","Airport police leadership",1,"Emergency operations and exercises",2,"National aviation security policy",3,"Qualifications and work at Salus",5],"marc-duncan":["7708-2437688012","Marc Duncan brings more than 30 years of experience to the leadership of Salus. His work spans national preparedness guidance, airport assessments and protective operations. He helps executives decide which capabilities deserve investment and how their teams can demonstrate that those capabilities work.","Operational leadership",4,"National preparedness and aviation research",6,"Public safety, aviation and evacuation planning",9,"Intelligence and protective operations",12,"Licenses, instruction and professional contributions",14,"How Salus evaluates capability",24],"matt-espenshade":["1793-1426668634","Espenshade led the FBI’s Nashville office and served as a Legal Attaché in Budapest and Nairobi. He brings firsthand experience coordinating investigations and intelligence across national borders.","FBI leadership",1,"International investigations",3,"Military service, recognition and advisory work",5],"michael-schaff":["1319-867468","Schaff led an urban search and rescue task force and helped develop the U.S. Department of State’s global disaster response capability. His work gives organizations a practical perspective on coordinating medical care, rescue resources and outside assistance when local capabilities are stretched.","Fire, rescue and critical care",1,"International disaster response",2,"Crisis management and preparedness",3],"randy-hamilton":["1357-3941899347","Hamilton led communications work in pharmaceutical research and development before bringing his experience to Salus. He works with specialists to preserve technical meaning while making clear what an executive must decide, what a supervisor must explain and what a frontline team needs to do.","Corporate communications",1,"Technical writing and consulting",2,"Editorial work at Salus",4],"richard-eschenbach":["2211-3948628929","Eschenbach helped develop a Coast Guard metering system spanning 220 facilities. He brings practical knowledge of the utilities, equipment and maintenance decisions that determine whether essential operations can continue during a disruption.","Engineering and facilities management",1,"Energy measurement and infrastructure",3,"Maintenance and operational resilience",6],"richard-labrie-psy.d.":["1375-3401645083","LaBrie is a licensed clinical psychologist whose work spans individual and mass trauma. His experience brings a clinical perspective to the decisions organizations face when they recognize a change in behavior, prepare staff for a crisis or support people through recovery.","Clinical practice",1,"Education and research",2,"Behavior, security and recovery",5],"robert-duncan-ph.d.":["2377-750365138","Robert Duncan served for 26 years with the Central Intelligence Agency. His work in intelligence analysis, leadership education and local emergency management informs how he helps teams evaluate warning signs and make decisions with incomplete information.","Intelligence and national security",2,"Teaching and emergency management",4,"Research and training at Salus",6],"scott-pickett":["7374-1020403069","Pickett led the Crime Gun Analysis Branch and held leadership positions in federal aviation security. A Certified Forensic Interviewer, he brings investigative experience to the question of how an organization can recognize a developing threat and test its response.","Federal investigations and aviation security",5,"Graduate research, interviewing and credentials",9,"Protective operations and emerging threats",13,"Threat assessment and preparedness",24,"Testing protective measures in practice",32],"simmons-duncan":["1577-2124922541","Simmons Duncan combines training in information systems and business law with experience in government and technology operations. She helps practitioners translate policy and compliance requirements into tools they can use in daily work.","Technology and operations",1,"Education, government and compliance",3,"Systems development and training",5],"valerie-steele":["2222-1239533188","Steele brings nearly 15 years at Raleigh-Durham International Airport and the Accredited Airport Executive designation to her advisory work. She helps aviation teams connect regulatory obligations with the decisions personnel face on the airfield and in the terminal.","Airport operations and regulatory compliance",1,"Emergency plans and exercises",3,"Leadership and professional credentials",6],"wayne-black":["1720-2387238290","Black brings more than 45 years of experience in investigations, security and protection. His work ranges from leading a former U.S. Secretary of Defense’s protection detail to evaluating security at schools and major events.","Protective operations",1,"Security assessments and investigations",2,"Expert testimony, training and publications",3]}
+const stamp=parts=>{let s=parts.join('').replace(/[^A-Za-z0-9]/g,'');return s.length+'-'+[...s].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)}
+const sentences=p=>p.replace(/\s+([.,])/g,'$1').replace(/\uE201/g,'').replace(/\s+/g,' ').trim().split(/(?<!\b[A-Z]\.)(?<!Ph\.D\.)(?<!Psy\.D\.)(?<!Dr\.)(?<!U\.S\.)(?<!D\.C\.)(?<=\.)\s+(?=[A-Z])/g)
+function layout(row,src){
+ if(!row||stamp(src)!==row[0]||src.length!==row.at(-1))return
+ const groups=[]
+ let start=0
+ for(let i=2;i<row.length;i+=2){
+  let parts=[]
+  for(const text of src.slice(start,row[i+1])){
+   let pieces=sentences(text)
+   if(text.split(/\s+/).length>=85&&pieces.length>2){
+    let k=Math.ceil(pieces.length/2)
+    parts.push(pieces.slice(0,k).join(' '),pieces.slice(k).join(' '))
+   }else parts.push(pieces.join(' '))
+  }
+  const lines=[]
+  for(const v of parts){
+   const last=lines.at(-1)
+   if(last&&!last.includes(' | ')&&(last.split(/\s+/).length<21||v.split(/\s+/).length<17)&&last.length+v.length<530)lines[lines.length-1]+=' '+v
+   else lines.push(v)
+  }
+  groups.push([row[i],lines]);start=row[i+1]
+ }
+ const clean=a=>a.join('').replace(/[\s\uE201]/g,'')
+ return clean(groups.flatMap(g=>g[1]))===clean(src)?groups:null
+}
+let active,frame
+function update(){
+ frame=0
+ const key=location.pathname.replace(/%27/ig,"'").replace(/\/$/,'').slice(6)
+ const row=/^\/team\//.test(location.pathname)&&Object.hasOwn(entries,key)?entries[key]:null
+ if(!row&&!active)return
+ const s=document.querySelector('main #comp-leyl0ad8[data-sb=story]')
+ const orig=s?.querySelector(':scope > .comp-leyl0ad8')
+ const src=orig?[...orig.querySelectorAll('p,h4')].map(n=>n.textContent.trim()).filter(t=>t.replace(/\u200b/g,'').trim()):[]
+ if(active&&(active.row!==row||orig!==active.orig||!active.article.isConnected||stamp(src)!==row[0])){
+  active.article.remove();active=null
+ }
+ if(active||!orig||!row||!CSS.supports('selector(:has(*))'))return
+ const groups=layout(row,src)
+ if(!groups)return
+ const article=document.createElement('article')
+ article.className='salusExperience'
+ const add=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;article.append(n);return n}
+ add('style',`
+ @media screen{
+ main #comp-leyl0ad8>.salusExperience~.comp-leyl0ad8{display:none!important}
+ main #comp-leyl0aal #comp-leyl0ad8 .salusExperience h2{font:400 clamp(22px,2vw,27px)/1.3 "Segoe UI",Arial,sans-serif!important;color:#245b80!important;margin:30px 0 12px!important;padding-top:18px;border-top:1px solid #d2dfe6}
+ main #comp-leyl0aal #comp-leyl0ad8 .salusExperience p{font-weight:400!important;white-space:normal!important;margin:0 0 1em!important}
+ main #comp-leyl0aal #comp-leyl0ad8 .salusExperience>a{display:flex!important;align-items:center;box-sizing:border-box;width:fit-content;max-width:100%;min-height:44px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.16em}
+ main #comp-leyl0aal #comp-leyl0ad8 .salusExperience .opening{padding-left:18px;border-left:2px solid #bb5328}
+ main #comp-leyl0aal:has(.salusExperience) [data-sb=story]{--sb-cell:5/1/6/3}
+ main #comp-leyl0aal:has(.salusExperience) [data-sb=ask]{--sb-cell:6/1/7/3;margin:0 0 24px!important}
+ }@media print{.salusExperience{display:none}}`)
+ add('p',row[1]).className='opening'
+ for(const [title,lines] of groups){
+  add('h2',title)
+  for(const line of lines)add('p',line)
+ }
+ for(const a of orig.querySelectorAll('a[href]')){
+  if(!/^https?:$/.test(a.protocol)||!a.textContent.trim())return
+  const link=add('a',a.textContent.trim())
+  link.href=a.href
+ }
+ if(orig.querySelector('img,iframe,video,audio,button,table,li'))return
+ const actual=[...orig.querySelectorAll('[id^=viewer-]')].map(n=>n.textContent).join('').replace(/[\s\u200b]/g,'')
+ if(actual!==src.join('').replace(/[\s\u200b]/g,''))return
+ s.prepend(article);active={article,orig,row}
+}
+function sync(){if(!frame)frame=requestAnimationFrame(update)}
+new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,characterData:true})
+for(const e of ['load','popstate','pageshow'])addEventListener(e,sync)
+sync()
+})()
+</script>
