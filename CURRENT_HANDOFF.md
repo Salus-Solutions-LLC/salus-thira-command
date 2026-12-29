@@ -8,6 +8,14 @@ Readiness, restricted mode and eight served files passed. The standalone review 
 
 Recheck with Playwright and Chromium using standalone-review.live.cjs and review-navigation.live.cjs in docs/wix/20261229. Test direct and embedded navigation separately whenever a shared form changes. No answers submitted, consent granted or transactions completed in these checks. Broader independent review and customer journey acceptance remain open.
 
+## 29 December 2026 UTC | Contact form width
+
+Wix Manager published Responsive site layouts revision 4 for the three existing Contact fields. The Email, Subject and Message fields now share a centered width of up to 640 CSS pixels. The narrow Wix phone layout uses 288 of its 320 CSS pixels. Wix still handles validation and delivery. The header, Send button appearance and footer are unchanged.
+
+The public style source is docs/wix/20261229/contact-layout-r4.html. Its SHA-256 after trimming the file newline is 2962f101e042914421d916c758929f1035b08a56ea3da1ba7b085e8948cffb56. Compare the current version before any rollback to revision 3, whose trimmed SHA-256 was 14a4c5f56a0d63640115d9a34b9eb67aaf2367f04a96baaca7e9e06918c0dc88.
+
+The initial public responses carried the earlier layout. Fresh browser checks confirmed the exact revision at widths 320, 390, 430, 768, 1024, 1335, 1440 and 1920. The controls accepted focus, had equal widths and cleared the centered button. No form submission or delivery test was performed. Run contact-fields.live.cjs with Playwright and Chromium for a read-only retest. Compare both the Wix layout containers and the input edges. Widening the surrounding container alone left the fields narrow.
+
 ## 29 December 2026 UTC | Standalone Protection Advisor return links
 
 Check v3.333 source f1f10889671081ce8bd6f6f09975030179a343ef with image run 52444799026 and digest sha256:6e3f801066cba68036ff2eef2bda2eb5749c5d964bc61d56652f7c787f7105cc. Preserve v3.332 for rollback, the separate collector and restricted access. Verify website and service links without submitting answers. Recheck Wix and direct navigation independently. No customer workflow acceptance follows from deployment alone.
