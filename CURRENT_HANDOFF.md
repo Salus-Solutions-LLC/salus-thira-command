@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Mobile homepage and footer
+
+Wix Home sections revision 5 keeps the 2017 line next to the footer. The original homepage previously appeared a second time on phone layouts. Collapse that copy only when the replacement, exercise, welcome audio and service history are present on Home. Preserve the original content as a fallback. The diagram selector and transcript are under How Salus works. The phone quick actions follow the footer.
+
+Use the Home sections and service history revision 5 checks under docs/wix/20261229 with Playwright, SALUS_TEST_CHROME and a fresh SALUS_CHECK_OUT for each. Use live as the argument. Mobile site selection depends on the browser profile as well as width. Check again after scrolling and after opening How Salus works. The live checks verified 24 pixels between the history and footer on eight layouts including five phone profiles. About and Services retained their page content. All eight customer comments links reached the correct section. Recheck the current revision before considering rollback to revision 4.
+
 ## 29 December 2026 UTC | Accessible titles on mobile
 
 Wix Manager published revision 16 of Accessible control names and headings. How Salus Works and the four SalOPS service pages now expose their lead title to assistive technology when the page lacks a native main heading. Preserve authored labels. Check the current component before any rollback. Revision 15 is the previous source.
@@ -17,6 +23,12 @@ The v3.334 source at 1077a56440ed6c4ef87dd9d6428c11c190ec0f90 descends directly 
 A topic used to leave the research queue when every destination recorded the drill result, even after a slower drill. The candidate lists completed returns separately for permitted topics. It distinguishes the decision from the exercise result and preserves the original due date. Test missed contacts and coverage alongside elapsed time. Recheck permissions, conflicts and source revisions. The local suite passed 25 fictional checks and browser checks at 320, 390 and 1366 pixels.
 
 The web release remains v3.333. No activation is included. Require current cost, security, recovery and rollback evidence before a protected build or deployment. Keep independent qualification, forward and return verification, recovery and measured improvement open until observed. Both original Knowledge and Discovery deadlines passed.
+
+## 29 December 2026 UTC | Protection Advisor title
+
+Wix Manager published Website return and service links revision 5. Free security review is now the main heading on desktop and mobile. The phone view retains the service name, audio and transcript. Seven public widths from 320 to 1920 pixels passed after fresh reads at the three phone widths. At 320, 390 and 1366 pixels the review opened and returned keyboard focus to the same control, now labeled Resume. Test the control itself because its name changes. No answers were submitted.
+
+Use advisor-title-r5.html and both advisor-title-r5 checks in docs/wix/20261229. Set SALUS_TEST_CHROME and a fresh SALUS_CHECK_OUT for each Playwright check. Use live for the layout check and live 320 390 1366 for the return check. Check the current component before considering rollback to review-navigation-r4.html. This work does not verify purchase, delivery or search provider adoption.
 
 ## 29 December 2026 UTC | Salus homepage introduction
 
