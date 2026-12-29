@@ -223,11 +223,14 @@ def register(core, authorized, require_campaign, history, read, catalog):
             public = [x for x in matches(last["query"]) if (x["id"], x["stamp"]) not in revoked
                       and [x["id"], x["stamp"]] in last["sources"]] if state == "research" else []
             topics = {**catalog, **{r["key"]: r for r in read(c, tid)}}
-            queue = []
+            queue, returned_topics = [], []
             for key, topic in topics.items():
                 stream = events.get(key, [])
                 status = stage(topic, stream, valid)
-                if status == "exercise" and len(stream[-1]["confirmed"]) == len(DEST):
+                # Outcome review continues after the result reaches every destination.
+                # Use only current, permitted topics and never summarize evidence across topics.
+                if status == "exercise" and set(stream[-1]["confirmed"]) == set(DEST):
+                    returned_topics.append(topic["content"]["title"])
                     continue
                 if topic["status"] != "archived" or stream:
                     queue.append(dict(key=key, title=topic["content"]["title"], status=status))
@@ -242,7 +245,7 @@ def register(core, authorized, require_campaign, history, read, catalog):
                 history_rows.append(entry)
             answer = dict(stage=state, sequence=len(group), question=question(row),
                           library=library, sources=public, history=history_rows,
-                          queue=queue, destinations=list(DEST), confirmed=last.get("confirmed", [])
+                          queue=queue, returned_topics=returned_topics, destinations=list(DEST), confirmed=last.get("confirmed", [])
                           if state in ("qualify", "exercise") else [])
             if state in ("propose", "qualify", "exercise"):
                 answer.update(source=register_rows()[last["public_source"]]["url"],

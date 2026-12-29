@@ -99,6 +99,53 @@ class ConnectedReview(unittest.TestCase):
         self.assertNotIn("call tree", str(self.view()))
         self.assertEqual(self.view()["stage"], "conflict")
 
+    def finish_return(self, after):
+        self.qualify()
+        for dest in DEST:
+            self.send("confirm", destination=dest, evidence="Checked decision at destination")
+        self.assertFalse(self.view()["returned_topics"])
+        self.send("exercise", before=52, after=after, evidence="Fictional drill", decision="Review coverage")
+        for dest in reversed(DEST):
+            self.assertFalse(self.view()["returned_topics"])
+            self.send("confirm", destination=dest, evidence="Checked the result and limitations")
+        result = self.view()
+        self.assertEqual(result["returned_topics"], [self.data["title"]])
+        self.assertNotIn(self.base["key"], [item["key"] for item in result["queue"]])
+        self.assertEqual(self.view()["history"], result["history"])
+
+    def test_slower_result_remains_findable_without_evidence_on_other_topics(self):
+        self.finish_return(81)
+        self.topic("Second power exercise")
+        result = self.view()
+        self.assertEqual(result["returned_topics"], ["Power exercise"])
+        self.assertNotIn("Fictional drill", str(result))
+        self.assertNotIn("Review coverage", str(result))
+        self.member = True
+        self.send(read=True, expect=403)
+
+    def test_unchanged_result_stops_on_hold(self):
+        self.finish_return(52)
+        with closing(self.core.db()) as db:
+            db.execute("INSERT INTO m365_knowledge_holds(source_item_id,status) VALUES('1','Governed Hold')")
+            db.commit()
+        self.assertFalse(self.view()["returned_topics"])
+        self.assertEqual(self.view()["stage"], "suspended")
+
+    def test_faster_result_stops_on_conflict(self):
+        self.finish_return(40)
+        self.send("conflict", evidence="A contractor was omitted")
+        self.assertFalse(self.view()["returned_topics"])
+        self.assertNotIn("Fictional drill", str(self.view()))
+
+    def test_new_revision_removes_old_result_from_current_list(self):
+        self.finish_return(50)
+        r = self.client.post("/api/admin/discovery", headers=HEADERS, json=dict(
+            key=self.base["key"], revision=1, action="save", content=dict(self.data, summary="Correction")))
+        self.assertEqual(r.status_code, 200)
+        self.base["revision"] = 2
+        self.assertFalse(self.view()["returned_topics"])
+        self.assertEqual(self.view()["stage"], "revision changed")
+
     def test_retry_no_duplicate_receipt(self):
         self.send()
         self.assertTrue(self.send(sequence=0)["duplicate"])

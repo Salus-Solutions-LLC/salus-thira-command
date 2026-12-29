@@ -72,12 +72,36 @@ window.SalusConnectedReview = function (container, row, active, fmt, destination
     }
     if(stage==="propose")html+=action("qualify","Record independent review",input("evidence","Independent corroboration, source dates and permission checks"));
     if(["qualify","exercise"].includes(stage)){
-      html+='<h4>Verify the decision in each function</h4><p>Confirmed · '+(data.confirmed.map(escape).join(", ")||"None")+'</p>';
-      if(available.length)html+=action("confirm","Record verification",choice("destination","Function",available.map(id=>({id,label:id})))+input("evidence","Where did you verify use of this decision?"));
+      const remaining=data.destinations.filter(name=>!data.confirmed.includes(name));
+      const returned=stage==="exercise";
+      html+='<h4>'+(returned?"Return the drill result":"Verify the decision")+'</h4>';
+      if(remaining.length){
+        html+='<p>Still to verify · '+remaining.map(escape).join(", ")+'</p>';
+        if(!available.length)html+='<p>Open this topic in each remaining function. Check the dated record there before confirming.</p>';
+      }else if(!returned){
+        html+='<p>All four functions recorded the decision. Use Flywheel to record the next drill and its limitations.</p>';
+      }else{
+        html+='<p>All four functions recorded the result. Check whether the change worked before closing the task.</p>';
+      }
+      if(returned){
+        const drill=data.history.slice().reverse().find(x=>x.action==="exercise" && x.revision===row.revision);
+        if(drill && Number.isFinite(drill.before) && Number.isFinite(drill.after)){
+          const change=drill.after-drill.before;
+          const outcome=change===0?"Time unchanged":Math.abs(change)+(Math.abs(change)===1?" second":" seconds")+(change>0?" slower":" faster");
+          html+='<p>Latest drill · '+outcome+'. '+(change>=0?"Review the cause and record a retest in the task.":"Check missed contacts and coverage before claiming improvement.")+'</p>';
+        }else html+='<p>Check the original exercise record before drawing a conclusion.</p>';
+      }
+      html+='<p>Confirmed · '+(data.confirmed.map(escape).join(", ")||"None")+'</p>';
+      if(available.length)html+=action("confirm",returned?"Confirm drill result":"Confirm decision",choice("destination","Function",available.map(id=>({id,label:id})))+input("evidence",returned?"Where did you verify the drill result and its limitations?":"Where did you verify use of this decision?"));
       else if(stage==="qualify" && data.confirmed.length===data.destinations.length && destination==="Flywheel")html+=action("exercise","Record subsequent drill",number("before","Earlier time in seconds")+number("after","Later time in seconds")+input("evidence","Drill reference, missed contacts and limitations")+decision);
     }
     if(data.source)html+='<details><summary>Report a problem</summary>'+action("conflict","Suspend for conflicting evidence",input("evidence","Reason for review"))+action("withdraw","Withdraw this source edition across linked topics",input("evidence","Authority and reason for withdrawal"))+'</details>';
     html+='<details><summary>Research queue</summary><ul>'+data.queue.map(item=>'<li>'+escape(item.title)+' · '+escape(item.status)+'</li>').join("")+'</ul></details>';
+    if(data.returned_topics?.length){
+      html+='<details class="dlReturned"><summary>Drill results shared with all four functions</summary>'+
+        '<p>Open a topic to check the result. Record coverage, missed contacts and any retest in the original task.</p><ul>'+
+        data.returned_topics.map(title=>'<li>'+escape(title)+'</li>').join("")+'</ul></details>';
+    }
     if(row.status!=="archived")html+=action("research",data.sequence?"Restart research and suspend prior reuse":"Check Knowledge and OSINT libraries");
     panel.innerHTML=html;
     const select=panel.querySelector('[name="public_source"]');
