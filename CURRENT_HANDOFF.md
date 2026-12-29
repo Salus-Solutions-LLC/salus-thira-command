@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Homepage navigation
+
+Wix Manager verified display and navigation revision 9 on the live site. Both homepage addresses now use the same desktop layout. Search site sits next to Cart in the desktop menu. Phone users retain the visible shortcuts. Original addresses, full view, the welcome recording, accessibility controls and the 12 scenarios remain available. The public source and browser check are in docs/wix/20261229/home-navigation-r9.json and home-navigation.live.cjs. Retain revision 8 for rollback.
+
+Three initial live views still served the earlier source. Fresh sessions then verified all nine layouts between 320 and 1440 pixels. The two addresses produced identical first screens at 390 and 1366 pixels. The menu returned keyboard focus on Escape. Desktop and phone search links reached the public search field. SalOPS and Protection Advisor routing passed separate checks. Independent usability, assistive technology, provider indexing and paid delivery remain open.
+
+SAL-D155 lesson applied. Test every public address using both desktop and mobile layouts. Check which navigation appears, follow the links and verify published content in fresh sessions before closing a discrepancy.
+
 ## 29 December 2026 UTC | Homepage introduction and welcome recording
 
 Wix Manager verified the live Home content revision 11 and simplified homepage revision 5 on both / and /home. Both use the approved introduction from the first render. The existing welcome audio and transcript are available under How Salus works even when Wix rebuilds the page. The exact public sources are in docs/wix/20261229/home-content-r11.html and homepage-exercise-r5.html. Keep revisions 10 and 4 for recovery.
