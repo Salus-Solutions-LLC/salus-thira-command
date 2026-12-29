@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | From an industry exercise to the right service
+
+The six industry exercises previously sent visitors to six different services using the same generic link. Each link now names its destination. The visible service title is also the primary heading for screen readers. When a second heading repeats the title or uses a shorter label for the same service, it can introduce the Service details section instead. Distinct subject headings, original addresses, photographs, audio, service descriptions, pricing and access controls are preserved.
+
+Wix Manager published revision 10 of Service exercises and practitioner expertise and revision 3 of Six industry decision exercises. The release files are service-heading-r10b.html and industry-links-r3.html in docs/wix/20261229. The accompanying offline checks cover 125 restoration cases, six scenarios and 30 role questions. The browser checks use Playwright and Chromium. Set SALUS_TEST_CHROME to select a local browser and SALUS_CHECK_OUT to a fresh JSON file for each live check. Run service-heading-r10b.live.cjs for the 25 service routes on phone and desktop, then industry-links-r3d.live.cjs for the 18 industry journeys at 320, 390 and 1366 pixels. The latter also writes public page images alongside the test results. No forms are submitted. These checks do not establish search provider adoption, a paid order or physical device acceptance.
+
+SAL-D155 lesson. Check each link against the visible and accessible destination titles. A working link and a single heading can still disagree on the name of the service. Check again after delayed content arrives and confirm which version each layout received. To roll back, match the active sources, restore industry-exercise-r2c.html and service-heading-r9.html in their original components and repeat the previous revision checks. No application build or account action is part of this record.
+
 ## 29 December 2026 UTC | Industry exercise selection and keyboard focus
 
 On Industries and all six sector pages, early selections disappeared as Wix finished loading. The same industry, role and comparison now stay in place when Wix replaces the page introduction. The component can restore focus if the browser drops it or moves it to the top marker during the interaction. Leaving the page or moving to another control cancels that recovery. The change saves no answers and uses no persistent browser storage. The scenario text, photographs, alternative text, service destinations and thirty role questions are unchanged.
