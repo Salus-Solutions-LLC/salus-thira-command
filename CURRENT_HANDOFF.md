@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Mobile homepage and footer
+
+Wix Home sections revision 5 keeps the 2017 line next to the footer. The original homepage previously appeared a second time on phone layouts. Collapse that copy only when the replacement, exercise, welcome audio and service history are present on Home. Preserve the original content as a fallback. The diagram selector and transcript are under How Salus works. The phone quick actions follow the footer.
+
+Use the Home sections and service history revision 5 checks under docs/wix/20261229 with Playwright, SALUS_TEST_CHROME and a fresh SALUS_CHECK_OUT for each. Use live as the argument. Mobile site selection depends on the browser profile as well as width. Check again after scrolling and after opening How Salus works. The live checks verified 24 pixels between the history and footer on eight layouts including five phone profiles. About and Services retained their page content. All eight customer comments links reached the correct section. Recheck the current revision before considering rollback to revision 4.
+
 ## 29 December 2026 UTC | Accessible titles on mobile
 
 Wix Manager published revision 16 of Accessible control names and headings. How Salus Works and the four SalOPS service pages now expose their lead title to assistive technology when the page lacks a native main heading. Preserve authored labels. Check the current component before any rollback. Revision 15 is the previous source.

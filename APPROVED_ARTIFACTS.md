@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 29 December 2026 UTC | Mobile homepage parity
+
+Home sections revision 5 supersedes revision 4 for layout. The approved introduction, service history, customer comments link, audio, diagrams and footer remain in use. The source is docs/wix/20261229/home-sections-r5.html. The browser checks are home-sections-r5.live.cjs and service-history-r5.live.cjs in the same directory. Protection Advisor uses advisor-title-r5.html in place of review-navigation-r4.html for the matching free review heading.
+
 ## 29 December 2026 UTC | Salus homepage introduction
 
 The live Wix introduction appears in home-content-r14.html, homepage-exercise-r9.html and visitor-clarity-r5.html under docs/wix/20261229. The prior revisions are 13, 8 and 4. The exact copy and checks are in homepage-introduction-v2.json.
