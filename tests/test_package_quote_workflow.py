@@ -1003,5 +1003,5 @@ def test_level_one_quote_requires_review_and_exact_member_acceptance(tmp_path):
     ''')
     child = tmp_path / 'workflow_child.py'
     child.write_text(program, encoding='utf-8')
-    result = subprocess.run([sys.executable, str(child)], env=env, text=True, capture_output=True, timeout=45)
+    result = subprocess.run([sys.executable, str(child)], env=env, text=True, capture_output=True, timeout=90 if sys.platform == "win32" else 45)
     assert result.returncode == 0, result.stdout + result.stderr
