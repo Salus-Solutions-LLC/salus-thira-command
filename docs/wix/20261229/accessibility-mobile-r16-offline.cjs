@@ -1,0 +1,42 @@
+const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{
+const b=await chromium.launch({executablePath:process.env.SALUS_TEST_CHROME})
+try{
+const p=await b.newPage()
+const src=fs.readFileSync(__dirname+'/accessibility-mobile-r16.html','utf8')
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message.slice(0,65)))
+await p.route('**/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><meta charset="utf-8"><main></main><div id="ss31"></div><script>document.querySelector("#ss31").attachShadow({mode:"open"})</script>'+src}))
+await p.goto('https://example.invalid/how-salus-works')
+await p.waitForTimeout(200)
+const rows=[]
+async function measure(label,count,title=''){
+ await p.waitForTimeout(145)
+ let a=await p.evaluate(()=>[...document.querySelector('#ss31').shadowRoot.querySelectorAll('[role=heading][aria-level="1"]')].map(n=>n.getAttribute('aria-label')))
+ assert.equal(a.length,count,label)
+ if(count)assert.equal(a[0],title)
+ rows.push(label)
+}
+await p.evaluate(()=>document.querySelector('#ss31').shadowRoot.innerHTML='<div class="title">How Salus works</div>')
+await measure('late shadow root content',1,'How Salus Works')
+await p.evaluate(()=>document.querySelector('main').innerHTML='<h1>How Salus Works</h1>')
+await measure('native arrives',0)
+await p.evaluate(()=>document.querySelector('main').replaceChildren())
+await measure('native removed',1,'How Salus Works')
+await p.evaluate(()=>{history.pushState({},'','/contact');dispatchEvent(new PopStateEvent('popstate'))})
+await measure('leave title in place on another route',0)
+await p.evaluate(()=>{history.pushState({},'','/salops-protective-operations');document.querySelector('#ss31').shadowRoot.innerHTML='<h2>Protective operations</h2>';dispatchEvent(new PopStateEvent('popstate'))})
+await measure('new route',1,'SalOPS™ Protective Operations')
+await p.evaluate(()=>document.querySelector('#ss31').shadowRoot.innerHTML='<h2 aria-label="Authored">Protective operations</h2>')
+await measure('explicit label intact',0)
+await p.evaluate(()=>document.querySelector('#ss31').shadowRoot.innerHTML='<h2>Protective operations</h2><h2>Protective operations</h2>')
+await measure('ambiguity',0)
+await p.evaluate(()=>document.querySelector('#ss31').shadowRoot.innerHTML='<h2 hidden>Protective operations</h2>')
+await measure('hidden title',0)
+await p.evaluate(()=>document.querySelector('#ss31').shadowRoot.innerHTML='<h2>Protective operations</h2>')
+await measure('dynamic redraw',1,'SalOPS™ Protective Operations')
+assert.deepEqual(errors,[])
+fs.writeFileSync(process.env.SALUS_CHECK_OUT,JSON.stringify({rows,errors}),{flag:'wx'})
+console.log('Passed',rows.length)
+}finally{await b.close()}
+})().catch(e=>{console.error(e.message);process.exitCode=1})
