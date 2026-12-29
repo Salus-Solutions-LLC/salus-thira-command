@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Level 1A assessment title
+
+Wix Manager published and verified revision 5 of Tool and industry introductions. On the Level 1A page, the security assessment introduction remains the single main heading as the purchase section loads. The full view retains the original title. Keep the pricing link, $1,495 scope, one integrated report, and existing audio and navigation. The purchase link was checked without placing an order.
+
+Run page-introductions.test.cjs and level1a-heading.live.cjs in docs/wix/20261229. The latter uses Playwright and Chromium. The first public checks saw old copies after the Wix update. Fresh browser sessions verified the exact source and stable heading names on all 20 samples across five views, including two full views. The standard page was checked at 320, 390 and 1366 pixels. Independent assistive technology and actual purchase verification remain open.
+
+SAL-D155 lesson applied. Follow the same visitor before and after scrolling and resizing. Counting titles on first load missed the change in the accessible name. Verify the rendered page independently of the editor. For rollback, compare the live revision and reinstate the prior page-introductions.html from 187a35f14e108c33caff946483968f5efe8b5744 only if revision 5 is still current. Keep all other settings unchanged.
+
 ## 29 December 2026 UTC | Connected review and Level 1A checks
 
 Run the supplemental check in docs/quality/connected_receipts.py from the root of a separate checkout of v3.333 at f1f10889671081ce8bd6f6f09975030179a343ef with its test dependencies. Pass the absolute path to the script to Python. It uses the release's fictional administrators and temporary database. Preserve the frozen source.
