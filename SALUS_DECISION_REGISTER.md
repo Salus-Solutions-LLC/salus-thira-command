@@ -2,7 +2,7 @@
 
 ## 29 December 2026 UTC | Salus homepage introduction
 
-The approved homepage introduction names armed security, executive protection, investigations and emergency management. Follow those services with the intelligence, risk assessment, planning, training, exercise and documentation work that supports them. Keep the existing first heading and free review link. This change makes no new claim about service dates or outcomes.
+The approved homepage introduction names armed security, executive protection, investigations and emergency management. Follow those services with the intelligence, risk assessment, planning, training, exercise and documentation work that supports them. Keep the existing first heading and free review link. Describe operational and security gaps and explain how compliance requirements inform practical operations and emergency plans. The owner confirmed service since 2017. Preserve a brief service line below the exercise with a link to About at the comments. Keep the thank-you with the comments.
 
 ## 28 December 2026 UTC | Approved diagrams, Wix footer and leadership exercises
 
