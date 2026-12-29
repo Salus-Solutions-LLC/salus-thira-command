@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Service exercises and accessible page titles
+
+Visitors could open a service exercise and see it collapse as the page finished loading. Wix Manager published revision 2 of the visitor clarity component and revision 9 of the service heading component. A replacement panel on the same page now respects the visitor's choice, including a deliberate close. When the original main heading is delayed, the visible service title fills that role until the original is available.
+
+The public tests in docs/wix/20261229 use Playwright and Chromium. Set SALUS_TEST_CHROME to select a browser. Run service-disclosures-r2-ready.live.cjs with live and again with live --adverse, then service-paths-r2.live.cjs. Initial phone responses included the previous code. Fresh phone and desktop checks confirmed six early opening cases, four deliberate closure or delayed media cases, keyboard control and the route from the free review to Level 1A information, services and contact. No purchase or submission was attempted. The offline service-heading-r9.test.cjs covers 225 states. Use service-heading-r9.live.cjs for both layouts on all 25 service pages.
+
+SAL-D155 lesson. Test the first available interaction during loading and verify the choice after content settles. Confirm which revision each device received before considering another publication. For rollback, verify both active versions and restore visitor-clarity.html and service-heading-r8.html in their respective components. Repeat the public checks against the restored sources. This record changes no application release or access.
+
 ## 29 December 2026 UTC | Protection Advisor on phones
 
 The mobile page offered a preview that actually opened the free questionnaire. The new link takes visitors to the $1,495 Level 1A assessment description. It does not initiate checkout. Remaining free review actions say what they open. Contact and service links retain their destinations. Empty headings and link-only headings no longer clutter screen reader navigation. The original audio, transcript, notices and six explanatory steps remain in place.
