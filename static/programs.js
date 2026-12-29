@@ -39,7 +39,7 @@ window.SalusPrograms = (() => {
     async function load(msg=''){
       db=await api(url);
       if(active()&&requested){
-        const matches=profiles().filter(p=>p.title===requested&&p.status!=='Archived');
+        const matches=profiles().filter(p=>p.title===requested&&p.status==='Active');
         if(matches.length===1){
           filter=matches[0].key;
           msg='Showing the '+requested+' profile. Verify the profile before preparing an issue.';

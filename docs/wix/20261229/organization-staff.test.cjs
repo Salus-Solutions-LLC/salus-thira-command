@@ -58,6 +58,32 @@ for(const width of [320,390,1366]){
  assert.match(await p.locator('.pgm [role="status"]').innerText(),/No unique/)
  assert.equal(await p.locator('.pg-list article').count(),0)
  assert.equal(await p.evaluate(()=>writes),0)
+ for(const states of [['Paused'],['Archived'],['Active'],['Active','Active'],['Paused','Active'],['Archived','Active'],['Paused','Archived'],['Unknown']]){
+ const check=await p.evaluate(async states=>{
+ const orig=api;const before=writes
+ window.api=async (u,options)=>{if(options?.method){writes++;throw Error('Unexpected write')}if(u!=='/api/admin/programs')throw Error('unexpected endpoint')
+ return {rows:states.map((status,i)=>({kind:'profile',key:'item'+i,title:'HFTP',status,sources:[],cadence:'Manual'})),runs:[],steps:{}}}
+ try{history.replaceState({},'','/?view=programs&org=hftp');currentView='programs';await SalusPrograms.open()
+ let msg=document.querySelector('.pgm [role="status"]')?.innerText||''
+ const unique=states.filter(t=>t==='Active').length===1
+ return {valid:(unique?document.querySelector('[data-profile]')?.value==='item'+states.indexOf('Active')&&/Showing the HFTP/.test(msg):/No unique/.test(msg))&&before===writes}
+ }finally{window.api=orig}
+ },states)
+ assert(check.valid, 'Expected one active profile or no automatic selection for '+states.join(', '))
+ }
+ for(const gate of ['member','role','session','clearance','auth']){
+ assert(await p.evaluate(async gate=>{
+ const orig=accessState,role=currentRole,isMember=isProtectedMember,read=reads;accessState={...orig}
+ try{
+ if(gate==='member')isProtectedMember=()=>true
+ if(gate==='role')currentRole='Contributor'
+ if(gate==='session')accessState.role='Contributor'
+ if(gate==='clearance')accessState.clearance='Public'
+ if(gate==='auth')accessState.auth_mode='session'
+ currentView='programs';await SalusPrograms.open();return reads===read&&writes===0&&!document.querySelector('.pgm')
+ }finally{accessState=orig;currentRole=role;isProtectedMember=isMember}
+ },gate))
+ }
  const denied=await p.evaluate(async()=>{const start=reads;isProtectedMember=()=>true;currentView='discovery';await SalusDiscovery.open();return start===reads&&!document.querySelector('.dlOrgs')})
  assert(denied);passed.push(width);await p.close()
 }
