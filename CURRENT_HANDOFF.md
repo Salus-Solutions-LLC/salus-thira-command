@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | COP loading recovery
+
+Comparison #1834 verified v3.335 source eec63297bc2f2f91668d1608cbd2cf98c0508a6d on the frozen v3.334 baseline 1077a56440ed6c4ef87dd9d6428c11c190ec0f90. All 21 comparison workflows and 52 jobs passed before the new branch was created. The comparison closed without merging into v3.334. This record preserves release ancestry without replacing development files.
+
+A rejected read could leave the Common Operating Picture or Command Center on its loading message. Run tests/cop-load-recovery.cjs with Playwright and CHROME_BIN. It reproduced the failure against v3.334 with --baseline. The candidate passed at 320, 390 and 1366 pixels. A system readiness check alone cannot verify the signed-in panel. Confirm a completed view, keyboard recovery, unchanged role boundaries, map pins, stale response handling and public asset identity after promotion. The cause of the individual live delay is unconfirmed.
+
+The web application remains v3.334 with v3.333 rollback. Preserve the collector and recovery baseline. No image or application activation is included. Recheck the daily and monthly allowances, recovery, branch and security gates before any protected action. The independent topic review and genuine paid journey remain open. Preserve the original deadlines.
+
 ## 29 December 2026 UTC | Observation page search verification
 
 Wix Manager corrected the search and social summaries for the guidance page and the form. Keep both addresses. The guidance action opens the form. The existing emergency and privacy notices, access, submission and review procedures remain in force.
