@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Connected review source
+
+The v3.334 source at 1077a56440ed6c4ef87dd9d6428c11c190ec0f90 descends directly from the unchanged release/v3.333 at f1f10889671081ce8bd6f6f09975030179a343ef. Comparison #1824 passed 21 workflows and 52 jobs before the source freeze. The comparison closed without merging into the prior release. The development tree keeps its files and records release ancestry through the second parent.
+
+A topic used to leave the research queue when every destination recorded the drill result, even after a slower drill. The candidate lists completed returns separately for permitted topics. It distinguishes the decision from the exercise result and preserves the original due date. Test missed contacts and coverage alongside elapsed time. Recheck permissions, conflicts and source revisions. The local suite passed 25 fictional checks and browser checks at 320, 390 and 1366 pixels.
+
+The web release remains v3.333. No activation is included. Require current cost, security, recovery and rollback evidence before a protected build or deployment. Keep independent qualification, forward and return verification, recovery and measured improvement open until observed. Both original Knowledge and Discovery deadlines passed.
+
 ## 29 December 2026 UTC | Free review and Level 1A scope
 
 Wix Manager published revision 4 of Website return and service links. Home, Services and Protection Advisor now distinguish the free preliminary review from the $1,495 Level 1A assessment for one site or function. After qualified review and authorization for release, the customer receives one integrated SalCAPA report. Preserve the internal analytical records and separate written approval for paid work. These changes apply to visible text in the browser. Native Wix paragraphs and search provider updates remain open.
