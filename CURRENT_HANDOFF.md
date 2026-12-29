@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Windows integration test timing
+
+Two separate Windows runs of the source record exceeded the 45-second child process allowance in different local database scenarios. The first ran the independent agreement review and the second ran the quote and acceptance exercise. Both scenarios and the single-operator case passed in isolation on the unchanged source. These checks use fictional records.
+
+Allow up to 90 seconds on Windows for each of these two complete test programs. This matches other Level 1A integration checks. Keep the 45-second limit elsewhere. All assertions, scanner and access checks, the job limit and the frozen v3.335 files remain unchanged. Require a fresh successful run before merging. No production timeout, release workflow, order, account or deployment changes are included.
+
 ## 29 December 2026 UTC | COP loading recovery
 
 Comparison #1834 verified v3.335 source eec63297bc2f2f91668d1608cbd2cf98c0508a6d on the frozen v3.334 baseline 1077a56440ed6c4ef87dd9d6428c11c190ec0f90. All 21 comparison workflows and 52 jobs passed before the new branch was created. The comparison closed without merging into v3.334. This record preserves release ancestry without replacing development files.
