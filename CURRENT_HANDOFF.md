@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Protection Advisor mobile audio
+
+Wix Manager published Accessible narration transcripts revision 2. On mobile, Protection Advisor now shows the full recording title and presenter on separate lines. Start the free review remains the primary action. Read transcript sits below the original audio player. All three existing recording references and transcript texts remain unchanged.
+
+The browser check in docs/wix/20261229/narration-r2.live.cjs uses Playwright with Chromium. Set SALUS_TEST_CHROME for a local installation. All six widths passed in fresh sessions. Four phone layouts also verified the recording response, advancing time, pause, complete labels, link destination and control spacing. The transcript opened, closed by keyboard and button, and restored focus. No form was submitted. The separate mobile SalOPS™ transcript still needs investigation. Physical device testing and independent acceptance remain open.
+
+SAL-D155 lesson applied. Check the native mobile player separately from the desktop player. Measure space around controls and test the audio itself. An early preview overlapped the player and was discarded. One public copy initially lagged. Subsequent checks verified the exact new code. If rollback is needed, first verify the live revision and replace only the matching revision 2 embed with narration-r1.html, preserving settings.
+
 ## 29 December 2026 UTC | Level 1A assessment title
 
 Wix Manager published and verified revision 5 of Tool and industry introductions. On the Level 1A page, the security assessment introduction remains the single main heading as the purchase section loads. The full view retains the original title. Keep the pricing link, $1,495 scope, one integrated report, and existing audio and navigation. The purchase link was checked without placing an order.

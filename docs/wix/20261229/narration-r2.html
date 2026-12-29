@@ -1,0 +1,103 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const recordings=[["/","9d89df_57e578e50ff04e659f12fcfed523b18e","Welcome to Salus","Welcome to Salus Solutions.\n\nSalus Solutions helps leaders understand risk, establish priorities, and take practical action to protect their people, operations, assets, and missions.\n\nOur professionals bring together qualified intelligence, risk assessment, secure coordination, and operational support. We help organizations move from uncertainty to informed decisions, and from informed decisions to protective action.\n\nThe Salus operating model connects four capabilities.\n\nSalINTEL™ provides qualified intelligence about threats, hazards, vulnerabilities, activities, and changing conditions that may affect an organization.\n\nSalTHIRA™ assesses threats, hazards, risks, consequences, and capability gaps, helping leaders determine what matters most and where resources should be focused.\n\nSalCAPA™ stands for Collect, Analyze, Prioritize, and Act. It connects Protected Members with Salus professionals through a secure coordination environment designed to support shared understanding, accountable decisions, and coordinated action.\n\nSalOPS™ turns priorities into practical capability through preparedness, protective operations, emergency and crisis support, training, exercises, recovery assistance, and specialized operational services.\n\nSalus supports public and private sector organizations, including government, critical infrastructure, aviation, transportation, healthcare, education, major events, and complex facilities.\n\nEvery engagement is tailored to the Protected Member’s mission, responsibilities, operating environment, and priorities.\n\nFrom intelligence to protective action, Salus Solutions helps organizations prepare with purpose, respond with confidence, and protect what matters most."],["/protection-advisor","9d89df_4ebc17ec6048483bbb749ba766b85b99","Protection Advisor","Understand what could affect your organization and what to do next.\n\nEvery organization faces threats, hazards, vulnerabilities, and operational demands. The difficult part is determining which ones matter most, what your organization must be prepared to do, and where limited time and resources should be directed first.\n\nThe Salus Protection Advisor helps you begin that process. Through a guided series of questions, the Protection Advisor develops an initial picture of your organization, its people, operations, environment, concerns, existing capabilities, and potential gaps. It then provides preliminary observations to help you understand where further attention may be warranted.\n\nYou do not need to know technical risk terminology or arrive with a completed security plan. The Protection Advisor begins with your organization and adjusts its questions based on the information you provide.\n\nA church, school, nonprofit, business, healthcare organization, government agency, and community organization do not have the same people, responsibilities, operating conditions, or risks. Your assessment will reflect those differences.\n\nThe Protection Advisor may ask about\n\n• Your organization, facilities, activities, and operating environment\n\n• The people who depend on or interact with your organization\n\n• Threats, hazards, incidents, and concerns that may affect you\n\n• Emergency plans, communications, training, and exercises\n\n• Physical, operational, technological, and organizational capabilities\n\n• Responsibility for decisions and protective action\n\n• Dependencies on utilities, suppliers, contractors, public services, and other resources\n\n• Known gaps, unresolved concerns, and competing priorities\n\n• Your ability to continue and recover when normal operations are disrupted\n\nYou may select “Not sure,” “Not applicable,” or “Prefer not to answer” when appropriate. Identifying uncertainty is useful. It helps show where more information may be needed.\n\nHow the Protection Advisor works\n\n1. Tell us about your organization.\n\nThe Protection Advisor first establishes the context needed to ask relevant questions. It uses organization-specific language and does not assume that every organization has the same personnel, facilities, customers, volunteers, students, patients, members, or visitors.\n\n2. Identify what could happen.\n\nYou will consider the natural, technological, operational, and human-caused conditions that could affect your people, mission, property, information, reputation, and ability to operate.\n\n3. Consider the consequences.\n\nThe Protection Advisor helps you consider who or what could be affected, how serious the effects could become, and whether the consequences could extend beyond your organization.\n\n4. Review your current capabilities.\n\nYou will consider what your organization needs to be able to do, and what its personnel, plans, systems, partners, and resources can reliably do today.\n\n5. Recognize gaps and priorities.\n\nYour answers help identify uncertainties, potential capability gaps, and areas that may deserve closer examination or professional assistance.\n\n6. Decide what happens next.\n\nYou may use your results to begin an internal conversation, improve a plan, request assistance, or discuss a more comprehensive assessment with a Salus professional.\n\nWhat you will receive\n\nAfter completing the Protection Advisor, you will receive an initial summary based on the information you provided. The summary may include\n\n• Conditions that appear to deserve attention\n\n• Areas in which additional information is needed\n\n• Existing strengths or protective capabilities\n\n• Potential gaps between required and existing capabilities\n\n• Questions leadership may need to resolve\n\n• Suggested subjects for further review\n\n• Practical next steps\n\n• Opportunities for a more detailed Salus assessment\n\nThe Protection Advisor does not assign blame, certify readiness, or declare an organization safe or unsafe. Its purpose is to help you see what may matter, recognize what is not yet known, and make a more informed decision about what to examine next.\n\nBuilt for different organizations\n\nThe Protection Advisor can support an initial review for\n\n• Businesses and commercial organizations\n\n• Churches and faith-based organizations\n\n• Schools and educational institutions\n\n• Nonprofit and community organizations\n\n• Healthcare and human service organizations\n\n• Government agencies and public institutions\n\n• Property owners and facility operators\n\n• Event, venue, and hospitality organizations\n\n• Organizations with distributed, mobile, or remote operations\n\nQuestions and examples adjust to the type of organization and the people it serves.\n\nFrom information to protective action\n\nProtection begins with understanding. The Protection Advisor helps bring together information that may otherwise remain divided among plans, emails, reports, systems, departments, and individual experience.\n\nThat initial picture can help leadership recognize relationships, clarify responsibilities…"],["/salops","9d89df_205d4e09bb014f588e7008090a410b02","SalOPS™","SalOPS™ is the operational capability of Salus Solutions. It helps Protected Members turn approved priorities, recommendations, and operational requirements into practical action.\n\nA report is not readiness. A plan is not capability. A recommendation does not reduce risk until the right people understand it, approve it, implement it, and sustain it.\n\nSalOPS™ supports organizations before, during, and after disruptive conditions through four connected areas.\n\nReadiness and preparedness help organizations develop plans, clarify responsibilities, train personnel, conduct exercises, evaluate capabilities, and prepare to perform under pressure.\n\nProtective operations help protect people, assets, facilities, transportation, critical infrastructure, events, and missions. Each assignment is designed around the Protected Member’s specific environment and requirements.\n\nIncident and crisis support helps organizations manage changing conditions through emergency coordination, incident management assistance, crisis communications, logistics, surge personnel, field support, and specialized expertise.\n\nRecovery and sustainment support helps restore essential operations, address continuing risks, complete corrective actions, learn from experience, and strengthen future capability.\n\nSalOPS™ connects with SalINTEL™, which informs operations with qualified intelligence, SalTHIRA™, which helps establish risk-based priorities, and SalCAPA™, which supports requests, decisions, responsibilities, deliverables, and coordination.\n\nThroughout the engagement, Protected Members retain authority over their missions, priorities, approvals, resources, and organizational decisions.\n\nSalOPS™ brings the appropriate people, expertise, planning, training, services, and resources together to implement, sustain, and improve protective capability."]]
+const make=(tag,txt,style='')=>{
+ const e=document.createElement(tag)
+ e.textContent=txt
+ e.style.cssText=style
+ return e
+}
+const action='background:white;color:#205576;font:400 16px/1.4 "Segoe UI",Arial,sans-serif;border:0;padding:7px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer'
+function openText(root,record,trigger){
+ const [path,file,title,body]=record
+ const dialog=make('dialog','','padding:0;border:1px solid #c8d5df;border-radius:10px;background:white;color:#292929;width:min(670px,92vw);max-width:92vw;max-height:88vh;max-height:88dvh;margin:auto;box-sizing:border-box;box-shadow:0 10px 60px #1326374a;overflow:hidden')
+ dialog.className='salusReading'
+ dialog.setAttribute('aria-labelledby','salusReadingTitle')
+ const top=make('div','','display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #d8e1e6;padding:10px 5%')
+ const heading=make('h2',title,'font:500 clamp(18px,4vw,24px)/1.28 "Segoe UI",Arial,sans-serif;color:#183e57;margin:0')
+ heading.id='salusReadingTitle'
+ const close=make('button','Close',action)
+ close.type='button'
+ close.setAttribute('aria-label','Close transcript')
+ close.onclick=()=>dialog.close()
+ top.append(heading,close)
+ const content=make('div','','overflow:auto;overscroll-behavior:contain;max-height:calc(88vh - 112px);max-height:calc(88dvh - 112px);padding:18px 6%;outline-offset:-3px;text-align:left;font:400 18px/1.6 Georgia,serif;color:#292929')
+ content.tabIndex=0
+ content.setAttribute('role','region')
+ content.setAttribute('aria-label','Transcript')
+ let list
+ for(const line of body.split('\n\n')){
+  if(line.startsWith('• ')){
+   if(!list){list=make('ul','','padding:0 0 0 1.3em;list-style:disc;margin:0 0 1em');content.append(list)}
+   list.append(make('li',line.slice(2),'margin:0 0 .55em;color:inherit;font:inherit'))
+  }else{
+   list=null
+   const header=/^(How the Protection Advisor works|What you will receive|Built for different organizations|From information to protective action)$/.test(line)
+   content.append(make(header?'h3':'p',line,header?'font:500 21px/1.35 "Segoe UI",Arial,sans-serif;color:#183e57;margin:1em 0 .6em':'font:inherit;color:inherit;margin:0 0 1em'))
+  }
+ }
+ if(path==='/protection-advisor')content.append(make('em','[Recording ends here.]'))
+ dialog.append(top,content)
+ root.append(dialog)
+ dialog.onclose=()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})}
+ dialog.showModal()
+ content.focus({preventScroll:true})
+}
+let last,observer,frame
+function schedule(){if(!frame)frame=requestAnimationFrame(check)}
+const note=make('button','Read transcript',action+';display:block;margin:-34px auto 0;background:transparent')
+note.type='button'
+note.setAttribute('aria-haspopup','dialog')
+const layout=make('style',`
+#comp-mu2rk1ui1 .start29{display:inline-block;background:#164d6a;color:white!important;padding:11px 16px!important;border-radius:4px;text-decoration:none!important}
+#comp-mu2rk1ux1 [data-hook=titleLayout]{height:36px;flex-direction:column;align-items:start}
+#comp-mu2rk1ux1 [data-hook=titleLayout] span{font:14px/18px "Segoe UI",Arial;max-width:100%;color:#263747;opacity:1}
+#comp-mu2rk1ux1 [data-hook=artistName]:before{content:none}
+#comp-mu2rk1ux1 [data-hook=play]{min-width:28px;min-height:26px}
+`)
+function mobile(r,p){
+ const box=document.getElementById('comp-mu2rk1ux1')
+ const on=box?.offsetHeight&&!location.search.includes('view=full')&&r?.[0]==='/protection-advisor'&&!p&&box.querySelector('[data-hook=trackName]')?.textContent===r[2]&&box.querySelector('[data-hook=artistName]')?.textContent==='Semonia Salus'
+ const entry=on&&document.querySelector('#comp-mu2rk1uk6 h2')
+ if(!on)layout.remove()
+ else if(!layout.isConnected)document.head.append(layout)
+ if(!entry){note.remove();document.querySelector('body>.salusReading')?.close();return}
+ if(entry.previousElementSibling!==note)entry.before(note)
+ note.onclick=()=>{check();if(note.isConnected&&!document.querySelector('.salusReading'))openText(document.body,r,note)}
+}
+function check(){
+ frame=0
+ const root=(document.querySelector('#salus-public-site')||document.querySelector('#ss31'))?.shadowRoot
+ if(root!==last){
+  observer?.disconnect()
+  last=root
+  if(root){observer=new MutationObserver(schedule);observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src','controls']})}
+ }
+ if(!root){mobile();return}
+ let route=location.pathname.replace(/\/$/,'')||'/'
+ if(route==='/home')route='/'
+ const record=recordings.find(x=>x[0]===route)
+ const player=record&&new URLSearchParams(location.search).get('view')!=='full'&&root.querySelector('#wix .audio audio[controls][src="https://music.wixstatic.com/mp3/'+record[1]+'.mp3"]')
+ mobile(record,player?.offsetHeight)
+ const current=root.querySelector('.salusReadButton')
+ if(player&&current?.previousElementSibling===player&&current.dataset.track===record[1])return
+ current?.remove()
+ root.querySelector('.salusReading')?.close()
+ if(!player)return
+ const button=make('button','Read transcript',action)
+ button.className='salusReadButton'
+ button.type='button'
+ button.dataset.track=record[1]
+ button.setAttribute('aria-haspopup','dialog')
+ button.setAttribute('aria-label','Read transcript for '+record[2])
+ button.onclick=()=>{check();if(button.isConnected&&!root.querySelector('.salusReading'))openText(root,record,button)}
+ player.after(button)
+}
+new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true})
+addEventListener('pageshow',schedule)
+addEventListener('popstate',schedule)
+addEventListener('resize',schedule)
+schedule()
+})()
+</script>
