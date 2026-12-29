@@ -1,5 +1,15 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Opportunities search results
+
+Wix Manager published a page-specific title and description for the public Opportunities directory. Its previous title, description and social previews all read “Opportunities.” The directory also described two jobs as remote without support in the visible listings. The revised structured data describes the collection and retains the organization and website. Reserve job posting markup for individual, substantiated listings as described in [Google’s guidance](https://developers.google.com/search/docs/appearance/structured-data/job-posting).
+
+At 390 and 1366 pixels, the public source and rendered page matched the new title, description, social tags and collection. Both layouts retained the same introduction, 12 role links and two application paths. No application was opened or submitted. The canonical URL, indexing settings and focus keyword were preserved. Actual search results, AI summaries and impact await independent evidence.
+
+The public values and browser check are in docs/wix/20261229/opportunities-search.json and opportunities-search.live.cjs. The private Wix Manager record retains the complete original tags. For recovery, keep the directory free of unsupported job claims and preserve unrelated tags.
+
+SAL-D155 lesson applied. A fixed wait missed a link on the first check. Wait for both application links and a role link, then check again after rendering settles. Compare the destinations with the original page at both widths.
+
 ## 29 December 2026 UTC | Contact form legibility
 
 Wix Manager published and verified responsive layout revision 5 on Contact. The three fields remain 640 pixels wide on desktop and 288 in the Wix phone layout. The prompts and Send button previously had 4.14 to 1 contrast. The revised prompts measure 9.96 to 1. The Send button uses the approved footer colors and measures 5.07 to 1 normally and 6.48 to 1 on hover.
