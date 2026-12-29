@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Observation page search verification
+
+Wix Manager corrected the search and social summaries for the guidance page and the form. Keep both addresses. The guidance action opens the form. The existing emergency and privacy notices, access, submission and review procedures remain in force.
+
+With Playwright installed, set SALUS_TEST_CHROME and an unused SALUS_CHECK_OUT path. Run docs/wix/20261229/observation-search.cjs with live. All six desktop and phone browser views matched the intended titles and descriptions in source and rendered output, including social tags. No report was submitted. Publish static page metadata one page at a time. Verify each public address after publication, even when the saved values match. Search engine selection and timing remain unconfirmed.
+
 ## 29 December 2026 UTC | Public discussion introductions
 
 Wix Manager published Site footer revision 2. The original Wix footer was hidden on desktop public group introductions. Revision 2 uses the existing footer on /group/<slug>/about and adapts the layout between 720 and 979 pixels. No discussion content, privacy controls, prices or sign-in settings changed. Verify the active revision before considering rollback to revision 1.

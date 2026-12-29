@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 29 December 2026 UTC | Observation page titles and summaries
+
+The public guidance page /observation-report uses How to Report a Concern. The form at /observationreport uses Submit an Observation Report. Both include Salus Solutions in the title and explain that Salus cannot guarantee anonymity. The exact public wording and checks are in docs/wix/20261229/observation-search.cjs.
+
 ## 29 December 2026 UTC | Public discussion introductions
 
 The approved footer continues to use the original appearance, links, disclosure and contact form. Wix Site footer revision 2 in docs/wix/20261229/site-footer-r2.html supersedes docs/wix/20261228/site-footer.html for mounting the same design on public discussion introductions.
