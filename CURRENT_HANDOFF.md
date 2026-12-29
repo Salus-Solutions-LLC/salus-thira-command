@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Homepage roles, Services navigation and the assessment page
+
+Wix returned revision 2 for Five roles in the leadership exercise and revision 4 for Tool and industry introductions. This supersedes revision 1 for these two components only. The service choice survives rebuilding the control on the same page. Visitor navigation and service clarity stays at revision 1. Restore only the affected component from f68ae0bfb0df803715ff672dfeb355d2db809f88 if rollback is needed. Check the public site in fresh sessions after propagation.
+
+The homepage role field keeps the selected perspective when Wix rebuilds the exercise within a page. Show drill results and Hide drill results control the debrief. Switching roles clears the previous decision and closes the previous debrief. Services replaces the unreliable heading shortcut with a choice of all 25 public service paths. View service opens the selected destination. Search and the five topic groups remain available. No account, tracking, form, fee or entitlement changes.
+
+Run the exercise-roles and page-introductions offline tests under docs/wix/20261228 and docs/wix/20261229 respectively. With Playwright and Chromium installed run exercise-roles.live.cjs and service-selector.live.cjs. Both public components matched the tested source. Live checks covered all five roles and all 25 service destinations on desktop and phone layouts. The Level 1A page had an extra 500-pixel section containing just a second copy of the title. Keep the original heading, purchase link and return link. Suppress the redundant section only while it remains a duplicate with no controls. Inspect the page through the footer at desktop and mobile widths. A preview test confirmed adding a button restores the section. Preserve the original acceptance clock and wider review exceptions. Reuse the lesson to test selection after page initialization and follow the actual destination instead of counting choices alone.
+
 ## 29 December 2026 UTC | Tool and industry introductions
 
 Wix returned the exact published source for Tool and industry introductions revision 1. The second component runs once at the end of the page body. It explains how the four capabilities fit together and presents each industry and operational offering before the original examples. The 21 public routes are listed in docs/wix/20261229/page-introductions.html. The 42 preview checks passed at desktop and phone widths. Run page-introductions.test.cjs and, with Playwright and Chromium, page-introductions.live.cjs. To roll this part back, disable only Tool and industry introductions and verify the previous openings. The navigation component below operates independently.
