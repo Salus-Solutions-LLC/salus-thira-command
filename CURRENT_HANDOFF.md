@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Connected review results
+
+Check v3.334 source 1077a56440ed6c4ef87dd9d6428c11c190ec0f90 with image run 52529833952 and digest sha256:dd5b37831ae96606d2a28a3e7098717916a88b9e1ef10c7fcd443fc6a1c44213. Preserve v3.333 for rollback, the separate collector and restricted access. Check the exact script revision on each side of a switch. Require independent evidence of authorized transfers, reuse, return, recovery and improvement. An exercise acknowledgement alone cannot close the finding.
+
 ## 29 December 2026 UTC | Connected review source
 
 The v3.334 source at 1077a56440ed6c4ef87dd9d6428c11c190ec0f90 descends directly from the unchanged release/v3.333 at f1f10889671081ce8bd6f6f09975030179a343ef. Comparison #1824 passed 21 workflows and 52 jobs before the source freeze. The comparison closed without merging into the prior release. The development tree keeps its files and records release ancestry through the second parent.

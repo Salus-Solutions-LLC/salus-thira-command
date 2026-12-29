@@ -30,7 +30,9 @@ CONNECTED_SOURCE = "a94c1126fd4f59e45355363156d2a6dbe704799d"
 TIMING_SOURCE = "05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15"
 GRAPHICS_SOURCE = "0eca5abed3ec13da24afe01a8c2b759b7cedb407"
 RETURN_SOURCE = "f1f10889671081ce8bd6f6f09975030179a343ef"
-RETURN_SWITCH = os.environ.get("SOURCE_COMMIT") == RETURN_SOURCE
+RESULT_SOURCE = "1077a56440ed6c4ef87dd9d6428c11c190ec0f90"
+RESULT_SWITCH = os.environ.get("SOURCE_COMMIT") == RESULT_SOURCE
+RETURN_SWITCH = RESULT_SWITCH or os.environ.get("SOURCE_COMMIT") == RETURN_SOURCE
 GRAPHICS_SWITCH = RETURN_SWITCH or os.environ.get("SOURCE_COMMIT") == GRAPHICS_SOURCE
 TIMING_SWITCH = GRAPHICS_SWITCH or os.environ.get("SOURCE_COMMIT") == TIMING_SOURCE
 CONNECTED_SWITCH = TIMING_SWITCH or os.environ.get("SOURCE_COMMIT") == CONNECTED_SOURCE
@@ -122,6 +124,14 @@ if RETURN_SWITCH:
     MARK = "review333"
 
 
+if RESULT_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, RESULT_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "dd5b37831ae96606d2a28a3e7098717916a88b9e1ef10c7fcd443fc6a1c44213"
+    PRIOR = APP + "--review33352447530419"
+    MARK = "review334"
+
+
 def identities():
     env = os.environ
     run = env["GITHUB_RUN_ID"]
@@ -196,6 +206,11 @@ def prior_evidence():
             (52378697860, "c2d81d97cbac1027196b300d917b476c21d45be9", "azure-application-deploy"),
             (52444799026, "fffeed2fc5ba6038d70af7bdff2b43dbaa9c7556", "azure-image-publish"),
         ])
+    if RESULT_SWITCH:
+        evidence.extend([
+            (52447530419, "62a437e2ee626f454354717a46b15a93bf249033", "azure-application-deploy"),
+            (52529833952, "57bdcd37d95c4b58eecaff665f2c2117bd4e8bf0", "azure-image-publish"),
+        ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
         meta = json.loads(previous.command("gh", "api", url))
@@ -228,6 +243,8 @@ def snapshot(app, owner, image):
             expected_base = previous.REGISTRY + "0f30f16c95ca5566127211a0c8db90f63a268fea515dc156bcbc1a344a3d6239"
         if RETURN_SWITCH:
             expected_base = previous.REGISTRY + "8d528e6d5fab71049c1a39513e07d5e60048463c545e2f1035eeb906fb6400c2"
+        if RESULT_SWITCH:
+            expected_base = previous.REGISTRY + "6e3f801066cba68036ff2eef2bda2eb5749c5d964bc61d56652f7c787f7105cc"
         assert_ok(BASE == expected_base and image in (IMAGE, BASE))
         restricted.check(app["properties"], restricted.controls(), image)
     # Check the pinned scheduled feed worker and all 34 keys while changing only the web image.
@@ -267,7 +284,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -348,6 +365,8 @@ def public_checks(promoted):
         version = "3.332" if promoted else "3.331"
     if RETURN_SWITCH:
         version = "3.333" if promoted else "3.332"
+    if RESULT_SWITCH:
+        version = "3.334" if promoted else "3.333"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -393,7 +412,7 @@ def public_checks(promoted):
         get("/api/admin/discovery/evidence", 405)
         get("/api/admin/discovery/evidence/read", 405)
     if GRAPHICS_SWITCH:
-        assets.update({"connected-review.js": "3.331", "guidance.js": "", "guidance.css": ""})
+        assets.update({"connected-review.js": "3.334" if RESULT_SWITCH and promoted else "3.331", "guidance.js": "", "guidance.css": ""})
         contextual = "salcapa-contextual-guidance.js"
         # The v3.331 build reconstructs an additional newline from its pinned archive.
         expected = (folder / contextual).read_bytes() + (b"" if promoted or RETURN_SWITCH else b"\n")
