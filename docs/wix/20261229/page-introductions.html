@@ -137,6 +137,40 @@ function serviceFinder(root){
  actions.before(group)
  update()
 }
+// Keep the visible introduction as the page heading when Wix loads the purchase section.
+const duplicate=document.createElement('style')
+duplicate.textContent='#comp-mw45r8pu h1{visibility:hidden!important;height:1px!important;min-height:1px!important;overflow:hidden!important}'
+const sizeWatch=new ResizeObserver(request)
+const titleWatch=new MutationObserver(request)
+let observed,blocked
+function assessmentHeading(key){
+ const route=key==='level-1a-assessment'&&!location.search.includes('view=full')
+ const root=route&&document.querySelector('#salus-public-site,#ss31')?.shadowRoot
+ if(observed!==root){
+  titleWatch.disconnect()
+  sizeWatch.disconnect()
+  observed=root
+  blocked=null
+  if(root)titleWatch.observe(root,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-level','role','aria-hidden','hidden']})
+ }
+ const hero=root&&[...root.querySelectorAll('div.title')].find(e=>e.textContent.trim()==='Level 1A security assessment'&&e.offsetHeight&&getComputedStyle(e).visibility==='visible'&&!e.closest('[hidden],[inert],[aria-hidden=true]'))
+ if(hero)sizeWatch.observe(hero)
+ const title=hero&&document.querySelector('#comp-mw45r8pu h1')
+ if(!title||title===blocked||!title.offsetHeight||title.textContent.trim()!=='Level 1A Assessment'||
+  title.matches('[tabindex],[contenteditable]')||title.querySelector('a,button,input,img,svg,iframe,[role],[tabindex],[contenteditable]')||
+  document.querySelectorAll('#comp-mw45r8pu h1').length!==1){
+  duplicate.remove()
+  return
+ }
+ if(!duplicate.isConnected){
+  document.body.append(duplicate)
+  request()
+ }else if(hero.getAttribute('role')!=='heading'||hero.getAttribute('aria-level')!=='1'||getComputedStyle(title).visibility!=='hidden'){
+  // If the heading controller is absent, restore the native title.
+  blocked=title
+  duplicate.remove()
+ }
+}
 function assessmentTail(){
  const section=document.querySelector('section#comp-mw16ycgb')
  const old=document.getElementById('salusAssessmentTail29')
@@ -163,6 +197,7 @@ function assessmentTail(){
 function apply(){
  frame=0
  const key=location.pathname.replace(/^\/|\/$/g,'')
+ assessmentHeading(key)
  if(key==='level-1a-assessment')return assessmentTail()
  document.getElementById('salusAssessmentTail29')?.remove()
  if(key!=='services'&&!Object.hasOwn(pages,key))return
@@ -205,5 +240,5 @@ const watch=new MutationObserver(request),opt={childList:true,subtree:true,chara
 function start(){watch.observe(document.body,opt);request()}
 if(document.body)start()
 else addEventListener('DOMContentLoaded',start,{once:true})
-for(const e of ['pageshow','popstate','load'])addEventListener(e,request)
+for(const e of ['pageshow','popstate','load','resize'])addEventListener(e,request)
 })()</script>
