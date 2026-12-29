@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Accessible names on Services photo cards
+
+Wix Manager published revision 6 of Tool and industry introductions. On Services, the gallery below the service chooser included links announced as Button or Read More. They now name the service they open. The existing service directory supplies the names. The change preserves the photographs, visible captions, audio, page addresses, controls and contact path.
+
+In docs/wix/20261229, card-labels-r6.html is the active component. Run card-labels-r6.test.cjs with Node to check both sources, incomplete lists, control names, exclusions and restoration. Run card-labels-r6.live.cjs with Playwright and Chromium. Set SALUS_CHECK_OUT to a new output file and optionally set SALUS_TEST_CHROME to the browser executable. The read-only check covers the chooser, topic groups, complete directory and photo links at 320, 390 and 1366 pixels. All 100 card control checks passed after a fresh phone session. These checks leave physical device and independent screen reader acceptance open.
+
+SAL-D155 lesson. A directory can pass before the photo links have loaded. Expand each group with the keyboard, scroll until the gallery loads and check the names that the browser reports to assistive technology. Retest cached versions in a fresh session before publishing again. To roll back, verify the exact active source, restore page-introductions.html without the trailing newline to the same Wix component and confirm the service selector and assessment title still work. No change to SalCAPA, customer records or access.
+
 ## 29 December 2026 UTC | From an industry exercise to the right service
 
 The six industry exercises previously sent visitors to six different services using the same generic link. Each link now names its destination. The visible service title is also the primary heading for screen readers. When a second heading repeats the title or uses a shorter label for the same service, it can introduce the Service details section instead. Distinct subject headings, original addresses, photographs, audio, service descriptions, pricing and access controls are preserved.
