@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Accessible titles on mobile
+
+Wix Manager published revision 16 of Accessible control names and headings. How Salus Works and the four SalOPS service pages now expose their lead title to assistive technology when the page lacks a native main heading. Preserve authored labels. Check the current component before any rollback. Revision 15 is the previous source.
+
+Use the accessibility-mobile files in docs/wix/20261229. Set SALUS_TEST_CHROME and a fresh SALUS_CHECK_OUT with Playwright installed. Run the offline check and run the browser check with live. Nine offline checks and 33 preview layouts passed. In production 12 layouts initially showed the new source. Rechecking the other 21 verified all 33 combinations across nine routes at opening, after scrolling and on return. Check the browser accessibility tree after the page settles. Counting heading tags alone can miss a mobile omission. These checks do not establish full site accessibility or external search adoption.
+
 ## 29 December 2026 UTC | Connected review results
 
 Check v3.334 source 1077a56440ed6c4ef87dd9d6428c11c190ec0f90 with image run 52529833952 and digest sha256:dd5b37831ae96606d2a28a3e7098717916a88b9e1ef10c7fcd443fc6a1c44213. Preserve v3.333 for rollback, the separate collector and restricted access. Check the exact script revision on each side of a switch. Require independent evidence of authorized transfers, reuse, return, recovery and improvement. An exercise acknowledgement alone cannot close the finding.
