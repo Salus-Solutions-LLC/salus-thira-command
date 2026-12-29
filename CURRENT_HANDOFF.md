@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Free review website navigation
+
+The Wix return control is live and recorded in #1798 at 526d2dee368e09de03b430464a15f1206e78ca4e. Keep one panel on the website and preserve answers when returning on the same page. Reuse the lesson to check direct links independently of the host page.
+
+The comparison in #1799 used v3.332 at 0eca5abed3ec13da24afe01a8c2b759b7cedb407. The release/v3.333 branch points to f1f10889671081ce8bd6f6f09975030179a343ef. Preserve the development tree while recording that release ancestry. The direct form adds website and services links outside the Wix frame. Sixteen focused tests and four browser sizes passed locally. This record requests no image or deployment. Keep the existing web version, restricted access, separate collector and all unrelated holds until the protected checks pass.
+
 ## 29 December 2026 UTC | Return from the free review
 
 Wix Website return and service links revision 1 is live. A normal start on the public Protection Advisor page opens the unchanged SalCAPA form in a separate origin inside the site. The return control restores the website. Resume reuses that frame while the page stays loaded. The Home link opens a separate tab. An existing tab or direct link to the standalone form still needs the separate SalCAPA release. Preserve the distinction between the two delivery surfaces.
