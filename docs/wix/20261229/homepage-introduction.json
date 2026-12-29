@@ -1,0 +1,199 @@
+{
+  "live": "29 December 2026, 13:40 UTC",
+  "scope": "Homepage introduction only",
+  "copy": "Salus provides armed security, executive protection, investigations and emergency management. We use intelligence to assess risks, identify security gaps and turn compliance requirements into practical emergency plans. We train the people who will use those plans, test them in exercises and document what worked, what fell short and what changed.",
+  "components": [
+    {
+      "file": "home-content-r12.html",
+      "active": false,
+      "sha256": "db6369130d601987b23d5982c4d7cf7bdd0b97bc54cc22d956243b62c15f13ab"
+    },
+    {
+      "file": "home-content-r13.html",
+      "active": true,
+      "sha256": "451866a0c5cd05c176ca33bae35454ccf03b686747e1e593bfb6070a2d47f9fc"
+    },
+    {
+      "file": "homepage-exercise-r7.html",
+      "active": false,
+      "sha256": "4253d4e79fad885c676e6ff108858cd254f43cce54b34cc4b15db51010e3ab10"
+    },
+    {
+      "file": "homepage-exercise-r8.html",
+      "active": true,
+      "sha256": "b564c9198b40a2e018241b7cebdac021ea0a9b6cbf36fb60a2e0d68ea7a38e3d"
+    },
+    {
+      "file": "visitor-clarity-r3.html",
+      "active": false,
+      "sha256": "664cab15ea1d74c6555bc6b16eb4698f5107804895acb472dda9ea1eeb3206ad"
+    },
+    {
+      "file": "visitor-clarity-r4.html",
+      "active": true,
+      "sha256": "7034e6cc774137d7e90e25664f48413d9a908230e61249cfbf1f79f123dab07a"
+    }
+  ],
+  "checks": [
+    {
+      "path": "/",
+      "screen": 390,
+      "layout": 320,
+      "mode": "mobile emulation",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/",
+      "screen": 1366,
+      "layout": 1366,
+      "mode": "desktop",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/",
+      "screen": 320,
+      "layout": 320,
+      "mode": "mobile emulation",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/",
+      "screen": 768,
+      "layout": 768,
+      "mode": "desktop",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/home",
+      "screen": 390,
+      "layout": 320,
+      "mode": "mobile emulation",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/home",
+      "screen": 1366,
+      "layout": 1366,
+      "mode": "desktop",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/home",
+      "screen": 320,
+      "layout": 320,
+      "mode": "mobile emulation",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/home",
+      "screen": 768,
+      "layout": 768,
+      "mode": "desktop",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/",
+      "screen": 390,
+      "layout": 390,
+      "mode": "responsive",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/",
+      "screen": 1366,
+      "layout": 1366,
+      "mode": "responsive",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/",
+      "screen": 320,
+      "layout": 320,
+      "mode": "responsive",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/",
+      "screen": 768,
+      "layout": 768,
+      "mode": "responsive",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/home",
+      "screen": 390,
+      "layout": 390,
+      "mode": "responsive",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/home",
+      "screen": 1366,
+      "layout": 1366,
+      "mode": "responsive",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/home",
+      "screen": 320,
+      "layout": 320,
+      "mode": "responsive",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    },
+    {
+      "path": "/home",
+      "screen": 768,
+      "layout": 768,
+      "mode": "responsive",
+      "exact": true,
+      "overflow": 0,
+      "welcome_audio_present": true,
+      "review_link_visible": true
+    }
+  ]
+}
