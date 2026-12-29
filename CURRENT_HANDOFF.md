@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Public discussion introductions
+
+Wix Manager published Site footer revision 2. The original Wix footer was hidden on desktop public group introductions. Revision 2 uses the existing footer on /group/<slug>/about and adapts the layout between 720 and 979 pixels. No discussion content, privacy controls, prices or sign-in settings changed. Verify the active revision before considering rollback to revision 1.
+
+Use site-footer-r2.offline.cjs and site-footer-r2.cjs under docs/wix/20261229. With Playwright installed, set SALUS_TEST_CHROME and a new SALUS_CHECK_OUT path, then run the browser check with live. Ten offline checks and 32 preview layouts passed. Check content on entry and after returning from the footer. Wix can remove offscreen content even on the original page. Compare both states and retest any cached layouts in fresh sessions.
+
 ## 29 December 2026 UTC | Mobile homepage and footer
 
 Wix Home sections revision 5 keeps the 2017 line next to the footer. The original homepage previously appeared a second time on phone layouts. Collapse that copy only when the replacement, exercise, welcome audio and service history are present on Home. Preserve the original content as a fallback. The diagram selector and transcript are under How Salus works. The phone quick actions follow the footer.
