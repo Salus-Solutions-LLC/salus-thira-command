@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Industry exercise selection and keyboard focus
+
+On Industries and all six sector pages, early selections disappeared as Wix finished loading. The same industry, role and comparison now stay in place when Wix replaces the page introduction. The component can restore focus if the browser drops it or moves it to the top marker during the interaction. Leaving the page or moving to another control cancels that recovery. The change saves no answers and uses no persistent browser storage. The scenario text, photographs, alternative text, service destinations and thirty role questions are unchanged.
+
+Wix Manager published revision 2 of Six industry decision exercises. Use the industry-exercise-r2c files in docs/wix/20261229. The offline test checks content and source. Run each Chromium test with Playwright, SALUS_TEST_CHROME if needed and a separate fresh SALUS_CHECK_OUT file. The live test covers seven routes at phone and desktop widths. For the edges test pass industries:390 industries:1366 healthcare-ems:390 healthcare-ems:1366 government-public-saftey:390 government-public-saftey:1366. The latter checks deliberate closure, role changes, comparison and replay. No purchase or submission is involved.
+
+SAL-D155 lesson. An exercise may keep its text while dropping keyboard focus. Verify both after the page settles. Check the delivered version on each device before publishing again. For rollback, first match the active revision and its exact source. Restore docs/wix/20261228/industry-exercises.html to the same Wix component and verify the original six scenarios. No SalCAPA release or access change.
+
 ## 29 December 2026 UTC | Service exercises and accessible page titles
 
 Visitors could open a service exercise and see it collapse as the page finished loading. Wix Manager published revision 2 of the visitor clarity component and revision 9 of the service heading component. A replacement panel on the same page now respects the visitor's choice, including a deliberate close. When the original main heading is delayed, the visible service title fills that role until the original is available.
