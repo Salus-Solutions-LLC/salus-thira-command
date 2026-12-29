@@ -1,5 +1,15 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Plain-language search titles for services
+
+Wix Manager updated search and social titles for eleven of the 25 service pages. For example, Airport OPS now appears as Airport Operations and Eng. & Maintenance as Engineering and Maintenance in the site-supplied titles. Original page addresses and navigation names remain intact. Search providers choose their displayed titles and snippets. Verify those separately after recrawl.
+
+The Services collection has a separate searchTitle field for all 25 current services. The service item page uses this field and the existing site name. Before adding a service, populate a unique search title and short description, add the route to the checks and confirm the actual public page. Keep the primary name and URL fields separate from search wording.
+
+The read-only Playwright check in docs/wix/20261229/service-titles.live.cjs uses the existing description record and service-titles.json. All 25 pages returned the expected titles in the page, Open Graph and Twitter tags. Descriptions, canonical URLs, indexing directives, preview images and structured data types matched the baseline. No customer or account data was used.
+
+SAL-D155 lesson. Wait for the page content before testing the accessible main heading. Inspect the source sent to search engines separately. To reverse just this change, first verify the current service page pattern matches the recorded template, then restore its prior title expression from service-titles.json with all other tags retained. Verify the live pages again. Leave the new field in place to preserve its contents.
+
 ## 29 December 2026 UTC | Reading the welcome and SalOPS™ transcripts
 
 Wix Manager published revision 6 of Simplified homepage and visual exercises. When Wix redraws the same home page, an open welcome transcript keeps its reading position. Closing it returns the keyboard to the visible transcript button. An intentional dismissal stays closed. No audio starts automatically. The existing radio image, menu, service links and twelve scenarios remain in place.
