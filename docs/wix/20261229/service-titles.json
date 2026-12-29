@@ -1,0 +1,33 @@
+{
+  "date": "29 December 2026",
+  "page": "Services",
+  "titles": {
+    "/services/accounting": "Accounting",
+    "/services/active-shooter": "Active Shooter and Threat Readiness",
+    "/services/airport-ops": "Airport Operations",
+    "/services/armed-security": "Armed Security",
+    "/services/business-continuity": "Business Continuity",
+    "/services/civil-disturbance": "Civil Disturbance",
+    "/services/crisis-communications": "Crisis Communications",
+    "/services/emergency-planning": "Emergency Planning",
+    "/services/eng.-maintenance": "Engineering and Maintenance",
+    "/services/executive-protection": "Executive Protection",
+    "/services/incident-response": "Incident Response",
+    "/services/insider-threat": "Insider Threat",
+    "/services/intel-and-counter-intel": "Intelligence and Counterintelligence",
+    "/services/investigations": "Investigations",
+    "/services/large-event-ops": "Large Event Operations and Crowd Safety",
+    "/services/mass-care": "Mass Care",
+    "/services/mental-health-trauma": "Mental Health and Trauma Support",
+    "/services/public-health-threat": "Public Health Preparedness",
+    "/services/search-and-rescue": "Search and Rescue",
+    "/services/security-assessments": "Security Assessments",
+    "/services/staffing": "Staffing",
+    "/services/training-and-exercise": "Training and Exercises",
+    "/services/transport-and-med-care": "Transport and Medical Care",
+    "/services/travel-and-ops": "Travel Support and Risk Planning",
+    "/services/weather": "Severe Weather Preparedness"
+  },
+  "template": "{{wix-data-page-item.Services.searchTitle}} | {{site.name}}",
+  "prior": "{{wix-data-page-item.main-collection-primary-field}} | {{site.name}}"
+}
