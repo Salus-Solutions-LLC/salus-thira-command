@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Connected review results
+
+Check v3.334 source 1077a56440ed6c4ef87dd9d6428c11c190ec0f90 with image run 52529833952 and digest sha256:dd5b37831ae96606d2a28a3e7098717916a88b9e1ef10c7fcd443fc6a1c44213. Preserve v3.333 for rollback, the separate collector and restricted access. Check the exact script revision on each side of a switch. Require independent evidence of authorized transfers, reuse, return, recovery and improvement. An exercise acknowledgement alone cannot close the finding.
+
 ## 29 December 2026 UTC | Connected review source
 
 The v3.334 source at 1077a56440ed6c4ef87dd9d6428c11c190ec0f90 descends directly from the unchanged release/v3.333 at f1f10889671081ce8bd6f6f09975030179a343ef. Comparison #1824 passed 21 workflows and 52 jobs before the source freeze. The comparison closed without merging into the prior release. The development tree keeps its files and records release ancestry through the second parent.
@@ -17,6 +21,14 @@ Wix Manager published the approved introduction on both homepage addresses. The 
 Wix Manager published revision 4 of Website return and service links. Home, Services and Protection Advisor now distinguish the free preliminary review from the $1,495 Level 1A assessment for one site or function. After qualified review and authorization for release, the customer receives one integrated SalCAPA report. Preserve the internal analytical records and separate written approval for paid work. These changes apply to visible text in the browser. Native Wix paragraphs and search provider updates remain open.
 
 The source and verification tools are in docs/wix/20261229 under review-navigation-r4. Compare the active source before any change. Revision 3 is the previous version. Launch the home and live checks with the live argument and the services check without arguments. Set a fresh SALUS_CHECK_OUT file for each. The published content matched after scrolling on 320, 390 and 1366 pixel layouts, with an additional 430 pixel Advisor check. The keyboard journey covered return navigation and Level 1A. No customer submission, order or access change. Some initial phone views still served revision 3. Verify source freshness again before considering another edit.
+
+## 29 December 2026 UTC | Contact page spacing
+
+Wix Manager verified Contact layout revision 6 in production at 12:51 UTC. The contact options are centered above the message form. Empty grid rows still took up space in the first preview. Measure the distance to the fields as well as their width. Removing that extra space reduced scrolling on the tested phones by 330 pixels and on desktop by 131 pixels.
+
+Run docs/wix/20261229/contact-layout-r6.live.cjs with Playwright and an unused output path in SALUS_CHECK_OUT. The public page passed at eight widths from 320 to 1920 pixels after three phone sessions initially returned stale content. Separate keyboard checks from Home reached the email field at 320, 390 and 1366 pixels. No message was sent. Delivery and search provider acceptance remain unverified.
+
+For rollback, verify the active source still matches contact-layout-r6.html after trimming and normalizing line endings. Restore only contact-layout-r5.html in the same component and repeat the checks for that version. Preserve the original form, footer and access settings.
 
 ## 29 December 2026 UTC | Services and the first assessment
 

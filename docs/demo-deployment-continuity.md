@@ -1,32 +1,36 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 28 December 2026 21:59 CST
+last_verified_at: 29 December 2026 07:29 CST
 environment: azure_development_demonstration
-deployed_release: v3.332
-deployed_commit: 0eca5abed3ec13da24afe01a8c2b759b7cedb407
-image_digest: sha256:8d528e6d5fab71049c1a39513e07d5e60048463c545e2f1035eeb906fb6400c2
-deployed_at: 28 December 2026 14:28 CST
-deployment_workflow_run: 52378697860
+deployed_release: v3.333
+deployed_commit: f1f10889671081ce8bd6f6f09975030179a343ef
+image_digest: sha256:6e3f801066cba68036ff2eef2bda2eb5749c5d964bc61d56652f7c787f7105cc
+deployed_at: 28 December 2026 22:20 CST
+deployment_workflow_run: 52447530419
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.332
-current_stable_commit: 0eca5abed3ec13da24afe01a8c2b759b7cedb407
-promotion_candidate: v3.333
-promotion_candidate_image_commit: f1f10889671081ce8bd6f6f09975030179a343ef
-promotion_candidate_image_digest: sha256:6e3f801066cba68036ff2eef2bda2eb5749c5d964bc61d56652f7c787f7105cc
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:6e3f801066cba68036ff2eef2bda2eb5749c5d964bc61d56652f7c787f7105cc
-promotion_candidate_image_published_at: 28 December 2026 21:59 CST
-promotion_candidate_image_workflow_run: 52444799026
+current_stable_release: v3.333
+current_stable_commit: f1f10889671081ce8bd6f6f09975030179a343ef
+promotion_candidate: v3.334
+promotion_candidate_image_commit: 1077a56440ed6c4ef87dd9d6428c11c190ec0f90
+promotion_candidate_image_digest: sha256:dd5b37831ae96606d2a28a3e7098717916a88b9e1ef10c7fcd443fc6a1c44213
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:dd5b37831ae96606d2a28a3e7098717916a88b9e1ef10c7fcd443fc6a1c44213
+promotion_candidate_image_published_at: 29 December 2026 07:29 CST
+promotion_candidate_image_workflow_run: 52529833952
 promotion_candidate_image_acceptance: immutable_image_published_not_deployed
 promotion_readiness: preflight_ready
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.332
-genuine_blocker: v3333_application_switch_and_signed_in_acceptance_pending
+rollback_baseline: v3.333
+genuine_blocker: v3334_application_switch_and_signed_in_acceptance_pending
 ---
 
 
 # SalCAPA development demonstration continuity
+
+## Connected review results
+
+Keep the collector and restricted customer access unchanged. Verify the versioned review script on deployment and rollback. Confirm returned drill results remain available to authorized reviewers without treating a slower drill as improvement. Preserve the four process diagrams. Verify the prior application if a rollback is needed. An image publication alone does not establish live acceptance.
 
 ## Standalone public review
 
