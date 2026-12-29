@@ -1,0 +1,39 @@
+{
+  "path": "/salthira",
+  "before": [
+    {
+      "type": "meta",
+      "props": {
+        "name": "description",
+        "content": "SalTHIRA\u2122 uses six steps to assess threats, hazards and capabilities. See how Salus helps you decide which risks to address first."
+      },
+      "children": "",
+      "custom": false,
+      "disabled": false
+    },
+    {
+      "type": "title",
+      "children": "SalTHIRA\u2122 | Threat and Hazard Risk Assessment | Salus Solutions",
+      "custom": false,
+      "disabled": false
+    }
+  ],
+  "after": [
+    {
+      "type": "meta",
+      "props": {
+        "name": "description",
+        "content": "Salus uses six steps to identify threats and hazards, assess vulnerabilities and capabilities, and help you decide which risks to address first."
+      },
+      "children": "",
+      "custom": false,
+      "disabled": false
+    },
+    {
+      "type": "title",
+      "children": "SalTHIRA\u2122 | Threat and Hazard Identification and Risk Assessment",
+      "custom": false,
+      "disabled": false
+    }
+  ]
+}

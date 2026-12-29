@@ -1,5 +1,15 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Services and the first assessment
+
+Wix Manager published revision 3 of Website return and service links. The Services introduction now explains how SalOPS™ connects risk and compliance requirements to staff training and exercises. It distinguishes the free Protection Advisor summary from the $1,495 Level 1A assessment. The customer receives one integrated SalCAPA™ report after qualified review and approval for release. Additional work requires a separate agreement.
+
+In docs/wix/20261229, review-navigation-r3.html matches the published component. Run review-navigation-r3.test.cjs offline. Use Playwright and Chromium for review-navigation-r3.live.cjs with SALUS_QA_DIR set to an unused output prefix, and review-navigation-r3.services.cjs with SALUS_CHECK_OUT set to a new JSON file. SALUS_TEST_CHROME can select an installed browser. Retain review-navigation-r2.html as rollback after checking for newer changes. The new Services text is applied in the browser. Earlier wording remains in the underlying markup. Search provider adoption remains unverified.
+
+Services passed at 320, 390 and 1366 pixels. Protection Advisor passed at those widths and 430 pixels, including a return to the website and a keyboard path to the assessment at 390. No consent, order, upload or issue action was taken. First phone responses held the previous version. Check the exact source in a fresh session before changing a published component. Scroll through the real page until its lower sections load before comparing the visible text with the original markup.
+
+SalTHIRA™ now uses the full Charter name, Threat and Hazard Identification and Risk Assessment, in page and social titles. The description covers the six steps, vulnerabilities, capabilities and decisions. Public HTML and the rendered page matched on desktop and phone widths. Keep the canonical URL and preview image. For rollback compare the current tags against salThiraSeoPublic1154.json before restoring the earlier pair. Run salThiraSeoPublic1154.live.cjs with an unused SALUS_CHECK_OUT path after publication. This verifies the public site only.
+
 ## 29 December 2026 UTC | Consistent Services gallery titles
 
 Wix Manager published revision 7 of Tool and industry introductions. Eleven of the 25 service names in the photo gallery differed from the directory beyond capitalization. Each photo now carries the corresponding directory title. The audio player displays Services. The recording is unchanged. A fragment of a mobile heading was removed.
