@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Service page heading accessibility
+
+Wix Manager published revision 8 of Service exercises and practitioner expertise. The mobile layout could expose the same title twice to a screen reader even though it appeared once. The heading now uses the visible title when the two names match. It retains distinct information when they differ. Revision 7 remains available for rollback.
+
+The 150 offline checks passed. Preview and live browser checks verified all 25 service pages at 390 and 1366 pixels. Each had one primary heading in the accessibility tree. The checks also covered the contact link, exercise controls, page title, description presence, canonical address and horizontal overflow. Four of six initial samples and 22 of the 50 directory checks did not yet show the new source. All affected views passed in fresh sessions. Independent testing with physical devices and assistive technology remains open.
+
+SAL-D155 lesson applied. Check the accessible name after the page finishes rendering. An ordinary page query missed content in a shadow root. Inspect the accessibility tree alongside visible content and test both layouts. Source, rollback and tests are in docs/wix/20261229/service-heading-r7.html, service-heading-r8.html, service-heading.test.cjs and service-heading.live.cjs.
+
 ## 29 December 2026 UTC | Opportunities search results
 
 Wix Manager published a page-specific title and description for the public Opportunities directory. Its previous title, description and social previews all read “Opportunities.” The directory also described two jobs as remote without support in the visible listings. The revised structured data describes the collection and retains the organization and website. Reserve job posting markup for individual, substantiated listings as described in [Google’s guidance](https://developers.google.com/search/docs/appearance/structured-data/job-posting).
