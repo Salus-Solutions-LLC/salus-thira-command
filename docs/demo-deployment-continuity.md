@@ -1,27 +1,27 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 28 December 2026 13:01 CST
+last_verified_at: 28 December 2026 21:07 CST
 environment: azure_development_demonstration
-deployed_release: v3.331
-deployed_commit: 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15
-image_digest: sha256:0f30f16c95ca5566127211a0c8db90f63a268fea515dc156bcbc1a344a3d6239
-deployed_at: 28 December 2026 10:22 CST
-deployment_workflow_run: 52335268365
+deployed_release: v3.332
+deployed_commit: 0eca5abed3ec13da24afe01a8c2b759b7cedb407
+image_digest: sha256:8d528e6d5fab71049c1a39513e07d5e60048463c545e2f1035eeb906fb6400c2
+deployed_at: 28 December 2026 14:28 CST
+deployment_workflow_run: 52378697860
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.331
-current_stable_commit: 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15
-promotion_candidate: v3.331
-promotion_candidate_image_commit: 05fcc8cbc77842933b4a5a5b4ec7f3c77fe12a15
-promotion_candidate_image_digest: sha256:0f30f16c95ca5566127211a0c8db90f63a268fea515dc156bcbc1a344a3d6239
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:0f30f16c95ca5566127211a0c8db90f63a268fea515dc156bcbc1a344a3d6239
-promotion_candidate_image_published_at: 28 December 2026 09:44 CST
-promotion_candidate_image_workflow_run: 52328344413
+current_stable_release: v3.332
+current_stable_commit: 0eca5abed3ec13da24afe01a8c2b759b7cedb407
+promotion_candidate: v3.332
+promotion_candidate_image_commit: 0eca5abed3ec13da24afe01a8c2b759b7cedb407
+promotion_candidate_image_digest: sha256:8d528e6d5fab71049c1a39513e07d5e60048463c545e2f1035eeb906fb6400c2
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:8d528e6d5fab71049c1a39513e07d5e60048463c545e2f1035eeb906fb6400c2
+promotion_candidate_image_published_at: 28 December 2026 14:07 CST
+promotion_candidate_image_workflow_run: 52374915146
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.330
+rollback_baseline: v3.331
 genuine_blocker: independent_review_live_reuse_and_critical_journey_evidence_pending
 ---
 
@@ -30,7 +30,7 @@ genuine_blocker: independent_review_live_reuse_and_critical_journey_evidence_pen
 
 ## 28 December 2026 | Approved process diagrams
 
-The deployed web release is v3.331. Preserve v3.330 for rollback, v3.328 for recovery and the separate collector. The proposed graphics change has no effect on permissions. Independent qualification, transfers, reuse, recovery and service journey evidence remain open.
+The deployed web release is v3.332. Preserve v3.331 for rollback, v3.328 for recovery and the separate collector. The proposed review navigation change has no effect on permissions. Independent qualification, transfers, reuse, recovery and service journey evidence remain open.
 
 ## 28 December 2026 | Connected review timing
 
