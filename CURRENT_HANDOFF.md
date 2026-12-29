@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Wix page headings
+
+Wix Manager published revision 5 of Service, industry and subpage navigation. The script in docs/wix/20261229/page-headings.html matches the published code after removal of the final file newline. The SHA-256 is b35b6412682a1b1a76a05300480e86ac65013fd581727246d94553d7c69392fa. Preserve revision 4 with SHA-256 5198c60a46afc052b6e347181909f3f82efab20b820f8245f03871dbfddf6907 for rollback. Compare the current revision first. This change addresses heading semantics only. It leaves visible copy, graphics, audio, forms, footer and access controls intact.
+
+Recheck with page-headings.live.cjs in the same folder. Two home addresses, Level 1A, Services and all four capability pages were reviewed in Chromium at 320, 390 and 1366 pixels. Initial live readback reached six current views during propagation. A new readback found the exact script and one final first-level heading in all 24 views. Nine intermediate samples briefly lacked the heading. All nine recovered by the 650 ms recheck. Keep the loading transition and physical assistive technology review open. Check both the accessibility tree during loading and the settled result. A visible title alone missed the problem.
+
+The existing order watch and independent review remain in force. No test transaction, contact, permissions change, SalCAPA deployment or automated review approval accompanied this Wix correction.
+
 ## 29 December 2026 UTC | Website return paths verified live
 
 The SalCAPA web application serves v3.333 from f1f10889671081ce8bd6f6f09975030179a343ef. Image run 52444799026 verified all 85 source files and published sha256:6e3f801066cba68036ff2eef2bda2eb5749c5d964bc61d56652f7c787f7105cc. Governed deployment #1802 at 62a437e2ee626f454354717a46b15a93bf249033 succeeded in run 52447530419. Preserve v3.332 at 0eca5abed3ec13da24afe01a8c2b759b7cedb407 for rollback. The separate collector and access controls are unchanged.
