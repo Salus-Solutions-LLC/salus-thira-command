@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Protection Advisor on phones
+
+The mobile page offered a preview that actually opened the free questionnaire. The new link takes visitors to the $1,495 Level 1A assessment description. It does not initiate checkout. Remaining free review actions say what they open. Contact and service links retain their destinations. Empty headings and link-only headings no longer clutter screen reader navigation. The original audio, transcript, notices and six explanatory steps remain in place.
+
+Wix Manager updated Website return and service links to revision 2. Use review-navigation-r2.live.cjs with Playwright and Chromium in docs/wix/20261229. SALUS_TEST_CHROME selects an installed browser. The public checks cover three phone widths and desktop, including keyboard access to the assessment details and a return from the free review without answering questions or submitting data. Public metadata is checked separately from provider display.
+
+SAL-D155 lesson. A successful page load can still mean a link sends a visitor to the wrong task. Verify the action that follows each label on each layout. To roll back after matching the active revision and its source, restore the previous review-navigation.html in the same component and retest the free review and service links.
+
 ## 29 December 2026 UTC | Plain-language search titles for services
 
 Wix Manager updated search and social titles for eleven of the 25 service pages. For example, Airport OPS now appears as Airport Operations and Eng. & Maintenance as Engineering and Maintenance in the site-supplied titles. Original page addresses and navigation names remain intact. Search providers choose their displayed titles and snippets. Verify those separately after recrawl.
