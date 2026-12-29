@@ -1,5 +1,15 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Reading the welcome and SalOPS™ transcripts
+
+Wix Manager published revision 6 of Simplified homepage and visual exercises. When Wix redraws the same home page, an open welcome transcript keeps its reading position. Closing it returns the keyboard to the visible transcript button. An intentional dismissal stays closed. No audio starts automatically. The existing radio image, menu, service links and twelve scenarios remain in place.
+
+The original SalOPS™ recording used a different container on phones. Accessible narration transcripts revision 3 now recognizes that specific player on the SalOPS™ page. The recordings, transcript texts and other routes are unchanged.
+
+Run the two matching .live.cjs checks in docs/wix/20261229 with Playwright and Chromium. SALUS_TEST_CHROME selects a local browser. Fresh public sessions passed eight home checks, four existing navigation checks and nine narration checks. All twelve scenario links led to the expected service addresses. Desktop and phone layouts exposed one accessible main heading per destination. Public metadata checks do not establish search engine adoption. Physical devices, independent acceptance and the wider review remain open.
+
+SAL-D155 lesson. Test immediately as well as after the page settles. Wait for the dialog to close, then check both focus and its position on screen. A first preview returned focus below the phone viewport. Two initial public samples had older code. Both passed on fresh readback. If recovery is necessary, confirm the exact current Wix source and restore only the affected embed from homepage-exercise-r5.html or narration-r2.html with its existing settings. No application deployment or customer transaction.
+
 ## 29 December 2026 UTC | Protection Advisor mobile audio
 
 Wix Manager published Accessible narration transcripts revision 2. On mobile, Protection Advisor now shows the full recording title and presenter on separate lines. Start the free review remains the primary action. Read transcript sits below the original audio player. All three existing recording references and transcript texts remain unchanged.
