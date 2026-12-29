@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Free review and Level 1A scope
+
+Wix Manager published revision 4 of Website return and service links. Home, Services and Protection Advisor now distinguish the free preliminary review from the $1,495 Level 1A assessment for one site or function. After qualified review and authorization for release, the customer receives one integrated SalCAPA report. Preserve the internal analytical records and separate written approval for paid work. These changes apply to visible text in the browser. Native Wix paragraphs and search provider updates remain open.
+
+The source and verification tools are in docs/wix/20261229 under review-navigation-r4. Compare the active source before any change. Revision 3 is the previous version. Launch the home and live checks with the live argument and the services check without arguments. Set a fresh SALUS_CHECK_OUT file for each. The published content matched after scrolling on 320, 390 and 1366 pixel layouts, with an additional 430 pixel Advisor check. The keyboard journey covered return navigation and Level 1A. No customer submission, order or access change. Some initial phone views still served revision 3. Verify source freshness again before considering another edit.
+
 ## 29 December 2026 UTC | Services and the first assessment
 
 Wix Manager published revision 3 of Website return and service links. The Services introduction now explains how SalOPS™ connects risk and compliance requirements to staff training and exercises. It distinguishes the free Protection Advisor summary from the $1,495 Level 1A assessment. The customer receives one integrated SalCAPA™ report after qualified review and approval for release. Additional work requires a separate agreement.
