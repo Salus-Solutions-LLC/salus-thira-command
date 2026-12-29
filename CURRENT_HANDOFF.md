@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Consistent Services gallery titles
+
+Wix Manager published revision 7 of Tool and industry introductions. Eleven of the 25 service names in the photo gallery differed from the directory beyond capitalization. Each photo now carries the corresponding directory title. The audio player displays Services. The recording is unchanged. A fragment of a mobile heading was removed.
+
+The active Wix source matched docs/wix/20261229/service-gallery-r7b.html. On the live site at 320, 390 and 1366 pixels, all 25 titles and equivalent image labels matched the directory, and all 100 link controls across the three layouts had descriptive names. Five Level 1A layouts retained one main heading, the published price and the path to pricing plans. No transaction or submission was made. The first mobile responses served earlier code. Verify exact source in a fresh browser before attempting any repeat change.
+
+Run service-gallery-r7b.test.cjs offline and service-gallery-r7b2.live.cjs and service-gallery-r7b2.offer.cjs on public pages with Playwright and separate output paths. To reverse this change, verify the active source and restore card-labels-r6.html from the same directory to that component. Recheck the directory and Level 1A on desktop and mobile. The broader quality review remains open.
+
 ## 29 December 2026 UTC | Accessible names on Services photo cards
 
 Wix Manager published revision 6 of Tool and industry introductions. On Services, the gallery below the service chooser included links announced as Button or Read More. They now name the service they open. The existing service directory supplies the names. The change preserves the photographs, visible captions, audio, page addresses, controls and contact path.
