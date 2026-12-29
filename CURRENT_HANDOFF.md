@@ -1,5 +1,15 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Visitor navigation and service clarity
+
+Wix returned revision 1 of Visitor navigation and service clarity. The published script in docs/wix/20261229/visitor-clarity.html runs once at the end of the page body with the existing public design. The simplified homepage and visual exercises remain at revision 4. Roll back by disabling only Visitor navigation and service clarity, then recheck Home, Services, a service, Protection Advisor, Level 1A and Contact in clean browser sessions.
+
+Run node docs/wix/20261229/visitor-clarity.test.cjs for the release fingerprint, all 25 service mappings and safety checks. With Playwright and Chromium installed, run node docs/wix/20261229/visitor-clarity.live.cjs for public desktop and phone checks. No sign-in, purchase, form submission or new data collection is required.
+
+The published homepage, Services, Crisis communications, free review, Level 1A and Contact passed both desktop and phone browser checks after propagation. The test opens menus and voluntary examples, checks the service directory and search, and verifies the new links. Other routes require their own evidence. The website owner retains the wider review, original clock and unresolved acceptance checks. No real purchase, member session, representative-user comprehension or total quality score is claimed.
+
+Lesson for future releases. Check the actual destination of each menu link and verify the native phone version separately. Wix can serve different layouts and retain an older version briefly. Confirm the exact change on each public route before closing its check.
+
 ## 28 December 2026 UTC | Focused homepage
 
 The approved opening keeps one primary action to start a free review. The original radio photograph returns to the opening. The exercise uses the dusk exterior, the optional comparison and the two direct links. Assessment options, more scenarios, the method and supporting material are available on demand. Preserve the header or utility link for reporting observations and the existing footer. No new timer, automatic playback, submission or tracking accompanies this change.
