@@ -39,8 +39,15 @@ async function run(browser,width){
  const footer=p.locator('[data-salus-footer]:visible').first()
  await footer.waitFor({state:'visible'})
  const main=p.locator('#comp-mw45r8pu')
- await main.locator('h1').waitFor({state:'visible'})
+ // On phones Wix can defer the entire assessment until the visitor scrolls.
+ // Its height can also change after the first scroll as the content loads.
+ const scrollToFooter=()=>footer.evaluate(e=>window.scrollTo({top:scrollY+e.getBoundingClientRect().top-520,behavior:'instant'}))
  await p.waitForTimeout(4400)
+ await scrollToFooter()
+ await main.locator('h1').waitFor({state:'visible'})
+ await main.locator('a:visible').filter({hasText:/Return to Protection Advisor/i}).first().waitFor()
+ await scrollToFooter()
+ await p.waitForTimeout(1200)
  assert.equal((await main.locator('h1').innerText()).trim(),'Level 1A Assessment')
  assert.ok(await p.locator('#comp-mw16ycgb').isHidden())
  for(const name of [/Buy Level 1A/i,/Return to Protection Advisor/i]){
