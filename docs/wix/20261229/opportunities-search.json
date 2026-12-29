@@ -1,0 +1,45 @@
+{
+  "page": "https://www.salus.solutions/opportunities",
+  "title": "Careers and Partnership Opportunities | Salus Solutions",
+  "description": "Explore security, investigations and disaster response roles at Salus Solutions. Review the qualifications, share your experience or propose a partnership.",
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.salus.solutions/opportunities#webpage",
+        "url": "https://www.salus.solutions/opportunities",
+        "name": "Careers and Partnership Opportunities | Salus Solutions",
+        "description": "Explore security, investigations and disaster response roles at Salus Solutions. Review the qualifications, share your experience or propose a partnership.",
+        "isPartOf": {
+          "@id": "https://www.salus.solutions/#website"
+        },
+        "about": {
+          "@id": "https://www.salus.solutions/#organization"
+        },
+        "publisher": {
+          "@id": "https://www.salus.solutions/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.salus.solutions/#organization",
+        "name": "Salus Solutions",
+        "url": "https://www.salus.solutions/",
+        "description": "Salus Solutions provides homeland and national security, emergency management, operational support, program development, and critical infrastructure services.",
+        "sameAs": [
+          "https://www.linkedin.com/company/salus-solutions-emergency-management"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.salus.solutions/#website",
+        "url": "https://www.salus.solutions/",
+        "name": "Salus Solutions",
+        "publisher": {
+          "@id": "https://www.salus.solutions/#organization"
+        }
+      }
+    ]
+  }
+}
