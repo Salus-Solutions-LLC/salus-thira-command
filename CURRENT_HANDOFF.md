@@ -1,5 +1,15 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Connected review and Level 1A checks
+
+Run the supplemental check in docs/quality/connected_receipts.py from the root of a separate checkout of v3.333 at f1f10889671081ce8bd6f6f09975030179a343ef with its test dependencies. Pass the absolute path to the script to Python. It uses the release's fictional administrators and temporary database. Preserve the frozen source.
+
+Eight existing connected review checks and two supplemental checks passed offline. The latter simulated an interrupted confirmation at each of four destinations before and after an exercise. Each recovered once, duplicate confirmations were refused and the item stayed in the queue until all eight confirmations were present. The first review deadline remained intact. A revision returned the measured result while withholding the earlier decision. The permission test covered a change in role, a change in organization and withdrawal. Real qualification, permissions, transfers, recovery, reuse and effect still need independent evidence.
+
+The same release passed 74 fictional checks across Wix order verification, transfer, quarantine, assignment scope, staff separation, checkout and acceptance. No genuine purchase, live delivery or report issue was tested. Keep the existing order watch. An initial 20-second public mode timeout recovered on a fresh read. Readiness, restricted settings and eight public files then matched v3.333. No protected build or deployment occurred.
+
+SAL-D155 lesson applied. Preserve the original task deadline when another reviewer takes over. Exercise interrupted writes before and after a correction and verify that recovery does not duplicate receipts. On Windows, supply the test dependencies and use a fresh temporary directory with extended path support for nested transfer fixtures.
+
 ## 29 December 2026 UTC | Service page heading accessibility
 
 Wix Manager published revision 8 of Service exercises and practitioner expertise. The mobile layout could expose the same title twice to a screen reader even though it appeared once. The heading now uses the visible title when the two names match. It retains distinct information when they differ. Revision 7 remains available for rollback.
