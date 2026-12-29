@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Homepage introduction and welcome recording
+
+Wix Manager verified the live Home content revision 11 and simplified homepage revision 5 on both / and /home. Both use the approved introduction from the first render. The existing welcome audio and transcript are available under How Salus works even when Wix rebuilds the page. The exact public sources are in docs/wix/20261229/home-content-r11.html and homepage-exercise-r5.html. Keep revisions 10 and 4 for recovery.
+
+Before publication, three of four views briefly lost the expected heading and lacked the audio player after loading. One initial live check timed out. Fresh browser sessions verified both published sources in eight layouts from 320 to 1440 pixels. All 370 samples taken after the navigation appeared showed one matching main heading. Each layout loaded one original recording, opened its transcript, cycled through 12 distinct scenarios with the expected service links and displayed the radio photograph, footer and free review link. The canonical URL, title and description were present. Independent user testing, physical assistive technology, search provider results and actual order delivery remain separate.
+
+SAL-D155 lesson applied. Compare the visible title with the accessibility tree throughout page loading. Check that the player and transcript survive each rebuild. No purchase, customer submission, access change or application deployment accompanied these corrections.
+
 ## 29 December 2026 UTC | Wix page headings
 
 Wix Manager published revision 5 of Service, industry and subpage navigation. The script in docs/wix/20261229/page-headings.html matches the published code after removal of the final file newline. The SHA-256 is b35b6412682a1b1a76a05300480e86ac65013fd581727246d94553d7c69392fa. Preserve revision 4 with SHA-256 5198c60a46afc052b6e347181909f3f82efab20b820f8245f03871dbfddf6907 for rollback. Compare the current revision first. This change addresses heading semantics only. It leaves visible copy, graphics, audio, forms, footer and access controls intact.
