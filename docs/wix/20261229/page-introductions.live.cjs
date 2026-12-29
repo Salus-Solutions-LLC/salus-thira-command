@@ -1,0 +1,38 @@
+const {chromium,devices}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict'),vm=require('node:vm')
+process.chdir(__dirname)
+require('./page-introductions.test.cjs')
+const html=fs.readFileSync("page-introductions.html","utf8").trim().replace(/\r/g,''),code=html.slice(8,-9);new vm.Script(code)
+assert(Buffer.byteLength(html)<=15000)
+const spec=JSON.parse(code.split('const pages=')[1].split('\nconst seen')[0])
+const jobs=Object.keys(spec).flatMap(k=>[k+':390',k+':1366'])
+;(async()=>{const b=await chromium.launch()
+try{
+async function check(job){
+const [k,size]=job.split(':'),w=Number(size)
+let p=await b.newPage({...(w<550?devices['iPhone 13']:{}),viewport:{width:w,height:915},screen:{width:w,height:915},deviceScaleFactor:1,serviceWorkers:'block'})
+let d={k,w};p.setDefaultTimeout(6500)
+try{
+const r=await p.goto('https://www.salus.solutions/'+(k==='root'?'':k),{waitUntil:'domcontentloaded',timeout:35000});d.status=r.status();assert.equal(d.status,200)
+assert.equal((await r.text()).replace(/\r/g,'').split(code).length,2)
+await p.locator('details.purpose29').first().waitFor({state:'attached',timeout:7000})
+await p.waitForTimeout(850)
+d.width=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)
+assert.ok(d.width<3)
+const title=p.locator('.hero h1,.intro .title,#ssRoute .title,#ssRoute h2').first()
+d.h=await title.innerText()
+assert.equal(d.h,spec[k][0])
+assert.equal(await title.evaluate(h=>h.nextElementSibling.textContent),spec[k][1])
+const box=p.locator('details.purpose29')
+assert.equal(await box.count(),1)
+assert.equal(await box.evaluate(e=>e.open),false)
+assert.equal(await p.locator('header .plainNav29').count(),1)
+await box.locator('summary').click()
+assert.ok(await box.locator('p').last().isVisible())
+await box.locator('summary').press('Enter')
+assert.ok(!await box.evaluate(e=>e.open))
+console.log(k,w,'verified')
+}catch(e){process.exitCode=1;d.err=e.message.slice(0,170);console.log('FAIL',JSON.stringify(d).slice(0,780))}finally{await p.close()}
+if(d.status===429||d.status===403)jobs.length=0
+await new Promise(r=>setTimeout(r,650))
+}
+await Promise.all([1,2].map(async()=>{while(jobs.length)await check(jobs.shift())}))}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exitCode=1})
