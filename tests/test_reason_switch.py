@@ -339,16 +339,20 @@ class WorkflowAssets(unittest.TestCase):
 class ConnectedAssets(unittest.TestCase):
     def test_connected_review_and_map_on_both_releases(self):
         import json
-        for timing, graphics in ((False, False), (True, False), (True, True)):
+        for timing, graphics, returning in ((False, False, False), (True, False, False), (True, True, False), (True, True, True)):
             cases = [(False, None), (False, "cache"), (True, None), (True, "missing"),
                                     (True, "bytes"), (True, "land"), (True, "cache")]
             if graphics:
                 cases.extend([(False, "salcapa"), (True, "salcapa"), (True, "salintel"),
                               (True, "salthira"), (True, "salops"), (True, "help")])
+            if returning:
+                cases.extend([(True, "nav"), (False, "salops"), (False, "help")])
             for promoted, fault in cases:
                 version = ("3.331" if promoted else "3.330") if timing else "3.330" if promoted else "3.328"
                 if graphics:
                     version = "3.332" if promoted else "3.331"
+                if returning:
+                    version = "3.333" if promoted else "3.332"
                 assets = {"app.js": version, "board-alert.js": "3", "observation-alert.js": "3",
                           "observation-alert.css": "2", "discovery-manager.css": "boards2",
                           "discovery-manager.js": "boards6",
@@ -379,10 +383,10 @@ class ConnectedAssets(unittest.TestCase):
 
                 def read(path, status=200):
                     if path.startswith("/static/"):
-                        if graphics and (path == f"/static/assets/how-{fault}-works.svg" + ("?v=3.332" if promoted else "")
+                        if graphics and (path == f"/static/assets/how-{fault}-works.svg" + ("?v=3.332" if promoted or returning else "")
                                          or (fault == "help" and path == "/static/salcapa-contextual-guidance.js")):
                             return b"wrong asset"
-                        if graphics and not promoted and path == "/static/salcapa-contextual-guidance.js":
+                        if graphics and not returning and not promoted and path == "/static/salcapa-contextual-guidance.js":
                             return b"expected\n"
                         if fault == "land" and path == "/static/cop-land.svg":
                             return b"wrong map"
@@ -397,10 +401,14 @@ class ConnectedAssets(unittest.TestCase):
                     if path == "/health/ready":
                         return b'{"ready":true}'
                     if path == "/protection-advisor/embed":
+                        if returning and fault != "nav":
+                            return (b'id="privateDecisionCheck" id="decisionAfterReview" class="review-site-nav" hidden '
+                                    b'href="https://www.salus.solutions/" target="_blank" rel="noopener noreferrer" '
+                                    b'href="https://www.salus.solutions/services" target="_blank" rel="noopener noreferrer"')
                         return b'id="privateDecisionCheck" id="decisionAfterReview"'
                     self.assertIn(status, (401, 404, 405))
 
-                with self.subTest(promoted=promoted, fault=fault, timing=timing, graphics=graphics), patch.object(switch, "GRAPHICS_SWITCH", graphics), patch.object(switch, "TIMING_SWITCH", timing), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
+                with self.subTest(promoted=promoted, fault=fault, timing=timing, graphics=graphics, returning=returning), patch.object(switch, "RETURN_SWITCH", returning), patch.object(switch, "GRAPHICS_SWITCH", graphics), patch.object(switch, "TIMING_SWITCH", timing), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
                         patch.object(switch, "MAP_SWITCH", True), \
                         patch.object(switch, "TRIAGE_SWITCH", True), patch.object(switch, "public_reader", return_value=read), \
                         patch.object(Path, "read_bytes", return_value=b"expected"):
@@ -481,8 +489,8 @@ class RestrictedLandingAccess(unittest.TestCase):
                 design.check_access_controls({**env, **pinned})
         import json
         current = json.loads((Path(__file__).resolve().parents[1] / "deploy/azure/activations/application-dev.json").read_text())
-        self.assertEqual(current["source_commit"], switch.GRAPHICS_SOURCE)
-        for sha in (switch.LANDING_SOURCE, switch.CONNECTED_SOURCE, switch.TIMING_SOURCE, current["source_commit"]):
+        self.assertEqual(current["source_commit"], switch.RETURN_SOURCE)
+        for sha in (switch.LANDING_SOURCE, switch.CONNECTED_SOURCE, switch.TIMING_SOURCE, switch.GRAPHICS_SOURCE, current["source_commit"]):
             with self.subTest(source=sha), patch.dict(os.environ, SOURCE_COMMIT=sha), patch.object(
                     restricted, "controls", return_value=pinned):
                 allowed = {**env, **pinned}
