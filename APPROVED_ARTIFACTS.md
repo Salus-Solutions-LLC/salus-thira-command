@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 29 December 2026 UTC | Public discussion introductions
+
+The approved footer continues to use the original appearance, links, disclosure and contact form. Wix Site footer revision 2 in docs/wix/20261229/site-footer-r2.html supersedes docs/wix/20261228/site-footer.html for mounting the same design on public discussion introductions.
+
 ## 29 December 2026 UTC | Mobile homepage parity
 
 Home sections revision 5 supersedes revision 4 for layout. The approved introduction, service history, customer comments link, audio, diagrams and footer remain in use. The source is docs/wix/20261229/home-sections-r5.html. The browser checks are home-sections-r5.live.cjs and service-history-r5.live.cjs in the same directory. Protection Advisor uses advisor-title-r5.html in place of review-navigation-r4.html for the matching free review heading.
