@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Standalone Protection Advisor return links
+
+Check v3.333 source f1f10889671081ce8bd6f6f09975030179a343ef with image run 52444799026 and digest sha256:6e3f801066cba68036ff2eef2bda2eb5749c5d964bc61d56652f7c787f7105cc. Preserve v3.332 for rollback, the separate collector and restricted access. Verify website and service links without submitting answers. Recheck Wix and direct navigation independently. No customer workflow acceptance follows from deployment alone.
+
 ## 29 December 2026 UTC | Free review website navigation
 
 The Wix return control is live and recorded in #1798 at 526d2dee368e09de03b430464a15f1206e78ca4e. Keep one panel on the website and preserve answers when returning on the same page. Reuse the lesson to check direct links independently of the host page.
