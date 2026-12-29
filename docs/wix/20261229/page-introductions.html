@@ -89,13 +89,87 @@ const pages={
 }
 const seen=new WeakSet()
 let prev,frame
+let selectedService=''
+function serviceFinder(root){
+ const route=root.querySelector('#ssRoute')
+ const lead=route?.querySelector('.lead'),actions=route?.querySelector('.actions')
+ const entries=[...root.querySelectorAll('.ssPick nav a')].filter(a=>a.origin===location.origin&&/^\/services\/[a-z0-9.-]+$/.test(a.pathname))
+ if(!lead||!actions||new Set(entries.map(a=>a.pathname)).size!==25||entries.length!==25)return
+ root.querySelectorAll('.finder select').forEach(e=>e.remove())
+ const existing=route.querySelector('.chooseService29')
+ if(existing){
+  const field=existing.querySelector('select'),button=existing.querySelector('button')
+  if(field&&button&&field.value&&entries.some(a=>a.pathname===field.value)){
+   selectedService=field.value;button.disabled=false
+  }
+  return
+ }
+ const group=document.createElement('div')
+ group.className='chooseService29'
+ const select=document.createElement('select')
+ select.setAttribute('aria-label','Choose a service')
+ select.append(new Option('Choose a service',''))
+ const names=entries.map(a=>[a.textContent.trim(),a.pathname]).sort((a,b)=>a[0].localeCompare(b[0],'en'))
+ for(const [name,url] of names)select.append(new Option(name,url))
+ const open=document.createElement('button')
+ open.type='button';open.textContent='View service →';open.disabled=true
+ if(names.some(item=>item[1]===selectedService))select.value=selectedService
+ const update=()=>{selectedService=select.value;open.disabled=!select.value}
+ select.addEventListener('change',update)
+ select.addEventListener('input',update)
+ open.onclick=()=>{
+  const url=select.value
+  if(names.some(item=>item[1]===url))location.assign(url)
+ }
+ const style=document.createElement('style')
+ style.textContent=`
+ .chooseService29{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
+ .chooseService29 select,.chooseService29 button{font:400 16px/1.4 "Segoe UI",Arial,sans-serif;min-height:48px;cursor:pointer;border-radius:5px;padding:10px 14px}
+ .chooseService29 select{min-width:0;max-width:100%;width:260px;flex:1 1 240px;background:white;color:#163e58;border:1px solid #7795a6}
+ .chooseService29 button{color:white;background:#184e70;border:1px solid #184e70}
+ .chooseService29 button:disabled{cursor:default;background:#eaf1f5;color:#425e72;border-color:#bacdd8}
+ .chooseService29 button:enabled:hover{background:#113954}
+ .chooseService29 :focus-visible{outline:3px solid #ae4618;outline-offset:3px}
+ #ssRoute .chooseService29+.actions a[href="/contact"]{background:none!important;border:0!important;color:#184e70!important;padding:10px 0!important;font:400 16px/1.5 "Segoe UI",Arial,sans-serif!important;text-decoration:underline;text-underline-offset:4px}
+ @media(max-width:520px){.chooseService29 button{width:100%}}`
+ group.append(style,select,open)
+ lead.textContent='Choose a service by name or browse by topic below.'
+ actions.before(group)
+ update()
+}
+function assessmentTail(){
+ const section=document.querySelector('section#comp-mw16ycgb')
+ const old=document.getElementById('salusAssessmentTail29')
+ const title=document.querySelector('#comp-mw45r8pu h1')
+ const text='Level 1A Assessment'
+ const match=e=>e?.textContent.replace(/[\s\u200b]+/g,' ').trim()===text
+ const safe=section&&match(title)&&title.offsetHeight&&match(section.querySelector('#comp-mw172exr p'))&&
+  !section.querySelector('a,button,form,input,textarea,select,iframe,video,audio,img,canvas,svg,object,embed,[role="link"],[role="button"],[contenteditable],[tabindex]')
+ if(safe){
+  const copy=section.cloneNode(true)
+  copy.querySelectorAll('style,script').forEach(e=>e.remove())
+  if(match(copy)){
+   if(!old){
+    const css=document.createElement('style')
+    css.id='salusAssessmentTail29'
+    css.textContent='section#comp-mw16ycgb{display:none!important}'
+    document.head.append(css)
+   }
+   return
+  }
+ }
+ old?.remove()
+}
 function apply(){
  frame=0
  const key=location.pathname.replace(/^\/|\/$/g,'')
- if(!Object.hasOwn(pages,key))return
+ if(key==='level-1a-assessment')return assessmentTail()
+ document.getElementById('salusAssessmentTail29')?.remove()
+ if(key!=='services'&&!Object.hasOwn(pages,key))return
  const root=(document.querySelector('#salus-public-site')||document.querySelector('#ss31'))?.shadowRoot
  if(!root)return
  if(prev!==root){watch.disconnect();watch.observe(document.body,opt);watch.observe(root,opt);prev=root}
+ if(key==='services')return serviceFinder(root)
  const h=root.querySelector('.hero h1,.intro .title,#ssRoute .title,#ssRoute h2')
  const p=h?.nextElementSibling
  if(!h||!p||p.tagName!=='P'||seen.has(h)||p.querySelector('a,button,input,video,audio'))return
@@ -127,7 +201,7 @@ function apply(){
  seen.add(h)
 }
 function request(){if(!frame)frame=requestAnimationFrame(apply)}
-const watch=new MutationObserver(request),opt={childList:true,subtree:true}
+const watch=new MutationObserver(request),opt={childList:true,subtree:true,characterData:true}
 function start(){watch.observe(document.body,opt);request()}
 if(document.body)start()
 else addEventListener('DOMContentLoaded',start,{once:true})
