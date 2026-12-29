@@ -1,34 +1,40 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 29 December 2026 06:26 CST
-current_frozen_release: v3.333
-current_frozen_commit: f1f10889671081ce8bd6f6f09975030179a343ef
+last_verified_at: 29 December 2026 10:17 CST
+current_frozen_release: v3.334
+current_frozen_commit: 1077a56440ed6c4ef87dd9d6428c11c190ec0f90
 active_development_branch: development/salcapa-platform
-current_development_head: 88b2618a53903366a02c9c32bdf6c87491c3946b
+current_development_head: f5dd06b19f90050f28b08bb6f7f9834dc50a9b29
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3334_connected_review_results
-last_completed_increment: v3333_direct_review_return
-candidate_release: v3.334
+active_increment: v3335_cop_load_recovery
+last_completed_increment: v3334_connected_review_results
+candidate_release: v3.335
 validation_pr: pending
-validation_branch: candidate/connected-review-results-29dec
-validation_base: release/v3.333
+validation_branch: candidate/cop-load-recovery-29dec
+validation_base: release/v3.334
 validation_head: pending
 validation_gate_state: local_verified_github_pending
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: completed_transfers_removed_drill_results_from_the_research_queue
+root_cause: rejected_reads_can_leave_the_cop_without_a_terminal_state
 repair_head: none
-repair_summary: separate_transfer_confirmation_from_operational_outcome_review
+repair_summary: bound_reads_offer_manual_retry_and_reject_stale_responses
 genuine_blockers: source_validation_current_costs_and_deployment_checks_pending
 next_authorized_step: verify_release_comparison_without_merging_into_the_frozen_baseline
-deployed_demo_release: v3.333
-deployed_demo_state: v3333_web_serving_member_journey_pending
+deployed_demo_release: v3.334
+deployed_demo_state: v3334_web_serving_member_journey_pending
 ---
 
 
 # SalCAPA build continuity
+
+## 29 December 2026 | Dashboard recovery
+
+The Common Operating Picture and Command Center could continue showing a loading message when a read failed. A browser fixture reproduced the failure against v3.334. The cause of any particular live wait remains unconfirmed. The candidate explains delays after eight seconds, cancels the read at 45 seconds and offers manual recovery for temporary failures. Access errors reveal no records and do not retry. Navigation, sign-out and superseding requests invalidate pending responses. Check the selected view and the actual content separately from system readiness.
+
+Run node tests/cop-load-recovery.cjs with Playwright and CHROME_BIN. Test the original by running the same script with --baseline from the unchanged v3.334 working directory. Verify maps, user roles, stale responses and keyboard recovery before and after promotion. Preserve the frozen release and do not change authentication, collector schedules or billing.
 
 ## 29 December 2026 | Connected review
 

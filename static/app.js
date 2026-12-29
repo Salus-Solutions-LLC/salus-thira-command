@@ -25,6 +25,7 @@ function fmtMoney(v){return new Intl.NumberFormat('en-US',{style:'currency',curr
 function fmtPackageDate(value){if(!value)return 'set in the written scope';const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);if(!match)return String(value);return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3]))));}
 function badge(v){return `<span class="badge ${String(v||'').toLowerCase()}">${esc(v)}</span>`}
 function setView(v){
+  cancelDashboardLoad();
   window.SalusQuality?.clear();
   window.SalusFeeds?.clear();
   dismissObservationReview();
@@ -165,10 +166,7 @@ function configurePublicMaps(content, workspace, session){
 }
 window.addEventListener('pagehide',closePublicMaps);
 
-async function dashboard(){
-  const view=currentView, session=accessState;
-  const d=await api('/api/salcapa/common-operating-picture');
-  if(view!==currentView || session!==accessState || !SalusHome.valid(d.workspace,session))return;
+function renderDashboardData(d,session){
   const m=d.metrics,w=d.workspace,readiness=d.protective_readiness,see=d.see,threads=d.coordinate.threads,requests=d.act.decision_requests;copDecisionRequests=requests;
   copDecisionSources=[...see.intelligence.map(x=>({source_type:'intel_finding',source_id:x.id,title:x.title,member_summary:x.operational_significance||'',allowed_actions:['Set Priority','Request Action']})),...see.alerts.map(x=>({source_type:'reassessment_trigger',source_id:x.id,title:x.title,member_summary:'',allowed_actions:['Set Priority','Request Action']})),...see.accepted_risks.map(x=>({source_type:'accepted_risk',source_id:x.id,title:x.title,member_summary:x.residual_exposure||'',allowed_actions:['Risk Decision']})),...see.operations.map(x=>({source_type:'ops_request',source_id:x.id,title:x.title,member_summary:x.result_summary||'',allowed_actions:['Set Priority']}))];
   workspaceState=w;applyWorkspaceNavigation();SalusHome.shell(currentView);
@@ -248,6 +246,67 @@ async function dashboard(){
   SalusHome.prepareTables($('#content'));
   SalusHome.anchor(currentView);
   const form=$('#cop-thread-form');if(form)form.onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),assessment=fd.get('assessment_id');await api('/api/salcapa/coordination/threads',{method:'POST',body:JSON.stringify({subject:fd.get('subject'),message:fd.get('message'),assessment_id:assessment?Number(assessment):null})});render();};
+}
+let dashboardLoad=null;
+function cancelDashboardLoad(){
+  const active=dashboardLoad;
+  dashboardLoad=null;
+  active?.abort();
+}
+
+async function dashboard(){
+  cancelDashboardLoad();
+  const view=currentView, session=accessState, user=currentUser, role=currentRole;
+  const controller=new AbortController();
+  dashboardLoad=controller;
+  const current=()=>dashboardLoad===controller && view===currentView &&
+    session===accessState && user===currentUser && role===currentRole;
+  const host=$('#content');
+  const slow=setTimeout(()=>{
+    if(!current())return;
+    const message=host.querySelector(':scope > .home-message[role="status"]');
+    if(message)message.textContent='Still connecting. Current information is not yet available.';
+  },8000);
+  const timeout=setTimeout(()=>controller.abort(),45000);
+  try{
+    const d=await api('/api/salcapa/common-operating-picture',{signal:controller.signal});
+    if(!current())return;
+    if(controller.signal.aborted)throw new Error('Timeout');
+    if(!session || session.user!==user || session.role!==role || !SalusHome.valid(d.workspace,session)){
+      throw Object.assign(new Error('Workspace unavailable'),{status:403});
+    }
+    renderDashboardData(d,session);
+  }catch(error){
+    if(!current())return;
+    closePublicMaps();
+    copDecisionRequests=[];
+    copDecisionSources=[];
+    const box=document.createElement('section');
+    box.className='card';
+    const message=document.createElement('p');
+    message.setAttribute('role','alert');
+    const blocked=error?.status===401 || error?.status===403 || !session;
+    message.textContent=blocked
+      ? 'Access could not be verified. Check your sign-in and assigned workspace.'
+      : 'Current information is unavailable. If the matter is urgent, use your backup communication plan.';
+    box.append(message);
+    if(!blocked){
+      const retry=document.createElement('button');
+      retry.className='btn secondary';
+      retry.type='button';
+      retry.textContent='Try again';
+      retry.addEventListener('click',()=>{
+        if(!current() || !box.isConnected || retry.disabled)return;
+        retry.disabled=true;
+        setView(view);
+      });
+      box.append(retry);
+    }
+    host.replaceChildren(box);
+  }finally{
+    clearTimeout(slow);
+    clearTimeout(timeout);
+  }
 }
 function metric(label,value){return `<div class="card metric"><span>${label}</span><strong>${value}</strong></div>`}
 function table(headers,rows){return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="subtle">No records yet.</td></tr>`}</tbody></table>`}
@@ -1268,6 +1327,7 @@ function showLogin(message=''){
   $('#login-form').onsubmit=async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){showLogin('Invalid username or password.');return}await initialize();};
 }
 async function logoutSession(){
+  cancelDashboardLoad();
   window.SalusQuality?.clear();
   closePublicMaps();
   globalThis.SalusBoardAlert?.stop();
