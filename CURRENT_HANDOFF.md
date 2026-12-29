@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Contact form legibility
+
+Wix Manager published and verified responsive layout revision 5 on Contact. The three fields remain 640 pixels wide on desktop and 288 in the Wix phone layout. The prompts and Send button previously had 4.14 to 1 contrast. The revised prompts measure 9.96 to 1. The Send button uses the approved footer colors and measures 5.07 to 1 normally and 6.48 to 1 on hover.
+
+The first live check still showed revision 4. Fresh browser sessions verified revision 5, field separation, accessible names, keyboard focus and tab order at eight widths from 320 to 1920 pixels. All eight screenshots matched the preview. No form entry or submission occurred. Keep real delivery, physical device and independent user testing open. The public source and test are in docs/wix/20261229/contact-layout-r5.html and docs/wix/20261229/contact-contrast.live.cjs. Retain revision 4 for rollback.
+
+SAL-D155 lesson applied. Verify the full form on narrow screens after changing field heights. A preview showed that increasing only the inputs could overlap the next row, so the final version also sizes the rows.
+
 ## 29 December 2026 UTC | Homepage navigation
 
 Wix Manager verified display and navigation revision 9 on the live site. Both homepage addresses now use the same desktop layout. Search site sits next to Cart in the desktop menu. Phone users retain the visible shortcuts. Original addresses, full view, the welcome recording, accessibility controls and the 12 scenarios remain available. The public source and browser check are in docs/wix/20261229/home-navigation-r9.json and home-navigation.live.cjs. Retain revision 8 for rollback.
