@@ -41,22 +41,23 @@ window.SalusBoardAlert = (() => {
   }
   function display(data) {
     if (!eligible() || document.hidden || !data) return clear();
-    const {pending, checked} = data;
-    if (!Number.isInteger(checked) || checked < 0 || checked > 17 ||
+    const {pending, checked, expected=17} = data;
+    if (![17,18].includes(expected)) return clear();
+    if (!Number.isInteger(checked) || checked < 0 || checked > expected ||
         (checked === 0 ? pending !== null :
           !Number.isInteger(pending) || pending < 0 || pending > checked * 1000)) return clear();
-    if (!pending && checked === 17) return clear();
-    const key = pending + "/" + checked;
+    if (!pending && checked === expected) return clear();
+    const key = pending + "/" + checked + "/" + expected;
     if (rendered === key) return;
     rendered = key;
     const panel = document.createElement("section"), copy = document.createElement("div");
     panel.className = "card";
     const title = document.createElement("strong"), note = document.createElement("div");
-    title.textContent = pending ? (checked < 17 ? "At least " : "") + pending +
+    title.textContent = pending ? (checked < expected ? "At least " : "") + pending +
       (pending === 1 ? " pending access request" : " pending access requests") :
       "Discussion board access check incomplete";
-    note.textContent = checked < 17 ?
-      checked + " of 17 boards checked. Some counts are unavailable." :
+    note.textContent = checked < expected ?
+      checked + " of " + expected + " boards checked. Some counts are unavailable." :
       "Discovery Library · Discussion Board Access Requests";
     note.className = "subtle";
     const button = document.createElement("button");

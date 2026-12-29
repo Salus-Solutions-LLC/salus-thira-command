@@ -27,7 +27,7 @@ window.SalusDiscovery = (function(){
     let rows=[],row,mode="read",history=[],filter="",query="",busy=false,dirty=false,newIdea=false;
     let boardEnabled=false,queue=null,loading=false,expanded=false,deciding=false,timer=null,boardSeq=0,boardMessage="";
     const offline="Wix is unavailable. Request counts are unknown.";
-    let campaign,campaignEnabled=false,view=0,intent=0;
+    let campaign,campaignEnabled=false,intent=0;
     // Re-selecting a topic can produce the same object and mode. Only the latest
     // navigation may replace the current view, and never after a new edit.
     async function currentRead(url){
@@ -111,8 +111,10 @@ window.SalusDiscovery = (function(){
       podcast:"Podcast review",perspectives:"Other perspectives",research:"Check the evidence",service:"Voluntary next step",
       lessons:"Results and contrary evidence",next:"Evidence for another turn"};
     function wheel(){
-      const {review,steps,views}=campaign;
-      const labels=Object.values(views)[view],current=steps[review.step][view],count=labels.length;
+      const {review}=campaign;
+      const stagesByStep=[["brief"],["conversation"],["format","podcast"],["perspectives","research"],["service"],["lessons"],["next"]];
+      const labels=["Identify the question","Discuss the topic","Choose a format","Check perspectives and evidence","Consider a service or product","Record results and lessons","Choose the next question"];
+      const current=stagesByStep.findIndex(keys=>keys.includes(review.step)),count=labels.length;
       const size=100/count;
       const arcs=labels.map((label,i)=>`<circle cx="60" cy="60" r="49" pathLength="100" fill="none"
         stroke="${i===current?"#b1461b":i<current?"#427799":"#d2e2ec"}" stroke-width="15"
@@ -120,12 +122,12 @@ window.SalusDiscovery = (function(){
       const ring=`<svg aria-hidden="true" viewBox="0 0 120 120">${arcs}
         <text x="60" y="54" text-anchor="middle" font-size="12" fill="#325873">Stage</text>
         <text x="60" y="73" text-anchor="middle" font-size="15" fill="#143d60">${current+1} of ${count}</text></svg>`;
-      const buttons=Object.keys(views).map((name,i)=>`<button type="button" data-dl="wheel:${i}" aria-pressed="${view===i}">${esc(name)}</button>`).join("");
       const stages=labels.map((label,i)=>{
-        const skipped=view===1&&i===2&&review.notes.format&&review.notes.format.format!=="Podcast / expert interview"&&current>2;
-        return `<li${current===i?' aria-current="step"':""}>${esc(label)}${skipped?" · skipped":current===i?" · current":""}</li>`;
+        const state=review.closed||i<current?" · complete":i===current?review.parked?" · parked":" · current":"";
+        const choice=i===2&&review.notes?.format?.format;
+        return `<li${!review.closed&&current===i?' aria-current="step"':""}>${esc(label)}${choice?" · "+esc(choice):""}${state}</li>`;
       }).join("");
-      return `<div class="dlLine" role="group" aria-label="Flywheel views">${buttons}</div><div class="dlCycle">${ring}<ol>${stages}</ol></div>`;
+      return `<div class="dlCycle">${ring}<ol aria-label="Flywheel progress">${stages}</ol></div>`;
     }
     function privateNotes(review,title){
       const notes=Object.entries(review.notes).map(([step,fields])=>{
@@ -135,6 +137,60 @@ window.SalusDiscovery = (function(){
         return answers?`<h3>${esc(stageName[step])}</h3><dl>${answers}</dl>`:"";
       }).join("");
       return notes?`<details><summary>${esc(title)}</summary>${notes}</details>`:"";
+    }
+    function workActions(key,label){
+      if(!campaign.work_enabled || !row.organization || window.discoveryPreview)return "";
+      return `<section class="dlWork" data-field="${esc(key)}" aria-label="${esc(label)}">
+        <label>Work on<select data-work-target><option value="step">Current step · ${esc(label)}</option>${Object.entries(campaign.steps[campaign.review.step][2]).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("")}</select></label>
+        <div class="dlLine">${button("work-run:"+key,"Run with ChatGPT")}${button("work-read:"+key,"Review and approve")}<button type="button" data-dl="work-publish:step" disabled>Publish</button></div>
+        <div class="dlWorkStatus" role="status"></div></section>`;
+    }
+    async function workAction(b,op,key){
+      const panel=b.closest(".dlWork"),source=row,review=campaign?.review;
+      key=panel?.querySelector("[data-work-target]")?.value;
+      if(!panel||!key||mode!=="campaign"||!campaign.work_enabled||
+        window.discoveryPreview||!review||review.parked||review.closed||panel.dataset.running)return;
+      const out=panel.querySelector(".dlWorkStatus");
+      if(dirty){out.textContent="Save your changes before using these actions.";return}
+      const q={organization:source.organization,key:source.key,revision:source.revision,turn:review.turn,step:review.step,field:key};
+      const valid=()=>active()&&mode==="campaign"&&row===source&&campaign.review===review&&panel.isConnected;
+      const send=action=>api(endpoint+"/campaign/work",{method:"POST",cache:"no-store",body:JSON.stringify({...q,action,
+        fingerprint:panel.dataset.version||"",checked:action==="approve"})});
+      if(op==="approve"&&!panel.querySelector("[data-check]")?.checked){out.querySelector("small").textContent="Check the work and destinations before approving.";return}
+      if(op==="publish"&&!panel.dataset.version){out.textContent="Open Review and approve to check the exact version and destinations.";return}
+      if(op==="publish"&&panel.dataset.state!=="approved"){out.textContent="Review and approve this version before publishing.";return}
+      const publish=panel.querySelector('[data-dl="work-publish:step"]');
+      publish.disabled=true;
+      panel.dataset.running="yes";
+      panel.querySelector("select").disabled=true;
+      out.textContent=op==="run"?"Preparing draft…":"Checking this version…";
+      try{
+        const result=await send(op);
+        if(!valid())return;
+        panel.dataset.version=result.fingerprint;
+        panel.dataset.state=result.state;
+        publish.textContent=result.route?.staff?"File privately":"Publish";
+        publish.disabled=!(result.owner&&result.state==="approved");
+        const labels={empty:"No draft yet. Run with ChatGPT to begin.",running:"Work is in progress. Reopen review for status.",
+          uncertain:"Check the earlier request before continuing.",draft:"Draft for review",approved:"Approved for the destinations below.",
+          queued:"Queued for publication. Delivery is unverified.",filed:"Filed privately in the Flywheel.",published:"Publication verified."};
+        const put=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;out.append(el);return el};
+        out.replaceChildren();
+        put("strong",labels[result.state]||"Check delivery status.");
+        put("p",[organizations.get(q.organization),row.content.title,stageName[q.step],key==="step"?"Full step":campaign.steps[q.step][2][key]].join(" · "));
+        if(result.content)put("p",result.content).style.whiteSpace="pre-wrap";
+        const plan=result.route;
+        put("p","Destination · "+(plan.staff||plan.library));
+        if(plan.youtube)put("p",["YouTube",plan.youtube.channel,plan.youtube.privacy,plan.youtube.title,plan.youtube.description,
+          plan.youtube.sha256,plan.youtube.madeForKids?"Made for kids":"General audience",plan.youtube.synthetic?"Synthetic media":"No synthetic media declared"].join(" · "));
+        if(result.state==="draft"&&op==="read"&&result.owner){
+          const label=put("label"," I checked evidence, rights, privacy, accessibility and destinations.");
+          const check=document.createElement("input");check.type="checkbox";check.dataset.check="1";label.prepend(check);
+          const approve=put("button","Approve this version");approve.type="button";approve.dataset.dl="work-approve:"+key;
+          put("small","");
+        }
+      }catch(e){if(valid()){delete panel.dataset.version;out.textContent="This action could not be confirmed. Check the review status before trying again."}}
+      finally{delete panel.dataset.running;panel.querySelector("select").disabled=false}
     }
     function campaignPanel(){
       const {review,steps,options,prior}=campaign;
@@ -153,14 +209,15 @@ window.SalusDiscovery = (function(){
           ${["conversation","next"].includes(step)?"<p>Give evidence for all five reasons. Park the topic if any reason is missing.</p>":""}
           ${step==="format"?"<p>A podcast uses the single deeper treatment. You can also choose no deep dive.</p>":""}
           ${step==="lessons"?"<p>For the optional counts, enter a numerator / denominator or Unmeasured. Use only totals supplied for review. Keep responses and identities out of the Flywheel.</p>":""}
-          ${inputs}</fieldset><div class="dlLine">${action("save","Save progress")}${action("advance",step==="next"?"Complete this turn":"Advance review",true)}</div>
+          ${campaign.work_enabled?'<p class="dlFine">'+esc(organizations.get(row.organization))+' · ChatGPT uses the public topic. Your private notes stay here. Only a reviewed step can go to the library.</p>':""}
+          ${workActions("step",stageName[step])}${inputs}</fieldset><div class="dlLine">${action("save","Save progress")}${action("advance",step==="next"?"Complete this turn":"Advance review",true)}</div>
           <details><summary>Park this topic</summary>${field("parkReason","Reason for pausing", "",260)}${action("park","Save and park")}</details>`;
       return `<form id="dl-campaign" class="dlCampaign">
-        <div class="dlLine"><small>Private campaign · Turn ${review.turn} · Revision ${row.revision}</small>${button("cancel","Back to topic")}</div>
+        <div class="dlLine"><small>${esc(organizations.get(row.organization)||"Unassigned")} · Turn ${review.turn} · ${row.revision?"Revision "+row.revision:"Original topic"}</small>${button("cancel","Back to topic")}</div>
         <h2 id="dl-title" tabindex="-1">${esc(row.content.title)}</h2>
         <p>${esc(review.question||"Campaign Flywheel")}</p>
         <div id="dl-wheel">${wheel()}</div>
-        <p class="dlFine">Both views follow one review. Use non-identifying evidence only. Nothing here publishes, contacts anyone, authorizes services or starts other research.</p>
+        <p class="dlFine">Keep personal details out of this review. Saving progress does not publish your work.</p>
         ${controls}${privateNotes(review,"Saved evidence for this turn")}
         ${prior.map(r=>privateNotes(r.review,"Earlier turn · revision "+r.revision)).join("")}
       </form>`;
@@ -321,8 +378,8 @@ let declineWindow;
           return '<li><div><strong>'+esc(item.title)+'</strong><br><small>Wix member ID · '+esc(request.member)+'</small></div>'+actions+'</li>';
         }).join("");
       }).join("");
-      const label=!queue?"Awaiting Wix":missing===17?"No boards verified":
-        (missing?"At least ":"")+count+" pending · "+(queue.boards.length-missing)+" of 17 boards checked";
+      const label=!queue?"Awaiting Wix":missing===queue.boards.length?"No boards verified":
+        (missing?"At least ":"")+count+" pending · "+(queue.boards.length-missing)+" of "+queue.boards.length+" boards checked";
       box.innerHTML='<div class="dlHeader"><h2>Discussion Board Access Requests</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
         (queue?.review&&queue.email_exercise&&!deciding?button("mailtest","Decline a test request by email"):"")+
           button("sync","Refresh")+(queue?.review?button("practice","Practice with two requests"):"")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
@@ -374,7 +431,7 @@ let declineWindow;
       try{
         const data=await api(endpoint+"/board-requests/sync",{method:"POST",body:"{}",cache:"no-store"});
         if(seq!==boardSeq||!active()||document.hidden)return;
-        if(data?.boards?.length!==17)throw Error();
+        if(![17,18].includes(data?.boards?.length)||data.boards.length===18&&data.boards.filter(x=>x.topic==="all-topics").length!==1)throw Error();
         queue=data;
         const checked=data.boards.filter(item=>Array.isArray(item.requests));
         globalThis.SalusBoardAlert?.queue(data.review===true?{
@@ -394,16 +451,20 @@ let declineWindow;
     async function decide({item,request},decision){
       if(!active()||document.hidden||deciding||loading||!queue?.review||!request.ticket||
           !queue.boards.includes(item)||!item.requests.includes(request))return;
-      const question=(decision==="approve"?"Approve":"Decline")+" access to this discussion board only?\n\n"+item.title+"\nWix member ID · "+request.member;
+      const question=(decision==="approve"?"Approve":"Decline")+(item.topic==="all-topics"?" this request for all 17 boards? Private profiles may receive invitations.":" access to this discussion board only?")+"\n\n"+item.title+"\nWix member ID · "+request.member;
       const reason=decision==="reject"?await declineReason(item.title+" · Wix member ID "+request.member,false):"";
       if(reason===null||(decision==="approve"&&!confirm(question))||!active()||document.hidden||
           deciding||loading||!queue?.review||!queue.boards.includes(item)||!item.requests.includes(request))return;
       deciding=true;boardMessage="Confirming with Wix…";boardPanel();
       try{
         const reply=await api(endpoint+"/board-requests/decide",{method:"POST",cache:"no-store",
-          body:JSON.stringify({topic:item.topic,member:request.member,ticket:request.ticket,decision,...(reason?{reason}:{})})});
+          body:JSON.stringify({topic:item.topic,member:request.member,ticket:request.ticket,decision,...(item.topic==="all-topics"?{all_topics:true}:{}),...(reason?{reason}:{})})});
         if(reply.topic!==item.topic||reply.status!==(decision==="approve"?"APPROVED":"REJECTED"))throw Error();
         boardMessage=(decision==="approve"?"Approved":"Declined")+" · "+item.title+" · Verified in Wix";
+        if(item.topic==="all-topics"&&decision==="approve"){
+          const count=reply.coverage?.verified;
+          boardMessage=Number.isInteger(count)?count+" of 17 topic memberships verified."+(count===17?"":" Check pending invitations and exceptions in Wix."):"Check topic memberships in Wix.";
+        }
       }catch(e){
         if([401,403].includes(e.status)){stopBoards();error(e);return}
         boardMessage=e.status===409?"Request changed. Review the current queue.":"Decision unconfirmed. Check Wix before acting again.";
@@ -434,7 +495,14 @@ let declineWindow;
         <div id="dl-list">${cards()}</div></div><section class="dlDetail">${mode==="edit"?editor():mode==="history"?`<div class="dlHistory"><h2 id="dl-title" tabindex="-1">Version history</h2>${button("cancel","Back to topic")} ${history.map((r,i)=>`<details><summary>${r.revision?"Version "+r.revision+" · "+fmt(r.recorded_at):"Original Wix reference"} · ${labels[r.status]}</summary>${i?button("restore:"+r.revision,"Restore as a draft"):""}${read(r,true).replace('id="dl-title"','')}</details>`).join("")}</div>`:read(row)}</section></div></div>`;
       if(mode==="campaign"){
         root.querySelector(".dlDetail").innerHTML=campaignPanel();
-        get("campaign").oninput=()=>{dirty=true};
+        get("campaign").oninput=e=>{if(!e?.target?.closest?.(".dlWork"))dirty=true};
+        const target=get("campaign").querySelector?.("[data-work-target]");
+        if(target)target.onchange=()=>{
+          const panel=target.closest(".dlWork");delete panel.dataset.version;delete panel.dataset.state;
+          const publish=panel.querySelector('[data-dl="work-publish:step"]');
+          publish.disabled=true;publish.textContent="Publish";
+          panel.querySelector(".dlWorkStatus").replaceChildren();
+        };
         get("campaign").onsubmit=submitCampaign;
       }else campaign=null;
       get("search").oninput=e=>{query=e.target.value;get("list").innerHTML=cards()};
@@ -497,12 +565,7 @@ let declineWindow;
     async function act(e){
       const b=e.target.closest("[data-dl]");if(!b||busy||deciding||!active())return;
       const [a,k]=b.dataset.dl.split(":");
-      if(a==="wheel"){
-        view=Number(k);
-        get("wheel").innerHTML=wheel();
-        get("wheel").querySelector('[aria-pressed="true"]').focus();
-        return;
-      }
+      if(a.startsWith("work-"))return workAction(b,a.slice(5),k);
       if(["up","down","remove","add"].includes(a)){
         const fs=b.closest("fieldset");
         if(a==="add"){get("media").insertAdjacentHTML("afterbegin",media({kind:"Video",url:"",label:"",description:""}));get("media").querySelector("select").focus()}

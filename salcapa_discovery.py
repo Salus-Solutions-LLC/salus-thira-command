@@ -261,6 +261,9 @@ def register_discovery(core):
     def editorial(row):
         # The editorial list, history, catalog and public links never carry private notes.
         return {k: v for k, v in row.items() if k != "campaign"}
+    from salcapa_flywheel import register as register_work
+    register_work(core, catalog, authorized, require_campaign, history, initial_review, CAMPAIGN_STEPS)
+
     @app.get("/api/admin/discovery/campaign")
     def campaign(request:Request,response:Response,key:str,revision:int):
         response.headers["Cache-Control"]="private, no-store"
@@ -281,7 +284,10 @@ def register_discovery(core):
                     prior.append({"revision":older["revision"],"review":review})
             return {"review":latest.get("campaign") or initial_review(question=latest["content"]["question"]),
                     "steps":CAMPAIGN_STEPS, "views":CAMPAIGN_VIEWS, "options":CAMPAIGN_OPTIONS,
-                    "prior":prior}
+                    "prior":prior, **({"work_enabled": True} if
+                        latest.get("organization") and latest["content"] == catalog.get(key, {}).get("content") and
+                        os.getenv(f"SALUS_FLY_{ctx['tenant_id']}_{ctx['user_id']}_{latest['organization'].upper()}") in
+                        {"owner", "editor"} else {})}
         finally:conn.close()
     @app.get("/api/admin/discovery")
     def view(request:Request,response:Response,key:str=""):

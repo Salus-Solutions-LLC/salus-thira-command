@@ -96,3 +96,15 @@
 .dlDesk .dlOrgs button[aria-pressed=true]{background:#184e70;color:#fff;border-color:#184e70}
 .dlDesk .dlOrgs button:focus-visible{outline:3px solid #ad471c;outline-offset:2px}
 @media(max-width:780px){.dlOrgs [role=group]{grid-template-columns:repeat(2,minmax(0,1fr))}.dlDesk .dlOrgs button{font-size:16px;padding:8px 3px}}
+
+.dlWork{margin:6px 0 18px;overflow-wrap:anywhere;color:#303940}
+.dlWork>.dlLine{display:flex;gap:6px;flex-wrap:wrap}
+.dlWork>.dlLine button{font-weight:400;min-height:44px;white-space:normal;padding:7px 10px}
+.dlWorkStatus:not(:empty){margin-top:8px;border-left:3px solid #205570;background:#f1f6fa;padding:12px}
+.dlWorkStatus input[type=checkbox]{width:auto}
+
+.dlDesk .dlCampaign :is(p,.dlFine,label,.dlCycle li:not([aria-current]),select){color:#303940}
+.dlDesk .dlWork button[data-dl^="work-run"]{background:#184e6b;color:white;border-color:#184e6b}
+.dlDesk .dlWork button:disabled{color:#505b63;background:#f3f6f8;border-color:#c6d1d8;cursor:not-allowed;opacity:1}
+.dlDesk .dlWork button[data-dl^="work-publish"]:enabled{background:#a64117;color:white;border-color:#a64117}
+.dlDesk .dlWork button:focus-visible{outline:3px solid #a64117;outline-offset:3px}

@@ -38,6 +38,7 @@ class Decision(BaseModel):
     member: str = Field(pattern="^" + UUID + "$")
     ticket: str = Field(pattern=r"^[0-9a-f]{48}$")
     decision: Literal["approve", "reject"]
+    all_topics: bool = False
     reason: str = Field(default="", max_length=1000)
 
 
@@ -204,6 +205,49 @@ def snapshot(wix, boards):
     return result
 
 
+def library_memberships(wix, member):
+    data = body(wix.get(BASE + "/members/v2/members/" + member + "/memberships",
+                        params={"limit":100, "offset":0}))
+    values, meta = data["memberships"], data["metadata"]
+    if (len(values) != meta["total"] or meta.get("tooManyToCount") or meta.get("offset",0)
+            or len({r["groupId"] for r in values}) != len(values)):
+        raise Unavailable()
+    return {r["groupId"]: r["status"] for r in values}
+
+
+def grant_topics(wix, member, boards, confirm, record):
+    """One reviewed request. No role changes, invitations on retry or implicit renewals."""
+    if len(boards) != 17 or len({b["id"] for b in boards.values()}) != 17:
+        raise Unavailable()
+    memberships = library_memberships(wix, member)
+    groups = inventory(wix)
+    # Verify the full allowlist before the first topic write.
+    for board in boards.values():
+        count(groups[board["id"]], board)
+    for topic, board in boards.items():
+        confirm()
+        gid = board["id"]
+        if gid in memberships:
+            continue
+        # Never override an existing decision, withdrawal, deletion or unresolved request.
+        state = current(wix, board).get(member)
+        if state is not None:
+            continue
+        confirm()
+        record(topic, "intent")
+        result = wix.post(BASE + "/members/v2/groups/" + gid + "/members",
+                          json={"memberIds":[member]})
+        if result.status_code not in (200, 201):
+            raise Unavailable()
+        record(topic, "submitted")
+    after = library_memberships(wix, member)
+    confirmed = [k for k,b in boards.items() if after.get(b["id"]) == "JOINED"]
+    missing = [k for k in boards if k not in confirmed]
+    for k in confirmed:
+        record(k, "joined")
+    return {"verified":len(confirmed), "unconfirmed":missing}
+
+
 def register_boards(core, authorized, catalog):
     ids = json.loads(Path(__file__).with_name("discovery_boards.json").read_text("utf-8"))
     if len(ids) != 17 or len(set(ids.values())) != len(ids) or any(
@@ -211,6 +255,14 @@ def register_boards(core, authorized, catalog):
         raise ValueError("Invalid Discovery board mapping")
     boards = {k: dict(id=val, slug=catalog[k]["board"].split("/")[-2],
                       title=catalog[k]["content"]["title"]) for k, val in ids.items()}
+
+    # One private intake covers exactly the approved topic boards.
+    shared = os.getenv("SALUS_LIBRARY_SHARED_GROUP_ID", "")
+    if shared:
+        if not re.fullmatch(UUID, shared) or shared in ids.values():
+            raise ValueError("Invalid shared Discovery group")
+        boards["all-topics"] = dict(id=shared, slug="discovery-library-all-topics",
+                                   title="Discovery Library · Request for all 17 topic boards")
 
     def access(req, response, write=False):
         response.headers.update(NO_STORE)
@@ -270,7 +322,7 @@ def register_boards(core, authorized, catalog):
         except Exception:
             checked = waiting = 0
         access(request, response, True)
-        return {"pending": waiting if checked else None, "checked": checked}
+        return {"pending": waiting if checked else None, "checked": checked, **({"expected": len(boards)} if shared else {})}
 
     @core.app.post(PATH + "/sync")
     def sync(request: Request, response: Response):
@@ -333,6 +385,8 @@ def register_boards(core, authorized, catalog):
         reason = p.reason.strip()
         if (p.decision != "reject" and reason) or re.search(r"[<>\x00-\x09\x0b\x0c\x0e-\x1f\x7f]", reason):
             raise problem(400, "Use plain text only for a decline reason.")
+        if (p.topic == "all-topics") != p.all_topics:
+            raise problem(409, "Refresh and confirm the scope of the access request.")
         board = boards.get(p.topic)
         if not board:
             raise problem(404, "Unknown discussion board.")
@@ -377,7 +431,20 @@ def register_boards(core, authorized, catalog):
                     if done.rowcount != 1:
                         raise uncertain
                     record(conn, request, ctx, p, digest, expected)
-                    return {"status": expected, "topic": p.topic}
+                    response_data = {"status": expected, "topic": p.topic}
+                    if p.topic == "all-topics" and expected == "APPROVED":
+                        def confirm():
+                            access(request, response, True)
+                            if os.getenv("SALUS_LIBRARY_SHARED_GROUP_ID") != board["id"]:
+                                raise Unavailable()
+                        def receipt(topic, state):
+                            core.audit(conn, "LIBRARY_" + state.upper(), "discovery_board", None,
+                                       "topic=" + topic + " subject=" + digest, core.actor(request),
+                                       tenant_override=tid)
+                            conn.commit()
+                        response_data["coverage"] = grant_topics(
+                            wix, p.member, {k:boards[k] for k in ids}, confirm, receipt)
+                    return response_data
                 finally:
                     conn.close()
         except HTTPException:
