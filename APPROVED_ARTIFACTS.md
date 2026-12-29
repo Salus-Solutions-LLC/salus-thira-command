@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 29 December 2026 UTC | Discovery Library organizations
+
+Wix Discovery Library organization navigation uses docs/wix/20261229/discovery-organizations-r1.html alongside the existing topic index. All organizations is the default. Keep the original public links and discussion permissions. This entry records the published Wix navigation only.
+
 ## 29 December 2026 UTC | Observation page titles and summaries
 
 The public guidance page /observation-report uses How to Report a Concern. The form at /observationreport uses Submit an Observation Report. Both include Salus Solutions in the title and explain that Salus cannot guarantee anonymity. The exact public wording and checks are in docs/wix/20261229/observation-search.cjs.

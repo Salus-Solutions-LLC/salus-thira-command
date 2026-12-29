@@ -51,12 +51,28 @@ window.SalusDiscovery = (function(){
       if(get("msg")){note(msg,true);return}
       root.textContent=msg;
     }
+    const organizations=new Map([["all","All organizations"],["salus","Salus"],["hftp","HFTP"],["infragard","InfraGard"]]);
+    const params=new URLSearchParams(window.location?.search||"");
+    let org=params.get("view")==="discovery"&&organizations.has(params.get("org"))?params.get("org"):"all";
+    // Only reviewed catalog keys have a public attribution. Never classify drafts by text.
+    const scoped=()=>rows.filter(r=>org==="all"||(r.live&&r.organization===org));
+    function organizationBar(){
+      const label=organizations.get(org);
+      const buttons=[...organizations].map(([id,name])=>
+        `<button type="button" data-dl="org:${id}" aria-pressed="${org===id}">${name}</button>`).join("");
+      const publicUrl="https://www.salus.solutions/discoverylibrary-old"+(org==="all"?"":"?org="+org)+"#salus-discovery";
+      return `<section class="dlOrgs" aria-label="Organization"><div role="group" aria-label="Choose an organization">${buttons}</div>
+        <div class="dlLinks">${link(publicUrl,label+" · Public library")}
+        ${!window.discoveryPreview&&window.SalusPrograms?.allowed()?link("/?view=programs&org="+org,"Programs and newsletters"):""}</div>
+        <p class="dlFine">Choose a topic to open its discussion or Campaign Flywheel when available. Organization filters do not change access.</p></section>`;
+    }
     function cards(){
-      const visible=rows.filter(r=>(!filter||r.status===filter)&&[r.content.title,r.content.category,r.content.summary,...r.content.resources.map(m=>m.label)].join(' ').toLowerCase().includes(query.toLowerCase()));
+      const visible=scoped().filter(r=>(!filter||r.status===filter)&&[r.content.title,r.content.category,r.content.summary,...r.content.resources.map(m=>m.label)].join(' ').toLowerCase().includes(query.toLowerCase()));
       return visible.map(r=>`<button data-dl="pick:${r.key}" type="button" aria-pressed="${r.key===row?.key}"><strong>${esc(r.content.title)}</strong><small>${esc(r.content.category)}${r.status==="public"?"":" · "+labels[r.status]}</small></button>`).join("")||'<p>No matching topics. Change the filter or search.</p>';
     }
     const resources=items=>items.map(m=>`<li><small>${esc(m.kind)}</small><div>${link(m.url,m.label)}${m.description?`<p>${esc(m.description)}</p>`:""}</div></li>`).join("")||'<li>No resources yet.</li>';
     function read(r,preview=false){
+      if(!r)return `<h2 tabindex="-1" id="dl-title">${organizations.get(org)}</h2><p>No topics are assigned here yet. A discussion and Campaign Flywheel need a topic. Use All organizations to review unassigned drafts.</p>`;
       const t=r.content;
       const act=r.status==="archived"?button("draft","Reopen draft",true):button("edit",r.status==="public"?"Create revision":r.status==="suggestion"?"Develop suggestion":"Edit draft",true);
       return `<div class="dlOverview"><div class="dlTopicLine"><small>${esc(t.category)} ·</small>${mark(r.status)}<small>${r.revision?" · Version "+r.revision+" · "+fmt(r.recorded_at):""}</small></div>
@@ -409,11 +425,12 @@ let declineWindow;
       if(!active())return;
       root.innerHTML=`<div class="dlDesk"><div class="dlHeader"><div><h1>Discovery Library</h1><p>Flywheel · SalCAPA™ staff view</p></div>
         <div class="dlLine">${button("suggest","Record suggestion")}${button("new","Add topic",true)}</div></div>
+        ${organizationBar()}
         <div class="dlNotice"><div><strong>Private workspace</strong> · ${window.discoveryPreview?"Test with public examples only. Saves stay on this computer.":"Drafts stay in SalCAPA™."} ${boardEnabled?"Editing a topic never grants discussion board access.":"Wix and board access stay unchanged."}</div>${button("reload","Reload")}</div>
         ${boardEnabled?'<section class="dlBoard" id="dl-boards" aria-label="Discussion Board Access Requests"></section>':""}
         <div id="dl-msg" role="status" aria-live="polite">${esc(message)}</div>
         <div class="dlGrid"><div class="dlRail"><h2>Library topics</h2><label>Search<input id="dl-search" type="search" placeholder="Topics or resources" value="${esc(query)}"></label>
-        <label>Stage<select id="dl-filter"><option value="">All topics (${rows.length})</option>${Object.entries(labels).map(([v,l])=>`<option value="${v}" ${v===filter?"selected":""}>${l} (${rows.filter(t=>t.status===v).length})</option>`).join("")}</select></label>
+        <label>Stage<select id="dl-filter"><option value="">All topics (${scoped().length})</option>${Object.entries(labels).map(([v,l])=>`<option value="${v}" ${v===filter?"selected":""}>${l} (${scoped().filter(t=>t.status===v).length})</option>`).join("")}</select></label>
         <div id="dl-list">${cards()}</div></div><section class="dlDetail">${mode==="edit"?editor():mode==="history"?`<div class="dlHistory"><h2 id="dl-title" tabindex="-1">Version history</h2>${button("cancel","Back to topic")} ${history.map((r,i)=>`<details><summary>${r.revision?"Version "+r.revision+" · "+fmt(r.recorded_at):"Original Wix reference"} · ${labels[r.status]}</summary>${i?button("restore:"+r.revision,"Restore as a draft"):""}${read(r,true).replace('id="dl-title"','')}</details>`).join("")}</div>`:read(row)}</section></div></div>`;
       if(mode==="campaign"){
         root.querySelector(".dlDetail").innerHTML=campaignPanel();
@@ -429,7 +446,7 @@ let declineWindow;
       }
       root.querySelector(".dlDesk").onclick=act;
       boardPanel();
-      if(focus){get("title").focus({preventScroll:true});if(innerWidth<800)get("title").scrollIntoView({block:"start"})}
+      if(focus&&get("title")){get("title").focus({preventScroll:true});if(innerWidth<800)get("title").scrollIntoView({block:"start"})}
     }
     function clearChecks(){root.querySelectorAll(".dlChecks input").forEach(x=>x.checked=false)}
     async function refresh(key,message,keepCampaign=false){
@@ -440,7 +457,8 @@ let declineWindow;
       campaignEnabled=result.campaign_enabled===true;
       boardEnabled=result.board_requests_enabled===true&&!window.discoveryPreview;
       if(!boardEnabled&&timer)stopBoards();
-      row=rows.find(r=>r.key===key)||rows[0];
+      if(key&&!scoped().some(t=>t.key===key)&&rows.some(t=>t.key===key))org="all";
+      row=scoped().find(r=>r.key===key)||scoped()[0];
       mode="read";dirty=false;newIdea=false;history=[];
       if(campaignEnabled&&keepCampaign&&row?.key===key)return openCampaign(message);
       draw(message,!!key);
@@ -496,11 +514,18 @@ let declineWindow;
       if(dirty&&!confirm("Discard unsaved edits?"))return;
       ++intent;dirty=false;
       try{
+        if(a==="org"&&organizations.has(k)){
+          org=k;filter=query="";mode="read";history=[];newIdea=false;
+          row=scoped().find(t=>t.key===row?.key)||scoped()[0];
+          draw("",false);
+          root.querySelector(".dlOrgs [aria-pressed=true]")?.focus({preventScroll:true});
+          return;
+        }
         if(a==="reload")return await refresh(row?.key,"Library refreshed.");
         if(a==="campaign")return await openCampaign();
-        if(a==="pick"){row=rows.find(r=>r.key===k);mode="read"}
+        if(a==="pick"){row=scoped().find(r=>r.key===k);mode="read"}
         else if(["edit","new","suggest"].includes(a)){if(a!=="edit")row=null;newIdea=a==="suggest";mode="edit"}
-        else if(a==="cancel"){mode="read";row=row||rows[0]}
+        else if(a==="cancel"){mode="read";row=row||scoped()[0]}
         else if(a==="history"){const requested=row.key;const r=await currentRead(endpoint+"?key="+encodeURIComponent(requested));if(!r||!active()||requested!==row?.key||mode!=="read"||dirty)return;history=r.history;mode="history"}
         else if(a==="restore")return await save(a,{previous:Number(k)});
         else if(["draft","review","ready","archived"].includes(a))return await save(a);

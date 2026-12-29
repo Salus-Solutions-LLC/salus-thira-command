@@ -34,8 +34,21 @@ window.SalusPrograms = (() => {
       if(!area){area=document.createElement('p');area.role='alert';box.prepend(area)}
       area.textContent=msg;area.scrollIntoView({block:'nearest'});
     }
+    const landing=new URLSearchParams(window.location?.search||"");
+    let requested=landing.get('view')==='programs'?new Map([['salus','Salus'],['hftp','HFTP'],['infragard','InfraGard']]).get(landing.get('org')):null;
     async function load(msg=''){
       db=await api(url);
+      if(active()&&requested){
+        const matches=profiles().filter(p=>p.title===requested&&p.status!=='Archived');
+        if(matches.length===1){
+          filter=matches[0].key;
+          msg='Showing the '+requested+' profile. Verify the profile before preparing an issue.';
+        }else{
+          tab='Profiles';query=requested;
+          msg='Select and verify the '+requested+' profile. No unique active match was found.';
+        }
+        requested=null;
+      }
       if(active()){editing=null;dirty=false;draw(msg)}
     }
     function draw(msg=''){

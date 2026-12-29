@@ -210,7 +210,10 @@ def load_catalog():
         resources=[dict(kind="Video",label=t["title"],url=t["video"])] if t["video"] else []
         resources.extend(dict(kind="Document",label=label,url=url) for label,url in t["docs"])
         data=Topic(**{k:t[k] for k in ("title","category","summary","question")},resources=resources)
-        catalog[key]=dict(key=key,revision=0,status="public",board=t["board"],
+        organization=t.get("organization")
+        if organization not in (None,"salus","hftp","infragard"):
+            raise ValueError("Unrecognized discovery organization")
+        catalog[key]=dict(key=key,revision=0,status="public",board=t["board"],organization=organization,
           live="https://www.salus.solutions/discoverylibrary-old?topic="+key+"#salus-discovery",
           content=data.model_dump(),recorded_at="")
     return catalog
