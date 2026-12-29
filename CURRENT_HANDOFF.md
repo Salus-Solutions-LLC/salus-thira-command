@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Return from the free review
+
+Wix Website return and service links revision 1 is live. A normal start on the public Protection Advisor page opens the unchanged SalCAPA form in a separate origin inside the site. The return control restores the website. Resume reuses that frame while the page stays loaded. The Home link opens a separate tab. An existing tab or direct link to the standalone form still needs the separate SalCAPA release. Preserve the distinction between the two delivery surfaces.
+
+The live Wix component matched the source in docs/wix/20261229/review-navigation.html (SHA-256 a69deda85247cac9e83acee0b1912237a34304c38230cbdcc1220ee595f81c96 after LF normalization and trimming). Recheck with review-navigation.live.cjs and service-return.live.cjs using Playwright and Chromium. Six widths passed the round trip without submission, consent or payment. Four SalOPS pages retained one link to Services and one back to SalOPS on phone and desktop. To roll back, disable only Website return and service links and check the original direct links. Preserve the prior Wix components.
+
+Lesson reused from the service selector fix. Activate the control, follow the actual path, then confirm a visitor can return and resume. Test the direct URL separately. No independent comprehension or transaction acceptance is implied.
+
 ## 29 December 2026 UTC | Homepage roles, Services navigation and the assessment page
 
 Wix returned revision 2 for Five roles in the leadership exercise and revision 4 for Tool and industry introductions. This supersedes revision 1 for these two components only. The service choice survives rebuilding the control on the same page. Visitor navigation and service clarity stays at revision 1. Restore only the affected component from f68ae0bfb0df803715ff672dfeb355d2db809f88 if rollback is needed. Check the public site in fresh sessions after propagation.
