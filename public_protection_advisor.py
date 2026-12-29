@@ -1218,9 +1218,23 @@ button:disabled{color:#888;cursor:not-allowed}#start>button,#assessment #nextQue
 .decision-check details{border-top:1px solid var(--line)}
 .decision-check p{margin:4px 0 12px}
 .decision-check details p{padding-left:14px;border-left:3px solid var(--orange)}
-@media print{#handoffPanel,.decision-check{display:none!important}}
+.review-site-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:9;background:#f2f7fa;border-bottom:1px solid #cbdce6;padding:6px 10px}
+.review-site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#154b69;font:500 clamp(15px,1.45vw,18px)/1.35 "Segoe UI",Arial,sans-serif;text-underline-offset:4px}
+.review-site-nav a:focus-visible{outline:3px solid #a84913;outline-offset:2px}
+.review-site-nav[hidden]{display:none}
+html:has(.review-site-nav:not([hidden])){scroll-padding-top:72px}
+@media print{#handoffPanel,.decision-check,.review-site-nav{display:none!important}}
 </style></head><body><main>
 __SALUS_HEADER__
+<nav class="review-site-nav" hidden aria-label="Salus website">
+<a href="https://www.salus.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Salus website home (opens in a new tab)">Salus website &#8599;</a>
+<a href="https://www.salus.solutions/services" target="_blank" rel="noopener noreferrer" aria-label="Services (opens in a new tab)">Services &#8599;</a>
+</nav>
+<script>
+if(window.self===window.top&&!document.querySelector('.salus-header')){
+ document.querySelector('.review-site-nav').hidden=false;
+}
+</script>
 __PAGE_INTRO__\n<p><a class="action" href="#accountAccess" onclick="openAccountLogin(event)">Return to Your Part 2 Profile &gt;</a></p>
 <h2>Part 1 — Anonymous Protection Readiness Review</h2>
 <p>Learn what may deserve attention without providing your name, email address, or organization name. Your anonymous answers produce an immediate preliminary summary.</p>
