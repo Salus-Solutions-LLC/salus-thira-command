@@ -339,8 +339,8 @@ class WorkflowAssets(unittest.TestCase):
 class ConnectedAssets(unittest.TestCase):
     def test_connected_review_and_map_on_both_releases(self):
         import json
-        for stage in range(6):
-            timing, graphics, returning, results, recovery = (stage >= i for i in range(1, 6))
+        for stage in range(7):
+            timing, graphics, returning, results, recovery, library = (stage >= i for i in range(1, 7))
             cases = [(False, None), (False, "cache"), (True, None), (True, "missing"),
                                     (True, "bytes"), (True, "land"), (True, "cache")]
             if graphics:
@@ -350,6 +350,8 @@ class ConnectedAssets(unittest.TestCase):
                 cases.extend([(True, "nav"), (False, "salops"), (False, "help")])
             if recovery:
                 cases.extend([(False, "app"), (True, "app"), (True, "script"), (False, "script")])
+            if library:
+                cases.extend([(True, "program"), (True, "library"), (True, "board")])
             for promoted, fault in cases:
                 version = ("3.331" if promoted else "3.330") if timing else "3.330" if promoted else "3.328"
                 if graphics:
@@ -360,6 +362,8 @@ class ConnectedAssets(unittest.TestCase):
                     version = "3.334" if promoted else "3.333"
                 if recovery:
                     version = "3.335" if promoted else "3.334"
+                if library:
+                    version = "3.336" if promoted else "3.335"
                 assets = {"app.js": version, "board-alert.js": "3", "observation-alert.js": "3",
                           "observation-alert.css": "2", "discovery-manager.css": "boards2",
                           "discovery-manager.js": "boards6",
@@ -384,6 +388,14 @@ class ConnectedAssets(unittest.TestCase):
                                    "salcapa-contextual-guidance.js": ""})
                 if recovery:
                     assets["app.js"] = "cop-recovery1" if promoted != (fault == "app") else "quality2"
+                if library:
+                    assets["app.js"] = "library30" if promoted != (fault == "app") else "cop-recovery1"
+                    if promoted:
+                        assets.update({"programs.js": "1-org1", "programs.css": "1", "board-alert.js": "library30",
+                                       "discovery-manager.js": "library30", "discovery-manager.css": "library30"})
+                        if fault == "program": del assets["programs.js"]
+                        if fault == "library": assets["discovery-manager.js"] = "3.330"
+                        if fault == "board": assets["board-alert.js"] = "3"
                 if fault == "missing":
                     del assets["connected-review.js"]
                 if fault == "cache":
@@ -419,7 +431,7 @@ class ConnectedAssets(unittest.TestCase):
                         return b'id="privateDecisionCheck" id="decisionAfterReview"'
                     self.assertIn(status, (401, 404, 405))
 
-                with self.subTest(promoted=promoted, fault=fault, timing=timing, graphics=graphics, returning=returning, results=results, recovery=recovery), patch.object(switch, "RECOVERY_SWITCH", recovery), patch.object(switch, "RESULT_SWITCH", results), patch.object(switch, "RETURN_SWITCH", returning), patch.object(switch, "GRAPHICS_SWITCH", graphics), patch.object(switch, "TIMING_SWITCH", timing), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
+                with self.subTest(promoted=promoted, fault=fault, timing=timing, graphics=graphics, returning=returning, results=results, recovery=recovery, library=library), patch.object(switch, "LIBRARY_SWITCH", library), patch.object(switch, "RECOVERY_SWITCH", recovery), patch.object(switch, "RESULT_SWITCH", results), patch.object(switch, "RETURN_SWITCH", returning), patch.object(switch, "GRAPHICS_SWITCH", graphics), patch.object(switch, "TIMING_SWITCH", timing), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
                         patch.object(switch, "MAP_SWITCH", True), \
                         patch.object(switch, "TRIAGE_SWITCH", True), patch.object(switch, "public_reader", return_value=read), \
                         patch.object(Path, "read_bytes", return_value=b"expected"):
@@ -500,8 +512,8 @@ class RestrictedLandingAccess(unittest.TestCase):
                 design.check_access_controls({**env, **pinned})
         import json
         current = json.loads((Path(__file__).resolve().parents[1] / "deploy/azure/activations/application-dev.json").read_text())
-        self.assertEqual(current["source_commit"], switch.RECOVERY_SOURCE)
-        for sha in (switch.LANDING_SOURCE, switch.CONNECTED_SOURCE, switch.TIMING_SOURCE, switch.GRAPHICS_SOURCE, switch.RETURN_SOURCE, switch.RESULT_SOURCE, current["source_commit"]):
+        self.assertEqual(current["source_commit"], switch.LIBRARY_SOURCE)
+        for sha in (switch.LANDING_SOURCE, switch.CONNECTED_SOURCE, switch.TIMING_SOURCE, switch.GRAPHICS_SOURCE, switch.RETURN_SOURCE, switch.RESULT_SOURCE, switch.RECOVERY_SOURCE, current["source_commit"]):
             with self.subTest(source=sha), patch.dict(os.environ, SOURCE_COMMIT=sha), patch.object(
                     restricted, "controls", return_value=pinned):
                 allowed = {**env, **pinned}

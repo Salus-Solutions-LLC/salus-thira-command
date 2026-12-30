@@ -32,7 +32,9 @@ GRAPHICS_SOURCE = "0eca5abed3ec13da24afe01a8c2b759b7cedb407"
 RETURN_SOURCE = "f1f10889671081ce8bd6f6f09975030179a343ef"
 RESULT_SOURCE = "1077a56440ed6c4ef87dd9d6428c11c190ec0f90"
 RECOVERY_SOURCE = "eec63297bc2f2f91668d1608cbd2cf98c0508a6d"
-RECOVERY_SWITCH = os.environ.get("SOURCE_COMMIT") == RECOVERY_SOURCE
+LIBRARY_SOURCE = "609f9b3849ef6223371f44e9a0c136f7a12a6ce6"
+LIBRARY_SWITCH = os.environ.get("SOURCE_COMMIT") == LIBRARY_SOURCE
+RECOVERY_SWITCH = LIBRARY_SWITCH or os.environ.get("SOURCE_COMMIT") == RECOVERY_SOURCE
 RESULT_SWITCH = RECOVERY_SWITCH or os.environ.get("SOURCE_COMMIT") == RESULT_SOURCE
 RETURN_SWITCH = RESULT_SWITCH or os.environ.get("SOURCE_COMMIT") == RETURN_SOURCE
 GRAPHICS_SWITCH = RETURN_SWITCH or os.environ.get("SOURCE_COMMIT") == GRAPHICS_SOURCE
@@ -142,6 +144,14 @@ if RECOVERY_SWITCH:
     MARK = "recover335"
 
 
+if LIBRARY_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, LIBRARY_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "df232962c9b6a264ba0fdeba739da7ba06ff5cad33a1423d5f97e1c99dabb03a"
+    PRIOR = APP + "--recover33552651563355"
+    MARK = "library336"
+
+
 def identities():
     env = os.environ
     run = env["GITHUB_RUN_ID"]
@@ -226,6 +236,11 @@ def prior_evidence():
             (52537747560, "60cfe68d44416195a886ccad538857971d2044fe", "azure-application-deploy"),
             (52578984821, "52a00155247b63ef8a0d10976ad8b886ad91f4de", "azure-image-publish"),
         ])
+    if LIBRARY_SWITCH:
+        evidence.extend([
+            (52651563355, "3596052caf8a14a86d87da5a7b634b989dcf2f74", "azure-application-deploy"),
+            (52661965224, "c9f2be282ab1007d440664f4baa2359f21930a0f", "azure-image-publish"),
+        ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
         meta = json.loads(previous.command("gh", "api", url))
@@ -262,6 +277,8 @@ def snapshot(app, owner, image):
             expected_base = previous.REGISTRY + "6e3f801066cba68036ff2eef2bda2eb5749c5d964bc61d56652f7c787f7105cc"
         if RECOVERY_SWITCH:
             expected_base = previous.REGISTRY + "dd5b37831ae96606d2a28a3e7098717916a88b9e1ef10c7fcd443fc6a1c44213"
+        if LIBRARY_SWITCH:
+            expected_base = previous.REGISTRY + "380308f1f5b535171dd262d40dfb9f747f5be90f70f50061c1407a341d36045e"
         assert_ok(BASE == expected_base and image in (IMAGE, BASE))
         restricted.check(app["properties"], restricted.controls(), image)
     # Check the pinned scheduled feed worker and all 34 keys while changing only the web image.
@@ -301,7 +318,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3335-first-switch.json" if RECOVERY_SWITCH else "v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3336-first-switch.json" if LIBRARY_SWITCH else "v3335-first-switch.json" if RECOVERY_SWITCH else "v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -386,6 +403,8 @@ def public_checks(promoted):
         version = "3.334" if promoted else "3.333"
     if RECOVERY_SWITCH:
         version = "3.335" if promoted else "3.334"
+    if LIBRARY_SWITCH:
+        version = "3.336" if promoted else "3.335"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -444,6 +463,11 @@ def public_checks(promoted):
                     "The process diagram differs from the release.")
     if RECOVERY_SWITCH:
         assets["app.js"] = "cop-recovery1" if promoted else "quality2"
+    if LIBRARY_SWITCH:
+        assets["app.js"] = "library30" if promoted else "cop-recovery1"
+        if promoted:
+            assets.update({"programs.js": "1-org1", "programs.css": "1", "board-alert.js": "library30",
+                           "discovery-manager.js": "library30", "discovery-manager.css": "library30"})
     require(get("/?view=board-requests") == root, "Review destination differs from the dashboard.")
     get("/api/admin/discovery/board-requests/alert", 401)
     get("/api/admin/public-feeds", 401)
