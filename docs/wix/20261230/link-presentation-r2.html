@@ -9,9 +9,11 @@
   // Preserve focus rings and give links in running text a second, non-color cue.
   const rules = `
     @layer salusLinks {
-      :is(a[href],[role="link"],summary,button,[role="button"]),
-      :is(a[href],[role="link"],summary,button,[role="button"]) *,
-      :is(u,span):has(>a[href]:only-child){text-decoration:none!important}
+      :is(a,[role="link"],summary,button,[role="button"]),
+      :is(a,[role="link"],summary,button,[role="button"]) *,
+      :is(u,span):has(>a:only-child){text-decoration:none!important}
+      a[data-hook="HeaderDataHooks.ContinueShoppingButton"]{color:#174d71!important;font-weight:600!important}
+      a[data-hook="HeaderDataHooks.ContinueShoppingButton"]:hover{background-color:#eaf2f6}
       :is(p,li,td,dd,blockquote) a[href]:not([role="button"]),
       :is(p,li,td,dd,blockquote) a[href]:not([role="button"]) :is(span,em,u){font-weight:600!important}
       :is(p,li,td,dd,blockquote) a[href]:hover:not(:focus-visible),summary:hover:not(:focus-visible){background-color:rgba(122,165,190,.19)}

@@ -9,17 +9,17 @@ function checkVisual(){
      roots.push(e.shadowRoot)
      hosts.push(e.id||e.tagName)
    }
-   for(const a of r.querySelectorAll('a[href],[role="link"],summary,button,[role="button"]')){
+   for(const a of r.querySelectorAll('a,[role="link"],summary,button,[role="button"]')){
      if(!shown(a))continue
      const txt=(a.innerText||a.textContent||'').trim().replace(/\s+/g,' ')
      if(!txt)continue
-     if(a.matches('a[href],[role="link"]'))links++;else controls++
+     if(a.matches('a,[role="link"]'))links++;else controls++
      const s=getComputedStyle(a)
      const family=[a,...a.querySelectorAll('span,u,strong,b,em,i,p,h1,h2,h3,h4,small')].filter(n=>n.textContent.trim()&&n.getClientRects().length>0)
      const marks=family.some(n=>getComputedStyle(n).textDecorationLine.includes('underline'))
      const issuer=r.host?.id||r.host?.tagName||'site'
      if(marks)under.push([issuer,a.tagName,a.className?.toString()?.slice(0,32),txt.slice(0,35)])
-     if(a.matches('a[href],[role="link"]')&&s.borderBottomStyle==='solid'&&s.borderBottomColor!=='rgba(0, 0, 0, 0)'&&parseFloat(s.borderBottomWidth)>0&&s.borderTopStyle!=='solid')borders.push([issuer,txt.slice(0,32),s.borderBottomWidth])
+     if(a.matches('a,[role="link"]')&&s.borderBottomStyle==='solid'&&s.borderBottomColor!=='rgba(0, 0, 0, 0)'&&parseFloat(s.borderBottomWidth)>0&&s.borderTopStyle!=='solid')borders.push([issuer,txt.slice(0,32),s.borderBottomWidth])
      if(a.closest('p,li,td,dd,blockquote')&&a.getAttribute('role')!=='button'){
       within++
       if(parseFloat(s.fontWeight)>=600)labels++
@@ -62,11 +62,28 @@ async function one(b,spec){
    },text)
    if(!phone){
     j.interactions=[]
-    for(const selector of ['#ssRoute summary','.topnav a[href="/services"]','.tools a[href="/cart-page"]','.finder a','a[data-hire]','.sf a[href="/contact"]','.sf a[href^="tel:"]']){
+    // A native checkout page or modal can cover the Salus navigation.
+    // Check the topmost controls without clicking them or dismissing any dialog.
+    const layer=await p.evaluate(()=>{
+      const rt=document.querySelector('#ss31,#salus-public-site')?.shadowRoot
+      const btn=rt?.querySelector('button.more')
+      if(!btn)return ''
+      const r=btn.getBoundingClientRect()
+      const front=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)
+      if(front===rt.host||front===btn)return ''
+      if(front?.closest('[data-hook="CheckoutAppDataHook.root"]'))return 'checkout'
+      if(document.querySelector('[role="dialog"]:not([hidden])'))return 'dialog'
+      return ''
+    })
+    j.layer=layer
+    const native=layer==='checkout'?'[data-hook="HeaderDataHooks.ContinueShoppingButton"]':'[role="dialog"] a'
+    const selectors=layer?[native]:
+    ['#ssRoute summary','.topnav a[href="/services"]','.tools a[href="/cart-page"]','.finder a','a[data-hire]','.sf a[href="/contact"]','.sf a[href^="tel:"]']
+    for(const selector of selectors){
      const el=p.locator(selector+':visible').first()
      if(!await el.count())continue
-     await el.focus()
-     const focused=await el.evaluate(n=>n.getRootNode().activeElement===n&&getComputedStyle(n).outlineStyle!=='none')
+     if(!layer)await el.focus()
+     const focused=layer?null:await el.evaluate(n=>n.getRootNode().activeElement===n&&getComputedStyle(n).outlineStyle!=='none')
      await el.hover({timeout:3200})
      const u=await el.evaluate(n=>[n,...n.querySelectorAll('span,em,u,strong,b')].some(e=>getComputedStyle(e).textDecorationLine.includes('underline')))
      j.interactions.push([selector,focused,u])
@@ -75,7 +92,7 @@ async function one(b,spec){
    if(!baseline){
     assert.equal(j.screen.history.length,0,'Old menu appeared at startup')
     assert.equal(j.screen.select,0)
-    assert.equal(j.screen.under.length,0,'Underlined links')
+    assert.equal(j.screen.under.length,0,'Underlined links or controls')
     assert(!j.interactions?.some(x=>x[2]),'Underlined on hover')
     assert(j.screen.links>0&&j.screen.overflow<=1)
     if(pathname.startsWith('/services/'))assert(j.screen.returns.includes('/services'))
