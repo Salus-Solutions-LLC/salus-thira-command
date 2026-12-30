@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from salcapa_discovery import SCHEMA, NAMES
+from salcapa_flywheel import SCHEMA as WORK
 def initialize(conn):
     try:
         # SQLite does not implicitly begin a transaction for DDL.
@@ -11,6 +12,7 @@ def initialize(conn):
             conn.execute('BEGIN')
         conn.execute(SCHEMA)
         conn.execute(NAMES)
+        conn.execute(WORK)
         conn.commit()
     except Exception:
         conn.rollback()

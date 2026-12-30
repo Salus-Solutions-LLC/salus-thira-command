@@ -38,6 +38,7 @@ class Decision(BaseModel):
     member: str = Field(pattern="^" + UUID + "$")
     ticket: str = Field(pattern=r"^[0-9a-f]{48}$")
     decision: Literal["approve", "reject"]
+    all_topics: bool = False
     reason: str = Field(default="", max_length=1000)
 
 
@@ -115,17 +116,35 @@ def count(group, board):
     return n
 
 
+def _complete_pages(fetch, field, key):
+    """Reject truncated or shifting results before any membership operation."""
+    result = {}
+    total = None
+    deadline = time.monotonic() + 18
+    while time.monotonic() < deadline:
+        offset = len(result)
+        data = body(fetch({"limit": 100, "offset": offset}))
+        rows, meta = data[field], data["metadata"]
+        size = meta["total"]
+        if (not isinstance(rows, list) or type(size) is not int or size < 0
+                or total not in (None, size) or meta.get("tooManyToCount")
+                or meta.get("offset", 0) != offset or meta.get("count", len(rows)) != len(rows)
+                or len(rows) != min(100, size - offset)):
+            raise Unavailable()
+        total = size
+        for row in rows:
+            uid = row[key]
+            if not isinstance(uid, str) or not uid or uid in result:
+                raise Unavailable()
+            result[uid] = row
+        if len(result) == total:
+            return result
+    raise Unavailable()
+
+
 def inventory(wix):
-    data = body(wix.post(BASE + "/groups/v2/groups/query",
-                         json={"query": {"paging": {"limit": 100, "offset": 0}}}))
-    groups = data["groups"]
-    meta = data["metadata"]
-    if (not isinstance(groups, list) or type(meta["total"]) is not int
-            or len(groups) != meta["total"] or meta.get("tooManyToCount")
-            or meta.get("offset", 0) != 0 or meta.get("count", len(groups)) != len(groups)
-            or len({g["id"] for g in groups}) != len(groups)):
-        raise Unavailable()
-    return {g["id"]: g for g in groups}
+    return _complete_pages(lambda page: wix.post(BASE + "/groups/v2/groups/query",
+                           json={"query": {"paging": page}}), "groups", "id")
 
 
 def path(board):
@@ -204,13 +223,62 @@ def snapshot(wix, boards):
     return result
 
 
+def library_memberships(wix, member):
+    url = BASE + "/members/v2/members/" + member + "/memberships"
+    values = _complete_pages(lambda page: wix.get(url, params=page), "memberships", "groupId")
+    return {uid: row["status"] for uid, row in values.items()}
+
+
+def grant_topics(wix, member, boards, confirm, record):
+    """One reviewed request. No role changes, invitations on retry or implicit renewals."""
+    if not boards or "all-topics" in boards or len({b["id"] for b in boards.values()}) != len(boards):
+        raise Unavailable()
+    memberships = library_memberships(wix, member)
+    groups = inventory(wix)
+    # Verify the full allowlist before the first topic write.
+    for board in boards.values():
+        count(groups[board["id"]], board)
+    for topic, board in boards.items():
+        confirm()
+        gid = board["id"]
+        if gid in memberships:
+            continue
+        # Never override an existing decision, withdrawal, deletion or unresolved request.
+        state = current(wix, board).get(member)
+        if state is not None:
+            continue
+        confirm()
+        record(topic, "intent")
+        result = wix.post(BASE + "/members/v2/groups/" + gid + "/members",
+                          json={"memberIds":[member]})
+        if result.status_code not in (200, 201):
+            raise Unavailable()
+        record(topic, "submitted")
+    after = library_memberships(wix, member)
+    confirmed = [k for k,b in boards.items() if after.get(b["id"]) == "JOINED"]
+    missing = [k for k in boards if k not in confirmed]
+    for k in confirmed:
+        record(k, "joined")
+    return {"verified":len(confirmed), "unconfirmed":missing}
+
+
 def register_boards(core, authorized, catalog):
     ids = json.loads(Path(__file__).with_name("discovery_boards.json").read_text("utf-8"))
-    if len(ids) != 17 or len(set(ids.values())) != len(ids) or any(
+    approved = {key for key, topic in catalog.items()
+                if topic.get("organization") == "salus" and topic.get("board")}
+    if not ids or "all-topics" in ids or set(ids) != approved or len(set(ids.values())) != len(ids) or any(
             k not in catalog or not re.fullmatch(UUID, val) for k, val in ids.items()):
         raise ValueError("Invalid Discovery board mapping")
     boards = {k: dict(id=val, slug=catalog[k]["board"].split("/")[-2],
                       title=catalog[k]["content"]["title"]) for k, val in ids.items()}
+
+    # One private intake covers exactly the approved topic boards.
+    shared = os.getenv("SALUS_LIBRARY_SHARED_GROUP_ID", "")
+    if shared:
+        if not re.fullmatch(UUID, shared) or shared in ids.values():
+            raise ValueError("Invalid shared Discovery group")
+        boards["all-topics"] = dict(id=shared, slug="discovery-library-all-topics",
+                                   title="Discovery Library · Request for all topics")
 
     def access(req, response, write=False):
         response.headers.update(NO_STORE)
@@ -270,7 +338,7 @@ def register_boards(core, authorized, catalog):
         except Exception:
             checked = waiting = 0
         access(request, response, True)
-        return {"pending": waiting if checked else None, "checked": checked}
+        return {"pending": waiting if checked else None, "checked": checked, "expected": len(boards)}
 
     @core.app.post(PATH + "/sync")
     def sync(request: Request, response: Response):
@@ -308,7 +376,7 @@ def register_boards(core, authorized, catalog):
                         token = ticket(conn, ctx, item["topic"], digest, now) if write else None
                         rows.append({"member": mid, "ticket": token})
                     item["requests"] = rows
-                result = {"boards": items, "review": write, "checked": now}
+                result = {"boards": items, "expected": len(boards), "review": write, "checked": now}
                 if practice_recipient(ctx):
                     used = conn.execute("""SELECT 1 FROM discovery_board_review
                         WHERE tenant_id=? AND subject=?""", (ctx["tenant_id"], PRACTICE_SUBJECT)).fetchone()
@@ -333,6 +401,8 @@ def register_boards(core, authorized, catalog):
         reason = p.reason.strip()
         if (p.decision != "reject" and reason) or re.search(r"[<>\x00-\x09\x0b\x0c\x0e-\x1f\x7f]", reason):
             raise problem(400, "Use plain text only for a decline reason.")
+        if (p.topic == "all-topics") != p.all_topics:
+            raise problem(409, "Refresh and confirm the scope of the access request.")
         board = boards.get(p.topic)
         if not board:
             raise problem(404, "Unknown discussion board.")
@@ -377,7 +447,20 @@ def register_boards(core, authorized, catalog):
                     if done.rowcount != 1:
                         raise uncertain
                     record(conn, request, ctx, p, digest, expected)
-                    return {"status": expected, "topic": p.topic}
+                    response_data = {"status": expected, "topic": p.topic}
+                    if p.topic == "all-topics" and expected == "APPROVED":
+                        def confirm():
+                            access(request, response, True)
+                            if os.getenv("SALUS_LIBRARY_SHARED_GROUP_ID") != board["id"]:
+                                raise Unavailable()
+                        def receipt(topic, state):
+                            core.audit(conn, "LIBRARY_" + state.upper(), "discovery_board", None,
+                                       "topic=" + topic + " subject=" + digest, core.actor(request),
+                                       tenant_override=tid)
+                            conn.commit()
+                        response_data["coverage"] = grant_topics(
+                            wix, p.member, {k:boards[k] for k in ids}, confirm, receipt)
+                    return response_data
                 finally:
                     conn.close()
         except HTTPException:

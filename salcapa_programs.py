@@ -1,5 +1,6 @@
 """Staff program planning. Isolated from public publishing and external schedulers."""
 import hashlib
+import re as _subscription_re
 import json
 import os
 from salcapa_newsletter import Issue, render
@@ -72,6 +73,32 @@ class Change(BaseModel):
     target: str = Field(default="", max_length=24)
     data: Record | None = None
     evidence: str = Field(default="", max_length=240)
+
+
+def preference_page(tid, profile):
+    """Resolve a reviewed public entry point, never a recipient-specific URL."""
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError()
+        return dict(pairs)
+    try:
+        pages = json.loads(os.getenv("SALUS_NEWSLETTER_PAGES", "{}"), object_pairs_hook=unique)
+        if not isinstance(pages, dict):
+            return None
+        used = set()
+        for key, url in pages.items():
+            if not _subscription_re.fullmatch(r"[1-9][0-9]*:[a-f0-9]{24}", key):
+                return None
+            if not isinstance(url, str) or len(url) > 300 or not _subscription_re.fullmatch(
+                    r"https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}"
+                    r"(?:/[a-z0-9][a-z0-9_-]{0,63})+/?", url):
+                return None
+            if url.rstrip("/") in used:
+                return None
+            used.add(url.rstrip("/"))
+        return pages.get(f"{tid}:{profile}")
+    except (ValueError, RecursionError):
+        return None
 
 
 def identity(*parts):
@@ -235,15 +262,26 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
                 "Active": ["Paused", "Archived"], "Paused": ["Active","Archived"], "Archived": ["Paused"]}
             if target not in transitions[old["status"]]:
                 fail("Invalid stage change.")
+            page_ref = old.get("preference_ref", "")
+            if target in ("Inbox", "Review"):
+                page_ref = ""
             if target == "Approved" and old["category"] == "Newsletter":
                 if not old["issue"] or not old["planned"]:
                     fail("Complete the issue and publication date first.", 422)
-                render(old["title"], Issue.model_validate(old["issue"]), date.fromisoformat(old["planned"]))
+                page = preference_page(tid, old["profile"])
+                if not page:
+                    fail("Verify this organization's subscription page before approval.")
+                page_ref = identity(tid, old["profile"], page)
+                render(old["title"], Issue.model_validate(old["issue"]), date.fromisoformat(old["planned"]), preferences=page)
             if target == "Approved" and not all(old[k] for k in ("pitch","benefit","source","checked")):
                 fail("Add a pitch, benefit, reference and human review first.", 422)
             if target == "Delivered" and (len(change.evidence.strip()) < 5 or "@" in change.evidence
                                           or any(ord(c) < 32 for c in change.evidence)):
                 fail("Enter a delivery record reference without addresses.", 422)
+            if target == "Scheduled" and old["category"] == "Newsletter":
+                page = preference_page(tid, old["profile"])
+                if not page or page_ref != identity(tid, old["profile"], page):
+                    fail("Verify the subscription page and approve this edition again.")
             if target == "Scheduled" and not old["planned"]:
                 fail("Set the event date before scheduling.", 422)
             if target == "Archived" and old["kind"] == "profile" and any(
@@ -252,7 +290,7 @@ def update(core, tid, uid, actor, change, read=collect, slot="", now=None):
             if old["kind"] == "idea" and target not in ("Archived","Delivered") and rows[old["profile"]]["status"] == "Archived":
                 fail("Restore the profile first.")
             append(old["kind"], key, dict(Record.model_validate({k:old[k] for k in Record.model_fields}).model_dump(mode="json"),
-                                           status=target, delivery_evidence=(change.evidence.strip() if target=="Delivered"
+                                           status=target, preference_ref=page_ref, delivery_evidence=(change.evidence.strip() if target=="Delivered"
                                            else "" if target=="Inbox" else old.get("delivery_evidence","")), response="Unknown" if target=="Inbox" else old["response"],
                                            highlight="" if target=="Inbox" else old["highlight"], checked=False if target in ("Inbox","Review") else old["checked"]))
         else:
@@ -364,8 +402,11 @@ def register_programs(core):
             fail("Export from the signed-in workspace.", 403)
         if draft and row["status"] not in ("Approved","Scheduled"):
             fail("Approve this edition before exporting.", 409)
+        page = preference_page(ctx["tenant_id"], row["profile"])
+        if draft and (not page or row.get("preference_ref") != identity(ctx["tenant_id"], row["profile"], page)):
+            fail("Verify the subscription page and approve the newsletter again before export.")
         html, eml = render(row["title"], Issue.model_validate(row["issue"]),
-                           date.fromisoformat(row["planned"]) if row["planned"] else None)
+                           date.fromisoformat(row["planned"]) if row["planned"] else None, preferences=page)
         if draft:
             db = core.db()
             try:

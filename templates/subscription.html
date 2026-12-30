@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discovery Library | Access &amp; email preferences · Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#2c3943;font:16px/1.47 "Helvetica Neue",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #cfdee7}
+.nav,main{width:min(100% - 32px,900px);margin:auto}
+.nav,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.nav{padding:18px 0;color:#174e6c}.brand{font-size:22px;letter-spacing:-.55px}
+.kicker,small{font-size:13px;color:#41657e}.kicker{text-transform:uppercase;letter-spacing:1.4px;font-weight:600}
+main{padding:26px 0}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;color:#153d56;line-height:1.15}
+h1{font-size:clamp(32px,5vw,42px)}h2{font-size:25px;margin-bottom:7px}
+p{color:#465864;font-size:15px}button,input{font:inherit;accent-color:#184e6b}
+button{border:1px solid #296482;background:white;color:#174e6c;padding:10px 17px;border-radius:5px;cursor:pointer;min-height:45px}button:hover{background:#eef6fc}
+.primary{background:#184e6b;color:white;border-color:#184e6b}.primary:hover{background:#123a53}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd460f;outline-offset:3px}
+section{background:white;border:1px solid #c8dae4;border-radius:8px;margin-top:21px;overflow:hidden}
+article{padding:22px 26px;border-bottom:1px solid #d7e4eb}
+.tag{color:#214e64;background:#eaf4f7;padding:5px 12px;border-radius:18px;font-size:14px}
+.options{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}#match{color:#174e6c}#match:not(:empty){margin:12px 0}#frequency{max-width:100%}label[for=frequency]{flex-wrap:wrap;align-items:center;grid-column:1/-1}@media(max-width:680px){.options{grid-template-columns:1fr}}label{display:flex;align-items:flex-start;gap:11px;padding:9px 0;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;margin:2px 0 0;flex:none}label small{display:block;font-size:14px}
+details{border-top:1px solid #d7e4eb;margin-top:11px;padding-top:6px;color:#153d56}
+summary{padding:10px 0;cursor:pointer}#list{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:8px}#list label{font-size:15px;min-height:44px}
+#filter{width:100%;padding:10px;border:1px solid #85a6bc;border-radius:4px}#list [hidden],[hidden]{display:none!important}
+.foot{padding:17px 26px;background:#f9fcfd}.link{padding:0;border:0;text-decoration:underline;text-underline-offset:4px;background:transparent}
+#notice{color:#14533b;margin-top:12px}#demo{margin-top:17px;font-size:14px}.row p{max-width:540px}
+#preview{padding:7px 0 7px 12px;border-left:3px solid #c24e20}
+@media(max-width:680px){#list{grid-template-columns:1fr}.nav{gap:5px}main{padding:16px 0}article,.foot{padding:16px}.row,.foot{gap:10px}button:not(.link){width:100%}h2{font-size:23px}.foot{flex-direction:column-reverse}.brand{font-size:20px}.kicker{font-size:11px}}
+</style>
+<header><div class="nav"><span class="brand">Salus Solutions</span><span class="kicker">Discovery Library &nbsp; / &nbsp; Preview</span></div></header>
+<main><div class="row"><h1>Discovery Library</h1><button id="open" aria-controls="panel" aria-expanded="false">Access &amp; email preferences</button></div>
+<p id="intro" style="margin-top:18px">Request access to discussions or sign up for email updates. You can do either one separately.</p><section hidden id="panel" aria-label="Access and email preferences">
+<article><div class="row"><div><h2>Topics</h2><p>One request covers all topics. Each topic has its own discussion.</p></div>
+<button id="request">Request access to all topics</button><span class="tag" hidden id="pending">Request pending</span></div></article>
+<form id="signin" hidden style="padding:20px"><h2>Sign up or manage email updates</h2><label for="email">Your email address</label><input type="email" id="email" autocomplete="email" required maxlength="254" style="padding:10px;width:100%;margin-bottom:10px"><button type="submit" class="primary">Email me a private link</button><p>This link lets you choose or stop updates without a password. Requesting a link does not subscribe you.</p></form>
+<article id="settings"><h2>Email updates</h2><p>Choose any combination. All emails are optional.</p><p style="margin-top:8px"><small>Example verified address &nbsp;·&nbsp; reader@example.test</small></p>
+<div class="options">
+<label><input type="checkbox" id="newsletter"><span>Weekly newsletter<small>Highlights from across the organization.</small></span></label>
+<label><input type="checkbox" id="news"><span>News alerts<small>Time-sensitive news when approved for distribution.</small></span></label>
+<label><input type="checkbox" id="alerts"><span>Topic alerts<small>Important developments on topics you select, as they happen.</small></span></label>
+<label><input type="checkbox" id="materials"><span>New materials<small>Podcasts, white papers, after-action reports and other published resources on your topics.</small></span></label>
+<label for="frequency">New material updates <select id="frequency" style="font:inherit;background:white;border:1px solid #89a4b5;border-radius:4px;padding:6px"><option value="weekly">Weekly</option><option value="daily">Daily</option><option value="immediate">As published</option></select></label>
+</div>
+<details id="topics"><summary id="counter">Choose topics · 0 selected</summary>
+<input id="filter" type="search" aria-label="Find a topic" placeholder="Find a topic">
+<div id="list"></div><p id="empty" hidden>No matching topics. Try another search.</p></details>
+<p id="match" role="status"></p>
+<label><input type="checkbox" id="paused"><span>Pause all updates<small>Keep my choices until I resume.</small></span></label>
+</article>
+<div id="actions" class="foot"><button id="stop" class="link">Unsubscribe from all Salus updates</button><button class="primary" id="apply">Save email preferences</button></div>
+</section>
+<div role="status" id="notice"></div>
+<div id="demo"><p id="preview">Interactive preview only. Changes last until you reload. Nothing is sent or saved to an account.</p></div>
+</main>
