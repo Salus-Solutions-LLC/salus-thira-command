@@ -1,0 +1,46 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||window.top!==self)return
+let panel,frame,root
+const observer=new MutationObserver(queue)
+function queue(){if(!frame)frame=requestAnimationFrame(render)}
+function render(){
+ frame=0
+ const active=/^\/challenge-page\/?$/.test(location.pathname)&&!location.search&&!location.hash
+ const shell=active&&document.querySelector('#salus-public-site,#ss31')?.shadowRoot
+ if(root!==shell){
+  observer.disconnect()
+  if(shell)observer.observe(shell,{subtree:true,childList:true})
+  root=shell
+ }
+ const app=shell&&document.querySelector('main#PAGES_CONTAINER')
+ const denied=app?.offsetHeight&&!app.querySelector('h1,[role=heading],form,button,input,[role=dialog]')&&/you don['’]t have access to this page\. contact the site owner for more info\./i.test(app.innerText.replace(/\s+/g,' '))
+ const slot=denied&&shell.querySelector('#wix>.rail')
+ if(!slot||panel&&!slot.parentNode.contains(panel)){panel?.remove();panel=null}
+ if(!slot||panel)return
+ const make=(tag,t,style)=>{
+  const el=document.createElement(tag)
+  el.textContent=t
+  el.style.cssText=style
+  return el
+ }
+ panel=make('section','','padding-block:24px 8px;border-top:1px solid #d1e0e7;overflow-wrap:anywhere')
+ panel.className='inner'
+ panel.setAttribute('aria-labelledby','salusCourseHelpTitle')
+ const title=make('h1','Find your program','font:400 clamp(25px,4vw,34px)/1.2 "Segoe UI",Arial,sans-serif;color:#245b80;margin:0 0 12px')
+ title.id='salusCourseHelpTitle'
+ const body=make('p','Open your course from the list or use the link in your enrollment email. Sign in with the account you used to enroll.','font:18px/1.5 Georgia,serif;max-width:66ch;color:#1e242e;margin:0 0 8px')
+ const links=make('div','','display:flex;flex-wrap:wrap;gap:4px 24px')
+ for(const [label,url]of [['View courses','/courses'],['Ask about enrollment','/contact']]){
+  const link=make('a',label,'display:inline-flex;align-items:center;min-height:44px;font:400 17px/1.4 "Segoe UI",Arial,sans-serif;color:#174d71;text-decoration:underline;text-underline-offset:4px')
+  link.href=url
+  links.append(link)
+ }
+ panel.append(title,body,links)
+ slot.after(panel)
+}
+new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,characterData:true})
+for(const e of ['pageshow','popstate','load','hashchange','resize'])addEventListener(e,queue)
+queue()
+})()
+</script>
