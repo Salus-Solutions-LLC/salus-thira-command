@@ -18,7 +18,12 @@ async function check(page, name) {
       const values = selector => [...doc.querySelectorAll(selector)].map(node =>
         node.getAttribute('content') || node.getAttribute('href') || node.textContent)
       const meta = key => values('meta[name="' + key + '"],meta[property="' + key + '"]')
+      const services = [...doc.querySelectorAll('script[type="application/ld+json"]')]
+        .map(element => JSON.parse(element.textContent))
+        .flatMap(item => item['@graph'] || item)
+        .filter(item => item['@type'] === 'Service')
       return {
+        services,
         title: doc.title,
         description: meta('description'),
         ogTitle: meta('og:title'),
@@ -50,6 +55,17 @@ async function check(page, name) {
     }
   }, raw)
   for (const view of [result.source, result.rendered]) {
+    // The Wix listing already supplies this offer. A template must not add it a second time.
+    assert.equal(view.services.length, 1, 'Expected one assessment service')
+    const [service] = view.services
+    assert.equal(service.url, url)
+    assert.equal(service.offers.length, 1, 'Expected one assessment offer')
+    const [offer] = service.offers
+    assert.equal(offer['@type'], 'Offer')
+    assert.equal(offer.url, url)
+    assert.equal(offer.priceCurrency, 'USD')
+    assert.equal(Number(offer.price), 1495)
+    assert.match(offer.name, /Level 1A Assessment/)
     assert.equal(view.title, title)
     assert.deepEqual(view.canonical, [url])
     assert.deepEqual(view.robots, ['index'])
