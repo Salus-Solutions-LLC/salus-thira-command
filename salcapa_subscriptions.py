@@ -44,7 +44,6 @@ def page(name, topics, application, help_page, preview=False):
         html = re.sub(r"<p style=\"margin-top:8px\"><small>Example verified.*?</small></p>", "", html)
         html = re.sub(r'<div id="demo">.*?</div>', '<p><a href="'+escape(help_page)+'">Contact us for help</a></p>', html)
         html = html.replace("Salus Solutions", escape(name)).replace("all Salus updates", "all "+escape(name)+" updates")
-        html = html.replace("all 17 Salus topic boards", "all topic boards for this organization")
         if not application:
             html = html.replace("<article>", "<article hidden>", 1)
         if not topics:
@@ -60,7 +59,7 @@ def library_button(index, verified_pages):
     """Build the Wix index from reviewed public entry points. Retain the board link until ready."""
     if not verified_pages:
         return index
-    anchor = "link(bar,'Request access to all boards','/group/discovery-library-all-topics/about')"
+    anchor = "link(bar,'Request access to all topics','/group/discovery-library-all-topics/about')"
     show = "function show(){"
     if index.count(anchor) != 1 or index.count(show) != 1:
         raise ValueError("Reconcile the current Wix source before building")
@@ -75,7 +74,7 @@ const accessLink = """ + anchor + """
 function setAccess(name){
  const destination=Object.hasOwn(pagesByOrganization,name)&&pagesByOrganization[name]
  accessLink.hidden=!destination&&name!=='Salus'
- accessLink.textContent=destination?'Access & email preferences':'Request access to all boards'
+ accessLink.textContent=destination?'Access & email preferences':'Request access to all topics'
  accessLink.href=destination||'/group/discovery-library-all-topics/about'
 }
 setAccess(active?.organization||'Salus')"""

@@ -51,6 +51,9 @@ class SubscriptionTests(TestCase):
         self.assertEqual(r.status_code,200)
         self.assertIn("no-store",r.headers["Cache-Control"])
         self.assertIn("frame-ancestors 'none'",r.headers["Content-Security-Policy"])
+        self.assertIn("One request covers all topics.",r.text)
+        self.assertIn("Request access to all topics",r.text)
+        self.assertNotRegex(r.text, r"all [0-9]+ (?:boards|topics)")
         self.assertIn("Contact us for help",r.text)
         self.assertNotIn("reader@example.test",r.text)
         self.assertNotIn("__CONFIG__",r.text)
@@ -119,7 +122,7 @@ class SubscriptionTests(TestCase):
             create_portal(self.store,"Example",self.origin+"/other",None,self.origin+"/help",self.provider)
 
     def test_wix_button(self):
-        html = "link(bar,'Request access to all boards','/group/discovery-library-all-topics/about')\nfunction show(){}"
+        html = "link(bar,'Request access to all topics','/group/discovery-library-all-topics/about')\nfunction show(){}"
         self.assertEqual(library_button(html, {}), html)
         page = library_button(html, {"Salus":self.entry})
         self.assertIn("Access & email preferences", page)
