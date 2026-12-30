@@ -51,7 +51,7 @@ const rules=`
 .toc button{display:flex;justify-content:space-between;gap:14px;text-align:left;color:#244960;width:100%;border-bottom:1px solid #cedce4;padding:12px 0;font-size:16px}
 .toc button:after{content:'↓';color:#b24619}
 .toc button:last-child{border:0}
-.toc button:hover{text-decoration:underline}
+.toc button:hover{background:#e4f0f7}
 @container site (max-width:735px){.intro{display:flex;flex-direction:column;align-items:stretch;gap:24px}.intro .title{font-size:33px}.intro .heroPic{height:57cqw;min-height:145px}.intro .primary{font-size:14px;padding:11px 13px}.intro .lead{font-size:18px}.toc{padding:8px 14px}.toc button{font-size:15px}.trail{gap:0;padding:9px 0 6px}.trail .over{margin:0;font-size:10px}.tools{font-size:13px;gap:13px}.menuLinks{gap:8px}.brand img{max-width:58cqw}.more{gap:4px}.more svg{width:17px}}
 `;
 const hubs={
@@ -148,7 +148,7 @@ if(Array.isArray(parent)&&path!==parent[1]){
 const link=el('a','','← '+parent[0]);link.href=parent[1];index.append(link)
 }else if(!info&&label==='Industries'){
 const a=el('a','','← All industries');a.href='/industries';index.append(a)
-}else if(!info&&label==='Operations'){
+}else if(!info&&label==='Operations'&&path!=='/salops'){
 const a=el('a','','← SalOPS™');a.href='/salops';index.append(a)
 }
 if(index.children.length)wix.append(index);

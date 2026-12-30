@@ -95,6 +95,7 @@ async function one(b,spec){
     assert.equal(j.screen.under.length,0,'Underlined links or controls')
     assert(!j.interactions?.some(x=>x[2]),'Underlined on hover')
     assert(j.screen.links>0&&j.screen.overflow<=1)
+    assert(!j.screen.returns.includes(pathname),'Return link targets this page')
     if(pathname.startsWith('/services/'))assert(j.screen.returns.includes('/services'))
    }
    if(flag('exercise')){
@@ -120,6 +121,7 @@ async function one(b,spec){
      let target
      if(pathname.startsWith('/services/'))target='/services'
      if(pathname==='/hospitality-events')target='/industries'
+     if(pathname.startsWith('/salops-'))target='/salops'
      if(pathname==='/services'){
        const all=p.locator('.ssPick>summary:visible').filter({hasText:/Browse all .* services by name/}).first()
        if(!await all.evaluate(x=>x.closest('details').open))await activate(all)
@@ -144,7 +146,7 @@ async function one(b,spec){
  finally{if(output)fs.appendFileSync(output,JSON.stringify(j)+'\n');console.log(spec,j.ok?'pass':j.error,j.screen?.links,j.screen?.under.length,j.screen?.history.length);await p.close()}
  return j
 }
-if(!cases.length)cases.push(...['/services','/services/armed-security','/hospitality-events'].flatMap(s=>[s+'@390',s+'@1366']))
+if(!cases.length)cases.push(...['/services','/services/armed-security','/hospitality-events','/salops','/salops-incident-and-crisis-support'].flatMap(s=>[s+'@390',s+'@1366']))
 ;(async()=>{const b=await chromium.launch({executablePath:process.env.SALUS_TEST_CHROME,args:['--mute-audio']})
  try{for(let i=0;i<cases.length;i+=2){const list=await Promise.all(cases.slice(i,i+2).map(c=>one(b,c)));if(list.some(x=>!x.ok))process.exitCode=1;if(list.some(x=>[429,503].includes(x.status)))break}}
  finally{await b.close()}
