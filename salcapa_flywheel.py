@@ -30,6 +30,12 @@ ORG = {
     "infragard": "InfraGard. Address infrastructure resilience using public information only.",
 }
 WORK = {
+    "intro":"Introduce the topic, separate an urgent alert from background, identify uncertainty and pose one decision question.",
+    "interview":"Draft a one-expert podcast outline. Probe assumptions and flag claims for independent checking.",
+    "paper":"Prepare a white paper outline. Plan two evidence passes, contrary evidence and a defensible operational test.",
+    "board":"Draft a focused discussion prompt about the paper. Invite dissent and practical examples without personal data.",
+    "panel":"Plan a multi-expert panel podcast. Test the paper against discussion objections, practical limits and disagreement.",
+    "after_action":"Draft an after-action report framework with expected and observed results, corrections, owners, due dates, verification and the next question.",
     "brief": "Draft a decision brief grounded in the topic and a practical test.",
     "conversation": "Draft a discussion guide. Test the case for continuing and invite dissent.",
     "format": "Compare optional treatments and recommend at most one, including no deep dive.",
@@ -103,12 +109,15 @@ def require(condition, message="This work is unavailable.", code=403):
 
 def destinations(tid, q, scope):
     # Private evidence, individual fields and decisions never go to a public destination.
-    if q.field != "step" or q.step not in {"brief", "conversation", "perspectives", "podcast"}:
+    if q.field != "step" or q.step not in {"brief", "conversation", "perspectives", "podcast", "intro", "interview", "paper", "board", "panel", "after_action"}:
         return {"staff": "Private Flywheel record"}
     plan = {"library": "Discovery Library"}
+    if q.step == "board":
+        return {"discussion":"This topic’s private board"}
     # Trusted staging manifest, keyed by the exact reviewed topic and turn.
     config = os.getenv(f"SALUS_FLY_VIDEO_{tid}_{digest(scope).upper()}")
     if config:
+        require(q.step in {"interview", "panel", "podcast"})
         video = json.loads(config)
         require(set(video) == {"channel", "sha256", "title", "description", "privacy", "madeForKids", "synthetic"})
         require(re.fullmatch(r"UC[\w-]{22}", video["channel"]) and

@@ -107,13 +107,14 @@ window.SalusDiscovery = (function(){
           <fieldset class="dlChecks"><legend>Before review</legend>${[["rights","Rights and sources verified"],["accessible","Captions and accessible alternatives checked"],["privacy","Public content and privacy reviewed"]].map(([k,v])=>`<label><input name="${k}" type="checkbox" ${t[k]?"checked":""}> ${v}</label>`).join("")}</fieldset>`}
         <div class="dlLine dlSave"><button type="submit" class="dlPrimary">${newIdea?"Save suggestion":"Save draft"}</button>${button("cancel","Cancel")}</div></form>`;
     }
-    const stageName={brief:"Audience and decision",conversation:"Evidence for a deeper look",format:"One optional format",
+    const stageName={intro:"Topic introduction or alert",interview:"Podcast with one subject matter expert",
+      paper:"White paper",board:"Topic board discussion",panel:"Expert panel podcast",after_action:"After-action report",brief:"Audience and decision",conversation:"Evidence for a deeper look",format:"One optional format",
       podcast:"Podcast review",perspectives:"Other perspectives",research:"Check the evidence",service:"Voluntary next step",
       lessons:"Results and contrary evidence",next:"Evidence for another turn"};
     function wheel(){
       const {review}=campaign;
-      const stagesByStep=[["brief"],["conversation"],["format","podcast"],["perspectives","research"],["service"],["lessons"],["next"]];
-      const labels=["Identify the question","Discuss the topic","Choose a format","Check perspectives and evidence","Consider a service or product","Record results and lessons","Choose the next question"];
+      const stagesByStep=review.sequence==="editorial"?Object.keys(campaign.steps).map(k=>[k]):[["brief"],["conversation"],["format","podcast"],["perspectives","research"],["service"],["lessons"],["next"]];
+      const labels=review.sequence==="editorial"?campaign.views.Flywheel:["Identify the question","Discuss the topic","Choose a format","Check perspectives and evidence","Consider a service or product","Record results and lessons","Choose the next question"];
       const current=stagesByStep.findIndex(keys=>keys.includes(review.step)),count=labels.length;
       const size=100/count;
       const arcs=labels.map((label,i)=>`<circle cx="60" cy="60" r="49" pathLength="100" fill="none"
@@ -131,9 +132,9 @@ window.SalusDiscovery = (function(){
     }
     function privateNotes(review,title){
       const notes=Object.entries(review.notes).map(([step,fields])=>{
-        const saved=step==="lessons"?{...fields,...review.outcome_counts}:fields;
+        const saved=["lessons","after_action"].includes(step)?{...fields,...review.outcome_counts}:fields;
         const answers=Object.entries(saved).filter(([,answer])=>answer).map(([key,answer])=>
-          `<dt>${esc(campaign.steps[step][2][key])}</dt><dd>${esc(answer)}</dd>`).join("");
+          `<dt>${esc(campaign.steps[step]?.[2]?.[key]||campaign.prior_labels?.[step]?.[key]||key)}</dt><dd>${esc(answer)}</dd>`).join("");
         return answers?`<h3>${esc(stageName[step])}</h3><dl>${answers}</dl>`:"";
       }).join("");
       return notes?`<details><summary>${esc(title)}</summary>${notes}</details>`:"";
@@ -180,7 +181,7 @@ window.SalusDiscovery = (function(){
         put("p",[organizations.get(q.organization),row.content.title,stageName[q.step],key==="step"?"Full step":campaign.steps[q.step][2][key]].join(" · "));
         if(result.content)put("p",result.content).style.whiteSpace="pre-wrap";
         const plan=result.route;
-        put("p","Destination · "+(plan.staff||plan.library));
+        put("p","Destination · "+(plan.staff||plan.library||plan.discussion));
         if(plan.youtube)put("p",["YouTube",plan.youtube.channel,plan.youtube.privacy,plan.youtube.title,plan.youtube.description,
           plan.youtube.sha256,plan.youtube.madeForKids?"Made for kids":"General audience",plan.youtube.synthetic?"Synthetic media":"No synthetic media declared"].join(" · "));
         if(result.state==="draft"&&op==="read"&&result.owner){
@@ -194,7 +195,7 @@ window.SalusDiscovery = (function(){
     }
     function campaignPanel(){
       const {review,steps,options,prior}=campaign;
-      const step=review.step,answers={...review.notes[step],...(review.step==="lessons"?review.outcome_counts:{})};
+      const step=review.step,answers={...review.notes[step],...(["lessons","after_action"].includes(review.step)?review.outcome_counts:{})};
       const inputs=Object.entries(steps[step][2]).map(([key,label])=>{
         const value=answers[key]||"";
         if(["comprehension_count","voluntary_count"].includes(key))return field(key,label,value,24);
@@ -208,9 +209,9 @@ window.SalusDiscovery = (function(){
         :`<fieldset><legend>${esc(stageName[step])}</legend>
           ${["conversation","next"].includes(step)?"<p>Give evidence for all five reasons. Park the topic if any reason is missing.</p>":""}
           ${step==="format"?"<p>A podcast uses the single deeper treatment. You can also choose no deep dive.</p>":""}
-          ${step==="lessons"?"<p>For the optional counts, enter a numerator / denominator or Unmeasured. Use only totals supplied for review. Keep responses and identities out of the Flywheel.</p>":""}
+          ${["lessons","after_action"].includes(step)?"<p>For the optional counts, enter a numerator / denominator or Unmeasured. Use only totals supplied for review. Keep responses and identities out of the Flywheel.</p>":""}
           ${campaign.work_enabled?'<p class="dlFine">'+esc(organizations.get(row.organization))+' · ChatGPT uses the public topic. Your private notes stay here. Only a reviewed step can go to the library.</p>':""}
-          ${workActions("step",stageName[step])}${inputs}</fieldset><div class="dlLine">${action("save","Save progress")}${action("advance",step==="next"?"Complete this turn":"Advance review",true)}</div>
+          ${workActions("step",stageName[step])}${inputs}</fieldset><div class="dlLine">${action("save","Save progress")}${action("advance",["next","after_action"].includes(step)?"Complete this turn":"Advance review",true)}</div>
           <details><summary>Park this topic</summary>${field("parkReason","Reason for pausing", "",260)}${action("park","Save and park")}</details>`;
       return `<form id="dl-campaign" class="dlCampaign">
         <div class="dlLine"><small>${esc(organizations.get(row.organization)||"Unassigned")} · Turn ${review.turn} · ${row.revision?"Revision "+row.revision:"Original topic"}</small>${button("cancel","Back to topic")}</div>

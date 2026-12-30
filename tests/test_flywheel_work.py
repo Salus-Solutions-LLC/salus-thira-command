@@ -85,10 +85,10 @@ class TestWork(unittest.TestCase):
         self.model.assert_called_once()
 
     def test_all_prompts(self):
-        self.assertEqual(set(work.WORK),set(library.CAMPAIGN_STEPS))
+        self.assertEqual(set(work.WORK),set(library.CAMPAIGN_STEPS) | set(library.EDITORIAL_STEPS))
         prompts=set()
         for org in work.ORG:
-            for step,(_,_,labels) in library.CAMPAIGN_STEPS.items():
+            for step,(_,_,labels) in {**library.CAMPAIGN_STEPS,**library.EDITORIAL_STEPS}.items():
                 for field in ["step",*labels]:
                     q=work.Draft(**{**self.q,"organization":org,"step":step,"field":field})
                     text=work.prompt(q,dict(title="Sample",summary="",question="",category="Example"),labels)
@@ -98,3 +98,10 @@ class TestWork(unittest.TestCase):
                         self.assertIn(labels[field],text)
                     self.assertNotIn(text,prompts)
                     prompts.add(text)
+
+    def test_new_editorial_work(self):
+        with patch.dict(os.environ, {"SALUS_FLYWHEEL_EDITORIAL":"1"}):
+            self.send("run", 409, step="brief")
+            draft = self.send("run", step="intro")
+            self.assertIn("library", draft["route"])
+            self.assertIn(work.WORK["intro"], self.model.call_args.args[-1])

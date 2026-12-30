@@ -80,3 +80,26 @@ class Delivery(TestCase):
         with self.assertRaises(Unconfirmed):
             self.release()
         self.assertEqual(self.conn.execute("SELECT state FROM discovery_work").fetchone()[0],"uncertain")
+
+    def board_plan(self, plan):
+        scope = json.dumps([5, "salus", "sample", 0, 1, "board", "step", "source"])
+        version = digest([scope, "Example", plan])
+        self.conn.execute("UPDATE discovery_work SET scope=?,fingerprint=?,route=?", (scope, version, json.dumps(plan)))
+        self.conn.commit()
+        return scope, version
+
+    def test_board_only(self):
+        scope, version = self.board_plan({"discussion":"This topic's private board"})
+        post = Mock(return_value="post")
+        verify = Mock(return_value=True)
+        deliver(self.conn, 5, scope, lambda *a: True, self.publish, self.verify, post_board=post, verify_board=verify)
+        post.assert_called_once_with(json.loads(scope), "Example", version)
+        verify.assert_called_once_with(json.loads(scope), "post", version, "Example")
+        self.publish.assert_not_called()
+        self.client.post.assert_not_called()
+
+    def test_board_cannot_go_to_library(self):
+        scope, _ = self.board_plan({"library":"Discovery Library"})
+        with self.assertRaises(Unconfirmed):
+            deliver(self.conn, 5, scope, lambda *a: True, self.publish, self.verify)
+        self.publish.assert_not_called()

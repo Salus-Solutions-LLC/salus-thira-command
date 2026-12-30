@@ -63,7 +63,7 @@ def verify_video(client, details, video):
     return "https://www.youtube.com/watch?v=" + video
 
 
-def deliver(conn, tenant, scope, authorize, publish_library, verify_library, video_source=None):
+def deliver(conn, tenant, scope, authorize, publish_library, verify_library, video_source=None, post_board=None, verify_board=None):
     """Claim once. The protected runner must recheck the assignment, current revision and destination."""
     from salcapa_flywheel import digest
     row = conn.execute("SELECT * FROM discovery_work WHERE tenant_id=? AND scope=?",
@@ -72,9 +72,12 @@ def deliver(conn, tenant, scope, authorize, publish_library, verify_library, vid
     bound = json.loads(scope)
     plan = json.loads(row["route"])
     version = row["fingerprint"]
-    check(bound[0] == tenant and bound[6] == "step" and "library" in plan)
+    check(bound[0] == tenant and bound[6] == "step" and ("library" in plan or "discussion" in plan))
     check(version == digest([scope, row["content"], plan]))
-    check(callable(publish_library) and callable(verify_library))
+    if bound[5] == "board" or "discussion" in plan:
+        check(bound[5] == "board" and set(plan) == {"discussion"} and callable(post_board) and callable(verify_board))
+    else:
+        check(callable(publish_library) and callable(verify_library))
     if "youtube" in plan:
         check(callable(video_source))
 
@@ -107,6 +110,12 @@ def deliver(conn, tenant, scope, authorize, publish_library, verify_library, vid
                 save("sending")
                 receipt["youtube"] = verify_video(client, plan["youtube"], video)
         fresh()
+        if "discussion" in plan:
+            post_id = post_board(bound, row["content"], version)
+            check(verify_board(bound, post_id, version, row["content"]) is True)
+            receipt["discussion"] = post_id
+            save("published")
+            return
         url = publish_library(bound, row["content"], receipt.get("youtube"), version)
         check(urlsplit(url).scheme == "https" and urlsplit(url).netloc == "www.salus.solutions"
               and urlsplit(url).path == "/discoverylibrary-old")
