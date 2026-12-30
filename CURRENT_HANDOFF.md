@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Common Operating Picture web activation
+
+Verify v3.335 source eec63297bc2f2f91668d1608cbd2cf98c0508a6d from image workflow 52578984821 with digest sha256:380308f1f5b535171dd262d40dfb9f747f5be90f70f50061c1407a341d36045e. The app must use cop-recovery1 and retain connected review 3.334. Preserve v3.334 for rollback and verify the prior script quality2 on rollback. Keep the collector separate, one existing customer assignment, restricted intake, closed checkout and administrator checks. Do not change any permissions.
+
+Test the staff Common Operating Picture after deployment. Confirm the loading message clears, locations and the accessible list agree and delayed reads cannot replace a later view. Test keyboard recovery with fictional data separately. A readiness response alone cannot close the incident. Carry the original independent knowledge review and genuine order checks forward.
+
 ## 29 December 2026 UTC | Windows integration test timing
 
 Two separate Windows runs of the source record exceeded the 45-second child process allowance in different local database scenarios. The first ran the independent agreement review and the second ran the quote and acceptance exercise. Both scenarios and the single-operator case passed in isolation on the unchanged source. These checks use fictional records.
