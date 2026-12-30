@@ -1,0 +1,37 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||window.top!==self)return
+const before='In the meantime, you can choose a different category to continue shopping.'
+const after='Use “Explore services” above to find the service you need. On its page, select “Ready to hire.”'
+let f,h,x,n=0
+function run(){
+ f=0
+ if(!x&&!location.pathname.startsWith('/category-page'))return
+ const root=document.querySelector('#ss31,#salus-public-site')?.shadowRoot
+ if(!root&&n++<90)check()
+ if(h!==root){
+  watch.disconnect()
+  if(root)watch.observe(root,{childList:true,subtree:true})
+  h=root
+ }
+ const a=root?.querySelector('.ssPath a[href="/services"]')
+ const q=k=>document.querySelector('main [data-hook="'+k+'"]')
+ const p=q('EmptyCategoryDataHook.Body')
+ x=false
+ if(!p||p.children.length)return
+ const ok=/^\/category-page\/?$/.test(location.pathname)&&!location.search&&
+ q('HeroDataHook.CategoryName')?.textContent.trim()==='All Products'&&
+ q('EmptyCategoryDataHook.Title')?.textContent.trim()==='No products here yet...'&&
+ a?.offsetHeight&&a.textContent.trim()==='Explore services →'
+ const t=p.textContent.trim()
+ if(ok&&t===before)p.textContent=after
+ x=ok
+ if(!ok&&t===after)p.textContent=before
+}
+function check(){if(!f)f=requestAnimationFrame(run)}
+const watch=new MutationObserver(check)
+new MutationObserver(check).observe(document.body,{childList:true,subtree:true})
+for(const e of ['load','pageshow','popstate','resize'])addEventListener(e,check)
+check()
+})()
+</script>
