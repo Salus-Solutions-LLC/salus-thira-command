@@ -11,7 +11,3 @@ tests/test_private_source_hold_snapshot.py text eol=lf
 .github/workflows/salus-source-hold-snapshot-20261128.yml text eol=lf
 infra/azure/source-hold-snapshot-job.bicep text eol=lf
 deploy/azure/activations/source-hold-snapshot-20261128.json text eol=lf
-
-# Keep the immutable archive and reconstruction manifest byte-exact.
-source_archives/v3.43/manifest.json text eol=lf
-source_archives/v3.43/snapshot.json text eol=lf
