@@ -1,30 +1,30 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 29 December 2026 10:17 CST
-current_frozen_release: v3.334
-current_frozen_commit: 1077a56440ed6c4ef87dd9d6428c11c190ec0f90
+last_verified_at: 29 December 2026 19:38 CST
+current_frozen_release: v3.335
+current_frozen_commit: eec63297bc2f2f91668d1608cbd2cf98c0508a6d
 active_development_branch: development/salcapa-platform
-current_development_head: f5dd06b19f90050f28b08bb6f7f9834dc50a9b29
+current_development_head: e46f4bf57b930d9efa59e034e460c6a0bcf1b45d
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3335_cop_load_recovery
-last_completed_increment: v3334_connected_review_results
-candidate_release: v3.335
+active_increment: v3336_library_programs
+last_completed_increment: v3335_cop_load_recovery
+candidate_release: v3.336
 validation_pr: pending
-validation_branch: candidate/cop-load-recovery-29dec
-validation_base: release/v3.334
+validation_branch: candidate/library-six-stage-30dec
+validation_base: release/v3.335
 validation_head: pending
 validation_gate_state: local_verified_github_pending
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: rejected_reads_can_leave_the_cop_without_a_terminal_state
+root_cause: separate_program_and_library_workflows
 repair_head: none
-repair_summary: bound_reads_offer_manual_retry_and_reject_stale_responses
-genuine_blockers: source_validation_current_costs_and_deployment_checks_pending
+repair_summary: scoped_editorial_review_and_verified_subscription_controls
+genuine_blockers: release_checks_and_independent_live_verification_pending
 next_authorized_step: verify_release_comparison_without_merging_into_the_frozen_baseline
-deployed_demo_release: v3.334
-deployed_demo_state: v3334_web_serving_member_journey_pending
+deployed_demo_release: v3.335
+deployed_demo_state: v3335_web_serving_member_journey_pending
 ---
 
 

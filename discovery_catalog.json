@@ -1,5 +1,6 @@
 [
   {
+    "organization": "salus",
     "key": "terminal-evacuation",
     "board": "https://www.salus.solutions/group/unplanned-terminal-evacuations/about",
     "id": "185b7ce8-f9fd-4e5f-85b5-09ea73a15b0e",
@@ -60,6 +61,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "insider-threats",
     "board": "https://www.salus.solutions/group/insider-threats-at-airports/about",
     "id": "e00407a9-1fd7-47d4-8eac-6a3087fdc5d0",
@@ -92,6 +94,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "executive-protection",
     "board": "https://www.salus.solutions/group/diplomatic-and-executive-protection/about",
     "id": "79ba2c61-43fd-4a69-8470-70380bdea90d",
@@ -103,6 +106,7 @@
     "docs": []
   },
   {
+    "organization": "salus",
     "key": "salthira",
     "board": "https://www.salus.solutions/group/salthira-and-risk-priorities/about",
     "id": "0716d01b-851d-46fe-be55-9ce4bb73843b",
@@ -114,6 +118,7 @@
     "docs": []
   },
   {
+    "organization": "salus",
     "key": "airport-recovery",
     "board": "https://www.salus.solutions/group/airport-violence-and-recovery/about",
     "id": "2a77a24b-e80c-4ebf-a557-2da22dff51df",
@@ -125,6 +130,7 @@
     "docs": []
   },
   {
+    "organization": "salus",
     "key": "salus-solutions",
     "board": "https://www.salus.solutions/group/meet-salus-solutions/about",
     "id": "a900aedf-b0f0-4355-aa1b-d07faed7b462",
@@ -136,6 +142,7 @@
     "docs": []
   },
   {
+    "organization": "salus",
     "key": "cyber-enabled-cargo-theft",
     "board": "https://www.salus.solutions/group/cyber-enabled-cargo-theft/about",
     "category": "Cargo security",
@@ -151,6 +158,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "emergency-readiness-across-jurisdictions",
     "board": "https://www.salus.solutions/group/emergency-readiness-across-jurisdictions/about",
     "category": "Emergency readiness",
@@ -166,6 +174,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "independent-assurance-for-texas-school-safety",
     "board": "https://www.salus.solutions/group/independent-assurance-for-texas-school-safety/about",
     "category": "School safety",
@@ -181,6 +190,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "medical-clinics-protecting-care-and-continuity",
     "board": "https://www.salus.solutions/group/medical-clinics-protecting-care-and-continuity/about",
     "category": "Healthcare",
@@ -196,6 +206,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "venue-safety-and-operational-readiness",
     "board": "https://www.salus.solutions/group/venue-safety-and-operational-readiness/about",
     "category": "Venue safety",
@@ -211,6 +222,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "cyber-physical-operational-technology",
     "board": "https://www.salus.solutions/group/cyber-physical-operational-technology/about",
     "category": "Operational technology",
@@ -226,6 +238,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "family-caregivers",
     "board": "https://www.salus.solutions/group/family-caregivers/about",
     "category": "Caregiving",
@@ -241,6 +254,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "los-angeles-wildfires-independent-assessment",
     "board": "https://www.salus.solutions/group/los-angeles-wildfires-independent-assessment/about",
     "category": "Wildfire",
@@ -256,6 +270,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "meeting-professionals-industry-risk",
     "board": "https://www.salus.solutions/group/meeting-professionals-industry-risk/about",
     "category": "Event risk",
@@ -271,6 +286,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "synthetic-identity-and-trusted-authority",
     "board": "https://www.salus.solutions/group/synthetic-identity-and-trusted-authority/about",
     "category": "Identity assurance",
@@ -286,6 +302,7 @@
     ]
   },
   {
+    "organization": "salus",
     "key": "texas-flood-of-2025-independent-assessment",
     "board": "https://www.salus.solutions/group/texas-flood-of-2025-independent-assessment/about",
     "category": "Flood response",

@@ -1,0 +1,12 @@
+.pgm{max-width:1080px;margin:auto;color:#18334a;background:#f6f9fb;padding:clamp(12px,2vw,26px);border-radius:12px;overflow-wrap:anywhere}
+.pgm .pg-bar,.pgm .pg-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.pgm .pg-head>div{flex:1 1 300px}.pgm strong{font-size:1.45rem}.pgm p,.pgm h3{margin:7px 0;color:inherit}
+.pgm article,.pgm form{border:1px solid #cfdae4;background:white;border-radius:9px;padding:16px;margin:12px 0}
+.pgm small{font-size:.9rem;font-weight:bold;color:#126056}
+.pgm button{background:white;color:#123f60;border:1px solid #87a5bb;padding:9px 14px;border-radius:6px;cursor:pointer;min-height:40px}
+.pgm button:hover,.pgm button[aria-pressed],.pgm button[type=submit],.pgm button[data-act=newIdea]{color:white;background:#114964}
+.pgm label{display:block;min-width:0;max-width:100%;font-weight:600;margin:8px 0}
+.pgm input:not([type=checkbox]),.pgm select,.pgm textarea{display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid #8faab9;border-radius:5px;background:white;color:#153349;font:inherit;font-weight:400}
+.pgm textarea{min-height:78px}.pgm input[type=checkbox]{width:auto;margin-right:8px}
+.pgm .pg-notice{background:#e2f0f3;padding:12px;border-left:4px solid #176673}.pgm [role=alert]{color:#9b261a}
+.pgm fieldset{min-width:0}.pgm :focus-visible{outline:3px solid #bd6800;outline-offset:2px}
