@@ -98,8 +98,13 @@
 @media(max-width:780px){.dlOrgs [role=group]{grid-template-columns:repeat(2,minmax(0,1fr))}.dlDesk .dlOrgs button{font-size:16px;padding:8px 3px}}
 
 .dlWork{margin:6px 0 18px;overflow-wrap:anywhere;color:#303940}
-.dlWork>.dlLine{display:flex;gap:6px;flex-wrap:wrap}
-.dlWork>.dlLine button{font-weight:400;min-height:44px;white-space:normal;padding:7px 10px}
+.dlWorkActions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 18px;margin-top:14px}
+.dlWorkActions output{display:grid;gap:4px;flex:1 1 195px;min-width:0;padding:6px 0 6px 12px;border-inline-start:3px solid #b1461b;color:#1e242e;font:16px/1.45 var(--dl-ui);overflow-wrap:anywhere}
+.dlWorkActions output strong{font-size:14px;font-weight:600;color:#184e6b}
+.dlWorkActions>.dlLine{flex:2 1 360px;min-width:0;display:flex;gap:8px;flex-wrap:wrap}
+.dlWorkActions>.dlLine>*{max-width:100%;min-width:0}
+.dlWorkActions>.dlLine button{font-weight:400;min-height:44px;white-space:normal;padding:7px 10px}
+.dlWork #dl-work-target:focus-visible{outline:3px solid #a64117;outline-offset:3px}
 .dlWorkStatus:not(:empty){margin-top:8px;border-left:3px solid #205570;background:#f1f6fa;padding:12px}
 .dlWorkStatus input[type=checkbox]{width:auto}
 
