@@ -1,0 +1,230 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const copy='p,li,dd,td,blockquote,figcaption,.lead,.summary,.description,.body-copy,.situation li>div,.routes div,.feature>div>div,#review,.intro .text,.dlIntro,[data-hook="description"],[data-hook="service-description"]'
+const skip='footer,#SITE_FOOTER,#SITE_FOOTER_WRAPPER,header,nav,aside[role=navigation],h1,h2,h3,h4,h5,h6,[role=heading],[role=navigation],[role=contentinfo],a,button,[role=button],[role=link],[role=alert],[role=status],label,select,option,svg,.foot,.eyebrow,.over,.tag,.title,.btn,.button,.badge,.alert,.error,.warning,.play,.cta,.situation strong,.routes b,time,[aria-live],[contenteditable=true]'
+const roots=new Map(),mark='data-salus-ink',look=':is('+copy+'),:is('+copy+') :is(span,em,i,b,strong,small)'
+let timer
+function inspect(root){
+if(!roots.has(root)){
+const style=document.createElement('style')
+style.textContent='@media screen and (forced-colors:none){['+mark+']{color:#1e242e!important}}'
+const obs=new MutationObserver(queue)
+obs.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','data-salus-home-ready','data-tab-active','aria-controls']})
+roots.set(root,style)
+}
+const style=roots.get(root)
+if(!style.isConnected)(root.head||root).append(style)
+const keep=new Set()
+for(const el of root.querySelectorAll(look)){
+if(el.closest(skip)||!el.getClientRects().length||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue
+const col=getComputedStyle(el).color.match(/[\d.]+/g)?.map(Number)
+if(!col||col[0]>142||col[1]>154||col[2]>179||col[0]>col[1]+20||col[1]>col[2]+18)continue
+let safe=true
+for(let a=el;a;a=a.parentElement){
+const cs=getComputedStyle(a),bg=cs.backgroundColor.match(/[\d.]+/g)?.map(Number)
+if(cs.backgroundImage!=='none'){safe=false;break}
+if(bg&&(bg[3]??1)>.45){safe=bg[0]>169&&bg[1]>169&&bg[2]>169;break}
+}
+if(safe)keep.add(el)
+}
+for(const el of root.querySelectorAll('['+mark+']'))if(!keep.has(el))el.removeAttribute(mark)
+for(const el of keep)if(!el.hasAttribute(mark))el.setAttribute(mark,'')
+}
+
+const visible=e=>e&&e.getClientRects().length>0&&e.offsetHeight>0&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[inert],[aria-hidden=true],[hidden]')
+const tx=e=>e?.textContent?.replace(/[\s\u200b]+/g,' ').trim()||''
+const accent=c=>/^rgba?\(20[79], 86, 38(?:, 0\.9)?\)$/.test(c)
+function foreground(){
+for(const n of document.querySelectorAll('main a,main a span,main button,main .wixui-button__label,button[type=submit],[role=dialog] button,[role=dialog] a,main input[type=file],main select[id^="collection_comp"],main [data-hook=upload-button],main .wixui-upload-button__label,main [id^=file-name_] [data-testid=file-name]')){
+if(n.closest('header,footer,[contenteditable=true],[disabled],[aria-disabled=true]')||!visible(n))continue
+const cs=getComputedStyle(n)
+if(accent(cs.backgroundColor)&&cs.backgroundImage==='none')n.setAttribute('data-salus-action','')
+if(!accent(cs.color)||n.closest('[data-salus-action]'))continue
+let light=true
+for(let a=n;a;a=a.parentElement){
+let style=getComputedStyle(a),rgb=style.backgroundColor.match(/[\d.]+/g)?.map(Number)
+if(style.backgroundImage!=='none'){light=false;break}
+if(rgb&&(rgb[3]??1)>.5){light=rgb.slice(0,3).every(x=>x>195);break}
+}
+if(light)n.setAttribute('data-salus-accent','')
+}
+}
+
+function associateResults(){
+const site=document.querySelector('main [data-hook="search-results-root"]')
+if(!site)return
+const tabs=[...site.querySelectorAll('[role=tab][data-hook^="tab-item-"]')]
+const active=tabs.filter(t=>t.getAttribute('data-tab-active')==='true'&&t.getAttribute('aria-current')==='true')
+if(active.length!==1)return
+const tab=active[0],key=tab.id,link=tab.getAttribute('aria-controls')
+if(!['public/site/pages','public/online_programs/programs'].includes(key)||link!==key+'-tab')return
+const panes=[...site.querySelectorAll('[role=tabpanel]')].filter(n=>(n.id===key||n.id===link)&&n.isConnected)
+if(panes.length!==1)return
+const pane=panes[0]
+if(pane.id===key&&!document.getElementById(link))pane.id=link
+if(pane.id!==link||document.getElementById(key)!==tab||document.getElementById(link)!==pane)return
+if(!pane.hasAttribute('aria-label')&&pane.getAttribute('aria-labelledby')!==key)pane.setAttribute('aria-labelledby',key)
+for(const t of tabs){
+const selected=String(t===tab)
+if(t.getAttribute('aria-selected')!==selected)t.setAttribute('aria-selected',selected)
+}
+}
+// Retain only the last search-tab choice if Wix replaces the control during startup.
+let choiceTimer
+function rememberChoice(e){
+if(!e.isTrusted)return
+clearInterval(choiceTimer)
+if(!/^\/search\/?$/.test(location.pathname)||!['click','keydown'].includes(e.type))return
+if(e.type==='keydown'&&!['Enter',' '].includes(e.key)||e.ctrlKey||e.altKey||e.metaKey)return
+const sel='main [data-hook="search-results-root"] [data-hook^="tab-item-"][role=tab]'
+const prev=e.target.closest?.(sel)
+if(!prev||prev.dataset.tabActive!=='false'||!['public/site/pages','public/online_programs/programs'].includes(prev.id))return
+const href=location.href,end=performance.now()+10000
+let last=null
+choiceTimer=setInterval(()=>{
+if(location.href!==href||document.hidden||performance.now()>end)return clearInterval(choiceTimer)
+const next=document.getElementById(prev.id)
+if(!next?.matches(sel)||!visible(next))return
+if(next.dataset.tabActive==='true')return clearInterval(choiceTimer)
+if(last!==next){last=next;return}
+if(next===prev||prev.isConnected||next.dataset.tabActive!=='false'||next.closest('a,form,[aria-disabled=true]'))return
+clearInterval(choiceTimer)
+if(document.activeElement===document.body)next.focus({preventScroll:true})
+next.click()
+},160)
+}
+for(const k of ['pointerdown','click','keydown','input','pagehide','popstate'])addEventListener(k,rememberChoice,true)
+function improveDocument(){
+const p=location.pathname.replace(/\/$/,'')
+if(!document.getElementById('salus-readable-actions')){
+const style=document.createElement('style')
+style.id='salus-readable-actions'
+style.textContent='@media screen and (forced-colors:none){[data-salus-action]{background-color:#ad4218!important}[data-salus-action] .wixui-button__label{color:white!important}[data-salus-action]:is(:hover,:focus-visible){background-color:#923712!important}[data-salus-accent]{color:#943b17!important}[data-salus-accent][data-testid=file-name]{opacity:1!important}main form#comp-ll6s71qc1 button.wixui-button[aria-label="Submit"]:not([disabled],[aria-disabled=true]){background-color:#ad4218!important;transition-property:box-shadow!important}main form#comp-ll6s71qc1 button.wixui-button[aria-label="Submit"]:not([disabled],[aria-disabled=true]) .wixui-button__label{color:white!important}main form#comp-ll6s71qc1 button.wixui-button[aria-label="Submit"]:not([disabled],[aria-disabled=true]):is(:hover,:focus-visible){background-color:#923712!important}[data-salus-contrast][data-salus-action]>span{color:#fff!important}[data-salus-receipt]{color:#454b52!important}main input[id^=input_comp-][placeholder="State and license number"]::placeholder{color:#454b52!important;opacity:1!important}main [class*="TimeStamp"][class*="__time"]{opacity:1!important}}'
+document.head.append(style)
+}
+const tags={'/cart-page':['CartAppDataHook.root','Shopping cart','Cart contents'],'/challenge-thanks':['thank-you-page','Program enrollment'],'/thank-you-page-1':['ThankYouPageAppDataHook.root','Order details']}[p]
+if(tags){
+ const app=document.querySelector('main#PAGES_CONTAINER main[data-hook="'+tags[0]+'"]')
+ for(const [e,t]of [[app,tags[1]],[tags[2]&&app?.querySelector(':scope>main'),tags[2]]])
+ if(e&&!e.matches('[role],[aria-label],[aria-labelledby],[title]'))e.setAttribute('aria-label',t)
+}
+foreground()
+if(p==='/search')associateResults()
+if(p==='/checkout'){
+for(const btn of document.querySelectorAll('main button[data-hook="ErrorStateDataHooks.Button"][data-salus-action]')){
+if(tx(btn)==='Refresh Page'&&visible(btn))btn.setAttribute('data-salus-contrast','')
+}
+}
+if(p==='/thank-you-page-1'){
+for(const n of document.querySelectorAll('main[data-hook="ThankYouPageAppDataHook.root"] :is([data-hook="ProductLineItemDataHook.price"],.sXAc4Ym)')){
+if(visible(n)&&getComputedStyle(n).color==='rgba(65, 65, 65, 0.6)')n.setAttribute('data-salus-receipt','')
+}
+}
+const quick=document.querySelector('#QUICK_ACTION_BAR:not([role]):not([aria-label]):not([aria-labelledby])')
+if(quick&&quick.querySelector('#QUICK_ACTION_BARactionsContainer')&&visible(quick)){
+quick.setAttribute('role','navigation')
+quick.setAttribute('aria-label','Quick contact options')
+}
+if(/^\/team\/[^/]+$/.test(p)){
+const back=document.querySelector('main #comp-leyl0abo a[aria-label="< Back"]')
+if(back?.origin===location.origin&&back.pathname==='/team'&&/^<\s*Back to Team$/i.test(tx(back)))back.removeAttribute('aria-label')
+}
+if(p==='/industries'){
+for(const n of document.querySelectorAll('main h1[role="presentation"][aria-level="2"]')){
+if(n.querySelector(':scope > [data-ss-sub][role="heading"][aria-level="2"]'))n.removeAttribute('aria-level')
+}
+}
+if(p==='/protection-advisor'){
+for(const bar of document.querySelectorAll('main [data-hook="progressBar"][role="progressbar"]')){
+const slider=bar.querySelector('input[type="range"][aria-label]')
+if(!slider||!visible(slider)||!slider.getAttribute('aria-label').trim())continue
+if(bar.matches('[tabindex],[aria-valuenow],[aria-labelledby],[aria-label]'))continue
+bar.removeAttribute('role')
+for(const meter of bar.querySelectorAll('progress:not([tabindex]):not([aria-label]):not([aria-labelledby])'))if(visible(meter))meter.setAttribute('aria-label','Audio playback progress')
+}
+}
+if(p==='/apply-now'){
+const referral=document.querySelector('main label[for="input_comp-lfk96qqz"]')
+if(referral&&referral.control?.id==='input_comp-lfk96qqz'&&!referral.children.length&&tx(referral)==='Refered by')referral.textContent='Referred by'
+for(const f of document.querySelectorAll('main input:is(#input_comp-msf6ok9d,#input_comp-msf703cw,#input_comp-msf6vwjr)')){
+if(f.placeholder==='Add your State and license number here')f.placeholder='State and license number'
+}
+}
+if(p==='/salops'||p==='/challenge-thanks'){
+const watch=p==='/salops'?'main :is(h3,h4)':'main[data-hook="thank-you-page"] h2[data-hook="thank-you-page-content-title"]'
+for(const h of document.querySelectorAll(watch+':is(:not([role]),[data-salus-empty])')){
+const empty=!tx(h)&&!h.querySelector('button,a,input,svg,img,iframe,[role],[tabindex]')&&!h.matches('[aria-label],[aria-labelledby],[tabindex]')
+if(empty&&!h.hasAttribute('role')){h.dataset.salusEmpty='';h.setAttribute('role','presentation')}
+if(!empty&&h.hasAttribute('data-salus-empty')){
+if(h.getAttribute('role')==='presentation')h.removeAttribute('role')
+h.removeAttribute('data-salus-empty')
+}
+}
+}
+if(/^\/(?:services\/[^/]+|apply-now(?:\/partnerwithsalus)?|salops|salcapa|industries|about|privacy-notice|deepdiveintosalus|mental-health-trauma|discoverylibrary-old|payments|observationreport|how-salus-works)$/.test(p)){
+let last=1
+for(const h of document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6,[role=heading])')){
+if(!visible(h)||!tx(h)||h.matches('[role=presentation],[role=none]'))continue
+if(!h.matches('[aria-label],[aria-labelledby],[role],[aria-level]')&&!h.closest('[role=dialog]')){
+if(p.startsWith('/services/')&&h.matches('h4[tabindex="-1"][id^="viewer-"]')&&last>=2)h.setAttribute('aria-level','3')
+if(p==='/apply-now/partnerwithsalus'&&h.matches('form #comp-ll6s71qg1 > h5'))h.setAttribute('aria-level','2')
+if(['/mental-health-trauma','/deepdiveintosalus'].includes(p)&&h.matches('h3.wixui-rich-text__text')&&!h.closest('form'))h.setAttribute('aria-level','2')
+if(p==='/observationreport'&&h.matches('form h6.wixui-rich-text__text'))h.setAttribute('aria-level','2')
+}
+const raw=Number(h.getAttribute('aria-level')||h.tagName.slice(1))
+if(!(raw>=1&&raw<=6))continue
+if(raw>last+1&&h.matches('h3,h4,h5,h6')&&!h.matches('[aria-label],[aria-labelledby],[role],[aria-level],[tabindex]')&&!h.closest('[role=dialog]')&&(!h.closest('form')||h.matches('#comp-llgw7akd > h6'))){
+h.setAttribute('aria-level',String(last+1))
+}
+last=Number(h.getAttribute('aria-level'))||raw
+}
+}
+}
+function improvePanel(root){
+const shell=root.querySelector('#wix')
+if(!shell)return
+const path=location.pathname.replace(/\/$/,'')
+const rail=shell.querySelector(':scope > .rail')
+if(rail&&!rail.hasAttribute('role')){rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Page tools')}
+const hero=shell.querySelector('.ssOpening')
+const home=(path===''||path==='/home')&&document.getElementById('masterPage')?.hasAttribute('data-salus-home-ready')&&!visible(document.querySelector('main#PAGES_CONTAINER'))
+if(hero&&home&&hero.hasAttribute('data-salus-region')&&hero.matches('[role=region]')){
+hero.removeAttribute('role')
+if(hero.getAttribute('aria-label')===hero.dataset.salusRegion)hero.removeAttribute('aria-label')
+hero.removeAttribute('data-salus-region')
+}
+if(hero&&home&&!hero.hasAttribute('role')){hero.setAttribute('role','main');hero.dataset.salusPrimary=''}
+if(hero&&!home&&hero.hasAttribute('data-salus-primary')){hero.removeAttribute('role');hero.removeAttribute('data-salus-primary')}
+const pending={'/members':'Find your discussion','/group':'Find a discussion by topic','/participant-page':'Find your program','/challenge-payment':'Continue your enrollment'}[path]
+if(pending){
+const h=shell.querySelector(':scope > .ssPanel h2')
+if(h&&tx(h)===pending&&visible(h)&&!h.matches('[aria-level],[role]')&&![...document.querySelectorAll('main h1,main [role="heading"][aria-level="1"]')].some(visible)){
+h.setAttribute('aria-level','1')
+}
+}
+for(const area of shell.querySelectorAll(':scope > :is(section,div):not(.rail):not([role])')){
+if(area===hero||!visible(area)||area.querySelector('main,header,footer'))continue
+const h=area.querySelector('.title,h1,h2,[role=heading]')
+const label=h&&visible(h)?tx(h):area.classList.contains('needs29')?'Choosing a service':area.hasAttribute('data-industry')&&area.shadowRoot?.querySelector('.start')?'Industry exercise':''
+if(label&&label.length<=124&&!area.matches('[aria-label],[aria-labelledby]')){area.dataset.salusRegion=label;area.setAttribute('role','region');area.setAttribute('aria-label',label)}
+}
+if(!root.querySelector('style[data-salus-link-contrast]')){
+const style=document.createElement('style')
+style.dataset.salusLinkContrast=''
+style.textContent='.stop a{text-decoration:underline!important;text-underline-offset:.17em}'
+root.append(style)
+}
+}
+function run(){
+timer=0
+for(const r of roots.keys())if(r.host&&!r.host.isConnected)roots.delete(r)
+inspect(document)
+improveDocument()
+for(let el of document.querySelectorAll('#salus-public-site,#ss31,#salus-discovery'))if(el.shadowRoot){inspect(el.shadowRoot);improvePanel(el.shadowRoot)}
+}
+function queue(){if(!timer)timer=setTimeout(run,160)}
+addEventListener('pageshow',queue);addEventListener('resize',queue);addEventListener('toggle',queue,true)
+queue()
+})()
+</script>
