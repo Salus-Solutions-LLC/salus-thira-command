@@ -1,0 +1,82 @@
+name: SalCAPA v3.336 Flywheel review store
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths:
+      - '.github/workflows/azure-v3336-review-store.yml'
+
+permissions: {}
+
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    if: github.run_attempt == 1 && github.repository == 'Salus-Solutions-LLC/salus-thira-command'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    steps:
+      - name: Confirm protected development gate
+        run: echo "Development approval gate passed."
+
+  setting:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SOURCE_COMMIT: 609f9b3849ef6223371f44e9a0c136f7a12a6ce6
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the initial merge, deployed baseline and frozen source
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$BEFORE"
+          git rev-parse --verify HEAD^2 >/dev/null
+          test "$BEFORE" = ae0617512da5884128c9765f9a2738a02bf0387f
+          entry=.github/workflows/azure-v3336-review-store.yml
+          test "$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- "$entry")" = "$entry"
+          test "$(git rev-parse origin/development/salcapa-platform)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/release/v3.336)" = 609f9b3849ef6223371f44e9a0c136f7a12a6ce6
+          git diff --exit-code ae0617512da5884128c9765f9a2738a02bf0387f HEAD -- deploy/azure/activations/application-dev.json
+          git worktree add --quiet --detach frozen-release 609f9b3849ef6223371f44e9a0c136f7a12a6ce6
+          python3 -I -B -S -m unittest discover -s tests -p test_owner_flywheel336.py
+      - name: Use existing Azure workload identity
+        uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify owner configuration and add only the missing review table
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          BASELINE_COMMIT: ae0617512da5884128c9765f9a2738a02bf0387f
+        run: |
+          set -euo pipefail
+          bash -n tools/run_flywheel_schema336.sh
+          git diff --exit-code "$SOURCE_COMMIT" HEAD -- salcapa_flywheel.py database.py
+          export IMAGE_DIGEST="$(jq -er .image_digest deploy/azure/activations/application-dev.json)"
+          export BASELINE_IMAGE="$IMAGE_DIGEST"
+          python3 -B -S - <<'PY'
+          import os, sys
+          sys.path.insert(0,'tools')
+          import verify_owner_flywheel336 as owner
+          if not owner.release.LIBRARY_SWITCH or owner.release.IMAGE != os.environ["IMAGE_DIGEST"]:
+              raise SystemExit(1)
+          owner.inspect(owner.current(), owner.release.APP+"--fw33652672440153", True)
+          owner.release.public_checks(True)
+          PY
+          bash tools/run_flywheel_schema336.sh
