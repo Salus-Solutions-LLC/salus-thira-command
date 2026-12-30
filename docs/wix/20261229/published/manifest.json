@@ -82,12 +82,12 @@
   {
     "number": 8,
     "title": "Discovery Library topic index",
-    "revision": 15,
+    "revision": 16,
     "position": "BODY_START",
     "category": "ESSENTIAL",
     "loadOnce": true,
-    "sha256": "c94df40138ca959a655ab62dadd480613c1d8fb63d0cedfc971f3002dc3b4d45",
-    "path": "docs/wix/20261229/published/discovery-library-topic-index-r15.html"
+    "sha256": "a9da6e15822cef4f4eadc23b3f0dc4573f890805cb0388d516cb267482fc05f8",
+    "path": "docs/wix/20261229/published/discovery-library-topic-index-r16.html"
   },
   {
     "number": 9,
