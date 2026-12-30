@@ -1,0 +1,133 @@
+<script>
+(function(){
+'use strict'
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const pdf=u=>u.startsWith('https:')?u:'https://7cbbad7e-e0ae-43e1-8266-0140cff3e74e.usrfiles.com/ugd/'+u
+const path='/discoverylibrary-old',topics=[{"key":"terminal-evacuation","category":"Aviation","title":"Unplanned terminal evacuations","summary":"How do teams help passengers leave a terminal and return safely? Explore a training video and checklists for communication, accessibility, exercises and recovery.","question":"How would you test whether every passenger received the same instructions?","video":"https://youtu.be/tLOfzpG4Oio","board":"/group/unplanned-terminal-evacuations/about","docs":[["Training for Persons of Access and Functional Needs","9d89df_0ce8ea8d6e9d4b0986754414a6cf1038.pdf"],["Wheelchair Assistance During Evacuation Checklist","9d89df_a662eb76e2ac4735ada075dce234ff10.pdf"],["Recovery and Repopulation Checklist","9d89df_f6866c4dda2a455f987dd237ce369398.pdf"],["Incident Command Post Checklist Unplanned Terminal Evacuation","9d89df_d11c8421da8e43d28e56f037ac30643e.pdf"],["Improvement Opportunity Tracking List","9d89df_36cea62b05f84e808c6813c363176b10.pdf"],["Incident Command Post Checklist","9d89df_6d873436c483444187d1ce1ffc4db6e3.pdf"],["Exercise Improvement Tracking","9d89df_34bed5637c774e6b9f1292a32e29613c.pdf"],["Exercise Checklist for Uncontrolled Evacuations","9d89df_5b81ce4760e44a1bae781db4fed839c9.pdf"],["Communications Checklist for Evacuations","9d89df_fd55ac328d3b4aedb58576a2a5ad732d.pdf"],["Assembly Area Leader’s Checklist","9d89df_17acbb1b51a5414181d617d39918ce84.pdf"],["Caring for Passengers Checklist","9d89df_0f012e29686b461484651111ab6b0bc3.pdf"],["Assembly Areas Checklist","9d89df_d61e1cc69a7d40d582f725c615d49e7d.pdf"]]},{"key":"insider-threats","category":"Aviation","title":"Insider threats at airports","summary":"Explore the human side of insider risk. The video and companion materials cover workplace stress, fairness and how colleagues can raise concerns responsibly.","question":"How can a team raise a concern without making assumptions about a colleague?","video":"https://youtu.be/EKw-j48qwew","board":"/group/insider-threats-at-airports/about","docs":[["Stress Management","9d89df_932eccaeccdd4a469a81b5f6b3dab9a8.pdf"],["Perceived Workplace Injustice","9d89df_a5a3ef070139444fa2663d42d314bc0d.pdf"],["Insider Threat You Got This","9d89df_0772840aae3343c1bf95a54d45bb0978.pdf"],["Insider Threat Potential Indicators","9d89df_38181539d6d5452e8b13f645e2e9de5c.pdf"],["Each Step is an Opportunity","9d89df_d2f9e98d235842bbaea18f0a6dd75998.pdf"]]},{"key":"executive-protection","category":"Leadership","title":"Diplomatic and executive protection","summary":"What should an executive team ask before a protective assignment? This conversation explores how leaders and protection specialists agree on responsibilities.","question":"Which decisions need an owner before a trip begins?","video":"https://youtu.be/t9NK0O2e1MA","board":"/group/diplomatic-and-executive-protection/about","docs":[]},{"key":"salthira","category":"Risk assessment","title":"SalTHIRA™ and risk priorities","summary":"Explore how Salus Solutions identifies threats and hazards with leaders and helps them decide which capabilities to strengthen first.","question":"What evidence would change your first priority?","video":"https://youtu.be/aFSDMFQDZTg","board":"/group/salthira-and-risk-priorities/about","docs":[]},{"key":"airport-recovery","category":"Aviation","title":"Airport violence and recovery","summary":"This video examines how airports plan for a shooting and organize recovery. Use it to start a conversation about the needs of passengers and employees.","question":"What support should continue after normal operations resume?","video":"https://youtu.be/HmDoiZdhrcs","board":"/group/airport-violence-and-recovery/about","docs":[]},{"key":"salus-solutions","category":"About Salus","title":"Meet Salus Solutions","summary":"Meet the people behind Salus Solutions and learn how experience in government and industry informs their work with organizations.","question":"What experience do you look for when choosing an adviser?","video":"https://youtu.be/02p9ZvaYL0o","board":"/group/meet-salus-solutions/about","docs":[]}].map(t=>({...t,board:'https://www.salus.solutions'+t.board,docs:t.docs.map(([l,u])=>[l,pdf(u)])})).concat([["cyber-enabled-cargo-theft","Cyber-Enabled Cargo Theft","Cargo security","9d89df_d7ef49f5831e44c681508b2990d50306.pdf","Where is a shipment most vulnerable to digital fraud?"],["emergency-readiness-across-jurisdictions","Emergency Readiness Across Jurisdictions","Emergency readiness","9d89df_7d7482c7b1384d91bac854d6fb683bcf.pdf","How would you verify multiagency readiness?"],["independent-assurance-for-texas-school-safety","Independent Assurance for Texas School Safety","School safety","9d89df_de4a49cbaeb242af9916ee007662ce1e.pdf","What evidence would show that a school safety plan works in practice?"],["medical-clinics-protecting-care-and-continuity","Medical Clinics: Protecting Care and Continuity","Healthcare","9d89df_578a190ea7b84e90a7e9a1626910c686.pdf","What would help the clinic maintain patient care during a disruption?"],["venue-safety-and-operational-readiness","Venue Safety and Operational Readiness","Venue safety","9d89df_7e8471fbb18f4a51941ea1f72babbd0b.pdf","How would you verify that venue staff can respond together?"],["cyber-physical-operational-technology","Cyber-Physical Operational Technology","Operational technology","9d89df_a353de2613664352aded54ba3560ac93.pdf","Which operational systems should be tested for continuity first?"],["family-caregivers","Family Caregivers","Caregiving","9d89df_6174a0530b324be280438cac98cda75f.pdf","What helps caregivers prepare for disruptions?"],["los-angeles-wildfires-independent-assessment","Los Angeles Wildfires: Independent Assessment","Wildfire","9d89df_ef6a14b0557142d781753673b9f2c19f.pdf","What should change after the wildfire response?"],["meeting-professionals-industry-risk","Meeting Professionals Industry Risk","Event risk","9d89df_c971b0e2943a4ce0b4993e681ec9c397.pdf","Where do meeting planners and venues need clearer risk responsibilities?"],["synthetic-identity-and-trusted-authority","Synthetic Identity and Trusted Authority","Identity assurance","9d89df_c18d3d974d764c9484a1453c31c0d3c4.pdf","How do you verify a high-risk request?"],["texas-flood-of-2025-independent-assessment","Texas Flood of 2025: Independent Assessment","Flood response","9d89df_1be4449d10f1427ca5aa847d67ee43a0.pdf","Where would earlier flood coordination help?"]].map(([key,title,category,file,question])=>({key,title,category,question,board:'https://www.salus.solutions/group/'+key+'/about',docs:[[title,pdf(file)]]})))
+let host,last,frame
+function sync(){
+const intro=document.querySelector('#xwa8g #comp-mtj6nmgz')
+const archive=document.querySelector('#xwa8g #comp-lf1h0mjc')
+if(location.pathname.replace(/\/$/,'')!==path||!intro||!archive||(!new URLSearchParams(location.search).has('topic')&&new URLSearchParams(location.search).get('view')==='full')){
+if(host)host.remove()
+host=null
+return
+}
+if(host?.isConnected&&last===location.href)return
+if(host)host.remove()
+if(document.getElementById('salus-discovery'))return
+const active=topics.find(t=>t.key===new URLSearchParams(location.search).get('topic'))
+host=document.createElement('div')
+host.id='salus-discovery'
+last=location.href
+const root=host.attachShadow({mode:'open'})
+const make=(parent,tag,text,cls)=>{
+const el=document.createElement(tag)
+if(cls)el.className=cls
+if(text)el.textContent=text
+parent.append(el)
+return el
+}
+make(root,'style',":host{display:block;max-width:100vw;position:relative;isolation:isolate;background:white;color:#193651;font:16px/1.48 \"Helvetica Neue\",Arial,sans-serif;text-align:left;white-space:normal;letter-spacing:normal;scroll-margin-top:12px;container-type:inline-size}\n*{box-sizing:border-box}\n.library{width:min(100% - 36px,980px);padding:28px 0 40px;margin:auto}\nh2,h3,p{margin:0}\nh2{font:bold 31px/1.15 Georgia,serif;color:#183858}\nh3{font-size:19px;line-height:1.25;margin:8px 0}\na,button{color:#174d7c;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}\na:hover,button:hover{color:#a64216}\nbutton{background:none;border:0;font-size:inherit;padding:8px 0}\n:focus-visible{outline:3px solid #ad4318;outline-offset:3px}\n.bar,.tools,.more{display:flex;align-items:center;flex-wrap:wrap;gap:12px}\n.bar{justify-content:space-between;gap:6px;margin-bottom:17px}\n.tools{margin-bottom:20px}\ninput,select{min-width:0;border:1px solid #8297a8;background:white;color:#172e40;font:inherit;padding:11px 12px;border-radius:4px}\ninput{flex:1 1 310px}\n.tools span{font-size:14px;color:#465866}\n.index,.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}\n.card{display:flex;flex-direction:column;align-items:start;border:1px solid #c8d7df;padding:21px 23px;border-radius:5px;color:#193651;font-weight:400;text-decoration:none;background:#fff}\n.card .bar{margin:4px 0 0;gap:14px;font-size:14px}.card:hover{border-color:#346081;background:#f3f8fb}\n.tag{color:#a33e17;font-size:12px;letter-spacing:1.3px;font-weight:bold;text-transform:uppercase}\np{color:#334b60;max-width:70ch}\n.card b,.card small{font-size:14px;color:#22635c;margin-top:auto;padding-top:13px}\narticle{padding:22px 0;border-top:1px solid #abc2cf}\narticle h2{margin:6px 0 10px}\n.spread{grid-template-columns:1.25fr 1fr;gap:32px}\n.play{display:inline-block;background:#184d73;color:white;padding:12px 18px;border-radius:4px;text-decoration:none;margin:5px 0 14px}\n.play:hover{color:white;background:#123953}\n.doc{display:block;border-bottom:1px solid #d7e1e8;font-weight:500;line-height:1.35;padding:12px 0}\n.ask{border-left:4px solid #b74c20;background:#eef5f8;padding:20px;margin:8px 0 24px}\n.ask p{font:21px/1.35 Georgia,serif;margin:8px 0 12px;color:#153959}\n.more{border-top:1px solid #b8cbd7;padding-top:22px;margin-top:28px;font-size:15px;column-gap:24px}\n@container(max-width:620px){.index,.spread{grid-template-columns:minmax(0,1fr)}.library{width:calc(100% - 28px)}.card{padding:17px}h2{font-size:27px}.tools{gap:8px}.more{align-items:flex-start;flex-direction:column}}")
+const box=make(root,'div','','library')
+function link(parent,label,url,cls=''){
+const a=make(parent,'a',label,cls)
+a.href=url
+if(url.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}
+return a
+}
+const url=t=>path+'?topic='+t.key+'#salus-discovery'
+const jump=(el)=>{
+const head=document.querySelector('#SITE_HEADER')
+const h=head&&['sticky','fixed'].includes(getComputedStyle(head).position)?head.getBoundingClientRect().height:0
+window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-h-14),behavior:'instant'})
+el.focus({preventScroll:true})
+}
+const bar=make(box,'div','','bar')
+if(active)link(bar,'← All topics',path+'#salus-discovery')
+else make(bar,'h2','Explore by topic')
+link(bar,'Suggest a topic ↗','https://contact464715.wixforms.com/f/7539470249779791019')
+if(!active){
+const skip=make(bar,'button','Browse all files ↓')
+skip.onclick=()=>{archive.setAttribute('tabindex','-1');jump(archive)}
+const filter=make(box,'div','','tools')
+const search=make(filter,'input')
+search.type='search';search.placeholder='Search topics and documents';search.setAttribute('aria-label',search.placeholder)
+const org=make(filter,'select')
+org.ariaLabel='Filter by organization'
+for(const name of ['All topics','Salus','InfraGard','HFTP'])make(org,'option',name)
+const select=make(filter,'select')
+select.setAttribute('aria-label','Filter by format')
+for(const f of ['All formats','Video','PDF'])make(select,'option',f)
+const count=make(filter,'span')
+count.setAttribute('role','status')
+const list=make(box,'div','','index')
+function show(){
+const query=search.value.trim().toLowerCase()
+list.replaceChildren()
+let n=0
+for(const t of topics){
+if(org.selectedIndex&&(t.organization||'Salus')!==org.value)continue
+const match=t.docs.filter(d=>d[0].toLowerCase().includes(query))
+if(select.value==='PDF'&&!t.docs.length||select.value==='Video'&&!t.video)continue
+if(![t.title,t.summary,t.category,t.question].join(' ').toLowerCase().includes(query)&&!match.length)continue
+n++
+const card=t.video?link(list,'',url(t),'card'):make(list,'div','','card')
+make(card,'span',t.category,'tag')
+const heading=make(card,'h3',t.video?t.title+'  →':'')
+if(!t.video)link(heading,t.title,url(t))
+make(card,'p',t.summary||t.question)
+if(query&&match.length)make(card,'small','Matching file · '+match[0][0])
+if(t.video)make(card,'b',['Video',t.docs.length?t.docs.length+' PDFs':'',t.board?'Discussion':''].filter(Boolean).join('   ·   '))
+else {const actions=make(card,'div','','bar');link(actions,'Download PDF',t.docs[0][1]).ariaLabel='Download PDF: '+t.title;link(actions,'Request Access',t.board).ariaLabel='Request Access · '+t.title}
+}
+count.textContent=n+(n===1?' topic':' topics')
+if(!n){
+make(list,'p','No matching topics. Try a different search or browse all files.')
+const reset=make(list,'button','Clear filters')
+reset.onclick=()=>{search.value='';if(!org.hidden)org.selectedIndex=0;select.selectedIndex=0;show();search.focus()}
+}
+}
+search.oninput=org.onchange=select.onchange=show;show()
+}else{
+const t=active
+make(host,'style','#xwa8g #comp-lf1h0mjc{display:none!important}')
+const article=make(box,'article')
+make(article,'span',t.category,'tag')
+make(article,'h2',t.title)
+if(t.summary)make(article,'p',t.summary)
+const body=make(box,'div','','spread')
+const media=make(body,'div')
+if(t.video){make(media,'h3','Video');link(media,'▶  Watch on YouTube  ↗',t.video,'play')}
+if(t.docs.length){
+make(media,'h3','Documents ('+t.docs.length+')')
+t.docs.forEach(([label,u])=>link(media,(label+'  ·  PDF')+' ↗',u,'doc'))
+}
+const aside=make(body,'div')
+const quote=make(aside,'div','','ask')
+make(quote,'span','Discussion question','tag')
+make(quote,'p',t.question)
+if(t.board){make(quote,'small','Sign in to request access or open your discussion. Keep personal and operational details out of posts.');link(quote,'Request Access',t.board,'play')}
+
+}
+const more=make(box,'div','','more')
+make(more,'strong','More from Salus')
+link(more,'Podcasts on CPN ↗','https://compliancepodcastnetwork.net/?s=salus+solutions')
+link(more,'YouTube channel ↗','https://www.youtube.com/@salussolutions4638')
+intro.append(host)
+if(location.hash==='#salus-discovery'){
+const here=host
+here.tabIndex=-1
+requestAnimationFrame(()=>{if(here.isConnected)jump(here)})
+}
+}
+function queue(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}
+const observer=new MutationObserver(queue)
+observer.observe(document.documentElement,{childList:true,subtree:true})
+window.addEventListener('pageshow',queue)
+window.addEventListener('popstate',queue)
+window.addEventListener('hashchange',queue)
+queue()
+})()
+
+</script>

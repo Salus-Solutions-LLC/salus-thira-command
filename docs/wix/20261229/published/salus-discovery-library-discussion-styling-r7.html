@@ -1,0 +1,92 @@
+<script>
+(() => {
+  if (document.getElementById("salus-discovery-group-design")) return;
+  const style = document.createElement("style");
+  style.id = "salus-discovery-group-design";
+  style.textContent = "[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] {\n  --salus-group-ink: #103650;\n  --salus-group-orange: #ad4218;\n  --salus-group-outline: #dce6eb;\n  --salus-group-wash: #eef4f7;\n  --salus-group-font: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  color: var(--salus-group-ink);\n  font-family: var(--salus-group-font);\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"super-hero-image-root\"] {\n  background-color: var(--salus-group-wash) !important;\n  border-radius: 8px;\n  overflow: hidden;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"super-hero-image-root\"]:has(> [data-hook=\"group-image\"]:empty:not([style*=\"background\"])) {\n  border-inline-start: 4px solid #cf5626;\n  box-sizing: border-box;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"group-image\"]:empty:not([style*=\"background\"]) {\n  height: clamp(64px, 9vw, 112px) !important;\n  background-color: transparent !important;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"group-name\"] {\n  color: var(--salus-group-ink) !important;\n  font-family: var(--salus-group-font) !important;\n  font-size: clamp(1.4rem, 1.2rem + 0.9vw, 2rem) !important;\n  font-weight: 650 !important;\n  line-height: 1.2 !important;\n  overflow-wrap: anywhere;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] :is([data-hook=\"group-details-info\"],[data-hook=\"group-header-breadcrumbs\"],[data-hook=\"scrollable-tabs\"]) {\n  font-family: var(--salus-group-font) !important;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"group-header-navigation\"] li[aria-current=\"true\"] {\n  border-bottom-color: var(--salus-group-orange) !important;\n  color: var(--salus-group-orange) !important;\n  font-weight: 650;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"group-header-navigation\"] li[aria-current=\"true\"] > [role=\"link\"] {\n  color: inherit !important;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"restricted-state\"] {\n  background-color: var(--salus-group-wash) !important;\n  border: 1px solid var(--salus-group-outline) !important;\n  border-radius: 8px;\n  box-sizing: border-box;\n  height: auto !important;\n  min-height: 220px !important;\n  max-width: 100%;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"restricted-state\"] :is([role=\"heading\"],p) {\n  color: var(--salus-group-ink) !important;\n  font-family: var(--salus-group-font) !important;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] :is(button[data-hook=\"group-membership-button\"],[data-hook=\"restricted-state\"] [data-hook=\"action\"] button):not(:disabled):not([aria-disabled=\"true\"]) {\n  background-color: var(--salus-group-orange) !important;\n  border-radius: 6px !important;\n  color: #fff !important;\n  font-family: var(--salus-group-font) !important;\n  min-height: 44px;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] :is(button[data-hook=\"group-membership-button\"],[data-hook=\"restricted-state\"] [data-hook=\"action\"] button):not(:disabled):not([aria-disabled=\"true\"]):hover {\n  background-color: #8d3513 !important;\n}\n[data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] :is(button,a,[role=\"link\"]):focus-visible {\n  outline: 3px solid #315e7a !important;\n  outline-offset: 2px;\n}\n@media (max-width: 600px) {\n  [data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"group-header-details\"] {\n    flex-wrap: wrap;\n    gap: 12px;\n  }\n  [data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] [data-hook=\"group-name\"] {\n    max-width: 100%;\n  }\n}\n@media (max-width: 600px) {\n  html:has(#PAGES_CONTAINER [data-hook=\"social-groups-app\"] [data-hook=\"group-page\"]) :is(#site-root,[id^=\"pageBackground_\"]) {\n    min-width: 0 !important;\n    width: 100% !important;\n    max-width: 100%;\n  }\n  #PAGES_CONTAINER section:has([data-hook=\"social-groups-app\"] [data-hook=\"group-page\"]) {\n    min-width: 0 !important;\n    max-width: 100%;\n  }\n  [data-hook=\"social-groups-app\"] [data-hook=\"group-page\"] :is([data-hook=\"group-image\"],[data-hook=\"group-header-breadcrumbs\"],[data-hook=\"group-header-details\"],[data-hook=\"group-header-navigation\"],[data-hook=\"restricted-state\"]) {\n    min-width: 0 !important;\n    max-width: 100% !important;\n    box-sizing: border-box;\n  }\n}\n@media (max-width: 600px) {\n  #PAGES_CONTAINER [id^=\"TPAMultiSection_\"]:has([data-hook=\"social-groups-app\"] [data-hook=\"group-page\"]) {\n    width: 100% !important;\n    min-width: 0 !important;\n    max-width: 100% !important;\n    margin-inline: 0 !important;\n    inset-inline: 0 !important;\n  }\n  #PAGES_CONTAINER [data-hook=\"social-groups-app\"] :is([data-hook=\"group-page\"],[data-hook=\"group-header\"],[data-hook=\"super-hero-image-root\"]) {\n    width: 100% !important;\n    min-width: 0 !important;\n    max-width: 100% !important;\n    box-sizing: border-box;\n  }\n  #PAGES_CONTAINER [data-hook=\"group-page\"] [data-hook=\"group-header-navigation\"] {\n    overflow-x: auto;\n  }\n}";
+  document.head.appendChild(style);
+  const boards = new Map([["unplanned-terminal-evacuations","Unplanned terminal evacuations"],["insider-threats-at-airports","Insider threats at airports"],["diplomatic-and-executive-protection","Diplomatic and executive protection"],["salthira-and-risk-priorities","SalTHIRA™ and risk priorities"],["airport-violence-and-recovery","Airport violence and recovery"],["meet-salus-solutions","Meet Salus Solutions"],["cyber-enabled-cargo-theft","Cyber-Enabled Cargo Theft"],["emergency-readiness-across-jurisdictions","Emergency Readiness Across Jurisdictions"],["independent-assurance-for-texas-school-safety","Independent Assurance for Texas School Safety"],["medical-clinics-protecting-care-and-continuity","Medical Clinics: Protecting Care and Continuity"],["venue-safety-and-operational-readiness","Venue Safety and Operational Readiness"],["cyber-physical-operational-technology","Cyber-Physical Operational Technology"],["family-caregivers","Family Caregivers"],["los-angeles-wildfires-independent-assessment","Los Angeles Wildfires: Independent Assessment"],["meeting-professionals-industry-risk","Meeting Professionals Industry Risk"],["synthetic-identity-and-trusted-authority","Synthetic Identity and Trusted Authority"],["texas-flood-of-2025-independent-assessment","Texas Flood of 2025: Independent Assessment"]]);
+  const titles = new Set(boards.values());
+  function label(node, old, replacement) {
+    if (!node || node.childNodes.length !== 1 || node.firstChild.nodeType !== 3) return;
+    if (node.firstChild.nodeValue.trim().toLowerCase() === old) node.firstChild.nodeValue = replacement;
+  }
+  function relabel(button){
+    if(!button||button.disabled||button.getAttribute('aria-disabled')==='true'||button.dataset.isPending==='true')return;
+    if(!/^(join|request (access|to join))$/i.test(button.innerText.trim()))return;
+    if(button.previousElementSibling?.hasAttribute('data-salus-request'))return;
+    const a=document.createElement('a');
+    a.href='/group/discovery-library-all-topics/about';
+    a.dataset.salusRequest='all';
+    a.textContent='Request access to all boards';
+    a.style.cssText='display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;max-width:100%;padding:10px 14px;color:#fff;background:#184e6b;border-radius:4px;text-align:center;font:16px/1.4 Arial,sans-serif';
+    button.before(a);button.style.setProperty('display','none','important');
+  }
+  function restore(){
+    for(const a of document.querySelectorAll('[data-salus-request]')){
+      const b=a.nextElementSibling;
+      if(b?.tagName==='BUTTON'&&/^(join|request (access|to join))$/i.test(b.textContent.trim())&&b.dataset.isPending!=='true'&&location.pathname!=='/group/discovery-library-all-topics/about')continue;
+      if(b?.tagName==='BUTTON')b.style.removeProperty('display');
+      a.remove();
+    }
+  }
+  function applyBoardLabels() {
+    restore();
+    const path = location.pathname.split("/").filter(Boolean);
+    if (path[0] === "groups" && path.length === 1) {
+      document.querySelectorAll('[data-hook="group-list-item"]').forEach(item => {
+        const title = item.querySelector('[data-hook="list-item-text-title"]')?.textContent.trim();
+        if (titles.has(title)) relabel(item.querySelector('button[data-is-pending="false"]'));
+      });
+    }
+    if(path[0]==="group" && path[1]==="discovery-library-all-topics"){
+      const panel=document.querySelector('[data-hook="social-groups-app"] [data-hook="group-page"]');
+      if(!panel)return;
+      const box=panel.querySelector('[data-hook="restricted-state"][data-type="ADMIN_APPROVAL"]');
+      if(box){
+        label(box.querySelector('[data-hook="title"] [role="heading"]'),"request to join this group","Request access to all 17 boards");
+        label(box.querySelector('[data-hook="subtitle"] p'),"this group is private. send a request to join.","Each topic has its own board. Salus reviews one request for all 17. Private profiles may receive invitations.");
+      }
+      const id="salus-library-context";
+      let nav=document.getElementById(id);
+      if(!nav){
+        nav=document.createElement("nav");nav.id=id;
+        nav.setAttribute("aria-label","Discovery Library");
+        nav.style.cssText="padding:14px 16px;color:#28343d;background:#eef5f8;font:16px/1.5 Arial,sans-serif";
+        const a=document.createElement("a");a.href="/discoverylibrary-old#salus-discovery";a.textContent="← Discovery Library";a.style.color="#184e6b";
+        nav.append(a,document.createElement('span'));
+        panel.before(nav);
+      }
+      const info=" · Access requests only. Choose your discussion in the library.";
+      if(nav.lastChild.textContent!==info)nav.lastChild.textContent=info;
+      return;
+    }
+    document.getElementById("salus-library-context")?.remove();
+    if (path[0] !== "group" || !boards.has(path[1])) return;
+    const group = document.querySelector('[data-hook="social-groups-app"] [data-hook="group-page"]');
+    if (!group || group.querySelector('[data-hook="group-name"]')?.textContent.trim() !== boards.get(path[1])) return;
+    group.querySelectorAll('button[data-hook="group-membership-button"]').forEach(relabel);
+    group.querySelectorAll('[data-hook="restricted-state"][data-type="ADMIN_APPROVAL"]').forEach(box => {
+      label(box.querySelector('[data-hook="title"] [role="heading"]'), "request to join this group", "Access this topic board");
+      label(box.querySelector('[data-hook="subtitle"] p'), "this group is private. send a request to join.", "One request covers all 17 boards. Already requested access? Check the status on the access page.");
+      box.querySelectorAll('[data-hook="action"] button').forEach(relabel);
+    });
+  }
+  let queued = false;
+  function scheduleLabels() {
+    if (queued || !/^\/(?:groups|group)(?:\/|$)/.test(location.pathname)) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      applyBoardLabels();
+    });
+  }
+  new MutationObserver(scheduleLabels).observe(document.documentElement, {
+    childList: true, subtree: true, characterData: true
+  });
+  window.addEventListener("hashchange", scheduleLabels);
+  window.addEventListener("pageshow", scheduleLabels);
+  window.addEventListener("popstate", scheduleLabels);
+  scheduleLabels();
+})();
+</script>

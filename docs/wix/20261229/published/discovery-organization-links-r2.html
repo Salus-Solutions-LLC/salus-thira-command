@@ -1,0 +1,87 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||window.salusOrg29)return
+window.salusOrg29=true
+const base='/discoverylibrary-old',orgs=new Map([['all','All organizations'],['salus','Salus'],['hftp','HFTP'],['infragard','InfraGard']])
+const target=k=>base+(k==='all'?'':'?org='+k)+'#salus-discovery'
+const current=()=>{const code=new URLSearchParams(location.search).get('org');return orgs.has(code)?code:'all'}
+// Preserve the first keyboard stop if Wix replaces the index while scrolling.
+let ticket=0,tabAt=-Infinity
+addEventListener('keydown',e=>{
+ ticket++
+ tabAt=e.key==='Tab'&&!e.altKey&&!e.metaKey&&!e.ctrlKey?performance.now():-Infinity
+},true)
+for(const event of ['pointerdown','wheel','pagehide','hashchange','popstate'])addEventListener(event,()=>{ticket++;tabAt=-Infinity},{capture:true,passive:true})
+addEventListener('focusin',e=>{
+ const id=++ticket,a=e.composedPath()[0]
+ if(performance.now()-tabAt>180||location.pathname.replace(/\/$/,'')!==base||
+    a?.tagName!=='A'||a.getRootNode().host?.id!=='salus-discovery'||!a.matches(':focus-visible')||
+    a.textContent.trim()!=='Suggest a topic ↗')return
+ tabAt=-Infinity
+ const href=a.href,title=a.textContent.trim(),page=location.href
+ function restore(){
+  if(id!==ticket||a.isConnected||page!==location.href||document.hidden||!document.hasFocus()||
+     document.activeElement!==document.body||document.querySelector('dialog[open],[aria-modal=true]'))return
+  const root=document.getElementById('salus-discovery')?.shadowRoot
+  if(!root||root.querySelector('dialog[open],[aria-modal=true]'))return
+  const hits=[...root.querySelectorAll('a')].filter(n=>n.href===href&&n.textContent.trim()===title&&n.offsetHeight&&getComputedStyle(n).visibility==='visible')
+  if(hits.length!==1)return
+  const next=hits[0]
+  next.focus({preventScroll:true})
+  if(root.activeElement===next)next.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ for(const ms of [90,190,380,700])setTimeout(restore,ms)
+},true)
+let tick=0
+const seen=new WeakSet
+function refresh(){if(!tick)tick=requestAnimationFrame(render)}
+const obs=new MutationObserver(refresh)
+function render(){
+ tick=0
+ if(location.pathname.replace(/\/$/,'')!==base)return
+ const root=document.getElementById('salus-discovery')?.shadowRoot
+ if(!root)return
+ if(!seen.has(root)){seen.add(root);obs.observe(root,{subtree:true,childList:true})}
+ const group=root.querySelector('select[aria-label="Filter by organization"]'),list=root.querySelector('.index')
+ if(!group||!list){
+ const key=current(),back=root.querySelector('.bar a[href="'+base+'#salus-discovery"]')
+ if(back&&key!=='all'&&new URLSearchParams(location.search).has('topic')){back.href=target(key);back.textContent='← '+orgs.get(key)+' topics'}
+ return
+ }
+ const tools=group.closest('.tools')
+ if(!tools||![...orgs.values()].slice(1).every(label=>[...group.options].some(o=>o.value===label)))return
+ let nav=root.querySelector('.orgNav29')
+ if(!nav){
+ const style=document.createElement('style')
+ style.textContent='.orgNav29{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 12px}.orgNav29 a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;box-sizing:border-box;border:1px solid #9bb4c4;border-radius:5px;color:#16496b;background:#fff;text-decoration:none;padding:9px 8px;font:400 17px/1.3 "Segoe UI",Arial,sans-serif}.orgNav29 a:hover{background:#eff5f8}.orgNav29 a[aria-current]{color:white;background:#184e70;border-color:#184e70}.orgNav29 a:focus-visible{outline:3px solid #ad471c;outline-offset:2px}.orgNav29+.tools{grid-template-columns:minmax(0,1fr) auto auto}.orgNav29+.tools select[hidden]{display:none!important}@media(max-width:780px){.orgNav29{grid-template-columns:repeat(2,minmax(0,1fr))}.orgNav29 a{font-size:16px;padding:8px 3px}.orgNav29+.tools{grid-template-columns:minmax(0,1fr)}}'
+ nav=document.createElement('nav');nav.className='orgNav29';nav.setAttribute('aria-label','Browse by organization')
+ for(const [key,label] of orgs){
+ const a=document.createElement('a');a.href=target(key);a.textContent=label;a.dataset.org=key;nav.append(a)
+ }
+ tools.before(style,nav);group.hidden=true
+ }
+ const key=current(),value=key==='all'?group.options[0].value:orgs.get(key)
+ for(const a of nav.children)if(a.dataset.org===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ if(group.value!==value){group.value=value;group.dispatchEvent(new Event('change',{bubbles:true}))}
+ const empty=list.querySelector(':scope > p')
+ if(empty&&key!=='all'&&!tools.querySelector('input').value&&tools.querySelector('select[aria-label="Filter by format"]')?.selectedIndex===0){
+ const msg='No public topics have been posted for '+value+' yet.'
+ if(empty.textContent!==msg)empty.textContent=msg
+ const reset=list.querySelector('button')
+ if(reset&&reset.textContent!=='Browse all organizations'){
+ reset.textContent='Browse all organizations'
+ reset.onclick=()=>location.assign(target('all'))
+ }
+ }
+ for(const a of list.querySelectorAll('a[href*="?topic="]')){
+ const u=new URL(a.href)
+ if(u.origin!==location.origin||u.pathname!==base)continue
+ if(key!=='all'&&u.searchParams.get('org')!==key){u.searchParams.set('org',key);a.href=u.href}
+ }
+}
+obs.observe(document,{childList:true,subtree:true})
+for(const name of ['load','pageshow','popstate','hashchange'])addEventListener(name,refresh)
+for(const ms of [100,550,1500,3600])setTimeout(refresh,ms)
+refresh()
+})()
+</script>

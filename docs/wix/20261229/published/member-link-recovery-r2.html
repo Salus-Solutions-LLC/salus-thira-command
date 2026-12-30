@@ -1,0 +1,57 @@
+<script id="salus-links85">
+(function () {
+  "use strict";
+  const bare = () => location.protocol === "https:" &&
+    (location.host === "www.salus.solutions" || location.host === "salus.solutions") &&
+    /^\/auth\/?$/.test(location.pathname) && !/[?#]/.test(location.href);
+  if (!bare() || window.self !== window.top || window.opener) return;
+  if (/^https:\/\/(?:www\.)?salus\.solutions\/members(?:[\/?#]|$)/.test(document.referrer)) return;
+  let attempts = 0, stable = 0;
+  function check() {
+    if (!bare()) return;
+    const panel = document.getElementById("_500_dp");
+    const title = panel && panel.querySelector("h4");
+    const visible = node => node.getClientRects().length > 0 &&
+      getComputedStyle(node).visibility !== "hidden";
+    if (Array.from(document.querySelectorAll('input[type="password"],input[autocomplete="one-time-code"],[role="dialog"][aria-modal="true"]')).some(visible)) return;
+    stable = title && visible(title) && /^time\s+out$/i.test(title.innerText.trim()) &&
+      /page isn.t available right now/i.test(panel.innerText) ? stable + 1 : 0;
+    if (stable >= 4) return location.replace("/members");
+    if (++attempts < 24) setTimeout(check, 500);
+  }
+  if (document.readyState === "complete") check();
+  else window.addEventListener("load", check, {once:true});
+})();
+(function(){
+  "use strict";
+  if(!["www.salus.solutions","salus.solutions"].includes(location.hostname))return;
+  function check(){
+    const page=location.pathname.replace(/\/$/,"");
+    function name(selector,value){
+      for(const el of document.querySelectorAll(selector)){
+        if(!el.hasAttribute("aria-labelledby")&&!el.getAttribute("aria-label")?.trim()&&!el.textContent.replace(/[\s\u200b]/g,""))el.setAttribute("aria-label",value);
+      }
+    }
+    if(page==="/groups"||page==="/discoverylibrary-old")name('button[data-hook="search-button"]',"Search groups");
+    if(page==="/mental-health-trauma")name('a[href="tel:+1-714-991-6412"]',"Call +1-714-991-6412");
+    if(page==="/thank-you-page-1"&&!location.search&&!location.hash){
+      for(const a of document.querySelectorAll('a[data-hook="ProductLineItemDataHook.Link"][href="https://kamille.info"]')){
+        if(a.hasAttribute("download")&&!a.textContent.trim()&&document.body.innerText.includes("Product Name")&&document.body.innerText.includes("Customer Name")){
+          if(!document.getElementById("salus-no-sample")){
+            const style=document.createElement("style");
+            style.id="salus-no-sample";
+            style.textContent='a[data-hook="ProductLineItemDataHook.Link"][download][href="https://kamille.info"]{display:none!important}';
+            document.head.append(style);
+          }
+        }
+      }
+    }
+  }
+  let frame=0;
+  function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;check()})}
+  new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href","download"]});
+  window.addEventListener("pageshow",schedule);
+  window.addEventListener("popstate",schedule);
+  schedule();
+})();
+</script>
