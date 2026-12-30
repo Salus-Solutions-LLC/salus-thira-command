@@ -48,5 +48,5 @@ for relative, metadata in manifest["files"].items():
 for relative, content in snapshot["files"].items():
     path = target_root / relative
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding="utf-8")
+    path.write_bytes(content.encode("utf-8"))
     print(f"reconstructed {relative} {manifest['files'][relative]['target_sha256']}")
