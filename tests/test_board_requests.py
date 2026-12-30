@@ -120,7 +120,8 @@ class TestBoardReview(unittest.TestCase):
         self.assertEqual(r.status_code, code)
         if code == 200:
             self.assertIn("no-store", r.headers["Cache-Control"])
-            self.assertEqual(set(r.json()), {"pending", "checked"})
+            self.assertEqual(set(r.json()), {"pending", "checked", "expected"})
+            self.assertEqual(r.json()["expected"], len(self.provider.groups))
             self.assertNotIn(MID, r.text)
             self.assertNotIn(OTHER, r.text)
             return r.json()
@@ -131,20 +132,20 @@ class TestBoardReview(unittest.TestCase):
         self.provider.add(self.two, OTHER)
         with patch.object(self.provider, "handle", wraps=self.provider.handle) as calls:
             with patch.object(self.core, "db", side_effect=AssertionError):
-                self.assertEqual(self.alert(), {"pending": 18, "checked": 17})
+                self.assertEqual(self.alert(), {"pending": 18, "checked": 17, "expected": len(self.provider.groups)})
             self.assertEqual(calls.call_count, 1)
             self.assertTrue(calls.call_args.args[0].url.path.endswith("/groups/query"))
         self.assertFalse(self.provider.writes)
 
     def test_alert_distinguishes_zero_partial_and_unavailable(self):
         with patch.dict(self.provider.groups[self.two], privacyStatus="PUBLIC"):
-            self.assertEqual(self.alert(), {"pending": 1, "checked": 16})
+            self.assertEqual(self.alert(), {"pending": 1, "checked": 16, "expected": len(self.provider.groups)})
         with patch.dict(self.provider.groups[self.one], slug="wrong"):
-            self.assertEqual(self.alert(), {"pending": 0, "checked": 16})
+            self.assertEqual(self.alert(), {"pending": 0, "checked": 16, "expected": len(self.provider.groups)})
         self.provider.rows[self.provider.groups[self.one]["id"]].clear()
-        self.assertEqual(self.alert(), {"pending": 0, "checked": 17})
+        self.assertEqual(self.alert(), {"pending": 0, "checked": 17, "expected": len(self.provider.groups)})
         self.provider.mode = "outage"
-        self.assertEqual(self.alert(), {"pending": None, "checked": 0})
+        self.assertEqual(self.alert(), {"pending": None, "checked": 0, "expected": len(self.provider.groups)})
 
     def test_alert_requires_exact_account_mode_and_origin(self):
         self.assertEqual(self.api.get(PATH + "/alert").status_code, 403)
