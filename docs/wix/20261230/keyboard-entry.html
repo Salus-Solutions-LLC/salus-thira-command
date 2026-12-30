@@ -1,0 +1,95 @@
+<script>
+(()=>{
+'use strict'
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||self!==top)return
+const doc=document
+const css='#salusBypass>*:is(a,button){position:fixed;inset:12px auto auto 12px;z-index:2147483000;box-sizing:border-box;min-height:46px;max-width:calc(100vw - 28px);padding:11px 17px;background:#174e6d;color:white;border:2px solid white;border-radius:5px;font:500 17px/1.35 "Segoe UI",Arial,sans-serif;text-decoration:none;cursor:pointer}#salusBypass>:not(:focus){clip-path:inset(50%);pointer-events:none}#salusBypass>:focus{outline:3px solid #aa421b;outline-offset:1px} [data-salus-entry]:focus{outline:3px solid #aa421b;outline-offset:2px}@media print{#salusBypass{display:none}}'
+const shown=e=>!!(e&&e.offsetWidth&&e.offsetHeight&&!e.closest('[inert],[hidden],[aria-hidden="true"]')&&getComputedStyle(e).visibility==='visible')
+function where(){
+ const page=location.pathname.replace(/\/+$/,'')
+ if(!page||page==='/home')return 'home'
+ if(page==='/services')return 'list'
+ if(/^\/services\/[a-z0-9-]+$/.test(page))return 'service'
+ if(page==='/contact')return 'contact'
+}
+function targets(r,key){
+ const get=s=>r.querySelector(s)
+ if(key==='home')return [get('main h1')||get('.intro .title')||get('main'),null,'Find a service']
+ if(key==='list')return [get('#ssRoute .title'),get('.ssPick input[type=search]'),'Search services by name']
+ if(key==='service')return [get('#ssRoute .ssDuo')?.closest('#ssRoute'),get('#ssRoute a[data-hire]'),'Skip to service options']
+ if(key==='contact')return [get('#askHeading'),doc.querySelector('#comp-lf15xkyv1 #comp-my94rn1h input'),'Skip to message form']
+ return []
+}
+function focusAt(el){
+ const box=el?.closest('details')
+ if(box&&!box.open)box.open=true
+ if(!shown(el))return
+ if(el.tabIndex<0&&!el.hasAttribute('tabindex')){
+  el.tabIndex=-1
+  el.dataset.salusEntry=''
+  el.addEventListener('blur',()=>{
+   if(el.getAttribute('tabindex')==='-1')el.removeAttribute('tabindex')
+   delete el.dataset.salusEntry
+  },{once:true})
+ }
+ el.focus({preventScroll:true})
+ el.scrollIntoView({behavior:'instant',block:el.tagName==='SECTION'?'start':'center',inline:'nearest'})
+}
+let current,root,frame
+function queue(){if(!frame)frame=requestAnimationFrame(sync)}
+const changes=new MutationObserver(queue)
+function sync(){
+ frame=0
+ const key=where()
+ const host=key&&['salus-public-site','ss31'].map(id=>doc.getElementById(id)).find(h=>shown(h)&&h.shadowRoot?.querySelector('header'))
+ const r=host?.shadowRoot
+ if(r!==root){
+  changes.disconnect()
+  root=r
+  if(root)changes.observe(root,{childList:true,subtree:true})
+ }
+ const header=r?.querySelector('header')
+ const [primary,action,title]=r?targets(r,key):[]
+ if(current&&(!primary||!current.isConnected||current.dataset.page!==key||current.nextElementSibling!==header)){
+  current.remove()
+  current=null
+ }
+ if(!primary||!shown(header)||!shown(primary))return
+ if(!current){
+  current=doc.createElement('div')
+  current.id='salusBypass'
+  current.dataset.page=key
+  const style=doc.createElement('style')
+  style.textContent=css
+  current.append(style)
+  const add=(i,label)=>{
+   const link=i===1&&key==='home'
+   const b=doc.createElement(link?'a':'button')
+   if(link)b.href='/services'
+   else{
+    b.type='button'
+    b.addEventListener('click',()=>{if(where()===key)focusAt(targets(r,key)[i])})
+   }
+   b.textContent=label
+   current.append(b)
+  }
+  add(0,'Skip to main content')
+  add(1,title)
+  header.before(current)
+ }
+ const off=key!=='home'&&!action
+ if(current.lastElementChild.hidden!==off)current.lastElementChild.hidden=off
+}
+doc.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.key!=='Tab'||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.repeat||scrollY>2||location.hash||e.target?.id!=='SCROLL_TO_TOP'||doc.activeElement!==e.target||!current?.isConnected||current.dataset.page!==where())return
+ if([doc,root].some(r=>[...r.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"],#allnav')].some(shown)))return
+ const b=current.querySelector('button')
+ if(!shown(b))return
+ b.focus({preventScroll:true})
+ if(root.activeElement===b)e.preventDefault()
+},true)
+new MutationObserver(()=>{if(current||where())queue()}).observe(doc.documentElement,{subtree:true,childList:true})
+for(const ev of ['DOMContentLoaded','pageshow','hashchange','resize','popstate','load'])addEventListener(ev,queue)
+queue()
+})()
+</script>
