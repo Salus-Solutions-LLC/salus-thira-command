@@ -142,8 +142,16 @@ window.SalusDiscovery = (function(){
     function workActions(key,label){
       if(!campaign.work_enabled || !row.organization || window.discoveryPreview)return "";
       return `<section class="dlWork" data-field="${esc(key)}" aria-label="${esc(label)}">
-        <label>Work on<select data-work-target><option value="step">Current step · ${esc(label)}</option>${Object.entries(campaign.steps[campaign.review.step][2]).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("")}</select></label>
-        <div class="dlLine">${button("work-run:"+key,"Run with ChatGPT")}${button("work-read:"+key,"Review and approve")}<button type="button" data-dl="work-publish:step" disabled>Publish</button></div>
+        <label for="dl-work-target">Choose the whole step or one question</label>
+        <select id="dl-work-target" data-work-target aria-describedby="dl-work-kind dl-work-subject">
+          <option value="step">Whole step</option>${Object.entries(campaign.steps[campaign.review.step][2]).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("")}
+        </select>
+        <div class="dlWorkActions">
+          <output for="dl-work-target" id="dl-work-scope" aria-live="polite" aria-atomic="true">
+            <strong id="dl-work-kind">Whole step</strong><span id="dl-work-subject">${esc(label)}</span>
+          </output>
+          <div class="dlLine" role="group" aria-labelledby="dl-work-kind dl-work-subject">${button("work-run:"+key,"Run with ChatGPT")}${button("work-read:"+key,"Review and approve")}<button type="button" data-dl="work-publish:step" disabled>Publish</button></div>
+        </div>
         <div class="dlWorkStatus" role="status"></div></section>`;
     }
     async function workAction(b,op,key){
@@ -514,8 +522,11 @@ let declineWindow;
         const target=get("campaign").querySelector?.("[data-work-target]");
         if(target)target.onchange=()=>{
           const panel=target.closest(".dlWork");delete panel.dataset.version;delete panel.dataset.state;
+          const whole=target.value==="step", scope=panel.querySelector("#dl-work-scope");
+          scope.querySelector("strong").textContent=whole?"Whole step":"One question · Private";
+          scope.querySelector("span").textContent=whole?stageName[campaign.review.step]:target.selectedOptions[0].textContent;
           const publish=panel.querySelector('[data-dl="work-publish:step"]');
-          publish.disabled=true;publish.textContent="Publish";
+          publish.disabled=true;publish.textContent=whole?"Publish":"File privately";
           panel.querySelector(".dlWorkStatus").replaceChildren();
         };
         get("campaign").onsubmit=submitCampaign;
