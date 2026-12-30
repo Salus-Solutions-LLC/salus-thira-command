@@ -1,0 +1,151 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const roster=[["-mario-'marty'-reyes",1,"Aviation logistics and maintenance","Supply chains and base support"],["bradley-amstutz",2,"Special operations and investigations","Critical incident planning and training"],["bridget-lee-young-cpa",0,"Governance and compliance","Finance and client strategy"],["cory-richardson",2,"Federal investigations and fraud","Energy sector security"],["don-cahoon",3,"Cybersecurity and data analysis","Satellite imagery and wildfire mapping"],["greg-duncan",4,"Disaster response and mass care","Port security and humanitarian operations"],["j.-kirk-beauchamp",2,"Federal investigations and oversight","Interagency coordination"],["kevin-murphy",1,"Airport policing and security","Emergency operations and exercises"],["marc-duncan",0,"Risk and operational readiness","Protection strategy and resilience"],["matt-espenshade",2,"Intelligence and counterterrorism","Threat assessment and joint investigations"],["michael-schaff",4,"International disaster response","Medical operations and crisis coordination"],["randy-hamilton",5,"Executive communications","Technical writing and editing"],["richard-eschenbach",3,"Facilities and critical utilities","Energy management and maintenance"],["richard-labrie-psy.d.",4,"Behavioral analysis and security","Trauma and mental health"],["robert-duncan-ph.d.",2,"National security and intelligence","Emergency management and training"],["scott-pickett",0,"Homeland security","Critical infrastructure and aviation"],["simmons-duncan",3,"Technology and compliance","Systems integration and process design"],["valerie-steele",1,"Airport operations and safety","Emergency plans and exercises"],["wayne-black",2,"Executive protection","Major events and school security"]]
+const evidence=["Retired U.S. Air Force logistics officer","Former police special operations commander","CPA and former chief financial officer","Former FBI Supervisory Senior Resident Agent","NASA Langley wildfire research","Former U.S. Defense Attaché in Haiti","Former federal Senior Executive Service official","Former airport police chief","National preparedness guidance contributor","Former head of the FBI’s Nashville office","Urban search and rescue task force leader","Former GSK research communications leader","Federal energy management award recipient","Licensed clinical psychologist","26 years with the CIA","Certified Forensic Interviewer","Graduate training in business law and compliance","Accredited Airport Executive","Former protection detail lead for a U.S. Secretary of Defense"]
+const labels=['SalCAPA™ leadership','Aviation','Security and intelligence','Technology and infrastructure','Crisis response and recovery','Communications']
+const order=[8,2,15,1,6,18,4,5,14,16,12,9,11,13,7,0,3,10,17]
+const ui=`
+:host{display:block;width:100%;background:#fff;color:#1e242e;font:18px/1.55 Georgia,serif;text-align:left}
+*{box-sizing:border-box}
+section{width:min(90%,1120px);margin:auto;padding:clamp(25px,3.2vw,46px) 0 56px}
+h1,h2,h3,.role,.view,summary,select,input,button,label,output,.next{font:400 16px/1.35 "Segoe UI",Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.2vw,54px);letter-spacing:-.035em;line-height:1.1;color:#245b80}
+.lead{font-size:clamp(19px,2vw,23px);margin:9px 0 5px}
+.intro{max-width:82ch}
+@media(min-width:1000px){section{display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:50px;align-items:center}
+section>*{grid-column:1/-1}
+section>h1,section>.lead,section>.intro{grid-column:1}
+section>nav{grid-column:2;grid-row:1/4;margin:0;padding:0;border:none;gap:9px}
+nav label:first-child,nav label{flex:1 1 100%}
+nav output{line-height:36px}section h2{margin-top:23px}}
+
+nav{display:flex;align-items:end;gap:16px;flex-wrap:wrap;border-block:1px solid #d7e2ea;margin:21px 0 0;padding:15px 0}
+label{display:grid;gap:5px;color:#36556a;font-size:14px}
+label:first-child{flex:1 0 25%}
+input,select,button{border:1px solid #b7ccda;background:white;color:#1e435f;border-radius:4px;min-height:44px;min-width:0;width:100%;padding:8px 12px}
+button{width:auto;cursor:pointer}
+output{margin-left:auto;align-self:end;line-height:44px;color:#435e70;font-size:15px}
+h2{font-size:clamp(23px,2vw,29px);color:#245b80;letter-spacing:-.015em;margin:29px 0 16px;display:flex;align-items:center;gap:12px}
+h2:before{content:'';display:inline-block;width:29px;height:2px;background:#b25128}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+a{color:#215675;text-underline-offset:4px}
+.card{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:inherit;background:white;border:1px solid #d9e3e9;border-radius:6px;box-shadow:0 4px 14px #183e5710}
+.card:hover,.card:focus-visible{border-color:#7799b0;box-shadow:0 5px 16px #17395722}
+.card img{background:#f0f5f8;width:100%;height:auto;aspect-ratio:310/297;display:block;object-fit:contain;border-bottom:1px solid #e0e9ef}
+.copy{padding:17px 20px 18px;flex:1;display:flex;flex-direction:column}
+h3{font-size:clamp(21px,2.05vw,26px);letter-spacing:-.018em;color:#215979;line-height:1.23}
+.role{color:#93441e;margin:5px 0 12px}
+.special{font-size:17px;line-height:1.45;margin-bottom:15px}
+.special span{display:block}.special span+span{margin-top:4px;color:#40586a;font:400 15px/1.4 "Segoe UI",Arial,sans-serif}
+.view{color:#215979;display:block;margin-top:auto;text-decoration:underline;text-underline-offset:4px}
+.card:hover .view{color:#8a3c1a}
+:focus-visible{outline:3px solid #18689c;outline-offset:3px}
+details{border-block:1px solid #d3dfe5;padding:12px 0;margin:32px 0 18px}
+summary{cursor:pointer;color:#245b80;padding:9px 0;font-size:19px}
+details p{margin:8px 0 14px;max-width:80ch}
+.next{display:flex;gap:22px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:930px){.grid{gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}.copy{padding:15px}nav{gap:10px}}
+@media(max-width:660px){.grid{grid-template-columns:1fr}section{width:90%;padding-top:22px}.intro{font-size:16px}.lead{font-size:18px;line-height:1.35;margin-bottom:10px}nav{margin-top:15px;padding:12px 0;gap:8px}label:first-child,label{flex:1 1 100%;min-width:0}nav{display:grid;grid-template-columns:minmax(0,1fr) auto}nav label:first-child{grid-column:1/-1}nav output{grid-column:1/-1;line-height:20px;margin:0}output{font-size:14px}h2{margin:20px 0 12px}.card{display:grid;grid-template-columns:31% 1fr;align-items:start}.card img{margin-top:14px;margin-left:10px;border-radius:4px}.copy{padding:13px 11px 14px 22px}.special{font-size:15px;margin-bottom:10px}.role{font-size:15px;margin:5px 0 8px}.view{font-size:15px}h3{font-size:21px}}
+@media(max-width:354px){.card{grid-template-columns:27% 1fr}.copy{padding-left:17px}}
+@media print{nav{display:none}.card{break-inside:avoid}}
+`
+function node(parent,tag,txt='',cls=''){
+ const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e
+}
+function build(items,original){
+ const host=document.createElement('div');host.id='salusPeople'
+ const tree=host.attachShadow({mode:'open'})
+ node(tree,'style',ui)
+ const page=node(tree,'section')
+ node(page,'h1','Meet the Salus Team')
+ node(page,'p','Experience matters when decisions have consequences.','lead')
+ node(page,'p','Our people have led federal investigations, managed airport emergencies and helped shape national preparedness guidance. We bring that experience to the decisions facing each Protected Member.','intro')
+ const bar=node(page,'nav');bar.setAttribute('aria-label','Find a Salus practitioner')
+ const input=node(node(bar,'label','Search the team'),'input')
+ input.type='search';input.placeholder='Name, role or expertise';input.maxLength=100
+ const filter=node(node(bar,'label','Area of expertise'),'select')
+ node(filter,'option','All areas').value=''
+ labels.forEach((s,i)=>node(filter,'option',s).value=String(i))
+ const clear=node(bar,'button','Reset'),status=node(bar,'output')
+ clear.type='button';status.setAttribute('aria-live','polite')
+ const groups=['SalCAPA™ leadership','Practitioners and advisors'].map(t=>[node(page,'h2',t),node(page,'div','','grid')])
+ const list=order.map(i=>{
+  const [slug,category,one,two]=roster[i],{image,name,title,href,keywords}=items[i]
+  const card=node(groups[category?1:0][1],'a','','card')
+  // Use the displayed name, role, expertise and action as the accessible link name.
+  card.href=href
+  const img=node(card,'img');img.alt='';img.width=310;img.height=297
+  if(category)img.loading='lazy'
+  img.src=image
+  const copy=node(card,'div','','copy')
+  node(copy,'h3',name);node(copy,'div',({COO:'Chief Operating Officer',CEO:'Chief Executive Officer',CTO:'Chief Technology Officer','MGR of Tech and Legal Integration':'Manager of Technology and Legal Integration','Director International Crisis Response':'Director of International Crisis Response'})[title]||title,'role')
+  const info=node(copy,'p','','special');node(info,'span',one);node(info,'span',evidence[i])
+  node(copy,'span','View biography →','view')
+  return {card,category,terms:[name,title,keywords,one,two,evidence[i],labels[category]].join(' ').toLowerCase()}
+ })
+ const none=node(page,'p','No matching practitioners. Try a different name or area of expertise.');none.hidden=true
+ const more=node(page,'details');node(more,'summary','How we assemble your team')
+ node(more,'p','Our practitioners bring together decades of experience in intelligence, security, emergency management, law enforcement, military operations and organizational leadership. We assemble the right expertise around each Protected Member’s unique circumstances.')
+ for(const p of original)node(more,'p',p)
+ const next=node(page,'div','','next')
+ node(next,'a','Industries we serve →').href='/industries'
+ node(next,'a','Discuss your needs →').href='/contact'
+ function apply(){
+  const q=input.value.trim().toLowerCase().split(/\s+/)
+  let total=0
+  for(const r of list){
+   r.card.hidden=(!!filter.value&&filter.value!==String(r.category))||!q.every(x=>r.terms.includes(x))
+   if(!r.card.hidden)total++
+  }
+  for(const [h,g] of groups)h.hidden=g.hidden=![...g.children].some(c=>!c.hidden)
+  status.textContent=total+' of '+list.length+' people';none.hidden=!!total
+ }
+ input.oninput=filter.onchange=apply;clear.onclick=()=>{input.value=filter.value='';apply();input.focus()}
+ apply();return host
+}
+let active,root,frame
+const sync=()=>{if(!frame)frame=requestAnimationFrame(update)}
+const obs=new MutationObserver(sync)
+function update(){
+ frame=0
+ const team=location.pathname.replace(/\/$/,'')==='/team'
+ const region=document.getElementById('comp-leyl0fec'),old=document.getElementById('comp-mtj7tcpv')
+ const sr=document.querySelector('#ss31')?.shadowRoot
+ if(root!==sr){obs.disconnect();root=sr;if(sr)obs.observe(sr,{childList:true,subtree:true})}
+ if(active&&(!team||region!==active.region||sr!==active.sr||!active.host.isConnected||!active.source.isConnected)){
+  active.host.remove();active.hide.remove();active.css.remove();active=null
+ }
+ if(!team||!region||!old||!sr||active||!sr.querySelector('#ssRoute[data-detail="team"]'))return
+ const source=region.querySelector('#comp-leyl0b461')
+ const cards=[...region.querySelectorAll('[id^=comp-leyl0b4c__]')]
+ if(!source||cards.length!==roster.length)return
+ const read=(n,s)=>n.querySelector(s)?.textContent.trim()||''
+ const items=roster.map(([slug])=>{
+  const card=cards.find(c=>c.querySelector('a')?.pathname==='/team/'+slug)
+  if(!card)return
+  const link=card.querySelector('a'),image=card.querySelector('img')?.getAttribute('src')
+  const name=read(card,'[id^=comp-leyl0b4v1__]'),title=read(card,'[id^=comp-leyl0b54__]')
+  if(link.origin!==location.origin||!image?.startsWith('https://static.wixstatic.com/media/')||!name||!title)return
+  return {name,title,image,href:link.href,keywords:read(card,'[id^=comp-leyl0b5c__]')}
+ })
+ if(!items.every(Boolean))return
+ const original=['#comp-mtj5xj7q','#comp-mtj5zdl1'].map(id=>read(region,id))
+ if(!original.every(Boolean))return
+ const host=build(items,original)
+ const css=node(document.head,'style',`
+ main #comp-mtj7tcpv,main #comp-leyl0fec>:not(#salusPeople){display:none!important}
+ main #comp-leyl0fec{display:block!important;height:auto!important;min-height:0!important;width:100%!important;margin:0!important;left:auto!important}
+ #salusPeople{display:block!important;position:relative!important;width:100%!important;min-width:0!important}
+ `)
+ const hide=node(sr,'style','#wix .finder,#wix .ssPick,#wix #ssRoute{display:none!important}')
+ region.append(host)
+ active={host,css,hide,region,sr,source}
+}
+new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']})
+for(const e of ['popstate','pageshow','load'])addEventListener(e,sync)
+sync()
+})()
+</script>
