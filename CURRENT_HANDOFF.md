@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 29 December 2026 UTC | Discovery Library organizations
+
+Wix Discovery Library organization links are live. The default shows all topics. Salus has 17 public topics. HFTP and InfraGard have no approved public topics yet. Preserve the empty states and permission checks. Test all four links with discovery-organizations-r1.live.cjs in docs/wix/20261229. The staff changes are a candidate. Test with organization-staff.test.cjs in the same folder. Check the staff session separately after a governed release. Never infer partner authorization from a topic title. Only reviewed catalog entries supply organization labels. Unassigned drafts stay under All organizations. Program links select a unique non-archived matching profile or ask staff to verify the profile. No newsletter is sent.
+
 ## 29 December 2026 UTC | Windows integration test timing
 
 Two separate Windows runs of the source record exceeded the 45-second child process allowance in different local database scenarios. The first ran the independent agreement review and the second ran the quote and acceptance exercise. Both scenarios and the single-operator case passed in isolation on the unchanged source. These checks use fictional records.

@@ -132,7 +132,60 @@ class CampaignEdit(Strict):
     reason: str = Field(default="", max_length=260)
 
 
+# Release the new sequence only for new turns. Existing records retain their original order.
+EDITORIAL_STEPS = {
+    "intro": (0,0,{"audience":"Who needs to know and what decision do they face?",
+                   "signal":"What changed, and why does it matter now?",
+                   "source":"Source, confidence and limits",
+                   "question":"What question should the first expert address?"}),
+    "interview": (1,1,{"expert":"One subject matter expert and the perspective needed",
+                       "questions":"Questions, assumptions and limits",
+                       "claims":"Claims to verify independently for the white paper",
+                       "permission":"Consent, attribution and recording rights reference",
+                       "access":"Reviewed recording and accessible transcript reference",
+                       "reviewed":"Podcast review"}),
+    "paper": (2,2,{"thesis":"What decision should this white paper inform?",
+                   "evidence":"Two research passes and independent primary sources",
+                   "counter":"Contrary evidence and corrections to the interview",
+                   "action":"Operational recommendations and how to test them",
+                   "basis":"Reviewed white paper and supporting references"}),
+    "board": (3,3,{"discussion":"Question for this topic’s discussion board",
+                   "feedback":"Non-identifying objections and practical experience",
+                   "gaps":"Which claims need challenge by the panel?",
+                   "reuse":"Permission and attribution limits"}),
+    "panel": (4,4,{"experts":"Complementary subject matter experts and independent perspectives",
+                   "challenge":"Which claims and objections should the panel test?",
+                   "findings":"Agreement, dissent and unresolved questions",
+                   "permission":"Each participant’s consent and release reference",
+                   "access":"Reviewed recording and accessible transcript reference",
+                   "reviewed":"Podcast review"}),
+    "after_action": (5,5,{"intent":"What did we expect?",
+                          "result":"What happened and what evidence supports it?",
+                          "limits":"What remains untested or disputed?",
+                          "change":"What will change, including any white paper corrections?",
+                          "review":"Responsible role, due date and verification method",
+                          "reuse":"Approved lessons and limits on reuse",
+                          "comprehension_count":"Correct answers / responses to the comprehension check",
+                          "voluntary_count":"Voluntary next steps / people offered a choice",
+                          "question":"What should the next cycle investigate?"}),
+}
+EDITORIAL_LABELS = ["Topic introduction or alert", "Podcast with one subject matter expert",
+                    "White paper", "Topic board discussion", "Expert panel podcast",
+                    "After-action report"]
+
+
+def new_sequence():
+    return os.getenv("SALUS_FLYWHEEL_EDITORIAL") == "1"
+
+
+def review_steps(review):
+    return EDITORIAL_STEPS if review.get("sequence") == "editorial" else CAMPAIGN_STEPS
+
+
 def initial_review(turn=1, question=""):
+    if new_sequence():
+        return dict(turn=turn, question=question, step="intro", sequence="editorial",
+                    notes={}, parked="", closed=False)
     return dict(turn=turn, question=question, step="brief", notes={}, parked="", closed=False)
 
 
@@ -143,14 +196,16 @@ def campaign_update(previous, edit):
         raise HTTPException(409, "Reopen the campaign and use the current review step.")
     if (action in ("resume", "new_turn") and edit.fields) or (action == "park") != bool(edit.reason):
         raise HTTPException(422, "Include a reason only when parking the topic.")
+    sequence = review_steps(state)
+    final = next(reversed(sequence))
     if action == "new_turn":
-        return initial_review(state["turn"] + 1, state["notes"]["next"]["question"])
+        return initial_review(state["turn"] + 1, state["notes"][final]["question"])
     if action == "resume":
         return dict(state, parked="")
-    labels = CAMPAIGN_STEPS[step][2]
+    labels = sequence[step][2]
     original = state["notes"].get(step, {})
     recorded_counts = state.get("outcome_counts", {})
-    fields = {**original, **(recorded_counts if step == "lessons" else {}),
+    fields = {**original, **(recorded_counts if step in ("lessons","after_action") else {}),
               **{k: v.strip() for k, v in edit.fields.items()}}
     for key, value in fields.items():
         if (key not in labels or len(value) > 420 or
@@ -169,7 +224,7 @@ def campaign_update(previous, edit):
         raise HTTPException(422, "Add an observation before saving progress.")
     notes = {**state["notes"], step: {k: v for k, v in fields.items() if k not in CAMPAIGN_AGGREGATE_COUNTS}}
     new = dict(state, notes=notes, parked=edit.reason)
-    if step == "lessons":
+    if step in ("lessons", "after_action"):
         counts = {k: v for k, v in fields.items() if k in CAMPAIGN_AGGREGATE_COUNTS and v}
         if counts or recorded_counts:
             new["outcome_counts"] = counts
@@ -179,14 +234,14 @@ def campaign_update(previous, edit):
         for key in ("confirmed", "reviewed"):
             if key in labels and fields[key] != CAMPAIGN_OPTIONS[key][0]:
                 raise HTTPException(422, "Review is incomplete. Save the evidence or park the topic.")
-        if step == "next":
+        if step == final:
             if state["question"] and normalize(fields["question"]) == normalize(state["question"]):
                 raise HTTPException(422, "Identify a distinct next question.")
             new["closed"] = True
         elif step == "format" and fields["format"] != PODCAST:
             new["step"] = "perspectives"
         else:
-            order = list(CAMPAIGN_STEPS)
+            order = list(sequence)
             new["step"] = order[order.index(step) + 1]
     if new == state:
         raise HTTPException(422, "No campaign changes to save.")
@@ -210,7 +265,10 @@ def load_catalog():
         resources=[dict(kind="Video",label=t["title"],url=t["video"])] if t["video"] else []
         resources.extend(dict(kind="Document",label=label,url=url) for label,url in t["docs"])
         data=Topic(**{k:t[k] for k in ("title","category","summary","question")},resources=resources)
-        catalog[key]=dict(key=key,revision=0,status="public",board=t["board"],
+        organization=t.get("organization")
+        if organization not in (None,"salus","hftp","infragard"):
+            raise ValueError("Unrecognized discovery organization")
+        catalog[key]=dict(key=key,revision=0,status="public",board=t["board"],organization=organization,
           live="https://www.salus.solutions/discoverylibrary-old?topic="+key+"#salus-discovery",
           content=data.model_dump(),recorded_at="")
     return catalog
@@ -258,6 +316,9 @@ def register_discovery(core):
     def editorial(row):
         # The editorial list, history, catalog and public links never carry private notes.
         return {k: v for k, v in row.items() if k != "campaign"}
+    from salcapa_flywheel import register as register_work
+    register_work(core, catalog, authorized, require_campaign, history, initial_review, {**CAMPAIGN_STEPS, **EDITORIAL_STEPS})
+
     @app.get("/api/admin/discovery/campaign")
     def campaign(request:Request,response:Response,key:str,revision:int):
         response.headers["Cache-Control"]="private, no-store"
@@ -276,9 +337,16 @@ def register_discovery(core):
                 review=older.get("campaign")
                 if review and (not newer.get("campaign") or newer["campaign"]["turn"]!=review["turn"]):
                     prior.append({"revision":older["revision"],"review":review})
-            return {"review":latest.get("campaign") or initial_review(question=latest["content"]["question"]),
-                    "steps":CAMPAIGN_STEPS, "views":CAMPAIGN_VIEWS, "options":CAMPAIGN_OPTIONS,
-                    "prior":prior}
+            review = latest.get("campaign") or initial_review(question=latest["content"]["question"])
+            editorial = review.get("sequence") == "editorial"
+            return {"review":review, "steps":review_steps(review),
+                    "prior_labels":{k:v[2] for k,v in {**CAMPAIGN_STEPS,**EDITORIAL_STEPS}.items()},
+                    "views":{"Flywheel":EDITORIAL_LABELS} if editorial else CAMPAIGN_VIEWS,
+                    "options":CAMPAIGN_OPTIONS,
+                    "prior":prior, **({"work_enabled": True} if
+                        latest.get("organization") and latest["content"] == catalog.get(key, {}).get("content") and
+                        os.getenv(f"SALUS_FLY_{ctx['tenant_id']}_{ctx['user_id']}_{latest['organization'].upper()}") in
+                        {"owner", "editor"} else {})}
         finally:conn.close()
     @app.get("/api/admin/discovery")
     def view(request:Request,response:Response,key:str=""):
