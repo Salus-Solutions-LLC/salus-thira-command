@@ -82,12 +82,12 @@
   {
     "number": 8,
     "title": "Discovery Library topic index",
-    "revision": 14,
+    "revision": 15,
     "position": "BODY_START",
     "category": "ESSENTIAL",
     "loadOnce": true,
-    "sha256": "cfb7167dec17153fd3f080e0e5443e0ea7b6a154ed3518e4fb56ae5d0ef4e64f",
-    "path": "docs/wix/20261229/published/discovery-library-topic-index-r14.html"
+    "sha256": "c94df40138ca959a655ab62dadd480613c1d8fb63d0cedfc971f3002dc3b4d45",
+    "path": "docs/wix/20261229/published/discovery-library-topic-index-r15.html"
   },
   {
     "number": 9,
@@ -102,12 +102,12 @@
   {
     "number": 10,
     "title": "Salus Discovery Library discussion styling",
-    "revision": 7,
+    "revision": 8,
     "position": "BODY_START",
     "category": "ESSENTIAL",
     "loadOnce": true,
-    "sha256": "46d12c27210d413df4827d516e5f1acbf9621f2735ea2fcd306e47096437c859",
-    "path": "docs/wix/20261229/published/salus-discovery-library-discussion-styling-r7.html"
+    "sha256": "8470de38d1d673fdf6824188f22e9c409245cde6709efa648076b6f075399ba0",
+    "path": "docs/wix/20261229/published/salus-discovery-library-discussion-styling-r8.html"
   },
   {
     "number": 11,
