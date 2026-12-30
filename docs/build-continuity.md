@@ -1,30 +1,30 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 29 December 2026 19:38 CST
-current_frozen_release: v3.335
-current_frozen_commit: eec63297bc2f2f91668d1608cbd2cf98c0508a6d
+last_verified_at: 30 December 2026 16:40 CST
+current_frozen_release: v3.336
+current_frozen_commit: 609f9b3849ef6223371f44e9a0c136f7a12a6ce6
 active_development_branch: development/salcapa-platform
-current_development_head: e46f4bf57b930d9efa59e034e460c6a0bcf1b45d
+current_development_head: 772e49962dcec568404eebe0902b08c0b29401d1
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3336_library_programs
-last_completed_increment: v3335_cop_load_recovery
-candidate_release: v3.336
+active_increment: v3337_flywheel_scope_and_screen_links
+last_completed_increment: v3336_library_programs
+candidate_release: v3.337
 validation_pr: pending
-validation_branch: candidate/library-six-stage-30dec
-validation_base: release/v3.335
+validation_branch: candidate/library-navigation-30dec
+validation_base: release/v3.336
 validation_head: pending
 validation_gate_state: local_verified_github_pending
 failed_workflows: none
 first_root_failing_gate: none
-root_cause: separate_program_and_library_workflows
+root_cause: unclear_action_scope_and_inconsistent_link_cues
 repair_head: none
-repair_summary: scoped_editorial_review_and_verified_subscription_controls
+repair_summary: show_scope_with_actions_and_keep_visible_keyboard_focus
 genuine_blockers: release_checks_and_independent_live_verification_pending
 next_authorized_step: verify_release_comparison_without_merging_into_the_frozen_baseline
-deployed_demo_release: v3.335
-deployed_demo_state: v3335_web_serving_member_journey_pending
+deployed_demo_release: v3.336
+deployed_demo_state: v3336_web_serving_member_journey_pending
 ---
 
 

@@ -456,3 +456,35 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
   body { background: #fff; }
   table, .card { break-inside: avoid; box-shadow: none; }
 }
+
+/* Screen links match the Wix navigation. Keep print and report rules independent. */
+@media screen {
+  /* The shell and feature styles load separately, including older cached copies. */
+  a, [role="link"], a strong, a u, a span, .action-link,
+  .role-home button, .role-home summary, .workflow-help summary, .dlDesk button {
+    text-decoration-line: none !important;
+  }
+  :where(p, li, td, dd, blockquote, .guidance-process, .knowledge-item) a[href]:not(.btn, .home-primary, .mission-skip-link) {
+    color: #174d71;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  body .action-link { color: #a43e13; font-weight: 600; }
+  :where(p, li, td, dd, blockquote, .guidance-process, .knowledge-item) a[href]:not(.btn, .home-primary, .mission-skip-link):hover,
+  .dlDesk a:hover, .role-home .home-chat-list a:hover,
+  .role-home .home-tool:hover, .role-home .home-text:hover, .role-home summary:hover,
+  .workflow-help summary:hover, .role-home .home-refresh:hover, body .action-link:hover {
+    background-color: #eaf2f6;
+    color: #103f5e;
+  }
+  .dlDesk button:enabled:not([aria-pressed=true]):hover { box-shadow: inset 0 0 0 2px currentColor; }
+  a:focus-visible, [role="link"]:focus-visible, .workflow-help summary:focus-visible {
+    outline: 3px solid #245c80;
+    outline-offset: 3px;
+  }
+}
+@media screen and (forced-colors: active) {
+  a[href]:focus-visible, [role="link"]:focus-visible, .workflow-help summary:focus-visible {
+    outline-color: Highlight;
+  }
+}
