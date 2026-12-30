@@ -1,0 +1,202 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||window.salusHire29)return
+window.salusHire29=true
+const layout=document.createElement('style')
+layout.id='salus-contact-fields'
+layout.textContent="\n#comp-lf15xkxo:has(#comp-my94rn1h):has(#comp-my94r4q2) [data-mesh-id=\"comp-lf15xkyv1inlineContent-gridContainer\"]{\n display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;\n width:100%!important;height:auto!important;min-height:0!important;reading-flow:flex-visual\n}\n#comp-lf15xkxo:has(#comp-my94rn1h):has(#comp-my94r4q2) [data-mesh-id=\"comp-lf15xkyv1inlineContent-gridContainer\"]>*{\n margin:0!important;left:auto!important;top:auto!important;position:relative!important;align-self:center!important\n}\n#comp-lf15xkyv1 #comp-lf15xkyy{order:-5}\n#comp-lf15xkyv1 #comp-my94rn1h{order:-4}\n#comp-lf15xkyv1 #comp-lf15xkz8{order:-3}\n#comp-lf15xkyv1 #comp-my94r4q2{order:-2}\n#comp-lf15xkyv1 #comp-lf15xkzq1{order:-1}\n#comp-lf15xkyv1 :is(#comp-my94rn1h,#comp-my94r4q2){\n width:100%!important;min-width:0!important;max-width:100%!important;display:flex!important;flex-direction:column!important;height:auto!important;min-height:48px!important;box-sizing:border-box!important\n}\n#comp-lf15xkyv1 :is(#comp-my94rn1h,#comp-my94r4q2) input{\n font:400 18px/1.3 helvetica-w01-light,\"Segoe UI\",Arial,sans-serif!important;width:100%!important;box-sizing:border-box!important;background:#fff!important;color:#252d34!important;border:1px solid #c5d2db!important;min-height:48px!important;height:48px!important;border-radius:4px!important;padding:0 22px!important;margin:0!important\n}\n#comp-lf15xkyv1 :is(#comp-my94rn1h,#comp-my94r4q2) input::placeholder{color:#364453!important}\n#comp-lf15xkyv1 :is(input,textarea,button):focus-visible{outline:3px solid #86c5ee!important;outline-offset:3px}\n\n#comp-lf15xkxo #comp-lf15xkyv1 [data-caption29]{padding-top:28px!important;box-sizing:border-box!important;min-height:76px!important;height:auto!important}\n#comp-lf15xkxo #comp-lf15xkyv1 [data-caption29]>div:has(>input){min-height:48px!important}\n#comp-lf15xkyv1 #comp-lf15xkzu[data-caption29]{min-height:140px!important}\n#comp-lf15xkxo #comp-lf15xkyv1 [data-caption29] label.caption29{position:absolute!important;inset:0 auto auto 0!important;font:400 16px/22px \"Segoe UI\",Arial,sans-serif!important;letter-spacing:0!important;color:#f3f7fa!important;cursor:text;display:block!important;margin:0!important;padding:0!important;height:auto!important;width:auto!important}\n#comp-lf15xkxo #comp-lf15xkyv1 [data-caption29] :is(input,textarea)::placeholder{opacity:0!important;color:transparent!important}\n"
+layout.textContent+='#comp-lf15xkxo #comp-lf15xkyv1 [data-caption29] :is(input,textarea):invalid{background-color:white!important}'
+document.head.append(layout)
+const services={"/services/accounting":"Accounting","/services/active-shooter":"Active Shooter and Threat Readiness","/services/airport-ops":"Airport Operations","/services/armed-security":"Armed Security","/services/business-continuity":"Business Continuity","/services/civil-disturbance":"Civil Disturbance","/services/crisis-communications":"Crisis Communications","/services/emergency-planning":"Emergency Planning","/services/eng.-maintenance":"Engineering and Maintenance","/services/executive-protection":"Executive Protection","/services/incident-response":"Incident Response","/services/insider-threat":"Insider Threat","/services/intel-and-counter-intel":"Intelligence and Counterintelligence","/services/investigations":"Investigations","/services/large-event-ops":"Large Event Operations and Crowd Safety","/services/mass-care":"Mass Care","/services/mental-health-trauma":"Mental Health and Trauma Support","/services/public-health-threat":"Public Health Preparedness","/services/search-and-rescue":"Search and Rescue","/services/security-assessments":"Security Assessments","/services/staffing":"Staffing","/services/training-and-exercise":"Training and Exercises","/services/transport-and-med-care":"Transport and Medical Care","/services/travel-and-ops":"Travel Support and Risk Planning","/services/weather":"Severe Weather Preparedness"}
+const known=p=>Object.hasOwn(services,p)
+const css='#ssRoute .hire29{display:flex!important;align-items:center;gap:clamp(8px,2vw,20px);flex-wrap:wrap;margin:12px 0 4px;max-width:100%;width:100%;container-type:inline-size}#ssRoute .hire29>a{margin:0!important;display:inline-flex!important;box-sizing:border-box;align-items:center;justify-content:center;min-height:46px!important;white-space:nowrap;font:400 17px/1.35 "Segoe UI",Arial,sans-serif!important}#ssRoute .hire29>a[data-hire]{padding:11px 18px!important;color:white!important;background:#184e70!important;border:0!important;border-radius:5px;text-decoration:none!important}#ssRoute .hire29>a[data-hire]:hover{background:#113954!important}#ssRoute .hire29>a:focus-visible{outline:3px solid #ae4618;outline-offset:3px}#ssRoute .hire29>a[href="/contact"]{padding:0!important;background:transparent!important;border:0!important;color:#184e70!important;text-decoration:underline!important;text-underline-offset:4px}@container(max-width:300px){#ssRoute .hire29>a{font-size:15px!important}#ssRoute .hire29>a[data-hire]{padding:9px 10px!important}}@container(max-width:238px){#ssRoute .hire29>a{font-size:14px!important}#ssRoute .hire29>a[data-hire]{padding:8px!important}}'
+const watched=new WeakSet,fields=new WeakMap
+let frame=0,active='',editedPath='',settling,settlePosition
+function queue(){if(!frame)frame=requestAnimationFrame(render)}
+const obs=new MutationObserver(queue),options={childList:true,subtree:true}
+function nextValue(p){return p?'Request: '+services[p]:''}
+function request(path){
+ const s=document.querySelector('form#comp-lf15xkyv1 input#input_comp-lf15xkzq1')
+ if(!s||!s.getClientRects().length||path&&editedPath===path)return
+ let state=fields.get(s)
+ if(!state){
+ state={auto:'',edited:!!s.value}
+ fields.set(s,state)
+ const protect=()=>{state.edited=true;editedPath=active;settling?.abort()}
+ s.form?.addEventListener('submit',protect)
+ s.addEventListener('input',e=>{if(e.isTrusted)protect()})
+ }
+ if(state.edited||s.value&&s.value!==state.auto)return
+ const next=nextValue(path)
+ if(!path&&!state.auto)return
+ if(next.length>s.maxLength&&s.maxLength>=0)return
+ if(s.value!==next&&document.activeElement!==s){
+ state.auto=next
+ Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(s,next)
+ s.dispatchEvent(new Event('input',{bubbles:true}))
+ s.dispatchEvent(new Event('change',{bubbles:true}))
+ }
+ if(!path||s.value!==next)return
+ if(active===path){
+  if(settling&&!settling.signal.aborted&&settlePosition){
+   requestAnimationFrame(settlePosition)
+  }
+  return
+ }
+ settling?.abort()
+ active=path
+ const stop=settling=new AbortController()
+ const cancel=()=>stop.abort()
+ for(const t of ['pointerdown','touchstart','wheel','keydown','pagehide'])addEventListener(t,cancel,{passive:true,signal:stop.signal})
+ function position(){
+ const s=document.querySelector('form#comp-lf15xkyv1 input#input_comp-lf15xkzq1')
+ if(stop.signal.aborted||!s?.isConnected||location.hash!=='#hire='+path.slice(10)||document.querySelector('input:focus,textarea:focus,select:focus'))return
+ if(active!==path||location.pathname.replace(/\/+$/,'')!=='/contact'||editedPath===path)return
+ if(!s.value)request(path)
+ if(s.value!==next||!s.getClientRects().length)return
+ if(innerHeight<820&&s.form)return scrollBy({top:s.form.getBoundingClientRect().top-24,behavior:'instant'})
+ const r=s.getBoundingClientRect()
+ if(r.top<Math.min(155,innerHeight*.3)||r.bottom>innerHeight*.68)s.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ settlePosition=position
+ const observer=new ResizeObserver(()=>requestAnimationFrame(position))
+ observer.observe(document.body)
+ stop.signal.addEventListener('abort',()=>observer.disconnect(),{once:true})
+ for(const ms of [350,850,1400,2250,3050,3800,4750,5950,7100,8150,9600,11200])setTimeout(position,ms)
+ setTimeout(cancel,11500)
+}
+document.addEventListener('focusin',e=>{
+ const n=e.target,b=n.closest?.('#comp-lf15xkyv1 [data-caption29]')
+ if(b)requestAnimationFrame(()=>{
+  if(document.activeElement!==n||!n.matches(':focus-visible'))return
+  const r=b.getBoundingClientRect()
+  if(r.height<=innerHeight&&(r.top<0||r.bottom>innerHeight))b.scrollIntoView({block:'center',behavior:'instant'})
+ })
+})
+function contactDetails(){
+ const f=document.getElementById('comp-lf15xkyv1')
+ if(!f)return
+ for(const [id,name,auto] of [['comp-my94rn1h','Name','name'],['comp-my94r4q2','Phone','tel']]){
+  const field=f.querySelector('#'+id+' input')
+  if(!field||field.required)continue
+  const hint=name+' (optional)'
+  if(field.getAttribute('aria-label')!==hint)field.setAttribute('aria-label',hint)
+  if(field.placeholder!==hint)field.placeholder=hint
+  if(field.autocomplete!==auto)field.autocomplete=auto
+ }
+ for(const [key,name] of [['my94rn1h','Name'],['lf15xkz8','Your email'],['my94r4q2','Phone'],['lf15xkzq1','Subject'],['lf15xkzu','Your message']]){
+  const box=f.querySelector('#comp-'+key),a=box?.querySelector('input,textarea')
+  if(!a?.id)continue
+  const label=box.querySelector('label[for="'+a.id+'"]')||document.createElement('label')
+  const caption=name+(a.required?'':' (optional)')
+  if(label.textContent!==caption)label.textContent=caption
+  if(!label.classList.contains('caption29'))label.classList.add('caption29')
+  if(!label.parentNode){label.htmlFor=a.id;box.prepend(label)}
+  if(!box.hasAttribute('data-caption29'))box.dataset.caption29=''
+ }
+}
+function render(){
+ frame=0
+ contactDetails()
+ const page=location.pathname.replace(/\/+$/,'')
+ const root=document.getElementById('ss31')?.shadowRoot
+ if(root&&!watched.has(root)){
+ watched.add(root);obs.observe(root,options)
+ root.addEventListener('change',queue)
+ }
+ if(page==='/contact'){
+ const path='/services/'+location.hash.slice(6)
+ const target=location.hash.startsWith('#hire=')&&known(path)?path:''
+ if(target!==active){settling?.abort();editedPath=''}
+ if(!target&&!active)return
+ if(!target)active=''
+ request(target)
+ return
+ }
+ if(active){settling?.abort();editedPath=''}
+ active=''
+ const route=root?.querySelector('#ssRoute')
+ if(!route||!(known(page)||page==='/services'))return
+ const index=page==='/services'
+ const path=index?route.querySelector('.chooseService29 select')?.value:page
+ const talk=route.querySelector(index?'.actions a[href="/contact"]':'.ssDuo > :first-child a[href="/contact"]')
+ if(!talk)return
+ let row=talk.closest('.hire29')
+ if(!known(path)){if(row)row.replaceWith(talk);return}
+ if(!root.querySelector('#hireStyle29')){
+ const el=document.createElement('style');el.id='hireStyle29';el.textContent=css;root.append(el)
+ }
+ if(!row){
+ row=document.createElement('div');row.className='hire29'
+ const a=document.createElement('a');a.dataset.hire='';a.textContent='Ready to hire'
+ talk.before(row);row.append(a,talk)
+ }
+ const a=row.querySelector('[data-hire]'),url='/contact#hire='+path.slice(10)
+ if(a&&a.getAttribute('href')!==url){
+ a.href=url
+ a.setAttribute('aria-label','Ready to hire Salus for '+services[path])
+ }
+}
+const industryRoutes=["/critical-infrastructure-energy","/education-community","/hospitality-events","/industries","/aviation-transportation-logistics","/government-public-saftey","/healthcare-ems"]
+function focusRoute(){const page=location.pathname.replace(/\/+$/,'');return known(page)||industryRoutes.includes(page)}
+const dialog=()=>[...document.querySelectorAll('dialog[open],[aria-modal="true"]:not([hidden])')].some(n=>n.id!=='MENU_AS_CONTAINER'||getComputedStyle(n).display!=='none')
+let ticket=0
+function interrupt(){ticket++}
+for(const ev of ['wheel','pointerdown','touchstart','keydown','pagehide'])addEventListener(ev,interrupt,{capture:true,passive:true})
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab'||e.defaultPrevented||e.repeat||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey||e.target?.id!=='SCROLL_TO_TOP'||document.activeElement!==e.target||scrollY>2||location.hash||!focusRoute()||dialog())return
+ const host=document.getElementById('ss31'),r=host?.shadowRoot
+ if(!r||!(host.compareDocumentPosition(e.target)&Node.DOCUMENT_POSITION_FOLLOWING))return
+ const first=[...r.querySelectorAll('header a[href],header button:enabled')].find(a=>{
+  const b=a.getBoundingClientRect()
+  return a.tabIndex>=0&&!a.closest('[inert],[hidden],[aria-hidden="true"]')&&b.width>0&&b.height>0&&b.top>=0&&b.bottom<=innerHeight&&getComputedStyle(a).visibility==='visible'
+ })
+ if(!first)return
+ first.focus({preventScroll:true})
+ if(r.activeElement===first)e.preventDefault()
+})
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab'||e.ctrlKey||e.altKey||e.metaKey||!focusRoute()||dialog())return
+ const current=++ticket
+ let priorFocus
+ const controls=root=>[...root.querySelectorAll('a[href],button:enabled,summary')].filter(a=>a.tabIndex>=0&&!a.closest('[inert],[hidden],[aria-hidden="true"]')&&a.offsetWidth&&a.offsetHeight)
+ function remember(){
+  if(ticket!==current||!focusRoute()||location.hash||scrollY>2||dialog())return
+  const host=document.getElementById('ss31'),root=host?.shadowRoot,el=root?.activeElement
+  if(!el||!el.matches(':focus-visible'))return
+  const index=controls(root).indexOf(el)
+  if(index>=0)priorFocus={el,index,url:location.href}
+ }
+ function repair(){
+  if(!priorFocus||priorFocus.url!==location.href||scrollY>2||document.activeElement?.id!=='SCROLL_TO_TOP')return
+  const root=document.getElementById('ss31')?.shadowRoot
+  if(!root)return
+  const before=priorFocus.el,after=root.contains(before)?before:controls(root)[priorFocus.index]
+  if(!after||after.textContent!==before.textContent||after.tagName!==before.tagName||after.getAttribute('href')!==before.getAttribute('href')||after.getAttribute('aria-label')!==before.getAttribute('aria-label'))return
+  const box=after.getBoundingClientRect()
+  if(box.top>=0&&box.bottom<=innerHeight&&getComputedStyle(after).visibility==='visible'){
+   priorFocus=null
+   after.focus({preventScroll:true})
+  }
+ }
+ requestAnimationFrame(remember)
+ const lost=e=>{if(e.target.id==='SCROLL_TO_TOP'&&ticket===current)requestAnimationFrame(restore)}
+ document.addEventListener('focusin',lost,true)
+ setTimeout(()=>document.removeEventListener('focusin',lost,true),2400)
+ function restore(){
+  if(ticket!==current||!focusRoute()||dialog())return
+  repair()
+  let el=document.activeElement
+  while(el?.shadowRoot?.activeElement)el=el.shadowRoot.activeElement
+  if(!el?.matches?.('.sf a:focus-visible'))return
+  const b=el.getBoundingClientRect()
+  if(b.height&&b.width&&(b.top<0||b.bottom>innerHeight))el.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ for(const ms of [60,160,310,500,730,900,1100,1400,1750,2350])setTimeout(restore,ms)
+},true)
+obs.observe(document,options)
+for(const t of ['pageshow','popstate','hashchange','load','resize'])addEventListener(t,queue)
+for(const ms of [200,800,1600,3500,6000])setTimeout(queue,ms)
+queue()
+})()
+</script>

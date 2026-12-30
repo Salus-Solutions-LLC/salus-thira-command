@@ -1,0 +1,146 @@
+<script>
+(()=>{
+'use strict'
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+// The same list of public service names drives the inquiry form. Never use
+// custom input or an arbitrary fragment as the heading or link target.
+const services={"/services/accounting":"Accounting","/services/active-shooter":"Active Shooter and Threat Readiness","/services/airport-ops":"Airport Operations","/services/armed-security":"Armed Security","/services/business-continuity":"Business Continuity","/services/civil-disturbance":"Civil Disturbance","/services/crisis-communications":"Crisis Communications","/services/emergency-planning":"Emergency Planning","/services/eng.-maintenance":"Engineering and Maintenance","/services/executive-protection":"Executive Protection","/services/incident-response":"Incident Response","/services/insider-threat":"Insider Threat","/services/intel-and-counter-intel":"Intelligence and Counterintelligence","/services/investigations":"Investigations","/services/large-event-ops":"Large Event Operations and Crowd Safety","/services/mass-care":"Mass Care","/services/mental-health-trauma":"Mental Health and Trauma Support","/services/public-health-threat":"Public Health Preparedness","/services/search-and-rescue":"Search and Rescue","/services/security-assessments":"Security Assessments","/services/staffing":"Staffing","/services/training-and-exercise":"Training and Exercises","/services/transport-and-med-care":"Transport and Medical Care","/services/travel-and-ops":"Travel Support and Risk Planning","/services/weather":"Severe Weather Preparedness"}
+let active,watched,caption,frame=0
+const heading=()=>{
+ const k='/services/'+location.hash.slice(6)
+ return location.hash.startsWith('#hire=')&&Object.hasOwn(services,k)?'Request '+services[k]:'Talk to Salus'
+}
+const text=e=>e?.textContent?.replace(/\s+/g,' ').trim()||''
+const visible=e=>e&&e.offsetHeight>0&&getComputedStyle(e).visibility!=='hidden'
+const add=(parent,tag,label,cls)=>{
+ const e=document.createElement(tag)
+ if(label)e.textContent=label
+ if(cls)e.className=cls
+ parent.append(e)
+ return e
+}
+function updateCaption(service){
+ if(caption&&(!caption.node.isConnected||caption.node.data!==caption.shown))caption=null
+ if(caption&&!service){
+  caption.node.data=caption.saved
+  caption=null
+ }
+ if(!service)return
+ if(!caption){
+  const title=document.querySelector('#comp-lf15xkyv1 #comp-lf15xkyy')
+  if(!title||!/^send us a message[.]?$/i.test(text(title)))return
+  const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT)
+  let node
+  while((node=walker.nextNode())){
+   if(/^send us a message[.]?$/i.test(node.data.trim())){caption={node,saved:node.data};break}
+  }
+ }
+ if(caption&&caption.node.data!==service){caption.node.data=service;caption.shown=service}
+}
+function revert(){
+ if(!active)return
+ const {box,node,section,sty,heading:activeTitle}=active
+ active=null
+ box.remove()
+ sty.remove()
+ node.removeAttribute('data-salus-replaced')
+ section.removeAttribute('data-salus-replaced')
+ activeTitle?.removeAttribute('data-salus-replaced')
+}
+function showForm(){
+ const f=document.querySelector('form#comp-lf15xkyv1')
+ const input=f?.querySelector('#comp-my94rn1h input')||f?.querySelector('#input_comp-lf15xkz8')
+ if(!f||!visible(input)){
+  document.querySelector('#comp-it00ssvs a[data-anchor]')?.click()
+  return
+ }
+ f.scrollIntoView({block:'start',behavior:'instant'})
+ input.focus({preventScroll:true})
+ const r=input.getBoundingClientRect()
+ if(r.top<65||r.bottom>innerHeight)input.scrollIntoView({block:'center',behavior:'instant'})
+}
+function sync(){
+ frame=0
+ if(location.pathname.replace(/\/+$/,'')!=='/contact'){updateCaption('');revert();return}
+ if(!document.getElementById('salus-request-offset')){
+  add(document.head,'style','@media screen and (max-width:780px){#comp-lf15xkyv1 #comp-lf15xkyy{width:100%!important;max-width:100%!important;min-height:max-content;overflow-wrap:anywhere}#comp-lf15xkyv1 #input_comp-lf15xkzq1{scroll-margin-top:clamp(0px,864px - 100dvh,30dvh)}}').id='salus-request-offset'
+ }
+ const subject=document.getElementById('input_comp-lf15xkzq1')
+ updateCaption(!subject||heading()==='Talk to Salus'?'':heading().slice(8))
+ const root=document.getElementById('ss31')?.shadowRoot
+ if(root&&root!==watched){shadow.disconnect();shadow.observe(root,{childList:true,subtree:true});watched=root}
+ const node=root?.querySelector('#ssRoute.intro')
+ const section=document.querySelector('main #comp-ldnqgb95')
+ if(!node||!section||!node.isConnected){revert();return}
+ // Wix can deliver the contact links and heading after the form on short screens.
+ // Keep an empty placeholder available to Wix and retain focus when the links arrive.
+ const call=node.querySelector('.actions a[href^="tel:"]')
+ const lead=node.querySelector('.lead')
+ const form=document.querySelector('form#comp-lf15xkyv1')
+ const title=document.querySelector('main #comp-mtj80md1 h1')
+ const slot=section.matches('div#comp-ldnqgb95:empty')
+ const validCall=a=>a?.protocol==='tel:'&&a.href.replace(/[^0-9]/g,'')==='18884966668'
+ if(!validCall(call)||!form?.querySelector('#input_comp-lf15xkzq1')||!lead||title&&text(title)!=='Contact')return revert()
+ if(!slot){
+  const msg=section.querySelector('#comp-it00ssvs a[data-anchor]')
+  const email=section.querySelector('a[href^="mailto:" i]')
+  const tel=section.querySelector('a[href^="tel:"]')
+  const groups=section.querySelector('#comp-mtqwoh7w a')
+  if(!msg||!groups||!validCall(tel)||email?.href.toLowerCase()!=='mailto:contact@salus.solutions')return revert()
+  if(msg.origin!==location.origin||msg.pathname!=='/contact'||groups.origin!==location.origin||!['/','/groups'].includes(groups.pathname)||!/^Groups\s*>?$/i.test(text(groups)))return revert()
+  if(section.querySelectorAll('a[href]').length!==4||section.querySelector('form,input,button,iframe,video,audio,picture,img'))return revert()
+ }
+ const nativeTitle=title?.parentElement
+ function reconcile(){
+  if(active.section!==section)active.section.removeAttribute('data-salus-replaced')
+  if(active.heading!==nativeTitle)active.heading?.removeAttribute('data-salus-replaced')
+  active.section=section
+  active.heading=nativeTitle
+  if(slot)section.removeAttribute('data-salus-replaced')
+  else if(!section.hasAttribute('data-salus-replaced'))section.setAttribute('data-salus-replaced','')
+  if(nativeTitle&&!nativeTitle.hasAttribute('data-salus-replaced'))nativeTitle.setAttribute('data-salus-replaced','')
+ }
+ if(active&&active.node===node&&active.box.isConnected){
+  if(active.h.textContent!==heading())active.h.textContent=heading()
+  reconcile()
+  return
+ }
+ revert()
+ if(!visible(node)||!visible(lead)||!visible(form)||(!title&&!slot&&!document.querySelector('#comp-mtj80md1:empty')))return
+ const sty=add(root,'style',`
+ #ssRoute[data-salus-replaced]{display:none!important}
+ #askSalus{color:#1e242e;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.8fr);align-items:center;gap:28px 62px;padding-block:clamp(28px,4vw,56px);max-width:1230px}
+ #askSalus h1{font:400 clamp(34px,4vw,50px)/1.14 Georgia,serif;color:#173e54;margin:0 0 14px;text-wrap:balance}
+ #askSalus p{font:400 19px/1.55 Georgia,serif;max-width:54ch;margin:0}
+ #askSalus .channels{display:flex;flex-direction:column;align-items:flex-start;border-left:1px solid #c3d4de;padding-left:clamp(20px,4vw,50px)}
+ #askSalus :is(a,button){font:400 17px/1.4 "Segoe UI",Arial,sans-serif;display:inline-flex;align-items:center;min-height:44px;color:#174e6d;text-decoration:underline;text-underline-offset:.22em;overflow-wrap:anywhere}
+ #askSalus button{padding:12px 20px;cursor:pointer;background:#174e6d;color:#fff;text-decoration:none;border:0;border-radius:5px;margin:18px 0 0}
+ #askSalus button:hover{background:#103c56}
+ #askSalus :focus-visible{outline:3px solid #aa421b;outline-offset:4px}
+ @media(max-width:780px){#askSalus{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:24px}#askSalus .channels{border:0;padding:0}#askSalus p{font-size:18px}#askSalus h1{font-size:32px}}
+`)
+ const box=document.createElement('section')
+ box.id='askSalus';box.className='inner';box.setAttribute('aria-labelledby','askHeading')
+ const left=add(box,'div'),h=add(left,'h1',heading());h.id='askHeading'
+ add(left,'p',text(lead))
+ const b=add(left,'button','Send a message');b.type='button';b.addEventListener('click',showForm)
+ const right=add(box,'div','','channels')
+ for(const [label,href]of [['Call +1-888-496-6668',call.href],['Contact@Salus.Solutions','mailto:Contact@Salus.Solutions'],['Discovery Library discussions','/groups']]){
+  add(right,'a',label).href=href
+ }
+ node.before(box)
+ if(!visible(box)){box.remove();sty.remove();return}
+ active={node,section,box,sty,h}
+ node.setAttribute('data-salus-replaced','')
+ reconcile()
+ if(!document.getElementById('salus-contact-fold')){
+  add(document.head,'style','#comp-ldnqgb95[data-salus-replaced],#comp-mtj80md1[data-salus-replaced]{display:none!important}').id='salus-contact-fold'
+ }
+}
+function queue(){if(!frame)frame=requestAnimationFrame(sync)}
+const shadow=new MutationObserver(queue)
+new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,characterData:true})
+for(const e of ['load','pageshow','popstate','hashchange','resize'])addEventListener(e,queue)
+queue()
+})()
+</script>
