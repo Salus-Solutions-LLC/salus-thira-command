@@ -41,8 +41,8 @@ window.SalusBoardAlert = (() => {
   }
   function display(data) {
     if (!eligible() || document.hidden || !data) return clear();
-    const {pending, checked, expected=17} = data;
-    if (![17,18].includes(expected)) return clear();
+    const {pending, checked, expected} = data;
+    if (!Number.isSafeInteger(expected) || expected < 1) return clear();
     if (!Number.isInteger(checked) || checked < 0 || checked > expected ||
         (checked === 0 ? pending !== null :
           !Number.isInteger(pending) || pending < 0 || pending > checked * 1000)) return clear();

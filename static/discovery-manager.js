@@ -440,11 +440,14 @@ let declineWindow;
       try{
         const data=await api(endpoint+"/board-requests/sync",{method:"POST",body:"{}",cache:"no-store"});
         if(seq!==boardSeq||!active()||document.hidden)return;
-        if(![17,18].includes(data?.boards?.length)||data.boards.length===18&&data.boards.filter(x=>x.topic==="all-topics").length!==1)throw Error();
+        if(!Array.isArray(data?.boards)||data.boards.length!==data.expected)throw Error();
+        const keys=data.boards.map(x=>x.topic);
+        if(!keys.some(k=>k!=="all-topics")||keys.some(k=>typeof k!=="string"||!k)||
+           new Set(keys).size!==keys.length)throw Error();
         queue=data;
         const checked=data.boards.filter(item=>Array.isArray(item.requests));
         globalThis.SalusBoardAlert?.queue(data.review===true?{
-          checked:checked.length,
+          expected:data.expected,checked:checked.length,
           pending:checked.length?checked.reduce((n,item)=>n+item.requests.length,0):null
         }:null);
         if(boardMessage===offline)boardMessage="";
@@ -460,7 +463,8 @@ let declineWindow;
     async function decide({item,request},decision){
       if(!active()||document.hidden||deciding||loading||!queue?.review||!request.ticket||
           !queue.boards.includes(item)||!item.requests.includes(request))return;
-      const question=(decision==="approve"?"Approve":"Decline")+(item.topic==="all-topics"?" this request for all 17 boards? Private profiles may receive invitations.":" access to this discussion board only?")+"\n\n"+item.title+"\nWix member ID · "+request.member;
+      const expectedTopics=queue.boards.filter(b=>b.topic!=="all-topics").length;
+      const question=(decision==="approve"?"Approve":"Decline")+(item.topic==="all-topics"?" this request for all topics? Private profiles may receive invitations.":" access to this discussion board only?")+"\n\n"+item.title+"\nWix member ID · "+request.member;
       const reason=decision==="reject"?await declineReason(item.title+" · Wix member ID "+request.member,false):"";
       if(reason===null||(decision==="approve"&&!confirm(question))||!active()||document.hidden||
           deciding||loading||!queue?.review||!queue.boards.includes(item)||!item.requests.includes(request))return;
@@ -472,7 +476,9 @@ let declineWindow;
         boardMessage=(decision==="approve"?"Approved":"Declined")+" · "+item.title+" · Verified in Wix";
         if(item.topic==="all-topics"&&decision==="approve"){
           const count=reply.coverage?.verified;
-          boardMessage=Number.isInteger(count)?count+" of 17 topic memberships verified."+(count===17?"":" Check pending invitations and exceptions in Wix."):"Check topic memberships in Wix.";
+          const missing=reply.coverage?.unconfirmed;
+          boardMessage=expectedTopics>0&&count===expectedTopics&&Array.isArray(missing)&&missing.length===0
+            ?"Access verified for all topics.":"Access incomplete or unconfirmed. Check pending invitations and exceptions in Wix.";
         }
       }catch(e){
         if([401,403].includes(e.status)){stopBoards();error(e);return}

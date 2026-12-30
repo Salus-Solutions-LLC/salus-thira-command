@@ -57,30 +57,37 @@ function rig(options={}) {
       {accessState:null},{accessState:{role,user:"Test",clearance:"Sensitive",authenticated:true,auth_mode:"oidc"}}]){
     const r=rig(options);assert.equal(r.requests.length,0);
   }
+  const growth=rig();
+  await growth.reply({expected:52,checked:52,pending:1});
+  assert.match(growth.host.text,/1 pending access request/);
+  growth.tick();await growth.reply({expected:2,checked:3,pending:1});
+  assert.equal(growth.host.nodes.length,0);
+  growth.tick();await growth.reply({checked:2,pending:1});
+  assert.equal(growth.host.nodes.length,0);
   const r=rig();
-  await r.reply({checked:17,pending:0});
+  await r.reply({expected:17,checked:17,pending:0});
   assert.equal(r.host.nodes.length,0);
-  r.tick();await r.reply({checked:17,pending:1,member:"do not render"});
+  r.tick();await r.reply({expected:17,checked:17,pending:1,member:"do not render"});
   assert.match(r.host.text,/1 pending access request /);
   assert.match(r.host.text,/Discussion Board Access Requests/);
   assert.doesNotMatch(r.host.text,/do not render/);
   const original=r.host.nodes[0];
-  r.tick();await r.reply({checked:17,pending:1});
+  r.tick();await r.reply({expected:17,checked:17,pending:1});
   assert.equal(r.host.nodes[0],original);
-  r.tick();await r.reply({checked:16,pending:2});
+  r.tick();await r.reply({expected:17,checked:16,pending:2});
   assert.match(r.host.text,/At least 2 pending access requests/);assert.match(r.host.text,/16 of 17/);
-  r.tick();await r.reply({checked:0,pending:null});
+  r.tick();await r.reply({expected:17,checked:0,pending:null});
   assert.match(r.host.text,/incomplete/);
-  r.tick();await r.reply({checked:17,pending:0});
+  r.tick();await r.reply({expected:17,checked:17,pending:0});
   assert.equal(r.host.nodes.length,0);
-  r.tick();await r.reply({checked:17,pending:-1});assert.equal(r.host.nodes.length,0);
-  r.tick();await r.reply({checked:17,pending:4});
+  r.tick();await r.reply({expected:17,checked:17,pending:-1});assert.equal(r.host.nodes.length,0);
+  r.tick();await r.reply({expected:17,checked:17,pending:4});
   r.host.nodes[0].nodes[1].onclick();
   assert.equal(r.opened(),1);assert.equal(r.timers.size,0);
-  r.alert.queue({checked:17,pending:2});assert.match(r.host.text,/2 pending access requests/);
-  r.alert.queue({checked:17,pending:0});assert.equal(r.host.nodes.length,0);
+  r.alert.queue({expected:17,checked:17,pending:2});assert.match(r.host.text,/2 pending access requests/);
+  r.alert.queue({expected:17,checked:17,pending:0});assert.equal(r.host.nodes.length,0);
   for(const status of [401,403,503]){
-    const t=rig(); await t.reply({checked:17,pending:3}); t.tick();
+    const t=rig(); await t.reply({expected:17,checked:17,pending:3}); t.tick();
     await t.reply(null,status);
     assert.equal(t.host.nodes.length,0);
     assert.equal(t.timers.size,status===503?1:0);
@@ -92,11 +99,11 @@ function rig(options={}) {
     if(reason==="logout")t.alert.stop();
     if(reason==="account")t.ctx.accessState={...t.ctx.accessState};
     if(reason==="library")t.alert.view("discovery");
-    await t.reply({checked:17,pending:1});
+    await t.reply({expected:17,checked:17,pending:1});
     assert.equal(t.host.nodes.length,0);assert.equal(t.timers.size,0);
     if(reason==="hidden"){
       t.ctx.document.hidden=false;t.listeners.visibilitychange();
-      assert.equal(t.requests.length,2);await t.reply({checked:17,pending:3});
+      assert.equal(t.requests.length,2);await t.reply({expected:17,checked:17,pending:3});
       assert.match(t.host.text,/3 pending access requests/);
     }
   }
