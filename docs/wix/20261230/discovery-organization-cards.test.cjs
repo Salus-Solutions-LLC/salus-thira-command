@@ -1,9 +1,9 @@
 // Confirm future topics work in the shared renderer. Use only fictional data and no network.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright')
 const read=(name,old=false)=>fs.readFileSync(path.resolve(__dirname,old?'../20261229/published':'.',name),'utf8').replace(/\r/g,'').trim().slice(8,-9)
-const shell=read('discovery-library-topic-index-r16.html',true)
+const shell=read('discovery-library-topic-index-r17.html')
 const scoped=read('discovery-organization-links-r3.html')
-const related=read('existing-wix-file-controls-on-topic-cards-r2.html',true)
+const related=read('existing-wix-file-controls-on-topic-cards-r3.html')
 const url='https://www.salus.solutions/discoverylibrary-old'
 const markup='<!doctype html><div id="xwa8g"><div id="comp-mtj6nmgz"></div><div id="comp-lf1h0mjc"><span>Unassigned example.pdf</span><button>File options</button></div></div>'
 async function run(b,w){

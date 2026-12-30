@@ -38,7 +38,20 @@ async function exercise(b,w){
   r.state=how+' '+k
   await nav.locator('[data-org="'+k+'"][aria-current]').waitFor()
   await p.waitForLoadState('load')
-  await p.waitForTimeout(how==='direct'?2200:800)
+  // Wix can replace the entire index during startup. Require the selected link on the same
+  // rendered node across a full second before checking the rest of the navigation.
+  const selected=nav.locator('[data-org="'+k+'"][aria-current]')
+  const start=Date.now()
+  let settled=false
+  while(!settled&&Date.now()-start<10500){
+   await selected.waitFor({timeout:5000})
+   const node=await selected.elementHandle()
+   if(!node)continue
+   await p.waitForTimeout(1050)
+   settled=await node.evaluate(n=>n.isConnected&&n.getAttribute('aria-current')==='page'&&n.offsetHeight>0&&document.readyState==='complete')
+   await node.dispose()
+  }
+  assert(settled,'Selected organization should survive the page rebuild')
   assert.equal(p.url(),dest(k))
   assert.equal(await nav.locator('[aria-current]').count(),1)
   assert.deepEqual(await nav.locator('a').evaluateAll(nodes=>nodes.map(n=>[n.href,n.textContent])),Object.entries(orgs).map(([x,s])=>[dest(x),s]))
