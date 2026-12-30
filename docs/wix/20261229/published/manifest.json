@@ -432,11 +432,11 @@
   {
     "number": 43,
     "title": "Semonia Salus page narration",
-    "revision": 1,
+    "revision": 2,
     "position": "BODY_END",
     "category": "ESSENTIAL",
     "loadOnce": true,
-    "sha256": "882c51b676b766522efb6173b89d4a185af2be232e90d9cebf43c419f078135e",
-    "path": "docs/wix/20261229/published/semonia-salus-page-narration-r1.html"
+    "sha256": "66cb98f1848a113138f3ad617049f90939fe03a3983b5344698d276724d35133",
+    "path": "docs/wix/20261229/published/semonia-salus-page-narration-r2.html"
   }
 ]
