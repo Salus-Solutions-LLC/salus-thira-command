@@ -153,6 +153,14 @@ window.SalusDiscovery = (function(){
         window.discoveryPreview||!review||review.parked||review.closed||panel.dataset.running)return;
       const out=panel.querySelector(".dlWorkStatus");
       if(dirty){out.textContent="Save your changes before using these actions.";return}
+      if(key==="step"&&["approve","publish"].includes(op)&&["interview","panel","podcast"].includes(review.step)){
+        const saved=review.notes?.[review.step]||{};
+        if(!Object.keys(campaign.steps[review.step][2]).every(k=>saved[k]?.trim())||
+          !saved.reviewed||saved.reviewed!==campaign.options.reviewed[0]){
+          out.textContent="Save all podcast fields, including consent, recording rights and transcript review, before approval.";
+          return;
+        }
+      }
       const q={organization:source.organization,key:source.key,revision:source.revision,turn:review.turn,step:review.step,field:key};
       const valid=()=>active()&&mode==="campaign"&&row===source&&campaign.review===review&&panel.isConnected;
       const send=action=>api(endpoint+"/campaign/work",{method:"POST",cache:"no-store",body:JSON.stringify({...q,action,

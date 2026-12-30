@@ -157,6 +157,11 @@ def register(core, catalog, authorized, enabled, history, initial, steps):
                     latest["content"] == topic["content"] and not review["closed"] and
                     not review["parked"] and review["step"] == q.step and review["turn"] == q.turn,
                     "Reopen this step on its approved topic.", 409)
+            if (q.action in ("approve", "publish") and q.field == "step"
+                    and q.step in {"interview", "panel", "podcast"}):
+                # Validate the same saved evidence as advancement without changing the review.
+                from salcapa_discovery import CampaignEdit, campaign_update
+                campaign_update(review, CampaignEdit(step=q.step, operation="advance"))
 
         def audit(event):
             core.audit(conn, event, "flywheel_work", uid, digest(scope),

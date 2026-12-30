@@ -1,4 +1,5 @@
 """Offline work and release tests. All external calls are replaced."""
+import json
 import os
 import tempfile
 import unittest
@@ -105,3 +106,36 @@ class TestWork(unittest.TestCase):
             draft = self.send("run", step="intro")
             self.assertIn("library", draft["route"])
             self.assertIn(work.WORK["intro"], self.model.call_args.args[-1])
+
+    def test_podcast_release_uses_saved_review(self):
+        topic = library.load_catalog()[self.topic]
+        for revision, step in enumerate(("interview", "panel", "podcast"), 1):
+            with self.subTest(step=step), patch.dict(os.environ, {"SALUS_FLYWHEEL_EDITORIAL":str(int(step != "podcast"))}):
+                review = dict(library.initial_review(), step=step)
+                fields = {k:"Fictional reference" for k in library.review_steps(review)[step][2]}
+                review["notes"][step] = fields
+                fields["reviewed"] = library.CAMPAIGN_OPTIONS["reviewed"][0]
+
+                def save_fixture():
+                    db = self.core.db()
+                    data = json.dumps(dict(content=topic["content"], status=topic["status"], campaign=review))
+                    db.execute("INSERT OR REPLACE INTO discovery_library_revisions VALUES(5,?,?,'example',?,7,'test')",
+                               (self.topic, revision, data))
+                    db.commit()
+                    db.close()
+
+                self.q.update(revision=revision, step=step)
+                fields["permission"] = ""
+                save_fixture()
+                version = self.send("run")["fingerprint"]
+                self.send("approve", 422, checked=True, fingerprint=version)
+                fields["permission"] = "Fictional consent"
+                save_fixture()
+                self.send("approve", checked=True, fingerprint=version)
+                fields["access"] = ""
+                save_fixture()
+                self.send("publish", 422, fingerprint=version)
+                self.assertEqual(self.send("read")["state"], "approved")
+                fields["access"] = "Fictional transcript"
+                save_fixture()
+                self.assertEqual(self.send("publish", fingerprint=version)["state"], "queued")
