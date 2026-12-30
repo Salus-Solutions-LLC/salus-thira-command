@@ -173,6 +173,20 @@ def main() -> None:
             assert values["image_digest"] == previous_digest
             assert values["deployment_workflow_run"] == "50522365273"
         comparison_release = frozen_app["source_release"].split("/", 1)[1]
+    if values["promotion_candidate"] == "v3.336" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "52651563355"
+        assert values["promotion_candidate_image_workflow_run"] == "52661965224"
+        assert values["genuine_blocker"] == "v3336_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.335"
+        assert values["current_stable_commit"] == "eec63297bc2f2f91668d1608cbd2cf98c0508a6d"
+        comparison_release = "v3.336"
+    if values["promotion_candidate"] == "v3.335" and comparison_release == "v3.302":
+        assert values["deployment_workflow_run"] == "52537747560"
+        assert values["promotion_candidate_image_workflow_run"] == "52578984821"
+        assert values["genuine_blocker"] == "v3335_application_switch_and_signed_in_acceptance_pending"
+        assert values["deployed_release"] == values["current_stable_release"] == "v3.334"
+        assert values["current_stable_commit"] == "1077a56440ed6c4ef87dd9d6428c11c190ec0f90"
+        comparison_release = "v3.335"
     if values["promotion_candidate"] == "v3.334" and comparison_release == "v3.302":
         assert values["deployment_workflow_run"] == "52447530419"
         assert values["promotion_candidate_image_workflow_run"] == "52529833952"
@@ -471,6 +485,26 @@ def main() -> None:
             and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
             and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
         )
+        parallel_library_promotion = (
+            values["promotion_candidate"] == "v3.336"
+            and values["promotion_candidate_image_commit"] == "609f9b3849ef6223371f44e9a0c136f7a12a6ce6"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:df232962c9b6a264ba0fdeba739da7ba06ff5cad33a1423d5f97e1c99dabb03a"
+            and values["deployed_release"] == "v3.335"
+            and values["deployed_commit"] == "eec63297bc2f2f91668d1608cbd2cf98c0508a6d"
+            and values["image_digest"] == "sha256:380308f1f5b535171dd262d40dfb9f747f5be90f70f50061c1407a341d36045e"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
+        parallel_recovery_promotion = (
+            values["promotion_candidate"] == "v3.335"
+            and values["promotion_candidate_image_commit"] == "eec63297bc2f2f91668d1608cbd2cf98c0508a6d"
+            and values["promotion_candidate_image_reference"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:380308f1f5b535171dd262d40dfb9f747f5be90f70f50061c1407a341d36045e"
+            and values["deployed_release"] == "v3.334"
+            and values["deployed_commit"] == "1077a56440ed6c4ef87dd9d6428c11c190ec0f90"
+            and values["image_digest"] == "sha256:dd5b37831ae96606d2a28a3e7098717916a88b9e1ef10c7fcd443fc6a1c44213"
+            and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
+            and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
+        )
         parallel_result_promotion = (
             values["promotion_candidate"] == "v3.334"
             and values["promotion_candidate_image_commit"] == "1077a56440ed6c4ef87dd9d6428c11c190ec0f90"
@@ -681,7 +715,7 @@ def main() -> None:
             and build["current_frozen_release"] == build["candidate_release"] == "v3.302"
             and build["current_frozen_commit"] == "1c2c8613a791b67d3f10d2ce505825b6d706ae61"
         )
-        parallel_promotion = parallel_observation_publication or parallel_discovery_promotion or parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion or parallel_triage_promotion or parallel_cop_promotion or parallel_shortcut_promotion or parallel_location_promotion or parallel_workflow_promotion or parallel_landing_promotion or parallel_connected_promotion or parallel_timing_promotion or parallel_graphics_promotion or parallel_return_promotion or parallel_result_promotion
+        parallel_promotion = parallel_observation_publication or parallel_discovery_promotion or parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion or parallel_triage_promotion or parallel_cop_promotion or parallel_shortcut_promotion or parallel_location_promotion or parallel_workflow_promotion or parallel_landing_promotion or parallel_connected_promotion or parallel_timing_promotion or parallel_graphics_promotion or parallel_return_promotion or parallel_result_promotion or parallel_recovery_promotion or parallel_library_promotion
         assert values["promotion_candidate"] == build["current_frozen_release"] or held_source_candidate or held_image_request or parallel_promotion
         if build["candidate_release"] != values["promotion_candidate"] and not held_source_candidate and not held_image_request and not parallel_promotion:
             assert build["validation_pr"] == "pending"
@@ -726,6 +760,28 @@ def main() -> None:
             assert separate_publication["target_environment"] == application["target_environment"] == "dev"
             assert separate_publication["source_release"] == application["source_release"] == "release/v3.305"
             assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+        elif parallel_library_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3336-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.336"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.336-application-609f9b38"
+        elif parallel_recovery_promotion:
+            separate_publication = json.loads(
+                (ROOT / "deploy/azure/activations/image-v3335-dev.json").read_text(encoding="utf-8")
+            )
+            assert publication["source_release"] == "release/v3.302"
+            assert publication["source_commit"] == build["current_frozen_commit"]
+            assert separate_publication["operation"] == "publish_image"
+            assert separate_publication["target_environment"] == application["target_environment"] == "dev"
+            assert separate_publication["source_release"] == application["source_release"] == "release/v3.335"
+            assert separate_publication["source_commit"] == application["source_commit"] == values["promotion_candidate_image_commit"]
+            assert application["activation_key"] == "salcapa-v3.335-application-eec63297"
         elif parallel_result_promotion:
             separate_publication = json.loads(
                 (ROOT / "deploy/azure/activations/image-v3334-dev.json").read_text(encoding="utf-8")
@@ -976,7 +1032,7 @@ def main() -> None:
         rollback = "salcapadevb48224acr.azurecr.io/salcapa@" + values["image_digest"]
         assert application["rollback_image_digest"] == rollback
         assert application["previous_application_image_digest"] == rollback
-        if parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion or parallel_triage_promotion or parallel_cop_promotion or parallel_shortcut_promotion or parallel_location_promotion or parallel_workflow_promotion or parallel_landing_promotion or parallel_connected_promotion or parallel_timing_promotion or parallel_graphics_promotion or parallel_return_promotion or parallel_result_promotion:
+        if parallel_urgent_promotion or parallel_preparedness_promotion or parallel_feeds_promotion or parallel_contacts_promotion or parallel_faa_promotion or parallel_board_promotion or parallel_research_promotion or parallel_membership_promotion or parallel_analyst_promotion or parallel_board_access_promotion or parallel_practice_promotion or parallel_reason_promotion or parallel_triage_promotion or parallel_cop_promotion or parallel_shortcut_promotion or parallel_location_promotion or parallel_workflow_promotion or parallel_landing_promotion or parallel_connected_promotion or parallel_timing_promotion or parallel_graphics_promotion or parallel_return_promotion or parallel_result_promotion or parallel_recovery_promotion or parallel_library_promotion:
             assert application["previous_worker_image_digest"] == "salcapadevb48224acr.azurecr.io/salcapa@sha256:9410eb97b4f5f675a5886712f74dd3fb5f6c263eaccd22c97d1ef9d9b26aea48"
         else:
             assert application["previous_worker_image_digest"] == rollback

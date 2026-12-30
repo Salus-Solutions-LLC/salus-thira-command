@@ -1457,6 +1457,12 @@ async function initialize(){
     history.replaceState(history.state,'','/');
     if(globalThis.SalusBoardAlert?.openFromEmail())return;
   }
+  const libraryView=new URLSearchParams(window.location.search);
+  if(accessState?.authenticated&&systemMode.auth_mode==='oidc'&&window.SalusDiscovery?.allowed()&&
+     ['all','salus','infragard','hftp'].includes(libraryView.get('org'))){
+    if(libraryView.get('view')==='discovery')return setView('discovery');
+    if(libraryView.get('view')==='programs'&&window.SalusPrograms?.allowed())return setView('programs');
+  }
   render();
 }
 initialize();

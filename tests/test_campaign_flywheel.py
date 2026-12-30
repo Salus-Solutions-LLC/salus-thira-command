@@ -22,7 +22,7 @@ FLAG = "SALUS_DISCOVERY_CAMPAIGN_ENABLED"
 
 class CampaignGuardTests(unittest.TestCase):
     def setUp(self):
-        self.env = patch.dict(os.environ)
+        self.env = patch.dict(os.environ, {"SALUS_FLYWHEEL_EDITORIAL":"0"})
         self.env.start()
         self.addCleanup(self.env.stop)
         os.environ.pop(FLAG, None)
@@ -103,7 +103,7 @@ class CampaignGuardTests(unittest.TestCase):
 
 class CampaignTests(unittest.TestCase):
     def setUp(self):
-        enabled = patch.dict(os.environ, {FLAG:"1"})
+        enabled = patch.dict(os.environ, {FLAG:"1", "SALUS_FLYWHEEL_EDITORIAL":"0"})
         enabled.start()
         self.addCleanup(enabled.stop)
         box = tempfile.TemporaryDirectory()
