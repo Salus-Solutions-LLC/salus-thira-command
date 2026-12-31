@@ -6,7 +6,9 @@ The homepage names the four core services and who they serve. The Contact form w
 
 See [public source and checks](docs/wix/20261231) for #1883, #1884, #1885, #1886, #1887 and #1888. The last release in that set is #1888 at 11e7c0514527eea5c0df58064fc8d003205e4df5. The previous Contact layout is [revision 2](docs/wix/20261230/link-presentation-r2.html).
 
-The follow-up [service link revision 7](docs/wix/20261231/advisor-service-links-r7.html) keeps both Ready to hire links on the same service after Wix redraws the page. Verify it on the published site before closing. Restore [revision 6](docs/wix/20261231/advisor-service-links-r6.html) if needed.
+On the public site, #1889 (2185e84012ad037fc6f1df55037b272eb41870b6) and #1890 (a161322294b5fba7bc422b556475364b269cfc7a) keep both Ready to hire links on the selected service after Wix refreshes a page. Desktop and mobile checks confirmed all 25 services, the selected subject and blank personal fields. Visitors can also use saved links. The homepage and footer name their navigation groups for screen readers. Use the [service link checks](docs/wix/20261231/service-bookmarks.live.cjs) and [navigation checks](docs/wix/20261231/navigation-access.live.cjs) after changes. For recovery, use the preceding versions in each review.
+
+The [dashboard explanation](docs/wix/20261231/process-graphic-r2.html) distinguishes the four SalCAPA™ steps from the five prompts on the dashboard. Verify the [public view](docs/wix/20261231/dashboard-prompts.live.cjs) after each publication. Keep the original recording, diagram, observation link and QR code. The [previous version](docs/wix/20261229/published/process-graphic-r1.html) remains available for recovery.
 
 Check first arrival and the settled page separately on desktop and mobile. Verify saved links, keyboard return, all 25 choices, the correct subject and blank personal fields. Delivery, purchase and account access need separate evidence under [SALUS-QUALITY-001](SALUS_EXPERIENCE_QUALITY.md#wix-design).
 
