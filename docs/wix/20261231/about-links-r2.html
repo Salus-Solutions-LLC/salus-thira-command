@@ -1,0 +1,128 @@
+<style>
+@media screen {
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) {
+    justify-self:center!important;
+    margin:0 auto!important;
+    left:auto!important;
+    right:auto!important;
+    width:min(770px,100%)!important;
+    min-width:0!important;
+    height:auto!important;
+    align-self:start!important;
+    box-sizing:border-box!important;
+  }
+  @media (max-width:1000px) {
+    main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) {width:100%!important}
+    main #comp-mtuj4j8g ~ #comp-mtj588ii:has(> #customer-comments) {
+      min-height:1px!important;
+      height:1px!important;
+      margin-block:0!important;
+    }
+    html body main #comp-mtuj4j8g ~ #comp-mtj588ii + #comp-mtm5j8kn,
+    html body main #comp-mtuj4j8g ~ #comp-mtm5j8kn + #comp-mtqvrtf8,
+    html body main #comp-mtuj4j8g ~ #comp-mtqvrtf8 + #comp-mvmn8x3t {margin-top:-12px!important}
+  }
+  body.device-mobile-optimized main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) {width:min(770px,calc(100% - 20px))!important}
+  @media (min-width:1001px) {
+    main #comp-mtuj4j8g ~ #comp-mtj588ii:has(> #customer-comments) {position:absolute!important;top:0!important}
+    main #comp-mtuj4j8g:has(~ #comp-mtm5j8kn) {margin-bottom:12px!important}
+  }
+  main #comp-mtuj4j8g ~ #comp-mvmn8x3t {margin-bottom:22px!important}
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) :is(h4,a,span) {
+    text-align:left!important;
+    font:400 17px/1.5 "Segoe UI",Arial,sans-serif!important;
+    letter-spacing:normal!important;
+    text-decoration:none!important;
+    color:#245b80!important;
+  }
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) a {
+    display:flex!important;
+    align-items:center!important;
+    box-sizing:border-box!important;
+    min-height:44px!important;
+    width:fit-content!important;
+    max-width:100%!important;
+    white-space:normal!important;
+  }
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) a:is(:hover,:focus-visible),
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) a:is(:hover,:focus-visible) span {
+    color:#923c17!important;
+  }
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) a:focus-visible {
+    outline:3px solid #205f88!important;
+    outline-offset:2px!important;
+  }
+}
+</style>
+<script>
+(() => {
+  if (!['www.salus.solutions', 'salus.solutions'].includes(location.hostname)) return
+
+  // Keep a reader's place only across the first replacement of the About text.
+  // Wix can remove the first copy and load the next only as it enters view.
+  const onComments = () => /^\/about\/?$/.test(location.pathname) && location.hash === '#customer-comments'
+  const heading = () => document.querySelector('main #comp-mtuj4j8g > h3:last-of-type')
+  const interactive = 'a,button,summary,input,textarea,select,iframe,[contenteditable],[role=dialog],[role=button]'
+  let watch = null
+  let deadline = performance.now() + 12500
+  function navigate() {
+    clear()
+    deadline = performance.now() + 12500
+  }
+  function clear() {
+    if (watch) clearInterval(watch.timer)
+    watch = null
+  }
+
+  function update() {
+    const mark = watch
+    if (!mark) return
+    const now = performance.now()
+    if (now > mark.until || !onComments() || document.visibilityState === 'hidden') return clear()
+    const h = heading()
+    if (h === mark.original && h.isConnected) return
+    if (document.activeElement?.matches(interactive)) return clear()
+    if (!h || !h.offsetHeight) {
+      const section = document.getElementById('comp-mtj7rsln')
+      const top = section?.getBoundingClientRect().top
+      if (top < 0 || top > innerHeight * .7) scrollBy({top: top - 220, behavior: 'instant'})
+      return
+    }
+    if (!mark.replaced) {
+      mark.replaced = true
+      mark.until = now + 1550
+      if (mark.focus && document.activeElement === document.body) {
+        h.setAttribute('tabindex', '-1')
+        h.focus({preventScroll: true})
+      }
+    }
+    const delta = h.getBoundingClientRect().top - mark.top
+    if (Math.abs(delta) > 2) scrollBy({top: delta, behavior: 'instant'})
+  }
+
+  function begin(e) {
+    if (performance.now() > deadline || !onComments() || !e.isTrusted) return
+    if (e.composedPath().some(n => n.matches?.(interactive))) return clear()
+    if (e.type === 'keydown' && !['PageUp','PageDown','ArrowDown','ArrowUp',' '].includes(e.key)) return clear()
+    const h = heading()
+    if (watch?.replaced) return clear()
+    if (watch || !h || !h.offsetHeight) return
+    const y = h.getBoundingClientRect().top
+    if (y > innerHeight || y < -h.parentElement.offsetHeight) return
+    watch = {original:h, top:y, focus:document.activeElement === h, until:deadline}
+    watch.timer = setInterval(update, 60)
+  }
+
+  // Only follow the reader while the original content is in the document.
+  addEventListener('scroll', () => {
+    if (!watch || watch.replaced || !watch.original.isConnected || !onComments()) return
+    const h = watch.original
+    if (h.offsetHeight) watch.top = h.getBoundingClientRect().top
+  }, {passive:true})
+  for (const key of ['pointerdown','touchstart','wheel','keydown']) {
+    addEventListener(key, begin, {passive:true, capture:true})
+  }
+  addEventListener('pagehide', clear)
+  for (const key of ['hashchange','popstate']) addEventListener(key, navigate)
+})()
+</script>
