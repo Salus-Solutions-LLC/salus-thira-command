@@ -1,0 +1,77 @@
+<script>
+(() => {
+  const url = '/group/discovery-library-all-topics/about';
+  const css = document.createElement('style');
+  css.textContent = `
+    [data-salus-topics] [data-hook=list-item-text-title],
+    [data-salus-topics] [data-hook=list-item-text-title] * {
+      white-space:normal!important;overflow-wrap:anywhere!important;
+      display:block!important;height:auto!important;max-height:none!important;
+      color:#184e6b!important;font:500 16px/1.4 "Segoe UI",Arial,sans-serif!important
+    }
+    [data-salus-topics] [data-hook=group-list-item] {
+      height:auto!important;padding-block:14px!important;border-bottom:1px solid #dce6eb
+    }
+    @media(max-width:980px){
+      [data-hook=groups-dialog-content]:has([data-list-access]) [data-hook=groups],
+      [data-hook=groups-dialog-content]:has([data-list-access]) nav,
+      [data-hook=groups-dialog-content] section:has(> [data-list-access]) {min-width:0!important;max-width:100%!important;box-sizing:border-box}
+      [data-list-access] {display:block!important;width:100%!important;min-width:0!important;padding-inline:8px!important;font:500 15px/1.4 Arial,sans-serif!important;white-space:normal!important;overflow-wrap:anywhere}
+      [data-salus-topics] [data-hook=group-list-item-cta] {height:auto!important;min-height:52px}
+    }
+    [data-salus-topics] [data-hook=group-list-item] [data-hook=list-item-text-title] {line-height:1.35!important}
+    
+      [data-salus-topics] [data-hook=group-list-item] a[data-salus-request=all][href="${url}"],
+      [data-salus-topics] [data-hook=group-list-item] button[data-salus-all-link] {display:none!important}
+    `;
+  document.head.append(css);
+  let queued=false;
+  function draw() {
+    queued=false;
+    const host=document.querySelector('#salus-public-site,#ss31');
+    const intro=host?.shadowRoot?.querySelector('#wix #ssRoute');
+    const app=document.querySelector('[data-hook="social-groups-app"]');
+    if (!/^\/groups\/?$/.test(location.pathname) || !app || !intro) {
+      document.querySelectorAll('[data-salus-topics]').forEach(e=>e.removeAttribute('data-salus-topics'));
+      document.querySelectorAll('[data-list-access]').forEach(e=>e.remove());
+      return;
+    }
+    let link=intro.querySelector('[data-topic-access]');
+    if (!link) {
+      link=document.createElement('a');
+      link.dataset.topicAccess='all';
+      link.href=url;
+      link.textContent='Request access to all topics';
+      link.style.cssText='display:inline-block;max-width:100%;box-sizing:border-box;margin-top:14px;padding:12px 20px;border-radius:5px;background:#184e6b;color:white;text-decoration:none;font:500 17px/1.4 "Segoe UI",Arial,sans-serif;white-space:normal;text-align:center';
+      intro.append(link);
+    }
+    for (const list of document.querySelectorAll('ul:has(> [data-hook=group-list-item])')) {
+      const external=!app.contains(list) || !!list.closest('[role=dialog]');
+      let action=link;
+      if(external) {
+        action=list.parentElement.querySelector(':scope > [data-list-access]');
+        if(!action){
+          action=link.cloneNode(true);
+          action.removeAttribute('data-topic-access');
+          action.dataset.listAccess='all';
+          action.style.margin='8px 0 12px';
+          action.style.textDecoration='none';
+          list.before(action);
+        }
+      }
+      list.toggleAttribute('data-salus-topics',!!action.getClientRects().length);
+    }
+    for (const row of document.querySelectorAll('[data-salus-topics] [data-hook=group-list-item]')) {
+      const button=row.querySelector('button');
+      if(!button)continue;
+      const all=row.querySelector('[data-hook=list-item-text-title]')?.textContent.trim()==='Discovery Library • All Topics';
+      button.toggleAttribute('data-salus-all-link',all && !button.disabled &&
+        button.dataset.isPending==='false' && /^(join|request to join)$/i.test(button.textContent.trim()));
+    }
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+  new MutationObserver(()=>{if(/^\/groups\/?$/.test(location.pathname)||document.querySelector('[data-salus-topics]'))queue()}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-is-pending','disabled']});
+  for (const event of ['resize','popstate','pageshow']) addEventListener(event,queue);
+  queue();
+})();
+</script>
