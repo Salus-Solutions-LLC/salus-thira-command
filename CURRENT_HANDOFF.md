@@ -30,6 +30,10 @@ The [Opportunities and job listings release](docs/wix/20261231/careers-r1.html) 
 
 Run the [source checks](docs/wix/20261231/applications.test.cjs) and [browser checks](docs/wix/20261231/applications.live.cjs) in clean sessions. Compare native, preview and published labels and controls at the same screen sizes. Check the top of the page, scroll down to the city field and through the entire form, then verify the return links and shared footer. Do not enter data or submit an application. Disable only this presentation if a correction is needed.
 
+The [individual and partner application update](docs/wix/20261231/applications-r1.html) merged in #1897 at 071fbc26af710fc7de47e911185d09e37adc495b. Its public checks are separate from the delivery of applications.
+
+[Careers revision 2](docs/wix/20261231/careers-r2.html) keeps a keyboard selection clear of the closed Wix Chat button on the Opportunities directory and role pages. It keeps the existing column width, list, filters, recruiting information and destination links. Run the [change checks](docs/wix/20261231/careers-focus.test.cjs) and [keyboard checks](docs/wix/20261231/careers-focus.live.cjs) before and after publication. Include a narrow desktop, a phone and both directions of the application path. Restore [revision 1](docs/wix/20261231/careers-r1.html) if needed.
+
 Check first arrival and the settled page separately on desktop and mobile. Verify saved links, keyboard return, all 25 choices, the correct subject and blank personal fields. Delivery, purchase and account access need separate evidence under [SALUS-QUALITY-001](SALUS_EXPERIENCE_QUALITY.md#wix-design).
 
 ## 31 December 2026 UTC — Wix design testing
