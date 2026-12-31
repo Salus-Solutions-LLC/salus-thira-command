@@ -1,0 +1,72 @@
+<script>(async function replay(){
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||!window.DecompressionStream)return
+const [card,links]=await new Response(new Blob([Uint8Array.from(atob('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'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+let prev,busy=false,remove
+function init(){
+busy=false
+const root=document.querySelector('#ss31,#salus-public-site')?.shadowRoot
+if(prev!==root){obs.disconnect();obs.observe(document.body,opt);if(root)obs.observe(root,opt);prev=root}
+const role=root?.querySelector('#ssExercise [data-salus-roles]')
+if(!role||!/^\/(home\/?)?$/.test(location.pathname)){if(remove)remove();return}
+if(root.querySelector('[data-salus-replay]'))return
+if(remove)remove()
+const ctrl=new AbortController(),box=document.createElement('div'),nav=document.createElement('div')
+box.setAttribute('data-salus-replay','')
+nav.setAttribute('data-salus-exercise-links','')
+const s=box.attachShadow({mode:'open'}),top=nav.attachShadow({mode:'open'})
+s.innerHTML=card;top.innerHTML=links
+
+const get=id=>s.getElementById(id),slider=s.querySelector('input'),moments=[0,5,10,15]
+const drills=[
+[['\u201cThe alert is going out.\u201d','\u201cWe\u2019re setting up for the next session.\u201d','First drill \u00b7 3,000 people on site','Who is on the list?','The venue sends an alert during a simulated outage. Follow the two teams for 15 seconds and compare what they know.','Waiting'],
+['\u201cAll 2,988 replies are in.\u201d','\u201cWhy is everyone checking their phones?\u201d','2,988 of 2,988 recipients confirmed','Every recipient replied.','The control room can see everyone on the alert list. Compare that number with the number of people on site.','No record'],
+['\u201cThe venue count is 3,000.\u201d','\u201cNobody on our crew got that message.\u201d','12 confirmations missing','One crew is missing.','The contractor roster sits in a different system. Neither team checked it before sending the alert.','0 of 12'],
+['\u201cWho was checking the contractors?\u201d','\u201cWe thought you had our list.\u201d','2,988 of 3,000 confirmed','Both teams assumed the other had called.','Salus would bring the two rosters together, assign a shift lead and a backup, and test how the crew confirms receipt.','0 of 12']],
+[['\u201cWe checked both rosters.\u201d','\u201cOur crew lead has the radio.\u201d','Retest \u00b7 3,000 people on site','Same outage. A different test.','In this fictional retest the crew still has no mobile service. The shift lead now owns the follow-up.','Waiting'],
+['\u201c2,988 replies. One crew still pending.\u201d','\u201cWe\u2019re checking in by radio.\u201d','2,988 of 3,000 confirmed','The gap is visible immediately.','The control room sees the contractor roster alongside the attendee count. The shift lead checks with the crew lead.','Pending'],
+['\u201cCan you confirm all twelve?\u201d','\u201cAll twelve heard the message.\u201d','Crew acknowledgment received','The crew confirms receipt.','The crew lead repeats the message and confirms the count. The shift lead compares that count with the roster.','12 of 12'],
+['\u201c3,000 accounted for.\u201d','\u201cOur confirmation is on the record.\u201d','3,000 of 3,000 confirmed','The second drill closes the gap.','The team records the acknowledgment, who verified it and when. These figures illustrate the exercise and make no claim about an actual customer.','12 of 12']]]
+let run=0,t=0,tick=0,frame=-1,start=0
+function draw(){const f=Math.floor(t/5);slider.value=t;get('clock').textContent='14:43:'+String(Math.floor(t)).padStart(2,'0');get('seconds').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:15';if(frame===f)return;frame=f
+const values=drills[run][f];['left','right','evidence','title','lesson','crewStatus'].forEach((id,i)=>get(id).textContent=values[i])
+let state=f===0?'waiting':run&&f>=2?'good':'gap';get('plan').setAttribute('class',state);get('evidence').className=state
+get('next').textContent=f===3?'Restart \u21ba':'Next moment \u2192';get('compare').textContent=run?'Compare with first drill':'See the retest \u2192'}
+function pause(){cancelAnimationFrame(tick);tick=0;get('play').textContent=t>=15?'\u21ba Replay':'\u25b6 Play'}
+function advance(now){if(!box.isConnected){pause();return}t=Math.min(15,(now-start)/1000);draw();if(t>=15)pause();else tick=requestAnimationFrame(advance)}
+function play(){if(tick)return pause();if(t>=15)t=0;start=performance.now()-t*1000;get('play').textContent='\u2161 Pause';tick=requestAnimationFrame(advance)}
+function select(v){run=v;t=0;frame=-1;pause();['first','second'].forEach((id,i)=>get(id).setAttribute('aria-pressed',v===i));draw()}
+get('play').onclick=play;get('next').onclick=()=>{t=t>=15?0:5*(Math.floor(t/5)+1);pause();draw()}
+slider.oninput=()=>{t=Number(slider.value);pause();draw()}
+get('first').onclick=()=>select(0);get('second').onclick=()=>select(1)
+get('compare').onclick=()=>{select(1-run);get('play').focus({preventScroll:true});s.querySelector('.stage').scrollIntoView({block:'start'});play()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},{signal:ctrl.signal})
+drills.forEach((set,i)=>set.forEach((m,j)=>{const a=document.createElement('p');a.textContent=(i?'Retest':'First drill')+' \u00b7 '+moments[j]+' seconds \u00b7 Control room '+m[0]+' Event floor '+m[1]+' '+m[4];get('transcript').append(a)}))
+select(0)
+
+function move(toReplay,focus){
+const dest=toReplay?box:role,heading=dest.shadowRoot.querySelector('h2')
+if(!toReplay)pause()
+if(focus&&heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+dest.scrollIntoView({block:'start'})
+}
+for(const a of top.querySelectorAll('a'))a.onclick=e=>{
+if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+e.preventDefault();move(a.hash==='#the-missing-twelve',true)
+}
+s.querySelector('.back').onclick=()=>move(false,true)
+function byHash(){
+if(role.closest('#ssExercise[data-choice]'))return
+if(location.hash==='#the-missing-twelve'||location.hash==='#who-got-the-message')move(location.hash==='#the-missing-twelve',false)}
+window.addEventListener('hashchange',byHash,{signal:ctrl.signal})
+remove=()=>{pause();ctrl.abort();box.remove();nav.remove();remove=null}
+role.parentElement.prepend(nav);role.after(box)
+let untouched=true
+for(const evt of ['pointerdown','wheel','keydown','touchstart'])window.addEventListener(evt,()=>{untouched=false},{once:true,passive:true,signal:ctrl.signal})
+setTimeout(()=>{if(untouched&&box.isConnected)byHash()},1600)
+}
+function later(){if(!busy){busy=true;requestAnimationFrame(init)}}
+const obs=new MutationObserver(later),opt={subtree:true,childList:true}
+obs.observe(document.body,opt)
+for(const ev of ['pageshow','popstate','load'])addEventListener(ev,later)
+for(let t of [0,900,2400,5200])setTimeout(later,t)
+})().catch(()=>{})</script>
