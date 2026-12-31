@@ -1,0 +1,289 @@
+<script>
+(()=>{if(!["www.salus.solutions","salus.solutions"].includes(location.hostname))return;
+(function start(){
+ if(window.salusProcess28||!window.DecompressionStream)return
+ window.salusProcess28=true
+ const names=['SalCAPA','SalINTEL','SalTHIRA','SalOPS']
+ const dimensions=['0 0 4405 1867','0 0 3910 2307','0 0 3910 2320','0 0 3960 2308']
+ const descriptions=[
+ 'Protected Members share concerns and context. SalCAPA coordinates intelligence, risk priorities, action and feedback.',
+ 'Analysts qualify and validate intelligence using member insight, human and open sources, partner reporting and other relevant information.',
+ 'Identify threats and hazards, add local context, set targets, assess capabilities, identify risks and gaps, then describe the impact of changes.',
+ 'Readiness and preparedness, protective operations, incident and crisis response, recovery and sustainment feed results back to SalCAPA.'
+ ]
+ const cache=new Map()
+ function open(img){
+  const d=document.createElement('dialog')
+  d.setAttribute('aria-label',img.alt)
+  d.style.cssText='box-sizing:border-box;width:96vw;max-width:96vw;max-height:96vh;max-height:96dvh;padding:10px;border:0;margin:auto;background:white;color:#24272b'
+  const bar=document.createElement('div'),title=document.createElement('strong')
+  bar.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px'
+  title.style.cssText='font:500 17px "Segoe UI",Arial,sans-serif;color:#164967;margin-right:auto'
+  title.textContent=img.dataset.salusProcess+'™'
+  function control(label){
+   const b=document.createElement('button')
+   b.type='button';b.textContent=label
+   b.style.cssText='box-sizing:border-box;font:16px "Segoe UI",Arial,sans-serif;color:#175577;background:white;border:1px solid #7490a3;border-radius:4px;padding:8px 12px;min-height:44px;min-width:44px;cursor:pointer'
+   return b
+  }
+  const close=control('Close'),fit=control('Fit')
+  close.autofocus=true
+  close.onclick=()=>d.close()
+  bar.append(title,fit,close)
+  const pan=document.createElement('div')
+  pan.tabIndex=0;pan.setAttribute('role','region')
+  pan.setAttribute('aria-label','Diagram. Scroll or use the arrow keys to move across it.')
+  pan.style.cssText='overflow:auto;max-height:calc(96vh - 80px);max-height:calc(96dvh - 80px);overscroll-behavior:contain'
+  const copy=img.cloneNode()
+  copy.style.cssText='display:block;width:100%;min-width:1100px;max-width:none;height:auto;margin:auto'
+  copy.removeAttribute('data-salus-process')
+  pan.append(copy)
+  d.append(bar,pan)
+  document.body.append(d)
+  let small=false
+  function update(){
+   copy.style.minWidth=small?'0':'1100px'
+   copy.style.maxHeight=small?(CSS.supports('height','100dvh')?'calc(96dvh - 80px)':'calc(96vh - 80px)'):'none'
+   copy.style.objectFit='contain'
+   const label=small?'Enlarge':'Fit'
+   if(fit.textContent!==label)fit.textContent=label
+   fit.setAttribute('aria-label',small?'Enlarge diagram':'Fit entire diagram')
+   fit.hidden=!small&&pan.scrollWidth<=pan.clientWidth+1&&pan.scrollHeight<=pan.clientHeight+1
+  }
+  fit.onclick=()=>{small=!small;update();pan.scrollTo(0,0)}
+  const resize=new ResizeObserver(update)
+  const url=location.href
+  d.onclose=()=>{
+   resize.disconnect();d.remove()
+   const restore=()=>{
+    if(location.href!==url||document.activeElement!==document.body)return
+    const root=document.querySelector('#ss31,#salus-public-site')?.shadowRoot
+    const sel='img[data-salus-process="'+img.dataset.salusProcess+'"]'
+    const target=[img,...document.querySelectorAll(sel),...root?.querySelectorAll(sel)||[]].find(e=>e.isConnected&&e.offsetWidth)
+    target?.parentElement?.focus({preventScroll:true})
+   }
+   restore()
+   requestAnimationFrame(restore)
+  }
+  d.showModal()
+  update()
+  resize.observe(pan)
+ }
+ async function load(key,blob){
+  const stream=new Blob([Uint8Array.from(atob(blob),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const svg=(await new Response(stream).json())[names.findIndex(n=>'/'+n.toLowerCase()===key)]
+  if(!svg.startsWith('<svg ')||!svg.endsWith('</svg>')||svg.length>50000||/href=|<script|<foreignObject/i.test(svg))return
+  const img=new Image()
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+  await img.decode()
+  cache.set(key,img.src);refresh()
+ }
+ function create(i,src,full){
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.setAttribute('aria-label','Enlarge '+names[i]+'™ diagram. '+descriptions[i])
+  btn.style.cssText='display:block;box-sizing:border-box;border:0;padding:0;background:white;width:100%;max-width:none;cursor:zoom-in;height:'+(full?'100%':'auto')
+  const img=document.createElement('img')
+  img.setAttribute('data-salus-process',names[i])
+  img.style.cssText='display:block;object-fit:contain;width:100%;max-width:none;height:'+(full?'100%':'auto')
+  img.alt=names[i]+'™. '+descriptions[i]
+  img.src=src
+  btn.append(img)
+  btn.onclick=()=>open(img)
+  return btn
+ }
+ function flow(original,make){
+  const tile=original.closest('.wixui-vector-image')
+  if(!tile)return false
+  const parent=tile.parentElement
+  if(!parent)return false
+  const existing=parent.querySelector('[data-salus-flow="'+tile.id+'"]')
+  if(existing){
+   if(existing.getBoundingClientRect().width){
+    if(tile.style.display!=='none')tile.style.setProperty('display','none','important')
+    return true
+   }
+   return false
+  }
+  if(tile.dataset.salusFlowHidden){
+   tile.style.removeProperty('display')
+   delete tile.dataset.salusFlowHidden
+  }
+  const bounds=tile.getBoundingClientRect()
+  if(!bounds.width||!bounds.height)return false
+  const copy=[...parent.children].find(e=>e.classList.contains('wixui-rich-text')&&e.getBoundingClientRect().height>450)
+  if(!copy)return false
+  const rows=[...copy.children].filter(e=>e.matches('h1,h2,h3,h4,p,ul,ol')&&e.textContent.trim())
+  const hit=rows.find(e=>{
+   const r=e.getBoundingClientRect()
+   return r.width&&r.height&&r.top<bounds.bottom-1&&r.bottom>bounds.top+1&&r.left<bounds.right&&bounds.left<r.right
+  })
+  if(!hit)return false
+  const block=document.createElement('div')
+  block.setAttribute('data-salus-flow',tile.id)
+  block.style.cssText='display:block;position:relative;box-sizing:border-box;width:100%;max-width:100%;padding:18px 0 22px;margin:0 auto;clear:both;background:white'
+  block.append(make())
+  hit.before(block)
+  if(!block.getBoundingClientRect().width){block.remove();return false}
+  tile.dataset.salusFlowHidden='1'
+  tile.style.setProperty('display','none','important')
+  return true
+ }
+ function alignOverview(root,key){
+  if(!root||!['','/home'].includes(key))return
+  const work=root.querySelector('#ssExercise #work')?.closest('details.ssFold')
+  const approach=root.querySelector('#ssExercise .article.inner #approach')
+  if(work&&location.hash!=='#approach')work.removeAttribute('data-linked')
+  if(work&&!approach&&location.hash==='#approach'&&!work.hasAttribute('data-linked')){
+   work.dataset.linked=''
+   if(!work.querySelector('[data-home-chart],[data-salus-overview]')){
+    const box=document.createElement('div')
+    box.dataset.homeChart=''
+    box.innerHTML='<svg viewBox="0 0 3651 2052" width="100%" height="1" aria-hidden="true"></svg>'
+    work.append(box)
+   }
+   work.open=true
+   requestAnimationFrame(()=>work.scrollIntoView({block:'start'}))
+  }
+  if(!work||!approach||work.contains(approach)||work.querySelector('[data-home-chart],[data-salus-overview]'))return
+  const from=approach.closest('details.ssFold')
+  if(!from||!approach.querySelector('figure.graphic')||work.querySelector('summary')?.textContent.trim()!=='How Salus works')return
+  const section=document.createElement('div')
+  section.className='article inner'
+  section.dataset.salusApproach='1'
+  section.style.cssText='width:100%;max-width:100%;padding-inline:0;box-sizing:border-box'
+  const old=approach.querySelector('figure.graphic figcaption')
+  if(old)old.textContent='How the four Salus capabilities work together. Select the diagram to enlarge it or read the descriptions below.'
+  section.append(approach)
+  work.append(section)
+  const hash=location.hash.slice(1)
+  if(hash&&[approach,...approach.querySelectorAll('[id]')].some(el=>el.id===hash)){
+   work.open=true
+   requestAnimationFrame(()=>root.getElementById(hash)?.scrollIntoView({block:'start'}))
+  }
+ }
+ function overview(root){
+  const routes=['0 0 3651 2052','0 0 778 653']
+  const ready=names.map(n=>cache.get('/'+n.toLowerCase()))
+  const targets='svg[viewBox="'+routes[0]+'"],svg[viewBox="'+routes[1]+'"]'
+  const tileId=location.pathname.replace(/[/]+$/,'').toLowerCase()==='/how-salus-works'?'#comp-mtt19unh':'#comp-mtssng8h'
+  const slots=[...document.querySelectorAll(tileId+'.wixui-vector-image svg:not([viewBox]),.wixui-vector-image svg[viewBox="0 0 3651 2052"],.wixui-vector-image svg[viewBox="0 0 778 653"]'),...root?.querySelectorAll(targets)||[]]
+  const method=location.pathname.replace(/[/]+$/,'').toLowerCase()==='/how-salus-works'
+  if(!slots.length&&!method)return
+  for(const [i,n] of names.entries()){
+   const k='/'+n.toLowerCase()
+   if(!cache.has(k)){cache.set(k,null);load(k,window.salusArt28).catch(()=>cache.delete(k))}
+  }
+  if(!ready.every(Boolean))return
+  for(const original of slots){
+   const slot=original.parentElement
+   if(!slot)continue
+   if(flow(original,()=>gallery(false)))continue
+   if(slot.querySelector('[data-salus-overview]')){
+    if(original.style.display!=='none')original.style.setProperty('display','none','important')
+    continue
+   }
+   if(!original.getBoundingClientRect().width)continue
+   original.style.setProperty('display','none','important')
+   original.after(gallery(original.getRootNode()===document))
+  }
+  if(method&&root){
+   const existing=root.querySelector('[data-salus-method-overview]')
+   const where=root.querySelector('#wix .ssTrack')
+   const placed=[...document.querySelectorAll('[data-salus-overview]'),...root.querySelectorAll('[data-salus-overview]')].some(x=>!existing?.contains(x)&&x.offsetWidth&&x.offsetHeight)
+   if(placed||!where)existing?.remove()
+   else if(!existing&&where.offsetWidth){
+    const group=document.createElement('section')
+    group.dataset.salusMethodOverview='1'
+    group.setAttribute('aria-label','How the four capabilities fit together')
+    group.style.cssText='box-sizing:border-box;width:100%;max-width:1120px;margin:24px auto 32px'
+    const hint=document.createElement('p')
+    hint.style.cssText='font:16px/1.45 "Segoe UI",Arial,sans-serif;color:#24272b;margin:10px 0'
+    hint.textContent='Choose a diagram, then select it to enlarge it.'
+    group.append(gallery(false),hint)
+    where.after(group)
+   }
+  }
+  function gallery(fixed){
+   const wrap=document.createElement('div')
+   wrap.dataset.salusOverview='28'
+   wrap.style.cssText='display:flex;flex-direction:column;align-items:center;gap:5px;box-sizing:border-box;width:100%;max-width:100%;background:#fff;height:'+(fixed?'100%':'auto')
+   const pick=document.createElement('select')
+   pick.setAttribute('aria-label','Choose a Salus process diagram')
+   pick.style.cssText='font:400 16px "Segoe UI",Arial,sans-serif;line-height:1.3;box-sizing:border-box;color:#195474;background:#fff;width:100%;max-width:320px;border:1px solid #7897ad;border-radius:5px;min-height:44px;height:44px;flex:none;padding:6px 12px;cursor:pointer'
+   for(const [i,n] of names.entries())pick.add(new Option(n+'™ diagram',String(i)))
+   const panel=document.createElement('div')
+   panel.style.cssText='min-height:0;width:100%;'+(fixed?'flex:1 1 0;height:0;':'aspect-ratio:1.85;')
+   function show(){
+    const i=pick.selectedIndex
+    if(i>=0&&ready[i])panel.replaceChildren(create(i,ready[i],true))
+   }
+   pick.addEventListener('change',show)
+   show()
+   wrap.append(pick,panel)
+   return wrap
+  }
+ }
+ let frame=0,seen
+ const observer=new MutationObserver(refresh)
+ function render(){
+  frame=0
+  const key=location.pathname.replace(/[/]+$/,'').toLowerCase()
+  const i=names.findIndex(n=>'/'+n.toLowerCase()===key)
+  const root=document.querySelector('#ss31,#salus-public-site')?.shadowRoot
+  if(root&&seen!==root){seen=root;root.addEventListener('toggle',refresh,true);observer.observe(root,{childList:true,subtree:true})}
+  if(root)for(const block of root.querySelectorAll('[data-salus-insert]'))if(block.dataset.salusInsert!==key)block.remove()
+  if(root&&key!=='/how-salus-works')root.querySelector('[data-salus-method-overview]')?.remove()
+  alignOverview(root,key)
+  const blob=window.salusArt28
+  if(blob&&(key===''||key==='/home'||key==='/how-salus-works'))overview(root)
+  if(i<0||!blob)return
+  if(!cache.has(key)){cache.set(key,null);load(key,blob).catch(()=>cache.delete(key));return}
+  const src=cache.get(key)
+  if(!src)return
+  const source='svg[viewBox="'+dimensions[i]+'"]'
+  const sel='img[data-salus-process="'+names[i]+'"]'
+  const original=document.querySelector('.wixui-vector-image '+source)
+  if(original)flow(original,()=>create(i,src,false))
+  if(original&&!original.parentElement.querySelector(sel)&&original.getBoundingClientRect().width){
+   const btn=create(i,src,true)
+   original.style.display='none'
+   original.after(btn)
+  }
+  if(!root)return
+  const nav=root.querySelector('#wix .ssTrack')
+  const chart=root.querySelector('.process12 figure,.process12 .graphic')
+  const block=root.querySelector('[data-salus-insert]')
+  const native=document.querySelector('[data-salus-flow] '+sel+',.wixui-vector-image '+sel)
+  if(native&&native.getBoundingClientRect().width&&!chart){
+   if(block)block.remove()
+   return
+  }
+  if(chart){
+   if(block)block.remove()
+   if(!chart.querySelector(sel)){
+    const prev=chart.querySelector(source)
+    if(prev){prev.replaceWith(create(i,src,false))}
+   }
+  }else if(nav&&!block&&!root.querySelector(sel)&&!root.querySelector(source)){
+   const section=document.createElement('section')
+   section.dataset.salusInsert=key
+   section.style.cssText='margin:24px auto 36px;max-width:1120px'
+   const title=document.createElement('h2')
+   title.style.cssText='font:400 25px/1.3 "Segoe UI",Arial,sans-serif;color:#245b80;margin:0 0 12px'
+   title.textContent=i?'How '+names[i]+'™ fits into SalCAPA™':'How SalCAPA™ works'
+   const hint=document.createElement('p')
+   hint.style.cssText='color:#24272b;font:16px/1.5 "Segoe UI",Arial,sans-serif;margin:8px 0'
+   hint.textContent='Select the diagram to enlarge it.'
+   section.append(title,create(i,src,false),hint)
+   nav.after(section)
+  }
+ }
+ function refresh(){if(!frame)frame=requestAnimationFrame(render)}
+ observer.observe(document.body,{childList:true,subtree:true})
+ for(const type of ['pageshow','popstate','hashchange','load','salusArtReady28','resize'])addEventListener(type,refresh)
+ for(const delay of [250,1200,3500,7500])setTimeout(refresh,delay)
+ refresh()
+})()
+})()
+</script>
