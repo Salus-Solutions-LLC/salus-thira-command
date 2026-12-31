@@ -319,6 +319,8 @@ Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revisio
 
 SALUS_EXPERIENCE_QUALITY.md is the binding review standard. Its approval covers the requirements and weights. Verify implementation and live outcomes separately.
 
+**31 December 2026 UTC.** The [Wix design section](SALUS_EXPERIENCE_QUALITY.md#wix-design) governs verification under SALUS-QUALITY-001. Retain desktop and mobile evidence and existing design masters. Live participants are optional. No individual design, outcome or score is approved by this change.
+
 ## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
 
 SALUS-SEO-001 in the Charter governs search appearance. SALUS_EXPERIENCE_QUALITY.md incorporates this requirement. Search previews remain editorial targets pending observation.

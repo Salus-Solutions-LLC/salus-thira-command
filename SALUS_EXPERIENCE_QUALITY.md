@@ -4,7 +4,7 @@ Mandatory under SALUS-QUALITY-001. The accountable workstream owner records scop
 
 ## Review cadence
 
-Automate safe checks and reminders in existing systems. Record unavailable checks as gaps. Keep human evaluation for judgment and representative-user tests.
+Automate safe checks and reminders in existing systems. Record unavailable checks as gaps. Keep human judgment where required. Apply the Wix design rule below to every design review and release. Keep representative-user tests for other work where required.
 
 - Continuously monitor availability, critical failures and integrations.
 - Daily check links, consistency, unfinished commitments and journey failures.
@@ -44,7 +44,15 @@ Support claims with authorized evidence such as sanitized cases, before-and-afte
 
 ## Acceptance measures
 
-Validate with representative users. Test comprehension of purpose in 5 seconds and of the four tools in 30 seconds. Find a relevant service within two clicks, consultation within one, next action within 5 seconds and urgent incident within 10 seconds. Require zero broken links, unexplained acronyms and unauthorized exposures, and complete applicable desktop and mobile functional verification. Substantiate every customer-facing claim. Report sample sizes and failures. A page load cannot establish comprehension.
+Outside Wix design, validate with representative users where required. The comprehension targets are 5 seconds for purpose and 30 seconds for the four tools. Find a relevant service within two clicks, consultation within one, next action within 5 seconds and urgent incident within 10 seconds. Require zero broken links, unexplained acronyms and unauthorized exposures, and complete applicable desktop and mobile functional verification. Substantiate every customer-facing claim. Report sample sizes and failures. A page load cannot establish comprehension.
+
+### Wix design
+
+Review, redesign, publication and acceptance of the Wix design proceed without live participants. Never require recruitment, interviews, moderated sessions or a response from a visitor. Apply this rule to the current review and future Wix work, including the Wix side of a cross-system journey.
+
+Use repeatable desktop and mobile browser checks with the fictional journeys. Inspect visible content, action labels and destinations, interaction counts, keyboard and touch controls, accessibility, layout, recovery and search presentation. Verify the actual public result after publication. Record what was exercised and where an access boundary limited the check.
+
+Visitor feedback is optional. Report browser timing separately from human task time. Leave unobserved comprehension, confidence and field performance unmeasured. Retire the participant prerequisite without passing or excluding a lens. Preserve all 35 lenses, evidence for applicable controls, independent verification, defect correction and retests. Keep actual purchase, delivery, security, access, SalCAPA™ and operational evidence requirements unchanged.
 
 ## Quality Index
 

@@ -1530,6 +1530,8 @@ Quality by Design, Continuous Assurance and Institutional Learning are mandatory
 
 Maintain the Salus Quality Index in SalCAPA™ under Administration → Quality and Continuous Improvement. Show coverage, evidence, defects, owners, deadlines, recurrence, corrective actions and retests. A critical security, privacy, accuracy or operational failure blocks acceptance regardless of score. Missing evidence remains open. Automate authorized checks, track gaps and verify outcomes under SAL-D155. Never infer acceptance from a score, a schedule, a simulation or the absence of complaints.
 
+**31 December 2026 UTC.** Wix design review, publication and acceptance do not require live participants. Use the desktop and mobile checks in [the quality standard](SALUS_EXPERIENCE_QUALITY.md#wix-design). Visitor feedback is optional. Keep all 35 lenses, independent verification and safeguards. Only direct evidence can support claims about actual user outcomes. This rule applies to Wix design alone.
+
 ## Search visibility and first impressions [SALUS-SEO-001]
 
 At every review under SALUS-QUALITY-001 and every creation, redesign, edit, release and maintenance review, apply search engine optimization (SEO) and improve search presentation, local discovery, search and answer engine visibility, AI summaries, voice search, accessible previews, social sharing and initial search results. Use every applicable authorized tool and opportunity within security, privacy, accuracy, ownership, disclosure, platform and spending controls. Apply this to all public Salus properties, media, products and services regardless of requester. For restricted material verify exclusion and access controls without exposing content.
