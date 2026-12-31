@@ -1,0 +1,39 @@
+<script>
+(() => {
+  const pages = new Map([
+    ['/cart-page', 'CartAppDataHook.root'],
+    ['/challenge-thanks', 'thank-you-page'],
+    ['/thank-you-page-1', 'ThankYouPageAppDataHook.root']
+  ]);
+  const changed = new Set();
+  function sync() {
+    const hook = pages.get(location.pathname.replace(/\/$/, ''));
+    const root = hook && document.querySelector('main#PAGES_CONTAINER');
+    const app = root && root.querySelector('main[data-hook="' + hook + '"]');
+    for (const node of changed) {
+      if (app && app.contains(node) && node.getAttribute('role') === 'group') continue;
+      if (node.getAttribute('role') === 'group') node.removeAttribute('role');
+      changed.delete(node);
+    }
+    if (!app) return;
+    for (const node of [app, ...app.querySelectorAll(':scope > main')]) {
+      if (node.hasAttribute('role')) continue;
+      node.setAttribute('role', 'group');
+      changed.add(node);
+    }
+  }
+  let path = location.pathname;
+  new MutationObserver(records => {
+    if (!changed.size && !pages.has(location.pathname.replace(/\/$/, ''))) return;
+    if (path !== location.pathname || changed.size || records.some(r =>
+      Array.from(r.addedNodes).some(n => n.nodeType === 1 &&
+        (n.matches('main') || n.querySelector('main'))))) {
+      path = location.pathname;
+      sync();
+    }
+  }).observe(document, { childList: true, subtree: true });
+  addEventListener('pageshow', sync);
+  addEventListener('popstate', sync);
+  sync();
+})();
+</script>
