@@ -1,5 +1,15 @@
 # Salus current handoff
 
+## 31 December 2026 UTC — Public Wix release
+
+The homepage names the four core services and who they serve. The Contact form waits for Wix to finish loading its fields. Visitors can close an enlarged diagram and return to its control. Saved links open the service directory or the selected exercise.
+
+See [public source and checks](docs/wix/20261231) for #1883, #1884, #1885, #1886, #1887 and #1888. The last release in that set is #1888 at 11e7c0514527eea5c0df58064fc8d003205e4df5. The previous Contact layout is [revision 2](docs/wix/20261230/link-presentation-r2.html).
+
+The follow-up [service link revision 7](docs/wix/20261231/advisor-service-links-r7.html) keeps both Ready to hire links on the same service after Wix redraws the page. Verify it on the published site before closing. Restore [revision 6](docs/wix/20261231/advisor-service-links-r6.html) if needed.
+
+Check first arrival and the settled page separately on desktop and mobile. Verify saved links, keyboard return, all 25 choices, the correct subject and blank personal fields. Delivery, purchase and account access need separate evidence under [SALUS-QUALITY-001](SALUS_EXPERIENCE_QUALITY.md#wix-design).
+
 ## 31 December 2026 UTC — Wix design testing
 
 Apply [SALUS-QUALITY-001 for Wix design](SALUS_EXPERIENCE_QUALITY.md#wix-design). Proceed without recruiting or waiting for live testers. Earlier representative-user follow-ups no longer gate Wix design. Retain documented desktop and mobile results, identify unmeasured human outcomes and verify outstanding defects independently. This change updates the review standard only. It changes no site content, software deployment, access or customer transaction.
