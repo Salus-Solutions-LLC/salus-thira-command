@@ -35,6 +35,7 @@ on:
       - 'deploy/azure/activations/image-v3334-dev.json'
       - 'deploy/azure/activations/image-v3335-dev.json'
       - 'deploy/azure/activations/image-v3336-dev.json'
+      - 'deploy/azure/activations/image-v3337-dev.json'
       - 'deploy/azure/activations/image-v3323-dev.json'
 
 permissions:
@@ -103,9 +104,10 @@ jobs:
           V3334_ACTIVATION=deploy/azure/activations/image-v3334-dev.json
           V3335_ACTIVATION=deploy/azure/activations/image-v3335-dev.json
           V3336_ACTIVATION=deploy/azure/activations/image-v3336-dev.json
+          V3337_ACTIVATION=deploy/azure/activations/image-v3337-dev.json
           V3323_ACTIVATION=deploy/azure/activations/image-v3323-dev.json
           [[ "$BEFORE_SHA" =~ ^[a-f0-9]{40}$ ]]
-          CHANGED_ACTIVATIONS="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "$DEFAULT_ACTIVATION" "$V3299_ACTIVATION" "$V3304_ACTIVATION" "$V3305_ACTIVATION" "$V3306_ACTIVATION" "$V3307_ACTIVATION" "$V3308_ACTIVATION" "$V3309_ACTIVATION" "$V3310_ACTIVATION" "$V3311_ACTIVATION" "$V3312_ACTIVATION" "$V3313_ACTIVATION" "$V3314_ACTIVATION" "$V3315_ACTIVATION" "$V3316_ACTIVATION" "$V3318_ACTIVATION" "$V3319_ACTIVATION" "$V3320_ACTIVATION" "$V3323_ACTIVATION" "$V3324_ACTIVATION" "$V3325_ACTIVATION" "$V3326_ACTIVATION" "$V3327_ACTIVATION" "$V3328_ACTIVATION" "$V3330_ACTIVATION" "$V3331_ACTIVATION" "$V3332_ACTIVATION" "$V3333_ACTIVATION" "$V3334_ACTIVATION" "$V3335_ACTIVATION" "$V3336_ACTIVATION")"
+          CHANGED_ACTIVATIONS="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "$DEFAULT_ACTIVATION" "$V3299_ACTIVATION" "$V3304_ACTIVATION" "$V3305_ACTIVATION" "$V3306_ACTIVATION" "$V3307_ACTIVATION" "$V3308_ACTIVATION" "$V3309_ACTIVATION" "$V3310_ACTIVATION" "$V3311_ACTIVATION" "$V3312_ACTIVATION" "$V3313_ACTIVATION" "$V3314_ACTIVATION" "$V3315_ACTIVATION" "$V3316_ACTIVATION" "$V3318_ACTIVATION" "$V3319_ACTIVATION" "$V3320_ACTIVATION" "$V3323_ACTIVATION" "$V3324_ACTIVATION" "$V3325_ACTIVATION" "$V3326_ACTIVATION" "$V3327_ACTIVATION" "$V3328_ACTIVATION" "$V3330_ACTIVATION" "$V3331_ACTIVATION" "$V3332_ACTIVATION" "$V3333_ACTIVATION" "$V3334_ACTIVATION" "$V3335_ACTIVATION" "$V3336_ACTIVATION" "$V3337_ACTIVATION")"
           case "$CHANGED_ACTIVATIONS" in
             "$DEFAULT_ACTIVATION") ACTIVATION_FILE="$DEFAULT_ACTIVATION" ;;
             "$V3299_ACTIVATION")
@@ -279,6 +281,12 @@ jobs:
               test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$GITHUB_SHA" -- "$V3336_ACTIVATION")" = "$V3336_ACTIVATION"
               test "$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- deploy/azure/activations)" = "$V3336_ACTIVATION"
               ACTIVATION_FILE="$V3336_ACTIVATION"
+              ;;
+            "$V3337_ACTIVATION")
+              test "$GITHUB_RUN_ATTEMPT" = 1
+              test "$(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$GITHUB_SHA" -- "$V3337_ACTIVATION")" = "$V3337_ACTIVATION"
+              test "$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- deploy/azure/activations)" = "$V3337_ACTIVATION"
+              ACTIVATION_FILE="$V3337_ACTIVATION"
               ;;
             "$V3323_ACTIVATION")
               test "$GITHUB_RUN_ATTEMPT" = 1
@@ -484,6 +492,12 @@ jobs:
             test "$ACTIVATION_FILE" = "$V3336_ACTIVATION"
             test "$SOURCE_RELEASE" = release/v3.336
             test "$SOURCE_COMMIT" = "609f9b3849ef6223371f44e9a0c136f7a12a6ce6"
+            git merge-base --is-ancestor "$SOURCE_COMMIT" "$BEFORE_SHA"
+          fi
+          if [ "$ACTIVATION_FILE" = "$V3337_ACTIVATION" ] || [ "$SOURCE_RELEASE" = release/v3.337 ] || [ "$SOURCE_COMMIT" = "9c8fc9bc39201886711383ca99b8d201771be4e2" ]; then
+            test "$ACTIVATION_FILE" = "$V3337_ACTIVATION"
+            test "$SOURCE_RELEASE" = release/v3.337
+            test "$SOURCE_COMMIT" = "9c8fc9bc39201886711383ca99b8d201771be4e2"
             git merge-base --is-ancestor "$SOURCE_COMMIT" "$BEFORE_SHA"
           fi
           if [ "$ACTIVATION_FILE" = "$V3323_ACTIVATION" ] || [ "$SOURCE_RELEASE" = release/v3.323 ] || [ "$SOURCE_COMMIT" = "ccf5c0473a386b36f73229dae102f457f923a275" ]; then
@@ -1172,6 +1186,34 @@ jobs:
             docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_subscriptions.py
             docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_programs.py
             echo "V3336_IMAGE_SOURCE_MATCH ${#files[@]}"
+          fi
+          if [ "$RELEASE_VERSION" = "3.337" ]; then
+            az acr login --name "$REGISTRY_NAME"
+            docker pull "$IMMUTABLE_REFERENCE"
+            test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$SOURCE_COMMIT"
+            test "$(docker image inspect "$IMMUTABLE_REFERENCE" --format '{{index .Config.Labels "org.opencontainers.image.version"}}')" = "$RELEASE_VERSION"
+            files=(static/styles.css tests/flywheel-selection.cjs tests/screen-link-presentation.cjs salcapa_flywheel.py salcapa_flywheel_delivery.py salcapa_library_mail.py salcapa_newsletter.py salcapa_programs.py salcapa_subscriptions.py static/programs.css static/programs.js templates/subscription.html templates/subscription.js tests/test_board_alert.cjs tests/test_campaign_flywheel.py tests/test_discovery_access.py tests/test_flywheel_delivery.py tests/test_flywheel_editorial.py tests/test_flywheel_work.py tests/test_level1a_automatic_issue_api.py tests/test_library_mail.py tests/test_package_quote_workflow.py tests/test_programs.py tests/test_subscriptions.py tools/init_discovery_library.py tests/cop-load-recovery.cjs source_archives/development/salcapa-contextual-guidance.js.gz static/assets/how-salintel-works.svg static/assets/how-salops-works.svg static/assets/how-salthira-works.svg static/guidance.css static/salcapa-contextual-guidance.js tests/process_diagrams_browser.cjs tools/reconstruct_salcapa_contextual_guidance.py SALUS_OSINT_GLOBAL_ENDPOINT_REGISTER.md SALUS_OSINT_SOURCES_LIBRARY.md governance/charter_task_requirements_register.json salcapa_connected_review.py salcapa_discovery.py salcapa_knowledge_consideration.py static/connected-review.js static/discovery-manager.css static/discovery-manager.js static/public-feeds.js static/salcapa-knowledge-status.js tests/test_connected_review.py tests/connected_review_browser.cjs static/quality-index.css static/quality-index.js static/readability.css tests/quality_index.cjs tests/quality_browser.cjs tests/test_role_home.cjs salus_customer_identity.py salus_customer_oidc.py tests/test_member_landing.cjs static/role-home.css static/guidance.js static/assets/how-salcapa-works.svg location_references.py tests/test_cop_source_locations.py salops_preparedness.py static/salops-preparedness.js static/salops-preparedness.css tools/reconstruct_salops_preparedness.py tools/verify_protection_check_runtime.py tools/verify_protection_report_handoff.py tests/test_salops_protection_check.py tests/test_board_requests.py salcapa_image_ocr_processing.py tools/salcapa_image_ocr_worker.py discovery_boards.json discovery_catalog.json salcapa_board_requests.py tools/init_board_review.py secret_provider.py priority_feeds.py salcapa_feeds.py static/public-feeds.css static/role-home.js app.py portable_backup.py salus_contacts.py salus_contact_sync.py salus_contact_sources.py static/work-contacts.js static/work-contacts.css salcapa_runtime.py public_protection_advisor.py urgent_observations.py static/index.html static/app.js static/board-alert.js static/level1a-member.js static/level1a-staff.js static/observation-alert.js static/observation-alert.css requirements.txt tools/salus_raster.py salcapa_pdf_page_rendering.py tools/salcapa_pdf_render_worker.py tools/salcapa_visual_geospatial_worker.py salcapa_visual_object_processing.py salcapa_handwriting_ocr_processing.py protection_advisor_docx_report.py tests/test_salus_raster.py member_access_terms.py static/cop-geography.css static/cop-geography.js static/cop-land.svg static/cop-public-maps.js)
+            expected="$(cd frozen-release && sha256sum "${files[@]}")"
+            actual="$(docker run --rm --network none --read-only --entrypoint /usr/bin/sha256sum "$IMMUTABLE_REFERENCE" "${files[@]}")"
+            test "$expected" = "$actual"
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python tools/verify_protection_check_runtime.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python tools/verify_protection_report_handoff.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_salops_protection_check.py -v
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_board_requests.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_salus_raster.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -c "import importlib.util as u, pyvips as v, pypdf; assert pypdf.__version__ == '7.2.0'; assert not u.find_spec('PIL') and not u.find_spec('reportlab'); assert tuple(v.version(i) for i in range(3)) == (8,18,8)"
+            docker run --rm --network none --entrypoint /usr/bin/soffice "$IMMUTABLE_REFERENCE" --version | grep -F 'LibreOffice 26.8.4.'
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_cop_source_locations.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python tools/ci_guidance_smoke.py
+            docker run --rm --network none --read-only --entrypoint python "$IMMUTABLE_REFERENCE" -B -c 'import ast, pathlib, types; p=pathlib.Path; t=ast.parse(p("salcapa_runtime.py").read_text(encoding="utf-8")); f=next(n for n in t.body if isinstance(n,ast.FunctionDef) and n.name=="_preparedness_index"); v=next(n for n in t.body if isinstance(n,ast.Assign) and any(getattr(k,"id","")=="SALCAPA_RELEASE_VERSION" for k in n.targets)); assert ast.literal_eval(v.value)=="3.337"; d={"Path":p,"core":types.SimpleNamespace(BASE_DIR=p.cwd())}; exec(compile(ast.Module(body=[f],type_ignores=[]),"index","exec"),d); assert d["_preparedness_index"]().count("connected-review.js?v=3.334")==1; assert d["_preparedness_index"]().count("quality-index.js?v=quality2")==1; assert d["_preparedness_index"]().count("/static/app.js?v=library30")==1; assert all(d["_preparedness_index"]().count(a)==1 for a in ("discovery-manager.js?v=scope1","discovery-manager.css?v=scope1","/static/styles.css?v=links1","programs.js?v=1-org1","board-alert.js?v=library30"))'
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_flywheel_editorial.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_flywheel_work.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_flywheel_delivery.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_discovery_access.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_library_mail.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_subscriptions.py
+            docker run --rm --network none "$IMMUTABLE_REFERENCE" python -m unittest discover -s tests -p test_programs.py
+            echo "V3337_IMAGE_SOURCE_MATCH ${#files[@]}"
           fi
           if [ "$RELEASE_VERSION" = "3.300" ] || [ -f frozen-release/application_learning_observer.py ]; then
             az acr login --name "$REGISTRY_NAME"
