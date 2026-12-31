@@ -26,6 +26,10 @@ The [Opportunities layout](docs/wix/20261231/careers-r1.html) uses the Team page
 
 For the six commissioned security officer descriptions, use “SalTHIRA™ and Salus services” in the sentence on security operations. Change only the two names in the existing Wix text. Retain the job titles, individual application and partner paths, qualifications and recruiting status. Check the source and the public pages after publication.
 
+The [Opportunities and job listings release](docs/wix/20261231/careers-r1.html) merged in #1896 at ea025b9f4244dc2d82e0dbf41391fdd427b4153c. Verify both routes out of the directory. The [application presentation](docs/wix/20261231/applications-r1.html) keeps individual and partner applications distinct. It returns visitors to Opportunities, separates About Salus from Deep Dive Into Salus and places navigation below the form, even when the address fields wrap. Preserve the original Wix questions, options, permission requirements, application handling and recruiting decisions. The visible partner capabilities prompt and SalTHIRA™ label use the corrected wording.
+
+Run the [source checks](docs/wix/20261231/applications.test.cjs) and [browser checks](docs/wix/20261231/applications.live.cjs) in clean sessions. Compare native, preview and published labels and controls at the same screen sizes. Check the top of the page, scroll down to the city field and through the entire form, then verify the return links and shared footer. Do not enter data or submit an application. Disable only this presentation if a correction is needed.
+
 Check first arrival and the settled page separately on desktop and mobile. Verify saved links, keyboard return, all 25 choices, the correct subject and blank personal fields. Delivery, purchase and account access need separate evidence under [SALUS-QUALITY-001](SALUS_EXPERIENCE_QUALITY.md#wix-design).
 
 ## 31 December 2026 UTC — Wix design testing
