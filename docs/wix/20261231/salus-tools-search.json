@@ -1,0 +1,57 @@
+[
+  {
+    "path": "/how-salus-works",
+    "previous": {
+      "title": "How Salus Works | From Risk Assessment to Action",
+      "description": "Follow a security concern from intelligence and risk assessment through planning, staff training, exercises and verification of corrective action."
+    },
+    "current": {
+      "title": "How Salus Works | Four Security Tools by Salus Solutions",
+      "description": "Salus Solutions built SalCAPA™, SalINTEL™, SalTHIRA™ and SalOPS™. Use any one as a standalone product or combine them to solve a security problem."
+    }
+  },
+  {
+    "path": "/salcapa",
+    "previous": {
+      "title": "SalCAPA™ | Collect, Analyze, Prioritize, Act | Salus Solutions",
+      "description": "SalCAPA™ helps Protected Members collect information, analyze threats, prioritize risks and act on findings with their Salus advisers."
+    },
+    "current": {
+      "title": "SalCAPA™ Physical Security Consulting | Salus Solutions",
+      "description": "Salus Solutions provides SalCAPA™ physical security consulting. Our advisers assess threats to people and facilities, recommend safeguards and track results."
+    }
+  },
+  {
+    "path": "/salintel",
+    "previous": {
+      "title": "SalINTEL™ | Protective Intelligence | Salus Solutions",
+      "description": "SalINTEL™ helps you identify credible threats to people, facilities and operations. Learn how Salus advisers check sources and explain uncertainty."
+    },
+    "current": {
+      "title": "SalINTEL™ | Protective Intelligence | Salus Solutions",
+      "description": "Salus Solutions built SalINTEL™ for protective intelligence. Our analysts check sources, identify credible threats and explain what remains uncertain."
+    }
+  },
+  {
+    "path": "/salthira",
+    "previous": {
+      "title": "SalTHIRA™ | Threat and Hazard Identification and Risk Assessment",
+      "description": "Salus uses six steps to identify threats and hazards, assess vulnerabilities and capabilities, and help you decide which risks to address first."
+    },
+    "current": {
+      "title": "SalTHIRA™ | Threat and Hazard Identification and Risk Assessment",
+      "description": "Salus Solutions built SalTHIRA™ to identify threats and hazards, assess vulnerabilities and capabilities, and prioritize risks in six steps."
+    }
+  },
+  {
+    "path": "/salops",
+    "previous": {
+      "title": "SalOPS™ | Protective Operations & Preparedness | Salus Solutions",
+      "description": "SalOPS™ turns risk findings into plans, training and exercises. See how Salus supports protective operations, incident response and recovery."
+    },
+    "current": {
+      "title": "SalOPS™ | Protective Operations & Preparedness | Salus Solutions",
+      "description": "Salus Solutions built SalOPS™ for protective operations. We develop plans, train staff and run exercises to test readiness for response and recovery."
+    }
+  }
+]

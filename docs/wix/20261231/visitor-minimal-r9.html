@@ -1,0 +1,184 @@
+<script>(function(){
+'use strict'
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const D=document,groups=[
+['We need a plan people can follow.','crisis-communications emergency-planning business-continuity weather public-health-threat'],
+['We need to know where we’re exposed.','security-assessments insider-threat investigations intel-and-counter-intel accounting'],
+['We need to train our team and test the plan.','training-and-exercise active-shooter civil-disturbance'],
+['We need to protect people, places or an event.','executive-protection large-event-ops armed-security travel-and-ops airport-ops'],
+['We need help responding or keeping operations running.','incident-response search-and-rescue mass-care transport-and-med-care mental-health-trauma staffing eng.-maintenance']]
+const copy={
+'crisis-communications':'We help your team decide who verifies the facts, who sends the message and how to confirm it reached the right people. We can write the plan with you and run a practice drill.',
+'active-shooter':'We help your staff prepare for targeted violence and practice how to communicate and respond in the first moments of an incident.',
+'airport-ops':'We help airport teams coordinate security and daily operations across terminals, facilities and the flight line.',
+'armed-security':'Salus provides armed security personnel to protect people and property. We plan the assignment around your site and how your team works.',
+'business-continuity':'We help you plan how to keep essential work going if a supplier fails, a building closes or a system goes offline.',
+'civil-disturbance':'We help your team plan for blocked entrances, interrupted deliveries and traffic disruptions while keeping staff safe.',
+'emergency-planning':'We work with your staff to write emergency plans that name who acts, what they do and how to keep essential work going.',
+'eng.-maintenance':'We help keep your critical facilities and equipment operating with engineering, maintenance and repair support.',
+'executive-protection':'We plan discreet protection for executives, diplomats and families around their daily activities, travel and individual needs.',
+'incident-response':'We help you coordinate field teams, equipment and emergency operations staff during an incident.',
+'insider-threat':'We assess where trusted access could put people or information at risk through error, coercion or deliberate misuse.',
+'intel-and-counter-intel':'We research and check information about threats so your leaders can decide what needs attention and when to act.',
+investigations:'We investigate suspected fraud, theft, misconduct and workplace threats so your leaders can decide what to do next.',
+'large-event-ops':'We help event teams plan for crowded entrances, traffic, weather changes and medical calls.',
+'mass-care':'We help you plan shelter, meals, transport and family reunification for people displaced by an emergency.',
+'mental-health-trauma':'We help you identify support for employees, families and responders affected by a critical incident.',
+'public-health-threat':'We help you plan for an outbreak that affects staffing, supplies and transportation at the same time.',
+'search-and-rescue':'Salus and its canine search and rescue partner support the search for missing people during emergencies and disasters.',
+'security-assessments':'We examine your facility and its surroundings to identify gaps in physical security and help you decide which risks to address first.',
+staffing:'We help you find emergency management, security and logistics personnel when demand exceeds your regular staffing.',
+'training-and-exercise':'We build exercises around your people and workplace. Your team practices the plan, finds gaps and tests the corrections.',
+'transport-and-med-care':'Salus and its medical transport partner help you plan how to move patients and maintain care during disasters and planned events.',
+'travel-and-ops':'We help your team review local conditions and risks before domestic or international travel.',
+weather:'We help you prepare for severe weather that could isolate a facility, cut power or interrupt travel.',
+accounting:'We help leaders understand spending through bookkeeping, account reconciliation and financial reporting.'}
+let prev,queued=false
+const done=new WeakSet
+const make=(tag,label)=>{const a=D.createElement(tag);if(label)a.textContent=label;return a}
+const link=(url,label)=>{let a=make('a',label);a.href=url;return a}
+const fold=label=>{let d=make('details');d.className='clear29';d.append(make('summary',label));return d}
+function header(root,path){
+const head=root.querySelector('header'),nav=head?.querySelector('.topnav')
+if(!nav||done.has(nav))return
+if((path==='/'||path==='/home')&&!root.querySelector('.reportMini'))return
+const report='/observation-report'
+const routes=[['/','Home'],['/services','Services'],['/level-1a-assessment','Assessment'],['/contact','Contact']]
+const links=routes.map(([url,label])=>{
+const a=link(url,label)
+if(path===url||url==='/'&&path==='/home'||url==='/services'&&path.startsWith('/services/'))a.setAttribute('aria-current','page')
+return a
+})
+const sub=head.querySelector('.smalllogin11')
+if(sub&&!sub.querySelector('a[href*="observation-report"]')&&!root.querySelector('.rail .reportMini'))sub.prepend(link(report,'Report an observation'))
+const r=link(report,'Report an observation')
+r.className='reportLink29'
+nav.replaceChildren(...links,r)
+nav.classList.add('plainNav29')
+done.add(nav)
+}
+function services(root){
+const pick=root.querySelector('.ssPick'),all=pick?.querySelectorAll('nav a')
+if(!pick||done.has(pick)||all.length!==25)return
+const byKey=new Map([...all].map(a=>[a.pathname.split('/').pop(),a]))
+if(!Object.keys(copy).every(k=>byKey.has(k)))return
+const area=make('div');area.className='inner needs29'
+for(const [need,keys] of groups){
+let d=fold(need),links=make('div')
+if(keys.includes('security-assessments'))links.append(link('/protection-advisor','Free review'),link('/level-1a-assessment','Level 1A assessment · $1,495'))
+for(const k of keys.split(' ')){const a=byKey.get(k);links.append(link(a.pathname,a.textContent))}
+d.append(links);area.append(d)
+}
+if(!pick.querySelector('input')?.value&&!pick.contains(root.activeElement))pick.open=false
+pick.querySelector('summary').textContent='Browse all 25 services by name'
+pick.before(area);done.add(pick)
+}
+let panels=new Map,proofUrl
+function service(route,key){
+let pair=route.querySelector('.ssDuo'),left=pair?.firstElementChild,proof=pair?.querySelector('.ssProof')
+let label=left?.querySelector('.ssField'),h=left?.querySelector('h2'),p=left?.querySelector('p'),test=proof?.querySelector('details')
+if(!Object.hasOwn(copy,key)||!label||!h||!test||!p||!h.dataset.serviceHeading)return
+let demo=fold('Fictional exercise'),q=make('p',h.textContent),example=make('p',p.textContent)
+demo.append(q,example);proof.prepend(demo)
+test.open=false
+label.textContent='Salus services'
+h.textContent=h.dataset.serviceHeading
+h.removeAttribute('aria-label')
+p.textContent=copy[key]
+const a=left.querySelector('a[href="/contact"]')
+if(a)a.textContent='Talk to Salus →'
+done.add(route)
+}
+function advisor(root){
+const h=root.querySelector('.hero'),sample=h?.querySelector('.sample'),action=h?.querySelector('.primary'),section=root.querySelector('.entry11')
+if(!h&&root.querySelector('.rail')&&innerWidth<=740){
+const title=D.querySelector('#comp-mu2rk1ua1 h1')
+const dest=D.querySelector('a[href="https://salcapa.salus.solutions/protection-advisor/embed"]')
+if(!title||!dest||done.has(title))return
+const sub=[...D.querySelectorAll('p,span,h2,h3')].find(e=>!e.children.length&&e.textContent.trim()==='Find Your Salus Package')
+if(!sub)return
+const a=link(dest.href,'Start the free review ↗')
+a.className='start29';a.rel='noopener noreferrer';a.target='_blank'
+a.style.cssText='font:400 17px Segoe UI,Arial;color:#13496b;text-decoration:underline;padding:8px 0'
+sub.replaceChildren(a)
+const first=D.querySelector('#comp-mu2rk1uk6 h2')
+if(first&&first.textContent.trim()==='A Free Starting Point')first.textContent='Free security review'
+done.add(title);return
+}
+if(!h||!action||!sample||!section||done.has(h)||!h.querySelector('h1,.title'))return
+h.querySelector('h1,.title').textContent='Free security review'
+h.querySelector('.lead').textContent='Answer questions about your organization to identify gaps worth checking. You can use the results to decide whether to talk to Salus about a paid assessment.'
+action.textContent='Start the free review ↗'
+const panel=make('div');panel.className='compare29'
+panel.append(make('h2','Do you need a report?'),make('p','The free review gives you a preliminary summary. The $1,495 Level 1A assessment covers one site or function and provides one integrated SalCAPA™ report after qualified review and issue.'),link('/level-1a-assessment','See the paid assessment →'))
+sample.before(panel)
+const d=fold('Try a practice question'),e=fold('Explore a fictional example')
+section.before(d,e);d.append(sample);e.append(section)
+done.add(h)
+}
+const overview={
+services:['What do you need help with?','Choose a problem below or browse our services by name. If you’re unsure where to begin, talk to us.'],
+'level-1a-assessment':['Level 1A security assessment','$1,495 covers one site or function. Salus examines the records you authorize. After qualified review and issue, you receive one integrated SalCAPA™ report identifying gaps and priorities.'],
+'how-salus-works':['How Salus works','Salus Solutions designed and built four tools, each with a distinct purpose. Use any one as a standalone product or bring them together as a team to solve a security problem.'],
+contact:['Talk to Salus','Tell us what your team needs to do and when. Please leave out names of affected people, access details and sensitive records.'],
+industries:['Security by industry','Choose your industry to see how Salus helps teams prepare for disruptions in their own working environment.']}
+function sync(){
+if(proofUrl!==location.href){proofUrl=location.href;panels.clear()}
+queued=false
+const root=(D.querySelector('#salus-public-site')||D.querySelector('#ss31'))?.shadowRoot
+if(root!==prev){obs.disconnect();obs.observe(D.body,opt);prev=root;if(root)obs.observe(root,opt)}
+if(!root)return
+let path=location.pathname.replace(/\/$/,'')||'/',k=path.slice(1)
+if(!root.querySelector('#clearStyles29')){
+const css=make('style',".plainNav29{gap:clamp(10px,1.3vw,22px)!important;flex-wrap:wrap;justify-content:center}.plainNav29 a{white-space:nowrap;font-size:16px!important}.plainNav29 .reportLink29{font-size:14px!important;border-left:1px solid #c4d5df;padding-left:15px}\nheader .smalllogin11 a:first-child:not(:only-child){margin-right:15px;color:#154967!important}\nheader .smalllogin11:has(a+a){flex-wrap:wrap}\n.clear29,.compare29,.free29{font:400 18px/1.5 \"Segoe UI\",Arial,sans-serif;color:#252d34}\n.clear29{margin:auto;width:100%;border-top:1px solid #c9d8df}\n.clear29 summary,.free29{cursor:pointer;color:#154967;padding:15px 0;min-height:44px}\n.clear29 summary:hover,.clear29 a:hover,.free29:hover{text-decoration:underline}\n.clear29 p{font:400 18px/1.55 Georgia,serif}\n.clear29:has(.entry11),.clear29:has(.sample){width:90%;max-width:1230px}\n.clear29 .sample,.clear29 .entry11{margin:0 auto 24px;width:100%}\n.clear29 .sample{max-width:720px;margin-left:0}\n.compare29{align-self:center;padding:clamp(18px,3vw,38px);background:#f1f6f9;border-left:2px solid #c45021}\n.compare29 h2{font:400 30px/1.2 Georgia,serif;color:#164967;margin:0}\n.compare29 p{margin:15px 0}\n.free29,.compare29 a,.needs29 a{display:inline-block;text-decoration:underline;text-underline-offset:4px;color:#13496b}\n.needs29{margin-block:20px 0!important}\n.needs29 summary{font-size:clamp(18px,1.5vw,21px)}\n.needs29 details>div{display:flex;flex-wrap:wrap;gap:0 24px;margin:0 0 12px 16px}\n.needs29 a{padding:10px 0;min-height:44px;box-sizing:border-box}\n.ssProof .clear29 summary{padding-top:0}\n.ssProof .clear29 p:first-of-type{color:#154967;font:400 21px/1.3 Georgia,serif}\n.ssProof .clear29 p{margin-bottom:14px}\n.plainNav29 a:focus-visible,.needs29 a:focus-visible,.clear29 summary:focus-visible,.free29:focus-visible{outline:3px solid #a2441a;outline-offset:2px}\n@media(max-width:740px){header .smalllogin11 a{font-size:13px!important}header .smalllogin11 a:first-child:not(:only-child){display:none}.needs29 details>div{display:grid;gap:3px}.compare29{margin-top:18px}}")
+css.id='clearStyles29';root.append(css)
+}
+header(root,path)
+const hero=root.querySelector('.ssOpening')
+if((!k||k==='home')&&hero&&!done.has(hero)&&root.querySelector('#ssChoose')){
+let a=hero.querySelector('.actions a.primary')
+if(a){
+hero.querySelector('h1,.title').textContent='Protect your people. Prepare your team.'
+hero.querySelector('.lead').textContent='Salus provides armed security, executive protection, investigations and emergency management for government agencies and private organizations. We use intelligence to assess risks, identify operational and security gaps and turn compliance requirements into practical operations and emergency plans. We train the people who will use those plans, test them in exercises and document what worked, what fell short and what changed.'
+a.href='/protection-advisor';a.textContent='Start a free review →'
+const over=hero.querySelector('.over');if(over)over.textContent='Security & emergency management'
+done.add(hero)
+}
+}
+if(k==='services')services(root)
+if(k==='protection-advisor')advisor(root)
+let r=root.querySelector('#ssRoute')
+if(!r)return
+if(/^services(\/|$)/.test(k)){
+if(!done.has(r))service(r,k.slice(9))
+for(const s of root.querySelectorAll('.ssProof summary,.ssPick>summary,.needs29 summary')){
+let n=s.textContent.trim(),d=s.parentElement,o=panels.get(n)
+if(o&&!o.isConnected&&o.open)d.open=true
+panels.set(n,d)
+}
+return
+}
+if(done.has(r))return
+if(k==='team'&&r.querySelector('h2')){r.querySelector('h2').textContent='Meet the Salus team';done.add(r);return}
+if(!Object.hasOwn(overview,k))return
+let title=r.querySelector('.title'),lead=r.querySelector('.lead')
+if(!title||!lead)return
+title.textContent=overview[k][0];lead.textContent=overview[k][1]
+if(title.hasAttribute('aria-label'))title.setAttribute('aria-label',title.textContent)
+if(k==='level-1a-assessment'){
+const toc=r.querySelector('.actions')
+if(toc){let a=link('/protection-advisor','Start with the free review →');a.className='free29';toc.append(a)}
+}
+if(k==='contact'){
+let a=r.querySelector('.actions a')
+if(a){a.href='tel:+18884966668';a.textContent='Call +1-888-496-6668'}
+}
+done.add(r)
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(sync)}}
+const opt={childList:true,subtree:true},obs=new MutationObserver(schedule)
+if(!D.body){D.addEventListener('DOMContentLoaded',schedule)}else obs.observe(D.body,opt)
+for(const t of [350,1500,4200])setTimeout(schedule,t)
+for(const n of ['load','pageshow','popstate'])addEventListener(n,schedule)
+schedule()
+})()</script>

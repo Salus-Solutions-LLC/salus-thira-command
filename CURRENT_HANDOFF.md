@@ -36,6 +36,14 @@ The [individual and partner application update](docs/wix/20261231/applications-r
 
 Check first arrival and the settled page separately on desktop and mobile. Verify saved links, keyboard return, all 25 choices, the correct subject and blank personal fields. Delivery, purchase and account access need separate evidence under [SALUS-QUALITY-001](SALUS_EXPERIENCE_QUALITY.md#wix-design).
 
+The keyboard correction in #1898 merged at 482f4bfe97ed39e5d78ae08278662c88770dd737. On the public career pages, check early typing and focus, then wait for Wix to restore the source listings before comparing job text and links. Include both the individual and partner application paths. Do not submit applications in layout tests.
+
+### Four Salus tools
+
+Salus Solutions designed and built SalCAPA™, SalINTEL™, SalTHIRA™ and SalOPS™. Each is a standalone product. Use them together when a client needs intelligence, risk assessment, operational support and a way to track decisions and results. Salus Solutions provides SalCAPA™ physical security consulting. The dashboard is where authorized participants can follow their work. The Level 1A deliverable remains one integrated SalCAPA™ report after qualified review and issue.
+
+Use the [eight template comparisons](docs/wix/20261231/salus-tools.test.cjs) and [page descriptions](docs/wix/20261231/salus-tools-search.json) for this wording update. After review, apply the changes to the existing components and the five specified pages. Confirm the public release with [desktop and mobile checks](docs/wix/20261231/salus-tools.live.cjs) and [search and tool navigation checks](docs/wix/20261231/salus-tools.search.cjs). Open How Salus works on the homepage. Check both the compact and full explanations, including the SalOPS™ shift change. Scroll into Wix content before checking the rest of each page. Verify the original recordings, diagrams, link destinations and single report. Restore only affected components and page fields from their previous entries if needed.
+
 ## 31 December 2026 UTC — Wix design testing
 
 Apply [SALUS-QUALITY-001 for Wix design](SALUS_EXPERIENCE_QUALITY.md#wix-design). Proceed without recruiting or waiting for live testers. Earlier representative-user follow-ups no longer gate Wix design. Retain documented desktop and mobile results, identify unmeasured human outcomes and verify outstanding defects independently. This change updates the review standard only. It changes no site content, software deployment, access or customer transaction.
