@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,12 +59,19 @@ def main():
     executive = {**admin, 'X-Salus-Role': 'Client Executive', 'X-Salus-User': 'Protected Member Authority'}
     auditor = {**admin, 'X-Salus-Role': 'Auditor', 'X-Salus-User': 'Independent Auditor'}
 
+    now = datetime.now(timezone.utc)
+    expires = (now + timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    expired = post(client, '/api/observation-channels', admin, {
+        'name': 'Expired test channel',
+        'expires_at': (now - timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ'),
+    }, status=422)
+    assert expired['detail'] == 'Channel expiry must be in the future.'
     forged_channel = client.post('/api/observation-channels', headers=admin, json={
-        'name': 'Public reporting', 'expires_at': '2026-12-31T23:59:59Z', 'tenant_id': 99, 'status': 'Active', 'token_hash': 'forged',
+        'name': 'Public reporting', 'expires_at': expires, 'tenant_id': 99, 'status': 'Active', 'token_hash': 'forged',
     })
     assert forged_channel.status_code == 422
     channel = post(client, '/api/observation-channels', admin, {
-        'name': 'Approved public observation intake', 'expires_at': '2026-12-31T23:59:59Z',
+        'name': 'Approved public observation intake', 'expires_at': expires,
     })
     token = channel['channel_token']
     assert len(token) >= 32 and 'token_hash' not in channel

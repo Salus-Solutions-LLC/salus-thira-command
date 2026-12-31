@@ -3,6 +3,7 @@ import json
 import os
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,11 +130,22 @@ def main():
     assert second_request['id'] != decision_request['id']
     post(client, f"/api/salcapa/decision-requests/{second_request['id']}/withdraw", staff, {'reason': 'Conditions did not change.'})
 
-    override = post(client, '/api/risk-overrides', member, {
+    today = datetime.now(timezone.utc).date()
+    risk_input = {
         'assessment_id': 1, 'threat_id': 1, 'assigned_score': 72,
         'reason': 'Professional judgment recorded by authenticated authority.',
-        'authority': 'Forged Authority Name', 'review_date': '2026-12-31',
+        'authority': 'Forged Authority Name',
+    }
+    for day in (today - timedelta(days=1), today):
+        rejected = post(client, '/api/risk-overrides', member, {
+            **risk_input, 'review_date': day.isoformat(),
+        }, status=422)
+        assert rejected['detail'] == 'Professional risk override review date must be in the future.'
+    review = (today + timedelta(days=90)).isoformat()
+    override = post(client, '/api/risk-overrides', member, {
+        **risk_input, 'review_date': review,
     })
+    assert override['review_date'] == review
     assert override['authority'] == 'Protected Member Authority'
 
     conn = app.db()
