@@ -446,6 +446,8 @@ Record material user corrections, successes and proposed improvements as task-bo
 
 Read SALUS_EXPERIENCE_QUALITY.md. Identify applicable lenses, owner, risks, original clock, evidence needs and reused lessons. At handoff carry open findings and the next due review. Verify fixes, adverse cases and actual release outcomes before closure.
 
+**31 December 2026 UTC.** Apply [the Wix design rule](SALUS_EXPERIENCE_QUALITY.md#wix-design) at startup and handoff. Remove any inherited wait for live participants from Wix design tasks. Continue browser checks on desktop and mobile, record limitations and carry actual defects forward. Separate operating requirements from the design review.
+
 ## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
 
 At each review apply SALUS-SEO-001. Check discoverability, identity, evidence and private exclusions. Record improvements, verification, limits and follow-up.

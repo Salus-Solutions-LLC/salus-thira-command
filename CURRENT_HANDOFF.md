@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 31 December 2026 UTC — Wix design testing
+
+Apply [SALUS-QUALITY-001 for Wix design](SALUS_EXPERIENCE_QUALITY.md#wix-design). Proceed without recruiting or waiting for live testers. Earlier representative-user follow-ups no longer gate Wix design. Retain documented desktop and mobile results, identify unmeasured human outcomes and verify outstanding defects independently. This change updates the review standard only. It changes no site content, software deployment, access or customer transaction.
+
 ## 29 December 2026 UTC | Common Operating Picture web activation
 
 Verify v3.335 source eec63297bc2f2f91668d1608cbd2cf98c0508a6d from image workflow 52578984821 with digest sha256:380308f1f5b535171dd262d40dfb9f747f5be90f70f50061c1407a341d36045e. The app must use cop-recovery1 and retain connected review 3.334. Preserve v3.334 for rollback and verify the prior script quality2 on rollback. Keep the collector separate, one existing customer assignment, restricted intake, closed checkout and administrator checks. Do not change any permissions.

@@ -516,6 +516,8 @@ Under SALUS-ASSESSMENT-STARTUP-BUNDLE-001, retain bundle 1.3 until exact-revisio
 
 Marc approved all 35 lenses, customer journey, mystery shopping, acceptance measures, review cadence, corrective controls and Quality Index. The Charter and SALUS_EXPERIENCE_QUALITY.md govern on promotion. Adoption does not certify implementation.
 
+**31 December 2026 UTC.** Approved. Remove the live-participant prerequisite for current and future Wix design reviews, publication and acceptance. Use documented desktop and mobile browser checks and fictional customer journeys. Treat feedback as optional. This supersedes earlier instructions to wait for representative Wix visitors. All other verification and authority requirements remain in force.
+
 ## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
 
 Marc requires SEO and related discovery optimization at every review across Salus. Apply SALUS-SEO-001 to initial results, sitelinks, business listings and AI interpretation.
