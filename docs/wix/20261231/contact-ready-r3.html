@@ -6,7 +6,7 @@
     rule.id='salusPreparingContact'
     rule.textContent='#comp-lf15xkyv1,#comp-lf15xkyv1 *{visibility:hidden!important}#PAGES_CONTAINER{min-height:975px}'
     note.setAttribute('role','status')
-    note.style.cssText='position:absolute;z-index:15;left:0;width:100%;box-sizing:border-box;padding:20px;text-align:center;color:#fff;background:#1e242e;font:18px/1.5 Arial,sans-serif;pointer-events:none'
+    note.style.cssText='position:absolute;z-index:15;width:260px;box-sizing:border-box;padding:15px 4px;text-align:center;color:#fff;background:#1e242e;font:17px/1.5 Arial,sans-serif;pointer-events:none'
     note.hidden=true
     document.head.append(rule)
     document.body.append(note)
@@ -24,11 +24,13 @@
     function check(){
       if(!/^\/contact\/?$/.test(location.pathname))return finish()
       const box=document.querySelector('form#comp-lf15xkyv1')
-      if(!box)return
+      if(!box){note.hidden=true;return}
       first ||= box
       if(!box.querySelector('textarea')||box.offsetHeight<100)return
-      const top=box.getBoundingClientRect().top+scrollY
-      note.style.top=Math.round(top+32)+'px'
+      const b=box.getBoundingClientRect()
+      const side=b.width>540&&[...document.links].some(a=>a.protocol==='mailto:'&&a.getBoundingClientRect().bottom>b.top)
+      note.style.left='clamp(8px,'+Math.round(b.left+scrollX+(side?b.width-260:(b.width-260)/2))+'px,100vw - 272px)'
+      note.style.top=Math.round(b.top+scrollY+32)+'px'
       if(note.hidden){note.hidden=false;note.textContent='Loading the contact form…'}
       if(box===first||first.isConnected)return
       if(ready!==box){ready=box;since=performance.now()}

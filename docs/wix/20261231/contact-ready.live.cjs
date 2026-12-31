@@ -7,7 +7,7 @@ const prior=read('../20261230/link-presentation-r2.html')
 const current=read('contact-ready-r3.html')
 const hire=read('../20261230/ready-to-hire-by-service-r6.html')
 assert.equal(sha(prior),'2f5b1a1184fff06d617671c424591f028268d67a812edc4fef189dc6db62e74b')
-assert.equal(sha(current),'170df8257df928ec184f3a7bd40d4470e6b7ac89cde92907dc05079be856410a')
+assert.equal(sha(current),'14c640e31fb4361b9acf1978f12c5e989d83eee61399d4503dd06c0c0bce0c68')
 assert.equal(sha(hire),'f54c98e2723e9a3be5d7d297e35d232618200a32af043248f5cbdd5b7bc5babf')
 const start=current.indexOf('  if (/^\\/contact'),end=current.indexOf('  const bundle =')
 assert(start>0&&end>start&&Buffer.byteLength(current)<=15000)
@@ -37,8 +37,17 @@ function watch(){
    const visible=fields.find(x=>x.id==='input_comp-my94rn1h')||fields.find(x=>x.localName==='textarea')
    if(visible&&!ids.has(visible))ids.set(visible,++n)
    const pending=document.getElementById('salusPreparingContact')
-   const shown=[...document.querySelectorAll('div[role=status]')].some(x=>x.offsetHeight>0&&x.textContent==='Loading the contact form…')
-   const data=[!!pending,shown,!!form,ids.get(visible)||0,fields.length]
+   const msg=[...document.querySelectorAll('div[role=status]')].find(x=>x.offsetHeight>0&&x.textContent==='Loading the contact form…')
+   let blocked=false
+   if(msg){
+    const b=msg.getBoundingClientRect()
+    blocked=b.left<-1||b.right>innerWidth+1||Array.from(document.links).some(a=>{
+     if(!a.offsetWidth||!['mailto:','tel:'].includes(a.protocol)||!a.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false
+     const c=a.getBoundingClientRect()
+     return b.right>c.left&&c.right>b.left&&b.top<c.bottom&&c.top<b.bottom
+    })
+   }
+   const data=[!!pending,!!msg,!!form,ids.get(visible)||0,fields.length,blocked]
    if(data.join()!==prior&&trace.length<55){prior=data.join();trace.push([Math.floor(performance.now()),...data])}
   }
   requestAnimationFrame(inspect)
@@ -111,6 +120,7 @@ async function visit(browser,r){
    const index=r.trace.findIndex(s=>s[4])
    assert(index>=0&&r.trace.slice(index).every(s=>s[4]===1&&!s[1]&&!s[2]),'temporary controls exposed')
    assert(r.trace.slice(0,index).some(s=>s[1]&&s[2]&&s[3]&&s[5]===0),'loading feedback')
+   assert(!r.trace.some(s=>s[6]),'status must leave contact details clear')
    r.readyMs=r.trace[index][0]
    r.before=await form.evaluate((el,hire)=>{
      const fields=['my94rn1h','lf15xkz8','my94r4q2','lf15xkzq1','lf15xkzu'].map(id=>el.querySelector('#comp-'+id+' :is(input,textarea)'))
