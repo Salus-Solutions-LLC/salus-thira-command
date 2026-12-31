@@ -13,9 +13,20 @@ for(const str of [index,org,files]){
  assert(Buffer.byteLength(str,'utf8')<=15000)
  new (require('node:vm').Script)(str.slice(8,-9))
 }
-assert.equal(index.split('function sync()')[0],before.split('function sync()')[0])
-assert.equal(index.split("host=document.createElement('div')")[1].split('intro.append(host)')[0],
- before.replace("search.setAttribute('aria-label',search.placeholder)","search.ariaLabel=search.placeholder").replace("select.setAttribute('aria-label','Filter by format')","select.ariaLabel='Filter by format'").replace("count.setAttribute('role','status')","count.role='status'").split("host=document.createElement('div')")[1].split('intro.append(host)')[0])
+// Expanding the common filename prefix must leave all published data unchanged.
+function catalog(text){
+ const line=text.split('\n').find(s=>s.startsWith("const path='/discoverylibrary-old',topics="))
+ const pdf=text.split('\n').find(s=>s.startsWith('const pdf='))
+ assert(line&&pdf)
+ const read=text=>text.replace(/"([0-9a-f]{32})"/g,'"9d89df_$1.pdf"')
+ const encoded=pdf.endsWith("/ugd/9d89df_'+u+'.pdf'")
+ assert(encoded||pdf.endsWith("/ugd/'+u"))
+ const docs=encoded?read(line):line
+ const head=docs.split('topics=')[1].split('].map(t=>')[0]+']'
+ const tail=docs.split('.concat(')[1].split('].map(([key,')[0]+']'
+ return [JSON.parse(head),JSON.parse(tail)]
+}
+assert.deepEqual(catalog(index),catalog(before))
 const url='https://www.salus.solutions/discoverylibrary-old'
 async function check(b,width){
  const p=await b.newPage({viewport:{width,height:840},serviceWorkers:'block',reducedMotion:'reduce'})
@@ -145,6 +156,24 @@ async function check(b,width){
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
  console.log(width,cases,'organization views, inputs, continued typing, keyboard, external focus, dialog and isolation passed')
+ // Compare every original file and board address in the rendered view, before synthetic data.
+ const [videos,papers]=catalog(before)
+ const original=videos.concat(papers.map(([key,title,category,file,question])=>({key,board:'/group/'+key+'/about',docs:[[title,file]]})))
+ const prefix=before.split('\n').find(s=>s.startsWith('const pdf=')).match(/'(https:\/\/[^']+\/ugd\/)'/)[1]
+ const openLocal=href=>p.evaluate(href=>{history.pushState(null,'',href);dispatchEvent(new PopStateEvent('popstate'))},href)
+ let checked=0
+ for(const item of original){
+  await openLocal(url+'?topic='+item.key+'&org=salus#salus-discovery')
+  await frame()
+  assert.equal(await box.locator('article h2').count(),1)
+  const links=await box.locator('a.doc').evaluateAll(all=>all.map(el=>el.href))
+  assert.deepEqual(links,item.docs.map(t=>prefix+t[1]))
+  assert.equal(await box.getByRole('link',{name:'Open this discussion'}).getAttribute('href'),item.board.replace('/about','/discussion'))
+  assert.equal(await box.locator('.library>.bar>a').first().evaluate(e=>e.href),url+'?org=salus#salus-discovery')
+  checked+=links.length
+ }
+ assert(checked>0)
+ console.log(width,checked,'existing PDF destinations and all board links retained')
  // Test a future populated view using only local fixtures. No example goes to Wix.
  await p.goto(url)
  const orgs=[['hftp','HFTP'],['infragard','InfraGard'],['salus','Salus']]
@@ -195,6 +224,25 @@ async function check(b,width){
      await page(key)
    }
  }
+ // A copied topic link must never identify a different organization as its owner.
+ for(const [key,label] of orgs){
+  for(const [foreign] of orgs.filter(([code])=>code!==key)){
+   for(const i of [0,1]){
+    const href=url+'?topic=sample-'+foreign+'-'+i+'&org='+key+'#salus-discovery'
+    await p.evaluate(href=>{history.pushState(null,'',href);dispatchEvent(new PopStateEvent('popstate'))},href)
+    await frame()
+    assert.equal(await box.locator('article,.spread,.doc').count(),0)
+    assert.equal(await box.getByText('That topic is unavailable in this view.',{exact:false}).count(),1)
+    assert.equal(await box.locator('.orgNav29 [aria-current]').getAttribute('data-org'),key)
+    assert.equal(await cards.count(),20)
+    assert.equal(await box.locator('.tools [role=status]').textContent(),'Topics')
+    assert((await cards.locator('h3').allTextContents()).every(h=>h.startsWith(label+' example ')))
+    const links=await cards.locator('a').evaluateAll(anchors=>anchors.map(a=>a.href))
+    assert(!links.some(href=>href.includes('sample-'+foreign+'-')||href.includes('/'+foreign+'-')))
+   }
+  }
+ }
+ console.log(width,'all twelve mismatched organization links stayed on the selected index')
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
  console.log(width,'four populated views with 60 fictional topics and scoped links passed')
