@@ -1,0 +1,46 @@
+<script>
+(() => {
+  const flag = 'data-salus-repeat';
+  const style = document.createElement('style');
+  style.textContent = '[data-hook=group-header-details] [data-salus-repeat]{display:none!important}';
+  document.head.append(style);
+  let last, player, queued;
+  function update() {
+    queued = false;
+    const path = location.pathname;
+    const group = /^\/group\/[^/]+\/discussion\/?$/.test(path) && document.querySelector('[data-hook=group-page]');
+    let duplicate;
+    if (group) {
+      const selector = 'a[data-salus-request=all],button[data-is-pending=false]:enabled';
+      const top = group.querySelector('[data-hook=group-header-details] :is(' + selector + ')');
+      const end = group.querySelector('[data-hook=restricted-state] [data-hook=action] :is(' + selector + ')');
+      if (top && end && top.tagName === end.tagName && top.href === end.href &&
+          top.textContent.trim() === end.textContent.trim() &&
+          /^(join|request to join|request access to all topics)$/i.test(end.textContent.trim()) &&
+          end.getClientRects().length && getComputedStyle(end).visibility === 'visible' &&
+          !end.closest('[inert],[aria-hidden=true]') && !top.matches(':focus')) duplicate = top;
+    }
+    if (last && last !== duplicate) last.removeAttribute(flag);
+    if (duplicate) duplicate.toggleAttribute(flag, true);
+    last = duplicate;
+    const next = /^\/about\/?$/.test(path) && document.querySelector('[aria-label="Your Video Title Video Player"]:has(video)');
+    if (player && !/^\/about\/?$/.test(path)) {
+      if (player.getAttribute('aria-label') === 'About Salus Solutions video') player.setAttribute('aria-label','Your Video Title Video Player');
+      player = null;
+    }
+    if (next) {
+      next.setAttribute('aria-label','About Salus Solutions video');
+      player = next;
+    }
+  }
+  function schedule() {
+    if (!queued && (last || player || /^\/(about|group)(\/|$)/.test(location.pathname))) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  }
+  new MutationObserver(schedule).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-is-pending','disabled','aria-hidden','inert','aria-label','hidden']});
+  for (const name of ['pageshow','popstate','resize','focusout']) addEventListener(name,schedule);
+  schedule();
+})();
+</script>
