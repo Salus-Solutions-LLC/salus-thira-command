@@ -1,0 +1,287 @@
+<script>
+;(()=>{
+'use strict'
+if(!['salus.solutions','www.salus.solutions'].includes(location.hostname)||
+ !CSS.supports('selector(:has(> *))')||window.salusCareers31)return
+window.salusCareers31=true
+const css=`
+#sc31{display:block;position:relative;background:#fff;color:#1e242e;font:18px/1.55 Georgia,serif;width:min(90%,1120px);margin:auto;padding:clamp(25px,3.2vw,46px) 0 56px;text-align:left;overflow-wrap:anywhere}
+#sc31 *{box-sizing:border-box}
+#sc31 [hidden]{display:none!important}
+#sc31 :is(h1,h2,h3,p){margin:0;color:inherit;font:inherit}
+#sc31 :is(h1,h2,h3,label,button,input,select,output,summary),#sc31 :is(.go,.where,.view,.back,.meta){font:400 16px/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:normal}
+#sc31 :is(h1,h2,h3){color:#245b80}
+#sc31 h1{font-size:clamp(34px,4.2vw,54px);letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+#sc31 .lead{font-size:clamp(19px,2vw,23px);margin:10px 0 5px}
+#sc31 .intro{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(24px,4vw,56px);align-items:start}
+#sc31 .tools{display:grid;gap:10px}
+#sc31 label{display:grid;gap:5px;font-size:14px;color:#36556a}
+#sc31 :is(input,select,button,.go){border-radius:4px;min-height:44px;border:1px solid #b7ccda;background:#fff;color:#1e435f;padding:8px 12px;min-width:0;width:100%;text-align:left}
+#sc31 :is(button,select,summary){cursor:pointer}
+#sc31 output{color:#435e70;font-size:15px}
+#sc31 .actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+#sc31 .tools .actions{justify-content:space-between}
+#sc31 a{color:#215675;text-decoration:none!important}
+#sc31 :is(.go,.back,button){width:auto;display:inline-flex;justify-content:center;align-items:center;gap:14px}
+#sc31 .go{padding:10px 18px;color:#1e5275}
+#sc31 .main{color:#fff;background:#154e70;border-color:#154e70}
+#sc31 :is(.go,button):hover{background:#edf5f8;border-color:#7799b0}
+#sc31 .main:hover{background:#113d57;color:white}
+#sc31 .back{min-height:44px;margin-bottom:10px}
+#sc31 :focus-visible{outline:3px solid #18689c;outline-offset:3px}
+#sc31 .intro p+.actions{margin-top:19px}
+#sc31 h2{font-size:clamp(23px,2vw,29px);color:#245b80;letter-spacing:-.015em;margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+#sc31 h2:before{content:'';width:29px;height:2px;flex-shrink:0;background:#b25128}
+#sc31 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0}
+#sc31 .card{height:100%;display:flex;align-items:start;flex-direction:column;padding:19px 22px;gap:8px;background:white;border:1px solid #d9e3e9;border-radius:6px;box-shadow:0 4px 14px #183e5710}
+#sc31 .card:is(:hover,:focus-visible){border-color:#7799b0;box-shadow:0 5px 16px #17395722}
+#sc31 h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.018em;line-height:1.23;color:#215979}
+#sc31 .where{color:#93441e}
+#sc31 aside .where{font-size:21px}
+#sc31 input::placeholder{color:#536471}
+#sc31 .card h3{font-size:clamp(21px,2vw,26px)}
+#sc31 .view{margin-top:auto;padding-top:9px}
+#sc31 .back:hover,#sc31 .card:hover .view{color:#8a3c1a}
+#sc31 details{border-block:1px solid #d3dfe5;padding:12px 0;margin:26px 0 10px}
+#sc31 summary{color:#245b80;padding:10px 0}
+#sc31 aside{padding:20px 22px;background:#f1f6f9;border-left:3px solid #b25128}
+#sc31 .meta{font-size:15px;color:#40586a;margin:16px 0 3px}
+#sc31 aside .go{margin-top:16px}
+#sc31 .body{max-width:78ch}
+#sc31 .body p+p,#sc31 details p{margin-top:12px}
+#sc31 .end{border-top:1px solid #d3dfe5;margin-top:28px;padding-top:16px}
+#sc31 .end a{margin:0}
+@media(max-width:920px){
+ #sc31 .intro{grid-template-columns:1fr;gap:18px}
+ #sc31 .tools{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;border-block:1px solid #d7e2ea;padding:14px 0}
+ #sc31 .tools .actions{grid-column:1/-1}
+}
+@media(max-width:700px){
+ #sc31{font-size:17px;padding:20px 0 32px}
+ #sc31 .cards,#sc31 .tools{grid-template-columns:1fr;gap:12px}
+ #sc31 .card{padding:17px 16px}
+ #sc31 h1{font-size:31px}
+ #sc31 .back{margin:0 0 9px}
+ #sc31 :is(.go,button){padding:10px 12px}
+ #sc31 .intro .actions{gap:8px}
+ #sc31 .intro .actions .go{flex:1 1 auto}
+ #sc31 aside .go{width:100%}
+}
+@media print{#sc31 .tools{display:none}}
+main :is(#xlowr,#kzmnj):has(> #sc31:not(.pending)) :is(#Containerxlowr,#Containerkzmnj){display:none!important}
+main :is(#xlowr,#kzmnj):has(> #sc31.pending) :is(#Containerxlowr,#Containerkzmnj){position:fixed!important;inset:0!important;min-height:100vh!important;pointer-events:none!important;opacity:0!important}
+`
+const add=(parent,tag,cls='',label='')=>{
+ const el=document.createElement(tag)
+ if(cls)el.className=cls
+ if(label)el.textContent=/^h[13]$/.test(tag)?label.replace(/ \/ /g,'\u00a0/ '):label
+ if(parent)parent.append(el)
+ return el
+}
+const flat=v=>(v||'').replace(/[\s\u200B\uFEFF]+/g,' ').trim()
+const all=(box,selector)=>[...box.querySelectorAll(selector)]
+const text=(box,selector)=>flat(box.querySelector(selector)?.textContent)
+const dest=(el,expected)=>el?.origin===location.origin&&!el.hash&&!el.search&&el.pathname===expected
+const apply='/apply-now',partner=apply+'/partnerwithsalus',directory='/opportunities'
+const link=(parent,url,label,cls)=>{
+ const a=add(parent,'a',cls,label)
+ a.href=url
+ return a
+}
+function read(box,route,jobs){
+ const question=text(route,'h2'),note=text(route,'p')
+ // Leave Wix in charge if the source adds new sections or controls.
+ const headings=all(box,'h1,h2,h3,h4,h5,h6').length
+ if(box.querySelector('ol,ul,li,table,blockquote,object,canvas,summary'))return
+ if(!question||!note||box.querySelector('input,form,select,textarea,video,iframe,audio,button,img,[contenteditable=true]'))return
+ if(jobs){
+  const a=box.querySelector('#comp-lq417836 a'),b=box.querySelector('#comp-lf0k5uce a')
+  if(!dest(a,partner)||!dest(b,apply))return
+  const rows=all(box,'#comp-lengwrdq1 [role=listitem]').map(item=>{
+   const a=item.querySelector('a[href]'),name=text(item,'h3'),place=text(item,'h4')
+   if(name&&place&&a?.origin===location.origin&&!a.search&&!a.hash&&/^\/opportunites\/[a-z0-9-]+\/?$/.test(a.pathname))return [name,place,a.pathname]
+  })
+  const intro=['mtj7vsqv','mtjb3a34','mtjb5091','lq413joc','lq414ccb','lengwrdn1'].map(id=>text(box,'#comp-'+id))
+  if(!rows.length||!rows.every(Boolean)||new Set(rows.map(r=>r[2])).size!==rows.length||
+   !intro.every(Boolean)||headings!==4+2*rows.length||all(box,'p').length!==2||
+   all(route,'a[href]').length||all(box,'a[href]').length!==2+rows.length)return
+  return {question,note,rows,intro,extra:all(route,'details p').map(p=>flat(p.textContent))}
+ }
+ const readId=id=>text(box,'#comp-lengw'+id)
+ const pieces=id=>all(box,'#comp-lengw'+id+' p').flatMap(p=>{
+  let value=''
+  function scan(el){
+   if(el.nodeType===3)value+=el.nodeValue
+   else if(el.nodeName==='BR')value+='\n'
+   else for(const node of el.childNodes)scan(node)
+  }
+  scan(p)
+  return value.split(/\n+/).map(flat).filter(Boolean)
+ })
+ const labels=['qzn1','qzr2','qzt','qzu','r041','r014','r09'].map(readId)
+ const body=['r062','r023','r0a2'].map(pieces)
+ const a=box.querySelector('#comp-lq42cj8o a[href]')
+ if(!labels.every(Boolean)||body.some(g=>!g.length)||!dest(a,apply)||!dest(route.querySelector('a'),apply)||
+  all(box,'a[href]').length!==1||headings!==6||all(route,'a[href]').length!==1||
+  all(box,'p').some(p=>!p.closest('#comp-lengwqzu,#comp-lengwr062,#comp-lengwr023,#comp-lengwr0a2')))return
+ return {question,note,labels,body}
+}
+function listing(host,data){
+ const {question,note,intro,rows,extra}=data
+ const top=add(host,'div','intro'),start=add(top,'div')
+ add(start,'h1','',question)
+ add(start,'p','lead',intro[1])
+ add(start,'p','',intro[2])
+ const buttons=add(start,'div','actions')
+ link(buttons,apply,'Join Salus','go main')
+ link(buttons,partner,intro[3],'go')
+ const tools=add(top,'div','tools')
+ tools.setAttribute('role','search')
+ tools.setAttribute('aria-label','Opportunities')
+ const search=add(add(tools,'label','','Search opportunities'),'input')
+ search.type='search'
+ search.placeholder='Role or location'
+ search.autocomplete='off'
+ const places=add(add(tools,'label','','Location'),'select')
+ add(places,'option','','All locations').value=''
+ for(const name of [...new Set(rows.map(r=>r[1]))].sort())add(places,'option','',name).value=name
+ const bar=add(tools,'div','actions'),reset=add(bar,'button','','Reset'),out=add(bar,'output')
+ reset.type='button'
+ out.setAttribute('aria-live','polite')
+ add(host,'h2','',intro[5])
+ const list=add(host,'div','cards')
+ list.setAttribute('role','list')
+ const links=rows.map(([name,place,url])=>{
+  const row=add(list,'div')
+  row.setAttribute('role','listitem')
+  const card=link(row,url,'','card')
+  add(card,'h3','',name)
+  add(card,'span','where',place)
+  add(card,'span','view','View Opportunity →')
+  return row
+ })
+ const none=add(host,'p','lead','No matches. Try another role or location, or reset the filters.')
+ const guide=add(host,'details')
+ add(guide,'summary','','Before you apply')
+ add(guide,'p','',note)
+ if(extra[0])add(guide,'p','',extra[0]+' '+intro[4].replace(/([^.?!])$/,'$1.'))
+ function filter(){
+  const terms=flat(search.value).toLowerCase().split(' ')
+  let shown=0
+  links.forEach((row,i)=>{
+   const [name,place]=rows[i],query=(name+' '+place).toLowerCase()
+   row.hidden=!!((places.value&&place!==places.value)||terms.some(term=>!query.includes(term)))
+   if(!row.hidden)shown++
+  })
+  out.textContent=shown+' of '+rows.length+' listings'
+  none.hidden=!!shown
+ }
+ search.oninput=places.onchange=filter
+ reset.onclick=()=>{search.value=places.value='';filter();search.focus()}
+ filter()
+}
+function role(host,{question,note,labels,body}){
+ const [title,where,type,status,...sections]=labels
+ link(host,directory,'← All opportunities','back')
+ const top=add(host,'div','intro'),start=add(top,'div')
+ add(start,'h1','',title)
+ add(start,'p','lead',question)
+ add(start,'p','',note)
+ const panel=add(top,'aside')
+ add(panel,'p','where',where)
+ add(panel,'p','meta',type)
+ add(panel,'p','',status)
+ link(panel,apply,'Individual application →','go main')
+ const copy=add(host,'div','body')
+ body.forEach((lines,i)=>{
+  add(copy,'h2','',sections[i])
+  for(const v of lines)add(copy,'p','',v)
+ })
+ const menu=add(copy,'div','actions end')
+ link(menu,apply,'Join Salus →','go main')
+ link(menu,directory,'All opportunities','go')
+}
+let live,root,frame,readAt,mark
+const deadline=performance.now()+13000
+function input(e){
+ if(!e.isTrusted||!live||performance.now()>deadline)return
+ mark=null
+ if(live.swap||!live.host.contains(e.target)||e.key==='Tab')live.focus=null
+ readAt=!live.swap&&(e.type!=='keydown'||['PageUp','PageDown','ArrowUp','ArrowDown',' '].includes(e.key))
+}
+for(const k of ['wheel','pointerdown','touchstart','keydown'])addEventListener(k,input,{capture:true,passive:true})
+addEventListener('scroll',()=>{
+ if(live&&readAt&&live.host.isConnected&&!live.swap&&performance.now()<deadline&&scrollY>0)mark={y:scrollY}
+},{passive:true})
+function restore(s){
+ if(s!==live||!s.host.isConnected||document.hidden||!s.swap||performance.now()>s.swap+1200)return
+ if(s.focus&&s.host.contains(s.focus)&&document.activeElement?.matches('body,#SCROLL_TO_TOP,#PAGES_CONTAINER'))s.focus.focus({preventScroll:true})
+ if(mark&&Math.abs(scrollY-mark.y)>4)scrollTo({top:mark.y,behavior:'instant'})
+ if(s.host.classList.contains('pending')||performance.now()<s.swap+750)setTimeout(()=>restore(s),80)
+}
+const queue=()=>{if(!frame)frame=requestAnimationFrame(sync)}
+const observer=new MutationObserver(queue)
+function clear(){
+ if(live){clearTimeout(live.timer);live.host.remove();live.supplement.remove();live=null;mark=null;readAt=false}
+}
+function sync(){
+ frame=0
+ const path=location.pathname.replace(/\/$/,''),jobs=path===directory
+ const relevant=jobs||/^\/opportunites\/[a-z0-9-]+$/.test(path)
+ const sr=relevant?document.querySelector('#ss31')?.shadowRoot:null
+ if(root!==sr){observer.disconnect();root=sr;if(sr)observer.observe(sr,{childList:true,subtree:true,characterData:true})}
+ if(!sr){if(live)clear();return}
+ const page=document.querySelector(jobs?'main #xlowr':'main #kzmnj')
+ const box=page?.querySelector('#Container'+page.id),route=sr?.querySelector('#ssRoute')
+ // Preserve an already rendered view only during the initial Wix shell replacement.
+ if(live&&live.path===path&&page&&performance.now()<deadline){
+  if(!live.swap&&!live.host.isConnected){
+   live.swap=performance.now()
+   live.timer=setTimeout(queue,2900)
+   setTimeout(restore,0,live)
+  }
+  if(live.swap&&performance.now()<live.swap+2800&&(!box||
+   (!box.querySelector('input,select,form,button,textarea,iframe,video,audio,[contenteditable=true]')&&
+    (!box.querySelector('a,p,h1,h2,h3')||jobs&&route&&!read(box,route,true))))){
+   if(!live.host.classList.contains('pending'))live.host.classList.add('pending')
+   if(live.host.parentNode!==page)page.append(live.host)
+   if(sr&&live.supplement.parentNode!==sr)sr.append(live.supplement)
+   return
+  }
+ }
+ if(!box||!route||!jobs&&!dest(sr.querySelector('.finder a'),directory)){clear();return}
+ const data=read(box,route,jobs)
+ if(!data){clear();return}
+ const sign=JSON.stringify([path,data])
+ if(live&&live.sign===sign){
+  live.host.classList.remove('pending')
+  if(live.host.parentNode!==page)page.append(live.host)
+  if(live.supplement.parentNode!==sr)sr.append(live.supplement)
+  return
+ }
+ const host=add(null,'section')
+ host.id='sc31'
+ add(host,'style','',css)
+ if(jobs)listing(host,data)
+ else role(host,data)
+ // Wix can focus its plain section on a return visit. Keep real controls in use.
+ let landing
+ if(!live&&box.contains(document.activeElement)){
+  if(!document.activeElement.matches('section'))return
+  landing=host.querySelector('h1')
+ }
+ clear()
+ page.append(host)
+ if(landing){landing.tabIndex=-1;landing.focus({preventScroll:true})}
+ const supplement=add(sr,'style','','#wix #ssRoute,#wix .finder{display:none!important}')
+ live={host,supplement,sign,path}
+ host.addEventListener('focusin',e=>{if(live?.host===host&&!live.swap)live.focus=e.target})
+ host.addEventListener('focusout',e=>{
+  if(live?.host===host&&!live.swap&&e.relatedTarget&&e.relatedTarget.id!=='SCROLL_TO_TOP')live.focus=null
+ })
+}
+new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href']})
+for(const event of ['popstate','pageshow','load','focusout'])addEventListener(event,queue)
+queue()
+})()
+</script>

@@ -1,0 +1,247 @@
+<style>
+@media screen {
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) {
+    justify-self:center!important;
+    margin:0 auto!important;
+    left:auto!important;
+    right:auto!important;
+    width:min(770px,100%)!important;
+    min-width:0!important;
+    height:auto!important;
+    align-self:start!important;
+    box-sizing:border-box!important;
+  }
+  @media (max-width:1000px) {
+    main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) {width:100%!important}
+    main #comp-mtuj4j8g ~ #comp-mtj588ii:has(> #customer-comments) {
+      min-height:1px!important;
+      height:1px!important;
+      margin-block:0!important;
+    }
+    html body main #comp-mtuj4j8g ~ #comp-mtj588ii + #comp-mtm5j8kn,
+    html body main #comp-mtuj4j8g ~ #comp-mtm5j8kn + #comp-mtqvrtf8,
+    html body main #comp-mtuj4j8g ~ #comp-mtqvrtf8 + #comp-mvmn8x3t {margin-top:-12px!important}
+  }
+  body.device-mobile-optimized main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) {width:min(770px,calc(100% - 20px))!important}
+  @media (min-width:1001px) {
+    main #comp-mtuj4j8g ~ #comp-mtj588ii:has(> #customer-comments) {position:absolute!important;top:0!important}
+    main #comp-mtuj4j8g:has(~ #comp-mtm5j8kn) {margin-bottom:12px!important}
+  }
+  main #comp-mtuj4j8g ~ #comp-mvmn8x3t {margin-bottom:22px!important}
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) :is(h4,a,span) {
+    text-align:left!important;
+    font:400 17px/1.5 "Segoe UI",Arial,sans-serif!important;
+    letter-spacing:normal!important;
+    text-decoration:none!important;
+    color:#245b80!important;
+  }
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) a {
+    display:flex!important;
+    align-items:center!important;
+    box-sizing:border-box!important;
+    min-height:44px!important;
+    width:fit-content!important;
+    max-width:100%!important;
+    white-space:normal!important;
+  }
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) a:is(:hover,:focus-visible),
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) a:is(:hover,:focus-visible) span {
+    color:#923c17!important;
+  }
+  main #comp-mtuj4j8g ~ :is(#comp-mtm5j8kn,#comp-mtqvrtf8,#comp-mvmn8x3t) a:focus-visible {
+    outline:3px solid #205f88!important;
+    outline-offset:2px!important;
+  }
+}
+</style>
+<script>
+(() => {
+  if (!['www.salus.solutions', 'salus.solutions'].includes(location.hostname)) return
+
+  // Keep a reader's place only across the first replacement of the About text.
+  // Wix can remove the first copy and load the next only as it enters view.
+  const onComments = () => /^\/about\/?$/.test(location.pathname) && location.hash === '#customer-comments'
+  const heading = () => document.querySelector('main #comp-mtuj4j8g > h3:last-of-type')
+  const interactive = 'a,button,summary,input,textarea,select,iframe,[contenteditable],[role=dialog],[role=button]'
+  let watch = null
+  let deadline = performance.now() + 12500
+  function navigate() {
+    clear()
+    deadline = performance.now() + 12500
+  }
+  function clear() {
+    if (watch) clearInterval(watch.timer)
+    watch = null
+  }
+
+  function update() {
+    const mark = watch
+    if (!mark) return
+    const now = performance.now()
+    if (now > mark.until || !onComments() || document.visibilityState === 'hidden') return clear()
+    const h = heading()
+    if (h === mark.original && h.isConnected) return
+    if (document.activeElement?.matches(interactive)) return clear()
+    if (!h || !h.offsetHeight) {
+      const section = document.getElementById('comp-mtj7rsln')
+      const top = section?.getBoundingClientRect().top
+      if (top < 0 || top > innerHeight * .7) scrollBy({top: top - 220, behavior: 'instant'})
+      return
+    }
+    if (!mark.replaced) {
+      mark.replaced = true
+      mark.until = now + 1550
+      if (mark.focus && document.activeElement === document.body) {
+        h.setAttribute('tabindex', '-1')
+        h.focus({preventScroll: true})
+      }
+    }
+    const delta = h.getBoundingClientRect().top - mark.top
+    if (Math.abs(delta) > 2) scrollBy({top: delta, behavior: 'instant'})
+  }
+
+  function begin(e) {
+    if (performance.now() > deadline || !onComments() || !e.isTrusted) return
+    if (e.composedPath().some(n => n.matches?.(interactive))) return clear()
+    if (e.type === 'keydown' && !['PageUp','PageDown','ArrowDown','ArrowUp',' '].includes(e.key)) return clear()
+    const h = heading()
+    if (watch?.replaced) return clear()
+    if (watch || !h || !h.offsetHeight) return
+    const y = h.getBoundingClientRect().top
+    if (y > innerHeight || y < -h.parentElement.offsetHeight) return
+    watch = {original:h, top:y, focus:document.activeElement === h, until:deadline}
+    watch.timer = setInterval(update, 60)
+  }
+
+  // Only follow the reader while the original content is in the document.
+  addEventListener('scroll', () => {
+    if (!watch || watch.replaced || !watch.original.isConnected || !onComments()) return
+    const h = watch.original
+    if (h.offsetHeight) watch.top = h.getBoundingClientRect().top
+  }, {passive:true})
+  for (const key of ['pointerdown','touchstart','wheel','keydown']) {
+    addEventListener(key, begin, {passive:true, capture:true})
+  }
+  addEventListener('pagehide', clear)
+  for (const key of ['hashchange','popstate']) addEventListener(key, navigate)
+})()
+</script>
+<style>
+/* Follow the content of these Wix articles, including when a line wraps. */
+@media screen {
+  body.device-mobile-optimized main :is(
+    [data-mesh-id="comp-mtpsuhqlinlineContent-gridContainer"]:has(> #comp-mtvnpk3z),
+    [data-mesh-id="comp-mtj43xln1inlineContent-gridContainer"]:has(> #comp-mtj43xlp6),
+    [data-mesh-id="comp-mtj4i7tj6inlineContent-gridContainer"]:has(> #comp-mtj4i7tl5)
+  ) {
+    min-height:0!important;
+  }
+  body.device-mobile-optimized main #comp-mtj43xln1 #comp-mtj43xlo,
+  body.device-mobile-optimized main #comp-mtj4i7tj6 #comp-mtj4i7tk4 {
+    margin-top:36px!important;
+  }
+  body.device-mobile-optimized main #comp-muumseln [data-mesh-id="comp-muumselninlineContent-wedge-3"]:empty {
+    min-height:0!important;
+    height:0!important;
+  }
+  body.device-mobile-optimized main #comp-lengwr051 [data-mesh-id="comp-lengwr051inlineContent"]:has(> [data-mesh-id="comp-lengwr051inlineContent-gridContainer"]:only-child:empty) {
+    min-height:0!important;
+  }
+  body.device-mobile-optimized main #comp-lengwr0a2 ~ #comp-lq42cj8o {
+    min-height:44px!important;
+    left:0!important;
+    justify-self:center!important;
+  }
+  body.device-mobile-optimized main [data-mesh-id="comp-muumsekkinlineContent-gridContainer"]:has(> #comp-muumseku1) {
+    min-height:0!important;
+  }
+  main #comp-muumselo3:has(~ #comp-muumsels4) {
+    margin-bottom:16px!important;
+  }
+  body:not(.device-mobile-optimized) main #comp-lengwr00 #comp-lq42cj8o,
+  body:not(.device-mobile-optimized) main #comp-lengwr00 #comp-lq42cj8o a {
+    min-height:44px!important;
+  }
+  body:not(.device-mobile-optimized) main #vrdtp [data-mesh-id="comp-mtpsuhqlinlineContent-gridContainer"]:has(> #comp-mvmnii1e) {
+    row-gap:12px!important;
+  }
+  main #comp-mtvnpk3z h4[role="presentation"]:has(a[href="https://www.salus.solutions/how-salus-works"]) {
+    border:none!important;
+    padding:0!important;
+    margin-block:0!important;
+  }
+  main #comp-mtvnpk3z h4[role="presentation"] a[href="https://www.salus.solutions/how-salus-works"],
+  main #comp-mtvnpk3z h4[role="presentation"] a[href="https://www.salus.solutions/how-salus-works"] > span {
+    color:#245b80!important;
+    font:400 17px/1.5 "Segoe UI",Arial,sans-serif!important;
+    text-decoration:none!important;
+  }
+  main #comp-mtvnpk3z h4[role="presentation"] a[href="https://www.salus.solutions/how-salus-works"] {
+    display:flex!important;
+    width:fit-content!important;
+    min-height:44px!important;
+    align-items:center!important;
+    column-gap:8px;
+  }
+  main #comp-mtvnpk3z h4[role="presentation"] a[href="https://www.salus.solutions/how-salus-works"]::after {
+    content:"";
+    width:7px;
+    height:7px;
+    transform:rotate(45deg);
+    border:solid currentColor;
+    border-width:1.5px 1.5px 0 0;
+  }
+  main #comp-mtvnpk3z h4[role="presentation"] a[href="https://www.salus.solutions/how-salus-works"]:is(:hover,:focus-visible) > span {
+    color:#923c17!important;
+  }
+  main #comp-mtvnpk3z h4[role="presentation"] a[href="https://www.salus.solutions/how-salus-works"]:focus-visible {
+    outline:3px solid #205f88!important;
+    outline-offset:2px!important;
+  }
+  /* The phone layout places this illustration before the article. Keep the desktop space. */
+  body.device-mobile-optimized main #comp-mttiei37 > h1[role="presentation"]:nth-child(n+9):nth-child(-n+19):not(:has(a,button,img,svg,video,iframe,[role],[aria-label],[tabindex])) {
+    display:contents!important;
+  }
+  main :is(#comp-mtj4er5b11,#comp-mtj4a73h9,#comp-mtj4li44,#comp-mtj43xlp6,#comp-mtj4i7tl5,#comp-mtj4osma2) {
+    min-height:0!important;
+    height:auto!important;
+    margin-bottom:18px!important;
+  }
+  main :is(#comp-mtlmwni0,#comp-mtlmw4dg,#comp-mtlmxpya,#comp-mtlmt6aa,#comp-mtlmx9o7,#comp-mtlmy9r9,#comp-muumsels4,#comp-mtpsuhqo2) {
+    justify-self:center!important;
+    align-self:center!important;
+    margin:0 auto 24px!important;
+    left:0!important;
+    width:min(770px,calc(100% - 24px))!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:44px!important;
+  }
+  main :is(#comp-mtlmwni0,#comp-mtlmw4dg,#comp-mtlmxpya,#comp-mtlmt6aa,#comp-mtlmx9o7,#comp-mtlmy9r9,#comp-muumsels4,#comp-mtpsuhqo2) :is(h3,h4,a,span) {
+    text-align:left!important;
+    font:400 17px/1.5 "Segoe UI",Arial,sans-serif!important;
+    letter-spacing:normal!important;
+    text-decoration:none!important;
+    color:#245b80!important;
+  }
+  main :is(#comp-mtlmwni0,#comp-mtlmw4dg,#comp-mtlmxpya,#comp-mtlmt6aa,#comp-mtlmx9o7,#comp-mtlmy9r9,#comp-muumsels4,#comp-mtpsuhqo2) a {
+    display:flex!important;
+    align-items:center!important;
+    box-sizing:border-box!important;
+    min-height:44px!important;
+    width:fit-content!important;
+    max-width:100%!important;
+    white-space:normal!important;
+  }
+  main :is(#comp-mtlmwni0,#comp-mtlmw4dg,#comp-mtlmxpya,#comp-mtlmt6aa,#comp-mtlmx9o7,#comp-mtlmy9r9,#comp-muumsels4,#comp-mtpsuhqo2) a:is(:focus-visible,:hover) {
+    color:#923c17!important;
+  }
+  main :is(#comp-mtlmwni0,#comp-mtlmw4dg,#comp-mtlmxpya,#comp-mtlmt6aa,#comp-mtlmx9o7,#comp-mtlmy9r9,#comp-muumsels4,#comp-mtpsuhqo2) a:is(:focus-visible,:hover) span {
+    color:inherit!important;
+  }
+  main :is(#comp-mtlmwni0,#comp-mtlmw4dg,#comp-mtlmxpya,#comp-mtlmt6aa,#comp-mtlmx9o7,#comp-mtlmy9r9,#comp-muumsels4,#comp-mtpsuhqo2) a:focus-visible {
+    outline:3px solid #205f88!important;
+    outline-offset:2px!important;
+  }
+}
+</style>
