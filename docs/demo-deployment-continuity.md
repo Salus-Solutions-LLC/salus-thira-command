@@ -1,31 +1,35 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 01 January 2027 14:04 CST
+last_verified_at: 01 January 2027 16:41 CST
 environment: azure_development_demonstration
-deployed_release: v3.340
-deployed_commit: f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0
-image_digest: sha256:2d83f69671cf3535280e8a8ad8d04745807a847e10dfda836b0f0950f613b992
-deployed_at: 01 January 2027 11:05 CST
-deployment_workflow_run: 53170160976
+deployed_release: v3.341
+deployed_commit: 178a17488e326904530bfaefcbfcda4ebf70631d
+image_digest: sha256:0126b2b04ba4dd0b157862beec245b9c0f1f77765cf29c124c00812dab8d47c9
+deployed_at: 01 January 2027 16:30 CST
+deployment_workflow_run: 53209389739
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.340
-current_stable_commit: f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0
-promotion_candidate: v3.340
-promotion_candidate_image_commit: f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0
-promotion_candidate_image_digest: sha256:2d83f69671cf3535280e8a8ad8d04745807a847e10dfda836b0f0950f613b992
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:2d83f69671cf3535280e8a8ad8d04745807a847e10dfda836b0f0950f613b992
-promotion_candidate_image_published_at: 01 January 2027 10:31 CST
-promotion_candidate_image_workflow_run: 53165926149
+current_stable_release: v3.341
+current_stable_commit: 178a17488e326904530bfaefcbfcda4ebf70631d
+promotion_candidate: v3.341
+promotion_candidate_image_commit: 178a17488e326904530bfaefcbfcda4ebf70631d
+promotion_candidate_image_digest: sha256:0126b2b04ba4dd0b157862beec245b9c0f1f77765cf29c124c00812dab8d47c9
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:0126b2b04ba4dd0b157862beec245b9c0f1f77765cf29c124c00812dab8d47c9
+promotion_candidate_image_published_at: 01 January 2027 15:02 CST
+promotion_candidate_image_workflow_run: 53198785495
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.339
+rollback_baseline: v3.340
 genuine_blocker: independent_reuse_and_critical_journey_acceptance_pending
 ---
 
 # SalCAPA development demonstration continuity
+
+## 01 January 2027 UTC | Flywheel team and subscription controls
+
+Release v3.341 serves the Flywheel planning tools after #1950. Public readiness and 24 files matched the approved release. Customer sign-in remains restricted. The verification did not exercise paid research or send invitations, messages or subscriber mail.
 
 ## 01 January 2027 UTC | Discussion request review
 

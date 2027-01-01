@@ -280,7 +280,7 @@ def projections(conn,tid,uid,spec,org,address):
     return groups
 
 
-def approved_works(conn,description):
+def approved_works(conn,description,*,observe=None):
     """Scan all current approved editions, without sampling a first page of results.
 
     This single-tenant library is read only under its existing Salus feed boundary.
@@ -315,6 +315,12 @@ def approved_works(conn,description):
                 continue
             batch.examined+=1
             text=m["extraction"].get("text") or ""
+            if observe is not None:
+                if (isinstance(text, str) and text.strip() and not re.search(
+                        r"(?i)\b(?:do not share|restricted|privileged|protected member|confidential|"
+                        r"do not contact|retracted|withdrawn)\b", title+" "+text)):
+                    observe(title, text)
+                continue
             if (not fit(description,title) or not isinstance(text,str) or
                     re.search(r"(?i)\b(?:do not share|private and confidential|restricted|privileged|protected member|"
                               r"confidential|do not contact|retracted|withdrawn|in memoriam)\b",title+" "+text[:4000])):
@@ -331,7 +337,7 @@ def approved_works(conn,description):
     return batch
 
 
-def indexed(conn,tid,description):
+def indexed(conn,tid,description,*,observe=None):
     """Search only active, indexed, human-reviewed, standard material."""
     batch=Collection("SalINTEL and OSINT material")
     last=0
@@ -352,6 +358,12 @@ def indexed(conn,tid,description):
                 continue
             batch.examined+=1
             title=clean(row["title"],230)
+            if observe is not None:
+                if title and text and not re.search(
+                        r"(?i)\b(?:do not share|restricted|privileged|protected member|confidential|"
+                        r"do not contact|retracted|withdrawn)\b", title+" "+text):
+                    observe(title, text)
+                continue
             if not title or not fit(description,title):
                 continue
             for name,role in bylines(text[:32000],title):

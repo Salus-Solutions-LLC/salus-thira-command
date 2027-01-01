@@ -27,7 +27,7 @@ def topic_destination(organization, key):
     """Generate an organization-specific public link without subscriber data."""
     require(isinstance(organization, str) and organization in NAMES
             and isinstance(key, str) and re.fullmatch(r"[a-z0-9-]{1,80}", key))
-    return ("https://www.salus.solutions/discoverylibrary-old?topic="
+    return ("https://www.salus.solutions/discovery-library?topic="
             + key + "&org=" + organization + "#salus-discovery")
 
 
@@ -37,7 +37,7 @@ def check_topic_receipt(value, organization, key):
     url = urlsplit(value)
     target = urlsplit(topic_destination(organization, key))
     require(url.scheme == target.scheme and url.netloc == target.netloc and
-            url.path == target.path and url.fragment in ("", target.fragment))
+            url.path in (target.path, "/discoverylibrary-old") and url.fragment in ("", target.fragment))
     query = parse_qs(url.query, keep_blank_values=True, strict_parsing=True, max_num_fields=2)
     require(query == {"topic": [key]} or query == {"topic": [key], "org": [organization]})
 

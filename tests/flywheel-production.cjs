@@ -21,7 +21,8 @@ async function localPage(page,org){
         {topics:[topic],campaign_enabled:true})
       const q=JSON.parse(opt.body);calls.push(q)
       if(q.key!==topic.key||q.organization!==org||q.turn!==1||q.revision!==0||
-          !url.endsWith("/campaign/production")||Object.keys(q).sort().join(",")!=="action,checkpoint,key,organization,revision,turn")throw Error("Wrong scope")
+          !url.endsWith("/campaign/production")||(q.action==="start"&&q.fill_all!==true)||
+          Object.keys(q).sort().join(",")!==(q.action==="start"?"action,checkpoint,fill_all,key,organization,revision,turn":"action,checkpoint,key,organization,revision,turn"))throw Error("Wrong scope")
       const step=Object.keys(names),r=window.record??={n:0,state:"idle",step:"intro",finished:[],drafts:{},checkpoint:""}
       if(q.action==="start"&&r.state==="idle")r.state="ready"
       else if(q.action==="continue"&&r.state==="ready"){

@@ -38,6 +38,7 @@ class RequestPlan(BaseModel):
     organization: Organization
     revision: int = Field(ge=0)
     turn: int = Field(gt=0)
+    fill_all: bool = False
     action: Literal["start", "read", "continue", "pause", "resume", "verify"]
     checkpoint: str = Field(default="", pattern=r"^(?:[0-9a-f]{64})?$")
 
@@ -111,7 +112,8 @@ def save(conn, tid, scope, job, prior):
 def phase_for(job):
     if job.get("changes"):
         step,task=job["changes"][0]
-        require((step=="intro" and task=="recheck") or
+        require((step=="intro" and (task=="recheck" or
+                (job.get("fill_all") and task in ("explore","contrast","populate")))) or
                 (step in STEPS and task=="amend" and step in job["materials"]),code=409)
         return step,task
     return PHASES[job["index"]] if job["index"]<len(PHASES) else (STEPS[-1],"done")
@@ -126,7 +128,8 @@ def public_status(job, version, changed=False):
         return {k:{n:v[n] for n in ("fields","body","sources","impact") if n in v} for k,v in pieces.items()}
     # Staff only. Never return private media locations, publisher bindings or raw
     # service responses. The browser cannot supply fields, sources or permissions.
-    return {"state":"changed" if changed else "verifying" if phase=="release" and job["state"]=="uncertain" else job["state"], "checkpoint":version,
+    from salcapa_flywheel_research import view
+    return {**({} if changed else view(job)), "state":"changed" if changed else "verifying" if phase=="release" and job["state"]=="uncertain" else job["state"], "checkpoint":version,
             "step":step, "phase":phase, "finished":list(job["receipts"]),
             "created":job["created"], "updated":job["updated"], "paper_due":job["paper_due"],
             "drafts":preview(job["materials"]),"corrections":preview(job.get("corrections",{})),
@@ -137,8 +140,19 @@ def step_forward(job, output):
     step,phase=phase_for(job)
     require(type(output) is dict and output, code=409)
     if job.get("changes"):
-        if phase=="recheck":
-            job["evidence"]["intro.recheck"]=output
+        if phase in {"explore", "recheck"}:
+            job["first_pass"] = "research" if phase == "explore" else "recheck"
+            job["evidence"]["intro."+job["first_pass"]] = output
+        elif phase == "contrast":
+            job["evidence"]["intro.contrast"] = output
+        elif phase == "populate":
+            job["field_plan"] = output
+            # The first search already covers the introduction. Do not charge twice.
+            if job["index"] == 0:
+                job["index"] = 1
+            job["changes"].pop(0)
+            job["state"] = "ready" if job["changes"] else "paused"
+            return
         elif step in job["receipts"] or step in job["recording"]:
             # An interview already held and an issued article are historical evidence.
             # A new draft is a proposed follow-up only. Do not replay a release.
@@ -189,6 +203,7 @@ def register(core, catalog, authorized, enabled, history, initial):
     @core.app.post(PATH)
     def production(q: RequestPlan, request: Request):
         enabled()
+        require(not q.fill_all or q.action=="start", code=422)
         ctx = authorized(request, True)
         tid, uid = ctx["tenant_id"], ctx["user_id"]
         scope = scoped(tid, q.organization, q.key, q.turn)
@@ -245,6 +260,8 @@ def register(core, catalog, authorized, enabled, history, initial):
                            serial=0, index=0, state="ready", created=started.isoformat(), materials={}, evidence={},
                            paper_due=(started+timedelta(hours=24)).isoformat(),
                            receipts={}, themes={}, recording={}, cut={}, reserves={})
+                if q.fill_all:
+                    job.update(fill_all=True, changes=[["intro", op] for op in ("explore","contrast","populate")])
                 if not runtime_available(core, ctx, job):
                     return JSONResponse({"state":"setup", "checkpoint":"", "finished":[], "step":"intro"},
                                         headers=NO_STORE)

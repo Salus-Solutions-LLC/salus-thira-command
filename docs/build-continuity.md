@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 01 January 2027 14:04 CST
-current_frozen_release: v3.340
-current_frozen_commit: f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0
+last_verified_at: 01 January 2027 16:41 CST
+current_frozen_release: v3.341
+current_frozen_commit: 178a17488e326904530bfaefcbfcda4ebf70631d
 active_development_branch: development/salcapa-platform
-current_development_head: 47abbd5007baf5345376949a6f4d53c6a994b49f
+current_development_head: c3822dc9b543a8af65fdf9625c95847d8d42336c
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3341_flywheel_and_subscriptions
-last_completed_increment: v3340_discussion_request_scope
-candidate_release: v3.341
+active_increment: v3342_flywheel_research_and_discovery_links
+last_completed_increment: v3341_flywheel_and_subscriptions
+candidate_release: v3.342
 validation_pr: pending
-validation_branch: candidate/salcapa-v3341-flywheel-and-mail
-validation_base: release/v3.340
+validation_branch: candidate/salcapa-v3342-flywheel-research
+validation_base: release/v3.341
 validation_head: pending
 validation_gate_state: preflight
 failed_workflows: none
@@ -23,11 +23,15 @@ repair_head: none
 repair_summary: none
 genuine_blockers: release_checks_and_independent_live_verification_pending
 next_authorized_step: verify_the_complete_comparison_and_leave_the_previous_release_unchanged
-deployed_demo_release: v3.340
-deployed_demo_state: v3340_web_serving_member_journey_pending
+deployed_demo_release: v3.341
+deployed_demo_state: v3341_web_serving_member_journey_pending
 ---
 
 # SalCAPA build continuity
+
+## 01 January 2027 UTC | Connected research and Discovery Library links
+
+Compare the six-step research changes from #1952 against v3.341. Preserve both connected review entry points and existing access limits. Review indicators must stay separate from actual consent, evidence and release decisions. Test every step and the public Library destinations. Verify the protected build and deployment independently.
 
 ## 01 January 2027 UTC | Flywheel and email preferences
 
