@@ -8,6 +8,12 @@ All four approved films are available on Wix and the Salus Solutions YouTube cha
 
 [Change 1931](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1931) corrects what visitors see on the empty store page. The initial Wix response still has a generic title and mismatched indexing and address fields. Verify the original response and the rendered page separately. A successful public page check does not establish search indexing, private membership, message delivery or completion of a purchase. The site changes leave SalCAPA™ v3.339 in place.
 
+### Contact links and keyboard order
+
+The [film record](docs/wix/20270101/public-films.md) includes the Contact placement. On that page, test both the film’s contact link and the same link opened separately. The [contact navigation update](docs/wix/20270101/mobile-actions-r2.html) keeps the form heading and first field visible on direct entry. It uses the original Wix controls in their displayed order. It leaves the visitor in control after typing, scrolling or touching the page.
+
+Use the [isolated form checks](docs/wix/20270101/message-form-order.test.cjs) for field identity, navigation, remounting and retained input. Run the [browser checks](docs/wix/20270101/message-form-order.live.cjs) in preview and again on Wix. Check a service-specific subject, all five fields, Send message, reverse keyboard navigation and mobile contact actions. These tests stop before submission. They cannot establish staff receipt. A source merge does not establish publication. For recovery compare the exact current revision first, then restore only the [previous contact actions](docs/wix/20270101/mobile-actions.html) if required.
+
 ## Public research inventory figures [SALUS-QUALITY-001]
 
 Check the About and SalINTEL™ pages together when the evidence changes. The policy itself certifies no figures and makes no Wix changes.

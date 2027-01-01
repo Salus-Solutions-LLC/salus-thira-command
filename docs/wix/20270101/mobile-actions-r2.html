@@ -1,0 +1,169 @@
+<style>
+/* Keep Wix's own contact actions within reach while the mobile overlay is open.
+   When collapsed the bar stays in its normal row above the footer. */
+body.device-mobile-optimized #SITE_CONTAINER #main_MF #site-root > #masterPage > #QUICK_ACTION_BAR:has(>button[aria-expanded="true"]) {
+ position:fixed!important;
+ inset:auto auto max(22px,env(safe-area-inset-bottom)) 50%!important;
+ margin:0 0 0 -25px!important;
+ grid-area:auto!important;
+ align-self:auto!important;
+ justify-self:auto!important;
+ z-index:99998!important
+}
+body.device-mobile-optimized #QUICK_ACTION_BAR > button {background-color:#164d6a!important}
+body.device-mobile-optimized #QUICK_ACTION_BAR:has(>button[aria-expanded="true"]) > button {background-color:#a4431b!important}
+body.device-mobile-optimized #QUICK_ACTION_BAR:has(>button[aria-expanded="true"]) a[data-quick-action="action"] {
+ position:relative;background-color:#164d6a!important
+}
+body.device-mobile-optimized #QUICK_ACTION_BAR:has(>button[aria-expanded="true"]) [data-quick-action="text"] {
+ position:absolute!important;display:block!important;right:calc(100% + 10px)!important;top:50%!important;
+ transform:translateY(-50%)!important;left:auto!important;opacity:1!important;
+ padding:5px 9px!important;color:#173f56!important;background:white;border-radius:4px;
+ font:500 16px/1.4 'Segoe UI',Arial,sans-serif!important;white-space:nowrap;text-decoration:none
+}
+</style>
+<script>
+(()=>{
+ 'use strict'
+ if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+ // A shared form link can open before Wix finishes arranging the fields.
+ // Keep the start visible until the layout settles or the visitor takes over.
+ let arrival
+ const linked=()=>/^\/contact\/?$/.test(location.pathname)&&location.hash==='#comp-lf15xkyv1'
+ function followMessageLink(){
+  arrival?.abort()
+  if(!linked())return
+  const stop=arrival=new AbortController(),signal=stop.signal
+  let frame=0,seen
+  function schedule(){if(!signal.aborted&&!frame)frame=requestAnimationFrame(align)}
+  const resizes=new ResizeObserver(schedule)
+  // Wix sizes the form while hidden, then reveals it without resizing.
+  const changes=new MutationObserver(schedule)
+  changes.observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style','class','data-caption29']})
+  function align(){
+   frame=0
+   if(!linked())return stop.abort()
+   if(document.hidden||!document.body)return
+   const form=document.querySelector('form#comp-lf15xkyv1')
+   if(!form||!form.offsetHeight)return
+   if(form!==seen){
+    seen=form
+    resizes.disconnect()
+    resizes.observe(form)
+    resizes.observe(document.body)
+   }
+   if(getComputedStyle(form).visibility!=='visible')return
+   if(form.contains(document.activeElement)||document.querySelector('dialog[open], [aria-modal=true]:focus-within'))return stop.abort()
+   if(getComputedStyle(document.body).position==='fixed')return
+   const offset=Math.max(12,Math.min(28,Math.floor(innerHeight*.04)))
+   const delta=form.getBoundingClientRect().top-offset
+   if(Math.abs(delta)>4)scrollBy({behavior:'instant',top:delta})
+  }
+  const end=()=>stop.abort()
+  for(const k of ['pointerdown','wheel','touchstart','keydown','input','pagehide','popstate']){
+   addEventListener(k,end,{capture:true,passive:true,signal})
+  }
+  for(const k of ['DOMContentLoaded','load','resize','visibilitychange']){
+   addEventListener(k,schedule,{capture:true,passive:true,signal})
+  }
+  const timers=[150,400,900,1600,2600,4100,6800,9000].map(n=>setTimeout(schedule,n))
+  timers.push(setTimeout(end,10500))
+  signal.addEventListener('abort',()=>{
+   for(const id of timers)clearTimeout(id)
+   if(frame)cancelAnimationFrame(frame)
+   resizes.disconnect()
+   changes.disconnect()
+  },{once:true})
+  schedule()
+ }
+ if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward')followMessageLink()
+ addEventListener('hashchange',followMessageLink)
+ // Keep native keyboard order and the visible field order together. Move
+ // the two optional groups inside their existing form. Never copy inputs.
+ function fieldOrder(){
+  if(!/^\/contact\/?$/.test(location.pathname)||document.readyState==='loading')return
+  const box=document.querySelector('form#comp-lf15xkyv1 [data-mesh-id="comp-lf15xkyv1inlineContent-gridContainer"]')
+  if(!box||box.contains(document.activeElement)||box.children[1]?.id==='comp-my94rn1h'||getComputedStyle(box).display!=='flex')return
+  const groups=[...box.children].filter(x=>x.querySelector('input:not([type=hidden]),textarea'))
+  if(groups.length!==5)return
+  const [email,subject,message,phone,name]=groups
+  if(name.id!=='comp-my94rn1h'||phone.id!=='comp-my94r4q2'||
+    email.id!=='comp-lf15xkz8'||subject.id!=='comp-lf15xkzq1'||message.id!=='comp-lf15xkzu')return
+  if(![name,email,phone,subject,message].every((g,i)=>g.hasAttribute('data-caption29')&&Number(getComputedStyle(g).order)===[-4,-3,-2,-1,0][i]))return
+  const move=box.moveBefore||box.insertBefore
+  move.call(box,phone,subject)
+  move.call(box,name,email)
+ }
+ let orderFrame
+ function fieldUpdate(){
+  if(orderFrame||!/^\/contact\/?$/.test(location.pathname))return
+  orderFrame=requestAnimationFrame(()=>{orderFrame=0;fieldOrder()})
+ }
+ const formObserver=new MutationObserver(fieldUpdate)
+ formObserver.observe(document,{childList:true,subtree:true})
+ for(const k of ['DOMContentLoaded','load','pageshow','popstate'])addEventListener(k,fieldUpdate)
+ fieldUpdate()
+ const quick='#QUICK_ACTION_BAR'
+ let visit,frame,watch,timer
+ function done(){
+  clearTimeout(timer)
+  visit=null
+  if(frame)cancelAnimationFrame(frame)
+  frame=0
+  watch?.disconnect()
+  watch=null
+ }
+ function check(){
+  frame=0
+  const v=visit
+  if(!v||v.page!==location.pathname||!document.body.classList.contains('device-mobile-optimized'))return done()
+  v.bar=document.querySelector(quick)
+  v.control=v.bar?.querySelector(':scope > button[aria-label="Quick actions"]')
+  if(!v.control)return
+  const expanded=v.control.getAttribute('aria-expanded')==='true'
+  const chat=document.getElementById('comp-jqqj1rco')
+  const openChat=chat?.getBoundingClientRect().height>0
+  if(openChat){
+   clearTimeout(timer)
+   v.chat=true
+   return
+  }
+  if(expanded){if(!v.waitChat)clearTimeout(timer);v.open=true;return}
+  if(v.waitChat&&!v.chat||!v.open||getComputedStyle(document.body).position==='fixed')return
+  const active=document.activeElement
+  if(active&&active!==document.body&&active.id!=='SCROLL_TO_TOP'&&!v.bar.contains(active)&&!chat?.contains(active))return done()
+  const rect=v.control.getBoundingClientRect()
+  if(!rect.width||!rect.height||getComputedStyle(v.bar).position==='fixed')return
+  const top=rect.top+scrollY-Math.max(4,Math.min(v.y,innerHeight-rect.height-4))
+  if(top>document.documentElement.scrollHeight-innerHeight+3&&document.documentElement.scrollHeight<rect.top+scrollY)return
+  done()
+  v.control.focus({preventScroll:true})
+  if(Math.abs(rect.top-v.y)>4)scrollTo({top,behavior:'instant'})
+ }
+ function request(){if(visit&&!frame)frame=requestAnimationFrame(check)}
+ document.addEventListener('click',e=>{
+  if(!e.isTrusted||!document.body.classList.contains('device-mobile-optimized'))return
+  const bar=e.target.closest?.(quick)
+  const control=bar?.querySelector(':scope > button[aria-label="Quick actions"]')
+  if(!control){
+   if(visit&&!bar&&!e.target.closest?.('#comp-jqqj1rco')&&getComputedStyle(document.body).position!=='fixed')done()
+   return
+  }
+  if(e.target.closest('[data-aid="chat"]')&&visit){
+   visit.waitChat=true
+   clearTimeout(timer)
+   timer=setTimeout(done,12000)
+   return
+  }
+  if(!control.contains(e.target)||control.getAttribute('aria-expanded')==='true'||getComputedStyle(bar).position!=='relative')return
+  done()
+  visit={y:control.getBoundingClientRect().top,page:location.pathname}
+  timer=setTimeout(done,4500)
+  watch=new MutationObserver(request)
+  // Wix replaces the bar on expand and restores it when the overlay closes.
+  watch.observe(document.body,{attributes:true,childList:true,subtree:true,attributeFilter:['aria-expanded','class','style','hidden']})
+  request()
+ },true)
+ for(const name of ['pagehide','popstate','hashchange'])addEventListener(name,done)
+})()
+</script>
