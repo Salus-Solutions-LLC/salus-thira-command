@@ -1,5 +1,13 @@
 # Salus current handoff
 
+## 01 January 2027 | Public films, navigation and website checks
+
+All four approved films are available on Wix and the Salus Solutions YouTube channel. Use the [public film register](docs/wix/20270101/public-films.md) for destinations, current player revisions, verification and recovery. The Opportunities directory now shows every vacancy listed in its public site map. Its [directory test](docs/wix/20270101/opportunities-directory.live.cjs) covers search, filters, reset and phone-sized layouts.
+
+[Change 1935](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1935) keeps a single main heading for screen readers on the affected tool pages. Use [the current navigation](docs/wix/20270101/service-industry-navigation-r9.html) with the existing heading helper. Recheck each page before and after resizing with [the browser test](docs/wix/20270101/heading-order.live.cjs). All 32 checks passed across 12 public pages. If needed, restore only [the earlier navigation](docs/wix/20261231/service-industry-navigation-r8.html) after checking for later edits.
+
+[Change 1931](https://github.com/Salus-Solutions-LLC/salus-thira-command/pull/1931) corrects what visitors see on the empty store page. The initial Wix response still has a generic title and mismatched indexing and address fields. Verify the original response and the rendered page separately. A successful public page check does not establish search indexing, private membership, message delivery or completion of a purchase. The site changes leave SalCAPA™ v3.339 in place.
+
 ## Public research inventory figures [SALUS-QUALITY-001]
 
 Check the About and SalINTEL™ pages together when the evidence changes. The policy itself certifies no figures and makes no Wix changes.
