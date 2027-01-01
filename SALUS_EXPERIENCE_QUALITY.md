@@ -40,6 +40,8 @@ SalCAPA™ means Collect · Analyze · Prioritize · Act. Explain in one continu
 
 Test realistic fictional hospital executive, corporate risk manager, chief security officer, school superintendent, church administrator, hotel general manager, airport operations director, critical infrastructure operator, corporate general counsel and small-business owner journeys. Give each a problem, context, budget constraint and decision criteria. Record friction, errors, confidence, time and interventions. Match the experience to curiosity, recognition and concern, understanding, confidence, trust, clarity, control, competence and assurance, without manipulating visitors.
 
+For public research figures, accept a dated owner certification under the Charter. Count distinct available documents and distinct sources confirmed active and in use. A file considered for import or a registered web address alone does not qualify. Verify each threshold separately. Use “over” only when the count exceeds the stated number. Recheck at each review and correct affected pages together if a threshold no longer holds.
+
 Support claims with authorized evidence such as sanitized cases, before-and-after measures, illustrative findings, exercises, credentials, independent sources and example deliverables. Check usage rights, confidentiality, original graphics and footer disclosures. Review repetitive fields, labels, navigation, feedback, memory burden and accountability. For lost payment confirmation, failed screening, interrupted intake or assessment, stale maps, source loss, missed alerts, exhausted AI context, unavailable staff and failed integrations, assign an owner, visible status, escalation, safe fallback, recovery and reconciliation test.
 
 ## Acceptance measures

@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## Public research inventory figures [SALUS-QUALITY-001]
+
+Allow documented owner certification for current research inventory figures. Retain the distinction between current capacity and growth goals.
+
 ## 29 December 2026 UTC | Salus homepage introduction
 
 The approved homepage introduction names armed security, executive protection, investigations and emergency management. Follow those services with the intelligence, risk assessment, planning, training, exercise and documentation work that supports them. Keep the existing first heading and free review link. Describe operational and security gaps and explain how compliance requirements inform practical operations and emergency plans. The owner confirmed service since 2017. Preserve a brief service line below the exercise with a link to About at the comments. Keep the thank-you with the comments.
