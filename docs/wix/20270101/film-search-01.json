@@ -1,0 +1,66 @@
+{
+  "/about": {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Who Is Salus?",
+    "description": "Members of the Salus team have helped plan aviation operations for more than 70 airports. Their experience spans diplomatic protection, counterintelligence, special operations and emergency management. In a Mason City airport exercise, only one in three participating response volunteers demonstrated knowledge of the restricted area. The finding showed why training needs local maps and guidance. The same approach works for a small business. Who can act when the supervisor is away? Illustrative scenes include AI-generated imagery.",
+    "thumbnailUrl": "https://static.wixstatic.com/media/9d89df_cdcd7d77f6de4f9d9a63f53f9b560307~mv2.jpg",
+    "contentUrl": "https://video.wixstatic.com/video/9d89df_c0aca95762d74e8cb7b89705f48cf7eb/720p/mp4/file.mp4",
+    "uploadDate": "2027-01-01T09:34:41Z",
+    "duration": "PT136S",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Salus Solutions LLC"
+    },
+    "sameAs": "https://www.youtube.com/watch?v=wUFXs8zGP10"
+  },
+  "/services/executive-protection": {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "How Prepared Are You, Really?",
+    "description": "A CEO lands overseas. A text moves her pickup. At headquarters, an unexpected visitor asks for her itinerary. In this fictional exercise, follow the protection team, armed security officers and investigators as they check the change and keep the business moving. For the next trip, the driver gets the pickup details and the full itinerary stays with the team. Illustrative scenes include AI-generated imagery.",
+    "thumbnailUrl": "https://static.wixstatic.com/media/9d89df_050a736e7f0d42c790ae242e68b79a0a~mv2.jpg",
+    "contentUrl": "https://video.wixstatic.com/video/9d89df_b4cee72ed7504447b4db5bec93152133/720p/mp4/file.mp4",
+    "uploadDate": "2027-01-01T09:35:48Z",
+    "duration": "PT112S",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Salus Solutions LLC"
+    },
+    "sameAs": "https://www.youtube.com/watch?v=JhDIhz4O3Ao"
+  },
+  "/services/investigations": {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "What Would You Do?",
+    "description": "The help desk closed the ticket. The badge still worked. This fictional insider risk exercise follows a report from the night shift through the investigation, the fix and a second test. On the second test, the gate stays closed. Investigators continue reviewing footage to identify the person who got through.",
+    "thumbnailUrl": "https://static.wixstatic.com/media/9d89df_fbfe8bedbdd94637a65acc9c0a6f82e6~mv2.jpg",
+    "contentUrl": "https://video.wixstatic.com/video/9d89df_a348c710cfac4264a355a0de94e8a6e2/720p/mp4/file.mp4",
+    "uploadDate": "2027-01-01T09:36:54Z",
+    "duration": "PT52S",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Salus Solutions LLC"
+    },
+    "sameAs": "https://www.youtube.com/watch?v=0gVzo9uie9g"
+  },
+  "/contact": {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "What Happens When You Hire Salus?",
+    "description": "A small distributor has lost two truckloads. Another driver is waiting. Your first conversation is confidential. We explain your options before you commit. This fictional case shows what you approve, how our investigators and security officers work together, and what you keep when the work is done. Look for a sample scope, an action plan and a record of the retest. Illustrative scenes include AI-generated imagery.",
+    "thumbnailUrl": "https://static.wixstatic.com/media/9d89df_5c1cdfed0a914fd193e89260ec2c8f47~mv2.jpg",
+    "contentUrl": "https://video.wixstatic.com/video/9d89df_e58f05255c274ce8af48ebc914d43480/720p/mp4/file.mp4",
+    "uploadDate": "2027-01-01T09:37:57Z",
+    "duration": "PT125S",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Salus Solutions LLC"
+    },
+    "sameAs": "https://www.youtube.com/watch?v=0h_W3gcvS9Y"
+  }
+}
