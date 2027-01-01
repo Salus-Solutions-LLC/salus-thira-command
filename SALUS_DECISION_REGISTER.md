@@ -529,3 +529,7 @@ Marc requires SEO and related discovery optimization at every review across Salu
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Marc directed all Salus workstreams to carry out his direct changes and edits without asking him to approve the same work again. Apply SALUS-DIRECTION-001 with standing release authority and existing safeguards.
+
+## 1 January 2027 UTC — Research figures [SALUS-QUALITY-001]
+
+Direct confirmation by Marc suffices for current Knowledge Library and live OSINT counts. This supersedes the requirement for a separate inventory reference and counting method.

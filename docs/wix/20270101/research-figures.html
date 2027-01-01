@@ -1,0 +1,40 @@
+<script>
+(function(){
+'use strict'
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+let prev,frame
+function sync(){
+ frame=0
+ const key=location.pathname.replace(/^\/|\/$/g,'')
+ const root=(document.querySelector('#salus-public-site')||document.querySelector('#ss31'))?.shadowRoot
+ if(!root)return
+ if(root!==prev){
+  watch.disconnect()
+  watch.observe(document.body,opt)
+  watch.observe(root,opt)
+  prev=root
+ }
+ const tip=root.querySelector('details.purpose29')
+ const prior=root.querySelector('.researchScope')
+ if(prior&&(!tip||prior.dataset.page!==key||prior.nextElementSibling!==tip))prior.remove()
+ if(!tip||prior?.isConnected)return
+ const make=t=>document.createElement(t)
+if(key==='about'||key==='salintel'){
+ const evidence=make('p')
+ evidence.className='researchScope'
+ evidence.style.cssText='max-width:64ch;margin:16px 0;color:#242d36;font:400 18px/1.5 Georgia,serif'
+ evidence.textContent=key==='about'
+  ?'Our analysts draw on the Salus Knowledge Library and open-source intelligence (OSINT) to check which risks matter to your organization. Our Knowledge Library contains over 24,000 documents, and over 18,000 live OSINT sources.'
+  :'When a storm threatens a facility, analysts can compare current road closures with evacuation guidance in the Salus Knowledge Library. Our libraries contain over 24,000 documents and use over 18,000 live sources of open-source intelligence (OSINT).'
+ evidence.dataset.page=key
+ tip.before(evidence)
+}
+}
+function request(){if(!frame)frame=requestAnimationFrame(sync)}
+const opt={childList:true,subtree:true},watch=new MutationObserver(request)
+function start(){watch.observe(document.body,opt);request()}
+if(document.body)start()
+else addEventListener('DOMContentLoaded',start,{once:true})
+for(const e of ['pageshow','popstate','load'])addEventListener(e,request)
+})()
+</script>

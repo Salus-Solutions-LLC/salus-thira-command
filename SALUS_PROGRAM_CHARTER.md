@@ -1526,7 +1526,7 @@ At handoff and closeout reconcile the current private inventory of chats and pro
 
 ## Salus Experience and Quality Review [SALUS-QUALITY-001]
 
-Marc may certify current Knowledge Library document counts and live open-source intelligence (OSINT) source counts for public use. A dated certification based on current records is sufficient without a separate automated recount. Record the scope, counting method and supporting reference privately. Resolve conflicting evidence before publication. Describe planned growth as a goal until achieved.
+Marc’s direct confirmation that the Knowledge Library document count or live open-source intelligence (OSINT) source count is current is sufficient evidence for publishing that figure. Record the date, scope and confirmation privately. No separate inventory report, counting method, supporting reference or automated recount is required. Apply confirmation only to the figures and scope stated. Describe future targets as goals until achieved.
 
 Quality by Design, Continuous Assurance and Institutional Learning are mandatory throughout Salus. Apply the binding standard in [SALUS_EXPERIENCE_QUALITY.md](SALUS_EXPERIENCE_QUALITY.md) and its 35 review lenses to Wix, SalCAPA™, all tools, products, services, internal operations, assessments, plans, training, research, reports, presentations and communications. Start at design, verify before and after publication, and repeat on schedule and after failures. Review the entire customer journey across systems. Preserve Protected Member specificity, confidentiality, access, governing masters, release authority and spending controls.
 
