@@ -162,7 +162,7 @@
       help.type = 'button';
       help.className = 'guidance-trigger';
       help.id = 'guidance-trigger';
-      help.textContent = 'Help / How SalCAPA Works';
+      help.textContent = 'Page help';
       help.setAttribute('aria-haspopup', 'dialog');
       help.addEventListener('click', () => openHelp('page'));
       actions.appendChild(help);

@@ -89,7 +89,7 @@ window.SalusHome = (() => {
       const copy = make('span','nav-copy',label);
       copy.append(make('span','nav-hint',hint));
       b.replaceChildren(number, copy);
-      b.setAttribute('aria-label',label + '. ' + hint);
+      // Let the visible step and its hint provide the accessible name.
       item.append(b);
       primary.append(item);
     }

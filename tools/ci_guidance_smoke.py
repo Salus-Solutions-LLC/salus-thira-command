@@ -23,7 +23,8 @@ for value in (
     require(value, HTML, value)
 
 for value in (
-    "Help / How SalCAPA Works",
+    "Page help",
+    "How SalCAPA Works",
     'role="dialog"',
     'aria-modal="true"',
     'aria-label="Close help"',

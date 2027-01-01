@@ -117,6 +117,7 @@ function testSidebarPlan() {
       assert.equal(all.length,admin ? 26 : 23);
       assert.equal(all.includes('security_review'),admin);
       assert.equal(all.includes('programs'),admin);
+      assert.equal(all.filter(v=>v==='programs').length,admin?1:0);
       assert.equal(all.includes('public_feeds'),admin);
       const adminViews = plan.groups.find(([name]) => name === 'Administration')[1];
       assert.deepEqual(Array.from(adminViews),admin
