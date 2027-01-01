@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## Public research inventory figures [SALUS-QUALITY-001]
+
+The Charter and SALUS_EXPERIENCE_QUALITY.md jointly govern public research counts. Keep supporting records private.
+
 ## 29 December 2026 UTC | Observation page titles and summaries
 
 The public guidance page /observation-report uses How to Report a Concern. The form at /observationreport uses Submit an Observation Report. Both include Salus Solutions in the title and explain that Salus cannot guarantee anonymity. The exact public wording and checks are in docs/wix/20261229/observation-search.cjs.

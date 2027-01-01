@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## Public research inventory figures [SALUS-QUALITY-001]
+
+Check the About and SalINTEL™ pages together when the evidence changes. The policy itself certifies no figures and makes no Wix changes.
+
 ## 31 December 2026 UTC — Public Wix release
 
 The homepage names the four core services and who they serve. The Contact form waits for Wix to finish loading its fields. Visitors can close an enlarged diagram and return to its control. Saved links open the service directory or the selected exercise.

@@ -1526,6 +1526,8 @@ At handoff and closeout reconcile the current private inventory of chats and pro
 
 ## Salus Experience and Quality Review [SALUS-QUALITY-001]
 
+Marc may certify current Knowledge Library document counts and live open-source intelligence (OSINT) source counts for public use. A dated certification based on current records is sufficient without a separate automated recount. Record the scope, counting method and supporting reference privately. Resolve conflicting evidence before publication. Describe planned growth as a goal until achieved.
+
 Quality by Design, Continuous Assurance and Institutional Learning are mandatory throughout Salus. Apply the binding standard in [SALUS_EXPERIENCE_QUALITY.md](SALUS_EXPERIENCE_QUALITY.md) and its 35 review lenses to Wix, SalCAPA™, all tools, products, services, internal operations, assessments, plans, training, research, reports, presentations and communications. Start at design, verify before and after publication, and repeat on schedule and after failures. Review the entire customer journey across systems. Preserve Protected Member specificity, confidentiality, access, governing masters, release authority and spending controls.
 
 Maintain the Salus Quality Index in SalCAPA™ under Administration → Quality and Continuous Improvement. Show coverage, evidence, defects, owners, deadlines, recurrence, corrective actions and retests. A critical security, privacy, accuracy or operational failure blocks acceptance regardless of score. Missing evidence remains open. Automate authorized checks, track gaps and verify outcomes under SAL-D155. Never infer acceptance from a score, a schedule, a simulation or the absence of complaints.
