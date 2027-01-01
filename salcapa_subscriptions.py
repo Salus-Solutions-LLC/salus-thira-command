@@ -46,7 +46,7 @@ def page(name, topics, application, help_page, preview=False):
         html = html.replace("Salus Solutions", escape(name)).replace("all Salus updates", "all "+escape(name)+" updates")
         public = {"Salus":"salus", "HFTP":"hftp", "InfraGard":"infragard"}
         if name in public:
-            address = "https://www.salus.solutions/discoverylibrary-old?org=" + public[name] + "#salus-discovery"
+            address = "https://www.salus.solutions/discovery-library?org=" + public[name] + "#salus-discovery"
             nav = '<a class="link" href="' + address + '">← Back to the ' + escape(name) + ' Discovery Library</a>'
             html = html.replace("<main>", "<main>" + nav, 1)
             html = html.replace("<h1>Discovery Library</h1>", "<h1>" + escape(name) + " email updates</h1>")

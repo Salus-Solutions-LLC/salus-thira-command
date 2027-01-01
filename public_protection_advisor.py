@@ -1199,7 +1199,7 @@ def _salus_header() -> str:
 <a href="https://www.salus.solutions/salops">SalOPS™</a>
 <a href="https://www.salus.solutions/about">About Salus</a>
 <a href="https://www.salus.solutions/industries">Industries</a>
-<a href="https://www.salus.solutions/discoverylibrary-old">Discovery Library</a>
+<a href="https://www.salus.solutions/discovery-library">Discovery Library</a>
 <a href="https://www.salus.solutions/payments">Payments</a>
 <a href="https://www.salus.solutions/contact">Contact</a>
 <a href="https://salcapa.salus.solutions/">Protected Member Login</a>

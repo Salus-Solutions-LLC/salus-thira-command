@@ -34,7 +34,7 @@ class Delivery(TestCase):
         self.client.get.side_effect = [self.channels,result]
         self.client.post.return_value.headers = {"Location":"https://www.googleapis.com/upload/youtube/v3/videos?upload_id=sample"}
         self.client.put.return_value.json.return_value = {"id":"testvideo01"}
-        self.publish = Mock(return_value="https://www.salus.solutions/discoverylibrary-old?topic=sample")
+        self.publish = Mock(return_value="https://www.salus.solutions/discovery-library?topic=sample")
         self.verify = Mock(return_value=True)
 
     def release(self):

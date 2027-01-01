@@ -349,7 +349,7 @@ def load_catalog():
         if organization is not None and organization not in DISPLAY:
             raise ValueError("Unrecognized discovery organization")
         catalog[key]=dict(key=key,revision=0,status="public",board=t["board"],organization=organization,
-          live="https://www.salus.solutions/discoverylibrary-old?topic="+key+"#salus-discovery",
+          live="https://www.salus.solutions/discovery-library?topic="+key+"#salus-discovery",
           content=data.model_dump(),recorded_at="")
     return catalog
 

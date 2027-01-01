@@ -11,7 +11,7 @@ class TestDestination(unittest.TestCase):
                 value = topic_destination(org, "readiness-2027")
                 page = urlsplit(value)
                 self.assertEqual((page.scheme, page.netloc, page.path, page.fragment),
-                                 ("https", "www.salus.solutions", "/discoverylibrary-old", "salus-discovery"))
+                                 ("https", "www.salus.solutions", "/discovery-library", "salus-discovery"))
                 self.assertEqual(parse_qs(page.query), {"topic":["readiness-2027"], "org":[org]})
                 check_topic_receipt(value, org, "readiness-2027")
 
@@ -29,9 +29,10 @@ class TestDestination(unittest.TestCase):
                      "?topic=ready&org=", "?topic=ready&", "?topic=ready&org="+org+"&org="+org,
                      "?topic=ready#private", "?topic=ready&account=fictional", "?topic=read\ny",
                      "?topic=ready&org=all", "/draft?topic=ready", "?topic=ready#unsub"]
-            for item in wrong:
-                with self.subTest(org=org, item=item), self.assertRaises(ValueError):
-                    check_topic_receipt("https://www.salus.solutions/discoverylibrary-old"+item, org, "ready")
+            for path in ("/discoverylibrary-old", "/discovery-library"):
+                for item in wrong:
+                    with self.subTest(org=org, path=path, item=item), self.assertRaises(ValueError):
+                        check_topic_receipt("https://www.salus.solutions"+path+item, org, "ready")
             link = topic_destination(org, "ready")
             for item in [link.replace("https:", "http:"), link.replace("www.", ""), None, link * 5]:
                 with self.assertRaises(ValueError):
