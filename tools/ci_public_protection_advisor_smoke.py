@@ -101,17 +101,25 @@ with tempfile.TemporaryDirectory() as td:
     assert "font-size:56px" in shell_html
     assert "font-size:32px" in shell_html
     assert "font-size:28px" in shell_html
-    assert 'aria-current="page">Protection Advisor &gt;' in shell_html
+    assert 'aria-current="page">Protection Advisor' in shell_html
     for label, href in (
         ("Industries", "https://www.salus.solutions/industries"),
-        ("Insights and Library", "https://www.salus.solutions/insights"),
+        ("Discovery Library", "https://www.salus.solutions/discoverylibrary-old"),
         ("Payments", "https://www.salus.solutions/payments"),
-        ("Protected Member Login &gt;", "https://salcapa.salus.solutions/"),
+        ("Protected Member Login", "https://salcapa.salus.solutions/"),
     ):
         assert f'<a href="{href}">{label}</a>' in shell_html
 
     embedded=client.get("/protection-advisor/embed")
     assert embedded.status_code==200
+    assert 'class="review-site-nav" hidden' in embedded.text
+    assert 'aria-label="Salus website home (opens in a new tab)"' in embedded.text
+    assert 'window.self===window.top' in embedded.text
+    assert 'Begin anonymous review</button>' in embedded.text
+    assert 'class="error" role="alert"' in embedded.text
+    assert ' &gt;</button>' not in embedded.text and ' &gt;</a>' not in shell_html
+    assert 'This free review does not start an order.' in embedded.text
+    assert 'SalTHIRA™</a>' in shell_html and 'SalOPS™</a>' in shell_html
     for surface in (shell_html, embedded.text):
         example = surface.split('id="privateDecisionCheck">', 1)[1].split('<label for="orgType">', 1)[0]
         assert 'what decision are you facing?' in example
@@ -129,7 +137,15 @@ with tempfile.TemporaryDirectory() as td:
     assert 'id="accessScopeGuide"' in embedded.text
     assert 'id="accessScopeAcknowledged"' in embedded.text
     assert "Required first assessment for the separate Level 1A Access path" in embedded.text
-    assert "Everyone begins with one Level 1A Access assessment." in embedded.text
+    assert "This separate profile begins with one Level 1A Access assessment." in embedded.text
+    assert "The Level 1A Assessment on Wix costs $1,495" in embedded.text
+    assert "It does not apply to Wix orders." in embedded.text
+    part2 = embedded.text.split("These candid questions", 1)[1].split('id="accessScopeAcknowledged"', 1)[0]
+    assert "on Wix costs $1,495" in part2 and "do not order again" in part2
+    assert "every customer must first complete the $1,500" not in embedded.text
+    assert "this separate Access agreement covers the $1,500" in embedded.text
+    assert "$1,500" not in embedded.text.split('<section id="profileAgreement"', 1)[0]
+    assert "$1,500" not in embedded.text.split("function updateAccessScopeGuide()", 1)[1]
     assert "Several facilities — additional sites are later work" in embedded.text
     assert "Two named sites or operations — second unit is later work" in embedded.text
     assert "Training delivery and exercises are later work." in embedded.text
@@ -190,7 +206,13 @@ with tempfile.TemporaryDirectory() as td:
 
     catalog=client.get("/protection-advisor/services")
     assert catalog.status_code==200
-    assert "Salus THIRA Assessment" in catalog.text
+    from public_protection_advisor import SERVICE_CATALOG
+    assert "SalTHIRA™ risk assessment" in catalog.text and "six-step process" in catalog.text
+    assert "SalINTEL™ protective intelligence" in catalog.text
+    assert "SalOPS™ training and exercises" in catalog.text
+    assert "SalCAPA™ program support" in catalog.text
+    assert catalog.text.count('<article class="service">') == len(SERVICE_CATALOG)
+    assert any(row[:2] == ("salthira", "Salus THIRA Assessment") for row in SERVICE_CATALOG)
     assert "Business Continuity and Recovery" in catalog.text
     assert '<header class="salus-header">' in catalog.text
     assert "font-size:56px" in catalog.text
@@ -232,6 +254,7 @@ with tempfile.TemporaryDirectory() as td:
     preliminary=client.post("/public/protection-advisor/preliminary",headers=headers,json={})
     assert preliminary.status_code==200,preliminary.text
     preliminary_result=preliminary.json()["result"]
+    assert "on Wix costs $1,495" in preliminary_result["notice"] and "$1,500" not in preliminary_result["notice"]
     assert preliminary_result["attention_count"]==4
     assert preliminary_result["information_gap_count"]==1
     assert preliminary_result["core_capabilities_considered"]==32
@@ -370,6 +393,7 @@ with tempfile.TemporaryDirectory() as td:
     result=submitted.json()["result"]
     assert result["status"]=="Preliminary — Salus Review Required"
     package=submitted.json()["package"]
+    assert "on Wix costs $1,495" in package["notice"] and "$1,500" not in package["notice"]
     assert package["version"]=="SPA-PACKAGE-RECOMMENDATION-2.8.0"
     assert package["primary_service"]["title"]=="Level 1A SalCAPA™ Package"
     assert package["primary_service"]["level"]==1
@@ -396,6 +420,21 @@ with tempfile.TemporaryDirectory() as td:
     assert identity["handling_profile"]=="Federal CUI"
     assert identity["handling_status"]=="Pending Salus Review"
     assert identity["revision_no"]==1
+    next_step = package["provisional_path"]["next_step"]
+    assert "on Wix costs $1,495" in next_step and "$1,500" not in next_step
+    pricing = package["scope_receipt"]["price_state"]
+    assert pricing.startswith("The Level 1A Assessment on Wix costs $1,495")
+    assert "only to the separate Access agreement" in pricing and "$1,500" in pricing
+    from contextlib import closing
+    with closing(sqlite3.connect(db_path)) as mailbox:
+        messages = mailbox.execute(
+            "SELECT body_text, state, error_code FROM advisor_public_notification_outbox WHERE audience='Participant'"
+        ).fetchall()
+    assert len(messages) == 1
+    body, state, error = messages[0]
+    assert (state, error) == ("Pending", "delivery_not_configured")
+    assert body.count("$1,495") == 1 and "$1,500" not in body
+    assert "on Wix costs $1,495" in body and "restricted Wix intake" in body
     notifications=submitted.json()["notifications"]
     assert {row["audience"] for row in notifications}=={"Participant","Salus Reviewer"}
     engagement_scope=submitted.json()["engagement_scope"]

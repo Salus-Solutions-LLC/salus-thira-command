@@ -148,7 +148,7 @@
     root.id = 'salcapa-guidance-root';
     root.innerHTML = `
       <div class="guidance-overlay" id="guidance-overlay" aria-hidden="true"></div>
-      <aside class="guidance-drawer" id="guidance-drawer" aria-hidden="true" aria-labelledby="guidance-title" role="dialog" aria-modal="true">
+      <aside class="guidance-drawer" id="guidance-drawer" inert aria-hidden="true" aria-labelledby="guidance-title" role="dialog" aria-modal="true">
         <div class="guidance-drawer-header">
           <div><h2 id="guidance-title">How SalCAPA Works</h2><p id="guidance-subtitle">Contextual guidance for this workspace</p></div>
           <button type="button" class="guidance-close" id="guidance-close" aria-label="Close help">×</button>
@@ -198,7 +198,20 @@
     document.getElementById('guidance-close').addEventListener('click', closeHelp);
     document.getElementById('guidance-overlay').addEventListener('click', closeHelp);
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && document.getElementById('guidance-drawer').classList.contains('open')) closeHelp();
+      const drawer = document.getElementById('guidance-drawer');
+      if (!drawer?.classList.contains('open')) return;
+      if (event.key === 'Escape') { closeHelp(); return; }
+      if (event.key !== 'Tab') return;
+      const focusable = [...drawer.querySelectorAll(
+        'a[href],button,input,select,textarea,summary,[tabindex]'
+      )].filter(el => el.tabIndex >= 0 && !el.matches(':disabled') &&
+        !el.closest('[inert],[hidden]') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+      if (!focusable.length) return;
+      const edge = event.shiftKey ? focusable[0] : focusable.at(-1);
+      if (document.activeElement === edge || !drawer.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? focusable.at(-1) : focusable[0]).focus();
+      }
     });
   }
 
@@ -367,8 +380,8 @@
 
   function openHelp(mode, data) {
     ensureShell();
-    lastFocus = document.activeElement;
     const drawer = document.getElementById('guidance-drawer');
+    if (!drawer.contains(document.activeElement)) lastFocus = document.activeElement;
     const overlay = document.getElementById('guidance-overlay');
     const body = document.getElementById('guidance-body');
     const title = document.getElementById('guidance-title');
@@ -395,6 +408,7 @@
         link.querySelector('span').textContent = `Enlarge ${select.selectedOptions[0].textContent} diagram in a new tab`;
       });
     }
+    drawer.removeAttribute('inert');
     drawer.classList.add('open');
     overlay.classList.add('open');
     drawer.setAttribute('aria-hidden', 'false');
@@ -409,9 +423,12 @@
     if (!drawer || !overlay) return;
     drawer.classList.remove('open');
     overlay.classList.remove('open');
+    if (lastFocus?.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus();
+    lastFocus = null;
+    if (drawer.contains(document.activeElement)) document.activeElement.blur();
+    drawer.setAttribute('inert', '');
     drawer.setAttribute('aria-hidden', 'true');
     overlay.setAttribute('aria-hidden', 'true');
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
 
   function enhance() {
