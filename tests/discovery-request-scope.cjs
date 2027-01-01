@@ -9,7 +9,9 @@ assert(["chromium", "firefox", "webkit"].includes(browserName));
 const engine = require("playwright")[browserName];
 const asset = name => path.join(__dirname, "..", "static", name);
 const markup = fs.readFileSync(asset("index.html"), "utf8");
-for (const ext of ["js", "css"]) assert(markup.includes("discovery-manager." + ext + "?v=requests1"));
+for (const ext of ["js", "css"]) assert(markup.includes("discovery-manager." + ext + "?v=flywheel4"));
+for(const asset of ["flywheel-episode.js","flywheel-recorder.css"]) assert(markup.includes("/static/"+asset+"?v=2"));
+assert(markup.includes("/static/flywheel-team.js?v=1"));
 const styles = [...markup.matchAll(/<link rel="stylesheet" href="\/static\/([\w.-]+\.css)/g)]
   .map(m => m[1]).filter(name => fs.existsSync(asset(name)));
 assert(styles.includes("discovery-manager.css"));

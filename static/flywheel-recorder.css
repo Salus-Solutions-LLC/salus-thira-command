@@ -1,0 +1,95 @@
+
+.salPodcast,.salPodcast *{box-sizing:border-box}
+.salPodcast{color:#202831;background:#fff;width:min(1000px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #bed3df;border-radius:9px;font:16px/1.55 "Segoe UI",Arial,sans-serif;padding:24px 32px;overflow-wrap:anywhere}
+dialog.salPodcast::backdrop{background:rgba(12,33,45,.7)}
+.salPodcast [hidden]{display:none!important}
+.salPodcast .spTop,.salPodcast .spStatus,.salPodcast .spMode,.salPodcast .spButtons{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.salPodcast .spTop{color:#174562;justify-content:space-between;font-size:19px;border-bottom:1px solid #c4d5e0;padding-bottom:12px}
+.salPodcast .spType{color:#315b75;font-size:.84rem;letter-spacing:.09em;text-transform:uppercase;margin:24px 0 8px}
+.salPodcast h2,.salPodcast h3{color:#153f58;font:400 clamp(26px,3.5vw,38px)/1.18 Georgia,serif;margin:0 0 16px}
+.salPodcast h3{font-size:1.55rem}
+.salPodcast :is(button,a){font:600 16px/1.3 "Segoe UI",Arial,sans-serif;background:white;color:#164d6d;border:1px solid #89adbf;border-radius:5px;text-decoration:none;min-height:44px;padding:10px 16px;white-space:normal;cursor:pointer;max-width:100%}
+.salPodcast :is(button,a,summary,input):focus-visible{outline:3px solid #337096;outline-offset:3px}
+.salPodcast :is(button,a):hover{background:#ecf5fa;color:#173d52}
+.salPodcast :is(button,a).spPrimary,.salPodcast [aria-pressed="true"]{background:#164d6d;color:#fff;border-color:#164d6d}
+.salPodcast [data-act=start],.salPodcast [data-act=stop]{color:white;background:#b64c1c;border-color:#b64c1c}
+.salPodcast :is(button,a):hover:not(:disabled){filter:brightness(.94)}
+.salPodcast button:disabled{background:#edf3f6;color:#576a75;border-color:#cbdae3;cursor:default}
+.salPodcast .spMode{border-bottom:1px solid #bed3df;padding:0 0 20px}
+.salPodcast .spColumns{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin:26px 0 0}
+.salPodcast .spColumns>*{min-width:0}
+.salPodcast .spColumns aside{background:#edf5f9;padding:22px;border-left:4px solid #21506a;border-radius:5px;align-self:start}
+.salPodcast ol{padding-left:24px}.salPodcast li{margin-bottom:12px;padding-left:6px}
+.salPodcast .spNote,.salPodcast .spMeter{font-size:15px;color:#364f60}
+.salPodcast .spMeter{display:flex;align-items:center;gap:10px}
+.salPodcast meter{height:16px;width:60%}
+.salPodcast .spBody{white-space:pre-wrap}
+.salPodcast summary{cursor:pointer;color:#195574;font-weight:600;padding:10px 0;border-top:1px solid #bccfda}
+.salPodcast .spView{display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#102734;color:white;position:relative}
+.salPodcast video{width:100%;height:100%;max-height:340px;object-fit:contain}
+.salPodcast .spView span{position:absolute}
+.salPodcast .spStatus{justify-content:space-between;margin:14px 0 8px;color:#194a68}
+.salPodcast time{font-variant-numeric:tabular-nums}
+.salPodcast .spView[data-live=true]+.spStatus strong:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#b94310;margin-right:8px}
+.salPodcast .spCheck{display:flex;align-items:flex-start;gap:10px;line-height:1.5;margin:14px 0}
+.salPodcast .spCheck input{width:21px;height:21px;flex-shrink:0;accent-color:#164d6d;margin:2px 0 0}
+.salPodcast [data-warning]{color:#963c1a;font-size:1rem}
+.salPodcast [data-warning]:empty{display:none}
+@media(max-width:760px){
+ .salPodcast{padding:18px;width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+ .salPodcast .spColumns{grid-template-columns:minmax(0,1fr);gap:14px}
+ .salPodcast .spTop,.salPodcast h3{font-size:18px}
+ .salPodcast .spMode button,.salPodcast .spButtons :is(a,button){width:100%;text-align:center}
+ .salPodcast .spColumns aside{padding:15px}
+}
+
+.salPodcast.spMeeting{max-width:800px;scrollbar-gutter:stable}
+.spMeeting .spMeetMain label{display:block;margin:16px 0 0;font-weight:600;color:#153f58}
+.spMeeting .spMeetMain :is(input,textarea,select){display:block;width:100%;min-width:0;max-width:100%;font:400 16px/1.52 "Segoe UI",Arial,sans-serif;min-height:46px;color:#202831;background:#fff;border:1px solid #82a8be;border-radius:4px;padding:10px 12px;margin:6px 0}
+.spMeeting .spMeetMain :is(input,textarea,select):focus-visible{outline:3px solid #216792;outline-offset:2px}
+.spMeeting textarea{resize:vertical}
+.spMeeting .spMeetTime{display:grid;grid-template-columns:minmax(220px,2fr) minmax(140px,1fr);gap:16px}
+.spMeeting .spQuiet{font-size:.92rem;color:#455c6c;margin:5px 0 16px}
+.spMeeting .spUpdate,.spMeeting .spHint{background:#eff6f9;color:#164359;padding:12px 16px;border-left:3px solid #245d7c}
+.spMeeting .spHint{background:#fff4eb;color:#783e21;border-color:#c75729}
+.spMeeting .spBrief{padding:20px 0 0;margin-top:20px;border-top:1px solid #bed3df}
+.spMeeting .spBrief p{white-space:pre-wrap}
+.spMeeting .spButtons{margin-top:24px}
+@media(max-width:560px){.spMeeting .spMeetTime{display:block}.spMeeting .spButtons>*{width:100%;text-align:center}.spMeeting .spMeetMain :is(input,textarea,select){padding:10px 7px}}
+
+.spMeeting :is(h4,legend){margin:0;color:#173f58;font:600 18px/1.38 "Segoe UI",Arial,sans-serif}
+.spMeeting h3{margin:16px 0 8px}
+.spMeeting .spSplit,.spMeeting .spCandidate,.spMeeting .spNominate,.spMeeting .spSlot{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.spMeeting .spSplit{flex-wrap:wrap}
+.spMeeting .spSplit>h3{margin:6px 0}
+.spMeeting .spCoverage{padding:10px 0 14px;color:#164e69}
+.spMeeting .spCoverage summary{cursor:pointer;min-height:34px;font-weight:500}
+.spMeeting .spCoverage>p{margin:6px 0;color:#304957;font-size:15px}
+.spMeeting .spCandidate{border-top:1px solid #cfdee6;padding:18px 0}
+.spMeeting .spCandidate p{margin:3px 0 5px}
+.spMeeting .spCandidate>div:first-child{flex:1;min-width:0}
+.spMeeting .spChoice{display:flex;align-items:flex-end;flex-direction:column;gap:8px;text-align:right;max-width:33%;min-width:122px}
+.spMeeting .spMatch,.spMeeting .spOrg,.spMeeting .spRef{color:#405d6c;font-size:.92rem}
+.spMeeting .spRef a{display:inline;background:none;border:0;padding:0;min-height:0;color:#105b7c;font-weight:500;font-size:inherit}
+.spMeeting .spChoice button[aria-pressed=true]{color:#164d62;background:#e5f4f3;border-color:#67908e;opacity:1}
+.spMeeting .spReview,.spMeeting .spTimes{margin:16px 0;padding:16px 18px;border:1px solid #c0d7e3;background:#f2f7fa;border-radius:5px;min-width:0}
+.spMeeting .spReview .spSplit+.spSplit{margin-top:8px}
+.spMeeting .spReview :is(h3,h4){margin:0 0 8px}
+.spMeeting .spNominate{align-items:flex-end;margin:12px 0;border-top:1px solid #d6e1e7;padding-top:10px}
+.spMeeting .spNominate label{flex:1;min-width:0}
+.spMeeting .spNominate button{margin-bottom:6px;min-height:46px}
+.spMeeting .spTop + h2{margin-top:20px}
+.spMeeting .spMeetMain label.spSlot{display:flex;cursor:pointer;min-height:44px;margin:0;font-weight:400;line-height:1.4;justify-content:start}
+.spMeeting .spTimes .spSlot input[type=radio]{width:20px;min-width:20px;min-height:20px;height:20px;accent-color:#17546f;margin:0}
+.spMeeting .spSlot strong{color:#16445d;font-weight:500;margin-left:auto}
+.spMeeting .spSlot:has(:disabled){cursor:default;color:#53616b}
+.spMeeting .spSlot:has(:disabled) strong{color:#8c451f}
+.spMeeting .spTimes .spSlot+.spSlot{border-top:1px solid #cbdce5}
+@media(max-width:620px){
+ .spMeeting .spCandidate,.spMeeting .spNominate{display:block}
+ .spMeeting .spChoice{max-width:none;flex-wrap:wrap;flex-direction:row;justify-content:space-between;text-align:left;align-items:center;margin:10px 0 0}
+ .spMeeting .spMeetMain label.spSlot{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;padding:10px 0}
+ .spMeeting .spSlot strong{grid-column:2;margin:0}
+ .spMeeting .spReview,.spMeeting .spTimes{padding:12px}
+ .spMeeting .spNominate button{width:100%}
+}

@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 01 January 2027 09:10 CST
-current_frozen_release: v3.339
-current_frozen_commit: 40d23f70ad0d86d4345a1a07b9bcc248e5aa8f9f
+last_verified_at: 01 January 2027 14:04 CST
+current_frozen_release: v3.340
+current_frozen_commit: f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0
 active_development_branch: development/salcapa-platform
-current_development_head: f088fd0d8815e3018df34add65000102773445ba
+current_development_head: 47abbd5007baf5345376949a6f4d53c6a994b49f
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3340_discussion_request_scope
-last_completed_increment: v3339_workspace_navigation
-candidate_release: v3.340
+active_increment: v3341_flywheel_and_subscriptions
+last_completed_increment: v3340_discussion_request_scope
+candidate_release: v3.341
 validation_pr: pending
-validation_branch: candidate/discussion-requests-01jan
-validation_base: release/v3.339
+validation_branch: candidate/salcapa-v3341-flywheel-and-mail
+validation_base: release/v3.340
 validation_head: pending
 validation_gate_state: preflight
 failed_workflows: none
@@ -23,11 +23,15 @@ repair_head: none
 repair_summary: none
 genuine_blockers: release_checks_and_independent_live_verification_pending
 next_authorized_step: verify_the_complete_comparison_and_leave_the_previous_release_unchanged
-deployed_demo_release: v3.339
-deployed_demo_state: v3339_web_serving_member_journey_pending
+deployed_demo_release: v3.340
+deployed_demo_state: v3340_web_serving_member_journey_pending
 ---
 
 # SalCAPA build continuity
+
+## 01 January 2027 UTC | Flywheel and email preferences
+
+Compare #1945 and #1946 against v3.340. Verify step selection, role changes, recording consent, subscription preferences and private discussions for each channel. Keep previous assignments, access decisions and sign-in controls intact. Verify the full release and recovery checks before freezing a new branch. Live service and delivery checks remain separate.
 
 ## 01 January 2027 UTC | Discovery Library requests
 

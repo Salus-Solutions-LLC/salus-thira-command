@@ -33,7 +33,7 @@ summary{padding:10px 0;cursor:pointer}#list{display:grid;grid-template-columns:1
 <article><div class="row"><div><h2>Topics</h2><p>One request covers all topics. Each topic has its own discussion.</p></div>
 <button id="request">Request access to all topics</button><span class="tag" hidden id="pending">Request pending</span></div></article>
 <form id="signin" hidden style="padding:20px"><h2>Sign up or manage email updates</h2><label for="email">Your email address</label><input type="email" id="email" autocomplete="email" required maxlength="254" style="padding:10px;width:100%;margin-bottom:10px"><button type="submit" class="primary">Email me a private link</button><p>This link lets you choose or stop updates without a password. Requesting a link does not subscribe you.</p></form>
-<article id="settings"><h2>Email updates</h2><p>Choose any combination. All emails are optional.</p><p style="margin-top:8px"><small>Example verified address &nbsp;·&nbsp; reader@example.test</small></p>
+<article id="settings"><h2>Email updates</h2><p id="retired" role="status" hidden></p><p>Choose any combination. All emails are optional.</p><p style="margin-top:8px"><small>Example verified address &nbsp;·&nbsp; reader@example.test</small></p>
 <div class="options">
 <label><input type="checkbox" id="newsletter"><span>Weekly newsletter<small>Highlights from across the organization.</small></span></label>
 <label><input type="checkbox" id="news"><span>News alerts<small>Time-sensitive news when approved for distribution.</small></span></label>

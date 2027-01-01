@@ -5,7 +5,8 @@ window.SalusDiscovery = (function(){
   const kinds=["Video","Photo","Document","Map","Audio","Article","Other"];
   function allowed(){return !isProtectedMember()&&currentRole==="System Administrator"&&accessState?.role===currentRole&&accessState?.auth_mode==="oidc"&&accessState?.clearance==="Highly Sensitive"}
   function navigation(){
-    if(!allowed()||currentView!=="discovery")cleanupBoards();
+    globalThis.SalusPodcastTeam?.navigation();
+    if(!allowed()||currentView!=="discovery"){cleanupBoards();globalThis.SalusEpisode?.clear()}
     if(!allowed())globalThis.SalusBoardAlert?.stop();
     const item=document.querySelector('#nav [data-view="discovery"]');
     if(!allowed()&&currentView==="discovery"){generation++;document.getElementById('content')?.replaceChildren()}
@@ -14,6 +15,7 @@ window.SalusDiscovery = (function(){
     item.style.display=item.hidden?"none":"";
   }
   async function open(){
+    globalThis.SalusEpisode?.clear();
     cleanupBoards();
     const root=document.getElementById('content'),token=++generation,session=accessState;
     const active=()=>generation===token&&currentView==="discovery"&&session===accessState&&allowed();
@@ -27,7 +29,7 @@ window.SalusDiscovery = (function(){
     let rows=[],row,mode="read",history=[],filter="",query="",busy=false,dirty=false,newIdea=false;
     let boardEnabled=false,queue=null,loading=false,expanded=false,deciding=false,timer=null,boardSeq=0,boardMessage="";
     const offline="Wix is unavailable. Request counts are unknown.";
-    let campaign,campaignEnabled=false,intent=0;
+    let campaign,campaignEnabled=false,intent=0,viewStep='',topicReturn='',switchPending='';
     // Re-selecting a topic can produce the same object and mode. Only the latest
     // navigation may replace the current view, and never after a new edit.
     async function currentRead(url){
@@ -52,41 +54,62 @@ window.SalusDiscovery = (function(){
       root.textContent=msg;
     }
     const organizations=new Map([["all","All organizations"],["salus","Salus"],["hftp","HFTP"],["infragard","InfraGard"]]);
+    const spaces=new Map(),savedGuests=new Map(),assignedPeople=new Map(),planningChannels=new Set();
+    let channelsLoaded=false;
+    function updateChannels(result){
+      planningChannels.clear();
+      if(!Array.isArray(result.channels)||!result.channels.length)return;
+      const list=result.channels.filter(v=>v&&/^[a-z][a-z0-9]{1,11}$/.test(v.code)&&v.code!=="all"&&
+        typeof v.label==="string"&&v.label.length<=68&&["channel","organization","both"].includes(v.kind));
+      if(list.length!==result.channels.length||new Set(list.map(r=>r.code)).size!==list.length)return;
+      spaces.clear();organizations.clear();organizations.set("all","All organizations and channels");
+      for(const v of list){spaces.set(v.code,v);organizations.set(v.code,v.label)}
+      if(!window.discoveryPreview&&Array.isArray(result.planning_channels)){
+        for(const code of result.planning_channels)if(spaces.has(code))planningChannels.add(code);
+      }
+      if(!channelsLoaded&&params.get("view")==="discovery"&&organizations.has(params.get("org")))org=params.get("org");
+      if(!organizations.has(org))org="all";
+      channelsLoaded=true;
+    }
     const params=new URLSearchParams(window.location?.search||"");
     let org=params.get("view")==="discovery"&&organizations.has(params.get("org"))?params.get("org"):"all";
     // Only reviewed catalog keys have a public attribution. Never classify drafts by text.
-    const scoped=()=>rows.filter(r=>org==="all"||(r.live&&r.organization===org));
+    const scoped=()=>rows.filter(r=>org==="all"||((r.live||r.planning)&&r.organization===org));
     function organizationBar(){
       const label=organizations.get(org);
+      const current=spaces.get(org),parent=spaces.get(current?.parent);
+      const branded=["all","salus","infragard","hftp"].includes(org);
       const buttons=[...organizations].map(([id,name])=>
-        `<button type="button" data-dl="org:${id}" aria-pressed="${org===id}">${name}</button>`).join("");
+        `<button type="button" data-dl="org:${id}" aria-pressed="${org===id}">${esc(name)}</button>`).join("");
       const publicUrl="https://www.salus.solutions/discoverylibrary-old"+(org==="all"?"":"?org="+org)+"#salus-discovery";
-      return `<section class="dlOrgs" aria-label="Organization"><div role="group" aria-label="Choose an organization">${buttons}</div>
-        <div class="dlLinks">${link(publicUrl,label+" · Public library")}
-        ${!window.discoveryPreview&&window.SalusPrograms?.allowed()?link("/?view=programs&org="+org,"Programs and newsletters"):""}</div>
-        <p class="dlFine">Choose a topic to open its discussion or Campaign Flywheel when available. Organization filters do not change access.</p></section>`;
+      return `<section class="dlOrgs" aria-label="Organizations and channels"><div role="group" aria-label="Choose an organization or channel">${buttons}</div>
+        <div class="dlLinks">${branded?link(publicUrl,label+" · Public library"):parent?esc(parent.label+" · "+label):esc(label)}
+        ${branded&&!window.discoveryPreview&&window.SalusPrograms?.allowed()?link("/?view=programs&org="+org,"Programs and newsletters"):""}</div>
+        <p class="dlFine">Choose a topic to read its discussion or open the Flywheel. Switching a channel or organization does not change access.</p></section>`;
     }
     function cards(){
       const visible=scoped().filter(r=>(!filter||r.status===filter)&&[r.content.title,r.content.category,r.content.summary,...r.content.resources.map(m=>m.label)].join(' ').toLowerCase().includes(query.toLowerCase()));
-      return visible.map(r=>`<button data-dl="pick:${r.key}" type="button" aria-pressed="${r.key===row?.key}"><strong>${esc(r.content.title)}</strong><small>${esc(r.content.category)}${r.status==="public"?"":" · "+labels[r.status]}</small></button>`).join("")||'<p>No matching topics. Change the filter or search.</p>';
+      return visible.map(r=>`<button data-dl="pick:${r.key}" type="button" aria-pressed="${r.key===row?.key}"><strong>${esc(r.content.title)}</strong><small>${org==="all"&&r.organization?esc(organizations.get(r.organization))+" · ":""}${esc(r.content.category)}${r.status==="public"?"":" · "+labels[r.status]}</small></button>`).join("")||'<p>No matching topics. Change the filter or search.</p>';
     }
     const resources=items=>items.map(m=>`<li><small>${esc(m.kind)}</small><div>${link(m.url,m.label)}${m.description?`<p>${esc(m.description)}</p>`:""}</div></li>`).join("")||'<li>No resources yet.</li>';
     function read(r,preview=false){
-      if(!r)return `<h2 tabindex="-1" id="dl-title">${organizations.get(org)}</h2><p>No topics are assigned here yet. A discussion and Campaign Flywheel need a topic. Use All organizations to review unassigned drafts.</p>`;
+      if(!r)return `<h2 tabindex="-1" id="dl-title">${esc(organizations.get(org))}</h2><p>${planningChannels.has(org)?"Choose Add topic to plan the first Flywheel here. It stays private until its public page and discussion board are approved.":"No topics are assigned here yet. Choose the full list to review unassigned drafts."}</p>`;
       const t=r.content;
-      const act=r.status==="archived"?button("draft","Reopen draft",true):button("edit",r.status==="public"?"Create revision":r.status==="suggestion"?"Develop suggestion":"Edit draft",true);
-      return `<div class="dlOverview"><div class="dlTopicLine"><small>${esc(t.category)} ·</small>${mark(r.status)}<small>${r.revision?" · Version "+r.revision+" · "+fmt(r.recorded_at):""}</small></div>
+      const act=r.status==="archived"?button("draft","Reopen draft",true):campaignEnabled?
+        r.production&&!preview&&!window.discoveryPreview?button("topic-start","Start with ChatGPT",true)+button("campaign","Open Flywheel"):
+        button("campaign","Open Flywheel",true):button("edit",r.status==="public"?"Edit topic and resources":r.status==="suggestion"?"Develop suggestion":"Edit draft",true);
+      return `<div class="dlOverview"><div class="dlTopicLine"><small>${r.organization?esc(organizations.get(r.organization))+" · ":""}${esc(t.category)} ·</small>${mark(r.status)}<small>${r.revision?" · Version "+r.revision+" · "+fmt(r.recorded_at):""}</small></div>
         <h2 tabindex="-1" id="dl-title">${esc(t.title)}</h2><p class="dlIntro">${esc(t.summary||"Summary needed")}</p>
         <p class="dlQuestion"><strong>Discussion</strong> · ${esc(t.question||"Question needed")}</p>
         ${preview?"":`<div class="dlActions">${act}
-          ${r.status==="draft"?button("review","Submit for review"):""}
+          ${r.status==="draft"&&!r.planning?button("review","Submit for review"):""}
           ${r.status==="review"?button("ready","Mark ready for Wix")+button("draft","Return to draft"):""}
           ${r.status==="ready"?button("draft","Return to draft"):""}
           ${r.revision?button("history","Version history"):""}
           ${r.revision&&!["archived","public"].includes(r.status)?button("archived","Archive draft"):""}
-          ${campaignEnabled&&r.status!=="archived"?button("campaign","Campaign Flywheel"):""}</div>
+          </div>
           ${r.revision&&r.status!=="public"?`<p class="dlFine">Checks complete · ${["rights","accessible","privacy"].filter(k=>t[k]).length} of 3${r.status==="ready"?" · Awaiting separate publication approval.":""}</p>`:""}
-          ${r.live?`<div class="dlLinks">${link(r.live,"View public topic")} ${link(r.board,"Open private board")}</div>`:"<p class='dlFine'>No Wix page or private board has been created.</p>"}`}
+          ${r.planning?'<p class="dlFine">Private channel plan. Guest research and team notes stay here. Invitations and publication are off.</p>':r.live?`<div class="dlLinks">${link(r.live,"View public topic")} ${link(r.board,"Open private board")}</div>`:"<p class='dlFine'>No Wix page or private board has been created.</p>"}`}
         </div><div class="dlSubhead"><h3>Media and resources <span>${t.resources.length}</span></h3></div><ul class="dlResources">${resources(t.resources)}</ul>`;
     }
     const field=(name,title,value,max,required=false,area=false)=>`<label>${title}${area?`<textarea name="${name}" maxlength="${max}" rows="3" ${required?"required":""}>${esc(value)}</textarea>`:`<input name="${name}" value="${esc(value)}" maxlength="${max}" ${required?"required":""}>`}</label>`;
@@ -96,25 +119,95 @@ window.SalusDiscovery = (function(){
         ${field("description","Description, alt text or transcript link",m.description,320)}
         <div class="dlLine">${button("up","Move up")}${button("down","Move down")}${button("remove","Remove resource")}</div></fieldset>`;
     }
+    function chooseSpace(){
+      if(row?.planning)return `<p><strong>${esc(organizations.get(row.organization))} · Private plan</strong></p>
+        <p>Editing the title or resources starts a new review. Recheck assignments after saving.</p>`;
+      if(row||newIdea||!planningChannels.size)return "";
+      const opts=[...planningChannels].map(v=>`<option value="${esc(v)}" ${org===v?"selected":""}>${esc(organizations.get(v))}</option>`);
+      return `<label>Channel or organization<select name="workspace"><option value="">Unassigned draft</option>${opts.join("")}</select></label>
+        <p class="dlFine">Choose a channel to plan privately with its team. You can use a title that another channel covers. Only the title overlaps. A guest list, board and approvals stay with their own channel.</p>`
+    }
     function editor(){
       const t=row?.content||{title:"",category:"",summary:"",question:"",resources:[]};
-      return `<form id="dl-form"><h2 id="dl-title" tabindex="-1">${newIdea?"Record a suggestion":row?"Edit a private revision":"Add topic"}</h2>
-        <p>Use public information only. Keep member details and operational information out of this library.</p>
-        ${campaignEnabled&&row?'<p class="dlFine">Changing or restoring the source starts a fresh campaign review. Previous revisions remain on record.</p>':""}
+      return `<form id="dl-form"><h2 id="dl-title" tabindex="-1">${newIdea?"Record a suggestion":row?topicReturn?"Flywheel · Edit topic and resources":"Edit a private revision":"Add topic"}</h2>
+        ${chooseSpace()}<p>Use public information only. Keep member details and operational information out of this library.</p>
+        ${campaignEnabled&&row?'<p class="dlFine">Changing the topic or its resources starts a new Flywheel review. Earlier notes stay under Previous review. Your public page stays unchanged.</p>':""}
         ${field("title","Topic title",t.title,120,true)}${field("category","Category",t.category,65,true)}
         ${field("summary","Short summary",t.summary,400,false,true)}${field("question","Discussion question",t.question,260,newIdea,true)}
         ${newIdea?"":`<div class="dlLine"><h3>Media and resources</h3>${button("add","Add resource")}</div><div id="dl-media">${t.resources.map(media).join("")}</div>
           <fieldset class="dlChecks"><legend>Before review</legend>${[["rights","Rights and sources verified"],["accessible","Captions and accessible alternatives checked"],["privacy","Public content and privacy reviewed"]].map(([k,v])=>`<label><input name="${k}" type="checkbox" ${t[k]?"checked":""}> ${v}</label>`).join("")}</fieldset>`}
-        <div class="dlLine dlSave"><button type="submit" class="dlPrimary">${newIdea?"Save suggestion":"Save draft"}</button>${button("cancel","Cancel")}</div></form>`;
+        <div class="dlLine dlSave"><button type="submit" class="dlPrimary">${newIdea?"Save suggestion":topicReturn?"Save private revision":"Save draft"}</button>${button("cancel",topicReturn?"Back to Flywheel":"Cancel")}</div></form>`;
     }
-    const stageName={intro:"Topic introduction or alert",interview:"Podcast with one subject matter expert",
+    let stageName,stepShort,stepGoal;
+    const defaultNames={intro:"Topic introduction or alert",interview:"Podcast with one subject matter expert",
       paper:"White paper",board:"Topic board discussion",panel:"Expert panel podcast",after_action:"After-action report",brief:"Audience and decision",conversation:"Evidence for a deeper look",format:"One optional format",
       podcast:"Podcast review",perspectives:"Other perspectives",research:"Check the evidence",service:"Voluntary next step",
       lessons:"Results and contrary evidence",next:"Evidence for another turn"};
+    const defaultGoals={
+      intro:"Explain what changed, who needs to know and what you want to ask the expert.",
+      interview:"Prepare one expert interview and record the permissions and transcript review.",
+      paper:"Check the evidence and turn the findings into recommendations people can test.",
+      board:"Invite discussion on the private board and collect questions for the panel.",
+      panel:"Compare expert views and record what the panel could and could not resolve.",
+      after_action:"Record what happened, who will make each correction and how to verify it."
+    };
+    const defaultShort={intro:"Introduction or alert",interview:"Single-expert podcast",paper:"White paper",
+      board:"Topic discussion",panel:"Expert panel podcast",after_action:"After-action report"};
+    const personal=()=>spaces.get(row?.organization)?.interview==="experience";
+    function stepLabels(){
+      const oral=personal();
+      stageName={...defaultNames};stepShort={...defaultShort};stepGoal={...defaultGoals};
+      if(!oral)return;
+      stepShort.interview=stageName.interview="Personal interview";
+      stepShort.panel=stageName.panel="Panel discussion";
+      stepGoal.intro="Introduce the experience, its context and why it matters to listeners.";
+      stepGoal.interview="Ask what the guest wants to share. Agree on attribution, topics to avoid and permission to record.";
+      stepGoal.paper="Separate recollections from verified facts. Check the context without identifying others.";
+      stepGoal.panel="Compare perspectives with permission and respect what each guest chooses to keep private.";
+      for(const [step,key,value] of [["intro","question","What would you like to ask the guest?"],
+        ["interview","expert","Experience or perspective to look for · no names"],
+        ["panel","experts","Different perspectives to include · no names"]]){
+        const fields=campaign.steps[step]?.[2];if(fields&&Object.hasOwn(fields,key))fields[key]=value;
+      }
+    }
+    const selectedStep=()=>viewStep||campaign.review.step;
+    const canPlan=()=>campaign.stage_notes_enabled===true&&campaign.review.sequence==="editorial"&&
+      !campaign.review.closed&&!campaign.review.parked&&!window.discoveryPreview;
     function wheel(){
+      const {review,steps}=campaign;
+      if(review.sequence!=="editorial")return earlierWheel();
+      const all=Object.keys(steps),selected=selectedStep(),auto=hasProduction();
+      const activeIndex=auto?production.state==="complete"?all.length:all.indexOf(production.step):all.indexOf(review.step);
+      const point=(a,r)=>[120+Math.sin(a)*r,120-Math.cos(a)*r].map(n=>Number(n.toFixed(2)));
+      const describe=(k,i)=>auto?(production.finished?.includes(k)?"Published":i===activeIndex?
+        production.state==="captions"?"Review captions":production.state==="recording"?"Record now":"In progress":production.drafts?.[k]?"Draft ready":""):
+        review.closed||i<activeIndex?"Complete":i===activeIndex?review.parked?"Paused":"Current":
+        Object.values(review.notes[k]||{}).some(Boolean)?"Notes saved":"";
+      const sectors=all.map((k,i)=>{
+        const portion=Math.PI*2/all.length,first=i*portion+.023,last=(i+1)*portion-.023;
+        const [x,y]=point((i+.5)*portion,85);
+        const status=describe(k,i);
+        return `<g data-dl="stage:${esc(k)}" role="button" tabindex="0" aria-pressed="${k===selected}"
+          aria-label="${esc(["Step "+(i+1),stepShort[k],status].filter(Boolean).join(" · "))}" aria-controls="dl-fields">
+          <path d="M ${point(first,113)} A113 113 0 0 1 ${point(last,113)} L ${point(last,58)} A58 58 0 0 0 ${point(first,58)} Z"
+            fill="${k===selected?"#15516f":i===activeIndex&&!review.closed?"#f4d9ca":["Complete","Published"].includes(status)?"#c0dce9":"#e5eff5"}"/>
+          <text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="21" fill="${k===selected?"white":"#143f58"}">${i+1}</text></g>`;
+      }).join("");
+      const list=all.map((k,i)=>{
+        const state=describe(k,i);
+        return `<li${!review.closed&&i===activeIndex?' aria-current="step"':""}><button type="button" data-dl="stage:${esc(k)}"
+          aria-controls="dl-fields" aria-pressed="${k===selected}"><span>${i+1}</span>${esc(stepShort[k])}${state?`<small>${state}</small>`:""}</button></li>`;
+      }).join("");
+      return `<nav class="dlCycle dlChoose" aria-label="Flywheel steps"><div class="dlMap">
+        <svg viewBox="0 0 240 240" role="group" aria-label="Choose a step by number">${sectors}
+          <g aria-hidden="true" text-anchor="middle" fill="#164661"><text x="120" y="115" font-size="14">Selected</text>
+          <text x="120" y="139" font-size="21">${all.indexOf(selected)+1} of ${all.length}</text></g>
+        </svg></div><div><h3>Choose a step</h3><ol aria-label="Flywheel progress">${list}</ol></div></nav>`;
+    }
+    function earlierWheel(){
       const {review}=campaign;
-      const stagesByStep=review.sequence==="editorial"?Object.keys(campaign.steps).map(k=>[k]):[["brief"],["conversation"],["format","podcast"],["perspectives","research"],["service"],["lessons"],["next"]];
-      const labels=review.sequence==="editorial"?campaign.views.Flywheel:["Identify the question","Discuss the topic","Choose a format","Check perspectives and evidence","Consider a service or product","Record results and lessons","Choose the next question"];
+      const stagesByStep=[["brief"],["conversation"],["format","podcast"],["perspectives","research"],["service"],["lessons"],["next"]];
+      const labels=["Identify the question","Discuss the topic","Choose a format","Check perspectives and evidence","Consider a service or product","Record results and lessons","Choose the next question"];
       const current=stagesByStep.findIndex(keys=>keys.includes(review.step)),count=labels.length;
       const size=100/count;
       const arcs=labels.map((label,i)=>`<circle cx="60" cy="60" r="49" pathLength="100" fill="none"
@@ -142,6 +235,8 @@ window.SalusDiscovery = (function(){
     function workActions(key,label){
       if(!campaign.work_enabled || !row.organization || window.discoveryPreview)return "";
       return `<section class="dlWork" data-field="${esc(key)}" aria-label="${esc(label)}">
+        <div class="dlStepTools"><h4>Draft and review</h4>${button("notes","Go to my notes")}</div>
+        <p class="dlFine">ChatGPT uses the public topic and general research questions from saved notes. Your exact notes stay private.</p>
         <label for="dl-work-target">Choose the whole step or one question</label>
         <select id="dl-work-target" data-work-target aria-describedby="dl-work-kind dl-work-subject">
           <option value="step">Whole step</option>${Object.entries(campaign.steps[campaign.review.step][2]).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("")}
@@ -150,14 +245,14 @@ window.SalusDiscovery = (function(){
           <output for="dl-work-target" id="dl-work-scope" aria-live="polite" aria-atomic="true">
             <strong id="dl-work-kind">Whole step</strong><span id="dl-work-subject">${esc(label)}</span>
           </output>
-          <div class="dlLine" role="group" aria-labelledby="dl-work-kind dl-work-subject">${button("work-run:"+key,"Run with ChatGPT")}${button("work-read:"+key,"Review and approve")}<button type="button" data-dl="work-publish:step" disabled>Publish</button></div>
+          <div class="dlLine" role="group" aria-labelledby="dl-work-kind dl-work-subject">${button("work-run:"+key,"Draft with ChatGPT")}${button("work-read:"+key,"Review and approve")}<button type="button" data-dl="work-publish:step" disabled>Publish</button></div>
         </div>
         <div class="dlWorkStatus" role="status"></div></section>`;
     }
     async function workAction(b,op,key){
       const panel=b.closest(".dlWork"),source=row,review=campaign?.review;
       key=panel?.querySelector("[data-work-target]")?.value;
-      if(!panel||!key||mode!=="campaign"||!campaign.work_enabled||
+      if(!panel||!key||mode!=="campaign"||!campaign.work_enabled||selectedStep()!==review?.step||
         window.discoveryPreview||!review||review.parked||review.closed||panel.dataset.running)return;
       const out=panel.querySelector(".dlWorkStatus");
       if(dirty){out.textContent="Save your changes before using these actions.";return}
@@ -188,7 +283,7 @@ window.SalusDiscovery = (function(){
         panel.dataset.state=result.state;
         publish.textContent=result.route?.staff?"File privately":"Publish";
         publish.disabled=!(result.owner&&result.state==="approved");
-        const labels={empty:"No draft yet. Run with ChatGPT to begin.",running:"Work is in progress. Reopen review for status.",
+        const labels={empty:"No draft yet. Choose Draft with ChatGPT to begin.",running:"Work is in progress. Reopen review for status.",
           uncertain:"Check the earlier request before continuing.",draft:"Draft for review",approved:"Approved for the destinations below.",
           queued:"Queued for publication. Delivery is unverified.",filed:"Filed privately in the Flywheel.",published:"Publication verified."};
         const put=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;out.append(el);return el};
@@ -206,56 +301,390 @@ window.SalusDiscovery = (function(){
           const approve=put("button","Approve this version");approve.type="button";approve.dataset.dl="work-approve:"+key;
           put("small","");
         }
-      }catch(e){if(valid()){delete panel.dataset.version;out.textContent="This action could not be confirmed. Check the review status before trying again."}}
+       }catch(e){if(valid()){
+        delete panel.dataset.version;delete panel.dataset.state;
+        if(e.status===401)return error(e);
+        out.textContent=e.status===403?"This action is unavailable for this account or topic. You can still work on private notes.":
+          e.status===409?"The saved version changed. Reopen the Flywheel before continuing.":
+          e.status===429?"The usage limit has been reached. Keep working in your private notes.":
+          "This action could not be confirmed. Check the review status before trying again.";
+      }}
       finally{delete panel.dataset.running;panel.querySelector("select").disabled=false}
+    }
+    let production=null,runningCycle=null;
+    const meetingKey=step=>JSON.stringify([row?.organization,row?.key,campaign?.review?.turn,step]);
+    function staffKey(){return meetingKey("staff")}
+    function assignmentLabel(step){
+      const data=assignedPeople.get(staffKey());
+      if(!data)return "One person can lead and interview, or share the work.";
+      const name=key=>data.people.find(s=>s.user===data.roles[key]&&(!s.roles||s.roles.includes(key)))?.name||"Check assignment";
+      return "Work lead · "+name("lead")+(["interview","panel"].includes(step)?"   |   Interviewer · "+name(step):"");
+    }
+    function teamPanel(step){
+      if(campaign?.assignments&&!assignedPeople.has(staffKey()))assignedPeople.set(staffKey(),campaign.assignments);
+      if(!globalThis.SalusPodcastTeam?.enabled(campaign)||campaign.review.closed||campaign.review.parked||window.discoveryPreview)return "";
+      const shared=campaign.review.team_notes?.[step]||{};
+      return `<div class="dlLine dlAssignees"><span id="dl-assigned">${esc(assignmentLabel(step))}</span>${button("team:"+step,"Assign roles")}</div>
+        ${Object.keys(shared).length?`<details class="dlTeamNotes"><summary>Shared team notes</summary>${Object.entries(shared).map(([k,v])=>`<p><strong>${esc(campaign.steps[step][2][k])}</strong> ${esc(v)}</p>`).join("")}</details>`:""}`
+    }
+    function assignRoles(step){
+      if(!teamPanel(step)||mode!=="campaign"||!active()||step!==selectedStep()||busy||runningCycle)return;
+      if(dirty){note("Save your notes first.",true);return}
+      const item=row,basis=campaign.review;
+      const here=()=>active()&&mode==="campaign"&&row===item&&campaign?.review===basis;
+      globalThis.SalusPodcastTeam.assign({label:organizations.get(item.organization),title:item.content.title,
+        key:item.key,revision:item.revision,organization:item.organization,turn:basis.turn},here,data=>{
+        if(!here())return;
+        assignedPeople.set(staffKey(),data);
+        if(get("assigned"))get("assigned").textContent=assignmentLabel(step);
+        if(get("host-block"))get("host-block").innerHTML=meetingActions(step);
+      })
+    }
+    function meetingActions(step){
+      if(!["interview","panel"].includes(step)||!(campaign?.production||campaign?.planning)||!globalThis.SalusEpisode||
+         campaign.review.closed||campaign.review.parked||window.discoveryPreview)return "";
+      const team=assignedPeople.get(staffKey());
+      if(team&&team.roles[step]!==team.owner)return '<p class="dlFine">The assigned interviewer manages guests and this meeting.</p>';
+      const saved=savedGuests.get(meetingKey(step))||(campaign.meetings?.[step]?"Guest details saved. Open the meeting to check the names and replies.":"");
+      if(campaign.planning)return `<div class="dlEpisode"><div id="dl-guests" role="status">
+        <strong>${step==="panel"?"Panel guests":"Interview guest"}</strong>
+        <p class="dlFine" id="dl-picked">${esc(saved||"Review suggestions and nominate guests. This private plan cannot send invitations.")}</p></div>
+        <div class="dlLine">${button("episode:"+step,saved?"Review guests":"Find guests",true)}</div></div>`;
+      return `<div class="dlEpisode"><div id="dl-guests" role="status"><strong>${step==="panel"?"Panel guests":"Interview guest"}</strong>
+        <p class="dlFine" id="dl-picked">${esc(saved||"Find suggested guests, review the sources or add a name. Private details stay out of topic notes.")}</p></div><div class="dlLine">
+        ${button("episode:"+step,saved?"Manage podcast":"Find guests and plan podcast",true)}
+
+        ${window.SalusPodcastPractice?"":button("room:"+step,"Download recording room")}
+        </div><p class="dlFine">For remote guests, use the Teams meeting. For an in-person interview, open the recording room on this computer. Confirm everyone’s permission first.</p></div>`;
+    }
+    function meeting(action,step){
+      const who=assignedPeople.get(staffKey());
+      if((who&&who.roles[step]!==who.owner)||!meetingActions(step)||!active()||mode!=="campaign"||step!==selectedStep()||busy||runningCycle)return;
+      if(dirty){note("Save notes before planning this interview.",true);return}
+      const item=row,basis=campaign.review;
+      const here=()=>active()&&mode==="campaign"&&row===item&&campaign?.review===basis;
+      const params={key:item.key,turn:basis.turn,revision:item.revision};
+      if(action==="room"){
+        if(window.SalusPodcastPractice||campaign.planning)return;
+        const a=document.createElement("a");a.download="Salus-"+step+"-recording-room.html";
+        a.href=endpoint+"/campaign/episode/room?"+new URLSearchParams({...params,step});
+        document.body.append(a);a.click();a.remove();return;
+      }
+      globalThis.SalusEpisode.open({title:item.content.title,step,organization:organizations.get(item.organization),
+        active:here,practice:window.SalusPodcastPractice===true,perspective:spaces.get(item.organization)?.interview,
+        updated:d=>{
+          if(!here())return;
+          if(d?.status==="released"){
+            savedGuests.delete(meetingKey(step));
+            if(campaign.meetings)delete campaign.meetings[step];
+            if(get("host-block"))get("host-block").innerHTML=meetingActions(step);
+            note("Guest list archived. You can assign another interviewer.");
+            return
+          }
+          if(!d?.selected?.length)return;
+          const guests=d.selected.map(x=>x.name).join(", ");
+          const label=guests+" · "+(d.confirmed?"Everyone accepted":({selected:"Approved selection",held:"Meeting held",invited:"Invited",cancelled:"Cancelled"})[d.status]||"Check status");
+          savedGuests.set(meetingKey(step),label);
+          if(get("picked"))get("picked").textContent=label;
+          const trigger=root.querySelector('[data-dl="episode:'+step+'"]');if(trigger)trigger.textContent=campaign.planning?"Review guests":"Manage podcast"
+        },
+        request:op=>api(endpoint+"/campaign/episode",{method:"POST",cache:"no-store",
+            body:JSON.stringify({...op,...params,organization:item.organization,step})})});
+    }
+    function hasProduction(){return Boolean(campaign?.production&&production?.checkpoint)}
+    function insertSources(entry,product){
+      const source=(i,full)=>{
+        try{
+          const u=new URL(product.sources[i-1]);
+          if(u.protocol!=="https:"||u.username||u.password||!u.hostname)return;
+          const a=document.createElement("a");a.href=u.href;a.rel="noreferrer noopener";a.target="_blank";
+          a.textContent="["+i+"]"+(full?" "+u.hostname+" ↗":"");
+          a.setAttribute("aria-label","Source "+i+" · "+u.hostname+" · opens a new tab");return a;
+        }catch{}
+      };
+      const text=document.createElement("p");text.className="dlDraftText";
+      for(const part of (product.body||"").split(/(\[\d{1,3}\])/g)){
+        const match=/^\[(\d{1,3})\]$/.exec(part);
+        text.append((match&&source(Number(match[1]),false))||document.createTextNode(part));
+      }
+      entry.append(text);
+      if(product.impactOnly)return;
+      const list=document.createElement("div");list.className="dlSources";
+      for(const [i] of (product.sources||[]).entries()){
+        const link=source(i+1,true);if(link)list.append(link);
+      }
+      if(list.childNodes.length)entry.append(list);
+    }
+    const actionNames={recheck:"Researching implications of saved notes",amend:"Revising affected work",research:"Researching sources",challenge:"Checking contrary evidence",
+      compose:"Writing the draft",edit:"Editing and checking sources",release:"Checking release and delivery",
+      prepare:"Preparing interview questions",recording:"Waiting for the interview",cut:"Editing the recording",
+      themes:"Waiting for discussion themes",done:"Publication verified"};
+    function productionPanel(){
+      if(!campaign.production||window.discoveryPreview||campaign.review.closed||campaign.review.parked)return "";
+      return `<section class="dlAuto" id="dl-auto" aria-label="Produce this topic">
+        <div class="dlAutoRow"><div><strong>Produce this topic</strong>
+        <p class="dlFine">ChatGPT researches, writes and edits. You record the interviews. Only cleared work can publish to the assigned destinations.</p></div>
+        <div id="dl-auto-buttons">${button("produce:start","Start with ChatGPT",true)}</div></div>
+        <div role="status" aria-live="polite" id="dl-auto-status"></div>
+        <div id="dl-auto-results"></div></section>`;
+    }
+    function showProduction(job){
+      const box=get("auto");
+      if(!box||!job||!active())return;
+      const topic=organizations.get(row.organization),phase=actionNames[job.phase]||"";
+      const name=stepShort[job.step],finished=job.finished||[];
+      const messages={
+        idle:"Ready to check access and cost for this topic.",
+        manual:"A step already has work in progress. Open the existing draft to avoid a second copy.",
+        verifying:"The publisher is checking the delivery. You can check the result without resending anything.",
+        ready:"Continue from the last saved step.",
+        busy:"An action is already in progress. Check its result before continuing.",
+        paused:"Paused. The last completed action is saved.",
+        setup:"Setup needed. The approved production service or account is unavailable. No additional work will start.",
+        budget:"Paused at the spending limit. No further paid work will start.",
+        captions:"Review the proposed captions against the recording. Correct names and omissions before continuing.",
+        recording:personal()
+          ?(job.step==="panel"?"Record the panel discussion. Use the questions below.":"Record the personal interview. Use the questions below.")
+          :(job.step==="panel"?"Record the expert panel. Use the questions below.":"Record the single-expert interview. Use the questions below."),
+        themes:"Waiting for discussion feedback cleared for reuse. Private comments stay on the board.",
+        clearance:"The material needs verified rights, source checks or release authorization.",
+        evidence:"The available evidence is incomplete. Resolve the missing evidence before continuing.",
+        uncertain:"The last result is unconfirmed. Check the delivery record before trying anything again.",
+        changed:"The source changed. Earlier work is preserved. Reconcile it before starting again.",
+        complete:"All six steps have verified publication records."
+      };
+      const detail=job.state==="working"?phase:job.pending_updates&&job.state==="paused"?"Saved notes need a research check before work continues.":messages[job.state]||"Check the production record.";
+      get("auto-status").textContent=[topic,name,detail,finished.length+" of 6 published"].filter(Boolean).join(" · ");
+      const actions=get("auto-buttons");
+      actions.innerHTML=job.state==="idle"?button("produce:start","Start with ChatGPT",true):
+        job.state==="working"?button("produce:pause","Pause after this action"):
+        job.state==="ready"?button("produce:continue","Continue with ChatGPT",true):
+        job.state==="manual"?"":job.state==="setup"&&!job.checkpoint?button("produce:read","Check setup"):
+        ["complete","changed","busy"].includes(job.state)?button("produce:read","Check status"):
+        ["verifying","uncertain"].includes(job.state)?button("produce:verify","Check result"):
+        button("produce:resume",job.state==="captions"?"Check reviewed captions":job.state==="recording"?"Check for recording":job.state==="paused"?"Resume with ChatGPT":"Check and continue",true);
+      const results=get("auto-results");
+      results.replaceChildren();
+      for(const k of Object.keys(stepShort)){
+        const product=job.drafts?.[k];
+        if(!product)continue;
+        const entry=document.createElement("details"),caption=document.createElement("summary");
+        caption.textContent=stepShort[k]+" · "+(finished.includes(k)?"Published":k===job.step&&job.state==="recording"?"Interview guide":"Draft");
+        entry.append(caption);
+        if(job.state==="recording"&&job.step===k)entry.open=true;
+        insertSources(entry,product);
+        if(product.impact){
+          const impact=document.createElement("div");impact.className="dlImpact";
+          impact.append("How notes affected this step");insertSources(impact,{body:product.impact,sources:product.sources,impactOnly:true});
+          entry.append(impact);
+        }
+        results.append(entry);
+        const proposed=job.corrections?.[k];
+        if(proposed){
+          const box=document.createElement("details"),head=document.createElement("summary");
+          head.textContent=stepShort[k]+" · Proposed correction · Original preserved";box.append(head);
+          if(proposed.impact)insertSources(box,{body:proposed.impact,sources:proposed.sources,impactOnly:true});
+          insertSources(box,proposed);results.append(box);
+        }
+      }
+      if(hasProduction()){
+        get("wheel").innerHTML=wheel();
+        get("fields")?.querySelector(".dlWork")?.setAttribute("hidden","");
+      }
+      const fields=get("fields");
+      if(!fields)return;
+      // Show the proposal next to the question without overwriting human evidence.
+      for(const label of fields.querySelectorAll("fieldset label")){
+        label.querySelector(".dlProposed")?.remove();
+        const input=label.querySelector("textarea,input");
+        const proposed=input&&job.drafts?.[selectedStep()]?.fields?.[input.name];
+        if(!proposed)continue;
+        const display=document.createElement("small");display.className="dlProposed";
+        display.textContent=input.value===proposed?"Prepared by ChatGPT":"ChatGPT draft · "+proposed;
+        label.append(display);
+      }
+    }
+    async function produce(action){
+      const panel=get("auto"),here=row,review=campaign?.review;
+      if(!active()||mode!=="campaign"||!panel||!review||!campaign.production||window.discoveryPreview||(busy&&action!=="read"))return;
+      if(get("campaign")?.querySelector?.(".dlWork[data-running]")?.dataset?.running)return;
+      if(action==="pause"&&runningCycle){runningCycle.stop=true;get("auto-status").textContent="Pausing after this action…";return}
+      if(runningCycle)return;
+      if(dirty&&action!=="read"){note("Save your notes before starting production.",true);return}
+      const task={stop:false};runningCycle=task;
+      const before=hasProduction();
+      const stillHere=()=>active()&&row===here&&mode==="campaign"&&campaign?.review===review&&panel.isConnected;
+      const params={organization:here.organization,key:here.key,revision:here.revision,turn:review.turn};
+      const send=op=>api(endpoint+"/campaign/production",{method:"POST",cache:"no-store",
+        body:JSON.stringify({...params,action:op,checkpoint:production?.checkpoint||""})});
+      try{
+        get("auto-status").textContent="Checking this topic…";
+        get("auto-buttons").querySelectorAll("button").forEach(el=>el.disabled=true);
+        let job=await send(action);
+        if(!stillHere())return;
+        production=job;
+        if(action!=="read"&&action!=="pause"&&action!=="verify"){
+          for(let i=0;i<32&&job.state==="ready"&&stillHere()&&!dirty;i++){
+            if(task.stop){job=await send("pause");break}
+            showProduction({...job,state:"working"});
+            const old=job.checkpoint;
+            job=await send("continue");
+            if(!stillHere())return;
+            production=job;
+            if(old===job.checkpoint)break;
+          }
+        }
+        if(stillHere()){
+          production=job;
+          if(hasProduction()&&!dirty&&(!before||action!=="read")){
+            if(action!=="read"||!viewStep)viewStep=job.step;
+            draw();
+          }else showProduction(job);
+          if(active()&&mode==="campaign"&&action!=="read"&&get("auto")){
+            get("auto-status").tabIndex=-1;
+            get("auto-status").focus({preventScroll:true});
+          }
+        }
+      }catch(err){
+        if(!stillHere())return;
+        if(err.status===401||err.status===403)return error(err);
+        get("auto-status").textContent=err.status===409?"The topic changed. Reload it before continuing.":
+          "Status unconfirmed. Check the saved record before retrying.";
+        get("auto-buttons").innerHTML=button("produce:read","Check status");
+      }finally{if(runningCycle===task)runningCycle=null}
+    }
+    function influence(step){
+      const summary=production?.influence?.origins?production.influence:campaign?.influence;
+      if(!summary?.origins?.length)return "";
+      const count=summary.origins.length,lines=summary.questions||[];
+      return `<details class="dlInfluence"><summary>How ${count===1?"one saved field informs":count+" saved fields inform"} this step</summary>
+        <p>${esc(summary.aims?.[step]||"Review the evidence for this step.")}</p>
+        ${lines.length?"<ul>"+lines.map(l=>"<li>"+esc(l)+"</li>").join("")+"</ul>":""}
+        ${summary.unmatched?`<p>${summary.unmatched} field${summary.unmatched===1?" uses":"s use"} the general research question for the field. Review the specific wording privately.</p>`:""}
+        <p class="dlFine">These are questions to investigate. The private wording, contacts, permissions and counts stay out of the research request.</p>
+      </details>`;
+    }
+    function annotate(step,fields,answers){
+      if(!hasProduction()||!canPlan()||["busy","changed","uncertain","verifying","working"].includes(production.state))return "";
+      const choices=fields.filter(([key])=>!["permission","access","reviewed","reuse","comprehension_count","voluntary_count"].includes(key));
+      if(!choices.length)return "";
+      return `<details class="dlAmend"><summary>Add or revise private notes</summary>
+        <p>Save your observations under the relevant question. ChatGPT checks their implications across the six steps within the available budget. Published work stays in place.</p>
+        ${choices.map(([key,label])=>field("annotation_"+key,esc(label),answers[key]||"",420,false,true)).join("")}
+        <button class="dlPrimary" type="submit" name="operation" value="annotate">Save notes and update drafts</button>
+      </details>`;
     }
     function campaignPanel(){
       const {review,steps,options,prior}=campaign;
-      const step=review.step,answers={...review.notes[step],...(["lessons","after_action"].includes(review.step)?review.outcome_counts:{})};
-      const inputs=Object.entries(steps[step][2]).map(([key,label])=>{
-        const value=answers[key]||"";
-        if(["comprehension_count","voluntary_count"].includes(key))return field(key,label,value,24);
-        if(!options[key])return field(key,label,value,420,false,true);
+      const step=selectedStep(),list=Object.keys(steps),pos=list.indexOf(step),activeStep=review.step===step;
+      const earlier=pos<list.indexOf(review.step),editorial=review.sequence==="editorial";
+      const automatic=hasProduction(),proposal=automatic?production.drafts?.[step]?.fields:{};
+      const readonly=review.closed||!!review.parked||automatic||(!activeStep&&!canPlan());
+      const answers={...review.notes[step],...(["lessons","after_action"].includes(step)?review.outcome_counts:{})};
+      const fields=Object.entries(steps[step][2]);
+      const inputs=fields.map(([key,label])=>{
+        const value=answers[key]||proposal?.[key]||"";
+        if(["comprehension_count","voluntary_count"].includes(key))return field(key,esc(label)+" (optional)",value,24);
+        if(!personal()&&meetingActions(step)&&["expert","experts"].includes(key))label=step==="panel"?"Perspectives needed · no names":"Expertise needed · no names";
+        if(!options[key])return field(key,esc(label),value,420,false,true);
         const choices=options[key].map(o=>`<option${o===value?" selected":""}>${esc(o)}</option>`).join("");
-        return `<label>${esc(label)}<select name="${key}"><option value="">Select an option</option>${choices}</select></label>`;
+        const locked=!activeStep&&key==="reviewed";
+        return `<label>${esc(label)}<select name="${esc(key)}"${locked?" disabled":""}><option value="">Select an option</option>${choices}</select></label>${locked?"<small>Confirm rights and accessibility when this is the current step.</small>":""}`;
       }).join("");
-      const action=(op,text,primary=false)=>`<button type="submit" name="operation" value="${op}" class="${primary?"dlPrimary":""}">${text}</button>`;
-      const controls=review.closed?`<p>Turn complete. The next question is saved for separate consideration.</p>${action("new_turn","Start next campaign review")}`
-        :review.parked?`<p>Parked · ${esc(review.parked)}</p>${action("resume","Resume this review")}`
-        :`<fieldset><legend>${esc(stageName[step])}</legend>
-          ${["conversation","next"].includes(step)?"<p>Give evidence for all five reasons. Park the topic if any reason is missing.</p>":""}
+      const action=(op,text,primary=false)=>`<button type="submit" name="operation" value="${op}" class="${primary?"dlPrimary":""}">${esc(text)}</button>`;
+      const recorded=review.closed?`<p>Review complete. The saved record stays unchanged.</p>${action("new_turn","Start next review") }`:
+        review.parked?`<p>Paused · ${esc(review.parked)}</p>${action("resume","Resume review")}`:"";
+      const backToCurrent=automatic||activeStep?"":button("stage:"+review.step,"Return to "+(stepShort[review.step]||stageName[review.step]));
+      const what=automatic?"Generated fields appear here. Private notes stay separate. Verified records supply rights and outcomes.":activeStep?"":readonly?"View saved notes here.":earlier?
+        "Saving a correction reopens this step. Check this and later steps again. Their notes stay available.":
+        "You can save notes here now. Finish the current step before moving ahead.";
+      const advanceText=["next","after_action"].includes(step)?"Finish review":editorial?"Continue to "+stepShort[list[pos+1]]:"Advance review";
+      const privacy=`<p class="dlFine">Your private notes inform research across this topic. Use no personal details. Saving starts a version. Work already published stays in place.</p>`;
+      const notes=`<fieldset${readonly?" disabled":""}><legend>${automatic?"Step details":readonly?"Saved notes":"Your notes"}</legend>
+          ${readonly?"":privacy}
+          ${["conversation","next"].includes(step)?"<p>Give evidence for all five reasons. Pause the topic if any reason is missing.</p>":""}
           ${step==="format"?"<p>A podcast uses the single deeper treatment. You can also choose no deep dive.</p>":""}
-          ${["lessons","after_action"].includes(step)?"<p>For the optional counts, enter a numerator / denominator or Unmeasured. Use only totals supplied for review. Keep responses and identities out of the Flywheel.</p>":""}
-          ${campaign.work_enabled?'<p class="dlFine">'+esc(organizations.get(row.organization))+' · ChatGPT uses the public topic. Your private notes stay here. Only a reviewed step can go to the library.</p>':""}
-          ${workActions("step",stageName[step])}${inputs}</fieldset><div class="dlLine">${action("save","Save progress")}${action("advance",["next","after_action"].includes(step)?"Complete this turn":"Advance review",true)}</div>
-          <details><summary>Park this topic</summary>${field("parkReason","Reason for pausing", "",260)}${action("park","Save and park")}</details>`;
+          ${["lessons","after_action"].includes(step)?"<p>Enter optional counts as a fraction or Unmeasured. Use totals only.</p>":""}
+          ${inputs}
+          ${readonly?"":`<div class="dlLine dlSave">${activeStep?action("save","Save notes")+action("advance",advanceText,true):
+            earlier?action("revise","Save and reopen this step",true):action("prepare","Save notes for later",true)}</div>`}
+        </fieldset>`;
+      const controls=`<section id="dl-fields" aria-labelledby="dl-stage-title">
+        <div class="dlStepMeta">${editorial?"Step "+(pos+1)+" of "+list.length+" · ":""}${automatic?production.finished.includes(step)?"Published":production.step===step?"Current step":"Upcoming":review.closed?"Complete":review.parked?"Paused":activeStep?"Current step":earlier?"Earlier step":"Planning ahead"}</div>
+        <h3 id="dl-stage-title" tabindex="-1">${esc(stepShort[step]||stageName[step])}</h3>
+        ${stepGoal[step]?`<p class="dlGoal">${esc(stepGoal[step])}</p>`:""}
+        ${teamPanel(step)}
+        <div id="dl-host-block">${meetingActions(step)}</div>
+        ${influence(step)}
+        ${automatic?annotate(step,fields,answers):''}
+        ${what?`<div class="dlHint">${esc(what)} ${backToCurrent}</div>`:""}${recorded}
+        ${activeStep&&!readonly?workActions("step",stageName[step]):""}
+        ${notes}
+        ${activeStep&&!readonly?`<details><summary>Pause this topic</summary>${field("parkReason","Reason for pausing", "",260)}${action("park","Save and park")}</details>`:""}
+        ${editorial?button("wheel","Back to steps"):""}
+      </section>`;
       return `<form id="dl-campaign" class="dlCampaign">
-        <div class="dlLine"><small>${esc(organizations.get(row.organization)||"Unassigned")} · Turn ${review.turn} · ${row.revision?"Revision "+row.revision:"Original topic"}</small>${button("cancel","Back to topic")}</div>
+        <div class="dlLine dlBread">${button("cancel","Back to topic")}<small>${esc(organizations.get(row.organization)||"Unassigned")} · Flywheel · Review ${review.turn} · ${row.revision?"Version "+row.revision:"Original topic"}</small>
+          ${automatic?"":button("topic-edit","Edit topic and resources")}</div>
         <h2 id="dl-title" tabindex="-1">${esc(row.content.title)}</h2>
-        <p>${esc(review.question||"Campaign Flywheel")}</p>
+        ${review.question&&review.question!==row.content.title?`<p class="dlFocus">${esc(review.question)}</p>`:""}
+        ${productionPanel()}
         <div id="dl-wheel">${wheel()}</div>
-        <p class="dlFine">Keep personal details out of this review. Saving progress does not publish your work.</p>
-        ${controls}${privateNotes(review,"Saved evidence for this turn")}
-        ${prior.map(r=>privateNotes(r.review,"Earlier turn · revision "+r.revision)).join("")}
+        <div class="dlHint" id="dl-switch" role="alert" hidden><span></span>
+          ${button("stay","Keep editing")}${button("drop","Discard and switch")}</div>
+        ${controls}${privateNotes(review,"All saved notes for this review")}
+        ${prior.map(r=>privateNotes(r.review,"Previous review · version "+r.revision)).join("")}
       </form>`;
     }
-    async function openCampaign(message=""){
+    async function openCampaign(message="",requested="",start=false){
       if(!campaignEnabled||mode!=="read"||dirty||!row||row.status==="archived")return;
       const selected=row;
       const result=await currentRead(endpoint+"/campaign?key="+encodeURIComponent(selected.key)+"&revision="+selected.revision);
       if(!result||!active()||row!==selected||mode!=="read"||dirty)return;
-      campaign=result;mode="campaign";dirty=false;
+      production=null;campaign=result;mode="campaign";dirty=false;topicReturn="";switchPending="";
+      stepLabels();
+      assignedPeople.delete(staffKey());
+      if(!window.SalusPodcastPractice)for(const k of ["interview","panel"])savedGuests.delete(meetingKey(k));
+      viewStep=result.review.sequence==="editorial"&&Object.hasOwn(result.steps,requested)?requested:result.review.step;
       draw(message,true);
+      if(result.production&&get("auto"))await produce(start?"start":"read");
     }
     async function submitCampaign(e){
       e.preventDefault();
       if(!campaignEnabled||mode!=="campaign"||!e.submitter||!active()||busy)return;
+      if(runningCycle){note("Pause production or wait for this action to finish before saving notes.",true);return}
       const operation=e.submitter.value,form=new FormData(e.target),reason=(form.get("parkReason")||"").trim();
-      const step=campaign.review.step,fields={};
+      const step=selectedStep(),fields={},order=Object.keys(campaign.steps);
+      if(get("campaign")!==e.target||get("campaign").querySelector?.(".dlWork[data-running]")?.dataset?.running)return;
+      if(operation==="annotate"){
+        if(!hasProduction()||!canPlan()||["busy","changed","uncertain","verifying","working"].includes(production.state))return;
+        for(const key of Object.keys(campaign.steps[step][2])){
+          const id="annotation_"+key;
+          if(!form.has(id))continue;
+          const value=form.get(id).trim();
+          if(value!==(campaign.review.notes[step]?.[key]||""))fields[key]=value;
+        }
+        if(!Object.keys(fields).length){note("Change a note before saving.",true);return}
+        const next=row.revision+1,topic=row.key;
+        await save("campaign",{campaign:{operation,step,fields,reason:"",checkpoint:production.checkpoint}});
+        if(active()&&row?.key===topic&&row.revision===next&&mode==="campaign"&&!dirty&&
+           hasProduction()&&production.state==="paused")await produce("resume");
+        return;
+      }
+      if(step!==campaign.review.step){
+        const earlier=order.indexOf(step)<order.indexOf(campaign.review.step);
+        if(!canPlan()||operation!==(earlier?"revise":"prepare"))return;
+        if(earlier&&!confirm("Reopen this step and review the later steps again? Your saved notes will remain."))return;
+      }
+      if(get("campaign").querySelector?.(".dlWork[data-version]")?.dataset?.version&&
+          !confirm("Saving starts a new version. Any draft or approval belongs to the previous version. Continue?"))return;
       if(operation==="park"&&!reason){note("Give a reason for parking the topic.",true);return}
       if(operation!=="park"&&reason){note("Clear the reason or choose Save and park.",true);return}
       if(!["resume","new_turn"].includes(operation)){
-        for(const key of Object.keys(campaign.steps[step][2]))fields[key]=form.get(key).trim();
+        for(const key of Object.keys(campaign.steps[step][2])){
+          if(key==="reviewed"&&step!==campaign.review.step){fields[key]="";continue}
+          fields[key]=form.get(key).trim();
+        }
       }
       await save("campaign",{campaign:{operation,step,fields,reason}});
     }
@@ -538,6 +967,13 @@ let declineWindow;
         <div id="dl-list">${cards()}</div></div><section class="dlDetail">${mode==="edit"?editor():mode==="history"?`<div class="dlHistory"><h2 id="dl-title" tabindex="-1">Version history</h2>${button("cancel","Back to topic")} ${history.map((r,i)=>`<details><summary>${r.revision?"Version "+r.revision+" · "+fmt(r.recorded_at):"Original Wix reference"} · ${labels[r.status]}</summary>${i?button("restore:"+r.revision,"Restore as a draft"):""}${read(r,true).replace('id="dl-title"','')}</details>`).join("")}</div>`:read(row)}</section></div></div>`;
       if(mode==="campaign"){
         root.querySelector(".dlDetail").innerHTML=campaignPanel();
+        if(production&&get("auto"))showProduction(production);
+        const nav=get("wheel");
+        if(nav)nav.onkeydown=e=>{
+          if(e.target.tagName.toLowerCase()==="g"&&["Enter"," "].includes(e.key)){
+            e.preventDefault();if(!e.repeat)act(e);
+          }
+        };
         get("campaign").oninput=e=>{if(!e?.target?.closest?.(".dlWork"))dirty=true};
         const target=get("campaign").querySelector?.("[data-work-target]");
         if(target)target.onchange=()=>{
@@ -551,7 +987,7 @@ let declineWindow;
         };
         get("campaign").onsubmit=submitCampaign;
       }else campaign=null;
-      if(campaignEnabled && row && ["read","campaign"].includes(mode) && !window.discoveryPreview){
+      if(campaignEnabled && row && !row.planning && ["read","campaign"].includes(mode) && !window.discoveryPreview){
         const selectedRow=row;
         window.SalusConnectedReview?.(root.querySelector(".dlDetail"),row,
           ()=>active()&&row===selectedRow&&!busy&&!dirty,fmt,mode==="campaign"?"Flywheel":"Discovery Library");
@@ -565,12 +1001,17 @@ let declineWindow;
       }
       root.querySelector(".dlDesk").onclick=act;
       boardPanel();
-      if(focus&&get("title")){get("title").focus({preventScroll:true});if(innerWidth<800)get("title").scrollIntoView({block:"start"})}
+      if(focus&&get("title")){
+        get("title").focus({preventScroll:true});
+        if(mode==="campaign")(message&&get("msg")||get("campaign")?.parentElement)?.scrollIntoView?.({block:"start"});
+        if(topicReturn||innerWidth<800&&mode!=="campaign")get("title").scrollIntoView?.({block:"start"});
+      }
     }
     function clearChecks(){root.querySelectorAll(".dlChecks input").forEach(x=>x.checked=false)}
     async function refresh(key,message,keepCampaign=false){
       const result=await currentRead(endpoint);
       if(!result||!active()||dirty)return;
+      updateChannels(result);
       rows=result.topics;
       // Old servers and disabled deployments omit the capability.
       campaignEnabled=result.campaign_enabled===true;
@@ -579,7 +1020,7 @@ let declineWindow;
       if(key&&!scoped().some(t=>t.key===key)&&rows.some(t=>t.key===key))org="all";
       row=scoped().find(r=>r.key===key)||scoped()[0];
       mode="read";dirty=false;newIdea=false;history=[];
-      if(campaignEnabled&&keepCampaign&&row?.key===key)return openCampaign(message);
+      if(campaignEnabled&&keepCampaign&&row?.key===key)return openCampaign(message,typeof keepCampaign==="string"?keepCampaign:"");
       draw(message,!!key);
       startBoards();
     }
@@ -595,7 +1036,11 @@ let declineWindow;
         saved=result;
         filter="";query="";dirty=false;
         const receipt=action==="campaign"?"Private review saved":labels[result.status]+" saved";
-        await refresh(result.key,receipt+" · Version "+result.revision+". Wix is unchanged.",action==="campaign");
+        const after=action==="campaign"?(["prepare","annotate"].includes(extra.campaign.operation)?extra.campaign.step:true):
+          action==="save"&&(topicReturn||extra.workspace)?true:false;
+        if(extra.workspace)org=extra.workspace;
+        topicReturn="";
+        await refresh(result.key,receipt+" · Version "+result.revision+". Wix is unchanged.",after);
       }catch(e){
         if(!saved||!active()||[401,403].includes(e.status))error(e);
         else{
@@ -611,11 +1056,17 @@ let declineWindow;
       const content=Object.fromEntries(["title","category","summary","question"].map(k=>[k,f.get(k).trim()]));
       for(const k of ["rights","accessible","privacy"])content[k]=f.has(k);
       content.resources=[...e.target.querySelectorAll("#dl-media fieldset")].map(el=>Object.fromEntries(["kind","label","url","description"].map(k=>[k,el.querySelector(`[name="${k}"]`).value.trim()])));
-      await save(newIdea?"suggestion":"save",{content});
+      const workspace=f.get("workspace");
+      if(!row&&!newIdea&&planningChannels.has(workspace))await save("save",{content,workspace});
+      else await save(newIdea?"suggestion":"save",{content});
     }
     async function act(e){
       const b=e.target.closest("[data-dl]");if(!b||busy||deciding||!active())return;
       const [a,k]=b.dataset.dl.split(":");
+      if(a==="produce")return produce(k);
+      if(a==="team")return assignRoles(k);
+      if(a==="episode"||a==="room")return meeting(a,k);
+      if(runningCycle){note("Pause production or wait for this action to finish.",true);return}
       if(a.startsWith("work-"))return workAction(b,a.slice(5),k);
       if(["up","down","remove","add"].includes(a)){
         const fs=b.closest("fieldset");
@@ -625,9 +1076,50 @@ let declineWindow;
         if(a==="remove")fs.remove();
         clearChecks();dirty=true;return;
       }
+      if(mode==="campaign"){
+        if(get("campaign").querySelector?.(".dlWork[data-running]")?.dataset?.running){
+          note("Wait for the draft status before leaving this step.",true);return;
+        }
+        if(a==="notes"){
+          get("fields")?.querySelector?.("fieldset :is(input,select,textarea):enabled")?.focus?.();return;
+        }
+        if(a==="wheel"){
+          get("wheel")?.querySelector?.('li [aria-pressed="true"]')?.focus?.();
+          get("wheel")?.scrollIntoView?.({block:"nearest"});return;
+        }
+        if(a==="stage"){
+          if(campaign.review.sequence!=="editorial"||!Object.hasOwn(campaign.steps,k))return;
+          if(k!==selectedStep()){
+            if(dirty){
+              const banner=get("switch");
+              switchPending=k;
+              banner.querySelector("span").textContent="Unsaved notes here. Save them before opening "+stepShort[k]+", or discard the edits.";
+              banner.hidden=false;
+              banner.querySelector("button").focus();return;
+            }
+            ++intent;viewStep=k;draw();
+          }
+          get("stage-title")?.focus?.({preventScroll:true});
+          get("fields")?.scrollIntoView?.({block:"start"});return;
+        }
+        if(a==="stay"||a==="drop"){
+          const pending=switchPending;switchPending="";
+          if(!pending||!Object.hasOwn(campaign.steps,pending))return;
+          if(a==="drop"){++intent;dirty=false;viewStep=pending;draw()}
+          else get("switch").hidden=true;
+          get("stage-title")?.focus?.();return;
+        }
+      }
       if(dirty&&!confirm("Discard unsaved edits?"))return;
       ++intent;dirty=false;
+      const back=topicReturn;topicReturn="";switchPending="";
+      if(a==="topic-edit"&&mode==="campaign"){
+        topicReturn=selectedStep();mode="edit";newIdea=false;draw("",true);return;
+      }
       try{
+        if(a==="cancel"&&mode==="edit"&&back){
+          mode="read";draw();return await openCampaign("",back);
+        }
         if(a==="org"&&organizations.has(k)){
           if(deciding||declineWindow?.open)return;
           if(k!==org&&boardEnabled&&k!=="salus"&&k!=="all")stopBoards();
@@ -639,6 +1131,7 @@ let declineWindow;
           return;
         }
         if(a==="reload")return await refresh(row?.key,"Library refreshed.");
+        if(a==="topic-start"&&row?.production)return await openCampaign("","",true);
         if(a==="campaign")return await openCampaign();
         if(a==="pick"){row=scoped().find(r=>r.key===k);mode="read"}
         else if(["edit","new","suggest"].includes(a)){if(a!=="edit")row=null;newIdea=a==="suggest";mode="edit"}

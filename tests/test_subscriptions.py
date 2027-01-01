@@ -125,9 +125,18 @@ class SubscriptionTests(TestCase):
         html = "link(bar,'Request access to all topics','/group/discovery-library-all-topics/about')\nfunction show(){}"
         self.assertEqual(library_button(html, {}), html)
         page = library_button(html, {"Salus":self.entry})
-        self.assertIn("Access & email preferences", page)
+        self.assertIn("name+' email preferences'", page)
+        self.assertEqual(page.count("Request access to all topics"), 1)
+        self.assertIn("setAccess(org.selectedIndex?org.value:'')", page)
+        self.assertNotIn("accessLink.hidden", page)
+        with self.assertRaises(ValueError):
+            library_button(page, {"Salus":self.entry})
+        with self.assertRaises(ValueError):
+            library_button(html, {"HFTP":self.entry+"/", "Salus":self.entry})
         self.assertIn(self.entry, page)
-        self.assertIn("setAccess(org.selectedIndex?", page)
+        self.assertIn("Choose an organization to manage its email updates.", page)
+        with self.assertRaises(ValueError):
+            library_button(html, {"Salus":None})
         for cfg in [{"Salus":self.entry+"?token=example"}, {"Salus":self.entry,"HFTP":self.entry}]:
             with self.assertRaises(ValueError):
                 library_button(html, cfg)
