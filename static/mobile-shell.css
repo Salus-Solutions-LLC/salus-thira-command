@@ -3,7 +3,10 @@
  * Loaded after feature styles so every SalCAPA workspace receives the same
  * phone navigation, touch sizing, safe-area spacing, and overflow behavior.
  */
+.sidebar .mobile-nav-close[hidden] { display: none !important; }
+
 .mobile-nav-toggle,
+.mobile-nav-close,
 .mobile-nav-backdrop {
   display: none;
 }
@@ -43,6 +46,34 @@
 
   body.mobile-nav-open .sidebar {
     transform: translateX(0);
+  }
+
+  body.mobile-nav-open .sidebar .brand {
+    padding-inline-end: 52px;
+  }
+
+  body.mobile-nav-open .sidebar .mobile-nav-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset-block-start: calc(12px + env(safe-area-inset-top));
+    inset-inline-end: 14px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    color: #174e74;
+    background: #fff;
+    border: 1px solid #91abba;
+    border-radius: 5px;
+    font: 400 26px/1 system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  .sidebar .mobile-nav-close:focus-visible {
+    outline: 2px solid #174e74;
+    outline-offset: 2px;
   }
 
   .mobile-nav-backdrop {

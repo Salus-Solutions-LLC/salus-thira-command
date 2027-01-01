@@ -1,32 +1,37 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 31 December 2026 22:54 CST
+last_verified_at: 01 January 2027 01:54 CST
 environment: azure_development_demonstration
-deployed_release: v3.337
-deployed_commit: 9c8fc9bc39201886711383ca99b8d201771be4e2
-image_digest: sha256:06fd0566d17f9e1c92cfb500469936646503786769dddddee520a0a00105a72d
-deployed_at: 30 December 2026 19:20 CST
-deployment_workflow_run: 52877267790
+deployed_release: v3.338
+deployed_commit: bd41e13f2e03b73909737afe22146340ff9f1a09
+image_digest: sha256:5250d73b9b5c88094fd5cd569d10eb1bc677a381fb2feea015cbcd4ad681992c
+deployed_at: 01 January 2027 01:20 CST
+deployment_workflow_run: 53105710149
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.337
-current_stable_commit: 9c8fc9bc39201886711383ca99b8d201771be4e2
-promotion_candidate: v3.337
-promotion_candidate_image_commit: 9c8fc9bc39201886711383ca99b8d201771be4e2
-promotion_candidate_image_digest: sha256:06fd0566d17f9e1c92cfb500469936646503786769dddddee520a0a00105a72d
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:06fd0566d17f9e1c92cfb500469936646503786769dddddee520a0a00105a72d
-promotion_candidate_image_published_at: 30 December 2026 18:56 CST
-promotion_candidate_image_workflow_run: 52874119396
+current_stable_release: v3.338
+current_stable_commit: bd41e13f2e03b73909737afe22146340ff9f1a09
+promotion_candidate: v3.338
+promotion_candidate_image_commit: bd41e13f2e03b73909737afe22146340ff9f1a09
+promotion_candidate_image_digest: sha256:5250d73b9b5c88094fd5cd569d10eb1bc677a381fb2feea015cbcd4ad681992c
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:5250d73b9b5c88094fd5cd569d10eb1bc677a381fb2feea015cbcd4ad681992c
+promotion_candidate_image_published_at: 01 January 2027 01:00 CST
+promotion_candidate_image_workflow_run: 53103622774
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.336
+rollback_baseline: v3.337
 genuine_blocker: independent_reuse_and_critical_journey_acceptance_pending
 ---
 
-
 # SalCAPA development demonstration continuity
+
+## 01 January 2027 UTC | Public entry verification
+
+The web application serves v3.338 after #1921. Readiness, authentication settings and all 18 selected public files matched the release. Across three browsers, 33 public cases covered the sign-in page, Protection Advisor and service directory. Four WebKit cases tested links with direct focus because that test browser skipped links when tabbing. Chrome and Firefox covered keyboard traversal.
+
+A signed-in Protected Member journey and an eligible purchase remain separate checks. Preserve v3.337 for rollback from v3.338. Keep the worker, data, permissions and payment settings unchanged.
 
 ## 01 January 2027 UTC | Visitor release recovery check
 

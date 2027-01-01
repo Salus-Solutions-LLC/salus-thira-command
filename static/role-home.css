@@ -252,3 +252,45 @@
     .signin-panel .signin-return {color:LinkText;}
   }
 }
+
+@media screen {
+  body[data-shell] #nav > button + .nav-divider { margin-top:16px; }
+  body[data-shell] .topbar #assessment-select {
+    text-overflow:ellipsis;
+    max-width:min(42vw,460px);
+    min-height:44px;
+  }
+  body[data-shell] .topbar #guidance-trigger,
+  body[data-shell] .topbar #logout-btn,
+  body[data-shell] .topbar #work-contact-launch {
+    min-height:44px;
+    margin:0;
+    border-radius:6px;
+    border:1px solid #91abba;
+    background:#fff;
+    color:#174e74;
+    padding:8px 12px;
+    font-size:14px;
+    font-weight:600;
+  }
+  body[data-shell] .topbar :is(#guidance-trigger,#logout-btn,#work-contact-launch):hover {
+    background:#eef5f8;
+    color:#103954;
+  }
+  body[data-shell] .topbar .workflow-help summary {
+    display:list-item;
+    min-height:44px;
+    padding-block:12px;
+    text-decoration:none;
+  }
+  @media (max-width:760px) {
+    body[data-shell] .topbar .mobile-nav-toggle { order:-3; }
+    body[data-shell] .topbar .workflow-help:not([open]) { width:auto; margin-inline:auto; }
+    body[data-shell] .topbar .identity-box:has(#logout-btn) { display:contents; }
+    body[data-shell] .topbar #assessment-select { flex:1 0 100%; width:100%; max-width:100%; }
+    body[data-shell] .topbar :is(#logout-btn,#work-contact-launch) { flex:1 1 100px; }
+    body[data-shell] .topbar :is(#guidance-trigger,#logout-btn,#work-contact-launch) { padding-inline:8px; }
+    body[data-shell] .topbar .mobile-nav-toggle { border-radius:6px; }
+    body[data-shell] .topbar .workflow-help[open] { order:-1; }
+  }
+}

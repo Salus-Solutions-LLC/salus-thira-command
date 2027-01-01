@@ -48,7 +48,7 @@ window.SalusHome = (() => {
         ['Research and evidence',['material_review','salintel_domains',
           'personnel_assessments','facility_assessments','mission_map']],
         ['Operations and plans',['salops_preparedness','salops_plan_assembly','analytical_actions']],
-        ['Administration',['security','discovery',...(role==='System Administrator'?['public_feeds','quality']:[]),'knowledge_status','demo_environments']]
+        ['Administration',['security','discovery',...(role==='System Administrator'?['programs','public_feeds','quality']:[]),'knowledge_status','demo_environments']]
       ]
     };
   }
@@ -91,7 +91,7 @@ window.SalusHome = (() => {
       const copy = make('span','nav-copy',label);
       copy.append(make('span','nav-hint',hint));
       b.replaceChildren(number, copy);
-      b.setAttribute('aria-label',label + '. ' + hint);
+      // Let the visible step and its hint provide the accessible name.
       item.append(b);
       primary.append(item);
     }

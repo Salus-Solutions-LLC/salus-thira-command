@@ -91,7 +91,7 @@ register_programs(core)
 register_feeds(core)
 register_analytical_actions(core.app, core.__dict__)
 
-SALCAPA_RELEASE_VERSION = "3.338"
+SALCAPA_RELEASE_VERSION = "3.339"
 core.app.state.salcapa_release_version = SALCAPA_RELEASE_VERSION
 
 _base_production_readiness = core.production_readiness

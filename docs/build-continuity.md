@@ -1,34 +1,39 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 31 December 2026 22:54 CST
-current_frozen_release: v3.337
-current_frozen_commit: 9c8fc9bc39201886711383ca99b8d201771be4e2
+last_verified_at: 01 January 2027 01:54 CST
+current_frozen_release: v3.338
+current_frozen_commit: bd41e13f2e03b73909737afe22146340ff9f1a09
 active_development_branch: development/salcapa-platform
-current_development_head: 38efb18693391e24699c1bb6665d6aaef270b1e6
+current_development_head: 8a2262f41268b4cc36e2ee92806faa3d4fc16941
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3338_public_entry_and_protection_advisor
-last_completed_increment: v3337_flywheel_scope_and_screen_links
-candidate_release: v3.338
-validation_pr: 1916
-validation_branch: candidate/visitor-entry-01jan
-validation_base: release/v3.337
-validation_head: 8b7e6a4c3f24432a46c1a9e1f5c780354f5dc3a8
-validation_gate_state: full_validation
-failed_workflows: initial_ci_and_package_rollout
-first_root_failing_gate: observation_channel_expiry_fixture
-root_cause: fixed_2026_dates_in_channel_and_risk_review_tests
-repair_head: 37341fc4fc96631d51b8f5f2149290cd1a6d441d
-repair_summary: use_governed_relative_dates_and_confirm_expired_inputs_are_rejected
+active_increment: v3339_workspace_navigation
+last_completed_increment: v3338_public_entry_and_protection_advisor
+candidate_release: v3.339
+validation_pr: pending
+validation_branch: candidate/workspace-navigation-01jan
+validation_base: release/v3.338
+validation_head: pending
+validation_gate_state: preflight
+failed_workflows: none
+first_root_failing_gate: none
+root_cause: none
+repair_head: none
+repair_summary: none
 genuine_blockers: release_checks_and_independent_live_verification_pending
-next_authorized_step: verify_the_full_comparison_and_keep_the_previous_release_unchanged
-deployed_demo_release: v3.337
-deployed_demo_state: v3337_web_serving_member_journey_pending
+next_authorized_step: verify_the_complete_comparison_and_leave_the_previous_release_unchanged
+deployed_demo_release: v3.338
+deployed_demo_state: v3338_web_serving_member_journey_pending
 ---
 
-
 # SalCAPA build continuity
+
+## 01 January 2027 UTC | Workspace navigation
+
+Use the navigation changes reviewed in #1923 on the preserved v3.338 baseline. The menu must retain focus on small screens, return it when closed and remain usable after resizing. Page help and the full guide have separate labels. The administrative program link uses the existing role and clearance checks.
+
+Run the full comparison, including migration and database recovery, before freezing the exact revision. Close the comparison without merging into v3.338. Verify the web application and the previous release before switching traffic. The update grants no additional permissions.
 
 ## 01 January 2027 UTC | Check the same revision before release
 
