@@ -1,0 +1,9 @@
+{
+  "slug": "all-products",
+  "description": "Explore security services, investigations, training and emergency management. Review the Level 1A assessment or request a specific service from Salus.",
+  "preferred": {
+    "title": "Salus Solutions | Find a Service or Request an Assessment",
+    "canonical": "https://www.salus.solutions/category-page",
+    "robots": "noindex"
+  }
+}
