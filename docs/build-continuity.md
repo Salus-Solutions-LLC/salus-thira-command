@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 31 December 2026 22:27 CST
+last_verified_at: 31 December 2026 22:54 CST
 current_frozen_release: v3.337
 current_frozen_commit: 9c8fc9bc39201886711383ca99b8d201771be4e2
 active_development_branch: development/salcapa-platform
@@ -14,8 +14,8 @@ candidate_release: v3.338
 validation_pr: 1916
 validation_branch: candidate/visitor-entry-01jan
 validation_base: release/v3.337
-validation_head: 37341fc4fc96631d51b8f5f2149290cd1a6d441d
-validation_gate_state: repair_validation_pending
+validation_head: 8b7e6a4c3f24432a46c1a9e1f5c780354f5dc3a8
+validation_gate_state: full_validation
 failed_workflows: initial_ci_and_package_rollout
 first_root_failing_gate: observation_channel_expiry_fixture
 root_cause: fixed_2026_dates_in_channel_and_risk_review_tests
@@ -29,6 +29,12 @@ deployed_demo_state: v3337_web_serving_member_journey_pending
 
 
 # SalCAPA build continuity
+
+## 01 January 2027 UTC | Check the same revision before release
+
+The year-end correction passed 50 jobs in 21 workflows in comparison #1916. The three migration and recovery jobs ran on the preceding application changes. The corrected comparison did not trigger them. Require a passing migration and recovery run on the final comparison revision before creating the new release branch. Retain the previously tested rollback. Do not merge into the previous release.
+
+The governed change in #1915 passed all 18 post-merge jobs. The Windows document job finished successfully after a timeout during the first installation. No approval, access boundary or test was removed.
 
 ## 01 January 2027 UTC | Visitor navigation and readiness review
 

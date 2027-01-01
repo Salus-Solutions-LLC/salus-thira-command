@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 31 December 2026 22:16 CST
+last_verified_at: 31 December 2026 22:54 CST
 environment: azure_development_demonstration
 deployed_release: v3.337
 deployed_commit: 9c8fc9bc39201886711383ca99b8d201771be4e2
@@ -27,6 +27,12 @@ genuine_blocker: independent_reuse_and_critical_journey_acceptance_pending
 
 
 # SalCAPA development demonstration continuity
+
+## 01 January 2027 UTC | Visitor release recovery check
+
+At 04:47 UTC, the live public application reported v3.337 and passed readiness and access configuration checks. All 16 selected public files matched the preserved release. Keep v3.337 available as the rollback for the next web change. Leave the worker and account settings unchanged.
+
+The candidate passed a separate recovery rehearsal with fictional data, including restoration, report integrity, rollback and organization separation. Twenty-five offline checks tested both valid versions and rejection of stale files, altered consent, failed readiness and changed access settings. Require all migration and recovery checks on the final comparison revision. No new deployment, customer transaction or end-to-end acceptance is recorded here.
 
 ## 29 December 2026 | Serving release and recovery
 
