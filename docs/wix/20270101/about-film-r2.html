@@ -1,0 +1,191 @@
+<script>
+(() => {
+  'use strict'
+  if (!['www.salus.solutions','salus.solutions'].includes(location.hostname)) return
+  const lines = [[1.6,"[Soft instrumental music]\nMan: Who is Salus Solutions?"],[4.1,"Woman: Today, you are facing one of"],[6.4,"the most challenging environments\nin history,"],[9,"where desperation, hate and violence"],[11.8,"is our chosen future."],[13.6,"You need more than guards,\ngates and security alarms."],[17.3,"You need a team that's been operating\nfor decades"],[20.5,"in the highest and most complex\nrisk environments."],[24.5,"Salus Solutions brings together teams"],[26.7,"of former executives, planners,\noperators"],[30,"and counterintelligence officers\nfrom the CIA,"],[33,"Special Forces, Department of State,"],[35.7,"Secret Service, federal marshals\nand air marshals,"],[39.1,"FBI, DHS, fugitive hunters"],[43,"and foreign services and intelligence\nagencies from around the world."],[47.9,"Combining decades of success\ninto a single capability,"],[52,"we manage those real-world events\nthat others have only read about,"],[56.5,"from high-profile international\noperations"],[59.1,"to critical infrastructure\nacross the globe."],[62.1,"With over 40 years of expertise,"],[64.6,"our team understands that\nin dynamic threat environments,"],[68.6,"yesterday's intelligence\nand operation plans will fail you."],[72.1,"You need adaptive, highly intelligent,"],[75.3,"experienced and empowered professionals"],[78.2,"who can make critical decisions\nin real time"],[81,"to keep you and your assets safe."],[83.7,"Security isn't just a physical function."],[86.5,"It's enterprise risk management."],[89,"And that's exactly how we approach\nevery mission."],[92.2,"From threat assessment\nand crisis communications,"],[95.3,"to executive and force protection,"],[97.7,"logistics, and crisis response\nand stabilization."],[102,"We navigate geopolitical instability"],[104,"and large-scale, complex events"],[106.9,"to protect high-value assets\nin hostile territories,"],[110.5,"or to just simply improve\nyour daily operations."],[114.7,"When failure isn't an option and\nyour organization needs professionals"],[118.5,"who go everywhere, do everything,"],[121,"and do it better than anyone else,\n[Aircraft engine rises]"],[123.3,"that's who we are."],[124.8,"Call us. I promise we won't bite."],[128.3,"We are available 24 hours a day,\nseven days a week."],[132.7,"Find us at www.Salus.Solutions"],[138.9,"or dial +1-888-496-6668."]]
+  const film = '9d89df_c04c85abdc174088b1f6a53f869a417d'
+  const selector = '#comp-mtj588i51'
+  const rule = document.createElement('style')
+  rule.textContent = `
+  #comp-mtj7rsln[data-salus-film] #comp-mtj7rvpp {display:none!important}
+  #comp-mtj7rsln[data-salus-film] #comp-mtnfdz3o {
+    width:min(957px,calc(100% - 32px))!important;min-width:0!important;
+    justify-self:center!important;left:auto!important;right:auto!important;
+    margin:20px auto 16px!important;height:auto!important;position:relative!important
+  }
+  #comp-mtj7rsln[data-salus-film] #comp-mtnfdz3o > p,
+  #comp-mtj7rsln[data-salus-film] #comp-mtnfdz3o > p span {
+    text-align:left!important;font:400 clamp(22px,2.4vw,32px)/1.25 'Segoe UI',Arial,sans-serif!important;color:#245573!important
+  }
+  #salus-film-access {text-align:left;color:#242d36;font:400 16px/1.5 'Segoe UI',Arial,sans-serif}
+  #comp-mtnfdz3o #salus-film-access :is(div,summary,details) {text-align:left!important}
+  #salus-film-access .ss-note {margin:8px 0 10px}
+  #salus-film-access .ss-options {display:flex;gap:8px 20px;align-items:baseline;flex-wrap:wrap}
+  #salus-film-access :is(button,summary),#salus-film-play {
+    color:#154e6b;cursor:pointer;text-decoration:none;font:500 16px/1.35 'Segoe UI',Arial,sans-serif;
+    box-sizing:border-box;min-height:44px;align-content:center;background:none;border:0;padding:9px 0
+  }
+  #salus-film-access button {border:1px solid #63869b;border-radius:5px;padding:9px 14px;background:white}
+  #salus-film-access button[aria-pressed=true] {color:white;background:#164d6a;border-color:#164d6a}
+  #salus-film-access button::before {
+    content:'';display:inline-block;box-sizing:border-box;width:15px;height:15px;
+    vertical-align:-1px;border:1.5px solid currentColor;border-radius:3px;margin-right:10px
+  }
+  #salus-film-access button[aria-pressed=true]::before {
+    width:8px;height:14px;vertical-align:1px;border-width:0 2px 2px 0;
+    border-radius:0;margin:0 13px 0 4px;transform:rotate(45deg)
+  }
+  #salus-film-access details[open] {flex-basis:100%}
+  #salus-film-access .ss-copy {padding-top:14px;max-width:70ch;font:400 17px/1.55 Georgia,serif;overflow-wrap:anywhere}
+  #salus-film-access .ss-copy div {margin:0 0 14px}
+  #salus-film-access :is(button,summary):focus-visible,#salus-film-play:focus-visible {
+    outline:3px solid #427799;outline-offset:3px;box-shadow:0 0 0 3px white
+  }
+  #salus-film-access :is(button,summary):hover {color:#8c3713;background:#f5f8fa}
+  #comp-mtj588i51 #salus-film-play {
+    position:absolute;inset:0;display:grid;place-items:center;z-index:3;width:100%;height:100%;
+    background:#0d1e2b url(https://static.wixstatic.com/media/9d89df_c04c85abdc174088b1f6a53f869a417df000.jpg) center/cover no-repeat
+  }
+  #comp-mtj588i51 #salus-film-play span {
+    position:absolute;bottom:8%;color:white;background:#164d6a;border:1px solid #fff9;border-radius:5px;
+    padding:11px 20px;font-weight:500;box-shadow:0 1px 4px #0004
+  }
+  #comp-mtj588i51 #salus-film-play:hover span {background:#103752}
+  #comp-mtj588i51 video::cue {font-size:clamp(13px,1.8vw,29px);color:#fff;background:rgba(0,0,0,.92)}
+  `
+  const make = (tag,txt,cls) => {
+    const el = document.createElement(tag)
+    if (txt) el.textContent = txt
+    if (cls) el.className = cls
+    return el
+  }
+  const tracks = new WeakMap()
+  let active, pending
+  function install(video,box,section,sub,title) {
+    const access = make('div')
+    access.id = 'salus-film-access'
+    access.setAttribute('lang','en')
+    const note = make('div','Who is Salus? · 2 min 28 sec. This film includes brief scenes of violence and injury.','ss-note')
+    note.setAttribute('role','status')
+    note.id = 'salus-film-notice'
+    const options = make('div','','ss-options')
+    const details = make('details')
+    const copy = make('div','','ss-copy')
+    copy.append(make('div','The film shows public unrest, security teams, emergency response, water rescue and planning. It closes with the Salus website and phone number.'))
+    for (const [a,b] of [[0,1],[1,8],[8,15],[15,19],[19,23],[23,28],[28,34],[34,38],[38,44]]) {
+      copy.append(make('div',lines.slice(a,b).map(x=>x[1].replace(/\n/g,' ')).join(' ')))
+    }
+    details.append(make('summary','Read the film transcript'),copy)
+    const captions = make('button')
+    captions.type = 'button'
+    let track = tracks.get(video)
+    if (!track && typeof VTTCue === 'function' && !video.textTracks.length) {
+      try {
+        track = video.addTextTrack('captions','English','en')
+        track.mode = 'hidden'
+        lines.forEach(([start,text],i)=>{
+          const cue=new VTTCue(start,lines[i+1]?.[0] || 148.69,text)
+          cue.line=-4
+          track.addCue(cue)
+        })
+        tracks.set(video,track)
+      } catch { if (track) track.mode='disabled'; track=null }
+    }
+    function reflect() {
+      const on = track.mode === 'showing'
+      captions.setAttribute('aria-pressed',String(on))
+    }
+    if (track) {
+      track.mode='showing'
+      captions.textContent='English captions'
+      captions.onclick = () => {track.mode=track.mode==='showing'?'disabled':'showing'; reflect()}
+      video.textTracks.addEventListener('change',reflect)
+      reflect()
+      options.append(captions)
+    }
+    options.append(details)
+    access.append(note,options)
+    const play=make('button')
+    play.type='button'
+    play.id='salus-film-play'
+    play.setAttribute('aria-describedby',note.id)
+    play.append(make('span','▶  Play with sound'))
+    const original=video.closest('[data-testid=playable]') || video
+    const inert=original.inert
+    const autoplay=video.autoplay,loop=video.loop
+    let waiting=true
+    function hold() { if (waiting && !video.paused) video.pause() }
+    function reveal() {
+      waiting=false
+      original.inert=inert
+      play.remove()
+      video.removeEventListener('play',hold)
+    }
+    play.onclick = () => {
+      reveal()
+      const voice=title.getRootNode().querySelector('audio')
+      if(voice && !voice.paused) voice.pause()
+      video.currentTime=0
+      video.loop=false
+      video.play().then(()=>{
+        if (video.muted && !video.paused) {
+          const sound=original.querySelector('button[aria-label="Unmute"]')
+          if (sound) sound.click()
+          else video.muted=false
+        }
+      }).catch(()=>{ if (video.isConnected && video.paused) note.textContent='Playback did not start. Use the video controls to retry, or read the film transcript above the player.' })
+      const control=original.querySelector('button[aria-label="Play"],button[aria-label="Pause"]')
+      if (control) control.focus({preventScroll:true})
+    }
+    const heading=title.hasAttribute('role')
+    if (!heading) {
+      title.setAttribute('role','heading')
+      title.setAttribute('aria-level','1')
+    }
+    section.setAttribute('data-salus-film','')
+    sub.append(access)
+    box.append(play)
+    original.inert=true
+    video.autoplay=false
+    video.loop=false
+    video.addEventListener('play',hold)
+    const voice=title.getRootNode().querySelector('audio')
+    function pauseFilm(){ if(!video.paused) video.pause() }
+    voice?.addEventListener('play',pauseFilm)
+    hold()
+    return {video,access,title,clean(){
+      reveal()
+      access.remove()
+      voice?.removeEventListener('play',pauseFilm)
+      section.removeAttribute('data-salus-film')
+      if (!heading) {title.removeAttribute('role'); title.removeAttribute('aria-level')}
+      if (track) {video.textTracks.removeEventListener('change',reflect);track.mode='disabled'}
+      if (video.isConnected) {video.loop=loop;video.autoplay=autoplay}
+    }}
+  }
+  function sync(){
+    pending=0
+    const about=/^\/about\/?$/.test(location.pathname)
+    const box=about&&document.querySelector(selector)
+    const video=box&&box.querySelector('video')
+    const section=about&&document.getElementById('comp-mtj7rsln')
+    const sub=section&&section.querySelector('#comp-mtnfdz3o')
+    const root=about&&document.querySelector('#ss31,#salus-public-site')?.shadowRoot
+    const title=root&&root.querySelector('#ssRoute .title')
+    if (active && (video!==active.video || !active.access.isConnected || title!==active.title)) {active.clean();active=null}
+    if (active || !video || !sub || !title || title.textContent.trim()!=='About Salus Solutions' ||
+        !title.offsetWidth || !video.currentSrc.includes('/'+film+'/') || !section.querySelector('#comp-mtj7rvpp h1')) return
+    if (!rule.isConnected) document.head.append(rule)
+    active=install(video,box,section,sub,title)
+  }
+  function request(){if (!pending && (active || /^\/about\/?$/.test(location.pathname))) pending=requestAnimationFrame(sync)}
+  function start(){
+    new MutationObserver(request).observe(document.body,{childList:true,subtree:true})
+    document.addEventListener('loadedmetadata',request,true)
+    for(const e of ['pageshow','popstate','resize','load']) addEventListener(e,request)
+    request()
+  }
+  if(document.body) start()
+  else addEventListener('DOMContentLoaded',start,{once:true})
+})()
+</script>
