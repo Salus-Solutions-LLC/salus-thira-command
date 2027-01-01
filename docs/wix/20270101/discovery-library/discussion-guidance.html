@@ -1,0 +1,227 @@
+<script>
+(() => {
+  if (!['www.salus.solutions', 'salus.solutions'].includes(location.hostname)) return;
+  const path = () => location.pathname.replace(/\/$/, '');
+  const source = 'Use the program link in your confirmation email. A blank program or a zero step count here does not confirm enrollment.';
+  const guide = 'This page cannot confirm your enrollment. Open the program link in your confirmation email. If you need help, contact Salus before you register again.';
+  const hook = name => '[data-hook="thank-you-page-' + name + '"]';
+  const spacing = document.createElement('style');
+  spacing.textContent = '#tpwyh:has(main[data-salus-empty-program]), #Containertpwyh:has(main[data-salus-empty-program]) > div > div { min-height:0!important }';
+  let saved, observer, watched, frame = 0, group, compact, notice, due, active;
+  function schedule() {
+    // During the anonymous preview Wix may swap the sample, empty shell
+    // and help panel before the next animation frame. Check the same
+    // content guards as soon as it makes the change.
+    if (saved || example || path() === '/challenge-thanks' || path() === '/thank-you-page-1') {
+      enrollment();
+      receipt();
+    }
+    if (!frame) frame = requestAnimationFrame(refresh);
+  }
+  function enrollment() {
+    const bare = path() === '/challenge-thanks' && !location.search && !location.hash;
+    const root = (bare || path() === '/group' || path() === '/thank-you-page-1') && (document.querySelector('#ss31') || document.querySelector('#salus-public-site'))?.shadowRoot;
+    if (root !== watched) {
+      observer?.disconnect();
+      watched = root;
+      if (root) {
+        observer = new MutationObserver(schedule);
+        observer.observe(root, {childList:true, characterData:true, subtree:true});
+      }
+    }
+    const help = bare && root && root.querySelector('section[aria-label="Check your enrollment"]');
+    const app = help && document.querySelector('main#PAGES_CONTAINER main[data-hook="thank-you-page"]');
+    const heading = help && help.querySelector('h2');
+    const copy = help && help.querySelector('p');
+    const button = app && app.querySelector('button' + hook('cta'));
+    const name = app && app.querySelector('h2' + hook('content-title'));
+    const empty = app && heading && copy && button && name && !name.textContent.trim() && !name.children.length &&
+      help.getClientRects().length && heading.textContent.trim() === 'Check your enrollment' &&
+      help.querySelector('a[href="/courses"]')?.getClientRects().length && help.querySelector('a[href="/contact"]')?.getClientRects().length &&
+      !copy.children.length && (copy.textContent === source || saved?.copy === copy && copy.textContent === guide) &&
+      app.querySelector('h1'+hook('title'))?.textContent.trim() === 'Thanks for Joining' &&
+      /^\s*·?\s*0\s+Steps\s*$/.test(app.querySelector(hook('text-summary'))?.textContent) &&
+      button.textContent.trim() === 'Get Started' && app.querySelectorAll('button').length === 1 &&
+      !app.querySelector('input,select,textarea,a,video,iframe,[role="alert"],[role="status"],[aria-live],[aria-busy="true"]') &&
+      /^ThanksforJoining·?0StepsGetStarted$/.test(app.textContent.replace(/\s+/g,'')) &&
+      !app.contains(document.activeElement);
+    if (saved && (!empty || saved.app !== app || saved.heading !== heading || saved.copy !== copy)) {
+      const prior = saved;
+      saved = null;
+      prior.app.removeAttribute('data-salus-empty-program');
+      spacing.remove();
+      if (prior.app.getAttribute('hidden') === 'hidden') prior.app.removeAttribute('hidden');
+      if (prior.heading.getAttribute('aria-level') === '1') prior.heading.removeAttribute('aria-level');
+      if (!prior.copy.children.length && prior.copy.textContent === guide) prior.copy.textContent = source;
+    }
+    if (empty && !saved && !app.hasAttribute('hidden') && !heading.hasAttribute('aria-level') && !heading.hasAttribute('role') && copy.textContent === source) {
+      saved = {app,heading,copy};
+      heading.setAttribute('aria-level','1');
+      copy.textContent = guide;
+      app.setAttribute('hidden','hidden');
+      app.setAttribute('data-salus-empty-program','');
+      document.head.append(spacing);
+    }
+  }
+  // The generic index has no group identifier. Leave every named group, membership or access response to Wix.
+  const groupCss = document.createElement('style');
+  groupCss.textContent = '#zr0fg:has([data-salus-group-index]), #Containerzr0fg:has([data-salus-group-index]) > div > div {min-height:0!important} #comp-mxs6uurc:has([data-salus-group-index]) {display:none!important}';
+  function indexPage() {
+    const panel = path() === '/group' && !location.search && !location.hash &&
+      watched?.querySelector('section[aria-label="Find a discussion by topic"] .ssPath');
+    const page = panel && document.querySelector('#comp-mxs6uurc [data-hook="group-page"]');
+    const box = page && page.querySelector('[data-hook="group-not-found"]');
+    const a = box && box.querySelector('[data-hook="action"] a');
+    const expected = a && a.origin === location.origin && a.pathname === '/groups' && !a.search && !a.hash &&
+      a.textContent.trim() === 'Go to Group List' && panel.querySelector('a[href="/discovery-library"]')?.getClientRects().length &&
+      box.querySelector('[data-hook="title"]')?.textContent.trim() === "This group can't be found." &&
+      box.querySelector('[data-hook="subtitle"]')?.textContent.trim() === 'Head back to the Group List and try again.' &&
+      !page.querySelector('button,input,select,textarea,iframe,[aria-live],[role="status"],[role="alert"]') &&
+      page.querySelectorAll('a').length === 1 && page.textContent.trim() === box.textContent.trim() &&
+      !page.contains(document.activeElement);
+    // Keep the public link in place while Wix remounts an empty index.
+    // Always release the previous placeholder before handling a new one.
+    const gap = group && group.link.parentElement === panel && panel.isConnected &&
+      !box && (!page || (!page.textContent.trim() &&
+      !page.querySelector('a,input,button,iframe,select,textarea,[role],[aria-live],[aria-busy]')));
+    if (group && (!expected || group.box !== box || group.link.parentElement !== panel)) {
+      group.box?.removeAttribute('data-salus-group-index');
+      groupCss.remove();
+      group.box = null;
+      if (!gap && (!expected || group.link.parentElement !== panel)) {
+        group.link.remove();
+        group = null;
+      }
+    }
+    if (expected && !group && !panel.querySelector('a[href="/groups"]')) {
+      const link = document.createElement('a');
+      link.href = '/groups';
+      link.textContent = 'View groups →';
+      panel.append(link);
+      group = {box:null,link};
+    }
+    if (expected && group && !group.box) {
+      group.box = box;
+      box.setAttribute('data-salus-group-index','');
+      document.head.append(groupCss);
+    }
+  }
+  const library = '/discovery-library';
+  const topics = new Map([
+    ['3efda25a-f8a8-4f93-be99-f188ffa4cb4a','terminal-evacuation'],
+    ['ac7d197b-8f8a-4dac-95e6-520cc104f891','insider-threats'],
+    ['370b6ae6-9c9b-4c1d-b21e-e705dbf0d840','airport-recovery']
+  ]);
+  const fit = document.createElement('style');
+  fit.textContent = '@media(max-width:480px){#TPASection_lf1h0grk[data-salus-fit]{align-self:start!important;height:auto!important}#TPASection_lf1h0grk[data-salus-fit] :is([data-hook=tpa-components-provider],[role=region]),#TPASection_lf1h0grk[data-salus-fit]>div{height:auto!important;min-height:0!important}}';
+  let delayed = false;
+  function folder() {
+    const here = path();
+    const topic = here.startsWith(library+'/') && topics.get(here.slice(library.length+1));
+    const host = topic && document.querySelector('main#PAGES_CONTAINER');
+    const pane = host && host.querySelector('#TPASection_lf1h0grk');
+    const region = pane && pane.querySelector('[role="region"]');
+    const auto = region && innerWidth <= 480 && region.querySelector('[data-hook="breadcrumb"]') &&
+      region.querySelector('[data-hook^="item-wrapper-bottom-divider-"]') &&
+      !region.querySelector('[aria-busy=true],[role=dialog],input:focus,[aria-expanded=true]') &&
+      (getComputedStyle(region).minHeight === '550px' || compact === pane);
+    if (compact && (!auto || pane !== compact)) {
+      compact.removeAttribute('data-salus-fit');
+      fit.remove();
+      compact = null;
+    }
+    if (auto && !compact) {
+      compact = pane;
+      pane.setAttribute('data-salus-fit','');
+      document.head.append(fit);
+    }
+    if (active !== here) {
+      clearTimeout(due);
+      due = 0;
+      delayed = false;
+      if (notice) notice.remove();
+      notice = null;
+      active = here;
+      if (topic) due = setTimeout(() => { delayed = true; schedule(); }, 9500);
+    }
+    // Preserve any native answer, including a private or unavailable folder.
+    const blank = delayed && host && !pane && ![...host.children].some(el => el !== notice && (el.innerText?.trim() || el.querySelector('input,button,a,[role=alert],[role=status],iframe')));
+    if (notice && (!blank || notice.parentElement !== host)) {
+      if (!notice.contains(document.activeElement)) { notice.remove(); notice = null; }
+    }
+    if (!notice && blank) {
+      notice = document.createElement('section');
+      notice.setAttribute('aria-label','Folder help');
+      notice.style.cssText='box-sizing:border-box;width:100%;max-width:780px;margin:auto;padding:24px 18px;color:#292929;font:18px/1.55 Georgia,serif';
+      const note=document.createElement('p');
+      note.textContent = 'The folder has not loaded yet. You can try again or return to the topic.';
+      note.setAttribute('role','status');
+      notice.append(note);
+      for (const [title,url] of [['Try the folder again',here+'?view=full'],['Return to the topic',library+'?topic='+topic]]) {
+        const link=document.createElement('a');
+        link.href=url;
+        link.textContent=title+' →';
+        link.style.cssText='display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:#184e72;text-decoration:none;font:500 17px/1.45 "Segoe UI",Arial,sans-serif';
+        notice.append(link);
+      }
+      notice.addEventListener('focusout',schedule);
+      host.prepend(notice);
+    }
+  }
+  // Only the complete public demonstration has these two links, this title and this exact sample text.
+  const sample = "Thankyou,CustomerNameYou'llreceiveaconfirmationemailsoon.Ordernumber:10000ProductName$0.00Productoption1Productoption2Productoption3Qty:1NoteYourcustomer'snotewillshowhere.Subtotal$0.00DeliveryFreeTotal:$10.00DeliveryaddressCustomerNameCity,NYZip,CountryPhonenumber3-5BusinessDaysBillingaddressCustomerNamePhonenumberContinueBrowsing";
+  const priorHelp = "Check your confirmation email for your order number and next steps. A page showing “Customer Name” or “Product Name” is a sample and does not confirm a purchase.";
+  const advice = "This page cannot confirm a purchase. Check your confirmation email for your order number and next steps. If you paid and haven’t received an email, contact Salus before paying again.";
+  let example;
+  function receipt() {
+    const bare = path() === '/thank-you-page-1' && !location.search && !location.hash;
+    const panel = bare && watched?.querySelector('section[aria-label="Verify your order"]');
+    const heading = panel && panel.querySelector('h2'), copy = panel && panel.querySelector('p');
+    const app = panel && document.querySelector('main#PAGES_CONTAINER main[data-hook="ThankYouPageAppDataHook.root"]');
+    const home = app && app.querySelector('a[data-hook="ContinueBrowsingDataHook.link"]');
+    const product = app && app.querySelector('a[data-hook="ProductLineItemDataHook.Link"]');
+    const help = panel && heading?.textContent.trim() === 'Verify your order' && copy && !copy.children.length &&
+      panel.querySelector('a[href="/contact"]')?.getClientRects().length &&
+      panel.querySelector('a[href="/level-1a-assessment"]')?.getClientRects().length &&
+      (copy.textContent === priorHelp || example?.copy === copy && copy.textContent === advice);
+
+    // Wix temporarily unmounts the public sample. A bare help panel can stand
+    // on its own. Never hide or replace an order, an error or a pending action.
+    const page = panel && document.querySelector('main#PAGES_CONTAINER');
+    const waiting = help && !app && page &&
+      !page.querySelector('main,h1,[aria-level="1"],form,input,button,select,textarea,[aria-live],[role=alert],[role=status],[aria-busy=true],[role=dialog],iframe') &&
+      !page.innerText.trim();
+    const demo = help && home && home.href === location.origin+'/' && product && product.protocol === 'https:' &&
+      product.origin !== location.origin && product.pathname === '/' && !product.search && !product.hash &&
+      app.querySelector('h1[data-hook="HeaderDataHook.titleHtmlTag"]')?.textContent.trim() === 'Thank you, Customer Name' &&
+      app.querySelectorAll('a').length === 2 &&
+      !app.querySelector('form,input,button,textarea,select,video,iframe,[aria-live],[role=alert],[role=status],[aria-busy=true],[role=dialog]') &&
+      !app.contains(document.activeElement) && app.textContent.replace(/\s+/g,'') === sample;
+    if (example && ((!demo && !waiting) || app !== example.app || heading !== example.heading || copy !== example.copy)) {
+      const prior = example;
+      example = null;
+      if (prior.app?.getAttribute('hidden') === 'hidden') prior.app.removeAttribute('hidden');
+      if (prior.heading.getAttribute('aria-level') === '1') prior.heading.removeAttribute('aria-level');
+      if (!prior.copy.children.length && prior.copy.textContent === advice) prior.copy.textContent = priorHelp;
+    }
+    if ((waiting || demo && !app.hasAttribute('hidden')) && !example && !heading.hasAttribute('aria-level') && !heading.hasAttribute('role') && copy.textContent === priorHelp) {
+      example = {app,heading,copy};
+      heading.setAttribute('aria-level','1');
+      copy.textContent = advice;
+      if (demo) app.setAttribute('hidden','hidden');
+    }
+  }
+  function refresh() {
+    frame=0;
+    enrollment();
+    receipt();
+    indexPage();
+    folder();
+  }
+  new MutationObserver(() => {
+    if (saved || example || group || compact || watched || notice || due || /^\/(?:challenge-thanks|thank-you-page-1|group|discovery-library)(?:\/|$)/.test(location.pathname)) schedule();
+  }).observe(document,{childList:true,subtree:true,characterData:true,attributeFilter:['href','aria-live','aria-busy','role']});
+  for(const event of ['pageshow','popstate','hashchange','resize']) addEventListener(event,schedule);
+  schedule();
+})();
+</script>
