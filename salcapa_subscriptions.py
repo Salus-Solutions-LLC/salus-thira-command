@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 import secrets
-import sqlite3
+from salcapa_mail_store import open_store
 from typing import Literal
 from urllib.parse import urlsplit
 
@@ -44,8 +44,18 @@ def page(name, topics, application, help_page, preview=False):
         html = re.sub(r"<p style=\"margin-top:8px\"><small>Example verified.*?</small></p>", "", html)
         html = re.sub(r'<div id="demo">.*?</div>', '<p><a href="'+escape(help_page)+'">Contact us for help</a></p>', html)
         html = html.replace("Salus Solutions", escape(name)).replace("all Salus updates", "all "+escape(name)+" updates")
+        public = {"Salus":"salus", "HFTP":"hftp", "InfraGard":"infragard"}
+        if name in public:
+            address = "https://www.salus.solutions/discoverylibrary-old?org=" + public[name] + "#salus-discovery"
+            nav = '<a class="link" href="' + address + '">← Back to the ' + escape(name) + ' Discovery Library</a>'
+            html = html.replace("<main>", "<main>" + nav, 1)
+            html = html.replace("<h1>Discovery Library</h1>", "<h1>" + escape(name) + " email updates</h1>")
+            html = html.replace("This link lets you choose or stop updates without a password.",
+                                "The private link works once and expires in 15 minutes.")
         if not application:
             html = html.replace("<article>", "<article hidden>", 1)
+            html = html.replace("Request access to discussions or sign up for email updates. You can do either one separately.",
+                                "Choose email updates or manage your existing preferences.")
         if not topics:
             html = html.replace("Choose any combination.", "No topic list is available yet.")
     data = json.dumps(dict(preview=preview, topics=sorted(topics.items(), key=lambda x:x[1].casefold()),
@@ -61,31 +71,40 @@ def library_button(index, verified_pages):
         return index
     anchor = "link(bar,'Request access to all topics','/group/discovery-library-all-topics/about')"
     show = "function show(){"
-    if index.count(anchor) != 1 or index.count(show) != 1:
+    if index.count(anchor) != 1 or index.count(show) != 1 or "const pagesByOrganization=" in index:
         raise ValueError("Reconcile the current Wix source before building")
     if (set(verified_pages) - {"Salus", "HFTP", "InfraGard"}
-            or len(set(verified_pages.values())) != len(verified_pages)):
+            or not all(isinstance(url, str) for url in verified_pages.values())
+            or len({url.rstrip("/") for url in verified_pages.values()}) != len(verified_pages)):
         raise ValueError("Distinct, recognized organization destinations required")
     for target in verified_pages.values():
         if not re.fullmatch(r"https://(?:[a-z0-9-]+\.)+[a-z]{2,63}(?:/[a-z0-9_-]+)+", target):
             raise ValueError("Public program URL required")
-    button = """const pagesByOrganization=""" + json.dumps(verified_pages) + """
-const accessLink = """ + anchor + """
+    # Keep the common board application independent of email enrollment.
+    # The unfiltered index must never silently enroll or route someone to Salus.
+    button = anchor + """
+const pagesByOrganization=""" + json.dumps(verified_pages) + """
+const preferences=document.createElement('a')
+const guidance=document.createElement('p')
+guidance.textContent='Choose an organization to manage its email updates.'
 function setAccess(name){
  const destination=Object.hasOwn(pagesByOrganization,name)&&pagesByOrganization[name]
- accessLink.hidden=!destination&&name!=='Salus'
- accessLink.textContent=destination?'Access & email preferences':'Request access to all topics'
- accessLink.href=destination||'/group/discovery-library-all-topics/about'
+ if(!name){if(!guidance.isConnected)bar.after(guidance)}else guidance.remove()
+ if(!destination){preferences.remove();preferences.removeAttribute('href');return}
+ preferences.textContent=name+' email preferences'
+ preferences.href=destination
+ if(!preferences.isConnected)bar.append(preferences)
 }
-setAccess(active?.organization||'Salus')"""
-    return index.replace(anchor, button).replace(show, show+"\nsetAccess(org.selectedIndex?org.value:'Salus')")
+if(active)setAccess(active.organization||'Salus')"""
+    return index.replace(anchor, button).replace(show, show+"\nsetAccess(org.selectedIndex?org.value:'')")
 
 
 class VerifiedMailbox:
     """Use a managed provider for address custody, rate limits and private link delivery."""
-    def __init__(self, database, allow_request, issue, clock):
+    def __init__(self, database, allow_request, issue, clock, confirm=None):
+        self.confirm = confirm
         self.database, self.allow, self.issue, self.clock = database, allow_request, issue, clock
-        with closing(sqlite3.connect(database)) as db:
+        with closing(open_store(database)) as db:
             db.execute("""CREATE TABLE IF NOT EXISTS library_proof(
                 scope TEXT, kind TEXT, proof TEXT, subject TEXT, expiry INTEGER,
                 PRIMARY KEY(scope, kind, proof))""")
@@ -107,16 +126,18 @@ class VerifiedMailbox:
         token = secrets.token_urlsafe(32)
         account = self.issue(scope, email, entry+"#"+token)
         if isinstance(account, str) and re.fullmatch(r"[A-Za-z0-9_-]{12,160}", account):
-            with closing(sqlite3.connect(self.database)) as db, db:
+            with closing(open_store(self.database)) as db, db:
                 self.put(db, scope, "link", token, account)
 
     def redeem_once(self, scope, token):
-        with closing(sqlite3.connect(self.database)) as db, db:
+        with closing(open_store(self.database)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             proof = self.ref(token)
             row = db.execute("SELECT subject FROM library_proof WHERE scope=? AND kind='link' AND proof=? AND expiry>?",
                              (scope, proof, self.clock())).fetchone()
             if not row:
+                return None, None
+            if self.confirm is not None and self.confirm(db, scope, row[0]) is not True:
                 return None, None
             db.execute("DELETE FROM library_proof WHERE scope=? AND kind='link' AND proof=?", (scope, proof))
             session = secrets.token_urlsafe(32)
@@ -124,7 +145,7 @@ class VerifiedMailbox:
             return row[0], session
 
     def session_subject(self, scope, session):
-        with closing(sqlite3.connect(self.database)) as db:
+        with closing(open_store(self.database)) as db:
             row = db.execute("SELECT subject FROM library_proof WHERE scope=? AND kind='session' AND proof=? AND expiry>?",
                              (scope, self.ref(session), self.clock())).fetchone()
             return row[0] if row else None
@@ -134,7 +155,7 @@ class Preferences:
     """Store opaque, provider-scoped subscriber references. Retain a versioned consent history."""
     def __init__(self, database, scope, topics):
         self.database, self.scope, self.topics = database, scope, dict(topics)
-        with closing(sqlite3.connect(database)) as db:
+        with closing(open_store(database)) as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS library_consent(
                   scope TEXT, account TEXT, rev INTEGER, stamp TEXT, choices TEXT,
@@ -151,7 +172,7 @@ class Preferences:
         return Options.model_validate_json(row[0]) if row else Options()
 
     def change(self, account, value=None):
-        with closing(sqlite3.connect(self.database)) as db, db:
+        with closing(open_store(self.database)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             current = self.read(account, db)
             if value is None:
@@ -172,7 +193,7 @@ class Preferences:
         """Final check for one reviewed public item. A claim never establishes delivery."""
         if approved is not True or not re.fullmatch(r"[a-zA-Z0-9_-]{1,120}", item):
             return False
-        with closing(sqlite3.connect(self.database)) as db, db:
+        with closing(open_store(self.database)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             value = self.read(account, db)
             matches = set(kinds).intersection(value.kinds)
