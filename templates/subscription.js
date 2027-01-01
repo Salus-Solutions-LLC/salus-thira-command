@@ -17,17 +17,29 @@ function update(){
 function show(v){
  for(const t of types)get(t).checked=v.kinds.includes(t);
  for(const b of boxes)b.checked=v.topics.includes(b.value);
+ const remaining=checked().length;
+ const retired=get('retired');
+ retired.hidden=remaining===v.topics.length;
+ if(!retired.hidden){
+  if(!remaining){
+   get('alerts').checked=false;
+   get('materials').checked=false;
+  }
+  retired.textContent=remaining
+   ?'Some of your topics are no longer available. Saving will keep only the topics you select here.'
+   :'Your previous topics are no longer available. Saving will remove those selections. You can still choose newsletters and news alerts.';
+ }else retired.textContent='';
  get('frequency').value=v.frequency;get('paused').checked=v.paused;revision=v.revision;update()
 }
 async function call(action,data){
- const r=await fetch(location.pathname+'/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Library-Proof':proof},body:JSON.stringify(data),cache:'no-store',redirect:'error'});
+ const r=await fetch(location.pathname.replace(/\/$/,'')+'/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Library-Proof':proof},body:JSON.stringify(data),cache:'no-store',redirect:'error'});
  if(!r.ok)throw Error('Reopen your preferences and try again.');return r.json()
 }
 get('panel').onchange=e=>{if(e.target.id==='filter')return;update();if(['alerts','materials'].includes(e.target.id)&&e.target.checked&&!checked().length)topics.open=true};
 get('filter').oninput=()=>{let n=0;for(const b of boxes){b.parentNode.hidden=!b.parentNode.textContent.toLowerCase().includes(get('filter').value.trim().toLowerCase());if(!b.parentNode.hidden)n++}get('empty').hidden=!!n};
 get('open').onclick=()=>{let p=get('panel');p.hidden=!p.hidden;get('intro').hidden=!p.hidden;get('open').setAttribute('aria-expanded',String(!p.hidden));notice.textContent=''};
 get('request').onclick=()=>{
- if(!config.preview){location.assign(config.application);return}
+ if(!config.preview){if(config.application)location.assign(config.application);return}
  get('request').hidden=true;get('pending').hidden=false;notice.textContent='Preview · Board request pending. Email choices are unchanged.'
 };
 async function save(stop){
@@ -40,7 +52,7 @@ async function save(stop){
  try{
  const result=config.preview?v:await call('save',v);
  show(result);topics.open=false;
- notice.textContent=(config.preview?'Preview · ':'')+(!result.kinds.length?'All updates are off.':result.paused?'Updates paused.':'Email choices saved.')+' Board access is unchanged.'
+ notice.textContent=(config.preview?'Preview · ':'')+(!result.kinds.length?'All updates are off.':result.paused?'Updates paused.':'Email choices saved.')+(config.application||config.preview?' Board access is unchanged.':'')
  }catch{notice.textContent='Changes unconfirmed. Reopen your preferences and try again.'}
  finally{busy=false}
 }
@@ -57,6 +69,7 @@ if(!config.preview){
  get('settings').hidden=true;
  get('actions').hidden=true;
  get('signin').hidden=false;
+ if(!config.application)get('request').closest('article').remove();
  get('signin').onsubmit=async e=>{
  e.preventDefault();if(busy)return;busy=true;
  try{await call('link',{email:get('email').value.trim()});get('email').value='';notice.textContent='Check your email for a private link to sign up or manage your preferences.'}
