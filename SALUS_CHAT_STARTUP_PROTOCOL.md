@@ -451,3 +451,7 @@ Read SALUS_EXPERIENCE_QUALITY.md. Identify applicable lenses, owner, risks, orig
 ## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
 
 At each review apply SALUS-SEO-001. Check discoverability, identity, evidence and private exclusions. Record improvements, verification, limits and follow-up.
+
+## Direct instructions from Marc [SALUS-DIRECTION-001]
+
+Carry Marc’s direct instructions forward as approved work. Execute the requested edit, preserve any exact wording and verify authorized publication under SALUS-DIRECTION-001. Check the current state first to prevent duplicate changes. Do not reopen settled approvals.

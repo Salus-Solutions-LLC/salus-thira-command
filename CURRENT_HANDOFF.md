@@ -1224,3 +1224,7 @@ Apply SALUS_EXPERIENCE_QUALITY.md across Salus. Initial review underway. Verify 
 ## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
 
 The 35-lens requirement merged in #1759. Apply SALUS-SEO-001 at every review. Wix navigation revision 4 improved accessible headings across 12 pages. All 24 desktop and mobile checks found one top-level heading after propagation. Preserve revision 3 for rollback. Review Google listings and AI output separately from the site's own metadata.
+
+## Direct instructions from Marc [SALUS-DIRECTION-001]
+
+Use SALUS-DIRECTION-001 for direct edits. Verify the actual result, distinguish draft from publication and carry forward only unresolved work. This governance change does not deploy an application or edit a public page.

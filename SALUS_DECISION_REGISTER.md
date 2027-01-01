@@ -525,3 +525,7 @@ Marc approved all 35 lenses, customer journey, mystery shopping, acceptance meas
 ## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
 
 Marc requires SEO and related discovery optimization at every review across Salus. Apply SALUS-SEO-001 to initial results, sitelinks, business listings and AI interpretation.
+
+## Direct instructions from Marc [SALUS-DIRECTION-001]
+
+Marc directed all Salus workstreams to carry out his direct changes and edits without asking him to approve the same work again. Apply SALUS-DIRECTION-001 with standing release authority and existing safeguards.
