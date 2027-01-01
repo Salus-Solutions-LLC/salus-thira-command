@@ -318,7 +318,7 @@ class TestTransport(unittest.TestCase):
                     self.assertEqual(page.status_code, 200)
                     self.assertEqual(page.headers["referrer-policy"], "no-referrer")
                     self.assertIn("no-store", page.headers["cache-control"])
-                    self.assertIn("discoverylibrary-old?org=" + org + "#salus-discovery", page.text)
+                    self.assertIn("discovery-library?org=" + org + "#salus-discovery", page.text)
                     self.assertIn("<h1>" + name + " email updates</h1>", page.text)
                     self.assertIn("expires in 15 minutes", page.text)
                     self.assertEqual(board in page.text, org == "salus")

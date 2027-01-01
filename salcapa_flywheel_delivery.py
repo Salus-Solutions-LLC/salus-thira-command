@@ -119,7 +119,7 @@ def deliver(conn, tenant, scope, authorize, publish_library, verify_library, vid
             return
         url = publish_library(bound, row["content"], receipt.get("youtube"), version)
         check(urlsplit(url).scheme == "https" and urlsplit(url).netloc == "www.salus.solutions"
-              and urlsplit(url).path == "/discoverylibrary-old")
+              and urlsplit(url).path == "/discovery-library")
         check(verify_library(bound, url, version, row["content"], receipt.get("youtube")) is True)
         receipt["library"] = url
         save("published")

@@ -104,7 +104,7 @@ with tempfile.TemporaryDirectory() as td:
     assert 'aria-current="page">Protection Advisor' in shell_html
     for label, href in (
         ("Industries", "https://www.salus.solutions/industries"),
-        ("Discovery Library", "https://www.salus.solutions/discoverylibrary-old"),
+        ("Discovery Library", "https://www.salus.solutions/discovery-library"),
         ("Payments", "https://www.salus.solutions/payments"),
         ("Protected Member Login", "https://salcapa.salus.solutions/"),
     ):

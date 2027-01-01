@@ -138,7 +138,7 @@ def saved(conn,tid,ctx,row,review,edit,version,core,request,*,assigned_owner=Non
         require(False,"Change a note before saving.",422)
     # Preserve the approved item and the history of unpublished work. Never
     # store a second copy of a private note or replay a verified publication.
-    prior={k:job.get(k,{}) for k in ("materials","evidence","corrections","directions","revision","receipts")}
+    prior={k:job.get(k,{}) for k in ("materials","evidence","corrections","directions","revision","receipts","field_plan","local_research")}
     archive=json.dumps(["fly-history-v1",digest(scope),job["revision"]],separators=(",",":"))
     result=conn.execute("""INSERT INTO discovery_work
         (tenant_id,scope,state,fingerprint,content,route,author,reviewer,receipt,created)
@@ -153,6 +153,13 @@ def saved(conn,tid,ctx,row,review,edit,version,core,request,*,assigned_owner=Non
         # One new search covers all saved edits, including the removal of a
         # premise. Regenerate only drafts which already exist.
         job["changes"]=[["intro","recheck"]]+[[s,"amend"] for s in AIMS if s in job["materials"]]
+    if job.get("fill_all"):
+        job.pop("field_plan", None)
+        job.pop("local_research", None)
+        job["evidence"].pop("intro.contrast", None)
+        first = "recheck" if job["index"] else "explore"
+        job["changes"] = [["intro", name] for name in (first,"contrast","populate")] + [
+            action for action in job["changes"] if action[1]=="amend"]
     job["state"]="paused"
     new=save(conn,tid,scope,job,tag)
     core.audit(conn,"FLY_NOTES_REVIEW","flywheel_cycle",job["owner"],

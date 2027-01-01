@@ -14,7 +14,7 @@ from salcapa_flywheel_media import fixed, gate
 
 
 def public_url(bound):
-    return "https://www.salus.solutions/discoverylibrary-old?"+urlencode(
+    return "https://www.salus.solutions/discovery-library?"+urlencode(
         {"topic":bound[2],"org":bound[1]})+"#salus-discovery"
 
 

@@ -131,6 +131,9 @@ class Producer:
         now = utc()
         info, _ = allocation(ctx, now, work)
         settings = None
+        if job.get("fill_all") and op in {"explore", "recheck"}:
+            from salcapa_flywheel_research import collect
+            job["local_research"] = collect(conn, job, self.catalog)
         if op in SEARCH | WRITE:
             payload(job, self.catalog[job["topic"]]["content"], step, op, info["model"])
             settings = configuration(ctx)

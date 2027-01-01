@@ -81,7 +81,7 @@ window.SalusDiscovery = (function(){
       const branded=["all","salus","infragard","hftp"].includes(org);
       const buttons=[...organizations].map(([id,name])=>
         `<button type="button" data-dl="org:${id}" aria-pressed="${org===id}">${esc(name)}</button>`).join("");
-      const publicUrl="https://www.salus.solutions/discoverylibrary-old"+(org==="all"?"":"?org="+org)+"#salus-discovery";
+      const publicUrl="https://www.salus.solutions/discovery-library"+(org==="all"?"":"?org="+org)+"#salus-discovery";
       return `<section class="dlOrgs" aria-label="Organizations and channels"><div role="group" aria-label="Choose an organization or channel">${buttons}</div>
         <div class="dlLinks">${branded?link(publicUrl,label+" · Public library"):parent?esc(parent.label+" · "+label):esc(label)}
         ${branded&&!window.discoveryPreview&&window.SalusPrograms?.allowed()?link("/?view=programs&org="+org,"Programs and newsletters"):""}</div>
@@ -96,7 +96,7 @@ window.SalusDiscovery = (function(){
       if(!r)return `<h2 tabindex="-1" id="dl-title">${esc(organizations.get(org))}</h2><p>${planningChannels.has(org)?"Choose Add topic to plan the first Flywheel here. It stays private until its public page and discussion board are approved.":"No topics are assigned here yet. Choose the full list to review unassigned drafts."}</p>`;
       const t=r.content;
       const act=r.status==="archived"?button("draft","Reopen draft",true):campaignEnabled?
-        r.production&&!preview&&!window.discoveryPreview?button("topic-start","Start with ChatGPT",true)+button("campaign","Open Flywheel"):
+        r.production&&!preview&&!window.discoveryPreview?button("topic-start","Research and fill all steps with ChatGPT",true)+button("campaign","Open Flywheel"):
         button("campaign","Open Flywheel",true):button("edit",r.status==="public"?"Edit topic and resources":r.status==="suggestion"?"Develop suggestion":"Edit draft",true);
       return `<div class="dlOverview"><div class="dlTopicLine"><small>${r.organization?esc(organizations.get(r.organization))+" · ":""}${esc(t.category)} ·</small>${mark(r.status)}<small>${r.revision?" · Version "+r.revision+" · "+fmt(r.recorded_at):""}</small></div>
         <h2 tabindex="-1" id="dl-title">${esc(t.title)}</h2><p class="dlIntro">${esc(t.summary||"Summary needed")}</p>
@@ -180,7 +180,7 @@ window.SalusDiscovery = (function(){
       const activeIndex=auto?production.state==="complete"?all.length:all.indexOf(production.step):all.indexOf(review.step);
       const point=(a,r)=>[120+Math.sin(a)*r,120-Math.cos(a)*r].map(n=>Number(n.toFixed(2)));
       const describe=(k,i)=>auto?(production.finished?.includes(k)?"Published":i===activeIndex?
-        production.state==="captions"?"Review captions":production.state==="recording"?"Record now":"In progress":production.drafts?.[k]?"Draft ready":""):
+        production.state==="captions"?"Review captions":production.state==="recording"?"Record now":"In progress":production.drafts?.[k]||production.field_plan?.fields?.[k]?"Draft ready":""):
         review.closed||i<activeIndex?"Complete":i===activeIndex?review.parked?"Paused":"Current":
         Object.values(review.notes[k]||{}).some(Boolean)?"Notes saved":"";
       const sectors=all.map((k,i)=>{
@@ -415,16 +415,16 @@ window.SalusDiscovery = (function(){
       }
       if(list.childNodes.length)entry.append(list);
     }
-    const actionNames={recheck:"Researching implications of saved notes",amend:"Revising affected work",research:"Researching sources",challenge:"Checking contrary evidence",
+    const actionNames={explore:"Checking eligible library records and public sources",contrast:"Checking conflicting evidence",populate:"Drafting all six steps",recheck:"Researching implications of saved notes",amend:"Revising affected work",research:"Researching sources",challenge:"Checking contrary evidence",
       compose:"Writing the draft",edit:"Editing and checking sources",release:"Checking release and delivery",
       prepare:"Preparing interview questions",recording:"Waiting for the interview",cut:"Editing the recording",
       themes:"Waiting for discussion themes",done:"Publication verified"};
     function productionPanel(){
       if(!campaign.production||window.discoveryPreview||campaign.review.closed||campaign.review.parked)return "";
       return `<section class="dlAuto" id="dl-auto" aria-label="Produce this topic">
-        <div class="dlAutoRow"><div><strong>Produce this topic</strong>
-        <p class="dlFine">ChatGPT researches, writes and edits. You record the interviews. Only cleared work can publish to the assigned destinations.</p></div>
-        <div id="dl-auto-buttons">${button("produce:start","Start with ChatGPT",true)}</div></div>
+        <div class="dlAutoRow"><div><strong>Research this topic</strong>
+        <p class="dlFine">Check the Knowledge Library, OSINT Library, approved Salus sources and the web. ChatGPT drafts all six steps and flags missing evidence. Your notes stay in place. Drafting stops before publication.</p></div>
+        <div id="dl-auto-buttons">${button("produce:start","Research and fill all steps with ChatGPT",true)}</div></div>
         <div role="status" aria-live="polite" id="dl-auto-status"></div>
         <div id="dl-auto-results"></div></section>`;
     }
@@ -439,7 +439,7 @@ window.SalusDiscovery = (function(){
         verifying:"The publisher is checking the delivery. You can check the result without resending anything.",
         ready:"Continue from the last saved step.",
         busy:"An action is already in progress. Check its result before continuing.",
-        paused:"Paused. The last completed action is saved.",
+        paused:job.field_plan?"The research draft is saved. Review each step before continuing production.":"Paused. The last completed action is saved.",
         setup:"Setup needed. The approved production service or account is unavailable. No additional work will start.",
         budget:"Paused at the spending limit. No further paid work will start.",
         captions:"Review the proposed captions against the recording. Correct names and omissions before continuing.",
@@ -456,15 +456,35 @@ window.SalusDiscovery = (function(){
       const detail=job.state==="working"?phase:job.pending_updates&&job.state==="paused"?"Saved notes need a research check before work continues.":messages[job.state]||"Check the production record.";
       get("auto-status").textContent=[topic,name,detail,finished.length+" of 6 published"].filter(Boolean).join(" · ");
       const actions=get("auto-buttons");
-      actions.innerHTML=job.state==="idle"?button("produce:start","Start with ChatGPT",true):
+      actions.innerHTML=job.state==="idle"?button("produce:start","Research and fill all steps with ChatGPT",true):
         job.state==="working"?button("produce:pause","Pause after this action"):
         job.state==="ready"?button("produce:continue","Continue with ChatGPT",true):
         job.state==="manual"?"":job.state==="setup"&&!job.checkpoint?button("produce:read","Check setup"):
         ["complete","changed","busy"].includes(job.state)?button("produce:read","Check status"):
         ["verifying","uncertain"].includes(job.state)?button("produce:verify","Check result"):
-        button("produce:resume",job.state==="captions"?"Check reviewed captions":job.state==="recording"?"Check for recording":job.state==="paused"?"Resume with ChatGPT":"Check and continue",true);
+        button("produce:resume",job.state==="captions"?"Check reviewed captions":job.state==="recording"?"Check for recording":job.state==="paused"&&job.field_plan?"Continue to production":job.state==="paused"?"Resume with ChatGPT":"Check and continue",true);
       const results=get("auto-results");
       results.replaceChildren();
+      const pack=job.field_plan;
+      if(pack){
+        const box=document.createElement("details"),title=document.createElement("summary");
+        title.textContent="Research coverage · "+pack.count+" draft answers · "+(pack.total-pack.count)+" evidence checks";
+        box.append(title);
+        const explanation=document.createElement("p");
+        explanation.textContent="Saved answers take priority. Pending items explain the evidence needed. The source index identifies leads, not verified facts.";
+        box.append(explanation);
+        const list=document.createElement("ul");
+        for(const entry of pack.coverage){
+          const line=document.createElement("li");
+          const state=entry.state==="checked"?entry.matched+" relevant of "+entry.checked+" checked":
+            entry.state==="restricted"?"outside this channel’s permissions":entry.state==="empty"?"no eligible records":"unavailable";
+          line.textContent=entry.name+" · "+state;
+          list.append(line);
+        }
+        box.append(list);
+        insertSources(box,{body:"Web research · two passes. Numbered references apply to the initial draft.",sources:pack.sources});
+        results.append(box);
+      }
       for(const k of Object.keys(stepShort)){
         const product=job.drafts?.[k];
         if(!product)continue;
@@ -497,7 +517,8 @@ window.SalusDiscovery = (function(){
       for(const label of fields.querySelectorAll("fieldset label")){
         label.querySelector(".dlProposed")?.remove();
         const input=label.querySelector("textarea,input");
-        const proposed=input&&job.drafts?.[selectedStep()]?.fields?.[input.name];
+        const proposed=input&&(job.drafts?.[selectedStep()]?.fields?.[input.name]||pack?.fields?.[selectedStep()]?.[input.name]);
+        if(proposed?.startsWith("Pending •"))continue;
         if(!proposed)continue;
         const display=document.createElement("small");display.className="dlProposed";
         display.textContent=input.value===proposed?"Prepared by ChatGPT":"ChatGPT draft · "+proposed;
@@ -516,7 +537,7 @@ window.SalusDiscovery = (function(){
       const stillHere=()=>active()&&row===here&&mode==="campaign"&&campaign?.review===review&&panel.isConnected;
       const params={organization:here.organization,key:here.key,revision:here.revision,turn:review.turn};
       const send=op=>api(endpoint+"/campaign/production",{method:"POST",cache:"no-store",
-        body:JSON.stringify({...params,action:op,checkpoint:production?.checkpoint||""})});
+        body:JSON.stringify({...params,action:op,...(op==="start"?{fill_all:true}:{}),checkpoint:production?.checkpoint||""})});
       try{
         get("auto-status").textContent="Checking this topic…";
         get("auto-buttons").querySelectorAll("button").forEach(el=>el.disabled=true);
@@ -578,12 +599,14 @@ window.SalusDiscovery = (function(){
       const {review,steps,options,prior}=campaign;
       const step=selectedStep(),list=Object.keys(steps),pos=list.indexOf(step),activeStep=review.step===step;
       const earlier=pos<list.indexOf(review.step),editorial=review.sequence==="editorial";
-      const automatic=hasProduction(),proposal=automatic?production.drafts?.[step]?.fields:{};
+      const automatic=hasProduction(),proposal=automatic?{
+        ...production.field_plan?.fields?.[step],...production.drafts?.[step]?.fields}:{};
       const readonly=review.closed||!!review.parked||automatic||(!activeStep&&!canPlan());
       const answers={...review.notes[step],...(["lessons","after_action"].includes(step)?review.outcome_counts:{})};
       const fields=Object.entries(steps[step][2]);
       const inputs=fields.map(([key,label])=>{
-        const value=answers[key]||proposal?.[key]||"";
+        const saved=answers[key],value=String(saved??"").trim()?saved:proposal?.[key]||"";
+        if(automatic&&typeof value==="string"&&value.startsWith("Pending •"))return field(key,esc(label),value,420,false,true);
         if(["comprehension_count","voluntary_count"].includes(key))return field(key,esc(label)+" (optional)",value,24);
         if(!personal()&&meetingActions(step)&&["expert","experts"].includes(key))label=step==="panel"?"Perspectives needed · no names":"Expertise needed · no names";
         if(!options[key])return field(key,esc(label),value,420,false,true);
