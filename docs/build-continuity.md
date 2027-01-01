@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 31 December 2026 22:16 CST
+last_verified_at: 31 December 2026 22:27 CST
 current_frozen_release: v3.337
 current_frozen_commit: 9c8fc9bc39201886711383ca99b8d201771be4e2
 active_development_branch: development/salcapa-platform
@@ -11,24 +11,30 @@ active_build_system_issue: 368
 active_increment: v3338_public_entry_and_protection_advisor
 last_completed_increment: v3337_flywheel_scope_and_screen_links
 candidate_release: v3.338
-validation_pr: pending
+validation_pr: 1916
 validation_branch: candidate/visitor-entry-01jan
 validation_base: release/v3.337
-validation_head: pending
-validation_gate_state: local_verified_github_pending
-failed_workflows: none
-first_root_failing_gate: none
-root_cause: unclear_navigation_consent_and_public_offer_scope
-repair_head: none
-repair_summary: clarify_service_options_pricing_sign_in_and_keyboard_navigation
+validation_head: 37341fc4fc96631d51b8f5f2149290cd1a6d441d
+validation_gate_state: repair_validation_pending
+failed_workflows: initial_ci_and_package_rollout
+first_root_failing_gate: observation_channel_expiry_fixture
+root_cause: fixed_2026_dates_in_channel_and_risk_review_tests
+repair_head: 37341fc4fc96631d51b8f5f2149290cd1a6d441d
+repair_summary: use_governed_relative_dates_and_confirm_expired_inputs_are_rejected
 genuine_blockers: release_checks_and_independent_live_verification_pending
-next_authorized_step: verify_release_comparison_without_merging_into_the_frozen_baseline
+next_authorized_step: verify_the_full_comparison_and_keep_the_previous_release_unchanged
 deployed_demo_release: v3.337
 deployed_demo_state: v3337_web_serving_member_journey_pending
 ---
 
 
 # SalCAPA build continuity
+
+## 01 January 2027 UTC | Visitor navigation and readiness review
+
+Comparison #1916 keeps v3.337 as the rollback release. It applies the changes reviewed in #1915 to the visitor sign-in screen, keyboard navigation, consent guidance, service descriptions and assessment pricing. It keeps existing account permissions and intake rules.
+
+Two observation and risk review examples relied on dates in 2026. The original comparison failed at channel creation after the year changed. The corrected tests use the governed examples from the development branch. They reject expired channels and risk reviews dated today or earlier. Both tests passed locally. Confirm the full set of checks on the final comparison before freezing the source. The comparison must close without a merge into v3.337.
 
 ## 29 December 2026 | Dashboard recovery
 
