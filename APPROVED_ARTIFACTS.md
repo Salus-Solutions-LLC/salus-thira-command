@@ -328,3 +328,7 @@ SALUS_EXPERIENCE_QUALITY.md is the binding review standard. Its approval covers 
 ## 28 December 2026 UTC — Search visibility [SALUS-SEO-001]
 
 SALUS-SEO-001 in the Charter governs search appearance. SALUS_EXPERIENCE_QUALITY.md incorporates this requirement. Search previews remain editorial targets pending observation.
+
+## 1 January 2027 UTC — Research figures [SALUS-QUALITY-001]
+
+The approved About and SalINTEL™ research text and its browser checks are in docs/wix/20270101. Keep the previous standalone block in docs/wix/20261231 for rollback.

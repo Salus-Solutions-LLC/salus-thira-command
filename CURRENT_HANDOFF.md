@@ -1228,3 +1228,7 @@ The 35-lens requirement merged in #1759. Apply SALUS-SEO-001 at every review. Wi
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Use SALUS-DIRECTION-001 for direct edits. Verify the actual result, distinguish draft from publication and carry forward only unresolved work. This governance change does not deploy an application or edit a public page.
+
+## 1 January 2027 UTC — Research figures [SALUS-QUALITY-001]
+
+Use the owner confirmation rule in SALUS-QUALITY-001. Verify the About and SalINTEL™ copy together against the dated Wix source. A repository merge alone does not establish live publication.
