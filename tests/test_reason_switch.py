@@ -339,8 +339,8 @@ class WorkflowAssets(unittest.TestCase):
 class ConnectedAssets(unittest.TestCase):
     def test_connected_review_and_map_on_both_releases(self):
         import json
-        for stage in range(8):
-            timing, graphics, returning, results, recovery, library, scope = (stage >= i for i in range(1, 8))
+        for stage in range(9):
+            timing, graphics, returning, results, recovery, library, scope, entry = (stage >= i for i in range(1, 9))
             cases = [(False, None), (False, "cache"), (True, None), (True, "missing"),
                                     (True, "bytes"), (True, "land"), (True, "cache")]
             if graphics:
@@ -355,6 +355,10 @@ class ConnectedAssets(unittest.TestCase):
             if scope:
                 cases.extend([(state, fault) for state in (True, False)
                               for fault in ("scope-style", "screen-links", "scope-file")])
+            if entry:
+                cases.extend([(state, fault) for state in (True, False)
+                              for fault in ("entry-style", "entry-file", "guidance")])
+                cases.extend([(True, "consent"), (True, "optional"), (True, "accessible")])
             for promoted, fault in cases:
                 version = ("3.331" if promoted else "3.330") if timing else "3.330" if promoted else "3.328"
                 if graphics:
@@ -369,6 +373,8 @@ class ConnectedAssets(unittest.TestCase):
                     version = "3.336" if promoted else "3.335"
                 if scope:
                     version = "3.337" if promoted else "3.336"
+                if entry:
+                    version = "3.338" if promoted else "3.337"
                 assets = {"app.js": version, "board-alert.js": "3", "observation-alert.js": "3",
                           "observation-alert.css": "2", "discovery-manager.css": "boards2",
                           "discovery-manager.js": "boards6",
@@ -414,6 +420,18 @@ class ConnectedAssets(unittest.TestCase):
                         assets["discovery-manager.css"] = "old"
                     if fault == "screen-links":
                         assets["styles.css"] = "old"
+                if entry:
+                    assets["role-home.css"] = "entry1" if promoted else "3.329"
+                    if fault == "entry-style":
+                        assets["role-home.css"] = "stale"
+                    if fault != "app":
+                        assets["app.js"] = "entry1" if promoted else "library30"
+                    if fault != "library":
+                        assets["discovery-manager.js"] = "scope1"
+                    if fault != "scope-style":
+                        assets["discovery-manager.css"] = "scope1"
+                    if fault != "screen-links":
+                        assets["styles.css"] = "links1"
                 if fault == "missing":
                     del assets["connected-review.js"]
                 if fault == "cache":
@@ -431,6 +449,10 @@ class ConnectedAssets(unittest.TestCase):
                             return b"wrong map"
                         if fault == "scope-file" and path.startswith("/static/discovery-manager.js?"):
                             return b"wrong selection"
+                        if fault == "entry-file" and path.startswith("/static/role-home.css?"):
+                            return b"wrong stylesheet"
+                        if fault == "guidance" and path == "/static/guidance.js":
+                            return b"stale guidance"
                         if fault == "script" and path.startswith("/static/app.js?"):
                             return b"wrong script"
                         if fault == "bytes" and path.startswith("/static/connected-review.js?"):
@@ -445,13 +467,22 @@ class ConnectedAssets(unittest.TestCase):
                         return b'{"ready":true}'
                     if path == "/protection-advisor/embed":
                         if returning and fault != "nav":
-                            return (b'id="privateDecisionCheck" id="decisionAfterReview" class="review-site-nav" hidden '
+                            controls = b''
+                            if entry:
+                                if fault != "consent":
+                                    controls += b'id="primary" type="checkbox" required>'
+                                if fault != "optional":
+                                    controls += b'id="secondary" type="checkbox">'
+                                if fault != "accessible":
+                                    controls += (b'aria-label="Salus website home (opens in a new tab)" '
+                                                 b'aria-label="Services (opens in a new tab)"')
+                            return controls + (b'id="privateDecisionCheck" id="decisionAfterReview" class="review-site-nav" hidden '
                                     b'href="https://www.salus.solutions/" target="_blank" rel="noopener noreferrer" '
                                     b'href="https://www.salus.solutions/services" target="_blank" rel="noopener noreferrer"')
                         return b'id="privateDecisionCheck" id="decisionAfterReview"'
                     self.assertIn(status, (401, 404, 405))
 
-                with self.subTest(promoted=promoted, fault=fault, timing=timing, graphics=graphics, returning=returning, results=results, recovery=recovery, library=library, scope=scope), patch.multiple(switch, SCOPE_SWITCH=scope, LIBRARY_SWITCH=library), patch.object(switch, "RECOVERY_SWITCH", recovery), patch.object(switch, "RESULT_SWITCH", results), patch.object(switch, "RETURN_SWITCH", returning), patch.object(switch, "GRAPHICS_SWITCH", graphics), patch.object(switch, "TIMING_SWITCH", timing), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
+                with self.subTest(promoted=promoted, fault=fault, timing=timing, graphics=graphics, returning=returning, results=results, recovery=recovery, library=library, scope=scope, entry=entry), patch.multiple(switch, ENTRY_SWITCH=entry, SCOPE_SWITCH=scope, LIBRARY_SWITCH=library), patch.object(switch, "RECOVERY_SWITCH", recovery), patch.object(switch, "RESULT_SWITCH", results), patch.object(switch, "RETURN_SWITCH", returning), patch.object(switch, "GRAPHICS_SWITCH", graphics), patch.object(switch, "TIMING_SWITCH", timing), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
                         patch.object(switch, "MAP_SWITCH", True), \
                         patch.object(switch, "TRIAGE_SWITCH", True), patch.object(switch, "public_reader", return_value=read), \
                         patch.object(Path, "read_bytes", return_value=b"expected"):
@@ -532,8 +563,8 @@ class RestrictedLandingAccess(unittest.TestCase):
                 design.check_access_controls({**env, **pinned})
         import json
         current = json.loads((Path(__file__).resolve().parents[1] / "deploy/azure/activations/application-dev.json").read_text())
-        self.assertEqual(current["source_commit"], switch.SCOPE_SOURCE)
-        for sha in (switch.LANDING_SOURCE, switch.CONNECTED_SOURCE, switch.TIMING_SOURCE, switch.GRAPHICS_SOURCE, switch.RETURN_SOURCE, switch.RESULT_SOURCE, switch.RECOVERY_SOURCE, switch.LIBRARY_SOURCE, current["source_commit"]):
+        self.assertEqual(current["source_commit"], switch.ENTRY_SOURCE)
+        for sha in (switch.LANDING_SOURCE, switch.CONNECTED_SOURCE, switch.TIMING_SOURCE, switch.GRAPHICS_SOURCE, switch.RETURN_SOURCE, switch.RESULT_SOURCE, switch.RECOVERY_SOURCE, switch.LIBRARY_SOURCE, switch.SCOPE_SOURCE, current["source_commit"]):
             with self.subTest(source=sha), patch.dict(os.environ, SOURCE_COMMIT=sha), patch.object(
                     restricted, "controls", return_value=pinned):
                 allowed = {**env, **pinned}
