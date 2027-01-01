@@ -34,7 +34,9 @@ RESULT_SOURCE = "1077a56440ed6c4ef87dd9d6428c11c190ec0f90"
 RECOVERY_SOURCE = "eec63297bc2f2f91668d1608cbd2cf98c0508a6d"
 LIBRARY_SOURCE = "609f9b3849ef6223371f44e9a0c136f7a12a6ce6"
 SCOPE_SOURCE = "9c8fc9bc39201886711383ca99b8d201771be4e2"
-SCOPE_SWITCH = os.environ.get("SOURCE_COMMIT") == SCOPE_SOURCE
+ENTRY_SOURCE = "bd41e13f2e03b73909737afe22146340ff9f1a09"
+ENTRY_SWITCH = os.environ.get("SOURCE_COMMIT") == ENTRY_SOURCE
+SCOPE_SWITCH = ENTRY_SWITCH or os.environ.get("SOURCE_COMMIT") == SCOPE_SOURCE
 LIBRARY_SWITCH = SCOPE_SWITCH or os.environ.get("SOURCE_COMMIT") == LIBRARY_SOURCE
 RECOVERY_SWITCH = LIBRARY_SWITCH or os.environ.get("SOURCE_COMMIT") == RECOVERY_SOURCE
 RESULT_SWITCH = RECOVERY_SWITCH or os.environ.get("SOURCE_COMMIT") == RESULT_SOURCE
@@ -162,6 +164,14 @@ if SCOPE_SWITCH:
     MARK = "scope337"
 
 
+if ENTRY_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, ENTRY_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "5250d73b9b5c88094fd5cd569d10eb1bc677a381fb2feea015cbcd4ad681992c"
+    PRIOR = APP + "--scope33752877267790"
+    MARK = "entry338"
+
+
 def identities():
     env = os.environ
     run = env["GITHUB_RUN_ID"]
@@ -256,6 +266,11 @@ def prior_evidence():
             (52664041051, "d19758904be6424b2afb4a25565967209e3c3f69", "azure-application-deploy"),
             (52874119396, "41d0ad27b18802058fd273a023f828be762361e3", "azure-image-publish"),
         ])
+    if ENTRY_SWITCH:
+        evidence.extend([
+            (52877267790, "db10f019a817fcfec4c2d094fcd5d83444257751", "azure-application-deploy"),
+            (53103622774, "6e319d56c9b50dda254077d35d5353bac918f8e0", "azure-image-publish"),
+        ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
         meta = json.loads(previous.command("gh", "api", url))
@@ -296,6 +311,8 @@ def snapshot(app, owner, image):
             expected_base = previous.REGISTRY + "380308f1f5b535171dd262d40dfb9f747f5be90f70f50061c1407a341d36045e"
         if SCOPE_SWITCH:
             expected_base = previous.REGISTRY + "df232962c9b6a264ba0fdeba739da7ba06ff5cad33a1423d5f97e1c99dabb03a"
+        if ENTRY_SWITCH:
+            expected_base = previous.REGISTRY + "06fd0566d17f9e1c92cfb500469936646503786769dddddee520a0a00105a72d"
         assert_ok(BASE == expected_base and image in (IMAGE, BASE))
         restricted.check(app["properties"], restricted.controls(), image)
     # Check the pinned scheduled feed worker and all 34 keys while changing only the web image.
@@ -335,7 +352,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3337-first-switch.json" if SCOPE_SWITCH else "v3336-first-switch.json" if LIBRARY_SWITCH else "v3335-first-switch.json" if RECOVERY_SWITCH else "v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3338-first-switch.json" if ENTRY_SWITCH else "v3337-first-switch.json" if SCOPE_SWITCH else "v3336-first-switch.json" if LIBRARY_SWITCH else "v3335-first-switch.json" if RECOVERY_SWITCH else "v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -424,6 +441,8 @@ def public_checks(promoted):
         version = "3.336" if promoted else "3.335"
     if SCOPE_SWITCH:
         version = "3.337" if promoted else "3.336"
+    if ENTRY_SWITCH:
+        version = "3.338" if promoted else "3.337"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -492,6 +511,11 @@ def public_checks(promoted):
         assets.update({"app.js": "library30", "programs.js": "1-org1", "programs.css": "1",
                        "board-alert.js": "library30", "discovery-manager.js": scope,
                        "discovery-manager.css": scope, "styles.css": "links1" if promoted else ""})
+    if ENTRY_SWITCH:
+        assets.update({"app.js": "entry1" if promoted else "library30",
+                       "role-home.css": "entry1" if promoted else "3.329",
+                       "discovery-manager.js": "scope1", "discovery-manager.css": "scope1",
+                       "styles.css": "links1"})
     require(get("/?view=board-requests") == root, "Review destination differs from the dashboard.")
     get("/api/admin/discovery/board-requests/alert", 401)
     get("/api/admin/public-feeds", 401)
@@ -519,6 +543,12 @@ def public_checks(promoted):
                     and b'href="https://www.salus.solutions/" target="_blank" rel="noopener noreferrer"' in advisor
                     and b'href="https://www.salus.solutions/services" target="_blank" rel="noopener noreferrer"' in advisor,
                     "Missing standalone website navigation.")
+        if ENTRY_SWITCH:
+            require(b'id="primary" type="checkbox" required>' in advisor
+                    and b'id="secondary" type="checkbox">' in advisor
+                    and b'aria-label="Salus website home (opens in a new tab)"' in advisor
+                    and b'aria-label="Services (opens in a new tab)"' in advisor,
+                    "Check the separate opt-in controls and named website links.")
 
 
 if __name__ == "__main__":
