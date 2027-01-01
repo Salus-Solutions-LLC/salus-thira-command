@@ -1,5 +1,11 @@
 # Salus current handoff
 
+## 01 January 2027 | Discovery Library requests and discussion review
+
+The [release record](docs/releases/v3.340-source.md) identifies the source and rollback for the live discussion review. The reviewer can distinguish a request for one topic from a request for all Salus topics. Selecting another organization keeps its work separate. Existing decisions remain in force.
+
+The [one-time change](.github/workflows/azure-v3340-topic-request.yml) connects the existing private request to the same authorized reviewer. It cannot approve a person, change a role or send a message. The website continues to offer one request and separate topic boards. Use [the isolated checks](tests/test_review_shared_topic340.py) before the change. Confirm the workflow result, unchanged image, current request, staff scope and application health after it runs. If verification fails, inspect the rollback and check the served revision before any further action. Publication of this record alone does not confirm member access.
+
 ## 01 January 2027 | Public films, navigation and website checks
 
 All four approved films are available on Wix and the Salus Solutions YouTube channel. Use the [public film register](docs/wix/20270101/public-films.md) for destinations, current player revisions, verification and recovery. The Opportunities directory now shows every vacancy listed in its public site map. Its [directory test](docs/wix/20270101/opportunities-directory.live.cjs) covers search, filters, reset and phone-sized layouts.
