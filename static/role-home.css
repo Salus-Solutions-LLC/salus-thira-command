@@ -197,3 +197,54 @@
   .role-home .home-chat-list a:hover strong { text-decoration:underline; text-underline-offset:4px; }
   #staff-links:has(.home-chats) { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
 }
+
+/* Sign-in reuses the Salus masthead, dark copy and one clear next action. */
+@media screen {
+  body[data-shell] .guidance-drawer[inert]{visibility:hidden; box-shadow:none;}
+  body[data-shell] .sidebar .brand-meaning strong {color:var(--deep); letter-spacing:normal;}
+  body[data-shell="signedout"] {background:#f2f7fa;}
+  body[data-shell="signedout"] .sidebar .brand {
+    display:flex; align-items:center; justify-content:center; gap:9px; flex-direction:column;
+    width:min(100%,1080px); margin:0 auto; padding:22px 28px;
+    background:white; border:0; text-align:left;
+  }
+  body[data-shell="signedout"] .sidebar {background:#fff; border-bottom:1px solid var(--edge);}
+  body[data-shell="signedout"] .sidebar .brand-logo {width:204px;}
+  body[data-shell="signedout"] .sidebar .brand-product {display:none;}
+  body[data-shell="signedout"] .sidebar .brand-meaning {text-align:center; color:#1e242e; font:400 15px/1.5 "Segoe UI",Arial,sans-serif;}
+  body[data-shell="signedout"] .main {padding:0; margin:0; width:100%; background:transparent;}
+  body[data-shell="signedout"] #content {padding:clamp(24px,8vw,88px) 16px;}
+  body[data-shell="signedout"] #content .signin-panel {
+    width:min(100%,550px); margin:0 auto; background:white; padding:clamp(22px,5vw,44px);
+    border:1px solid #cddce4; border-radius:8px; color:var(--copy); overflow-wrap:anywhere;
+  }
+  .signin-panel h1 {margin:0 0 14px; font:400 clamp(29px,4vw,40px)/1.16 Georgia,serif; letter-spacing:-.02em; color:var(--deep);}
+  .signin-panel .subtle {margin:0 0 18px; color:#1e242e; font:400 18px/1.55 Georgia,serif;}
+  .signin-panel .form-actions {display:flex; align-items:stretch; flex-wrap:wrap; gap:12px; margin-block:22px 12px;}
+  body[data-shell="signedout"] .signin-panel :is(#oidc-login,button.btn) {
+    display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:12px 22px;
+    min-height:48px; max-width:100%; margin:0; background:#174c6b; color:white; border:1px solid #174c6b; border-radius:6px;
+    font:600 17px/1.4 "Segoe UI",Arial,sans-serif; text-align:center; text-decoration:none; white-space:normal;
+  }
+  body[data-shell="signedout"] .signin-panel :is(#oidc-login,button.btn):hover {background:#103b55;}
+  .signin-panel .signin-return {
+    display:flex; gap:9px; width:fit-content; align-items:center; padding-block:9px;
+    min-height:44px; margin-top:15px; font:500 16px/1.4 "Segoe UI",Arial,sans-serif; color:#174c6b; text-decoration:none;
+  }
+  .signin-panel .signin-return:hover {color:#963916;}
+  .signin-panel :is(a,button,input):focus-visible {outline:3px solid #a34213; outline-offset:4px;}
+  .signin-panel .notice {font:400 16px/1.5 "Segoe UI",Arial,sans-serif;}
+  @media (max-width:610px) {
+    body[data-shell="signedout"] .sidebar .brand {flex-direction:column; justify-content:center; gap:8px; padding:18px 12px;}
+    body[data-shell="signedout"] .sidebar .brand-logo {width:180px;}
+    body[data-shell="signedout"] .sidebar .brand-meaning {text-align:center; font-size:14px;}
+    .signin-panel .form-actions > * {width:100%;}
+    body[data-shell="signedout"] .signin-panel #oidc-login {font-size:16px; padding-inline:10px; gap:9px;}
+    .signin-panel h1 {font-size:clamp(25px,7.5vw,32px);}
+    .signin-panel .signin-return {font-size:16px;}
+  }
+  @media (forced-colors:active) {
+    .signin-panel :is(a,button,input):focus-visible {outline-color:Highlight;}
+    .signin-panel .signin-return {color:LinkText;}
+  }
+}
