@@ -14,6 +14,14 @@ The [film record](docs/wix/20270101/public-films.md) includes the Contact placem
 
 Use the [isolated form checks](docs/wix/20270101/message-form-order.test.cjs) for field identity, navigation, remounting and retained input. Run the [browser checks](docs/wix/20270101/message-form-order.live.cjs) in preview and again on Wix. Check a service-specific subject, all five fields, Send message, reverse keyboard navigation and mobile contact actions. These tests stop before submission. They cannot establish staff receipt. A source merge does not establish publication. For recovery compare the exact current revision first, then restore only the [previous contact actions](docs/wix/20270101/mobile-actions.html) if required.
 
+### Topic cards and member sign-in
+
+[The topic card update](docs/wix/20270101/existing-wix-file-controls-on-topic-cards-r6b.html) uses the same heading style for papers and videos. The document and board links have room for touch and keyboard use. Each board link names its topic for screen readers. The shared request and separate boards keep their existing destinations and membership rules. Run [the topic checks](docs/wix/20270101/topic-card-order.live.cjs) with Chromium, WebKit and Firefox in preview and live modes. Compare the filter results, every restored destination and the keyboard sequence in both directions.
+
+[The footer update](docs/wix/20270101/return-navigation-r3e.html) gives feedback when a same-tab sign-in takes more than 1.25 seconds. The existing link still performs the navigation. Run [the isolated tests](docs/wix/20270101/footer-sign-in.test.cjs) before [the public checks](docs/wix/20270101/footer-sign-in.live.cjs). The delay checks use a simulated final response. Public mode visits the sign-in screen and stops before entering credentials. Scroll to the About video section before checking the player. Wix can defer the inner video until the section enters the viewport.
+
+Preview checks passed for 16 topic layouts, 48 keyboard transitions, 27 isolated sign-in cases and six page visits with a simulated delay. These results cover public navigation only. Confirm the versions and rendered results after publication. For recovery, check for intervening edits before restoring only the affected [previous topic controls](docs/wix/20270101/existing-wix-file-controls-on-topic-cards-r5.html) or [previous return links](docs/wix/20270101/return-navigation-r2.html).
+
 ## Public research inventory figures [SALUS-QUALITY-001]
 
 Check the About and SalINTEL™ pages together when the evidence changes. The policy itself certifies no figures and makes no Wix changes.
