@@ -257,6 +257,7 @@ class EpisodeTest(unittest.TestCase):
             for story in (True,False):
                 page=ep.recording_page(step,story)
                 rooms.add(page)
+                self.assertIn('"personal": '+("true" if story else "false"),page)
                 self.assertEqual(page.count("<script>"),1)
                 self.assertEqual(page.count("</script>"),1)
                 for tag in ("script","style"):

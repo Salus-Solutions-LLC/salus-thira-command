@@ -219,7 +219,7 @@ def recording_page(step,personal=False):
     # Only built-in templates and script-safe constants belong in this download.
     kind="panel" if step=="panel" else "interview"
     guide=(EXPERIENCE_QUESTIONS if personal else QUESTIONS)[kind]
-    config={"title":"Podcast recording room","step":kind,"guide":"\n\n".join(guide)}
+    config={"title":"Podcast recording room","step":kind,"personal":bool(personal),"guide":"\n\n".join(guide)}
     values=json.dumps(config,ensure_ascii=True).translate({60:r"\u003c",62:r"\u003e",38:r"\u0026"})
     script+="\nSalusPodcast.open({..."+values+",mount:document.getElementById('room')});"
     css+="\nbody{background:#f2f6f9;margin:0}section.salPodcast{margin:12px auto;max-height:none}"

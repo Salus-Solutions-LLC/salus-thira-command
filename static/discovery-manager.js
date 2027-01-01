@@ -443,7 +443,9 @@ window.SalusDiscovery = (function(){
         setup:"Setup needed. The approved production service or account is unavailable. No additional work will start.",
         budget:"Paused at the spending limit. No further paid work will start.",
         captions:"Review the proposed captions against the recording. Correct names and omissions before continuing.",
-        recording:job.step==="panel"?"Record the expert panel. Use the questions below.":"Record the single-expert interview. Use the questions below.",
+        recording:personal()
+          ?(job.step==="panel"?"Record the panel discussion. Use the questions below.":"Record the personal interview. Use the questions below.")
+          :(job.step==="panel"?"Record the expert panel. Use the questions below.":"Record the single-expert interview. Use the questions below."),
         themes:"Waiting for discussion feedback cleared for reuse. Private comments stay on the board.",
         clearance:"The material needs verified rights, source checks or release authorization.",
         evidence:"The available evidence is incomplete. Resolve the missing evidence before continuing.",

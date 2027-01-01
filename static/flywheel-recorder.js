@@ -44,7 +44,7 @@ window.SalusPodcast=(()=>{
       </details>
     </aside></div>`;
 
-  function open({title,step,guide,mount=null}){
+  function open({title,step,guide,personal=false,mount=null}){
     if(closeActive&&!closeActive())return;
     if(!["interview","panel"].includes(step))return;
     const box=document.createElement(mount?"section":"dialog");
@@ -54,7 +54,9 @@ window.SalusPodcast=(()=>{
     const display=find(".spView"),video=find("video"),consent=find("[data-field=consent]");
     const status=find(".spStatus strong"),warn=find("[data-warning]"),duration=find("time");
     find("#sp-subject").textContent=title;
-    find(".spType").textContent=step==="panel"?"Step 5 · Expert panel podcast":"Step 2 · Single-expert podcast";
+    find(".spType").textContent=step==="panel"
+      ?(personal?"Step 5 · Panel discussion":"Step 5 · Expert panel podcast")
+      :(personal?"Step 2 · Personal interview":"Step 2 · Single-expert podcast");
     find(".spBody").textContent=guide;
     let state="idle",stream=null,rec=null,chunks=[],blobUrl="",elapsed=0,since=0,interval=0;
     let bytes=0,closed=false,interrupt=false,pending=0,format="";
