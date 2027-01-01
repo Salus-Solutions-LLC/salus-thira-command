@@ -1,31 +1,36 @@
 ---
 schema_version: 1
 record_kind: salcapa_demo_deployment_continuity
-last_verified_at: 01 January 2027 01:54 CST
+last_verified_at: 01 January 2027 09:10 CST
 environment: azure_development_demonstration
-deployed_release: v3.338
-deployed_commit: bd41e13f2e03b73909737afe22146340ff9f1a09
-image_digest: sha256:5250d73b9b5c88094fd5cd569d10eb1bc677a381fb2feea015cbcd4ad681992c
-deployed_at: 01 January 2027 01:20 CST
-deployment_workflow_run: 53105710149
+deployed_release: v3.339
+deployed_commit: 40d23f70ad0d86d4345a1a07b9bcc248e5aa8f9f
+image_digest: sha256:9b751a35d2de15d87565654156d2a2a9585655dd9e11f4e62a299da195f90842
+deployed_at: 01 January 2027 03:16 CST
+deployment_workflow_run: 53117675469
 deployment_acceptance: live_runtime_readiness_accepted
-current_stable_release: v3.338
-current_stable_commit: bd41e13f2e03b73909737afe22146340ff9f1a09
-promotion_candidate: v3.338
-promotion_candidate_image_commit: bd41e13f2e03b73909737afe22146340ff9f1a09
-promotion_candidate_image_digest: sha256:5250d73b9b5c88094fd5cd569d10eb1bc677a381fb2feea015cbcd4ad681992c
-promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:5250d73b9b5c88094fd5cd569d10eb1bc677a381fb2feea015cbcd4ad681992c
-promotion_candidate_image_published_at: 01 January 2027 01:00 CST
-promotion_candidate_image_workflow_run: 53103622774
+current_stable_release: v3.339
+current_stable_commit: 40d23f70ad0d86d4345a1a07b9bcc248e5aa8f9f
+promotion_candidate: v3.339
+promotion_candidate_image_commit: 40d23f70ad0d86d4345a1a07b9bcc248e5aa8f9f
+promotion_candidate_image_digest: sha256:9b751a35d2de15d87565654156d2a2a9585655dd9e11f4e62a299da195f90842
+promotion_candidate_image_reference: salcapadevb48224acr.azurecr.io/salcapa@sha256:9b751a35d2de15d87565654156d2a2a9585655dd9e11f4e62a299da195f90842
+promotion_candidate_image_published_at: 01 January 2027 02:55 CST
+promotion_candidate_image_workflow_run: 53115483334
 promotion_candidate_image_acceptance: immutable_image_deployed_awaiting_live_acceptance
 promotion_readiness: deployed_awaiting_live_acceptance
 fictional_member_seed_state: v3278_deployed_awaiting_live_acceptance
 critical_journey_acceptance: not_verified
-rollback_baseline: v3.337
+rollback_baseline: v3.338
 genuine_blocker: independent_reuse_and_critical_journey_acceptance_pending
 ---
 
 # SalCAPA development demonstration continuity
+
+## 01 January 2027 UTC | Workspace verification
+
+Release v3.339 serves the workspace changes after #1928. All 19 post-deployment checks passed. Public tests covered menu visibility, focus, resizing, sign-in options and return links. Retain the prior release for recovery. A test with fictional requests cannot establish live approval, a delivered invitation or member access.
+
 
 ## 01 January 2027 UTC | Public entry verification
 

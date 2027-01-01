@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 01 January 2027 01:54 CST
-current_frozen_release: v3.338
-current_frozen_commit: bd41e13f2e03b73909737afe22146340ff9f1a09
+last_verified_at: 01 January 2027 09:10 CST
+current_frozen_release: v3.339
+current_frozen_commit: 40d23f70ad0d86d4345a1a07b9bcc248e5aa8f9f
 active_development_branch: development/salcapa-platform
-current_development_head: 8a2262f41268b4cc36e2ee92806faa3d4fc16941
+current_development_head: f088fd0d8815e3018df34add65000102773445ba
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3339_workspace_navigation
-last_completed_increment: v3338_public_entry_and_protection_advisor
-candidate_release: v3.339
+active_increment: v3340_discussion_request_scope
+last_completed_increment: v3339_workspace_navigation
+candidate_release: v3.340
 validation_pr: pending
-validation_branch: candidate/workspace-navigation-01jan
-validation_base: release/v3.338
+validation_branch: candidate/discussion-requests-01jan
+validation_base: release/v3.339
 validation_head: pending
 validation_gate_state: preflight
 failed_workflows: none
@@ -23,11 +23,18 @@ repair_head: none
 repair_summary: none
 genuine_blockers: release_checks_and_independent_live_verification_pending
 next_authorized_step: verify_the_complete_comparison_and_leave_the_previous_release_unchanged
-deployed_demo_release: v3.338
-deployed_demo_state: v3338_web_serving_member_journey_pending
+deployed_demo_release: v3.339
+deployed_demo_state: v3339_web_serving_member_journey_pending
 ---
 
 # SalCAPA build continuity
+
+## 01 January 2027 UTC | Discovery Library requests
+
+Compare the scoped access review in #1938 against v3.339. Check single-board and all-topic wording, keyboard focus, incomplete checks and switching organizations. Preserve the connected review and topic catalog on the frozen source. A Salus request cannot be decided in another organization's topic view.
+
+Verify the exact candidate, recovery checks and frozen branch before building. Leave v3.339 unchanged. Verify application deployment before connecting the existing shared request to the same reviewer. No member decision is part of the release.
+
 
 ## 01 January 2027 UTC | Workspace navigation
 

@@ -378,10 +378,14 @@ let declineWindow;
       return modal;
     }
     let practiceWindow;
+    // Only the Salus catalog has an approved discussion board mapping.
+    const boardView=()=>org==="all"||org==="salus";
     function boardPanel(){
-      if(!boardEnabled || window.discoveryPreview || !active() || document.hidden)return;
+      if(!boardEnabled || !boardView() || window.discoveryPreview || !active() || document.hidden)return;
       const box=get("boards");
       if(!box)return;
+      const previous=box.contains(document.activeElement)?document.activeElement.dataset.dl:"";
+      const shared=queue?.boards.some(item=>item.topic==="all-topics");
       let count=0,missing=0;
       const choices=[];
       const lines=(queue?.boards||[]).map(item=>{
@@ -389,26 +393,34 @@ let declineWindow;
         count+=item.requests.length;
         return item.requests.map(request=>{
           const n=choices.push({item,request})-1;
+          const all=item.topic==="all-topics";
           const actions=queue.review&&request.ticket
-            ? '<div class="dlLine">'+button("allow:"+n,"Approve",true)+button("deny:"+n,"Decline")+'</div>'
+            ? '<div class="dlLine">'+button("allow:"+n,all?"Approve all topics":"Approve one topic",true)+button("deny:"+n,"Decline")+'</div>'
             : '<small>'+(queue.review?'Check the previous decision in Wix':'Review only')+'</small>';
-          return '<li><div><strong>'+esc(item.title)+'</strong><br><small>Wix member ID · '+esc(request.member)+'</small></div>'+actions+'</li>';
+          const name=all?"All current Salus discussion boards":item.title;
+          return '<li><div><strong>'+esc(name)+'</strong><br><small>Wix member ID · '+esc(request.member)+'</small></div>'+actions+'</li>';
         }).join("");
       }).join("");
       const label=!queue?"Awaiting Wix":missing===queue.boards.length?"No boards verified":
-        (missing?"At least ":"")+count+" pending · "+(queue.boards.length-missing)+" of "+queue.boards.length+" boards checked";
-      box.innerHTML='<div class="dlHeader"><h2>Discussion Board Access Requests</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
+        (missing?"At least ":"")+count+" pending · "+(missing?"Check incomplete":"All topics checked");
+      const help=shared&&missing?"Refresh to check every topic before approving access to all Salus boards.":
+        shared?"Check the member ID. Each request covers either all current Salus topics or the one board named below.":
+        "Check the member ID. Each request covers only the named Salus board.";
+      box.innerHTML='<div class="dlHeader"><h2>Salus discussion access</h2><div class="dlLine">'+button("queue",expanded?"Hide requests":"Review requests")+
         (queue?.review&&queue.email_exercise&&!deciding?button("mailtest","Decline a test request by email"):"")+
           button("sync","Refresh")+(queue?.review?button("practice","Practice with two requests"):"")+'</div></div><div class="dlFine" role="status">'+esc(label)+(queue?" · "+esc(fmt(queue.checked*1000)):"")+
         (loading?" · Checking…":"")+'</div><div class="dlWarning" role="status">'+esc(boardMessage)+'</div>'+
-        (expanded?'<p class="dlFine">Confirm the member ID before deciding. Each decision applies only to the named discussion board.</p><ul>'+lines+'</ul>':'');
+        (expanded&&queue&&lines?'<p class="dlFine">'+esc(help)+'</p><ul>'+lines+'</ul>':'');
       box.querySelectorAll("button").forEach(b=>{
         const [a,k]=b.dataset.dl.split(":");
         if(a==="queue")b.setAttribute("aria-expanded",String(expanded));
         b.disabled=deciding||loading&&a!=="queue";
         if(a==="allow"||a==="deny"){
           const choice=choices[Number(k)];
-          b.setAttribute("aria-label",(a==="allow"?"Approve ":"Decline ")+choice.item.title+" for "+choice.request.member);
+          const all=choice.item.topic==="all-topics";
+          if(all&&missing&&a==="allow")b.disabled=true;
+          const label=all?"all current Salus boards":choice.item.title;
+          b.setAttribute("aria-label",b.textContent+" · "+label+" · "+choice.request.member);
           b.onclick=e=>{e.stopPropagation();decide(choice,a==="allow"?"approve":"reject")};
         }else b.onclick=e=>{
           e.stopPropagation();
@@ -417,11 +429,16 @@ let declineWindow;
             if(a==="queue"){expanded=!expanded;boardPanel()}else pull();
         };
       });
+      // Refreshing the list must never put keyboard focus on a different member's action.
+      if(previous){
+        const key=previous==="sync"&&!loading?"sync":"queue";
+        box.querySelector('[data-dl="'+key+'"]:enabled')?.focus({preventScroll:true});
+      }
     }
     function stopBoards(){
       declineWindow?.close();
       practiceWindow?.close();practiceWindow=null;
-      clearInterval(timer);timer=null;boardSeq++;queue=null;loading=false;
+      clearInterval(timer);timer=null;boardSeq++;queue=null;loading=false;expanded=false;boardMessage="";
       document.removeEventListener("visibilitychange",visibility);
       window.removeEventListener("pagehide",hide);
       window.removeEventListener("pageshow",visibility);
@@ -441,7 +458,7 @@ let declineWindow;
       if(document.hidden)hide();else pull();
     }
     async function pull(){
-      if(!active()||!boardEnabled||document.hidden||deciding||loading||declineWindow?.open)return;
+      if(!active()||!boardEnabled||!boardView()||document.hidden||deciding||loading||declineWindow?.open)return;
       loading=true;
       const seq=++boardSeq;
       boardPanel();
@@ -469,13 +486,16 @@ let declineWindow;
       }
     }
     async function decide({item,request},decision){
-      if(!active()||document.hidden||deciding||loading||!queue?.review||!request.ticket||
+      if(!active()||!boardView()||document.hidden||deciding||loading||!queue?.review||!request.ticket||
           !queue.boards.includes(item)||!item.requests.includes(request))return;
       const expectedTopics=queue.boards.filter(b=>b.topic!=="all-topics").length;
-      const question=(decision==="approve"?"Approve":"Decline")+(item.topic==="all-topics"?" this request for all topics? Private profiles may receive invitations.":" access to this discussion board only?")+"\n\n"+item.title+"\nWix member ID · "+request.member;
-      const reason=decision==="reject"?await declineReason(item.title+" · Wix member ID "+request.member,false):"";
-      if(reason===null||(decision==="approve"&&!confirm(question))||!active()||document.hidden||
-          deciding||loading||!queue?.review||!queue.boards.includes(item)||!item.requests.includes(request))return;
+      const all=item.topic==="all-topics";
+      if(all&&decision==="approve"&&queue.boards.some(b=>!Array.isArray(b.requests)))return;
+      const subject=(all?"All current Salus discussion boards":item.title)+"\nWix member ID · "+request.member;
+      const question=all?"Approve access to all current Salus discussion boards? Private profiles may receive invitations.":"Approve access to this Salus discussion board only?";
+      const reason=decision==="reject"?await declineReason(subject,false):"";
+      if(reason===null||(decision==="approve"&&!confirm(question+"\n\n"+subject))||!active()||document.hidden||
+          !boardView()||deciding||loading||!queue?.review||!queue.boards.includes(item)||!item.requests.includes(request))return;
       deciding=true;boardMessage="Confirming with Wix…";boardPanel();
       try{
         const reply=await api(endpoint+"/board-requests/decide",{method:"POST",cache:"no-store",
@@ -497,7 +517,7 @@ let declineWindow;
       }
     }
     function startBoards(){
-      if(!boardEnabled||window.discoveryPreview||timer)return;
+      if(!boardEnabled||!boardView()||window.discoveryPreview||timer)return;
       document.addEventListener("visibilitychange",visibility);
       window.addEventListener("pagehide",hide);
       window.addEventListener("pageshow",visibility);
@@ -511,7 +531,7 @@ let declineWindow;
         <div class="dlLine">${button("suggest","Record suggestion")}${button("new","Add topic",true)}</div></div>
         ${organizationBar()}
         <div class="dlNotice"><div><strong>Private workspace</strong> · ${window.discoveryPreview?"Test with public examples only. Saves stay on this computer.":"Drafts stay in SalCAPA™."} ${boardEnabled?"Editing a topic never grants discussion board access.":"Wix and board access stay unchanged."}</div>${button("reload","Reload")}</div>
-        ${boardEnabled?'<section class="dlBoard" id="dl-boards" aria-label="Discussion Board Access Requests"></section>':""}
+        ${boardEnabled&&boardView()?'<section class="dlBoard" id="dl-boards" aria-label="Salus discussion access"></section>':""}
         <div id="dl-msg" role="status" aria-live="polite">${esc(message)}</div>
         <div class="dlGrid"><div class="dlRail"><h2>Library topics</h2><label>Search<input id="dl-search" type="search" placeholder="Topics or resources" value="${esc(query)}"></label>
         <label>Stage<select id="dl-filter"><option value="">All topics (${scoped().length})</option>${Object.entries(labels).map(([v,l])=>`<option value="${v}" ${v===filter?"selected":""}>${l} (${scoped().filter(t=>t.status===v).length})</option>`).join("")}</select></label>
@@ -609,9 +629,12 @@ let declineWindow;
       ++intent;dirty=false;
       try{
         if(a==="org"&&organizations.has(k)){
+          if(deciding||declineWindow?.open)return;
+          if(k!==org&&boardEnabled&&k!=="salus"&&k!=="all")stopBoards();
           org=k;filter=query="";mode="read";history=[];newIdea=false;
           row=scoped().find(t=>t.key===row?.key)||scoped()[0];
           draw("",false);
+          startBoards();
           root.querySelector(".dlOrgs [aria-pressed=true]")?.focus({preventScroll:true});
           return;
         }
