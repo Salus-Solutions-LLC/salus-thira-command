@@ -65,7 +65,7 @@ if not logo_match:
 if "style=" in logo_match.group(0).lower():
     raise SystemExit("Navigation logo styling must remain in the shared stylesheet")
 require("SalCAPA™", HTML, "SalCAPA trademark label")
-require('<button class="btn" id="logout-btn">&lt; Sign Out</button>', APP, "Salus-orange sign-out action")
+require('<button type="button" class="btn" id="logout-btn">Sign out</button>', APP, "Salus-orange sign-out action")
 require("#logout-btn { flex: 0 0 auto; min-width: max-content; white-space: nowrap; }", CSS, "single-line sign-out action")
 require('@app.post("/public/protection-advisor/performance", status_code=204)', ADVISOR, "Protection Advisor load telemetry endpoint")
 require('"protection_advisor_page_load"', ADVISOR, "Protection Advisor load telemetry event")
