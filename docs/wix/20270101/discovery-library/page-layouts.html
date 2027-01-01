@@ -1,0 +1,173 @@
+<script>
+(()=>{
+'use strict';
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||document.getElementById('ss31-style'))return;
+const el=(tag,cl,txt)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e};
+const css=el('style');css.id='ss31-style';
+const D='html[data-salus-design="31"]';const P=' #PAGES_CONTAINER ';const H='.wixui-rich-text__text:not(:has(a))';const M=' #masterPage>#SITE_HEADER';css.textContent=`
+${D}[data-salus-ux17-sections]${P}h3${H},${D}[data-salus-ux17-sections]${P}h3${H} span{font-family:Arial,sans-serif!important;color:#427799!important}
+${D}${M}:not([data-original]){display:none!important}
+${D}${M}[data-original]{position:relative!important}
+${D} #PAGES_CONTAINER{border-top:1px solid #dce6eb;box-sizing:border-box}
+${D}${P}:is(h1,h2,h3)${H},${D}${P}:is(h1,h2,h3)${H} span{color:#315e7a!important}
+${D}${P}h1${H},${D}${P}h1${H} span{color:#427799!important}
+${D}${P}h2${H}:not(:empty){text-decoration-thickness:1px;text-underline-offset:.14em}
+@media(max-width:719px){
+ #PAGES_CONTAINER #comp-leklbrpi :is(#comp-lhqmsd5v,#comp-leklbrrc) :is(a.wixui-button,.wixui-button__label){
+  width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;box-sizing:border-box!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;text-wrap:balance;text-align:center!important
+ }
+}
+${D}${P}.wixui-audio-player{border-radius:6px;box-shadow:0 0 0 1px #dce6eb,0 5px 16px #2039470b}
+${D}${P}.wixui-image img{border-radius:4px}
+${D}${P}:is(a,button,input,select,textarea):focus-visible{outline:3px solid #427799!important;outline-offset:3px}
+${D} #SITE_FOOTER{box-shadow:0 -1px #cfdae2,0 -8px #eef4f7}
+@media print{#ss31{display:none!important}}
+`;
+document.head.append(css);
+const rules=`
+:host{display:block;background:#fff;font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1e242e;position:relative;z-index:40}
+#wix{min-height:0!important;width:100%;max-width:none}
+#wix header{border-bottom:1px solid #dce4e9}
+.menu{z-index:8;max-height:68vh;overflow-y:auto;overscroll-behavior:contain}
+.menu a{display:block;padding:5px 0;overflow-wrap:anywhere}
+.rail{background:#eef4f7}
+.trail{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:9px 0;flex-wrap:wrap}
+.tools{display:flex;gap:18px;align-items:center;font-size:14px}
+.tools button,.tools a{color:#344f63;padding:6px 0}
+.tools :hover,.tools [aria-expanded=true]{color:#ad4218}
+.intro{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:5%;padding:clamp(28px,3.6cqw,58px) 0}
+.intro .title{font:300 clamp(34px,3.45cqw,54px)/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#427799;letter-spacing:-1.1px}
+.intro .lead{margin:14px 0 0;font-size:clamp(19px,1.6cqw,23px);line-height:1.4}
+.intro .heroPic{width:100%;height:clamp(260px,24cqw,355px);border-radius:4px}
+.intro .actions{gap:14px;margin:20px 0 0}
+.intro .primary{font-size:16px;line-height:1.35;padding:13px 18px}
+.intro .actions a[href="/observation-report"]{background:#174a73;color:#fff}
+.intro .actions a[href="/observation-report"]:hover{background:#103650}
+.intro .over{margin-bottom:11px}
+.finder{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.finder a{font-size:15px;line-height:1.4}
+.toc{border-left:3px solid #cf5626;background:#f2f6f8;padding:17px 24px}
+.toc button{display:flex;justify-content:space-between;gap:14px;text-align:left;color:#244960;width:100%;border-bottom:1px solid #cedce4;padding:12px 0;font-size:16px}
+.toc button:after{content:'↓';color:#b24619}
+.toc button:last-child{border:0}
+.toc button:hover{background:#e4f0f7}
+@container site (max-width:735px){.intro{display:flex;flex-direction:column;align-items:stretch;gap:24px}.intro .title{font-size:33px}.intro .heroPic{height:57cqw;min-height:145px}.intro .primary{font-size:14px;padding:11px 13px}.intro .lead{font-size:18px}.toc{padding:8px 14px}.toc button{font-size:15px}.trail{gap:0;padding:9px 0 6px}.trail .over{margin:0;font-size:10px}.tools{font-size:13px;gap:13px}.menuLinks{gap:8px}.brand img{max-width:58cqw}.more{gap:4px}.more svg{width:17px}}
+`;
+const hubs={
+'/contact':['Contact Salus','What decision is waiting on an answer?','A site opens next month and two teams have different plans. Tell us what you need to decide and by when. Keep names, access details and sensitive documents out of this form.','See how Salus works','/how-salus-works'],
+'/salcapa':['Secure coordination','Who needs to know what changed?','A schedule changes, but one team still has the old instructions. SalCAPA™ brings the observation, decision and follow-up together so you can see who owns the next step.','Report an Observation','/observation-report','home'],
+'/salintel':['Intelligence','Which signals deserve attention?','Three warnings may trace back to one unverified claim. SalINTEL™ checks sources and explains what remains uncertain before you act.','Explore the Discovery Library','/discovery-library','home'],
+'/salthira':['Risk and capability','Which risks should you address first?','A backup generator passed inspection. Will it power the equipment your team needs most? SalTHIRA™ identifies threats and hazards, assesses their impact on people and operations, and helps you decide which gaps to close first.','Explore Level 1A','/level-1a-assessment','ops'],
+'/how-salus-works':['The Salus approach','Who follows up after a warning?','Two shifts report the same faulty door. Salus helps you check the reports, decide how urgently to act, name the person responsible and verify the repair with both shifts.','Explore SalCAPA™','/salcapa','home'],
+'/industries':['Industries','What could interrupt your mission?','A road closure can delay an ambulance, a delivery or a school pickup. See how Salus plans around the people and services that depend on you.','Talk to Salus','/contact','ops'],
+'/services':['Services','What support do you need?','Your event is growing faster than your staffing plan. Explore how Salus can help you assess exposure, prepare people and coordinate protection.','Talk to Salus','/contact','ops'],
+'/about':['About Salus','Who will work with you?','Explore our approach to protection and meet the people behind it.','Meet the team','/team'],
+'/level-1a-assessment':['Assessment','Which gap should you fix first?','Two sites need improvements and you can fund one now. The $1,495 Level 1A Assessment helps you set priorities. After qualified review and issue, you receive one integrated SalCAPA™ report. Review the scope and terms below.','Talk to Salus','/contact'],
+'/deepdiveintosalus':['How Salus works','Explore the Salus approach','See how intelligence, risk assessment and operations support a common decision.','Explore our services','/services']
+};
+let host,site,header,last,frame;
+function clear(){
+document.documentElement.removeAttribute('data-salus-ux17-sections');
+document.documentElement.removeAttribute('data-salus-design');
+header?.removeAttribute('data-original');host?.remove();host=null
+}
+function update(){
+const path=location.pathname.replace(/\/$/,'')||'/';
+const native=document.querySelector('body > #SITE_CONTAINER');
+const bar=native?.querySelector('#masterPage > #SITE_HEADER');
+const content=native?.querySelector('#PAGES_CONTAINER');
+const b=window.SSPublic20261217a;
+const full=new URLSearchParams(location.search).get('view')==='full';
+if(!native||!bar||!content||!b?.head||!b.logo||!b.css||full||document.getElementById('salus-public-site')){clear();return}
+if(host?.isConnected&&site===native&&last===path){
+if(bar!==header){
+if(header.hasAttribute('data-original'))bar.setAttribute('data-original','');
+header=bar
+}
+return
+}
+clear();site=native;header=bar;last=path;
+const container=el('div');container.id='ss31';
+const root=container.attachShadow({mode:'open'});
+root.innerHTML='<style>'+b.css+rules+'</style><div id="wix">'+b.head.replace('%LOGO%',()=> 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(b.logo))+'</div>';
+const q=s=>root.querySelector(s),wix=q('#wix'),more=q('.more'),menu=q('#allnav'),input=q('.menu input');
+if(!more||!input||!menu||!q('.brand img'))return;
+const links=[...root.querySelectorAll('.menuLinks a')];
+function toggle(show){menu.hidden=!show;more.setAttribute('aria-expanded',String(show));if(show)input.focus()}
+more.onclick=()=>toggle(menu.hidden);
+root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggle(false);more.focus()}});
+root.addEventListener('focusout',e=>{if(!e.salusKeepMenuFocus&&e.relatedTarget&&!root.contains(e.relatedTarget))toggle(false)});
+input.oninput=()=>{const term=input.value.trim().toLowerCase();for(const a of links)a.hidden=!a.textContent.toLowerCase().includes(term);q('#noresult').hidden=links.some(a=>!a.hidden)};
+for(const a of root.querySelectorAll('a')){
+if(a.pathname==='/'&&a.hash==='#services')a.href='/services';
+if(a.pathname==='/'&&a.hash==='#approach')a.href='/how-salus-works';
+if(a.origin===location.origin&&a.pathname===path&&!a.hash)a.setAttribute('aria-current','page')
+}
+const rail=el('div','rail'),trail=el('div','inner trail'),tools=el('div','tools');
+const label=hubs[path]?.[0]||(/^\/team/.test(path)?'Salus team':/^\/opportunit/.test(path)?'Careers':/^\/services|^\/salops/.test(path)?'Operations':/education-community|government-public|critical-infrastructure|aviation-|healthcare-|hospitality-/.test(path)?'Industries':/group|discovery-library/.test(path)?'Discovery Library':/observation/.test(path)?'Report an observation':'Salus Solutions');
+const search=el('button','','Search & site tools');
+search.type='button';search.setAttribute('aria-expanded','false');search.setAttribute('aria-controls','SITE_HEADER');
+search.onclick=()=>{const show=!header.hasAttribute('data-original');header.toggleAttribute('data-original',show);search.setAttribute('aria-expanded',String(show));search.textContent=show?'Close site tools':'Search & site tools'};
+const cart=el('a','','Cart');cart.href='/cart-page';
+const original=el('a','','Full page ↗');const url=new URL(location.href);url.searchParams.set('view','full');original.href=url.href;
+if(bar.offsetHeight>0)tools.append(search);
+tools.append(cart,original);trail.append(el('div','over',label),tools);rail.append(trail);wix.append(rail);
+const targets=[...content.querySelectorAll('h2,h3')].filter(h=>h.offsetHeight&&!h.querySelector('a')&&h.textContent.replace(/[\s\u200b]/g,'').length>2&&h.innerText.length<120);
+const jumpTo=h=>{if(!h?.isConnected)return;h.scrollIntoView({block:'center'});if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true})};
+const info=hubs[path];
+const mobileKey=({'/':'home','/home':'home','/salops':'ops','/protection-advisor':'advisor'})[path];
+if(mobileKey&&b[mobileKey]){
+const tmp=el('div');tmp.innerHTML=b[mobileKey];
+const hero=tmp.querySelector('.hero');
+if(hero&&mobileKey!=='advisor'){
+hero.querySelector('.audio')?.remove();
+const h=hero.querySelector('h1');if(h)h.replaceWith(el('div','title',h.textContent.replace(/disruptyour/,'disrupt your')));
+const intro=el('div','inner intro');intro.append(...hero.children);wix.append(intro)
+}
+}else if(info){
+const intro=el('section','inner intro'),col=el('div'),actions=el('div','actions'),cta=el('a','primary',info[3]+' →');
+cta.href=info[4];actions.append(cta);
+col.append(el('div','title',info[1]),el('p','lead',info[2]),actions);intro.append(col);
+const tmp=el('div');if(info[5])tmp.innerHTML=b[info[5]]||'';
+const photo=tmp.querySelector('.heroPic');
+if(photo)intro.append(photo);
+else{
+const toc=el('div','toc');toc.append(el('div','over','On this page'));
+for(const h of targets.slice(0,4)){const jump=el('button','',h.innerText.trim());jump.type='button';jump.onclick=()=>jumpTo(h.isConnected?h:[...site.querySelectorAll('#PAGES_CONTAINER h2,#PAGES_CONTAINER h3')].find(t=>t.offsetHeight&&t.innerText.trim()===jump.textContent));toc.append(jump)}
+if(targets.length)intro.append(toc);else intro.style.display='block'
+}
+wix.append(intro)
+}
+const ex={"/education-community":["Who can change the pickup plan?","A storm closes the pickup entrance. Salus helps staff rehearse an accessible alternate route. Who tells families where to go?"],"/hospitality-events":["Can guests still leave safely?","A queue blocks another event’s exit. Salus helps both teams test a new layout. Who can pause entry?"],"/aviation-transportation-logistics":["Who can release the shipment?","A substitute driver knows the load number. Salus helps dispatch rehearse an independent check. Who confirms the change?"],"/government-public-saftey":["Who can issue the next update?","Two agencies give different reopening times. Salus helps test a correction. Who updates dispatch and residents?"],"/healthcare-ems":["Where will the next ambulance go?","Construction blocks the ambulance bay. Salus helps crews test another route. Who updates dispatch?"],"/critical-infrastructure-energy":["Who checks the backup supply?","A fuel supplier hasn’t confirmed delivery during an outage. Salus helps test shift handoffs. When do you call a backup?"]}[path];
+if(!info && Array.isArray(ex)){
+const sc=el('section','inner intro'),co=el('div'),ac=el('div','actions'),ln=el('a','primary','Discuss your situation →');
+sc.style.display='block';sc.setAttribute('aria-label','Practice scenario');
+ln.href='/contact';ac.append(ln);
+co.append(el('div','over','Practice scenario'),el('h2','title',ex[0]),el('p','lead',ex[1]),ac);
+sc.append(co);wix.append(sc)
+}
+const collection=path.split('/')[1];
+const parent=({team:['Meet the team','/team'],services:['All services','/services'],opportunites:['All opportunities','/opportunities'],group:['Discovery Library','/discovery-library']})[collection];
+const index=el('nav','inner finder');index.setAttribute('aria-label','Page shortcuts');
+if(Array.isArray(parent)&&path!==parent[1]){
+const link=el('a','','← '+parent[0]);link.href=parent[1];index.append(link)
+}else if(!info&&label==='Industries'){
+const a=el('a','','← All industries');a.href='/industries';index.append(a)
+}else if(!info&&label==='Operations'&&path!=='/salops'){
+const a=el('a','','← SalOPS™');a.href='/salops';index.append(a)
+}
+if(index.children.length)wix.append(index);
+site.before(container);host=container;
+if(!q('.brand').offsetWidth){clear();return}
+if(path==='/about')document.documentElement.setAttribute('data-salus-ux17-sections','');
+document.documentElement.dataset.salusDesign='31'
+}
+function sync(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;try{update()}catch{clear()}})}
+function start(){
+sync();new MutationObserver(sync).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('pageshow',sync);window.addEventListener('load',sync);window.addEventListener('popstate',sync)
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()
+})();
+</script>

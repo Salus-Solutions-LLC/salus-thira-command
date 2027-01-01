@@ -1,0 +1,221 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const base='/discovery-library'
+// Direct public Wix folders avoid two simulated clicks and a loading race.
+const folders=new Map([
+ ['terminal-evacuation',['Uncontrolled Terminal Evacuations','3efda25a-f8a8-4f93-be99-f188ffa4cb4a']],
+ ['insider-threats',['Insider Threat','ac7d197b-8f8a-4dac-95e6-520cc104f891']],
+ ['airport-recovery',['Fort Lauderdale FLL','370b6ae6-9c9b-4c1d-b21e-e705dbf0d840']]
+])
+const papers=new Map([
+ ['executive-protection',['Executive Protection Organizational Resilience']],
+ ['salthira',['Risk Management and Compliance Independent Assessment','Twelve Connected Risks to People and Operations']]
+])
+const append=(box,tag,label='')=>{const el=document.createElement(tag);el.textContent=label;box.append(el);return el}
+// Keep the native file menu and Wix permissions. Name only the unlabeled overflow button.
+const folderPaths=new Set([...folders.values()].map(([,id])=>base+'/'+id))
+const fileOptions='File options'
+let namedMenu=null,addedPopup=false
+function nameFolderMenu(){
+ let current=null
+ if(folderPaths.has(location.pathname.replace(/\/$/,''))){
+  const candidates=[...document.querySelectorAll('[data-hook="tpa-components-provider"] button[type="button"][tabindex="0"]')].filter(b=>{
+   if(b.closest('form,[hidden],[inert],[aria-hidden="true"]')||b.disabled||b.textContent.trim())return false
+   if(b.matches('[title],[aria-labelledby],[role],[aria-disabled="true"]')||b.querySelector('img[alt],svg title'))return false
+   if(b.hasAttribute('aria-label')&&(b!==namedMenu||b.getAttribute('aria-label')!==fileOptions))return false
+   const d=b.querySelector('svg[viewBox="0 0 24 24"] path')?.getAttribute('d')||''
+   return (d.match(/M[\d.,]+/g)||[]).join(' ')==='M12.5,17 M12.5,11 M12.5,5'
+  })
+  if(candidates.length===1)current=candidates[0]
+ }
+ if(namedMenu&&namedMenu!==current){
+  if(namedMenu.getAttribute('aria-label')===fileOptions)namedMenu.removeAttribute('aria-label')
+  if(addedPopup&&namedMenu.getAttribute('aria-haspopup')==='menu')namedMenu.removeAttribute('aria-haspopup')
+  addedPopup=false
+ }
+ if(current){
+  if(!current.hasAttribute('aria-label'))current.setAttribute('aria-label',fileOptions)
+  if(!current.hasAttribute('aria-haspopup')){
+   current.setAttribute('aria-haspopup','menu')
+   addedPopup=true
+  }
+ }
+ namedMenu=current
+}
+
+// Wix File Share exposes a focusable wrapper and a second, nested control.
+// Use the native controls. Keep files, permissions, selection and sorting in Wix.
+const folderNames=new Map([...folders.values()].map(([name,id])=>[base+'/'+id,name]))
+const regionQuery='#comp-lf1h0mjc [role="region"][aria-label="File Share"]'
+const originals=new Map()
+let shown,watchFolder,folderRule,folderRoute
+function backToSort(e){
+ if(e.key!=='Escape'||!shown)return
+ const button=shown.querySelector('#sortContainer button[aria-expanded="true"]')
+ if(!button)return
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!shown||!button.isConnected||document.activeElement!==document.body)return
+  if(button.getAttribute('aria-expanded')==='false')button.focus({preventScroll:true})
+ }))
+}
+function edit(el,key,value){
+ if(!el||el.getAttribute(key)===value)return
+ if(!originals.has(el))originals.set(el,new Map())
+ const at=originals.get(el)
+ at.set(key,[at.has(key)?at.get(key)[0]:el.getAttribute(key),value])
+ if(value===null)el.removeAttribute(key)
+ else el.setAttribute(key,value)
+}
+function leaveFolder(){
+ document.removeEventListener('keydown',backToSort,true)
+ watchFolder?.disconnect()
+ for(const [node,values] of originals)if(node.isConnected){
+  for(const [attr,[prior,ours]] of values)if(node.getAttribute(attr)===ours){
+   if(prior===null)node.removeAttribute(attr)
+   else node.setAttribute(attr,prior)
+  }
+ }
+ originals.clear()
+ folderRule?.remove()
+ shown=folderRule=watchFolder=folderRoute=null
+}
+function folderAccess(){
+ const route=location.pathname.replace(/\/$/,'')
+ const name=folderNames.get(route)
+ const pane=name&&document.querySelector(regionQuery)
+ if(shown&&(shown!==pane||folderRoute!==route))leaveFolder()
+ if(!pane||pane.closest('[hidden],[inert],[aria-hidden="true"]'))return
+ if(!shown){
+  shown=pane;folderRoute=route
+  document.addEventListener('keydown',backToSort,true)
+  watchFolder=new MutationObserver(queue)
+  watchFolder.observe(pane,{subtree:true,attributes:true,attributeFilter:['aria-expanded','aria-checked','aria-pressed','role','tabindex','title']})
+  folderRule=document.createElement('style')
+  folderRule.textContent=
+   '#comp-lf1h0mjc [data-hook="checkbox-wrapper"]:focus-within,#comp-lf1h0mjc #sortContainer:focus-within'+
+   '{outline:3px solid #427799;outline-offset:2px;border-radius:3px}'+
+   '#comp-lf1h0mjc [role="row"]:has([role="cell"] [title]){height:auto!important;min-height:78px;padding:12px 0;box-sizing:border-box}'+
+   '#comp-lf1h0mjc [role="row"] [tabindex="0"] [title] span{color:#263948;white-space:normal;overflow-wrap:anywhere}'+
+   '#comp-lf1h0mjc [role="row"] [tabindex="0"] [title]{white-space:normal;overflow-wrap:anywhere;line-height:1.35}'
+  document.head.append(folderRule)
+ }
+ for(const n of originals.keys())if(!pane.contains(n))originals.delete(n)
+ const table=pane.querySelector('div[role="table"]')
+ if(!table)return
+ if(!table.matches('[aria-label],[aria-labelledby]'))edit(table,'aria-label',name+' files')
+ for(const hr of table.querySelectorAll('hr[data-hook^="item-wrapper-"]'))edit(hr,'role','presentation')
+ for(const nested of table.querySelectorAll('[role="cell"] [role="cell"]'))edit(nested,'role',null)
+ const s=pane.querySelector('#sortContainer')
+ const sort=s?.querySelector('[data-hook="popover-element"] button[aria-labelledby]')
+ if(sort&&(s.getAttribute('role')==='button columnheader'||originals.has(s))){
+  const open=s.getAttribute('aria-expanded')
+  if(open!==null)edit(sort,'aria-expanded',open)
+  edit(sort,'aria-haspopup','menu')
+  edit(sort,'aria-pressed',null)
+  edit(sort,'tabindex','0')
+  edit(s,'role',s.closest('[role="row"]')?'columnheader':null)
+  for(const k of ['aria-haspopup','aria-expanded','aria-label','tabindex'])edit(s,k,null)
+ }
+ for(const input of table.querySelectorAll('[data-hook="checkbox-core"] input[type="checkbox"]')){
+  const wrap=input.closest('[data-hook="checkbox-wrapper"]')?.parentElement
+  if(!wrap||(!originals.has(wrap)&&!(wrap.matches('div[role="checkbox"][aria-checked]')&&input.tabIndex<=0)))continue
+  const row=input.closest('[role="row"]')
+  const label=wrap.closest('[role="columnheader"]')?'Select all files':row?.querySelector('[role="cell"] [title]')?.getAttribute('title')
+  if(!label)continue
+  edit(input,'aria-label',wrap.closest('[role="columnheader"]')?label:'Select '+label)
+  edit(input,'tabindex','0')
+  for(const k of ['tabindex','role','aria-checked','aria-label'])edit(wrap,k,null)
+ }
+}
+let last,watch,frame,deadline,expired=false
+function queue(){if(!frame)frame=requestAnimationFrame(sync)}
+function sync(){
+ frame=0
+ nameFolderMenu()
+ folderAccess()
+ const host=document.getElementById('salus-discovery'),root=host?.shadowRoot
+ if(!root||location.pathname.replace(/\/$/,'')!==base){
+  watch?.disconnect();last=null;clearTimeout(deadline);return
+ }
+ if(last!==root){
+  watch?.disconnect();last=root;clearTimeout(deadline);expired=false
+  watch=new MutationObserver(queue)
+  watch.observe(root,{childList:true,subtree:true})
+  deadline=setTimeout(()=>{expired=true;queue()},9000)
+  append(root,'style',".card,.card a,.card button,.library .bar a,.library .play{font-weight:400;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif}.card{overflow-wrap:anywhere}.entry{display:flex;flex-direction:column;min-width:0;border:1px solid #c8d7df;border-radius:6px;overflow:hidden}.entry .card{border:none;border-radius:0;flex:auto;width:100%}.entry .related{padding:0 21px 14px}.related button,.related a{display:block;max-width:100%;font:400 16px/1.42 'Segoe UI',Arial,sans-serif;text-align:left;overflow-wrap:anywhere;min-height:44px;padding:10px 0;color:#174d70;text-decoration:none}.related button:hover,.related a:hover{color:#a64216}.related :focus-visible{outline-offset:0}.related button:disabled{color:#465866;cursor:wait}.related .missing{font-size:15px}.index{align-items:stretch}.index .entry{border-color:#c5d6e0;overflow:visible}.index .entry:focus-within,.index .entry:hover{border-color:#648da9}.index .entry .card{padding:20px 22px 18px;border-radius:6px;min-width:0}.index .entry .card h3,.index .entry .card h3 a{margin:0;font:600 19px/1.32 'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#153d57;text-decoration:none;overflow-wrap:anywhere}.index .entry .card h3{margin:7px 0 9px}.index .entry .card h3 a{display:inline-block;padding:9px 0;margin:-9px 0;min-height:44px}.index .entry .card h3 a:after{content:' →' / ''}.index .entry .card p{font:400 16px/1.48 'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#1e242e}.index .card .bar{display:flex;gap:0 22px;margin-top:auto;padding-top:12px;justify-content:flex-start}.index .entry .card .bar a,.index .entry .related :is(a,button){display:inline-flex;align-items:center;max-width:100%;min-height:44px;font:400 16px/1.4 'Segoe UI','Helvetica Neue',Arial,sans-serif;text-align:left;color:#174f6e;padding:9px 0;text-decoration:none;overflow-wrap:anywhere}.index .entry .related :is(a,button){display:flex;width:100%}.index .entry .card .bar a:after{content:'→' / '';padding-inline-start:7px}.index .entry .card .bar a:first-child:after{content:'↓' / ''}.index .entry .related{padding:0 22px 10px}.index .entry .related :disabled{color:#536573}.index .entry .card .bar a:hover,.index .entry .related :is(a,button:enabled):hover,.index .entry .card h3 a:hover,.index .entry a.card:hover h3{color:#9b3912}.index .entry :focus-visible{outline:3px solid #a64117;outline-offset:2px;border-radius:4px}@container(max-width:560px){.index .entry .card{padding:17px 16px 14px}.index .entry .related{padding:0 16px 8px}.index .entry .card .bar{gap:0 14px}}@container(max-width:344px){.index .entry .card .bar{display:grid;grid-template-columns:minmax(0,1fr);width:100%}}@media(forced-colors:active){.index .entry :focus-visible{outline-color:Highlight}}")
+ }
+ const params=new URLSearchParams(location.search)
+ const skip=root.querySelector('.library>.bar>button')
+ if(skip?.textContent.trim()==='Browse all files ↓')skip.remove()
+ if(['hftp','infragard'].includes(params.get('org')))return
+ const empty=root.querySelector('.index>p')
+ if(empty?.textContent.includes('browse all files'))empty.textContent='No matching topics. Try a different search or clear the filters.'
+ // Keep the original Wix viewer mounted. The full archive is still a separate view.
+ if(!host.querySelector('style[data-topic-files]')){
+  append(host,'style','#xwa8g #comp-lf1h0mjc{display:block!important;position:absolute!important;top:0!important;width:100%;height:1px!important;overflow:hidden!important;visibility:hidden!important}').dataset.topicFiles='1'
+ }
+ const lookup=title=>{
+  const found=[...document.querySelectorAll('#xwa8g #comp-lf1h0mjc span')].filter(e=>!e.childElementCount&&e.textContent.trim()===title+'.pdf')
+  return found.length===1?found[0]:null
+ }
+ function related(parent,key,detail=false){
+  if(!folders.has(key)&&!papers.has(key))return
+  let box=parent.querySelector(':scope>.related')
+  if(!box){
+   box=append(parent,'div');box.className='related'
+   if(detail)append(box,'h3',folders.has(key)?'Related folder':'Documents')
+   if(folders.has(key)){
+    const [title,id]=folders.get(key)
+    append(box,'a',title+' folder →').href=base+'/'+id
+   }
+   for(const title of papers.get(key)||[]){
+    const button=append(box,'button',title+' · PDF ↗')
+    button.type='button';button.dataset.paper=title
+    button.onclick=()=>{
+     const row=lookup(title)
+     if(row?.isConnected&&root===host.shadowRoot&&host.isConnected)row.click()
+     else{expired=true;queue()}
+    }
+   }
+  }
+  let missing=false
+  for(const b of box.querySelectorAll('button[data-paper]')){
+   const unavailable=!lookup(b.dataset.paper)
+   if(b.disabled!==unavailable)b.disabled=unavailable
+   if(unavailable)missing=true
+  }
+  const help=box.querySelector('.missing')
+  if(missing&&expired&&!help){
+   const n=append(box,'p','A document could not load. ');n.className='missing'
+   append(n,'a','Try the full library →').href=base+'?view=full'
+  }else if(!missing&&help)help.remove()
+ }
+ for(const card of root.querySelectorAll('.index .card')){
+  const a=card.href?card:card.querySelector('h3 a')
+  if(!a)continue
+  const u=new URL(a.href)
+  if(u.origin!==location.origin||u.pathname!==base)continue
+  const board=card.querySelector('.bar a[href*="/discussion"]')
+  if(board&&a.textContent&&!board.hasAttribute('aria-label'))board.setAttribute('aria-label',board.textContent+' · '+a.textContent.trim())
+  let parent=card.parentElement
+  if(!parent.classList.contains('entry')){
+   const focus=root.activeElement
+   parent=document.createElement('div');parent.className='entry'
+   card.before(parent);parent.append(card)
+   if(focus&&card.contains(focus))focus.focus({preventScroll:true})
+  }
+  related(parent,u.searchParams.get('topic'))
+ }
+ // Keep the native reading order in browsers that otherwise skip links.
+ for(const link of root.querySelectorAll('.library a[href]:not([tabindex])')){
+  if(!link.closest('[inert],[aria-hidden="true"],[aria-disabled="true"]'))link.tabIndex=0
+ }
+ const media=root.querySelector('.spread>div')
+ if(media)related(media,params.get('topic'),true)
+}
+new MutationObserver(queue).observe(document,{childList:true,subtree:true})
+for(const event of ['popstate','pageshow','hashchange'])addEventListener(event,queue)
+queue()
+})()
+</script>

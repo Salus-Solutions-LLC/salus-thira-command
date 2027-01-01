@@ -1,0 +1,214 @@
+<script>
+(()=>{
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname)||window.salusOrg29)return
+window.salusOrg29=true
+const base='/discovery-library',orgs=new Map([['all','All organizations'],['salus','Salus'],['hftp','HFTP'],['infragard','InfraGard']])
+const target=k=>base+(k==='all'?'':'?org='+k)+'#salus-discovery'
+const current=()=>{const code=new URLSearchParams(location.search).get('org');return orgs.has(code)?code:'all'}
+// Preserve the first keyboard stop if Wix replaces the index while scrolling.
+let ticket=0,tabAt=-Infinity
+addEventListener('keydown',e=>{
+ ticket++
+ tabAt=e.key==='Tab'&&!e.altKey&&!e.metaKey&&!e.ctrlKey?performance.now():-Infinity
+},true)
+for(const event of ['pointerdown','wheel','pagehide','hashchange','popstate'])addEventListener(event,()=>{ticket++;tabAt=-Infinity},{capture:true,passive:true})
+addEventListener('focusin',e=>{
+ const id=++ticket,a=e.composedPath()[0]
+ if(performance.now()-tabAt>180||location.pathname.replace(/\/$/,'')!==base||
+    a?.tagName!=='A'||a.getRootNode().host?.id!=='salus-discovery'||!a.matches(':focus-visible')||
+    a.textContent.trim()!=='Suggest a topic ↗')return
+ tabAt=-Infinity
+ const href=a.href,title=a.textContent.trim(),page=location.href
+ function restore(){
+  if(id!==ticket||a.isConnected||page!==location.href||document.hidden||!document.hasFocus()||
+     document.activeElement!==document.body||document.querySelector('dialog[open],[aria-modal=true]'))return
+  const root=document.getElementById('salus-discovery')?.shadowRoot
+  if(!root||root.querySelector('dialog[open],[aria-modal=true]'))return
+  const hits=[...root.querySelectorAll('a')].filter(n=>n.href===href&&n.textContent.trim()===title&&n.offsetHeight&&getComputedStyle(n).visibility==='visible')
+  if(hits.length!==1)return
+  const next=hits[0]
+  next.focus({preventScroll:true})
+  if(root.activeElement===next)next.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ for(const ms of [90,190,380,700])setTimeout(restore,ms)
+},true)
+// Keep the active filter usable if Wix detaches and returns this very same control.
+// No values are copied or saved. Explicit navigation or a new focus always wins.
+let editing
+function stopEditing(){editing=null}
+for(const name of ['pagehide','hashchange','popstate','blur'])addEventListener(name,stopEditing)
+addEventListener('pointerdown',e=>{if(editing?.node!==e.composedPath()[0])stopEditing()},true)
+addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Escape')stopEditing()},true)
+function holdField(ref){
+ ref.removed=true
+ setTimeout(()=>{if(editing===ref)stopEditing()},3000)
+}
+// Keep an explicit library link visible through the initial Wix layout changes.
+// Leave the user's position alone as soon as they navigate away or start scrolling.
+const locations=new WeakMap
+function retainPlace(root){
+ const host=root.host,url=location.href
+ if(location.hash!=='#salus-discovery'||!window.ResizeObserver)return
+ const events=new AbortController()
+ const watch=(name,fn)=>addEventListener(name,fn,{capture:true,passive:true,signal:events.signal})
+ let page,intro
+ const stop=()=>{locations.delete(root);events.abort();size.disconnect()}
+ const align=()=>{
+  if(events.signal.aborted||location.href!==url||document.hidden)return stop()
+  if(!host.isConnected||!host.offsetHeight)return
+  if(document.activeElement!==document.body&&document.activeElement!==host)return stop()
+  if(document.querySelector('dialog[open]')||root.querySelector('dialog[open]')||host.closest('[aria-hidden=true],[inert]'))return stop()
+  const head=document.getElementById('SITE_HEADER'),r=head?.getBoundingClientRect()
+  const cover=r&&r.top<=1&&r.bottom>0&&r.bottom<innerHeight/2&&['fixed','sticky'].includes(getComputedStyle(head).position)?r.bottom:0
+  const delta=host.getBoundingClientRect().top-cover-12
+  if(Math.abs(delta)>3)window.scrollBy({top:delta,behavior:'instant'})
+ }
+ const size=new ResizeObserver(align)
+ function track(){
+  const parent=host.parentNode,container=host.closest('#xwa8g')
+  if(!parent||!container||page===container&&intro===parent)return
+  size.disconnect()
+  page=container
+  intro=parent
+  size.observe(page)
+  if(parent!==page)size.observe(parent)
+  align()
+ }
+ locations.set(root,track)
+ track()
+ for(const event of ['wheel','touchmove','pagehide','hashchange','popstate'])watch(event,stop)
+ watch('pointerdown',e=>{if(!e.composedPath()[0]?.matches?.('input[type=search],select'))stop()})
+ watch('keydown',e=>{if(!e.composedPath()[0]?.matches?.('input[type=search],select')||['Tab','Escape'].includes(e.key))stop()})
+ setTimeout(stop,11000)
+}
+function watchFilters(root){
+ retainPlace(root)
+ root.addEventListener('focusin',e=>{
+  if(e.target.matches('.tools input[type=search],.tools select:not([hidden])')){
+   editing={node:e.target,url:location.href,mount:root.host.parentNode}
+  }else stopEditing()
+ },true)
+ root.addEventListener('focusout',e=>{
+  const ref=editing
+  if(!ref||ref.node!==e.target)return
+  // Wix may refocus the section anchor just before detaching the index.
+  requestAnimationFrame(()=>{
+   if(editing!==ref||ref.removed||!ref.node.isConnected||ref.node.matches(':focus'))return
+   if(document.activeElement===root.host&&!root.activeElement){
+    holdField(ref)
+    resumeFilter()
+   }else stopEditing()
+  })
+ },true)
+}
+function resumeFilter(){
+ const ref=editing
+ if(!ref)return
+ if(ref.url!==location.href||document.hidden||!document.hasFocus())return stopEditing()
+ if(!ref.node.isConnected){
+  if(!ref.removed)holdField(ref)
+  return
+ }
+ if(!ref.removed&&ref.node.getRootNode().host?.parentNode!==ref.mount)holdField(ref)
+ if(!ref.removed||ref.scheduled)return
+ ref.scheduled=true
+ function resume(){
+  if(editing!==ref)return
+  ref.scheduled=false
+  const root=ref.node.getRootNode()
+  if(location.href!==ref.url||document.hidden||!document.hasFocus())return stopEditing()
+  if(document.activeElement!==document.body&&(document.activeElement!==root.host||root.activeElement))return stopEditing()
+  if(!ref.node.isConnected)return
+  const visible=n=>!!n.getClientRects().length&&getComputedStyle(n).visibility==='visible'
+  const modal=scope=>[...scope.querySelectorAll('[aria-modal=true],dialog[open]')].some(visible)
+  if(modal(document)||modal(root)||ref.node.closest('[inert],[aria-hidden=true]')||root.host?.closest('[inert],[aria-hidden=true]'))return stopEditing()
+  if(!visible(ref.node))return
+  stopEditing()
+  ref.node.focus({preventScroll:true})
+ }
+ requestAnimationFrame(resume)
+}
+// A partner index only contains topics assigned to that organization.
+// The Wix archive is a separate, unfiltered view. Keep its files and links intact.
+function scopeIndex(root,list,tools,key,label){
+ const partner=key==='hftp'||key==='infragard'
+ const host=root.host
+ const guard=host.querySelector('style[data-scoped-archive]')
+ const skip=root.querySelector('.library>.bar>button')
+ if(partner&&!guard){
+  const css=document.createElement('style')
+  css.dataset.scopedArchive=''
+  css.textContent='#xwa8g #comp-lf1h0mjc{display:none!important}'
+  host.append(css)
+ }else if(!partner&&guard)guard.remove()
+ if(skip&&skip.textContent.trim()==='Browse all files ↓')skip.toggleAttribute('data-unfiltered',partner)
+ const empty=list.querySelector(':scope>p')
+ list.classList.toggle('emptyOrg30',partner&&!!empty)
+ if(!partner||!empty)return
+ const filtered=tools.querySelector('input').value.trim()||tools.querySelector('select[aria-label="Filter by format"]').selectedIndex
+ const msg=filtered?'No matching '+label+' topics. Try a different search or clear the filters.':'No public topics have been posted for '+label+' yet.'
+ if(empty.textContent!==msg)empty.textContent=msg
+}
+let tick=0
+const seen=new WeakSet
+function refresh(){if(!tick)tick=requestAnimationFrame(render)}
+// Keep the initial card list and filter messages in scope before the next paint.
+const obs=new MutationObserver(records=>{
+ resumeFilter()
+ if(location.pathname.replace(/\/$/,'')!==base)return
+ if(records.some(m=>m.target.getRootNode().host?.id==='salus-discovery'||[...m.addedNodes].some(n=>n.id==='salus-discovery'))){
+  if(tick)cancelAnimationFrame(tick)
+  render()
+ }else refresh()
+})
+function render(){
+ tick=0
+ if(location.pathname.replace(/\/$/,'')!==base)return
+ const root=document.getElementById('salus-discovery')?.shadowRoot
+ if(!root)return
+ if(!seen.has(root)){seen.add(root);watchFilters(root);obs.observe(root,{subtree:true,childList:true})}
+ locations.get(root)?.()
+ const group=root.querySelector('select[aria-label="Filter by organization"]'),list=root.querySelector('.index')
+ if(!group||!list){
+ const key=current(),back=root.querySelector('.bar a[href="'+base+'#salus-discovery"]')
+ if(back&&key!=='all'&&new URLSearchParams(location.search).has('topic')){back.href=target(key);back.textContent='← '+orgs.get(key)+' topics'}
+ return
+ }
+ const tools=group.closest('.tools')
+ if(!tools||![...orgs.values()].slice(1).every(label=>[...group.options].some(o=>o.value===label)))return
+ let nav=root.querySelector('.orgNav29')
+ if(!nav){
+ const style=document.createElement('style')
+ style.textContent='.library>.bar>button[data-unfiltered]{display:none!important}.emptyOrg30{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border:1px solid #c8d7df;border-radius:6px;padding:20px 22px;background:#fff}.emptyOrg30 p{color:#27333b;flex:1 1 280px;overflow-wrap:anywhere}.emptyOrg30 button{min-height:44px;color:#16496b;font:500 16px/1.35 "Segoe UI",Arial,sans-serif;background:#eff5f8;border:1px solid #9bb4c4;border-radius:5px;padding:10px 16px;text-decoration:none}.emptyOrg30 button:hover{background:#dfeef5;color:#103f5e}.emptyOrg30 button:focus-visible{outline:3px solid #ad471c;outline-offset:3px}@container(max-width:620px){.emptyOrg30{padding:17px;gap:14px}.emptyOrg30 button{width:100%}}.orgNav29{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 12px}.orgNav29 a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;box-sizing:border-box;border:1px solid #9bb4c4;border-radius:5px;color:#16496b;background:#fff;text-decoration:none;padding:9px 8px;font:400 17px/1.3 "Segoe UI",Arial,sans-serif}.orgNav29 a:hover{background:#eff5f8}.orgNav29 a[aria-current]{color:white;background:#184e70;border-color:#184e70}.orgNav29 a:focus-visible{outline:3px solid #ad471c;outline-offset:2px}.orgNav29+.tools{grid-template-columns:minmax(0,1fr) auto auto}.orgNav29+.tools select[hidden]{display:none!important}@media(max-width:780px){.orgNav29{grid-template-columns:repeat(2,minmax(0,1fr))}.orgNav29 a{font-size:16px;padding:8px 3px}.orgNav29+.tools{grid-template-columns:minmax(0,1fr)}}@media(forced-colors:active){.orgNav29 a[aria-current="page"]{border:4px double currentColor;padding:6px 5px}.orgNav29 a:focus-visible{outline:3px dashed Highlight;outline-offset:2px}}@media(forced-colors:active) and (max-width:780px){.orgNav29 a[aria-current="page"]{padding:5px 0}}'
+ nav=document.createElement('nav');nav.className='orgNav29';nav.setAttribute('aria-label','Browse by organization')
+ for(const [key,label] of orgs){
+ const a=document.createElement('a');a.href=target(key);a.textContent=label;a.dataset.org=key;nav.append(a)
+ }
+ tools.before(style,nav);group.hidden=true
+ }
+ const key=current(),value=key==='all'?group.options[0].value:orgs.get(key)
+ for(const a of nav.children)if(a.dataset.org===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ if(group.value!==value){group.value=value;group.dispatchEvent(new Event('change',{bubbles:true}))}
+ scopeIndex(root,list,tools,key,value)
+ const empty=list.querySelector(':scope > p')
+ if(empty&&key!=='all'&&!tools.querySelector('input').value.trim()&&tools.querySelector('select[aria-label="Filter by format"]')?.selectedIndex===0){
+ const msg='No public topics have been posted for '+value+' yet.'
+ if(empty.textContent!==msg)empty.textContent=msg
+ const reset=list.querySelector('button')
+ if(reset&&reset.textContent!=='Browse all organizations'){
+ reset.textContent='Browse all organizations'
+ reset.onclick=()=>location.assign(target('all'))
+ }
+ }
+ for(const a of list.querySelectorAll('a[href*="?topic="]')){
+ const u=new URL(a.href)
+ if(u.origin!==location.origin||u.pathname!==base)continue
+ if(key!=='all'&&u.searchParams.get('org')!==key){u.searchParams.set('org',key);a.href=u.href}
+ }
+}
+obs.observe(document,{childList:true,subtree:true})
+for(const name of ['load','pageshow','popstate','hashchange'])addEventListener(name,refresh)
+for(const ms of [100,550,1500,3600])setTimeout(refresh,ms)
+refresh()
+})()
+</script>
