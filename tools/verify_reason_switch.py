@@ -38,7 +38,9 @@ ENTRY_SOURCE = "bd41e13f2e03b73909737afe22146340ff9f1a09"
 MENU_SOURCE = "40d23f70ad0d86d4345a1a07b9bcc248e5aa8f9f"
 REQUEST_SOURCE = "f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0"
 FLYWHEEL_SOURCE = "178a17488e326904530bfaefcbfcda4ebf70631d"
-FLYWHEEL_SWITCH = os.environ.get("SOURCE_COMMIT") == FLYWHEEL_SOURCE
+RESEARCH_SOURCE = "f1f8498e83f3087a6ea86bf21bb6dfc78cccba6e"
+RESEARCH_SWITCH = os.environ.get("SOURCE_COMMIT") == RESEARCH_SOURCE
+FLYWHEEL_SWITCH = RESEARCH_SWITCH or os.environ.get("SOURCE_COMMIT") == FLYWHEEL_SOURCE
 REQUEST_SWITCH = FLYWHEEL_SWITCH or os.environ.get("SOURCE_COMMIT") == REQUEST_SOURCE
 MENU_SWITCH = REQUEST_SWITCH or os.environ.get("SOURCE_COMMIT") == MENU_SOURCE
 ENTRY_SWITCH = MENU_SWITCH or os.environ.get("SOURCE_COMMIT") == ENTRY_SOURCE
@@ -201,6 +203,13 @@ if FLYWHEEL_SWITCH:
     PRIOR = APP + "--topic34053173822256"
     MARK = "flywheel341"
 
+if RESEARCH_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, RESEARCH_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "20db93c803554fc25d3994c36012280454fa648afccb1287c80973c603e04bc8"
+    PRIOR = APP + "--flywheel34153209389739"
+    MARK = "research342"
+
 
 def verify_team_scope(app):
     # Bind the existing owner and discussion access. No permission changes.
@@ -333,6 +342,11 @@ def prior_evidence():
             (53173822256, "1a6203c872f52fd16062c5fc3a21d61ab595404d", "azure-v3340-topic-request"),
             (53198785495, "d8d138ffdf96405940b06963b3178d95546dacd5", "azure-image-publish"),
         ])
+    if RESEARCH_SWITCH:
+        evidence.extend([
+            (53209389739, "040bdf0e7068ddf3afd47310c414e764cdd9ae81", "azure-application-deploy"),
+            (53215968665, "8e53a8dda2faea0aacb798c35befde06cff4f09b", "azure-image-publish"),
+        ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
         meta = json.loads(previous.command("gh", "api", url))
@@ -382,6 +396,8 @@ def snapshot(app, owner, image):
         if FLYWHEEL_SWITCH:
             expected_base = previous.REGISTRY + "2d83f69671cf3535280e8a8ad8d04745807a847e10dfda836b0f0950f613b992"
             verify_team_scope(app)
+        if RESEARCH_SWITCH:
+            expected_base = previous.REGISTRY + "0126b2b04ba4dd0b157862beec245b9c0f1f77765cf29c124c00812dab8d47c9"
         assert_ok(BASE == expected_base and image in (IMAGE, BASE))
         restricted.check(app["properties"], restricted.controls(), image)
     # Check the pinned scheduled feed worker and all 34 keys while changing only the web image.
@@ -421,7 +437,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3341-first-switch.json" if FLYWHEEL_SWITCH else "v3340-first-switch.json" if REQUEST_SWITCH else "v3339-first-switch.json" if MENU_SWITCH else "v3338-first-switch.json" if ENTRY_SWITCH else "v3337-first-switch.json" if SCOPE_SWITCH else "v3336-first-switch.json" if LIBRARY_SWITCH else "v3335-first-switch.json" if RECOVERY_SWITCH else "v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3342-first-switch.json" if RESEARCH_SWITCH else "v3341-first-switch.json" if FLYWHEEL_SWITCH else "v3340-first-switch.json" if REQUEST_SWITCH else "v3339-first-switch.json" if MENU_SWITCH else "v3338-first-switch.json" if ENTRY_SWITCH else "v3337-first-switch.json" if SCOPE_SWITCH else "v3336-first-switch.json" if LIBRARY_SWITCH else "v3335-first-switch.json" if RECOVERY_SWITCH else "v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -518,6 +534,8 @@ def public_checks(promoted):
         version = "3.340" if promoted else "3.339"
     if FLYWHEEL_SWITCH:
         version = "3.341" if promoted else "3.340"
+    if RESEARCH_SWITCH:
+        version = "3.342" if promoted else "3.341"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -608,13 +626,17 @@ def public_checks(promoted):
     if FLYWHEEL_SWITCH:
         label = "flywheel4" if promoted else "requests1"
         assets.update({"discovery-manager.js": label, "discovery-manager.css": label})
+        if RESEARCH_SWITCH:
+            assets.update({"discovery-manager.js": "research5" if promoted else "flywheel4",
+                           "discovery-manager.css": "flywheel4"})
+        has_team = promoted or RESEARCH_SWITCH
         for asset, value in (("flywheel-team.js", "1"), ("flywheel-episode.js", "2"),
                              ("flywheel-recorder.css", "2")):
-            require(root.count(("/static/" + asset).encode()) == int(promoted),
+            require(root.count(("/static/" + asset).encode()) == int(has_team),
                     "Unexpected Flywheel asset count.")
-            if promoted:
+            if has_team:
                 assets[asset] = value
-        if promoted:
+        if has_team:
             get("/api/staff/flywheel", 401)
     require(get("/?view=board-requests") == root, "Review destination differs from the dashboard.")
     get("/api/admin/discovery/board-requests/alert", 401)
