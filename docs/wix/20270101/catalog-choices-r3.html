@@ -1,0 +1,159 @@
+<script>
+(()=>{
+'use strict'
+const D=document,site='www.salus.solutions'
+if(!['salus.solutions',site].includes(location.hostname)||top!==self||!D.body||D.getElementById('ss-empty-services-v2')||D.getElementById('ss-catalog-choices'))return
+const e=(tag,t)=>{const n=D.createElement(tag);if(t)n.textContent=t;return n}
+const sheet=e('style',`
+main [data-ss-catalog="skip"]{display:none!important}
+main [data-ss-catalog="gallery"]{width:100%!important;min-width:0!important;max-width:100%!important;flex:1!important;box-sizing:border-box!important}
+main [data-ss-catalog="frame"],main [data-ss-catalog="crumbs"]{width:90%!important;max-width:1320px!important;margin-inline:auto!important;box-sizing:border-box!important;padding:0!important}
+main [data-ss-catalog="crumbs"]{padding-block:12px 2px!important;height:auto!important}
+main [data-ss-catalog="frame"]{padding-block:20px 32px!important}
+main [data-ss-catalog="frame"] [data-hook="extended-gallery-hero-container-0"]{margin:0 0 22px!important}
+main [data-ss-catalog="heading"]{font:400 clamp(28px,3vw,40px)/1.18 "Segoe UI",Arial,sans-serif!important;letter-spacing:normal!important;color:#20567a!important;margin:0!important;width:auto!important;max-width:100%!important;height:auto!important;white-space:normal!important;overflow-wrap:anywhere}
+main [data-ss-catalog="list"]{margin:0!important;padding:0!important;min-height:0!important}
+#ss-catalog-choices{color:#1e242e;text-align:left;width:100%;box-sizing:border-box;letter-spacing:normal;white-space:normal}
+#ss-catalog-choices *{box-sizing:border-box}
+#ss-catalog-choices>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid #c7d7e1;background:#f3f7f9}
+#ss-catalog-choices article{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.5vw,38px);min-width:0}
+#ss-catalog-choices article+article{border-left:1px solid #c7d7e1}
+#ss-catalog-choices h2{font:400 clamp(21px,2vw,27px)/1.25 "Segoe UI",Arial,sans-serif!important;color:#184762!important;margin:0 0 10px!important}
+#ss-catalog-choices p{font:400 18px/1.55 Georgia,serif!important;margin:0 0 22px!important;color:#1e242e!important;max-width:50ch;overflow-wrap:anywhere}
+#ss-catalog-choices a{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;min-height:46px;margin-top:auto;max-width:100%;border:1px solid #174e6e;border-radius:5px;font:500 16px/1.4 "Segoe UI",Arial,sans-serif!important;color:#fff!important;background:#174e6e;text-decoration:none!important;gap:14px}
+#ss-catalog-choices article+article a{background:white;color:#174e6e!important}
+#ss-catalog-choices a:hover{background:#113c56!important;color:white!important}
+#ss-catalog-choices a:focus-visible{outline:3px solid #a33d0d;outline-offset:4px}
+#ss-catalog-choices small{display:block;padding-top:18px;font:400 15px/1.5 "Segoe UI",Arial,sans-serif;color:#475d6a}
+@media(max-width:700px){
+ #ss-catalog-choices>div{grid-template-columns:1fr}
+ #ss-catalog-choices article+article{border:0;border-top:1px solid #c7d7e1}
+ #ss-catalog-choices p{font-size:17px!important;margin-bottom:15px!important}
+ #ss-catalog-choices a{padding-inline:12px;width:100%}
+}
+`)
+sheet.id='ss-empty-services-v2'
+const originalName='All Products',title='Find a Salus service'
+const box=e('div'),grid=e('div')
+box.id='ss-catalog-choices'
+function card(h,p,label,path){
+ const c=e('article'),a=e('a',label),arrow=e('span','→')
+ arrow.setAttribute('aria-hidden','true')
+ a.setAttribute('href',path)
+ a.append(arrow)
+ c.append(e('h2',h),e('p',p),a)
+ grid.append(c)
+}
+card('Request a specific service','Choose a service, such as executive protection or investigations. On its page, select “Ready to hire” to tell us what you need.','Explore services','/services')
+card('Start with an assessment','Which risks should you address first? See the Level 1A scope, price and what’s included in your integrated SalCAPA™ report.','Level 1A assessment','/level-1a-assessment')
+box.append(grid,e('small','Salus handles service requests directly. There are no items for sale in this catalog.'))
+const hidden=e('style','[data-ss-catalog="intro"]{display:none!important}')
+let current=[],root,frame=0,shell,tries=0
+const matchRoute=()=>/^\/category-page\/?$/.test(location.pathname)&&!location.search
+const q=(p,k)=>p?.querySelector('[data-hook="'+k+'"]')
+const content=x=>x?.textContent.trim().replace(/\s+/g,' ')
+function collect(){
+ const app=D.querySelector('main'), name=q(app,'HeroDataHook.CategoryName'), empty=q(app,'EmptyCategoryDataHook.Root')
+ const primary=root?.querySelector('.ssPath a[href="/services"]')
+ const intro=primary?.closest('.ssPanel')
+ if(!intro||app?.querySelectorAll('[data-hook="product-list-container"]').length!==1||content(primary)!=='Explore services →'||content(intro.querySelector('h2'))!=='Looking for a Salus service?'||
+    content(intro.querySelector('a[href="/level-1a-assessment"]'))!=='Level 1A assessment →'||intro.querySelectorAll('a,button,input').length!==2)return
+ const list=q(app,'product-list-container'),counter=q(list,'counter-sort-container'), tree=q(app,'extended-gallery-side-filters-container')
+ const gallery=q(app,'extended-gallery-app-root'),container=q(gallery,'extended-gallery-app-container'),crumb=q(app,'extended-gallery-breadcrumbs')
+ if(!name||name.tagName!=='H1'||name.children.length||!(content(name)===originalName||(name.dataset.ssCatalog==='heading'&&content(name)===title))||
+    !list||!list.getClientRects().length||gallery?.offsetWidth<90||!counter||!container?.contains(list)||!container.contains(name)||!D.head||!crumb||!empty||!list.contains(empty)||empty.children.length!==2||counter.querySelector('a[href],input,form')||
+    content(q(counter,'ProductsCounterDataHook.Counter'))!=='0 products'||
+    content(q(empty,'EmptyCategoryDataHook.Title'))!=='No products here yet...'||
+    !['In the meantime, you can choose a different category to continue shopping.','Use “Explore services” above to find the service you need. On its page, select “Ready to hire.”'].includes(content(q(empty,'EmptyCategoryDataHook.Body')))||
+    empty.querySelector('a,button,input,select,form')||
+    gallery.querySelector('[data-hook*="product-item"],[data-hook*="product-card"],[data-hook*="add-to-cart"],form')||
+    (tree&&(!/^Browse by\s*All Products$/i.test(content(tree))||tree.querySelectorAll('[data-hook^="category-option-"]').length!==1)))return
+ const targets=[[intro,'intro'],[name,'heading'],[gallery,'gallery'],[container,'frame'],[list,'list'],[counter,'skip'],[empty,'skip'],[crumb,'crumbs']]
+ if(tree)targets.push([tree,'skip'])
+ if(targets.some(([n,k])=>n.hasAttribute('data-ss-catalog')&&!current.some(([m,v])=>n===m&&v===k)))return
+ return targets
+}
+// On the empty listing only, mirror the saved public Wix fields when the
+// original response still describes the generic All Products collection.
+// Leave unrelated tags and changes made by Wix on navigation alone.
+const oldTitle='All Products | Salus Solutions',oldUrl='https://www.salus.solutions/category/all-products'
+const pageTitle="Salus Solutions | Find a Service or Request an Assessment",pageUrl="https://www.salus.solutions/category-page"
+const social="Salus Solutions provides security assessments, executive protection, investigations, training and emergency management. Contact Salus to discuss your needs."
+const logo="https://static.wixstatic.com/media/9d89df_605ec12a68cc40c59bf994dc159615e6%7Emv2.png/v1/fit/w_2500,h_1330,al_c/9d89df_605ec12a68cc40c59bf994dc159615e6%7Emv2.png"
+const fields=[
+ ['title',oldTitle,pageTitle],['canonical',oldUrl,pageUrl],['robots','index','noindex'],
+ ['description',null,"Explore security services, investigations, training and emergency management. Review the Level 1A assessment or request a specific service from Salus."],
+ ['og:title',oldTitle,pageTitle],['og:url',oldUrl,pageUrl],['og:description',null,social],
+ ['og:image',null,logo],['og:image:width',null,'681'],['og:image:height',null,'676'],['og:image:alt',null,'Salus Solutions logo'],
+ ['twitter:title',oldTitle,pageTitle],['twitter:description',null,social],['twitter:card','summary_large_image','summary'],
+ ['twitter:image',null,logo],['twitter:image:alt',null,'Salus Solutions logo']
+]
+const edits=[]
+function restoreListing(){
+ for(const [n,key,before,after]of edits.splice(0)){
+  if(n.parentNode!==D.head||n[key]!==after)continue
+  if(before===null)n.remove()
+  else n[key]=before
+ }
+}
+function applyListing(){
+ if(edits.length||!matchRoute()||!D.head||location.origin!=='https://www.salus.solutions')return
+ const changes=[]
+ for(const [tag,before,after]of fields){
+  const isName=tag==='title',isLink=tag==='canonical'
+  const attr=isLink?'rel':tag.startsWith('og:')?'property':'name'
+  const key=isName?'textContent':isLink?'href':'content'
+  const sel=isName?'title':(isLink?'link':'meta')+'['+attr+'="'+tag+'"]'
+  const matches=D.head.querySelectorAll(sel)
+  if(matches.length>1)return
+  let n=matches[0]
+  if(n&&n[key]===after)continue
+  if((n?n[key]:null)!==before)return
+  if(!n){n=e('meta');n.setAttribute(attr,tag)}
+  changes.push([n,key,before,after])
+ }
+ for(const [n,key,before,after]of changes){
+  n[key]=after
+  if(before===null)D.head.append(n)
+  edits.push([n,key,before,after])
+ }
+}
+function clear(){
+ restoreListing()
+ box.remove();sheet.remove();hidden.remove()
+ for(const [n,k]of current){
+  if(n.dataset.ssCatalog!==k)continue
+  if(k==='heading'&&content(n)===title&&!n.children.length)n.textContent=originalName
+  delete n.dataset.ssCatalog
+ }
+ current=[]
+}
+function sync(){
+ frame=0
+ const host=matchRoute()?D.querySelector('#ss31,#salus-public-site'):null
+ if(host!==shell){shell=host;tries=0}
+ const r=host?.shadowRoot
+ // Attaching an open shadow root alone does not fire a document mutation.
+ if(host&&!r&&tries++<120)tick()
+ if(root!==r){watch.disconnect();root=r;if(r)watch.observe(r,{subtree:true,childList:true,characterData:true})}
+ const a=root&&collect()
+ if(!a){if(current.length)clear();return}
+ if(!current.length&&(a[0][0].contains(root.activeElement)||a.some(([n,k])=>k==='skip'&&n.contains(D.activeElement))))return
+ if(current.length&&a.length===current.length&&a.every(([n,k],i)=>n===current[i][0]&&n.dataset.ssCatalog===k)&&box.parentNode===a[4][0]&&sheet.isConnected&&hidden.isConnected&&content(a[1][0])===title)return
+ clear()
+ current=a
+ a[4][0].append(box)
+ D.head.append(sheet)
+ root.append(hidden)
+ for(const [n,k]of a)n.dataset.ssCatalog=k
+ a[1][0].textContent=title
+ applyListing()
+
+}
+function tick(){if(!frame&&(matchRoute()||current.length||root))frame=requestAnimationFrame(sync)}
+const watch=new MutationObserver(tick)
+new MutationObserver(tick).observe(D.body,{subtree:true,childList:true,characterData:true})
+for(const k of ['load','resize','pageshow','popstate'])addEventListener(k,tick)
+tick()
+})()
+</script>
