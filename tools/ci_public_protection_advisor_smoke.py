@@ -101,17 +101,25 @@ with tempfile.TemporaryDirectory() as td:
     assert "font-size:56px" in shell_html
     assert "font-size:32px" in shell_html
     assert "font-size:28px" in shell_html
-    assert 'aria-current="page">Protection Advisor &gt;' in shell_html
+    assert 'aria-current="page">Protection Advisor' in shell_html
     for label, href in (
         ("Industries", "https://www.salus.solutions/industries"),
-        ("Insights and Library", "https://www.salus.solutions/insights"),
+        ("Discovery Library", "https://www.salus.solutions/discoverylibrary-old"),
         ("Payments", "https://www.salus.solutions/payments"),
-        ("Protected Member Login &gt;", "https://salcapa.salus.solutions/"),
+        ("Protected Member Login", "https://salcapa.salus.solutions/"),
     ):
         assert f'<a href="{href}">{label}</a>' in shell_html
 
     embedded=client.get("/protection-advisor/embed")
     assert embedded.status_code==200
+    assert 'class="review-site-nav" hidden' in embedded.text
+    assert 'aria-label="Salus website home (opens in a new tab)"' in embedded.text
+    assert 'window.self===window.top' in embedded.text
+    assert 'Begin anonymous review</button>' in embedded.text
+    assert 'class="error" role="alert"' in embedded.text
+    assert ' &gt;</button>' not in embedded.text and ' &gt;</a>' not in shell_html
+    assert 'This free review does not start an order.' in embedded.text
+    assert 'SalTHIRA™</a>' in shell_html and 'SalOPS™</a>' in shell_html
     for surface in (shell_html, embedded.text):
         example = surface.split('id="privateDecisionCheck">', 1)[1].split('<label for="orgType">', 1)[0]
         assert 'what decision are you facing?' in example
@@ -198,7 +206,13 @@ with tempfile.TemporaryDirectory() as td:
 
     catalog=client.get("/protection-advisor/services")
     assert catalog.status_code==200
-    assert "Salus THIRA Assessment" in catalog.text
+    from public_protection_advisor import SERVICE_CATALOG
+    assert "SalTHIRA™ risk assessment" in catalog.text and "six-step process" in catalog.text
+    assert "SalINTEL™ protective intelligence" in catalog.text
+    assert "SalOPS™ training and exercises" in catalog.text
+    assert "SalCAPA™ program support" in catalog.text
+    assert catalog.text.count('<article class="service">') == len(SERVICE_CATALOG)
+    assert any(row[:2] == ("salthira", "Salus THIRA Assessment") for row in SERVICE_CATALOG)
     assert "Business Continuity and Recovery" in catalog.text
     assert '<header class="salus-header">' in catalog.text
     assert "font-size:56px" in catalog.text
