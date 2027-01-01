@@ -1,0 +1,74 @@
+name: SalCAPA v3.340 shared topic request
+
+on:
+  push:
+    branches: [development/salcapa-platform]
+    paths:
+      - '.github/workflows/azure-v3340-topic-request.yml'
+
+permissions: {}
+
+concurrency:
+  group: salcapa-application-deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    if: github.run_attempt == 1 && github.repository == 'Salus-Solutions-LLC/salus-thira-command'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: salcapa-dev-approval
+    steps:
+      - name: Confirm the protected development gate
+        run: echo "Development approval gate passed."
+
+  setting:
+    needs: authorize
+    if: github.run_attempt == 1 && github.repository == 'Salus-Solutions-LLC/salus-thira-command'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    env:
+      SOURCE_COMMIT: f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the original merge and frozen application
+        run: |
+          set -euo pipefail
+          test "$BEFORE" = e378fc793f4c166d485d8b4847009908b723e530
+          test "$(git rev-parse HEAD^1)" = "$BEFORE"
+          test "$(git rev-parse HEAD^2^1)" = "$BEFORE"
+          test "$(git rev-list --count "$BEFORE"..HEAD)" = 2
+          test "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse 'HEAD^2^{tree}')"
+          test "$(git rev-parse origin/development/salcapa-platform)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/release/v3.340)" = "$SOURCE_COMMIT"
+          test "$(git rev-parse "$SOURCE_COMMIT^{tree}")" = d3b8f0f9440ce00501db687587e9ea5a010e4a8e
+          entry=.github/workflows/azure-v3340-topic-request.yml
+          paths=("$entry" CURRENT_HANDOFF.md tests/test_review_shared_topic340.py tools/review_shared_topic340.py)
+          test "$(git diff --name-only "$BEFORE" HEAD)" = "$(printf '%s\n' "${paths[@]}")"
+          test "$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- "$entry")" = "$entry"
+          git diff --exit-code "$SOURCE_COMMIT" HEAD -- discovery_boards.json discovery_catalog.json salcapa_board_requests.py
+          git diff --exit-code e378fc793f4c166d485d8b4847009908b723e530 HEAD -- deploy/azure/activations/application-dev.json tools/verify_reason_switch.py
+          git worktree add --quiet --detach frozen-release "$SOURCE_COMMIT"
+          python3 -I -B -S -m unittest discover -s tests -p test_owner_flywheel336.py
+          python3 -I -B -S -m unittest discover -s tests -p test_review_shared_topic340.py
+      - name: Use the existing Azure workload identity
+        uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify controls and link the shared request to its existing reviewer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+        run: python3 -B -S tools/review_shared_topic340.py
