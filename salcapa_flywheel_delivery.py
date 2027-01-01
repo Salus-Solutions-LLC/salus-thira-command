@@ -109,6 +109,7 @@ def deliver(conn, tenant, scope, authorize, publish_library, verify_library, vid
                 receipt["video_id"] = video
                 save("sending")
                 receipt["youtube"] = verify_video(client, plan["youtube"], video)
+                save("sending")
         fresh()
         if "discussion" in plan:
             post_id = post_board(bound, row["content"], version)
