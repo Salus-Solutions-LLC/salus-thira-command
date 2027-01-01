@@ -58,7 +58,8 @@ def check_access_controls(env):
             "9c8fc9bc39201886711383ca99b8d201771be4e2",
             "bd41e13f2e03b73909737afe22146340ff9f1a09",
             "40d23f70ad0d86d4345a1a07b9bcc248e5aa8f9f",
-            "f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0"):
+            "f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0",
+            "178a17488e326904530bfaefcbfcda4ebf70631d"):
         import restricted_signin327 as restricted
         # Match the same pinned identity as the outer image gate. Never allow a general sign-in.
         controls.update(restricted.controls())

@@ -90,6 +90,21 @@ class LinkReview(unittest.TestCase):
             with self.subTest(field=name), self.assertRaises(ValueError):
                 self.check(self.state(edits={name: val}))
 
+    def test_flywheel_promotion_keeps_the_same_owner_and_review(self):
+        before = self.state(linked=True)
+        subject.release.verify_team_scope(before)
+        self.assertEqual(before, self.state(linked=True))
+        for name, value in ((subject.FLAG, OTHER), ("SALUS_BOARD_MODE", "read"),
+                            ("SALUS_FLY_10_5_HFTP", "editor"), ("SALUS_FLY_10_6_SALUS", "owner"),
+                            ("SALUS_FLY_ASSIGN_10_9_HFTP", "host"), ("SALUS_STAFF_INTERNAL_10_5", "changed")):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                subject.release.verify_team_scope(self.state(linked=True, edits={name:value}))
+        with self.assertRaises(ValueError):
+            subject.release.verify_team_scope(self.state())
+        before["properties"]["configuration"]["ingress"]["traffic"][0]["weight"] = 50
+        with self.assertRaises(ValueError):
+            subject.release.verify_team_scope(before)
+
     def test_exact_group(self):
         for state, active in ((self.state(edits={subject.FLAG: SHARED}), False),
                               (self.state(True, edits={subject.FLAG: OTHER}), True),
