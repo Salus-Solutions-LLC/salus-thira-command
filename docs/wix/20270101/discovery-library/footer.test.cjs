@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const {gunzipSync} = require('node:zlib')
+const vm = require('node:vm')
+const source = fs.readFileSync(path.join(__dirname, 'site-footer.html'), 'utf8')
+new vm.Script(source.trim().slice('<script>'.length, -'</script>'.length))
+const payload = source.match(/atob\('([A-Za-z0-9+/=]+)'\)/)[1]
+const data = gunzipSync(Buffer.from(payload, 'base64')).toString('utf8')
+const [footer] = JSON.parse(data)
+const address = 'https://www.salus.solutions/discovery-library'
+assert.equal(footer.split('href="' + address + '">Discovery Library</a>').length, 2)
+assert.equal(/discoverylibrary-old/i.test(data + source), false)
+assert.ok(source.length <= 15000)
+console.log('The shared footer points directly to the Discovery Library.')
