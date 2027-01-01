@@ -1,0 +1,129 @@
+<style>
+@layer salusLinks {
+#comp-mw9k4k04 a[data-salus-direction="back"],
+#comp-mw9k4k04 a[data-salus-direction="back"] :is(span,svg) {
+  font: 400 17px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+  color: #245b80 !important;
+  text-decoration: none !important;
+}
+#comp-mw9k4k04 a[data-salus-direction="back"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-height: 44px !important;
+  vertical-align: middle !important;
+}
+#comp-mw9k4k04 a[data-salus-direction="back"] svg {
+  margin: 0 !important;
+  flex: 0 0 20px !important;
+}
+#comp-mw9k4k04 a[data-salus-direction="back"]:is(:hover,:focus-visible) {
+  background: #edf5f9 !important;
+  border-radius: 4px;
+}
+#comp-mw9k4k04 a[data-salus-direction="back"]:focus-visible {
+  outline: 2px solid #245b80 !important;
+  outline-offset: 2px;
+}
+@media (min-width:1001px) {
+  #comp-mw9k4k04 { transform: translateX(93px) !important; }
+}
+@media (min-width:600px) and (max-width:1000px) {
+  #comp-mw9k4k04 { transform: translateX(calc(195.5px - 46vw)) !important; }
+}
+}
+@layer salusLinks {
+  :is(#comp-mtjbdnli4,#comp-mtqwlta1,#comp-lsw45l4r,#comp-lsw48gsu,#comp-mtlo3w1f,#comp-mtloxi2e,#comp-mtlo3ips,#comp-mtlo981f,#comp-mtlo17zh,#comp-mtlo7w5x,#comp-mtlo499w,#comp-mtloxyy7) a[data-salus-direction] {
+    color: #245b80 !important;
+    font: 400 17px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+    min-height: 44px !important;
+    max-width: 100% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    border-radius: 4px !important;
+  }
+  :is(#comp-mtjbdnli4,#comp-mtqwlta1,#comp-lsw45l4r,#comp-lsw48gsu,#comp-mtlo3w1f,#comp-mtloxi2e,#comp-mtlo3ips,#comp-mtlo981f,#comp-mtlo17zh,#comp-mtlo7w5x,#comp-mtlo499w,#comp-mtloxyy7) a[data-salus-direction] :is(span,svg) {
+    font: inherit !important;
+    color: inherit !important;
+  }
+  :is(#comp-mw4iaow6,#comp-lyyptj8f) a[data-salus-direction] {
+    min-height: 44px !important;
+    border-radius: 6px !important;
+  }
+  :is(#comp-mw4iaow6,#comp-lyyptj8f) a[data-salus-direction] span {
+    font: 500 17px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif !important;
+  }
+}
+</style>
+<script>
+(function(){
+  if (!['www.salus.solutions','salus.solutions'].includes(location.hostname)) return
+  const routes=[
+    ['comp-mtqwlta1','Groups','/','/groups'],
+    ['comp-lsw48gsu','Back to Mental Health','/mental-health-trauma','/services/mental-health-trauma'],
+    ['comp-mtj3byqh9','Meet the Salus Team','/contact','/team']
+  ]
+  function check(){
+    for(const [id,label,from,to] of routes){
+      const root=document.getElementById(id)
+      if(!root)continue
+      for(const a of root.querySelectorAll('a[href]')){
+        const name=(a.getAttribute('aria-label')||a.textContent).replace(/[\u200b<>→←]/g,'').trim()
+        if(name===label&&a.origin===location.origin&&a.pathname===from&&!a.search&&!a.hash)a.href=to
+      }
+    }
+  }
+  let queued=false
+  new MutationObserver(()=>{
+    if(queued)return
+    queued=true
+    requestAnimationFrame(()=>{queued=false;check()})
+  }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})
+  check()
+})()
+</script>
+<script>
+(() => {
+  if (self !== top || !['www.salus.solutions','salus.solutions'].includes(location.hostname)) return;
+  // An initial Wix render sometimes focuses its page marker while the visitor is
+  // using the open navigation. Leave other focus destinations and tabbing alone.
+  let request;
+  function cancel() { request = null; }
+  const visible = e => e && e.getClientRects().length &&
+    getComputedStyle(e).visibility === 'visible' && !e.closest('[hidden],[inert],[aria-hidden=true]');
+  const dialog = () => [...document.querySelectorAll('dialog[open],[aria-modal=true],[role=dialog]')].some(visible);
+  function track(e) {
+    cancel();
+    if (!e.isTrusted) return;
+    const el = e.composedPath()[0];
+    const root = el?.getRootNode?.();
+    if (!['salus-public-site','ss31'].includes(root?.host?.id)) return;
+    if (!el.closest?.('header button.more, header #allnav input')) return;
+    request = { root, url:location.href, until:performance.now()+8000 };
+  }
+  for (const type of ['pointerdown','touchstart','pagehide','hashchange','popstate','wheel','submit'])
+    addEventListener(type, cancel, true);
+  for (const type of ['click','input']) addEventListener(type, track, true);
+  addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape' || e.key === 'Tab' || e.altKey || e.metaKey || e.ctrlKey) cancel();
+  }, true);
+  addEventListener('focusout', e => {
+    const token = request, marker = e.relatedTarget;
+    if (!token || e.relatedTarget?.id !== 'SCROLL_TO_TOP' || e.defaultPrevented || !e.isTrusted) return;
+    const field = e.composedPath()[0];
+    if (!field?.matches?.('header #allnav input') || field.getRootNode() !== token.root) return;
+    const valid = () => request === token && location.href === token.url &&
+      performance.now() <= token.until && document.hasFocus() && field.isConnected &&
+      visible(field) && !dialog() && token.root.querySelector('header button.more[aria-expanded=true]');
+    if (!valid()) return;
+    e.salusKeepMenuFocus = true;
+    requestAnimationFrame(() => {
+      if (document.activeElement === marker && valid()) {
+        cancel();
+        field.focus({preventScroll:true});
+      }
+    });
+  }, true);
+})();
+</script>
