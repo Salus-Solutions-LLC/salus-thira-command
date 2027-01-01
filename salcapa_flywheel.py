@@ -24,11 +24,8 @@ class Draft(BaseModel):
     field: str = Field(max_length=32)
 
 
-ORG = {
-    "salus": "Salus Solutions. Address organizational protection and operational readiness.",
-    "hftp": "HFTP. Address hospitality finance and technology practitioners.",
-    "infragard": "InfraGard. Address infrastructure resilience using public information only.",
-}
+from salcapa_flywheel_organizations import VOICE as ORG
+
 WORK = {
     "intro":"Introduce the topic, separate an urgent alert from background, identify uncertainty and pose one decision question.",
     "interview":"Draft a one-expert podcast outline. Probe assumptions and flag claims for independent checking.",
@@ -53,13 +50,21 @@ RULES = ("Prepare an internal working draft in plain English for only the named 
          "Leave decisions, consent and verification to staff. No external actions.")
 
 
-def prompt(q, topic, labels):
-    task = WORK[q.step]
+def prompt(q, topic, labels, review=None):
+    from salcapa_flywheel_organizations import direction,field_labels
+    task = direction(q.organization,q.step,WORK[q.step])
+    labels=field_labels(q.organization,q.step,labels)
     if q.field == "step":
         task += " Cover these items briefly, in order. " + " | ".join(labels.values())
     else:
         task += " Address only this field in at most 420 characters. " + labels[q.field]
     public = {k: topic[k] for k in ("title", "summary", "question", "category")}
+    if review:
+        from salcapa_flywheel_notes import brief,plan
+        questions=brief(plan(review),q.step)
+        if questions:
+            task+=" Treat the following questions as hypotheses only. Identify implications, contrary evidence and what to verify. "
+            task+=json.dumps(questions,ensure_ascii=False)
     return ORG[q.organization] + "\n" + task + "\nCatalog data\n" + json.dumps(public, ensure_ascii=False)
 
 
@@ -163,6 +168,8 @@ def register(core, catalog, authorized, enabled, history, initial, steps):
                 from salcapa_discovery import CampaignEdit, campaign_update
                 campaign_update(review, CampaignEdit(step=q.step, operation="advance"))
 
+            return review
+
         def audit(event):
             core.audit(conn, event, "flywheel_work", uid, digest(scope),
                        core.actor(request), tenant_override=tid)
@@ -184,7 +191,14 @@ def register(core, catalog, authorized, enabled, history, initial, steps):
                 conn.execute("SELECT id FROM tenants WHERE id=? FOR UPDATE", (tid,)).fetchone()
             else:
                 conn.execute("BEGIN IMMEDIATE")
-            guard()
+            basis=guard()
+            if q.field == "step" and q.action != "read":
+                from salcapa_flywheel_run import STEPS, scoped
+                if q.step in STEPS:
+                    current_run = conn.execute(
+                        "SELECT state FROM discovery_work WHERE tenant_id=? AND scope=?",
+                        (tid, scoped(tid, q.organization, q.key, q.turn))).fetchone()
+                    require(not current_run, "Use the saved topic production record for this cycle.", 409)
             plan = destinations(tid, q, scope)
             row = fetch()
             if q.action == "read":
@@ -211,7 +225,7 @@ def register(core, catalog, authorized, enabled, history, initial, steps):
                 audit("STAFF_AI_REQUEST")
                 conn.commit()
                 try:
-                    text = generate(key, model, prompt(q, topic["content"], steps[q.step][2]))
+                    text = generate(key, model, prompt(q, topic["content"], steps[q.step][2], basis))
                 except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
                     conn.execute("UPDATE discovery_work SET state='uncertain' WHERE tenant_id=? AND scope=?",
                                  (tid, scope))

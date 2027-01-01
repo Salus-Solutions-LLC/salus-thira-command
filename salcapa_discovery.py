@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 from fastapi import HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from salcapa_flywheel_organizations import DISPLAY,channel_list
+
 ROOT = Path(__file__).resolve().parent
 KINDS = Literal["Video", "Photo", "Document", "Map", "Audio", "Article", "Other"]
 STAGES = {"suggestion": {"draft", "archived"}, "draft": {"review", "archived"},
@@ -25,6 +27,47 @@ NAMES = """CREATE TABLE IF NOT EXISTS discovery_library_names (
 
 def normalize(s):
     return " ".join(unicodedata.normalize("NFKC",s).split()).casefold()
+
+def reserve_name(conn,tid,key,data,catalog,workspace=""):
+    """Only separately reviewed, separately routed channel records may share a title."""
+    name=normalize(data["title"])
+    same={k:v for k,v in catalog.items() if normalize(v["content"]["title"])==name}
+    def conflict():
+        raise HTTPException(409,"This title is already in use. Reload the library.")
+    if name.startswith("~flywheel/"):
+        conflict()
+    if workspace:
+        if workspace not in DISPLAY or not key.startswith("plan-") or key in catalog or any(
+                item.get("organization")==workspace for item in same.values()):
+            conflict()
+        name="~flywheel/draft/"+workspace+"/"+name
+    elif any(k!=key for k in same):
+        if (key not in same or not all(v.get("organization") in DISPLAY and v.get("board")
+                and v.get("status")=="public" for v in same.values())
+                or len({v["organization"] for v in same.values()})!=len(same)
+                or len({v["board"] for v in same.values()})!=len(same)):
+            conflict()
+        # Preserve pre-existing reservations. A public title cannot be claimed
+        # by an unreviewed draft or a duplicate within one channel.
+        original=conn.execute("SELECT topic_key FROM discovery_library_names WHERE tenant_id=? AND name_key=?",
+                              (tid,name)).fetchone()
+        first=original[0] if original else next(iter(same))
+        if first not in same:
+            conflict()
+        conn.execute("""INSERT INTO discovery_library_names (tenant_id,name_key,topic_key) VALUES (?,?,?)
+                     ON CONFLICT(tenant_id,name_key) DO NOTHING""",(tid,name,first))
+        if conn.execute("SELECT topic_key FROM discovery_library_names WHERE tenant_id=? AND name_key=?",
+                        (tid,name)).fetchone()[0]!=first:
+            conflict()
+        if key!=first:
+            name="~flywheel/"+same[key]["organization"]+"/"+name
+    conn.execute("""INSERT INTO discovery_library_names (tenant_id,name_key,topic_key) VALUES (?,?,?)
+                 ON CONFLICT(tenant_id,name_key) DO NOTHING""",(tid,name,key))
+    if conn.execute("SELECT topic_key FROM discovery_library_names WHERE tenant_id=? AND name_key=?",
+                    (tid,name)).fetchone()[0]!=key:
+        conflict()
+    return name
+
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
@@ -127,7 +170,8 @@ CAMPAIGN_OPTIONS = {
 
 class CampaignEdit(Strict):
     step: str = Field(min_length=1, max_length=20)
-    operation: Literal["save", "advance", "park", "resume", "new_turn"]
+    operation: Literal["save", "advance", "park", "resume", "new_turn", "prepare", "revise", "annotate"]
+    checkpoint: str = Field(default="",pattern=r"^(?:[a-f0-9]{64})?$")
     fields: dict[str, str] = Field(default_factory=dict, max_length=10)
     reason: str = Field(default="", max_length=260)
 
@@ -194,6 +238,39 @@ def initial_review(turn=1, question=""):
 def campaign_update(previous, edit):
     state = previous or initial_review()
     step, action = state["step"], edit.operation
+    # Selecting a sector is local. A private edit never skips a required review.
+    # Keep the older, branching sequence and immutable closed turns intact.
+    if action == "annotate":
+        from salcapa_flywheel_notes import LOCAL
+        if (not edit.checkpoint or not edit.fields or edit.reason or state.get("sequence")!="editorial"
+                or edit.step not in EDITORIAL_STEPS or state["closed"] or state["parked"]
+                or any(k in LOCAL for k in edit.fields)):
+            raise HTTPException(422,"Keep notes separate from recorded permissions and results.")
+        draft = campaign_update(dict(state,step=edit.step),
+                                CampaignEdit(step=edit.step,operation="save",fields=edit.fields))
+        return dict(draft,step=step)
+    if edit.checkpoint:
+        raise HTTPException(422,"This operation does not use a production checkpoint.")
+    if action in ("prepare", "revise"):
+        order = list(EDITORIAL_STEPS)
+        if (state.get("sequence") != "editorial" or state["closed"] or state["parked"]
+                or edit.step not in order or step not in order or edit.step == step
+                or (action == "prepare") != (order.index(edit.step) > order.index(step))):
+            raise HTTPException(409, "Return to the open Flywheel and select a different step.")
+        if edit.reason or not edit.fields:
+            raise HTTPException(422, "Edit a field before saving this step.")
+        # Reuse the current-step validator, including contact, count and choice checks.
+        # Planning cannot pre-certify a recording or carry a later review across a revision.
+        if edit.fields.get("reviewed", "").strip() == CAMPAIGN_OPTIONS["reviewed"][0]:
+            raise HTTPException(422, "Confirm the recording and transcript at the active podcast step.")
+        draft = campaign_update(dict(state, step=edit.step),
+                                CampaignEdit(step=edit.step, operation="save", fields=edit.fields))
+        if action == "prepare":
+            return dict(draft, step=step)
+        for key in order[order.index(edit.step):]:
+            if "reviewed" in draft["notes"].get(key, {}):
+                draft["notes"][key] = {**draft["notes"][key], "reviewed": ""}
+        return draft
     if edit.step != step or state["closed"] != (action == "new_turn") or bool(state["parked"]) != (action == "resume"):
         raise HTTPException(409, "Reopen the campaign and use the current review step.")
     if (action in ("resume", "new_turn") and edit.fields) or (action == "park") != bool(edit.reason):
@@ -257,6 +334,7 @@ class Change(Strict):
     content: Topic | None = None
     previous: int | None = Field(default=None,ge=0)
     campaign: CampaignEdit | None = None
+    workspace: str = Field(default="",max_length=12,pattern=r"^[a-z0-9]*$")
 
 def load_catalog():
     catalog = {}
@@ -268,7 +346,7 @@ def load_catalog():
         resources.extend(dict(kind="Document",label=label,url=url) for label,url in t["docs"])
         data=Topic(**{k:t[k] for k in ("title","category","summary","question")},resources=resources)
         organization=t.get("organization")
-        if organization not in (None,"salus","hftp","infragard"):
+        if organization is not None and organization not in DISPLAY:
             raise ValueError("Unrecognized discovery organization")
         catalog[key]=dict(key=key,revision=0,status="public",board=t["board"],organization=organization,
           live="https://www.salus.solutions/discoverylibrary-old?topic="+key+"#salus-discovery",
@@ -300,7 +378,7 @@ def register_discovery(core):
     from salcapa_board_requests import register_boards, scoped
     register_boards(core, authorized, catalog)
 
-    def read(conn,tid,key=None):
+    def read(conn,tid,key=None,*,include_plans=False):
         rows=conn.execute("""SELECT r.topic_key,r.revision,r.data_json,r.recorded_at FROM discovery_library_revisions r
             WHERE r.tenant_id=? """+("AND r.topic_key=? " if key else """AND r.revision=(SELECT MAX(b.revision)
             FROM discovery_library_revisions b WHERE b.tenant_id=r.tenant_id AND b.topic_key=r.topic_key) """)+
@@ -308,18 +386,58 @@ def register_discovery(core):
         out=[]
         for row in rows:
             k=row["topic_key"]
-            out.append({**catalog.get(k,{}),**json.loads(row["data_json"]),"key":k,
+            item=json.loads(row["data_json"])
+            if "plan_owner" in item and not include_plans:
+                continue
+            out.append({**catalog.get(k,{}),**item,"key":k,
                         "recorded_at":row["recorded_at"],"revision":row["revision"]})
         return out
     def history(conn,tid,key):
         return read(conn,tid,key)+([catalog[key]] if key in catalog else [])
+    def planned(conn,tid,key):
+        return read(conn,tid,key,include_plans=True)+([catalog[key]] if key in catalog else [])
+    def channels(conn,ctx,request):
+        if not campaign_enabled() or not new_sequence():
+            return set()
+        tid,uid=ctx["tenant_id"],ctx["user_id"]
+        owned={code for code in DISPLAY if os.getenv(f"SALUS_FLY_{tid}_{uid}_{code.upper()}")=="owner"}
+        if not owned or core.protected_member_request(request) or getattr(
+                request.state,"level1a_report_tenant_id",None) is not None:
+            return set()
+        try:
+            verify(conn,core,ctx,request)
+        except HTTPException:
+            return set()
+        return owned
+    def access_to(row,ctx,owned):
+        return ("plan_owner" not in row or
+                (row["plan_owner"]==ctx["user_id"] and row.get("organization") in owned
+                 and row["key"].startswith("plan-") and row["key"] not in catalog))
+    def visible_history(conn,ctx,request,key):
+        rows=planned(conn,ctx["tenant_id"],key)
+        if rows and any("plan_owner" in item for item in rows):
+            owned=channels(conn,ctx,request)
+            if not all("plan_owner" in item and access_to(item,ctx,owned) for item in rows):
+                raise HTTPException(404,"Unknown topic.")
+        return rows
+
     def conflict():
         raise HTTPException(409,"This record changed or its title is already in use. Reload the library.")
     def editorial(row):
         # The editorial list, history, catalog and public links never carry private notes.
-        return {k: v for k, v in row.items() if k != "campaign"}
+        values={k:v for k,v in row.items() if k not in {"campaign","plan_owner"}}
+        if "plan_owner" in row:
+            values["planning"]=True
+        return values
     from salcapa_flywheel import register as register_work
     register_work(core, catalog, authorized, require_campaign, history, initial_review, {**CAMPAIGN_STEPS, **EDITORIAL_STEPS})
+
+    from salcapa_flywheel_run import eligible, register as register_production
+    register_production(core, catalog, authorized, require_campaign, history, initial_review)
+    from salcapa_flywheel_team import register as register_assignments,overview,verify,protect_meetings
+    register_assignments(core,catalog,authorized,require_campaign,planned,initial_review)
+    from salcapa_flywheel_episode import register as register_episode
+    register_episode(core, catalog, authorized, require_campaign, planned, initial_review)
 
     @app.get("/api/admin/discovery/campaign")
     def campaign(request:Request,response:Response,key:str,revision:int):
@@ -328,7 +446,7 @@ def register_discovery(core):
         require_campaign()
         conn=core.db()
         try:
-            versions=history(conn,ctx["tenant_id"],key) if key else []
+            versions=visible_history(conn,ctx,request,key) if key else []
             if not versions or versions[0]["revision"] != revision:
                 conflict()
             latest=versions[0]
@@ -337,15 +455,34 @@ def register_discovery(core):
             prior=[]
             for newer, older in zip(versions, versions[1:]):
                 review=older.get("campaign")
-                if review and (not newer.get("campaign") or newer["campaign"]["turn"]!=review["turn"]):
+                replacement = newer.get("campaign")
+                reopened = (review and replacement and review.get("sequence") == "editorial"
+                            and replacement.get("sequence") == "editorial"
+                            and EDITORIAL_STEPS[replacement["step"]][0] < EDITORIAL_STEPS[review["step"]][0])
+                if review and (not replacement or replacement["turn"] != review["turn"] or reopened):
                     prior.append({"revision":older["revision"],"review":review})
             review = latest.get("campaign") or initial_review(question=latest["content"]["question"])
             editorial = review.get("sequence") == "editorial"
-            return {"review":review, "steps":review_steps(review),
-                    "prior_labels":{k:v[2] for k,v in {**CAMPAIGN_STEPS,**EDITORIAL_STEPS}.items()},
-                    "views":{"Flywheel":EDITORIAL_LABELS} if editorial else CAMPAIGN_VIEWS,
+            from salcapa_flywheel_notes import display,plan
+            impact=display(plan(review))
+            production=editorial and eligible(ctx,latest,catalog)
+            planning=editorial and "plan_owner" in latest and latest["status"]=="draft"
+            staff=overview(conn,core,ctx,request,latest,review) if production or planning else {}
+            from salcapa_flywheel_organizations import field_labels,personal
+            org=latest.get("organization")
+            labels=EDITORIAL_LABELS
+            if personal(org):
+                labels=list(EDITORIAL_LABELS)
+                labels[1],labels[4]="Personal interview","Panel discussion"
+            fields={k:(left,right,field_labels(org,k,v)) for k,(left,right,v) in review_steps(review).items()}
+            return {**({"influence":impact} if impact else {}),
+                    "review":review, "steps":fields, "stage_notes_enabled":editorial,
+                    "prior_labels":{k:field_labels(org,k,v[2]) for k,v in {**CAMPAIGN_STEPS,**EDITORIAL_STEPS}.items()},
+                    "views":{"Flywheel":labels} if editorial else CAMPAIGN_VIEWS,
                     "options":CAMPAIGN_OPTIONS,
-                    "prior":prior, **({"work_enabled": True} if
+                    "prior":prior, **staff, **({"production":True} if production else {}),
+                    **({"planning":True} if planning else {}),
+                    **({"work_enabled": True} if
                         latest.get("organization") and latest["content"] == catalog.get(key, {}).get("content") and
                         os.getenv(f"SALUS_FLY_{ctx['tenant_id']}_{ctx['user_id']}_{latest['organization'].upper()}") in
                         {"owner", "editor"} else {})}
@@ -357,16 +494,27 @@ def register_discovery(core):
         conn=core.db()
         try:
             if key:
-                revisions=history(conn,ctx["tenant_id"],key)
+                revisions=visible_history(conn,ctx,request,key)
                 if not revisions: raise HTTPException(404,"Unknown topic.")
                 return {"history":[editorial(row) for row in revisions]}
             records=dict(catalog)
-            for row in read(conn,ctx["tenant_id"]):records[row["key"]]=row
+            owned=channels(conn,ctx,request)
+            for row in read(conn,ctx["tenant_id"],include_plans=True):
+                if access_to(row,ctx,owned):
+                    records[row["key"]]=row
             result={"topics":[editorial(row) for row in records.values()]}
             if scoped(ctx):
                 result["board_requests_enabled"] = True
             if campaign_enabled():
                 result["campaign_enabled"]=True
+                result["channels"]=channel_list()
+                if owned:
+                    result["planning_channels"]=sorted(owned)
+                for item in result["topics"]:
+                    basis = records[item["key"]].get("campaign") or initial_review()
+                    if (basis.get("sequence") == "editorial" and not basis["closed"] and not basis["parked"]
+                            and eligible(ctx, item, catalog)):
+                        item["production"] = True
             return result
         finally:conn.close()
     @app.post("/api/admin/discovery")
@@ -378,12 +526,19 @@ def register_discovery(core):
         tid=ctx["tenant_id"]
         conn=core.db()
         try:
-            if getattr(conn,"backend","")!="postgres":conn.execute("BEGIN IMMEDIATE")
-            key=p.key or ("topic-"+secrets.token_hex(12))
-            versions=history(conn,tid,key)
+            from salcapa_flywheel_run import lock
+            lock(conn,tid)
+            if p.workspace:
+                if (p.key or p.action!="save" or p.previous is not None or p.workspace not in channels(conn,ctx,request)):
+                    raise HTTPException(403,"Choose a channel where you can plan new topics.")
+            key=p.key or (("plan-" if p.workspace else "topic-")+secrets.token_hex(12))
+            versions=visible_history(conn,ctx,request,key)
             latest=versions[0] if versions else None
             if (p.key and not latest) or p.revision!=(latest["revision"] if latest else 0):conflict()
             status=latest["status"] if latest else ""
+            workspace=p.workspace or (latest["organization"] if latest and "plan_owner" in latest else "")
+            if workspace and p.action not in {"save","campaign","archived","draft","restore"}:
+                raise HTTPException(409,"Plan privately until the channel has a reviewed public topic and board.")
             # While disabled, leave prior reviews only in their immutable revisions.
             campaign=latest.get("campaign") if latest and campaign_enabled() else None
             if (p.action=="campaign") != bool(p.campaign):
@@ -393,6 +548,20 @@ def register_discovery(core):
                     raise HTTPException(422,"Select one existing, active topic for a private review.")
                 data=latest["content"]
                 campaign=campaign_update(campaign or initial_review(question=data["question"]), p.campaign)
+                if p.campaign.operation=="annotate":
+                    if not eligible(ctx,latest,catalog) or core.protected_member_request(request) or getattr(
+                            request.state,"level1a_report_tenant_id",None) is not None:
+                        raise HTTPException(403,"Only the assigned host may edit a running Flywheel.")
+                    from salcapa_flywheel_run import internal_assignment
+                    try:
+                        internal_assignment(conn,ctx,request,vars(core))
+                    except PermissionError:
+                        raise HTTPException(403,"Verify your assignment.") from None
+                if latest.get("organization") and latest["status"]=="public" and (
+                        p.campaign.operation=="annotate" or getattr(conn,"backend","")=="postgres" or
+                        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='discovery_work'").fetchone()):
+                    from salcapa_flywheel_notes import saved
+                    saved(conn,tid,ctx,latest,campaign,p.campaign,p.revision+1,core,request)
             elif p.action in ("save","suggestion"):
                 if not p.content or p.previous is not None or (p.action=="suggestion" and latest) or status=="archived":
                     raise HTTPException(422,"Save an editable topic or record a new suggestion.")
@@ -417,16 +586,19 @@ def register_discovery(core):
                         not all(data.get(k) for k in ("rights","accessible","privacy")) or
                         any(not item["description"] for item in data["resources"] if item["kind"] in ("Photo","Map","Audio"))):
                     raise HTTPException(422,"Complete the summary, discussion question, media descriptions and all three checks first.")
-            name=normalize(data["title"])
+            name=reserve_name(conn,tid,key,data,catalog,workspace)
             # A changed editorial basis invalidates any prior review. Never restore private
             # approval evidence into a different draft. Earlier revisions remain immutable.
             record=dict(content=data,status=status)
             if campaign and p.action!="restore" and latest["content"]==data:
                 record["campaign"]=campaign
-            if any(k!=key and normalize(v["content"]["title"])==name for k,v in catalog.items()):conflict()
-            conn.execute("""INSERT INTO discovery_library_names (tenant_id,name_key,topic_key) VALUES (?,?,?)
-                       ON CONFLICT(tenant_id,name_key) DO NOTHING""",(tid,name,key))
-            if conn.execute("SELECT topic_key FROM discovery_library_names WHERE tenant_id=? AND name_key=?",(tid,name)).fetchone()[0]!=key:conflict()
+            if workspace:
+                record.update(plan_owner=ctx["user_id"],organization=workspace)
+                if "campaign" not in record:
+                    turn=1 if not latest else latest.get("campaign",{}).get("turn",1)+1
+                    record["campaign"]=initial_review(turn=turn,question=data["question"])
+            if latest and latest.get("organization") and campaign_enabled():
+                protect_meetings(conn,tid,latest,record)
             rev=p.revision+1
             now=datetime.now(timezone.utc).isoformat(timespec="seconds")
             result=conn.execute("""INSERT INTO discovery_library_revisions
