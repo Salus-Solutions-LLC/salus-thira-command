@@ -216,9 +216,12 @@ def recording_page(step,personal=False):
     script=(folder/"flywheel-recorder.js").read_text(encoding="utf-8")
     css=(folder/"flywheel-recorder.css").read_text(encoding="utf-8")
     require(step in QUESTIONS and "</script" not in script.lower() and "</style" not in css.lower())
-    config={"title":"Podcast recording room","step":step,
-            "guide":"\n\n".join((EXPERIENCE_QUESTIONS if personal else QUESTIONS)[step])}
-    script+="\nSalusPodcast.open({..."+json.dumps(config)+",mount:document.getElementById('room')});"
+    # Only built-in templates and script-safe constants belong in this download.
+    kind="panel" if step=="panel" else "interview"
+    guide=(EXPERIENCE_QUESTIONS if personal else QUESTIONS)[kind]
+    config={"title":"Podcast recording room","step":kind,"guide":"\n\n".join(guide)}
+    values=json.dumps(config,ensure_ascii=True).translate({60:r"\u003c",62:r"\u003e",38:r"\u0026"})
+    script+="\nSalusPodcast.open({..."+values+",mount:document.getElementById('room')});"
     css+="\nbody{background:#f2f6f9;margin:0}section.salPodcast{margin:12px auto;max-height:none}"
     policy=("default-src 'none'; base-uri 'none'; form-action 'none'; media-src blob:; connect-src 'none'; "
             f"script-src 'sha256-{integrity(script)}'; style-src 'sha256-{integrity(css)}'")
@@ -259,10 +262,17 @@ def register(core,catalog,authorized,enabled,history,initial):
                     and not review.get("parked") and not review.get("closed"))
             # The dashboard continues to deny camera and microphone access.
             # This separate, opt-in download contains no meeting or guest data.
-            return Response(recording_page(step,PROFILES[rows[0]["organization"]].interview=="experience"),
-                            media_type="text/html",
-                            headers={**NO_STORE,"Content-Disposition":
-                                     'attachment; filename="Salus-'+step+'-recording-room.html"'})
+            # A request selects one of four fixed rooms. No request value is
+            # interpolated into the HTML, script or attachment headers.
+            story=PROFILES[rows[0]["organization"]].interview=="experience"
+            if step=="panel":
+                content=recording_page("panel",True) if story else recording_page("panel")
+                filename='attachment; filename="Salus-panel-recording-room.html"'
+            else:
+                content=recording_page("interview",True) if story else recording_page("interview")
+                filename='attachment; filename="Salus-interview-recording-room.html"'
+            return Response(content,media_type="text/html",
+                            headers={**NO_STORE,"X-Content-Type-Options":"nosniff","Content-Disposition":filename})
         except PermissionError:
             raise HTTPException(403,"Check host access.",headers=NO_STORE) from None
         finally:

@@ -236,7 +236,11 @@ class EpisodeTest(unittest.TestCase):
         for step in ["panel","interview"]:
             r=self.client.get(uri,headers=fixture.HEADERS,params={**q,"step":step})
             self.assertEqual(r.status_code,200)
-            self.assertIn("attachment;",r.headers["content-disposition"])
+            self.assertEqual(r.headers["content-disposition"],
+                             f'attachment; filename="Salus-{step}-recording-room.html"')
+            self.assertEqual(r.headers["x-content-type-options"],"nosniff")
+            self.assertEqual(r.text,ep.recording_page(step))
+            self.assertNotIn(self.q["key"],r.text)
             self.assertIn("connect-src 'none'",r.text)
             self.assertIn("script-src 'sha256-",r.text)
             self.assertNotIn(self.graph.owner,r.text)
@@ -244,6 +248,26 @@ class EpisodeTest(unittest.TestCase):
             self.assertNotIn("fetch(",r.text)
         self.assertEqual(self.client.get(uri,headers=fixture.HEADERS,
                          params={**q,"step":"panel","turn":2}).status_code,403)
+
+    def test_download_uses_fixed_templates_and_integrity_checked_scripts(self):
+        from hashlib import sha256
+        import re
+        rooms=set()
+        for step in ("panel","interview"):
+            for story in (True,False):
+                page=ep.recording_page(step,story)
+                rooms.add(page)
+                self.assertEqual(page.count("<script>"),1)
+                self.assertEqual(page.count("</script>"),1)
+                for tag in ("script","style"):
+                    data=re.search("<"+tag+">(.*?)</"+tag+">",page,re.S)[1].encode()
+                    expected=base64.b64encode(sha256(data).digest()).decode()
+                    self.assertIn(tag+"-src 'sha256-"+expected+"'",page)
+        self.assertEqual(len(rooms),4)
+        with patch.dict(ep.QUESTIONS,{"panel":("Review <recording> & attribution",)}):
+            page=ep.recording_page("panel")
+            self.assertNotIn("<recording>",page)
+            self.assertIn(r"\u003crecording\u003e \u0026",page)
 
     def test_release_guest_selection_does_not_reissue_or_share_guest_addresses(self):
         self.connect()
