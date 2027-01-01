@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 01 January 2027 | Public films and site checks
+
+Use the [film register](docs/wix/20270101/public-films.md) for the approved Wix and YouTube pairings. The [caption catalog](docs/wix/20270101/film-catalog-01.html), [player](docs/wix/20270101/film-players-05.html) and [film descriptions](docs/wix/20270101/film-search-01.json) belong together. Match the visible explanation, poster, media and English text to the same film. Keep the original cuts, artwork and protected production records in their authorized locations.
+
 ## Public research inventory figures [SALUS-QUALITY-001]
 
 The Charter and SALUS_EXPERIENCE_QUALITY.md jointly govern public research counts. Keep supporting records private.

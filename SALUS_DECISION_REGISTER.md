@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 01 January 2027 | Website film placements
+
+Publish the four approved English films on the Salus Wix site and official YouTube channel. Place the company introduction on About, the travel exercise on Executive Protection, the access-control exercise on Investigations and the engagement example on Contact. Keep each video optional. Preserve captions, transcripts, existing page narration, the full frame and a direct route to a Discovery Conversation. This decision covers no other distribution channel or paid promotion.
+
 ## Public research inventory figures [SALUS-QUALITY-001]
 
 Allow documented owner certification for current research inventory figures. Retain the distinction between current capacity and growth goals.
