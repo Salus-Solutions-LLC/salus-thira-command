@@ -397,6 +397,15 @@ window.SalusEpisode=(()=>{
       status.textContent=action==="suggest"?"Checking sources for this topic…":action==="book"?"Rechecking calendars before sending…":"Checking the calendar…";
       try{
         let result=await request({action,step,checkpoint:tag,...params});
+        if(live()&&!practice&&action==="read"){
+          dialog.querySelector(".spConnectCalendar")?.remove();
+          if(result.connect_calendar===true){
+            const connect=make("a","Connect my Outlook calendar","spConnectCalendar");
+            connect.href="/api/auth/oidc/start?calendar_connect=true";
+            connect.target="_blank";connect.rel="noopener noreferrer";
+            status.after(connect);
+          }
+        }
         if(live()&&action==="read"&&["idle","setup"].includes(result.status)){
           details=result;tag=result.checkpoint||"";
           status.textContent="Finding guests for this topic…";

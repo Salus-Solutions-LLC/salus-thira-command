@@ -155,6 +155,8 @@ def protected(alias):
         return ""
 
 
+import salcapa_calendar_session as delegated
+
 def settings(ctx,org):
     # The credential is separately provisioned. Never reuse the send-only
     # subscription worker, an administrator's session or a browser-supplied token.
@@ -168,7 +170,10 @@ def settings(ctx,org):
         return None
     if len(key)!=32:
         return None
-    reader=lambda:protected("SALUS_FLY_CALENDAR_CREDENTIAL_"+suffix)
+    if "SALUS_FLY_CALENDAR_PIN_"+delegated.binding(ctx) in os.environ:
+        reader=lambda:delegated.credential(ctx,ctx.get("_calendar_session",""))
+    else:
+        reader=lambda:protected("SALUS_FLY_CALENDAR_CREDENTIAL_"+suffix)
     return host,AESGCM(key),Outlook(host,reader) if reader() else None
 
 
@@ -289,6 +294,9 @@ def register(core,catalog,authorized,enabled,history,initial):
     def handle(q,request,delegate):
         enabled()
         ctx=restricted(core,request,True) if delegate else authorized(request,True)
+        if delegated.enabled(ctx):
+            from hashlib import sha256
+            ctx=dict(ctx,_calendar_session=sha256(request.cookies.get("salus_session","").encode()).hexdigest())
         tid,uid=ctx["tenant_id"],ctx["user_id"]
         scope=json.dumps(["episode-v1",tid,q.organization,q.key,q.turn,q.step],separators=(",",":"))
         conn=core.db()
@@ -404,6 +412,8 @@ def register(core,catalog,authorized,enabled,history,initial):
             return script(q,content,guide_for_step())
 
         def answer(status,**fields):
+            if q.action=="read" and not private and delegated.enabled(ctx) and crypto and not calendar:
+                fields["connect_calendar"]=True
             return JSONResponse({"status":status,**fields},headers=NO_STORE)
 
         def report(state,tag):
