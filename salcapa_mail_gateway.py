@@ -16,7 +16,7 @@ from salcapa_preference_projection import PreferenceProfiles
 class PreferenceGateway:
     @classmethod
     def managed(cls, bindings, lookup_profiles, topic_projection, verify, application, help_page, *,
-                host, verify_database, key_versions, load_keys):
+                host, verify_database, key_versions, load_keys, worker_role=None):
         """Protected startup only. Do not register this constructor as an HTTP endpoint."""
         from salcapa_mail_connection import subscription_database, ROLE, DATABASE
         from salcapa_programs import preference_page
@@ -28,8 +28,9 @@ class PreferenceGateway:
         require(len({a.profile for a in entries}) == len(NAMES))
         tenant, client = entries[0].tenant, entries[0].client_id
         profile_ids = {a.organization: a.profile for a in entries}
-        database = subscription_database(host, client, verify_database)
-        require(verify_database(host, DATABASE, ROLE, client) is True)
+        role = ROLE if worker_role is None else worker_role
+        database = subscription_database(host, client, verify_database, worker_role=role)
+        require(verify_database(host, DATABASE, role, client) is True)
         for binding in entries:
             require(binding.expires > time.time() and binding.entry
                     and preference_page(tenant, binding.profile) == binding.entry
