@@ -4,10 +4,14 @@ Published on 01 January 2027. The YouTube channel is [Salus Solutions](https://w
 
 | Film | Wix placement | YouTube | Length | English cues |
 |---|---|---|---:|---:|
-| Who Is Salus? | [About](https://www.salus.solutions/about) | [Video](https://youtu.be/wUFXs8zGP10) | 2:16 | 42 |
+| Who Is Salus? | [About](https://www.salus.solutions/about) | [Video](https://youtu.be/onWZPwur-1w) | 2:16 | 42 |
 | How Prepared Are You, Really? | [Executive Protection](https://www.salus.solutions/services/executive-protection) | [Video](https://youtu.be/JhDIhz4O3Ao) | 1:52 | 34 |
 | What Would You Do? | [Investigations](https://www.salus.solutions/services/investigations) | [Short](https://youtube.com/shorts/0gVzo9uie9g) | 0:52 | 20 |
 | What Happens When You Hire Salus? | [Contact](https://www.salus.solutions/contact) | [Video](https://youtu.be/0h_W3gcvS9Y) | 2:05 | 37 |
+
+## About film replacement on 01 January 2027 (Central time)
+
+The revised introduction describes a recent airport exercise without naming the location. The exercise and finding were confirmed by Salus. The public film runs 136 seconds with 42 English cues. Use Wix catalog revision 2 and player revision 7 together. The previous 136-second upload and matching Wix file were removed at the owner's direction. Use the current master for recovery. Do not restore a previous location label or link.
 
 ## Publication checks
 
@@ -32,6 +36,6 @@ Run the latest tests with Playwright in a new directory outside the checkout. Th
 
 ## Reuse and recovery
 
-Check the current public versions before changing a listing. Keep the original channel links. If a film listing needs reversal, remove only the matching video description from the affected static page. To reverse the single reconnect change, restore [the player with manual recovery](film-players-04.html). For the earlier version with the same search fields and no recovery controls, use [the prior version](film-players-03b.html). Do not overwrite intervening changes. Verify both widths and the unrelated pages again.
+Check the current public versions before changing a listing. Keep the current channel links in the table above. If a film listing needs reversal, remove only the matching video description from the affected static page. To reverse the single reconnect change, restore [the player with manual recovery](film-players-04.html). For the earlier version with the same search fields and no recovery controls, use [the prior version](film-players-03b.html). Do not overwrite intervening changes. Verify both widths and the unrelated pages again.
 
 © 2027 Salus Solutions LLC. For authorized use only. Contact Salus Solutions for permission to reproduce or redistribute this material.
