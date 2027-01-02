@@ -1,5 +1,9 @@
 # Salus Solutions — Approved Artifact Register
 
+## 01 January 2027 | About film correction
+
+For the [About introduction](docs/wix/20270101/public-films.md), use the corrected 136-second film and its 42 English captions. [Catalog revision 2](docs/wix/20270101/film-catalog-01.html), [player revision 7](docs/wix/20270101/film-players-05.html) and the [updated search record](docs/wix/20270101/film-search-01.json) belong together. The replacement supersedes the earlier introduction and its retention instruction for those two public uploads only.
+
 ## 01 January 2027 | Public films and site checks
 
 Use the [film register](docs/wix/20270101/public-films.md) for the approved Wix and YouTube pairings. The [caption catalog](docs/wix/20270101/film-catalog-01.html), [player](docs/wix/20270101/film-players-05.html) and [film descriptions](docs/wix/20270101/film-search-01.json) belong together. Match the visible explanation, poster, media and English text to the same film. Keep the original cuts, artwork and protected production records in their authorized locations.

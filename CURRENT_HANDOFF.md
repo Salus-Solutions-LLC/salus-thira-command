@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 01 January 2027 | About film correction
+
+The revised [About film](docs/wix/20270101/public-films.md) is public on Wix and YouTube. The new YouTube ID is onWZPwur-1w. Wix serves the updated caption catalog at revision 2 and the player at revision 7. The About structured listing matches the new copy and media. Verified the live description, playback, transcript and mobile layout. The superseded 136-second versions were deleted. Keep the current film for recovery and leave the other three placements unchanged.
+
 ## 01 January 2027 | Discovery Library requests and discussion review
 
 The [release record](docs/releases/v3.340-source.md) identifies the source and rollback for the live discussion review. The reviewer can distinguish a request for one topic from a request for all Salus topics. Selecting another organization keeps its work separate. Existing decisions remain in force.

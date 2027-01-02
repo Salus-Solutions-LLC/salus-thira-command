@@ -1,5 +1,9 @@
 # Salus Solutions — Decision Register
 
+## 01 January 2027 | About film correction
+
+The owner confirmed the wording “During a recent airport exercise” and authorized replacing the 136-second About film on Wix and YouTube and deleting both superseded uploads. Keep the location out of narration, visible labels, captions, transcript and descriptions. The current [film register](docs/wix/20270101/public-films.md) controls the link and recovery. The other placements and distribution limits remain unchanged.
+
 ## 01 January 2027 | Website film placements
 
 Publish the four approved English films on the Salus Wix site and official YouTube channel. Place the company introduction on About, the travel exercise on Executive Protection, the access-control exercise on Investigations and the engagement example on Contact. Keep each video optional. Preserve captions, transcripts, existing page narration, the full frame and a direct route to a Discovery Conversation. This decision covers no other distribution channel or paid promotion.
