@@ -3,6 +3,9 @@ const html=fs.readFileSync(require('node:path').join(__dirname,'film.html'),'utf
 const expected='Non-disclosure and anonymity are critical components to our operations, thus photographs and images may be real or generated.';
 const paths=Object.keys(JSON.parse(html.match(/const routes=(\{[^\n]+\})/)[1]));
 assert.equal(paths.length,46);
+const more=["/team","/about","/deepdiveintosalus","/contact","/apply-now","/apply-now/partnerwithsalus","/opportunities","/discoverylibrary-old","/protection-advisor","/search","/courses","/groups","/legal","/privacy-notice","/observationreport","/observation-report"];
+assert.deepEqual(JSON.parse(html.match(/const footerPages=(.*)/)[1]),more);
+paths.push(...more,'/team/example-person',"/team/-example-'alias'",'/team/example-ph.d.','/team/example-%27initials%27');
 assert.equal(html.split(expected).length,2);
 const code=new vm.Script(html.trim().slice(8,-9));
 function verify(path,custom,search=''){
@@ -18,5 +21,5 @@ function verify(path,custom,search=''){
  if(notices.length)assert.equal(notices[0].textContent,expected);
 }
 for(const path of paths){verify(path,true);verify(path,false);verify(path,true,'?view=full')}
-verify('/not-a-scene',true);
-console.log('46 routes in both footer layouts, original exclusions, exact text and duplicate protection passed.');
+for(const p of ['/not-a-scene','/team/example/settings','/payments','/members','/level-1a-paid-intake'])verify(p,true);
+console.log('46 scene routes, 16 more public routes and four team profile formats in both footer layouts, original exclusions, exact text and duplicate protection passed.');

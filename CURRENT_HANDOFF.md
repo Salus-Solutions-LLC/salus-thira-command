@@ -440,6 +440,14 @@ The SalCAPA™ help panel is a separate release. The comparison in #1786 is base
 
 Run 52328344413 published the v3.331 image and matched all 77 files against the frozen source. This web request preserves the initial review deadline across later reviewers. Verify the live version, restricted assignment, all four schedules and both sets of assets. Keep the separate collector unchanged. The immediate rollback is v3.330, with the prior v3.328 recovery record retained. Keep independent qualification, transfer, reuse and outcomes open until observed.
 
+## 28 December 2026 UTC | Public audio, service videos and footer
+
+Wix serves the original Home, SalOPS™ and Protection Advisor recordings with a Read transcript button. Each transcript is tied to the page and exact recording URL. The Protection Advisor audio ends mid-sentence. Preserve that boundary until the complete source is available. Both service videos retain their controls. Transport and Medical Care has a description of the silent slideshow. Search and Rescue has a six-part timed guide to the historical report. The guide is a summary. Synchronized captions and independent assistive technology testing remain open.
+
+The approved image disclosure now also appears in the footer on 16 more public routes and all 19 team biographies. We checked those 35 additions in desktop and mobile layouts. The 81 public responses contained the current footer and transcript components, page titles and canonical links. The three transcripts and two guides opened and closed at desktop, 390 and 320 pixel widths. These observations do not establish independent acceptance or confirm a paid order.
+
+For SAL-D155, compare the actual directory links with the route inventory, including periods and apostrophes. Check the served version again after cache propagation. Under docs/wix/20261228, run the Node tests for film, transcripts and video-guides. The corresponding Wix revisions are 6, 1 and 1. To revert only these changes, disable the two new accessibility components and restore the previous film source from 19b5b787. Keep all original media, routes and access settings. No SalCAPA™ switch is required.
+
 ## 28 December 2026 UTC | Connected review timing
 
 SalCAPA™ v3.330 is serving from a94c1126fd4f59e45355363156d2a6dbe704799d. Web run 52239030159 completed on 28 December at 06:27 UTC. All four authorized staff views showed the same research event. Keep the separate collector unchanged and v3.328 available for rollback. Independent qualification, downstream reuse, recovery and measurable results still require live evidence.
