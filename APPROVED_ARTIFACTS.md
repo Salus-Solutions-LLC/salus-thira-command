@@ -337,6 +337,8 @@ SALUS_EXPERIENCE_QUALITY.md is the binding review standard. Its approval covers 
 
 SALUS-SEO-001 in the Charter governs search appearance. SALUS_EXPERIENCE_QUALITY.md incorporates this requirement. Search previews remain editorial targets pending observation.
 
+For Knowledge & Discovery use the publication checks in [Salus Experience and Quality Review](SALUS_EXPERIENCE_QUALITY.md) with SALUS-SEO-001. These govern the question inventory, public answer, matching download, technical checks and measurement record. Retain approved Wix design and media authorities. Audit metrics, question wording and proposed changes are working evidence, not approved public copy.
+
 ## 1 January 2027 UTC — Research figures [SALUS-QUALITY-001]
 
 The approved About and SalINTEL™ research text and its browser checks are in docs/wix/20270101. Keep the previous standalone block in docs/wix/20261231 for rollback.

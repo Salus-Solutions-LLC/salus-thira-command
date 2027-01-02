@@ -1257,6 +1257,10 @@ Apply SALUS_EXPERIENCE_QUALITY.md across Salus. Initial review underway. Verify 
 
 The 35-lens requirement merged in #1759. Apply SALUS-SEO-001 at every review. Wix navigation revision 4 improved accessible headings across 12 pages. All 24 desktop and mobile checks found one top-level heading after propagation. Preserve revision 3 for rollback. Review Google listings and AI output separately from the site's own metadata.
 
+The 02 January 2027 Knowledge & Discovery review extends SALUS-SEO-001 to SEO, AEO and GEO throughout the existing Flywheel. Reuse [the publication checks](SALUS_EXPERIENCE_QUALITY.md) and the restricted audit and 100-question working list. Public pages, roles, workflows and services are unchanged by this documentation update. Revert the policy change and matching generated register together if recovery is required.
+
+The web owner must reconcile sector landing page exclusions with intended public coverage, check topic discovery after recrawl and verify preferred destinations. The editor must test short answers against the underlying papers and preserve the separation between access and education. Review results at the next weekly editorial and 14-day discovery checks. Provider visibility, qualified outcomes, repeat use and corrections require fresh evidence. Keep search and referral data private.
+
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Use SALUS-DIRECTION-001 for direct edits. Verify the actual result, distinguish draft from publication and carry forward only unresolved work. This governance change does not deploy an application or edit a public page.
