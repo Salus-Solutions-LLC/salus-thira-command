@@ -1,0 +1,78 @@
+<script>
+(()=>{
+'use strict'
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const library='/discovery-library'
+const interview=k=>library+'?interview='+k+'#salus-discovery'
+const identity='Salus Solutions LLC and Salus Worldwide Solutions are separate companies.'
+const company='Our federal identifiers are UEI QYC4BF76NWH1 and CAGE 7X9X1.'
+const notes=new Map([
+ ['/about',['Which Salus is this?',identity+' Salus Solutions LLC provides security, intelligence and emergency management consulting. '+company,'Contact Salus Solutions LLC','/contact']],
+ ['/contact',['Before you send a message',identity+' For media or contracting inquiries, check the company named in your source. Please leave out résumés, travel records and documents intended for another organization.','Verify our company details','/about']],
+ ['/services/business-continuity',['Can a supplier still deliver when everyone calls?','A supplier may have met every deadline last year. A regional emergency can put several customers in line for the same people and equipment. Salus can assess the risk to your most time-sensitive service.','Explore the continuity interview',interview('continuity')]],
+ ['/services/training-and-exercise',['Who can authorize a change of plan?','Imagine an airport closure during a shift change. The transport provider is ready, but the receiving team has no confirmed arrival time. A Salus exercise can reveal where authority or communication breaks down.','Explore contractor warning signs',interview('contractor-warnings')]],
+ ['/services/airport-ops',['Where could a handoff fail?','A diversion can move an aircraft before ground support is ready. Salus can bring airport teams and contractors together to exercise the decision to redirect passengers, staff and equipment.','Explore the continuity interview',interview('continuity')]],
+ ['/services/crisis-communications',['What if the first call is meant for someone else?','A reporter can reach the wrong company even when the name sounds right. Salus helps leaders prepare a factual correction while protecting the people and records involved.','Meet Salus Solutions LLC',library+'?topic=salus-solutions#salus-discovery']]
+])
+const questions=new Map([
+ ['contractor-warnings',['What would justify an independent review?','When separate warnings threaten the same essential service, leadership needs to know what could fail before renewing or expanding a contract. A review can distinguish a supplier shortfall from a gap in the buyer’s own instructions.','A missed handoff alone cannot establish fault. Changing vendors could leave the same unclear instructions in place.','Explore training and exercises','/services/training-and-exercise']],
+ ['continuity',['Can past performance predict surge capacity?','Federal emergency managers told the U.S. Government Accountability Office that after Hurricane Harvey, suppliers could produce no more meals to the original nutritional specifications. After Hurricane Maria, the agency sought new bids with less restrictive requirements.','Strong past performance can coexist with a capacity limit. Even a second supplier may rely on the same distribution center. Salus can assess what that overlap means for your operation.','Explore business continuity','/services/business-continuity']]
+])
+const add=(el,tag,s)=>{const a=document.createElement(tag);a.textContent=s;el.append(a);return a}
+function note(key,title,body,label,url,challenge){
+ const el=document.createElement('div')
+ el.dataset.salusBrief=key
+ el.style.cssText='display:block;grid-column:1/-1;min-width:0;max-width:70ch;border-left:3px solid #b74c20;background:#f5f9fb;padding:12px 16px;margin:16px 0;box-sizing:border-box;color:#183858;overflow-wrap:anywhere;text-align:left'
+ const lead=add(el,'strong',title)
+ lead.style.cssText='display:block;font:700 18px/1.35 Arial,sans-serif;color:#183858'
+ const p=s=>{const a=add(el,'p',s);a.style.cssText='margin:6px 0;font:400 17px/1.48 Georgia,serif;color:#242d36;max-width:68ch';return a}
+ p(body)
+ if(challenge){
+  const r=p('What the red team found')
+  r.style.fontWeight='bold'
+  p(challenge)
+ }
+ if(key==='continuity'){
+  const src=p('Source · U.S. GAO, 2017 Disaster Contracting, GAO-19-93, p. 19.')
+  src.style.font='15px/1.5 Arial,sans-serif'
+ }
+ const a=add(el,'a',label)
+ a.href=url
+ a.style.cssText='display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:#174d71;text-decoration:underline;font:600 16px/1.4 Arial,sans-serif;white-space:normal'
+ return el
+}
+let frame,site,topics
+const watch=new MutationObserver(queue),opt={subtree:true,childList:true}
+function sync(){
+ frame=0
+ const s=(document.getElementById('salus-public-site')||document.getElementById('ss31'))?.shadowRoot
+ const t=document.getElementById('salus-discovery')?.shadowRoot
+ if(site!==s||topics!==t){site=s;topics=t;watch.disconnect();watch.observe(document.body,opt);if(s)watch.observe(s,opt);if(t)watch.observe(t,opt)}
+ const path=location.pathname.replace(/\/$/,'')
+ const q=new URLSearchParams(location.search)
+ const entry=q.get('view')==='full'?null:notes.get(path)
+ const route=s?.querySelector('#wix #ssRoute')
+ const host=route?.querySelector(':scope > div')
+ const old=s?.querySelector('[data-salus-brief]')
+ if(old&&(!entry||old.dataset.salusBrief!==path||old.parentNode!==host))old.remove()
+ if(entry&&host&&!host.querySelector('[data-salus-brief]'))host.append(note(path,...entry))
+ if(!t)return
+ const ok=path===library&&['all','salus'].includes(q.get('org')||'all')&&q.getAll('org').length<=1
+ const key=ok?(q.has('topic')?q.get('topic'):q.get('interview')):null
+ const where=key==='salus-solutions'?t.querySelector('.library article h2'):t.querySelector('.salusTalk .meet')
+ const prior=t.querySelector('[data-salus-brief]')
+ if(prior&&(!where||prior.dataset.salusBrief!==key||prior.parentElement!==where.parentElement))prior.remove()
+ if(!where||prior?.isConnected)return
+ if(key==='salus-solutions'&&where.textContent==='Meet Salus Solutions'){
+  where.nextElementSibling?.after(note(key,'Company identification',identity+' '+company,'Explore crisis communications','/services/crisis-communications'))
+ }else if(questions.has(key)){
+  const [h,b,r,l,u]=questions.get(key)
+  where.before(note(key,h,b,l,u,r))
+ }
+}
+function queue(){if(!frame)frame=requestAnimationFrame(sync)}
+function start(){watch.observe(document.body,opt);queue()}
+if(document.body)start();else addEventListener('DOMContentLoaded',start,{once:true})
+for(const e of ['load','pageshow','popstate','hashchange'])addEventListener(e,queue)
+})()
+</script>

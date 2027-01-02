@@ -346,3 +346,7 @@ The approved About and SalINTEL™ research text and its browser checks are in d
 ## 02 January 2027 | Salus interview references [SALUS-KD-LINK-001]
 
 [Salus in Conversation](https://www.youtube.com/playlist?list=PLBPGqLvqzGEE) is the approved Salus playlist. Its sources, in order, are [continuity](https://www.youtube.com/watch?v=vv9mNZ3OaSo), [contractor warnings](https://www.youtube.com/watch?v=bmIWK9g5jIY) and [the February 2026 Venezuela discussion](https://www.youtube.com/watch?v=K6y68upQPQA). Compliance Podcast Network publishes the originals. The matching public interview views use [the Salus Library component](docs/wix/20270102/salus-in-conversation.html) revision 1. They preserve source attribution and load the player on request. No media ownership is transferred. Preserve the four existing Salus films and their placements.
+
+## 02 January 2027 | Company identity and contractor readiness
+
+[Public guidance](docs/wix/20270102/company-and-readiness.html) is the first-party Wix component, revision 1, used with the existing interview views and topic index. Retain the approved visual references and source credits. The meal capacity example follows [GAO-19-93, printed page 19](https://www.gao.gov/assets/gao-19-93.pdf#page=24). The two interviews remain the same assets.
