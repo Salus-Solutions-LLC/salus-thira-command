@@ -1278,3 +1278,23 @@ Verified [continuity](https://www.salus.solutions/discovery-library?interview=co
 SalCAPA™ v3.342 kept three matching private planning drafts with one video each. Reopened and compared all twelve saved fields in their second versions at step one. Public interview guides are separate from private notes. The weekly review checks reciprocal paths, emerging questions, duplication, competing referrals and useful outcomes. Do not assume a scheduled check ran. Use the existing Flywheel topic to record revisions and corrections.
 
 For recovery disable only the Salus in Conversation embed. Preserve index 21 and the prior channel homepage link. Remove only the new profile destination if invalid and use the Library landing address in playlist copy until corrected. Preserve originals and review history.
+
+## 02 January 2027 | Public Salus playlist review under SALUS-KD-LINK-001
+
+The owner authorized publication with one listing per original. The [Salus channel](https://www.youtube.com/@salussolutions4638/playlists) showed ten public lists with fifteen distinct video IDs. The three approved interviews remain in Salus in Conversation in the registered order. Studio retained the current About film onWZPwur-1w for new visitors and the interview section. The previous trailer was Drunk Head-on with Cop - Be Careful Out There! No uploads were deleted, unlisted or copied in this change.
+
+| Public playlist | Video IDs at verification | Salus Discovery destination |
+| --- | --- | --- |
+| [Executive Protection](https://www.youtube.com/playlist?list=PLGcyntMHUc3M) | JhDIhz4O3Ao, t9NK0O2e1MA | executive-protection |
+| [Protective Intelligence](https://www.youtube.com/playlist?list=PLBHMJtY9lhMU) | BQgn10ycO9s | salthira |
+| [Emergency Management](https://www.youtube.com/playlist?list=PLKEV0MtyVvzk) | tLOfzpG4Oio | terminal-evacuation |
+| [Insider Threats](https://www.youtube.com/playlist?list=PLNlnXuSL-eak) | 0gVzo9uie9g, M9Gf7NdM8Nw, EKw-j48qwew | insider-threats and country-risk interview |
+| [OPSEC and COMSEC](https://www.youtube.com/playlist?list=PLb9-Xx9k9gD8) | rxiRWtLoYEo | synthetic-identity-and-trusted-authority |
+| [Active Threats](https://www.youtube.com/playlist?list=PLE82bcHvTUzk) | HmDoiZdhrcs | airport-recovery |
+| [Disaster Preparedness](https://www.youtube.com/playlist?list=PLWL5q65XNuBo) | eI6mIlHKrVY | texas-flood-of-2025-independent-assessment |
+| [Real-World Incident Analysis](https://www.youtube.com/playlist?list=PLOog3QYEwz-E) | hBjntrebxj8 | contractor-warnings interview |
+| [Lessons Learned](https://www.youtube.com/playlist?list=PLbcmRq-KfwX0) | t7i8LxxQl1w | emergency-readiness-across-jurisdictions |
+
+Public descriptions included Salus addresses. The eleven distinct Discovery destinations opened with the intended headings. The contact page opened. Playlist addresses appeared as text, so retain the clickable Library profile link. Compliance Podcast Network hosts the separate episode about verification and the Short leading to the country-risk interview. Keep one full listing. Prefer current Salus material for the same decision. Reuse the guide when an audience needs another perspective. Keep historic uploads intact.
+
+The existing weekly review now checks for repeated IDs, alternate edits, overlapping decisions, source changes and missing return paths. Check full playback, caption accuracy, mobile presentation and reciprocal links independently. This review used source pages and selected transcripts. No new Wix, private review or SalCAPA™ release is claimed. If a source changes, withdraw its affected playlist placement if needed, preserve the upload and correct the Salus reference. For channel recovery restore the prior trailer and remove only the new interview section.
