@@ -12,6 +12,8 @@ Apply the Charter and startup checks to business development, education and appl
 
 Apply the Charter's Wix style requirement to every change regardless of requester, channel or size. Inspect the approved Wix reference first. Verify desktop and mobile previews before release and live results after publication. Record evidence or a supported finding of no visible impact in the existing task. Keep mismatches open.
 
+For every Salus Wix task, apply SALUS-SEO-001 and the Wix site-wide checks in SALUS_EXPERIENCE_QUALITY.md. Verify SEO, AEO and GEO on affected public destinations and protect restricted surfaces. Carry findings and retest evidence into the existing handoff.
+
 ## Chat archiving and knowledge preservation [SALUS-CHAT-ARCHIVE-001]
 
 Apply the Charter at every chat review. Preserve every pinned chat. Block unknown pin states and incomplete handoffs. Require a receiving-chat demonstration of retrieval, reuse and continuity for every unfinished item. Recheck immediately before individual archiving and verify afterward. Restore on failure. Never delete or bulk archive.

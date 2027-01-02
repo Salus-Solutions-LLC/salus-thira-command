@@ -536,6 +536,10 @@ Marc requires SEO and related discovery optimization at every review across Salu
 
 On 02 January 2027 the owner approved permanent SEO, AEO and GEO requirements across the Knowledge & Discovery Program. Extend SALUS-SEO-001 through the existing topic, editorial, technical, measurement and learning reviews. Keep anonymous education separate from contact consent and sales. Approval of the standard confers no permission to release content or change access.
 
+On 02 January 2027 the owner extended the permanent SEO, AEO and GEO requirements to the entire Salus Wix website, including existing material, future work, shared templates and automated changes outside Knowledge & Discovery. Apply SALUS-SEO-001 with SALUS-WIX-STYLE-001. Retain intentional exclusions, protected access and independent release controls.
+
+On 02 January 2027 the owner also granted standing authority to automate routine Wix SEO, AEO and GEO changes and additions. No individual owner approval is required to make or publish verified, reversible improvements to Salus-owned public material within this scope. This direction supplies the separate publication authority for that work. Preserve all other release, privacy, security, rights, spending and business decisions.
+
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Marc directed all Salus workstreams to carry out his direct changes and edits without asking him to approve the same work again. Apply SALUS-DIRECTION-001 with standing release authority and existing safeguards.
@@ -551,3 +555,9 @@ The owner approved the three original interviews in Salus in Conversation. Use o
 ## 02 January 2027 | Company identity and contractor readiness
 
 The owner approved factual company identification, exploration of suitable contracting work, public education and private review of documented confusion. Extend the existing Discovery review. Keep supplier readiness, buyer accountability, past performance, oversight costs and mistaken identity linked to the closest existing Salus decisions. Separate ambiguous searches from confirmed mistakes and voluntary inquiries. Keep private records and assessments of potential loss outside public materials. A misdirected inquiry grants no marketing or recruitment consent.
+
+## 02 January 2027 | One Discovery publication workflow [SALUS-KD-LINK-001]
+
+The owner expanded the approved collection to verified Salus appearances. Maintain one editorial owner and one weekly review for YouTube, Discovery Library and the growth Flywheel. Use the current register, preferred topic URL and matching Flywheel record. Coordinate opportunity evidence and technical search work through those records. Verify the buyer question or event, challenge the evidence and remedy, update the existing answer or paper, reuse the strongest relevant recording and connect it to the appropriate service and voluntary Discovery Conversation. Use approved distribution only. Record engagement, qualified inquiries, attributable revenue and lessons separately. Keep unknown outcomes explicit.
+
+Use one primary listing per original. Compare video IDs, canonical URLs, titles, excerpts, transcripts and the decision served. Retain distinct evidence or a distinct decision. Use additional references where appropriate. A teaser must lead to its full conversation. Hold misleading titles, competitor promotion and substitute-service instruction. Preserve publisher rights, private material and existing release checks. No new schedule or parallel register.

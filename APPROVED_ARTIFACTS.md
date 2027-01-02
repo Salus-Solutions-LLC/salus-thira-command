@@ -339,6 +339,8 @@ SALUS-SEO-001 in the Charter governs search appearance. SALUS_EXPERIENCE_QUALITY
 
 For Knowledge & Discovery use the publication checks in [Salus Experience and Quality Review](SALUS_EXPERIENCE_QUALITY.md) with SALUS-SEO-001. These govern the question inventory, public answer, matching download, technical checks and measurement record. Retain approved Wix design and media authorities. Audit metrics, question wording and proposed changes are working evidence, not approved public copy.
 
+For all Salus Wix work, use the SEO, AEO and GEO requirements in the [Wix site-wide checks](SALUS_EXPERIENCE_QUALITY.md#wix-site-wide-checks) under SALUS-SEO-001 alongside SALUS-WIX-STYLE-001 and applicable approved visual, media and content references. The checks govern acceptance. They do not replace approved artifacts, approve public copy or establish provider indexing.
+
 ## 1 January 2027 UTC — Research figures [SALUS-QUALITY-001]
 
 The approved About and SalINTEL™ research text and its browser checks are in docs/wix/20270101. Keep the previous standalone block in docs/wix/20261231 for rollback.
@@ -350,3 +352,7 @@ The approved About and SalINTEL™ research text and its browser checks are in d
 ## 02 January 2027 | Company identity and contractor readiness
 
 [Public guidance](docs/wix/20270102/company-and-readiness.html) is the first-party Wix component, revision 1, used with the existing interview views and topic index. Retain the approved visual references and source credits. The meal capacity example follows [GAO-19-93, printed page 19](https://www.gao.gov/assets/gao-19-93.pdf#page=24). The two interviews remain the same assets.
+
+## 02 January 2027 | Expanded Salus in Conversation [SALUS-KD-LINK-001]
+
+The owner approved the expanded collection. The public [Salus in Conversation](https://www.youtube.com/playlist?list=PLBPGqLvqzGEE) and [Discovery Library component](docs/wix/20270102/salus-in-conversation.html) revision 2 supersede the initial three-item count and order. The eight Blueprint conversations appear in episode order followed by the Venezuela and Kerr County interviews. The original publisher retains its rights. Preserve the original three guide URLs. The component pairs ten guides with existing Salus topics and adds reviewed answers on independent assessment, school safety and reporting concerns. The current handoff records the public IDs and verification scope.
