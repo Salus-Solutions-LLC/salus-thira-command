@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 01 January 2027 16:41 CST
-current_frozen_release: v3.341
-current_frozen_commit: 178a17488e326904530bfaefcbfcda4ebf70631d
+last_verified_at: 02 January 2027 09:00 CST
+current_frozen_release: v3.342
+current_frozen_commit: f1f8498e83f3087a6ea86bf21bb6dfc78cccba6e
 active_development_branch: development/salcapa-platform
-current_development_head: c3822dc9b543a8af65fdf9625c95847d8d42336c
+current_development_head: d078f3c2ae99bf919c8ec81edbd54aa7500891c4
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3342_flywheel_research_and_discovery_links
-last_completed_increment: v3341_flywheel_and_subscriptions
-candidate_release: v3.342
+active_increment: v3343_flywheel_calendar
+last_completed_increment: v3342_flywheel_research_and_discovery_links
+candidate_release: v3.343
 validation_pr: pending
-validation_branch: candidate/salcapa-v3342-flywheel-research
-validation_base: release/v3.341
+validation_branch: candidate/salcapa-v3343-calendar
+validation_base: release/v3.342
 validation_head: pending
 validation_gate_state: preflight
 failed_workflows: none
@@ -23,11 +23,15 @@ repair_head: none
 repair_summary: none
 genuine_blockers: release_checks_and_independent_live_verification_pending
 next_authorized_step: verify_the_complete_comparison_and_leave_the_previous_release_unchanged
-deployed_demo_release: v3.341
-deployed_demo_state: v3341_web_serving_member_journey_pending
+deployed_demo_release: v3.342
+deployed_demo_state: v3342_web_serving_member_journey_pending
 ---
 
 # SalCAPA build continuity
+
+## 02 January 2027 UTC | Flywheel calendar review
+
+Compare individual Outlook calendar connections against v3.342. Verify organizer identity, account separation and Teams availability before activation. Keep invitations disabled during verification.
 
 ## 01 January 2027 UTC | Connected research and Discovery Library links
 
