@@ -457,3 +457,7 @@ For each Knowledge & Discovery task, apply the permanent SEO, AEO and GEO checks
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Carry Marc’s direct instructions forward as approved work. Execute the requested edit, preserve any exact wording and verify authorized publication under SALUS-DIRECTION-001. Check the current state first to prevent duplicate changes. Do not reopen settled approvals.
+
+## 02 January 2027 | Interview checks [SALUS-KD-LINK-001]
+
+At each applicable YouTube, Discovery Library or Flywheel review, automatically reconcile approved originals, the live Salus playlist and the matching Salus topic records. Use tools/check_interview_topics.py with a fresh private snapshot of the relevant set. Read public URLs, titles, verified topic destinations and playlist copy only. Keep the snapshot out of source control. Report missing evidence, repeated IDs, content overlap, editorial risks, broken routes and needed follow-up. Reuse the current review, prepare a concise leadership question and a proposed next interview from authorized feedback, and preserve approval holds. Follow the standing publication authority for this specific series only after the release checks pass. Do not expand it to other channels or unrelated actions. Check actual playback, surrounding content, accessibility, consent and both directions independently. If the check cannot run, record the limitation and reconcile directly.

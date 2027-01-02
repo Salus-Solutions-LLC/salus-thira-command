@@ -1268,3 +1268,13 @@ Use SALUS-DIRECTION-001 for direct edits. Verify the actual result, distinguish 
 ## 1 January 2027 UTC — Research figures [SALUS-QUALITY-001]
 
 Use the owner confirmation rule in SALUS-QUALITY-001. Verify the About and SalINTEL™ copy together against the dated Wix source. A repository merge alone does not establish live publication.
+
+## 02 January 2027 | Salus in Conversation and Discovery Library
+
+[Salus in Conversation](https://www.youtube.com/playlist?list=PLBPGqLvqzGEE) is public on @salussolutions4638. Reload verified three distinct videos in the registered order. The description gives all three Salus URLs and the contact address. Use the clickable Salus Discovery Library profile link where the playlist shows plain text. No interviews were reuploaded. Compliance Podcast Network retains control of its originals.
+
+Verified [continuity](https://www.salus.solutions/discovery-library?interview=continuity#salus-discovery), [contractor warnings](https://www.salus.solutions/discovery-library?interview=contractor-warnings#salus-discovery) and [country risk](https://www.salus.solutions/discovery-library?interview=country-risk#salus-discovery) with the correct player titles, source IDs, related topics and Salus contact destinations. [Wix component](docs/wix/20270102/salus-in-conversation.html) revision 1 matches the serving configuration. The existing topic index 21 and organization links 8 are unchanged. Verified 17 existing topic links and no new section on either partner view. Width checks used offline layout previews at 320, 390, 768 and 1366 pixels. Live inspection used 1036 pixels. Live phone checks, complete playback, independent caption accuracy and actual outcomes remain open. No existing board, access, membership or software release changed.
+
+SalCAPA™ v3.342 kept three matching private planning drafts with one video each. Reopened and compared all twelve saved fields in their second versions at step one. Public interview guides are separate from private notes. The weekly review checks reciprocal paths, emerging questions, duplication, competing referrals and useful outcomes. Do not assume a scheduled check ran. Use the existing Flywheel topic to record revisions and corrections.
+
+For recovery disable only the Salus in Conversation embed. Preserve index 21 and the prior channel homepage link. Remove only the new profile destination if invalid and use the Library landing address in playlist copy until corrected. Preserve originals and review history.
