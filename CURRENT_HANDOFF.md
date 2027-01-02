@@ -1,5 +1,9 @@
 # Salus current handoff
 
+## 02 January 2027 | Protection Advisor navigation
+
+Wix serves [revision 9](docs/wix/20270102/advisor-service-links-r9.html) on the [free review page](https://www.salus.solutions/protection-advisor). The free review and $1,495 Level 1A assessment now have distinct destinations. The [live test](docs/wix/20270102/advisor-r9.live.cjs) passed at 320, 390, 412, 740, 768 and 1366 pixels. Keyboard activation opened the assessment at 390 and 1366 pixels. No purchase was made. Retain [revision 8](docs/wix/20261231/advisor-service-links-r8.html) for rollback.
+
 ## 01 January 2027 | About film correction
 
 The revised [About film](docs/wix/20270101/public-films.md) is public on Wix and YouTube. The new YouTube ID is onWZPwur-1w. Wix serves the updated caption catalog at revision 2 and the player at revision 7. The About structured listing matches the new copy and media. Verified the live description, playback, transcript and mobile layout. The superseded 136-second versions were deleted. Keep the current film for recovery and leave the other three placements unchanged.
