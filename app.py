@@ -3963,18 +3963,27 @@ def staff_oidc_return_path(value:str)->str:
         return value
     return '/'
 
+import salcapa_calendar_session as calendar_session
+
 @app.get('/api/auth/oidc/start')
-def oidc_start(request:Request, next:str='', choose:bool=False):
+def oidc_start(request:Request, next:str='', choose:bool=False, calendar_connect:bool=False):
     if AUTH_MODE!='oidc': raise HTTPException(409,'OIDC authentication is not enabled.')
     cfg=oidc_discovery(); state=secrets.token_urlsafe(32); nonce=secrets.token_urlsafe(24)
     expires=(_iso_now_dt()+timedelta(minutes=OIDC_STATE_MINUTES)).replace(microsecond=0).isoformat().replace('+00:00','Z')
+    if calendar_connect:
+        if OIDC_PROVIDER_NAME!='entra' or not COOKIE_SECURE or next:
+            raise HTTPException(403,'Calendar unavailable.')
+        nonce='calendar.'+nonce
+        calendar_session.begin(auth_context(request),_hash_token(request.cookies['salus_session']),_hash_token(state))
     state_hash=_hash_token(state); return_path=staff_oidc_return_path(next)
     conn=db(); conn.execute('DELETE FROM oidc_states WHERE expires_at<?',(now(),)); conn.execute('DELETE FROM oidc_review_continuations WHERE expires_at<?',(now(),)); conn.execute('INSERT INTO oidc_states(state_hash,nonce,expires_at,created_at) VALUES(?,?,?,?)',(state_hash,nonce,expires,now()))
     if return_path!='/':
         conn.execute('INSERT INTO oidc_review_continuations(state_hash,review_path,expires_at) VALUES(?,?,?)',(state_hash,return_path,expires))
     conn.commit(); conn.close()
     params={'client_id':OIDC_CLIENT_ID,'response_type':'code','redirect_uri':oidc_redirect_uri(request),'scope':OIDC_SCOPES,'state':state,'nonce':nonce}
-    if choose:
+    if calendar_connect:
+        params['scope']='openid profile email '+calendar_session.SCOPE
+    if choose or calendar_connect:
         # A second Salus identity may share this browser. Keep normal SSO intact,
         # but let staff explicitly choose the identity pinned to a paid order.
         params['prompt']='select_account'
@@ -4007,6 +4016,11 @@ def oidc_callback(request:Request,code:str='',state:str='',error:str=''):
         if str(claims.get('tid') or '')!=OIDC_TENANT_ID: raise RuntimeError('OIDC tenant mismatch')
     except Exception as exc:
         security_event(request,'OIDC_TOKEN_FAILURE','High',type(exc).__name__); raise HTTPException(401,'OIDC token validation failed')
+    if nonce.startswith('calendar.'):
+        calendar_session.complete(_hash_token(state),claims,tokens)
+        response=HTMLResponse('<title>Outlook connected</title><main><h1>Outlook connected</h1><p>Close this tab and reopen the interview in the Flywheel to check availability. No invitations were sent.</p></main>',headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer'})
+        response.delete_cookie('salus_oidc_state',path='/')
+        return response
     standard_subject=str(claims.get('sub') or '').strip(); entra_object_id=str(claims.get('oid') or '').strip(); subject=entra_object_id or standard_subject
     preferred_username=str(claims.get('preferred_username') or '').strip().lower()
     email=str(claims.get('email') or '').strip().lower()
@@ -4530,6 +4544,7 @@ def login(p:LoginIn, request:Request):
 
 @app.post('/api/auth/logout')
 def logout(request:Request):
+    calendar_session.discard(_hash_token(request.cookies.get('salus_session','')))
     raw=request.cookies.get('salus_session',''); conn=db()
     if raw: conn.execute('DELETE FROM auth_sessions WHERE token_hash=?',(_hash_token(raw),)); conn.commit()
     conn.close(); response=JSONResponse({'ok':True}); response.delete_cookie('salus_session',path='/'); return response
