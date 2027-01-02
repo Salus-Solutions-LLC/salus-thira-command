@@ -1261,9 +1261,11 @@ The 02 January 2027 Knowledge & Discovery review extends SALUS-SEO-001 to SEO, A
 
 The web owner must reconcile sector landing page exclusions with intended public coverage, check topic discovery after recrawl and verify preferred destinations. The editor must test short answers against the underlying papers and preserve the separation between access and education. Review results at the next weekly editorial and 14-day discovery checks. Provider visibility, qualified outcomes, repeat use and corrections require fresh evidence. Keep search and referral data private.
 
-02 January 2027 • Wix site-wide requirements. Extend SALUS-SEO-001 from the Knowledge & Discovery work in #1963 to explicit SEO, AEO and GEO checks across every Wix change. Start from the [Wix site-wide checks](SALUS_EXPERIENCE_QUALITY.md#wix-site-wide-checks). Baseline 7b697135ed1333af69eb2e8728355c15672a8f8e. This policy update changes no live Wix content, settings, permissions, schedule or application. It has no visual impact. Recover by reverting this policy update and matching requirements register together.
+02 January 2027 • Wix site-wide requirements. Extend SALUS-SEO-001 from the Knowledge & Discovery work in #1963 to explicit SEO, AEO and GEO checks across every Wix change. Start from the [Wix site-wide checks](SALUS_EXPERIENCE_QUALITY.md#wix-site-wide-checks). Baseline 7b697135ed1333af69eb2e8728355c15672a8f8e. The governance files change no live Wix content, settings, permissions or application. It has no visual impact. Recover by reverting this policy update and matching requirements register together.
 
 The web owner retains the open sector exclusion, service indexing, Library recrawl and layout checks from the restricted audit. The editor verifies visible answers against approved evidence. Record results and exceptions at the existing weekly and 14-day reviews. Do not infer remediation, automated enforcement, indexing or AI citation from policy adoption.
+
+The owner subsequently authorized automatic routine Wix search changes and additions without individual approval. The existing weekly topic review now includes site-wide Wix maintenance and alternate-week discovery verification. Its enabled state, unchanged schedule and revised instructions were read back. No second schedule was created. Confirm actual execution and live outcomes separately. Reuse the current task, avoid overlapping releases and preserve all independent controls.
 
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
