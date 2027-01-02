@@ -1,19 +1,19 @@
 ---
 schema_version: 1
 record_kind: salcapa_build_continuity
-last_verified_at: 02 January 2027 09:00 CST
-current_frozen_release: v3.342
-current_frozen_commit: f1f8498e83f3087a6ea86bf21bb6dfc78cccba6e
+last_verified_at: 02 January 2027 11:49 CST
+current_frozen_release: v3.343
+current_frozen_commit: abb1129c48f22d018771bb44fc7d59f84a0ce62f
 active_development_branch: development/salcapa-platform
-current_development_head: d078f3c2ae99bf919c8ec81edbd54aa7500891c4
+current_development_head: ba19006c26542b29ffeaa5c1d08c6967bd64c229
 active_product_milestone: level1a_integrated_paid_launch
 active_build_system_issue: 368
-active_increment: v3343_flywheel_calendar
-last_completed_increment: v3342_flywheel_research_and_discovery_links
-candidate_release: v3.343
+active_increment: v3344_individual_senders
+last_completed_increment: v3343_flywheel_calendar
+candidate_release: v3.344
 validation_pr: pending
-validation_branch: candidate/salcapa-v3343-calendar
-validation_base: release/v3.342
+validation_branch: candidate/salcapa-v3344-senders
+validation_base: release/v3.343
 validation_head: pending
 validation_gate_state: preflight
 failed_workflows: none
@@ -23,11 +23,15 @@ repair_head: none
 repair_summary: none
 genuine_blockers: release_checks_and_independent_live_verification_pending
 next_authorized_step: verify_the_complete_comparison_and_leave_the_previous_release_unchanged
-deployed_demo_release: v3.342
-deployed_demo_state: v3342_web_serving_member_journey_pending
+deployed_demo_release: v3.343
+deployed_demo_state: v3343_web_serving_member_journey_pending
 ---
 
 # SalCAPA build continuity
+
+## 02 January 2027 UTC | Subscription sender isolation
+
+Compare the six approved files from #1970 with v3.343. Verify both sender assignments and reject mismatches or revocation. Publishing the code does not grant access or start delivery.
 
 ## 02 January 2027 UTC | Flywheel calendar review
 

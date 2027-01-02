@@ -36,7 +36,7 @@ class Store:
             cur("SET LOCAL search_path = pg_catalog, private_mailing")
             cur("SET LOCAL lock_timeout = '3s'")
             cur("SET LOCAL statement_timeout = '8s'")
-            if self.conn.autocommit or db.role != "salcapa-library-send":
+            if self.conn.autocommit or type(db.role) is not str or db.role not in ("salcapa-library-send", "salcapa-library-send-02"):
                 raise PermissionError("Expected a dedicated subscription transaction")
             row = cur("""SELECT current_database(), current_user, session_user,
                 rolcanlogin AND NOT (rolsuper OR rolcreatedb OR rolcreaterole OR
