@@ -454,6 +454,8 @@ At each review apply SALUS-SEO-001. Check discoverability, identity, evidence an
 
 For each Knowledge & Discovery task, apply the permanent SEO, AEO and GEO checks in SALUS_EXPERIENCE_QUALITY.md under SALUS-SEO-001. At entry find the existing topic, audience question, decision, evidence rights and baseline. At handoff record editorial and technical checks, actual provider observations, outcomes, owner, next review and unanswered questions. Retain unresolved items across revisions and chats.
 
+At startup for every Wix task, apply SALUS-SEO-001 and the Wix site-wide SEO, AEO and GEO checks in SALUS_EXPERIENCE_QUALITY.md. Identify affected URLs, templates, dependencies, public or restricted intent, baseline, owner and recovery version. Before release verify the candidate. At handoff distinguish saved settings, live evidence, provider observations and business outcomes. Carry forward unresolved checks, the next review and the person responsible. Include a supported impact finding for changes with no visible effect.
+
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Carry Marc’s direct instructions forward as approved work. Execute the requested edit, preserve any exact wording and verify authorized publication under SALUS-DIRECTION-001. Check the current state first to prevent duplicate changes. Do not reopen settled approvals.

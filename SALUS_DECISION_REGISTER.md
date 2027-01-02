@@ -536,6 +536,8 @@ Marc requires SEO and related discovery optimization at every review across Salu
 
 On 02 January 2027 the owner approved permanent SEO, AEO and GEO requirements across the Knowledge & Discovery Program. Extend SALUS-SEO-001 through the existing topic, editorial, technical, measurement and learning reviews. Keep anonymous education separate from contact consent and sales. Approval of the standard confers no permission to release content or change access.
 
+On 02 January 2027 the owner extended the permanent SEO, AEO and GEO requirements to the entire Salus Wix website, including existing material, future work, shared templates and automated changes outside Knowledge & Discovery. Apply SALUS-SEO-001 with SALUS-WIX-STYLE-001. Retain intentional exclusions, protected access and independent release controls.
+
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Marc directed all Salus workstreams to carry out his direct changes and edits without asking him to approve the same work again. Apply SALUS-DIRECTION-001 with standing release authority and existing safeguards.
