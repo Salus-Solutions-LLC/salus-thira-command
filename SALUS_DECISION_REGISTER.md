@@ -543,3 +543,7 @@ Marc directed all Salus workstreams to carry out his direct changes and edits wi
 ## 1 January 2027 UTC — Research figures [SALUS-QUALITY-001]
 
 Direct confirmation by Marc suffices for current Knowledge Library and live OSINT counts. This supersedes the requirement for a separate inventory reference and counting method.
+
+## 02 January 2027 | Salus in Conversation [SALUS-KD-LINK-001]
+
+The owner approved the three original interviews in Salus in Conversation. Use one entry per interview, retain Compliance Podcast Network attribution and keep Salus as the destination. YouTube and Discovery Library topics must support each other through the Flywheel. Use the Charter's topic and media checks. The owner subsequently authorized weekly review and automatic publication of qualifying YouTube and Discovery Library material in this strategy without individual sign-off. Apply existing rights, evidence, accessibility, security and editorial controls. Hold unverified material, competitor promotion, repeat content and instructions for reproducing services. This does not authorize changes to publisher accounts, outreach, permissions or spending beyond the selected review.

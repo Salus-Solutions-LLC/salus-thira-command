@@ -1,0 +1,96 @@
+<script>
+(()=>{
+'use strict'
+if(!['www.salus.solutions','salus.solutions'].includes(location.hostname))return
+const base='/discovery-library'
+const data=[
+['continuity','vv9mNZ3OaSo','Business continuity','What must keep working when things go wrong?','26:59','The Salus Blueprint · Episode 1','A business may own its emergency plan and still depend on a supplier to deliver its most important service. Salus leaders discuss what a board can learn from the people who keep that service running.','A contract can establish a commitment. Whether a provider can meet it during the same disruption is a separate question. Salus helps leaders assess that gap before a service interruption forces the decision.','Which service would you be least willing to interrupt, and what gives you confidence it will hold up?','medical-clinics-protecting-care-and-continuity','Continuity of patient care'],
+['contractor-warnings','bmIWK9g5jIY','Third-party risk','When does a contractor problem become a leadership decision?','22:33','The Salus Blueprint · Episode 2','Operations sees a second outage. Compliance has a separate concern about the same contractor. In this example, each department sees only part of the risk. Salus leaders discuss what the decision maker needs to know.','A repeated failure deserves attention. It does not establish misconduct. Salus can help leadership distinguish a performance issue from a concern that warrants an independent investigation.','When two departments see different parts of the same warning, which decision could be delayed?','salthira','SalTHIRA™ and risk priorities'],
+['country-risk','K6y68upQPQA','International security','What would justify returning to a high-risk market?','25:31','FCPA Compliance Report · Venezuela','In this February 2026 conversation, Marc Duncan and Tom Fox discuss a possible return to Venezuela. The interview explores how local partners, personnel security and communications affect a company’s ability to operate.','Conditions change. This historical discussion provides no current travel assessment. Salus helps leaders weigh current evidence against their responsibilities to personnel before deciding whether to resume operations.','Which uncertainty about people, partners or operations would cause the board to defer a return?','executive-protection','Diplomatic and executive protection']
+]
+const route=k=>base+'?interview='+k+'#salus-discovery'
+let last,frame
+function sync(){
+ frame=0
+ const root=document.getElementById('salus-discovery')?.shadowRoot
+ const box=root?.querySelector('.library')
+ if(!box||location.pathname.replace(/\/$/,'')!==base)return
+ const q=new URLSearchParams(location.search)
+ const scope=q.get('org')||'all'
+ if(!['all','salus'].includes(scope))return
+ const more=box.querySelector('.more')
+ if(!more)return
+ const cpn=more.querySelector('a[href^="https://compliancepodcastnetwork.net/"]')
+ if(cpn){cpn.href=route('continuity');cpn.textContent='Salus in Conversation';cpn.removeAttribute('target')}
+ const list=box.querySelector('.index'),tools=box.querySelector('.tools')
+ if(!list||!tools||q.has('topic')||last===box||box.querySelector('.salusTalk'))return
+ last=box
+ const make=(p,t,s,c)=>{const el=document.createElement(t);if(s)el.textContent=s;if(c)el.className=c;p.append(el);return el}
+ const ln=(p,s,url,c)=>{const a=make(p,'a',s,c);a.href=url;return a}
+ const section=document.createElement('section')
+ section.className='salusTalk'
+ section.setAttribute('aria-label','Salus in Conversation')
+ const style=make(section,'style')
+ style.textContent='.salusTalk{margin:0 0 24px;padding:20px;border:1px solid #c8d7df;border-top:4px solid #b74c20;border-radius:5px;background:#f5f9fb;color:#183858}.salusTalk[hidden]{display:none!important}.salusTalk h2{font:700 24px/1.25 Georgia,serif;margin:0 0 10px}.salusTalk nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.salusTalk nav a{display:block;padding:14px;background:#fff;border:1px solid #bdced9;border-radius:4px;font:600 17px/1.38 Arial,sans-serif}.salusTalk nav a:hover,.salusTalk a[aria-current]{border-color:#184d73;text-decoration:underline}.salusTalk .tag{display:block;margin-bottom:5px}.salusTalk p{margin:10px 0;max-width:75ch}.salusTalk .play{font:600 16px/1.4 Arial,sans-serif;margin:6px 12px 8px 0;min-height:44px}.salusTalk iframe{border:0;display:block;width:100%;max-width:780px;min-height:208px;aspect-ratio:16/9;margin:12px 0}.salusTalk small{display:block;font:15px/1.45 Arial,sans-serif;color:#334b60}.salusTalk .meet{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.salusTalk h3{margin-top:18px}.salusTalk .note{font:20px/1.4 Georgia,serif;color:#183858}.salusTalk a:not(.play):hover{text-decoration:underline}@container(max-width:660px){.salusTalk{padding:14px}.salusTalk nav{grid-template-columns:1fr;gap:8px}.salusTalk nav a{padding:10px}.salusTalk .play{margin-right:0;white-space:normal}}'
+ const active=data.find(d=>d[0]===q.get('interview'))
+ make(section,'h2',active?active[3]:'Salus in Conversation')
+ if(active){
+   const [,id,,title,time,source,summary,perspective,question,related,caption]=active
+   make(section,'small',source+' · '+time+' · Hosted by Compliance Podcast Network')
+   make(section,'p',summary)
+   const media=make(section,'div')
+   const watch=make(media,'button','Watch here · '+time,'play')
+   watch.type='button'
+   make(media,'small','Selecting Watch here loads the YouTube player on this page.')
+   watch.onclick=()=>{
+     const player=document.createElement('iframe')
+     player.title=title+' • '+source
+     player.allowFullscreen=true
+     player.referrerPolicy='strict-origin-when-cross-origin'
+     player.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0'
+     media.replaceChildren(player)
+     player.focus({preventScroll:true})
+   }
+   make(section,'h3','The Salus perspective')
+   make(section,'p',perspective)
+   make(section,'p',question,'note')
+   const actions=make(section,'div','','meet')
+   ln(actions,'Request a Discovery Conversation','/contact','play')
+   ln(actions,caption,base+'?topic='+related+'#salus-discovery')
+   make(section,'h3','More interviews')
+ }
+ const nav=make(section,'nav')
+ nav.setAttribute('aria-label','Salus interviews')
+ const cards=[]
+ for(const row of data){
+   if(active===row)continue
+   const a=ln(nav,'',route(row[0]))
+   make(a,'span',row[2]+' · '+row[4],'tag')
+   make(a,'span',row[3])
+   cards.push([a,row])
+ }
+ const search=tools.querySelector('input'),format=tools.querySelector('select[aria-label="Filter by format"]')
+ function filter(){
+   const term=(search?.value||'').trim().toLowerCase()
+   let visible=0
+   for(const [a,row] of cards){
+     const ok=!term||row.slice(2).join(' ').toLowerCase().includes(term)
+     a.style.display=ok?'':'none'
+     if(ok)visible++
+   }
+   const empty=list.querySelector(':scope>p')
+   if(empty&&term)empty.textContent=visible&&format?.value!=='PDF'?'Matching interviews appear above. No other topics match.':'No matching topics. Try another search or clear the filters.'
+   section.hidden=format?.value==='PDF'||(!!term&&!visible&&(!active||!active.slice(2).join(' ').toLowerCase().includes(term)))
+ }
+ search?.addEventListener('input',filter)
+ format?.addEventListener('change',filter)
+ list.addEventListener('click',()=>requestAnimationFrame(filter))
+ list.before(section)
+ filter()
+}
+function refresh(){if(!frame)frame=requestAnimationFrame(sync)}
+new MutationObserver(refresh).observe(document.documentElement,{childList:true,subtree:true})
+for(const ev of ['pageshow','popstate','hashchange','load'])addEventListener(ev,refresh)
+refresh()
+})()
+</script>
