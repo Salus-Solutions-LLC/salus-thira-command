@@ -6,87 +6,138 @@ const base='/discovery-library'
 const data=[
 ['continuity','vv9mNZ3OaSo','Business continuity','What must keep working when things go wrong?','26:59','The Salus Blueprint · Episode 1','A business may own its emergency plan and still depend on a supplier to deliver its most important service. Salus leaders discuss what a board can learn from the people who keep that service running.','A contract can establish a commitment. Whether a provider can meet it during the same disruption is a separate question. Salus helps leaders assess that gap before a service interruption forces the decision.','Which service would you be least willing to interrupt, and what gives you confidence it will hold up?','medical-clinics-protecting-care-and-continuity','Continuity of patient care'],
 ['contractor-warnings','bmIWK9g5jIY','Third-party risk','When does a contractor problem become a leadership decision?','22:33','The Salus Blueprint · Episode 2','Operations sees a second outage. Compliance has a separate concern about the same contractor. In this example, each department sees only part of the risk. Salus leaders discuss what the decision maker needs to know.','A repeated failure deserves attention. It does not establish misconduct. Salus can help leadership distinguish a performance issue from a concern that warrants an independent investigation.','When two departments see different parts of the same warning, which decision could be delayed?','salthira','SalTHIRA™ and risk priorities'],
-['country-risk','K6y68upQPQA','International security','What would justify returning to a high-risk market?','25:31','FCPA Compliance Report · Venezuela','In this February 2026 conversation, Marc Duncan and Tom Fox discuss a possible return to Venezuela. The interview explores how local partners, personnel security and communications affect a company’s ability to operate.','Conditions change. This historical discussion provides no current travel assessment. Salus helps leaders weigh current evidence against their responsibilities to personnel before deciding whether to resume operations.','Which uncertainty about people, partners or operations would cause the board to defer a return?','executive-protection','Diplomatic and executive protection']
+["verified-warnings","BQgn10ycO9s","Protective intelligence","Do three reports mean three independent warnings?","23:47","The Salus Blueprint · Episode 3","Three departments repeat a warning. Are they quoting the same person?","Salus weighs the cost of waiting against the risk of acting on an echo.","Which assumption could change your decision?","salthira","SalTHIRA™ and risk priorities"],
+["plan-and-capability","labM_axqGuU","Operational readiness","Can the people on duty carry out the plan?","About 23 min","The Salus Blueprint · Episode 4","A team has a plan. Can it act if key staff or transport are unavailable?","Salus examines whether a successful day shift exercise hides gaps on another shift.","What could the evening shift deliver?","salthira","SalTHIRA™ and risk priorities"],
+["decision-authority","a-GhZ-cy-xk","Risk decisions","Who can accept the risk of waiting?","19:15","The Salus Blueprint · Episode 5","A warning calls for a choice between competing priorities.","A high rating can obscure a less visible threat to an essential service. Salus weighs the cost of acting and waiting.","Who can make that choice?","salthira","SalTHIRA™ and risk priorities"],
+["approved-action","Xd0Ug3fCPCU","Coordination","Who can put an approved decision into effect?","19:26","The Salus Blueprint · Episode 6","One leader approves a change that several teams must deliver.","Salus examines whether the receiving team has the authority and resources the decision assumes.","Where could the change stall?","emergency-readiness-across-jurisdictions","Emergency readiness across jurisdictions"],
+["proof-of-readiness","cIJdocH4_6Q","Testing readiness","What would show that backup communications work?","18:25","The Salus Blueprint · Episode 7","An after-hours test in the Riverbend scenario challenges confidence in backup communications.","Salus looks for evidence that a fix still works when staff and conditions change.","What did the test leave unproven?","emergency-readiness-across-jurisdictions","Emergency readiness across jurisdictions"],
+["accountability","25w_QXodd_U","Board oversight","How does the board know a warning led to a correction?","21:12","The Salus Blueprint · Episode 8","The panel follows a Riverbend warning from first report to board review.","Closing a task can leave the risk in place. Salus asks what changed for the people relying on the service.","What evidence reached the board?","emergency-readiness-across-jurisdictions","Emergency readiness across jurisdictions"],
+['country-risk','K6y68upQPQA','International security','What would justify returning to a high-risk market?','25:31','FCPA Compliance Report · Venezuela','In this February 2026 conversation, Marc Duncan and Tom Fox discuss a possible return to Venezuela. The interview explores how local partners, personnel security and communications affect a company’s ability to operate.','Conditions change. This historical discussion provides no current travel assessment. Salus helps leaders weigh current evidence against their responsibilities to personnel before deciding whether to resume operations.','Which uncertainty about people, partners or operations would cause the board to defer a return?','executive-protection','Diplomatic and executive protection'],
+["kerr-county-flood","pPeoTnJmoEQ","Texas flood","What can leaders learn from the July 2025 Kerr County flood?","27:23","The Hill Country Podcast · Kerr County","Marc Duncan and Tom Fox discuss communications and coordination during the July 2025 flood.","Early accounts leave questions open. Compare this discussion with the separate Salus assessment.","Who knew whether the warning reached the people at risk?","texas-flood-of-2025-independent-assessment","Texas flood independent assessment"]
 ]
 const route=k=>base+'?interview='+k+'#salus-discovery'
+const checks=[["salthira","When is an independent security assessment worth commissioning?","Seek independent review when an important decision rests on an untested assumption. Routine issues may need only an internal review if qualified staff can freely challenge the evidence.","Outside reviewers can miss local constraints. Would their recommendation work during a disruption?","GAO · Standards for Internal Control, principle 16","https://www.gao.gov/greenbook","Security assessments","security-assessments",["contractor-warnings","verified-warnings","plan-and-capability","decision-authority"]],["independent-assurance-for-texas-school-safety","How can a school board tell whether its safety plan works in practice?","Ask for a summary of an exercise, the decision staff faced, the gap they found and evidence from a retest. Protect student and campus details.","One shift’s success may say little about another. Episode 7 illustrates that gap in a fictional setting.","U.S. Department of Education · Emergency Exercises, p. 3","https://www.ed.gov/media/document/rems-emergency-exercises-fact-sheet-508c-2022-113227.pdf#page=3","Training and exercise","training-and-exercise",["proof-of-readiness"]],["insider-threats","How should an employee report a concern without drawing conclusions?","Use the employer’s designated reporting channel. Describe what you observed, when and where it occurred, and what remains uncertain. Leave judgments about intent to the authorized reviewer. Keep names and case details out of public discussions.","An unfamiliar action may be authorized. Give reviewers context without labeling a colleague.","CISA · Insider Threat Reporting Template","https://www.cisa.gov/sites/default/files/2024-07/insider-threat-reporting-template_workplace-reporting-form_07-16-2024_508.pdf#page=1","Insider threat services","insider-threat",[]]]
+const topicLinks={
+'emergency-readiness-across-jurisdictions':['approved-action','proof-of-readiness','accountability'],
+'texas-flood-of-2025-independent-assessment':['kerr-county-flood'],
+'medical-clinics-protecting-care-and-continuity':['continuity'],
+'executive-protection':['country-risk']
+}
+const bc=['Business continuity','business-continuity'],training=['Training and exercise','training-and-exercise'],risk=['Security assessments','security-assessments']
+const services={'verified-warnings':risk,'plan-and-capability':training,'decision-authority':risk,'approved-action':bc,'proof-of-readiness':training,accountability:bc,'country-risk':['Executive protection','executive-protection'],'kerr-county-flood':training}
 let last,frame
 function sync(){
- frame=0
- const root=document.getElementById('salus-discovery')?.shadowRoot
- const box=root?.querySelector('.library')
- if(!box||location.pathname.replace(/\/$/,'')!==base)return
- const q=new URLSearchParams(location.search)
- const scope=q.get('org')||'all'
- if(!['all','salus'].includes(scope))return
- const more=box.querySelector('.more')
- if(!more)return
- const cpn=more.querySelector('a[href^="https://compliancepodcastnetwork.net/"]')
- if(cpn){cpn.href=route('continuity');cpn.textContent='Salus in Conversation';cpn.removeAttribute('target')}
- const list=box.querySelector('.index'),tools=box.querySelector('.tools')
- if(!list||!tools||q.has('topic')||last===box||box.querySelector('.salusTalk'))return
- last=box
- const make=(p,t,s,c)=>{const el=document.createElement(t);if(s)el.textContent=s;if(c)el.className=c;p.append(el);return el}
- const ln=(p,s,url,c)=>{const a=make(p,'a',s,c);a.href=url;return a}
- const section=document.createElement('section')
- section.className='salusTalk'
- section.setAttribute('aria-label','Salus in Conversation')
- const style=make(section,'style')
- style.textContent='.salusTalk{margin:0 0 24px;padding:20px;border:1px solid #c8d7df;border-top:4px solid #b74c20;border-radius:5px;background:#f5f9fb;color:#183858}.salusTalk[hidden]{display:none!important}.salusTalk h2{font:700 24px/1.25 Georgia,serif;margin:0 0 10px}.salusTalk nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.salusTalk nav a{display:block;padding:14px;background:#fff;border:1px solid #bdced9;border-radius:4px;font:600 17px/1.38 Arial,sans-serif}.salusTalk nav a:hover,.salusTalk a[aria-current]{border-color:#184d73;text-decoration:underline}.salusTalk .tag{display:block;margin-bottom:5px}.salusTalk p{margin:10px 0;max-width:75ch}.salusTalk .play{font:600 16px/1.4 Arial,sans-serif;margin:6px 12px 8px 0;min-height:44px}.salusTalk iframe{border:0;display:block;width:100%;max-width:780px;min-height:208px;aspect-ratio:16/9;margin:12px 0}.salusTalk small{display:block;font:15px/1.45 Arial,sans-serif;color:#334b60}.salusTalk .meet{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.salusTalk h3{margin-top:18px}.salusTalk .note{font:20px/1.4 Georgia,serif;color:#183858}.salusTalk a:not(.play):hover{text-decoration:underline}@container(max-width:660px){.salusTalk{padding:14px}.salusTalk nav{grid-template-columns:1fr;gap:8px}.salusTalk nav a{padding:10px}.salusTalk .play{margin-right:0;white-space:normal}}'
- const active=data.find(d=>d[0]===q.get('interview'))
- make(section,'h2',active?active[3]:'Salus in Conversation')
- if(active){
-   const [,id,,title,time,source,summary,perspective,question,related,caption]=active
-   make(section,'small',source+' · '+time+' · Hosted by Compliance Podcast Network')
-   make(section,'p',summary)
-   const media=make(section,'div')
-   const watch=make(media,'button','Watch here · '+time,'play')
-   watch.type='button'
-   make(media,'small','Selecting Watch here loads the YouTube player on this page.')
-   watch.onclick=()=>{
-     const player=document.createElement('iframe')
-     player.title=title+' • '+source
-     player.allowFullscreen=true
-     player.referrerPolicy='strict-origin-when-cross-origin'
-     player.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0'
-     media.replaceChildren(player)
-     player.focus({preventScroll:true})
-   }
-   make(section,'h3','The Salus perspective')
-   make(section,'p',perspective)
-   make(section,'p',question,'note')
-   const actions=make(section,'div','','meet')
-   ln(actions,'Request a Discovery Conversation','/contact','play')
-   ln(actions,caption,base+'?topic='+related+'#salus-discovery')
-   make(section,'h3','More interviews')
- }
- const nav=make(section,'nav')
- nav.setAttribute('aria-label','Salus interviews')
- const cards=[]
- for(const row of data){
-   if(active===row)continue
-   const a=ln(nav,'',route(row[0]))
-   make(a,'span',row[2]+' · '+row[4],'tag')
-   make(a,'span',row[3])
-   cards.push([a,row])
- }
- const search=tools.querySelector('input'),format=tools.querySelector('select[aria-label="Filter by format"]')
- function filter(){
-   const term=(search?.value||'').trim().toLowerCase()
-   let visible=0
-   for(const [a,row] of cards){
-     const ok=!term||row.slice(2).join(' ').toLowerCase().includes(term)
-     a.style.display=ok?'':'none'
-     if(ok)visible++
-   }
-   const empty=list.querySelector(':scope>p')
-   if(empty&&term)empty.textContent=visible&&format?.value!=='PDF'?'Matching interviews appear above. No other topics match.':'No matching topics. Try another search or clear the filters.'
-   section.hidden=format?.value==='PDF'||(!!term&&!visible&&(!active||!active.slice(2).join(' ').toLowerCase().includes(term)))
- }
- search?.addEventListener('input',filter)
- format?.addEventListener('change',filter)
- list.addEventListener('click',()=>requestAnimationFrame(filter))
- list.before(section)
- filter()
+frame=0
+const root=document.getElementById('salus-discovery')?.shadowRoot
+const box=root?.querySelector('.library')
+if(!box||location.pathname.replace(/\/$/,'')!==base)return
+const q=new URLSearchParams(location.search)
+const scope=q.get('org')||'all'
+if(!['all','salus'].includes(scope)||q.getAll('org').length>1)return
+const more=box.querySelector('.more')
+if(!more)return
+const cpn=more.querySelector('a[href^="https://compliancepodcastnetwork.net/"]')
+if(cpn){cpn.href=route('continuity');cpn.textContent='Salus in Conversation';cpn.removeAttribute('target')}
+const list=box.querySelector('.index'),tools=box.querySelector('.tools')
+if(last===box||box.querySelector('.salusTalk'))return
+if(!q.has('topic')&&(!list||!tools))return
+last=box
+const make=(p,t,s,c)=>{const el=document.createElement(t);if(s)el.textContent=s;if(c)el.className=c;p.append(el);return el}
+const ln=(p,s,url,c)=>{const a=make(p,'a',s,c);a.href=url;return a}
+const section=document.createElement('section')
+section.className='salusTalk'
+section.setAttribute('aria-label','Salus in Conversation')
+const style=make(section,'style')
+style.textContent='.salusTalk{margin:16px 0 24px;overflow-wrap:anywhere;padding:20px;border:1px solid #c8d7df;border-top:4px solid #b74c20;border-radius:5px;background:#f5f9fb;color:#183858}.salusTalk[hidden]{display:none!important}.salusTalk h2{font:700 24px/1.25 Georgia,serif;margin:0 0 10px}.salusTalk nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.salusTalk nav a{display:block;padding:14px;background:#fff;border:1px solid #bdced9;border-radius:4px;font:600 17px/1.38 Arial,sans-serif}.salusTalk nav a:hover,.salusTalk a[aria-current]{border-color:#184d73;text-decoration:underline}.salusTalk .tag{display:block;margin-bottom:5px}.salusTalk p{margin:10px 0;max-width:75ch}.salusTalk .play{font:600 16px/1.4 Arial,sans-serif;margin:6px 12px 8px 0;min-height:44px}.salusTalk iframe{border:0;display:block;width:100%;max-width:780px;min-height:208px;aspect-ratio:16/9;margin:12px 0}.salusTalk small{display:block;font:15px/1.45 Arial,sans-serif;color:#334b60}.salusTalk .meet{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.salusTalk h3{margin-top:18px}.salusTalk .note{font:20px/1.4 Georgia,serif;color:#183858}.salusTalk a:not(.play):hover{text-decoration:underline}@container(max-width:660px){.salusTalk{padding:14px}.salusTalk nav{grid-template-columns:1fr;gap:8px}.salusTalk nav a{padding:10px}.salusTalk .play{margin-right:0;white-space:normal}}'
+if(q.has('topic')){
+const key=q.get('topic')
+const article=box.querySelector('article')
+const answer=checks.find(row=>row[0]===key)
+const related=answer?answer[8]:Object.hasOwn(topicLinks,key)?topicLinks[key]:[]
+if(!article||(!answer&&!related.length))return
+section.setAttribute('aria-label',answer?'Salus decision brief':'Related Salus interviews')
+if(answer){
+make(section,'h3',answer[1])
+make(section,'p',answer[2])
+make(section,'h3','What the red team would question')
+make(section,'p',answer[3])
+const source=make(section,'small','Salus Solutions · Reviewed 2 January 2027 · Reference: ')
+ln(source,answer[4],answer[5])
+}
+if(related.length){
+make(section,'h3','Related Salus conversations')
+for(const k of related){
+const row=data.find(d=>d[0]===k)
+if(row)ln(make(section,'p'),row[3],route(k))
+}
+}
+const svc=answer?[answer[6],answer[7]]:services[related[0]]||bc
+const actions=make(section,'div','','meet')
+if(svc)ln(actions,svc[0],'/services/'+svc[1],'play')
+ln(actions,'Request a Discovery Conversation','/contact','play')
+article.append(section)
+return
+}
+const active=data.find(d=>d[0]===q.get('interview'))
+make(section,'h2',active?active[3]:'Salus in Conversation')
+if(active){
+const [,id,,title,time,source,summary,perspective,question,related,caption]=active
+make(section,'small',source+' · '+time+' · Hosted by Compliance Podcast Network')
+make(section,'p',summary)
+const media=make(section,'div')
+const watch=make(media,'button','Watch here · '+time,'play')
+watch.type='button'
+make(media,'small','Selecting Watch here loads the YouTube player on this page.')
+watch.onclick=()=>{
+const player=document.createElement('iframe')
+player.title=title+' • '+source
+player.allowFullscreen=true
+player.referrerPolicy='strict-origin-when-cross-origin'
+player.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0'
+media.replaceChildren(player)
+player.focus({preventScroll:true})
+}
+make(section,'h3','The Salus perspective')
+make(section,'p',perspective)
+make(section,'p',question,'note')
+const actions=make(section,'div','','meet')
+ln(actions,'Request a Discovery Conversation','/contact','play')
+ln(actions,caption,base+'?topic='+related+'#salus-discovery')
+const svc=services[active[0]]
+if(svc)ln(actions,svc[0],'/services/'+svc[1])
+if(active[0]==='proof-of-readiness')ln(actions,'Independent assurance for school safety',base+'?topic=independent-assurance-for-texas-school-safety#salus-discovery')
+make(section,'h3','More interviews')
+}
+const nav=make(section,'nav')
+nav.setAttribute('aria-label','Salus interviews')
+const cards=[]
+const org=tools.querySelector('select[aria-label="Filter by organization"]')
+for(const row of data){
+if(active===row)continue
+const a=ln(nav,'',route(row[0]))
+make(a,'span',row[2]+' · '+row[4],'tag')
+make(a,'span',row[3])
+cards.push([a,row])
+}
+const search=tools.querySelector('input'),format=tools.querySelector('select[aria-label="Filter by format"]')
+function filter(){
+const term=(search?.value||'').trim().toLowerCase()
+let visible=0
+for(const [a,row] of cards){
+const ok=!term||row.slice(2).join(' ').toLowerCase().includes(term)
+a.style.display=ok?'':'none'
+if(ok)visible++
+}
+const empty=list.querySelector(':scope>p')
+if(empty&&term)empty.textContent=visible&&format?.value!=='PDF'?'Matching interviews appear above. No other topics match.':'No matching topics. Try another search or clear the filters.'
+section.hidden=['HFTP','InfraGard'].includes(org?.value)||format?.value==='PDF'||(!!term&&!visible&&(!active||!active.slice(2).join(' ').toLowerCase().includes(term)))
+}
+org?.addEventListener('change',filter)
+search?.addEventListener('input',filter)
+format?.addEventListener('change',filter)
+list.addEventListener('click',()=>requestAnimationFrame(filter))
+list.before(section)
+filter()
 }
 function refresh(){if(!frame)frame=requestAnimationFrame(sync)}
 new MutationObserver(refresh).observe(document.documentElement,{childList:true,subtree:true})

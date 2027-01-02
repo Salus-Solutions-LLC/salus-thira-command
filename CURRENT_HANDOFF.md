@@ -1283,6 +1283,34 @@ Use SALUS-DIRECTION-001 for direct edits. Verify the actual result, distinguish 
 
 Use the owner confirmation rule in SALUS-QUALITY-001. Verify the About and SalINTEL™ copy together against the dated Wix source. A repository merge alone does not establish live publication.
 
+## 02 January 2027 | Public Salus playlist review under SALUS-KD-LINK-001
+
+This later check supersedes the three-video playlist count below. The original three guides remain live. The owner requested all verified Salus appearances and one integrated editorial review. The [Salus channel](https://www.youtube.com/@salussolutions4638/playlists) showed ten public lists with 22 distinct video IDs. Studio retained onWZPwur-1w for new visitors and the interview section. No uploads were copied, deleted or unlisted.
+
+[Salus in Conversation](https://www.youtube.com/playlist?list=PLBPGqLvqzGEE) reopened with ten originals hosted by Compliance Podcast Network. The eight Blueprint episodes appeared in order, followed by the Venezuela and Kerr County interviews. The expanded description matched the six Salus destinations and contact address. The eight Blueprint IDs are vv9mNZ3OaSo, bmIWK9g5jIY, BQgn10ycO9s, labM_axqGuU, a-GhZ-cy-xk, Xd0Ug3fCPCU, cIJdocH4_6Q and 25w_QXodd_U. The standalone IDs are K6y68upQPQA and pPeoTnJmoEQ. Reuse the existing continuity, contractor warnings and country risk guides, SalTHIRA™, emergency readiness across jurisdictions and Texas flood topics. Distinguish a related topic from a dedicated interview guide.
+
+| Public playlist | Video IDs at verification | Salus Discovery destination |
+| --- | --- | --- |
+| [Executive Protection](https://www.youtube.com/playlist?list=PLGcyntMHUc3M) | JhDIhz4O3Ao, t9NK0O2e1MA | executive-protection |
+| [Protective Intelligence](https://www.youtube.com/playlist?list=PLBHMJtY9lhMU) | aFSDMFQDZTg | salthira |
+| [Emergency Management](https://www.youtube.com/playlist?list=PLKEV0MtyVvzk) | tLOfzpG4Oio | terminal-evacuation |
+| [Insider Threats](https://www.youtube.com/playlist?list=PLNlnXuSL-eak) | 0gVzo9uie9g, M9Gf7NdM8Nw, EKw-j48qwew | insider-threats and country-risk interview |
+| [OPSEC and COMSEC](https://www.youtube.com/playlist?list=PLb9-Xx9k9gD8) | rxiRWtLoYEo | synthetic-identity-and-trusted-authority |
+| [Active Threats](https://www.youtube.com/playlist?list=PLE82bcHvTUzk) | HmDoiZdhrcs | airport-recovery |
+| [Disaster Preparedness](https://www.youtube.com/playlist?list=PLWL5q65XNuBo) | eI6mIlHKrVY | texas-flood-of-2025-independent-assessment |
+| [Real-World Incident Analysis](https://www.youtube.com/playlist?list=PLOog3QYEwz-E) | hBjntrebxj8 | contractor-warnings interview |
+| [Lessons Learned](https://www.youtube.com/playlist?list=PLbcmRq-KfwX0) | t7i8LxxQl1w | emergency-readiness-across-jurisdictions |
+
+Public descriptions included Salus addresses. The eleven distinct Discovery destinations opened with the intended headings. The contact page opened. Playlist addresses appeared as text, so retain the clickable Library profile link. The Insider Threats Short leads to the full country-risk interview. Check content against the title before adding a Short. Searches of public channel results and selected transcripts cannot certify every spoken mention. One other Short, Jimd1CMycRY, was withheld because its available transcript and sampled audio concern novel writing. Complete playback, independent caption checks and physical phone checks remain open.
+
+The public [Discovery Library](https://www.salus.solutions/discovery-library#salus-discovery) serves [Wix component](docs/wix/20270102/salus-in-conversation.html) revision 2. Ten guides preserve the original three addresses and load the correct source IDs on request. Verified seven topic destinations. Updated the existing answers to questions 1, 7 and 12 on independent assessment, school safety and reporting concerns with official evidence and a challenge to each conclusion. The index retained 17 articles. Checked ten guides and three answer pages at 390 and 1280 pixels with no horizontal overflow. The two partner views remain separate.
+
+The existing SalCAPA™ v3.343 Flywheel retained 23 records. Reopened five matching version 1 planning records and verified all 20 fields after reload. Keep internal evidence private. No new topic or separate editorial queue.
+
+Use one existing editorial review, one register and the current Flywheel record per buyer decision. Consult the opportunity and technical search leads. Verify the question or event, update the evidence and challenge both findings and remedies. Prefer the existing article and one primary video placement. Link the Library topic, relevant service and voluntary Discovery Conversation. Use approved distribution only. Associate verified engagement, qualified inquiries, attributable revenue and learning with that decision. Keep private evidence and internal references out of public copy. No new application deployment, tracking, outreach or schedule. Search visibility and measurable outcomes await observation.
+
+To recover the Wix component restore its prior HTML from ba19006c26542b29ffeaa5c1d08c6967bd64c229 and check the existing three guides. For channel recovery correct only the affected playlist reference or description. Preserve originals and the current Library. If the channel layout needs reversal restore the previous trailer and remove only the new interview section.
+
 ## 02 January 2027 | Salus in Conversation and Discovery Library
 
 [Salus in Conversation](https://www.youtube.com/playlist?list=PLBPGqLvqzGEE) is public on @salussolutions4638. Reload verified three distinct videos in the registered order. The description gives all three Salus URLs and the contact address. Use the clickable Salus Discovery Library profile link where the playlist shows plain text. No interviews were reuploaded. Compliance Podcast Network retains control of its originals.
