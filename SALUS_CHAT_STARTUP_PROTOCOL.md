@@ -452,6 +452,8 @@ Read SALUS_EXPERIENCE_QUALITY.md. Identify applicable lenses, owner, risks, orig
 
 At each review apply SALUS-SEO-001. Check discoverability, identity, evidence and private exclusions. Record improvements, verification, limits and follow-up.
 
+For each Knowledge & Discovery task, apply the permanent SEO, AEO and GEO checks in SALUS_EXPERIENCE_QUALITY.md under SALUS-SEO-001. At entry find the existing topic, audience question, decision, evidence rights and baseline. At handoff record editorial and technical checks, actual provider observations, outcomes, owner, next review and unanswered questions. Retain unresolved items across revisions and chats.
+
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Carry Marc’s direct instructions forward as approved work. Execute the requested edit, preserve any exact wording and verify authorized publication under SALUS-DIRECTION-001. Check the current state first to prevent duplicate changes. Do not reopen settled approvals.
