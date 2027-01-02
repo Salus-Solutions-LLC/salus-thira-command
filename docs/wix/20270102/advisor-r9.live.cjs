@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/strict');
+const fix=fs.readFileSync(__dirname+'/advisor-service-links-r9.html','utf8').trim().replaceAll('\r','');
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});try{
+for(const width of [320,390,412,740,768,1366]){
+const p=await b.newPage({viewport:{width,height:900},isMobile:width<=740,hasTouch:width<=740,...(width<=740?{userAgent:require('playwright').devices['Pixel 5'].userAgent}:{})});
+const res=await p.goto('https://www.salus.solutions/protection-advisor',{waitUntil:'load',timeout:35000});
+const matched=(await res.text()).replaceAll('\r','').includes(fix);const paid=p.getByRole('link',{name:/See Level 1A for|See the paid assessment/});await paid.waitFor({state:'visible',timeout:10000}).catch(()=>{});
+console.log(width,matched,await p.title(),await p.locator('link[rel=canonical]').getAttribute('href'),await paid.count(),await paid.evaluateAll(els=>els.map(e=>e.pathname)),await p.getByRole('link',{name:/Preview Advisor Results/}).count(),await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));assert(matched);assert.equal(res.status(),200);assert.equal(await p.getByRole('link',{name:/Preview Advisor Results/}).count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if (![390,1366].includes(width)){await p.close();continue}assert.equal(await paid.count(),1);assert.equal(await paid.evaluate(e=>e.pathname),'/level-1a-assessment');const links=await p.getByRole('link',{name:/Start the free review/}).evaluateAll(els=>els.map(e=>e.href));assert(links.length&&links.every(x=>x==="https://salcapa.salus.solutions/protection-advisor/embed"));await paid.focus();assert(await paid.evaluate(e=>e.matches(':focus')));await paid.press("Enter");await p.waitForURL("**/level-1a-assessment",{timeout:12000});assert.match(await p.title(),/1,495/);await p.close()
+}}finally{await b.close()}})()

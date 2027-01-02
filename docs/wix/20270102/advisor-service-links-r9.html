@@ -1,0 +1,237 @@
+<script>(function(){
+'use strict'
+if(location.origin!=='https://www.salus.solutions'||window!==window.top||window.salusReviewNav29)return
+window.salusReviewNav29=true
+const src='https://salcapa.salus.solutions/protection-advisor/embed'
+const route=()=>location.pathname.replace(/\/$/,'')
+const onReview=()=>route()==='/protection-advisor'
+const roots=()=>[document,(document.querySelector('#salus-public-site')||document.querySelector('#ss31'))?.shadowRoot].filter(Boolean)
+const starts=()=>roots().flatMap(r=>[...r.querySelectorAll('a[href="'+src+'"]')])
+let box,frame,back,last,timeout,old,oldPriority,host=null,busy
+const text=(e,s)=>{if(e.textContent!==s)e.textContent=s}
+function advisorLinks(){
+const content=document.getElementById('comp-mu2rk1uk6')
+if(!content)return
+const free='https://salcapa.salus.solutions/protection-advisor/embed'
+for(const heading of content.querySelectorAll('h2,h3,h4')){
+const label=heading.textContent.replace(/[\u200b\u00a0]/g,' ').trim()
+const a=heading.querySelector('a[href]')
+if(!label&&!heading.querySelector('a,button,img,svg,input,[tabindex],[role]'))heading.setAttribute('role','presentation')
+if(!a||heading.querySelectorAll('a').length!==1||a.textContent.trim()!==label||a.hasAttribute('data-advisor-link'))continue
+let target=a,copy='',key=label.replace(/ ?>$/,'')
+if(a.href===free&&key==='Preview Advisor Results'){
+copy='See Level 1A for $1,495 →'
+target=document.createElement('a')
+target.href='/level-1a-assessment'
+a.replaceWith(target)
+}else if(a.href===free&&['Start Free Protection Advisor','Start Protection Advisor'].includes(key)){
+copy='Start the free review →'
+}else if(a.href==='https://www.salus.solutions/contact'&&['Discuss Your Results','Speak With a Salus Expert'].includes(key)){
+copy=label.startsWith('Discuss')?'Discuss your results →':'Talk to Salus →'
+}else if(a.href==='https://www.salus.solutions/services'&&key==='Next: Services'){
+copy='Explore services →'
+}else continue
+heading.setAttribute('role','presentation')
+target.setAttribute('data-advisor-link','')
+target.textContent=copy
+target.style.cssText='font:400 16px/22px Segoe UI,Arial,sans-serif;color:#144c69;text-decoration:none'
+}
+}
+const serviceCopy29=[
+['#comp-mtkneq9j h3','Services','Where to start'],
+['#comp-mtkngiht p','Salus provides operational, analytical, preparedness, protective, incident, recovery, and improvement services through SalOPS™ and the connected Salus system.','SalOPS™ helps your team turn risk and compliance requirements into protective measures, plans and training. We test those plans in exercises and help you respond, recover and improve after an incident.'],
+['#comp-mtkngiht p','If you are unsure where to begin, use the free Protection Advisor to describe your organization and receive a preliminary summary. Every paid assessment begins with an integrated Level 1 SalCAPA package unless Salus and the Protected Member separately approve a bounded service that does not represent an assessment package.','For a free preliminary summary, describe your organization in Protection Advisor. Paid assessments start with Level 1A. The $1,495 fee covers one site or function. After qualified review and approval for release, you receive one integrated SalCAPA™ report combining findings from SalINTEL™, SalTHIRA™ and SalOPS™.'],
+['#comp-mtkngiht p','The Level 1A assessment combines SalINTEL™, SalTHIRA™ and SalOPS™ findings in one integrated SalCAPA™ report. A report may identify a separately scoped service opportunity, but it does not authorize that work. Salus will confirm the boundary, eligibility, deliverables, availability, legal or licensing conditions, and fee in writing before paid work begins.','You and Salus can agree to a separate service without an assessment. A recommendation alone never authorizes extra work. Before paid work begins, Salus confirms the scope, eligibility, deliverables, availability, legal and licensing conditions, and fee in writing.']
+]
+const revised29=new Map()
+function intro(){
+const active=route()==='/services'
+for(const [n,[old,value]] of revised29){
+if(active&&n.isConnected)continue
+if(n.data===value)n.data=old
+revised29.delete(n)
+}
+if(!active)return
+const body=document.querySelector('main #comp-leklbweh')
+if(!body)return
+const matches=[]
+for(const [selector,original,copy] of serviceCopy29){
+const nodes=[...body.querySelectorAll(selector)].filter(el=>!el.querySelector(':not(br)')&&el.textContent.trim()===original)
+if(nodes.length!==1)return
+const node=[...nodes[0].childNodes].find(n=>n.nodeType===3&&n.data.trim()===original)
+if(!node)return
+matches.push([node,node.data,node.data.replace(original,()=>copy)])
+}
+for(const [node,old,value] of matches){
+revised29.set(node,[old,value])
+node.data=value
+}
+}
+const offerCopy29={"":[["That step may be the free Protection Advisor, an intelligence requirement, an integrated Level 1 package, a focused service, or a conversation with a Salus professional. Any paid scope, deliverable, price, and authorization will be confirmed in writing before work begins.","You can start with the free Protection Advisor, ask an intelligence question, discuss a specific service or speak with a Salus adviser. The $1,495 Level 1A assessment covers one site or function. We confirm the scope, deliverables, price and authorization in writing before paid work begins."]],"/protection-advisor":[["If you choose Part 2, create an account and describe the specific site, operation, or group you want Salus to consider. Part 2 provides a preliminary scope and readiness profile, a possible Level 1 package path, and a short list of records to prepare.","For optional Part 2, create an account and describe a site, operation or group. You receive a preliminary scope and readiness profile, a list of records to prepare and guidance on whether a Level 1A assessment fits your needs."],["Save your summary, prepare for a conversation, or choose whether to complete Part 2. A paid Level 1 package requires a separate written agreement.","Save your summary, discuss it with Salus or continue to Part 2. The $1,495 Level 1A assessment requires a separate written agreement."],["The paid Level 1A Assessment provides one integrated SalCAPA™ report. It explains the evidence, uncertainties, priorities, practical options, who decides, and how to track progress. SalINTEL™, SalTHIRA™, and SalOPS™ remain internal analytical records.","Level 1A covers one site or function. After qualified review and approval for release, you receive one integrated SalCAPA™ report. It explains the evidence, uncertainties, priorities, options, who decides and how to track progress. SalINTEL™, SalTHIRA™ and SalOPS™ remain internal analytical records."]]}
+const offerEdits29=new Map()
+function terms(){
+const path=route()
+for(const [n,[key,old,value]] of offerEdits29){
+if(key===path&&n.isConnected)continue
+if(n.data===value)n.data=old
+offerEdits29.delete(n)
+}
+const rules=offerCopy29[path]
+if(!Array.isArray(rules))return
+const section=document.querySelector(path===''?'main #comp-mtwdn64h':'main #comp-mu2rk1uk6')
+if(!section)return
+const nodes=[...section.querySelectorAll('p')].filter(p=>!p.querySelector('a,button,[role],[tabindex],[contenteditable],img,svg,input')).flatMap(p=>[...p.childNodes].filter(n=>n.nodeType===3))
+const mapped=rules.map(([before,after])=>[nodes.filter(n=>n.data.trim()===before),before,after])
+if(mapped.some(([list])=>list.length!==1))return
+for(const [[n],before,after] of mapped){
+const value=n.data.replace(before,()=>after)
+offerEdits29.set(n,[path,n.data,value])
+n.data=value
+}
+}
+function mobileReviewTitle(){
+const h=document.querySelector('#comp-mu2rk1ua1 h1'),b=document.querySelector('#comp-mu2rk1uk6 h2')
+if(!h||!b||!h.offsetWidth||!document.querySelector('a.start29')||h.textContent.trim()!=='Protection AdvisorTM'||b.textContent.trim()!=='Free security review'||h.querySelector('a,button')||b.querySelector('a,button'))return
+const name=document.createElement('span')
+name.textContent='Protection Advisor™'
+name.style.cssText='display:block;font:400 14px/18px "Segoe UI",Arial;color:#345f78;text-align:center'
+h.before(name)
+h.style.cssText='font-size:27px;line-height:1.16;text-align:center'
+h.textContent='Free security review'
+b.textContent='How it works'
+}
+let held,slug
+function visit(root){
+if(/^\/services\/[a-z.-]+$/.test(route())){
+const m=document.querySelector('main'),b=root?.querySelector('#ssRoute a[data-hire]')||(slug===route()&&held),a=m?.querySelector('a[data-anchor=SCROLL_TO_BOTTOM]')
+if(a?.firstElementChild&&a.pathname===route()&&a.textContent.trim()==='Take the Next Step >'&&[location.origin+'/contact#hire='+route().slice(10),location.origin+'/contact#hire-'+route().slice(10).replace('.','')].includes(b?.href)){
+slug=route();held=b.cloneNode(true)
+const n=a.cloneNode(true)
+delete n.dataset.anchor
+n.href=b.href
+n.setAttribute('aria-label',b.getAttribute('aria-label'))
+n.firstElementChild.textContent=b.textContent.trim()
+n.style.cssText='min-width:136px!important;max-width:136px!important;margin-left:auto!important;justify-content:center!important;background:#164e6a;border-radius:4px'
+n.firstElementChild.style.cssText='color:white!important;text-align:center!important'
+a.replaceWith(n)
+}
+for(const p of m?.querySelectorAll('h4 span span:not(a *)')||[])if(!p.children.length)text(p,p.textContent.replaceAll('Salus THIRA','SalTHIRA™'))
+}
+}
+function sync(){
+busy=false
+terms()
+intro()
+const root=roots()[1]
+visit(root)
+if(root!==host){
+obs.disconnect()
+obs.observe(document,options)
+if(root)obs.observe(root,options)
+host=root
+}
+if(onReview()&&innerWidth<=740&&root?.querySelector('.rail')&&!root.querySelector('.hero')){advisorLinks();mobileReviewTitle()}
+if(!onReview()&&box){
+if(box.open)closeReview()
+clearTimeout(timeout)
+box.remove()
+box=frame=back=last=null
+}
+if(onReview()&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.prototype.showModal){
+for(const a of starts()){
+if(a.matches('.primary,.start29,[data-advisor-link]')){
+text(a,box?'Resume the free review →':'Start the free review →')
+a.setAttribute('aria-haspopup','dialog')
+}
+}
+}
+const service=/^\/salops-(incident-and-crisis-support|protective-operations|recovery-and-sustainment|readiness-and-preparedness)$/.test(route())
+const marker='salusServiceRepeat29'
+const style=document.getElementById(marker)
+if(service){
+const links=[...document.querySelectorAll('#PAGES_CONTAINER a[href]')].filter(a=>a.href==='https://www.salus.solutions/services')
+const first=links.find(a=>/^Explore (All )?SalOPS Services >$/.test(a.textContent.trim()))
+const keep=links.find(a=>a.textContent.trim()==='Explore SalOPS™ Services >'&&a.offsetHeight)
+if(first&&keep&&first!==keep){
+if(!style){
+const css=document.createElement('style')
+css.id=marker
+css.textContent='#PAGES_CONTAINER a[data-salus-duplicate-service]{display:none!important}'
+document.head.append(css)
+}
+first.dataset.salusDuplicateService=''
+return
+}
+}
+style?.remove()
+}
+function closeReview(){
+if(!box?.open)return
+box.close()
+if(old)document.documentElement.style.setProperty('overflow',old,oldPriority)
+else document.documentElement.style.removeProperty('overflow')
+if(onReview()){
+sync()
+const target=last?.isConnected?last:starts().find(a=>a.offsetHeight)
+target?.focus({preventScroll:true})
+}
+}
+function mount(){
+box=document.createElement('dialog')
+box.id='salusReviewDialog29'
+box.setAttribute('aria-label','Free security review')
+const id='#'+box.id
+box.innerHTML=`<style>
+${id}{box-sizing:border-box;position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:white;overflow:hidden;color:#163f57}
+${id}[open]{display:flex;flex-direction:column}
+${id}::backdrop{background:white}
+${id} header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px clamp(10px,4vw,68px);padding-top:max(6px,env(safe-area-inset-top));background:#f2f7fa;border-bottom:1px solid #cbdce6;flex:none}
+${id} :is(button,a){box-sizing:border-box;display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:44px;cursor:pointer;font:500 clamp(15px,1.45vw,18px)/1.35 "Segoe UI",Arial,sans-serif;color:#154b69;text-decoration:none;background:transparent;border:0;padding:4px}
+${id} button{color:#fff;background:#164e6a;border-radius:5px;padding:8px 14px}
+${id} button:hover{background:#113a50}
+${id} :focus-visible{outline:3px solid #a84913;outline-offset:2px}
+${id} iframe{display:block;width:100%;height:100%;flex:1 1 0;min-height:0;border:0}
+${id} aside{padding:6px 14px;font:16px/1.4 "Segoe UI",Arial,sans-serif}
+${id} aside[hidden]{display:none}
+@media(max-width:520px){${id} button{padding:7px 10px}${id} header{gap:4px}}
+</style><header><button type="button" autofocus><span aria-hidden="true">←</span>Back to Salus website</button><a href="/" target="_blank" rel="noopener noreferrer" aria-label="Salus home (opens in a new tab)">Home ↗</a></header><aside role="status" hidden>Review taking too long? <a href="${src}" target="_blank" rel="noopener noreferrer">Open separately ↗</a></aside>`
+back=box.querySelector('button')
+back.addEventListener('click',closeReview)
+box.addEventListener('cancel',e=>{e.preventDefault();closeReview()})
+frame=document.createElement('iframe')
+frame.title='Protection Advisor readiness questions'
+frame.referrerPolicy='no-referrer'
+frame.src=src
+timeout=setTimeout(()=>{if(box)box.querySelector('aside').hidden=false},15000)
+box.append(frame)
+document.body.append(box)
+}
+window.addEventListener('message',e=>{
+if(!frame||e.origin!=='https://salcapa.salus.solutions'||e.source!==frame.contentWindow||e.data?.type!=='salus-protection-advisor-height'||e.data.source!=='protection-advisor')return
+clearTimeout(timeout)
+box.querySelector('aside').hidden=true
+})
+window.addEventListener('click',e=>{
+if(!onReview()||e.defaultPrevented||e.button!==0||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return
+const a=e.composedPath().find(node=>node?.tagName==='A'&&node.href===src)
+if(!a||box?.contains(a))return
+last=a
+if(!box)mount()
+if(!box.open){
+box.showModal()
+old=document.documentElement.style.getPropertyValue('overflow')
+oldPriority=document.documentElement.style.getPropertyPriority('overflow')
+document.documentElement.style.setProperty('overflow','hidden','important')
+back.focus()
+}
+e.preventDefault()
+e.stopImmediatePropagation()
+},true)
+function run(){if(!busy){busy=true;requestAnimationFrame(sync)}}
+const options={childList:true,subtree:true,characterData:true}
+const obs=new MutationObserver(()=>{if(route().startsWith('/services/'))visit(roots()[1]);run()})
+for(const n of ['load','pageshow','popstate','resize'])window.addEventListener(n,run)
+if(route().startsWith('/services/'))for(const t of [500,1250,2500,4000,6500])setTimeout(run,t)
+if(document.body)run()
+else document.addEventListener('DOMContentLoaded',run,{once:true})
+})()</script>
