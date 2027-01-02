@@ -39,7 +39,9 @@ MENU_SOURCE = "40d23f70ad0d86d4345a1a07b9bcc248e5aa8f9f"
 REQUEST_SOURCE = "f3d569e9736ba8f03cb1fd3e8bff0a0ff0daf5c0"
 FLYWHEEL_SOURCE = "178a17488e326904530bfaefcbfcda4ebf70631d"
 RESEARCH_SOURCE = "f1f8498e83f3087a6ea86bf21bb6dfc78cccba6e"
-RESEARCH_SWITCH = os.environ.get("SOURCE_COMMIT") == RESEARCH_SOURCE
+CALENDAR_SOURCE = "abb1129c48f22d018771bb44fc7d59f84a0ce62f"
+CALENDAR_SWITCH = os.environ.get("SOURCE_COMMIT") == CALENDAR_SOURCE
+RESEARCH_SWITCH = CALENDAR_SWITCH or os.environ.get("SOURCE_COMMIT") == RESEARCH_SOURCE
 FLYWHEEL_SWITCH = RESEARCH_SWITCH or os.environ.get("SOURCE_COMMIT") == FLYWHEEL_SOURCE
 REQUEST_SWITCH = FLYWHEEL_SWITCH or os.environ.get("SOURCE_COMMIT") == REQUEST_SOURCE
 MENU_SWITCH = REQUEST_SWITCH or os.environ.get("SOURCE_COMMIT") == MENU_SOURCE
@@ -210,6 +212,13 @@ if RESEARCH_SWITCH:
     PRIOR = APP + "--flywheel34153209389739"
     MARK = "research342"
 
+if CALENDAR_SWITCH:
+    ROLLBACK, SOURCE = SOURCE, CALENDAR_SOURCE
+    BASE = IMAGE
+    IMAGE = previous.REGISTRY + "09e5cb952514558e969c6f81bd392522aafc72af152c9e58c3b1c459c5ec9bea"
+    PRIOR = APP + "--research34253218920609"
+    MARK = "calendar343"
+
 
 def verify_team_scope(app):
     # Bind the existing owner and discussion access. No permission changes.
@@ -347,6 +356,11 @@ def prior_evidence():
             (53209389739, "040bdf0e7068ddf3afd47310c414e764cdd9ae81", "azure-application-deploy"),
             (53215968665, "8e53a8dda2faea0aacb798c35befde06cff4f09b", "azure-image-publish"),
         ])
+    if CALENDAR_SWITCH:
+        evidence.extend([
+            (53218920609, "f101cd0cfc24b113fca7f7deb440d9da37b7a22c", "azure-application-deploy"),
+            (53325789297, "36e9dfa28b753fd9418d6c491c27450c3fb2914c", "azure-image-publish"),
+        ])
     for number, sha, name in evidence:
         url = "repos/Salus-Solutions-LLC/salus-thira-command/actions/runs/" + str(number)
         meta = json.loads(previous.command("gh", "api", url))
@@ -398,6 +412,8 @@ def snapshot(app, owner, image):
             verify_team_scope(app)
         if RESEARCH_SWITCH:
             expected_base = previous.REGISTRY + "0126b2b04ba4dd0b157862beec245b9c0f1f77765cf29c124c00812dab8d47c9"
+        if CALENDAR_SWITCH:
+            expected_base = previous.REGISTRY + "20db93c803554fc25d3994c36012280454fa648afccb1287c80973c603e04bc8"
         assert_ok(BASE == expected_base and image in (IMAGE, BASE))
         restricted.check(app["properties"], restricted.controls(), image)
     # Check the pinned scheduled feed worker and all 34 keys while changing only the web image.
@@ -437,7 +453,7 @@ def change(suffix, baseline, restore=False):
 
 def main(phase):
     assert_ok(phase in {"promote", "verify", "rollback"})
-    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3342-first-switch.json" if RESEARCH_SWITCH else "v3341-first-switch.json" if FLYWHEEL_SWITCH else "v3340-first-switch.json" if REQUEST_SWITCH else "v3339-first-switch.json" if MENU_SWITCH else "v3338-first-switch.json" if ENTRY_SWITCH else "v3337-first-switch.json" if SCOPE_SWITCH else "v3336-first-switch.json" if LIBRARY_SWITCH else "v3335-first-switch.json" if RECOVERY_SWITCH else "v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
+    marker = Path(os.environ["RUNNER_TEMP"]) / ("v3343-first-switch.json" if CALENDAR_SWITCH else "v3342-first-switch.json" if RESEARCH_SWITCH else "v3341-first-switch.json" if FLYWHEEL_SWITCH else "v3340-first-switch.json" if REQUEST_SWITCH else "v3339-first-switch.json" if MENU_SWITCH else "v3338-first-switch.json" if ENTRY_SWITCH else "v3337-first-switch.json" if SCOPE_SWITCH else "v3336-first-switch.json" if LIBRARY_SWITCH else "v3335-first-switch.json" if RECOVERY_SWITCH else "v3334-first-switch.json" if RESULT_SWITCH else "v3333-first-switch.json" if RETURN_SWITCH else "v3332-first-switch.json" if GRAPHICS_SWITCH else "v3331-first-switch.json" if TIMING_SWITCH else "v3330-first-switch.json" if CONNECTED_SWITCH else "v3328-first-switch.json" if LANDING_SWITCH else "v3327-first-switch.json" if WORKFLOW_SWITCH else "v3326-first-switch.json" if LOCATION_SWITCH else "v3325-first-switch.json" if SHORTCUT_SWITCH else "v3324-first-switch.json" if MAP_SWITCH else "v3323-first-switch.json" if TRIAGE_SWITCH else "v3318-first-switch.json")
     closed = marker.with_suffix(".closed")
     assert_ok(not closed.exists())
     if phase == "rollback" and not marker.exists():
@@ -536,6 +552,8 @@ def public_checks(promoted):
         version = "3.341" if promoted else "3.340"
     if RESEARCH_SWITCH:
         version = "3.342" if promoted else "3.341"
+    if CALENDAR_SWITCH:
+        version = "3.343" if promoted else "3.342"
     folder = Path("frozen-release" if promoted else "accepted-release") / "static"
     get, require = public_reader(), previous.require
     mode = json.loads(get("/api/system/mode"))
@@ -627,7 +645,7 @@ def public_checks(promoted):
         label = "flywheel4" if promoted else "requests1"
         assets.update({"discovery-manager.js": label, "discovery-manager.css": label})
         if RESEARCH_SWITCH:
-            assets.update({"discovery-manager.js": "research5" if promoted else "flywheel4",
+            assets.update({"discovery-manager.js": "research5" if promoted or CALENDAR_SWITCH else "flywheel4",
                            "discovery-manager.css": "flywheel4"})
         has_team = promoted or RESEARCH_SWITCH
         for asset, value in (("flywheel-team.js", "1"), ("flywheel-episode.js", "2"),
