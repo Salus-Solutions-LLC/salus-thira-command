@@ -339,8 +339,8 @@ class WorkflowAssets(unittest.TestCase):
 class ConnectedAssets(unittest.TestCase):
     def test_connected_review_and_map_on_both_releases(self):
         import json
-        for stage in range(13):
-            timing, graphics, returning, results, recovery, library, scope, entry, menu, requests, flywheel, research = (stage >= i for i in range(1, 13))
+        for stage in range(14):
+            timing, graphics, returning, results, recovery, library, scope, entry, menu, requests, flywheel, research, calendar = (stage >= i for i in range(1, 14))
             cases = [(False, None), (False, "cache"), (True, None), (True, "missing"),
                                     (True, "bytes"), (True, "land"), (True, "cache")]
             if graphics:
@@ -392,6 +392,8 @@ class ConnectedAssets(unittest.TestCase):
                     version = "3.341" if promoted else "3.340"
                 if research:
                     version = "3.342" if promoted else "3.341"
+                if calendar:
+                    version = "3.343" if promoted else "3.342"
                 assets = {"app.js": version, "board-alert.js": "3", "observation-alert.js": "3",
                           "observation-alert.css": "2", "discovery-manager.css": "boards2",
                           "discovery-manager.js": "boards6",
@@ -471,7 +473,7 @@ class ConnectedAssets(unittest.TestCase):
                         elif fault in ("room-cache", "team-file", "guest-file"):
                             assets["flywheel-episode.js"] = "stale"
                     if fault != "library":
-                        assets["discovery-manager.js"] = "stale" if fault == "request-alias" else ("research5" if research and promoted else label)
+                        assets["discovery-manager.js"] = "stale" if fault == "request-alias" else ("research5" if calendar or (research and promoted) else label)
                     if fault != "scope-style":
                         assets["discovery-manager.css"] = "stale" if fault == "request-css" else label
                     if fault != "entry-style":
@@ -552,7 +554,7 @@ class ConnectedAssets(unittest.TestCase):
                         return b'id="privateDecisionCheck" id="decisionAfterReview"'
                     self.assertIn(status, (401, 404, 405))
 
-                with self.subTest(promoted=promoted, fault=fault, timing=timing, graphics=graphics, returning=returning, results=results, recovery=recovery, library=library, scope=scope, entry=entry, menu=menu, requests=requests, flywheel=flywheel, research=research), patch.multiple(switch, RESEARCH_SWITCH=research, FLYWHEEL_SWITCH=flywheel, REQUEST_SWITCH=requests, MENU_SWITCH=menu, ENTRY_SWITCH=entry, SCOPE_SWITCH=scope, LIBRARY_SWITCH=library), patch.object(switch, "RECOVERY_SWITCH", recovery), patch.object(switch, "RESULT_SWITCH", results), patch.object(switch, "RETURN_SWITCH", returning), patch.object(switch, "GRAPHICS_SWITCH", graphics), patch.object(switch, "TIMING_SWITCH", timing), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
+                with self.subTest(promoted=promoted, fault=fault, timing=timing, graphics=graphics, returning=returning, results=results, recovery=recovery, library=library, scope=scope, entry=entry, menu=menu, requests=requests, flywheel=flywheel, research=research, calendar=calendar), patch.multiple(switch, CALENDAR_SWITCH=calendar, RESEARCH_SWITCH=research, FLYWHEEL_SWITCH=flywheel, REQUEST_SWITCH=requests, MENU_SWITCH=menu, ENTRY_SWITCH=entry, SCOPE_SWITCH=scope, LIBRARY_SWITCH=library), patch.object(switch, "RECOVERY_SWITCH", recovery), patch.object(switch, "RESULT_SWITCH", results), patch.object(switch, "RETURN_SWITCH", returning), patch.object(switch, "GRAPHICS_SWITCH", graphics), patch.object(switch, "TIMING_SWITCH", timing), patch.object(switch, "CONNECTED_SWITCH", True), patch.object(switch, "LANDING_SWITCH", True), patch.object(switch, "WORKFLOW_SWITCH", True), patch.object(switch, "LOCATION_SWITCH", True), patch.object(switch, "SHORTCUT_SWITCH", True), \
                         patch.object(switch, "MAP_SWITCH", True), \
                         patch.object(switch, "TRIAGE_SWITCH", True), patch.object(switch, "public_reader", return_value=read), \
                         patch.object(Path, "read_bytes", return_value=b"expected"):
@@ -633,8 +635,8 @@ class RestrictedLandingAccess(unittest.TestCase):
                 design.check_access_controls({**env, **pinned})
         import json
         current = json.loads((Path(__file__).resolve().parents[1] / "deploy/azure/activations/application-dev.json").read_text())
-        self.assertEqual(current["source_commit"], switch.RESEARCH_SOURCE)
-        for sha in (switch.LANDING_SOURCE, switch.CONNECTED_SOURCE, switch.TIMING_SOURCE, switch.GRAPHICS_SOURCE, switch.RETURN_SOURCE, switch.RESULT_SOURCE, switch.RECOVERY_SOURCE, switch.LIBRARY_SOURCE, switch.SCOPE_SOURCE, switch.ENTRY_SOURCE, switch.MENU_SOURCE, switch.REQUEST_SOURCE, switch.FLYWHEEL_SOURCE, current["source_commit"]):
+        self.assertEqual(current["source_commit"], switch.CALENDAR_SOURCE)
+        for sha in (switch.LANDING_SOURCE, switch.CONNECTED_SOURCE, switch.TIMING_SOURCE, switch.GRAPHICS_SOURCE, switch.RETURN_SOURCE, switch.RESULT_SOURCE, switch.RECOVERY_SOURCE, switch.LIBRARY_SOURCE, switch.SCOPE_SOURCE, switch.ENTRY_SOURCE, switch.MENU_SOURCE, switch.REQUEST_SOURCE, switch.FLYWHEEL_SOURCE, switch.RESEARCH_SOURCE, current["source_commit"]):
             with self.subTest(source=sha), patch.dict(os.environ, SOURCE_COMMIT=sha), patch.object(
                     restricted, "controls", return_value=pinned):
                 allowed = {**env, **pinned}

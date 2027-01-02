@@ -1267,6 +1267,10 @@ The web owner retains the open sector exclusion, service indexing, Library recra
 
 The owner subsequently authorized automatic routine Wix search changes and additions without individual approval. The existing weekly topic review now includes site-wide Wix maintenance and alternate-week discovery verification. Its enabled state, unchanged schedule and revised instructions were read back. No second schedule was created. Confirm actual execution and live outcomes separately. Reuse the current task, avoid overlapping releases and preserve all independent controls.
 
+The 02 January manual review found six public industry links with search exclusions. Preserve those settings pending confirmation of intent. The twelve service paths returned content in public retrievals. The stored Wix inspection predates the restricted audit. Check current coverage before changing redirects. The Discovery Library hub exposed 17 distinct public topic links at 1280 and 390 pixels. Verify provider recrawl, layout stability and qualified outcomes separately.
+
+The Wix web owner corrected the Services collection serviceDescription field for [Security Assessments](https://www.salus.solutions/services/security-assessments) at 17:07:47 UTC, [Training and Exercise](https://www.salus.solutions/services/training-and-exercise) at 17:08:44 UTC and [Insider Threat](https://www.salus.solutions/services/insider-threat) at 17:08:54 UTC. All text, media, IDs and other business fields matched. Each description now has three section headings with paragraph text. Live checks at 1280 and 390 pixels confirmed those headings, readable paragraph text, contact paths and no horizontal overflow. For recovery compare the exact item first. Restore only the prior rich text field from 29 December 2026 at 08:59:36.974 UTC. All 33, 35 and 31 affected blocks respectively were level-four headings, including spacers. Leave the four opening Insider Threat blocks untouched. Recheck other service records individually at the 04 January review. No application release or access change is involved.
+
 ## Direct instructions from Marc [SALUS-DIRECTION-001]
 
 Use SALUS-DIRECTION-001 for direct edits. Verify the actual result, distinguish draft from publication and carry forward only unresolved work. This governance change does not deploy an application or edit a public page.
@@ -1274,3 +1278,19 @@ Use SALUS-DIRECTION-001 for direct edits. Verify the actual result, distinguish 
 ## 1 January 2027 UTC — Research figures [SALUS-QUALITY-001]
 
 Use the owner confirmation rule in SALUS-QUALITY-001. Verify the About and SalINTEL™ copy together against the dated Wix source. A repository merge alone does not establish live publication.
+
+## 02 January 2027 | Salus in Conversation and Discovery Library
+
+[Salus in Conversation](https://www.youtube.com/playlist?list=PLBPGqLvqzGEE) is public on @salussolutions4638. Reload verified three distinct videos in the registered order. The description gives all three Salus URLs and the contact address. Use the clickable Salus Discovery Library profile link where the playlist shows plain text. No interviews were reuploaded. Compliance Podcast Network retains control of its originals.
+
+Verified [continuity](https://www.salus.solutions/discovery-library?interview=continuity#salus-discovery), [contractor warnings](https://www.salus.solutions/discovery-library?interview=contractor-warnings#salus-discovery) and [country risk](https://www.salus.solutions/discovery-library?interview=country-risk#salus-discovery) with the correct player titles, source IDs, related topics and Salus contact destinations. [Wix component](docs/wix/20270102/salus-in-conversation.html) revision 1 matches the serving configuration. The existing topic index 21 and organization links 8 are unchanged. Verified 17 existing topic links and no new section on either partner view. Width checks used offline layout previews at 320, 390, 768 and 1366 pixels. Live inspection used 1036 pixels. Live phone checks, complete playback, independent caption accuracy and actual outcomes remain open. No existing board, access, membership or software release changed.
+
+SalCAPA™ v3.342 kept three matching private planning drafts with one video each. Reopened and compared all twelve saved fields in their second versions at step one. Public interview guides are separate from private notes. The weekly review checks reciprocal paths, emerging questions, duplication, competing referrals and useful outcomes. Do not assume a scheduled check ran. Use the existing Flywheel topic to record revisions and corrections.
+
+For recovery disable only the Salus in Conversation embed. Preserve index 21 and the prior channel homepage link. Remove only the new profile destination if invalid and use the Library landing address in playlist copy until corrected. Preserve originals and review history.
+
+## 02 January 2027 | Public company guidance and supplier readiness
+
+Wix component “Company identity and contractor readiness” revision 1 was published and read back against [the source](docs/wix/20270102/company-and-readiness.html). The existing Monday review now covers this work. Verified a single addition and its destination at desktop and 390 px on About, Contact, Business Continuity, Training and Exercise, Airport Operations, Crisis Communications, Meet Salus Solutions and the continuity and contractor-warnings interviews. HFTP and InfraGard hub views had no additions. The isolated fixture covered 15 routes at two widths before release. To restore, disable only this component after comparing the live revision. Preserve topic index 21 and Salus in Conversation 1.
+
+SalCAPA™ v3.342 was observed. This change deploys no application, changes no access and does not publish private plans. Check the existing Flywheel notes before saving, preserve any newer edits and keep unanswered questions in the same records. Review recrawl, interview metadata, mistaken identity and qualified outcomes separately. No ranking, search indexing, cost recovery or sales result is established.
