@@ -1271,12 +1271,14 @@ Use the owner confirmation rule in SALUS-QUALITY-001. Verify the About and SalIN
 
 ## 02 January 2027 | Public Salus playlist review under SALUS-KD-LINK-001
 
-The owner authorized publication with one listing per original. The [Salus channel](https://www.youtube.com/@salussolutions4638/playlists) showed ten public lists with fifteen distinct video IDs. The three approved interviews remain in Salus in Conversation in the registered order. Studio retained the current About film onWZPwur-1w for new visitors and the interview section. The previous trailer was Drunk Head-on with Cop - Be Careful Out There! No uploads were deleted, unlisted or copied in this change.
+This later check supersedes the three-video playlist count below. The original three guides remain live. The owner requested all verified Salus appearances and one integrated editorial review. The [Salus channel](https://www.youtube.com/@salussolutions4638/playlists) showed ten public lists with 22 distinct video IDs. Studio retained onWZPwur-1w for new visitors and the interview section. No uploads were copied, deleted or unlisted.
+
+[Salus in Conversation](https://www.youtube.com/playlist?list=PLBPGqLvqzGEE) reopened with ten originals hosted by Compliance Podcast Network. The eight Blueprint episodes appeared in order, followed by the Venezuela and Kerr County interviews. The expanded description matched the six Salus destinations and contact address. The eight Blueprint IDs are vv9mNZ3OaSo, bmIWK9g5jIY, BQgn10ycO9s, labM_axqGuU, a-GhZ-cy-xk, Xd0Ug3fCPCU, cIJdocH4_6Q and 25w_QXodd_U. The standalone IDs are K6y68upQPQA and pPeoTnJmoEQ. Reuse the existing continuity, contractor warnings and country risk guides, SalTHIRA™, emergency readiness across jurisdictions and Texas flood topics. Distinguish a related topic from a dedicated interview guide.
 
 | Public playlist | Video IDs at verification | Salus Discovery destination |
 | --- | --- | --- |
 | [Executive Protection](https://www.youtube.com/playlist?list=PLGcyntMHUc3M) | JhDIhz4O3Ao, t9NK0O2e1MA | executive-protection |
-| [Protective Intelligence](https://www.youtube.com/playlist?list=PLBHMJtY9lhMU) | BQgn10ycO9s | salthira |
+| [Protective Intelligence](https://www.youtube.com/playlist?list=PLBHMJtY9lhMU) | aFSDMFQDZTg | salthira |
 | [Emergency Management](https://www.youtube.com/playlist?list=PLKEV0MtyVvzk) | tLOfzpG4Oio | terminal-evacuation |
 | [Insider Threats](https://www.youtube.com/playlist?list=PLNlnXuSL-eak) | 0gVzo9uie9g, M9Gf7NdM8Nw, EKw-j48qwew | insider-threats and country-risk interview |
 | [OPSEC and COMSEC](https://www.youtube.com/playlist?list=PLb9-Xx9k9gD8) | rxiRWtLoYEo | synthetic-identity-and-trusted-authority |
@@ -1285,9 +1287,11 @@ The owner authorized publication with one listing per original. The [Salus chann
 | [Real-World Incident Analysis](https://www.youtube.com/playlist?list=PLOog3QYEwz-E) | hBjntrebxj8 | contractor-warnings interview |
 | [Lessons Learned](https://www.youtube.com/playlist?list=PLbcmRq-KfwX0) | t7i8LxxQl1w | emergency-readiness-across-jurisdictions |
 
-Public descriptions included Salus addresses. The eleven distinct Discovery destinations opened with the intended headings. The contact page opened. Playlist addresses appeared as text, so retain the clickable Library profile link. Compliance Podcast Network hosts the separate episode about verification and the Short leading to the country-risk interview. Keep one full listing. Prefer current Salus material for the same decision. Reuse the guide when an audience needs another perspective. Keep historic uploads intact.
+Public descriptions included Salus addresses. The eleven distinct Discovery destinations opened with the intended headings. The contact page opened. Playlist addresses appeared as text, so retain the clickable Library profile link. The Insider Threats Short leads to the full country-risk interview. Check content against the title before adding a Short. Searches of public channel results and selected transcripts cannot certify every spoken mention. Full playback, caption accuracy, phone presentation and reciprocal links need independent checks.
 
-The existing weekly review now checks for repeated IDs, alternate edits, overlapping decisions, source changes and missing return paths. Check full playback, caption accuracy, mobile presentation and reciprocal links independently. This review used source pages and selected transcripts. No new Wix, private review or SalCAPA™ release is claimed. If a source changes, withdraw its affected playlist placement if needed, preserve the upload and correct the Salus reference. For channel recovery restore the prior trailer and remove only the new interview section.
+Use one existing editorial review, one register and the current Flywheel record per buyer decision. Consult the opportunity and technical search leads. Verify the question or event, update the evidence and challenge both findings and remedies. Prefer the existing article and one primary video placement. Link the Library topic, relevant service and voluntary Discovery Conversation. Use approved distribution only. Associate verified engagement, qualified inquiries, attributable revenue and learning with that decision. Keep private evidence and internal references out of public copy. No new Wix or application release, tracking, outreach or schedule.
+
+For recovery correct only the affected playlist reference or description. Preserve originals and the current Library. If the channel layout needs reversal restore the previous trailer and remove only the new interview section.
 
 ## 02 January 2027 | Salus in Conversation and Discovery Library
 
